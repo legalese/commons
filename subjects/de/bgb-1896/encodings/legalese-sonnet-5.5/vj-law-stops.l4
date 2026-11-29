@@ -42,9 +42,12 @@ GIVETH A LIST OF `Day range`
 -- Starting with day `first` and needing `needed` days that count, skip every day in a range: the answer is the day number on which the last needed day falls.
 -- The ranges are in order of their first day. A range that ends before `first` is ignored; one that covers `first` moves it to the day after the range;
 -- a range whose last day is before its first day is empty (a hindrance that ends before the window of § 206 opens, say) and is ignored.
+-- With `the day of an event runs` (the other counting of fork F2) the first day of a range that begins with an event counts as a day of the period, except where that day would be the last needed day:
+-- a step taken on the last day itself still saves the claim.
 -- src:bgb-209:2 | Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in die Verjährungsfrist nicht eingerechnet.
 @ref § 209 (src:bgb-209:2)
-GIVEN `the first day number` IS A NUMBER
+GIVEN `the day of an event runs` IS A BOOLEAN
+      `the first day number` IS A NUMBER
       needed IS A NUMBER
       rs IS A LIST OF `Day range`
 GIVETH A NUMBER
@@ -52,19 +55,26 @@ GIVETH A NUMBER
     CONSIDER rs
     WHEN EMPTY THEN (`the first day number` PLUS needed) MINUS 1
     WHEN r FOLLOWED BY rest THEN
-        BRANCH
-            IF r's `last day number` LESS THAN r's `first day number`
-                THEN `the day number on which the needed days that count are used up` `the first day number` needed rest
+        LET begin MEANS
+                IF `the day of an event runs`
+                   AND r's `begins with an event`
+                   AND (NOT (needed EQUALS (((r's `first day number`) MINUS `the first day number`) PLUS 1)))
+                THEN (r's `first day number`) PLUS 1
+                ELSE r's `first day number`
+        IN BRANCH
+            IF r's `last day number` LESS THAN begin
+                THEN `the day number on which the needed days that count are used up` `the day of an event runs` `the first day number` needed rest
             IF r's `last day number` LESS THAN `the first day number`
-                THEN `the day number on which the needed days that count are used up` `the first day number` needed rest
-            IF r's `first day number` AT MOST `the first day number`
-                THEN `the day number on which the needed days that count are used up` ((r's `last day number`) PLUS 1) needed rest
-            IF needed AT MOST ((r's `first day number`) MINUS `the first day number`)
+                THEN `the day number on which the needed days that count are used up` `the day of an event runs` `the first day number` needed rest
+            IF begin AT MOST `the first day number`
+                THEN `the day number on which the needed days that count are used up` `the day of an event runs` ((r's `last day number`) PLUS 1) needed rest
+            IF needed AT MOST (begin MINUS `the first day number`)
                 THEN (`the first day number` PLUS needed) MINUS 1
             OTHERWISE
                 `the day number on which the needed days that count are used up`
+                    `the day of an event runs`
                     ((r's `last day number`) PLUS 1)
-                    (needed MINUS ((r's `first day number`) MINUS `the first day number`))
+                    (needed MINUS (begin MINUS `the first day number`))
                     rest
 
 GIVEN begin IS A DATE
@@ -72,6 +82,7 @@ GIVEN begin IS A DATE
 GIVETH A `Day range`
 `the days from a day to a day that may be missing` MEANS
     `Day range` WITH
+        `begins with an event` IS TRUE
         `first day number` IS Day begin
         `last day number` IS
             CONSIDER finish
@@ -180,6 +191,7 @@ GIVEN sd IS A `Self-determination facts`
 GIVETH A `Day range`
 `the days suspended while the creditor is young or lives with the debtor` MEANS
     `Day range` WITH
+        `begins with an event` IS FALSE
         `first day number` IS 0
         `last day number` IS
             IF sd's `living with the debtor in one household when the period began`
@@ -214,12 +226,13 @@ GIVETH A DATE
 @ref § 206 (src:bgb-206:2)
 GIVEN p IS A `Running period`
       others IS A LIST OF `Day range`
+      `the day of an event runs` IS A BOOLEAN
 GIVETH A NUMBER
 `the first day number of the window of the last six months` MEANS
     LET lead MEANS (Day (`the first day of the last six months of the period` p)) MINUS (Day (`the first day counted` (p's `period start`)))
     IN IF lead AT MOST 0
        THEN Day (`the first day counted` (p's `period start`))
-       ELSE (`the day number on which the needed days that count are used up` (Day (`the first day counted` (p's `period start`))) lead others) PLUS 1
+       ELSE (`the day number on which the needed days that count are used up` `the day of an event runs` (Day (`the first day counted` (p's `period start`))) lead others) PLUS 1
 
 @ref § 206 (src:bgb-206:2)
 GIVEN window IS A NUMBER
@@ -230,6 +243,7 @@ GIVETH A LIST OF `Day range`
     WHEN EMPTY THEN EMPTY
     WHEN st FOLLOWED BY rest THEN
         (`Day range` WITH
+            `begins with an event` IS (Day (st's `from the day`)) AT LEAST window
             `first day number` IS max (Day (st's `from the day`)) window
             `last day number` IS
                 CONSIDER st's `until the day`
@@ -455,7 +469,7 @@ GIVETH A LIST OF `Day range`
 `the days of force majeure that count` MEANS
     IF on's `other suspensions, sections 205 to 208`
     THEN `the days suspended by force majeure inside the window`
-            (`the first day number of the window of the last six months` p (`ranges in order of their first day` (`the suspensions other than force majeure` ev on)))
+            (`the first day number of the window of the last six months` p (`ranges in order of their first day` (`the suspensions other than force majeure` ev on)) (on's `the day of the event that begins a suspension runs`))
             (ev's `hindrances by force majeure`)
     ELSE EMPTY
 
@@ -515,6 +529,7 @@ GIVEN p IS A `Running period`
 GIVETH A NUMBER
 `the day number on which a period expires without the floors` MEANS
     `the day number on which the needed days that count are used up`
+        (on's `the day of the event that begins a suspension runs`)
         (Day (`the first day counted` (p's `period start`)))
         (`the days of the period by the calendar` p)
         (`all the suspensions of the period in order` p ev on)
@@ -613,6 +628,7 @@ GIVETH A MAYBE `Agreement on the period`
 GIVETH A `Rules switched on`
 `every rule switched on` MEANS
     `Rules switched on` WITH
+        `the day of the event that begins a suspension runs` IS FALSE
         `the agreement of section 202` IS TRUE
         `new starts under section 212` IS TRUE
         `suspension by negotiations` IS TRUE
@@ -623,6 +639,7 @@ GIVETH A `Rules switched on`
 GIVETH A `Rules switched on`
 `no rule switched on` MEANS
     `Rules switched on` WITH
+        `the day of the event that begins a suspension runs` IS FALSE
         `the agreement of section 202` IS FALSE
         `new starts under section 212` IS FALSE
         `suspension by negotiations` IS FALSE
@@ -686,6 +703,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS FALSE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS TRUE
@@ -702,6 +720,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS FALSE
                 `suspension by negotiations` IS TRUE
@@ -718,6 +737,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS FALSE
@@ -737,6 +757,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS FALSE
@@ -753,6 +774,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS TRUE
@@ -769,6 +791,7 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS TRUE
@@ -785,9 +808,73 @@ GIVETH A MAYBE NUMBER
         (`the last day of the claim` c agreement ev)
         (`the last day under the switches` c agreement ev
             (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS FALSE
                 `the agreement of section 202` IS TRUE
                 `new starts under section 212` IS TRUE
                 `suspension by negotiations` IS TRUE
                 `suspension by legal steps` IS TRUE
                 `other suspensions, sections 205 to 208` IS TRUE
                 `later-expiry rules, sections 203, 210, 211` IS FALSE))
+
+§ `The other counting of a suspension (fork F2)`
+
+-- The text does not say whether the day on which a suspension begins is a day on which the period is suspended (§ 209 speaks of "der Zeitraum, während dessen die Verjährung gehemmt ist").
+-- The ordinary calculation above counts it: from the day on which the negotiations began, the step was taken or the agreement began, to the end, both ends included.
+-- An independent reader took the other counting, end day minus first day, which is § 187(1) applied to the suspension: the day of the event that begins a suspension runs as an ordinary day of the period.
+-- The twin functions below give that reading. One thing they keep from the ordinary calculation: a step taken on the last day of the period itself still saves the claim,
+-- because an action served on the last day of the period is in time, and on that reading the day would otherwise complete the period while the suspension is already in force (test H8 shows the ordinary calculation, test H9 the twin).
+
+GIVETH A `Rules switched on`
+`every rule switched on under the other counting` MEANS
+    `Rules switched on` WITH
+        `the day of the event that begins a suspension runs` IS TRUE
+        `the agreement of section 202` IS TRUE
+        `new starts under section 212` IS TRUE
+        `suspension by negotiations` IS TRUE
+        `suspension by legal steps` IS TRUE
+        `other suspensions, sections 205 to 208` IS TRUE
+        `later-expiry rules, sections 203, 210, 211` IS TRUE
+
+-- The last day of the claim, the day of the event that begins a suspension counted as a day that runs.
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE DATE
+`the last day of the claim under the other counting` MEANS
+    IF `the claim is subject to limitation` c
+    THEN `the last day under the switches` c agreement ev `every rule switched on under the other counting`
+    ELSE NOTHING
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days negotiations moved the last day under the other counting` MEANS
+    `the days between two last days`
+        (`the last day of the claim under the other counting` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS TRUE
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS FALSE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days legal steps moved the last day under the other counting` MEANS
+    `the days between two last days`
+        (`the last day of the claim under the other counting` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the day of the event that begins a suspension runs` IS TRUE
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS FALSE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
