@@ -1,0 +1,158 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `bis-nouns`
+
+-- Period arithmetic for the permit procedure. The Acts that matter here (BImSchG, 9. BImSchV) fix periods in days, weeks and months
+-- and say nothing about how to count them. The rules for counting are in the Civil Code (BGB) sections 187 to 193, which the Administrative
+-- Procedure Act (VwVfG) section 31 applies to periods in administrative procedure. This module writes those rules out once, with the text quoted, so that every
+-- other module counts the same way. It encodes no other part of the BGB and no other part of the VwVfG.
+-- The two Acts are deposited in ../../registers/source-bundle/ (bgb-187 to bgb-193, vwvfg-31). Target compiler: main.
+-- Two things the text leaves to the caller: the public holidays (they differ by Land, so the holidays are an input, a list of dates),
+-- and which Land's VwVfG the authority applies (NOTES.md, fork F1).
+
+§ `Which rules count a period in administrative procedure`
+
+-- src:vwvfg-31:2 | (1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.
+-- src:bgb-187:2 | (1) Ist für den Anfang einer Frist ein Ereignis oder ein in den Lauf eines Tages fallender Zeitpunkt maßgebend, so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt.
+-- src:bgb-187:3 | (2) Ist der Beginn eines Tages der für den Anfang einer Frist maßgebende Zeitpunkt, so wird dieser Tag bei der Berechnung der Frist mitgerechnet.
+@ref VwVfG § 31(1); BGB § 187(1) and (2) (src:vwvfg-31:2) (src:bgb-187:2-3)
+GIVEN `the start` IS A `Start of a period`
+GIVETH A DATE
+`the first day that counts in a period that starts` MEANS
+    CONSIDER `the start`
+        WHEN `an event during a day` `the event day` THEN `the event day` PLUS 1
+        WHEN `the start of a day` `the counted day` THEN `the counted day`
+
+§ `Days and weeks`
+
+-- src:bgb-188:2 | (1) Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.
+@ref BGB § 188(1): the period ends with the end of its last day (src:bgb-188:2)
+GIVEN `the start` IS A `Start of a period`
+      `the days` IS A NUMBER
+GIVETH A DATE
+`the last day of a period of days` MEANS
+    (`the first day that counts in a period that starts` `the start`) PLUS (`the days` MINUS 1)
+
+-- A period of weeks ends with the end of the day of the last week that has the same name as the day of the event (187(1)), or the day before the day
+-- that has the same name as the first counted day (187(2)): in both cases the first counted day plus seven days for each week, less one day.
+-- src:bgb-188:3 | (2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.
+@ref BGB § 188(2): a period of weeks (src:bgb-188:3)
+GIVEN `the start` IS A `Start of a period`
+      `the weeks` IS A NUMBER
+GIVETH A DATE
+`the last day of a period of weeks` MEANS
+    `the last day of a period of days` `the start` (7 TIMES `the weeks`)
+
+§ `Months`
+
+-- A period of months ends, when it started with an event (187(1)), with the day of the last month that has the same number as the day of the event;
+-- when it started with the beginning of a day (187(2)), with the day before the day of the last month that has the same number as the first counted day.
+-- Where the last month has no such day, 188(3) makes the last day of that month the last day of the period.
+-- `add months` (daydate) gives the day with the same number and stops at the last day of the month when there is none, which is what 188(3) says.
+-- The two kinds of start differ only when the first counted day is the 1st: the day before the 1st of the last month is that month's predecessor's last day.
+-- src:bgb-188:3 | (2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.
+-- src:bgb-188:4 | (3) Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats.
+@ref BGB § 188(2) and (3): a period of months (src:bgb-188:3-4)
+GIVEN `the start` IS A `Start of a period`
+      `the months` IS A NUMBER
+GIVETH A DATE
+`the last day of a period of months` MEANS
+    CONSIDER `the start`
+        WHEN `an event during a day` `the event day` THEN
+            `add months` `the event day` `the months`
+        WHEN `the start of a day` `the counted day` THEN
+            IF DATE_DAY `the counted day` EQUALS 1
+            THEN (`add months` `the counted day` `the months`) MINUS 1
+            ELSE `add months` (`the counted day` MINUS 1) `the months`
+
+§ `Where the last day is a Saturday, a Sunday or a public holiday`
+
+-- VwVfG section 31(3) sentence 1: the period then ends with the end of the next working day. Saturday counts with Sunday.
+-- The holidays are those of the authority's Land and place: an input. Sentence 2 (the authority named a day and pointed to the rule) is not modelled here; see `the day a period set by the authority ends`.
+-- src:vwvfg-31:4 | (3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.
+-- src:bgb-193:2 | Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag.
+@ref VwVfG § 31(3) sentence 1; BGB § 193 (src:vwvfg-31:4) (src:bgb-193:2)
+GIVEN `the day` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the next working day on or after` MEANS
+    IF `is weekend` `the day` OR elem `the day` `the public holidays`
+    THEN `the next working day on or after` (`the day` PLUS 1) `the public holidays`
+    ELSE `the day`
+
+-- The three periods the procedure uses, each ending on a working day.
+GIVEN `the start` IS A `Start of a period`
+      `the days` IS A NUMBER
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the end of a period of days` MEANS
+    `the next working day on or after` (`the last day of a period of days` `the start` `the days`) `the public holidays`
+
+GIVEN `the start` IS A `Start of a period`
+      `the weeks` IS A NUMBER
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the end of a period of weeks` MEANS
+    `the next working day on or after` (`the last day of a period of weeks` `the start` `the weeks`) `the public holidays`
+
+GIVEN `the start` IS A `Start of a period`
+      `the months` IS A NUMBER
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the end of a period of months` MEANS
+    `the next working day on or after` (`the last day of a period of months` `the start` `the months`) `the public holidays`
+
+§ `Extending a period`
+
+-- BGB section 190: the new period is counted from the expiry of the old one, so it starts with the beginning of the day after the old period's last day (187(2)).
+-- The old period's last day is the day on which it ended under VwVfG section 31(3), after any move to the next working day: that is the day it "ends" (fork F4).
+-- src:bgb-190:2 | Im Falle der Verlängerung einer Frist wird die neue Frist von dem Ablauf der vorigen Frist an berechnet.
+@ref BGB § 190 (src:bgb-190:2)
+GIVEN `the end of the old period` IS A DATE
+      `the days` IS A NUMBER
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the end of a period extended by days` MEANS
+    `the end of a period of days` (`the start of a day` (`the end of the old period` PLUS 1)) `the days` `the public holidays`
+
+@ref BGB § 190 (src:bgb-190:2)
+GIVEN `the end of the old period` IS A DATE
+      `the months` IS A NUMBER
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the end of a period extended by months` MEANS
+    `the end of a period of months` (`the start of a day` (`the end of the old period` PLUS 1)) `the months` `the public holidays`
+
+§ `Comparing dates`
+
+GIVEN `the day` IS A DATE
+      `the end` IS A DATE
+GIVETH A BOOLEAN
+`the day is after the end` MEANS
+    `the day` GREATER THAN `the end`
+
+GIVEN `the first start` IS A `Start of a period`
+      `the second start` IS A `Start of a period`
+GIVETH A `Start of a period`
+`the earlier of two starts` MEANS
+    IF `the first day that counts in a period that starts` `the first start` AT MOST `the first day that counts in a period that starts` `the second start`
+    THEN `the first start`
+    ELSE `the second start`
+
+GIVEN `the earliest so far` IS A DATE
+      `the dates` IS A LIST OF DATE
+GIVETH A DATE
+`the earliest of` MEANS
+    CONSIDER `the dates`
+        WHEN EMPTY THEN `the earliest so far`
+        WHEN `the next` FOLLOWED BY `the rest` THEN
+            `the earliest of` (IF `the next` AT MOST `the earliest so far` THEN `the next` ELSE `the earliest so far`) `the rest`
+
+GIVEN `the latest so far` IS A DATE
+      `the dates` IS A LIST OF DATE
+GIVETH A DATE
+`the latest of` MEANS
+    CONSIDER `the dates`
+        WHEN EMPTY THEN `the latest so far`
+        WHEN `the next` FOLLOWED BY `the rest` THEN
+            `the latest of` (IF `the next` AT LEAST `the latest so far` THEN `the next` ELSE `the latest so far`) `the rest`
