@@ -119,6 +119,11 @@ produced_output() {
 expected_failed() {
   case "$1" in
     # tests-red.l4) echo 3 ;;
+    # Two assertions of the independent test author's file, left failing on purpose: D13 (fork F2, the end of the check period as an event on its last day)
+    # and J4 (fork F5, the duty to tell the supervisory authority of an overrun of the check period). NOTES.md, "Independent testing".
+    tests-independent.l4) echo 2 ;;
+    # Two assertions that state the independent reader's reading of E4 (fork F9) and K5, second limb (fork F11) against the encoding's answers.
+    bis-tests-disagreements.l4) echo 2 ;;
     *) echo 0 ;;
   esac
 }
