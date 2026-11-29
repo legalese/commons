@@ -11,7 +11,7 @@ It runs the permit procedure for a plant that needs a BImSchG permit; the worked
 
 | text | source | where |
 | --- | --- | --- |
-| 9. BImSchV, 18 sections | gesetze-im-internet.de reading version, read 2026-11-29 | `registers/source-bundle/bimschv9-*.txt` |
+| 9. BImSchV: the front matter and 21 section files (§§ 2, 2b, 3, 4e, 6 to 15, 16 and 17 together, 18 to 20, 21a, 24, 25) | gesetze-im-internet.de reading version, read 2026-11-29 | `registers/source-bundle/bimschv9-*.txt` |
 | BImSchG §§ 8a, 10, 10a, 12, 16, 16b, 19 | same | `registers/source-bundle/bimschg-*.txt` |
 | BGB §§ 187 to 193 (counting of periods) | same | `registers/source-bundle/bgb-*.txt` |
 | VwVfG § 31 (applies those BGB rules to administrative periods) | same, an addition to the slice's list | `registers/source-bundle/vwvfg-31.txt` |
@@ -22,6 +22,7 @@ Two Hinweis lines say that amendments of 13 October 2026 and 19 November 2026 ar
 ## Scope, pinned
 
 In: every time limit of the permit procedure, and every duty or consequence that attaches to one, in 9. BImSchV §§ 7, 9(2), 11, 12, 14(2), 18(5), 20 and BImSchG §§ 10, 10a(4) and (6), 16(3), 19, with the counting rules of BGB §§ 187 to 190 and 193 as VwVfG § 31 applies them.
+The coverage table of NOTES.md governs where it differs from this list: reading the sources in full added BImSchG §§ 8a(1) sentence 2, 12(2a), 16(2), 16b(7) and (8) and 9. BImSchV §§ 21a, 24 and 25, and the review round of 2026-11-29 added the 48 months of § 16b(2) and the working days of § 16b(5).
 Out, each with its reason in the coverage table of NOTES.md: the technical permit requirements (§§ 5, 6 BImSchG), emission limits, the content of the documents, appeals and courts, fees.
 
 ## Seat
