@@ -1,0 +1,166 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-nouns`
+IMPORT `vj-law-fristen`
+IMPORT `vj-law-period`
+IMPORT `vj-law-stops`
+
+-- What the time-bar does: BGB §§ 214 to 218 (Buch 1, Abschnitt 5, Titel 3, Rechtsfolgen der Verjährung). Target compiler: main (build 98 or later).
+-- Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- Where a section says what follows once a claim is time-barred and the case is not one of those it names, the answer is NOTHING: the section is silent.
+-- Sections 275, 439 and 635, which § 218 refers to, are outside the sections encoded here; nothing below needs a fact from them.
+
+§ `Eintritt der Verjährung: is the claim time-barred on a day?`
+
+-- The claim is time-barred on a day after its last day: the period expires "mit dem Ablauf des letzten Tages" (§ 188(1)), so the last day itself is still in time.
+-- JUST FALSE for a claim that is not subject to limitation (§ 194(2)) and for a claim whose periods have not begun or are suspended without end;
+-- NOTHING where this encoding does not cover the claim's period or a date it needs is missing (fork F6, F10).
+-- src:bgb-188:2 | (1) Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.
+-- src:bgb-214:2 | (1) Nach Eintritt der Verjährung ist der Schuldner berechtigt, die Leistung zu verweigern.
+@ref § 188(1) (src:bgb-188:2); § 214(1) "Nach Eintritt der Verjährung" (src:bgb-214:2)
+GIVEN day IS A DATE
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE BOOLEAN
+`the claim is time-barred on` MEANS
+    BRANCH
+        IF NOT (`the claim is subject to limitation` c) THEN JUST FALSE
+        IF NOT (`the periods are covered here` c agreement) THEN NOTHING
+        OTHERWISE `the claim is time-barred after its last day on` day (`the last day of the claim` c agreement ev)
+
+GIVEN day IS A DATE
+      `the last day` IS A MAYBE DATE
+GIVETH A MAYBE BOOLEAN
+`the claim is time-barred after its last day on` MEANS
+    CONSIDER `the last day`
+    WHEN NOTHING THEN JUST FALSE
+    WHEN JUST last THEN JUST (day GREATER THAN last)
+
+§ `§ 214(1): the debtor may refuse to perform`
+
+-- "Nach Eintritt der Verjährung ist der Schuldner berechtigt, die Leistung zu verweigern": a grant. Where the claim is not time-barred the section gives the debtor no such right,
+-- and it does not say he has none from another source, so the answer is NOTHING, not FALSE (fork F13).
+@ref § 214(1) (src:bgb-214:2)
+GIVEN day IS A DATE
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE BOOLEAN
+`section 214(1) lets the debtor refuse performance on` MEANS
+    CONSIDER `the claim is time-barred on` day c agreement ev
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST barred THEN IF barred THEN JUST TRUE ELSE NOTHING
+
+§ `§ 214(2): what the debtor gave after the time-bar cannot be got back`
+
+-- "Das zur Befriedigung eines verjährten Anspruchs Geleistete kann nicht zurückgefordert werden, auch wenn in Unkenntnis der Verjährung geleistet worden ist.
+-- Das Gleiche gilt von einem vertragsmäßigen Anerkenntnis sowie einer Sicherheitsleistung des Schuldners." A flat negative: JUST FALSE. If the claim was not time-barred on the day, the section says nothing: NOTHING.
+-- The day is the day of the payment, the contractual acknowledgement or the security.
+-- src:bgb-214:3 | (2) Das zur Befriedigung eines verjährten Anspruchs Geleistete kann nicht zurückgefordert werden, auch wenn in Unkenntnis der Verjährung geleistet worden ist. Das Gleiche gilt von einem vertragsmäßigen Anerkenntnis sowie einer Sicherheitsleistung des Schuldners.
+@ref § 214(2) (src:bgb-214:3)
+GIVEN day IS A DATE
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE BOOLEAN
+`the debtor can get back what he gave to satisfy the claim, acknowledge it or secure it on` MEANS
+    CONSIDER `the claim is time-barred on` day c agreement ev
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST barred THEN IF barred THEN JUST FALSE ELSE NOTHING
+
+§ `§ 215: set-off and refusal with a claim that has become time-barred`
+
+-- "Die Verjährung schließt die Aufrechnung und die Geltendmachung eines Zurückbehaltungsrechts nicht aus, wenn der Anspruch in dem Zeitpunkt noch nicht verjährt war, in dem erstmals aufgerechnet oder die Leistung verweigert werden konnte."
+-- The claim is the one the person wants to set off or hold back with. Given on the first day on which that could be done; a grant that fails its condition: NOTHING (fork F13).
+-- src:bgb-215:2 | Die Verjährung schließt die Aufrechnung und die Geltendmachung eines Zurückbehaltungsrechts nicht aus, wenn der Anspruch in dem Zeitpunkt noch nicht verjährt war, in dem erstmals aufgerechnet oder die Leistung verweigert werden konnte.
+@ref § 215 (src:bgb-215:2)
+GIVEN `the first day on which the set-off could be declared or performance refused` IS A DATE
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE BOOLEAN
+`section 215 still allows set-off or refusal with the claim` MEANS
+    CONSIDER `the claim is time-barred on` `the first day on which the set-off could be declared or performance refused` c agreement ev
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST barred THEN IF barred THEN NOTHING ELSE JUST TRUE
+
+§ `§ 216: a time-barred claim that is secured`
+
+-- (1) A mortgage, ship mortgage or pledge: the creditor may still seek satisfaction from the burdened thing.
+-- (2) A right given to secure the claim cannot be demanded back because of the time-bar; where ownership is reserved, rescission is still possible.
+-- (3) Not for interest and other recurring benefits: then the section gives no answer (NOTHING).
+-- src:bgb-216:2 | (1) Die Verjährung eines Anspruchs, für den eine Hypothek, eine Schiffshypothek oder ein Pfandrecht besteht, hindert den Gläubiger nicht, seine Befriedigung aus dem belasteten Gegenstand zu suchen.
+-- src:bgb-216:3 | (2) Ist zur Sicherung eines Anspruchs ein Recht verschafft worden, so kann die Rückübertragung nicht auf Grund der Verjährung des Anspruchs gefordert werden. Ist das Eigentum vorbehalten, so kann der Rücktritt vom Vertrag auch erfolgen, wenn der gesicherte Anspruch verjährt ist.
+-- src:bgb-216:4 | (3) Die Absätze 1 und 2 finden keine Anwendung auf die Verjährung von Ansprüchen auf Zinsen und andere wiederkehrende Leistungen.
+@ref § 216 (src:bgb-216:2-4)
+GIVEN `the kind of security` IS A `Kind of security`
+      `the claim is for interest or other recurring benefits` IS A BOOLEAN
+      `the claim is time-barred` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the creditor can still seek satisfaction from the burdened thing` MEANS
+    IF NOT `the claim is time-barred` OR `the claim is for interest or other recurring benefits`
+    THEN NOTHING
+    ELSE IF `the kind of security` EQUALS `a mortgage, a ship mortgage or a pledge` THEN JUST TRUE ELSE NOTHING
+
+@ref § 216 (src:bgb-216:2-4)
+GIVEN `the kind of security` IS A `Kind of security`
+      `the claim is for interest or other recurring benefits` IS A BOOLEAN
+      `the claim is time-barred` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the debtor can demand the right back because the claim is time-barred` MEANS
+    IF NOT `the claim is time-barred` OR `the claim is for interest or other recurring benefits`
+    THEN NOTHING
+    ELSE IF `the kind of security` EQUALS `another right given to secure the claim` THEN JUST FALSE ELSE NOTHING
+
+@ref § 216 (src:bgb-216:2-4)
+GIVEN `the kind of security` IS A `Kind of security`
+      `the claim is for interest or other recurring benefits` IS A BOOLEAN
+      `the claim is time-barred` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the seller can still rescind the contract` MEANS
+    IF NOT `the claim is time-barred` OR `the claim is for interest or other recurring benefits`
+    THEN NOTHING
+    ELSE IF `the kind of security` EQUALS `ownership reserved to the seller` THEN JUST TRUE ELSE NOTHING
+
+§ `§ 217 Verjährung von Nebenleistungen: ancillary claims`
+
+-- "Mit dem Hauptanspruch verjährt der Anspruch auf die von ihm abhängenden Nebenleistungen, auch wenn die für diesen Anspruch geltende besondere Verjährung noch nicht eingetreten ist."
+-- Given whether the main claim is time-barred (an answer of `the claim is time-barred on`): if it is, the ancillary claim is time-barred too; if it is not, the section is silent.
+-- src:bgb-217:2 | Mit dem Hauptanspruch verjährt der Anspruch auf die von ihm abhängenden Nebenleistungen, auch wenn die für diesen Anspruch geltende besondere Verjährung noch nicht eingetreten ist.
+@ref § 217 (src:bgb-217:2)
+GIVEN `the main claim is time-barred` IS A MAYBE BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the ancillary claim is time-barred with the main claim` MEANS
+    CONSIDER `the main claim is time-barred`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST barred THEN IF barred THEN JUST TRUE ELSE NOTHING
+
+§ `§ 218 Unwirksamkeit des Rücktritts: rescission after the claim is time-barred`
+
+-- (1) Rescission for non-performance is ineffective if the claim to performance or to supplementary performance is time-barred and the debtor relies on it.
+-- Sentence 2 applies the same where the debtor need not perform under § 275(1) to (3), § 439(4) or § 635(3) and the claim would be time-barred: the claim is then tested as it would stand, so the test below is the same.
+-- Sentence 3: § 216(2) sentence 2 stays untouched: a seller who reserved ownership can still rescind.
+-- A condition the text introduces with "wenn": JUST FALSE when it fails.
+-- src:bgb-218:2 | (1) Der Rücktritt wegen nicht oder nicht vertragsgemäß erbrachter Leistung ist unwirksam, wenn der Anspruch auf die Leistung oder der Nacherfüllungsanspruch verjährt ist und der Schuldner sich hierauf beruft. Dies gilt auch, wenn der Schuldner nach § 275 Absatz 1 bis 3, § 439 Absatz 4 oder § 635 Absatz 3 nicht zu leisten braucht und der Anspruch auf die Leistung oder der Nacherfüllungsanspruch verjährt wäre. § 216 Abs. 2 Satz 2 bleibt unberührt.
+@ref § 218(1) (src:bgb-218:2)
+GIVEN `the claim to performance or to supplementary performance is time-barred on the day of the rescission` IS A MAYBE BOOLEAN
+      `the debtor relies on the time-bar` IS A BOOLEAN
+      `the rescission is by a seller who reserved ownership to secure the claim` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`section 218(1) makes the rescission ineffective` MEANS
+    IF `the rescission is by a seller who reserved ownership to secure the claim`
+    THEN JUST FALSE
+    ELSE CONSIDER `the claim to performance or to supplementary performance is time-barred on the day of the rescission`
+         WHEN NOTHING THEN NOTHING
+         WHEN JUST barred THEN JUST (barred AND `the debtor relies on the time-bar`)
+
+-- (2): "§ 214 Abs. 2 findet entsprechende Anwendung": what the debtor performed to carry out a rescission that subsection (1) makes ineffective cannot be got back (fork F14).
+-- src:bgb-218:3 | (2) § 214 Abs. 2 findet entsprechende Anwendung.
+@ref § 218(2) (src:bgb-218:3)
+GIVEN `section 218(1) makes the rescission ineffective` IS A MAYBE BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the debtor can get back what he performed in carrying out the rescission` MEANS
+    CONSIDER `section 218(1) makes the rescission ineffective`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST ineffective THEN IF ineffective THEN JUST FALSE ELSE NOTHING

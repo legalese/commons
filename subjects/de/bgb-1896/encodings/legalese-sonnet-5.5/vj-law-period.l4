@@ -1,0 +1,370 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-nouns`
+IMPORT `vj-law-fristen`
+
+-- Subject and length of limitation: BGB §§ 194 to 202 (Buch 1, Abschnitt 5, Titel 1, Gegenstand und Dauer der Verjährung).
+-- For one claim this module answers: is it subject to limitation at all, which periods run against it, where each starts and how long it is,
+-- and what an agreement about the period does. It does not know about suspensions, new starts or the effects of the time-bar: they are in the next two modules.
+-- Target compiler: main (build 98 or later). Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- "Not covered" is NOTHING, and each such site says so. A date a rule needs and the person has not given is NOTHING too.
+
+§ `§ 194 Gegenstand der Verjährung: what is subject to limitation`
+
+-- src:bgb-194:2 | (1) Das Recht, von einem anderen ein Tun oder Unterlassen zu verlangen (Anspruch), unterliegt der Verjährung.
+-- src:bgb-194:3 | (2) Der Verjährung unterliegen nicht
+-- src:bgb-194:4 | 1. Ansprüche, die aus einem nicht verjährbaren Verbrechen erwachsen sind,
+-- src:bgb-194:5 | 2. Ansprüche aus einem familienrechtlichen Verhältnis, soweit sie auf die Herstellung des dem Verhältnis entsprechenden Zustands für die Zukunft oder auf die Einwilligung in die genetische Untersuchung zur Klärung der leiblichen Abstammung gerichtet sind.
+@ref § 194(1) and (2) (src:bgb-194:2-5)
+GIVEN c IS A `Claim`
+GIVETH A BOOLEAN
+`the claim is subject to limitation` MEANS
+        NOT (c's `grows from a crime that is not subject to limitation`)
+    AND NOT (c's `family claim to restore the state for the future or to consent to a genetic examination`)
+
+§ `§ 198 Verjährung bei Rechtsnachfolge: possession passes by succession`
+
+-- The time that ran while the predecessor possessed the thing counts for the successor, so the claim's arising date stays the one against the predecessor.
+-- src:bgb-198:2 | Gelangt eine Sache, hinsichtlich derer ein dinglicher Anspruch besteht, durch Rechtsnachfolge in den Besitz eines Dritten, so kommt die während des Besitzes des Rechtsvorgängers verstrichene Verjährungszeit dem Rechtsnachfolger zugute.
+@ref § 198 (src:bgb-198:2)
+GIVEN `the day the claim arose against the predecessor in possession` IS A DATE
+      `the day the successor took possession` IS A DATE
+      `possession passed by succession` IS A BOOLEAN
+GIVETH A DATE
+`the day to count from against the possessor` MEANS
+    IF `possession passed by succession`
+    THEN `the day the claim arose against the predecessor in possession`
+    ELSE `the day the successor took possession`
+
+§ `§ 199(5), § 200 and § 201: the day that counts as the arising`
+
+-- § 199(5): "Geht der Anspruch auf ein Unterlassen, so tritt an die Stelle der Entstehung die Zuwiderhandlung." Sections 200 and 201 apply it correspondingly.
+-- src:bgb-199:12 | (5) Geht der Anspruch auf ein Unterlassen, so tritt an die Stelle der Entstehung die Zuwiderhandlung.
+-- src:bgb-200:2 | Die Verjährungsfrist von Ansprüchen, die nicht der regelmäßigen Verjährungsfrist unterliegen, beginnt mit der Entstehung des Anspruchs, soweit nicht ein anderer Verjährungsbeginn bestimmt ist. § 199 Abs. 5 findet entsprechende Anwendung.
+-- src:bgb-201:2 | Die Verjährung von Ansprüchen der in § 197 Abs. 1 Nr. 3 bis 6 bezeichneten Art beginnt mit der Rechtskraft der Entscheidung, der Errichtung des vollstreckbaren Titels oder der Feststellung im Insolvenzverfahren, nicht jedoch vor der Entstehung des Anspruchs. § 199 Abs. 5 findet entsprechende Anwendung.
+@ref § 199(5) (src:bgb-199:12); § 200 sentence 2 (src:bgb-200:2); § 201 sentence 2 (src:bgb-201:2)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE DATE
+`the day that counts as the arising` MEANS
+    IF c's `goes to forbearance`
+    THEN c's `contravened on`
+    ELSE JUST (c's `arose on`)
+
+GIVEN a IS A DATE
+      b IS A DATE
+GIVETH A DATE
+`the earlier of two days` MEANS IF a AT MOST b THEN a ELSE b
+
+GIVEN a IS A DATE
+      b IS A DATE
+GIVETH A DATE
+`the later of two days` MEANS IF a AT LEAST b THEN a ELSE b
+
+GIVEN a IS A MAYBE DATE
+      b IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`the earlier of two days, where there are any` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN
+        CONSIDER b
+        WHEN NOTHING THEN JUST x
+        WHEN JUST y THEN JUST (`the earlier of two days` x y)
+
+§ `§ 199(1) Kenntnis: the day the creditor knew, or should have known without gross negligence`
+
+-- src:bgb-199:2 | (1) Die regelmäßige Verjährungsfrist beginnt, soweit nicht ein anderer Verjährungsbeginn bestimmt ist, mit dem Schluss des Jahres, in dem
+-- src:bgb-199:3 | 1. der Anspruch entstanden ist und
+-- src:bgb-199:4 | 2. der Gläubiger von den den Anspruch begründenden Umständen und der Person des Schuldners Kenntnis erlangt oder ohne grobe Fahrlässigkeit erlangen müsste.
+@ref § 199(1) (src:bgb-199:2-4)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE DATE
+`the day the creditor knew or should have known` MEANS
+    `the earlier of two days, where there are any`
+        (c's `creditor learned of the circumstances and the debtor on`)
+        (c's `creditor would have learned without gross negligence on`)
+
+§ `§ 199(1), § 200, § 201: where the main period starts`
+
+-- § 199(1): the regular period starts "mit dem Schluss des Jahres" in which the claim arose AND the creditor knew (or should have known):
+-- the end of 31 December is the beginning of 1 January, a day that counts (§ 187(2)).
+-- src:bgb-199:2 | (1) Die regelmäßige Verjährungsfrist beginnt, soweit nicht ein anderer Verjährungsbeginn bestimmt ist, mit dem Schluss des Jahres, in dem
+-- src:bgb-199:3 | 1. der Anspruch entstanden ist und
+-- src:bgb-199:4 | 2. der Gläubiger von den den Anspruch begründenden Umständen und der Person des Schuldners Kenntnis erlangt oder ohne grobe Fahrlässigkeit erlangen müsste.
+@ref § 199(1) (src:bgb-199:2-4)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE `Start of a period`
+`the start of the regular period` MEANS
+    CONSIDER `the day that counts as the arising` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST arising THEN
+        CONSIDER `the day the creditor knew or should have known` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST knew THEN
+            JUST (`from the beginning of the day`
+                    (Date 1 1 ((DATE_YEAR (`the later of two days` arising knew)) PLUS 1)))
+
+-- § 200: a claim that is not under the regular period starts with its arising; § 201: a judgment, an enforceable title or a determination in insolvency proceedings starts with that event, not before the arising.
+-- "beginnt mit der Entstehung": the day of the event is not counted, the next day is the first day (§ 187(1)).
+-- src:bgb-200:2 | Die Verjährungsfrist von Ansprüchen, die nicht der regelmäßigen Verjährungsfrist unterliegen, beginnt mit der Entstehung des Anspruchs, soweit nicht ein anderer Verjährungsbeginn bestimmt ist. § 199 Abs. 5 findet entsprechende Anwendung.
+@ref § 200 sentence 1 (src:bgb-200:2)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE `Start of a period`
+`the start of a period that is not the regular one` MEANS
+    CONSIDER `the day that counts as the arising` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST arising THEN JUST (`after an event on` arising)
+
+-- src:bgb-201:2 | Die Verjährung von Ansprüchen der in § 197 Abs. 1 Nr. 3 bis 6 bezeichneten Art beginnt mit der Rechtskraft der Entscheidung, der Errichtung des vollstreckbaren Titels oder der Feststellung im Insolvenzverfahren, nicht jedoch vor der Entstehung des Anspruchs. § 199 Abs. 5 findet entsprechende Anwendung.
+@ref § 201 sentence 1 (src:bgb-201:2)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE `Start of a period`
+`the start of a period for a claim that has been established` MEANS
+    CONSIDER `the day that counts as the arising` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST arising THEN
+        CONSIDER c's `title came into being on`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST title THEN JUST (`after an event on` (`the later of two days` title arising))
+
+-- A claim for the costs of enforcement (§ 197(1) no. 6) is among the claims § 201 names, but none of the three events § 201 lists fits it: it has no judgment, title or determination of its own.
+-- Taken (fork F8): the period starts with the arising, which is the floor § 201 sets ("nicht jedoch vor der Entstehung des Anspruchs").
+@ref § 201 (src:bgb-201:2)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE `Start of a period`
+`the start of a period for the costs of enforcement` MEANS
+    `the start of a period that is not the regular one` c
+
+GIVEN c IS A `Claim`
+GIVETH A MAYBE `Start of a period`
+`the start of the main period` MEANS
+    CONSIDER c's `claim kind`
+    WHEN `an ordinary claim with no special rule` THEN `the start of the regular period` c
+    WHEN `a claim to transfer or encumber land or a right in land, or to the counter-performance` THEN `the start of a period that is not the regular one` c
+    WHEN `damages for intentional injury to life, body, health, freedom or sexual self-determination` THEN `the start of a period that is not the regular one` c
+    WHEN `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` THEN `the start of a period that is not the regular one` c
+    WHEN `a claim established by a final judgment` THEN `the start of a period for a claim that has been established` c
+    WHEN `a claim under an enforceable settlement or an enforceable deed` THEN `the start of a period for a claim that has been established` c
+    WHEN `a claim made enforceable by determination in insolvency proceedings` THEN `the start of a period for a claim that has been established` c
+    WHEN `a claim for the costs of enforcement` THEN `the start of a period for the costs of enforcement` c
+    WHEN `damages for injury to life, body, health or freedom` THEN `the start of the regular period` c
+    WHEN `other damages` THEN `the start of the regular period` c
+    WHEN `a claim based on an inheritance, or needing knowledge of a disposition on death` THEN `the start of the regular period` c
+    WHEN `a claim whose period another provision sets` THEN NOTHING
+
+§ `§§ 195, 196, 197: how long the main period is`
+
+-- src:bgb-195:2 | Die regelmäßige Verjährungsfrist beträgt drei Jahre.
+-- src:bgb-196:2 | Ansprüche auf Übertragung des Eigentums an einem Grundstück sowie auf Begründung, Übertragung oder Aufhebung eines Rechts an einem Grundstück oder auf Änderung des Inhalts eines solchen Rechts sowie die Ansprüche auf die Gegenleistung verjähren in zehn Jahren.
+-- src:bgb-197:2 | (1) In 30 Jahren verjähren, soweit nicht ein anderes bestimmt ist,
+-- src:bgb-197:3 | 1. Schadensersatzansprüche, die auf der vorsätzlichen Verletzung des Lebens, des Körpers, der Gesundheit, der Freiheit oder der sexuellen Selbstbestimmung beruhen,
+-- src:bgb-197:4 | 2. Herausgabeansprüche aus Eigentum, anderen dinglichen Rechten, den §§ 2018, 2130 und 2362 sowie die Ansprüche, die der Geltendmachung der Herausgabeansprüche dienen,
+-- src:bgb-197:5 | 3. rechtskräftig festgestellte Ansprüche,
+-- src:bgb-197:6 | 4. Ansprüche aus vollstreckbaren Vergleichen oder vollstreckbaren Urkunden,
+-- src:bgb-197:7 | 5. Ansprüche, die durch die im Insolvenzverfahren erfolgte Feststellung vollstreckbar geworden sind, und
+-- src:bgb-197:8 | 6. Ansprüche auf Erstattung der Kosten der Zwangsvollstreckung.
+-- src:bgb-197:9 | (2) Soweit Ansprüche nach Absatz 1 Nr. 3 bis 5 künftig fällig werdende regelmäßig wiederkehrende Leistungen zum Inhalt haben, tritt an die Stelle der Verjährungsfrist von 30 Jahren die regelmäßige Verjährungsfrist.
+@ref § 195 (src:bgb-195:2); § 196 (src:bgb-196:2); § 197(1) (src:bgb-197:2-8); § 197(2) (src:bgb-197:9)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE NUMBER
+`the length of the main period in months by statute` MEANS
+    CONSIDER c's `claim kind`
+    WHEN `an ordinary claim with no special rule` THEN JUST 36
+    WHEN `a claim to transfer or encumber land or a right in land, or to the counter-performance` THEN JUST 120
+    WHEN `damages for intentional injury to life, body, health, freedom or sexual self-determination` THEN JUST 360
+    WHEN `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` THEN JUST 360
+    WHEN `a claim established by a final judgment` THEN `thirty years, or the regular period for future recurring benefits` c
+    WHEN `a claim under an enforceable settlement or an enforceable deed` THEN `thirty years, or the regular period for future recurring benefits` c
+    WHEN `a claim made enforceable by determination in insolvency proceedings` THEN `thirty years, or the regular period for future recurring benefits` c
+    WHEN `a claim for the costs of enforcement` THEN JUST 360
+    WHEN `damages for injury to life, body, health or freedom` THEN JUST 36
+    WHEN `other damages` THEN JUST 36
+    WHEN `a claim based on an inheritance, or needing knowledge of a disposition on death` THEN JUST 36
+    WHEN `a claim whose period another provision sets` THEN NOTHING
+
+-- § 197(2): for claims under § 197(1) nos. 3 to 5, as far as they are for regularly recurring benefits that fall due in future, the regular period replaces the thirty years.
+@ref § 197(2) (src:bgb-197:9)
+GIVEN c IS A `Claim`
+GIVETH A MAYBE NUMBER
+`thirty years, or the regular period for future recurring benefits` MEANS
+    IF c's `future recurring benefits` THEN JUST 36 ELSE JUST 360
+
+§ `§ 199(2), (3), (3a), (4): the maximum periods`
+
+-- "Verjährungshöchstfristen": periods that run whether or not the creditor knew, so a claim cannot outlast them.
+-- They are written for claims under the regular period (the heading of § 199 and its subsection (1)); fork F6 records the readings.
+-- A kind that needs the day of the harmful act has none without it: `the facts the maximum periods need are given` says so.
+-- src:bgb-199:5 | (2) Schadensersatzansprüche, die auf der Verletzung des Lebens, des Körpers, der Gesundheit oder der Freiheit beruhen, verjähren ohne Rücksicht auf ihre Entstehung und die Kenntnis oder grob fahrlässige Unkenntnis in 30 Jahren von der Begehung der Handlung, der Pflichtverletzung oder dem sonstigen, den Schaden auslösenden Ereignis an.
+-- src:bgb-199:6 | (3) Sonstige Schadensersatzansprüche verjähren
+-- src:bgb-199:7 | 1. ohne Rücksicht auf die Kenntnis oder grob fahrlässige Unkenntnis in zehn Jahren von ihrer Entstehung an und
+-- src:bgb-199:8 | 2. ohne Rücksicht auf ihre Entstehung und die Kenntnis oder grob fahrlässige Unkenntnis in 30 Jahren von der Begehung der Handlung, der Pflichtverletzung oder dem sonstigen, den Schaden auslösenden Ereignis an.
+-- src:bgb-199:9 | Maßgeblich ist die früher endende Frist.
+-- src:bgb-199:10 | (3a) Ansprüche, die auf einem Erbfall beruhen oder deren Geltendmachung die Kenntnis einer Verfügung von Todes wegen voraussetzt, verjähren ohne Rücksicht auf die Kenntnis oder grob fahrlässige Unkenntnis in 30 Jahren von der Entstehung des Anspruchs an.
+-- src:bgb-199:11 | (4) Andere Ansprüche als die nach den Absätzen 2 bis 3a verjähren ohne Rücksicht auf die Kenntnis oder grob fahrlässige Unkenntnis in zehn Jahren von ihrer Entstehung an.
+@ref § 199(2) (src:bgb-199:5); § 199(3) (src:bgb-199:6-9); § 199(3a) (src:bgb-199:10); § 199(4) (src:bgb-199:11)
+GIVEN c IS A `Claim`
+GIVETH A BOOLEAN
+`the facts the maximum periods need are given` MEANS
+    CONSIDER c's `claim kind`
+    WHEN `damages for injury to life, body, health or freedom` THEN `a day is given` (c's `the harmful act happened on`)
+    WHEN `other damages` THEN `a day is given` (c's `the harmful act happened on`)
+    WHEN `damages for intentional injury to life, body, health, freedom or sexual self-determination` THEN `a day is given` (c's `the harmful act happened on`)
+    WHEN `an ordinary claim with no special rule` THEN TRUE
+    WHEN `a claim to transfer or encumber land or a right in land, or to the counter-performance` THEN TRUE
+    WHEN `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` THEN TRUE
+    WHEN `a claim established by a final judgment` THEN TRUE
+    WHEN `a claim under an enforceable settlement or an enforceable deed` THEN TRUE
+    WHEN `a claim made enforceable by determination in insolvency proceedings` THEN TRUE
+    WHEN `a claim for the costs of enforcement` THEN TRUE
+    WHEN `a claim based on an inheritance, or needing knowledge of a disposition on death` THEN TRUE
+    WHEN `a claim whose period another provision sets` THEN TRUE
+
+GIVEN d IS A MAYBE DATE
+GIVETH A BOOLEAN
+`a day is given` MEANS
+    CONSIDER d
+    WHEN NOTHING THEN FALSE
+    WHEN JUST x THEN TRUE
+
+-- One maximum period: where it starts, in months, and its provision.
+GIVEN `the day it counts from` IS A MAYBE DATE
+      months IS A NUMBER
+      provision IS A STRING
+GIVETH A LIST OF `Running period`
+`a maximum period, if its starting day is given` MEANS
+    CONSIDER `the day it counts from`
+    WHEN NOTHING THEN EMPTY
+    WHEN JUST x THEN LIST (`Running period` WITH `period start` IS `after an event on` x, `period months` IS months, `period provision` IS provision)
+
+-- The maximum periods of a claim by statute, before any agreement.
+GIVEN c IS A `Claim`
+GIVETH A LIST OF `Running period`
+`the maximum periods by statute` MEANS
+    CONSIDER c's `claim kind`
+    WHEN `an ordinary claim with no special rule` THEN
+        `a maximum period, if its starting day is given` (`the day that counts as the arising` c) 120 "§ 199(4): ten years from the arising"
+    WHEN `damages for injury to life, body, health or freedom` THEN
+        `a maximum period, if its starting day is given` (c's `the harmful act happened on`) 360 "§ 199(2): thirty years from the act"
+    WHEN `other damages` THEN
+        append
+            (`a maximum period, if its starting day is given` (`the day that counts as the arising` c) 120 "§ 199(3) no. 1: ten years from the arising")
+            (`a maximum period, if its starting day is given` (c's `the harmful act happened on`) 360 "§ 199(3) no. 2: thirty years from the act")
+    WHEN `a claim based on an inheritance, or needing knowledge of a disposition on death` THEN
+        `a maximum period, if its starting day is given` (`the day that counts as the arising` c) 360 "§ 199(3a): thirty years from the arising"
+    WHEN `damages for intentional injury to life, body, health, freedom or sexual self-determination` THEN
+        `a maximum period, if its starting day is given` (c's `the harmful act happened on`) 360 "§ 199(2): thirty years from the act (fork F6)"
+    WHEN `a claim to transfer or encumber land or a right in land, or to the counter-performance` THEN EMPTY
+    WHEN `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` THEN EMPTY
+    WHEN `a claim established by a final judgment` THEN `the maximum period of a claim for future recurring benefits` c
+    WHEN `a claim under an enforceable settlement or an enforceable deed` THEN `the maximum period of a claim for future recurring benefits` c
+    WHEN `a claim made enforceable by determination in insolvency proceedings` THEN `the maximum period of a claim for future recurring benefits` c
+    WHEN `a claim for the costs of enforcement` THEN EMPTY
+    WHEN `a claim whose period another provision sets` THEN EMPTY
+
+-- A claim under § 197(1) nos. 3 to 5 for recurring benefits that fall due in future is under the regular period (§ 197(2)); taken (fork F6) with its maximum period of § 199(4).
+-- src:bgb-197:9 | (2) Soweit Ansprüche nach Absatz 1 Nr. 3 bis 5 künftig fällig werdende regelmäßig wiederkehrende Leistungen zum Inhalt haben, tritt an die Stelle der Verjährungsfrist von 30 Jahren die regelmäßige Verjährungsfrist.
+-- src:bgb-199:11 | (4) Andere Ansprüche als die nach den Absätzen 2 bis 3a verjähren ohne Rücksicht auf die Kenntnis oder grob fahrlässige Unkenntnis in zehn Jahren von ihrer Entstehung an.
+@ref § 197(2) (src:bgb-197:9); § 199(4) (src:bgb-199:11)
+GIVEN c IS A `Claim`
+GIVETH A LIST OF `Running period`
+`the maximum period of a claim for future recurring benefits` MEANS
+    IF c's `future recurring benefits`
+    THEN `a maximum period, if its starting day is given` (`the day that counts as the arising` c) 120 "§ 199(4): ten years from the arising (for recurring benefits under § 197(2))"
+    ELSE EMPTY
+
+§ `§ 202 Unzulässigkeit von Vereinbarungen über die Verjährung: an agreement about the period`
+
+-- (1) Where the debtor is liable for intent, the period cannot be eased in advance by a legal act.
+-- (2) The period cannot be made harder beyond thirty years from the statutory start.
+-- What the law does when an agreement goes against these two sentences is not said: for (1) taken as no effect (fork F9); for (2), NOTHING (fork F10).
+-- "im Voraus" is taken as: the agreement was made before the claim arose (fork F9).
+-- src:bgb-202:2 | (1) Die Verjährung kann bei Haftung wegen Vorsatzes nicht im Voraus durch Rechtsgeschäft erleichtert werden.
+-- src:bgb-202:3 | (2) Die Verjährung kann durch Rechtsgeschäft nicht über eine Verjährungsfrist von 30 Jahren ab dem gesetzlichen Verjährungsbeginn hinaus erschwert werden.
+@ref § 202 (src:bgb-202:2-3)
+GIVEN c IS A `Claim`
+      agreement IS A `Agreement on the period`
+GIVETH A BOOLEAN
+`the agreement eases the period in advance for liability for intent` MEANS
+    CONSIDER `the length of the main period in months by statute` c
+    WHEN NOTHING THEN FALSE
+    WHEN JUST statutory THEN
+            agreement's `liability for intent`
+        AND agreement's `agreed months` LESS THAN statutory
+        AND agreement's `agreement made on` LESS THAN c's `arose on`
+
+-- The months of the main period once any agreement is taken into account:
+-- the statutory months if there is no agreement or if it is one § 202(1) forbids; NOTHING where the agreement goes beyond § 202(2) or the claim's period is set elsewhere.
+@ref § 202 (src:bgb-202:2-3)
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+GIVETH A MAYBE NUMBER
+`the length of the main period in months under any agreement` MEANS
+    CONSIDER agreement
+    WHEN NOTHING THEN `the length of the main period in months by statute` c
+    WHEN JUST ag THEN `the length of the main period in months under an agreement` c ag
+
+@ref § 202 (src:bgb-202:2-3)
+GIVEN c IS A `Claim`
+      ag IS A `Agreement on the period`
+GIVETH A MAYBE NUMBER
+`the length of the main period in months under an agreement` MEANS
+    CONSIDER `the length of the main period in months by statute` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST statutory THEN
+        BRANCH
+            IF `the agreement eases the period in advance for liability for intent` c ag THEN JUST statutory
+            IF ag's `agreed months` GREATER THAN 360 THEN NOTHING
+            OTHERWISE JUST (ag's `agreed months`)
+
+-- An agreement that lengthens the period raises the maximum periods to the agreed length where that is longer (fork F9); one that shortens or has no effect leaves them.
+@ref § 202 (src:bgb-202:2-3)
+GIVEN p IS A `Running period`
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+GIVETH A `Running period`
+`a maximum period under any agreement` MEANS
+    CONSIDER `the length of the main period in months under any agreement` c agreement
+    WHEN NOTHING THEN p
+    WHEN JUST agreed THEN
+        CONSIDER `the length of the main period in months by statute` c
+        WHEN NOTHING THEN p
+        WHEN JUST statutory THEN
+            IF agreed GREATER THAN statutory AND agreed GREATER THAN p's `period months`
+            THEN `Running period` WITH `period start` IS p's `period start`, `period months` IS agreed, `period provision` IS p's `period provision`
+            ELSE p
+
+GIVEN ps IS A LIST OF `Running period`
+      c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+GIVETH A LIST OF `Running period`
+`the maximum periods under any agreement` MEANS
+    CONSIDER ps
+    WHEN EMPTY THEN EMPTY
+    WHEN p FOLLOWED BY rest THEN
+        (`a maximum period under any agreement` p c agreement) FOLLOWED BY (`the maximum periods under any agreement` rest c agreement)
+
+§ `The periods that run against the claim`
+
+-- The main period, if it starts, and the maximum periods. The claim is time-barred when the first of them expires.
+-- A claim whose period another provision sets has none here: this encoding does not cover it.
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+GIVETH A LIST OF `Running period`
+`the periods that run against the claim` MEANS
+    CONSIDER `the start of the main period` c
+    WHEN NOTHING THEN `the maximum periods under any agreement` (`the maximum periods by statute` c) c agreement
+    WHEN JUST begin THEN
+        CONSIDER `the length of the main period in months under any agreement` c agreement
+        WHEN NOTHING THEN `the maximum periods under any agreement` (`the maximum periods by statute` c) c agreement
+        WHEN JUST months THEN
+            (`Running period` WITH `period start` IS begin, `period months` IS months, `period provision` IS "the main period (§§ 195 to 197, 199(1), 200, 201)")
+            FOLLOWED BY (`the maximum periods under any agreement` (`the maximum periods by statute` c) c agreement)
+
+-- Where the length is NOTHING because the agreement goes beyond § 202(2), or because the claim's period is set by another provision, no answer is given.
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+GIVETH A BOOLEAN
+`the periods are covered here` MEANS
+    CONSIDER `the length of the main period in months under any agreement` c agreement
+    WHEN NOTHING THEN FALSE
+    WHEN JUST months THEN `the facts the maximum periods need are given` c

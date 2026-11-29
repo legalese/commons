@@ -1,0 +1,759 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-nouns`
+IMPORT `vj-law-fristen`
+IMPORT `vj-law-period`
+
+-- Suspension, delay of expiry and new start: BGB §§ 203 to 213 (Buch 1, Abschnitt 5, Titel 2, Hemmung, Ablaufhemmung und Neubeginn der Verjährung),
+-- and the arithmetic of § 209 that turns them into a last day. Target compiler: main (build 98 or later).
+-- Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+--
+-- The three mechanisms are kept apart, because they do three different things to the last day:
+--   Hemmung (§§ 203 first sentence, 204, 205, 206, 207, 208): the days of the suspension are not counted (§ 209), so the last day moves by the days suspended.
+--   Ablaufhemmung (§ 203 second sentence, §§ 210, 211): the claim cannot expire before a floor date; it moves the last day only if the floor is later.
+--   Neubeginn (§ 212): the period starts again, in full, from the day after the event.
+-- A "day number" is `Day d`; a stretch of days is a `Day range`. A range with no end is given the day number of 31 December 9999, "open".
+
+§ `Day numbers, ranges and the walk over them`
+
+GIVETH A NUMBER
+`the day number that no suspension ever reaches` MEANS Day (Date 31 12 9999)
+
+-- Keeps the ranges in order of their first day. Nothing is merged: the walk below copes with overlaps.
+GIVEN r IS A `Day range`
+      rs IS A LIST OF `Day range`
+GIVETH A LIST OF `Day range`
+`put a range in order` MEANS
+    CONSIDER rs
+    WHEN EMPTY THEN LIST r
+    WHEN x FOLLOWED BY rest THEN
+        IF r's `first day number` AT MOST x's `first day number`
+        THEN r FOLLOWED BY rs
+        ELSE x FOLLOWED BY (`put a range in order` r rest)
+
+GIVEN rs IS A LIST OF `Day range`
+GIVETH A LIST OF `Day range`
+`ranges in order of their first day` MEANS
+    CONSIDER rs
+    WHEN EMPTY THEN EMPTY
+    WHEN x FOLLOWED BY rest THEN `put a range in order` x (`ranges in order of their first day` rest)
+
+-- § 209: "Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in die Verjährungsfrist nicht eingerechnet."
+-- Starting with day `first` and needing `needed` days that count, skip every day in a range: the answer is the day number on which the last needed day falls.
+-- The ranges are in order of their first day. A range that ends before `first` is ignored; one that covers `first` moves it to the day after the range.
+-- src:bgb-209:2 | Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in die Verjährungsfrist nicht eingerechnet.
+@ref § 209 (src:bgb-209:2)
+GIVEN `the first day number` IS A NUMBER
+      needed IS A NUMBER
+      rs IS A LIST OF `Day range`
+GIVETH A NUMBER
+`the day number on which the needed days that count are used up` MEANS
+    CONSIDER rs
+    WHEN EMPTY THEN (`the first day number` PLUS needed) MINUS 1
+    WHEN r FOLLOWED BY rest THEN
+        BRANCH
+            IF r's `last day number` LESS THAN `the first day number`
+                THEN `the day number on which the needed days that count are used up` `the first day number` needed rest
+            IF r's `first day number` AT MOST `the first day number`
+                THEN `the day number on which the needed days that count are used up` ((r's `last day number`) PLUS 1) needed rest
+            IF needed AT MOST ((r's `first day number`) MINUS `the first day number`)
+                THEN (`the first day number` PLUS needed) MINUS 1
+            OTHERWISE
+                `the day number on which the needed days that count are used up`
+                    ((r's `last day number`) PLUS 1)
+                    (needed MINUS ((r's `first day number`) MINUS `the first day number`))
+                    rest
+
+GIVEN begin IS A DATE
+      finish IS A MAYBE DATE
+GIVETH A `Day range`
+`the days from a day to a day that may be missing` MEANS
+    `Day range` WITH
+        `first day number` IS Day begin
+        `last day number` IS
+            CONSIDER finish
+            WHEN NOTHING THEN `the day number that no suspension ever reaches`
+            WHEN JUST x THEN Day x
+
+GIVEN d IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`six months after, where there is a day` MEANS
+    CONSIDER d
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN JUST (`add months` x 6)
+
+§ `§ 203 Hemmung der Verjährung bei Verhandlungen: negotiations`
+
+-- "gehemmt, bis der eine oder der andere Teil die Fortsetzung der Verhandlungen verweigert": the days from the day the negotiations began to the day one side refused, both included (fork F2).
+-- src:bgb-203:2 | Schweben zwischen dem Schuldner und dem Gläubiger Verhandlungen über den Anspruch oder die den Anspruch begründenden Umstände, so ist die Verjährung gehemmt, bis der eine oder der andere Teil die Fortsetzung der Verhandlungen verweigert. Die Verjährung tritt frühestens drei Monate nach dem Ende der Hemmung ein.
+@ref § 203 sentence 1 (src:bgb-203:2)
+GIVEN ns IS A LIST OF `Negotiation`
+GIVETH A LIST OF `Day range`
+`the days suspended by negotiations` MEANS
+    CONSIDER ns
+    WHEN EMPTY THEN EMPTY
+    WHEN n FOLLOWED BY rest THEN
+        (`the days from a day to a day that may be missing` (n's `negotiations began on`) (n's `one side refused to continue on`))
+        FOLLOWED BY (`the days suspended by negotiations` rest)
+
+§ `§ 204 Hemmung der Verjährung durch Rechtsverfolgung: court action and the like`
+
+-- § 204(1): the steps listed. § 204(2) sentence 1: "Die Hemmung nach Absatz 1 endet sechs Monate nach der rechtskräftigen Entscheidung oder anderweitigen Beendigung des eingeleiteten Verfahrens."
+-- So the suspension runs from the day of the step to six months after the end of the proceedings (the same-numbered day six months later, § 188(2), (3)), both included (fork F2).
+-- The six months are part of the suspension, not a floor under the end date: they are counted as suspended days (fork F3).
+-- A step whose own condition is not met (for example, for no. 12, the action not brought within three months) suspends nothing.
+-- src:bgb-204:2 | (1) Die Verjährung wird gehemmt durch
+-- src:bgb-204:23 | (2) Die Hemmung nach Absatz 1 endet sechs Monate nach der rechtskräftigen Entscheidung oder anderweitigen Beendigung des eingeleiteten Verfahrens. Gerät das Verfahren dadurch in Stillstand, dass die Parteien es nicht betreiben, so tritt an die Stelle der Beendigung des Verfahrens die letzte Verfahrenshandlung der Parteien, des Gerichts oder der sonst mit dem Verfahren befassten Stelle. Die Hemmung beginnt erneut, wenn eine der Parteien das Verfahren weiter betreibt.
+@ref § 204(1) and (2) (src:bgb-204:2); § 204(2) (src:bgb-204:23)
+GIVEN steps IS A LIST OF `Legal step`
+GIVETH A LIST OF `Day range`
+`the days suspended by legal steps` MEANS
+    CONSIDER steps
+    WHEN EMPTY THEN EMPTY
+    WHEN s FOLLOWED BY rest THEN
+        IF s's `the item's own condition is met`
+        THEN (`the days from a day to a day that may be missing` (s's `step taken on`) (`six months after, where there is a day` (s's `proceedings ended on`)))
+             FOLLOWED BY (`the days suspended by legal steps` rest)
+        ELSE `the days suspended by legal steps` rest
+
+§ `§ 205 Hemmung der Verjährung bei Leistungsverweigerungsrecht: an agreement to hold off`
+
+-- src:bgb-205:2 | Die Verjährung ist gehemmt, solange der Schuldner auf Grund einer Vereinbarung mit dem Gläubiger vorübergehend zur Verweigerung der Leistung berechtigt ist.
+@ref § 205 (src:bgb-205:2)
+GIVEN stretches IS A LIST OF `Stretch of days`
+GIVETH A LIST OF `Day range`
+`the days suspended by an agreement that the debtor may refuse for the time being` MEANS
+    CONSIDER stretches
+    WHEN EMPTY THEN EMPTY
+    WHEN st FOLLOWED BY rest THEN
+        (`the days from a day to a day that may be missing` (st's `from the day`) (st's `until the day`))
+        FOLLOWED BY (`the days suspended by an agreement that the debtor may refuse for the time being` rest)
+
+§ `§ 207 and § 208: family reasons, and injury to sexual self-determination`
+
+-- § 207(1) sentence 2 no. 2: between a child and a parent "bis zur Vollendung des 21. Lebensjahres des Kindes": the day the child's 21st year of life is completed is the last day suspended.
+-- A child's date of birth that is not given leaves the stretch out of the count (fork F11).
+-- src:bgb-207:2 | (1) Die Verjährung von Ansprüchen zwischen Ehegatten ist gehemmt, solange die Ehe besteht. Das Gleiche gilt für Ansprüche zwischen
+-- src:bgb-207:3 | 1. Lebenspartnern, solange die Lebenspartnerschaft besteht,
+-- src:bgb-207:4 | 2. dem Kind und
+-- src:bgb-207:5 | a) seinen Eltern oder
+-- src:bgb-207:6 | b) dem Ehegatten oder Lebenspartner eines Elternteils
+-- src:bgb-207:7 | bis zur Vollendung des 21. Lebensjahres des Kindes,
+-- src:bgb-207:8 | 3. dem Vormund und dem Mündel während der Dauer des Vormundschaftsverhältnisses,
+-- src:bgb-207:9 | 4. dem Betreuten und dem Betreuer während der Dauer des Betreuungsverhältnisses und
+-- src:bgb-207:10 | 5. dem Pflegling und dem Pfleger während der Dauer der Pflegschaft.
+-- src:bgb-207:11 | Die Verjährung von Ansprüchen des Kindes gegen den Beistand ist während der Dauer der Beistandschaft gehemmt.
+-- src:bgb-207:12 | (2) § 208 bleibt unberührt.
+@ref § 207(1) (src:bgb-207:2-12)
+GIVEN f IS A `Family stretch`
+GIVETH A LIST OF `Day range`
+`the days suspended by a family relationship` MEANS
+    CONSIDER f's `relationship`
+    WHEN `spouses` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+    WHEN `civil partners` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+    WHEN `a child and a parent, or a parent's spouse or civil partner` THEN
+        CONSIDER f's `child's date of birth`
+        WHEN NOTHING THEN EMPTY
+        WHEN JUST born THEN
+            LIST (`the days from a day to a day that may be missing` (f's `relationship began on`)
+                    (`the earlier of two days, where there are any` (JUST (`the day on which a year of life is completed` born 21)) (f's `relationship ended on`)))
+    WHEN `guardian and ward` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+    WHEN `carer and the person cared for` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+    WHEN `curator and the person under curatorship` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+    WHEN `a child and the assistant of the child (Beistand)` THEN LIST (`the days from a day to a day that may be missing` (f's `relationship began on`) (f's `relationship ended on`))
+
+GIVEN fs IS A LIST OF `Family stretch`
+GIVETH A LIST OF `Day range`
+`the days suspended by family relationships` MEANS
+    CONSIDER fs
+    WHEN EMPTY THEN EMPTY
+    WHEN f FOLLOWED BY rest THEN append (`the days suspended by a family relationship` f) (`the days suspended by family relationships` rest)
+
+-- § 208: until the creditor's 21st year of life is completed; and, if the creditor lived with the debtor in one household when the period began, also until that household ends.
+-- The stretch runs from the start of the calendar (nothing before the period matters) to the later of the two ends; with the household still going the end is open.
+-- src:bgb-208:2 | Die Verjährung von Ansprüchen wegen Verletzung der sexuellen Selbstbestimmung ist bis zur Vollendung des 21. Lebensjahrs des Gläubigers gehemmt. Lebt der Gläubiger von Ansprüchen wegen Verletzung der sexuellen Selbstbestimmung bei Beginn der Verjährung mit dem Schuldner in häuslicher Gemeinschaft, so ist die Verjährung auch bis zur Beendigung der häuslichen Gemeinschaft gehemmt.
+@ref § 208 (src:bgb-208:2)
+GIVEN sd IS A `Self-determination facts`
+GIVETH A `Day range`
+`the days suspended while the creditor is young or lives with the debtor` MEANS
+    `Day range` WITH
+        `first day number` IS 0
+        `last day number` IS
+            IF sd's `living with the debtor in one household when the period began`
+            THEN CONSIDER sd's `the shared household ended on`
+                 WHEN NOTHING THEN `the day number that no suspension ever reaches`
+                 WHEN JUST h THEN Day (`the later of two days` h (`the day on which a year of life is completed` (sd's `creditor's date of birth`) 21))
+            ELSE Day (`the day on which a year of life is completed` (sd's `creditor's date of birth`) 21)
+
+GIVEN sd IS A MAYBE `Self-determination facts`
+GIVETH A LIST OF `Day range`
+`the days suspended under section 208, if it applies` MEANS
+    CONSIDER sd
+    WHEN NOTHING THEN EMPTY
+    WHEN JUST x THEN LIST (`the days suspended while the creditor is young or lives with the debtor` x)
+
+§ `§ 206 Hemmung der Verjährung bei höherer Gewalt: force majeure in the last six months`
+
+-- "innerhalb der letzten sechs Monate der Verjährungsfrist": only the days of the hindrance that fall in the last six months of the running period count.
+-- The window is found on the calendar of the other suspensions: the first day of the last six months, counted as running days from the first day of the period.
+-- The last six months are the last six calendar months of the period as it would stand without this suspension (fork F4).
+-- src:bgb-206:2 | Die Verjährung ist gehemmt, solange der Gläubiger innerhalb der letzten sechs Monate der Verjährungsfrist durch höhere Gewalt an der Rechtsverfolgung gehindert ist.
+@ref § 206 (src:bgb-206:2)
+GIVEN p IS A `Running period`
+GIVETH A DATE
+`the first day of the last six months of the period` MEANS
+    IF p's `period months` AT MOST 6
+    THEN `the first day counted` (p's `period start`)
+    ELSE CONSIDER p's `period start`
+         WHEN `after an event on` e THEN Date (Day (`add months` e ((p's `period months`) MINUS 6)) PLUS 1)
+         WHEN `from the beginning of the day` d THEN `add months` d ((p's `period months`) MINUS 6)
+
+@ref § 206 (src:bgb-206:2)
+GIVEN p IS A `Running period`
+      others IS A LIST OF `Day range`
+GIVETH A NUMBER
+`the first day number of the window of the last six months` MEANS
+    LET lead MEANS (Day (`the first day of the last six months of the period` p)) MINUS (Day (`the first day counted` (p's `period start`)))
+    IN IF lead AT MOST 0
+       THEN Day (`the first day counted` (p's `period start`))
+       ELSE (`the day number on which the needed days that count are used up` (Day (`the first day counted` (p's `period start`))) lead others) PLUS 1
+
+@ref § 206 (src:bgb-206:2)
+GIVEN window IS A NUMBER
+      stretches IS A LIST OF `Stretch of days`
+GIVETH A LIST OF `Day range`
+`the days suspended by force majeure inside the window` MEANS
+    CONSIDER stretches
+    WHEN EMPTY THEN EMPTY
+    WHEN st FOLLOWED BY rest THEN
+        (`Day range` WITH
+            `first day number` IS max (Day (st's `from the day`)) window
+            `last day number` IS
+                CONSIDER st's `until the day`
+                WHEN NOTHING THEN `the day number that no suspension ever reaches`
+                WHEN JUST x THEN Day x)
+        FOLLOWED BY (`the days suspended by force majeure inside the window` window rest)
+
+§ `§ 212 Neubeginn der Verjährung: acknowledgement and enforcement start the period again`
+
+-- § 212(1) no. 1: the debtor acknowledges the claim to the creditor "durch Abschlagszahlung, Zinszahlung, Sicherheitsleistung oder in anderer Weise".
+-- § 212(1) no. 2 with (2) and (3): an act of enforcement carried out or applied for; the new start counts as not having occurred if the act is lifted at the creditor's request or for want of the legal conditions,
+-- or, for an application, if it is not granted or withdrawn before the act.
+-- src:bgb-212:2 | (1) Die Verjährung beginnt erneut, wenn
+-- src:bgb-212:3 | 1. der Schuldner dem Gläubiger gegenüber den Anspruch durch Abschlagszahlung, Zinszahlung, Sicherheitsleistung oder in anderer Weise anerkennt oder
+-- src:bgb-212:4 | 2. eine gerichtliche oder behördliche Vollstreckungshandlung vorgenommen oder beantragt wird.
+-- src:bgb-212:5 | (2) Der erneute Beginn der Verjährung infolge einer Vollstreckungshandlung gilt als nicht eingetreten, wenn die Vollstreckungshandlung auf Antrag des Gläubigers oder wegen Mangels der gesetzlichen Voraussetzungen aufgehoben wird.
+-- src:bgb-212:6 | (3) Der erneute Beginn der Verjährung durch den Antrag auf Vornahme einer Vollstreckungshandlung gilt als nicht eingetreten, wenn dem Antrag nicht stattgegeben oder der Antrag vor der Vollstreckungshandlung zurückgenommen oder die erwirkte Vollstreckungshandlung nach Absatz 2 aufgehoben wird.
+@ref § 212 (src:bgb-212:2-6)
+GIVEN s IS A `Enforcement step`
+GIVETH A BOOLEAN
+`the enforcement step starts the period again` MEANS
+    IF s's `only applied for`
+    THEN NOT (s's `application not granted`)
+         AND NOT (s's `application withdrawn before the act`)
+         AND NOT (s's `lifted at the creditor's request or for want of the legal conditions`)
+    ELSE NOT (s's `lifted at the creditor's request or for want of the legal conditions`)
+
+GIVEN ss IS A LIST OF `Enforcement step`
+GIVETH A LIST OF DATE
+`the days enforcement steps start the period again` MEANS
+    CONSIDER ss
+    WHEN EMPTY THEN EMPTY
+    WHEN s FOLLOWED BY rest THEN
+        IF `the enforcement step starts the period again` s
+        THEN (s's `enforcement step on`) FOLLOWED BY (`the days enforcement steps start the period again` rest)
+        ELSE `the days enforcement steps start the period again` rest
+
+GIVEN d IS A DATE
+      ds IS A LIST OF DATE
+GIVETH A LIST OF DATE
+`put a day in order` MEANS
+    CONSIDER ds
+    WHEN EMPTY THEN LIST d
+    WHEN x FOLLOWED BY rest THEN
+        IF d AT MOST x
+        THEN d FOLLOWED BY ds
+        ELSE x FOLLOWED BY (`put a day in order` d rest)
+
+GIVEN ds IS A LIST OF DATE
+GIVETH A LIST OF DATE
+`days in order` MEANS
+    CONSIDER ds
+    WHEN EMPTY THEN EMPTY
+    WHEN x FOLLOWED BY rest THEN `put a day in order` x (`days in order` rest)
+
+-- The days on which the period would start again, oldest first.
+GIVEN ev IS A `Events`
+GIVETH A LIST OF DATE
+`the days the period starts again` MEANS
+    `days in order` (append (ev's `acknowledgements`) (`the days enforcement steps start the period again` (ev's `enforcement steps`)))
+
+§ `§ 210 and § 211: the claim cannot expire yet`
+
+-- § 210(1): a person without legal capacity, or of restricted capacity, who has no legal representative: the period does not expire before six months after the person has full capacity
+-- or the lack of representation is cured; if the period is shorter than six months, the period takes the place of the six months. § 210(2): not for a person of restricted capacity who can conduct a lawsuit.
+-- src:bgb-210:2 | (1) Ist eine geschäftsunfähige oder in der Geschäftsfähigkeit beschränkte Person ohne gesetzlichen Vertreter, so tritt eine für oder gegen sie laufende Verjährung nicht vor dem Ablauf von sechs Monaten nach dem Zeitpunkt ein, in dem die Person unbeschränkt geschäftsfähig oder der Mangel der Vertretung behoben wird. Ist die Verjährungsfrist kürzer als sechs Monate, so tritt der für die Verjährung bestimmte Zeitraum an die Stelle der sechs Monate.
+-- src:bgb-210:3 | (2) Absatz 1 findet keine Anwendung, soweit eine in der Geschäftsfähigkeit beschränkte Person prozessfähig ist.
+@ref § 210 (src:bgb-210:2-3)
+GIVEN cf IS A `Capacity facts`
+GIVETH A BOOLEAN
+`section 210 applies` MEANS
+        cf's `without a legal representative`
+    AND NOT (cf's `incapacity` EQUALS `with restricted legal capacity` AND cf's `capable of conducting a lawsuit`)
+
+-- The day number before which the claim cannot expire because of § 210; open while the lack of capacity or of representation lasts.
+@ref § 210 (src:bgb-210:2-3)
+GIVEN cf IS A `Capacity facts`
+      p IS A `Running period`
+GIVETH A NUMBER
+`the day number before which a lack of capacity or of representation keeps the claim from expiring` MEANS
+    CONSIDER cf's `capacity reached or representation supplied on`
+    WHEN NOTHING THEN `the day number that no suspension ever reaches`
+    WHEN JUST d THEN Day (`add months` d (min 6 (p's `period months`)))
+
+-- § 211: a claim that belongs to or lies against an estate does not expire before six months after the heir accepted, insolvency proceedings on the estate were opened,
+-- or a representative could assert the claim or be sued; if the period is shorter than six months, the period takes the place of the six months.
+-- "oder": the first of the three days that has come.
+-- src:bgb-211:2 | Die Verjährung eines Anspruchs, der zu einem Nachlass gehört oder sich gegen einen Nachlass richtet, tritt nicht vor dem Ablauf von sechs Monaten nach dem Zeitpunkt ein, in dem die Erbschaft von dem Erben angenommen oder das Insolvenzverfahren über den Nachlass eröffnet wird oder von dem an der Anspruch von einem oder gegen einen Vertreter geltend gemacht werden kann. Ist die Verjährungsfrist kürzer als sechs Monate, so tritt der für die Verjährung bestimmte Zeitraum an die Stelle der sechs Monate.
+@ref § 211 (src:bgb-211:2)
+GIVEN ef IS A `Estate facts`
+      p IS A `Running period`
+GIVETH A NUMBER
+`the day number before which an estate keeps the claim from expiring` MEANS
+    CONSIDER `the earlier of two days, where there are any` (ef's `heir accepted the inheritance on`)
+                (`the earlier of two days, where there are any` (ef's `insolvency proceedings on the estate opened on`) (ef's `a representative could assert or be sued on`))
+    WHEN NOTHING THEN `the day number that no suspension ever reaches`
+    WHEN JUST d THEN Day (`add months` d (min 6 (p's `period months`)))
+
+-- § 203 sentence 2: "Die Verjährung tritt frühestens drei Monate nach dem Ende der Hemmung ein." Counted as § 188(2) counts: the same-numbered day three months later.
+-- Only negotiations that were still going on at or after the first day of the period count (fork F5).
+-- src:bgb-203:2 | Schweben zwischen dem Schuldner und dem Gläubiger Verhandlungen über den Anspruch oder die den Anspruch begründenden Umstände, so ist die Verjährung gehemmt, bis der eine oder der andere Teil die Fortsetzung der Verhandlungen verweigert. Die Verjährung tritt frühestens drei Monate nach dem Ende der Hemmung ein.
+@ref § 203 sentence 2 (src:bgb-203:2)
+GIVEN ns IS A LIST OF `Negotiation`
+      p IS A `Running period`
+GIVETH A LIST OF NUMBER
+`the day numbers before which negotiations keep the claim from expiring` MEANS
+    CONSIDER ns
+    WHEN EMPTY THEN EMPTY
+    WHEN n FOLLOWED BY rest THEN
+        CONSIDER n's `one side refused to continue on`
+        WHEN NOTHING THEN `the day numbers before which negotiations keep the claim from expiring` rest p
+        WHEN JUST ended THEN
+            IF Day ended AT LEAST Day (`the first day counted` (p's `period start`))
+            THEN (Day (`add months` ended 3)) FOLLOWED BY (`the day numbers before which negotiations keep the claim from expiring` rest p)
+            ELSE `the day numbers before which negotiations keep the claim from expiring` rest p
+
+§ `§ 213 Hemmung, Ablaufhemmung und erneuter Beginn bei anderen Ansprüchen: alternative claims share the events`
+
+-- src:bgb-213:2 | Die Hemmung, die Ablaufhemmung und der erneute Beginn der Verjährung gelten auch für Ansprüche, die aus demselben Grunde wahlweise neben dem Anspruch oder an seiner Stelle gegeben sind.
+@ref § 213 (src:bgb-213:2)
+GIVEN own IS A `Events`
+      alternative IS A MAYBE `Events`
+GIVETH A `Events`
+`the events that count for the claim` MEANS
+    CONSIDER alternative
+    WHEN NOTHING THEN own
+    WHEN JUST other THEN
+        `Events` WITH
+            `negotiations` IS append (own's `negotiations`) (other's `negotiations`)
+            `legal steps` IS append (own's `legal steps`) (other's `legal steps`)
+            `acknowledgements` IS append (own's `acknowledgements`) (other's `acknowledgements`)
+            `enforcement steps` IS append (own's `enforcement steps`) (other's `enforcement steps`)
+            `temporary refusal agreements` IS append (own's `temporary refusal agreements`) (other's `temporary refusal agreements`)
+            `hindrances by force majeure` IS append (own's `hindrances by force majeure`) (other's `hindrances by force majeure`)
+            `family stretches` IS append (own's `family stretches`) (other's `family stretches`)
+            `self-determination facts` IS `the first of two that may be missing` (own's `self-determination facts`) (other's `self-determination facts`)
+            `capacity facts` IS `the first capacity facts that are given` (own's `capacity facts`) (other's `capacity facts`)
+            `estate facts` IS `the first estate facts that are given` (own's `estate facts`) (other's `estate facts`)
+
+GIVEN a IS A MAYBE `Self-determination facts`
+      b IS A MAYBE `Self-determination facts`
+GIVETH A MAYBE `Self-determination facts`
+`the first of two that may be missing` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN JUST x
+
+GIVEN a IS A MAYBE `Capacity facts`
+      b IS A MAYBE `Capacity facts`
+GIVETH A MAYBE `Capacity facts`
+`the first capacity facts that are given` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN JUST x
+
+GIVEN a IS A MAYBE `Estate facts`
+      b IS A MAYBE `Estate facts`
+GIVETH A MAYBE `Estate facts`
+`the first estate facts that are given` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN JUST x
+
+§ `The last day of one period, with the events`
+
+-- Every suspension that applies to the period p, in order of their first days.
+-- The switches say which groups of rules are applied; with all of them off the answer is the statutory last day.
+GIVEN ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the suspensions by negotiations and legal steps` MEANS
+    append
+        (`the negotiation suspensions` ev on)
+        (`the legal step suspensions` ev on)
+
+GIVEN ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the negotiation suspensions` MEANS
+    IF on's `suspension by negotiations` THEN `the days suspended by negotiations` (ev's `negotiations`) ELSE EMPTY
+
+GIVEN ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the legal step suspensions` MEANS
+    IF on's `suspension by legal steps` THEN `the days suspended by legal steps` (ev's `legal steps`) ELSE EMPTY
+
+GIVEN ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the other suspensions, sections 205 to 208` MEANS
+    IF on's `other suspensions, sections 205 to 208`
+    THEN append
+            (`the days suspended by an agreement that the debtor may refuse for the time being` (ev's `temporary refusal agreements`))
+            (append (`the days suspended by family relationships` (ev's `family stretches`))
+                    (`the days suspended under section 208, if it applies` (ev's `self-determination facts`)))
+    ELSE EMPTY
+
+GIVEN ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the suspensions other than force majeure` MEANS
+    append (`the suspensions by negotiations and legal steps` ev on) (`the other suspensions, sections 205 to 208` ev on)
+
+-- All the suspensions of the period in order of their first day. Force majeure (§ 206) is added last, because its window depends on the others.
+GIVEN p IS A `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`all the suspensions of the period in order` MEANS
+    `ranges in order of their first day`
+        (append
+            (`the suspensions other than force majeure` ev on)
+            (`the days of force majeure that count` p ev on))
+
+GIVEN p IS A `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF `Day range`
+`the days of force majeure that count` MEANS
+    IF on's `other suspensions, sections 205 to 208`
+    THEN `the days suspended by force majeure inside the window`
+            (`the first day number of the window of the last six months` p (`ranges in order of their first day` (`the suspensions other than force majeure` ev on)))
+            (ev's `hindrances by force majeure`)
+    ELSE EMPTY
+
+-- The floors (Ablaufhemmung): the day numbers before which the claim cannot expire.
+GIVEN p IS A `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A LIST OF NUMBER
+`the floors under the period` MEANS
+    IF NOT (on's `later-expiry rules, sections 203, 210, 211`)
+    THEN EMPTY
+    ELSE append
+            (`the day numbers before which negotiations keep the claim from expiring` (ev's `negotiations`) p)
+            (append (`the floor under section 210` (ev's `capacity facts`) p) (`the floor under section 211` (ev's `estate facts`) p))
+
+GIVEN cf IS A MAYBE `Capacity facts`
+      p IS A `Running period`
+GIVETH A LIST OF NUMBER
+`the floor under section 210` MEANS
+    CONSIDER cf
+    WHEN NOTHING THEN EMPTY
+    WHEN JUST x THEN
+        IF `section 210 applies` x
+        THEN LIST (`the day number before which a lack of capacity or of representation keeps the claim from expiring` x p)
+        ELSE EMPTY
+
+GIVEN ef IS A MAYBE `Estate facts`
+      p IS A `Running period`
+GIVETH A LIST OF NUMBER
+`the floor under section 211` MEANS
+    CONSIDER ef
+    WHEN NOTHING THEN EMPTY
+    WHEN JUST x THEN
+        IF x's `the claim belongs to or lies against an estate`
+        THEN LIST (`the day number before which an estate keeps the claim from expiring` x p)
+        ELSE EMPTY
+
+GIVEN xs IS A LIST OF NUMBER
+      `the start number` IS A NUMBER
+GIVETH A NUMBER
+`the largest of the numbers, or the start number if there are none` MEANS
+    CONSIDER xs
+    WHEN EMPTY THEN `the start number`
+    WHEN x FOLLOWED BY rest THEN max x (`the largest of the numbers, or the start number if there are none` rest `the start number`)
+
+-- The number of days of the period by the calendar, counted from its first day to its last (§ 188), with nothing suspended.
+GIVEN p IS A `Running period`
+GIVETH A NUMBER
+`the days of the period by the calendar` MEANS
+    ((Day (`the last day of a period of months` (p's `period start`) (p's `period months`))) MINUS (Day (`the first day counted` (p's `period start`)))) PLUS 1
+
+-- The last day of p as a day number, with its start as it stands (no new start considered here):
+-- the day on which the days that count are used up, or the latest floor if that is later.
+GIVEN p IS A `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A NUMBER
+`the last day number of a period as it starts` MEANS
+    `the largest of the numbers, or the start number if there are none`
+        (`the floors under the period` p ev on)
+        (`the day number on which the needed days that count are used up`
+            (Day (`the first day counted` (p's `period start`)))
+            (`the days of the period by the calendar` p)
+            (`all the suspensions of the period in order` p ev on))
+
+-- § 212: each day the period would start again, oldest first. A start again counts only if it falls on a day after the period began
+-- and no later than the last day of the period as it then stands (fork F7: after the last day the claim is time-barred and nothing starts it again).
+-- The new period runs in full, in the same number of months, from the day after the event (§ 187(1)); the old suspensions that fall inside it still count.
+GIVEN p IS A `Running period`
+      days IS A LIST OF DATE
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A `Running period`
+`the period after the new starts` MEANS
+    CONSIDER days
+    WHEN EMPTY THEN p
+    WHEN d FOLLOWED BY rest THEN
+        IF ((Day d) PLUS 1) GREATER THAN (Day (`the first day counted` (p's `period start`)))
+           AND (Day d) AT MOST (`the last day number of a period as it starts` p ev on)
+        THEN `the period after the new starts`
+                (`Running period` WITH `period start` IS `after an event on` d, `period months` IS p's `period months`, `period provision` IS p's `period provision`)
+                rest ev on
+        ELSE `the period after the new starts` p rest ev on
+
+GIVEN p IS A `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A NUMBER
+`the last day number of a period` MEANS
+    `the last day number of a period as it starts`
+        (IF on's `new starts under section 212`
+         THEN `the period after the new starts` p (`the days the period starts again` ev) ev on
+         ELSE p)
+        ev on
+
+§ `The last day of the claim`
+
+-- The claim is time-barred when the first of its periods expires: the earliest of the last days.
+-- NOTHING where this encoding does not cover the claim or a fact it needs is missing, and where no period has an end (not started, or suspended without end).
+GIVEN n IS A NUMBER
+GIVETH A MAYBE NUMBER
+`a last day number if it is an end` MEANS
+    IF n LESS THAN `the day number that no suspension ever reaches` THEN JUST n ELSE NOTHING
+
+GIVEN ps IS A LIST OF `Running period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A MAYBE NUMBER
+`the earliest last day number of the periods` MEANS
+    CONSIDER ps
+    WHEN EMPTY THEN NOTHING
+    WHEN p FOLLOWED BY rest THEN
+        `the earlier of two numbers, where there are any`
+            (`a last day number if it is an end` (`the last day number of a period` p ev on))
+            (`the earliest last day number of the periods` rest ev on)
+
+GIVEN a IS A MAYBE NUMBER
+      b IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`the earlier of two numbers, where there are any` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN
+        CONSIDER b
+        WHEN NOTHING THEN JUST x
+        WHEN JUST y THEN JUST (min x y)
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+      on IS A `Rules switched on`
+GIVETH A MAYBE DATE
+`the last day under the switches` MEANS
+    IF NOT (`the periods are covered here` c (`the agreement if switched on` agreement on))
+    THEN NOTHING
+    ELSE CONSIDER `the earliest last day number of the periods` (`the periods that run against the claim` c (`the agreement if switched on` agreement on)) ev on
+         WHEN NOTHING THEN NOTHING
+         WHEN JUST n THEN JUST (Date n)
+
+GIVEN agreement IS A MAYBE `Agreement on the period`
+      on IS A `Rules switched on`
+GIVETH A MAYBE `Agreement on the period`
+`the agreement if switched on` MEANS
+    IF on's `the agreement of section 202` THEN agreement ELSE NOTHING
+
+GIVETH A `Rules switched on`
+`every rule switched on` MEANS
+    `Rules switched on` WITH
+        `the agreement of section 202` IS TRUE
+        `new starts under section 212` IS TRUE
+        `suspension by negotiations` IS TRUE
+        `suspension by legal steps` IS TRUE
+        `other suspensions, sections 205 to 208` IS TRUE
+        `later-expiry rules, sections 203, 210, 211` IS TRUE
+
+GIVETH A `Rules switched on`
+`no rule switched on` MEANS
+    `Rules switched on` WITH
+        `the agreement of section 202` IS FALSE
+        `new starts under section 212` IS FALSE
+        `suspension by negotiations` IS FALSE
+        `suspension by legal steps` IS FALSE
+        `other suspensions, sections 205 to 208` IS FALSE
+        `later-expiry rules, sections 203, 210, 211` IS FALSE
+
+GIVETH A `Events`
+`no events` MEANS
+    `Events` WITH
+        `negotiations` IS EMPTY
+        `legal steps` IS EMPTY
+        `acknowledgements` IS EMPTY
+        `enforcement steps` IS EMPTY
+        `temporary refusal agreements` IS EMPTY
+        `hindrances by force majeure` IS EMPTY
+        `family stretches` IS EMPTY
+        `self-determination facts` IS NOTHING
+        `capacity facts` IS NOTHING
+        `estate facts` IS NOTHING
+
+-- The last day: every rule applied. The claim is time-barred at the end of this day.
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE DATE
+`the last day of the claim` MEANS
+    IF `the claim is subject to limitation` c
+    THEN `the last day under the switches` c agreement ev `every rule switched on`
+    ELSE NOTHING
+
+-- The statutory last day: no agreement, no event.
+GIVEN c IS A `Claim`
+GIVETH A MAYBE DATE
+`the last day by statute alone` MEANS
+    IF `the claim is subject to limitation` c
+    THEN `the last day under the switches` c NOTHING `no events` `no rule switched on`
+    ELSE NOTHING
+
+§ `How far each group of rules moved the last day`
+
+-- The last day with every rule applied, less the last day with that group switched off, in days.
+-- Where the groups overlap the figures do not add up (fork F12). NOTHING where either last day is missing.
+GIVEN a IS A MAYBE DATE
+      b IS A MAYBE DATE
+GIVETH A MAYBE NUMBER
+`the days between two last days` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN
+        CONSIDER b
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST y THEN JUST ((Day x) MINUS (Day y))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days the agreement moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS FALSE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days new starts moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS FALSE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days negotiations moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS FALSE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days legal steps moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS FALSE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days the other suspensions moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS FALSE
+                `later-expiry rules, sections 203, 210, 211` IS TRUE))
+
+GIVEN c IS A `Claim`
+      agreement IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A MAYBE NUMBER
+`the days the later-expiry rules moved the last day` MEANS
+    `the days between two last days`
+        (`the last day of the claim` c agreement ev)
+        (`the last day under the switches` c agreement ev
+            (`Rules switched on` WITH
+                `the agreement of section 202` IS TRUE
+                `new starts under section 212` IS TRUE
+                `suspension by negotiations` IS TRUE
+                `suspension by legal steps` IS TRUE
+                `other suspensions, sections 205 to 208` IS TRUE
+                `later-expiry rules, sections 203, 210, 211` IS FALSE))
