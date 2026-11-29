@@ -4,7 +4,7 @@
 One Sonnet 5.5 agent worked alone from a brief, on 2026-11-29.
 No domain expert has read this encoding against the text.
 The tests in `vj-tests.l4` and `vj-cases-seat.l4` have expected values written by the encoder from the text and the calendar, before each run.
-A separate test author, who had read only the brief and the deposited statute texts, then wrote 509 assertions with expected answers fixed before it opened any module of this encoding (section 9); 32 of them fail, by design, and are declared expected failures in `check.sh` and `encoding.json`.
+A separate test author, who had read only the brief and the deposited statute texts, then wrote 509 assertions with expected answers fixed before it opened any module of this encoding (section 9); 33 of them fail, by design, and are declared expected failures in `check.sh` and `encoding.json`.
 Every reading marked "taken by Claude 2026-11-29" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
@@ -22,7 +22,7 @@ The main compiler, build 98 or later; `check.sh` runs every module on two builds
 The Code does not say whether the day on which a suspension begins, and the day on which it ends, are days on which the period is suspended (fork F2).
 This encoding counts both: negotiations from 1 March to 31 March 2023 suspend 31 days.
 A test author who read the text alone counted end day minus first day, 30 days, which is § 187(1) applied to the suspension; on that reading every date that depends on a suspension (negotiations, a legal step with its six months, an agreement under § 205, force majeure, a family relationship) is one day earlier.
-So every answer that rests on a suspension may be one day later than the other reading gives, and a caller who relies on the exact last day of such a claim should ask both questions.
+So every answer that rests on a suspension may be one day later than the other reading gives for each separate suspended span (two negotiations may differ by two days), and a caller who relies on the exact last day of such a claim should ask both questions.
 The twin questions, which end "if the day an event begins a suspension runs", give the other reading; one exception is built into both: a step taken on the last day of the period itself saves the claim.
 The arithmetic that decided the default, and the 25 independent assertions that the twin reproduces, are in the F2 entry of section 5.
 **Prefix and slug.**
@@ -52,10 +52,10 @@ The German is the only authoritative language; every English phrase in the modul
 | `vj-seat-facts.l4` | builds the law layer's records from plain facts, so that the two seats cannot disagree about the law | 0 |
 | `vj-seat-creditor.l4` | the creditor's 18 questions, each `@export` with an `@desc` on every input; 7 of them answer on another reading of the text (forks F2, F6b, F10) | 0 |
 | `vj-seat-debtor.l4` | the debtor's 9 questions, the same; 2 of them answer on the other counting of a suspension | 0 |
-| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 226 |
-| `vj-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 76 |
-| `tests-independent.l4` | the separate test author's 509 assertions (section 9); 32 fail by design | 477 satisfied, 32 failed (expected) |
-| `tests-independent-other-readings.l4` | the author's assertions that differ from the encoding on forks F2 and F10, and the others of the same scenarios, copied with only the name of the function changed to the twin that reads the text the author's way | 142 |
+| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 231 |
+| `vj-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 82 |
+| `tests-independent.l4` | the separate test author's 509 assertions (section 9); 33 fail by design | 476 satisfied, 33 failed (expected) |
+| `tests-independent-other-readings.l4` | the author's assertions that differ from the encoding on forks F2 and F10, and the others of the same scenarios, copied with only the name of the function changed to the twin that reads the text the author's way | 158 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **Three mechanisms, kept apart.**
@@ -160,16 +160,16 @@ The text: "Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in di
 
 - **bothEndsCount** (taken): The suspended days run from the day the event happens (the day negotiations began, the day of the step, the day an agreement began) to the day it ends (the day one side refused, the end of the six months, the day the agreement ended), both included.
 - **endDayDoesNotCount** (live): The day the suspension ends is not suspended: "bis" excludes it, and the period runs again from that day. The last day is one day earlier than under bothEndsCount.
-- **startDayDoesNotCount** (live): The day the suspension begins still runs as an ordinary day of the period (§ 187(1) applied to the suspension: the day of the event is not counted), and every later day of the suspension, up to and including its last day, is suspended: end day minus first day. This is the reading an independent reader of the text alone took. The encoding offers it as the twin functions and questions ending "under the other counting" and "if the day an event begins a suspension runs". One exception, which no reading of § 204 can do without: a step taken on the last day of the period itself still saves the claim, because the day would otherwise complete the period while the suspension is already in force.
+- **startDayDoesNotCount** (live): The day the suspension begins still runs as an ordinary day of the period (§ 187(1) applied to the suspension: the day of the event is not counted), and every later day of the suspension, up to and including its last day, is suspended: end day minus first day. This is the reading an independent reader of the text alone took. The encoding offers it as the twin functions and questions ending "under the other counting" and "if the day an event begins a suspension runs". One exception: a step taken on the last day of the period itself still saves the claim, because an action served on that day is in time and the day would otherwise complete the period while the suspension is already in force.
 
 Taken: **bothEndsCount**, taken by Claude 2026-11-29, no domain expert has reviewed it.
-Why: The Code does not say whether the first and the last day of a suspension are suspended. Arithmetic: negotiations from 1 March to 31 March 2023 suspend 31 days if both ends count (31 December 2024 + 31 days = 31 January 2025) and 30 if the day they began runs (30 January 2025). What decides the default is an action served on the last day of the period, 31 December 2024: it is in time, because the period ends with the expiry of that day (§ 188(1)); if the day of the event ran as an ordinary day it would complete the period while the suspension was already in force, and the claim would be time-barred from 1 January 2025 although the action had been brought. With the day of the event counted as suspended the last day is 1 July 2025 (test H8). Counting whole days (§ 188) means a day on which a suspension begins or ends is not a day on which the period ran wholly, and the default counts it as suspended at both ends. The other counting has to make the exception above, and the twin does (test H9). An independent reader counted end day minus first day; every one of its 25 assertions that differ from the default is reproduced by the twin (tests-independent-other-readings.l4), and each of them fails on the default in tests-independent.l4, where they are declared expected failures. Every answer that depends on a suspension carries this one-day uncertainty.
+Why: The Code does not say whether the first and the last day of a suspension are suspended. Arithmetic: negotiations from 1 March to 31 March 2023 suspend 31 days if both ends count (31 December 2024 + 31 days = 31 January 2025) and 30 if the day they began runs (30 January 2025). What decides the default is an action served on the last day of the period, 31 December 2024: it is in time, because the period ends with the expiry of that day (§ 188(1)); if the day of the event ran as an ordinary day it would complete the period while the suspension was already in force, and the claim would be time-barred from 1 January 2025 although the action had been brought. With the day of the event counted as suspended the last day is 1 July 2025 (test H8). Counting whole days (§ 188) means a day on which a suspension begins or ends is not a day on which the period ran wholly, and the default counts it as suspended at both ends. The other counting has to make the exception above, and the twin does (test H9). An independent reader counted end day minus first day; 25 of its 26 assertions that differ from the default are reproduced by the twin (tests-independent-other-readings.l4), and each of the 26 fails on the default in tests-independent.l4, where they are declared expected failures. The 26th, N06 (negotiations from 10 December 2024 to 10 February 2025 on a period that begins 1 January 2025), counts 40 suspended days from the first day of the period; both countings of the encoding give 41, because the first day of the period lies inside the negotiations (vj-tests.l4 J-twin 2c); the independent reader's F04, a hindrance that begins before the window of the last six months, differs in the same way (its last day 31 January 2027, both countings 1 February 2027). Every answer that depends on a suspension carries a one-day uncertainty for each separate suspended span: two negotiations differ by two days (independent N05 and C04).
 Divergence: observable; status: resolved.
 Witness: vj-tests.l4 G1 (negotiations 1 to 31 March 2023: 31 suspended days, both ends counted) and H8 (an action on the last day of the period saves the claim).
 Witness: vj-tests.l4 J-twin 1 to J-twin 7 (the other counting: 30 January 2025 for G1, 10 December 2025 for H1, 26 July 2025 for H2).
-Witness: tests-independent-other-readings.l4 (the independent reader's 25 assertions, N01, N05, C01 to C04, C08, C10 to C25, C27 and the seat assertion Q03, all satisfied on the twin).
+Witness: tests-independent-other-readings.l4 (25 of the independent reader's assertions that fail on the default, N01, N05, C01 to C04, C08, C10 to C25, C27 and the seat assertion Q03, all satisfied on the twin, and the near-side assertions of F01, F02, F04, C05 and N08).
 Note: Under endDayDoesNotCount (not implemented) the same negotiations would suspend 30 days as well; hand calculation, not run: the code has no switch for it.
-Note: Independent testing (NOTES.md section 9) found this fork to be 25 of its 39 first failures.
+Note: Independent testing (NOTES.md section 9) found this fork to be 26 of its 39 first failures (25 reproduced by the twin, and N06, which neither counting reproduces).
 
 ### F3: the days suspended by legal steps
 
@@ -643,9 +643,9 @@ The standard error below says so; the exit status of `check.sh` was 0. Output ve
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-tests-independent-other-readings.l4            0       142       0        0         0 |      0       142       0        0  same
-tests-independent.l4                          32       477      32        0        32 |     32       477      32        0  same
-vj-cases-seat.l4                               0        76       0        0         0 |      0        76       0        0  same
+tests-independent-other-readings.l4            0       158       0        0         0 |      0       158       0        0  same
+tests-independent.l4                          33       476      33        0        33 |     33       476      33        0  same
+vj-cases-seat.l4                               0        82       0        0         0 |      0        82       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -654,8 +654,8 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
-TOTAL (12 modules)                            32       921      32        0           |     32       921      32        0
+vj-tests.l4                                    0       231       0        0         0 |      0       231       0        0  same
+TOTAL (12 modules)                            33       947      33        0           |     33       947      33        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -672,9 +672,9 @@ fetch-main-l4: warning: could not look up the newest release (network failure?);
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-tests-independent-other-readings.l4            0       142       0        0         0 |      0       142       0        0  same
-tests-independent.l4                          32       477      32        0        32 |     32       477      32        0  same
-vj-cases-seat.l4                               0        76       0        0         0 |      0        76       0        0  same
+tests-independent-other-readings.l4            0       158       0        0         0 |      0       158       0        0  same
+tests-independent.l4                          33       476      33        0        33 |     33       476      33        0  same
+vj-cases-seat.l4                               0        82       0        0         0 |      0        82       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -683,8 +683,8 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
-TOTAL (12 modules)                            32       921      32        0           |     32       921      32        0
+vj-tests.l4                                    0       231       0        0         0 |      0       231       0        0  same
+TOTAL (12 modules)                            33       947      33        0           |     33       947      33        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -695,7 +695,7 @@ Standard error of run 2, verbatim:
 (empty)
 ```
 
-Read: both runs exit 0. In every module but one the counts are 0 errors, 0 failed, 0 refused, and the main column equals the left one; in `tests-independent.l4` the run has 32 failed assertions (counted as 32 errors), which is the number `check.sh` expects for that file (the column "expected"), so the run is green with the failures counted and named (section 9). The counts are the same in both runs and on build 98, build 112 and the development build (921 satisfied in all: 226 in `vj-tests.l4`, 76 in `vj-cases-seat.l4`, 477 in `tests-independent.l4`, 142 in `tests-independent-other-readings.l4`).
+Read: both runs exit 0. In every module but one the counts are 0 errors, 0 failed, 0 refused, and the main column equals the left one; in `tests-independent.l4` the run has 33 failed assertions (counted as 33 errors), which is the number `check.sh` expects for that file (the column "expected"), so the run is green with the failures counted and named (section 9). The counts are the same in both runs and on build 98, build 112 and the development build (947 satisfied in all: 231 in `vj-tests.l4`, 82 in `vj-cases-seat.l4`, 476 in `tests-independent.l4`, 158 in `tests-independent-other-readings.l4`).
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
 **Other checks:**
@@ -715,7 +715,7 @@ Two design faults were found by reading the code against the text before any tes
 A delay of expiry under § 203 sentence 2 applied to negotiations that began after the period had already expired, bringing a time-barred claim back; it now needs the negotiations to begin no later than the day the period would otherwise expire (fork F5, test G4).
 The walk over suspended days moved backwards when a range ended before it began (a hindrance by force majeure ending before the window of § 206 opens, once the hindrance is cut to the window); such a range is now skipped, and test J2 has the case (a hindrance in January 2023).
 A hand-calculation slip of one day in an expected date (2 March against 3 March 2025) was caught by a second calculation in Python before the first run; the expected value was corrected then, not after a failure.
-Six assertions were added to `vj-tests.l4` after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), an acknowledgement after the maximum period had expired (I5b, 1), and a suspension that moves a maximum period (B7b, 1: the claim of B7 with 31 days of negotiations in March 2019 ends 15 April 2020, not 15 March 2020; its expected value was written before the run, and it passed); with them the file has 226.
+Six assertions were added to `vj-tests.l4` after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), an acknowledgement after the maximum period had expired (I5b, 1), and a suspension that moves a maximum period (B7b, 1: the claim of B7 with 31 days of negotiations in March 2019 ends 15 April 2020, not 15 March 2020; its expected value was written before the run, and it passed); with them the file had 194; the fix round of section 9 raised it to 231.
 On review before the handback three things were checked and one was found.
 Found: the register's first reading of § 199(4) said the maximum periods reach only claims under the regular period, which contradicted the reading taken for intentional injury (F6b) and the code, which applies § 199(2) to it; F6a now says that only the ten-year limit of subsection (4) is so limited, and so does the comment in `vj-law-period.l4`.
 Checked, no fault: the acknowledgements are sorted by date in the law layer, so the order they are listed in does not matter (an `#EVAL` of the creditor's last day with the two orders swapped gave 10 June 2029 both ways, and the first assertion of I4 already lists the later day first); a debtor-seat case with the existing acknowledgement later than the one asked about was added to `vj-cases-seat.l4` (case D2).
@@ -740,18 +740,28 @@ The author classed none of the 39 as a plain encoding error; each classification
 | 7 | G07 (3), G09 (4) | fork F10 (and F9c for two of the four): an agreement of more than 30 years, which the author read as cut back to 30 years and the encoding does not answer | kept as a reading: twin function `the agreement cut back to thirty years` and a twin question; G07 and the two assertions of G09 that hold on either reading of the maximum period are satisfied on the twin; the two that expect the ten-year maximum to stay (10 May 2034) have no twin (fork F9c); declared expected failures |
 | 1 | H11 | the author's slip: the first counted day is 2 June 2014 (§ 187(1)) | the author's assertion corrected in a separate commit (4923a0130), with a comment |
 | 3 | K14 | the author's frozen facts were incoherent (the regular period had ended in 2015, before the payment of 2020) | the facts corrected to those of its own K14p, with a comment, in the same commit |
-| 1 | N06 | a third slip, found here: the first day of the period lies inside negotiations that began on 10 December 2024, so 1 January to 10 February is 41 suspended days on either counting, and the author counted 40 | the assertion corrected in the same commit, with a comment; it now passes on the encoding as it stands |
+| 1 | N06 | the author's count of a suspension that begins before the period does: 1 January to 10 February is 40 days (end minus the first day of the overlap, K6), where the encoding counts the 41 days of the overlap on either counting, because the first day of the period lies inside negotiations begun on 10 December 2024 | kept as the author's value and declared an expected failure; an earlier commit edited it (4923a0130, as a slip) and it was restored; the encoder's own assertions J-twin 2c hold the 41 days on both countings |
 
-After the corrections the file has 477 satisfied and 32 failed; the 32 are declared in `check.sh` (`expected_failed`) and in `encoding.json` (`expected_red`), by fork: 25 for F2 and 7 for F10 (two of the 7 also F9c).
-The 32 remaining failing assertions have not been edited, deleted or moved; the twin file `tests-independent-other-readings.l4` re-asks them of the other reading, with only the name of the function changed, and 142 assertions (the failing ones and the others of the same scenarios) are satisfied there.
+After the corrections the file has 476 satisfied and 33 failed; the 33 are declared in `check.sh` (`expected_failed`) and in `encoding.json` (`expected_red`), by fork: 26 for F2 (25 of them satisfied on the twin; N06 is not) and 7 for F10 (two of the 7 also F9c).
+The 33 remaining failing assertions have not been edited, deleted or moved; the twin file `tests-independent-other-readings.l4` re-asks them of the other reading, with only the name of the function changed, and 158 assertions (the failing ones and the others of the same scenarios) are satisfied there.
+**Assertions that pass without agreeing.** In five scenarios the author asserted only the near side of its last day, so they pass on the encoding although the dates differ by one day; the twin reproduces four of the five.
+
+| scenario | what it is | the author's last day | the encoding's | on the twin |
+| --- | --- | --- | --- | --- |
+| F01 | an agreed postponement (§ 205), 1 April to 1 October 2025 | 2 July 2027 | 3 July 2027 | 2 July 2027 |
+| F02 | force majeure inside the last six months (§ 206), 1 August to 30 September 2026 | 1 March 2027 | 2 March 2027 | 1 March 2027 |
+| F04 | force majeure that begins before the window of the last six months and ends inside it (1 May to 1 August 2026) | 31 January 2027 | 1 February 2027 | 1 February 2027 (the first day of the window is not the day of an event; the same difference as N06) |
+| C05 | a legal-aid application, notice soon after filing (§ 204(1) no. 14) | 31 August 2027 | 1 September 2027 | 31 August 2027 |
+| N08 | negotiations 1 January to 1 March 2019 against the ten-year maximum period | 29 June 2020 | 30 June 2020 | 29 June 2020 |
+
 **What the author could not write, and what the encoding does about each.**
 - C05(b) and C31 (a legal-aid application whose notice came late): the seat told the person to answer the condition FALSE for nos. 4 and 14, which suspends nothing; the text makes the suspension begin with the notice, and with the filing if the notice follows soon after. Fixed in the descriptions and the comment: give the day the suspension began and leave the condition TRUE; test H5b has both cases.
 - B06, second half (the claim remains, only a right to refuse): not modelled; §§ 187 to 218 give a right to refuse and say nothing of extinction or enforcement, and no input says the claim still exists (a coverage row, out-of-scope).
 - H10 (a grandparent): not modelled; § 207(1) lists the relationships and a grandparent is not one, so there is no input and no suspension (a coverage row, inert).
 - H11 to H13 (intentional injury): the frozen facts had no day of the act and the encoding, which applies § 199(2) as well, gave no answer to 10 of its assertions (H11 5, H12 3, H13 2); the author then set the act day equal to the arising day and they passed. A probe afterwards (act 1 May 1990, arose 1 May 2000) shows the disagreement the file hid: the author's reading (§ 197(1) no. 1 with § 200) gives 1 May 2030, the encoding 1 May 2020; the twin question gives the author's date (fork F6b, test D2b, case X4).
 **Disclosures by the author.** It ran `git log` on the encoding once after freezing and saw three commit subjects; no expected value changed afterwards. Its commit message miscounts the split of the 39, and the file's header says K14p and the seat values of Q04 and Q05 were added after the first run when Q04 and Q05 were not; the commit is not amended.
-**What the encoder disagrees with.** The author called its F2 dates "genuine ambiguity" and held that no failure is a plain encoding error; the first holds, the second does not (T06). The end-minus-start count follows § 187(1) (the day of the event is not counted) applied to a suspension that begins in the middle of a period; but it has no answer for a step on the last day of the period, which is in time, and the twin has to make that one exception (tests H8, H9).
-One correction to an earlier commit message: the message of 4923a0130 says 477 satisfied and 32 failed "with the encoding at this commit"; those counts were taken with the encoding changes of the following commit in the working tree, and at 4923a0130 alone the file should have 34 failures (the 25 and 7 above and the two of T06; not re-run).
+**What the encoder disagrees with.** The author called its F2 dates "genuine ambiguity" and held that no failure is a plain encoding error; the first holds for 25 of 26 (N06 and F04 follow a convention, counting from the first day of the period or the window, that neither counting of the encoding shares), the second does not hold (T06 was an encoding error). The encoder first took N06 for the author's slip and edited it; the frozen file says it is the author's convention (K6), so the edit was reverted. The end-minus-start count follows § 187(1) (the day of the event is not counted) applied to a suspension that begins in the middle of a period; but it has no answer for a step on the last day of the period, which is in time, and the twin has to make that one exception (tests H8, H9).
+One correction to an earlier commit message: the message of 4923a0130 says 477 satisfied and 32 failed "with the encoding at this commit"; those counts were taken with the encoding changes of the following commit in the working tree, and at 4923a0130 alone the file should have 34 failures (the 25 and 7 above and the two of T06; not re-run). That commit also edited N06, which the next commit restored; with N06 restored the file has 33.
 
 ## 10. WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
 
