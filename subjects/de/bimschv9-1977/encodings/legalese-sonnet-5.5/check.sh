@@ -124,6 +124,9 @@ expected_failed() {
     tests-independent.l4) echo 2 ;;
     # Two assertions that state the independent reader's reading of E4 (fork F9) and K5, second limb (fork F11) against the encoding's answers.
     bis-tests-disagreements.l4) echo 2 ;;
+    # Eight assertions of the third independent test author's file, left failing on purpose: C06 to C12 and C16 (fork F11, the display of the decision made public and its deemed service on a weekend or holiday).
+    # The author's other five disagreements (A06, A07 twice, A08, A20; fork F27) were corrected to the moved date and pass. NOTES.md, "Independent testing".
+    tests-independent-added.l4) echo 8 ;;
     *) echo 0 ;;
   esac
 }
