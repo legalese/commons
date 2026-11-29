@@ -3,7 +3,8 @@
 **Status, read on 2026-11-29: draft.**
 One Sonnet 5.5 agent worked alone from a brief, on 2026-11-29.
 No domain expert has read this encoding against the text.
-The tests' expected values were written by the encoder from the text and the calendar, before each run, not by an independent author; no independent test pass was run.
+The tests in `vj-tests.l4` and `vj-cases-seat.l4` have expected values written by the encoder from the text and the calendar, before each run.
+A separate test author, who had read only the brief and the deposited statute texts, then wrote 509 assertions with expected answers fixed before it opened any module of this encoding (section 9); 32 of them fail, by design, and are declared expected failures in `check.sh` and `encoding.json`.
 Every reading marked "taken by Claude 2026-11-29" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
@@ -13,14 +14,21 @@ The file `encoding.json` says the same in its `not_reviewed` field.
 Sections 187 to 193 of the Bürgerliches Gesetzbuch (how periods and dates are counted) as support, and sections 194 to 218 (limitation: the subject, the length of the period, its start, agreements about it, suspension, delayed expiry, a new start, and the effect of limitation), as printed on gesetze-im-internet.de and read on 2026-11-29.
 The aim is to give the facts about one claim and get back the day on which it is time-barred, which events moved that day and by how many days, and what the debtor may do on a given day.
 **Seats.**
-Two, both a person to whom the law is applied: the creditor (`vj-seat-creditor.l4`, 11 questions) and the debtor (`vj-seat-debtor.l4`, 7 questions).
+Two, both a person to whom the law is applied: the creditor (`vj-seat-creditor.l4`, 18 questions) and the debtor (`vj-seat-debtor.l4`, 9 questions); 9 of these 27 are twins that answer on another reading of the text (below).
 Neither a court nor an official has a seat; a court appears only as what it means for the person in the seat (a final decision is a date the person gives).
 **Target.**
 The main compiler, build 98 or later; `check.sh` runs every module on two builds and compares the counts (section 7).
+**One uncertainty that every suspension answer carries.**
+The Code does not say whether the day on which a suspension begins, and the day on which it ends, are days on which the period is suspended (fork F2).
+This encoding counts both: negotiations from 1 March to 31 March 2023 suspend 31 days.
+A test author who read the text alone counted end day minus first day, 30 days, which is § 187(1) applied to the suspension; on that reading every date that depends on a suspension (negotiations, a legal step with its six months, an agreement under § 205, force majeure, a family relationship) is one day earlier.
+So every answer that rests on a suspension may be one day later than the other reading gives, and a caller who relies on the exact last day of such a claim should ask both questions.
+The twin questions, which end "if the day an event begins a suspension runs", give the other reading; one exception is built into both: a step taken on the last day of the period itself saves the claim.
+The arithmetic that decided the default, and the 25 independent assertions that the twin reproduces, are in the F2 entry of section 5.
 **Prefix and slug.**
 The module prefix is `vj` (Verjährung).
 The slug `bgb-1896` is the encoder's choice: it carries the year of the Code's Ausfertigung (the site gives 1896-08-18).
-The wording of sections 194 to 218 is that of the Neufassung of 2 January 2002, so someone else might file the same subject as `bgb-2002`; that is open question 14 in section 10.
+The wording of sections 194 to 218 is that of the Neufassung of 2 January 2002, so someone else might file the same subject as `bgb-2002`; that is open question 15 in section 11.
 
 ## 2. Sources
 
@@ -42,17 +50,19 @@ The German is the only authoritative language; every English phrase in the modul
 | `vj-law-stops.l4` | §§ 203 to 213: the days that do not count, the delays of expiry, the new start, the walk over the calendar that finds the last day, and the figures for how far each group of rules moved it | 0 |
 | `vj-law-effects.l4` | §§ 214 to 218: the debtor's right to refuse, what cannot be got back, set-off, secured claims, ancillary claims, rescission | 0 |
 | `vj-seat-facts.l4` | builds the law layer's records from plain facts, so that the two seats cannot disagree about the law | 0 |
-| `vj-seat-creditor.l4` | the creditor's 11 questions, each `@export` with an `@desc` on every input | 0 |
-| `vj-seat-debtor.l4` | the debtor's 7 questions, the same | 0 |
-| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 194 |
-| `vj-cases-seat.l4` | mirror cases asked through both seats | 60 |
+| `vj-seat-creditor.l4` | the creditor's 18 questions, each `@export` with an `@desc` on every input; 7 of them answer on another reading of the text (forks F2, F6b, F10) | 0 |
+| `vj-seat-debtor.l4` | the debtor's 9 questions, the same; 2 of them answer on the other counting of a suspension | 0 |
+| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 226 |
+| `vj-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 76 |
+| `tests-independent.l4` | the separate test author's 509 assertions (section 9); 32 fail by design | 477 satisfied, 32 failed (expected) |
+| `tests-independent-other-readings.l4` | the author's assertions that differ from the encoding on forks F2 and F10, and the others of the same scenarios, copied with only the name of the function changed to the twin that reads the text the author's way | 142 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **Three mechanisms, kept apart.**
 A suspension (Hemmung, §§ 203 to 209) means the days do not count, and the period resumes where it stopped.
 A delay of expiry (Ablaufhemmung, § 203 sentence 2, §§ 210 and 211) means the claim cannot expire before a stated day, and moves the date only if it would otherwise fall earlier.
 A new start (Neubeginn, § 212) means the period begins again in full.
-The three move the date by different amounts in different cases, so the encoding does not merge them (section 9, scenario 1).
+The three move the date by different amounts in different cases, so the encoding does not merge them (section 10, scenario 1).
 **The computation.**
 Several periods run against a claim at once: the main period, and the maximum periods of § 199(2), (3), (3a) and (4) where the kind of claim has them; the claim is time-barred when the first of them ends.
 Each period has a start (§§ 187, 199(1), 200, 201) and a length in months (§§ 195 to 197, 202), and its last day by the calendar (§ 188).
@@ -91,10 +101,10 @@ Every section in scope has a row, with its disposition: **encoded**, **inert** (
 | 198 | Verjährung bei Rechtsnachfolge (succession in possession) | encoded | period: `the day to count from against the possessor` | the § 198 block after A11 (two assertions) | not asked: the person gives the day to count from |
 | 199 | Beginn der regelmäßigen Verjährungsfrist und Verjährungshöchstfristen (start of the regular period, maximum periods) | encoded | period: `the start of the regular period`, `the day the creditor knew or should have known`, `the maximum periods by statute` | B1 to B8, D1 to D3 | both |
 | 200 | Beginn anderer Verjährungsfristen (start of other periods) | encoded | period: `the start of a period that is not the regular one` | C1, C2 | both |
-| 201 | Beginn der Verjährungsfrist von festgestellten Ansprüchen (start of periods for established claims) | encoded | period: `the start of a period for a claim that has been established`, `the start of a period for the costs of enforcement` | C4, C5 | both |
+| 201 | Beginn der Verjährungsfrist von festgestellten Ansprüchen (start of periods for established claims) | encoded | period: `the start of a period for a claim that has been established`, `the start of a period for the costs of enforcement` (the day of the enforceable cost decision, when given, fork F8) | C4, C5; T06 of the independent tests | both |
 | 202 | Unzulässigkeit von Vereinbarungen über die Verjährung (agreements about limitation) | encoded | period: `the length of the main period in months under an agreement`, `a maximum period under any agreement` | F1 to F7 | both (the agreement inputs) |
 | 203 | Hemmung der Verjährung bei Verhandlungen (suspension during negotiations; delay of expiry) | encoded | stops: `the days suspended by negotiations`, `the day numbers before which negotiations keep the claim from expiring` | G1 to G5 | both |
-| 204 | Hemmung der Verjährung durch Rechtsverfolgung (suspension by legal steps) | encoded | stops: `the days suspended by legal steps` (subsection (1) nos. 1 to 14 as the 16 kinds of step, subsection (2) in full) | H1 to H7 | both (two steps) |
+| 204 | Hemmung der Verjährung durch Rechtsverfolgung (suspension by legal steps) | encoded | stops: `the days suspended by legal steps` (subsection (1) nos. 1 to 14 as the 16 kinds of step, subsection (2) in full; nos. 4 and 14 by the day the suspension began, fork F16) | H1 to H9, H5b | both (two steps) |
 | 205 | Hemmung der Verjährung bei Leistungsverweigerungsrecht (agreement that the debtor may refuse for the time being) | encoded | stops: `the days suspended by an agreement that the debtor may refuse for the time being` | J1 | both (one agreement) |
 | 206 | Hemmung der Verjährung bei höherer Gewalt (force majeure in the last six months) | encoded | stops: `the days suspended by force majeure inside the window` | J2, J3 | not asked |
 | 207 | Hemmung der Verjährung aus familiären und ähnlichen Gründen (family and similar relationships) | encoded | stops: `the days suspended by a family relationship` (seven relationships) | J4 | not asked |
@@ -109,13 +119,15 @@ Every section in scope has a row, with its disposition: **encoded**, **inert** (
 | 216 | Wirkung der Verjährung bei gesicherten Ansprüchen (secured claims) | encoded | effects: `the creditor can still seek satisfaction from the burdened thing`, `the debtor can demand the right back because the claim is time-barred`, `the seller can still rescind the contract` | K4 | creditor (subsection (1) and (2) sentence 2) |
 | 217 | Verjährung von Nebenleistungen (ancillary claims) | encoded | effects: `the ancillary claim is time-barred with the main claim` | K5 | not asked |
 | 218 | Unwirksamkeit des Rücktritts (rescission) | encoded | effects: `section 218(1) makes the rescission ineffective`, `the debtor can get back what he performed in carrying out the rescission` | K6 | debtor (subsection (1)) |
-| 204(1) nos. 4, 9, 12, 13, 14; 204(3) | the conditions these items attach (a notice made "demnächst", an order served within one month, an action brought within three months), and the application of §§ 206, 210, 211 to the windows of nos. 6a, 9, 12 and 13 | deferred | `Legal step`'s `the item's own condition is met`: the person states whether the condition was met | H5 | both |
+| 204(1) nos. 9, 12, 13; 204(3) | the requirements these items attach (an order served within one month, an action brought within three months), and the application of §§ 206, 210, 211 to the windows of nos. 6a, 9, 12 and 13 | deferred | `Legal step`'s `the item's own condition is met`: the person states whether the condition was met | H5 | both |
 | 197(1) no. 2 | the cross-references to §§ 2018, 2130 and 2362 | inert | named in the kind; their content is not needed | C2 | both |
 | 218(1) sentence 2 | the cross-references to § 275(1) to (3), § 439(4) and § 635(3) | out-of-scope | the encoding tests the claim as it would stand; whether the debtor need not perform under those sections is not asked | K6 | debtor |
+| § 207(1): relationships not listed | a grandparent, a sibling or any relationship the section does not list (independent scenario H10) | inert | no constructor and no suspension: the text gives these none, and a caller gives no family stretch | H10 of the independent tests (the author could not write it: no input for a grandparent) | not asked |
+| § 214(1): the claim still exists | whether the creditor can still enforce the claim when the debtor does not invoke the time-bar (independent scenario B06, second half) | out-of-scope | §§ 187 to 218 give the debtor a right to refuse and say nothing of extinction or of enforcement; no input says the claim still exists, and no question asks it; the answer "may refuse: yes" is what the encoding offers | K1 | not asked |
 | periods set elsewhere | the periods other statutes and other parts of the Code set (§ 197(1) is "soweit nicht ein anderes bestimmt ist") | out-of-scope | the kind `a claim whose period another provision sets` answers `NOTHING` | E2 | both |
 
-**Counts by disposition:** encoded 32, inert 1, out-of-scope 2, deferred 1 (36 rows).
-The one deferred row is deferred because counting those windows needs the day each application was dealt with and the day the action was brought, which no seat asks and the brief did not ask for; the stated fact carries the condition meanwhile (fork F16).
+**Counts by disposition:** encoded 32, inert 2, out-of-scope 3, deferred 1 (38 rows).
+The one deferred row is deferred because counting those windows needs the day each application was dealt with and the day the action was brought, which no seat asks and the brief did not ask for; the stated fact carries the requirement meanwhile (fork F16).
 "Encoded" for §§ 206, 207, 208, 210, 211, 213 and 217 means the law layer and its tests, not an answer a seat gives (the seats column says so).
 
 ## 5. Fork register
@@ -148,13 +160,16 @@ The text: "Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in di
 
 - **bothEndsCount** (taken): The suspended days run from the day the event happens (the day negotiations began, the day of the step, the day an agreement began) to the day it ends (the day one side refused, the end of the six months, the day the agreement ended), both included.
 - **endDayDoesNotCount** (live): The day the suspension ends is not suspended: "bis" excludes it, and the period runs again from that day. The last day is one day earlier than under bothEndsCount.
-- **startDayDoesNotCount** (live): The day the suspension begins still runs (§ 187(1): the day of the event is not counted when a period starts from an event; applied to the start of a suspension). The last day is one day earlier than under bothEndsCount.
+- **startDayDoesNotCount** (live): The day the suspension begins still runs as an ordinary day of the period (§ 187(1) applied to the suspension: the day of the event is not counted), and every later day of the suspension, up to and including its last day, is suspended: end day minus first day. This is the reading an independent reader of the text alone took. The encoding offers it as the twin functions and questions ending "under the other counting" and "if the day an event begins a suspension runs". One exception, which no reading of § 204 can do without: a step taken on the last day of the period itself still saves the claim, because the day would otherwise complete the period while the suspension is already in force.
 
 Taken: **bothEndsCount**, taken by Claude 2026-11-29, no domain expert has reviewed it.
-Why: The Code does not say whether the first and the last day of a suspension are suspended. The sections count the days "während dessen" the period is suspended; the encoding takes the whole of the days from the event to its end. Each of the three readings moves the last day by one or two days.
+Why: The Code does not say whether the first and the last day of a suspension are suspended. Arithmetic: negotiations from 1 March to 31 March 2023 suspend 31 days if both ends count (31 December 2024 + 31 days = 31 January 2025) and 30 if the day they began runs (30 January 2025). What decides the default is an action served on the last day of the period, 31 December 2024: it is in time, because the period ends with the expiry of that day (§ 188(1)); if the day of the event ran as an ordinary day it would complete the period while the suspension was already in force, and the claim would be time-barred from 1 January 2025 although the action had been brought. With the day of the event counted as suspended the last day is 1 July 2025 (test H8). Counting whole days (§ 188) means a day on which a suspension begins or ends is not a day on which the period ran wholly, and the default counts it as suspended at both ends. The other counting has to make the exception above, and the twin does (test H9). An independent reader counted end day minus first day; every one of its 25 assertions that differ from the default is reproduced by the twin (tests-independent-other-readings.l4), and each of them fails on the default in tests-independent.l4, where they are declared expected failures. Every answer that depends on a suspension carries this one-day uncertainty.
 Divergence: observable; status: resolved.
-Witness: vj-tests.l4 G1 (negotiations 1 to 31 March 2023: 31 suspended days, both ends counted).
-Note: Hand calculation, not run: the code has no switch for this reading. Under endDayDoesNotCount or startDayDoesNotCount the same negotiations suspend 30 days, one day earlier.
+Witness: vj-tests.l4 G1 (negotiations 1 to 31 March 2023: 31 suspended days, both ends counted) and H8 (an action on the last day of the period saves the claim).
+Witness: vj-tests.l4 J-twin 1 to J-twin 7 (the other counting: 30 January 2025 for G1, 10 December 2025 for H1, 26 July 2025 for H2).
+Witness: tests-independent-other-readings.l4 (the independent reader's 25 assertions, N01, N05, C01 to C04, C08, C10 to C25, C27 and the seat assertion Q03, all satisfied on the twin).
+Note: Under endDayDoesNotCount (not implemented) the same negotiations would suspend 30 days as well; hand calculation, not run: the code has no switch for it.
+Note: Independent testing (NOTES.md section 9) found this fork to be 25 of its 39 first failures.
 
 ### F3: the days suspended by legal steps
 
@@ -234,6 +249,8 @@ Why: Subsection (2) has no exception, and does not list sexual self-determinatio
 Divergence: observable; status: resolved.
 Witness: vj-tests.l4 C3 (an act on 1 October 1998 and harm arising 1 October 2000: last day 1 October 2028; with act and harm on the same day, 1 October 2030).
 Note: Hand calculation, not run: the code has no switch for this reading. Under onlyThirtyYearsFromArising the first case would end on 1 October 2030, 30 years from the arising.
+Note: An independent reader took onlyThirtyYearsFromArising (§ 197(1) no. 1 with § 200): act 1 May 1990, arose 1 May 2000: 1 May 2030; the encoding, which also applies § 199(2), gives 1 May 2020 (vj-tests.l4 D2b). The twin function `the claim read with thirty years from the arising only` and the seat question "... if intentional injury has thirty years from the arising only" give the reader's date (vj-cases-seat.l4 case X4).
+Note: The independent tests H11 to H13 pass only because their facts give an act day equal to the arising day; the frozen facts had none, and the encoding gave no answer to ten of their assertions.
 
 ### F6c: the maximum periods by statute
 
@@ -266,6 +283,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 D2 (other damages, no day of the act: no answer).
 Note: Hand calculation, not run: the code has no switch for this reading. Under leaveOutThatLimb the same facts (arose 2 February 2010, learned of 12 March 2012) would end on 31 December 2015, the end of the regular period; the ten-year maximum of 2 February 2020 is later.
 Note: The brief asked for the treatment of section 199(3) to be checked: the two limbs and "Maßgeblich ist die früher endende Frist" are read as in vj-tests.l4 D1 and D2, the earliest of all the periods decides.
+Note: For intentional injury the encoding gives no answer where the day of the act is missing (the independent reader's first run: 10 assertions of H11 to H13 gave NOTHING); the twin of F6b reads § 197(1) no. 1 with § 200 alone and needs no day of the act.
 
 ### F6e: Kind of claim
 
@@ -333,14 +351,16 @@ Provisions: BGB § 197(1) no. 6; BGB § 201.
 Where: `vj-law-period.l4`, `the start of a period for the costs of enforcement`.
 The text: "Die Verjährung von Ansprüchen der in § 197 Abs. 1 Nr. 3 bis 6 bezeichneten Art beginnt mit der Rechtskraft der Entscheidung, der Errichtung des vollstreckbaren Titels oder der Feststellung im Insolvenzverfahren, nicht jedoch vor der Entstehung des Anspruchs."
 
-- **startsWithTheArising** (taken): A claim for the costs of enforcement (no. 6) has no judgment, title or determination of its own, so the only start the text gives it is the arising ("nicht jedoch vor der Entstehung des Anspruchs", as § 200 for other claims).
+- **startsWithTheTitleWhenGiven** (taken): A claim for the costs of enforcement (no. 6) is among the claims § 201 names. The enforceable decision that fixes the costs is the "vollstreckbarer Titel" of § 201: where its day is given, the period starts with the later of that day and the arising ("nicht jedoch vor der Entstehung des Anspruchs"); where no such day is given, the arising, which is the floor § 201 sets.
+- **startsWithTheArisingOnly** (rejected): A claim for the costs of enforcement has no judgment, title or determination of its own, so the only start is the arising (§ 200), and a title day the person supplies is ignored. (rejected: It ignores a day the person supplies that § 201 names as the start for the claims of § 197(1) nos. 3 to 6; the encoding took this reading first, and an independent reader of the text showed it was an encoding error (its scenario T06).)
 - **notCovered** (live): § 201 names no start for no. 6: the encoding gives no answer.
 
-Taken: **startsWithTheArising**, taken by Claude 2026-11-29, no domain expert has reviewed it.
-Why: Section 201 is worded for nos. 3 to 6 together; § 200 is the general rule for claims that are not under the regular period, and gives the arising. The test shows the 30 years from 5 May 2022.
+Taken: **startsWithTheTitleWhenGiven**, taken by Claude 2026-11-29, no domain expert has reviewed it.
+Why: Section 201 sentence 1 gives, for the claims of § 197(1) nos. 3 to 6, three starting events and a floor; the decision that fixes enforcement costs is the enforceable title. For nos. 3 to 5 a missing title day is a missing input and the answer is NOTHING; for no. 6 the kind does not presuppose a title (the costs may not have been fixed yet), so with no day given the arising is used.
 Divergence: observable; status: resolved.
-Witness: vj-tests.l4 C4 (costs of enforcement arising 5 May 2022: 5 May 2052).
-Note: Hand calculation, not run: the code has no switch for this reading. Under notCovered the same facts would give no answer.
+Witness: vj-tests.l4 C4 (costs of enforcement, no title day: arising 5 May 2022, last day 5 May 2052) and its two assertions with a title day (arose 10 March 2024, decision 20 May 2024: 20 May 2054; decision 1 February 2024: 10 March 2054).
+Witness: tests-independent.l4 T06 (the independent reader's scenario: 20 May 2054, satisfied).
+Note: Hand calculation, not run: under startsWithTheArisingOnly the facts of T06 end on 10 March 2054, the date the encoding gave before this fix.
 
 ### F9: the agreement eases the period in advance for liability for intent
 
@@ -374,6 +394,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 F5 (agreement of 360 months made 1 February 2020: 15 March 2050).
 Witness: vj-tests.l4 F4 (agreement of 60 months: 31 December 2025).
 Note: Hand calculation, not run: the code has no switch for this reading. Under maximaStay the claim of F5 would end 15 March 2030, the ten-year maximum of section 199(4).
+Note: An independent reader took maximaStay (its scenario G09: the agreement lengthens the regular period only and the ten-year maximum stays). Agreement of 240 months on a claim that arose and was learned of on 10 May 2024: that reading gives 10 May 2034, the encoding 10 May 2044 (vj-tests.l4 F4b). Its assertions of G09 that expect 10 May 2034 fail on the encoding and are declared expected failures; there is no twin for this reading.
 
 ### F10: the length of the main period in months under an agreement
 
@@ -390,6 +411,8 @@ Why: The sentence is a prohibition with no stated consequence; the three consequ
 Divergence: observable; status: resolved.
 Witness: vj-tests.l4 F6 (361 months: no answer) and F7 (a judgment claim agreed to 361 months: no answer; to 360 months: 20 June 2052).
 Note: Hand calculation, not run: the code has no switch for this reading. Under capAtThirtyYears the claim of F6 would end 15 March 2050, as for 360 months; under statutoryPeriodApplies, on 31 December 2023.
+Note: An independent reader took capAtThirtyYears as its primary reading (scenarios G07, G09): an agreement for 40 years on a claim to transfer land that arose on 15 March 2020 is cut back to 30 years: 15 March 2050. The encoding gives no answer. The twin function `the agreement cut back to thirty years` and the seat question "... if an agreement for more than thirty years is cut back to thirty years" give that date (vj-tests.l4 F6c, vj-cases-seat.l4 case X3); the independent reader's G07 (3 assertions) and the two assertions of G09 that hold on either reading of the maximum period are satisfied on the twin (tests-independent-other-readings.l4), and fail on the default in tests-independent.l4, where they are declared expected failures.
+Note: The words are "nicht über eine Verjährungsfrist von 30 Jahren ab dem gesetzlichen Verjährungsbeginn hinaus erschwert werden"; "nicht über ... hinaus" reads naturally as a cap, and the encoder kept notCovered only because the sentence does not say what then applies.
 
 ### F11: the days suspended by a family relationship
 
@@ -472,13 +495,14 @@ Provisions: BGB § 204(1) nos. 4, 9, 12, 13, 14; BGB § 204(3).
 Where: `vj-nouns.l4`, `Legal step`.
 The text: "12. die Einreichung des Antrags bei einer Behörde, wenn die Zulässigkeit der Klage von der Vorentscheidung dieser Behörde abhängt und innerhalb von drei Monaten nach Erledigung des Gesuchs die Klage erhoben wird; dies gilt entsprechend für bei einem Gericht oder bei einer in Nummer 4 bezeichneten Streitbeilegungsstelle zu stellende Anträge, deren Zulässigkeit von der Vorentscheidung einer Behörde abhängt,"
 
-- **theConditionIsAFact** (taken): The condition an item attaches (the action within three months after the application was dealt with; the order served within one month; the announcement soon after filing) is a fact the person states: `the item's own condition is met`. The encoding does not count the three months or the one month, and so does not apply §§ 206, 210 and 211 to them (§ 204(3)).
+- **theConditionIsAFact** (taken): The requirement that nos. 9, 12 and 13 attach to a step (the order served within one month; the action within three months after the application was dealt with) is a fact the person states: `the item's own condition is met`; a step whose requirement is not met suspends nothing. The encoding does not count the three months or the one month, and so does not apply §§ 206, 210 and 211 to them (§ 204(3)). Nos. 4 and 14 have no such requirement: the suspension begins with the notice, and already with the filing if the notice follows soon after ("demnächst"); the person gives as the day of the step the day the suspension began and leaves the condition TRUE.
 - **theEncodingCountsTheMonths** (live): The encoding takes the date of the application, the day it was dealt with and the day the action was brought, counts the three months by § 188(2) and applies §§ 206, 210 and 211 to them.
 
 Taken: **theConditionIsAFact**, taken by Claude 2026-11-29, no domain expert has reviewed it.
 Why: The conditions are of different kinds (a period, a service, an announcement made "demnächst"); one boolean per step carries them, and the law layer then does what the section says with it. The seat layers take it as an input: `the condition of the first legal step is met` and its twin.
 Divergence: unassessed; status: open.
 Note: vj-tests.l4 H5: a step whose own condition is not met suspends nothing.
+Note: The independent reader could not write its scenarios C05(b) and C31 (a legal-aid application whose notice came late) because the seat's description told the person to set the condition to FALSE for nos. 4 and 14, which suspends nothing; the description is corrected and vj-tests.l4 H5b has both cases.
 
 ### F17: the floors under the period
 
@@ -540,7 +564,7 @@ Witness: vj-tests.l4 E1 (crime not subject to limitation: JUST FALSE), E2 (perio
 
 ## 6. Answer table
 
-The 18 exported questions. "Inputs" counts the plain facts each takes; the 28 common inputs are listed after the table.
+The 27 exported questions. "Inputs" counts the plain facts each takes; the 28 common inputs are listed after the table.
 
 | seat | question | answers | inputs |
 | --- | --- | --- | --- |
@@ -555,6 +579,13 @@ The 18 exported questions. "Inputs" counts the plain facts each takes; the 28 co
 | creditor | `by how many days did our agreement about the period move the last day` | a number of days, or no answer | 28 |
 | creditor | `can I still seek satisfaction from the mortgaged or pledged thing` | yes, no, or no answer | 30 |
 | creditor | `can I still rescind the contract because I reserved ownership` | yes, no, or no answer | 30 |
+| creditor | `what is the last day on which my claim is still in time if the day an event begins a suspension runs` | a date, or no answer | 28 |
+| creditor | `on what day may the debtor first refuse to perform because my claim is time-barred if the day an event begins a suspension runs` | a date, or no answer | 28 |
+| creditor | `is my claim time-barred on a day if the day an event begins a suspension runs` | yes, no, or no answer | 29 |
+| creditor | `by how many days did my negotiations move the last day if the day an event begins a suspension runs` | a number of days, or no answer | 28 |
+| creditor | `by how many days did my court action or other legal steps move the last day if the day an event begins a suspension runs` | a number of days, or no answer | 28 |
+| creditor | `what is the last day on which my claim is still in time if an agreement for more than thirty years is cut back to thirty years` | a date, or no answer | 28 |
+| creditor | `what is the last day on which my claim is still in time if intentional injury has thirty years from the arising only` | a date, or no answer | 28 |
 | debtor | `may I refuse to perform on a day` | yes, no, or no answer | 29 |
 | debtor | `from which day may I refuse to perform` | a date, or no answer | 28 |
 | debtor | `can I get back what I give, acknowledge or secure on a day` | yes, no, or no answer | 29 |
@@ -562,6 +593,8 @@ The 18 exported questions. "Inputs" counts the plain facts each takes; the 28 co
 | debtor | `by how many days would my acknowledgement or part payment move the last day` | a number of days, or no answer | 28 |
 | debtor | `may I still set off or refuse with my own time-barred claim` | yes, no, or no answer | 29 |
 | debtor | `is the creditor's rescission ineffective because the claim is time-barred` | yes, no, or no answer | 31 |
+| debtor | `may I refuse to perform on a day if the day an event begins a suspension runs` | yes, no, or no answer | 29 |
+| debtor | `from which day may I refuse to perform if the day an event begins a suspension runs` | a date, or no answer | 28 |
 
 The 28 common inputs, in order, with their types:
 
@@ -610,7 +643,9 @@ The standard error below says so; the exit status of `check.sh` was 0. Output ve
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-vj-cases-seat.l4                               0        60       0        0         0 |      0        60       0        0  same
+tests-independent-other-readings.l4            0       142       0        0         0 |      0       142       0        0  same
+tests-independent.l4                          32       477      32        0        32 |     32       477      32        0  same
+vj-cases-seat.l4                               0        76       0        0         0 |      0        76       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -619,8 +654,8 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       194       0        0         0 |      0       194       0        0  same
-TOTAL (10 modules)                             0       254       0        0           |      0       254       0        0
+vj-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
+TOTAL (12 modules)                            32       921      32        0           |     32       921      32        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -637,7 +672,9 @@ fetch-main-l4: warning: could not look up the newest release (network failure?);
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-vj-cases-seat.l4                               0        60       0        0         0 |      0        60       0        0  same
+tests-independent-other-readings.l4            0       142       0        0         0 |      0       142       0        0  same
+tests-independent.l4                          32       477      32        0        32 |     32       477      32        0  same
+vj-cases-seat.l4                               0        76       0        0         0 |      0        76       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -646,8 +683,8 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       194       0        0         0 |      0       194       0        0  same
-TOTAL (10 modules)                             0       254       0        0           |      0       254       0        0
+vj-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
+TOTAL (12 modules)                            32       921      32        0           |     32       921      32        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -658,7 +695,7 @@ Standard error of run 2, verbatim:
 (empty)
 ```
 
-Read: both runs have 0 errors, 0 failed and 0 refused in every module, the main column equals the left one in every row, and the counts are the same in both runs (254 assertions in all: 194 in `vj-tests.l4`, 60 in `vj-cases-seat.l4`).
+Read: both runs exit 0. In every module but one the counts are 0 errors, 0 failed, 0 refused, and the main column equals the left one; in `tests-independent.l4` the run has 32 failed assertions (counted as 32 errors), which is the number `check.sh` expects for that file (the column "expected"), so the run is green with the failures counted and named (section 9). The counts are the same in both runs and on build 98, build 112 and the development build (921 satisfied in all: 226 in `vj-tests.l4`, 76 in `vj-cases-seat.l4`, 477 in `tests-independent.l4`, 142 in `tests-independent-other-readings.l4`).
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
 **Other checks:**
@@ -667,7 +704,7 @@ Equal counts do not prove that the same assertions passed on each side; they do 
 - Every quotation in the register was compared with the deposited section text by a script: all found.
 - A search of every deposited file for the terms the brief lists as not to be deposited returned nothing.
 
-**Not run:** an independent test pass (a second reader who writes expected values from the text alone); a second pass over the encoding by a reader who did not write it; any check against a German commentary or a court decision; any run of the `#TRACE` comparison (none is needed here).
+**Not run:** a second pass over the encoding by a reader who did not write it, beyond the independent tests of section 9; any check against a German commentary or a court decision; any run of the `#TRACE` comparison (none is needed here).
 
 ## 8. What the tests found
 
@@ -678,15 +715,45 @@ Two design faults were found by reading the code against the text before any tes
 A delay of expiry under § 203 sentence 2 applied to negotiations that began after the period had already expired, bringing a time-barred claim back; it now needs the negotiations to begin no later than the day the period would otherwise expire (fork F5, test G4).
 The walk over suspended days moved backwards when a range ended before it began (a hindrance by force majeure ending before the window of § 206 opens, once the hindrance is cut to the window); such a range is now skipped, and test J2 has the case (a hindrance in January 2023).
 A hand-calculation slip of one day in an expected date (2 March against 3 March 2025) was caught by a second calculation in Python before the first run; the expected value was corrected then, not after a failure.
-Six assertions were added to `vj-tests.l4` after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), an acknowledgement after the maximum period had expired (I5b, 1), and a suspension that moves a maximum period (B7b, 1: the claim of B7 with 31 days of negotiations in March 2019 ends 15 April 2020, not 15 March 2020; its expected value was written before the run, and it passed); with them the file has 194.
+Six assertions were added to `vj-tests.l4` after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), an acknowledgement after the maximum period had expired (I5b, 1), and a suspension that moves a maximum period (B7b, 1: the claim of B7 with 31 days of negotiations in March 2019 ends 15 April 2020, not 15 March 2020; its expected value was written before the run, and it passed); with them the file has 226.
 On review before the handback three things were checked and one was found.
 Found: the register's first reading of § 199(4) said the maximum periods reach only claims under the regular period, which contradicted the reading taken for intentional injury (F6b) and the code, which applies § 199(2) to it; F6a now says that only the ten-year limit of subsection (4) is so limited, and so does the comment in `vj-law-period.l4`.
 Checked, no fault: the acknowledgements are sorted by date in the law layer, so the order they are listed in does not matter (an `#EVAL` of the creditor's last day with the two orders swapped gave 10 June 2029 both ways, and the first assertion of I4 already lists the later day first); a debtor-seat case with the existing acknowledgement later than the one asked about was added to `vj-cases-seat.l4` (case D2).
 Fixed: `IF NOT` with an unparenthesised operand in `the day that counts under section 193` is now `IF (NOT ...)`; a search of the ten modules for an `L4` `NOT` followed by anything but an opening bracket now finds only a comment.
 Added: F18, the reading that the suspensions of §§ 203 to 208 also run against the maximum periods; before this no register entry recorded it and no test showed it.
+After the independent tests (section 9) the encoder added: tests of the other counting of a suspension (J-twin 1 to 7, H8, H9), of the cost decision of § 201 (C4), of the cut-back of § 202(2) (F6c), of the two readings of intentional injury (D2b), of a legal-aid application whose notice came late (H5b) and of an agreement of 240 months (F4b); each expected value was worked out by hand before the run, and each passed on its first run.
 The figure `the days negotiations moved the last day` leaves out the suspension and keeps the floor of sentence 2, so in G2 it would show 0 days (hand calculation, not run); `the days negotiations moved the last day, counting the three months of section 203 sentence 2` was added because that is not what the creditor means by "how far did the negotiations move it".
 
-## 9. WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
+## 9. Independent testing
+
+**Who and when.**
+A separate test author, an agent that had read only the brief and the deposited statute texts and not opened any module of this encoding, wrote `tests-independent.l4` on 2026-11-29 and the file was committed as 65c6662b1.
+Its expected answers were written to a separate file and frozen before it opened the encoding (sha256 74b2d32da23687cfb10cec936a30403bbcc4715f26f585646321172f8cce6b32); a later appendix records the three facts it added and the slips it found in its own file; nothing in the appendix edits a frozen value.
+154 scenarios, 509 assertions, five declared ambiguous in advance; every assertion is tagged ROBUST (holds on any reading of which suspended days count) or EDGE (the exact day on one counting).
+**Result on the first run.** 470 satisfied, 39 failed, 0 refused, 0 errors besides the failures, the same on the development build and on builds 98 and 112.
+The author classed none of the 39 as a plain encoding error; each classification was re-checked against the text here, and one was not right (T06).
+
+| failures | scenarios | what it was | what was done |
+| --- | --- | --- | --- |
+| 25 | N01, N05, C01 to C04, C08, C10 to C25, C27, Q03 | fork F2: the author counted a suspension as end day minus first day, the encoding counts both ends | kept as a reading: twin functions and questions "if the day an event begins a suspension runs"; all 25 are satisfied on the twin; declared expected failures |
+| 2 | T06 | § 201 with § 197(1) no. 6: the author took the day of the cost decision as the start; the encoding took the arising and ignored a title day that was supplied | an encoding error, fixed: where the day of the enforceable decision is given the period starts with the later of it and the arising (fork F8); both assertions now pass |
+| 7 | G07 (3), G09 (4) | fork F10 (and F9c for two of the four): an agreement of more than 30 years, which the author read as cut back to 30 years and the encoding does not answer | kept as a reading: twin function `the agreement cut back to thirty years` and a twin question; G07 and the two assertions of G09 that hold on either reading of the maximum period are satisfied on the twin; the two that expect the ten-year maximum to stay (10 May 2034) have no twin (fork F9c); declared expected failures |
+| 1 | H11 | the author's slip: the first counted day is 2 June 2014 (§ 187(1)) | the author's assertion corrected in a separate commit (4923a0130), with a comment |
+| 3 | K14 | the author's frozen facts were incoherent (the regular period had ended in 2015, before the payment of 2020) | the facts corrected to those of its own K14p, with a comment, in the same commit |
+| 1 | N06 | a third slip, found here: the first day of the period lies inside negotiations that began on 10 December 2024, so 1 January to 10 February is 41 suspended days on either counting, and the author counted 40 | the assertion corrected in the same commit, with a comment; it now passes on the encoding as it stands |
+
+After the corrections the file has 477 satisfied and 32 failed; the 32 are declared in `check.sh` (`expected_failed`) and in `encoding.json` (`expected_red`), by fork: 25 for F2 and 7 for F10 (two of the 7 also F9c).
+The 32 remaining failing assertions have not been edited, deleted or moved; the twin file `tests-independent-other-readings.l4` re-asks them of the other reading, with only the name of the function changed, and 142 assertions (the failing ones and the others of the same scenarios) are satisfied there.
+**What the author could not write, and what the encoding does about each.**
+- C05(b) and C31 (a legal-aid application whose notice came late): the seat told the person to answer the condition FALSE for nos. 4 and 14, which suspends nothing; the text makes the suspension begin with the notice, and with the filing if the notice follows soon after. Fixed in the descriptions and the comment: give the day the suspension began and leave the condition TRUE; test H5b has both cases.
+- B06, second half (the claim remains, only a right to refuse): not modelled; §§ 187 to 218 give a right to refuse and say nothing of extinction or enforcement, and no input says the claim still exists (a coverage row, out-of-scope).
+- H10 (a grandparent): not modelled; § 207(1) lists the relationships and a grandparent is not one, so there is no input and no suspension (a coverage row, inert).
+- H11 to H13 (intentional injury): the frozen facts had no day of the act and the encoding, which applies § 199(2) as well, gave no answer to 10 of its assertions (H11 5, H12 3, H13 2); the author then set the act day equal to the arising day and they passed. A probe afterwards (act 1 May 1990, arose 1 May 2000) shows the disagreement the file hid: the author's reading (§ 197(1) no. 1 with § 200) gives 1 May 2030, the encoding 1 May 2020; the twin question gives the author's date (fork F6b, test D2b, case X4).
+**Disclosures by the author.** It ran `git log` on the encoding once after freezing and saw three commit subjects; no expected value changed afterwards. Its commit message miscounts the split of the 39, and the file's header says K14p and the seat values of Q04 and Q05 were added after the first run when Q04 and Q05 were not; the commit is not amended.
+**What the encoder disagrees with.** The author called its F2 dates "genuine ambiguity" and held that no failure is a plain encoding error; the first holds, the second does not (T06). The end-minus-start count follows § 187(1) (the day of the event is not counted) applied to a suspension that begins in the middle of a period; but it has no answer for a step on the last day of the period, which is in time, and the twin has to make that one exception (tests H8, H9).
+One correction to an earlier commit message: the message of 4923a0130 says 477 satisfied and 32 failed "with the encoding at this commit"; those counts were taken with the encoding changes of the following commit in the working tree, and at 4923a0130 alone the file should have 34 failures (the 25 and 7 above and the two of T06; not re-run).
+
+## 10. WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
 
 A decision tree for limitation asks "was there a negotiation?", "was an action brought?", "was the claim acknowledged?" and returns a verdict or a fixed number of days.
 Each scenario below has two or more fact patterns that a tree gives the same branch and that give different dates, because the answer depends on how many days of the period were left, in what order things happened, or whether two things overlapped.
@@ -710,6 +777,7 @@ Facts: the claim arose on 15 March 2021; the creditor learned of it on 1 June 20
 The negotiations moved the last day by 87 days: 9 from the suspension and 78 from the three months (G2, G2b).
 The same one-month negotiation in March 2023 (1 to 31 March) moves it by 31 days only, to 31 January 2025, because the three months end long before the period does (G1).
 A tree that asks only "were there negotiations?" gives both the same branch; the date depends on how much of the period was left when they began.
+On the other counting of fork F2 the last day of the first negotiation is 28 March 2025 as well (the three months decide), and that of the March 2023 negotiation is 30 January 2025 (vj-tests.l4 J-twin 1 and 2).
 
 ### Scenario 2: an action early and an action late
 
@@ -730,6 +798,7 @@ Facts: the same claim (15 March 2021, learned of 1 June 2021, last day 31 Decemb
 The action moved the last day by 345 days in (a) and by 208 days in (b) (from the run).
 If the six months were a floor under the date and not part of the suspension (fork F3), (b) would end on 15 July 2025, twelve days earlier (hand calculation, not run), and (a) would be unchanged.
 A tree that asks "was the action brought in time?" returns one answer for both.
+On the other counting of fork F2 the last day is 10 December 2025 in (a) and 26 July 2025 in (b) (vj-tests.l4 J-twin 3 and 4); an action brought on the last day itself, 31 December 2024, ends 1 July 2025 on either counting (H8, H9).
 
 ### Scenario 3: the same acknowledgement, six weeks apart
 
@@ -776,30 +845,33 @@ Days in both count once (§ 209: "der Zeitraum, während dessen die Verjährung 
 Taking each group out in turn from the case with both moves the last day by 31 days (the negotiations) and 154 (the action); these do not add up to 215, which is why fork F12 exists and why the seat layer says that where two things overlap the figures do not add up (from the run).
 A tree that adds the periods of each suspension gets the wrong date.
 
-## 10. Open questions for a German-law expert
+## 11. Open questions for a German-law expert
 
 Each is a place where the text did not settle the matter and the encoder took a reading; the fork number says where the readings are set out.
 
 1. Does § 193 move the last day of a limitation period that falls on a Sunday, a holiday or a Saturday? (fork F1)
-2. Are the first and the last day of a suspension both suspended days? (fork F2)
+2. Are the first and the last day of a suspension both suspended days, or does the day of the event that begins a suspension run as an ordinary day (the reading of the independent test author, available as the twin questions)? (fork F2)
 3. Are the six months after the end of proceedings (§ 204(2) sentence 1) part of the suspension, or a floor under the date as in § 203 sentence 2? (fork F3)
 4. Are "the last six months of the period" in § 206 counted on the period as it runs, with other suspensions, or on the calendar? (fork F4)
 5. Does the three-month rule of § 203 sentence 2 apply to negotiations held after the period expired? (fork F5)
-6. Which claims do the maximum periods of § 199(2) to (4) reach, and does § 199(2) also limit intentional injury under § 197(1) no. 1? (forks F6a, F6b)
+6. Which claims do the maximum periods of § 199(2) to (4) reach, and does § 199(2) also limit intentional injury under § 197(1) no. 1 (the independent author read § 197(1) no. 1 with § 200 alone, available as a twin)? (forks F6a, F6b)
 7. Does § 199(3a) replace the regular period for claims based on an inheritance, or only lift the outer limit from ten to thirty years? (fork F6c)
 8. What does § 199(3) give where the day of the act is not known? (fork F6d)
 9. Does a new start under § 212 restart the maximum periods too, can it follow the last day, and from which day does the new period run? (forks F7, F7b, F7c)
-10. What is "im Voraus" in § 202(1), does an agreement for more than ten years lift the maximum periods, and what applies to an agreement of more than 30 years? (forks F9, F9c, F10)
+10. What is "im Voraus" in § 202(1), does an agreement for more than ten years lift the maximum periods, and what applies to an agreement of more than 30 years: is it cut back to 30 years (the independent author's primary reading, available as a twin), void, or not answered? (forks F9, F9c, F10)
 11. Is "Nach Eintritt der Verjährung" in § 214(1) a gate that should answer "no" before the time-bar, or "not covered"? (fork F13)
 12. What is the corresponding application of § 214(2) that § 218(2) orders? (fork F14)
 13. Should the windows of one and three months in § 204(1) nos. 9, 12 and 13 be counted, with §§ 206, 210 and 211 applied to them under § 204(3)? (fork F16)
-14. The slug: is `bgb-1896` (the year of the Ausfertigung) or `bgb-2002` (the year of the Neufassung that gave §§ 194 to 218 their wording) the right name for a subject that encodes only these sections? (no fork)
+14. For the costs of enforcement (§ 197(1) no. 6), is the enforceable cost decision the title that § 201 names, and where no day for it is given is the arising the start? (fork F8)
+15. The slug: is `bgb-1896` (the year of the Ausfertigung) or `bgb-2002` (the year of the Neufassung that gave §§ 194 to 218 their wording) the right name for a subject that encodes only these sections? (no fork)
 
 **Where the text was unclear, in the order met:** § 193 on a limitation period; the days at each end of a suspension; § 204(2) on what ends; § 206 on which six months; § 199(3) and (3a) on how the periods combine; § 199(4) "Andere Ansprüche als die nach den Absätzen 2 bis 3a"; § 202(1) "im Voraus"; § 202(2), which says what cannot be done and not what then applies; § 212, on whether the maximum periods start again; § 214(1) as a grant; § 218(2), "entsprechende Anwendung" with no object named.
 
-## 11. What was not done, and what was not checked
+## 12. What was not done, and what was not checked
 
-- No independent test pass and no second reader; the tests are the encoder's own, with expected values written before each run.
+- The independent test pass of section 9 was one separate author; the encoder's own tests have expected values written before each run, and no second reader has read the encoding itself.
+- Not modelled, each with a coverage row: whether the claim still exists when the debtor does not invoke the time-bar (independent scenario B06, second half); a relationship § 207(1) does not list, such as a grandparent (H10). Modelled after the independent tests: a legal-aid or dispute-resolution application whose notice came late (C05(b), C31), by giving the day the suspension began.
+- Every answer that rests on a suspension carries the one-day uncertainty of fork F2 (section 1); the twin questions give the other reading, but the two readings have not been ruled between by anyone.
 - No reading of any German commentary, case law or other source beyond the 32 deposited sections; the forks are the encoder's readings of the text alone.
 - The public holidays of a place and year are an input to `the day that counts under section 193`; none is built in, and it is not applied to a limitation period (fork F1).
 - The seats do not ask § 206, § 207, § 208, § 210, § 211, § 212(1) no. 2, § 213 or § 217; they are in the law layer and tested there.
@@ -807,11 +879,11 @@ Each is a place where the text did not settle the matter and the encoder took a 
 - The register has no cross-reference file or peer subject, so two of its rules were skipped by the validator.
 - The texts are the site's reading versions on 2026-11-29 and may change with the next amending law.
 
-## 12. Files
+## 13. Files
 
 | file | what it is |
 | --- | --- |
-| `vj-*.l4` | the ten modules of section 3 |
+| `vj-*.l4, tests-independent.l4, tests-independent-other-readings.l4` | the twelve modules of section 3 |
 | `check.sh, fetch-main-l4.sh, srcrefs.py` | copied from the `encoding-a-subject` skill's assets; `check.sh` runs every module on two builds, `srcrefs.py` checks the quotation lines |
 | `encoding.json` | status `draft`, the `not_reviewed` note, the checks and the counts |
 | `registers/fork-register.json` | the fork register of section 5 |
