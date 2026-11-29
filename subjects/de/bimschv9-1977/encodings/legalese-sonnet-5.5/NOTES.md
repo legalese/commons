@@ -1,9 +1,9 @@
 # NOTES -- 9. BImSchV and BImSchG, the time limits of the permit procedure (wind turbines as the worked case), L4 encoding by agent `bis` (Sonnet 5.5, solo)
 
-**Status of this file, 2026-11-29: draft, checked by its encoder, by one independent test pass and by one review read of this file against the sources; no domain expert has read it.**
+**Status of this file, 2026-11-29: draft, checked by its encoder, by two independent test passes and by one review read of this file against the sources; no domain expert has read it.**
 The modules, tests and registers described here were run on 2026-11-29 with the results quoted under "Checks run".
 No domain expert has read any of it against the German text.
-The encoder wrote `bis-tests.l4` and the cases; an independent test author wrote `tests-independent.l4` from the source texts alone, and its result is under "Independent testing" (`encoding.json` says the same in `not_reviewed`).
+The encoder wrote `bis-tests.l4` and the cases; an independent test author wrote `tests-independent.l4` from the source texts alone, a second one wrote `tests-independent-added.l4` for the functions added afterwards, and their results are under "Independent testing" (`encoding.json` says the same in `not_reviewed`).
 Every reading marked "taken" below was taken by Claude 2026-11-29, and none of them is a legal ruling.
 
 ## What is encoded
@@ -18,10 +18,16 @@ A row of the coverage table for a section that is not in the bundle (for the 9. 
 For the BImSchG the sections outside the bundle were not read one by one.
 On 2026-11-29 the Act's official XML package (the zip whose sha256 is in `bimschg-front.meta.json`; kept in the encoder's scratch, not deposited) was scanned for Monat, Woche, Tag, Frist, Werktag, Jahr and unverzüglich: 58 sections outside the bundle contain at least one of them.
 The occurrences that bear on a permit, a notification or a remedy were read in their sentences and have their own rows below (§§ 9(2), 14a, 15, 16(4), 16c, 17, 18(1), 21, 23, 23a, 23b), each marked as read at the official XML on 2026-11-29 and not modelled; the last row of the BImSchG table lists the other sections.
+**The weekend and holiday end of a display period (F11) is open; for a one-month display it changes the last day in about a third of cases.**
+Whether a display that ends on a Saturday, Sunday or holiday ends on its last day (VwVfG § 31(4)) or on the next working day (§ 31(3)) is one reading of two, and two independent readers working from the texts deposited took the other way from the encoding: the first for the display of the application (K5), the second for the display of the decision made public (C06 to C12 and C16).
+The encoding keeps § 31(3) as its answer and gives § 31(4) as a twin; the objection period, the earliest day of a hearing and the deemed service of the decision all run from the end of a display, so the other reading moves them too.
+By hand calculation with the independent calculator (not run in L4; nationwide holidays only), 84 of the 254 working days of 2026 taken as the first day of a one-month display give a last day on a Saturday, Sunday or holiday, and for the two-week display of the decision 7 of the 261 Monday-to-Friday notices of 2026 do.
+Fork F11 and OQ1 lead with it.
+
 The target compiler is `main`, build 98 or later.
 
 The modules, in reading order:
-`bis-nouns.l4` (the facts an applicant states), `bis-periods.l4` (the counting rules of BGB §§ 187 to 193 as VwVfG § 31 applies them, written out), `bis-law-check.l4` (9. BImSchV § 7 with BImSchG § 10a(4)), `bis-law-decision.l4` (the decision period and its extension, BImSchG §§ 10(6a), 10a(6), 16(3), 16b(2), (5), (7) and (8), 19), `bis-law-participation.l4` (consultation, display, objections, hearing, service, electronic conduct), `bis-law-applicant.l4` (the applicant's own periods and the early start), `bis-seat.l4` (the applicant's seat: 50 exported questions), `bis-seat-objector.l4` (the objector's seat: 7 exported questions), `bis-tests.l4` (309 assertions), `bis-cases-seat.l4` (122) and `bis-cases-seat-objector.l4` (26), `tests-independent.l4` (153 assertions by an independent author; 2 fail on purpose) and `bis-tests-disagreements.l4` (2 assertions, both fail on purpose).
+`bis-nouns.l4` (the facts an applicant states), `bis-periods.l4` (the counting rules of BGB §§ 187 to 193 as VwVfG § 31 applies them, written out), `bis-law-check.l4` (9. BImSchV § 7 with BImSchG § 10a(4)), `bis-law-decision.l4` (the decision period and its extension, BImSchG §§ 10(6a), 10a(6), 16(3), 16b(2), (5), (7) and (8), 19), `bis-law-participation.l4` (consultation, display, objections, hearing, service, electronic conduct), `bis-law-applicant.l4` (the applicant's own periods and the early start), `bis-seat.l4` (the applicant's seat: 54 exported questions), `bis-seat-objector.l4` (the objector's seat: 7 exported questions), `bis-tests.l4` (354 assertions), `bis-cases-seat.l4` (129) and `bis-cases-seat-objector.l4` (26), `tests-independent.l4` (153 assertions by an independent author; 2 fail on purpose) `bis-tests-disagreements.l4` (2 assertions, both fail on purpose) and `tests-independent-added.l4` (135 assertions by a second independent author; 8 fail on purpose).
 
 ## Seat
 
@@ -54,8 +60,8 @@ A script over `bis-periods.l4` and the four law modules (`bis-law-check.l4`, `bi
 Every provision of the texts in scope, by number and heading, with its disposition.
 `encoded` means a function answers it; `inert` means the provision is quoted or its effect is an input, and no function turns on it; `out-of-scope` carries its reason; `deferred` carries its reason.
 A row can name several provisions that share a disposition (for example §§ 4 to 4d).
-**Counts, by row:** 133 rows in all, of which 57 encoded, 30 inert, 40 out-of-scope, 6 deferred (9. BImSchV: 49 rows, 17 encoded, 15 inert, 17 out-of-scope; BImSchG: 71 rows, 32 encoded, 11 inert, 22 out-of-scope, 6 deferred; BGB and VwVfG: 13 rows, 8 encoded, 4 inert, 1 out-of-scope).
-The deferred rows are time limits that the texts deposited do not give or that lie outside the brief's list of sections, each with its reason: BImSchG § 10(8) sentence 11, § 9(2), § 15, § 23a(2), § 23b(2) and § 23b(4), (4a).
+**Counts, by row:** 135 rows in all, of which 60 encoded, 29 inert, 40 out-of-scope, 6 deferred (9. BImSchV: 49 rows, 17 encoded, 15 inert, 17 out-of-scope; BImSchG: 73 rows, 35 encoded, 10 inert, 22 out-of-scope, 6 deferred; BGB and VwVfG: 13 rows, 8 encoded, 4 inert, 1 out-of-scope).
+The deferred rows are time limits that the texts deposited do not give or that lie outside the brief's list of sections, each with its reason: the Widerspruchsfrist of BImSchG § 10(8) sentence 11, § 9(2), § 15, § 23a(2), § 23b(2) and § 23b(4), (4a).
 
 ### 9. BImSchV (Verordnung über das Genehmigungsverfahren)
 
@@ -132,12 +138,14 @@ The deferred rows are time limits that the texts deposited do not give or that l
 | § 10(5) sentence 8 | the authority tells its supervisory authority of every overrun | encoded | `the authority must tell its supervisory authority of an overrun of`, its twin `... of any period` (the wide reading, fork F5) and `... for the application` (a change permit, fork F25) |
 | § 10(5) sentences 9 and 10 | consent that a consulted authority means to withhold | encoded | the input `the authority means to withhold a consent the law requires` of `the statement of a consulted authority is left out of account` |
 | § 10(5) sentence 11 | coordination of other permits | out-of-scope | no period |
-| § 10(6) | hearing on the applicant's application; online consultation of at least a week | encoded | `the earliest day of a hearing`, `the online consultation period is at least a week` |
+| § 10(6) | hearing on the applicant's application; online consultation of at least a week | encoded | `the earliest day of a hearing`, `the online consultation period is at least a week`, `a hearing on the objections can be held` (the procedure and the application) and `a hearing on the objections can be held on`, which also asks for an objection made in time and a day after the objection period |
 | § 10(6a) | decision period: seven months, three in the simplified procedure, one extension, further extension, overrun | encoded | `the months of the decision period`, `the first extension counts`, `the further extension counts`, `the decision period ends on`, `the decision period has been overrun by`, `a further extension counts, for the special period or another`, `the decision period ends, before any extension, on, the end of the check period counted as an event` |
-| § 10(7) | service of the decision | encoded | sentence 2 only: from 1 January 2028 electronically (`the decision must be served on the applicant electronically`); the function takes no procedure, although § 19(2) disapplies "Absatz ... 7 Satz 2 und 3" in the simplified procedure, because that cross-reference looks stale; its twin `the decision must be served on the applicant electronically, the cross-reference of section 19(2) read as printed` gives the other reading (fork F28) |
-| § 10(8) sentence 3 | the decision made public lies open for two weeks from the day after the notice | encoded | `the display of the decision made public ends on`, and its twin on the reading of VwVfG § 31(4): `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` (fork F11) |
-| § 10(8) sentence 10 | deemed service on third parties at the end of the display | encoded | `the decision counts as served on third parties who made no objection on`, and `... , for the application`, which answers NOTHING in the simplified procedure (fork F28) |
-| § 10(8) sentences 9 and 11 | what the notice must state; the decision may be requested until the Widerspruchsfrist ends | deferred | sentence 11 names a Widerspruchsfrist, a period of the law on remedies, which is not deposited, so no date can be computed (scenario K2, "What is not modelled") |
+| § 10(7) | service of the decision | encoded | sentence 2 only: from 1 January 2028 electronically (`the decision must be served on the applicant electronically`); the function takes no procedure, although § 19(2) disapplies "Absatz ... 7 Satz 2 und 3" in the simplified procedure, because that cross-reference looks stale; its twin `the decision must be served on the applicant electronically, the cross-reference of section 19(2) read as printed` gives the other reading (fork F28); which date is tested against 1 January 2028, the day of service or the date of the decision, is fork F30 |
+| § 10(8) sentence 3 | the decision made public lies open for two weeks from the day after the notice | encoded | `the display of the decision made public ends on`, `the first day of display of the decision made public`, and its twin on the reading of VwVfG § 31(4): `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` (fork F11) |
+| § 10(8) sentence 10 | deemed service on third parties at the end of the display | encoded | `the decision counts as served on third parties who made no objection on`, and `... , for the application`, which answers NOTHING in the simplified procedure (fork F28); the twins on the unmoved display, `... on, the display ending on its last day even on a weekend or holiday`, alone and `... , for the application, ...` (fork F11) |
+| § 10(8) sentence 9 | what the notice must state | inert | content of the notice; it refers to a request "nach Satz 11" |
+| § 10(8) sentence 11 | a person who made an objection may ask for the decision and its reasons after the notice until the Widerspruchsfrist ends | encoded | `the decision and its reasons may be asked for on`; the last day of the Widerspruchsfrist is an input, because its length and start are not in the texts deposited (scenarios E01 to E05, E07); false in the simplified procedure, where § 19(3) sentence 3 applies "Satz 2 bis 9" and not sentence 11 (fork F28) |
+| the Widerspruchsfrist of § 10(8) sentence 11 | its length and start | deferred | a period of the law on remedies, which is not deposited; scenario E06 of the second independent pass expected a date from knowledge outside the deposit, and nothing asserts it |
 | § 10(8) sentences 1, 2, 4 to 8 | public notice replaces service; how it is made; documents on the internet | out-of-scope | no period |
 | § 10(8a) | publication of IED documents | out-of-scope | no period to compute: the publication lasts "bis zum Erlöschen der Genehmigung", an event (BImSchG § 18, not deposited) |
 | § 10(9) | the same for a Vorbescheid | inert | fork F17 |
@@ -155,11 +163,11 @@ The deferred rows are time limits that the texts deposited do not give or that l
 | § 16(4) | a change that must be notified under § 15(1) may be applied for; it is then decided in the simplified procedure, and § 16(3) and § 19(3) apply | inert | the effect is the input `kind of procedure` of the application, which the caller states as simplified; no function turns on § 16(4) itself, and whether the three months of § 16(3) then apply is fork F7 |
 | § 16b(1), (3), (4) | Repowering: what is examined, noise limits, the law it does not reach | out-of-scope | substantive: which requirements are examined |
 | § 16b(2) sentence 1, sentence 2 no. 2 | what repowering covers; the distance between the old and the new plant | out-of-scope | substantive |
-| § 16b(2) sentence 2 no. 1 | a complete replacement: the new plant is built within 48 months of the dismantling of the old | encoded | `the 48 months of section 16b(2) end on` (fork F27) |
+| § 16b(2) sentence 2 no. 1 | a complete replacement: the new plant is built within 48 months of the dismantling of the old | encoded | `the 48 months of section 16b(2) end on` (fork F27); `the 48 months of section 16b(2) end on, for the kind of replacement` answers NOTHING for a partial replacement (scenario A09) |
 | § 16b(2) sentence 3 | the authority may extend that period for an important reason, on the operator's application, if the purpose of the Act is not endangered | encoded | `the 48 months of section 16b(2) may be extended`, `the 48 months of section 16b(2) end on, as extended by`; the text sets no length and no cap for the extension, so the length is an input (fork F27) |
 | § 16b(5) sentences 1 and 2, (6) | what is examined for a small change to an approved turbine or an output increase, and what counts as small | out-of-scope | substantive: which requirements are examined, and the metres of sentence 2 |
-| § 16b(5) sentence 3 | the permitting authority involves the military and air-traffic authorities within five working days | encoded | `the military and air-traffic authorities are to be involved by`, `the day is a working day`, `the working day that ends a count of working days after`; whether a Saturday counts is fork F29 |
-| § 16b(5) sentence 4 | those authorities tell it the time of receipt within ten working days | encoded | `the military and air-traffic authorities are to tell the permitting authority when they received the documents by` (fork F29) |
+| § 16b(5) sentence 3 | the permitting authority involves the military and air-traffic authorities within five working days | encoded | `the military and air-traffic authorities are to be involved by`, `the day is a working day`, `the working day that ends a count of working days after`; whether a Saturday counts is fork F29, whose third reading (the Saturday counts and a count that ends on one moves on) is `the military and air-traffic authorities are to be involved by, a Saturday counting but not as the last day` and `the working day that ends a count of working days after, moved on from a Saturday` |
+| § 16b(5) sentence 4 | those authorities tell it the time of receipt within ten working days | encoded | `the military and air-traffic authorities are to tell the permitting authority when they received the documents by` (fork F29); the ten days run from the authority's own receipt (fork F31) |
 | § 16b(5) sentence 5 | the authority tells the applicant the latest time notified | inert | no period; the time it tells is the input of `the three months of section 16b(7) end on`; the sentence refers to "Satz 6", which looks like an error in the printed text (fork F29, finding) |
 | § 16b(5) sentence 6 | sentences 4 and 5 apply again to a supplemented or changed application | encoded | the same function for sentence 4, called with the date of the new request; there is no assertion of its own |
 | § 16b(7), (8) | a permit deemed amended after three months, or six weeks | encoded | `the three months of section 16b(7) end on`; `the six weeks of section 16b(8) end on` gives NOTHING because the sentence names no start (scenarios L2, L3; the only deemed approvals in the texts, fork F10) |
@@ -168,11 +176,11 @@ The deferred rows are time limits that the texts deposited do not give or that l
 | § 19(2) | provisions that fall away in the simplified procedure: § 10(2), (3), (3a), (4), (6), (7) sentences 2 and 3, (8) and (9), and §§ 11 and 14 | encoded | `the public notice, the display, the objection period and a hearing apply`, `the decision counts as served on third parties who made no objection on, for the application`, the module comment of `bis-law-participation.l4` and `the kind of procedure`; the function on electronic service ignores the procedure (fork F28) |
 | § 19(3) sentence 1 | on the applicant's request the permit is not given in the simplified procedure | encoded | `the kind of procedure` (the input `the applicant asked for the formal procedure instead`) |
 | § 19(3) sentences 2 and 3 | on the applicant's request the decision is made public, and § 10(8) sentences 2 to 9 apply | encoded | `the display of the decision made public ends on`; sentence 10 is not among those applied, so the deemed service does not exist there (fork F28) |
-| § 19(4) sentence 1 | a safety distance falling short bars the simplified procedure | encoded | `the kind of procedure` (the input `section 19(4) excludes the simplified procedure`) |
-| § 19(4) sentence 2 | in that case the procedure of § 10 applies, without § 10(4) no. 3 and § 10(6) | encoded | `a hearing on the objections can be held` |
-| § 19(4) sentence 3 | who may object in that case | inert | no period |
+| § 19(4) sentence 1 | a safety distance falling short bars the simplified procedure | encoded | `the kind of procedure` (the input `section 19(4) excludes the simplified procedure`), which `section 19(4) bars the simplified procedure, by its conditions` computes from an operating area, a shortfall by erection or by a change (first time, further, considerable rise of danger) and the exception of sentence 5 (scenarios D28 to D34) |
+| § 19(4) sentence 2 | in that case the procedure of § 10 applies, without § 10(4) no. 3 and § 10(6) | encoded | `a hearing on the objections can be held`, `a hearing on the objections can be held on` |
+| § 19(4) sentence 3 | who may object in that case | encoded | `a person may object in the procedure that section 19(4) forces`; whether an association meets § 3(1) or § 2(2) of the Umwelt-Rechtsbehelfsgesetz, which is not deposited, is an input (scenario D35) |
 | § 19(4) sentence 4 | § 16(3) applies to a change relevant to major accidents | inert | the effect is the input `what it is for` (a substantial change, the six months of § 16(3)); no function turns on it |
-| § 19(4) sentence 5 | sentences 1 to 4 do not apply where planning already secures the distance | inert | it decides whether the input `section 19(4) excludes the simplified procedure` is true |
+| § 19(4) sentence 5 | sentences 1 to 4 do not apply where planning already secures the distance | encoded | the input `binding planning already secures the safety distance` of `section 19(4) bars the simplified procedure, by its conditions`; "soweit" means to the extent that, and the Boolean takes it as all or nothing, so a partial exception cannot be stated |
 | § 9(2) | Vorbescheid: it lapses unless the permit is applied for within two years of its becoming unappealable, four on request | deferred | not in the deposited text; read at the official XML on 2026-11-29, not modelled: a time limit of a Vorbescheid, which § 10(9) puts through the same procedure; outside the brief's list of sections |
 | § 14a | an action may be brought if an objection (Widerspruch) is not decided in three months | out-of-scope | appeals and courts; not in the deposited text; read at the official XML on 2026-11-29, not modelled |
 | § 15(1), (2), (2a) | notification of a change that needs no permit: one month before it starts; the authority checks within one month, two for a change relevant to major accidents; the operator may go ahead when told that no permit is needed or when the authority stays silent for the month | deferred | not in the deposited text; read at the official XML on 2026-11-29, not modelled: a notification procedure beside the permit procedure, outside the brief's list of sections |
@@ -274,9 +282,13 @@ Holidays for these cases (an input; the dates are those that federal Germany sha
 | R2 | dismantled Fri 12 Mar 2027 | Wed 12 Mar 2031 is a working day | Wed 12 Mar 2031 |
 | R3 | dismantled Mon 31 Jan 2028 | Sat 31 Jan 2032, next working day | Mon 2 Feb 2032 |
 | R4 | the 48 months of R1 extended by 12 months | counted from the end of the old period (§ 190): from Tue 18 Mar 2031, 12 months | Wed 17 Mar 2032 |
-| S1 | complete documents Mon 15 Mar 2027, five working days | Tue 16, Wed 17, Thu 18, Fri 19, then Mon 22 (Sat not counted); with Saturday counted, Tue 16 to Sat 20 | Mon 22 Mar; Sat 20 Mar 2027 |
-| S2 | complete documents Fri 12 Mar 2027, five working days | Mon 15 to Fri 19 (Sat not counted); with Saturday counted, Sat 13, Mon 15, Tue 16, Wed 17, Thu 18 | Fri 19 Mar; Thu 18 Mar 2027 |
-| S3 | request reached Mon 22 Mar 2027, ten working days, Fri 26 and Mon 29 Mar holidays | Tue 23, Wed 24, Thu 25, Tue 30, Wed 31, Thu 1 Apr, Fri 2, Mon 5, Tue 6, Wed 7 (Sat not counted); with Saturday counted, Sat 27 and Sat 3 Apr count and Mon 5 Apr is the tenth | Wed 7 Apr; Mon 5 Apr 2027 |
+| R5 | complete documents Mon 15 Mar 2027, five working days | Tue 16, Wed 17, Thu 18, Fri 19, then Mon 22 (Sat not counted); with Saturday counted, Tue 16 to Sat 20 | Mon 22 Mar; Sat 20 Mar 2027 |
+| R6 | complete documents Fri 12 Mar 2027, five working days | Mon 15 to Fri 19 (Sat not counted); with Saturday counted, Sat 13, Mon 15, Tue 16, Wed 17, Thu 18 | Fri 19 Mar; Thu 18 Mar 2027 |
+| R7 | request reached Mon 22 Mar 2027, ten working days, Fri 26 and Mon 29 Mar holidays | Tue 23, Wed 24, Thu 25, Tue 30, Wed 31, Thu 1 Apr, Fri 2, Mon 5, Tue 6, Wed 7 (Sat not counted); with Saturday counted, Sat 27 and Sat 3 Apr count and Mon 5 Apr is the tenth | Wed 7 Apr; Mon 5 Apr 2027 |
+| R8 | complete documents Mon 2 Mar 2026, five working days, the Saturday counting and a count that ends on a Saturday moved on (third reading, F29) | Tue 3 to Sat 7 Mar; the Saturday end moves to Mon 9 Mar | Mon 9 Mar 2026 |
+| R9 | complete documents Mon 18 May 2026, five working days, Whit Monday 25 May a holiday, third reading | Tue 19 to Sat 23 May; the Saturday end moves past Sun 24 and Whit Monday | Tue 26 May 2026 |
+| R10 | request reached Tue 3 Mar 2026, ten working days, third reading | Wed 4 to Sat 14 Mar (the Saturdays 7 and 14 count); the Saturday end moves | Mon 16 Mar 2026 |
+| R11 | decision made public Sat 7 Mar 2026 | first day Sun 8 Mar, two weeks end Sat 21 Mar; moved on to Mon 23 Mar (taken), Sat 21 Mar on the other reading | Mon 23 Mar; Sat 21 Mar 2026 |
 
 BGB § 188(3) and the beginning of a day: where the first counted day is the 1st of a month, the period of months ends on the last day of the month before the last month.
 So a start on Wed 1 Jul 2026 with 6 months ends on Thu 31 Dec 2026, where counting from the end of the previous period (Tue 30 Jun) as an event would give Wed 30 Dec 2026.
@@ -302,7 +314,7 @@ The dates it yields for worked cases are in "The hand-calculated dates" above an
 | written explanation after a called-off hearing | one month | persons whose objections were not discussed | the hearing's being called off | none stated | 9. BImSchV § 18(5) |
 | statements of consulted authorities | until the end of the objection period or, if a hearing was held, until the hearing | the other authorities | the request | later statements "sollen nicht mehr berücksichtigt werden" unless the public interests raised were already known to the authority, should have been, or matter for the assessment | 9. BImSchV § 20(1) sentence 2 |
 | summary presentation (plants needing an environmental impact assessment) | "möglichst" one month | the authority | the end of the objection period, or the hearing | a target, no consequence stated | 9. BImSchV § 20(1a) |
-| display of the decision made public | two weeks | the authority | the day after the notice | in the formal procedure the decision counts as served on third parties who made no objection; in the simplified procedure there is no deemed service (fork F28) | BImSchG § 10(8) sentences 3 and 10; § 19(2), (3) |
+| display of the decision made public | two weeks | the authority | the day after the notice (the first day, whatever its weekday) | in the formal procedure the decision counts as served on third parties who made no objection; in the simplified procedure there is no deemed service (fork F28) | BImSchG § 10(8) sentences 3 and 10; § 19(2), (3) |
 | early start forecast | eight weeks | the authority | the application's receipt | none stated | BImSchG § 8a(1) sentence 2 |
 | complete replacement of a plant | 48 months; the authority may extend it for an important reason on the operator's application, with no length or cap in the text | the operator | the completed dismantling of the existing plant (an event) | the new plant is to be built by the last day; the text states nothing on an overrun or a lapsed extension | BImSchG § 16b(2) sentences 2 and 3; BGB §§ 187(1), 188(2), 190; VwVfG § 31(3) |
 | involving the military and air-traffic authorities | five working days ("Werktage"; whether a Saturday counts is fork F29) | the permitting authority | the receipt of the complete application documents | none stated | BImSchG § 16b(5) sentence 3 |
@@ -339,9 +351,9 @@ The slice brief's hint said a first reading had found none and asked for it to b
   The code was right and the first draft of the expectation wrong.
   It was corrected after a calculation outside the encoding, and the case now asserts 19 March in time (`JUST TRUE`) and 20 March late.
   The encoder recalls no other expected value changed after a run; the history cannot show it, because each module was committed only after it passed.
-- **Do the tests bite?** Eleven mutations of a scratch copy of the modules were run against the current `bis-tests.l4` (309 assertions) on 2026-11-29, each of which turned the run red: the 1st-of-month branch of `the last day of a period of months` counted naively (10 assertions failed); no move of a last day on a weekend or holiday (57); a period that starts with the beginning of a day not counting that day (20); the 30-day check period applied outside an acceleration area (6); the reading "all the documents of the first request" ignoring documents still outstanding (4); the "no ground stated" branch of the extension dropped (3); a Saturday always counting as a working day (4); the 48 months written as 24 (4); the deemed service of § 10(8) sentence 10 given in the simplified procedure (1); a hearing allowed where § 19(4) bars the simplified procedure (1); the twin on electronic service ignoring the procedure (1).
+- **Do the tests bite?** Sixteen mutations of a scratch copy of the modules were run against the current `bis-tests.l4` (354 assertions) on 2026-11-29, each of which turned the run red: the 1st-of-month branch of `the last day of a period of months` counted naively (10 assertions failed); no move of a last day on a weekend or holiday (62); a period that starts with the beginning of a day not counting that day (23); the 30-day check period applied outside an acceleration area (6); the reading "all the documents of the first request" ignoring documents still outstanding (4); the "no ground stated" branch of the extension dropped (3); a Saturday always counting as a working day (5); the 48 months written as 24 (5); the deemed service of § 10(8) sentence 10 given in the simplified procedure (1); a hearing allowed where § 19(4) bars the simplified procedure (2); the twin on electronic service ignoring the procedure (1); the twin that moves a Saturday end ignoring the move (4); a hearing allowed with no objection made in time (1); the conditions of § 19(4) without the exception of sentence 5 (2); a request for the decision allowed after the Widerspruchsfrist (1); a partial replacement given the 48 months (1).
   The unmutated copy had none.
-  The counts are of diagnostics with the code `eval/assertion-failed`; no other error code appeared in any of the twelve runs.
+  The counts are of diagnostics with the code `eval/assertion-failed`; no other error code appeared in any of the seventeen runs.
   The mutations were made to a scratch copy, deleted afterwards, and the deposited modules were not touched.
   The first six were first run against the 218-assertion file of the first commit and are repeated here on the current file, so the counts differ from the first version of this file.
 - **Rows added after the first table was committed.**
@@ -383,6 +395,39 @@ Two disagreements did not show as failed assertions, because the author's assert
    Each is either modelled now, with a function, a test in `bis-tests.l4` section J, a case in the seat's cases, and where the text is open a fork, or has a row in "What is not modelled" below.
    One answer of the first encoding was an overclaim and is corrected: the seat gave a change permit the duty to tell the supervisory authority of an overrun of the decision period as a new plant has it, but § 16(3) carries § 10(6a) sentences 2 to 4 and not sentence 5 (scenario E18, fork F25); the seat now answers NOTHING for a change permit.
 
+### Second independent pass: the functions added after the review
+
+**Who and when.**
+On 2026-11-29 a second independent test author, a separate agent session, wrote `tests-independent-added.l4` for the functions added in the review round: the 48 months of § 16b(2), the working days of § 16b(5), the display of the decision made public (§ 10(8) sentences 3 and 10), § 19(2) to (4), § 10(6) and § 10(7), and forks F27 to F29.
+It wrote 96 scenarios with their expected answers first (A01 to E07: 74 it could assert, 22 it could not write, 30 tagged AMBIGUOUS), hashed them (SHA-256 736052d7072cb248929dbf27d18613602a5e23761173be2a85e69ffed614217a, in the header of its file), and then opened the encoding.
+It was not blind: it had read the message bodies of the two commits that added the functions, and says so at the top of its answers and in the header of its file; it took no expected value from them.
+Its commit is 7892f9514.
+
+**What it wrote.**
+135 assertions; the first run had 122 satisfied and 13 failed, 0 refused, with my `l4` and with main builds 98 and 112.
+
+**What disagreed, and what I did.**
+1. The 48 months (A06, A07 twice, A08, A20: five assertions).
+   The author took the last day unmoved on a weekend or holiday, and its own answers give the moved date as its Alternative S.
+   I agree with the moved date, on the text: § 16b(2) sentence 3 calls the period "die Frist nach Nummer 1", and VwVfG § 31(1) and (3) speak of every Frist, with nothing in the texts deposited that limits § 31 to periods an authority keeps.
+   I corrected the five assertions to the Alternative S values in a separate commit, each with a one-line comment and the header of the file noting it; the unmoved dates stay a recorded reading in F27, and F4 now names § 16b(2) sentence 3 because A20 follows from A07.
+2. The display of the decision made public (C06 to C12 and C16: eight assertions).
+   The author took VwVfG § 31(4), so the display ends on its last day even on a weekend or holiday; this is fork F11, and the first independent author took the same reading for the display of the application.
+   I keep the encoding's default, add 10(8) to F11's provisions, add the twin that gives the deemed service on the unmoved display (C16), and declare the eight assertions expected failures (`check.sh`, `encoding.json`); the exact reasons are in the register.
+3. Readings that show no failing assertion: F28 (the author reads § 19(2) as printed: no duty of electronic service in the simplified procedure; its D07 to D09 pass against the twin) and F29 (it counts a Saturday as a Werktag; passes with the Saturday input true).
+   Both are recorded in their register entries.
+   The author also named a third reading of § 16b(5), unrecorded until then: if the Saturday counts and a count ends on a Saturday, VwVfG § 31(3), which names the Sonnabend, moves the end on; for a receipt on Monday 2 March 2026 that is Monday 9 March where the Saturday-counting function gives Saturday 7 March.
+   I checked it: the Saturday-counting function did leave such an end on the Saturday while every other period moves under § 31(3), which is inconsistent under that reading.
+   The function stays as it was, because the second author's assertions pin it, and the third reading is added as its own functions and as F29 (c); with the Saturday not counted, the reading taken, no count ends on a Saturday.
+   § 16b(5) does not use the word Frist (only § 16b(2) sentence 3 does), so the argument for the move rests on the inference that "spätestens innerhalb von fünf Werktagen" sets a period within which the authority must act.
+4. A19 (the extension of a period from a month-end) and B15 (whose receipt starts the ten days) named other readings too; they are recorded, A19 under F2 and B15 as the new fork F31.
+   D10 (the date tested against 1 January 2028) is the new fork F30.
+5. D22 was a defect: `a hearing on the objections can be held` answered yes with no objection made in time and no day, because it asks only for the procedure and the application.
+   The function is left as it was, because the author's assertions pin it, its seat question now says what it does not ask, and `a hearing on the objections can be held on` asks all four (objection in time, day after the last day of the objection period, the application, the procedure).
+
+**The 22 scenarios it could not write.**
+Each is now modelled or has a row in "What is not modelled" (A09, C15, C17, D10, D12, D13, D22, D28 to D35 and E01 to E07, which is 22); the other readings it named (A19, B15, C16) have rows there too.
+
 ## What is not modelled
 
 Scenarios the independent author could not write against the encoding's inputs, and what became of each.
@@ -405,17 +450,32 @@ Scenarios the independent author could not write against the encoding's inputs, 
 | H16 | BImSchG § 10(6); 9. BImSchV § 12(1) | not modelled | the text gives the earliest day of the hearing (the day after the objection period) and no latest day |
 | I1 | VwVfG § 31(2) and (3) | modelled | `the period the authority set ends on, counted from its length in days` |
 | I5 | BImSchG § 10(1) sentence 3; 9. BImSchV § 7(1) sentence 3 | not modelled | "angemessene Frist": no length in the text, so the length is an input |
-| K2 | BImSchG § 10(8) sentence 11 | not modelled | "bis zum Ablauf der Widerspruchsfrist", a Frist the deposited texts do not give (coverage table: `deferred`) |
+| K2 | BImSchG § 10(8) sentence 11 | modelled with an input | `the decision and its reasons may be asked for on`, with the last day of the Widerspruchsfrist as an input, because "bis zum Ablauf der Widerspruchsfrist" names a Frist the deposited texts do not give (coverage table) |
 | L2 | BImSchG § 16b(7) | modelled | `the three months of section 16b(7) end on`; the only deemed approvals in the texts (fork F10) |
 | L3 | BImSchG § 16b(8) | modelled as NOTHING | the sentence names no event from which the six weeks run |
 | L4 | BImSchG § 10a(5) | modelled | `the procedure must be conducted electronically towards the person on` |
+| A09 | BImSchG § 16b(2) sentence 2 | modelled | `the 48 months of section 16b(2) end on, for the kind of replacement` answers NOTHING for a partial replacement |
+| A19 | BGB § 190; BImSchG § 16b(2) sentence 3 | modelled, other reading recorded | the extension from a month-end starts with the beginning of the next day and ends on 31 July 2030; the event reading, 30 July, has no function (fork F2) |
+| B01 (the third reading) | BImSchG § 16b(5) sentences 3 and 4; VwVfG § 31(3) | modelled | the twins `... a Saturday counting but not as the last day` (fork F29) |
+| B15 | BImSchG § 16b(5) sentence 4 | modelled, other reading by input | the ten days run from the authority's own receipt; a caller who holds the other reading passes the permitting authority's receipt (fork F31) |
+| C15, C17 | BImSchG § 10(8) sentence 3 | modelled | `the first day of display of the decision made public`; the 14 days are asserted in section L of `bis-tests.l4` |
+| C16 | BImSchG § 10(8) sentence 10 | modelled | the twin on the unmoved display (fork F11) |
+| D10 | BImSchG § 10(7) sentence 2 | modelled by input | the day of service is the input; the date of the decision is the other reading (fork F30) |
+| D12 | BImSchG § 10(8) sentences 1 and 3 | not modelled | whether service was replaced by public notice (sentence 1, "kann") is the authority's choice; the display and deemed-service functions presuppose it and have no input for it; the seat's question says "where the decision is made public instead of served" |
+| D13 | BImSchG § 10(8) sentences 1 and 10 | not modelled | the service on a person who made an objection is replaced by the notice itself, and no deemed-service date is derived for him; the function is for third parties who made no objection, by its name |
+| D22 | BImSchG § 10(6) sentence 1 | modelled | `a hearing on the objections can be held on` asks for an objection made in time and a day after the objection period; the older function looks only at the procedure and the application, and its seat question says so |
+| D28 to D34 | BImSchG § 19(4) sentences 1 and 5 | modelled, with a limit | `section 19(4) bars the simplified procedure, by its conditions`; "soweit" in sentence 5 is taken as all or nothing, so a partial exception cannot be stated |
+| D35 | BImSchG § 19(4) sentence 3 | modelled | `a person may object in the procedure that section 19(4) forces`; whether an association meets § 3(1) or § 2(2) UmwRG, which is not deposited, is an input |
+| E01 to E05, E07 | BImSchG § 10(8) sentence 11 | modelled with an input | the last day of the Widerspruchsfrist is an input; false in the simplified procedure |
+| E06 | BImSchG § 10(8) sentence 11 | not modelled | the author's date comes from a period of the law on remedies, which is not deposited; nothing asserts it |
 
 The fork register has four entries for what the independent pass showed and the first register did not cover: F23 (A9, the two days of receipt), F24 (H8, an objection before the display opens, which the encoding hears), F25 (E18, the duty for a change permit) and F26 (D7, a request made after the check period ran out).
 Three more came from the review of 2026-11-29: F27 (the 48 months of a complete replacement), F28 (the simplified procedure and the decision made public) and F29 (Werktage in § 16b(5)).
+Two came from the second independent pass: F30 (the date tested against 1 January 2028 in § 10(7) sentence 2) and F31 (whose receipt starts the ten working days of § 16b(5) sentence 4).
 
 ## Checks run
 
-`./check.sh` in this folder, target `main`, on 2026-11-29, after the review round.
+`./check.sh` in this folder, target `main`, on 2026-11-29, after the second independent pass.
 The `l4` used is `l4 --version` = `dev` (sha256 247377a643a185ea8fb1dee4de9b0266621fc6df622f182a3f1e957338d66b69); `XDG_DATA_HOME` pointed at an empty folder and `JL4_LIBRARY_PATH` was unset.
 Earlier runs are in the git history of this file; the numbers below replace them.
 
@@ -426,7 +486,7 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 bis-cases-seat-objector.l4                     0        26       0        0         0 |      0        26       0        0  same
-bis-cases-seat.l4                              0       122       0        0         0 |      0       122       0        0  same
+bis-cases-seat.l4                              0       129       0        0         0 |      0       129       0        0  same
 bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
 bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
@@ -436,9 +496,10 @@ bis-periods.l4                                 0         0       0        0     
 bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
 bis-tests-disagreements.l4                     2         0       2        0         2 |      2         0       2        0  same
-bis-tests.l4                                   0       309       0        0         0 |      0       309       0        0  same
+bis-tests.l4                                   0       354       0        0         0 |      0       354       0        0  same
+tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
 tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
-TOTAL (13 modules)                             4       608       4        0           |      4       608       4        0
+TOTAL (14 modules)                            12       787      12        0           |     12       787      12        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -450,7 +511,7 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 bis-cases-seat-objector.l4                     0        26       0        0         0 |      0        26       0        0  same
-bis-cases-seat.l4                              0       122       0        0         0 |      0       122       0        0  same
+bis-cases-seat.l4                              0       129       0        0         0 |      0       129       0        0  same
 bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
 bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
@@ -460,24 +521,25 @@ bis-periods.l4                                 0         0       0        0     
 bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
 bis-tests-disagreements.l4                     2         0       2        0         2 |      2         0       2        0  same
-bis-tests.l4                                   0       309       0        0         0 |      0       309       0        0  same
+bis-tests.l4                                   0       354       0        0         0 |      0       354       0        0  same
+tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
 tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
-TOTAL (13 modules)                             4       608       4        0           |      4       608       4        0
+TOTAL (14 modules)                            12       787      12        0           |     12       787      12        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-Reading the numbers: 13 modules, 608 assertions satisfied and 4 failed, 0 refused, on both builds; the 4 failed are the 4 expected ones and no others.
-`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed (its 2 error diagnostics are those two failed assertions), and `bis-tests-disagreements.l4` has 2 assertions, both failed; the `expected` column says 2 for each, from `expected_failed` in `check.sh`, and the exit status is 0 in both runs.
-`bis-tests.l4` has 309 assertions, `bis-cases-seat.l4` 122 and `bis-cases-seat-objector.l4` 26.
-`python3 -I srcrefs.py check --strict` on `bis-periods.l4`, `bis-law-check.l4`, `bis-law-decision.l4`, `bis-law-participation.l4` and `bis-law-applicant.l4`: 0 problems in each (11, 16, 35, 37 and 6 quote lines).
-`l4 check` on each of the 13 modules of the encoding printed `Check succeeded.`, and a case-insensitive search of each output for `warning` found none.
+Reading the numbers: 14 modules, 787 assertions satisfied and 12 failed, 0 refused, on both builds; the 12 failed are the 12 expected ones and no others.
+`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed, `bis-tests-disagreements.l4` has 2 assertions, both failed, and `tests-independent-added.l4` has 135 assertions, 127 satisfied and 8 failed; the 2 error diagnostics of the first and the 8 of the third are those failed assertions, the `expected` column says 2, 2 and 8, from `expected_failed` in `check.sh`, and the exit status is 0 in both runs.
+`bis-tests.l4` has 354 assertions, `bis-cases-seat.l4` 129 and `bis-cases-seat-objector.l4` 26.
+`python3 -I srcrefs.py check --strict` on `bis-periods.l4`, `bis-law-check.l4`, `bis-law-decision.l4`, `bis-law-participation.l4` and `bis-law-applicant.l4`: 0 problems in each (12, 16, 42, 46 and 6 quote lines).
+`l4 check` on each of the 14 modules of the encoding printed `Check succeeded.`, and a case-insensitive search of each output for `warning` found none.
 The check does not see a different trace outcome; the encoding has no regulative rule and no `#TRACE`.
 `registers/fork-register.json` validates with `register-validate.mjs fork-register` (17 rules checked, 2 skipped for want of peer files).
 
 ## Fork register
 
-The full register, with the citations for each reading, is `registers/fork-register.json` (29 entries, all `resolved`: 26 resolved at encode, 3 delegated to a fact the caller states).
+The full register, with the citations for each reading, is `registers/fork-register.json` (31 entries, all `resolved`: 28 resolved at encode, 3 delegated to a fact the caller states).
 Every reading below marked "taken" was **taken by Claude 2026-11-29, no domain expert has reviewed it**.
 
 **F1. Whether the BGB's counting rules govern these periods.**
@@ -490,6 +552,7 @@ Why no other encoding was imported: no encoding of the BGB or VwVfG exists in th
 (a) Receipt, arrival, request and confirmation are events (§ 187(1)); a period that starts "mit Ablauf" of another, or on a stated first day, starts with the beginning of a day (§ 187(2)); taken.
 (b) Every period is counted from the last day of the one before as an event.
 They differ only where the first counted day is the 1st of a month: from Wednesday 1 July 2026, six months end on 31 December 2026 under (a) and on 30 December 2026 under (b).
+An extension from a month-end is such a case (BGB § 190; scenario A19 of the second independent pass): 30 April 2030 plus 3 months ends on 31 July 2030 under (a) and on 30 July 2030 under (b); only the first has a function.
 An independent reader of the text took (b) for the check that ends on the last day of a month (D13: received Monday 31 January 2028, the decision period ends Friday 29 September 2028 under (b), Monday 2 October 2028 under (a)).
 The seat asks both: the question on the end of the decision period and its twin "if the end of the check period counts as an event".
 
@@ -505,6 +568,7 @@ A request made after the check period has run out still counts; nothing says oth
 (a) From the end as it moves to a working day (§ 31(3) says the period "endet" then; BGB § 190 counts from the expiry of the old period); taken.
 (b) From the calendar end, and only the new end moves.
 With 2 March a holiday and a filing on 28 January the two weeks end on 17 March under (a), 16 March under (b).
+BImSchG § 16b(2) sentence 3 extends a Frist in the same way (F27): the 48 months of a removal on Monday 2 March 2026 end on Saturday 2 March 2030 and so on Monday 4 March; one month more ends on Thursday 4 April 2030 under (a) and Tuesday 2 April 2030 under (b) (scenario A20).
 
 **F5. Which overruns the duty to tell the supervisory authority covers.**
 (a) The decision period (§ 10(6a) sentence 5) and the consultation period (§ 10(5) sentence 8); taken.
@@ -543,6 +607,10 @@ The list of every provision that deems anything is under "Deemed approval and de
 (d) The two-week display of the decision made public (BImSchG § 10(8) sentence 3) raises the same question, and the twin `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` gives the other reading: for a notice on Monday 11 May 2026 the display ends on Tuesday 26 May under (a) and on Monday 25 May under (c) (Whit Monday, 25 May 2026).
 No assertion of the independent author conflicts with either; its K1 has a display that ends on a Monday.
 Both are asserted in `bis-tests.l4`, section K, and asked in the seat as two questions.
+(e) Two independent readers took (c), the first for the display of the application (K5), the second for the display of the decision made public and its deemed service (C06 to C12 and C16); the encoding keeps (a), and the eight assertions of the second author that state (c) against the plain functions are declared expected failures in `check.sh` and `encoding.json`.
+The twins that give (c) are `the last day of display, ending on its last day even on a weekend or holiday`, `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` and `the decision counts as served on third parties who made no objection on, the display ending on its last day even on a weekend or holiday`.
+A notice on Saturday 7 March 2026 gives the decision's display an end on Saturday 21 March under (c) and on Monday 23 March under (a), and the deemed service falls on the same day.
+Of the 254 working days of 2026 taken as the first day of a one-month display, 84 give a last day on a Saturday, Sunday or holiday (hand calculation with the independent calculator, not run in L4; nationwide holidays only), and the objection period then runs from the moved day under (a) and from the unmoved one under (c).
 
 **F12. "soll" in § 20(2) sentence 2 and § 20(1) sentence 2.**
 (a) A rule with room for atypical cases, so the answer is "must unless atypical" and whether the case is atypical is stated by the caller; taken.
@@ -623,6 +691,8 @@ The other reading is not asked as a twin; for a plant within the Directive `the 
 (b) The 48 months run from the day the dismantling begins; rejected, because the words are "nach dem Rückbau".
 (c) The 48 months are a condition the operator must meet to hold the permit and not a Frist in an administrative procedure, so § 31(3) does not move the last day; arguable, and a question for a court.
 The text sets no length and no cap for the extension of sentence 3, only its conditions (the operator's application, an important reason, no danger to the purpose of the Act), so the length is an input and the extension counts from the end of the old period (BGB § 190).
+An independent reader first took (c) for the last day on a weekend or holiday and its own frozen answers give (a) as the alternative; I agree with (a), because sentence 3 calls the period "die Frist nach Nummer 1" and VwVfG § 31(1) and (3) speak of every Frist.
+The dates on (c): a removal on 29 February 2096 gives Sunday 28 February 2100; on 2 March 2026 Saturday 2 March 2030; on 1 January 2026 Tuesday 1 January 2030; one month more from the unmoved Saturday 2 March 2030 ends on Tuesday 2 April 2030.
 
 **F28. The simplified procedure and the decision made public (BImSchG § 19(2) and (3); § 10(7) and (8)).**
 (a) The deemed service of § 10(8) sentence 10 exists in the formal procedure only: § 19(2) disapplies § 10(8) in the simplified procedure, and § 19(3) sentence 3 applies only "§ 10 Absatz 8 Satz 2 bis 9" where the applicant has the decision made public, which leaves out sentence 10; so `the decision counts as served on third parties who made no objection on, for the application` answers NOTHING in the simplified procedure, while the display of the decision (sentence 3) still exists and has its own function; taken.
@@ -630,10 +700,15 @@ The text sets no length and no cap for the extension of sentence 3, only its con
 (c) The cross-reference is read as printed, so there is no duty of electronic service in the simplified procedure.
 What could be established: the printed cross-references and the printed order of the sentences.
 What could not: whether the numbering was different when § 19(2) was written (no earlier text is deposited), or what the legislature meant.
+An independent reader took (c) (D07 to D09: no duty of electronic service in the simplified procedure); its assertions pass against the twin.
+Another cross-reference in the same block does not fit: § 10(8) sentence 9 speaks of a request "nach Satz 11", and § 19(3) sentence 3 applies only "Satz 2 bis 9", so sentence 11 is not applied where the applicant has the decision made public in the simplified procedure; `the decision and its reasons may be asked for on` answers false there, as printed.
 
 **F29. "Werktage" in § 16b(5) sentences 3 and 4, and the numbering of § 16b(5).**
 (a) A Werktag is a day that is not a Sunday, a holiday or a Saturday, because VwVfG § 31(3) and BGB § 193 both name those three as the days replaced by "der nächste Werktag"; § 16b(5) uses the word without defining it; taken.
-(b) A Werktag is any day that is not a Sunday or a holiday, so a Saturday counts in a count of five or ten working days.
+(b) A Werktag is any day that is not a Sunday or a holiday, so a Saturday counts in a count of five or ten working days; an independent reader took this as its primary reading, and its assertions pass against the Saturday input.
+(c) A Saturday counts, and a count that ends on a Saturday moves on to the next day that is no Saturday, Sunday or holiday, because VwVfG § 31(3) names the Sonnabend: for a receipt on Monday 2 March 2026 five working days end on Saturday 7 March under (b) and on Monday 9 March under (c), and from Monday 18 May 2026 on Tuesday 26 May under (c), past Whit Monday.
+The functions with the Saturday input keep (b) as it was; (c) is `the military and air-traffic authorities are to be involved by, a Saturday counting but not as the last day` and the one for the ten days.
+§ 16b(5) does not use the word Frist (only § 16b(2) sentence 3 does), so the argument for (c) rests on the inference that "spätestens innerhalb von fünf Werktagen" sets a period within which the authority must act; with the Saturday not counted, the reading taken, no count ends on a Saturday and the question does not arise.
 No new rule for working days is missing: `bis-periods.l4` already treats Saturday, Sunday and holidays as non-working for a Frist (F20).
 The open point is only whether a Saturday counts in a count of Werktage.
 Both readings are computed: `the day is a working day` and the two functions take the input `a Saturday counts as a working day`, which is also an input of the two seat questions, and both are asserted in `bis-tests.l4`, section K.
@@ -643,6 +718,20 @@ That is an apparent error in the printed text, probably meaning sentence 4 or se
 What could be established: the printed order and every reference.
 What could not: whether the numbering differed in an earlier text (none is deposited), or which sentence the legislature meant by "Satz 6" in sentence 5.
 The encoding does not depend on it: the time notified is an input of `the three months of section 16b(7) end on`.
+
+**F30. The date tested against 1 January 2028 in § 10(7) sentence 2.**
+(a) The day the decision is served, because the sentence is about service ("zuzustellen") and dates the duty with "ab dem"; taken.
+(b) The date of the decision, so a decision dated before 2028 is served on paper even if served in 2028.
+A decision dated Thursday 30 December 2027 and served on Monday 3 January 2028 gives a duty of electronic service under (a) and none under (b).
+The function takes a date, so a caller who holds (b) passes the date of the decision; both are asserted in `bis-tests.l4`, section L.
+An independent reader named both and took (a) as its primary (D10).
+
+**F31. Whose receipt starts the ten working days of § 16b(5) sentence 4.**
+(a) The receipt of the complete documents, with the permitting authority's request, at the military or air-traffic authority itself, because the sentence says "nach Eingang" and speaks of "den jeweiligen Zeitpunkt des Eingangs"; taken.
+(b) The receipt at the permitting authority.
+If the permitting authority received the documents on Monday 2 March 2026 and the military authority on Friday 6 March, ten working days with the Saturday counting end on Wednesday 18 March under (a) and on Friday 13 March under (b).
+The function takes a date, so a caller who holds (b) passes the permitting authority's receipt; both are asserted in `tests-independent-added.l4` (B15 and B10).
+An independent reader named both and took (a) as its primary (B15).
 
 ## WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
 
@@ -692,7 +781,7 @@ A project in the simplified procedure, filed Saturday 30 May 2026.
 
 ## Open questions for a German-law domain expert
 
-- OQ1: the readings of F2, F3, F4, F6, F11, F22, F26 and F27, which decide the day a period ends in a handful of cases; and F5 and F25, which decide whether a duty to inform the supervisory authority exists for the check period and for a change permit.
+- OQ1: first F11, the weekend and holiday end of every display period, on which two independent readers took the other reading from the encoding and which moves the objection period, the earliest day of a hearing and the deemed service; then the readings of F2, F3, F4, F6, F22, F26, F27, F29, F30 and F31, which decide the day a period ends in a handful of cases; and F5 and F25, which decide whether a duty to inform the supervisory authority exists for the check period and for a change permit.
 - OQ2: § 25(1) of the Verordnung sends a procedure begun before an amendment to the amended Verordnung; whether the two amendments the site marks as not yet documentarily processed (Art. 1 G v. 13.10.2026 I Nr. 304 for the BImSchG, Art. 5 V v. 19.11.2026 I Nr. 352 for the Verordnung) are in force for a filing on a given day, and whether the BImSchG has a transitional provision of its own (none is deposited) (F18).
 - OQ3: which Land's holiday calendar the authority applies, and whether the Land's VwVfG § 31 reads like the federal one (F1, F20).
 - OQ4: BImSchG § 16b(5) sentences 3 and 4 count in "Werktage", and the texts deposited do not say whether a Saturday is one; the encoding takes it not to be and gives the other reading as an input (F29).
@@ -703,8 +792,8 @@ A project in the simplified procedure, filed Saturday 30 May 2026.
 
 ## Before this is worth relying on
 
-- A domain expert reads each module against the German text (the pipeline's HG1), starting with `bis-periods.l4` and F2, F3, F4.
-- `bis-tests.l4` and the cases were written by the encoder from the text; one independent author has written a pass (`tests-independent.l4`, 153 assertions, described under "Independent testing"), and two of its assertions fail on purpose because the text allows two readings.
+- A domain expert reads each module against the German text (the pipeline's HG1), starting with F11, then `bis-periods.l4` and F2, F3, F4.
+- `bis-tests.l4` and the cases were written by the encoder from the text; two independent authors have written a pass each (`tests-independent.l4`, 153 assertions, and `tests-independent-added.l4`, 135, described under "Independent testing"), and ten of their assertions fail on purpose because the text allows two readings.
   No domain expert has read either file against the German text.
 - The Land statutes that carry the counting rules for the authorities that actually decide the applications are not deposited.
 - Nothing here decides appeals, courts or fees, and nothing here is advice to an applicant.
