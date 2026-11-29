@@ -44,8 +44,8 @@ The German is the only authoritative language; every English phrase in the modul
 | `vj-seat-facts.l4` | builds the law layer's records from plain facts, so that the two seats cannot disagree about the law | 0 |
 | `vj-seat-creditor.l4` | the creditor's 11 questions, each `@export` with an `@desc` on every input | 0 |
 | `vj-seat-debtor.l4` | the debtor's 7 questions, the same | 0 |
-| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 193 |
-| `vj-cases-seat.l4` | mirror cases asked through both seats | 59 |
+| `vj-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 194 |
+| `vj-cases-seat.l4` | mirror cases asked through both seats | 60 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **Three mechanisms, kept apart.**
@@ -120,7 +120,7 @@ The one deferred row is deferred because counting those windows needs the day ea
 
 ## 5. Fork register
 
-The register is `registers/fork-register.json` (26 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
+The register is `registers/fork-register.json` (27 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
 Every taken reading below is **taken by Claude 2026-11-29, no domain expert has reviewed it**.
 "Hand calculation, not run" marks a figure for the other reading: the code carries no switch for it, so no test runs it.
 The code comments cite F6 for the maximum periods as a group (F6a to F6e here) and F9 for § 202(1).
@@ -204,19 +204,19 @@ Note: Hand calculation, not run: the code has no switch for this reading. Under 
 
 ### F6a: the maximum periods by statute
 
-Provisions: BGB § 199(2); BGB § 199(3); BGB § 199(3a); BGB § 199(4); BGB § 197(1).
+Provisions: BGB § 199(4); BGB § 197(1); BGB § 196.
 Where: `vj-law-period.l4`, `the maximum periods by statute`.
 The text: "Andere Ansprüche als die nach den Absätzen 2 bis 3a verjähren ohne Rücksicht auf die Kenntnis oder grob fahrlässige Unkenntnis in zehn Jahren von ihrer Entstehung an."
 
-- **maximaForTheRegularPeriodOnly** (taken): The maximum periods of § 199(2) to (4) are limits on the regular period (the section is headed "Beginn der regelmäßigen Verjährungsfrist und Verjährungshöchstfristen" and its subsection (1) is about the regular period). They reach claims under the regular period, and claims under § 197(2) that the regular period replaces the 30 years for.
-- **maximaForEveryClaim** (rejected): Subsection (4) says "Andere Ansprüche als die nach den Absätzen 2 bis 3a": every other claim has the ten-year maximum, including the claims of §§ 196 and 197. (rejected: Read literally it cuts every 30-year claim of § 197(1) to ten years and leaves § 197(1) without work to do; § 196 already says ten years.)
+- **tenYearsForTheRegularPeriodOnly** (taken): The ten-year limit of subsection (4) is a limit on the regular period (the section is headed "Beginn der regelmäßigen Verjährungsfrist und Verjährungshöchstfristen" and its subsection (1) is about the regular period). It reaches the ordinary claim and the claims § 197(2) puts under the regular period, and not the claims of §§ 196 and 197(1), which keep the periods those sections set. Subsections (2), (3) and (3a) apply to the kinds of claim they name.
+- **tenYearsForEveryOtherClaim** (rejected): Subsection (4) says "Andere Ansprüche als die nach den Absätzen 2 bis 3a": every other claim has the ten-year limit, including the claims of §§ 196 and 197(1). (rejected: Read literally it cuts every 30-year claim of § 197(1) to ten years and leaves § 197(1) without work to do; § 196 already says ten years.)
 
-Taken: **maximaForTheRegularPeriodOnly**, taken by Claude 2026-11-29, no domain expert has reviewed it.
-Why: Rejecting the literal reading is what keeps § 197 meaningful. The encoding applies § 199(4) to claims under the regular period, and, for a claim under § 197(1) nos. 3 to 5 for recurring benefits that fall due in future, to the claim on which § 197(2) puts the regular period (taken: the regular period carries its maximum with it).
+Taken: **tenYearsForTheRegularPeriodOnly**, taken by Claude 2026-11-29, no domain expert has reviewed it.
+Why: Rejecting the literal reading is what keeps § 197 meaningful. The encoding applies the ten-year limit of § 199(4) to the ordinary claim and, for a claim under § 197(1) nos. 3 to 5 for recurring benefits that fall due in future, to the claim on which § 197(2) puts the regular period (taken: the regular period carries its limit with it). The kinds of claim that subsections (2), (3) and (3a) name have the limits those subsections give (F6b to F6d), and for intentional injury that includes subsection (2), which this encoding applies although § 197(1) no. 1 sets the period (F6b).
 Divergence: observable; status: resolved.
 Witness: vj-tests.l4 C4 (a claim established by a final judgment: 30 years from the judgment, 20 June 2052).
-Note: Hand calculation, not run: the code has no switch for this reading. Under maximaForEveryClaim the judgment claim of C4 would end ten years from its arising on 3 January 2018, on 3 January 2028.
-Note: C5 (recurring benefits under a judgment) takes the regular period of 3 years with the maximum of section 199(4); in C5 that maximum, 1 December 2032, is later than the end of the regular period, so the test does not tell the two readings apart for those claims.
+Note: Hand calculation, not run: under tenYearsForEveryOtherClaim the judgment claim of C4 would end ten years from its arising on 3 January 2018, on 3 January 2028.
+Note: C5 (recurring benefits under a judgment) takes the regular period of 3 years with the limit of section 199(4); in C5 that limit, 1 December 2032, is later than the end of the regular period, so the test does not tell the two readings apart for those claims.
 Note: The brief asked for the treatment of section 199(3) and its interaction with (1) and (3a) to be checked: F6a to F6e.
 Note: The code comments in vj-law-period.l4 and vj-tests.l4 cite "fork F6" for the maximum periods as a group: F6a to F6e here.
 
@@ -494,6 +494,21 @@ Why: Sections 210 and 211 speak of "die Verjährung", not of one period; "oder" 
 Divergence: unassessed; status: resolved.
 Note: Two tests, vj-tests.l4 J6 and J7, check the floor on claims whose main period ends first. No test has a claim whose maximum period ends first and that also meets section 210 or 211, so the two readings are not told apart.
 
+### F18: the day number on which the needed days that count are used up
+
+Provisions: BGB § 209; BGB § 199(2); BGB § 199(3); BGB § 199(4).
+Where: `vj-law-stops.l4`, `the day number on which the needed days that count are used up`.
+The text: "Der Zeitraum, während dessen die Verjährung gehemmt ist, wird in die Verjährungsfrist nicht eingerechnet."
+
+- **suspensionReachesEveryPeriod** (taken): The days of a suspension do not count in any period that runs against the claim, the maximum periods of § 199 included: each is suspended by the days of the suspensions that fall inside it, and the first of the periods to end, after its suspensions, ends the claim.
+- **suspensionOnlyTheMainPeriod** (live): The maximum periods are "ohne Rücksicht auf die Kenntnis" and run on a fixed calendar from their start: a suspension moves the main period only.
+
+Taken: **suspensionReachesEveryPeriod**, taken by Claude 2026-11-29, no domain expert has reviewed it.
+Why: Sections 203 to 208 say "die Verjährung ist gehemmt", and § 209 speaks of "die Verjährungsfrist"; a Verjährungshöchstfrist is a Verjährungsfrist. The reading is the same as for the new start (F7b) and the delays of expiry (F17).
+Divergence: observable; status: resolved.
+Witness: vj-tests.l4 B7b (arose 15 March 2010, learned of 2 February 2019, negotiations 1 to 31 March 2019: 15 April 2020).
+Note: Hand calculation, not run: under suspensionOnlyTheMainPeriod the claim of B7b would end on 15 March 2020, the end of the ten-year maximum period, which the negotiations of 2019 would not have moved.
+
 ### F19: the day the creditor knew or should have known
 
 Provisions: BGB § 199(1) no. 2.
@@ -587,13 +602,15 @@ The exact wording of each question and each input is the `@desc` in the seat mod
 
 All run on 2026-11-29 in the worktree, with `JL4_LIBRARY_PATH` unset.
 
-**Run A: build 98 as both columns.** `L4=$HOME/.cache/l4-main/98/l4 L4_MAIN=$HOME/.cache/l4-main/98/l4 ./check.sh`, output verbatim:
+**Run 1: the installed development build against the newest cached main build.** `L4=<development build> ./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set.
+With neither set, `fetch-main-l4.sh` looks up the newest main release on GitHub; this run was made with a dead proxy set for that lookup so that no request left the machine (the brief allows fetching only from the statute site), and the script fell back, as it says it will, to the newest build already cached, build 112.
+The standard error below says so; the exit status of `check.sh` was 0. Output verbatim:
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.98 (main, 7689b0d, 2026-10-19)
+main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-vj-cases-seat.l4                               0        59       0        0         0 |      0        59       0        0  same
+vj-cases-seat.l4                               0        60       0        0         0 |      0        60       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -602,20 +619,25 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       193       0        0         0 |      0       193       0        0  same
-TOTAL (10 modules)                             0       252       0        0           |      0       252       0        0
+vj-tests.l4                                    0       194       0        0         0 |      0       194       0        0  same
+TOTAL (10 modules)                             0       254       0        0           |      0       254       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-exit 0
 ```
 
-**Run B: the installed development build against build 98.** `L4=$HOME/.local/bin/l4 L4_MAIN_BUILD=98 ./check.sh` (no `L4_MAIN`; `fetch-main-l4.sh` supplied build 98), output verbatim:
+Standard error of run 1, verbatim:
+
+```
+fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-112. It may not be the newest main build.
+```
+
+**Run 2: the installed development build against build 98.** `L4=<development build> L4_MAIN_BUILD=98 ./check.sh` (no `L4_MAIN`; build 98 was already in the cache, so nothing was fetched); exit status 0. Output verbatim:
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-vj-cases-seat.l4                               0        59       0        0         0 |      0        59       0        0  same
+vj-cases-seat.l4                               0        60       0        0         0 |      0        60       0        0  same
 vj-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-law-period.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -624,16 +646,21 @@ vj-nouns.l4                                    0         0       0        0     
 vj-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vj-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vj-tests.l4                                    0       193       0        0         0 |      0       193       0        0  same
-TOTAL (10 modules)                             0       252       0        0           |      0       252       0        0
+vj-tests.l4                                    0       194       0        0         0 |      0       194       0        0  same
+TOTAL (10 modules)                             0       254       0        0           |      0       254       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-exit 0
 ```
 
-Read: both runs have 0 errors, 0 failed and 0 refused in every module, and the same counts on both builds (252 assertions in all: 193 in `vj-tests.l4`, 59 in `vj-cases-seat.l4`).
+Standard error of run 2, verbatim:
+
+```
+(empty)
+```
+
+Read: both runs have 0 errors, 0 failed and 0 refused in every module, the main column equals the left one in every row, and the counts are the same in both runs (254 assertions in all: 194 in `vj-tests.l4`, 60 in `vj-cases-seat.l4`).
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
-Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98.
+Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
 **Other checks:**
 - `python3 -I srcrefs.py check --strict` over the deposited source and every law and nouns module: 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it).
 - `register-validate.mjs fork-register registers/fork-register.json` with `L4_GO_SCHEMA_DIR` set to the schema directory of `legalese/l4-pipeline`: ok, 17 rules checked, 2 skipped (`cross-refs-resolve` and `peer-subjects-agree`, which need files this subject does not have).
@@ -651,10 +678,15 @@ Two design faults were found by reading the code against the text before any tes
 A delay of expiry under § 203 sentence 2 applied to negotiations that began after the period had already expired, bringing a time-barred claim back; it now needs the negotiations to begin no later than the day the period would otherwise expire (fork F5, test G4).
 The walk over suspended days moved backwards when a range ended before it began (a hindrance by force majeure ending before the window of § 206 opens, once the hindrance is cut to the window); such a range is now skipped, and test J2 has the case (a hindrance in January 2023).
 A hand-calculation slip of one day in an expected date (2 March against 3 March 2025) was caught by a second calculation in Python before the first run; the expected value was corrected then, not after a failure.
-Five assertions were added after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), and an acknowledgement after the maximum period had expired (I5b, 1); with them `vj-tests.l4` has 193.
+Six assertions were added to `vj-tests.l4` after the first full run, each from a gap seen then: both effects of § 203 together (G2b, 2 assertions), an agreement of no months or of one month (F6b, 2), an acknowledgement after the maximum period had expired (I5b, 1), and a suspension that moves a maximum period (B7b, 1: the claim of B7 with 31 days of negotiations in March 2019 ends 15 April 2020, not 15 March 2020; its expected value was written before the run, and it passed); with them the file has 194.
+On review before the handback three things were checked and one was found.
+Found: the register's first reading of § 199(4) said the maximum periods reach only claims under the regular period, which contradicted the reading taken for intentional injury (F6b) and the code, which applies § 199(2) to it; F6a now says that only the ten-year limit of subsection (4) is so limited, and so does the comment in `vj-law-period.l4`.
+Checked, no fault: the acknowledgements are sorted by date in the law layer, so the order they are listed in does not matter (an `#EVAL` of the creditor's last day with the two orders swapped gave 10 June 2029 both ways, and the first assertion of I4 already lists the later day first); a debtor-seat case with the existing acknowledgement later than the one asked about was added to `vj-cases-seat.l4` (case D2).
+Fixed: `IF NOT` with an unparenthesised operand in `the day that counts under section 193` is now `IF (NOT ...)`; a search of the ten modules for an `L4` `NOT` followed by anything but an opening bracket now finds only a comment.
+Added: F18, the reading that the suspensions of §§ 203 to 208 also run against the maximum periods; before this no register entry recorded it and no test showed it.
 The figure `the days negotiations moved the last day` leaves out the suspension and keeps the floor of sentence 2, so in G2 it would show 0 days (hand calculation, not run); `the days negotiations moved the last day, counting the three months of section 203 sentence 2` was added because that is not what the creditor means by "how far did the negotiations move it".
 
-## 9. What the timeline shows that a tree cannot
+## 9. WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
 
 A decision tree for limitation asks "was there a negotiation?", "was an action brought?", "was the claim acknowledged?" and returns a verdict or a fixed number of days.
 Each scenario below has two or more fact patterns that a tree gives the same branch and that give different dates, because the answer depends on how many days of the period were left, in what order things happened, or whether two things overlapped.
