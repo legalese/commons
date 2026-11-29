@@ -11,7 +11,7 @@ It runs the permit procedure for a plant that needs a BImSchG permit; the worked
 
 | text | source | where |
 | --- | --- | --- |
-| 9. BImSchV: the front matter and 21 section files (§§ 2, 2b, 3, 4e, 6 to 15, 16 and 17 together, 18 to 20, 21a, 24, 25) | gesetze-im-internet.de reading version, read 2026-11-29 | `registers/source-bundle/bimschv9-*.txt` |
+| 9. BImSchV: the front matter and 21 section files (§§ 2, 2b, 3, 4e, 6 to 15 without §§ 10a and 11a, 16 and 17 together, 18 to 20, 21a, 24, 25) | gesetze-im-internet.de reading version, read 2026-11-29 | `registers/source-bundle/bimschv9-*.txt` |
 | BImSchG §§ 8a, 10, 10a, 12, 16, 16b, 19 | same | `registers/source-bundle/bimschg-*.txt` |
 | BGB §§ 187 to 193 (counting of periods) | same | `registers/source-bundle/bgb-*.txt` |
 | VwVfG § 31 (applies those BGB rules to administrative periods) | same, an addition to the slice's list | `registers/source-bundle/vwvfg-31.txt` |

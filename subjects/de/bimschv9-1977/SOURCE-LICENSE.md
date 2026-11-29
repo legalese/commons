@@ -62,7 +62,7 @@ The deposited texts are therefore the site's reading versions as printed on 2026
 - **Terms checked**: 2026-11-29.
 - **Attribution**: Bundesamt für Justiz and juris GmbH, gesetze-im-internet.de, for the consolidated texts. Neither of them made or checked anything in this subject.
 - **Fetching**: User-Agent `legalese-commons-source-fetcher/1.0 (+https://github.com/legalese/commons)`; robots.txt (fetched 2026-11-29) allows all; 10 requests in all, at least 20 seconds apart (robots.txt, three index pages, the four XML packages, the two terms pages).
-- **Beyond the brief's list**: VwVfG § 31 is deposited because it is the text that says the BGB's rules for counting periods apply to periods in administrative procedure; it is quoted in `bis-periods.l4` and encoded there: § 31(2) to (4) are functions (NOTES.md, coverage table).
+- **Beyond the brief's list**: VwVfG § 31 is deposited because it is the text that says the BGB's rules for counting periods apply to periods in administrative procedure; it is quoted and encoded: § 31(3) in `bis-periods.l4`, § 31(2) in `bis-law-applicant.l4` and § 31(4) in `bis-law-participation.l4` (NOTES.md, coverage table).
 
 ## Language
 
