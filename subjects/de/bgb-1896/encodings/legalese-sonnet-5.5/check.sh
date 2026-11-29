@@ -120,9 +120,10 @@ expected_failed() {
   case "$1" in
     # An independent author's assertions (509, expected answers fixed from the statute text alone before it opened this encoding).
     # 33 fail by design, each a reading the encoding takes and the author did not (NOTES.md section 9; fork-register.json; encoding.json `expected_red`):
-    #   26 fork F2, how many days of a suspension are subtracted (N01, N05, N06, C01 to C04, C08, C10 to C25, C27, Q03);
+    #   25 fork F2, how many days of a suspension are subtracted (N01, N05, C01 to C04, C08, C10 to C25, C27, Q03);
+    #    1 fork F2b, a suspension already in force when the period begins (N06);
     #    7 fork F10, an agreement of more than 30 years (G07: 3, G09: 4, two of which also fork F9c).
-    # The twin functions that read the text the author's way satisfy 25 of the 26 F2 failures (not N06) and the 5 F10 assertions that hold on either maximum (tests-independent-other-readings.l4).
+    # The twin functions that read the text the author's way satisfy all 25 F2 failures and the 5 F10 assertions that hold on either maximum (tests-independent-other-readings.l4); N06 (F2b) and the 2 F10/F9c assertions have no twin.
     tests-independent.l4) echo 33 ;;
     *) echo 0 ;;
   esac
