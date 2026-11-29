@@ -17,9 +17,12 @@ All of them were read on 2026-11-29 from the reading versions on gesetze-im-inte
 - `bimschv9-12`: 9. BImSchV § 12 Einwendungen (official-site); https://www.gesetze-im-internet.de/bimschv_9/__12.html
 - `bimschv9-13`: 9. BImSchV § 13 Sachverständigengutachten (official-site); https://www.gesetze-im-internet.de/bimschv_9/__13.html
 - `bimschv9-14`: 9. BImSchV § 14 Zweck (official-site); https://www.gesetze-im-internet.de/bimschv_9/__14.html
+- `bimschv9-15`: 9. BImSchV § 15 Besondere Einwendungen (official-site); https://www.gesetze-im-internet.de/bimschv_9/__15.html
+- `bimschv9-16-17`: 9. BImSchV §§ 16 und 17 (weggefallen) (official-site); https://www.gesetze-im-internet.de/bimschv_9/__16.html
 - `bimschv9-18`: 9. BImSchV § 18 Verlauf (official-site); https://www.gesetze-im-internet.de/bimschv_9/__18.html
 - `bimschv9-19`: 9. BImSchV § 19 Niederschrift (official-site); https://www.gesetze-im-internet.de/bimschv_9/__19.html
 - `bimschv9-20`: 9. BImSchV § 20 Entscheidung (official-site); https://www.gesetze-im-internet.de/bimschv_9/__20.html
+- `bimschv9-21a`: 9. BImSchV § 21a Öffentliche Bekanntmachung und Veröffentlichung des Genehmigungsbescheids (official-site); https://www.gesetze-im-internet.de/bimschv_9/__21a.html
 - `bimschv9-24`: 9. BImSchV § 24 Vereinfachtes Verfahren (official-site); https://www.gesetze-im-internet.de/bimschv_9/__24.html
 - `bimschv9-25`: 9. BImSchV § 25 Übergangsvorschrift (official-site); https://www.gesetze-im-internet.de/bimschv_9/__25.html
 - `bimschg-front`: BImSchG Kopfdaten und Fußnoten (official-site); https://www.gesetze-im-internet.de/bimschg/index.html
