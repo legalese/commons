@@ -11,6 +11,9 @@ The time limits of the permit procedure for a plant that needs a BImSchG permit,
 The worked case is a wind turbine, which is a plant within Directive (EU) 2018/2001 and so brings BImSchG § 10a into play.
 The texts are the reading versions of gesetze-im-internet.de read on 2026-11-29: the 9. BImSchV, BImSchG §§ 8a, 10, 10a, 12, 16, 16b and 19, BGB §§ 187 to 193, and VwVfG § 31 (an addition to the slice's list, because it is the text that applies the BGB's counting rules to administrative procedure).
 Each text is deposited one file per section in `../../registers/source-bundle/` with the site's Stand lines in its `.meta.json`.
+The bundle holds 38 files: for the 9. BImSchV the front matter and §§ 2, 2b, 3, 4e, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17 (one file), 18, 19, 20, 21a, 24 and 25 (not §§ 10a, 11a or 21); for the BImSchG the front matter and §§ 8a, 10, 10a, 12, 16, 16b and 19; BGB §§ 187 to 193; VwVfG § 31.
+A row of the coverage table for a section that is not in the bundle (for the 9. BImSchV: §§ 1, 1a, 2a, 4 to 4d, 5, 10a, 11a, 21, 22, 23, 23a, 24a to 24c, 26 and 27, and the Anlage zu § 4e) rests on the encoder's read of the XML package of the Verordnung (its hash is in the front file's `.meta.json`); the package itself is not deposited, so a reader cannot check those rows from the bundle alone.
+For the BImSchG the rest of the Act is out-of-scope as a whole and was not read section by section.
 The target compiler is `main`, build 98 or later.
 
 The modules, in reading order:
@@ -262,19 +265,38 @@ The dates it yields for worked cases are in "The hand-calculated dates" above an
 
 **Check run 2026-11-29, over the 38 deposited texts:** `grep -o -i -E` for `gilt`, `gelten`, `davon auszugehen`, `42a`, `fiktion`, `fingier`, and for `als abgelehnt`, `als erteilt`, `als genehmigt`, `als zugestellt` and `als antragsgemäß`; every hit was then read in its sentence.
 The provisions that deem something are these.
-- BImSchG § 10(5) sentence 3 and 9. BImSchV § 11 sentence 3: a consulted authority that gave no statement within the month: "so ist davon auszugehen, dass die ... Behörde sich nicht äußern will". Not an approval of the permit.
-- BImSchG § 10(8) sentence 10: "gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt". Service, not approval.
-- 9. BImSchV § 13(2): a report the applicant submits "gilt ... als Sachverständigengutachten" on conditions. Neither approval nor refusal.
-- BImSchG § 16b(7) and (8): "gilt die Genehmigung ... als antragsgemäß geändert" three months after the latest date notified under subsection (5) for a small change to an approved turbine before it is built (site moved by at most 8 metres, total height raised by at most 20 metres, rotor clearance cut by at most 8 metres), or six weeks after an output increase without structural change (subsection (6)); in each case unless the authority decides first or an application under § 10(6) (for a hearing) respectively under subsection (5) is made. **These are the only deemed approvals found.** They govern the amendment of a permit already granted, not the permit procedure of § 10; they are not encoded (coverage table: `deferred`; OQ4).
-- BImSchG § 10(6a) and 9. BImSchV §§ 7 and 20: when the decision period runs out, no text deposited deems the permit granted or the application refused: neither `als abgelehnt` nor `als erteilt` occurs anywhere. The encoding answers NOTHING (fork F10) and says so in the seat.
+- BImSchG § 10(5) sentence 3 and 9. BImSchV § 11 sentence 3: a consulted authority that gave no statement within the month: "so ist davon auszugehen, dass die ... Behörde sich nicht äußern will".
+  Not an approval of the permit.
+- BImSchG § 10(8) sentence 10: "gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt".
+  Service, not approval.
+- 9. BImSchV § 13(2): a report the applicant submits "gilt ... als Sachverständigengutachten" on conditions.
+  Neither approval nor refusal.
+- BImSchG § 16b(7) and (8): "gilt die Genehmigung ... als antragsgemäß geändert" three months after the latest date notified under subsection (5) for a small change to an approved turbine before it is built (site moved by at most 8 metres, total height raised by at most 20 metres, rotor clearance cut by at most 8 metres), or six weeks after an output increase without structural change (subsection (6)); in each case unless the authority decides first or an application under § 10(6) (for a hearing) respectively under subsection (5) is made. **These are the only deemed approvals found.**
+  They govern the amendment of a permit already granted, not the permit procedure of § 10; they are not encoded (coverage table: `deferred`; OQ4).
+- BImSchG § 10(6a) and 9. BImSchV §§ 7 and 20: when the decision period runs out, no text deposited deems the permit granted or the application refused: neither `als abgelehnt` nor `als erteilt` occurs anywhere.
+  The encoding answers NOTHING (fork F10) and says so in the seat.
 The slice brief's hint said a first reading had found none and asked for it to be checked: it was right for the procedure of § 10 and § 19 and wrong for the texts as a whole.
 
 ## What the tests found, and the checks that run them
 
-- **A defect in the first run.** The first run of `bis-tests.l4` had one failing assertion in 218: the assertion that a first request for documents made on 4 March 2026, for a plant within the Directive in an acceleration area filed on Sunday 1 February 2026 (the 30 days end Tuesday 3 March), came too late (`JUST FALSE`). The cause was in the law module: `the first request for documents came in time` compared the day of receipt of the application with the due date, because the filing record had no field for the day of the request. The field `the first request was made on` was added to `bis-nouns.l4` and the comparison corrected in `bis-law-check.l4`; the expected value did not change. The other assertions that build a filing with a request were given the field.
-- **An arithmetic slip of the encoder's, in a case.** In `bis-cases-seat.l4` an assertion expected a first request on 19 March 2026 to be late for an application received on Monday 2 February 2026. The 45th day after 2 February is Thursday 19 March (28 February is day 26); 18 March is the 45th day for a filing on Sunday 1 February. The code was right and the first draft of the expectation wrong. It was corrected after a calculation outside the encoding, and the case now asserts 19 March in time (`JUST TRUE`) and 20 March late. The encoder recalls no other expected value changed after a run; the history cannot show it, because each module was committed only after it passed.
-- **Do the tests bite?** Six mutations of a copy of the modules were run against `bis-tests.l4`, each of which turned the run red: the 1st-of-month branch of `the last day of a period of months` counted naively (8 assertions failed); no move of a last day on a weekend or holiday (40); a period that starts with the beginning of a day not counting that day (11); the 30-day check period applied outside an acceleration area (5); the reading "all the documents of the first request" ignoring documents still outstanding (4); the "no ground stated" branch of the extension dropped (3). The unmutated copy had none.
-- **Rows added after the first table was committed.** D7 (the special period in an acceleration area), the Case A dates for a plant within the Directive (the 45th day, Monday 16 March 2026) and the Case B extension (told Monday 12 October 2026, ending Friday 29 January 2027) were written into the tests before those were first run, and were re-derived with the independent calculator after the final run; every one agreed. The same calculator re-derived every date in the timeline scenarios below.
+- **A defect in the first run.**
+  The first run of `bis-tests.l4` had one failing assertion in 218: the assertion that a first request for documents made on 4 March 2026, for a plant within the Directive in an acceleration area filed on Sunday 1 February 2026 (the 30 days end Tuesday 3 March), came too late (`JUST FALSE`).
+  The cause was in the law module: `the first request for documents came in time` compared the day of receipt of the application with the due date, because the filing record had no field for the day of the request.
+  The field `the first request was made on` was added to `bis-nouns.l4` and the comparison corrected in `bis-law-check.l4`; the expected value did not change.
+  The other assertions that build a filing with a request were given the field.
+- **An arithmetic slip of the encoder's, in a case.**
+  In `bis-cases-seat.l4` an assertion expected a first request on 19 March 2026 to be late for an application received on Monday 2 February 2026.
+  The 45th day after 2 February is Thursday 19 March (28 February is day 26); 18 March is the 45th day for a filing on Sunday 1 February.
+  The code was right and the first draft of the expectation wrong.
+  It was corrected after a calculation outside the encoding, and the case now asserts 19 March in time (`JUST TRUE`) and 20 March late.
+  The encoder recalls no other expected value changed after a run; the history cannot show it, because each module was committed only after it passed.
+- **Do the tests bite?** Six mutations of a copy of the modules were run against `bis-tests.l4`, each of which turned the run red: the 1st-of-month branch of `the last day of a period of months` counted naively (8 assertions failed); no move of a last day on a weekend or holiday (40); a period that starts with the beginning of a day not counting that day (11); the 30-day check period applied outside an acceleration area (5); the reading "all the documents of the first request" ignoring documents still outstanding (4); the "no ground stated" branch of the extension dropped (3).
+  The unmutated copy had none.
+  The counts are of diagnostics with the code `eval/assertion-failed`; no other error code appeared in any of the six runs.
+  The mutations were made to a scratch copy and the deposited modules were not touched.
+- **Rows added after the first table was committed.**
+  D7 (the special period in an acceleration area), the Case A dates for a plant within the Directive (the 45th day, Monday 16 March 2026) and the Case B extension (told Monday 12 October 2026, ending Friday 29 January 2027) were written into the tests before those were first run, and were re-derived with the independent calculator after the final run; every one agreed.
+  The same calculator re-derived every date in the timeline scenarios below.
 
 ## Checks run
 
@@ -333,7 +355,7 @@ The check does not see a different trace outcome; the encoding has no regulative
 
 ## Fork register
 
-The full register, with the citations for each reading, is `registers/fork-register.json` (21 entries, all `resolved`: 18 resolved at encode, 3 delegated to a fact the caller states).
+The full register, with the citations for each reading, is `registers/fork-register.json` (22 entries, all `resolved`: 19 resolved at encode, 3 delegated to a fact the caller states).
 Every reading below marked "taken" was **taken by Claude 2026-11-29, no domain expert has reviewed it**.
 
 **F1. Whether the BGB's counting rules govern these periods.**
@@ -368,6 +390,7 @@ The function answers NOTHING for the check period.
 **F6. Whether § 7(1) sentence 4 reaches the periods of § 10a(6) and § 16(3).**
 (a) It does; taken, because it is the only start rule the texts give and § 10a(4) says the period of a Directive case starts "spätestens mit der Bestätigung".
 (b) It names only the Genehmigungsfrist "nach § 10 Absatz 6a Satz 1", so for the other two the texts give no start.
+See also F22, which asks from where sentence 4 starts the period.
 
 **F7. "im Falle des Absatzes 2" in § 16(3).**
 (a) The change decided without public notice (§ 16(2) sentence 1) or in the simplified procedure (sentence 3); taken.
@@ -380,10 +403,12 @@ A change in the simplified procedure has three months under (a), six under (b).
 
 **F9. An extension with no ground stated.**
 (a) The text requires reasons and says nothing of an extension without them: NOTHING; taken.
-(b) The extension is invalid. (c) The extension stands; the duty is one of form.
+(b) The extension is invalid.
+(c) The extension stands; the duty is one of form.
 
 **F10. Deemed approval and refusal.**
-(a) None in the procedure of § 10, § 19 and the Verordnung: NOTHING; taken. The list of every provision that deems anything is under "Deemed approval and deemed refusal" above.
+(a) None in the procedure of § 10, § 19 and the Verordnung: NOTHING; taken.
+The list of every provision that deems anything is under "Deemed approval and deemed refusal" above.
 (b) The "gilt ... als antragsgemäß geändert" of § 16b(7) and (8) is a general rule that also reaches an overrun of § 10(6a); rejected, because those two subsections are written for an amendment of a granted permit, name their own periods and refer to § 42a(3) VwVfG.
 
 **F11. The display period and the weekend.**
@@ -401,7 +426,8 @@ A change in the simplified procedure has three months under (a), six under (b).
 One request date stands for every consulted authority; with several, the texts do not say which authority's month fixes the date.
 
 **F14. "Zwischen der Bekanntmachung ... und dem Beginn der Auslegungsfrist soll eine Woche liegen".**
-(a) The first day of display is seven days after the day of publication; taken. (b) Eight days.
+(a) The first day of display is seven days after the day of publication; taken.
+(b) Eight days.
 
 **F15. "Die Genehmigungsfrist beginnt spätestens mit der Bestätigung der Vollständigkeit" (§ 10a(4)).**
 (a) At the latest at the confirmation, an event: the earlier start wins; taken.
@@ -409,26 +435,38 @@ One request date stands for every consulted authority; with several, the texts d
 (c) A request after the 30 or 45 days does not postpone the start; arguable; the encoding takes the start from the arrival whatever the date of the request.
 
 **F16. Whether a "begründeter Ausnahmefall" exists for the two-week extension.**
-The authority's judgment; the encoding takes the fact that the authority extended as stated.
+The authority's judgment; the encoding takes the fact that the authority extended as stated; taken.
+The other reading, that the encoding should test whether an exceptional case existed, is rejected: the applicant cannot state that judgment as a fact.
 
 **F17. § 10(9): the same periods for a Vorbescheid.**
-The caller states the application as one for a new plant; no separate kind is encoded.
+The caller states the application as one for a new plant; no separate kind is encoded; taken.
+The other reading, a separate kind of application with its own periods, is rejected: § 10(9) gives it the same subsections and no other period for it is in the texts deposited.
 
 **F18. The amendments the site says are in the text.**
 The text as printed on 2026-11-29 is applied, including the two amendments the site's Hinweis lines say are in the text but not yet finished documentarily: Art. 1 G v. 13.10.2026 I Nr. 304 (BImSchG) and Art. 5 V v. 19.11.2026 I Nr. 352 (9. BImSchV).
-The amending texts are not deposited, so their commencement dates are unknown; § 25(1) of the Verordnung sends a procedure begun earlier to the amended Verordnung.
+The amending texts are not deposited, so their commencement dates are unknown; § 25(1) of the Verordnung sends a procedure begun earlier to the amended Verordnung; taken.
+The other reading, the text before those two amendments, is arguable and not taken.
 
 **F19. An extension told after the period had ended.**
 (a) The text does not say whether a lapsed period can still be extended: NOTHING; taken.
-(b) It cannot. (c) It can, as a period an authority sets can be extended retroactively (VwVfG § 31(7) sentence 2); arguable, because § 31(7) speaks of periods set by an authority and this one is set by the Act.
+(b) It cannot.
+(c) It can, as a period an authority sets can be extended retroactively (VwVfG § 31(7) sentence 2); arguable, because § 31(7) speaks of periods set by an authority and this one is set by the Act.
 
 **F20. The holidays.**
 An input, a list of dates; Saturday and Sunday are never working days (§ 31(3)).
-A built-in calendar was rejected: the holidays differ by Land and no calendar is deposited.
+A built-in calendar was rejected: the holidays differ by Land and no calendar is deposited; the input is taken.
 
 **F21. The month for an Industrial Emissions Directive plant (BImSchG § 10(3) sentence 8).**
-(a) The month replaces the two weeks and runs, like them, from the end of the display; taken. With display ending Wednesday 8 April 2026 it ends Friday 8 May 2026.
+(a) The month replaces the two weeks and runs, like them, from the end of the display; taken.
+With display ending Wednesday 8 April 2026 it ends Friday 8 May 2026.
 (b) The month runs from the start of the display and so ends with it; rejected, because the sentence puts it where "zwei Wochen nach Ablauf der Auslegungsfrist" stood.
+
+**F22. From where the decision period runs: the receipt, or the end of the check period (BImSchG § 10(6a) sentence 1; 9. BImSchV § 7(1) sentence 4).**
+(a) The Verordnung says when the Genehmigungsfrist "beginnt": at the end of the check period, or at the arrival of the documents first asked for; taken.
+(b) The Act counts the seven months "nach Eingang des Antrags und der ... Unterlagen", from the receipt, and a regulation cannot postpone that start; arguable, because sentence 4 says in terms when the period begins and is the more specific text.
+(c) The date of completeness (§ 7(2) sentence 4) is the start; rejected, because sentence 4 names its own starting events.
+The gap between (a) and (b) is the length of the check period, a month or more: a filing on 28 January 2026 gives an end of Friday 2 October 2026 under (a) and Friday 28 August 2026 under (b).
+The tests assert (a) only.
 
 ## WHAT THE TIMELINE SHOWS THAT A TREE CANNOT
 
@@ -442,7 +480,9 @@ A wind turbine on a new site outside an acceleration area, filed Wednesday 28 Ja
 - A plant within the Directive: the authority must confirm completeness, or ask for what is missing, within 45 days: day 45 is Saturday 14 March, so Monday 16 March (BImSchG § 10a(4) sentence 1 no. 2).
 - The decision period starts with the beginning of Tuesday 3 March and runs seven months, to Friday 2 October 2026 (§ 7(1) sentence 4; BImSchG § 10(6a) sentence 1; BGB § 187(2), § 188(2)).
 - On Saturday 3 October, with no extension, the period is overrun and the authority must tell its supervisory authority (BImSchG § 10(6a) sentence 5); the application does not count as granted or refused, because no text deposited says so.
-- What is owed on the overrun: the only consequence the deposited texts attach is the authority's duty to tell its supervisory authority. A search of every deposited section for `Gebühr`, `Entschädigung`, `Zinsen`, `Schadensersatz`, `Erstattung`, `Untätigkeit` and `Ersatz` found no payment, interest, damages, fee reduction or fiction on an overrun (the only hits are `Ersatzmaßnahmen`, nature-conservation offsets). Whether the applicant can go to court over a late decision is outside the texts deposited (OQ5).
+- What is owed on the overrun: the only consequence the deposited texts attach is the authority's duty to tell its supervisory authority.
+  A search of every deposited section for `Gebühr`, `Entschädigung`, `Zinsen`, `Schadensersatz`, `Erstattung`, `Untätigkeit` and `Ersatz` found no payment, interest, damages, fee reduction or fiction on an overrun (the only hits are `Ersatzmaßnahmen`, nature-conservation offsets).
+  Whether the applicant can go to court over a late decision is outside the texts deposited (OQ5).
 - If the authority told the applicant on Monday 21 September that it extends by three months for the difficulty of the review, the new period runs from Saturday 3 October to Saturday 2 January 2027, which moves to Monday 4 January 2027 (BImSchG § 10(6a) sentences 2 and 3; BGB § 190); a further extension is possible only on the applicant's application or consent, and two more months then end on Thursday 4 March 2027 (sentence 4).
 
 **2. The same facts, differing only in the order of events (S5, S6, S7; Case C).**
@@ -479,7 +519,8 @@ A project in the simplified procedure, filed Saturday 30 May 2026.
 - OQ1: the readings of F2, F3, F4 and F6, which decide the day a period ends in a handful of cases.
 - OQ2: § 25(1) of the Verordnung sends a procedure begun before an amendment to the amended Verordnung; whether the two amendments the site marks as not yet documentarily processed (Art. 1 G v. 13.10.2026 I Nr. 304 for the BImSchG, Art. 5 V v. 19.11.2026 I Nr. 352 for the Verordnung) are in force for a filing on a given day, and whether the BImSchG has a transitional provision of its own (none is deposited) (F18).
 - OQ3: which Land's holiday calendar the authority applies, and whether the Land's VwVfG § 31 reads like the federal one (F1, F20).
-- OQ4: BImSchG § 16b(5) to (8) are not encoded. They hold the only deemed approvals in these texts and belong to a follow-up slice: the working-day steps of subsection (5) (five working days to involve the military and air-traffic authorities, ten to reply) need a rule for "Werktage" that the texts deposited do not give, and the interplay with § 42a(3) VwVfG (not deposited) has to be read.
+- OQ4: BImSchG § 16b(5) to (8) are not encoded.
+  They hold the only deemed approvals in these texts and belong to a follow-up slice: the working-day steps of subsection (5) (five working days to involve the military and air-traffic authorities, ten to reply) need a rule for "Werktage" that the texts deposited do not give, and the interplay with § 42a(3) VwVfG (not deposited) has to be read.
 - OQ5: whether a decision period that "has not started" because documents the authority asked for are outstanding can run for ever, and what remedy the applicant has; the texts deposited do not answer, and appeals and courts are outside this slice.
 - OQ6: whether a period an authority names as a calendar date (A3) ends with the next working day when it falls on a weekend; the encoding applies VwVfG § 31(3) to it unless the authority pointed to the weekend rule when it named the day, and the text of § 31(3) does not say what the pointing must look like.
 
