@@ -1,0 +1,416 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `bis-nouns`
+IMPORT `bis-periods`
+IMPORT `bis-law-check`
+IMPORT `bis-law-decision`
+IMPORT `bis-law-participation`
+IMPORT `bis-law-applicant`
+IMPORT `bis-seat`
+IMPORT `bis-seat-objector`
+
+-- Independent tests of the time limits of the BImSchG permit procedure (9. BImSchV, BImSchG sections 10, 10a, 16, 19, with BGB 187 to 193 and VwVfG 31).
+-- The expected values were derived by hand from the deposited source texts alone, and written down (expected-answers.md, a file kept outside this repository in the author's scratchpad, 110 scenarios, SHA-256 316f04284162fc5a0b3d842fbbd1ffb99206ded9cfa5dfa17e052f78ba553f15, frozen 2026-11-29T04:42:41Z)
+-- BEFORE any .l4 file of this encoding was opened. The encoding was opened only afterwards, to learn the names and the input shapes.
+-- A failing assertion is a finding: none of the expected values below was edited to match the output.
+-- Each comment gives the scenario id of expected-answers.md and its tag. FIXED: the text decides. AMBIGUOUS: the text allows two answers; the line asserts the reading marked "taken" there and names the other.
+-- Where the encoding's input shape cannot carry a scenario, it is not written. Of the 110 scenarios, 88 are written (153 assertions). The other 22, with the reason:
+--   A9: one input date stands for "application and documents received", so the two arrival days cannot be given.
+--   B2, B3, B7, B8: the filing record holds one boolean for the two-week extension, with no count of extensions, no ground, no consent and no date of the decision to extend.
+--   E5, E15, E18: no function asks for the reasons given to the applicant, for a second extension of the special period, or for the duty to inform on a change permit.
+--   F1, F5: no function takes the kind of procedure for a display, an objection period, a hearing or a statement cut-off.
+--   G4, G10, G11, H15, H16, I1, I5, K2, L2, L3: no function carries them, or the length is an input of the caller.
+--   H7: the objection function takes the first day of display, and no one-month display ends on a Sunday before Easter Monday, so the two readings cannot be separated.
+--   L4: no function for the electronic conduct of the procedure from 21 November 2025.
+--
+-- Run of 2026-11-29, `l4 run tests-independent.l4` with the working-tree build (--version "dev"), and with main builds 98 and 112, JL4_LIBRARY_PATH unset, XDG_DATA_HOME an empty folder:
+-- 153 assertions: 151 satisfied, 2 failed, 0 refused, 2 error diagnostics (the two failed assertions), the same four counts on all three builds.
+-- The two that fail, each an AMBIGUOUS scenario of expected-answers.md and each a fork the encoding records: D13 (fork F2) and J4 (fork F5). They stay failing.
+--
+-- Target compiler: main (build 98 or later): dates are Date day month year, one #ASSERT per line, every NOT bracketed, no REFUSE.
+
+§ `Helpers (no law)`
+
+-- Nationwide public holidays of 2027 and 2028, as the text leaves holidays to the caller.
+`ta placeholder` MEANS Date 1 1 2000
+
+`ta holidays` MEANS
+    LIST (Date 1 1 2027), (Date 26 3 2027), (Date 29 3 2027), (Date 1 5 2027), (Date 6 5 2027), (Date 17 5 2027), (Date 3 10 2027), (Date 25 12 2027), (Date 26 12 2027),
+         (Date 1 1 2028), (Date 14 4 2028), (Date 17 4 2028), (Date 1 5 2028), (Date 25 5 2028), (Date 5 6 2028), (Date 3 10 2028), (Date 25 12 2028), (Date 26 12 2028)
+
+GIVEN `the procedure` IS A `Kind of procedure`
+      `what for` IS A `What the application is for`
+      `directive` IS A BOOLEAN
+      `acceleration` IS A BOOLEAN
+      `small` IS A BOOLEAN
+      `waived` IS A BOOLEAN
+GIVETH A `The application`
+`ta application` MEANS
+    `The application` WITH
+        `kind of procedure` IS `the procedure`
+        `what it is for` IS `what for`
+        `plant within Directive 2018/2001` IS `directive`
+        `in an acceleration area` IS `acceleration`
+        `repowering, a plant below 150 kilowatts, or a storage at the same site` IS `small`
+        `public notice and display are waived` IS `waived`
+
+`ta conventional` MEANS `ta application` `formal procedure` `a new plant` FALSE FALSE FALSE FALSE
+`ta conventional simplified` MEANS `ta application` `simplified procedure` `a new plant` FALSE FALSE FALSE FALSE
+`ta renewable outside` MEANS `ta application` `formal procedure` `a new plant` TRUE FALSE FALSE FALSE
+`ta renewable accel` MEANS `ta application` `formal procedure` `a new plant` TRUE TRUE FALSE FALSE
+`ta accel small` MEANS `ta application` `formal procedure` `a new plant` TRUE TRUE TRUE FALSE
+`ta accel small simplified` MEANS `ta application` `simplified procedure` `a new plant` TRUE TRUE TRUE FALSE
+`ta outside small` MEANS `ta application` `formal procedure` `a new plant` TRUE FALSE TRUE FALSE
+`ta change` MEANS `ta application` `formal procedure` `a substantial change of an existing plant` FALSE FALSE FALSE FALSE
+`ta change waived` MEANS `ta application` `formal procedure` `a substantial change of an existing plant` FALSE FALSE FALSE TRUE
+
+GIVEN `received` IS A DATE
+      `extended` IS A BOOLEAN
+      `asked` IS A BOOLEAN
+      `requested on` IS A DATE
+      `named` IS A NUMBER
+      `first arrivals` IS A LIST OF DATE
+      `later arrivals` IS A LIST OF DATE
+      `confirmed` IS A BOOLEAN
+      `confirmed on` IS A DATE
+GIVETH A `The filing and what followed`
+`ta filing` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS `received`
+        `the authority extended the check by two weeks` IS `extended`
+        `the authority asked for more documents` IS `asked`
+        `the first request was made on` IS `requested on`
+        `documents named in the first request` IS `named`
+        `arrivals of the documents named in the first request` IS `first arrivals`
+        `arrivals of documents asked for later or filed unasked` IS `later arrivals`
+        `the authority confirmed completeness` IS `confirmed`
+        `completeness was confirmed on` IS `confirmed on`
+
+-- A filing with no extension, no request and no confirmation.
+GIVEN `received` IS A DATE
+GIVETH A `The filing and what followed`
+`ta plain` MEANS `ta filing` `received` FALSE FALSE `ta placeholder` 0 EMPTY EMPTY FALSE `ta placeholder`
+
+-- A filing whose check was extended by two weeks.
+GIVEN `received` IS A DATE
+GIVETH A `The filing and what followed`
+`ta extended` MEANS `ta filing` `received` TRUE FALSE `ta placeholder` 0 EMPTY EMPTY FALSE `ta placeholder`
+
+-- A filing with a first request for `named` documents, of which those in `first arrivals` have arrived, and later arrivals.
+GIVEN `received` IS A DATE
+      `requested on` IS A DATE
+      `named` IS A NUMBER
+      `first arrivals` IS A LIST OF DATE
+      `later arrivals` IS A LIST OF DATE
+GIVETH A `The filing and what followed`
+`ta requested` MEANS `ta filing` `received` FALSE TRUE `requested on` `named` `first arrivals` `later arrivals` FALSE `ta placeholder`
+
+-- A filing confirmed complete on a day.
+GIVEN `received` IS A DATE
+      `confirmed on` IS A DATE
+GIVETH A `The filing and what followed`
+`ta confirmed` MEANS `ta filing` `received` FALSE FALSE `ta placeholder` 0 EMPTY EMPTY TRUE `confirmed on`
+
+GIVEN `months` IS A NUMBER
+      `ground` IS A `Ground for an extension`
+      `told on` IS A DATE
+      `further months` IS A NUMBER
+      `agreed` IS A BOOLEAN
+GIVETH A `The extension of the decision period`
+`ta extension` MEANS
+    `The extension of the decision period` WITH
+        `months the authority extended by` IS `months`
+        `ground the authority gave` IS `ground`
+        `the extension was told to the applicant on` IS `told on`
+        `months of a further extension` IS `further months`
+        `the applicant applied for or agreed to the further extension` IS `agreed`
+
+`ta no extension` MEANS `ta extension` 0 `no ground stated` `ta placeholder` 0 FALSE
+
+`ta all` MEANS `from when all the documents of the first request have arrived`
+`ta first` MEANS `from when the first of them has arrived`
+
+§ `A. The one-month completeness check (9. BImSchV section 7(1) sentence 1; BGB 187(1), 188(2) and (3); VwVfG 31(3))`
+
+-- A1 [FIXED] received Mon 11 Jan 2027: ends Thu 11 Feb 2027; 11 Feb is in time, 12 Feb late.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS Date 11 2 2027
+#ASSERT `the completeness check period has ended by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` (Date 10 2 2027) EQUALS FALSE
+#ASSERT `the completeness check period has ended by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` (Date 11 2 2027) EQUALS FALSE
+#ASSERT `the completeness check period has ended by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` (Date 12 2 2027) EQUALS TRUE
+-- A2 [FIXED] received Mon 31 Jan 2028: 31 Feb does not exist (BGB 188(3)); 2028 is a leap year: Tue 29 Feb 2028.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 31 1 2028)) `ta holidays` EQUALS Date 29 2 2028
+-- A3 [FIXED] received Fri 29 Jan 2027: 28 Feb 2027 is a Sunday, so Mon 1 Mar 2027 (VwVfG 31(3)); 1 Mar in time, 2 Mar late.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 29 1 2027)) `ta holidays` EQUALS Date 1 3 2027
+#ASSERT `the completeness check period has ended by` `ta conventional` (`ta plain` (Date 29 1 2027)) `ta holidays` (Date 1 3 2027) EQUALS FALSE
+#ASSERT `the completeness check period has ended by` `ta conventional` (`ta plain` (Date 29 1 2027)) `ta holidays` (Date 2 3 2027) EQUALS TRUE
+-- A4 [FIXED] received Sun 31 Jan 2027: Mon 1 Mar 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 31 1 2027)) `ta holidays` EQUALS Date 1 3 2027
+-- A5 [FIXED] received Fri 26 Feb 2027: 26 Mar is Good Friday, 29 Mar Easter Monday: Tue 30 Mar 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 26 2 2027)) `ta holidays` EQUALS Date 30 3 2027
+-- A6 [FIXED] received Wed 31 Mar 2027: Fri 30 Apr 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 31 3 2027)) `ta holidays` EQUALS Date 30 4 2027
+-- A7 [FIXED] received Tue 31 Aug 2027: Thu 30 Sep 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 31 8 2027)) `ta holidays` EQUALS Date 30 9 2027
+-- A8 [FIXED] received Sat 9 Jan 2027: the receipt day is not counted: Tue 9 Feb 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta plain` (Date 9 1 2027)) `ta holidays` EQUALS Date 9 2 2027
+-- A10 [FIXED] documents arrive Tue 5 Jan, Tue 12 Jan and Wed 20 Jan 2027, the last needed: the date of completeness is Wed 20 Jan 2027.
+#ASSERT `the date of completeness` (`ta requested` (Date 5 1 2027) (Date 7 1 2027) 2 (LIST (Date 12 1 2027), (Date 20 1 2027)) EMPTY) EQUALS JUST (Date 20 1 2027)
+
+§ `B. The two-week extension of the check (9. BImSchV section 7(1) sentence 2; BGB 190)`
+
+-- B1 [FIXED] received Mon 11 Jan 2027, extended once: Thu 25 Feb 2027 (two weeks are 14 days, not 15).
+#ASSERT `the two week extension of the check counts` `ta conventional` (`ta extended` (Date 11 1 2027)) EQUALS TRUE
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta extended` (Date 11 1 2027)) `ta holidays` EQUALS Date 25 2 2027
+-- B4 [FIXED] in an acceleration area the extension is not available (BImSchG 10a(4) no. 1): the extension does not count, and the 30-day end stands.
+#ASSERT `the two week extension of the check counts` `ta renewable accel` (`ta extended` (Date 11 1 2027)) EQUALS FALSE
+#ASSERT `the completeness check period ends on` `ta renewable accel` (`ta extended` (Date 11 1 2027)) `ta holidays` EQUALS Date 10 2 2027
+-- B5 [AMBIGUOUS, BGB 190 and the end after a roll-forward] received Fri 26 Feb 2027, extended: taken Tue 13 Apr 2027 (counted from the rolled end Tue 30 Mar); the other reading gives Fri 9 Apr 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta extended` (Date 26 2 2027)) `ta holidays` EQUALS Date 13 4 2027
+-- B6 [FIXED] received Fri 29 Jan 2027, extended: both readings give Mon 15 Mar 2027.
+#ASSERT `the completeness check period ends on` `ta conventional` (`ta extended` (Date 29 1 2027)) `ta holidays` EQUALS Date 15 3 2027
+
+§ `C. Acceleration areas and the confirmation durations (BImSchG section 10a(4))`
+
+-- C1 [FIXED] acceleration area, received Mon 11 Jan 2027: 30 days, Wed 10 Feb 2027 (not 11 Feb).
+#ASSERT `the completeness check period ends on` `ta renewable accel` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS Date 10 2 2027
+-- C2 [FIXED] acceleration area, received Sun 31 Jan 2027: Tue 2 Mar 2027.
+#ASSERT `the completeness check period ends on` `ta renewable accel` (`ta plain` (Date 31 1 2027)) `ta holidays` EQUALS Date 2 3 2027
+-- C3 [FIXED] acceleration area, received Fri 5 Feb 2027: Sun 7 Mar rolled to Mon 8 Mar 2027.
+#ASSERT `the completeness check period ends on` `ta renewable accel` (`ta plain` (Date 5 2 2027)) `ta holidays` EQUALS Date 8 3 2027
+-- C4 [FIXED] renewable-energy plant outside an acceleration area: one month, and the extension stays available.
+#ASSERT `the completeness check period ends on` `ta renewable outside` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS Date 11 2 2027
+#ASSERT `the two week extension of the check counts` `ta renewable outside` (`ta extended` (Date 11 1 2027)) EQUALS TRUE
+#ASSERT `the completeness check period ends on` `ta renewable outside` (`ta extended` (Date 11 1 2027)) `ta holidays` EQUALS Date 25 2 2027
+-- C5 [FIXED] outside an acceleration area, received Sun 31 Jan 2027: confirmation or request within 45 days: Wed 17 Mar 2027; a request on 17 Mar is in time, on 18 Mar not.
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `ta renewable outside` (`ta plain` (Date 31 1 2027)) `ta holidays` EQUALS JUST (Date 17 3 2027)
+#ASSERT `the first request for documents came in time` `ta renewable outside` (`ta requested` (Date 31 1 2027) (Date 17 3 2027) 1 EMPTY EMPTY) `ta holidays` EQUALS JUST TRUE
+#ASSERT `the first request for documents came in time` `ta renewable outside` (`ta requested` (Date 31 1 2027) (Date 18 3 2027) 1 EMPTY EMPTY) `ta holidays` EQUALS JUST FALSE
+-- C6 [FIXED] acceleration area, received Mon 11 Jan 2027: confirmation within 30 days, Wed 10 Feb 2027.
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `ta renewable accel` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS JUST (Date 10 2 2027)
+-- C7 [FIXED] outside an acceleration area, received Mon 11 Jan 2027: 45 days, Thu 25 Feb 2027.
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `ta renewable outside` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS JUST (Date 25 2 2027)
+-- C8 [silent] a plant outside the scope of Directive 2018/2001 has no numeric confirmation duration.
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` EQUALS NOTHING
+
+§ `D. When the decision period starts and where it ends (9. BImSchV section 7(1) sentence 4; BImSchG sections 10(6a) and 10a(4))`
+
+-- D1 and D9 [D1 FIXED; D9 AMBIGUOUS, taken: the regulation's start] conventional plant, received Mon 11 Jan 2027, complete: the check ends Thu 11 Feb; 7 months give Sat 11 Sep, rolled to Mon 13 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 13 9 2027)
+-- D2 [FIXED] with the two-week extension: Mon 27 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta extended` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 27 9 2027)
+-- D3 [FIXED] received 11 Jan, request Mon 18 Jan, the requested document arrives Mon 15 Mar 2027: the period starts on 15 Mar and ends Fri 15 Oct 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 18 1 2027) 1 (LIST (Date 15 3 2027)) EMPTY) `ta holidays` `ta all` EQUALS JUST (Date 15 10 2027)
+-- D4 [FIXED] the requested document arrives Mon 25 Jan 2027, inside the one-month check: the period starts on 25 Jan and ends Wed 25 Aug 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 20 1 2027) 1 (LIST (Date 25 1 2027)) EMPTY) `ta holidays` `ta all` EQUALS JUST (Date 25 8 2027)
+-- D5 [FIXED] first-requested document on Mon 1 Feb 2027, a later request met on 20 Feb: the start stays 1 Feb, the end is Wed 1 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 20 1 2027) 1 (LIST (Date 1 2 2027)) (LIST (Date 20 2 2027))) `ta holidays` `ta all` EQUALS JUST (Date 1 9 2027)
+-- D6 [silent] a request was made and nothing has arrived: the period has not started, so no end date (on either reading).
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 20 1 2027) 1 EMPTY EMPTY) `ta holidays` `ta all` EQUALS NOTHING
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 20 1 2027) 1 EMPTY EMPTY) `ta holidays` `ta first` EQUALS NOTHING
+-- D7 [AMBIGUOUS, a request made after the check expired] request Sat 20 Feb, document Mon 1 Mar 2027: taken: start 1 Mar, end Fri 1 Oct 2027; the other reading gives Mon 13 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 20 2 2027) 1 (LIST (Date 1 3 2027)) EMPTY) `ta holidays` `ta all` EQUALS JUST (Date 1 10 2027)
+-- D8 [AMBIGUOUS, K4: the end after a roll-forward] received Fri 29 Jan 2027: the check ends Sun 28 Feb, rolled to Mon 1 Mar: taken: the period ends Fri 1 Oct 2027; the other reading gives Tue 28 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta plain` (Date 29 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 1 10 2027)
+-- D10 [FIXED] renewable-energy plant outside an acceleration area, received Mon 11 Jan 2027, confirmed complete Mon 1 Feb 2027: the period starts at the latest then and ends Wed 1 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta renewable outside` (`ta confirmed` (Date 11 1 2027) (Date 1 2 2027)) `ta holidays` `ta all` EQUALS JUST (Date 1 9 2027)
+-- D11 [FIXED] confirmed only on Sat 20 Feb 2027: the regulation's start of 11 Feb is earlier and stays; Mon 13 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta renewable outside` (`ta confirmed` (Date 11 1 2027) (Date 20 2 2027)) `ta holidays` `ta all` EQUALS JUST (Date 13 9 2027)
+-- D12 [FIXED] conventional plant told it is complete on 1 Feb: no effect, the start is still the check expiry: Mon 13 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta confirmed` (Date 11 1 2027) (Date 1 2 2027)) `ta holidays` `ta all` EQUALS JUST (Date 13 9 2027)
+-- D13 [AMBIGUOUS, K3: the start "mit Ablauf der Frist" when the check ends on a month's last day] received Mon 31 Jan 2028, the check ends Tue 29 Feb 2028: taken: Fri 29 Sep 2028; the other reading gives Mon 2 Oct 2028.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta plain` (Date 31 1 2028)) `ta holidays` `ta all` EQUALS JUST (Date 29 9 2028)
+-- D14 [AMBIGUOUS, K7] the requested documents arrive in two parts, Mon 15 and Mon 22 Mar 2027: taken: from the last, Fri 22 Oct 2027; the other reading: from the first, Fri 15 Oct 2027. The reading is an input, so each is asserted for its own reading.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 18 1 2027) 2 (LIST (Date 15 3 2027), (Date 22 3 2027)) EMPTY) `ta holidays` `ta all` EQUALS JUST (Date 22 10 2027)
+#ASSERT `the decision period ends, before any extension, on` `ta conventional` (`ta requested` (Date 11 1 2027) (Date 18 1 2027) 2 (LIST (Date 15 3 2027), (Date 22 3 2027)) EMPTY) `ta holidays` `ta first` EQUALS JUST (Date 15 10 2027)
+-- D15 [FIXED] simplified procedure, received Mon 11 Jan 2027: three months from Thu 11 Feb: Tue 11 May 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta conventional simplified` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 11 5 2027)
+-- D16 [FIXED] a decision on Sat 11 Sep or Sun 12 Sep 2027 is in time (the period runs to Mon 13 Sep); Tue 14 Sep is the first overrun day.
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta no extension` `ta holidays` `ta all` (Date 11 9 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta no extension` `ta holidays` `ta all` (Date 12 9 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta no extension` `ta holidays` `ta all` (Date 13 9 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta no extension` `ta holidays` `ta all` (Date 14 9 2027) EQUALS JUST TRUE
+
+§ `E. Decision periods, extensions and the project types (BImSchG sections 10(6a), 10a(6), 16(3))`
+
+-- E1 [FIXED] D1's period extended once by the full three months for difficulty of the examination, told on 1 Sep 2027: Mon 13 Dec 2027; 13 Dec in time, 14 Dec overrun.
+#ASSERT `the first extension counts` `ta conventional` (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) (Date 13 9 2027) EQUALS JUST TRUE
+#ASSERT `the decision period ends on` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` EQUALS JUST (Date 13 12 2027)
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` (Date 13 12 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` (Date 14 12 2027) EQUALS JUST TRUE
+-- E2 [FIXED] an extension of four months is not allowed ("bis zu drei Monate").
+#ASSERT `the first extension counts` `ta conventional` (`ta extension` 4 `difficulty of the review` (Date 1 9 2027) 0 FALSE) (Date 13 9 2027) EQUALS JUST FALSE
+-- E3 [AMBIGUOUS, K4] an extension of one month from D1's end: taken Wed 13 Oct 2027 (counted from the rolled end 13 Sep); the other reading gives Mon 11 Oct 2027.
+#ASSERT `the decision period ends on` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 1 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` EQUALS JUST (Date 13 10 2027)
+-- E4 [FIXED for each ground the text names, and for a ground it does not name] difficulty of the examination alone and a reason attributable to the applicant alone each suffice; the ground of the special period does not exist outside it.
+#ASSERT `the first extension counts` `ta conventional` (`ta extension` 3 `reasons attributable to the applicant` (Date 1 9 2027) 0 FALSE) (Date 13 9 2027) EQUALS JUST TRUE
+#ASSERT `the first extension counts` `ta conventional` (`ta extension` 3 `exceptional circumstances` (Date 1 9 2027) 0 FALSE) (Date 13 9 2027) EQUALS JUST FALSE
+-- E4 [FIXED: the extension needs a ground] an extension for which the authority stated no ground is not an extension the text allows. The input records what the authority stated, so only "not JUST TRUE" can be asserted.
+#ASSERT NOT (`the first extension counts` `ta conventional` (`ta extension` 3 `no ground stated` (Date 1 9 2027) 0 FALSE) (Date 13 9 2027) EQUALS JUST TRUE)
+-- E6 [FIXED] a further extension without the applicant's application or consent does not count; with it, it does.
+#ASSERT `the further extension counts` (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 2 FALSE) EQUALS FALSE
+#ASSERT `the further extension counts` (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 2 TRUE) EQUALS TRUE
+-- E7, E8 and E10 [FIXED] acceleration area, repowering, a new plant below 150 kW, or a store at the same site; received Mon 11 Jan 2027: the check ends Wed 10 Feb, six months give Tue 10 Aug 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta accel small` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 10 8 2027)
+-- E9 and E11 [FIXED] acceleration area, a plant of exactly 150 kW, or a new 5,000 kW turbine (not in the list of 10a(6)): seven months, Fri 10 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta renewable accel` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 10 9 2027)
+-- E12 [FIXED] repowering outside an acceleration area: seven months from Thu 11 Feb: Sat 11 Sep rolled to Mon 13 Sep 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta outside small` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 13 9 2027)
+-- E13 [FIXED] acceleration area, repowering, simplified procedure: three months from Wed 10 Feb: Mon 10 May 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta accel small simplified` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 10 5 2027)
+-- E14 [FIXED] on the special period an extension needs exceptional circumstances; difficulty of the examination alone does not do; three months from 10 Aug is Wed 10 Nov 2027.
+#ASSERT `the first extension counts` `ta accel small` (`ta extension` 3 `difficulty of the review` (Date 1 8 2027) 0 FALSE) (Date 10 8 2027) EQUALS JUST FALSE
+#ASSERT `the first extension counts` `ta accel small` (`ta extension` 3 `exceptional circumstances` (Date 1 8 2027) 0 FALSE) (Date 10 8 2027) EQUALS JUST TRUE
+#ASSERT `the decision period ends on` `ta accel small` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `exceptional circumstances` (Date 1 8 2027) 0 FALSE) `ta holidays` `ta all` EQUALS JUST (Date 10 11 2027)
+-- E16 [AMBIGUOUS, where the change-permit period starts] a substantial change, complete, check ends Thu 11 Feb 2027: taken: six months from the 7(1) sentence 4 start, Wed 11 Aug 2027; three months when public notice is waived, Tue 11 May 2027. The other reading counts from receipt and gives Mon 12 Jul and Mon 12 Apr 2027.
+#ASSERT `the decision period ends, before any extension, on` `ta change` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 11 8 2027)
+#ASSERT `the decision period ends, before any extension, on` `ta change waived` (`ta plain` (Date 11 1 2027)) `ta holidays` `ta all` EQUALS JUST (Date 11 5 2027)
+-- E17 [FIXED] a change permit takes the extension of 10(6a) sentences 2 to 4: once, up to three months, for difficulty; six months from 11 Feb end Wed 11 Aug, plus three months Thu 11 Nov 2027.
+#ASSERT `the first extension counts` `ta change` (`ta extension` 3 `difficulty of the review` (Date 1 8 2027) 0 FALSE) (Date 11 8 2027) EQUALS JUST TRUE
+#ASSERT `the decision period ends on` `ta change` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 8 2027) 0 FALSE) `ta holidays` `ta all` EQUALS JUST (Date 11 11 2027)
+
+§ `F. Simplified procedure and the incident exception (BImSchG section 19; 9. BImSchV section 24)`
+
+-- The rule behind F1, F3 and F4 [FIXED] the regulation provides for it, the applicant did not ask for the formal procedure, no incident exclusion: simplified.
+#ASSERT `the kind of procedure` TRUE FALSE FALSE EQUALS `simplified procedure`
+-- F3 [FIXED] the applicant asks for the formal procedure (19(3) sentence 1): formal, seven months.
+#ASSERT `the kind of procedure` TRUE TRUE FALSE EQUALS `formal procedure`
+#ASSERT `the months of the decision period` `ta conventional` EQUALS 7
+-- F4 [FIXED] incident-relevant plant (19(4) sentence 1): formal, so seven months, never three.
+#ASSERT `the kind of procedure` TRUE FALSE TRUE EQUALS `formal procedure`
+-- F2 [FIXED] in the simplified procedure the authorities are still consulted for a month (9. BImSchV 24 sentence 3 and 10(5)): request Mon 1 Feb 2027, Mon 1 Mar 2027. (The function takes no procedure, so this is the same call as G1.)
+#ASSERT `the consultation period ends on` (Date 1 2 2027) `ta holidays` EQUALS Date 1 3 2027
+
+§ `G. Consulting other authorities (9. BImSchV section 11; BImSchG section 10(5)) and late statements (9. BImSchV section 20(1) sentence 2)`
+
+-- G1 [FIXED] request Mon 1 Feb 2027: Mon 1 Mar 2027.
+#ASSERT `the consultation period ends on` (Date 1 2 2027) `ta holidays` EQUALS Date 1 3 2027
+-- G2 [FIXED] request Sun 31 Jan 2027: 28 Feb is a Sunday, so Mon 1 Mar 2027.
+#ASSERT `the consultation period ends on` (Date 31 1 2027) `ta holidays` EQUALS Date 1 3 2027
+-- G3 [FIXED] request Wed 31 Mar 2027: Fri 30 Apr 2027.
+#ASSERT `the consultation period ends on` (Date 31 3 2027) `ta holidays` EQUALS Date 30 4 2027
+-- G5 [FIXED] announcement Mon 8 Feb 2027: a request dated 8 Feb or earlier is in time, one dated 9 Feb is not.
+#ASSERT `the request went out no later than the public notice` (Date 8 2 2027) (Date 8 2 2027) EQUALS TRUE
+#ASSERT `the request went out no later than the public notice` (Date 5 2 2027) (Date 8 2 2027) EQUALS TRUE
+#ASSERT `the request went out no later than the public notice` (Date 9 2 2027) (Date 8 2 2027) EQUALS FALSE
+-- G6 [FIXED] no hearing, the objection period ended Wed 14 Apr 2027: statements of 5 Mar and 14 Apr are not left out of account, one of 15 Apr is.
+#ASSERT `the statement of a consulted authority is left out of account` (Date 5 3 2027) (Date 14 4 2027) FALSE `ta placeholder` FALSE FALSE FALSE EQUALS FALSE
+#ASSERT `the statement of a consulted authority is left out of account` (Date 14 4 2027) (Date 14 4 2027) FALSE `ta placeholder` FALSE FALSE FALSE EQUALS FALSE
+#ASSERT `the statement of a consulted authority is left out of account` (Date 15 4 2027) (Date 14 4 2027) FALSE `ta placeholder` FALSE FALSE FALSE EQUALS TRUE
+-- G7 [FIXED] the 15 Apr statement is considered if the interests were already known, or matter for the permit requirements.
+#ASSERT `the statement of a consulted authority is left out of account` (Date 15 4 2027) (Date 14 4 2027) FALSE `ta placeholder` FALSE TRUE FALSE EQUALS FALSE
+#ASSERT `the statement of a consulted authority is left out of account` (Date 15 4 2027) (Date 14 4 2027) FALSE `ta placeholder` FALSE FALSE TRUE EQUALS FALSE
+-- G8 [FIXED] a hearing was held on Tue 20 Apr 2027: a statement of 16 Apr is not left out, one of 21 Apr is.
+#ASSERT `the statement of a consulted authority is left out of account` (Date 16 4 2027) (Date 14 4 2027) TRUE (Date 20 4 2027) FALSE FALSE FALSE EQUALS FALSE
+#ASSERT `the statement of a consulted authority is left out of account` (Date 21 4 2027) (Date 14 4 2027) TRUE (Date 20 4 2027) FALSE FALSE FALSE EQUALS TRUE
+-- G9 [FIXED] an authority stayed silent and the applicant applied: the law and facts of the end of the consultation period (Mon 1 Mar 2027) decide; with no application, no such date.
+#ASSERT `the law and facts of this date decide the application` (Date 1 2 2027) TRUE TRUE `ta holidays` EQUALS JUST (Date 1 3 2027)
+#ASSERT `the law and facts of this date decide the application` (Date 1 2 2027) TRUE FALSE `ta holidays` EQUALS NOTHING
+-- G9 [FIXED] species and habitat protection is governed by that date for a renewable-energy plant, not for another plant; any other interest is.
+#ASSERT `that date also governs the interest` TRUE TRUE `species and habitat protection` TRUE EQUALS JUST TRUE
+#ASSERT `that date also governs the interest` TRUE TRUE `species and habitat protection` FALSE EQUALS JUST FALSE
+#ASSERT `that date also governs the interest` TRUE TRUE `any other interest` FALSE EQUALS JUST TRUE
+
+§ `H. Public participation (BImSchG section 10(3), (6); 9. BImSchV sections 9(2), 14(2), 18(5), 20(1a))`
+
+-- H1 [AMBIGUOUS, 15 or 16 Feb] announcement Mon 8 Feb 2027: taken: the display begins Mon 15 Feb; one beginning on 8 Feb or 11 Feb does not keep the gap on either reading.
+#ASSERT `the notice keeps the gap of one week` (Date 8 2 2027) (Date 15 2 2027) EQUALS TRUE
+#ASSERT `the notice keeps the gap of one week` (Date 8 2 2027) (Date 8 2 2027) EQUALS FALSE
+#ASSERT `the notice keeps the gap of one week` (Date 8 2 2027) (Date 11 2 2027) EQUALS FALSE
+-- H2 [AMBIGUOUS, K5] display from Mon 1 Mar 2027: taken: the first day counts, so it ends Wed 31 Mar; the other reading gives Thu 1 Apr.
+#ASSERT `the last day of display` (Date 1 3 2027) `ta holidays` EQUALS Date 31 3 2027
+-- H3 [FIXED] the display's last day is Wed 31 Mar 2027: the objection period ends Wed 14 Apr; an objection on 14 Apr is heard, on 15 Apr it is excluded.
+#ASSERT `the objection period ends on` (Date 1 3 2027) FALSE `ta holidays` EQUALS Date 14 4 2027
+#ASSERT `what becomes of the objection` (Date 14 4 2027) (Date 14 4 2027) FALSE EQUALS `heard in the procedure`
+#ASSERT `what becomes of the objection` (Date 15 4 2027) (Date 14 4 2027) FALSE EQUALS `excluded from the procedure`
+-- H4 [FIXED] a late objection that rests on a special private-law title is sent to the ordinary courts, not excluded.
+#ASSERT `what becomes of the objection` (Date 15 4 2027) (Date 14 4 2027) TRUE EQUALS `referred to the ordinary courts`
+-- H5 [FIXED] display from Tue 23 Mar to Thu 22 Apr 2027: two weeks later is Ascension, Thu 6 May, so Fri 7 May 2027; an objection on 7 May is heard, on 10 May excluded.
+#ASSERT `the last day of display` (Date 23 3 2027) `ta holidays` EQUALS Date 22 4 2027
+#ASSERT `the objection period ends on` (Date 23 3 2027) FALSE `ta holidays` EQUALS Date 7 5 2027
+#ASSERT `what becomes of the objection` (Date 7 5 2027) (Date 7 5 2027) FALSE EQUALS `heard in the procedure`
+#ASSERT `what becomes of the objection` (Date 10 5 2027) (Date 7 5 2027) FALSE EQUALS `excluded from the procedure`
+-- H6 [FIXED] an industrial-emissions installation, display from 1 Mar to Wed 31 Mar 2027: one month, Fri 30 Apr 2027.
+#ASSERT `the objection period ends on` (Date 1 3 2027) TRUE `ta holidays` EQUALS Date 30 4 2027
+-- H8 [AMBIGUOUS, no lower bound in the text] an objection that arrives Wed 10 Feb 2027, before the display opens: heard.
+#ASSERT `what becomes of the objection` (Date 10 2 2027) (Date 14 4 2027) FALSE EQUALS `heard in the procedure`
+-- H9 [FIXED] a hearing can only follow the end of the objection period: the earliest day is the day after, Thu 15 Apr 2027.
+#ASSERT `the earliest day of a hearing` (Date 14 4 2027) EQUALS Date 15 4 2027
+-- H10 [FIXED] a hearing called off on Fri 12 Mar 2027: written explanation until Mon 12 Apr 2027.
+#ASSERT `the written explanation after a hearing is called off may be made until` (Date 12 3 2027) `ta holidays` EQUALS Date 12 4 2027
+-- H11 [FIXED] called off Mon 31 Jan 2028: until Tue 29 Feb 2028.
+#ASSERT `the written explanation after a hearing is called off may be made until` (Date 31 1 2028) `ta holidays` EQUALS Date 29 2 2028
+-- H12 [FIXED] called off Fri 29 Jan 2027: 28 Feb is a Sunday: Mon 1 Mar 2027.
+#ASSERT `the written explanation after a hearing is called off may be made until` (Date 29 1 2027) `ta holidays` EQUALS Date 1 3 2027
+-- H13 [FIXED] summary presentation, no hearing, the objection period ended Wed 14 Apr 2027: Fri 14 May 2027.
+#ASSERT `the summary presentation is to be drawn up if possible by` (Date 14 4 2027) FALSE `ta placeholder` `ta holidays` EQUALS Date 14 5 2027
+-- H14 [FIXED] with a hearing that ended Fri 21 May 2027: Mon 21 Jun 2027.
+#ASSERT `the summary presentation is to be drawn up if possible by` (Date 14 4 2027) TRUE (Date 21 5 2027) `ta holidays` EQUALS Date 21 6 2027
+-- H17 [FIXED] an online consultation period of 3 days is below the guideline, one of 14 days meets it.
+#ASSERT `the online consultation period is at least a week` (Date 3 5 2027) (Date 5 5 2027) EQUALS FALSE
+#ASSERT `the online consultation period is at least a week` (Date 3 5 2027) (Date 16 5 2027) EQUALS TRUE
+
+§ `I. The supplementation period (9. BImSchV sections 7(1) sentence 3 and 20(2); VwVfG 31(3))`
+
+-- I2 [FIXED] request made known Mon 1 Mar 2027: the period with any extension should not pass Tue 1 Jun 2027.
+#ASSERT `the period set stays within the three months the text expects` (Date 1 3 2027) (Date 1 6 2027) `ta holidays` EQUALS TRUE
+#ASSERT `the period set stays within the three months the text expects` (Date 1 3 2027) (Date 2 6 2027) `ta holidays` EQUALS FALSE
+-- I3 [FIXED] a three-week period named to end on Easter Monday 29 Mar 2027: Tue 30 Mar; with a pointer to the rule, it stays 29 Mar.
+#ASSERT `the period the authority set ends on` (Date 29 3 2027) FALSE `ta holidays` EQUALS Date 30 3 2027
+#ASSERT `the period the authority set ends on` (Date 29 3 2027) TRUE `ta holidays` EQUALS Date 29 3 2027
+-- I4 [FIXED] the period ended Mon 12 Apr 2027 and nothing was supplied: refuse on 13 Apr, not on 12 Apr; if supplied on 10 Apr, no ground.
+#ASSERT `the application should be refused for want of the documents` (Date 12 4 2027) FALSE `ta placeholder` FALSE (Date 13 4 2027) EQUALS TRUE
+#ASSERT `the application should be refused for want of the documents` (Date 12 4 2027) FALSE `ta placeholder` FALSE (Date 12 4 2027) EQUALS FALSE
+#ASSERT `the application should be refused for want of the documents` (Date 12 4 2027) TRUE (Date 10 4 2027) FALSE (Date 13 4 2027) EQUALS FALSE
+
+§ `J. Overrun, the duty to inform the supervisory authority, no deemed approval`
+
+-- J1 [FIXED] the D1 case: a decision on Tue 14 Sep 2027 overruns it and the duty arises; on Mon 13 Sep it does not.
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) `ta no extension` `ta holidays` `ta all` (Date 14 9 2027) EQUALS JUST TRUE
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the decision period` TRUE EQUALS JUST TRUE
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the decision period` FALSE EQUALS JUST FALSE
+-- J2 [FIXED] the period extended to 13 Dec: a decision on 14 Sep is inside the extension and no overrun, one on 14 Dec is an overrun.
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` (Date 14 9 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `ta conventional` (`ta plain` (Date 11 1 2027)) (`ta extension` 3 `difficulty of the review` (Date 1 9 2027) 0 FALSE) `ta holidays` `ta all` (Date 14 12 2027) EQUALS JUST TRUE
+-- J3 [silent] no decision after the end: the text gives no deemed approval and no deemed refusal.
+#ASSERT `the permit counts as granted because the decision period was overrun` TRUE EQUALS NOTHING
+#ASSERT `the application counts as refused because the decision period was overrun` TRUE EQUALS NOTHING
+-- J4 [AMBIGUOUS] the authority misses the one-month check of 7(1) sentence 1: taken: the duty to inform applies, since 10(6a) sentence 5 and 10(5) sentence 8 say "jede Überschreitung von Fristen" with no limiting object; the other reading: no duty.
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the completeness check period` TRUE EQUALS JUST TRUE
+-- J5 [AMBIGUOUS] a consulted authority misses its one-month Frist: taken: the duty applies (10(5) sentence 8 sits in the consultation paragraph); the other reading: no duty.
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the consultation period` TRUE EQUALS JUST TRUE
+
+§ `K. The decision's own publication (BImSchG section 10(8)), and the dates fixed in the text`
+
+-- K1 [FIXED] the decision is announced Mon 6 Sep 2027: displayed from Tue 7 Sep for two weeks, so to Mon 20 Sep 2027, when it counts as served on third parties who made no objection.
+#ASSERT `the decision counts as served on third parties who made no objection on` (Date 6 9 2027) `ta holidays` EQUALS Date 20 9 2027
+-- L1 [FIXED, outside the pinned scope] early start (BImSchG 8a(1) sentence 2): application received Mon 11 Jan 2027: the forecast is due by Mon 8 Mar 2027.
+#ASSERT `the forecast decision on an early start is due by` (Date 11 1 2027) `ta holidays` EQUALS Date 8 3 2027
+-- L5 [FIXED] from 1 Jan 2028 the decision is served on the applicant electronically (10(7) sentence 2).
+#ASSERT `the decision must be served on the applicant electronically` (Date 31 12 2027) EQUALS FALSE
+#ASSERT `the decision must be served on the applicant electronically` (Date 1 1 2028) EQUALS TRUE
+
+§ `S. The same answers through the applicant's seat and the objector's seat (the exported questions)`
+
+-- A1 through the seat: received Mon 11 Jan 2027, a conventional plant: Thu 11 Feb 2027, ended on 12 Feb and not on 11 Feb.
+#ASSERT `on what date does the completeness check period end` FALSE FALSE (Date 11 1 2027) FALSE `ta holidays` EQUALS Date 11 2 2027
+#ASSERT `has the completeness check period ended` FALSE FALSE (Date 11 1 2027) FALSE `ta holidays` (Date 11 2 2027) EQUALS FALSE
+#ASSERT `has the completeness check period ended` FALSE FALSE (Date 11 1 2027) FALSE `ta holidays` (Date 12 2 2027) EQUALS TRUE
+-- A3 through the seat: received Fri 29 Jan 2027: Mon 1 Mar 2027.
+#ASSERT `on what date does the completeness check period end` FALSE FALSE (Date 29 1 2027) FALSE `ta holidays` EQUALS Date 1 3 2027
+-- B1 through the seat: extended once: Thu 25 Feb 2027.
+#ASSERT `on what date does the completeness check period end` FALSE FALSE (Date 11 1 2027) TRUE `ta holidays` EQUALS Date 25 2 2027
+-- C1 through the seat: acceleration area: Wed 10 Feb 2027, and the extension is ignored there.
+#ASSERT `on what date does the completeness check period end` TRUE TRUE (Date 11 1 2027) FALSE `ta holidays` EQUALS Date 10 2 2027
+#ASSERT `on what date does the completeness check period end` TRUE TRUE (Date 11 1 2027) TRUE `ta holidays` EQUALS Date 10 2 2027
+-- C5 through the seat: outside an acceleration area, received Sun 31 Jan 2027: Wed 17 Mar 2027.
+#ASSERT `by when must the authority confirm completeness or ask for the missing documents` TRUE FALSE (Date 31 1 2027) `ta holidays` EQUALS JUST (Date 17 3 2027)
+-- D1 through the seat: a conventional plant, received 11 Jan 2027, nothing else: Mon 13 Sep 2027.
+#ASSERT `on what date does my decision period end before any extension` FALSE FALSE FALSE FALSE FALSE FALSE (Date 11 1 2027) FALSE FALSE (Date 1 1 2000) 0 EMPTY EMPTY FALSE (Date 1 1 2000) `ta holidays` EQUALS JUST (Date 13 9 2027)
+-- D10 through the seat: renewable plant outside an acceleration area, confirmed complete on Mon 1 Feb 2027: Wed 1 Sep 2027.
+#ASSERT `on what date does my decision period end before any extension` FALSE FALSE FALSE TRUE FALSE FALSE (Date 11 1 2027) FALSE FALSE (Date 1 1 2000) 0 EMPTY EMPTY TRUE (Date 1 2 2027) `ta holidays` EQUALS JUST (Date 1 9 2027)
+-- H3 and H2 through the objector's seat: display from 1 Mar 2027: documents open to Wed 31 Mar, objection until Wed 14 Apr 2027.
+#ASSERT `until what date do the documents lie open for me` (Date 1 3 2027) `ta holidays` EQUALS Date 31 3 2027
+#ASSERT `until what date can I object` (Date 1 3 2027) FALSE `ta holidays` EQUALS Date 14 4 2027
+#ASSERT `what becomes of my objection` (Date 15 4 2027) (Date 14 4 2027) FALSE EQUALS `excluded from the procedure`
+-- H10 through the objector's seat: called off Fri 12 Mar 2027: until Mon 12 Apr 2027.
+#ASSERT `until what date can I explain my objection in writing` (Date 12 3 2027) `ta holidays` EQUALS Date 12 4 2027
