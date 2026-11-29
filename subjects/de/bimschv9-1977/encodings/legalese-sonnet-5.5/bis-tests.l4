@@ -1,0 +1,489 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `bis-nouns`
+IMPORT `bis-periods`
+IMPORT `bis-law-check`
+IMPORT `bis-law-decision`
+IMPORT `bis-law-participation`
+IMPORT `bis-law-applicant`
+
+-- Tests for the law layers. Target compiler: main.
+-- Every expected value was worked out by hand from the quoted text and written in NOTES.md, section "The hand-calculated dates", before any assertion was run (ids K, T, E, C, S, D, X, Q, P, A; the ids are in the comments).
+-- A failing assertion is a finding: no expected value is edited to match what the code computed.
+-- The holidays of the cases are the dates federal Germany shares in 2026 and early 2027; they are an input, and the encoding claims no Land's calendar.
+
+§ `Fixtures`
+
+`the holidays of the cases` MEANS
+    LIST (Date 1 1 2026), (Date 3 4 2026), (Date 6 4 2026), (Date 1 5 2026), (Date 14 5 2026), (Date 25 5 2026), (Date 3 10 2026), (Date 25 12 2026), (Date 26 12 2026), (Date 1 1 2027), (Date 26 3 2027), (Date 29 3 2027)
+
+-- The same holidays and one more: Monday 2 March 2026, for the cases that show a holiday moving an extension.
+`the holidays of the cases and 2 March` MEANS
+    LIST (Date 2 3 2026), (Date 1 1 2026), (Date 3 4 2026), (Date 6 4 2026), (Date 1 5 2026), (Date 14 5 2026), (Date 25 5 2026), (Date 3 10 2026), (Date 25 12 2026), (Date 26 12 2026), (Date 1 1 2027), (Date 26 3 2027), (Date 29 3 2027)
+
+GIVEN kind IS A `Kind of procedure`
+      purpose IS A `What the application is for`
+      directive IS A BOOLEAN
+      area IS A BOOLEAN
+      small IS A BOOLEAN
+      waived IS A BOOLEAN
+GIVETH A `The application`
+`an application with` MEANS
+    `The application` WITH
+        `kind of procedure` IS kind
+        `what it is for` IS purpose
+        `plant within Directive 2018/2001` IS directive
+        `in an acceleration area` IS area
+        `repowering, a plant below 150 kilowatts, or a storage at the same site` IS small
+        `public notice and display are waived` IS waived
+
+-- A plant that is not within the Directive: formal procedure, new plant.
+`a plain formal application` MEANS `an application with` `formal procedure` `a new plant` FALSE FALSE FALSE FALSE
+`a plain simplified application` MEANS `an application with` `simplified procedure` `a new plant` FALSE FALSE FALSE FALSE
+-- A wind turbine on a new site, outside an acceleration area, then inside one.
+`a wind turbine outside an acceleration area` MEANS `an application with` `formal procedure` `a new plant` TRUE FALSE FALSE FALSE
+`a wind turbine in an acceleration area` MEANS `an application with` `formal procedure` `a new plant` TRUE TRUE FALSE FALSE
+-- A repowering in an acceleration area: section 10a(6).
+`a repowering in an acceleration area` MEANS `an application with` `formal procedure` `a new plant` TRUE TRUE TRUE FALSE
+`a simplified repowering in an acceleration area` MEANS `an application with` `simplified procedure` `a new plant` TRUE TRUE TRUE FALSE
+-- The small-plant flag outside an acceleration area, and in one without the Directive, changes nothing.
+`the small-plant flag outside an acceleration area` MEANS `an application with` `formal procedure` `a new plant` TRUE FALSE TRUE FALSE
+`the small-plant flag without the Directive` MEANS `an application with` `formal procedure` `a new plant` FALSE TRUE TRUE FALSE
+`a substantial change` MEANS `an application with` `formal procedure` `a substantial change of an existing plant` FALSE FALSE FALSE FALSE
+`a substantial change without public notice` MEANS `an application with` `formal procedure` `a substantial change of an existing plant` FALSE FALSE FALSE TRUE
+`a substantial change in the simplified procedure` MEANS `an application with` `simplified procedure` `a substantial change of an existing plant` FALSE FALSE FALSE FALSE
+
+-- A filing with no request for documents and no confirmation, received on a day; the second argument says whether the authority extended the check by two weeks.
+GIVEN `the day` IS A DATE
+      extended IS A BOOLEAN
+GIVETH A `The filing and what followed`
+`a filing received on` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS `the day`
+        `the authority extended the check by two weeks` IS extended
+        `the authority asked for more documents` IS FALSE
+        `the first request was made on` IS Date 1 1 2000
+        `documents named in the first request` IS 0
+        `arrivals of the documents named in the first request` IS EMPTY
+        `arrivals of documents asked for later or filed unasked` IS EMPTY
+        `the authority confirmed completeness` IS FALSE
+        `completeness was confirmed on` IS Date 1 1 2000
+
+-- A filing with a first request: the day received, the day of the request, the number of documents it named, the arrivals, and the arrivals of later documents.
+GIVEN `the day` IS A DATE
+      `the request` IS A DATE
+      `the number` IS A NUMBER
+      `the arrivals` IS A LIST OF DATE
+GIVETH A `The filing and what followed`
+`a filing with a request after` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS `the day`
+        `the authority extended the check by two weeks` IS FALSE
+        `the authority asked for more documents` IS TRUE
+        `the first request was made on` IS `the request`
+        `documents named in the first request` IS `the number`
+        `arrivals of the documents named in the first request` IS `the arrivals`
+        `arrivals of documents asked for later or filed unasked` IS EMPTY
+        `the authority confirmed completeness` IS FALSE
+        `completeness was confirmed on` IS Date 1 1 2000
+
+GIVEN `the day` IS A DATE
+      `the confirmation` IS A DATE
+GIVETH A `The filing and what followed`
+`a filing confirmed complete after` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS `the day`
+        `the authority extended the check by two weeks` IS FALSE
+        `the authority asked for more documents` IS FALSE
+        `the first request was made on` IS Date 1 1 2000
+        `documents named in the first request` IS 0
+        `arrivals of the documents named in the first request` IS EMPTY
+        `arrivals of documents asked for later or filed unasked` IS EMPTY
+        `the authority confirmed completeness` IS TRUE
+        `completeness was confirmed on` IS `the confirmation`
+
+-- The filing of the series S2 to S8: received Tue 3 Feb 2026, three documents named on Tue 24 Feb, arriving Mon 2 Mar, Thu 12 Mar and Mon 16 Mar.
+`the filing of series S2` MEANS
+    `a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026), (Date 12 3 2026), (Date 16 3 2026))
+
+-- S8: the filing of S2 and, on Monday 30 March, a document asked for in a later request.
+`the filing of series S8` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS Date 3 2 2026
+        `the authority extended the check by two weeks` IS FALSE
+        `the authority asked for more documents` IS TRUE
+        `the first request was made on` IS Date 24 2 2026
+        `documents named in the first request` IS 3
+        `arrivals of the documents named in the first request` IS LIST (Date 2 3 2026), (Date 12 3 2026), (Date 16 3 2026)
+        `arrivals of documents asked for later or filed unasked` IS LIST (Date 30 3 2026)
+        `the authority confirmed completeness` IS FALSE
+        `completeness was confirmed on` IS Date 1 1 2000
+
+-- A filing received Monday 2 February 2026 that asked for two documents, one of which arrived on 9 February, and that the authority confirmed complete on 20 February.
+`the filing of the confirmation with documents outstanding` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS Date 2 2 2026
+        `the authority extended the check by two weeks` IS FALSE
+        `the authority asked for more documents` IS TRUE
+        `the first request was made on` IS Date 4 2 2026
+        `documents named in the first request` IS 2
+        `arrivals of the documents named in the first request` IS LIST (Date 9 2 2026)
+        `arrivals of documents asked for later or filed unasked` IS EMPTY
+        `the authority confirmed completeness` IS TRUE
+        `completeness was confirmed on` IS Date 20 2 2026
+
+GIVEN months IS A NUMBER
+      ground IS A `Ground for an extension`
+      told IS A DATE
+GIVETH A `The extension of the decision period`
+`an extension of` MEANS
+    `The extension of the decision period` WITH
+        `months the authority extended by` IS months
+        `ground the authority gave` IS ground
+        `the extension was told to the applicant on` IS told
+        `months of a further extension` IS 0
+        `the applicant applied for or agreed to the further extension` IS FALSE
+
+`no extension` MEANS `an extension of` 0 `no ground stated` (Date 1 1 2000)
+
+`the taken reading` MEANS `from when all the documents of the first request have arrived`
+`the other reading` MEANS `from when the first of them has arrived`
+`no holidays` MEANS EMPTY
+
+§ `A. Counting a period (BGB sections 187, 188, 190 and 193 as VwVfG section 31 applies them)`
+
+-- A period of one month that starts with an event: the day of the event is not counted, the period ends on the same day number, or on the month's last day if there is none (188(3)).
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 31 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 30 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 29 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 28 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 31 1 2028)) 1 EQUALS Date 29 2 2028
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 30 4 2026)) 1 EQUALS Date 30 5 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 31 3 2026)) 1 EQUALS Date 30 4 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 31 8 2026)) 1 EQUALS Date 30 9 2026
+-- A period that starts with the beginning of a day: that day counts, the period ends the day before the day with the same number (188(2) second alternative).
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 3 3 2026)) 7 EQUALS Date 2 10 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 2 3 2026)) 1 EQUALS Date 1 4 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 29 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 31 1 2026)) 1 EQUALS Date 28 2 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 30 1 2028)) 1 EQUALS Date 29 2 2028
+-- When the first counted day is the 1st, the period ends on the last day of the month before: the two kinds of start part company.
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 1 3 2026)) 1 EQUALS Date 31 3 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 1 3 2026)) 7 EQUALS Date 30 9 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 1 7 2026)) 6 EQUALS Date 31 12 2026
+#ASSERT `the last day of a period of months` (`an event during a day` (Date 30 6 2026)) 6 EQUALS Date 30 12 2026
+#ASSERT `the last day of a period of months` (`the start of a day` (Date 1 10 2026)) 3 EQUALS Date 31 12 2026
+-- Days and weeks.
+#ASSERT `the last day of a period of days` (`an event during a day` (Date 1 3 2026)) 30 EQUALS Date 31 3 2026
+#ASSERT `the last day of a period of days` (`the start of a day` (Date 1 3 2026)) 30 EQUALS Date 30 3 2026
+#ASSERT `the last day of a period of weeks` (`an event during a day` (Date 2 3 2026)) 2 EQUALS Date 16 3 2026
+#ASSERT `the last day of a period of weeks` (`the start of a day` (Date 3 3 2026)) 2 EQUALS Date 16 3 2026
+-- A last day on a Saturday, a Sunday or a holiday moves to the next working day (VwVfG 31(3)).
+#ASSERT `the next working day on or after` (Date 28 2 2026) `no holidays` EQUALS Date 2 3 2026
+#ASSERT `the next working day on or after` (Date 28 2 2026) (LIST (Date 2 3 2026)) EQUALS Date 3 3 2026
+#ASSERT `the next working day on or after` (Date 3 5 2026) `the holidays of the cases` EQUALS Date 4 5 2026
+#ASSERT `the next working day on or after` (Date 3 4 2026) (LIST (Date 3 4 2026), (Date 6 4 2026)) EQUALS Date 7 4 2026
+#ASSERT `the next working day on or after` (Date 2 3 2026) `no holidays` EQUALS Date 2 3 2026
+-- An extension is counted from the end of the old period (BGB 190).
+#ASSERT `the end of a period extended by days` (Date 17 7 2026) 14 `the holidays of the cases` EQUALS Date 31 7 2026
+#ASSERT `the end of a period extended by months` (Date 30 9 2026) 3 `the holidays of the cases` EQUALS Date 31 12 2026
+#ASSERT NOT (`the end of a period extended by months` (Date 30 9 2026) 3 `the holidays of the cases` EQUALS Date 30 12 2026)
+#ASSERT `the day is after the end` (Date 3 3 2026) (Date 2 3 2026)
+#ASSERT NOT (`the day is after the end` (Date 2 3 2026) (Date 2 3 2026))
+#ASSERT `the earlier of two starts` (`an event during a day` (Date 23 2 2026)) (`the start of a day` (Date 3 3 2026)) EQUALS `an event during a day` (Date 23 2 2026)
+#ASSERT `the earlier of two starts` (`an event during a day` (Date 4 3 2026)) (`the start of a day` (Date 3 3 2026)) EQUALS `the start of a day` (Date 3 3 2026)
+#ASSERT `the earliest of` (Date 1 1 2030) (LIST (Date 5 3 2026), (Date 2 3 2026), (Date 9 3 2026)) EQUALS Date 2 3 2026
+#ASSERT `the latest of` (Date 1 1 2000) (LIST (Date 5 3 2026), (Date 2 3 2026), (Date 9 3 2026)) EQUALS Date 9 3 2026
+
+§ `B. The completeness check period (9. BImSchV section 7(1) sentences 1 and 2; BImSchG section 10a(4) no. 1)`
+
+-- K1 to K4: a filing on 28, 29, 30 or 31 January 2026 has the one-month period end on Saturday 28 February, so on Monday 2 March.
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 29 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 30 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 31 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+-- K5: 2028 is a leap year.
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 31 1 2028) FALSE) `the holidays of the cases` EQUALS Date 29 2 2028
+-- K6, K8, K9.
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 31 3 2026) FALSE) `the holidays of the cases` EQUALS Date 30 4 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 31 5 2026) FALSE) `the holidays of the cases` EQUALS Date 30 6 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 30 4 2026) FALSE) `the holidays of the cases` EQUALS Date 1 6 2026
+-- K7: Easter Monday ends the period one working day later; with no holiday list the Monday is a working day.
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 6 3 2026) FALSE) `the holidays of the cases` EQUALS Date 7 4 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 6 3 2026) FALSE) `no holidays` EQUALS Date 6 4 2026
+-- A wind turbine outside an acceleration area has the same one-month period.
+#ASSERT `the completeness check period ends on` `a wind turbine outside an acceleration area` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT NOT (`the thirty day check period of section 10a(4) applies` `a wind turbine outside an acceleration area`)
+#ASSERT `the thirty day check period of section 10a(4) applies` `a wind turbine in an acceleration area`
+#ASSERT NOT (`the thirty day check period of section 10a(4) applies` `the small-plant flag without the Directive`)
+-- T1 to T3: in an acceleration area the period is 30 days, the day of the filing not counted.
+#ASSERT `the completeness check period ends on` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` EQUALS Date 3 3 2026
+#ASSERT `the completeness check period ends on` `a wind turbine in an acceleration area` (`a filing received on` (Date 31 1 2026) FALSE) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT `the completeness check period ends on` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 4 2026) FALSE) `the holidays of the cases` EQUALS Date 4 5 2026
+-- Day 30 is in time and day 31 is not: on Tuesday 3 March 2026 the authority is still in time, on Wednesday 4 March the period has ended.
+#ASSERT NOT (`the completeness check period has ended by` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` (Date 3 3 2026))
+#ASSERT `the completeness check period has ended by` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` (Date 4 3 2026)
+-- T4: the two week extension does not exist in an acceleration area.
+#ASSERT `the completeness check period ends on` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) TRUE) `the holidays of the cases` EQUALS Date 3 3 2026
+#ASSERT NOT (`the two week extension of the check counts` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) TRUE))
+#ASSERT `the two week extension of the check counts` `a wind turbine outside an acceleration area` (`a filing received on` (Date 1 2 2026) TRUE)
+-- E1 to E3: the extension of two weeks runs from the end of the old period.
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) TRUE) `the holidays of the cases` EQUALS Date 16 3 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) TRUE) `the holidays of the cases and 2 March` EQUALS Date 17 3 2026
+#ASSERT `the completeness check period ends on` `a plain formal application` (`a filing received on` (Date 17 6 2026) TRUE) `the holidays of the cases` EQUALS Date 31 7 2026
+-- The period has ended the day after its last day, not on it.
+#ASSERT NOT (`the completeness check period has ended by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` (Date 2 3 2026))
+#ASSERT `the completeness check period has ended by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` (Date 3 3 2026)
+-- C1 and C2: the date by which the authority must confirm completeness, or ask for what is missing (section 10a(4) no. 2): 45 days outside an acceleration area, 30 inside; no such date for a plant outside the Directive.
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `a wind turbine outside an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` EQUALS JUST (Date 18 3 2026)
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` EQUALS JUST (Date 3 3 2026)
+#ASSERT `the authority must confirm completeness, or ask for the missing documents, by` `a plain formal application` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` EQUALS NOTHING
+-- A first request on Monday 2 March is in time where the date is Tuesday 3 March, on Wednesday 4 March it is not, and the text sets no date for a plant outside the Directive.
+#ASSERT `the first request for documents came in time` `a wind turbine in an acceleration area` (`a filing with a request after` (Date 1 2 2026) (Date 2 3 2026) 1 EMPTY) `the holidays of the cases` EQUALS JUST TRUE
+#ASSERT `the first request for documents came in time` `a wind turbine in an acceleration area` (`a filing with a request after` (Date 1 2 2026) (Date 4 3 2026) 1 EMPTY) `the holidays of the cases` EQUALS JUST FALSE
+#ASSERT `the first request for documents came in time` `a plain formal application` (`a filing with a request after` (Date 1 2 2026) (Date 4 3 2026) 1 EMPTY) `the holidays of the cases` EQUALS NOTHING
+#ASSERT `the first request for documents came in time` `a wind turbine in an acceleration area` (`a filing received on` (Date 1 2 2026) FALSE) `the holidays of the cases` EQUALS NOTHING
+
+§ `C. When the decision period starts (9. BImSchV section 7(1) sentence 4; BImSchG section 10a(4))`
+
+-- S1: no request: the period starts with the beginning of the day after the check period ends.
+#ASSERT `when the decision period starts` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (`the start of a day` (Date 3 3 2026))
+-- S2: three documents asked for, arriving on Monday 2 March, Thursday 12 March and Monday 16 March: the period starts with the last of them.
+#ASSERT `when the decision period starts` `a plain formal application` `the filing of series S2` `the holidays of the cases` `the taken reading` EQUALS JUST (`an event during a day` (Date 16 3 2026))
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` `the filing of series S2` `the holidays of the cases` `the taken reading` EQUALS JUST (Date 16 10 2026)
+-- S3: the other reading, from the first arrival.
+#ASSERT `when the decision period starts` `a plain formal application` `the filing of series S2` `the holidays of the cases` `the other reading` EQUALS JUST (`an event during a day` (Date 2 3 2026))
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` `the filing of series S2` `the holidays of the cases` `the other reading` EQUALS JUST (Date 2 10 2026)
+-- S4: only two of three documents have arrived: on the taken reading the period has not started and has no end; on the other reading it has started.
+#ASSERT `when the decision period starts` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026), (Date 12 3 2026))) `the holidays of the cases` `the taken reading` EQUALS NOTHING
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026), (Date 12 3 2026))) `the holidays of the cases` `the taken reading` EQUALS NOTHING
+#ASSERT `when the decision period starts` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026), (Date 12 3 2026))) `the holidays of the cases` `the other reading` EQUALS JUST (`an event during a day` (Date 2 3 2026))
+-- Nothing has arrived: no start on either reading.
+#ASSERT `when the decision period starts` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 EMPTY) `the holidays of the cases` `the other reading` EQUALS NOTHING
+-- S5 to S7, two filings on the same facts that differ only in the order of events: the check period ends on Tuesday 3 March 2026.
+-- S6: the request is answered in full before that, on Monday 2 March: the period starts earlier.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 1 (LIST (Date 2 3 2026))) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 10 2026)
+-- S5: answered after it, on Friday 6 March.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 1 (LIST (Date 6 3 2026))) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 6 10 2026)
+-- S7: no request at all: the period starts on Wednesday 4 March and its end, Saturday 3 October (a holiday), moves to Monday 5 October.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing received on` (Date 3 2 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 5 10 2026)
+-- S8: a document asked for in a later request moves nothing under section 7(1) sentence 4; it moves the date of completeness (section 7(2) sentence 4).
+#ASSERT `when the decision period starts` `a plain formal application` `the filing of series S8` `the holidays of the cases` `the taken reading` EQUALS JUST (`an event during a day` (Date 16 3 2026))
+#ASSERT `the date of completeness` `the filing of series S8` EQUALS JUST (Date 30 3 2026)
+#ASSERT `the date of completeness` `the filing of series S2` EQUALS JUST (Date 16 3 2026)
+#ASSERT `the date of completeness` (`a filing received on` (Date 3 2 2026) FALSE) EQUALS JUST (Date 3 2 2026)
+#ASSERT `the date of completeness` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026))) EQUALS NOTHING
+-- S9: for a plant within the Directive the period starts at the latest with the confirmation of completeness. Confirmed on Monday 23 February, before the start of Tuesday 3 March: the earlier start wins.
+#ASSERT `when the decision period starts` `a wind turbine outside an acceleration area` (`a filing confirmed complete after` (Date 2 2 2026) (Date 23 2 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (`an event during a day` (Date 23 2 2026))
+#ASSERT `the decision period ends, before any extension, on` `a wind turbine outside an acceleration area` (`a filing confirmed complete after` (Date 2 2 2026) (Date 23 2 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 23 9 2026)
+-- S10: confirmed on Wednesday 4 March, after the ordinance's start of Tuesday 3 March: that start is earlier and stays.
+#ASSERT `when the decision period starts` `a wind turbine outside an acceleration area` (`a filing confirmed complete after` (Date 2 2 2026) (Date 4 3 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (`the start of a day` (Date 3 3 2026))
+#ASSERT `the decision period ends, before any extension, on` `a wind turbine outside an acceleration area` (`a filing confirmed complete after` (Date 2 2 2026) (Date 4 3 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 10 2026)
+-- Outside the Directive a confirmation changes nothing.
+#ASSERT `when the decision period starts` `a plain formal application` (`a filing confirmed complete after` (Date 2 2 2026) (Date 23 2 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (`the start of a day` (Date 3 3 2026))
+-- A confirmation while documents asked for are still outstanding: the start is the confirmation.
+#ASSERT `when the decision period starts` `a wind turbine outside an acceleration area` `the filing of the confirmation with documents outstanding` `the holidays of the cases` `the taken reading` EQUALS JUST (`an event during a day` (Date 20 2 2026))
+
+§ `D. How long the decision period is, and where it ends (BImSchG sections 10(6a), 10a(6), 16(3), 19)`
+
+-- Which procedure: formal unless a regulation provides for the simplified one, the applicant did not ask for the formal one, and section 19(4) does not bar it.
+#ASSERT `the kind of procedure` TRUE FALSE FALSE EQUALS `simplified procedure`
+#ASSERT `the kind of procedure` TRUE TRUE FALSE EQUALS `formal procedure`
+#ASSERT `the kind of procedure` FALSE FALSE FALSE EQUALS `formal procedure`
+#ASSERT `the kind of procedure` TRUE FALSE TRUE EQUALS `formal procedure`
+-- The length of the decision period.
+#ASSERT `the months of the decision period` `a plain formal application` EQUALS 7
+#ASSERT `the months of the decision period` `a plain simplified application` EQUALS 3
+#ASSERT `the months of the decision period` `a wind turbine outside an acceleration area` EQUALS 7
+#ASSERT `the months of the decision period` `a wind turbine in an acceleration area` EQUALS 7
+#ASSERT `the months of the decision period` `a repowering in an acceleration area` EQUALS 6
+#ASSERT `the months of the decision period` `a simplified repowering in an acceleration area` EQUALS 3
+#ASSERT `the months of the decision period` `the small-plant flag outside an acceleration area` EQUALS 7
+#ASSERT `the months of the decision period` `the small-plant flag without the Directive` EQUALS 7
+#ASSERT `the months of the decision period` `a substantial change` EQUALS 6
+#ASSERT `the months of the decision period` `a substantial change without public notice` EQUALS 3
+#ASSERT `the months of the decision period` `a substantial change in the simplified procedure` EQUALS 3
+#ASSERT `the special period of section 10a(6) applies` `a repowering in an acceleration area`
+#ASSERT NOT (`the special period of section 10a(6) applies` `a wind turbine in an acceleration area`)
+-- D1 and D2: filed Wednesday 28 January 2026: the start is Tuesday 3 March; seven months end on Friday 2 October, three on Tuesday 2 June.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 10 2026)
+#ASSERT `the decision period ends, before any extension, on` `a plain simplified application` (`a filing received on` (Date 28 1 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 6 2026)
+-- D3 and D4: filed Saturday 30 May 2026: the check ends Tuesday 30 June, the start is the 1st, and the seven months end on the day before 1 February.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing received on` (Date 30 5 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 1 2 2027)
+#ASSERT `the decision period ends, before any extension, on` `a plain simplified application` (`a filing received on` (Date 30 5 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 30 9 2026)
+-- D5: a substantial change filed Monday 30 March 2026: six months from Friday 1 May end Saturday 31 October, so Monday 2 November. Counted from the end of the check period as an event they would end on Friday 30 October.
+#ASSERT `the decision period ends, before any extension, on` `a substantial change` (`a filing received on` (Date 30 3 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 11 2026)
+-- D6: filed Tuesday 3 March 2026, with Good Friday and Easter Monday holidays: the check ends Tuesday 7 April, the start is Wednesday 8 April, the seven months end Saturday 7 November, so Monday 9 November.
+#ASSERT `the decision period ends, before any extension, on` `a plain formal application` (`a filing received on` (Date 3 3 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 9 11 2026)
+-- D7: the special period in an acceleration area for a plant within the Directive, filed Monday 30 March 2026: the check is 30 days, ending Wednesday 29 April, the start is Thursday 30 April, six months end Thursday 29 October, three months (simplified) Wednesday 29 July.
+#ASSERT `the decision period ends, before any extension, on` `a repowering in an acceleration area` (`a filing received on` (Date 30 3 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 29 10 2026)
+#ASSERT `the decision period ends, before any extension, on` `a simplified repowering in an acceleration area` (`a filing received on` (Date 30 3 2026) FALSE) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 29 7 2026)
+
+§ `E. Extending the decision period (BImSchG section 10(6a) sentences 2 to 4; section 10a(6) sentence 2)`
+
+-- X1: D1 extended by three months for the difficulty of the review, told on Monday 21 September 2026, before the old end of Friday 2 October: the new period starts Saturday 3 October and ends on the day before 3 January, a Saturday, so Monday 4 January 2027.
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) (Date 2 10 2026) EQUALS JUST TRUE
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 4 1 2027)
+-- X2: D4 (simplified) extended by three months: the old end is Wednesday 30 September, the new period starts on 1 October and ends on the day before 1 January.
+#ASSERT `the decision period ends on` `a plain simplified application` (`a filing received on` (Date 30 5 2026) FALSE) (`an extension of` 3 `reasons attributable to the applicant` (Date 15 9 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 31 12 2026)
+-- X3: two months, not three.
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 2 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 12 2026)
+-- No extension: the end is the end before any extension.
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `no extension` `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 10 2026)
+-- X4: more than three months is not within the text: the end stays.
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 4 `difficulty of the review` (Date 21 9 2026)) (Date 2 10 2026) EQUALS JUST FALSE
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 4 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` EQUALS JUST (Date 2 10 2026)
+-- X5: no ground stated: the text says nothing about an extension without reasons; the end is NOTHING.
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 3 `no ground stated` (Date 21 9 2026)) (Date 2 10 2026) EQUALS NOTHING
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `no ground stated` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` EQUALS NOTHING
+-- X6: the grounds differ by route. Exceptional circumstances are not a ground of section 10(6a); the difficulty of the review is not a ground of section 10a(6).
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 3 `exceptional circumstances` (Date 21 9 2026)) (Date 2 10 2026) EQUALS JUST FALSE
+#ASSERT `the first extension counts` `a repowering in an acceleration area` (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) (Date 29 10 2026) EQUALS JUST FALSE
+#ASSERT `the first extension counts` `a repowering in an acceleration area` (`an extension of` 3 `exceptional circumstances` (Date 21 9 2026)) (Date 29 10 2026) EQUALS JUST TRUE
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 1 `reasons attributable to the applicant` (Date 21 9 2026)) (Date 2 10 2026) EQUALS JUST TRUE
+-- X7: told after the old end (Monday 5 October): whether a period that has run out can still be extended is not in the text; NOTHING.
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 3 `difficulty of the review` (Date 5 10 2026)) (Date 2 10 2026) EQUALS NOTHING
+-- Told on the last day itself: in time.
+#ASSERT `the first extension counts` `a plain formal application` (`an extension of` 3 `difficulty of the review` (Date 2 10 2026)) (Date 2 10 2026) EQUALS JUST TRUE
+-- X8: a further extension is possible only on the applicant's application or with consent: with consent, two months more run from Tuesday 5 January 2027 and end Thursday 4 March 2027; without it the end stays Monday 4 January.
+`the extension of series X8` MEANS
+    `The extension of the decision period` WITH
+        `months the authority extended by` IS 3
+        `ground the authority gave` IS `difficulty of the review`
+        `the extension was told to the applicant on` IS Date 21 9 2026
+        `months of a further extension` IS 2
+        `the applicant applied for or agreed to the further extension` IS TRUE
+
+`the extension of series X8 without consent` MEANS
+    `The extension of the decision period` WITH
+        `months the authority extended by` IS 3
+        `ground the authority gave` IS `difficulty of the review`
+        `the extension was told to the applicant on` IS Date 21 9 2026
+        `months of a further extension` IS 2
+        `the applicant applied for or agreed to the further extension` IS FALSE
+
+#ASSERT `the further extension counts` `the extension of series X8`
+#ASSERT NOT (`the further extension counts` `the extension of series X8 without consent`)
+#ASSERT NOT (`the further extension counts` `no extension`)
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the extension of series X8` `the holidays of the cases` `the taken reading` EQUALS JUST (Date 4 3 2027)
+#ASSERT `the decision period ends on` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `the extension of series X8 without consent` `the holidays of the cases` `the taken reading` EQUALS JUST (Date 4 1 2027)
+
+§ `F. An overrun, and what follows it`
+
+-- D1 chain: the end is Friday 2 October 2026. On the last day the authority is in time; the next day the period is overrun.
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `no extension` `the holidays of the cases` `the taken reading` (Date 2 10 2026) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) `no extension` `the holidays of the cases` `the taken reading` (Date 3 10 2026) EQUALS JUST TRUE
+-- With the extension of X1 the end is Monday 4 January 2027.
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 3 10 2026) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 4 1 2027) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `difficulty of the review` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 5 1 2027) EQUALS JUST TRUE
+-- An extension whose validity the text does not answer (no ground stated): not overrun on or before the old end under either reading, overrun after the longest end under either, and open between.
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `no ground stated` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 2 10 2026) EQUALS JUST FALSE
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `no ground stated` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 3 10 2026) EQUALS NOTHING
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing received on` (Date 28 1 2026) FALSE) (`an extension of` 3 `no ground stated` (Date 21 9 2026)) `the holidays of the cases` `the taken reading` (Date 5 1 2027) EQUALS JUST TRUE
+-- A period that has not started (documents asked for are outstanding) cannot be overrun.
+#ASSERT `the decision period has been overrun by` `a plain formal application` (`a filing with a request after` (Date 3 2 2026) (Date 24 2 2026) 3 (LIST (Date 2 3 2026))) `no extension` `the holidays of the cases` `the taken reading` (Date 1 1 2030) EQUALS JUST FALSE
+-- The duty to tell the supervisory authority follows an overrun of the consultation period or the decision period; the completeness check carries no such sentence.
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the decision period` TRUE EQUALS JUST TRUE
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the decision period` FALSE EQUALS JUST FALSE
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the consultation period` TRUE EQUALS JUST TRUE
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the completeness check period` TRUE EQUALS NOTHING
+#ASSERT `the authority must tell its supervisory authority of an overrun of` `the completeness check period` FALSE EQUALS NOTHING
+-- Nothing in the texts deposited makes the permit granted, or the application refused, when the decision period is overrun.
+#ASSERT `the permit counts as granted because the decision period was overrun` TRUE EQUALS NOTHING
+#ASSERT `the permit counts as granted because the decision period was overrun` FALSE EQUALS NOTHING
+#ASSERT `the application counts as refused because the decision period was overrun` TRUE EQUALS NOTHING
+
+§ `G. The consultation of other authorities, and the date that fixes the law (BImSchG section 10(5); 9. BImSchV section 11)`
+
+-- Q1 to Q3.
+#ASSERT `the consultation period ends on` (Date 9 3 2026) `the holidays of the cases` EQUALS Date 9 4 2026
+#ASSERT `the consultation period ends on` (Date 3 4 2026) `the holidays of the cases` EQUALS Date 4 5 2026
+#ASSERT `the consultation period ends on` (Date 31 1 2026) `the holidays of the cases` EQUALS Date 2 3 2026
+#ASSERT `the consultation period ends on` (Date 29 5 2026) `the holidays of the cases` EQUALS Date 29 6 2026
+-- The request is to go out no later than the public notice.
+#ASSERT `the request went out no later than the public notice` (Date 2 3 2026) (Date 2 3 2026)
+#ASSERT NOT (`the request went out no later than the public notice` (Date 3 3 2026) (Date 2 3 2026))
+-- Section 10(5) sentence 4: with a silent authority and the applicant's application the law and facts of the end of the consultation period decide; in every other case the sentence fixes no date.
+#ASSERT `the law and facts of this date decide the application` (Date 9 3 2026) TRUE TRUE `the holidays of the cases` EQUALS JUST (Date 9 4 2026)
+#ASSERT `the law and facts of this date decide the application` (Date 9 3 2026) TRUE FALSE `the holidays of the cases` EQUALS NOTHING
+#ASSERT `the law and facts of this date decide the application` (Date 9 3 2026) FALSE TRUE `the holidays of the cases` EQUALS NOTHING
+#ASSERT `the law and facts of this date decide the application` (Date 9 3 2026) FALSE FALSE `the holidays of the cases` EQUALS NOTHING
+-- Species and habitat protection is left out of it unless the plant uses renewable energy: a wind turbine does.
+#ASSERT `that date also governs the interest` TRUE TRUE `species and habitat protection` TRUE EQUALS JUST TRUE
+#ASSERT `that date also governs the interest` TRUE TRUE `species and habitat protection` FALSE EQUALS JUST FALSE
+#ASSERT `that date also governs the interest` TRUE TRUE `any other interest` FALSE EQUALS JUST TRUE
+-- Military interests: the text points two ways (sentence 4 carves out only species and habitat protection, sentence 6 carves out military interests for the substitute statement); NOTHING.
+#ASSERT `that date also governs the interest` TRUE TRUE `military interests` TRUE EQUALS NOTHING
+#ASSERT `that date also governs the interest` FALSE TRUE `species and habitat protection` TRUE EQUALS NOTHING
+#ASSERT `that date also governs the interest` TRUE FALSE `any other interest` TRUE EQUALS NOTHING
+-- Section 12(2a) sentence 2.
+#ASSERT `the permit may be granted with a reservation of later conditions because of a late response` TRUE TRUE
+#ASSERT NOT (`the permit may be granted with a reservation of later conditions because of a late response` TRUE FALSE)
+#ASSERT NOT (`the permit may be granted with a reservation of later conditions because of a late response` FALSE TRUE)
+-- Section 20(1) sentence 2: a statement arriving after the end of the objection period (Wednesday 22 April 2026), or after the hearing where there was one, is left out of account unless an exception applies.
+#ASSERT NOT (`the statement of a consulted authority is left out of account` (Date 22 4 2026) (Date 22 4 2026) FALSE (Date 1 1 2000) FALSE FALSE FALSE)
+#ASSERT `the statement of a consulted authority is left out of account` (Date 23 4 2026) (Date 22 4 2026) FALSE (Date 1 1 2000) FALSE FALSE FALSE
+#ASSERT NOT (`the statement of a consulted authority is left out of account` (Date 23 4 2026) (Date 22 4 2026) FALSE (Date 1 1 2000) TRUE FALSE FALSE)
+#ASSERT NOT (`the statement of a consulted authority is left out of account` (Date 23 4 2026) (Date 22 4 2026) FALSE (Date 1 1 2000) FALSE TRUE FALSE)
+#ASSERT NOT (`the statement of a consulted authority is left out of account` (Date 23 4 2026) (Date 22 4 2026) FALSE (Date 1 1 2000) FALSE FALSE TRUE)
+-- With a hearing on Tuesday 5 May, the day of the hearing is the last day for a statement.
+#ASSERT NOT (`the statement of a consulted authority is left out of account` (Date 5 5 2026) (Date 22 4 2026) TRUE (Date 5 5 2026) FALSE FALSE FALSE)
+#ASSERT `the statement of a consulted authority is left out of account` (Date 6 5 2026) (Date 22 4 2026) TRUE (Date 5 5 2026) FALSE FALSE FALSE
+
+§ `H. The notice, the display, the objection period and the hearing (BImSchG section 10(3), (6), (8); 9. BImSchV sections 9, 14, 18, 20)`
+
+-- 9. BImSchV section 9(2): a week between the notice and the first day of display, counted from the day of publication.
+#ASSERT `the first day of display the ordinance expects` (Date 2 3 2026) EQUALS Date 9 3 2026
+#ASSERT `the notice keeps the gap of one week` (Date 2 3 2026) (Date 9 3 2026)
+#ASSERT NOT (`the notice keeps the gap of one week` (Date 2 3 2026) (Date 16 3 2026))
+-- P1 and P2: first day of display Monday 9 March 2026: the display ends Wednesday 8 April; objections until Wednesday 22 April; for a plant under the Industrial Emissions Directive one month from Thursday 9 April, so Friday 8 May.
+#ASSERT `the last day of display` (Date 9 3 2026) `the holidays of the cases` EQUALS Date 8 4 2026
+#ASSERT `the objection period ends on` (Date 9 3 2026) FALSE `the holidays of the cases` EQUALS Date 22 4 2026
+#ASSERT `the objection period ends on` (Date 9 3 2026) TRUE `the holidays of the cases` EQUALS Date 8 5 2026
+-- P3 and P4: first day Thursday 5 March: the display would end on Saturday 4 April; with the Easter holidays it ends Tuesday 7 April and objections Tuesday 21 April; with no holidays Monday 6 April and Monday 20 April.
+#ASSERT `the last day of display` (Date 5 3 2026) `the holidays of the cases` EQUALS Date 7 4 2026
+#ASSERT `the objection period ends on` (Date 5 3 2026) FALSE `the holidays of the cases` EQUALS Date 21 4 2026
+#ASSERT `the last day of display` (Date 5 3 2026) `no holidays` EQUALS Date 6 4 2026
+#ASSERT `the objection period ends on` (Date 5 3 2026) FALSE `no holidays` EQUALS Date 20 4 2026
+#ASSERT `the objection period ends on` (Date 5 3 2026) TRUE `the holidays of the cases` EQUALS Date 7 5 2026
+-- What becomes of an objection: in time, it is heard; late, excluded; one on a special private-law title goes to the ordinary courts in either case.
+#ASSERT `what becomes of the objection` (Date 22 4 2026) (Date 22 4 2026) FALSE EQUALS `heard in the procedure`
+#ASSERT `what becomes of the objection` (Date 23 4 2026) (Date 22 4 2026) FALSE EQUALS `excluded from the procedure`
+#ASSERT `what becomes of the objection` (Date 20 4 2026) (Date 22 4 2026) TRUE EQUALS `referred to the ordinary courts`
+#ASSERT `what becomes of the objection` (Date 25 4 2026) (Date 22 4 2026) TRUE EQUALS `referred to the ordinary courts`
+-- P5: a hearing can be held from the day after the objection period ends.
+#ASSERT `the earliest day of a hearing` (Date 22 4 2026) EQUALS Date 23 4 2026
+-- P6: the written explanation after a hearing is called off on Friday 15 May 2026.
+#ASSERT `the written explanation after a hearing is called off may be made until` (Date 15 5 2026) `the holidays of the cases` EQUALS Date 15 6 2026
+-- The online consultation period: seven days is a week, six is not.
+#ASSERT `the online consultation period is at least a week` (Date 2 3 2026) (Date 8 3 2026)
+#ASSERT NOT (`the online consultation period is at least a week` (Date 2 3 2026) (Date 7 3 2026))
+-- P7: the summary presentation, for a plant that needs an environmental impact assessment, if possible within a month of the end of the objection period or of the hearing.
+#ASSERT `the summary presentation is to be drawn up if possible by` (Date 22 4 2026) FALSE (Date 1 1 2000) `the holidays of the cases` EQUALS Date 22 5 2026
+#ASSERT `the summary presentation is to be drawn up if possible by` (Date 22 4 2026) TRUE (Date 5 5 2026) `the holidays of the cases` EQUALS Date 5 6 2026
+-- P8 and P9: the decision made public on Monday 18 May lies open two weeks from the next day and counts as served on Monday 1 June; made public on Monday 11 May the display ends on Whit Monday, so Tuesday 26 May.
+#ASSERT `the decision counts as served on third parties who made no objection on` (Date 18 5 2026) `the holidays of the cases` EQUALS Date 1 6 2026
+#ASSERT `the decision counts as served on third parties who made no objection on` (Date 11 5 2026) `the holidays of the cases` EQUALS Date 26 5 2026
+#ASSERT `the decision counts as served on third parties who made no objection on` (Date 15 5 2026) `the holidays of the cases` EQUALS Date 29 5 2026
+-- Section 10(7) sentence 2: electronic service on the applicant from 1 January 2028.
+#ASSERT NOT (`the decision must be served on the applicant electronically` (Date 31 12 2027))
+#ASSERT `the decision must be served on the applicant electronically` (Date 1 1 2028)
+
+§ `I. The applicant's own periods, and the early start (9. BImSchV section 20(2); BImSchG section 8a(1))`
+
+-- A3: the authority names Saturday 4 April 2026 as the last day without pointing to the weekend rule: the period ends Tuesday 7 April (Sunday, then Easter Monday). Pointing to the rule keeps Saturday.
+#ASSERT `the period the authority set ends on` (Date 4 4 2026) FALSE `the holidays of the cases` EQUALS Date 7 4 2026
+#ASSERT `the period the authority set ends on` (Date 4 4 2026) TRUE `the holidays of the cases` EQUALS Date 4 4 2026
+-- Section 20(2) sentence 2: the period ended on Tuesday 7 April; not supplied, the application should be refused from Wednesday 8 April; supplied on the last day it should not; an atypical case is for the authority.
+#ASSERT NOT (`the application should be refused for want of the documents` (Date 7 4 2026) FALSE (Date 1 1 2000) FALSE (Date 7 4 2026))
+#ASSERT `the application should be refused for want of the documents` (Date 7 4 2026) FALSE (Date 1 1 2000) FALSE (Date 8 4 2026)
+#ASSERT NOT (`the application should be refused for want of the documents` (Date 7 4 2026) TRUE (Date 7 4 2026) FALSE (Date 8 4 2026))
+#ASSERT `the application should be refused for want of the documents` (Date 7 4 2026) TRUE (Date 8 4 2026) FALSE (Date 9 4 2026)
+#ASSERT NOT (`the application should be refused for want of the documents` (Date 7 4 2026) FALSE (Date 1 1 2000) TRUE (Date 8 4 2026))
+-- A2: asked on Monday 9 March 2026, the period should not pass three months even when extended: Tuesday 9 June is the last day.
+#ASSERT `the period set stays within the three months the text expects` (Date 9 3 2026) (Date 9 6 2026) `the holidays of the cases`
+#ASSERT NOT (`the period set stays within the three months the text expects` (Date 9 3 2026) (Date 10 6 2026) `the holidays of the cases`)
+#ASSERT `the period set stays within the three months the text expects` (Date 9 3 2026) (Date 10 4 2026) `the holidays of the cases`
+-- A1: an application for an early start received on Monday 9 March 2026: the forecast is due within eight weeks, Monday 4 May.
+#ASSERT `the forecast decision on an early start is due by` (Date 9 3 2026) `the holidays of the cases` EQUALS Date 4 5 2026

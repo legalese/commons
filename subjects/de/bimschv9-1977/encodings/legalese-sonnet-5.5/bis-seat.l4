@@ -1,0 +1,500 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `bis-nouns`
+IMPORT `bis-periods`
+IMPORT `bis-law-check`
+IMPORT `bis-law-decision`
+IMPORT `bis-law-participation`
+IMPORT `bis-law-applicant`
+
+-- Seat layer: the applicant, the person or company applying for the permit. Target compiler: main.
+-- It asks the applicant's questions, takes plain facts as inputs (dates, counts, yes or no, a choice from a short list), builds the law layers' records internally and calls the law layers.
+-- It restates no rule. Every question has @export and every input an @desc worded from the applicant's seat.
+-- A field of a law-layer record that no question reads gets a fixed placeholder (a date of 1 January 2000, FALSE, 0 or an empty list), written at the call.
+-- Holidays are an input (a list of dates), because they differ by Land.
+-- Where the text names "erstmalig nachgeforderten Unterlagen" (9. BImSchV § 7(1) sentence 4) the questions answer on the reading "all the documents of the first request", and each such question has a twin for the other reading (NOTES.md, fork F3).
+
+GIVEN `the simplified procedure` IS A BOOLEAN
+      `a substantial change` IS A BOOLEAN
+      `public notice waived` IS A BOOLEAN
+      `within the Directive` IS A BOOLEAN
+      `in an acceleration area` IS A BOOLEAN
+      `a small plant or a repowering or a storage` IS A BOOLEAN
+GIVETH A `The application`
+`the application as I describe it` MEANS
+    `The application` WITH
+        `kind of procedure` IS (IF `the simplified procedure` THEN `simplified procedure` ELSE `formal procedure`)
+        `what it is for` IS (IF `a substantial change` THEN `a substantial change of an existing plant` ELSE `a new plant`)
+        `plant within Directive 2018/2001` IS `within the Directive`
+        `in an acceleration area` IS `in an acceleration area`
+        `repowering, a plant below 150 kilowatts, or a storage at the same site` IS `a small plant or a repowering or a storage`
+        `public notice and display are waived` IS `public notice waived`
+
+GIVEN `received` IS A DATE
+      `extended` IS A BOOLEAN
+      `asked` IS A BOOLEAN
+      `request made` IS A DATE
+      `documents named` IS A NUMBER
+      `first arrivals` IS A LIST OF DATE
+      `later arrivals` IS A LIST OF DATE
+      `confirmed` IS A BOOLEAN
+      `confirmed on` IS A DATE
+GIVETH A `The filing and what followed`
+`the filing as I describe it` MEANS
+    `The filing and what followed` WITH
+        `application and documents received on` IS `received`
+        `the authority extended the check by two weeks` IS `extended`
+        `the authority asked for more documents` IS `asked`
+        `the first request was made on` IS `request made`
+        `documents named in the first request` IS `documents named`
+        `arrivals of the documents named in the first request` IS `first arrivals`
+        `arrivals of documents asked for later or filed unasked` IS `later arrivals`
+        `the authority confirmed completeness` IS `confirmed`
+        `completeness was confirmed on` IS `confirmed on`
+
+GIVEN `months` IS A NUMBER
+      `ground` IS A `Ground for an extension`
+      `told on` IS A DATE
+      `further months` IS A NUMBER
+      `agreed` IS A BOOLEAN
+GIVETH A `The extension of the decision period`
+`the extension as I describe it` MEANS
+    `The extension of the decision period` WITH
+        `months the authority extended by` IS `months`
+        `ground the authority gave` IS `ground`
+        `the extension was told to the applicant on` IS `told on`
+        `months of a further extension` IS `further months`
+        `the applicant applied for or agreed to the further extension` IS `agreed`
+
+`the reading by all the documents` MEANS `from when all the documents of the first request have arrived`
+`the reading by the first document` MEANS `from when the first of them has arrived`
+
+-- The day the decision period begins to run, counted: the day after an event, or the day itself where the period starts with the beginning of a day.
+GIVEN `the start` IS A MAYBE `Start of a period`
+GIVETH A MAYBE DATE
+`the first day counted of` MEANS
+    CONSIDER `the start`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST `the period start` THEN JUST (`the first day that counts in a period that starts` `the period start`)
+
+§ `Which procedure applies to me`
+-- BImSchG § 19(1), (3) and (4); 9. BImSchV §§ 3 and 24
+
+@export Is my application decided in the formal procedure or in the simplified procedure? Answers one of the two, from § 19(1), (3) and (4) of the BImSchG.
+GIVEN
+    `a regulation under § 19(1) BImSchG provides for the simplified procedure for my plant`   IS A BOOLEAN @desc True if the regulation made under § 19(1) BImSchG (the Fourth Ordinance) provides for the simplified procedure for plants of your kind; false if not or if you do not know.
+    `I asked for the formal procedure instead`                                                IS A BOOLEAN @desc True if you asked the authority to decide in the formal procedure even though the simplified one is provided (§ 19(3) sentence 1 BImSchG; § 3 sentence 2 of the 9. BImSchV).
+    `the safety distance rule of § 19(4) BImSchG bars the simplified procedure`               IS A BOOLEAN @desc True if the plant is an operating area (Betriebsbereich) or part of one and the safety distance to neighbouring protected objects is undercut as § 19(4) BImSchG describes; false if not.
+GIVETH A `Kind of procedure`
+`which procedure applies to me` MEANS
+    `the kind of procedure` `a regulation under § 19(1) BImSchG provides for the simplified procedure for my plant` `I asked for the formal procedure instead` `the safety distance rule of § 19(4) BImSchG bars the simplified procedure`
+
+§ `The authority's completeness check`
+-- 9. BImSchV § 7(1) sentences 1 and 2; BImSchG § 10a(4) no. 1
+
+@export On what date does the authority's period for checking whether my application is complete end? Counts one month after receipt, or 30 days for a plant within Directive 2018/2001 in an acceleration area, moves a last day that falls on a weekend or holiday to the next working day, and adds two weeks if the authority extended.
+GIVEN
+    `my plant is within Directive 2018/2001`                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my application and documents were received on`                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the public holidays at the place of the authority`            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`on what date does the completeness check period end` MEANS
+    `the completeness check period ends on` (`the application as I describe it` FALSE FALSE FALSE `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` FALSE) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` FALSE (Date 1 1 2000) 0 EMPTY EMPTY FALSE (Date 1 1 2000)) `the public holidays at the place of the authority`
+
+@export Has the authority's period for checking whether my application is complete ended by the day I am asking about? Answers yes or no.
+GIVEN
+    `my plant is within Directive 2018/2001`                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my application and documents were received on`                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the public holidays at the place of the authority`            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+    `the day I am asking about`                                    IS A DATE @desc The day for which you want the answer, for example today.
+GIVETH A BOOLEAN
+`has the completeness check period ended` MEANS
+    `the completeness check period has ended by` (`the application as I describe it` FALSE FALSE FALSE `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` FALSE) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` FALSE (Date 1 1 2000) 0 EMPTY EMPTY FALSE (Date 1 1 2000)) `the public holidays at the place of the authority` `the day I am asking about`
+
+@export By what date must the authority confirm that my application is complete, or ask me for the missing documents? Answers a date for a plant within Directive 2018/2001 (45 days after receipt outside an acceleration area, 30 inside), and no date for any other plant.
+GIVEN
+    `my plant is within Directive 2018/2001`                     IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`   IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my application and documents were received on`              IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the public holidays at the place of the authority`          IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`by when must the authority confirm completeness or ask for the missing documents` MEANS
+    `the authority must confirm completeness, or ask for the missing documents, by` (`the application as I describe it` FALSE FALSE FALSE `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` FALSE) (`the filing as I describe it` `my application and documents were received on` FALSE FALSE (Date 1 1 2000) 0 EMPTY EMPTY FALSE (Date 1 1 2000)) `the public holidays at the place of the authority`
+
+@export Did the authority's first request for documents come in time? Answers yes or no for a plant within Directive 2018/2001, and no answer for any other plant.
+GIVEN
+    `my plant is within Directive 2018/2001`                     IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`   IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my application and documents were received on`              IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority asked me for more documents`                  IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                    IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the public holidays at the place of the authority`          IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE BOOLEAN
+`did the first request for documents come in time` MEANS
+    `the first request for documents came in time` (`the application as I describe it` FALSE FALSE FALSE `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` FALSE) (`the filing as I describe it` `my application and documents were received on` FALSE `the authority asked me for more documents` `the authority made its first request on` 0 EMPTY EMPTY FALSE (Date 1 1 2000)) `the public holidays at the place of the authority`
+
+@export On what date was my application complete? The day the last document needed for completeness reached the authority (§ 7(2) sentence 4 of the 9. BImSchV); no answer while documents it asked for are still outstanding.
+GIVEN
+    `my application and documents were received on`                                 IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                    IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                     IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                       IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                               IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`   IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                       IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`            IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                       IS A DATE @desc The day of that confirmation; any date if there was none.
+GIVETH A MAYBE DATE
+`on what date was my application complete` MEANS
+    `the date of completeness` (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`)
+
+§ `When my decision period starts and ends`
+-- BImSchG § 10(6a), § 10a(4) and (6), § 16(3); 9. BImSchV § 7(1) sentence 4. The answers read "erstmalig nachgeforderten Unterlagen" as all the documents of the first request; the two questions that follow each of them give the other reading.
+
+@export On what day does my decision period begin to run, counting that day? Answers a date, or no answer while documents the authority asked for are still outstanding. Reads "mit Eingang der erstmalig nachgeforderten Unterlagen" as the arrival of all the documents of the first request.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what day does my decision period begin to run` MEANS
+    `the first day counted of` (`when the decision period starts` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) `the public holidays at the place of the authority` `the reading by all the documents`)
+
+@export On what day would my decision period begin to run, counting that day, if the authority counts from the arrival of the first of the documents it asked for?
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what day would my decision period begin to run if the authority counts from the first document to arrive` MEANS
+    `the first day counted of` (`when the decision period starts` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) `the public holidays at the place of the authority` `the reading by the first document`)
+
+@export On what date does my decision period end, before any extension? Seven months for a new plant in the formal procedure, three in the simplified procedure, six for a substantial change or for the plants of § 10a(6) in an acceleration area; a last day on a weekend or holiday moves to the next working day.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what date does my decision period end before any extension` MEANS
+    `the decision period ends, before any extension, on` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) `the public holidays at the place of the authority` `the reading by all the documents`
+
+@export On what date would my decision period end, before any extension, if the authority counts from the arrival of the first of the documents it asked for?
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what date would my decision period end if the authority counts from the first document to arrive` MEANS
+    `the decision period ends, before any extension, on` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) `the public holidays at the place of the authority` `the reading by the first document`
+
+§ `Extending my decision period`
+-- BImSchG § 10(6a) sentences 2 to 4; § 10a(6) sentence 2. This group only arises if the authority has told me it is extending the decision period: a form can ask "Has the authority told you it is extending the decision period?" before showing it.
+
+@export Is the authority's extension of my decision period within what the text allows? Answers yes if it is once, by at most three months, on a ground the text names, and told to me before the old period ended; no if it exceeds three months or the ground is not one the text names for my kind of permit; no answer if no ground was given or the extension was told to me after the period had ended.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the number of months the authority extended the decision period by`                           IS A NUMBER @desc How many months the authority told you it was adding to the decision period; 0 if it did not extend.
+    `the ground the authority gave for the extension`                                              IS A `Ground for an extension` @desc The reason the authority gave: the difficulty of the review, reasons attributable to you, exceptional circumstances, or no ground stated.
+    `the authority told me of the extension on`                                                    IS A DATE @desc The day you were told of the extension; any date if there was none.
+    `the number of months of a further extension`                                                  IS A NUMBER @desc How many months a further extension adds; 0 if there was none.
+    `I applied for or agreed to the further extension`                                             IS A BOOLEAN @desc True if you asked for the further extension or agreed to it; false if not.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE BOOLEAN
+`is the authority's extension within the text` MEANS
+    CONSIDER `the decision period ends, before any extension, on` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) `the public holidays at the place of the authority` `the reading by all the documents`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST `the old end` THEN `the first extension counts` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the extension as I describe it` `the number of months the authority extended the decision period by` `the ground the authority gave for the extension` `the authority told me of the extension on` `the number of months of a further extension` `I applied for or agreed to the further extension`) `the old end`
+
+@export On what date does my decision period end, with the authority's extension? Answers the extended date if the extension is within the text, the old date if it is not, and no answer if the text does not say whether it counts.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the number of months the authority extended the decision period by`                           IS A NUMBER @desc How many months the authority told you it was adding to the decision period; 0 if it did not extend.
+    `the ground the authority gave for the extension`                                              IS A `Ground for an extension` @desc The reason the authority gave: the difficulty of the review, reasons attributable to you, exceptional circumstances, or no ground stated.
+    `the authority told me of the extension on`                                                    IS A DATE @desc The day you were told of the extension; any date if there was none.
+    `the number of months of a further extension`                                                  IS A NUMBER @desc How many months a further extension adds; 0 if there was none.
+    `I applied for or agreed to the further extension`                                             IS A BOOLEAN @desc True if you asked for the further extension or agreed to it; false if not.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what date does my decision period end with the extension` MEANS
+    `the decision period ends on` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) (`the extension as I describe it` `the number of months the authority extended the decision period by` `the ground the authority gave for the extension` `the authority told me of the extension on` `the number of months of a further extension` `I applied for or agreed to the further extension`) `the public holidays at the place of the authority` `the reading by all the documents`
+
+@export May the authority extend my decision period again? Answers yes only if I applied for or agreed to a further extension (§ 10(6a) sentence 4 of the BImSchG).
+GIVEN
+    `the number of months of a further extension`        IS A NUMBER @desc How many months a further extension adds; 0 if there was none.
+    `I applied for or agreed to the further extension`   IS A BOOLEAN @desc True if you asked for the further extension or agreed to it; false if not.
+GIVETH A BOOLEAN
+`may the authority extend my decision period again` MEANS
+    `the further extension counts` (`the extension as I describe it` 0 `no ground stated` (Date 1 1 2000) `the number of months of a further extension` `I applied for or agreed to the further extension`)
+
+§ `If the authority is late`
+-- BImSchG § 10(6a) sentence 5; § 10(5) sentence 8. This group only arises once the decision period has run out: a form can ask "Has the authority passed the end of the decision period?" before showing it.
+
+@export Has the authority overrun my decision period by the day I am asking about? Answers yes or no, and no answer where the text does not say whether the authority's extension counts and the two readings differ.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the number of months the authority extended the decision period by`                           IS A NUMBER @desc How many months the authority told you it was adding to the decision period; 0 if it did not extend.
+    `the ground the authority gave for the extension`                                              IS A `Ground for an extension` @desc The reason the authority gave: the difficulty of the review, reasons attributable to you, exceptional circumstances, or no ground stated.
+    `the authority told me of the extension on`                                                    IS A DATE @desc The day you were told of the extension; any date if there was none.
+    `the number of months of a further extension`                                                  IS A NUMBER @desc How many months a further extension adds; 0 if there was none.
+    `I applied for or agreed to the further extension`                                             IS A BOOLEAN @desc True if you asked for the further extension or agreed to it; false if not.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+    `the day I am asking about`                                                                    IS A DATE @desc The day for which you want the answer, for example today.
+GIVETH A MAYBE BOOLEAN
+`has the authority overrun my decision period` MEANS
+    `the decision period has been overrun by` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) (`the extension as I describe it` `the number of months the authority extended the decision period by` `the ground the authority gave for the extension` `the authority told me of the extension on` `the number of months of a further extension` `I applied for or agreed to the further extension`) `the public holidays at the place of the authority` `the reading by all the documents` `the day I am asking about`
+
+@export Must the authority tell its supervisory authority that it has overrun my decision period? Yes if it has; § 10(6a) sentence 5 of the BImSchG.
+GIVEN
+    `the simplified procedure applies to my application`                                           IS A BOOLEAN @desc True if the authority is deciding your application in the simplified procedure of § 19 BImSchG (no public notice, no objections, no hearing); false for the formal procedure.
+    `my application is for a substantial change of an existing plant`                              IS A BOOLEAN @desc True if you apply for a permit to change an existing plant substantially (§ 16 BImSchG); false for a permit for a new plant.
+    `public notice and display are waived at my request`                                           IS A BOOLEAN @desc True only for an application for a substantial change where, at your request, the authority has decided to give no public notice and to display no documents (§ 16(2) BImSchG); otherwise false.
+    `my plant is within Directive 2018/2001`                                                       IS A BOOLEAN @desc True if the plant falls within the scope of Directive (EU) 2018/2001 on renewable energy; a wind turbine does (§ 10a(1) BImSchG).
+    `my plant is in an acceleration area for renewable energy`                                     IS A BOOLEAN @desc True if the project lies in an acceleration area for renewable energy within the meaning of Article 2, second paragraph, no. 9a of Directive (EU) 2018/2001; false if not or if you do not know.
+    `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`   IS A BOOLEAN @desc True if the project is the repowering of a renewable-energy plant, a new plant with a generating capacity below 150 kilowatts, or an energy storage at the same site (§ 10a(6) nos. 1 to 3 BImSchG).
+    `my application and documents were received on`                                                IS A DATE @desc The day your application and the documents that had to go with it reached the authority.
+    `the authority extended the completeness check by two weeks`                                   IS A BOOLEAN @desc True if the authority told you it was extending its completeness check by two weeks (§ 7(1) sentence 2 of the 9. BImSchV); false if not.
+    `the authority asked me for more documents`                                                    IS A BOOLEAN @desc True if the authority asked you to supplement the application or the documents (§ 7(1) sentence 3 of the 9. BImSchV); false if it did not.
+    `the authority made its first request on`                                                      IS A DATE @desc The day of the first request for more documents; any date if there was none.
+    `the number of documents the first request named`                                              IS A NUMBER @desc How many documents the first request asked for; 0 if there was no request.
+    `the dates on which the documents of the first request reached the authority`                  IS A LIST OF DATE @desc One date for each document of the first request that has reached the authority; an empty list if none has.
+    `the dates of documents asked for later or filed unasked`                                      IS A LIST OF DATE @desc One date for each document that reached the authority after a later request, or that you filed on your own initiative; an empty list if none.
+    `the authority confirmed in writing that my application is complete`                           IS A BOOLEAN @desc True if the authority has confirmed to you that the application and documents are complete (§ 7(2) of the 9. BImSchV; § 10a(4) BImSchG).
+    `the authority confirmed completeness on`                                                      IS A DATE @desc The day of that confirmation; any date if there was none.
+    `the number of months the authority extended the decision period by`                           IS A NUMBER @desc How many months the authority told you it was adding to the decision period; 0 if it did not extend.
+    `the ground the authority gave for the extension`                                              IS A `Ground for an extension` @desc The reason the authority gave: the difficulty of the review, reasons attributable to you, exceptional circumstances, or no ground stated.
+    `the authority told me of the extension on`                                                    IS A DATE @desc The day you were told of the extension; any date if there was none.
+    `the number of months of a further extension`                                                  IS A NUMBER @desc How many months a further extension adds; 0 if there was none.
+    `I applied for or agreed to the further extension`                                             IS A BOOLEAN @desc True if you asked for the further extension or agreed to it; false if not.
+    `the public holidays at the place of the authority`                                            IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+    `the day I am asking about`                                                                    IS A DATE @desc The day for which you want the answer, for example today.
+GIVETH A MAYBE BOOLEAN
+`must the authority tell its supervisory authority of the overrun` MEANS
+    CONSIDER `the decision period has been overrun by` (`the application as I describe it` `the simplified procedure applies to my application` `my application is for a substantial change of an existing plant` `public notice and display are waived at my request` `my plant is within Directive 2018/2001` `my plant is in an acceleration area for renewable energy` `my project is a repowering, a new plant below 150 kilowatts, or a storage at the same site`) (`the filing as I describe it` `my application and documents were received on` `the authority extended the completeness check by two weeks` `the authority asked me for more documents` `the authority made its first request on` `the number of documents the first request named` `the dates on which the documents of the first request reached the authority` `the dates of documents asked for later or filed unasked` `the authority confirmed in writing that my application is complete` `the authority confirmed completeness on`) (`the extension as I describe it` `the number of months the authority extended the decision period by` `the ground the authority gave for the extension` `the authority told me of the extension on` `the number of months of a further extension` `I applied for or agreed to the further extension`) `the public holidays at the place of the authority` `the reading by all the documents` `the day I am asking about`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST `it was overrun` THEN `the authority must tell its supervisory authority of an overrun of` `the decision period` `it was overrun`
+
+@export Does my application count as granted if the authority overruns the decision period? No answer: none of the texts deposited says so (the only deemed approvals in the BImSchG, in § 16b(7) and (8), are for amendments of a permit already granted).
+GIVETH A MAYBE BOOLEAN
+`does my permit count as granted if the authority overruns the decision period` MEANS
+    `the permit counts as granted because the decision period was overrun` TRUE
+
+@export Does my application count as refused if the authority overruns the decision period? No answer: none of the texts deposited says so.
+GIVETH A MAYBE BOOLEAN
+`does my application count as refused if the authority overruns the decision period` MEANS
+    `the application counts as refused because the decision period was overrun` TRUE
+
+§ `The other authorities, and the law that applies to my application`
+-- BImSchG § 10(5); 9. BImSchV § 11. This group arises in both procedures: § 19(2) BImSchG does not switch off § 10(5), and § 24 of the 9. BImSchV applies § 11 in the simplified procedure.
+
+@export On what date does the period for the other authorities to give their statements end? One month from the day the authority's request reached them.
+GIVEN
+    `the request to the other authorities reached them on`   IS A DATE @desc The day the permitting authority asked the other authorities for their statements; the authority must send the request no later than the public notice.
+    `the public holidays at the place of the authority`      IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`when does the consultation period end` MEANS
+    `the consultation period ends on` `the request to the other authorities reached them on` `the public holidays at the place of the authority`
+
+@export On what date are the law and the facts fixed for deciding my application? Answers the end of the consultation period if a consulted authority gave no statement within the month and I applied for the decision on that basis (§ 10(5) sentence 4 of the BImSchG); no answer otherwise.
+GIVEN
+    `the request to the other authorities reached them on`       IS A DATE @desc The day the permitting authority asked the other authorities for their statements; the authority must send the request no later than the public notice.
+    `a consulted authority gave no statement within the month`   IS A BOOLEAN @desc True if at least one authority that was asked for a statement gave none within one month.
+    `I applied for the decision to be made on that basis`        IS A BOOLEAN @desc True if you applied under § 10(5) sentence 4 BImSchG for the decision to be made on the law and facts at the end of the consultation period.
+    `the public holidays at the place of the authority`          IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A MAYBE DATE
+`on what date are the law and facts fixed for my application` MEANS
+    `the law and facts of this date decide the application` `the request to the other authorities reached them on` `a consulted authority gave no statement within the month` `I applied for the decision to be made on that basis` `the public holidays at the place of the authority`
+
+@export Does that date also govern species and habitat protection, or another interest I name? Species and habitat protection is included only for a renewable-energy plant or a plant making hydrogen from it; military interests are not answered, because the text points two ways.
+GIVEN
+    `a consulted authority gave no statement within the month`   IS A BOOLEAN @desc True if at least one authority that was asked for a statement gave none within one month.
+    `I applied for the decision to be made on that basis`        IS A BOOLEAN @desc True if you applied under § 10(5) sentence 4 BImSchG for the decision to be made on the law and facts at the end of the consultation period.
+    `the interest in question`                                   IS A `Interest at stake` @desc Species and habitat protection, military interests, or any other interest.
+    `my plant uses renewable energy or makes hydrogen from it`   IS A BOOLEAN @desc True for a wind turbine, a solar plant and the like, and for a plant making hydrogen from renewable energy.
+GIVETH A MAYBE BOOLEAN
+`does that date also govern the interest I name` MEANS
+    `that date also governs the interest` `a consulted authority gave no statement within the month` `I applied for the decision to be made on that basis` `the interest in question` `my plant uses renewable energy or makes hydrogen from it`
+
+§ `Notice, display, objections and the hearing`
+-- BImSchG § 10(3), (6), (8); 9. BImSchV §§ 9, 14, 20. This group only arises in the formal procedure: BImSchG § 19(2) and 9. BImSchV § 24 switch notice, display, objections and the hearing off in the simplified procedure, so a form can ask "Is your application decided in the formal procedure?" before showing it.
+
+@export On what date does the display of my application and documents end? One month from the first day the notice states, counting that day; a last day on a weekend or holiday moves to the next working day.
+GIVEN
+    `the first day of display stated in the notice`       IS A DATE @desc The first day on which the application and documents lie open, as the public notice states it.
+    `the public holidays at the place of the authority`   IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`on what date does the display end` MEANS
+    `the last day of display` `the first day of display stated in the notice` `the public holidays at the place of the authority`
+
+@export On what date does the period for objections end? Two weeks after the end of the display, or one month for a plant under the Industrial Emissions Directive.
+GIVEN
+    `the first day of display stated in the notice`          IS A DATE @desc The first day on which the application and documents lie open, as the public notice states it.
+    `my plant is under the Industrial Emissions Directive`   IS A BOOLEAN @desc True if the plant is one the Industrial Emissions Directive covers (it then has a one-month objection period); false for a wind turbine.
+    `the public holidays at the place of the authority`      IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`on what date does the objection period end` MEANS
+    `the objection period ends on` `the first day of display stated in the notice` `my plant is under the Industrial Emissions Directive` `the public holidays at the place of the authority`
+
+@export From what day can a hearing on the objections be held? The day after the objection period ends, and only on my application (§ 10(6) sentence 1 of the BImSchG).
+GIVEN
+    `the last day of the objection period`   IS A DATE @desc The last day on which objections may be made, as the public notice or § 10(3) BImSchG gives it.
+GIVETH A DATE
+`from what day can a hearing be held` MEANS
+    `the earliest day of a hearing` `the last day of the objection period`
+
+@export By what date is the authority to draw up the summary presentation of the environmental effects, if it can? One month after the end of the objection period, or after the hearing (§ 20(1a) sentence 3 of the 9. BImSchV); a plant that needs an environmental impact assessment only.
+GIVEN
+    `the last day of the objection period`                IS A DATE @desc The last day on which objections may be made, as the public notice or § 10(3) BImSchG gives it.
+    `a hearing was held`                                  IS A BOOLEAN @desc True if the authority held a hearing (Erörterungstermin) on the objections.
+    `the hearing was held on`                             IS A DATE @desc The day of the hearing; any date if there was none.
+    `the public holidays at the place of the authority`   IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`by when is the summary presentation to be drawn up if possible` MEANS
+    `the summary presentation is to be drawn up if possible by` `the last day of the objection period` `a hearing was held` `the hearing was held on` `the public holidays at the place of the authority`
+
+@export On what date does my permit count as served on third parties who made no objection, where the decision is made public instead of served? Two weeks of display from the day after the notice (§ 10(8) sentences 3 and 10 of the BImSchG).
+GIVEN
+    `the public notice of the decision was made on`       IS A DATE @desc The day the authority made the decision public (instead of serving it on everyone who objected).
+    `the public holidays at the place of the authority`   IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`on what date does the decision count as served on third parties` MEANS
+    `the decision counts as served on third parties who made no objection on` `the public notice of the decision was made on` `the public holidays at the place of the authority`
+
+§ `My own periods, and the early start`
+-- 9. BImSchV § 20(2) sentence 2; VwVfG § 31(3); BImSchG § 8a(1) sentence 2. The first three questions arise only if the authority has asked me to supplement the documents in a period it set; the last only if I applied for an early start.
+
+@export On what date does the period the authority set me for supplementing the documents end? The day it named, moved to the next working day if it falls on a weekend or holiday, unless the authority pointed to that rule when it named the day.
+GIVEN
+    `the last day the authority named`                                  IS A DATE @desc The day the authority named as the last day of the period it set you for supplementing the documents.
+    `the authority pointed to the weekend rule when it named the day`   IS A BOOLEAN @desc True if the authority named the day and told you, with a reference to § 31(3) VwVfG, that the day is the end of the period even if it falls on a weekend or holiday.
+    `the public holidays at the place of the authority`                 IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`on what date does the period the authority set me end` MEANS
+    `the period the authority set ends on` `the last day the authority named` `the authority pointed to the weekend rule when it named the day` `the public holidays at the place of the authority`
+
+@export Should the authority refuse my application because I did not supply the documents in the period it set? Answers yes if the period has ended without my supplying them and my case is not atypical (§ 20(2) sentence 2 of the 9. BImSchV: "soll").
+GIVEN
+    `the last day the authority named`                                  IS A DATE @desc The day the authority named as the last day of the period it set you for supplementing the documents.
+    `the authority pointed to the weekend rule when it named the day`   IS A BOOLEAN @desc True if the authority named the day and told you, with a reference to § 31(3) VwVfG, that the day is the end of the period even if it falls on a weekend or holiday.
+    `the public holidays at the place of the authority`                 IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+    `I supplied the documents`                                          IS A BOOLEAN @desc True if you have supplied what the authority asked for.
+    `I supplied the documents on`                                       IS A DATE @desc The day you supplied them; any date if you have not.
+    `my case is atypical`                                               IS A BOOLEAN @desc True if the authority has told you that your case is an atypical one in which it may go on without the documents; false if not.
+    `the day I am asking about`                                         IS A DATE @desc The day for which you want the answer, for example today.
+GIVETH A BOOLEAN
+`should the authority refuse my application for want of the documents` MEANS
+    `the application should be refused for want of the documents` (`the period the authority set ends on` `the last day the authority named` `the authority pointed to the weekend rule when it named the day` `the public holidays at the place of the authority`) `I supplied the documents` `I supplied the documents on` `my case is atypical` `the day I am asking about`
+
+@export Does the period the authority set me stay within the three months the text expects, even as extended? Answers yes or no (§ 20(2) sentence 2 of the 9. BImSchV: "soll").
+GIVEN
+    `the request to supplement was made known to me on`   IS A DATE @desc The day the authority told you of the request and of the period.
+    `the period as extended ends on`                      IS A DATE @desc The last day of the period after any extension the authority gave.
+    `the public holidays at the place of the authority`   IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A BOOLEAN
+`does the period the authority set me stay within three months` MEANS
+    `the period set stays within the three months the text expects` `the request to supplement was made known to me on` `the period as extended ends on` `the public holidays at the place of the authority`
+
+@export By what date must the authority decide whether a decision for me can be expected, so that I can begin early? Eight weeks after my application for an early start reached it (§ 8a(1) sentence 2 of the BImSchG).
+GIVEN
+    `my application for an early start was received on`   IS A DATE @desc The day your application for early start (§ 8a BImSchG) reached the authority.
+    `the public holidays at the place of the authority`   IS A LIST OF DATE @desc The dates that are public holidays at the authority's seat in the weeks in question (they differ by Land); an empty list if none falls near the end of a period.
+GIVETH A DATE
+`by when is the forecast on an early start due` MEANS
+    `the forecast decision on an early start is due by` `my application for an early start was received on` `the public holidays at the place of the authority`
