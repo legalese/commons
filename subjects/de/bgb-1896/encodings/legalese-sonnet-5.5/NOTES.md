@@ -155,8 +155,9 @@ The register is `registers/fork-register.json` (28 entries, validated against th
 Every taken reading below is **taken by Claude 2026-11-29, no domain expert has reviewed it**.
 "Hand calculation, not run" (or "date arithmetic, not run in L4") marks a figure for another reading that the code has no switch for, so no test runs it; where a twin function runs the reading, the entry names the test.
 The code comments cite F6 for the maximum periods as a group (F6a to F6e here) and F9 for § 202(1).
+Each heading is the question the fork settles, one plain line; it is the first note of the entry in the register (the schema has no title field), and `Where` names the definition the fork sits at.
 
-### F1: the day that counts under section 193
+### F1: Is the last day of a limitation period moved off a Sunday or holiday?
 
 Provisions: BGB § 193; BGB § 188(2).
 Where: `vj-law-fristen.l4`, `the day that counts under section 193`.
@@ -171,7 +172,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 B1 (the claim of 2020 ends on Sunday 31 December 2023; the code does not shift it).
 Note: Hand calculation, not run: the code has no switch for this reading. Under shiftToWorkingDay the day would be Tuesday 2 January 2024: 1 January 2024 is a public holiday (A10 in the same file).
 
-### F2: the days from a day to a day that may be missing
+### F2: Are both end days of a suspension suspended days?
 
 Provisions: BGB § 203 sentence 1; BGB § 204(2) sentence 1; BGB § 205; BGB § 209.
 Where: `vj-law-stops.l4`, `the days from a day to a day that may be missing`.
@@ -190,7 +191,7 @@ Witness: tests-independent-other-readings.l4 (25 of the independent reader's ass
 Note: Under endDayDoesNotCount (not implemented) the same negotiations would suspend 30 days as well; hand calculation, not run: the code has no switch for it.
 Note: Independent testing (NOTES.md section 9): 25 of the 39 failures of the committed file of the independent tests belong to this fork, and the twin reproduces all 25; N06, which neither counting reproduces, is fork F2b.
 
-### F2b: the days from a day to a day that may be missing
+### F2b: Is the first day of a period that begins inside a suspension suspended?
 
 Provisions: BGB § 209; BGB § 187(2); BGB § 206.
 Where: `vj-law-stops.l4`, `the days from a day to a day that may be missing`.
@@ -207,7 +208,7 @@ Witness: tests-independent.l4 N06 (the author's last day 9 February 2028; a decl
 Witness: the independent F04 (a hindrance that begins before the window of the last six months and ends inside it, 1 May to 1 August 2026: the author's last day 31 January 2027, the encoding's 1 February 2027; the author asserted the near side only, and its assertions pass).
 Note: Hand calculation, not run: under firstDayOfThePeriodRuns the facts of J-twin 2c would end on 9 February 2028, 40 days after 31 December 2027, the independent reader's N06; the code has no switch for it.
 
-### F3: the days suspended by legal steps
+### F3: Are the six months after an action ends suspended days, or only a floor?
 
 Provisions: BGB § 204(2) sentence 1; BGB § 203 sentence 2; BGB § 209.
 Where: `vj-law-stops.l4`, `the days suspended by legal steps`.
@@ -223,7 +224,7 @@ Witness: vj-tests.l4 H2 (action brought 20 December 2024, final decision 15 Janu
 Note: Under sixMonthsAreFloor the claim would expire on 15 July 2025: the suspension would run 20 December 2024 to 15 January 2025 (27 days), the 12 remaining days would end on 27 January 2025, and the floor of six months after the decision is 15 July 2025. The comment on H2 says the same (hand calculation, not run).
 Note: The brief asked for this place to be checked: what section 204 says about the end of the suspension (six months after the end of the proceedings).
 
-### F4: the first day of the last six months of the period
+### F4: Is the last-six-months window counted with other suspensions, or on the calendar?
 
 Provisions: BGB § 206.
 Where: `vj-law-stops.l4`, `the first day of the last six months of the period`.
@@ -238,7 +239,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 J3 (negotiations of 31 days move the window; a hindrance 1 to 31 July 2024 then has no effect, one 1 to 31 August 2024 adds 31 days).
 Note: Hand calculation, not run: the code has no switch for this reading. Under lastSixMonthsOfStatutoryPeriod the window of that claim would begin 1 July 2024 whatever the negotiations did, so the July hindrance would count as well: 31 December 2024 + 31 + 31 days = 3 March 2025 (J1 counts 62 days to 3 March 2025).
 
-### F5: the day numbers before which negotiations keep the claim from expiring
+### F5: Do three months of delayed expiry follow negotiations held after the period expired?
 
 Provisions: BGB § 203 sentence 2.
 Where: `vj-law-stops.l4`, `the day numbers before which negotiations keep the claim from expiring`.
@@ -253,7 +254,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 G4 (negotiations 15 to 20 January 2025, after the last day 31 December 2024: the last day stays).
 Note: Hand calculation, not run: the code has no switch for this reading. Under everyNegotiation the claim would not be time-barred before 20 April 2025, three months after the refusal on 20 January 2025.
 
-### F6a: the maximum periods by statute
+### F6a: Does the ten-year maximum of § 199(4) reach claims with their own periods?
 
 Provisions: BGB § 199(4); BGB § 197(1); BGB § 196.
 Where: `vj-law-period.l4`, `the maximum periods by statute`.
@@ -271,7 +272,7 @@ Note: C5 (recurring benefits under a judgment) takes the regular period of 3 yea
 Note: The brief asked for the treatment of section 199(3) and its interaction with (1) and (3a) to be checked: F6a to F6e.
 Note: The code comments in vj-law-period.l4 and vj-tests.l4 cite "fork F6" for the maximum periods as a group: F6a to F6e here.
 
-### F6b: the maximum periods by statute
+### F6b: Does the 30-year maximum from the act also limit intentional injury claims?
 
 Provisions: BGB § 199(2); BGB § 197(1) no. 1.
 Where: `vj-law-period.l4`, `the maximum periods by statute`.
@@ -289,7 +290,7 @@ Note: An independent reader took onlyThirtyYearsFromArising (§ 197(1) no. 1 wit
 Note: The independent tests H11 to H13 pass only because their facts give an act day equal to the arising day; the frozen facts had none, and the encoding gave no answer to ten of their assertions.
 Note: Scope of subsection (2): the text names only life, body, health and freedom ("des Lebens, des Körpers, der Gesundheit oder der Freiheit"); sexual self-determination, which § 197(1) no. 1 names, is not in subsection (2). The encoding has one kind of claim for all five interests, so it applies the 30 years from the act to the sexual self-determination branch too (vj-law-period.l4, `the maximum periods by statute`); that is part of the reading bothThirtyYearsApply as taken, not a separate ruling. The alternative, not implemented: the act-based maximum reaches only the first four interests and a claim for injury to sexual self-determination has only § 197(1) no. 1 with § 200, thirty years from the arising, with no maximum and no day of the act needed (as under onlyThirtyYearsFromArising, but for that branch alone). It differs only where the harm arose after the act: act 1 May 1990, arose 1 May 2000 gives 1 May 2020 as encoded and 1 May 2030 on the alternative (hand calculation for that branch; the twin of this fork runs the same dates for the whole kind, vj-tests.l4 D2b). The independent tests H11 to H13 give the act day equal to the arising day and so do not tell the two apart.
 
-### F6c: the maximum periods by statute
+### F6c: Does a claim based on an inheritance keep its regular period under § 199(3a)?
 
 Provisions: BGB § 199(1); BGB § 199(3a); BGB § 199(4).
 Where: `vj-law-period.l4`, `the maximum periods by statute`.
@@ -305,7 +306,7 @@ Witness: vj-tests.l4 D3 (arose 1 March 1990; learned of 4 April 2021: 1 March 20
 Note: Hand calculation, not run: the code has no switch for this reading. Under thirtyYearsOnly the claim learned of in 2010 would end 1 March 2020, not 31 December 2013.
 Note: The brief asked for the interaction of section 199(1) with section 199(3a) to be checked.
 
-### F6d: the facts the maximum periods need are given
+### F6d: What does the encoding answer where the day of the act is not given?
 
 Provisions: BGB § 199(2); BGB § 199(3).
 Where: `vj-law-period.l4`, `the facts the maximum periods need are given`.
@@ -322,7 +323,7 @@ Note: Hand calculation, not run: the code has no switch for this reading. Under 
 Note: The brief asked for the treatment of section 199(3) to be checked: the two limbs and "Maßgeblich ist die früher endende Frist" are read as in vj-tests.l4 D1 and D2, the earliest of all the periods decides.
 Note: For intentional injury the encoding gives no answer where the day of the act is missing (the independent reader's first run: 10 assertions of H11 to H13 gave NOTHING); the twin of F6b reads § 197(1) no. 1 with § 200 alone and needs no day of the act.
 
-### F6e: Kind of claim
+### F6e: Can one claim be of two kinds, such as damages resting on an inheritance?
 
 Provisions: BGB § 199(3); BGB § 199(3a).
 Where: `vj-nouns.l4`, `Kind of claim`.
@@ -336,7 +337,7 @@ Why: Subsection (4) excludes the claims "nach den Absätzen 2 bis 3a" from the t
 Divergence: unassessed; status: resolved.
 Note: No test: the encoding has no combined kind; a claim is one of twelve kinds.
 
-### F7: the period after the new starts
+### F7: Does an acknowledgement after the last day start a new period?
 
 Provisions: BGB § 212(1); BGB § 214.
 Where: `vj-law-stops.l4`, `the period after the new starts`.
@@ -351,7 +352,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 I2 (acknowledgement on 1 March 2025, after the last day 31 December 2024: the last day stays).
 Note: Hand calculation, not run: the code has no switch for this reading. Under alsoAfterTheLastDay a new period of 36 months would run from that day, to 1 March 2028.
 
-### F7b: the period after the new starts
+### F7b: Does a new start also restart the maximum periods of § 199?
 
 Provisions: BGB § 212(1); BGB § 199.
 Where: `vj-law-stops.l4`, `the period after the new starts`.
@@ -367,7 +368,7 @@ Witness: vj-tests.l4 I5 (arose 15 March 2010, learned of 2 February 2019, acknow
 Witness: vj-tests.l4 I5b (acknowledgement 20 March 2020, after the maximum period ended on 15 March 2020: 15 March 2020).
 Note: Hand calculation, not run: the code has no switch for this reading. Under restartOnlyTheMainPeriod the claim of I5 would end on 15 March 2020, the end of the maximum period of section 199(4), which the acknowledgement would not have moved.
 
-### F7c: the period after the new starts
+### F7c: From which day does the new period run after a new start?
 
 Provisions: BGB § 212(1); BGB § 187(1); BGB § 199(1).
 Where: `vj-law-stops.l4`, `the period after the new starts`.
@@ -382,7 +383,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 I1 (part payment 15 June 2023: 15 June 2026).
 Note: Hand calculation, not run: the code has no switch for this reading. Under startsAtTheEndOfTheYear the new period would start with 1 January 2024 and end on 31 December 2026.
 
-### F8: the start of a period for the costs of enforcement
+### F8: From which day does the period for the costs of enforcement run?
 
 Provisions: BGB § 197(1) no. 6; BGB § 201.
 Where: `vj-law-period.l4`, `the start of a period for the costs of enforcement`.
@@ -399,7 +400,7 @@ Witness: vj-tests.l4 C4 (costs of enforcement, no title day: arising 5 May 2022,
 Witness: tests-independent.l4 T06 (the independent reader's scenario: 20 May 2054, satisfied).
 Note: Hand calculation, not run: under startsWithTheArisingOnly the facts of T06 end on 10 March 2054, the date the encoding gave before this fix.
 
-### F9: the agreement eases the period in advance for liability for intent
+### F9: Does 'im Voraus' mean before the claim arose, or before the period ran out?
 
 Provisions: BGB § 202(1).
 Where: `vj-law-period.l4`, `the agreement eases the period in advance for liability for intent`.
@@ -416,7 +417,7 @@ Witness: vj-tests.l4 F3 (the same agreement made 1 July 2020, after the claim ar
 Note: Hand calculation, not run: the code has no switch for this reading. Under beforeTheLastDay the agreement of F3 would also be forbidden for liability for intent, and the last day would be 31 December 2023.
 Note: The same entry records that a forbidden easing is taken to have no effect: the statutory period applies, as if there were no agreement (code comment at vj-law-period.l4, near `the agreement eases the period in advance for liability for intent`). For an agreement that shortens the period the other possible reading, effective as far as the law lets it be, gives the same answer, so no separate entry is kept.
 
-### F9c: a maximum period under any agreement
+### F9c: Does an agreed longer period also lift the maximum periods of § 199?
 
 Provisions: BGB § 202(2); BGB § 199.
 Where: `vj-law-period.l4`, `a maximum period under any agreement`.
@@ -433,7 +434,7 @@ Witness: vj-tests.l4 F4 (agreement of 60 months: 31 December 2025).
 Note: Hand calculation, not run: the code has no switch for this reading. Under maximaStay the claim of F5 would end 15 March 2030, the ten-year maximum of section 199(4).
 Note: An independent reader took maximaStay (its scenario G09: the agreement lengthens the regular period only and the ten-year maximum stays). Agreement of 240 months on a claim that arose and was learned of on 10 May 2024: that reading gives 10 May 2034, the encoding 10 May 2044 (vj-tests.l4 F4b). Its assertions of G09 that expect 10 May 2034 fail on the encoding and are declared expected failures; there is no twin for this reading.
 
-### F10: the length of the main period in months under an agreement
+### F10: What applies to an agreement of more than thirty years?
 
 Provisions: BGB § 202(2).
 Where: `vj-law-period.l4`, `the length of the main period in months under an agreement`.
@@ -451,7 +452,7 @@ Note: Under capAtThirtyYears the claim of F6 ends 15 March 2050, as for 360 mont
 Note: An independent reader took capAtThirtyYears as its primary reading (scenarios G07, G09): an agreement for 40 years on a claim to transfer land that arose on 15 March 2020 is cut back to 30 years: 15 March 2050. The encoding gives no answer. The twin function `the agreement cut back to thirty years` and the seat question "... if an agreement for more than thirty years is cut back to thirty years" give that date (vj-tests.l4 F6c, vj-cases-seat.l4 case X3); the independent reader's G07 (3 assertions) and the two assertions of G09 that hold on either reading of the maximum period are satisfied on the twin (tests-independent-other-readings.l4), and fail on the default in tests-independent.l4, where they are declared expected failures.
 Note: The words are "nicht über eine Verjährungsfrist von 30 Jahren ab dem gesetzlichen Verjährungsbeginn hinaus erschwert werden"; "nicht über ... hinaus" reads naturally as a cap, and the encoder kept notCovered only because the sentence does not say what then applies.
 
-### F11: the days suspended by a family relationship
+### F11: What does the count do where a child's date of birth is missing?
 
 Provisions: BGB § 207(1) sentence 2 no. 2.
 Where: `vj-law-stops.l4`, `the days suspended by a family relationship`.
@@ -465,7 +466,7 @@ Why: The seats do not ask the family facts (NOTES.md), so the choice only matter
 Divergence: unassessed; status: resolved.
 Note: No test for a missing date of birth: `the days suspended by a family relationship` leaves such a stretch out (vj-law-stops.l4). The seat layers do not ask section 207.
 
-### F12: the days the agreement moved the last day
+### F12: How are the days that one rule group moved the last day measured?
 
 Provisions: BGB § 209.
 Where: `vj-law-stops.l4`, `the days the agreement moved the last day`.
@@ -481,7 +482,7 @@ Witness: vj-tests.l4 G2b (negotiations 20 to 28 December 2024: 87 days for secti
 Note: Hand calculation, not run: the code has no switch for this reading. Taking the negotiations out alone, with the floor of sentence 2 left in, would move the last day by 0 days in G2, because the floor already holds it at 28 March 2025; that is why `the days negotiations moved the last day, counting the three months of section 203 sentence 2` exists beside the plain one.
 Note: No test has two suspensions on the same days in a leave-one-out figure, so the overlap case is untested.
 
-### F13: section 214(1) lets the debtor refuse performance on
+### F13: Before the time-bar, does the debtor's right to refuse answer no, or nothing?
 
 Provisions: BGB § 214(1); BGB § 214(2); BGB § 215; BGB § 216; BGB § 217.
 Where: `vj-law-effects.l4`, `section 214(1) lets the debtor refuse performance on`.
@@ -497,7 +498,7 @@ Witness: vj-tests.l4 K1 (before and on the last day: no answer), K3 (set-off bef
 Note: Hand calculation, not run: under falseBeforeTheTimeBar K1 would answer JUST FALSE on and before 31 December 2023.
 Note: Listed for the maintainer or a lawyer, as limit 3 of the grant ruling asks; the encoder has not ruled.
 
-### F14: the debtor can get back what he performed in carrying out the rescission
+### F14: What does § 218(2) mean by applying § 214(2) correspondingly?
 
 Provisions: BGB § 218(2); BGB § 214(2).
 Where: `vj-law-effects.l4`, `the debtor can get back what he performed in carrying out the rescission`.
@@ -511,7 +512,7 @@ Why: The text names no object for the corresponding application; the debtor's pe
 Divergence: unassessed; status: resolved.
 Note: vj-tests.l4 K6 (last assertions) checks what the code does; nothing in the sources says what the corresponding application is.
 
-### F15: the day number on which the needed days that count are used up
+### F15: Does a suspension move the end by a count of days or by calendar months?
 
 Provisions: BGB § 209; BGB § 188.
 Where: `vj-law-stops.l4`, `the day number on which the needed days that count are used up`.
@@ -526,7 +527,7 @@ Divergence: unassessed; status: resolved.
 Note: The calendar-month alternative was not computed.
 Note: vj-tests.l4 H1 checks the taken reading: 345 suspended days from 31 December 2024 give 11 December 2025.
 
-### F16: Legal step
+### F16: Is a step's requirement stated by the person, or counted by the encoding?
 
 Provisions: BGB § 204(1) nos. 4, 6a, 9, 12, 13, 14; BGB § 204(3).
 Where: `vj-nouns.l4`, `Legal step`.
@@ -543,7 +544,7 @@ Note: The independent reader could not write its scenarios C05(b) and C31 (a leg
 Note: A review on 2026-11-29 found the corrected description overstated: no. 4(b) has a requirement (the consent of the other side), and the one-month requirement of no. 9 attaches only to the alternative where the application is filed but not served; the seat descriptions, the comment at `Legal step` in vj-nouns.l4 and this entry now say so. What the answer assumes: the person puts the requirement, whichever it is, into the one condition and gives the right day (no. 9: the day of service if the application was served, the day of filing if not); the encoding has no input that says separately whether the application itself was served, and takes the person's answer. Not tested separately: the mechanism is the one H5 tests for no. 12, and no new input was added.
 Note: § 204(3) lists "Nr. 6a, 9, 12 und 13", but the deposited no. 6a (bgb-204.txt, line 13) contains no period or window, only the registration of the claim, so there is nothing in the deposited text for the cross-reference to attach to there; the deferred row of the coverage table says so.
 
-### F17: the floors under the period
+### F17: Does a delay of expiry under §§ 210 and 211 reach every running period?
 
 Provisions: BGB § 210; BGB § 211.
 Where: `vj-law-stops.l4`, `the floors under the period`.
@@ -557,7 +558,7 @@ Why: Sections 210 and 211 speak of "die Verjährung", not of one period; "oder" 
 Divergence: unassessed; status: resolved.
 Note: Two tests, vj-tests.l4 J6 and J7, check the floor on claims whose main period ends first. No test has a claim whose maximum period ends first and that also meets section 210 or 211, so the two readings are not told apart.
 
-### F18: the day number on which the needed days that count are used up
+### F18: Do suspensions also move the maximum periods of § 199?
 
 Provisions: BGB § 209; BGB § 199(2); BGB § 199(3); BGB § 199(4).
 Where: `vj-law-stops.l4`, `the day number on which the needed days that count are used up`.
@@ -572,7 +573,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 B7b (arose 15 March 2010, learned of 2 February 2019, negotiations 1 to 31 March 2019: 15 April 2020).
 Note: Hand calculation, not run: under suspensionOnlyTheMainPeriod the claim of B7b would end on 15 March 2020, the end of the ten-year maximum period, which the negotiations of 2019 would not have moved.
 
-### F19: the day the creditor knew or should have known
+### F19: Does gross negligence in not learning of the claim also start the period?
 
 Provisions: BGB § 199(1) no. 2.
 Where: `vj-law-period.l4`, `the day the creditor knew or should have known`.
@@ -587,7 +588,7 @@ Divergence: observable; status: resolved.
 Witness: vj-tests.l4 B5 (learned of: none; ought to have learned 1 July 2021: 31 December 2024) against B6 (neither: only the ten-year maximum, 15 March 2030).
 Note: Hand calculation, not run: the code has no switch for this reading. Under learnedOnly the claim of B5 would be in the situation of B6.
 
-### F20: the claim is time-barred on
+### F20: For a claim with no last day, is the answer 'no' or no answer?
 
 Provisions: BGB § 194(2); BGB § 203 sentence 1; BGB § 204(2).
 Where: `vj-law-effects.l4`, `the claim is time-barred on`.
