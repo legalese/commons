@@ -36,7 +36,7 @@ The first changes the date by a day, the second and the third decide whether the
 The module prefix is `vj` (Verjährung).
 The slug `bgb-1896` is the encoder's choice: it carries the year of the Code's Ausfertigung (the site gives 1896-08-18).
 The deposited text is the site's reading version of 2026-11-29, not the wording of the Neufassung of 2 January 2002, which `bgb-stand.txt` gives as the date the whole Code was last republished: § 204(1) no. 3 cites a Regulation of 12 December 2006 and no. 10a the Unternehmensstabilisierungs- und -restrukturierungsgesetz (`bgb-204.txt`, lines 6 and 18).
-The deposited material does not say when §§ 194 to 218 took their present structure, so the slug is the encoder's choice and someone else might file the same subject under another year; that is open question 15 in section 11.
+The deposited material does not say when §§ 194 to 218 took their present structure, so the slug is the encoder's choice and someone else might file the same subject under another year; that is open question 16 in section 11.
 
 ## 2. Sources
 
@@ -135,8 +135,8 @@ Every section in scope has a row, with its disposition: **encoded**, **inert** (
 | periods set elsewhere | the periods other statutes and other parts of the Code set (§ 197(1) is "soweit nicht ein anderes bestimmt ist") | out-of-scope | the kind `a claim whose period another provision sets` answers `NOTHING` | E2 | both |
 | § 187, footnote (`bgb-187.txt`, lines 4 and 5) | the site's footnote "Zur Anwendung vgl. § 31 Abs. 5 KVBG" | out-of-scope | it points to another statute's application of § 187; that statute is not in the deposit and was not read, and nothing in §§ 187 to 218 needs it | none | not asked |
 | § 188, footnote (`bgb-188.txt`, lines 5 and 6) | the site's footnote "Zur Anwendung vgl. § 31 Abs. 5 KVBG" | out-of-scope | the same footnote as for § 187; not read, and not needed | none | not asked |
-| § 204, footnotes (`bgb-204.txt`, lines 25 and 26) | the site's footnotes "Zur Anwendung vgl. Art. 65 § 204a BGBEG" and, for subsection (2) sentence 1, "Zur Anwendung vgl. § 204a Abs. 3 Satz 1" | out-of-scope | they name provisions that say how § 204 applies; those provisions are not in the deposit and were not read, so what they do is not encoded (see the next row) | none | not asked |
-| transitional law | which text of §§ 187 to 218 governs a claim that arose, or a step that was taken, before the present text | out-of-scope | the encoding applies today's text to every date; tests use arising dates in 1990 and 1998 (`vj-tests.l4` C3 and D3), so for such a claim the answer is the answer under today's text only; the transitional rules are not in the deposit (the § 204 footnote names some provisions and they were not read), and an agreement under § 202 can also fail under other law than the sections encoded | C3, D3 | both |
+| § 204, footnotes (`bgb-204.txt`, lines 25 and 26) | the site's footnotes "Zur Anwendung vgl. Art. 65 § 204a BGBEG" and, for subsection (2) sentence 1, "Zur Anwendung vgl. § 204a Abs. 3 Satz 1" | out-of-scope | they name two provisions of other texts (Art. 65 § 204a BGBEG and § 204a(3) sentence 1) that are not in the deposit and were not read; what they provide is not known here and is not encoded | none | not asked |
+| transitional law | which text of §§ 187 to 218 governs a claim that arose, or a step that was taken, before the present text | out-of-scope | the encoding applies today's text to every date; tests have arising days before 2002 (`vj-tests.l4` C2: 5 September 1990, D3: 1 March 1990, D1: 20 November 1996, E1 and E2: 1 January 1990; `tests-independent.l4` M01 and M02: 10 June 1995, M09: 1 March 1990) and days of the act before 2002 (`vj-tests.l4` C3: 1 October 1998, D1: 10 October 1995, D2b: 1 May 1990; `tests-independent.l4` M05 and M06: 1 June 1990), so for such a claim the answer is the answer under today's text only; rules on which text governs an older claim, if there are any, are not in the deposit, and the two provisions named in the § 204 footnote were not read; an agreement under § 202 can also fail under other law than the sections encoded | C2, C3, D1, D2b, D3, E1, E2 | both |
 
 **Counts by disposition:** encoded 32, inert 2, out-of-scope 7, deferred 1 (42 rows).
 The one deferred row is deferred because counting those windows needs the day each application was dealt with and the day the action was brought, which no seat asks and the brief (not deposited with the encoding) did not ask for; the stated fact carries the requirement meanwhile (fork F16).
@@ -528,7 +528,7 @@ Note: vj-tests.l4 H1 checks the taken reading: 345 suspended days from 31 Decemb
 
 ### F16: Legal step
 
-Provisions: BGB § 204(1) nos. 4, 9, 12, 13, 14; BGB § 204(3).
+Provisions: BGB § 204(1) nos. 4, 6a, 9, 12, 13, 14; BGB § 204(3).
 Where: `vj-nouns.l4`, `Legal step`.
 The text: "12. die Einreichung des Antrags bei einer Behörde, wenn die Zulässigkeit der Klage von der Vorentscheidung dieser Behörde abhängt und innerhalb von drei Monaten nach Erledigung des Gesuchs die Klage erhoben wird; dies gilt entsprechend für bei einem Gericht oder bei einer in Nummer 4 bezeichneten Streitbeilegungsstelle zu stellende Anträge, deren Zulässigkeit von der Vorentscheidung einer Behörde abhängt,"
 
@@ -906,21 +906,22 @@ Each is a place where the text did not settle the matter and the encoder took a 
 
 1. Does § 193 move the last day of a limitation period that falls on a Sunday, a holiday or a Saturday? (fork F1)
 2. Are the first and the last day of a suspension both suspended days, or does the day of the event that begins a suspension run as an ordinary day (the reading of the independent test author, available as the twin questions)? (fork F2)
-3. Are the six months after the end of proceedings (§ 204(2) sentence 1) part of the suspension, or a floor under the date as in § 203 sentence 2? (fork F3)
-4. Are "the last six months of the period" in § 206 counted on the period as it runs, with other suspensions, or on the calendar? (fork F4)
-5. Does the three-month rule of § 203 sentence 2 apply to negotiations held after the period expired? (fork F5)
-6. Which claims do the maximum periods of § 199(2) to (4) reach, and does § 199(2) also limit intentional injury under § 197(1) no. 1 (the independent author read § 197(1) no. 1 with § 200 alone, available as a twin)? (forks F6a, F6b)
-7. Does § 199(3a) replace the regular period for claims based on an inheritance, or only lift the outer limit from ten to thirty years? (fork F6c)
-8. What does § 199(3) give where the day of the act is not known? (fork F6d)
-9. Does a new start under § 212 restart the maximum periods too, can it follow the last day, and from which day does the new period run? (forks F7, F7b, F7c)
-10. What is "im Voraus" in § 202(1), does an agreement for more than ten years lift the maximum periods, and what applies to an agreement of more than 30 years: is it cut back to 30 years (the independent author's primary reading, available as a twin), void, or not answered? (forks F9, F9c, F10)
-11. Is "Nach Eintritt der Verjährung" in § 214(1) a gate that should answer "no" before the time-bar, or "not covered"? (fork F13)
-12. What is the corresponding application of § 214(2) that § 218(2) orders? (fork F14)
-13. Should the requirements § 204(1) attaches to nos. 4(b), 6a, 9, 12 and 13 (the consent of the other side, the registration of the claim, the service of the order within one month, the action within three months) be inputs of their own, and the windows of one and three months counted, with §§ 206, 210 and 211 applied to them under § 204(3)? (fork F16)
-14. For the costs of enforcement (§ 197(1) no. 6), is the enforceable cost decision the title that § 201 names, and where no day for it is given is the arising the start? (fork F8)
-15. The slug: is `bgb-1896` (the year of the Ausfertigung) or a later year the right name for a subject that encodes only these sections, whose deposited wording is the site's reading version of 2026-11-29 (the only other date the deposited material gives for the Code is its republication of 2 January 2002)? (no fork)
+3. Where a suspension is already in force when a period (or the window of § 206) begins, is the first day of the period a suspended day, or does the count start from the day after it (the independent author's convention)? (fork F2b)
+4. Are the six months after the end of proceedings (§ 204(2) sentence 1) part of the suspension, or a floor under the date as in § 203 sentence 2? (fork F3)
+5. Are "the last six months of the period" in § 206 counted on the period as it runs, with other suspensions, or on the calendar? (fork F4)
+6. Does the three-month rule of § 203 sentence 2 apply to negotiations held after the period expired? (fork F5)
+7. Which claims do the maximum periods of § 199(2) to (4) reach, and does § 199(2) also limit intentional injury under § 197(1) no. 1 (the independent author read § 197(1) no. 1 with § 200 alone, available as a twin)? (forks F6a, F6b)
+8. Does § 199(3a) replace the regular period for claims based on an inheritance, or only lift the outer limit from ten to thirty years? (fork F6c)
+9. What does § 199(3) give where the day of the act is not known? (fork F6d)
+10. Does a new start under § 212 restart the maximum periods too, can it follow the last day, and from which day does the new period run? (forks F7, F7b, F7c)
+11. What is "im Voraus" in § 202(1), does an agreement for more than ten years lift the maximum periods, and what applies to an agreement of more than 30 years: is it cut back to 30 years (the independent author's primary reading, available as a twin), void, or not answered? (forks F9, F9c, F10)
+12. Is "Nach Eintritt der Verjährung" in § 214(1) a gate that should answer "no" before the time-bar, or "not covered"? (fork F13)
+13. What is the corresponding application of § 214(2) that § 218(2) orders? (fork F14)
+14. Should the requirements § 204(1) attaches to nos. 4(b), 6a, 9, 12 and 13 (the consent of the other side, the registration of the claim, the service of the order within one month, the action within three months) be inputs of their own, and the windows of one and three months counted, with §§ 206, 210 and 211 applied to them under § 204(3)? (fork F16)
+15. For the costs of enforcement (§ 197(1) no. 6), is the enforceable cost decision the title that § 201 names, and where no day for it is given is the arising the start? (fork F8)
+16. The slug: is `bgb-1896` (the year of the Ausfertigung) or a later year the right name for a subject that encodes only these sections, whose deposited wording is the site's reading version of 2026-11-29 (the only other date the deposited material gives for the Code is its republication of 2 January 2002)? (no fork)
 
-**Where the text was unclear, in the order met:** § 193 on a limitation period; the days at each end of a suspension; § 204(2) on what ends; § 206 on which six months; § 199(3) and (3a) on how the periods combine; § 199(4) "Andere Ansprüche als die nach den Absätzen 2 bis 3a"; § 202(1) "im Voraus"; § 202(2), which says what cannot be done and not what then applies; § 212, on whether the maximum periods start again; § 214(1) as a grant; § 218(2), "entsprechende Anwendung" with no object named.
+**Where the text was unclear, in the order met:** § 193 on a limitation period; the days at each end of a suspension, and the first day of a period that begins inside one; § 204(2) on what ends; § 206 on which six months; § 199(3) and (3a) on how the periods combine; § 199(4) "Andere Ansprüche als die nach den Absätzen 2 bis 3a"; § 202(1) "im Voraus"; § 202(2), which says what cannot be done and not what then applies; § 212, on whether the maximum periods start again; § 214(1) as a grant; § 218(2), "entsprechende Anwendung" with no object named.
 
 ## 12. What was not done, and what was not checked
 
