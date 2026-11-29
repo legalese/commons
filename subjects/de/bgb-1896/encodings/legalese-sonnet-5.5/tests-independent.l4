@@ -1,0 +1,1798 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-law-effects`
+IMPORT `vj-seat-creditor`
+IMPORT `vj-seat-debtor`
+
+-- Independent tests for the BGB limitation encoding (sections 187 to 218).
+-- Written by a test author who had read only the brief and the deposited statute texts: the expected answers were fixed in a separate
+-- file (expected-answers.md, kept outside the repository; sha256 74b2d32da23687cfb10cec936a30403bbcc4715f26f585646321172f8cce6b32) before any module of this
+-- encoding was opened. Scenario ids (R01, M05, C13 ...) are that file's. Two scenarios (K14p, and the seat values of Q04 and Q05) and three facts (the act day
+-- of T01 and H11 to H13) were added after the first run; each is derived from the frozen answers and says so where it stands.
+-- Target compiler: main (build 98 or later): no REFUSE, no BECAUSE, dates as `Date day month year`, one #ASSERT per line, every NOT in brackets.
+--
+-- Tags on the assertion lines:
+--   ROBUST  holds under any reading of the open points of expected-answers.md K6 (which suspended days count; carried as days or recounted as calendar years):
+--           the dates sit five or more days (ten in the family cases) either side of the expected last day.
+--   EDGE    the exact day, worked with the convention K6 states (suspended days = end day minus first day); it can be one day off under the other counting.
+--   AMBIGUOUS-A / AMBIGUOUS-both  the text supports two readings (named in the comment); -both holds under both, -A asserts the primary reading only.
+-- An assertion that fails is a finding; none has been edited to fit an output.
+
+§ `Helpers: build the facts`
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      act IS A MAYBE DATE
+      learned IS A MAYBE DATE
+      grossly IS A MAYBE DATE
+      title IS A MAYBE DATE
+GIVETH A `Claim`
+`ita claim` MEANS
+    `Claim` WITH
+        `claim kind` IS k
+        `arose on` IS arose
+        `goes to forbearance` IS FALSE
+        `contravened on` IS NOTHING
+        `the harmful act happened on` IS act
+        `creditor learned of the circumstances and the debtor on` IS learned
+        `creditor would have learned without gross negligence on` IS grossly
+        `title came into being on` IS title
+        `future recurring benefits` IS FALSE
+        `grows from a crime that is not subject to limitation` IS FALSE
+        `family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      forbearance IS A BOOLEAN
+      contravened IS A MAYBE DATE
+      learned IS A MAYBE DATE
+      title IS A MAYBE DATE
+      recurring IS A BOOLEAN
+      crime IS A BOOLEAN
+      family IS A BOOLEAN
+GIVETH A `Claim`
+`ita claim with flags` MEANS
+    `Claim` WITH
+        `claim kind` IS k
+        `arose on` IS arose
+        `goes to forbearance` IS forbearance
+        `contravened on` IS contravened
+        `the harmful act happened on` IS NOTHING
+        `creditor learned of the circumstances and the debtor on` IS learned
+        `creditor would have learned without gross negligence on` IS NOTHING
+        `title came into being on` IS title
+        `future recurring benefits` IS recurring
+        `grows from a crime that is not subject to limitation` IS crime
+        `family claim to restore the state for the future or to consent to a genetic examination` IS family
+
+GIVEN ns IS A LIST OF `Negotiation`
+      ls IS A LIST OF `Legal step`
+      acks IS A LIST OF DATE
+      enf IS A LIST OF `Enforcement step`
+      refuse IS A LIST OF `Stretch of days`
+      fm IS A LIST OF `Stretch of days`
+      fam IS A LIST OF `Family stretch`
+      sd IS A MAYBE `Self-determination facts`
+      cap IS A MAYBE `Capacity facts`
+      est IS A MAYBE `Estate facts`
+GIVETH A `Events`
+`ita events` MEANS
+    `Events` WITH
+        `negotiations` IS ns
+        `legal steps` IS ls
+        `acknowledgements` IS acks
+        `enforcement steps` IS enf
+        `temporary refusal agreements` IS refuse
+        `hindrances by force majeure` IS fm
+        `family stretches` IS fam
+        `self-determination facts` IS sd
+        `capacity facts` IS cap
+        `estate facts` IS est
+
+GIVEN ns IS A LIST OF `Negotiation`
+GIVETH A `Events`
+`ita events negotiations` MEANS `ita events` ns EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY NOTHING NOTHING NOTHING
+
+GIVEN ls IS A LIST OF `Legal step`
+GIVETH A `Events`
+`ita events steps` MEANS `ita events` EMPTY ls EMPTY EMPTY EMPTY EMPTY EMPTY NOTHING NOTHING NOTHING
+
+GIVEN acks IS A LIST OF DATE
+GIVETH A `Events`
+`ita events acknowledgements` MEANS `ita events` EMPTY EMPTY acks EMPTY EMPTY EMPTY EMPTY NOTHING NOTHING NOTHING
+
+GIVEN enf IS A LIST OF `Enforcement step`
+GIVETH A `Events`
+`ita events enforcement` MEANS `ita events` EMPTY EMPTY EMPTY enf EMPTY EMPTY EMPTY NOTHING NOTHING NOTHING
+
+GIVEN refuse IS A LIST OF `Stretch of days`
+GIVETH A `Events`
+`ita events refusal agreements` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY refuse EMPTY EMPTY NOTHING NOTHING NOTHING
+
+GIVEN fm IS A LIST OF `Stretch of days`
+GIVETH A `Events`
+`ita events force majeure` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY EMPTY fm EMPTY NOTHING NOTHING NOTHING
+
+GIVEN fam IS A LIST OF `Family stretch`
+GIVETH A `Events`
+`ita events family` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY fam NOTHING NOTHING NOTHING
+
+GIVEN sd IS A `Self-determination facts`
+GIVETH A `Events`
+`ita events self-determination` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY (JUST sd) NOTHING NOTHING
+
+GIVEN cap IS A `Capacity facts`
+GIVETH A `Events`
+`ita events capacity` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY NOTHING (JUST cap) NOTHING
+
+GIVEN est IS A `Estate facts`
+GIVETH A `Events`
+`ita events estate` MEANS `ita events` EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY EMPTY NOTHING NOTHING (JUST est)
+
+GIVEN began IS A DATE
+      refused IS A MAYBE DATE
+GIVETH A `Negotiation`
+`ita negotiation` MEANS `Negotiation` WITH `negotiations began on` IS began, `one side refused to continue on` IS refused
+
+GIVEN kind IS A `Legal step kind`
+      taken IS A DATE
+      ended IS A MAYBE DATE
+      condition IS A BOOLEAN
+GIVETH A `Legal step`
+`ita legal step` MEANS
+    `Legal step` WITH
+        `step kind` IS kind
+        `step taken on` IS taken
+        `proceedings ended on` IS ended
+        `the item's own condition is met` IS condition
+
+GIVEN taken IS A DATE
+      applied IS A BOOLEAN
+      lifted IS A BOOLEAN
+      refused IS A BOOLEAN
+      withdrawn IS A BOOLEAN
+GIVETH A `Enforcement step`
+`ita enforcement step` MEANS
+    `Enforcement step` WITH
+        `enforcement step on` IS taken
+        `only applied for` IS applied
+        `lifted at the creditor's request or for want of the legal conditions` IS lifted
+        `application not granted` IS refused
+        `application withdrawn before the act` IS withdrawn
+
+GIVEN first IS A DATE
+      last IS A MAYBE DATE
+GIVETH A `Stretch of days`
+`ita stretch` MEANS `Stretch of days` WITH `from the day` IS first, `until the day` IS last
+
+GIVEN rel IS A `Relationship between debtor and creditor`
+      began IS A DATE
+      ended IS A MAYBE DATE
+      birth IS A MAYBE DATE
+GIVETH A `Family stretch`
+`ita family` MEANS
+    `Family stretch` WITH
+        `relationship` IS rel
+        `relationship began on` IS began
+        `relationship ended on` IS ended
+        `child's date of birth` IS birth
+
+GIVEN months IS A NUMBER
+      made IS A DATE
+      intent IS A BOOLEAN
+GIVETH A MAYBE `Agreement on the period`
+`ita agreement` MEANS
+    JUST (`Agreement on the period` WITH `agreement made on` IS made, `agreed months` IS months, `liability for intent` IS intent)
+
+§ `Helpers: ask the questions`
+
+-- TRUE only if the encoding answers, and says the claim is time-barred on the day. A missing answer is not a yes.
+GIVEN day IS A DATE
+      c IS A `Claim`
+      ag IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A BOOLEAN
+`ita barred` MEANS
+    CONSIDER `the claim is time-barred on` day c ag ev
+    WHEN JUST b THEN b
+    WHEN NOTHING THEN FALSE
+
+-- TRUE only if the encoding answers, and says the claim is not time-barred on the day. A missing answer is not a no.
+GIVEN day IS A DATE
+      c IS A `Claim`
+      ag IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A BOOLEAN
+`ita in time` MEANS
+    CONSIDER `the claim is time-barred on` day c ag ev
+    WHEN JUST b THEN (NOT b)
+    WHEN NOTHING THEN FALSE
+
+GIVEN expected IS A DATE
+      c IS A `Claim`
+      ag IS A MAYBE `Agreement on the period`
+      ev IS A `Events`
+GIVETH A BOOLEAN
+`ita last day` MEANS
+    CONSIDER `the last day of the claim` c ag ev
+    WHEN JUST last THEN last EQUALS expected
+    WHEN NOTHING THEN FALSE
+
+-- The seat functions take 28 or more positional inputs; these wrappers name every one of them, so a mis-wired seat shows in a result.
+-- The agreement-less call passes no agreement; stepKind is the kind of the first legal step.
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE DATE
+`ita creditor last day` MEANS
+    `what is the last day on which my claim is still in time` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE DATE
+`ita creditor first barred day` MEANS
+    `on what day may the debtor first refuse to perform because my claim is time-barred` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+      day IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ita creditor barred on` MEANS
+    `is my claim time-barred on a day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+        `the day I ask about` IS day
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`ita creditor negotiations shift` MEANS
+    `by how many days did my negotiations move the last day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`ita creditor steps shift` MEANS
+    `by how many days did my court action or other legal steps move the last day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`ita creditor acknowledgement shift` MEANS
+    `by how many days did the debtor's acknowledgement or part payment move the last day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`ita creditor agreement shift` MEANS
+    `by how many days did our agreement about the period move the last day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+      day IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ita debtor may refuse on` MEANS
+    `may I refuse to perform on a day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+        `the day I ask about` IS day
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+GIVETH A MAYBE DATE
+`ita debtor from which day` MEANS
+    `from which day may I refuse to perform` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+      day IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ita debtor get back on` MEANS
+    `can I get back what I give, acknowledge or secure on a day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the second day the debtor acknowledged the claim` IS NOTHING
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+        `the day I ask about` IS day
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+      day IS A DATE
+GIVETH A MAYBE DATE
+`ita debtor last day if I acknowledge` MEANS
+    `what would the last day be if I acknowledge the claim on a day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+        `the day I acknowledge the claim or make a part payment` IS day
+
+GIVEN k IS A `Kind of claim`
+      arose IS A DATE
+      learned IS A MAYBE DATE
+      ack1 IS A MAYBE DATE
+      stepKind IS A MAYBE `Legal step kind`
+      stepDay IS A MAYBE DATE
+      stepEnd IS A MAYBE DATE
+      negStart IS A MAYBE DATE
+      negEnd IS A MAYBE DATE
+      agDay IS A MAYBE DATE
+      agMonths IS A MAYBE NUMBER
+      day IS A DATE
+GIVETH A MAYBE NUMBER
+`ita debtor shift if I acknowledge` MEANS
+    `by how many days would my acknowledgement or part payment move the last day` WITH
+        `what the claim is for` IS k
+        `the day the claim arose` IS arose
+        `the claim is to refrain from something` IS FALSE
+        `the day of the contravention` IS NOTHING
+        `the day of the harmful act` IS NOTHING
+        `the day the creditor learned of the circumstances and the debtor` IS learned
+        `the day the creditor would have learned without gross negligence` IS NOTHING
+        `the day of the title` IS NOTHING
+        `the claim is for recurring benefits that fall due in future` IS FALSE
+        `the claim grows from a crime that is not subject to limitation` IS FALSE
+        `the claim is a family claim to restore the state for the future or to consent to a genetic examination` IS FALSE
+        `the day an agreement about the period was made` IS agDay
+        `the number of months the agreement fixes` IS agMonths
+        `the debtor's liability is liability for intent` IS FALSE
+        `the day negotiations began` IS negStart
+        `the day one side refused to continue the negotiations` IS negEnd
+        `the kind of the first legal step` IS stepKind
+        `the day of the first legal step` IS stepDay
+        `the day the first proceedings ended` IS stepEnd
+        `the condition of the first legal step is met` IS TRUE
+        `the kind of the second legal step` IS NOTHING
+        `the day of the second legal step` IS NOTHING
+        `the day the second proceedings ended` IS NOTHING
+        `the condition of the second legal step is met` IS TRUE
+        `the first day the debtor acknowledged the claim` IS ack1
+        `the day an agreement that the debtor may refuse for the time being began` IS NOTHING
+        `the day that agreement ended` IS NOTHING
+        `the day I acknowledge the claim or make a part payment` IS day
+
+
+§ `A. The regular period and the counting rules`
+
+-- R01: regular claim, arising and knowledge in the same year
+r01c MEANS `ita claim` `an ordinary claim with no special rule` (Date 15 3 2021) NOTHING (JUST (Date 15 3 2021)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING `no events`
+#ASSERT `ita in time` (Date 30 12 2024) r01c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2024) r01c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2025) r01c NOTHING `no events`
+#ASSERT `section 214(1) lets the debtor refuse performance on` (Date 1 1 2025) r01c NOTHING `no events` EQUALS (JUST TRUE)
+#ASSERT (NOT (`section 214(1) lets the debtor refuse performance on` (Date 31 12 2024) r01c NOTHING `no events` EQUALS (JUST TRUE)))
+
+-- R02: knowledge a year later
+r02c MEANS `ita claim` `an ordinary claim with no special rule` (Date 15 3 2021) NOTHING (JUST (Date 30 6 2022)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2025) r02c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 1 2025) r02c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2025) r02c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2026) r02c NOTHING `no events`
+
+-- R03: arising and knowledge on the last day of a year, and on the first day of the next
+r03a MEANS `ita claim` `an ordinary claim with no special rule` (Date 31 12 2021) NOTHING (JUST (Date 31 12 2021)) NOTHING NOTHING
+r03b MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 1 2022) NOTHING (JUST (Date 1 1 2022)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2024) r03a NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2024) r03a NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2025) r03a NOTHING `no events`
+#ASSERT `ita last day` (Date 31 12 2025) r03b NOTHING `no events`
+#ASSERT `ita in time` (Date 1 1 2025) r03b NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2025) r03b NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2026) r03b NOTHING `no events`
+
+-- R04: leap-day arising
+r04c MEANS `ita claim` `an ordinary claim with no special rule` (Date 29 2 2020) NOTHING (JUST (Date 30 11 2020)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2023) r04c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2023) r04c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2024) r04c NOTHING `no events`
+
+-- R05: knowledge years after arising, the ten-year maximum later
+r05c MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 6 2019) NOTHING (JUST (Date 2 2 2023)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2026) r05c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2026) r05c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2027) r05c NOTHING `no events`
+
+-- R06: the ten-year maximum wins over a late-starting regular period
+r06c MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 6 2010) NOTHING (JUST (Date 2 2 2022)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 10 6 2020) r06c NOTHING `no events`
+#ASSERT `ita in time` (Date 10 6 2020) r06c NOTHING `no events`
+#ASSERT `ita barred` (Date 11 6 2020) r06c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2022) r06c NOTHING `no events`
+
+-- R07: the creditor never learned and was not grossly negligent: only the maximum runs
+r07c MEANS `ita claim` `an ordinary claim with no special rule` (Date 15 9 2014) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 15 9 2024) r07c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2018) r07c NOTHING `no events`
+#ASSERT `ita in time` (Date 15 9 2024) r07c NOTHING `no events`
+#ASSERT `ita barred` (Date 16 9 2024) r07c NOTHING `no events`
+
+-- R08: gross negligence in not learning counts as knowledge
+r08c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 1 2015) NOTHING NOTHING (JUST (Date 1 4 2016)) NOTHING
+#ASSERT `ita last day` (Date 31 12 2019) r08c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2019) r08c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2020) r08c NOTHING `no events`
+
+-- R09: a claim to refrain: the contravention takes the place of the arising (section 199(5))
+r09c MEANS `ita claim with flags` `an ordinary claim with no special rule` (Date 1 1 2019) TRUE (JUST (Date 4 7 2022)) (JUST (Date 4 7 2022)) NOTHING FALSE FALSE FALSE
+r09d MEANS `ita claim with flags` `an ordinary claim with no special rule` (Date 1 1 2019) TRUE (JUST (Date 4 7 2022)) NOTHING NOTHING FALSE FALSE FALSE
+#ASSERT `ita last day` (Date 31 12 2025) r09c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2025) r09c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2026) r09c NOTHING `no events`
+-- R09b: the creditor never learned: only the maximum, ten years from the contravention (the arising day 1 January 2019 must not be used)
+#ASSERT `ita last day` (Date 4 7 2032) r09d NOTHING `no events`
+#ASSERT `ita in time` (Date 4 7 2032) r09d NOTHING `no events`
+#ASSERT `ita barred` (Date 5 7 2032) r09d NOTHING `no events`
+
+-- R10: a Saturday last day does not move (section 193 is for declarations and performances)
+r10c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 2 8 2015) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 2 8 2025) r10c NOTHING `no events`
+#ASSERT `ita in time` (Date 2 8 2025) r10c NOTHING `no events`
+#ASSERT `ita barred` (Date 3 8 2025) r10c NOTHING `no events`
+
+
+§ `B. Damages, the maxima and section 199(3a)`
+
+-- M01: negligent injury to health: the thirty-year maximum beats a late regular period
+m01c MEANS `ita claim` `damages for injury to life, body, health or freedom` (Date 10 6 1995) (JUST (Date 10 6 1995)) (JUST (Date 1 3 2024)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 10 6 2025) m01c NOTHING `no events`
+#ASSERT `ita in time` (Date 10 6 2025) m01c NOTHING `no events`
+#ASSERT `ita barred` (Date 11 6 2025) m01c NOTHING `no events`
+
+-- M02: same injury, creditor learned early
+m02c MEANS `ita claim` `damages for injury to life, body, health or freedom` (Date 10 6 1995) (JUST (Date 10 6 1995)) (JUST (Date 1 2 1996)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 1999) m02c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 1999) m02c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2000) m02c NOTHING `no events`
+
+-- M03: injury to health, never learned
+m03c MEANS `ita claim` `damages for injury to life, body, health or freedom` (Date 1 5 2000) (JUST (Date 1 5 2000)) NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 5 2030) m03c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2010) m03c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 5 2030) m03c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 5 2030) m03c NOTHING `no events`
+
+-- M04: other damages, act and arising together: ten years from arising
+m04c MEANS `ita claim` `other damages` (Date 1 5 2010) (JUST (Date 1 5 2010)) NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 5 2020) m04c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 5 2020) m04c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 5 2020) m04c NOTHING `no events`
+
+-- M05: other damages, latent: the thirty years from the act end first
+m05c MEANS `ita claim` `other damages` (Date 1 6 2015) (JUST (Date 1 6 1990)) NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 6 2020) m05c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 6 2020) m05c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 6 2020) m05c NOTHING `no events`
+
+-- M06: other damages, latent, learned early
+m06c MEANS `ita claim` `other damages` (Date 1 6 2015) (JUST (Date 1 6 1990)) (JUST (Date 1 3 2016)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2019) m06c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2019) m06c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2020) m06c NOTHING `no events`
+
+-- M07: a claim based on an inheritance: thirty years from arising, not ten
+m07c MEANS `ita claim` `a claim based on an inheritance, or needing knowledge of a disposition on death` (Date 1 3 2000) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 3 2030) m07c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2011) m07c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 3 2030) m07c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 3 2030) m07c NOTHING `no events`
+
+-- M08: an inheritance claim: the regular period still runs
+m08c MEANS `ita claim` `a claim based on an inheritance, or needing knowledge of a disposition on death` (Date 1 3 2000) NOTHING (JUST (Date 1 7 2019)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 12 2022) m08c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2022) m08c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2023) m08c NOTHING `no events`
+
+-- M09: late knowledge of an inheritance claim meets the thirty-year longstop first
+m09c MEANS `ita claim` `a claim based on an inheritance, or needing knowledge of a disposition on death` (Date 1 3 1990) NOTHING (JUST (Date 5 5 2024)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 3 2020) m09c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 3 2020) m09c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 3 2020) m09c NOTHING `no events`
+
+-- M10: a negligent violation of sexual self-determination is not in section 199(2): other damages
+m10c MEANS `ita claim` `other damages` (Date 10 3 2000) (JUST (Date 10 3 2000)) NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 10 3 2010) m10c NOTHING `no events`
+#ASSERT `ita in time` (Date 10 3 2010) m10c NOTHING `no events`
+#ASSERT `ita barred` (Date 11 3 2010) m10c NOTHING `no events`
+
+
+§ `C. Claims with a thirty-year period (section 197) and judgments (section 201)`
+
+-- T01: intentional injury to the body: thirty years from arising, no regular period
+t01c MEANS `ita claim` `damages for intentional injury to life, body, health, freedom or sexual self-determination` (Date 1 5 2000) (JUST (Date 1 5 2000)) (JUST (Date 2 5 2000)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 1 5 2030) t01c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2004) t01c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 5 2030) t01c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 5 2030) t01c NOTHING `no events`
+
+-- T02: a claim to hand over a thing owned
+t02c MEANS `ita claim` `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` (Date 9 9 2000) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 9 9 2030) t02c NOTHING `no events`
+#ASSERT `ita in time` (Date 9 9 2030) t02c NOTHING `no events`
+#ASSERT `ita barred` (Date 10 9 2030) t02c NOTHING `no events`
+
+-- T03: a claim established by a final judgment
+t03c MEANS `ita claim` `a claim established by a final judgment` (Date 1 1 2010) NOTHING NOTHING NOTHING (JUST (Date 15 8 2022))
+#ASSERT `ita last day` (Date 15 8 2052) t03c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2015) t03c NOTHING `no events`
+#ASSERT `ita in time` (Date 15 8 2052) t03c NOTHING `no events`
+#ASSERT `ita barred` (Date 16 8 2052) t03c NOTHING `no events`
+
+-- T04: an enforceable settlement made on a leap day
+t04c MEANS `ita claim` `a claim under an enforceable settlement or an enforceable deed` (Date 1 6 2019) NOTHING NOTHING NOTHING (JUST (Date 29 2 2020))
+#ASSERT `ita last day` (Date 28 2 2050) t04c NOTHING `no events`
+#ASSERT `ita in time` (Date 28 2 2050) t04c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 3 2050) t04c NOTHING `no events`
+
+-- T05: a claim fixed in an insolvency list
+t05c MEANS `ita claim` `a claim made enforceable by determination in insolvency proceedings` (Date 1 1 2020) NOTHING NOTHING NOTHING (JUST (Date 20 11 2024))
+#ASSERT `ita last day` (Date 20 11 2054) t05c NOTHING `no events`
+#ASSERT `ita in time` (Date 20 11 2054) t05c NOTHING `no events`
+#ASSERT `ita barred` (Date 21 11 2054) t05c NOTHING `no events`
+
+-- T06: [AMBIGUOUS] costs of compulsory enforcement: which day starts the thirty years
+t06c MEANS `ita claim` `a claim for the costs of enforcement` (Date 10 3 2024) NOTHING NOTHING NOTHING (JUST (Date 20 5 2024))
+-- Reading A (primary): the enforceable cost decision of 20 May 2024 is the title, last day 20 May 2054. Reading B: no event of its own, so section 200: arising 10 March 2024, last day 10 March 2054.
+#ASSERT `ita in time` (Date 31 12 2053) t06c NOTHING `no events`  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 21 5 2054) t06c NOTHING `no events`  -- AMBIGUOUS-both
+#ASSERT `ita in time` (Date 20 5 2054) t06c NOTHING `no events`  -- AMBIGUOUS-A
+#ASSERT `ita last day` (Date 20 5 2054) t06c NOTHING `no events`  -- AMBIGUOUS-A
+
+-- T07: [AMBIGUOUS] future recurring payments fixed by judgment: the three-year period and where it starts
+t07c MEANS `ita claim with flags` `a claim established by a final judgment` (Date 15 1 2030) FALSE NOTHING (JUST (Date 15 1 2030)) (JUST (Date 1 3 2026)) TRUE FALSE FALSE
+-- Reading A (primary): section 201 start at the instalment's arising, 15 January 2030, last day 15 January 2033. Reading B: section 199(1) year-end, last day 31 December 2033.
+#ASSERT `ita in time` (Date 31 12 2032) t07c NOTHING `no events`  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 1 1 2034) t07c NOTHING `no events`  -- AMBIGUOUS-both
+#ASSERT `ita last day` (Date 15 1 2033) t07c NOTHING `no events`  -- AMBIGUOUS-A
+#ASSERT `ita in time` (Date 15 1 2033) t07c NOTHING `no events`  -- AMBIGUOUS-A
+#ASSERT `ita barred` (Date 16 1 2033) t07c NOTHING `no events`  -- AMBIGUOUS-A
+
+-- T08: instalments already due at the judgment keep the thirty years
+t08c MEANS `ita claim` `a claim established by a final judgment` (Date 15 1 2025) NOTHING NOTHING NOTHING (JUST (Date 1 3 2026))
+#ASSERT `ita last day` (Date 1 3 2056) t08c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2030) t08c NOTHING `no events`
+#ASSERT `ita in time` (Date 1 3 2056) t08c NOTHING `no events`
+#ASSERT `ita barred` (Date 2 3 2056) t08c NOTHING `no events`
+
+-- T09: succession in possession (section 198): the time already run counts
+t09c MEANS `ita claim` `a claim to hand over a thing, from ownership or another real right or under sections 2018, 2130 and 2362` (Date 9 9 2000) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `the day to count from against the possessor` (Date 9 9 2000) (Date 1 1 2010) TRUE EQUALS (Date 9 9 2000)
+#ASSERT `ita last day` (Date 9 9 2030) t09c NOTHING `no events`
+#ASSERT `ita barred` (Date 10 9 2030) t09c NOTHING `no events`
+
+
+§ `D. Land claims and the start of other periods (sections 196, 200)`
+
+-- L01: a claim to transfer land
+l01c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 15 3 2015) NOTHING (JUST (Date 1 1 2020)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 15 3 2025) l01c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 12 2024) l01c NOTHING `no events`
+#ASSERT `ita in time` (Date 15 3 2025) l01c NOTHING `no events`
+#ASSERT `ita barred` (Date 16 3 2025) l01c NOTHING `no events`
+
+-- L02: land claim arising on a leap day
+l02c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 29 2 2020) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 28 2 2030) l02c NOTHING `no events`
+#ASSERT `ita in time` (Date 28 2 2030) l02c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 3 2030) l02c NOTHING `no events`
+
+-- L03: the price for land
+l03c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 31 10 2016) NOTHING (JUST (Date 1 1 2020)) NOTHING NOTHING
+#ASSERT `ita last day` (Date 31 10 2026) l03c NOTHING `no events`
+#ASSERT `ita in time` (Date 31 10 2026) l03c NOTHING `no events`
+#ASSERT `ita barred` (Date 1 11 2026) l03c NOTHING `no events`
+
+-- L04: a claim to cancel a right in land
+l04c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 10 7 2012) NOTHING NOTHING NOTHING NOTHING
+#ASSERT `ita last day` (Date 10 7 2022) l04c NOTHING `no events`
+#ASSERT `ita in time` (Date 10 7 2022) l04c NOTHING `no events`
+#ASSERT `ita barred` (Date 11 7 2022) l04c NOTHING `no events`
+
+
+§ `E. What is never time-barred (section 194(2))`
+
+-- I01: a family claim to restore the state for the future
+i01c MEANS `ita claim with flags` `an ordinary claim with no special rule` (Date 1 1 2000) FALSE NOTHING (JUST (Date 1 1 2000)) NOTHING FALSE FALSE TRUE
+#ASSERT `ita in time` (Date 1 1 2090) i01c NOTHING `no events`
+#ASSERT (NOT (`the claim is subject to limitation` i01c))
+
+-- I02: a claim from a crime that is not subject to limitation
+i02c MEANS `ita claim with flags` `an ordinary claim with no special rule` (Date 1 1 2000) FALSE NOTHING (JUST (Date 1 1 2000)) NOTHING FALSE TRUE FALSE
+#ASSERT `ita in time` (Date 1 1 2090) i02c NOTHING `no events`
+#ASSERT (NOT (`the claim is subject to limitation` i02c))
+#ASSERT (NOT (`is my claim subject to limitation at all` TRUE FALSE))
+#ASSERT (NOT (`is my claim subject to limitation at all` FALSE TRUE))
+#ASSERT `is my claim subject to limitation at all` FALSE FALSE
+
+
+§ `F. Negotiations (section 203) and the three-month rule`
+
+-- N01: short negotiations: the shift decides
+n01e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 1 3 2024) (JUST (Date 10 4 2024))))
+#ASSERT `ita in time` (Date 31 12 2024) r01c NOTHING n01e  -- ROBUST
+#ASSERT `ita in time` (Date 4 2 2025) r01c NOTHING n01e  -- ROBUST
+#ASSERT `ita barred` (Date 14 2 2025) r01c NOTHING n01e  -- ROBUST
+#ASSERT `ita in time` (Date 9 2 2025) r01c NOTHING n01e  -- EDGE
+#ASSERT `ita barred` (Date 10 2 2025) r01c NOTHING n01e  -- EDGE
+
+-- N02: the three-month floor binds
+n02e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 20 12 2024) (JUST (Date 28 12 2024))))
+#ASSERT `ita in time` (Date 20 1 2025) r01c NOTHING n02e  -- ROBUST
+#ASSERT `ita in time` (Date 20 3 2025) r01c NOTHING n02e  -- ROBUST
+#ASSERT `ita barred` (Date 5 4 2025) r01c NOTHING n02e  -- ROBUST
+#ASSERT `ita in time` (Date 28 3 2025) r01c NOTHING n02e  -- EDGE
+#ASSERT `ita barred` (Date 29 3 2025) r01c NOTHING n02e  -- EDGE
+
+-- N03: negotiations still going on: the claim cannot be time-barred
+n03e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 1 11 2024) NOTHING))
+#ASSERT `ita in time` (Date 15 11 2024) r01c NOTHING n03e
+#ASSERT `ita in time` (Date 1 6 2025) r01c NOTHING n03e
+#ASSERT `ita in time` (Date 1 1 2030) r01c NOTHING n03e
+
+-- N04: negotiations before the period begins do not move it
+n04c MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 2 2024) NOTHING (JUST (Date 10 2 2024)) NOTHING NOTHING
+n04e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 1 3 2024) (JUST (Date 1 5 2024))))
+#ASSERT `ita last day` (Date 31 12 2027) n04c NOTHING n04e
+#ASSERT `ita in time` (Date 31 12 2027) n04c NOTHING n04e
+#ASSERT `ita barred` (Date 1 1 2028) n04c NOTHING n04e
+
+-- N05: two separate negotiation periods add up
+n05e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 1 3 2024) (JUST (Date 1 4 2024))), (`ita negotiation` (Date 1 8 2024) (JUST (Date 1 9 2024))))
+#ASSERT `ita in time` (Date 26 2 2025) r01c NOTHING n05e  -- ROBUST
+#ASSERT `ita barred` (Date 10 3 2025) r01c NOTHING n05e  -- ROBUST
+#ASSERT `ita in time` (Date 3 3 2025) r01c NOTHING n05e  -- EDGE
+#ASSERT `ita barred` (Date 4 3 2025) r01c NOTHING n05e  -- EDGE
+
+-- N06: negotiations that straddle the start of the period
+n06c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 3 2024) NOTHING (JUST (Date 1 3 2024)) NOTHING NOTHING
+n06e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 10 12 2024) (JUST (Date 10 2 2025))))
+#ASSERT `ita in time` (Date 4 2 2028) n06c NOTHING n06e  -- ROBUST
+#ASSERT `ita barred` (Date 14 2 2028) n06c NOTHING n06e  -- ROBUST
+#ASSERT `ita in time` (Date 9 2 2028) n06c NOTHING n06e  -- EDGE
+#ASSERT `ita barred` (Date 10 2 2028) n06c NOTHING n06e  -- EDGE
+
+-- N07: negotiations begin on the last day
+n07e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 31 12 2024) (JUST (Date 15 1 2025))))
+#ASSERT `ita in time` (Date 10 4 2025) r01c NOTHING n07e  -- ROBUST
+#ASSERT `ita barred` (Date 20 4 2025) r01c NOTHING n07e  -- ROBUST
+#ASSERT `ita in time` (Date 15 4 2025) r01c NOTHING n07e  -- EDGE
+#ASSERT `ita barred` (Date 16 4 2025) r01c NOTHING n07e  -- EDGE
+
+-- N08: [AMBIGUOUS] does a negotiation move a maximum period?
+n08c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 5 2010) NOTHING NOTHING NOTHING NOTHING
+n08e MEANS `ita events negotiations` (LIST (`ita negotiation` (Date 1 1 2019) (JUST (Date 1 3 2019))))
+-- Reading A (primary): section 209 applies to the maximum, last day 29 June 2020. Reading B: a maximum is not shifted, last day 1 May 2020.
+#ASSERT `ita in time` (Date 20 4 2020) n08c NOTHING n08e  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 10 7 2020) n08c NOTHING n08e  -- AMBIGUOUS-both
+#ASSERT `ita in time` (Date 20 6 2020) n08c NOTHING n08e  -- AMBIGUOUS-A
+
+
+§ `G. Suspension by legal steps (section 204)`
+
+-- C01: a suit, dismissed: the six-month tail
+c23 MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 5 2023) NOTHING (JUST (Date 1 6 2023)) NOTHING NOTHING
+c01e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 5 2025) (JUST (Date 10 11 2025)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c01e  -- ROBUST
+#ASSERT `ita in time` (Date 5 1 2027) c23 NOTHING c01e  -- ROBUST
+#ASSERT `ita in time` (Date 4 1 2028) c23 NOTHING c01e  -- ROBUST
+#ASSERT `ita barred` (Date 14 1 2028) c23 NOTHING c01e  -- ROBUST
+#ASSERT `ita in time` (Date 9 1 2028) c23 NOTHING c01e  -- EDGE
+#ASSERT `ita barred` (Date 10 1 2028) c23 NOTHING c01e  -- EDGE
+
+-- C02: the tail matters most when the period was nearly over
+c02e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 20 12 2026) (JUST (Date 31 1 2027)) TRUE))
+#ASSERT `ita in time` (Date 5 8 2027) c23 NOTHING c02e  -- ROBUST
+#ASSERT `ita barred` (Date 20 8 2027) c23 NOTHING c02e  -- ROBUST
+#ASSERT `ita in time` (Date 11 8 2027) c23 NOTHING c02e  -- EDGE
+#ASSERT `ita barred` (Date 12 8 2027) c23 NOTHING c02e  -- EDGE
+
+-- C03: a suit that stalls: the last act replaces the end (section 204(2) sentence 2)
+c03e MEANS `ita events steps` (LIST (`ita legal step` `a dunning notice or a European payment order (no. 3)` (Date 15 6 2026) (JUST (Date 20 7 2026)) TRUE))
+#ASSERT `ita in time` (Date 1 1 2027) c23 NOTHING c03e  -- ROBUST
+#ASSERT `ita in time` (Date 1 8 2027) c23 NOTHING c03e  -- ROBUST
+#ASSERT `ita barred` (Date 15 8 2027) c23 NOTHING c03e  -- ROBUST
+#ASSERT `ita in time` (Date 7 8 2027) c23 NOTHING c03e  -- EDGE
+#ASSERT `ita barred` (Date 8 8 2027) c23 NOTHING c03e  -- EDGE
+
+-- C04: the stalled suit resumes after the suspension ended (section 204(2) sentence 3)
+c04e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 2 2025) (JUST (Date 1 3 2025)) TRUE), (`ita legal step` `the proceedings pursued again after a stand-still (§ 204(2) sentence 3)` (Date 15 1 2026) (JUST (Date 1 3 2026)) TRUE))
+#ASSERT `ita in time` (Date 5 1 2027) c23 NOTHING c04e  -- ROBUST
+#ASSERT `ita in time` (Date 1 3 2028) c23 NOTHING c04e  -- ROBUST
+#ASSERT `ita barred` (Date 31 3 2028) c23 NOTHING c04e  -- ROBUST
+#ASSERT `ita in time` (Date 16 3 2028) c23 NOTHING c04e  -- EDGE
+#ASSERT `ita barred` (Date 17 3 2028) c23 NOTHING c04e  -- EDGE
+
+-- C05: a legal-aid application (section 204(1) no. 14), notice arranged soon after filing
+c05e MEANS `ita events steps` (LIST (`ita legal step` `a first application for legal aid (no. 14)` (Date 1 5 2026) (JUST (Date 30 6 2026)) TRUE))
+#ASSERT `ita in time` (Date 25 8 2027) c23 NOTHING c05e  -- ROBUST
+#ASSERT `ita barred` (Date 10 9 2027) c23 NOTHING c05e  -- ROBUST
+#ASSERT `ita in time` (Date 31 8 2027) c23 NOTHING c05e  -- EDGE
+-- C05(b) of expected-answers.md (notice arranged only on 1 September 2026, after a decision of 30 June 2026) has incoherent facts, and the input has no day for a later notice: not written (see the report).
+
+-- C06: a suit after the period has run out cannot revive it
+c06e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 2 2027) NOTHING TRUE))
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING c06e
+#ASSERT `ita barred` (Date 2 2 2027) c23 NOTHING c06e
+
+-- C07: a suit still pending
+c07e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 5 2025) NOTHING TRUE))
+#ASSERT `ita in time` (Date 1 1 2027) c23 NOTHING c07e
+#ASSERT `ita in time` (Date 1 1 2035) c23 NOTHING c07e
+
+-- C08: negotiations and a suit overlap: the days count once
+c08e MEANS `ita events` (LIST (`ita negotiation` (Date 1 3 2025) (JUST (Date 1 6 2025)))) (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 4 2025) (JUST (Date 30 9 2025)) TRUE)) EMPTY EMPTY EMPTY EMPTY EMPTY NOTHING NOTHING NOTHING
+#ASSERT `ita in time` (Date 20 1 2028) c23 NOTHING c08e  -- ROBUST
+#ASSERT `ita barred` (Date 8 2 2028) c23 NOTHING c08e  -- ROBUST
+#ASSERT `ita barred` (Date 28 4 2028) c23 NOTHING c08e  -- ROBUST
+#ASSERT `ita in time` (Date 29 1 2028) c23 NOTHING c08e  -- EDGE
+#ASSERT `ita barred` (Date 30 1 2028) c23 NOTHING c08e  -- EDGE
+
+-- C10: section 204(1) no. 1: one row of the sixteen
+c10e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c10e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c10e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c10e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c10e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c10e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C11: section 204(1) no. 2: one row of the sixteen
+c11e MEANS `ita events steps` (LIST (`ita legal step` `an application in the simplified procedure on the maintenance of minors (no. 2)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c11e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c11e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c11e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c11e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c11e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C12: section 204(1) no. 3: one row of the sixteen
+c12e MEANS `ita events steps` (LIST (`ita legal step` `a dunning notice or a European payment order (no. 3)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c12e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c12e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c12e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c12e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c12e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C13: section 204(1) no. 4: one row of the sixteen
+c13e MEANS `ita events steps` (LIST (`ita legal step` `an application to a dispute-resolution body (no. 4)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c13e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c13e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c13e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c13e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c13e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C14: section 204(1) no. 5: one row of the sixteen
+c14e MEANS `ita events steps` (LIST (`ita legal step` `set-off asserted in a lawsuit (no. 5)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c14e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c14e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c14e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c14e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c14e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C15: section 204(1) no. 6: one row of the sixteen
+c15e MEANS `ita events steps` (LIST (`ita legal step` `a notice of a third party's claim in a lawsuit (no. 6)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c15e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c15e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c15e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c15e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c15e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C16: section 204(1) no. 6a: one row of the sixteen
+c16e MEANS `ita events steps` (LIST (`ita legal step` `a claim registered for model proceedings (no. 6a)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c16e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c16e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c16e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c16e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c16e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C17: section 204(1) no. 7: one row of the sixteen
+c17e MEANS `ita events steps` (LIST (`ita legal step` `an application for independent evidence proceedings (no. 7)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c17e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c17e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c17e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c17e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c17e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C18: section 204(1) no. 8: one row of the sixteen
+c18e MEANS `ita events steps` (LIST (`ita legal step` `the start of an agreed expert assessment (no. 8)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c18e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c18e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c18e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c18e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c18e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C19: section 204(1) no. 9: one row of the sixteen
+c19e MEANS `ita events steps` (LIST (`ita legal step` `an application for an arrest, an interim injunction or an interim order (no. 9)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c19e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c19e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c19e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c19e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c19e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C20: section 204(1) no. 10: one row of the sixteen
+c20e MEANS `ita events steps` (LIST (`ita legal step` `a claim lodged in insolvency proceedings (no. 10)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c20e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c20e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c20e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c20e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c20e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C21: section 204(1) no. 10a: one row of the sixteen
+c21e MEANS `ita events steps` (LIST (`ita legal step` `a stabilisation moratorium on enforcement (no. 10a)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c21e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c21e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c21e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c21e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c21e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C22: section 204(1) no. 11: one row of the sixteen
+c22e MEANS `ita events steps` (LIST (`ita legal step` `the start of arbitration (no. 11)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c22e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c22e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c22e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c22e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c22e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C23: section 204(1) no. 12: one row of the sixteen
+c23e MEANS `ita events steps` (LIST (`ita legal step` `an application to an authority whose decision the action depends on (no. 12)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c23e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c23e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c23e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c23e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c23e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C24: section 204(1) no. 13: one row of the sixteen
+c24e MEANS `ita events steps` (LIST (`ita legal step` `an application to the higher court to name the competent court (no. 13)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c24e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c24e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c24e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c24e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c24e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C25: section 204(1) no. 14: one row of the sixteen
+c25e MEANS `ita events steps` (LIST (`ita legal step` `a first application for legal aid (no. 14)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c25e  -- ROBUST
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c25e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c25e  -- ROBUST
+#ASSERT `ita in time` (Date 29 10 2027) c23 NOTHING c25e  -- EDGE
+#ASSERT `ita barred` (Date 30 10 2027) c23 NOTHING c25e  -- EDGE
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING `no events`
+
+-- C26: no. 4 b): a private dispute-resolution body not run with the debtor's agreement: no suspension
+c26e MEANS `ita events steps` (LIST (`ita legal step` `an application to a dispute-resolution body (no. 4)` (Date 1 6 2026) (JUST (Date 30 9 2026)) FALSE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c26e
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING c26e
+
+-- C27: no. 4: notice not arranged soon after the receipt: the suspension begins when it is arranged (1 August 2026)
+c27e MEANS `ita events steps` (LIST (`ita legal step` `an application to a dispute-resolution body (no. 4)` (Date 1 8 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 20 8 2027) c23 NOTHING c27e  -- ROBUST
+#ASSERT `ita barred` (Date 10 9 2027) c23 NOTHING c27e  -- ROBUST
+#ASSERT `ita in time` (Date 29 8 2027) c23 NOTHING c27e  -- EDGE
+#ASSERT `ita barred` (Date 30 8 2027) c23 NOTHING c27e  -- EDGE
+
+-- C28: no. 9: the order is not served on the debtor within a month: no suspension
+c28e MEANS `ita events steps` (LIST (`ita legal step` `an application for an arrest, an interim injunction or an interim order (no. 9)` (Date 1 6 2026) (JUST (Date 30 9 2026)) FALSE))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING c28e
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING c28e
+
+-- C29: no. 9: the order is served within a month: suspension from the filing
+c29e MEANS `ita events steps` (LIST (`ita legal step` `an application for an arrest, an interim injunction or an interim order (no. 9)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING c29e  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING c29e  -- ROBUST
+
+-- C30: no. 12: the suit is brought more than three months after the authority was done: no suspension, and the late suit cannot revive the claim
+c30e MEANS `ita events steps` (LIST (`ita legal step` `an application to an authority whose decision the action depends on (no. 12)` (Date 1 6 2026) (JUST (Date 30 9 2026)) FALSE), (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 2 2027) NOTHING TRUE))
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING c30e
+#ASSERT `ita barred` (Date 2 2 2027) c23 NOTHING c30e
+
+
+§ `H. Withholding of performance and force majeure (sections 205, 206)`
+
+-- F01: an agreed postponement (section 205)
+f01e MEANS `ita events refusal agreements` (LIST (`ita stretch` (Date 1 4 2025) (JUST (Date 1 10 2025))))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING f01e  -- ROBUST
+#ASSERT `ita in time` (Date 25 6 2027) c23 NOTHING f01e  -- ROBUST
+#ASSERT `ita barred` (Date 12 7 2027) c23 NOTHING f01e  -- ROBUST
+#ASSERT `ita in time` (Date 2 7 2027) c23 NOTHING f01e  -- EDGE
+
+-- F02: force majeure inside the last six months (section 206)
+f02e MEANS `ita events force majeure` (LIST (`ita stretch` (Date 1 8 2026) (JUST (Date 30 9 2026))))
+#ASSERT `ita in time` (Date 20 2 2027) c23 NOTHING f02e  -- ROBUST
+#ASSERT `ita barred` (Date 10 3 2027) c23 NOTHING f02e  -- ROBUST
+#ASSERT `ita in time` (Date 1 3 2027) c23 NOTHING f02e  -- EDGE
+
+-- F03: force majeure earlier than the last six months does nothing
+f03e MEANS `ita events force majeure` (LIST (`ita stretch` (Date 1 8 2025) (JUST (Date 30 9 2025))))
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING f03e
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING f03e
+
+-- F04: force majeure that starts before the window and ends inside it: only the part inside counts
+f04e MEANS `ita events force majeure` (LIST (`ita stretch` (Date 1 5 2026) (JUST (Date 1 8 2026))))
+#ASSERT `ita in time` (Date 25 1 2027) c23 NOTHING f04e  -- ROBUST
+#ASSERT `ita barred` (Date 8 2 2027) c23 NOTHING f04e  -- ROBUST
+#ASSERT `ita in time` (Date 31 1 2027) c23 NOTHING f04e  -- EDGE
+
+
+§ `I. Family and similar suspensions (sections 207, 208)`
+
+-- H00: a claim of 2020 for the family rows (base)
+c20 MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 2 2020) NOTHING (JUST (Date 10 2 2020)) NOTHING NOTHING
+
+-- H01: spouses: the relationship ends on 30 June 2022
+h01e MEANS `ita events family` (LIST (`ita family` `spouses` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h01f MEANS `ita events family` (LIST (`ita family` `spouses` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h01e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h01e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h01e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h01f
+-- EDGE under the days reading of expected-answers.md K6 (the calendar reading gives 30 June 2025: both rows differ by the leap day of 2024)
+#ASSERT `ita in time` (Date 29 6 2025) c20 NOTHING h01e  -- EDGE
+#ASSERT `ita barred` (Date 30 6 2025) c20 NOTHING h01e  -- EDGE
+
+-- H02: partners: the relationship ends on 30 June 2022
+h02e MEANS `ita events family` (LIST (`ita family` `civil partners` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h02f MEANS `ita events family` (LIST (`ita family` `civil partners` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h02e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h02e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h02e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h02f
+
+-- H03: guardian: the relationship ends on 30 June 2022
+h03e MEANS `ita events family` (LIST (`ita family` `guardian and ward` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h03f MEANS `ita events family` (LIST (`ita family` `guardian and ward` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h03e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h03e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h03e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h03f
+
+-- H04: carer: the relationship ends on 30 June 2022
+h04e MEANS `ita events family` (LIST (`ita family` `carer and the person cared for` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h04f MEANS `ita events family` (LIST (`ita family` `carer and the person cared for` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h04e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h04e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h04e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h04f
+
+-- H05: curator: the relationship ends on 30 June 2022
+h05e MEANS `ita events family` (LIST (`ita family` `curator and the person under curatorship` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h05f MEANS `ita events family` (LIST (`ita family` `curator and the person under curatorship` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h05e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h05e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h05e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h05f
+
+-- H06: beistand: the relationship ends on 30 June 2022
+h06e MEANS `ita events family` (LIST (`ita family` `a child and the assistant of the child (Beistand)` (Date 1 1 2015) (JUST (Date 30 6 2022)) NOTHING))
+h06f MEANS `ita events family` (LIST (`ita family` `a child and the assistant of the child (Beistand)` (Date 1 1 2015) NOTHING NOTHING))
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING h06e  -- ROBUST
+#ASSERT `ita in time` (Date 20 6 2025) c20 NOTHING h06e  -- ROBUST
+#ASSERT `ita barred` (Date 10 7 2025) c20 NOTHING h06e  -- ROBUST
+-- the relationship still lasts
+#ASSERT `ita in time` (Date 1 1 2090) c20 NOTHING h06f
+
+-- H07: child and parent: suspended to the end of the child's 21st year (19 May 2031)
+h07c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 3 2012) NOTHING (JUST (Date 1 3 2012)) NOTHING NOTHING
+h07e MEANS `ita events family` (LIST (`ita family` `a child and a parent, or a parent's spouse or civil partner` (Date 20 5 2010) NOTHING (JUST (Date 20 5 2010))))
+#ASSERT `ita in time` (Date 31 12 2015) h07c NOTHING h07e  -- ROBUST
+#ASSERT `ita in time` (Date 19 5 2031) h07c NOTHING h07e  -- ROBUST
+#ASSERT `ita in time` (Date 5 5 2034) h07c NOTHING h07e  -- ROBUST
+#ASSERT `ita barred` (Date 1 6 2034) h07c NOTHING h07e  -- ROBUST
+-- EDGE, days reading: last day 18 May 2034 (the calendar reading gives 19 May 2034)
+#ASSERT `ita in time` (Date 18 5 2034) h07c NOTHING h07e  -- EDGE
+#ASSERT `ita barred` (Date 19 5 2034) h07c NOTHING h07e  -- EDGE
+
+-- H08: child and step-parent: the same arithmetic
+h08e MEANS `ita events family` (LIST (`ita family` `a child and a parent, or a parent's spouse or civil partner` (Date 20 5 2010) NOTHING (JUST (Date 20 5 2010))))
+#ASSERT `ita in time` (Date 5 5 2034) h07c NOTHING h08e  -- ROBUST
+#ASSERT `ita barred` (Date 1 6 2034) h07c NOTHING h08e  -- ROBUST
+
+-- H09: a child older than 21 gets no suspension
+h09c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 3 2025) NOTHING (JUST (Date 1 3 2025)) NOTHING NOTHING
+h09e MEANS `ita events family` (LIST (`ita family` `a child and a parent, or a parent's spouse or civil partner` (Date 20 5 2000) NOTHING (JUST (Date 20 5 2000))))
+#ASSERT `ita in time` (Date 31 12 2028) h09c NOTHING h09e
+#ASSERT `ita barred` (Date 1 1 2029) h09c NOTHING h09e
+
+-- H10: a grandparent is not on the list: no family stretch can be stated, so the base period runs
+#ASSERT `ita in time` (Date 31 12 2023) c20 NOTHING `no events`
+#ASSERT `ita barred` (Date 1 1 2024) c20 NOTHING `no events`
+
+-- H11: intentional violation of sexual self-determination: suspended to the end of the 21st year (9 March 2022)
+h11c MEANS `ita claim` `damages for intentional injury to life, body, health, freedom or sexual self-determination` (Date 1 6 2014) (JUST (Date 1 6 2014)) NOTHING NOTHING NOTHING
+h11s MEANS `Self-determination facts` WITH `creditor's date of birth` IS (Date 10 3 2001), `living with the debtor in one household when the period began` IS FALSE, `the shared household ended on` IS NOTHING
+h11e MEANS `ita events self-determination` h11s
+#ASSERT `ita in time` (Date 1 6 2044) h11c NOTHING h11e  -- ROBUST
+#ASSERT `ita in time` (Date 1 3 2052) h11c NOTHING h11e  -- ROBUST
+#ASSERT `ita barred` (Date 20 3 2052) h11c NOTHING h11e  -- ROBUST
+-- EDGE, days reading: last day 10 March 2052 (the calendar reading gives 9 March 2052)
+#ASSERT `ita in time` (Date 10 3 2052) h11c NOTHING h11e  -- EDGE
+#ASSERT `ita barred` (Date 11 3 2052) h11c NOTHING h11e  -- EDGE
+
+-- H12: the same, living with the debtor in one household until 15 September 2025
+h12s MEANS `Self-determination facts` WITH `creditor's date of birth` IS (Date 10 3 2001), `living with the debtor in one household when the period began` IS TRUE, `the shared household ended on` IS (JUST (Date 15 9 2025))
+h12e MEANS `ita events self-determination` h12s
+#ASSERT `ita in time` (Date 20 3 2052) h11c NOTHING h12e  -- ROBUST
+#ASSERT `ita in time` (Date 5 9 2055) h11c NOTHING h12e  -- ROBUST
+#ASSERT `ita barred` (Date 30 9 2055) h11c NOTHING h12e  -- ROBUST
+
+-- H13: the household ended before the 21st year: the age limit governs, as in H11
+h13s MEANS `Self-determination facts` WITH `creditor's date of birth` IS (Date 10 3 2001), `living with the debtor in one household when the period began` IS TRUE, `the shared household ended on` IS (JUST (Date 1 1 2019))
+h13e MEANS `ita events self-determination` h13s
+#ASSERT `ita in time` (Date 1 3 2052) h11c NOTHING h13e  -- ROBUST
+#ASSERT `ita barred` (Date 20 3 2052) h11c NOTHING h13e  -- ROBUST
+
+
+§ `J. Lack of capacity and estates (sections 210, 211)`
+
+-- P01: no legal representative: six months after the representative is appointed (1 October 2026)
+p01k MEANS `Capacity facts` WITH `incapacity` IS `with restricted legal capacity`, `without a legal representative` IS TRUE, `capable of conducting a lawsuit` IS FALSE, `capacity reached or representation supplied on` IS (JUST (Date 1 10 2026))
+p01e MEANS `ita events capacity` p01k
+#ASSERT `ita last day` (Date 1 4 2027) c23 NOTHING p01e
+#ASSERT `ita in time` (Date 31 3 2027) c23 NOTHING p01e
+#ASSERT `ita in time` (Date 1 4 2027) c23 NOTHING p01e
+#ASSERT `ita barred` (Date 2 4 2027) c23 NOTHING p01e
+
+-- P02: the representative comes early: nothing changes
+p02k MEANS `Capacity facts` WITH `incapacity` IS `with restricted legal capacity`, `without a legal representative` IS TRUE, `capable of conducting a lawsuit` IS FALSE, `capacity reached or representation supplied on` IS (JUST (Date 1 3 2026))
+p02e MEANS `ita events capacity` p02k
+#ASSERT `ita in time` (Date 31 12 2026) c23 NOTHING p02e
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING p02e
+
+-- P03: a person of limited capacity who may conduct proceedings (section 210(2))
+p03k MEANS `Capacity facts` WITH `incapacity` IS `with restricted legal capacity`, `without a legal representative` IS TRUE, `capable of conducting a lawsuit` IS TRUE, `capacity reached or representation supplied on` IS (JUST (Date 1 10 2026))
+p03e MEANS `ita events capacity` p03k
+#ASSERT `ita barred` (Date 1 1 2027) c23 NOTHING p03e
+
+-- P04: an estate claim: six months after the heir accepts (15 November 2026)
+p04k MEANS `Estate facts` WITH `the claim belongs to or lies against an estate` IS TRUE, `heir accepted the inheritance on` IS (JUST (Date 15 11 2026)), `insolvency proceedings on the estate opened on` IS NOTHING, `a representative could assert or be sued on` IS NOTHING
+p04e MEANS `ita events estate` p04k
+#ASSERT `ita last day` (Date 15 5 2027) c23 NOTHING p04e
+#ASSERT `ita in time` (Date 15 5 2027) c23 NOTHING p04e
+#ASSERT `ita barred` (Date 16 5 2027) c23 NOTHING p04e
+
+-- P05: estate, acceptance early: nothing changes
+p05k MEANS `Estate facts` WITH `the claim belongs to or lies against an estate` IS TRUE, `heir accepted the inheritance on` IS (JUST (Date 15 5 2026)), `insolvency proceedings on the estate opened on` IS NOTHING, `a representative could assert or be sued on` IS NOTHING
+p05e MEANS `ita events estate` p05k
+#ASSERT `ita last day` (Date 31 12 2026) c23 NOTHING p05e
+
+
+§ `K. A new start (section 212)`
+
+-- K01: part payment on 10 June 2024: three new years from that day
+k01e MEANS `ita events acknowledgements` (LIST (Date 10 6 2024))
+#ASSERT `ita last day` (Date 10 6 2027) r01c NOTHING k01e
+#ASSERT `ita in time` (Date 10 6 2027) r01c NOTHING k01e
+#ASSERT `ita barred` (Date 11 6 2027) r01c NOTHING k01e
+#ASSERT `ita in time` (Date 31 12 2024) r01c NOTHING k01e
+
+-- K02: interest payment on 1 December 2024
+k02e MEANS `ita events acknowledgements` (LIST (Date 1 12 2024))
+#ASSERT `ita last day` (Date 1 12 2027) r01c NOTHING k02e
+#ASSERT `ita in time` (Date 1 12 2027) r01c NOTHING k02e
+#ASSERT `ita barred` (Date 2 12 2027) r01c NOTHING k02e
+
+-- K03: security given on the very last day (31 December 2024)
+k03e MEANS `ita events acknowledgements` (LIST (Date 31 12 2024))
+#ASSERT `ita last day` (Date 31 12 2027) r01c NOTHING k03e
+#ASSERT `ita in time` (Date 31 12 2027) r01c NOTHING k03e
+#ASSERT `ita barred` (Date 1 1 2028) r01c NOTHING k03e
+#ASSERT `ita in time` (Date 1 1 2025) r01c NOTHING k03e
+
+-- K04: an acknowledgement one day too late cannot restart a period that has run out
+k04e MEANS `ita events acknowledgements` (LIST (Date 1 1 2025))
+#ASSERT `ita barred` (Date 2 1 2025) r01c NOTHING k04e
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING k04e
+
+-- K05: an acknowledgement in another way (a written admission on 5 March 2024)
+k05e MEANS `ita events acknowledgements` (LIST (Date 5 3 2024))
+#ASSERT `ita last day` (Date 5 3 2027) r01c NOTHING k05e
+#ASSERT `ita in time` (Date 5 3 2027) r01c NOTHING k05e
+#ASSERT `ita barred` (Date 6 3 2027) r01c NOTHING k05e
+
+-- K06: an enforcement act performed on 15 October 2024 on an application of 1 September 2024
+k06e MEANS `ita events enforcement` (LIST (`ita enforcement step` (Date 1 9 2024) TRUE FALSE FALSE FALSE), (`ita enforcement step` (Date 15 10 2024) FALSE FALSE FALSE FALSE))
+#ASSERT `ita last day` (Date 15 10 2027) r01c NOTHING k06e
+#ASSERT `ita in time` (Date 1 9 2027) r01c NOTHING k06e
+#ASSERT `ita in time` (Date 15 10 2027) r01c NOTHING k06e
+#ASSERT `ita barred` (Date 16 10 2027) r01c NOTHING k06e
+
+-- K07: the application for an enforcement act is refused (section 212(3))
+k07e MEANS `ita events enforcement` (LIST (`ita enforcement step` (Date 1 9 2024) TRUE FALSE TRUE FALSE))
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING k07e
+#ASSERT `ita barred` (Date 1 1 2025) r01c NOTHING k07e
+
+-- K08: the act is cancelled at the creditor's request (section 212(2))
+k08e MEANS `ita events enforcement` (LIST (`ita enforcement step` (Date 15 10 2024) FALSE TRUE FALSE FALSE))
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING k08e
+#ASSERT `ita barred` (Date 1 1 2025) r01c NOTHING k08e
+
+-- K09: the act is cancelled for want of the legal conditions (section 212(2))
+k09e MEANS `ita events enforcement` (LIST (`ita enforcement step` (Date 15 10 2024) FALSE TRUE FALSE FALSE))
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING k09e
+
+-- K10: the application is withdrawn before the act (section 212(3))
+k10e MEANS `ita events enforcement` (LIST (`ita enforcement step` (Date 1 9 2024) TRUE FALSE FALSE TRUE))
+#ASSERT `ita last day` (Date 31 12 2024) r01c NOTHING k10e
+#ASSERT `ita barred` (Date 1 1 2025) r01c NOTHING k10e
+
+-- K11: a judgment claim restarts for thirty years
+k11c MEANS `ita claim` `a claim established by a final judgment` (Date 1 1 2010) NOTHING NOTHING NOTHING (JUST (Date 10 3 2020))
+k11e MEANS `ita events acknowledgements` (LIST (Date 1 1 2030))
+#ASSERT `ita last day` (Date 1 1 2060) k11c NOTHING k11e
+#ASSERT `ita in time` (Date 1 1 2060) k11c NOTHING k11e
+#ASSERT `ita barred` (Date 2 1 2060) k11c NOTHING k11e
+
+-- K12: a land claim restarts for ten years
+k12c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 15 3 2015) NOTHING NOTHING NOTHING NOTHING
+k12e MEANS `ita events acknowledgements` (LIST (Date 1 6 2024))
+#ASSERT `ita last day` (Date 1 6 2034) k12c NOTHING k12e
+#ASSERT `ita in time` (Date 15 3 2025) k12c NOTHING k12e
+#ASSERT `ita in time` (Date 1 6 2034) k12c NOTHING k12e
+#ASSERT `ita barred` (Date 2 6 2034) k12c NOTHING k12e
+
+-- K13: two restarts: the later one counts (1 February 2026)
+k13e MEANS `ita events acknowledgements` (LIST (Date 10 6 2024), (Date 1 2 2026))
+#ASSERT `ita last day` (Date 1 2 2029) r01c NOTHING k13e
+#ASSERT `ita in time` (Date 1 2 2029) r01c NOTHING k13e
+#ASSERT `ita barred` (Date 2 2 2029) r01c NOTHING k13e
+
+-- K14: [AMBIGUOUS] a restart and the ten-year maximum
+k14c MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 5 2012) NOTHING (JUST (Date 1 5 2012)) NOTHING NOTHING
+k14e MEANS `ita events acknowledgements` (LIST (Date 10 9 2020))
+-- Reading A (primary): the restart restarts every running period, so the maximum runs again from 10 September 2020 and the regular period decides: last day 10 September 2023. Reading B: the maximum stays anchored on the arising (last day 1 May 2022), so the claim is time-barred from 2 May 2022 although the debtor acknowledged it in 2020.
+#ASSERT `ita in time` (Date 1 1 2019) k14c NOTHING k14e  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 11 9 2030) k14c NOTHING k14e  -- AMBIGUOUS-both
+#ASSERT `ita in time` (Date 2 5 2022) k14c NOTHING k14e  -- AMBIGUOUS-A
+#ASSERT `ita in time` (Date 10 9 2023) k14c NOTHING k14e  -- AMBIGUOUS-A
+#ASSERT `ita barred` (Date 11 9 2023) k14c NOTHING k14e  -- AMBIGUOUS-A
+
+-- K14p: [AMBIGUOUS] a restart and the ten-year maximum, with coherent facts (appendix scenario, derived after the first run: the facts of K14 were incoherent)
+k14d MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 5 2012) NOTHING (JUST (Date 1 6 2018)) NOTHING NOTHING
+k14f MEANS `ita events acknowledgements` (LIST (Date 10 9 2020))
+-- Facts: arose 1 May 2012, learned 1 June 2018 (regular period begins 1 January 2019 and would end 31 December 2021), part payment 10 September 2020, inside the running period.
+-- Reading A (primary): the restart restarts every running period: the regular period ends 10 September 2023, the maximum (10 September 2030) is later: last day 10 September 2023. Reading B: the maximum stays anchored on the arising and ends 1 May 2022.
+#ASSERT `ita in time` (Date 31 12 2021) k14d NOTHING k14f  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 11 9 2030) k14d NOTHING k14f  -- AMBIGUOUS-both
+#ASSERT `ita in time` (Date 2 5 2022) k14d NOTHING k14f  -- AMBIGUOUS-A
+#ASSERT `ita in time` (Date 10 9 2023) k14d NOTHING k14f  -- AMBIGUOUS-A
+#ASSERT `ita barred` (Date 11 9 2023) k14d NOTHING k14f  -- AMBIGUOUS-A
+
+
+§ `L. Agreements on the period (section 202)`
+
+-- G01: an agreed period of one year, made after the claim arose
+g24 MEANS `ita claim` `an ordinary claim with no special rule` (Date 10 5 2024) NOTHING (JUST (Date 10 5 2024)) NOTHING NOTHING
+g01a MEANS `ita agreement` 12 (Date 1 8 2024) FALSE
+#ASSERT `ita last day` (Date 31 12 2025) g24 g01a `no events`
+#ASSERT `ita in time` (Date 31 12 2025) g24 g01a `no events`
+#ASSERT `ita barred` (Date 1 1 2026) g24 g01a `no events`
+
+-- G02: an agreed period of six months
+g02a MEANS `ita agreement` 6 (Date 1 8 2024) FALSE
+#ASSERT `ita last day` (Date 30 6 2025) g24 g02a `no events`
+#ASSERT `ita in time` (Date 30 6 2025) g24 g02a `no events`
+#ASSERT `ita barred` (Date 1 7 2025) g24 g02a `no events`
+
+-- G03: shortening in advance for intentional conduct is void (section 202(1))
+g03c MEANS `ita claim` `other damages` (Date 10 5 2024) (JUST (Date 10 5 2024)) (JUST (Date 10 5 2024)) NOTHING NOTHING
+g03a MEANS `ita agreement` 12 (Date 1 1 2023) TRUE
+#ASSERT `ita last day` (Date 31 12 2027) g03c g03a `no events`
+#ASSERT `ita in time` (Date 1 1 2026) g03c g03a `no events`
+#ASSERT `ita in time` (Date 31 12 2027) g03c g03a `no events`
+#ASSERT `ita barred` (Date 1 1 2028) g03c g03a `no events`
+
+-- G04: shortening in advance for negligent conduct is valid
+g04a MEANS `ita agreement` 12 (Date 1 1 2023) FALSE
+#ASSERT `ita last day` (Date 31 12 2025) g03c g04a `no events`
+#ASSERT `ita barred` (Date 1 1 2026) g03c g04a `no events`
+
+-- G05: shortening agreed after the claim arose is valid even for intent
+g05a MEANS `ita agreement` 12 (Date 1 8 2024) TRUE
+#ASSERT `ita last day` (Date 31 12 2025) g03c g05a `no events`
+#ASSERT `ita barred` (Date 1 1 2026) g03c g05a `no events`
+
+-- G06: lengthening a land period to 25 years: within the thirty
+g06c MEANS `ita claim` `a claim to transfer or encumber land or a right in land, or to the counter-performance` (Date 15 3 2020) NOTHING NOTHING NOTHING NOTHING
+g06a MEANS `ita agreement` 300 (Date 1 6 2020) FALSE
+#ASSERT `ita last day` (Date 15 3 2045) g06c g06a `no events`
+#ASSERT `ita in time` (Date 15 3 2045) g06c g06a `no events`
+#ASSERT `ita barred` (Date 16 3 2045) g06c g06a `no events`
+
+-- G07: lengthening to 40 years is cut back to thirty (section 202(2))
+g07a MEANS `ita agreement` 480 (Date 1 6 2020) FALSE
+#ASSERT `ita last day` (Date 15 3 2050) g06c g07a `no events`
+#ASSERT `ita in time` (Date 15 3 2050) g06c g07a `no events`
+#ASSERT `ita barred` (Date 16 3 2050) g06c g07a `no events`
+
+-- G08: lengthening the regular period to five years
+g08a MEANS `ita agreement` 60 (Date 1 8 2024) FALSE
+#ASSERT `ita last day` (Date 31 12 2029) g24 g08a `no events`
+#ASSERT `ita in time` (Date 31 12 2029) g24 g08a `no events`
+#ASSERT `ita barred` (Date 1 1 2030) g24 g08a `no events`
+
+-- G09: [AMBIGUOUS] a 40-year agreement against the ten-year maximum
+g09a MEANS `ita agreement` 480 (Date 1 8 2024) FALSE
+-- Reading A (primary): the agreement lengthens the regular period only and the section 199(4) maximum stays: last day 10 May 2034. Reading B: the agreement may lengthen every period up to thirty years from the statutory start: last day 10 May 2054.
+#ASSERT `ita in time` (Date 1 1 2030) g24 g09a `no events`  -- AMBIGUOUS-both
+#ASSERT `ita barred` (Date 1 1 2055) g24 g09a `no events`  -- AMBIGUOUS-both
+#ASSERT `ita in time` (Date 10 5 2034) g24 g09a `no events`  -- AMBIGUOUS-A
+#ASSERT `ita barred` (Date 11 5 2034) g24 g09a `no events`  -- AMBIGUOUS-A
+
+-- G10: lengthening a running period (section 190): counted from the expiry of the old one
+g10a MEANS `ita agreement` 60 (Date 1 2 2027) FALSE
+#ASSERT `the last day of a period of months` (`the start of an extension` (Date 31 12 2027)) 24 EQUALS (Date 31 12 2029)
+#ASSERT `ita last day` (Date 31 12 2029) g24 g10a `no events`
+#ASSERT `ita in time` (Date 31 12 2029) g24 g10a `no events`
+#ASSERT `ita barred` (Date 1 1 2030) g24 g10a `no events`
+
+
+§ `M. Alternative claims (section 213)`
+
+-- X01: a suit on the first claim also suspends the claim given in its place
+x01e MEANS `ita events steps` (LIST (`ita legal step` `an action for performance or a declaration, or for an enforcement clause (no. 1)` (Date 1 6 2026) (JUST (Date 30 9 2026)) TRUE))
+x01f MEANS `the events that count for the claim` `no events` (JUST x01e)
+#ASSERT `ita in time` (Date 20 10 2027) c23 NOTHING x01f  -- ROBUST
+#ASSERT `ita barred` (Date 8 11 2027) c23 NOTHING x01f  -- ROBUST
+
+
+§ `N. The effect of the time-bar (section 214)`
+
+-- B01: may the debtor refuse? (debtor seat, section 214(1))
+#ASSERT `ita debtor may refuse on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 1 1 2025) EQUALS (JUST TRUE)
+#ASSERT (NOT (`ita debtor may refuse on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 31 12 2024) EQUALS (JUST TRUE)))
+#ASSERT `ita debtor from which day` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING EQUALS (JUST (Date 1 1 2025))
+
+-- B02: payment after the time-bar is not recoverable, even if made in ignorance (section 214(2))
+#ASSERT `the debtor can get back what he gave to satisfy the claim, acknowledge it or secure it on` (Date 1 3 2025) r01c NOTHING `no events` EQUALS (JUST FALSE)
+#ASSERT `ita debtor get back on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 1 3 2025) EQUALS (JUST FALSE)
+
+-- B03: payment before the time-bar: section 214(2) does not apply
+#ASSERT (NOT (`the debtor can get back what he gave to satisfy the claim, acknowledge it or secure it on` (Date 1 11 2024) r01c NOTHING `no events` EQUALS (JUST FALSE)))
+
+-- B04: a contractual acknowledgement after the time-bar cannot be got back
+#ASSERT `the debtor can get back what he gave to satisfy the claim, acknowledge it or secure it on` (Date 1 3 2025) r01c NOTHING `no events` EQUALS (JUST FALSE)
+
+-- B05: security given after the time-bar cannot be got back
+#ASSERT `the debtor can get back what he gave to satisfy the claim, acknowledge it or secure it on` (Date 1 6 2025) r01c NOTHING `no events` EQUALS (JUST FALSE)
+
+-- B06: the claim remains, only a right to refuse (the encoding has no input to say the claim is still there: only the right to refuse is asserted)
+#ASSERT `section 214(1) lets the debtor refuse performance on` (Date 1 6 2025) r01c NOTHING `no events` EQUALS (JUST TRUE)
+
+
+§ `O. Set-off and retention (section 215)`
+
+-- U01: set-off first possible on 1 May 2022: the claim was not yet time-barred
+u20 MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 6 2020) NOTHING (JUST (Date 1 6 2020)) NOTHING NOTHING
+#ASSERT `section 215 still allows set-off or refusal with the claim` (Date 1 5 2022) u20 NOTHING `no events` EQUALS (JUST TRUE)
+
+-- U02: set-off first possible on 1 February 2024: already time-barred
+#ASSERT (NOT (`section 215 still allows set-off or refusal with the claim` (Date 1 2 2024) u20 NOTHING `no events` EQUALS (JUST TRUE)))
+
+-- U03: set-off first possible on the last day, and on the day after
+#ASSERT `section 215 still allows set-off or refusal with the claim` (Date 31 12 2023) u20 NOTHING `no events` EQUALS (JUST TRUE)
+#ASSERT (NOT (`section 215 still allows set-off or refusal with the claim` (Date 1 1 2024) u20 NOTHING `no events` EQUALS (JUST TRUE)))
+
+-- U04: right of retention first available on 1 June 2023 and on 1 June 2024
+#ASSERT `section 215 still allows set-off or refusal with the claim` (Date 1 6 2023) u20 NOTHING `no events` EQUALS (JUST TRUE)
+#ASSERT (NOT (`section 215 still allows set-off or refusal with the claim` (Date 1 6 2024) u20 NOTHING `no events` EQUALS (JUST TRUE)))
+
+
+§ `P. Secured claims (section 216)`
+
+-- V01: a time-barred claim secured by a mortgage (a ship mortgage and a pledge are the same kind in the input): satisfaction from the thing
+#ASSERT `the creditor can still seek satisfaction from the burdened thing` `a mortgage, a ship mortgage or a pledge` FALSE TRUE EQUALS (JUST TRUE)
+#ASSERT (NOT (`the creditor can still seek satisfaction from the burdened thing` `a mortgage, a ship mortgage or a pledge` FALSE FALSE EQUALS (JUST TRUE)))
+
+-- V04: the claim for interest, secured by a mortgage: section 216(3) takes it out
+#ASSERT (NOT (`the creditor can still seek satisfaction from the burdened thing` `a mortgage, a ship mortgage or a pledge` TRUE TRUE EQUALS (JUST TRUE)))
+
+-- V05: a right given as security: it cannot be demanded back because the claim is time-barred
+#ASSERT `the debtor can demand the right back because the claim is time-barred` `another right given to secure the claim` FALSE TRUE EQUALS (JUST FALSE)
+
+-- V06: ownership reserved: the seller may still rescind
+#ASSERT `the seller can still rescind the contract` `ownership reserved to the seller` FALSE TRUE EQUALS (JUST TRUE)
+
+-- V07: recurring benefits: section 216(3) removes both limbs
+#ASSERT (NOT (`the debtor can demand the right back because the claim is time-barred` `another right given to secure the claim` TRUE TRUE EQUALS (JUST FALSE)))
+#ASSERT (NOT (`the seller can still rescind the contract` `ownership reserved to the seller` TRUE TRUE EQUALS (JUST TRUE)))
+
+
+§ `Q. Ancillary claims (section 217)`
+
+-- Y01: interest that arose in 2026 is time-barred with the main claim from 1 January 2027
+y01i MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 6 2026) NOTHING (JUST (Date 1 6 2026)) NOTHING NOTHING
+#ASSERT `ita in time` (Date 1 1 2027) y01i NOTHING `no events`
+#ASSERT `the ancillary claim is time-barred with the main claim` (`the claim is time-barred on` (Date 1 1 2027) c23 NOTHING `no events`) EQUALS (JUST TRUE)
+
+-- Y02: on 31 December 2026 the main claim is in time: the section says nothing
+#ASSERT (NOT (`the ancillary claim is time-barred with the main claim` (`the claim is time-barred on` (Date 31 12 2026) c23 NOTHING `no events`) EQUALS (JUST TRUE)))
+
+-- Y03: interest with an earlier period of its own is time-barred earlier, while the main claim is in time
+y03i MEANS `ita claim` `an ordinary claim with no special rule` (Date 1 2 2018) NOTHING (JUST (Date 1 2 2018)) NOTHING NOTHING
+#ASSERT `ita barred` (Date 1 1 2022) y03i NOTHING `no events`
+#ASSERT `ita in time` (Date 1 1 2022) l01c NOTHING `no events`
+
+
+§ `R. Withdrawal (section 218)`
+
+-- W01: withdrawal on 1 June 2027, claim time-barred, the debtor relies on it: ineffective
+#ASSERT `section 218(1) makes the rescission ineffective` (`the claim is time-barred on` (Date 1 6 2027) c23 NOTHING `no events`) TRUE FALSE EQUALS (JUST TRUE)
+
+-- W02: the debtor does not rely on it: effective
+#ASSERT `section 218(1) makes the rescission ineffective` (`the claim is time-barred on` (Date 1 6 2027) c23 NOTHING `no events`) FALSE FALSE EQUALS (JUST FALSE)
+
+-- W03: withdrawal on 1 June 2026, when the claim was in time: effective although it is time-barred later
+#ASSERT `section 218(1) makes the rescission ineffective` (`the claim is time-barred on` (Date 1 6 2026) c23 NOTHING `no events`) TRUE FALSE EQUALS (JUST FALSE)
+
+-- W04: the debtor needs not perform under section 275 and the claim would be time-barred: the same test
+#ASSERT `section 218(1) makes the rescission ineffective` (`the claim is time-barred on` (Date 1 6 2027) c23 NOTHING `no events`) TRUE FALSE EQUALS (JUST TRUE)
+
+-- W05: ownership reserved: the seller's withdrawal stays effective (section 216(2) sentence 2)
+#ASSERT `section 218(1) makes the rescission ineffective` (`the claim is time-barred on` (Date 1 6 2027) c23 NOTHING `no events`) TRUE TRUE EQUALS (JUST FALSE)
+
+-- W06: section 218(2): what was performed in carrying out an ineffective withdrawal cannot be got back
+#ASSERT `the debtor can get back what he performed in carrying out the rescission` (JUST TRUE) EQUALS (JUST FALSE)
+
+
+§ `S. Counting rules (sections 187 to 193)`
+
+-- Z01: ten years from an event on 15 March 2015, and from a leap day
+#ASSERT `the last day of a period of months` (`after an event on` (Date 15 3 2015)) 120 EQUALS (Date 15 3 2025)
+#ASSERT `the last day of a period of months` (`after an event on` (Date 29 2 2020)) 120 EQUALS (Date 28 2 2030)
+
+-- Z02: three years from the beginning of 1 January 2022
+#ASSERT `the last day of a period of months` (`from the beginning of the day` (Date 1 1 2022)) 36 EQUALS (Date 31 12 2024)
+
+-- Z03: six months and three months after events (section 188(2), (3), section 189(1))
+#ASSERT `the last day of a period of months` (`after an event on` (Date 10 11 2025)) 6 EQUALS (Date 10 5 2026)
+#ASSERT `the last day of a period of months` (`after an event on` (Date 31 8 2025)) 6 EQUALS (Date 28 2 2026)
+#ASSERT `the last day of a period of months` (`after an event on` (Date 30 9 2026)) 3 EQUALS (Date 30 12 2026)
+
+-- Z04: the 21st year of life is completed at the expiry of the day before the birthday (section 187(2) sentence 2)
+#ASSERT `the day on which a year of life is completed` (Date 20 5 2010) 21 EQUALS (Date 19 5 2031)
+#ASSERT `the day on which a year of life is completed` (Date 10 3 2001) 21 EQUALS (Date 9 3 2022)
+
+
+§ `T. The seats: every positional input of the two seat modules, wired by name`
+
+-- Q01: creditor seat, regular claim (R01)
+#ASSERT `ita creditor last day` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING EQUALS (JUST (Date 31 12 2024))
+#ASSERT `ita creditor first barred day` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING EQUALS (JUST (Date 1 1 2025))
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 31 12 2024) EQUALS (JUST FALSE)
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 1 1 2025) EQUALS (JUST TRUE)
+
+-- Q02: creditor seat, a suit (C01 with the base claim of 2023)
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 10 5 2023) (JUST (Date 1 6 2023)) NOTHING (JUST `an action for performance or a declaration, or for an enforcement clause (no. 1)`) (JUST (Date 1 5 2025)) (JUST (Date 10 11 2025)) NOTHING NOTHING NOTHING NOTHING (Date 4 1 2028) EQUALS (JUST FALSE)  -- ROBUST
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 10 5 2023) (JUST (Date 1 6 2023)) NOTHING (JUST `an action for performance or a declaration, or for an enforcement clause (no. 1)`) (JUST (Date 1 5 2025)) (JUST (Date 10 11 2025)) NOTHING NOTHING NOTHING NOTHING (Date 14 1 2028) EQUALS (JUST TRUE)  -- ROBUST
+#ASSERT (NOT (`ita creditor steps shift` `an ordinary claim with no special rule` (Date 10 5 2023) (JUST (Date 1 6 2023)) NOTHING (JUST `an action for performance or a declaration, or for an enforcement clause (no. 1)`) (JUST (Date 1 5 2025)) (JUST (Date 10 11 2025)) NOTHING NOTHING NOTHING NOTHING EQUALS (JUST 0)))  -- ROBUST
+
+-- Q03: creditor seat, negotiations (N01): the shift is about 40 days
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING (JUST (Date 1 3 2024)) (JUST (Date 10 4 2024)) NOTHING NOTHING (Date 4 2 2025) EQUALS (JUST FALSE)  -- ROBUST
+#ASSERT `ita creditor barred on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING (JUST (Date 1 3 2024)) (JUST (Date 10 4 2024)) NOTHING NOTHING (Date 14 2 2025) EQUALS (JUST TRUE)  -- ROBUST
+#ASSERT `ita creditor negotiations shift` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING (JUST (Date 1 3 2024)) (JUST (Date 10 4 2024)) NOTHING NOTHING EQUALS (JUST 40)  -- EDGE
+
+-- Q04: creditor seat, an acknowledgement (K01)
+#ASSERT `ita creditor last day` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) (JUST (Date 10 6 2024)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING EQUALS (JUST (Date 10 6 2027))
+#ASSERT `ita creditor acknowledgement shift` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) (JUST (Date 10 6 2024)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING EQUALS (JUST 891)
+
+-- Q05: creditor seat, an agreement (G01)
+#ASSERT `ita creditor last day` `an ordinary claim with no special rule` (Date 10 5 2024) (JUST (Date 10 5 2024)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (JUST (Date 1 8 2024)) (JUST 12) EQUALS (JUST (Date 31 12 2025))
+#ASSERT `ita creditor agreement shift` `an ordinary claim with no special rule` (Date 10 5 2024) (JUST (Date 10 5 2024)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (JUST (Date 1 8 2024)) (JUST 12) EQUALS (JUST (0 MINUS 730))
+
+-- Q06: debtor seat: may I refuse, can I get it back, and what if I acknowledge
+#ASSERT `ita debtor get back on` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 1 3 2025) EQUALS (JUST FALSE)
+#ASSERT `ita debtor last day if I acknowledge` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 10 6 2024) EQUALS (JUST (Date 10 6 2027))
+#ASSERT `ita debtor shift if I acknowledge` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 10 6 2024) EQUALS (JUST 891)
+#ASSERT `ita debtor last day if I acknowledge` `an ordinary claim with no special rule` (Date 15 3 2021) (JUST (Date 15 3 2021)) NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING (Date 1 1 2025) EQUALS (JUST (Date 31 12 2024))
+
