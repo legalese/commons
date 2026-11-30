@@ -118,8 +118,17 @@ produced_output() {
 
 expected_failed() {
   case "$1" in
-    # A module that is meant to fail would be listed here with its exact count and named in encoding.json `expected_red`.
-    # This row has none: every assertion is expected to be satisfied.
+    # An independent author's 186 assertions, expected answers worked out from the statute texts before it opened this encoding.
+    # 7 are red on purpose and are NOT edited to agree with the encoding (NOTES.md section 9; fork-register.json; encoding.json `expected_red`).
+    # Each is a place where the author expected a closed negative (JUST FALSE or 0) and the encoding answers NOTHING, or a mapping slip of the author's:
+    #   I4, W4c   the flat amount of a damages claim in default: expected JUST 0, the encoding answers NOTHING (fork F25);
+    #   J12       section 288(6) for a claim that is not a payment claim for goods or services: expected JUST FALSE, NOTHING (fork F25);
+    #   F11b      the interest amount of a debt that is not for money: expected JUST 0, NOTHING (fork F25);
+    #   J3        an exclusion of interest agreed after default, not in advance: expected JUST FALSE, NOTHING (fork F22);
+    #   E2, E5    not in default, does the debtor answer for negligence or for accident: expected JUST FALSE, NOTHING;
+    #             the author's own account is a mapping error (it mapped "does section 287 raise the standard"); fork F15.
+    # The open design question behind all of them is docs/design-question-false-or-nothing.md (status OPEN, not ruled).
+    tests-independent.l4) echo 7 ;;
     *) echo 0 ;;
   esac
 }
