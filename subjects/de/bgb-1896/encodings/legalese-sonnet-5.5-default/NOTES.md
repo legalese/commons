@@ -4,7 +4,9 @@
 One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
 No domain expert has read this encoding against the text.
 The tests in `vz-tests.l4` and `vz-cases-seat.l4` have expected values written by the encoder from the text and the calendar before each run (the sums from a worksheet kept outside the row: every sum by pieces of a half-year, the sums on the actual-day counts also day by day, and the thirty-days-to-a-month sums and the sums with an excused stretch or a higher rate from another legal ground by pieces only); one value that contradicted its own comment was corrected to the comment's reasoning, and that is told in section 8.
-**No independent test author and no independent reviewer has looked at this row yet**: nothing here says otherwise.
+An independent test author wrote 186 assertions from a list it worked out before opening the encoding: 179 are satisfied and 7 are red on purpose and declared in `check.sh` (section 9).
+An independent reviewer read the head of the first round, and its findings were fixed in a second round (section 9).
+**No domain expert has read this row.**
 Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
@@ -51,13 +53,14 @@ The German is the only authoritative language; every English phrase in the modul
 | module | what it holds | assertions |
 | --- | --- | --- |
 | `vz-nouns.l4` | the nouns: the kinds of debt, the debt, the facts about how default can begin, the two readings that run both ways, the base rates, the three day counts, the kinds of advance agreement | 0 |
-| `vz-law-verzug.l4` | § 286 and § 287: the routes into default (reminder, action, dunning notice; the calendar; an event and a time; refusal; special reasons; the thirty days), the excused stretch, the first day of default, "in default on a day", and what the debtor answers for during default | 0 |
+| `vz-law-verzug.l4` | § 286 and § 287: the routes into default (reminder, action, dunning notice; the calendar; an event and a time; refusal; special reasons; the thirty days), the excused stretch, the facts that contradict each other (`the facts leave default open`), the first day of default, "in default on a day", and what the debtor answers for during default | 0 |
 | `vz-law-zins.l4` | § 247 and § 288: the day a base rate took effect, the lookup, the rate, the interest for a stretch of days by half-year pieces, the rounding, the flat amount and its crediting, further damage, advance agreements | 0 |
 | `vz-seat-facts.l4` | builds the law layer's records from plain facts (euros to cents, a unit and a number to a time after an event), so that the two seats cannot disagree about the law | 0 |
 | `vz-seat-creditor.l4` | the creditor's 16 questions, each `@export` with an `@desc` on every input; 6 of them are twins that answer on another reading (forks F1, F3, F6, F8, F10) | 0 |
 | `vz-seat-debtor.l4` | the debtor's 8 questions, the same | 0 |
-| `vz-tests.l4` | tests of the law layer, with the hand calculation in the comment above each assertion | 177 |
-| `vz-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 129 |
+| `vz-tests.l4` | tests of the law layer, with the hand calculation in the comment above each assertion | 190 |
+| `vz-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 131 |
+| `tests-independent.l4` | an independent author's 186 assertions (section 9); 7 are red on purpose | 179 satisfied, 7 failed (expected) |
 | `vj-law-fristen.l4`, `vj-nouns.l4` | copied from the limitation row, byte for byte (section 13): §§ 187 to 193, the counting of days, weeks and months, and the nouns the first imports | 0 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
@@ -81,11 +84,11 @@ The blocks of both seat modules were generated from one table, so the inputs hav
 Each of these returns a wrong or empty answer with no error:
 (a) a base rate entered with a day other than 1 January or 1 July is never found, and the answer for that half-year is NOTHING;
 (b) a public holiday left out of the list moves nothing, so default begins a day or more early;
-(c) an excuse given with only one of its two days, or with its last day before its first, is no excuse and is ignored;
+(c) an excuse given with only one of its two days is no excuse and is ignored (an excuse whose last day is before its first is not ignored: it leaves default open, see below);
 (d) a time after an event given without its unit, or without its number, is no time and is ignored;
 (e) a count of instalments in default of zero gives a flat amount of 0;
 (f) `the debtor is in default on` and the flat-amount question take no day of payment, so they still answer for a day after the debtor has paid.
-Loud, by contrast: a question outside what the text covers answers NOTHING, which the seat shows as no answer, and a wrongly typed input is a type error.
+Loud, by contrast: a question outside what the text covers answers NOTHING, which the seat shows as no answer; so do facts that contradict each other (the day the calendar fixes for performance after the due day, an excuse that ends before it begins: `the facts leave default open`, fork F21); and a wrongly typed input is a type error.
 
 ## 4. Coverage table
 
@@ -104,7 +107,7 @@ No row is `deferred`.
 | 247, Fußnote | of the italic figure in subsection (1) sentence 1: for the current value of the base rate see the announcements in the Bundesanzeiger | inert | see the first row | none | not asked |
 | 286(1) sentence 1 | default by a reminder after the due date | encoded | verzug: `the day default begins by a reminder or what stands in for one`, `a day that is not before the due day` | B2 | both: the day a reminder reached the debtor |
 | 286(1) sentence 2 | an action for performance and a dunning notice stand in for a reminder | encoded | verzug: the same function | B2 | both: the day an action was served; the day a dunning notice was served |
-| 286(2) no. 1 | no reminder where the calendar fixes the time | encoded | verzug: `the day default begins because the calendar fixes the time` | B7 | both |
+| 286(2) no. 1 | no reminder where the calendar fixes the time | encoded | verzug: `the day default begins because the calendar fixes the time`; a due day before the day fixed makes the answer NOTHING (F21) | B7 | both |
 | 286(2) no. 2 | no reminder where an event comes first and a reasonable time after it is fixed by the calendar | encoded | verzug: `the day default begins because a time after an event is fixed` (the reasonableness is taken as given, F19) | B8 | both |
 | 286(2) no. 3 | no reminder where the debtor seriously and finally refuses | encoded | verzug: `the day default begins because the debtor refuses` | B9 | both |
 | 286(2) no. 4 | no reminder where special reasons justify immediate default | encoded | verzug: `the day default begins because special reasons justify immediate default` (a court's finding, stated by the person, F19) | B10 | both |
@@ -112,7 +115,7 @@ No row is `deferred`.
 | 286(3) sentence 1, second half | against a consumer only if the invoice pointed out the consequence | encoded | verzug: the same function | B5 | both |
 | 286(3) sentence 2 | where the day of receipt is uncertain, a debtor who is not a consumer is in default at the latest 30 days after the due date and receipt of the counter-performance | encoded | verzug: the same function | B6 | both |
 | 286(4) | no default while performance is withheld for a reason the debtor is not responsible for | encoded | verzug: `the day default begins`, `the day is inside the excused stretch`; zins: the interest skips the stretch | B11, F1 | both |
-| 286(5) | an agreement that departs from subsections (1) to (3) is judged by § 271a(1) to (5) | encoded | verzug: an agreement that departs makes every answer NOTHING, because § 271a is not deposited | B12 | both |
+| 286(5) | an agreement that departs from subsections (1) to (3) is judged by § 271a(1) to (5) | inert | the subsection is named and refers to § 271a, which is not deposited; the code only answers NOTHING where the person says an agreement departs (`the facts leave default open`, F19) | B12 | both: whether an agreement departs |
 | 286, Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | out-of-scope | as the first such row | none | not asked |
 | 286, Fußnote | "Zur Anwendung vgl. § 34 BGBEG" | out-of-scope | § 34 BGBEG is not deposited and was not read; the encoding applies today's text to every date, and the tests use days of 2024 and 2025 | none | not asked |
 | 287 sentence 1 | during default the debtor answers for every negligence | encoded | verzug: `the debtor answers for every negligence on` | C | both |
@@ -125,7 +128,7 @@ No row is `deferred`.
 | 288(5) sentence 1 | the flat amount of 40 euros for a payment claim against a debtor who is not a consumer | encoded | zins: `the flat amount in cents on`, asked as "has default begun on or before the day" (F20) | G | both |
 | 288(5) sentence 2 | also where the payment claim is an instalment | encoded | zins: the count of instalments in default (F10), and a twin | G | both, and a twin |
 | 288(5) sentence 3 | the flat amount is credited against damages for the costs of legal enforcement | encoded | zins: `the damages for the costs of legal enforcement that remain after the flat amount` | G | creditor |
-| 288(6) sentence 1 | an advance agreement that excludes default interest on a payment claim is ineffective | encoded | zins: `section 288(6) makes the agreement ineffective` | H | both |
+| 288(6) sentence 1 | an advance agreement that excludes default interest on a payment claim is ineffective | encoded | zins: `section 288(6) makes the agreement ineffective`; "im Voraus" is required for every kind (F22), and a claim that is not an Entgeltforderung answers NOTHING (F25) | H | both |
 | 288(6) sentences 2 and 3 | limiting that claim, or excluding or limiting the flat amount or damages for the costs of legal enforcement, is ineffective if grossly unfair to the creditor; an exclusion of the flat amount or of those damages is in doubt grossly unfair | encoded | zins: the same function, with the court's finding as an input and the presumption of sentence 3 | H | both |
 | 288(6) sentence 4 | sentences 1 to 3 do not apply to a claim against a consumer | encoded | zins: the same function (JUST FALSE, F16) | H | both |
 | 288, Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | out-of-scope | as the first such row | none | not asked |
@@ -138,11 +141,11 @@ No row is `deferred`.
 | §§ 249 and following | the rules on damage | out-of-scope | the brief puts them out | none | not asked |
 | part payments, several debts, a schedule of instalments | what the encoding does not model | out-of-scope | one debt, one payment day; instalments are a count (F10) | none | not asked |
 
-Counts by disposition: encoded 26, inert 4, out-of-scope 12, deferred 0 (42 rows: 35 for the provisions and footnotes of §§ 247, 286, 287 and 288, and 7 for provisions outside the deposit and what the encoding does not model).
+Counts by disposition: encoded 25, inert 5, out-of-scope 12, deferred 0 (42 rows: 35 for the provisions and footnotes of §§ 247, 286, 287 and 288, and 7 for provisions outside the deposit and what the encoding does not model).
 
 ## 5. Fork register
 
-The register is `registers/fork-register.json` (20 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
+The register is `registers/fork-register.json` (25 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
 Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a function or an input runs the other reading, the entry names the test.
 The fork numbers in the code comments are the numbers here.
@@ -159,9 +162,10 @@ The text: "innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung ode
 - **invoiceDay** (live): The thirty days run from the day the invoice reached the debtor, whatever the due day: the debtor needs the invoice to know what to pay, and a claim can fall due before the invoice exists.
 
 Taken: **laterOfDueAndInvoice**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: The word is "und", so both events must have occurred before the days can be counted from them; the later of two days is the only day on which both have. The best case for dueDay is that a late invoice should not postpone default; the best case for invoiceDay is that the debtor cannot pay what he has not been told. The encoding runs all three: the law layer takes the reading as an input (`From where the thirty days run`), and the creditor's seat has a twin question for dueDay.
+Why: The word is "und", so both events must have occurred before the days can be counted from them; the later of two days is the only day on which both have. The best case for dueDay is that a late invoice should not postpone default; the best case for invoiceDay is that the debtor cannot pay what he has not been told. The encoding runs all three: the law layer takes the reading as an input (`From where the thirty days run`), and the creditor's seat has a twin question for dueDay. Sentence 2 (the day of receipt of the invoice is uncertain) takes the same three readings, with the day of receipt of the counter-performance in the place of the day the invoice reached the debtor; the twin question answers for both sentences.
 Divergence: observable; status: resolved.
 Witness: vz-tests.l4 B4 (due 1 March 2024, invoice 10 March: 10 April under the taken reading, 3 April from the due day, 10 April from the invoice)
+Witness: vz-tests.l4 B6 (sentence 2: goods received 1 February 2024, claim due 15 February: 19 March under the taken reading and from the due day; 5 March from the day of receipt of the counter-performance alone)
 Witness: vz-cases-seat.l4 Case C (the same, asked through both seats and the twin question)
 Note: The three readings agree whenever the invoice reaches the debtor on the due day or before it (B1, B2).
 Note: Consumers: the same three readings apply once the special warning is in the invoice (B5).
@@ -375,13 +379,14 @@ Provisions: BGB § 287 sentences 1 and 2.
 Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the debtor answers for every negligence on`.
 The text: "Der Schuldner hat während des Verzugs jede Fahrlässigkeit zu vertreten."
 
-- **silentBeforeDefault** (taken): NOTHING before default: the section widens the debtor's responsibility "während des Verzugs" and says nothing outside it; other law (such as § 276) decides.
-- **noBeforeDefault** (live): JUST FALSE before default: the debtor does not answer for what the section adds.
+- **silentBeforeDefault** (taken): NOTHING before default: the section widens the debtor's responsibility "während des Verzugs" and says nothing outside it; § 276 and the rest of the law on responsibility, which are not deposited, may make negligence attributable outside default, so this section cannot say "no".
+- **noBeforeDefault** (live): JUST FALSE before default: "während des Verzugs" is a period the text fixes in its own words, and the guide's convention of 2026-11-05 for a period so fixed (limb (a) of that entry, and its "while" variant) answers JUST FALSE outside it, so outside default the section does not raise the standard.
 
 Taken: **silentBeforeDefault**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: A scope limit with no "only" gives no no (the guide's ruling of 2026-11-05 on scope limits). The best case for noBeforeDefault is that the section is an exception to the ordinary rule, so outside it the ordinary rule holds; but the ordinary rule is in sections not deposited. Within default, sentence 2's "es sei denn" is the text's own exception, so where the damage would have happened anyway the answer is JUST FALSE.
+Why: The reason for NOTHING is that § 276 and the rest of the law on responsibility are not deposited and may make negligence attributable outside default, so a "no" from this section would say too much. The guide's convention for a scope limit with no "only" (limb (c)) also gives NOTHING, but limb (a) and the "while" variant fit "während des Verzugs" at least as well, and they give JUST FALSE: that is the best case for the other reading. The independent tester read it that way (E2 and E5 of `tests-independent.l4`, left red and declared in `check.sh`); its own account is that it mapped the question as "does § 287 raise the standard", which is not the question the seats ask ("does the debtor answer for negligence on that day"), so the two rows are declared with the reason "tester mapping error". Within default, sentence 2's "es sei denn" is the text's own exception, so where the damage would have happened anyway the answer is JUST FALSE. The question is the open one of docs/design-question-false-or-nothing.md.
 Divergence: observable; status: resolved.
 Witness: vz-tests.l4 C (before default: no answer; during default: yes; the exception: no)
+Witness: tests-independent.l4 E2 and E5 (the tester expected JUST FALSE before default; both red)
 
 ### F16: Outside the gate of § 288(6), is an agreement "valid", or is there no answer?
 
@@ -393,7 +398,7 @@ The text: "Die Sätze 1 bis 3 sind nicht anzuwenden, wenn sich der Anspruch gege
 - **validOutsideTheGate** (rejected): An agreement the subsection does not reach is valid: JUST FALSE for "ineffective" in every case outside the gate.
 
 Taken: **silentOutsideTheGate**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: Subsection (6) makes some agreements ineffective and does not say that every other agreement is valid; other rules (§ 307, for one, not deposited) may still strike it. The function therefore never answers "valid". Against a consumer the subsection itself says its sentences do not apply, and that is answered JUST FALSE for the question the function asks.
+Why: Subsection (6) makes some agreements ineffective and does not say that every other agreement is valid; other rules (§ 307, for one, not deposited) may still strike it. The function therefore never answers "valid". Two readings of how far the gate reaches are forks of their own: F22 (does "im Voraus" reach sentences 2 and 3?) and F25 (a claim that is not an Entgeltforderung). Against a consumer the subsection itself says its sentences do not apply, and that is answered JUST FALSE for the question the function asks.
 Divergence: observable; status: resolved.
 Witness: vz-tests.l4 H (six kinds of agreement, three findings of gross unfairness, and the three ways out of the gate) and vz-cases-seat.l4 Case I
 
@@ -407,7 +412,7 @@ The text: "Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, 
 - **noAnswer** (live): NOTHING: where a condition fails, the Code gives the creditor no flat amount here, and says nothing about whether another provision does.
 
 Taken: **zeroEuros**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: The subsection is introduced by conditions it states itself, and the amount is a number; JUST 0 answers the question "what flat amount can I claim under this subsection". A claim that is not an Entgeltforderung is outside the subsection and answers NOTHING. The best case for noAnswer is that "nothing under this subsection" is not "nothing at all".
+Why: The subsection is introduced by conditions it states itself, and the amount is a number; JUST 0 answers the question "what flat amount can I claim under this subsection". A claim that is not an Entgeltforderung is outside the subsection and answers NOTHING (the independent tester expected JUST 0 for a damages claim in default: fork F25). The best case for noAnswer is that "nothing under this subsection" is not "nothing at all".
 Divergence: observable; status: resolved.
 Witness: vz-tests.l4 G (consumer debtor: 0; before default: 0; another debt for money: no answer)
 
@@ -456,6 +461,85 @@ Divergence: observable; status: resolved.
 Witness: vz-tests.l4 G (1 July 2024 lies in the excused stretch 25 June to 5 July and default began on 15 June: the flat amount is 4,000 cents; "in default on" the same day is false)
 Note: The question takes no day of payment, so it is still answered after the debt is paid; the same holds of `the debtor is in default on`. The seats ask about days on or before payment.
 
+### F21: What does the encoding answer where the facts the person gives contradict each other, or where a time fixed after an event ends after the due day?
+
+Provisions: BGB § 286(2) no. 1; BGB § 286(2) no. 2; BGB § 286(3) sentence 1; BGB § 286(4).
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the facts leave default open`.
+The text: "für die Leistung eine Zeit nach dem Kalender bestimmt ist"
+
+- **noAnswerOnContradiction** (taken): Where the day the calendar fixes for performance is after the due day the person gave, or an excused stretch ends before it begins, the facts contradict each other and every answer about default is NOTHING. A time fixed after an event is accepted as it is, whatever the due day.
+- **liftTheDueDay** (live): The due day is the later of the day the person gave and the day the calendar fixes: a claim cannot be demanded before the time fixed for performance (§ 271(2), not deposited), so the thirty days of § 286(3) run from that later day.
+- **earliestRouteAsGiven** (rejected): The facts are taken as given and the earliest route wins: the thirty days run from the earlier due day, and default can begin weeks before the day the calendar fixes (the first version of the encoding).
+
+Taken: **noAnswerOnContradiction**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: A day fixed by the calendar for performance is the day the claim can be demanded, so a due day before it and the day fixed cannot both be what the person means, and the encoding does not say which. liftTheDueDay is the helpful answer and rests on § 271(2), which is not deposited; the best case for it is that a person who gives the earlier day plainly means the claim the contract fixes. earliestRouteAsGiven put default five weeks before an agreed day of payment and is rejected: that answer is a confident one the text does not give. A time fixed after an event is different: the claim may fall due at the event with a period to pay, so the encoding does not call a due day before the end of the time a contradiction; the consequence is that the thirty-day rule can then bring default before a long fixed time ends (test B8b: default from 2 April 2024 where the time fixed ends on 30 April), and a person for whom the claim cannot be demanded before the end of the time gives that day as the due day (then default begins on 1 May). An excuse given the wrong way round was first ignored, which gave a confident answer for a fact the person stated; it now leaves default open.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B7 (a calendar day of 16 March against a due day of 1 March: no day, no "in default", no interest, no flat amount), B8b (the event route) and B11b (the inverted excuse)
+Witness: vz-cases-seat.l4 Case H and Case B
+Note: The first version of Case H had a due day of 10 January and a calendar day of 16 March and expected default on 10 February; an independent review found that the facts contradict each other. The case is re-posed on a due day of 16 March (default from 19 March) and the old facts now answer NOTHING.
+
+### F22: Does "im Voraus" in § 288(6) sentence 1 reach sentences 2 and 3?
+
+Provisions: BGB § 288(6) sentences 1 to 3.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `section 288(6) makes the agreement ineffective`.
+The text: "Gleiches gilt für eine Vereinbarung, die diesen Anspruch beschränkt oder den Anspruch des Gläubigers einer Entgeltforderung auf die Pauschale nach Absatz 5 oder auf Ersatz des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ausschließt oder beschränkt, wenn sie im Hinblick auf die Belange des Gläubigers grob unbillig ist."
+
+- **inAdvanceForAllSixKinds** (taken): The agreement must have been made in advance for every one of the six kinds: "Gleiches gilt" carries the legal consequence and the scope of sentence 1 over to the further kinds; an agreement made later is outside the subsection and the answer is NOTHING.
+- **inAdvanceForSentence1Only** (live): Only sentence 1 says "im Voraus". An exclusion of the interest claim made after default is then not reached by any sentence (sentence 2 covers a limit of the interest claim and an exclusion or limit of the flat amount and of the costs, not an exclusion of the interest claim), so § 288(6) does not make it ineffective: JUST FALSE. The other five kinds are judged by sentences 2 and 3 whenever the agreement was made.
+
+Taken: **inAdvanceForAllSixKinds**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The subsection is one provision about advance agreements, and sentence 2 begins "Gleiches gilt", the same applies, which is most naturally the same rule for further kinds of agreement. The best case for the other reading is the wording: sentence 3 has no "im Voraus" at all, and for an exclusion of the interest claim made later the text names no other sentence, so its own no is plausible; the independent tester read it so (J3 of `tests-independent.l4`, left red and declared). The question is also the open one of docs/design-question-false-or-nothing.md: whether a condition that fails gives JUST FALSE or NOTHING.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 H (not made in advance: no answer, for all six kinds)
+Witness: tests-independent.l4 J3 (the tester expected JUST FALSE for an exclusion of interest agreed after default; red)
+Note: Hand calculation, not run: the code has no switch for inAdvanceForSentence1Only.
+
+### F23: On which day does default begin where the debtor refuses seriously and finally?
+
+Provisions: BGB § 286(2) no. 3.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day default begins because the debtor refuses`.
+The text: "der Schuldner die Leistung ernsthaft und endgültig verweigert"
+
+- **laterOfRefusalAndDueDay** (taken): From the later of the day of the refusal and the due day: no reminder is needed, and default needs a claim that is due.
+- **theNextDay** (live): From the day after the refusal, as for a reminder in fork F5.
+- **onlyAfterTheDueDay** (live): A refusal before the claim is due gives no early default at all; default then needs a reminder or another route.
+
+Taken: **laterOfRefusalAndDueDay**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The text says a reminder is not needed ("Der Mahnung bedarf es nicht"), which puts default where it would have begun by reminder: when the refusal is made, if the claim is due. A refusal before the due day is the case where the later of the two days is the due day. The best case for onlyAfterTheDueDay is that a refusal of what is not yet due is no refusal of performance; for theNextDay, that F5 has the same question.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B9 (a refusal on 2 March before the due day 10 March: default from 10 March; on 15 March: from 15 March)
+Note: Hand calculation, not run: under theNextDay a refusal on 15 March gives default from 16 March 2024.
+
+### F24: Can an excused stretch begin after default has begun, given § 287?
+
+Provisions: BGB § 286(4); BGB § 287 sentence 2.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day is inside the excused stretch`.
+The text: "Er haftet wegen der Leistung auch für Zufall, es sei denn, dass der Schaden auch bei rechtzeitiger Leistung eingetreten sein würde."
+
+- **mayBeginDuringDefault** (taken): The stretch is as the person states it, wherever it lies: § 286(4) says the debtor is not in default "solange" the circumstance lasts, and says nothing that limits when it can begin; default is interrupted for its days and the interest skips them.
+- **onlyBeforeDefault** (live): An excuse can only keep default from beginning: once the debtor is in default § 287 makes him answer for every negligence and for accident as to the performance, so a circumstance that arises later is no ground for ending default for its days.
+
+Taken: **mayBeginDuringDefault**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: § 286(4) is about when the debtor "kommt" into default and sets its own condition ("solange"); § 287 is about what he answers for in damages once in default, which is a different question from whether he is in default on a day. The best case for the other reading is that a debtor liable even for accident cannot be excused by a later circumstance, so a stretch inside default has no effect. The excuse itself is a finding the person states (F19).
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B11 and F1 (an excuse inside default: not in default for its days; 62,397 cents), vz-cases-seat.l4 Case B (561.78 euros)
+Note: Hand calculation, not run: under onlyBeforeDefault the August stretch of scenario 1 changes nothing and the interest is 659.45 euros instead of 561.78.
+
+### F25: Where the claim is not of the kind a subsection names, does the encoding answer NOTHING or a closed no?
+
+Provisions: BGB § 288(5) sentence 1; BGB § 288(6); BGB § 288(1).
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the flat amount in cents on`, `section 288(6) makes the agreement ineffective` and `the exact default interest up to a payment day`.
+The text: "Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro."
+
+- **nothingOutsideTheKind** (taken): For a claim that is not an Entgeltforderung (the flat amount, § 288(6)) or a debt that is not for money (the interest amount) the subsection is silent about it, and the answer is NOTHING.
+- **closedNegative** (live): The subsection names the kind of claim it gives something to; for any other kind it gives nothing, and the answer to "what flat amount can I claim under it" is JUST 0, to "does § 288(6) make it ineffective" JUST FALSE, and to "how much interest under § 288(1)" JUST 0.
+
+Taken: **nothingOutsideTheKind**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: A subsection that names a kind of claim ("Gläubiger einer Entgeltforderung", "Geldschuld") is a scope limit with no "only", and the guide's convention for such a limit is NOTHING (limb (c)); another section may give damages a claim of their own, which "0" would deny. The best case for closedNegative is that the question put to each function is "under this subsection", and the text is clear that the subsection gives a damages claim no flat amount; "no answer" there reads as "I cannot tell", which is not true. The independent tester read it so, in four rows (I4 and W4c for the flat amount of a damages claim in default, J12 for § 288(6), F11b for the interest amount of a debt that is not for money), all left red and declared in `check.sh`. The question is the open one of docs/design-question-false-or-nothing.md. Note that the encoding itself answers JUST 0 for a consumer debtor and for a day before default (F17), where the subsection's own conditions fail.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 G, H and F (another debt for money: no answer; a debt not for money: no answer)
+Witness: tests-independent.l4 I4, J12, W4c, F11b (all red)
+
 ## 6. Answer table
 
 The 24 exported questions. "Inputs" counts the plain facts each takes.
@@ -499,17 +583,18 @@ The exit status of `check.sh` was 0. Standard output verbatim:
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+tests-independent.l4                           7       179       7        0         7 |      7       179       7        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-vz-cases-seat.l4                               0       129       0        0         0 |      0       129       0        0  same
+vz-cases-seat.l4                               0       131       0        0         0 |      0       131       0        0  same
 vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
 vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vz-tests.l4                                    0       177       0        0         0 |      0       177       0        0  same
-TOTAL (10 modules)                             0       306       0        0           |      0       306       0        0
+vz-tests.l4                                    0       190       0        0         0 |      0       190       0        0  same
+TOTAL (11 modules)                             7       500       7        0           |      7       500       7        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -526,17 +611,18 @@ fetch-main-l4: warning: could not look up the newest release (network failure?);
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+tests-independent.l4                           7       179       7        0         7 |      7       179       7        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-vz-cases-seat.l4                               0       129       0        0         0 |      0       129       0        0  same
+vz-cases-seat.l4                               0       131       0        0         0 |      0       131       0        0  same
 vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
 vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vz-tests.l4                                    0       177       0        0         0 |      0       177       0        0  same
-TOTAL (10 modules)                             0       306       0        0           |      0       306       0        0
+vz-tests.l4                                    0       190       0        0         0 |      0       190       0        0  same
+TOTAL (11 modules)                             7       500       7        0           |      7       500       7        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -548,7 +634,7 @@ Standard error of run 2, verbatim:
 ```
 
 Read: the counts of each module are in the table above, and for every module they are the same on the main build as on the development build.
-`vz-tests.l4` has 177 satisfied assertions and `vz-cases-seat.l4` 129, in both runs; the other modules have none, and are checked for errors only.
+`vz-tests.l4` has 190 satisfied assertions and `vz-cases-seat.l4` 131, in both runs; `tests-independent.l4` has 179 satisfied and 7 failed in both, which is the number `check.sh` expects for it (the column "expected": the table in `check.sh` lists the seven by name and reason), so the run is green with those failures counted and named (section 9); the other modules have none, and are checked for errors only.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
 **Other checks:**
@@ -558,30 +644,77 @@ Equal counts do not prove that the same assertions passed on each side; they do 
 - The two copied modules match the blobs of the limitation row at commit c70407275 (section 13).
 - A search of the added lines for the words the brief says the committed text must not contain returned nothing. The repository's own scan, which the brief says is defined by a "DO-NOT-NAME" entry under `docs/`, was looked for there, in the whole tree of the base commit and in its history, and no such definition was found; so that scan was not run, and the search above is the encoder's own.
 
-**Not run:** an independent test pass; a read of the encoding by a domain expert; any check against a German commentary or a court decision; the `#TRACE` comparison (none is needed here); `check.sh` on any main build between 98 and 112 other than those two.
+**Not run:** a read of the encoding by a domain expert; any check against a German commentary or a court decision; the `#TRACE` comparison (none is needed here); `check.sh` on any main build between 98 and 112 other than those two.
 
 ## 8. What the tests found
 
 Before each file ran to the end, a run stopped on an error in how it was written: records in a `LIST` need brackets (the tests), `JUST` was written before a `DATE` (the tests), and a type with spaces in its name needs backticks (the seats).
-The first run of `vz-tests.l4` that went to the end, when it had 168 assertions, had no failing assertion, and the first run of `vz-cases-seat.l4`, when it had 125, had one, which is the first item below (the files now have 177 and 129).
+The first run of `vz-tests.l4` that went to the end, when it had 168 assertions, had no failing assertion, and the first run of `vz-cases-seat.l4`, when it had 125, had one, which is the first item below (the files now have 190 and 131).
 That means the tests found no defect in the code by failing; it is weaker evidence than a failure would be, and the independent pass that this row still lacks is the check that counts.
 What did turn up, in order:
-- **A wrong expected value, mine, found by the first run.** One case in `vz-cases-seat.l4` (Case H) had a reminder on 5 January, a due day of 10 January and a calendar day of 16 March; its comment said that the thirty-day rule gives 10 February, "which is earlier", and its expected value said 19 March. The code returned 10 February. The expected value contradicted its own comment, so it was a slip in writing the value down and not a finding about the text; it was corrected to 10 February, and the case after it (no invoice, so the calendar alone) stays at 19 March. This is the one expected value changed after a run.
+- **A wrong expected value, mine, found by the first run, and then a worse problem in the case.** One case in `vz-cases-seat.l4` (Case H) had a due day of 10 January, an invoice of 10 January and a calendar day of 16 March for performance; its comment said that the thirty-day rule gives 10 February, "which is earlier", and its expected value said 19 March. The code returned 10 February. The expected value contradicted its own comment, so it was a slip in writing the value down; it was corrected to 10 February, which is what the earliest-route model gives. The independent review then found the real fault: the facts contradict each other (a claim that is payable on 16 March cannot be demanded on 10 January), and the case asserted that the thirty-day rule can put the debtor in default five weeks before an agreed day of payment. The case is re-posed on a due day of 16 March (default from 19 March, the calendar route against 16 April for the thirty days), the old facts now answer NOTHING (fork F21), and the code has the guard. This is the one expected value changed after a run, and its replacement was worked out from the German text and the guard, not from the output.
 - **A wrong hand figure, mine, found by the worksheet before any run.** The 14.5 percent case was first written as 83,014 cents; the worksheet gave 83,027 (1,000,000 x 0.145 x 209 / 365 = 83,027.4), and the expected value was corrected then, not after a run.
 - **A test of the harness.** One expected value was changed on purpose (65,945 to 65,946); the run counted one failure, and the file was restored.
 - **A type slip in the generator of the tests:** the day a base rate took effect and the last day of a half-year answer a `DATE`, and the first version of the tests wrote `JUST` before them; `l4` refused it at once.
-- **Two silent defects in the code, found by a second reading before the report, that no assertion had reached.** (1) An excuse given the wrong way round (first day 31 August, last day 1 August): the start of default ignored it, but the split of the interest around it overlapped and counted the days between twice. The law layer now takes only a stretch whose first day is not after its last (`the excused stretch, if it is one`), and a test and two cases have it. (2) The flat amount and the claim for further damage were asked as "is the debtor in default on the day", which is false inside a later excused stretch although default had begun, so the flat amount already earned came out 0 on such a day; they are now asked as "has default begun on or before the day", with tests, and the choice is fork F20.
+- **Two silent defects in the code, found by a second reading before the report, that no assertion had reached.** (1) An excuse given the wrong way round (first day 31 August, last day 1 August): the start of default ignored it, but the split of the interest around it overlapped and counted the days between twice. The first fix ignored such a stretch; the independent review pointed out that this answers confidently from a fact the person stated, so the rule is now that the facts leave default open and every answer is NOTHING (`the facts leave default open`, fork F21), with tests and cases whose expected values were rewritten from that rule before the run. (2) The flat amount and the claim for further damage were asked as "is the debtor in default on the day", which is false inside a later excused stretch although default had begun, so the flat amount already earned came out 0 on such a day; they are now asked as "has default begun on or before the day", with tests, and the choice is fork F20.
 - **The language.** Three facts found while writing, each now in the code or here:
   `ROUND` in this build and in main build 98 rounds half to even (`ROUND 0.5` is 0, `ROUND 1.5` and `ROUND 2.5` are both 2), so the encoding rounds with `FLOOR (x PLUS 1/2)` and asserts it (F13);
   `daydate` already defines `the day after`, so a helper of that name is ambiguous and the encoding calls its own `the day that follows`;
   `NUMBER` arithmetic is exact (`(1 DIVIDED BY 3) TIMES 3` equals 1), which is why every sum is an exact fraction until the one rounding.
 - **What the text turned out to say that the brief's summary did not.** § 286(5) sends an agreement that departs from subsections (1) to (3) to § 271a (not deposited); § 288(6) has a fourth sentence that takes consumers out; § 247(1) does print a figure (3,62 Prozent, in italics, with a Fußnote that sends the reader to the Bundesanzeiger for the current value); no rate was fetched, so whether 3,62 is the current value is not known here; § 288(2) and § 288(5) use different tests for who is a consumer (F12).
 
+- **The second round, from the independent review (section 9).** A surviving mutation: sentence 2 of § 286(3) took the later of the due day and the day of receipt of the counter-performance, but no test had the counter-performance before the due day, so replacing the later day by the counter-performance alone left every assertion green. Now sentence 2 follows the same three readings as sentence 1 (fork F1), and tests have goods received on 1 February 2024 with the claim due on 15 February: 19 March from the later day and from the due day, 5 March from the day of receipt alone; run against the mutant, three assertions fail. The same round added the facts guard (F21), forks F21 to F25, an assertion that "in default on 1 March 2024" is true on both fact patterns of scenario 2 (B2), and `@ref` lines on five rule-bearing functions that had none.
+- **How each test value was derived.** The dates are from the calendar and §§ 187, 188 and 193 as the copied module counts them (the weekday of each last day is in the comment of the test); the sums are from the worksheet kept outside the row (by pieces of a half-year; the actual-day sums also day by day); § 288(6) from the six kinds and the four sentences; the rest from the sentence of the Code the comment above the assertion cites. In the second round the values were written before the run from these sources: 19 March and 5 March from the review's worked example (checked against the calendar: 15 February 2024 + 30 days is Saturday 16 March, moved to Monday 18 March; 1 February + 30 days is Saturday 2 March, moved to Monday 4 March); the due day and the end of a time fixed after an event (B8b) from the thirty days (31 March is Easter Sunday, moved to Monday 1 April, so default from 2 April; 30 April + 30 days is 30 May, and the event route gives 1 May); NOTHING for the contradictory facts from the guard's own rule. No value was edited to agree with an output.
+
 ## 9. Independent testing
 
-None yet.
-The tests are the encoder's.
-An independent author who reads the brief and the deposited texts and writes expected values before opening any module, and a fresh reviewer, are the next steps; neither has happened, and nothing in this row is a result of either.
+**The test author.**
+A second agent that had read the brief and the deposited texts, and not this encoding, froze a list of 157 scenarios and 12 alternative readings worked out from the statute (sha256 `7ad949f234490f755620875f78d52b4c326ecf3f16939adeb121ee090a92a078`) before it opened any module, and then wrote `tests-independent.l4`: 186 assertions, each tagged with its scenario and with how far the text decides it ([A] the text, [B] the text with §§ 187, 188 and 193, [C] open, the face-value reading taken, [O] no answer in the text).
+On the encoding of the first round and of the second: **179 satisfied, 7 failed, 0 refused**, on both builds.
+The whole-case scenarios W1 to W4 (a business debt, a consumer with and without the notice, a damages claim) agree with the encoding to the cent, among them interest of 192.19, 125.34 and 24.66 euros.
+**What it found.**
+The 7 red assertions are all of one shape: the author expected a closed negative (JUST FALSE or 0) and the encoding answers NOTHING, or the author mapped the question differently.
+They come back to the open design question of `docs/design-question-false-or-nothing.md` (status OPEN, not ruled), and none was edited to agree with the encoding.
+Each is declared in `check.sh` (the expected number for the module is 7), in `encoding.json` (`expected_red`) and in the register with the best case for the author's reading:
+
+| assertion | question and what the author expected | what the encoding answers | fork |
+| --- | --- | --- | --- |
+| I4 | the flat amount of a damages claim in default: JUST 0 | NOTHING | F25 |
+| W4c | the same, in the whole-case scenario of the damages claim: JUST 0 | NOTHING | F25 |
+| J12 | does § 288(6) make an advance exclusion of interest ineffective, for a claim that is not a payment claim for goods or services: JUST FALSE | NOTHING | F25 |
+| F11b | the interest amount of a debt that is not for money: JUST 0 | NOTHING | F25 |
+| J3 | an exclusion of interest agreed after default, not in advance: sentence 1 does not make it ineffective: JUST FALSE | NOTHING | F22 |
+| E2 | not in default: does the debtor answer for every negligence: JUST FALSE | NOTHING | F15 |
+| E5 | not in default: does he answer for accident as to the performance: JUST FALSE | NOTHING | F15 |
+
+E2 and E5 are declared with the reason "tester mapping error": the author's own account is that its frozen rows asked "does § 287 raise the standard", which is not the question the seats ask ("does the debtor answer for negligence on that day"); fork F15 still gives the best case for a closed negative before default.
+**What I changed because of it.** Nothing in the encoding: the seven are disagreements about what a failed condition answers, and the encoding keeps NOTHING for a scope limit and for a period the text names (forks F15, F22, F25), with the best case for the closed negative in each fork.
+**What I did not change, and why.** The question is open and not ruled; changing the seven answers to match would settle it by editing the test, which the brief forbids; and a reviewer or the repository's convention may choose either answer.
+**Scenarios of the frozen list that could not be written** against this encoding's own inputs (listed at the end of `tests-independent.l4`), each with whether the gap is deliberate:
+- A10-default (the default questions take no day of payment, so "in default on 10 March: no" cannot be asked): a gap, listed in section 12.
+- A11 (two reminders, the first before the due day) and A12 (two reminders, both after it): deliberate; the seat takes one reminder day. A reminder before the due day counts for nothing (`a day that is not before the due day`), so in A11 the caller leaves it out and gives the second, and in A12 the earlier of the two decides, so the caller gives that one; each answer is then the one the author expected, and what cannot be written is only the pair in one call.
+- G3 (actual days over 360): a gap, cheap to add as a fourth count; not added.
+- G24 (an exact half cent): deliberate; the exact fraction is internal and the rounding is fork F13.
+- H7 (the amount of further damage, §§ 249 and following): deliberate, out of scope.
+- I3 (a consumer creditor against a business debtor, asked of the flat amount): deliberate; § 288(5) looks only at the debtor (F12), so the call is the same as for a business creditor, and the rate question does take the creditor's status.
+- I11 (damage that is not costs of legal enforcement, credited against the flat amount): deliberate; § 288(5) sentence 3 credits only damage "in Kosten der Rechtsverfolgung begründet".
+- J14 (an agreement excluding damage other than the costs of legal enforcement): deliberate; § 288(6) does not name it, so it is not among the six kinds.
+- K8 ("is this a change date"): a gap of no weight; `the day the base rate that applies on a day took effect` answers it.
+- K9 (the reference operation, the latest before the first calendar day of the half-year): deliberate; the rate of the European Central Bank is not encoded (the § 247(1) sentence 3 row of section 4).
+
+**The reviewer.**
+A reviewer who had written neither the encoding nor the tests read the first round's head with the deposited texts, ran both builds and 18 mutations, and found: the two builds reproduce section 7 exactly, every money figure of section 10 is asserted and matches hand calculation, coverage and the copied modules are right, and 17 of 18 mutations are caught.
+Its findings and what became of them:
+1. A wrong figure in section 10 (31.29 euros for the spread between the readings; on the section's own figures it is at least 57.26, 687.12 less 629.86): corrected.
+2. Case H contradicted itself (due day 10 January, calendar day 16 March): re-posed, guard added, fork F21.
+3. The two silent defects of the first round were real; ignoring an inverted excuse was itself a silent failure: now NOTHING (F21). F20 stands.
+4. Forks missing: the reach of "im Voraus" (F22), the refusal day (F23), an excuse during default given § 287 (F24): registered.
+5. F15 leaned on one limb of the guide's convention and called it a ruling: reworded, with the other limb as the best case, and "the guide's convention" in place of "ruling".
+6. A surviving mutation in sentence 2 of § 286(3): a test and the switch of F1.
+7. Section 10 claimed things about trees with no tool tried, and one assertion nowhere asserted: reworded; the assertion added (B2).
+8. `@ref` missing on five rule-bearing functions: added.
+9. § 286(5) marked encoded though the code only answers NOTHING: now inert.
+Not checked by the reviewer: the debtor seat's `@desc` texts line by line, the source texts against the live site, § 34 BGBEG, commentary or case law.
 
 ## 10. WHAT L4 SHOWS HERE THAT A TREE CANNOT
 
@@ -613,15 +746,15 @@ The base rates are those the scenario states, not published ones: 3 percent from
 - With the base rate of the first day of default (3 percent) throughout: 687.12 euros; with that of the day of payment (2 percent): 629.86 euros (F8).
 - Paid one day later, on 11 January: 662.47 euros, which is what counting the day of payment gives (F7).
 - With the flat amount of 40 euros the creditor's claim beyond the debt is 699.45 euros on the first count (by hand: 659.45 + 40).
-Two tree outcomes for these facts are the same, "in default" from 15 June, and the money differs by up to 31.29 euros (by hand: 687.12 - 655.83) depending on three conventions the Code does not state.
+Two tree outcomes for these facts are the same, "in default" from 15 June, and the money differs by up to 57.26 euros (by hand: 687.12 - 629.86) depending on two conventions the Code does not state, the count of the days of a year and the day the base rate is read on.
 The first day of default (15 June 2024, a Saturday) comes out of a date the debtor never sees: the last day of a period of days that starts the day after an event; the same arithmetic gives 3 April 2024 and not 1 April for an invoice of 1 March 2024, because day 30 is Easter Sunday and Monday is a holiday (scenario 3).
 
 **Scenario 2: the same invoice, one more fact (B2, Case H).**
 A debtor with the same invoice of 10 January 2024 would fall into default on 10 February 2024 (9 February + 1) by the thirty-day rule alone.
 If a reminder reaches him on 20 January, day 10, default begins on 20 January: 21 days earlier (by hand: 10 February - 20 January).
-"Is the debtor in default on 1 March?" is true on both fact patterns; the day default began, and so the interest, is not the same.
+"Is the debtor in default on 1 March 2024?" is true on both fact patterns (asserted in B2); the day default began, and so the interest, is not the same.
 A reminder before the due day, on 5 January, changes nothing: default begins on 10 February.
-And "spätestens" is why: the thirty days are a backstop and the earliest route wins, which a tree has to spell out as a node for every pair of routes, because the answer is the minimum of up to six dates.
+And "spätestens" is why: the thirty days are a backstop and the earliest route wins, so the answer is the earliest of up to six dates; the published format, as described, gives no place for a minimum over dates.
 
 **Scenario 3: day 30 is Easter Sunday (B3, Case C; fork F3).**
 Due and invoiced on 1 March 2024: day 30 is Sunday 31 March; Monday 1 April is a holiday the scenario states; the next working day is Tuesday 2 April; default begins Wednesday 3 April 2024.
@@ -636,7 +769,7 @@ The rate and the flat amount follow who is a consumer, and the three consumer te
 
 **Scenario 5: performance withheld for a reason the debtor is not responsible for (B11, Case B).**
 In scenario 1, with performance withheld from 1 to 31 August 2024 for such a reason, the debtor is not in default on 15 August and is again on 1 September; the interest runs for 16 + 31 + 122 + 9 days and is 561.78 euros against 659.45; counted as thirty days to a month, exactly 560.00 euros.
-A tree has "was there an excuse?" as one node; the days it removes from a period that also crosses two rate changes are not a node.
+A node "was there an excuse?" is true or false; the published format, as described, gives no place for the days it removes from a period that also crosses two rate changes.
 
 ## 11. Open questions for a German-law expert
 
@@ -654,17 +787,19 @@ A tree has "was there an excuse?" as one node; the days it removes from a period
 12. F11: does a higher rate from another legal ground replace the default rate, as read here?
 13. § 286(2) no. 2: is the time the person gives always "angemessen", or must a court say so; and what counts as an uncertain day of receipt in § 286(3) sentence 2?
 14. § 286(5) and § 271a, and § 34 BGBEG: which text governs a debt that arose before the present wording, and what does § 271a(1) to (5) do to an agreement that departs from the thirty days?
-15. Interest on interest (§ 289) and interest from the day an action is brought (§ 291) are not encoded: do they change any answer this encoding gives for a debt in default?
+15. F21 to F25: what the encoding answers where the facts contradict each other (F21), whether "im Voraus" reaches sentences 2 and 3 of § 288(6) (F22), the day of a refusal (F23), whether an excuse can begin during default given § 287 (F24), and whether a claim outside the kind a subsection names answers NOTHING or a closed no (F25, with the open design question of `docs/design-question-false-or-nothing.md`).
+16. Interest on interest (§ 289) and interest from the day an action is brought (§ 291) are not encoded: do they change any answer this encoding gives for a debt in default?
 
 ## 12. What was not done, and what was not checked
 
-- No independent test pass and no independent review (section 9); no domain expert has read the encoding.
+- No domain expert has read the encoding; the independent test pass and the independent review of section 9 were by agents, and 7 assertions of the test pass are red by design.
 - No reading of any German commentary, case law or other source beyond the four deposited sections and, through the copied module, §§ 187 to 193 of the limitation row; the forks are the encoder's readings of the text alone.
 - Transitional law (§ 34 BGBEG) is not read; the encoding applies today's text to every date.
 - § 271a, §§ 13 and 14, § 271, § 276 and the Directive are not deposited; each is an input or a NOTHING (section 4).
 - One debt and one payment: no part payments, no schedule of instalments with each instalment's own due day, no interest on a debt that is paid in parts.
 - The other readings of F2, F4, F5, F7 (the first day not counting), F9, F11, F12 and F20 are hand calculations or have no figure, not runs: the code has no switch for them.
 - `the debtor is in default on` and the flat-amount question take no day of payment, so they answer for days after payment too; a caller who asks about a later day gets "in default" and a flat amount, and the interest functions are the ones that take the payment day.
+- The eleven scenarios of the independent author that could not be written are listed with their reasons in section 9.
 - 30/360 is one version of that count (the 31st counts as the 30th on both ends, February is not treated specially); other versions are not run.
 - The public holidays of a place and year are an input; none is built in, and nothing checks that the list is complete.
 - The base rates are the scenario's own figures; no published rate is asserted anywhere, and the encoding cannot say whether a rate the person gives is the published one.
@@ -693,6 +828,7 @@ The copied modules are not edited; if one needs a fix it is fixed in the limitat
 | file | what it is |
 | --- | --- |
 | `vz-*.l4` | the eight modules of section 3 |
+| `tests-independent.l4` | the independent author's assertions, not edited by the encoder (section 9) |
 | `vj-law-fristen.l4`, `vj-nouns.l4` | the two copied modules of section 13 |
 | `check.sh`, `fetch-main-l4.sh`, `srcrefs.py` | copied from the limitation row; `check.sh` runs every module on two builds, `srcrefs.py` checks the quotation lines |
 | `encoding.json` | status `draft`, the `not_reviewed` note, the checks and the counts |
