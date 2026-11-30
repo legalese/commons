@@ -3,7 +3,7 @@
 **Status, 2026-11-30: draft.**
 One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
 No domain expert has read this encoding against the text.
-The tests in `vz-tests.l4` and `vz-cases-seat.l4` have expected values written by the encoder from the text and the calendar before each run (sums from a worksheet that calculates twice, by pieces and day by day); one value that contradicted its own comment was corrected to the comment's reasoning, and that is told in section 8.
+The tests in `vz-tests.l4` and `vz-cases-seat.l4` have expected values written by the encoder from the text and the calendar before each run (the sums from a worksheet kept outside the row: every sum by pieces of a half-year, the sums on the actual-day counts also day by day, and the thirty-days-to-a-month sums and the sums with an excused stretch or a higher rate from another legal ground by pieces only); one value that contradicted its own comment was corrected to the comment's reasoning, and that is told in section 8.
 **No independent test author and no independent reviewer has looked at this row yet**: nothing here says otherwise.
 Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
@@ -16,7 +16,7 @@ The aim is to give the facts of one debt and get back the day default begins, th
 Out: the other rules on damage (§§ 249 and following), the recitals of the Directive on late payment, §§ 289 to 292, §§ 13 and 14 (who is a consumer: an input), § 271 and § 271a (when a claim is due; agreements about the time of payment).
 **What § 247 gets here.**
 The base rate is an input and no rate is built in.
-The Code does print a figure, "3,62 Prozent", in § 247(1) sentence 1, and its Fußnote says the figure is in italics and that the current value is in the Bundesanzeiger; the encoding does not read it.
+The Code does print a figure, "3,62 Prozent", in § 247(1) sentence 1, and its Fußnote says of the italic figure "Aktueller Stand des Basiszinssatzes vgl. Bekanntmachungen im Bundesanzeiger" (for the current value of the base rate see the announcements in the Bundesanzeiger); the encoding does not read the figure, and no rate was fetched from anywhere.
 What it encodes from § 247 is when the rate changes (`vz-law-zins.l4`, `the day the base rate that applies on a day took effect`: 1 January or 1 July), how a change is worked out from the reference rate (`the base rate after a change`, with the reference rates as inputs), and the lookup of the rate in a list the person states.
 Left out: the value of any rate, the reference rate itself (the rate of the European Central Bank's latest main refinancing operation), and the publication in the Bundesanzeiger (§ 247(2)).
 **Seats.**
@@ -27,7 +27,7 @@ The main compiler, build 98 or later; `check.sh` runs every module on two builds
 **Prefix and slug.**
 The module prefix is `vz` (Verzug).
 The row sits in the subject `bgb-1896`, the slug the limitation row chose; the deposited text is the site's reading version, not the wording of 1896.
-**The one reading to rule on first.**
+**The two readings to rule on first.**
 A German-law reader should rule first on F3 and F6.
 F3 (does § 193 move the last day of the thirty days off a Saturday, Sunday or holiday?) moves the day default begins by a day or more, and with it the interest.
 F6 (how the days of "das Jahr" are counted) moves the interest by cents on every debt: in the worked scenario of section 10 the three counts give 659.45, 657.72 and 655.83 euros.
@@ -56,8 +56,8 @@ The German is the only authoritative language; every English phrase in the modul
 | `vz-seat-facts.l4` | builds the law layer's records from plain facts (euros to cents, a unit and a number to a time after an event), so that the two seats cannot disagree about the law | 0 |
 | `vz-seat-creditor.l4` | the creditor's 16 questions, each `@export` with an `@desc` on every input; 6 of them are twins that answer on another reading (forks F1, F3, F6, F8, F10) | 0 |
 | `vz-seat-debtor.l4` | the debtor's 8 questions, the same | 0 |
-| `vz-tests.l4` | tests of the law layer, with the hand calculation in the comment above each assertion | 169 |
-| `vz-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 125 |
+| `vz-tests.l4` | tests of the law layer, with the hand calculation in the comment above each assertion | 177 |
+| `vz-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 129 |
 | `vj-law-fristen.l4`, `vj-nouns.l4` | copied from the limitation row, byte for byte (section 13): §§ 187 to 193, the counting of days, weeks and months, and the nouns the first imports | 0 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
@@ -81,9 +81,10 @@ The blocks of both seat modules were generated from one table, so the inputs hav
 Each of these returns a wrong or empty answer with no error:
 (a) a base rate entered with a day other than 1 January or 1 July is never found, and the answer for that half-year is NOTHING;
 (b) a public holiday left out of the list moves nothing, so default begins a day or more early;
-(c) an excuse given with only one of its two days is no excuse and is ignored;
+(c) an excuse given with only one of its two days, or with its last day before its first, is no excuse and is ignored;
 (d) a time after an event given without its unit, or without its number, is no time and is ignored;
-(e) a count of instalments in default of zero gives a flat amount of 0.
+(e) a count of instalments in default of zero gives a flat amount of 0;
+(f) `the debtor is in default on` and the flat-amount question take no day of payment, so they still answer for a day after the debtor has paid.
 Loud, by contrast: a question outside what the text covers answers NOTHING, which the seat shows as no answer, and a wrongly typed input is a type error.
 
 ## 4. Coverage table
@@ -94,13 +95,13 @@ No row is `deferred`.
 
 | § | what the text says | disposition | law, and what it says | tests | seats |
 | --- | --- | --- | --- | --- | --- |
-| 247(1) sentence 1 | the base rate "beträgt 3,62 Prozent", in italics | inert | the figure is named and not read: the Fußnote says the current value is in the Bundesanzeiger, so the rate is an input and the encoding asserts none | none | not asked; the rates are an input of every interest question |
+| 247(1) sentence 1 | the base rate "beträgt 3,62 Prozent", in italics | inert | the figure is named and not read: the Fußnote sends the reader to the Bundesanzeiger for the current value, so the rate is an input and the encoding asserts none | none | not asked; the rates are an input of every interest question |
 | 247(1) sentence 2, when | the rate changes on 1 January and 1 July | encoded | zins: `the day the base rate that applies on a day took effect`, `the last day of the half-year of`, `the base rate on a day` | A | through every interest question |
 | 247(1) sentence 2, how much | by the movement of the reference rate since the last change | encoded | zins: `the base rate after a change`, with the reference rates as inputs | A | not asked: the person states the published rate, not its derivation |
 | 247(1) sentence 3 | the reference rate is the rate of the European Central Bank's latest main refinancing operation before the first calendar day of the half-year | inert | named; the reference rates are inputs of `the base rate after a change` and the rate of the European Central Bank is not encoded | A | not asked |
 | 247(2) | the Bundesbank publishes the rate in the Bundesanzeiger | inert | the reason the rate is an input; the encoding publishes and fetches nothing | none | not asked |
 | 247, Amtlicher Hinweis | the section implements Article 3 of Directive 2000/35/EG | out-of-scope | the Directive is not deposited and its recitals are outside the brief | none | not asked |
-| 247, Fußnote | the italic figure in subsection (1) sentence 1 is a current value to be read from the Bundesanzeiger | inert | see the first row | none | not asked |
+| 247, Fußnote | of the italic figure in subsection (1) sentence 1: for the current value of the base rate see the announcements in the Bundesanzeiger | inert | see the first row | none | not asked |
 | 286(1) sentence 1 | default by a reminder after the due date | encoded | verzug: `the day default begins by a reminder or what stands in for one`, `a day that is not before the due day` | B2 | both: the day a reminder reached the debtor |
 | 286(1) sentence 2 | an action for performance and a dunning notice stand in for a reminder | encoded | verzug: the same function | B2 | both: the day an action was served; the day a dunning notice was served |
 | 286(2) no. 1 | no reminder where the calendar fixes the time | encoded | verzug: `the day default begins because the calendar fixes the time` | B7 | both |
@@ -120,8 +121,8 @@ No row is `deferred`.
 | 288(1) sentence 2 | five points a year over the base rate | encoded | zins: `the percentage points over the base rate`, `the percent per year of default interest on a day`, and the three day counts | D, E, F | both |
 | 288(2) | nine points for payment claims in transactions in which no consumer is involved | encoded | zins: the same functions (F12) | D | both |
 | 288(3) | higher interest from another legal ground | encoded | zins: the higher rate is an input of `Terms of interest` | D, F | both |
-| 288(4) | a claim for further damage is not excluded | encoded | zins: `default interest leaves a claim for further damage open on` (the damage itself is out of scope: §§ 249 and following) | G | creditor |
-| 288(5) sentence 1 | the flat amount of 40 euros for a payment claim against a debtor who is not a consumer | encoded | zins: `the flat amount in cents on` | G | both |
+| 288(4) | a claim for further damage is not excluded | encoded | zins: `default interest leaves a claim for further damage open on`, asked as "has default begun on or before the day" (F20; the damage itself is out of scope: §§ 249 and following) | G | creditor |
+| 288(5) sentence 1 | the flat amount of 40 euros for a payment claim against a debtor who is not a consumer | encoded | zins: `the flat amount in cents on`, asked as "has default begun on or before the day" (F20) | G | both |
 | 288(5) sentence 2 | also where the payment claim is an instalment | encoded | zins: the count of instalments in default (F10), and a twin | G | both, and a twin |
 | 288(5) sentence 3 | the flat amount is credited against damages for the costs of legal enforcement | encoded | zins: `the damages for the costs of legal enforcement that remain after the flat amount` | G | creditor |
 | 288(6) sentence 1 | an advance agreement that excludes default interest on a payment claim is ineffective | encoded | zins: `section 288(6) makes the agreement ineffective` | H | both |
@@ -141,7 +142,7 @@ Counts by disposition: encoded 26, inert 4, out-of-scope 12, deferred 0 (42 rows
 
 ## 5. Fork register
 
-The register is `registers/fork-register.json` (19 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
+The register is `registers/fork-register.json` (20 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
 Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a function or an input runs the other reading, the entry names the test.
 The fork numbers in the code comments are the numbers here.
@@ -440,6 +441,21 @@ Divergence: unassessed; status: resolved.
 Note: No finding is built in.
 Note: Where it shows (no test compares two answers): vz-tests.l4 B11, B12 and H; vz-cases-seat.l4 Case G and Case I
 
+### F20: Does a later excused stretch take back the flat amount of § 288(5) or the claim for further damage of § 288(4)?
+
+Provisions: BGB § 288(5) sentence 1; BGB § 288(4); BGB § 286(4).
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the flat amount in cents on` and `the claim for further damage is open once default has begun on`.
+The text: "Der Schuldner kommt nicht in Verzug, solange die Leistung infolge eines Umstands unterbleibt, den er nicht zu vertreten hat."
+
+- **staysOnceEarned** (taken): The flat amount and the claim for further damage arise when default begins and stay: § 286(4) says only that the debtor is not in default while the excuse lasts, and nothing that takes back what default has already brought.
+- **lapsesInTheExcuse** (live): On a day of the excused stretch the debtor is not in default, so the condition "bei Verzug" of § 288(5) is not met on that day, and the flat amount is not owed on it.
+
+Taken: **staysOnceEarned**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: A flat amount is a sum owed once, not a rate that runs by the day, so it is earned at the moment default begins; the interest, which does run by the day, skips the excused days (F9). The best case for the other reading is the text of § 286(4) read at every day: no default on that day, no claim that depends on default. The question about a flat amount or about further damage is therefore asked as "has default begun on or before the day", not "is the debtor in default on the day"; the two are different questions in the law layer, and the second is false inside the stretch.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 G (1 July 2024 lies in the excused stretch 25 June to 5 July and default began on 15 June: the flat amount is 4,000 cents; "in default on" the same day is false)
+Note: The question takes no day of payment, so it is still answered after the debt is paid; the same holds of `the debtor is in default on`. The seats ask about days on or before payment.
+
 ## 6. Answer table
 
 The 24 exported questions. "Inputs" counts the plain facts each takes.
@@ -485,15 +501,15 @@ main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-vz-cases-seat.l4                               0       125       0        0         0 |      0       125       0        0  same
+vz-cases-seat.l4                               0       129       0        0         0 |      0       129       0        0  same
 vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
 vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vz-tests.l4                                    0       169       0        0         0 |      0       169       0        0  same
-TOTAL (10 modules)                             0       294       0        0           |      0       294       0        0
+vz-tests.l4                                    0       177       0        0         0 |      0       177       0        0  same
+TOTAL (10 modules)                             0       306       0        0           |      0       306       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -512,15 +528,15 @@ main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-vz-cases-seat.l4                               0       125       0        0         0 |      0       125       0        0  same
+vz-cases-seat.l4                               0       129       0        0         0 |      0       129       0        0  same
 vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
 vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
 vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
 vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-vz-tests.l4                                    0       169       0        0         0 |      0       169       0        0  same
-TOTAL (10 modules)                             0       294       0        0           |      0       294       0        0
+vz-tests.l4                                    0       177       0        0         0 |      0       177       0        0  same
+TOTAL (10 modules)                             0       306       0        0           |      0       306       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -532,7 +548,7 @@ Standard error of run 2, verbatim:
 ```
 
 Read: the counts of each module are in the table above, and for every module they are the same on the main build as on the development build.
-`vz-tests.l4` has 169 satisfied assertions and `vz-cases-seat.l4` 125, in both runs; the other modules have none, and are checked for errors only.
+`vz-tests.l4` has 177 satisfied assertions and `vz-cases-seat.l4` 129, in both runs; the other modules have none, and are checked for errors only.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
 **Other checks:**
@@ -546,18 +562,20 @@ Equal counts do not prove that the same assertions passed on each side; they do 
 
 ## 8. What the tests found
 
-The first run of the law layer's tests, `vz-tests.l4` at 168 assertions, had no failing assertion, and neither did the first run of the 125 cases but one.
+Before each file ran to the end, a run stopped on an error in how it was written: records in a `LIST` need brackets (the tests), `JUST` was written before a `DATE` (the tests), and a type with spaces in its name needs backticks (the seats).
+The first run of `vz-tests.l4` that went to the end, when it had 168 assertions, had no failing assertion, and the first run of `vz-cases-seat.l4`, when it had 125, had one, which is the first item below (the files now have 177 and 129).
 That means the tests found no defect in the code by failing; it is weaker evidence than a failure would be, and the independent pass that this row still lacks is the check that counts.
 What did turn up, in order:
 - **A wrong expected value, mine, found by the first run.** One case in `vz-cases-seat.l4` (Case H) had a reminder on 5 January, a due day of 10 January and a calendar day of 16 March; its comment said that the thirty-day rule gives 10 February, "which is earlier", and its expected value said 19 March. The code returned 10 February. The expected value contradicted its own comment, so it was a slip in writing the value down and not a finding about the text; it was corrected to 10 February, and the case after it (no invoice, so the calendar alone) stays at 19 March. This is the one expected value changed after a run.
 - **A wrong hand figure, mine, found by the worksheet before any run.** The 14.5 percent case was first written as 83,014 cents; the worksheet gave 83,027 (1,000,000 x 0.145 x 209 / 365 = 83,027.4), and the expected value was corrected then, not after a run.
 - **A test of the harness.** One expected value was changed on purpose (65,945 to 65,946); the run counted one failure, and the file was restored.
 - **A type slip in the generator of the tests:** the day a base rate took effect and the last day of a half-year answer a `DATE`, and the first version of the tests wrote `JUST` before them; `l4` refused it at once.
+- **Two silent defects in the code, found by a second reading before the report, that no assertion had reached.** (1) An excuse given the wrong way round (first day 31 August, last day 1 August): the start of default ignored it, but the split of the interest around it overlapped and counted the days between twice. The law layer now takes only a stretch whose first day is not after its last (`the excused stretch, if it is one`), and a test and two cases have it. (2) The flat amount and the claim for further damage were asked as "is the debtor in default on the day", which is false inside a later excused stretch although default had begun, so the flat amount already earned came out 0 on such a day; they are now asked as "has default begun on or before the day", with tests, and the choice is fork F20.
 - **The language.** Three facts found while writing, each now in the code or here:
   `ROUND` in this build and in main build 98 rounds half to even (`ROUND 0.5` is 0, `ROUND 1.5` and `ROUND 2.5` are both 2), so the encoding rounds with `FLOOR (x PLUS 1/2)` and asserts it (F13);
   `daydate` already defines `the day after`, so a helper of that name is ambiguous and the encoding calls its own `the day that follows`;
   `NUMBER` arithmetic is exact (`(1 DIVIDED BY 3) TIMES 3` equals 1), which is why every sum is an exact fraction until the one rounding.
-- **What the text turned out to say that the brief's summary did not.** § 286(5) sends an agreement that departs from subsections (1) to (3) to § 271a (not deposited); § 288(6) has a fourth sentence that takes consumers out; § 247(1) does print a figure (3,62 Prozent, in italics, with a Fußnote saying the current value is in the Bundesanzeiger), and the figure is not the current rate; § 288(2) and § 288(5) use different tests for who is a consumer (F12).
+- **What the text turned out to say that the brief's summary did not.** § 286(5) sends an agreement that departs from subsections (1) to (3) to § 271a (not deposited); § 288(6) has a fourth sentence that takes consumers out; § 247(1) does print a figure (3,62 Prozent, in italics, with a Fußnote that sends the reader to the Bundesanzeiger for the current value); no rate was fetched, so whether 3,62 is the current value is not known here; § 288(2) and § 288(5) use different tests for who is a consumer (F12).
 
 ## 9. Independent testing
 
@@ -645,7 +663,8 @@ A tree has "was there an excuse?" as one node; the days it removes from a period
 - Transitional law (§ 34 BGBEG) is not read; the encoding applies today's text to every date.
 - § 271a, §§ 13 and 14, § 271, § 276 and the Directive are not deposited; each is an input or a NOTHING (section 4).
 - One debt and one payment: no part payments, no schedule of instalments with each instalment's own due day, no interest on a debt that is paid in parts.
-- The other readings of F2, F4, F5, F7 (the first day not counting), F9, F11 and F12 are hand calculations, not runs: the code has no switch for them.
+- The other readings of F2, F4, F5, F7 (the first day not counting), F9, F11, F12 and F20 are hand calculations or have no figure, not runs: the code has no switch for them.
+- `the debtor is in default on` and the flat-amount question take no day of payment, so they answer for days after payment too; a caller who asks about a later day gets "in default" and a flat amount, and the interest functions are the ones that take the payment day.
 - 30/360 is one version of that count (the 31st counts as the 30th on both ends, February is not treated specially); other versions are not run.
 - The public holidays of a place and year are an input; none is built in, and nothing checks that the list is complete.
 - The base rates are the scenario's own figures; no published rate is asserted anywhere, and the encoding cannot say whether a rate the person gives is the published one.
