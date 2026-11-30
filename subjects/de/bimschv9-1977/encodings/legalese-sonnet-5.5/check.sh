@@ -66,7 +66,8 @@
 #                    (c) by design), also in encoding.json as expected_red_reading_c. In both passes each module's
 #                    failed assertions must be at the declared LINES, not only as many: tests-independent-added.l4
 #                    fails 8 assertions under (a) and 8 under (c), and they are different eight, which a count cannot
-#                    tell. Each pass is a full run, so the default takes about twice as long.
+#                    tell. Each pass is a full run, so the default takes about twice as long. Setting `a` or `c` prints
+#                    one line on stderr naming the pass that was skipped.
 #
 # Exit status: 0 only when no module has an error other than its expected failed
 # assertions, no assertion refused, each module fails exactly as often as
@@ -214,12 +215,28 @@ fi
 # HERE stays where it is: fetch-main-l4.sh is found next to this script, not in the copy.
 F11="${L4_F11_READING:-both}"
 F11_SWITCH_IN_DIR=0; [ -f "$DIR/bis-reading.l4" ] && F11_SWITCH_IN_DIR=1
+# A pass is run in the background and waited for, so that a TERM, INT or HUP to this script is passed on to it and its temporary copy is removed when it
+# stops (at the end of the module it is running: bash acts on a trap only between commands). A KILL cannot be passed on and leaves the copy.
+# A pass that was killed did not finish, so a status above 2 is reported as 2, not as a red run.
+if [ "$F11" != both ] && [ "$F11_SWITCH_IN_DIR" = 1 ] && [ -z "${L4_F11_PASS_OF_TWO:-}" ]; then
+  case "$F11" in
+    a) echo "check.sh: L4_F11_READING=a: only reading (a) is checked; the pass for reading (c) was skipped." >&2 ;;
+    c) echo "check.sh: L4_F11_READING=c: only reading (c) is checked; the pass for reading (a) was skipped." >&2 ;;
+  esac
+fi
 if [ "$F11" = both ]; then
   if [ "$F11_SWITCH_IN_DIR" = 1 ]; then
+    child=""
+    f11_stop() { if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null; wait "$child" 2>/dev/null; fi; exit "$1"; }
+    trap 'f11_stop 143' TERM; trap 'f11_stop 130' INT; trap 'f11_stop 129' HUP
     echo "check.sh: pass 1 of 2: reading (a) of fork F11, the reading taken, on the directory as it stands. L4_F11_READING=a runs only this pass."
-    L4_F11_READING=a bash "${BASH_SOURCE[0]}" "$DIR"; rc_a=$?
+    L4_F11_READING=a L4_F11_PASS_OF_TWO=1 bash "${BASH_SOURCE[0]}" "$DIR" & child=$!
+    wait "$child"; rc_a=$?; child=""
     echo "check.sh: pass 2 of 2: reading (c) of fork F11. L4_F11_READING=c runs only this pass."
-    L4_F11_READING=c bash "${BASH_SOURCE[0]}" "$DIR"; rc_c=$?
+    L4_F11_READING=c L4_F11_PASS_OF_TWO=1 bash "${BASH_SOURCE[0]}" "$DIR" & child=$!
+    wait "$child"; rc_c=$?; child=""
+    if [ "$rc_a" -gt 2 ]; then rc_a=2; fi
+    if [ "$rc_c" -gt 2 ]; then rc_c=2; fi
     echo "check.sh: reading (a): exit status $rc_a; reading (c): exit status $rc_c."
     if [ "$rc_a" = 2 ] || [ "$rc_c" = 2 ]; then exit 2; fi
     if [ "$rc_a" != 0 ] || [ "$rc_c" != 0 ]; then exit 1; fi
