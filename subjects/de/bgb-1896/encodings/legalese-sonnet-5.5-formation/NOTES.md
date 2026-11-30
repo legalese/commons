@@ -46,7 +46,7 @@ The per-norm pages carry no Stand line of their own, so what the encoding reads 
 None of the 14 files has a footnote: in the XML each of the 14 norms has a `fussnoten` element and all 14 are empty.
 In the XML the sections next to the slice are § 144 and § 158, so no lettered section sits between § 145 and § 157.
 The counting of periods and the move off a rest day use §§ 187 to 193, which the sibling row deposited in the same shared bundle (`bgb-187.txt` to `bgb-193.txt`); the encoding quotes § 193 from there in fork F5.
-Nothing but the 14 section pages, the site's XML for the Code, `robots.txt`, the imprint and § 5 UrhG was fetched; requests were 20 seconds or more apart (the log shows gaps of 21 to 23 seconds), with the commons source-fetcher User-Agent.
+Nothing but the 14 section pages, the site's XML for the Code, `robots.txt`, the imprint and § 5 UrhG was fetched; the 18 requests (robots.txt, the 14 section pages, the XML zip, the imprint and § 5 UrhG) were 20 seconds or more apart by the modification times of the saved files, which show gaps of 21 seconds or more (`fetch.log` lists 15 of the 18; § 186 was fetched about four minutes after the others), with the commons source-fetcher User-Agent.
 Three sections that the slice cross-refers to, § 121 (the definition of "unverzüglich" for rescission), § 128 (notarial authentication of an offer and then an acceptance) and § 130 (when a declaration to an absent person takes effect), were read in the XML of the whole Code to see what they say; they are not deposited and nothing is encoded from them (coverage table).
 The German is the only authoritative language; every English phrase in the modules is a gloss.
 
@@ -71,6 +71,11 @@ The German is the only authoritative language; every English phrase in the modul
 | `vf-cases-mirror.l4` | the key questions of both seats in one module, same facts, same expected answer | 54 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
+**Which definitions carry a `@ref`.**
+Counted by a script that looks for an `@ref` line between a definition and the blank line above it: 40 of this row's 51 law definitions carry one, and none of the 29 seat definitions does, because the seats restate no provision (the sibling row has the same shape: 57 of its 127 law definitions and none of its 34 seat definitions).
+The 11 law definitions without one are helpers or composites: `a day is given and falls on or before` in `vf-law-agreement.l4`, and in `vf-law-exchange.l4` `the day of the ending`, `how the first offer ended`, `the day the new offer was made`, `the way the new offer was made`, `how the new offer ended`, `the state of the exchange on the course`, `the state of the exchange on`, `the day the contract was made`, `the day the contract was made on the course` and `the last day the offer stays open`.
+The core of the state machine, `the state of the exchange on the course`, is one of them: its provisions are those of the definitions it calls (§§ 145, 146, 150, 153), and a reader finds the `@ref`s there and not on it.
+`srcrefs.py check --strict` checks the `@ref`s that exist and cannot find a missing one; putting a `@ref` on each of the 11 is not done.
 `vf-tests.l4`, `vf-cases-seat.l4`, `vf-cases-seat-offeror.l4` and `vf-cases-mirror.l4` were generated from one table each (the scripts are not deposited); the generated lines are plain `#ASSERT` lines.
 **The computation.**
 The facts of an exchange are one `Exchange` record.
@@ -304,7 +309,7 @@ Delegated to: `Notice of lateness`'s `days after receipt within which a notice s
 ### F10: From which day is there a contract when the offeror delays the notice?
 
 Provisions: BGB § 149 sentence 2; BGB § 146.
-Where: `vf-law-reply.l4`, `the late acceptance counts as not late`.
+Where: `vf-law-offer.l4`, `the late acceptance counts as not late`.
 The text: "Verzögert er die Absendung der Anzeige, so gilt die Annahme als nicht verspätet."
 
 - **theContractIsMadeWhenTheAcceptanceArrived** (taken): The acceptance "gilt als nicht verspätet": it counts as having been in time, so the contract is made on the day it arrived, even though the offeror's delay only shows later.
@@ -597,7 +602,7 @@ The exact wording of each question and each input is the `@desc` in the seat mod
 
 ## 7. Checks run
 
-Both runs were made on 2026-11-30 in the worktree, on the modules, `check.sh`, `fetch-main-l4.sh` and `srcrefs.py` as committed in a02a9fc18 (`git diff a02a9fc18 -- '*.l4' check.sh fetch-main-l4.sh srcrefs.py` was empty when this section was written), with `JL4_LIBRARY_PATH` unset in the calling shell, one after the other, on a machine shared with other sessions' builds: the one-minute load average was 79 when run 2 began and 54 when run 1 began, and 25 to 200 at other times that day.
+Both runs were made on 2026-11-30 in the worktree, on the modules of this row, with `JL4_LIBRARY_PATH` unset in the calling shell; none of the `.l4` files, `check.sh`, `fetch-main-l4.sh` or `srcrefs.py` was changed after the runs began, and the commit that adds this file changes none of them, one after the other, on a machine shared with other sessions' builds: the one-minute load average was 79 when run 2 began and 54 when run 1 began, and 25 to 200 at other times that day.
 Run 2 took 17 minutes 2 seconds (08:52:00 to 09:09:02 UTC) and run 1 took 1 minute 28 seconds (09:09:02 to 09:10:30 UTC); the difference is the main build, not the development build: see section 8. No module needed a raised `L4_MAIN_TIMEOUT`; the 300-second default held for every module.
 
 **Run 1: the development build against the newest cached main build.** `L4=l4 ./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set, and a dead proxy set for the release lookup so that no request left the machine.
@@ -690,14 +695,14 @@ No independent author wrote any of them: a reader who had the statute and not th
 One expected state of `vf-tests.l4` (case A1, 9 March, `a contract has been made on the offer`) was changed in a scratch copy to `the offer is open to the offeree`; `l4 run` on the copy reported 1 assertion failed and 289 satisfied, and exited with status 1.
 That shows the harness can fail; it says nothing about whether the encoding is right.
 **What running the modules turned up, and what was done:**
-- The first cases module, which imported both seats, did not finish on build 98 within the 300 seconds `check.sh` allows, while the load average was between 25 and 75.
+- The first cases module, which imported both seats, did not finish on build 98 within the 300 seconds `check.sh` allows, while other sessions' builds loaded the machine.
   Two changes were made together: the course of the exchange is now computed once and passed to the questions (section 3), and the cases were split into three modules.
   Because they were made together and the load varied, I cannot say which of the two mattered.
   In the final runs build 112 took 1 minute 28 seconds for the 16 modules and build 98 took 17 minutes 2 seconds; I did not find out why build 98 is so much slower on this encoding, and the time is not a finding about the law.
 - A withdrawal and an acceptance on the same day made the whole timeline `NOTHING`, including the days before; the state now has its own ending and is `NOTHING` only from that day (test A9c).
 - An unused constructor of `How an offer ended` was removed.
 - `srcrefs.py check --strict` rejected `@ref` lines with no quotation line in the same block; the quotation lines were added.
-- Two forms did not parse on the main build: a `CONSIDER ... WHEN ...` written on one line, and a list literal written `LIST (Date 3 4 2026, Date 6 4 2026)`; helper functions and `LIST (Date 3 4 2026), (Date 6 4 2026)` replaced them.
+- Two forms did not parse: a `CONSIDER ... WHEN ...` written on one line, and a list literal written `LIST (Date 3 4 2026, Date 6 4 2026)`; helper functions and `LIST (Date 3 4 2026), (Date 6 4 2026)` replaced them.
 **What reading the text against the brief found:**
 - the brief expected the telephone to be a likely fork on "present"; the text of § 147(1) sentence 2 names it (fork F2);
 - § 152 has a second sentence (§ 151 sentence 2 applies), and § 153 says "vor der Annahme"; both are in the code (forks F14, F18).
@@ -708,7 +713,8 @@ The register records the readings the encoder did see, with the best case for ea
 
 A decision tree for an offer asks "was the acceptance in time?", "could the offeror tell?", "was the notice prompt?" and returns a verdict.
 A tree that asks only that has one branch for several fact patterns that give different days here, because the answer turns on a day counted from another day, on the order of two events, or on an event that comes after the day asked about.
-The comparison is with decision trees of Boolean criteria whose nodes come out true, false or undefined, the format RUML 1.0.0 of Rulemapping; no tool of that format was run here, so where the text below says what such a tree lacks it means the published format does not give a place for it, and not that a tool was tried and failed.
+The brief's comparison is with decision trees of Boolean criteria whose nodes come out true, false or undefined, the format RUML 1.0.0 of Rulemapping.
+I did not run a tool of that format and did not read its specification, so what is said below about a tree is about a tree of Boolean nodes in general; "the published format does not give a place for it" is the brief's wording for such a gap when no tool was tested, and it is not a finding of this row.
 The states in the tables were computed by running `l4` (a development build, and builds 98 and 112 through `check.sh`) on the law layer or a seat; each is asserted in `vf-tests.l4`, `vf-cases-seat.l4`, `vf-cases-seat-offeror.l4` or `vf-cases-mirror.l4`, with the expected value worked out by hand from the text and the calendar.
 The weekdays were taken from a date script that does not use the encoding: 2 March 2026 was a Monday, 9 and 16 March Mondays, 14 March a Saturday.
 
@@ -742,7 +748,7 @@ Open to the first offeror through 10 March + 7 = Tuesday 17 March.
 The first offeror's acceptance reaching Thursday 12 March makes the contract on 12 March, on the new offer (A4a2, case C2).
 The edge is asserted for a new offer made on 13 March (A3: a late acceptance sent Monday 9 March and reaching Friday 13 March), open through 13 March + 7 = Friday 20 March: an acceptance reaching on the last day is in time (A3d), one reaching Monday 23 March is not (A3c).
 While it is open the offeree is bound by it (§ 145; case C asks `am I bound by my new offer on a day`).
-A tree has one offer and one verdict; here the roles flip, a second clock starts on 10 March, and "can I accept" and "am I bound" are asked of different people about different offers on the same day.
+A tree built on "was the acceptance in time?" has one offer and one verdict; here the roles flip, a second clock starts on 10 March, and "can I accept" and "am I bound" are asked of different people about different offers on the same day.
 
 ### Scenario 3: an offer made to a person present can be accepted only at once (§ 147(1))
 
@@ -765,7 +771,7 @@ Whether § 193 applies to a time the offeror set at all is fork F5, and whether 
 
 An offer that does not bind (§ 145), withdrawn on Friday 6 March, with the acceptance reaching Monday 9 March: no contract, and the offer was withdrawn from 6 March (A9b); withdrawn on Monday 9 March, the day the acceptance arrived: the state from 9 March is `NOTHING`, because no time of day is modelled and the text does not say which came first (A9c).
 The offeror dies on Thursday 5 March, a different will to be assumed: the offer lapsed on 5 March and the acceptance of 9 March makes no contract (A10); the same death on 9 March, the day the acceptance arrived, leaves the contract standing, since the death is not "vor der Annahme" (A10c); without a different will, the contract is made on 9 March whatever the death (A10b).
-These are orderings, and the same facts in a different order give a different contract; a tree of Booleans "died?", "withdrew?", "accepted?" has no place for the order.
+These are orderings: the same facts in a different order give a different contract here, and a tree whose nodes are the Booleans "died?", "withdrew?", "accepted?" would need the order as a further input.
 
 ## 10. Copied modules
 
@@ -780,7 +786,7 @@ So the copy is the closure of the functions this row calls: `vj-law-fristen.l4` 
 | `vj-law-fristen.l4` | `subjects/de/bgb-1896/encodings/legalese-sonnet-5.5/` | c70407275 (last changed in 1dfd1d980) | `9b8a24433c7318153df723f3bbef0f612e51365614606cf2025cd7fb802b5044` |
 
 `diff` against the source folder showed no difference at the time of copying.
-`vj-nouns.l4` brings 21 types of the limitation encoding into scope that this row does not use; the names of this row's own types, constructors and fields were chosen so that none of them collides with one of its names (every module of this row checks, which a collision would stop).
+`vj-nouns.l4` declares 21 types, of which this row's modules refer to two by name (`Start of a period` and `Part of a month`, through the counting); the other 19 belong to the limitation encoding and are in scope here unused. No name of this row's own types, constructors or fields is meant to collide with one of them, and every module of this row checks, which a collision would stop.
 `check.sh` was copied from the sibling row with its table of expected failures emptied (this row has none); `fetch-main-l4.sh` and `srcrefs.py` are byte for byte the sibling's (`71dcc742fd85f0edefe657f4d154744be6376478429ecd6e534196d38679c4d3` for `srcrefs.py`, `a57bc127cc15ff0e8e56d2793a9b156ac70cff0c3a9104b93ecd9f7138af34a9` for `fetch-main-l4.sh`).
 
 ## 11. Open questions for a German-law expert
@@ -812,6 +818,7 @@ Each is a place where the text did not settle the matter and the encoder took a 
 - The public holidays of a place and year are an input; none is built in.
 - The texts are the site's reading versions on 2026-11-30 and may change with the next amending law.
 - The figure for the other reading in each fork is a hand calculation, not a run.
+- The heading of case A3c in `vf-tests.l4` says "one day too late"; the acceptance reaches on 23 March against a last day of 20 March, three days later. The expected values are right and the heading is not; it was left unedited so that the modules stay as the runs of section 7 saw them.
 - The register has no cross-reference file or peer subject, so two of its rules were skipped by the validator.
 - The proposed text for the subject's `display_name`, the `NOTICE` and the README row, and for the amended sentence of the subject's `SOURCE-LICENSE.md`, is in the handback of this encoding and not in this row; the integrator edits those files.
 - The brief points to the repository's do-not-name scan in `docs/`; a search for its definition found none: `grep -rn "DO-NOT-NAME" docs/` returned nothing, and neither did `git grep -n "DO-NOT-NAME"` over the checked-out tree and over `origin/main` (the whole repository at the base commit).
