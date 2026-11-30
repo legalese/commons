@@ -66,7 +66,7 @@ The law is split along the statute's own structure; the seats call it and restat
 **The copied modules.**
 `vj-nouns.l4` and `vj-law-fristen.l4` were copied from `subjects/de/bgb-1896/encodings/legalese-sonnet-5.5/` at commons commit `c70407275af17f838626c7147b4dd49d82693b45` and not edited: `vj-nouns.l4` `bcaac4cce0b5929a11a9a74cbe6e0f248a29d5644bb12ad9b5f26232b17f21ab`, `vj-law-fristen.l4` `9b8a24433c7318153df723f3bbef0f612e51365614606cf2025cd7fb802b5044` (sha256).
 `check.sh`, `fetch-main-l4.sh` and `srcrefs.py` were copied from the same folder; the only edit is to the table of expected failures in `check.sh`, which here has none; `fetch-main-l4.sh` is `a57bc127cc15ff0e8e56d2793a9b156ac70cff0c3a9104b93ecd9f7138af34a9` and `srcrefs.py` `71dcc742fd85f0edefe657f4d154744be6376478429ecd6e534196d38679c4d3`.
-Those two modules carry comments that cite the forks F2 and F16 of the sibling's register; this row's forks are numbered W1 to W22 so that the two cannot be mistaken for one another.
+`vj-nouns.l4` carries comments that cite the forks F2 and F16 of the sibling's register (`vj-law-fristen.l4` carries none); this row's forks are numbered W1 to W22 so that the two cannot be mistaken for one another.
 **How the period is counted.**
 Each period is a start (an event) and a length; the last day is found by the copied functions, which put the first day after the event (§ 187(1)), end a period of days on its last day, a period of months on the day with the same number (§ 188(2), with the month-end rule of § 188(3)), and move a last day off a Saturday, a Sunday or a holiday (§ 193).
 The 14 days of § 355(2) run from the later of the base day (the contract, or the receipt of the goods by kind of delivery) and the day the requirements are met (the instruction given, for a loan the document and the copy, for a timeshare the pre-contractual information).
@@ -83,8 +83,9 @@ A refund is overdue on a day that is after the last day, on which nothing has be
 ## 4. Coverage table
 
 Every provision of the 17 sections has a row, with one disposition: `encoded`, `inert`, `out-of-scope` or `deferred`.
-The count: encoded 70, inert 4, out-of-scope 8, deferred 1 (83 rows).
+The count: encoded 70, inert 4, out-of-scope 8, deferred 2 (84 rows).
 "Tests" names a group of `wd-tests.l4` (section 3); "seats" says which seat asks it.
+A script listed the lines of the 17 deposited files that no `-- src:` line quotes: the 17 heading lines, `bgb-356a` lines 3 to 7, 10 and 11, `bgb-357` line 9 and `bgb-357b` lines 6 to 9; each of the last three groups is in a row below (`out-of-scope`, `inert` or `deferred`).
 
 | § | what it says | disposition | law, and what it is | tests | seats |
 | --- | --- | --- | --- | --- | --- |
@@ -116,7 +117,7 @@ The count: encoded 70, inert 4, out-of-scope 8, deferred 1 (83 rows).
 | 356b(1) | a loan: the period does not begin before the lender makes the document, application or copy available | encoded | right: `the day the requirements are met` | D | both |
 | 356b(1a) | a general consumer loan: paper or the named durable medium; another medium is no ground of ineffectiveness | encoded | right: `the borrower may choose paper or the durable medium named in the loan contract`, `a withdrawal from the loan is ineffective only because it was made on another durable medium` | P | consumer |
 | 356b(2) sentences 1 to 3 | missing mandatory details: the period begins when they are supplied and is one month | encoded | right: `the day the requirements are met`, `the ordinary period is one month` | D2, D3 | both |
-| 356b(2) sentences 4 to 6 | the outer limit of a loan: from the contract or the document (land), or from the contract if the borrower was told of the right (general loan) | encoded | right: `the last day of the outer limit` | D | both |
+| 356b(2) sentences 4 and 5 | the outer limit of a loan: from the contract or the document (land), or from the contract if the borrower was told of the right (general loan) | encoded | right: `the last day of the outer limit` | D | both |
 | 356b(3) | a general loan with § 494(7): the period begins when the copy is received | encoded | right: `the day the requirements are met` | D5 | both |
 | 356c(1) | text form | encoded | right: `the declaration must be made in text form` | P | consumer |
 | 356c(2) | the period begins with the contract or the preliminary contract, or with the receipt of the document if later | encoded | right: `the base day of the period` | E5 | both |
@@ -139,7 +140,8 @@ The count: encoded 70, inert 4, out-of-scope 8, deferred 1 (83 rows).
 | 357a(3) | digital content without a medium: no compensation | encoded | effects: `the consumer owes compensation for digital content without a medium` | M | law layer and tests |
 | 357b(1) | financial services: 30 days | encoded | effects: `the number of days for returning what was received` | K | both |
 | 357b(2) sentence 1 (nos. 1 and 2) | compensation for financial services provided before the withdrawal | encoded | effects: `the consumer owes compensation for financial services provided before the withdrawal` | M | consumer |
-| 357b(2) sentences 2 to 6 | financing aids caught by § 506(4), and digital content supplied under a financing aid | out-of-scope | they extend §§ 357(5) to (7) and 357a(1) and (2) to a contract type defined in § 506 and its subsections, which are outside the deposit; no kind of contract of this encoding is a financing aid | none | not asked |
+| 357b(2) sentences 2 and 3 | financing aids caught by § 506(4): §§ 357(5) to (7) and 357a(1) and (2) apply correspondingly; compensation for digital content supplied under a financing aid | out-of-scope | they extend §§ 357(5) to (7) and 357a(1) and (2) to a contract type defined in § 506 and its subsections, which are outside the deposit; no kind of contract of this encoding is a financing aid | none | not asked |
+| 357b(2) sentences 4 and 5 | the agreed price is the basis of the compensation; the market value of what was provided if the price is disproportionately high | deferred | the same wording as § 357a(2) sentences 2 and 3, and the function `the compensation is calculated on` takes only a record of use facts and names no section, so it can answer here; what is missing is a reference to § 357b(2) on that function and a test that ties it to a financial-services contract, which this row did not write; the consumer's question `what is the compensation for services based on` takes only the one fact and could be asked for a financial-services contract, but its text names § 357a(2) | none | not asked |
 | 357b(3) sentence 1 | a consumer loan: the borrower owes the agreed borrowing rate for the time between payout and repayment | encoded | effects: `the borrower owes the agreed borrowing rate`, `the number of days the agreed borrowing rate runs` | M | consumer |
 | 357b(3) sentence 2 | a loan secured on land: the borrower may prove a lower value of use | encoded | effects: `the borrower may prove that the use was worth less than the agreed rate` | M | law layer and tests |
 | 357b(3) sentence 3 | where that is proved only the lower amount is owed | deferred | needs an amount for the value of use and a comparison with the agreed rate; the seats ask for days, not for sums, and no figure of the text is available to check an amount against | none | not asked |
@@ -176,7 +178,7 @@ The count: encoded 70, inert 4, out-of-scope 8, deferred 1 (83 rows).
 
 The register is `registers/fork-register.json` (22 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
 Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
-The ids carry the letter W (Widerruf), so that they cannot be mistaken for the forks F1 to F20 of the limitation row: the copied modules `vj-nouns.l4` and `vj-law-fristen.l4` still carry that row's comments, which cite its F2 and F16, and they were not edited.
+The ids carry the letter W (Widerruf), so that they cannot be mistaken for the forks F1 to F20 of the limitation row: the copied module `vj-nouns.l4` still carries that row's comments, which cite its F2 and F16, and it was not edited (`vj-law-fristen.l4` carries no fork citation).
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a twin function or question runs the reading, the entry names it (W1, W5, W10, W15).
 Each heading is the question the fork settles; `Where` names the definition the fork sits at.
 
@@ -359,7 +361,7 @@ The text: "Der Verbraucher trägt die unmittelbaren Kosten der Rücksendung der 
 - **failedGateIsNothing** (live): Where the condition does not hold the section says nothing, and the consumer may still bear the cost or owe compensation under other law, so the answer is NOTHING.
 
 Taken: **failedGateIsFalse**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: The guide's ruling of 2026-11-04 is that a condition the text introduces with "if" answers JUST FALSE where it fails; these are duties and liabilities of the consumer or the business, not grants. The sites: § 357(5), § 357a(1) and (2), § 357e, § 356a(4), § 357c(2), § 357b(2) sentence 1.
+Why: Taken under the convention in docs/ENCODING-GUIDE.md, section "Rulings on negatives and legal effects", paragraph "In short": a condition the text introduces with "if" answers JUST FALSE where it fails. The guide calls it the convention of 2026-10-29 and leaves reading (a), that a failed "if" counts as the text's no, open for a lawyer (docs/design-question-false-or-nothing.md, section 2). The sites here are duties and liabilities of the consumer or the business, not grants: § 357(5), § 357a(1) and (2), § 357e, § 356a(4), § 357c(2), § 357b(2) sentence 1.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 L (§ 357(5): the business did not tell the consumer: FALSE) and M (§ 357a(1): not informed by the day of the declaration: FALSE).
 Note: Hand calculation, not run: under failedGateIsNothing each of those answers would be NOTHING.
@@ -414,7 +416,7 @@ Note: Hand calculation, not run: under neitherDayCounts the count would be 213.
 
 ### W16: Is "told of the right" a separate fact from the completion of the information?
 
-Provisions: BGB § 356(3) sentence 2; BGB § 356(4) sentence 2; BGB § 356b(2) sentence 6.
+Provisions: BGB § 356(3) sentence 2; BGB § 356(4) sentence 2; BGB § 356b(2) sentence 5.
 Where: `wd-nouns.l4`, `Withdrawal case`.
 The text: "Bei Verträgen über Finanzdienstleistungen gilt Satz 1 nicht, wenn der Verbraucher nicht nach Artikel 246b § 1 Absatz 1 Nummer 16 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht belehrt wurde."
 
@@ -466,7 +468,7 @@ The text: "Der Verbraucher kann die Rückzahlung des Darlehens verweigern, sowei
 - **falseOutsideTheGrant** (live): A grant that does not apply means the right does not exist: FALSE.
 
 Taken: **nothingOutsideTheGrant**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: The encoding guide's ruling on functions named for a grant or a power (written by the coordinating session of other encodings on 2026-11-12, not confirmed by the maintainer) answers NOTHING, with one fork line, for a grant whose gate failed, and lists, without changing them, grants gated by "where", "when" or "upon". The functions here are the "may refuse" functions of § 357(4) and § 359(1) and the grants of § 357b(3) sentence 2; listed for the maintainer or a lawyer.
+Why: Taken under the entry "Functions named for a grant or a power" in docs/ENCODING-GUIDE.md, which the guide itself marks as not confirmed by the maintainer: a function named for a grant or a power whose "if" gate failed answers NOTHING, with one fork line; JUST FALSE stays where the text closes the gate itself ("only if", "unless", "until") and for a bar, a duty or the provision's own question; grants gated by "where", "when" or "upon" are listed and not changed. The functions here are the "may refuse" functions of § 357(4) and § 359(1) and the grants of § 357b(3) sentence 2; their gates are "bei" (in the case of) and "soweit" (to the extent), which the guide's list does not name, so they are listed here for the maintainer or a lawyer.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 K (case C1, a contract that is not a sale of goods: no retention right, NOTHING) and N (§ 359, no objection: NOTHING).
 Note: Hand calculation, not run: under falseOutsideTheGrant those answers would be FALSE.
@@ -503,7 +505,7 @@ Note: For the question whether the declaration is in time the fiction adds nothi
 
 ### W22: While the day that fixes the outer limit has not come, is the outer limit counted provisionally from the contract day?
 
-Provisions: BGB § 356b(2) sentence 5; BGB § 356c(2) sentence 2; BGB § 356(2) no. 1 (b); BGB § 356(2) no. 1 (c).
+Provisions: BGB § 356b(2) sentence 4; BGB § 356c(2) sentence 2; BGB § 356(2) no. 1 (b); BGB § 356(2) no. 1 (c).
 Where: `wd-law-right.l4`, `the last day of the outer limit`.
 The text: "Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss oder nach dem in Absatz 1 genannten Zeitpunkt, wenn dieser nach dem Vertragsschluss liegt."
 
@@ -729,6 +731,7 @@ Several definitions were first written with a `CONSIDER` inside an expression or
 A review of the coverage table against the law modules, once the seats were done, found five provisions with no function: the website form's confirmation (§ 356(1) sentence 2), the text form of a timeshare (§ 356c(1)), the loan's choice of medium (§ 356b(1a)), the exchange contract offered with a timeshare contract (§ 356c(5)) and the risk of the return (§ 355(3) sentence 4); each was added with group P, five seat questions and nine seat cases.
 Writing the test of a loan secured on land whose document had not come showed that the outer limit had no answer in that case; the encoding names none (fork W22), and groups D and E hold the case.
 Reading § 356a(5) against § 355(1) sentence 5 showed that the deemed receipt adds nothing to the timeliness test: a declaration sent through the function before the period ends is already in time because it was sent in time, so the function is kept for the record and group I holds the case, but no seat question asks it.
+One correction to the commit history: the commit whose subject begins "de/bgb-1896 withdrawal row: form rules, section 356c(5), the risk of the return, fork W22" describes in its body the website-form, text-form, loan-medium and exchange-contract rules, the risk of the return, group P and the five seat questions; those landed in the commit before it, whose subject begins "de/bgb-1896 withdrawal row: two seats", and the later commit itself changed only a comment in `wd-law-right.l4`, groups D and E of `wd-tests.l4` (fork W22) and the register; the history was not rewritten.
 The mutation check (section 7) is the nearest thing to an independent test here: five deliberate faults each turned assertions red, and the largest turned 22.
 
 ## 9. Independent testing
@@ -790,7 +793,7 @@ With § 193 the declaration may be sent until Monday 23 February 2026; if 23 Feb
 On the other reading, in which § 193 does not move the last day (fork W1), it is Saturday 21 February 2026, which the twin question gives.
 The same contract with the instruction never given has the outer limit on Sunday 21 February 2027, which § 193 moves to Monday 22 February 2027 (F2).
 The business's refund day moves the same way: a declaration reaching it on Saturday 6 February 2027 gives Saturday 20 February 2027 for the 14th day and Monday 22 February 2027 as the last day, and Saturday 20 February on the other reading (K, case C).
-A tree has no calendar and no list of holidays; whether the answer is Saturday, Monday or Tuesday depends on a fact about the place that the tree has no node for, and on a reading that the register lets the reader switch.
+Whether the answer is Saturday, Monday or Tuesday depends on a list of holidays at a place and on a reading that the register lets the reader switch; the published format, as described, does not give a place for a calendar, for a list of holidays or for a reading that can be switched.
 
 ## 11. Open questions for a German-law expert
 
@@ -820,10 +823,10 @@ Each is a place where the text did not settle the matter and the encoder took a 
 ## 12. What was not done, and what was not checked
 
 - No independent test pass (section 9); no domain expert has read the encoding; the encoder's expected values were written from the text and the calendar, and a reader who disagrees with a fork will find the expected value moves with it.
-- The repository's do-not-name scan: its definition was not found by a search of the whole repository for "DO-NOT-NAME" (any case, hyphens or spaces), so the scan was not run as such; the words the brief names as not to appear (the abbreviation for the coordinating role, the word for a set of decisions awaiting a person, a phrase about an unruled assumption, absolute paths on the encoder's machine and the names of private persons) were searched for in every file of this row, the commit messages of the branch and the 17 source files after this file was generated, and none was found.
+- The repository's do-not-name scan was not run as such, because its definition was not found by a search of the whole repository for "DO-NOT-NAME" (hyphens or spaces, any case); a search of every file of this row, the commit messages of the branch and the 17 source files for the words and paths the brief lists found nothing.
 - The kind of contract is an input; §§ 312b, 312c, 312g, 474, 481 to 485, 491 to 495, 506 and the Introductory Act's rules on what the information must contain (Art. 242, 246, 246a, 246b, 247, 249) are not in the deposit and are not encoded (fork W20, W6).
-- `deferred`: § 357b(3) sentence 3, the amount a borrower owes where the use is proved to be worth less than the agreed rate; the encoding gives whether and for how many days, not the sum.
-- The seats do not ask § 356(5) nos. 3 and 4, § 356(6), § 357a(3), § 357b(3) sentences 2 and 5, § 357c(1), § 358(4) sentences 2 and 4, § 360(1) sentence 3 and § 361(1) and (2); they are in the law layer and tested there (section 4).
+- `deferred`, two rows: § 357b(3) sentence 3, the amount a borrower owes where the use is proved to be worth less than the agreed rate (the encoding gives whether and for how many days, not the sum); and § 357b(2) sentences 4 and 5, the basis of the compensation for financial services (the function exists and is not tied to § 357b(2) by a reference or a test).
+- The seats do not ask these encoded provisions, which are in the law layer and tested there where section 4 names a group: § 355(1) sentence 4; § 356(6) nos. 1 and 2; § 356a(5); § 356c(5); § 357a(3); § 357b(3) sentence 2; § 357b(3) sentence 5; § 357c(1); § 358(4) sentence 2; § 358(4) sentence 4; § 358(4) (the list); § 360(1) sentence 3; § 361(1); § 361(2).
 - The figure for the other reading in each fork is a hand calculation where marked "Hand calculation, not run", not a run; only the four twin questions (W1, W5, W10, W15) run another reading.
 - The register has no cross-reference file or peer subject, so two of the validator's rules were skipped.
 - Transitional law (the Introductory Act's rules on which text governs an older contract) is not in the deposit; the encoding applies today's text to every date.
@@ -835,7 +838,7 @@ Each is a place where the text did not settle the matter and the encoder took a 
 | file | what it is |
 | --- | --- |
 | `vj-nouns.l4`, `vj-law-fristen.l4` | copied from the sibling row at c70407275, not edited (section 3) |
-| `wd-*.l4` | the nine modules and two test files of section 3 |
+| `wd-*.l4` | the seven modules and two test files of section 3 |
 | `check.sh`, `fetch-main-l4.sh`, `srcrefs.py` | copied from the sibling row; `check.sh` runs every module on two builds, `srcrefs.py` checks the quotation lines |
 | `encoding.json` | status `draft`, the `not_reviewed` note, the checks and the counts |
 | `registers/fork-register.json` | the fork register of section 5 |
