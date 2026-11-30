@@ -118,9 +118,14 @@ produced_output() {
 
 expected_failed() {
   case "$1" in
-    # No module of this row is meant to fail: no independent test file has been written for it yet (NOTES.md section 9),
-    # and its own tests are written from the text before each run. When an independent author's file is added,
-    # list its expected failures here with the count and the reason, and in encoding.json `expected_red`.
+    # An independent author's assertions (540, written from the statute text before it opened this encoding; NOTES.md section 9).
+    # 15 fail by design, each a reading the encoding takes and the author did not, or a rule the author recalled from a text that is not deposited
+    # (NOTES.md section 9; registers/fork-register.json; encoding.json `expected_red`):
+    #   6 fork F5, the quarter that section 1371(1) adds for a spouse in the community of accrued gains, which is not deposited (Z01 to Z06);
+    #   5 fork F1, the registered partner's share, which the deposited text does not give (L01: 2, L02: 2, L03: 1);
+    #   1 fork F19, how many separate shares of a kinship part a spouse holds who is a cousin through both grandparents of a pair (H01, the count of the parts; the shares and totals pass);
+    #   3 fork F8, a relative who died before the death counted as one who "fällt weg" for section 1935 (I01: 2, I02: 1).
+    tests-independent.l4) echo 15 ;;
     *) echo 0 ;;
   esac
 }
