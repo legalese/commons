@@ -67,7 +67,7 @@ The German is the only authoritative language; every English phrase in the modul
 | `vf-seat-offeree.l4` | the offeree's 16 questions, each `@export` with an `@desc` on every input | 0 |
 | `vf-seat-offeror.l4` | the offeror's 8 questions, the same | 0 |
 | `vf-builders.l4` | plain facts to records, for the tests and the cases | 0 |
-| `vf-tests.l4` | 53 scenarios, each with the day-by-day state worked out by hand in the comment above it | 331 |
+| `vf-tests.l4` | 55 scenarios, each with the day-by-day state worked out by hand in the comment above it | 340 |
 | `vf-tests-sections.l4` | one group per rule of §§ 145 to 156, both sides of every edge | 140 |
 | `vf-cases-seat.l4` | cases asked through the offeree's seat, and the questions of §§ 151 to 156 | 95 |
 | `vf-cases-seat-offeror.l4` | the same facts asked through the offeror's seat | 61 |
@@ -613,8 +613,11 @@ Why: The first version read the state at the end of the day and so lapsed a pres
 Divergence: observable; status: open.
 Witness: vf-tests.l4 C2, C4, C5, C5b and the questions group (an offer to a person present is open and binding on 3 March, lapsed from 4 March; its last open day is 3 March).
 Witness: tests-independent.l4 P16a, P16b, P-0302-acc, P-0302-bnd (the independent author's expectations, now satisfied).
+Witness: vf-tests.l4 C7 (a rejection by a later call on 3 March: refused from 3 March, can-accept no) and C8 (the new offer made by a late call on 4 March, rejected after that call: refused from 4 March).
 Note: Hand calculation, not run: under notOpenAtTheEndOfTheDay case C2 would read lapsed on 3 March and can-accept on 3 March would answer no, as the first version had it; a late answer given on 3 March (case C3) is unaffected.
 Note: A new offer made to a person present follows the same rule: it is open on the day it was made and lapsed from the next day (case C5b).
+Note: A rejection that reaches the other side on the last open day ends the offer, whether or not it came while the exchange went on: § 146 asks no timeliness of a rejection, and the day counts as in time. An acceptance after the exchange on that day is still late (fork F1) and makes a new offer. Without this rule the day-granular reading left a present offer open, and can-accept yes, on a day the offeree had already rejected it; the first fix of this fork had that defect, found by a probe, and the rule is the repair.
+Note: Hand calculation, not run: under a rule that a rejection must come while the exchange goes on, case C7 would read `the offer is open to the offeree` on 3 March and can-accept would answer yes after the offeree's own rejection.
 
 ### F29: Which comes first when a higher bid or a closing falls on the day of the knock-down?
 
@@ -699,8 +702,8 @@ The exact wording of each question and each input is the `@desc` in the seat mod
 ## 7. Checks run
 
 The record runs below were made on 2026-11-30 after the fix round, one after the other, through a shared run lock that lets one heavy command run at a time, at low priority, in the worktree, with `JL4_LIBRARY_PATH` unset in the calling shell; none of the `.l4` files, `check.sh`, `fetch-main-l4.sh` or `srcrefs.py` was changed after the runs began, and the commit that records these results changes none of them.
-One-minute, five-minute and fifteen-minute load averages at the start: 6.56 8.10 9.60 for run 2, 9.60 9.51 9.74 for run 1.
-Run 2 took 5 minutes 19 seconds (10:46:17 to 10:51:36 UTC) and run 1 took 38 seconds (10:51:36 to 10:52:14 UTC); no module needed a raised `L4_MAIN_TIMEOUT`, the 300-second default held for every module. The first record runs, before the fix round and with 16 modules, took 17 minutes 2 seconds and 1 minute 28 seconds on a loaded machine; they are superseded by these.
+One-minute, five-minute and fifteen-minute load averages at the start: 5.63 7.61 8.75 for run 2, 7.02 7.65 8.46 for run 1.
+Run 2 took 5 minutes 57 seconds (10:58:31 to 11:04:28 UTC) and run 1 took 41 seconds (11:04:28 to 11:05:09 UTC); no module needed a raised `L4_MAIN_TIMEOUT`, the 300-second default held for every module. The first record runs, before the fix round and with 16 modules, took 17 minutes 2 seconds and 1 minute 28 seconds on a loaded machine; they are superseded by these.
 A commit of the first version, the one whose title lists the fork register, the source license, the course of the exchange computed once and the cases split in three, did not do the last two: its diff changed only `SOURCE-LICENSE.md`, `registers/fork-register.json` and two comment lines, and the restructure and the split had landed in the commit before it. History was not rewritten, because the independent test author's commits sit on top of it (section 15, item e).
 The one failing assertion of `tests-independent.l4` is declared in `check.sh` (`tests-independent.l4) echo 1`) and in `encoding.json` (`expected_red`); `check.sh` compares counts, so the failing line was read from runs on the development build and on build 112: line 329, case I3.
 
@@ -726,10 +729,10 @@ vf-seat-facts.l4                               0         0       0        0     
 vf-seat-offeree.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeror.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-tests-sections.l4                           0       140       0        0         0 |      0       140       0        0  same
-vf-tests.l4                                    0       331       0        0         0 |      0       331       0        0  same
+vf-tests.l4                                    0       340       0        0         0 |      0       340       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1      1050       1        0           |      1      1050       1        0
+TOTAL (17 modules)                             1      1059       1        0           |      1      1059       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -760,10 +763,10 @@ vf-seat-facts.l4                               0         0       0        0     
 vf-seat-offeree.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeror.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-tests-sections.l4                           0       140       0        0         0 |      0       140       0        0  same
-vf-tests.l4                                    0       331       0        0         0 |      0       331       0        0  same
+vf-tests.l4                                    0       340       0        0         0 |      0       340       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1      1050       1        0           |      1      1050       1        0
+TOTAL (17 modules)                             1      1059       1        0           |      1      1059       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -775,7 +778,7 @@ Standard error of run 2, verbatim:
 ```
 
 
-Read: both runs print `TOTAL (17 modules)` with 1 error(s), 1050 satisfied, 1 failed and 0 refused on the development build and the same four counts on the main build, and every module is `same`; the exit status is 0 (run 1) and 0 (run 2), because the one failed assertion, which is also the one error, is the declared expected failure of `tests-independent.l4` (section 14); the other 16 modules have no error and no failed assertion, and the 11 that hold no assertions only had to type-check on both builds.
+Read: both runs print `TOTAL (17 modules)` with 1 error(s), 1059 satisfied, 1 failed and 0 refused on the development build and the same four counts on the main build, and every module is `same`; the exit status is 0 (run 1) and 0 (run 2), because the one failed assertion, which is also the one error, is the declared expected failure of `tests-independent.l4` (section 14); the other 16 modules have no error and no failed assertion, and the 11 that hold no assertions only had to type-check on both builds.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE` and no regulative rule).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by the newest cached main build, and that each module finished in the time `check.sh` allows.
 **Other checks:**
@@ -790,7 +793,7 @@ Equal counts do not prove that the same assertions passed on each side; they do 
 
 ## 8. What the tests found
 
-On the development build every assertion of `vf-tests.l4` (331), `vf-tests-sections.l4` (140) and the three case files (210) is satisfied, and the same counts hold on builds 98 and 112 (section 7).
+On the development build every assertion of `vf-tests.l4` (340), `vf-tests-sections.l4` (140) and the three case files (210) is satisfied, and the same counts hold on builds 98 and 112 (section 7).
 The expected values were written by the encoder from the German text and the calendar, the weekdays from a date calculation made outside the encoding; the working for each scenario is in the comment above it.
 The encoder wrote every expected value of these five files; the independent author's are in `tests-independent.l4` (section 14).
 **A check that the harness can fail.**
@@ -954,8 +957,8 @@ The open standards were fixed once in the file's header: 2 days for a prompt not
 `check.sh` compares counts, so it would pass a different single failure; the line was read from the run, and the declared expected failure is the one assertion and the reason below.
 **What was found, by cause, and what was done:**
 - **A, case I3 (1 assertion).** The offeror excluded being bound and a timely acceptance arrives. The author expected NOTHING (the text does not say how an unbound offeror gets out); the encoding says a contract (fork F13). The author, after reading F13, leans to the encoding. **Declared**, not changed: an expected failure in `check.sh` and in `encoding.json` (`expected_red`), with the reading added to F13 as `nothingBecauseTheTextIsSilent`. No twin function.
-- **B, cases P16a, P16b, P-0302-acc and P-0302-bnd (4).** An offer made to a person present, asked on the day of the exchange: the author expected yes for can-accept and for bound; the first version said no, because it read the state at the end of the day, while its own last-day question answered that day. The author found the inconsistency; **changed** (fork F28): a day counts as in time up to and including the last day, for an offer to a person present as for one to a person absent; the end-of-day reading is the live alternative with its best case. Hand-recomputed: in `vf-tests.l4` the cases C2, C4, C5 and C5b, five assertions (C2 on 3 March, C4 on 3 March, C5 on 3 March, C5b on 3 and 4 March), each from the text before the module was run; they differed from the new output in exactly those five places.
-- **C, cases V5 and V6 (2).** A knock-down to a bid that had already lapsed (outbid, or the auction closed without a knock-down): the author expected the bid to stay lapsed, the first version said NOTHING for every day. **Changed** (fork F21, with the same-day tie as fork F29): the bid stays lapsed from the day of the lapse; two expected values of `vf-tests-sections.l4` were revised for it and the days before the lapse are now asserted.
+- **B, cases P16a, P16b, P-0302-acc and P-0302-bnd (4).** An offer made to a person present, asked on the day of the exchange: the author expected yes for can-accept and for bound; the first version said no, because it read the state at the end of the day, while its own last-day question answered that day. The author found the inconsistency; **changed** (fork F28): a day counts as in time up to and including the last day, for an offer to a person present as for one to a person absent; the end-of-day reading is the live alternative with its best case. Recomputed in `vf-tests.l4`: the cases C2, C4, C5 and C5b, five assertions (C2 on 3 March, C4 on 3 March, C5 on 3 March, C5b on 3 and 4 March). The order was: the reading changed (fork F28), the old expected values failed at exactly those five lines, and the new values were then written from the text (an offer to a person present is open on the day of the exchange and lapsed from the next; a new offer to a person present likewise); they were not written before the module was first run, and the comments in the file say so.
+- **C, cases V5 and V6 (2).** A knock-down to a bid that had already lapsed (outbid, or the auction closed without a knock-down): the author expected the bid to stay lapsed, the first version said NOTHING for every day. **Changed** (fork F21, with the same-day tie as fork F29): the bid stays lapsed from the day of the lapse; two expected values of `vf-tests-sections.l4` were revised for it, in the same order (the reading changed, the old values failed at exactly those two lines, the new values were written from § 156 sentence 2), and the days before the lapse are now asserted.
 - **D, cases L1-0302-acc, L2-0302-acc, L2-0303-acc, L3-0302-acc, L3-0303-acc and L3-0304-acc (6).** Can-accept before an offer made to a person absent has reached the offeree: the author expected NOTHING (as for "bound"), the first version said no. **Changed** (fork F27): NOTHING, with the other reading (no, because § 130(1) sentence 1 says the offer is not effective before it arrives) as the live alternative.
 **Rows the author could not write (16).** For each, whether the gap is deliberate or a gap in the encoding:
 - P8, B8, N3: the standard is an input (the answer "while the exchange went on", the days that count as prompt, the days a new offer stays open), so any value the author chose decided the answer. Deliberate: forks F1, F9, F11.
@@ -989,3 +992,4 @@ Where a finding asks for a change, the change and the test that now guards it ar
 (c) **F10, F6, F5 judged from the German text.** The reviewer judged F10 and F6 the better readings and F5's rationale weak; F5's is rewritten (item 7), F6 and F10 now cite § 130(1) sentence 1, and F6's unclear note is rewritten.
 (d) **Is § 130 needed for the days?** Not for the arithmetic: every day of arrival is an input. For the readings yes; deposited and cited (item 6).
 (e) **The commit message of the commit that added the fork register and `SOURCE-LICENSE.md`, and the A3c heading.** That commit's message names the restructure of the course of the exchange and the three-way split of the case modules; its diff changed only `SOURCE-LICENSE.md`, `registers/fork-register.json` and two comment lines (`vf-law-agreement.l4`, `vf-law-offer.l4`). Both of those changes had landed in the commit before it, which added the law, seats, tests and cases. History was not rewritten, because the independent test author's commits sit on top of it; the correction is here and in the message of the commit that adds this section. The A3c heading was renamed and the run did not change.
+10. **Found in the fix round, not by the review: a rejection on the day of the exchange.** The first repair of the present-offer day (fork F28) left an offer made to a person present open, and can-accept yes, on a day on which the offeree had already rejected it by a later call. A probe found it; the rule now is that a rejection reaching the other side on or before the last open day ends the offer, whether or not it came while the exchange went on (§ 146 asks no timeliness of a rejection), and the same for the new offer of a late call. Cases C7 and C8 guard it; the record runs of section 7 were made after it.
