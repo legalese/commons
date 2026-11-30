@@ -1,48 +1,682 @@
 # NOTES: BGB default of the debtor and default interest (§§ 286 to 288, with § 247), encoding `legalese-sonnet-5.5-default`
 
-**Status, 2026-11-30: first commit of the coverage table; every row below is still `deferred`.**
-This file is rewritten as the encoding lands.
-No domain expert has read anything here.
+**Status, 2026-11-30: draft.**
+One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
+No domain expert has read this encoding against the text.
+The tests in `vz-tests.l4` and `vz-cases-seat.l4` have expected values written by the encoder from the text and the calendar before each run (sums from a worksheet that calculates twice, by pieces and day by day); one value that contradicted its own comment was corrected to the comment's reasoning, and that is told in section 8.
+**No independent test author and no independent reviewer has looked at this row yet**: nothing here says otherwise.
+Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
+The file `encoding.json` says the same in its `not_reviewed` field.
 
-## Coverage table (first commit, before any L4)
+## 1. Scope, seats and target
 
-Dispositions: `encoded`, `inert`, `out-of-scope` (with a reason) or `deferred`.
-Everything starts `deferred`.
+**Scope.**
+Section 286 of the Bürgerliches Gesetzbuch (when the debtor falls into default and when not), § 287 (what the debtor answers for during default) and § 288 (default interest, the flat amount of 40 euros, further damage, and advance agreements about them), with § 247 (the base rate) as support, as printed on gesetze-im-internet.de and read on 2026-11-30.
+The aim is to give the facts of one debt and get back the day default begins, the rate that applies on a day, the interest up to a day of payment, the flat amount, and what the debtor answers for.
+Out: the other rules on damage (§§ 249 and following), the recitals of the Directive on late payment, §§ 289 to 292, §§ 13 and 14 (who is a consumer: an input), § 271 and § 271a (when a claim is due; agreements about the time of payment).
+**What § 247 gets here.**
+The base rate is an input and no rate is built in.
+The Code does print a figure, "3,62 Prozent", in § 247(1) sentence 1, and its Fußnote says the figure is in italics and that the current value is in the Bundesanzeiger; the encoding does not read it.
+What it encodes from § 247 is when the rate changes (`vz-law-zins.l4`, `the day the base rate that applies on a day took effect`: 1 January or 1 July), how a change is worked out from the reference rate (`the base rate after a change`, with the reference rates as inputs), and the lookup of the rate in a list the person states.
+Left out: the value of any rate, the reference rate itself (the rate of the European Central Bank's latest main refinancing operation), and the publication in the Bundesanzeiger (§ 247(2)).
+**Seats.**
+Two, both a person to whom the law is applied: the creditor (`vz-seat-creditor.l4`, 16 questions: "is the debtor in default, since when, what can I claim?") and the debtor (`vz-seat-debtor.l4`, 8 questions: "am I in default, since when, what will I owe?").
+Neither a court nor an official has a seat.
+**Target.**
+The main compiler, build 98 or later; `check.sh` runs every module on two builds and compares the counts (section 7).
+**Prefix and slug.**
+The module prefix is `vz` (Verzug).
+The row sits in the subject `bgb-1896`, the slug the limitation row chose; the deposited text is the site's reading version, not the wording of 1896.
+**The one reading to rule on first.**
+A German-law reader should rule first on F3 and F6.
+F3 (does § 193 move the last day of the thirty days off a Saturday, Sunday or holiday?) moves the day default begins by a day or more, and with it the interest.
+F6 (how the days of "das Jahr" are counted) moves the interest by cents on every debt: in the worked scenario of section 10 the three counts give 659.45, 657.72 and 655.83 euros.
+The rest of the register is in section 5.
 
-| § | what the text says | disposition |
+## 2. Sources
+
+One file per section in `registers/source-bundle/` of the subject: `bgb-247.txt`, `bgb-286.txt`, `bgb-287.txt` and `bgb-288.txt`, each with a `.meta.json`, added by this row on 2026-11-30.
+The limitation row's `bgb-187.txt` to `bgb-218.txt` are in the same folder; this row reads `bgb-193.txt` (the rest-day rule, through the copied module) and `bgb-stand.txt` and changed neither.
+Each section file was taken from the site's per-norm page, converted to one line per paragraph or list item, and compared with the text of the same section in the XML the site offers for the whole Code.
+The comparison is not the one of the limitation row, which ignored white space only: this row's script also removes the footnote marker `*)`, the word `Fußnote` and the Code's name, applies Unicode NFC, and then ignores white space; the comparison found no difference (recorded in each `.meta.json`, field `verified_how`, with the date 2026-11-30).
+The same script, run over the limitation row's `bgb-187`, `bgb-204` and `bgb-218`, also found no difference with the XML.
+The XML zip fetched on 2026-11-30 has the same sha256 as the one of 2026-11-29 (`8d7bf2577c58cd0e4fd6a574c7f99c789e440e5c0740ff430f8f55f4d0c2acb3`, and `2989f06f25f0a109e4ae7f9fe7a1583722bff852b00d2fd3277aa9c2a6f00c0b` unpacked), so the Stand line of `bgb-stand.txt`, "zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226", is the Stand of these four sections too.
+Each of the three sections with a footnote of the "Amtlicher Hinweis" kind (§ 247, § 286, § 288) has it as one line beginning `*)`, and the "Fußnote" block follows under that word; this is how this row writes it, and the limitation row has no section with such a note.
+The terms of use were read again on 2026-11-30 and are in `SOURCE-LICENSE.md`; § 5(1) UrhG puts statutes outside copyright.
+Nothing but the four section pages, the site's XML for the Code, `robots.txt`, the imprint and § 5 UrhG was fetched; no commentary, no case law and no other site was read.
+The German is the only authoritative language; every English phrase in the modules is a gloss.
+
+## 3. How the encoding is built
+
+| module | what it holds | assertions |
 | --- | --- | --- |
-| 247(1) sentence 1 | the base rate "beträgt 3,62 Prozent", printed in italics, with the Fußnote "Aktueller Stand des Basiszinssatzes vgl. Bekanntmachungen im Bundesanzeiger" | deferred |
-| 247(1) sentence 2 | the rate changes on 1 January and 1 July of each year by the movement of the reference rate | deferred |
-| 247(1) sentence 3 | the reference rate is the rate of the latest main refinancing operation of the European Central Bank before the first calendar day of the half-year | deferred |
-| 247(2) | the Bundesbank publishes the rate in the Bundesanzeiger after those dates | deferred |
-| 247 Amtlicher Hinweis | the section implements Article 3 of Directive 2000/35/EG | deferred |
-| 247 Fußnote | the italic figure in subsection (1) sentence 1 is a current value, to be read from the Bundesanzeiger | deferred |
-| 286(1) sentence 1 | default by a reminder that follows the due date | deferred |
-| 286(1) sentence 2 | an action for performance and the service of a dunning notice stand in for a reminder | deferred |
-| 286(2) no. 1 | no reminder where the calendar fixes a time for performance | deferred |
-| 286(2) no. 2 | no reminder where an event must come first and a reasonable time after it is fixed by the calendar | deferred |
-| 286(2) no. 3 | no reminder where the debtor seriously and finally refuses | deferred |
-| 286(2) no. 4 | no reminder where special reasons justify immediate default | deferred |
-| 286(3) sentence 1, first half | the debtor of a payment claim is in default at the latest if he has not paid within 30 days of the due date and of receipt of an invoice | deferred |
-| 286(3) sentence 1, second half | against a consumer only if the invoice pointed out this consequence | deferred |
-| 286(3) sentence 2 | where the day of receipt of the invoice is uncertain, a debtor who is not a consumer is in default at the latest 30 days after the due date and receipt of the counter-performance | deferred |
-| 286(4) | no default while performance is withheld for a reason the debtor is not responsible for | deferred |
-| 286(5) | an agreement that departs from subsections (1) to (3) is judged by § 271a(1) to (5) | deferred |
-| 286 Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | deferred |
-| 286 Fußnote | "Zur Anwendung vgl. § 34 BGBEG" | deferred |
-| 287 sentence 1 | during default the debtor answers for every negligence | deferred |
-| 287 sentence 2 | and for accident as to the performance, unless the damage would have happened with timely performance | deferred |
-| 288(1) sentence 1 | a money debt bears interest during default | deferred |
-| 288(1) sentence 2 | five percentage points a year over the base rate | deferred |
-| 288(2) | nine percentage points for payment claims in transactions in which no consumer is involved | deferred |
-| 288(3) | higher interest from another legal ground | deferred |
-| 288(4) | a claim for further damage is not excluded | deferred |
-| 288(5) sentence 1 | the flat amount of 40 euros for a payment claim against a debtor who is not a consumer | deferred |
-| 288(5) sentence 2 | the flat amount also where the payment claim is an instalment | deferred |
-| 288(5) sentence 3 | the flat amount is credited against damages for the costs of legal enforcement | deferred |
-| 288(6) sentence 1 | an advance agreement that excludes default interest on a payment claim is ineffective | deferred |
-| 288(6) sentences 2 and 3 | an advance agreement that limits that claim, or excludes or limits the flat amount or damages for the costs of legal enforcement, is ineffective if grossly unfair to the creditor; an exclusion of the flat amount or of those damages is in doubt grossly unfair | deferred |
-| 288(6) sentence 4 | sentences 1 to 3 do not apply to a claim against a consumer | deferred |
-| 288 Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | deferred |
-| 288 Fußnote | "Zur Anwendung vgl. § 34 BGBEG" | deferred |
-| not deposited | §§ 13 and 14 (consumer, entrepreneur), § 271 (when a claim is due), § 271a, § 276, §§ 289 to 292, § 34 BGBEG | deferred |
+| `vz-nouns.l4` | the nouns: the kinds of debt, the debt, the facts about how default can begin, the two readings that run both ways, the base rates, the three day counts, the kinds of advance agreement | 0 |
+| `vz-law-verzug.l4` | § 286 and § 287: the routes into default (reminder, action, dunning notice; the calendar; an event and a time; refusal; special reasons; the thirty days), the excused stretch, the first day of default, "in default on a day", and what the debtor answers for during default | 0 |
+| `vz-law-zins.l4` | § 247 and § 288: the day a base rate took effect, the lookup, the rate, the interest for a stretch of days by half-year pieces, the rounding, the flat amount and its crediting, further damage, advance agreements | 0 |
+| `vz-seat-facts.l4` | builds the law layer's records from plain facts (euros to cents, a unit and a number to a time after an event), so that the two seats cannot disagree about the law | 0 |
+| `vz-seat-creditor.l4` | the creditor's 16 questions, each `@export` with an `@desc` on every input; 6 of them are twins that answer on another reading (forks F1, F3, F6, F8, F10) | 0 |
+| `vz-seat-debtor.l4` | the debtor's 8 questions, the same | 0 |
+| `vz-tests.l4` | tests of the law layer, with the hand calculation in the comment above each assertion | 169 |
+| `vz-cases-seat.l4` | mirror cases asked through both seats, and the twin questions | 125 |
+| `vj-law-fristen.l4`, `vj-nouns.l4` | copied from the limitation row, byte for byte (section 13): §§ 187 to 193, the counting of days, weeks and months, and the nouns the first imports | 0 |
+
+The law is split along the statute's own structure; the seats call it and restate nothing.
+**The computation.**
+The days of default are the days from the day default begins to the day before the payment, less the days of the excused stretch of § 286(4).
+They are cut at 1 January and 1 July, because the base rate changes there (§ 247(1) sentence 2), and each piece is worked out on its own: the amount in cents, times the percent per year over 100, times the days counted in the piece over the days that make up a year.
+All the sums are exact fractions; they are added and rounded once, half up, to a whole cent.
+A half-year for which the person gave no base rate makes the answer NOTHING.
+**Default begins on the earliest route.**
+§ 286(3) says "spätestens", so the thirty-day rule is a backstop: a reminder, an action or a dunning notice after the due day, a time fixed by the calendar (§ 286(2) nos. 1 and 2), a serious and final refusal, or special reasons can bring default forward.
+The encoding finds each route's day and takes the earliest, never earlier than the due day.
+**Dates and numbers.**
+Dates are `Date day month year`; the first day of default is the day itself, included.
+Money is in whole cents in the law layer and in euros and cents in the seats.
+A question the text does not answer returns `NOTHING` and is asserted: a half-year with no base rate, a debt that is not for money (where § 288(1) speaks of a Geldschuld), an agreement that departs from § 286(1) to (3), the thirty-day rule against a consumer who was not warned, and so on.
+**Inputs the seats ask.**
+Every question carries the debt's own facts first (what the debt is for, the day it fell due, whether the debtor is a consumer; the interest questions add whether the creditor is one, and the amount) and then, where it needs them, the same 17 facts about how default began, in this order: the day an invoice reached the debtor; whether the invoice pointed out the consequences of late payment; whether the day it reached the debtor is uncertain; the day the debtor received the counter-performance; the day a reminder reached the debtor; the day an action for payment was served; the day a dunning notice was served; the day the calendar fixes for performance; the day of an event that a fixed time runs from; the unit of that time; its number; the day the debtor refused seriously and finally; whether special reasons justify immediate default (a court's finding); the first and the last day of an excuse for non-performance; whether an agreement departs from the Code on when default begins; the public holidays at the place of payment.
+Questions about a day add the day; interest questions add the day of payment, the base rates (a list of days and percents, each from 1 January or 1 July) and a higher rate from another legal ground.
+The blocks of both seat modules were generated from one table, so the inputs have the same names and order in both.
+**Silent failures worth knowing.**
+Each of these returns a wrong or empty answer with no error:
+(a) a base rate entered with a day other than 1 January or 1 July is never found, and the answer for that half-year is NOTHING;
+(b) a public holiday left out of the list moves nothing, so default begins a day or more early;
+(c) an excuse given with only one of its two days is no excuse and is ignored;
+(d) a time after an event given without its unit, or without its number, is no time and is ignored;
+(e) a count of instalments in default of zero gives a flat amount of 0.
+Loud, by contrast: a question outside what the text covers answers NOTHING, which the seat shows as no answer, and a wrongly typed input is a type error.
+
+## 4. Coverage table
+
+Every provision in scope has a row, with its disposition: **encoded**, **inert** (named, and its content is not needed), **out-of-scope** (with a reason) or **deferred**; so does every footnote of a deposited section.
+"Law" is the function in `vz-law-verzug.l4` or `vz-law-zins.l4`; "tests" is the group and label in `vz-tests.l4`; "seats" says whether either seat asks it.
+No row is `deferred`.
+
+| § | what the text says | disposition | law, and what it says | tests | seats |
+| --- | --- | --- | --- | --- | --- |
+| 247(1) sentence 1 | the base rate "beträgt 3,62 Prozent", in italics | inert | the figure is named and not read: the Fußnote says the current value is in the Bundesanzeiger, so the rate is an input and the encoding asserts none | none | not asked; the rates are an input of every interest question |
+| 247(1) sentence 2, when | the rate changes on 1 January and 1 July | encoded | zins: `the day the base rate that applies on a day took effect`, `the last day of the half-year of`, `the base rate on a day` | A | through every interest question |
+| 247(1) sentence 2, how much | by the movement of the reference rate since the last change | encoded | zins: `the base rate after a change`, with the reference rates as inputs | A | not asked: the person states the published rate, not its derivation |
+| 247(1) sentence 3 | the reference rate is the rate of the European Central Bank's latest main refinancing operation before the first calendar day of the half-year | inert | named; the reference rates are inputs of `the base rate after a change` and the rate of the European Central Bank is not encoded | A | not asked |
+| 247(2) | the Bundesbank publishes the rate in the Bundesanzeiger | inert | the reason the rate is an input; the encoding publishes and fetches nothing | none | not asked |
+| 247, Amtlicher Hinweis | the section implements Article 3 of Directive 2000/35/EG | out-of-scope | the Directive is not deposited and its recitals are outside the brief | none | not asked |
+| 247, Fußnote | the italic figure in subsection (1) sentence 1 is a current value to be read from the Bundesanzeiger | inert | see the first row | none | not asked |
+| 286(1) sentence 1 | default by a reminder after the due date | encoded | verzug: `the day default begins by a reminder or what stands in for one`, `a day that is not before the due day` | B2 | both: the day a reminder reached the debtor |
+| 286(1) sentence 2 | an action for performance and a dunning notice stand in for a reminder | encoded | verzug: the same function | B2 | both: the day an action was served; the day a dunning notice was served |
+| 286(2) no. 1 | no reminder where the calendar fixes the time | encoded | verzug: `the day default begins because the calendar fixes the time` | B7 | both |
+| 286(2) no. 2 | no reminder where an event comes first and a reasonable time after it is fixed by the calendar | encoded | verzug: `the day default begins because a time after an event is fixed` (the reasonableness is taken as given, F19) | B8 | both |
+| 286(2) no. 3 | no reminder where the debtor seriously and finally refuses | encoded | verzug: `the day default begins because the debtor refuses` | B9 | both |
+| 286(2) no. 4 | no reminder where special reasons justify immediate default | encoded | verzug: `the day default begins because special reasons justify immediate default` (a court's finding, stated by the person, F19) | B10 | both |
+| 286(3) sentence 1, first half | the debtor of a payment claim is in default at the latest 30 days after the due date and receipt of an invoice | encoded | verzug: `the day default begins by the thirty-day rule`, `the day the thirty days run from`, `the day that follows the thirty days` | B1, B2, B4 | both, and a twin (F1) |
+| 286(3) sentence 1, second half | against a consumer only if the invoice pointed out the consequence | encoded | verzug: the same function | B5 | both |
+| 286(3) sentence 2 | where the day of receipt is uncertain, a debtor who is not a consumer is in default at the latest 30 days after the due date and receipt of the counter-performance | encoded | verzug: the same function | B6 | both |
+| 286(4) | no default while performance is withheld for a reason the debtor is not responsible for | encoded | verzug: `the day default begins`, `the day is inside the excused stretch`; zins: the interest skips the stretch | B11, F1 | both |
+| 286(5) | an agreement that departs from subsections (1) to (3) is judged by § 271a(1) to (5) | encoded | verzug: an agreement that departs makes every answer NOTHING, because § 271a is not deposited | B12 | both |
+| 286, Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | out-of-scope | as the first such row | none | not asked |
+| 286, Fußnote | "Zur Anwendung vgl. § 34 BGBEG" | out-of-scope | § 34 BGBEG is not deposited and was not read; the encoding applies today's text to every date, and the tests use days of 2024 and 2025 | none | not asked |
+| 287 sentence 1 | during default the debtor answers for every negligence | encoded | verzug: `the debtor answers for every negligence on` | C | both |
+| 287 sentence 2 | and for accident as to the performance, unless the damage would have happened with timely performance | encoded | verzug: `the debtor answers for accident as to the performance on` | C | both |
+| 288(1) sentence 1 | a money debt bears interest during default | encoded | zins: `the default interest up to a payment day`, `the exact default interest over a stretch of days` | F | both |
+| 288(1) sentence 2 | five points a year over the base rate | encoded | zins: `the percentage points over the base rate`, `the percent per year of default interest on a day`, and the three day counts | D, E, F | both |
+| 288(2) | nine points for payment claims in transactions in which no consumer is involved | encoded | zins: the same functions (F12) | D | both |
+| 288(3) | higher interest from another legal ground | encoded | zins: the higher rate is an input of `Terms of interest` | D, F | both |
+| 288(4) | a claim for further damage is not excluded | encoded | zins: `default interest leaves a claim for further damage open on` (the damage itself is out of scope: §§ 249 and following) | G | creditor |
+| 288(5) sentence 1 | the flat amount of 40 euros for a payment claim against a debtor who is not a consumer | encoded | zins: `the flat amount in cents on` | G | both |
+| 288(5) sentence 2 | also where the payment claim is an instalment | encoded | zins: the count of instalments in default (F10), and a twin | G | both, and a twin |
+| 288(5) sentence 3 | the flat amount is credited against damages for the costs of legal enforcement | encoded | zins: `the damages for the costs of legal enforcement that remain after the flat amount` | G | creditor |
+| 288(6) sentence 1 | an advance agreement that excludes default interest on a payment claim is ineffective | encoded | zins: `section 288(6) makes the agreement ineffective` | H | both |
+| 288(6) sentences 2 and 3 | limiting that claim, or excluding or limiting the flat amount or damages for the costs of legal enforcement, is ineffective if grossly unfair to the creditor; an exclusion of the flat amount or of those damages is in doubt grossly unfair | encoded | zins: the same function, with the court's finding as an input and the presumption of sentence 3 | H | both |
+| 288(6) sentence 4 | sentences 1 to 3 do not apply to a claim against a consumer | encoded | zins: the same function (JUST FALSE, F16) | H | both |
+| 288, Amtlicher Hinweis | the section partly implements Directive 2000/35/EG | out-of-scope | as the first such row | none | not asked |
+| 288, Fußnote | "Zur Anwendung vgl. § 34 BGBEG" | out-of-scope | as for § 286 | none | not asked |
+| §§ 13 and 14 | who is a consumer and who is an entrepreneur | out-of-scope | the brief says not to encode them; "the debtor is a consumer" and "the creditor is a consumer" are inputs | none | inputs |
+| § 271 | when a claim is due | out-of-scope | not deposited; the day it fell due is an input | none | input |
+| § 271a | agreements about the time of payment | out-of-scope | not deposited; § 286(5) sends agreements that depart to it, and the encoding answers NOTHING | B12 | input |
+| § 276 | what the debtor is responsible for | out-of-scope | not deposited; the excuse of § 286(4) and the accident of § 287 are findings the person states (F19) | none | inputs |
+| §§ 289 to 292 | interest on interest, interest from the day an action is brought, and the rest of the title | out-of-scope | not deposited and not in the brief; § 289 would forbid interest on default interest, which this encoding never computes (the debt is one principal) | none | not asked |
+| §§ 249 and following | the rules on damage | out-of-scope | the brief puts them out | none | not asked |
+| part payments, several debts, a schedule of instalments | what the encoding does not model | out-of-scope | one debt, one payment day; instalments are a count (F10) | none | not asked |
+
+Counts by disposition: encoded 26, inert 4, out-of-scope 12, deferred 0 (42 rows: 35 for the provisions and footnotes of §§ 247, 286, 287 and 288, and 7 for provisions outside the deposit and what the encoding does not model).
+
+## 5. Fork register
+
+The register is `registers/fork-register.json` (19 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
+Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
+"Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a function or an input runs the other reading, the entry names the test.
+The fork numbers in the code comments are the numbers here.
+Each heading is the question the fork settles, one plain line.
+
+### F1: From which day do the thirty days of § 286(3) run?
+
+Provisions: BGB § 286(3) sentence 1.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day the thirty days run from`.
+The text: "innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung"
+
+- **laterOfDueAndInvoice** (taken): The thirty days run from the later of the day the claim fell due and the day the invoice reached the debtor: "nach Fälligkeit und Zugang" asks for both to have happened, so the period cannot start before the second of them.
+- **dueDay** (live): The thirty days run from the due day alone: the invoice is only a condition, and the period is counted "nach Fälligkeit"; a creditor who sends the invoice late cannot postpone default by it.
+- **invoiceDay** (live): The thirty days run from the day the invoice reached the debtor, whatever the due day: the debtor needs the invoice to know what to pay, and a claim can fall due before the invoice exists.
+
+Taken: **laterOfDueAndInvoice**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The word is "und", so both events must have occurred before the days can be counted from them; the later of two days is the only day on which both have. The best case for dueDay is that a late invoice should not postpone default; the best case for invoiceDay is that the debtor cannot pay what he has not been told. The encoding runs all three: the law layer takes the reading as an input (`From where the thirty days run`), and the creditor's seat has a twin question for dueDay.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B4 (due 1 March 2024, invoice 10 March: 10 April under the taken reading, 3 April from the due day, 10 April from the invoice)
+Witness: vz-cases-seat.l4 Case C (the same, asked through both seats and the twin question)
+Note: The three readings agree whenever the invoice reaches the debtor on the due day or before it (B1, B2).
+Note: Consumers: the same three readings apply once the special warning is in the invoice (B5).
+
+### F2: On which day does default begin after a period of days that the Code counts "innerhalb von 30 Tagen" or "30 Tage nach"?
+
+Provisions: BGB § 286(3) sentences 1 and 2; BGB § 286(2) nos. 1 and 2.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day that follows the thirty days`.
+The text: "wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung leistet"
+
+- **dayAfterTheLastDay** (taken): Default begins on the day after the last day of the period: the debtor who pays on the thirtieth day has paid "innerhalb von 30 Tagen" and is not in default; the thirty days are counted by § 187(1) and § 188(1) (the copied module).
+- **theLastDayItself** (live): Default begins on the last day of the period: sentence 2 says the debtor is in default "spätestens 30 Tage nach" the due day and the receipt, which can be read as on the thirtieth day itself.
+
+Taken: **dayAfterTheLastDay**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: Sentence 1 puts default on the debtor who "nicht innerhalb von 30 Tagen leistet": a payment on day 30 is within 30 days, so default cannot begin on it. Sentence 2 is the fall-back for the same rule when the day of receipt of the invoice is uncertain, and is read the same way. The best case for the other reading is the literal "30 Tage nach", which can be counted as a day, not a period.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B1 (15 May 2024 + 30 days: 14 June is the last day, default from 15 June)
+Note: Hand calculation, not run: the code has no switch for this reading. In scenario S1 default would begin on 14 June 2024 instead of 15 June: 17 + 184 + 9 days, 1,000,000 x 24.19 / 365 = 66,274.0 cents, against 65,945 cents under the taken reading (the day count of F6 held at actual days over 365).
+Note: The same fork applies to § 286(2) nos. 1 and 2, where the last day of the calendar period is the last day on which performance is in time.
+
+### F3: Does § 193 move the last day of the thirty days, or of a time fixed by the calendar, off a Saturday, Sunday or holiday?
+
+Provisions: BGB § 193; BGB § 286(2) nos. 1 and 2; BGB § 286(3).
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the last day on which performance is in time`.
+The text: "Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag."
+
+- **restDayMovesTheLastDay** (taken): The last day on which payment is in time moves to the next working day when it is a Saturday, a Sunday or a public holiday at the place of payment: payment is a performance to be rendered "an einem bestimmten Tage oder innerhalb einer Frist".
+- **noShift** (live): The last day does not move: the thirty days of § 286(3) are a period after which default arises, not a period within which the debtor owes performance, and § 193 is about the day a performance is due.
+
+Taken: **restDayMovesTheLastDay**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The text of § 193 names a performance to be rendered on a fixed day or within a period, and that is what § 286(2) no. 1 and the thirty days of § 286(3) are for the debtor who wants to pay in time. This is the opposite of the limitation row's reading of the same section for the end of a limitation period (that row's fork F1), because the words of § 193 fit here. The best case for noShift is that the thirty days are a consequence the Code attaches, not a duty. The public holidays are an input; none is built in.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B3 (day 30 is Sunday 31 March 2024, Easter Monday 1 April is a stated holiday, default from 3 April; without the shift, 1 April)
+Witness: vz-cases-seat.l4 Case C and Case D (the twin question gives the other reading)
+Note: The shift applies to every route that ends in a period or a calendar day: § 286(2) nos. 1 and 2 and § 286(3). A reminder, an action, a refusal or special reasons have no last day to move.
+
+### F4: Does a reminder served on the due day itself count as one that "nach dem Eintritt der Fälligkeit erfolgt"?
+
+Provisions: BGB § 286(1) sentence 1.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `a day that is not before the due day`.
+The text: "die nach dem Eintritt der Fälligkeit erfolgt"
+
+- **sameDayCounts** (taken): A reminder (or an action, or a dunning notice) that reaches the debtor on the due day counts: a claim with a calendar due day is due from the start of that day, so a reminder on it is after the due moment.
+- **onlyAfterTheDueDay** (live): Only a reminder on a later day counts: the Code says "nach dem Eintritt", and the due day is the day on which the claim became due.
+
+Taken: **sameDayCounts**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: Day granularity cannot tell what moment of the due day the claim fell due, and a claim that falls due on a calendar day can be demanded from the beginning of it. The best case for the other reading is the plain "nach". A reminder before the due day counts under neither reading.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B2 (reminder on the due day 10 January 2024: default from 10 January)
+Note: Hand calculation, not run: the code has no switch for this reading. In B2 a reminder on 10 January would be no reminder under the other reading, and default would begin on 10 February 2024 by the thirty-day rule.
+
+### F5: On which day does default begin when it comes by a reminder?
+
+Provisions: BGB § 286(1).
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day default begins by a reminder or what stands in for one`.
+The text: "so kommt er durch die Mahnung in Verzug"
+
+- **theDayItReaches** (taken): On the day the reminder reaches the debtor ("durch die Mahnung"), the action is served or the dunning notice is served: the first day of default is that day.
+- **theNextDay** (live): On the day after: the reminder is an event in the sense of § 187(1), the day of an event is not counted, and the debtor has no chance to pay before it reaches him.
+
+Taken: **theDayItReaches**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The text says the debtor falls into default "durch die Mahnung", which puts default at the reminder. The best case for theNextDay is § 187(1) read as covering the start of any state that is measured in days. The encoding asks for the day the reminder reached the debtor, which is the day it is effective.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B2 (reminder reaches the debtor 20 January 2024: default from 20 January)
+Note: Hand calculation, not run: under theNextDay default begins on 21 January 2024 in B2.
+
+### F6: How are the days of "das Jahr" counted in the default interest?
+
+Provisions: BGB § 288(1) sentence 2.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the days counted from the first day to the last day` and `the days that make up a year`.
+The text: "Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz."
+
+- **actualDaysOver365** (taken): Each actual day of default is 1/365 of a year, whatever the year.
+- **actualDaysOverTheDaysOfEachCalendarYear** (live): Each actual day is 1/365 of a year in an ordinary year and 1/366 of it in a leap year; a stretch is cut at 1 January because the base rate changes there.
+- **thirtyDaysToAMonthOver360** (live): The German bank method: a month is thirty days, a year 360, and the 31st of a month counts as the 30th; the 30th and 31st are one day in the count and February is not given special treatment.
+
+Taken: **actualDaysOver365**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The Code says "für das Jahr" and no more. Counting the actual days over 365 is the plainest: every day weighs the same. The calendar-year count is what "ein Jahr" is in a leap year, and the 30/360 count is what banks use; both are in the encoding and in the seats as twin questions, so a reviewer can ask each. The text of § 191, which counts a year as 365 days where a period need not run on end, is not about interest and is not taken as support.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 E (the day counts alone) and F1, F2 (S1: 65,945 / 65,772 / 65,583 cents; S2: 4,438 / 4,426 / 4,444 cents)
+Witness: vz-cases-seat.l4 Case A and Case E (the same in euros, through the twin questions)
+Note: Scenario S1 crosses two base-rate changes and 29 February 2024; the three counts give three different cents. S2 runs from 10 January to 30 March 2024: 81 actual days, 80 days on 30/360 (the 31st of March is the 30th).
+Note: 30/360 here treats the 31st as the 30th for the first and the last day alike, and does not treat the last day of February as the 30th; other versions of 30/360 differ, and no test runs them (hand calculation, not run).
+
+### F7: Which days of default bear interest: the first day, the day of payment?
+
+Provisions: BGB § 288(1) sentence 1.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the exact interest of a money debt`.
+The text: "Eine Geldschuld ist während des Verzugs zu verzinsen."
+
+- **firstDayCountsPaymentDayDoesNot** (taken): The first day of default bears interest and the day of payment does not: the debtor is in default from the first day, and performance on the day of payment ends the default on that day.
+- **bothCount** (live): Both the first day and the day of payment bear interest: the debtor is in default on the day he pays, until he has paid.
+- **neitherCounts** (live): Neither bears interest: the first day is the day of the event (§ 187(1)) and the day of payment is the day the debt ends.
+
+Taken: **firstDayCountsPaymentDayDoesNot**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: Interest "während des Verzugs" runs while the debtor is in default; he is in default on the first day, and the day he pays he stops being. The best case for bothCount is that he is in default until the payment is made, which is during the payment day. The seat asks for the day of payment, and a caller who wants the other count asks for the next day.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 F1 (payment on 10 January 2025: 65,945 cents; payment on 11 January 2025, which is the same as counting the day of payment: 66,247 cents)
+Note: Hand calculation, not run: the code has no switch for the first day not counting. In S1 the interest would start on 16 June 2024: 1,000,000 x 23.95 / 365 = 65,616.4 cents, against 65,945.2.
+
+### F8: On which day is the base rate read when default runs over a base-rate change?
+
+Provisions: BGB § 288(1) sentence 2; BGB § 247(1) sentence 2.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the day the base rate is read on for a piece`.
+The text: "Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz."
+
+- **eachDayOfDefault** (taken): The base rate in force on each day of default: the interest rate moves with the base rate on 1 January and 1 July.
+- **firstDayOfDefault** (live): The base rate in force on the first day of default is used throughout.
+- **dayOfPayment** (live): The base rate in force on the day of payment is used throughout.
+
+Taken: **eachDayOfDefault**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: "über dem Basiszinssatz" names the rate that is in force, and § 247(1) says that it changes on two fixed days; a debtor in default across such a day owes the new rate for the days after it. The best case for firstDayOfDefault is that a rate is fixed when the debt falls due, as in a loan; for dayOfPayment that the debt is settled at the payment day. All three run: the law layer takes the reading as an input of `Terms of interest`, and the creditor's seat has a twin for the first day.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 F1 (S1: 65,945 / 68,712 / 62,986 cents with base rates 3, 2.5 and 2 as stated by the scenario)
+Note: When default begins and ends within one half-year, the three readings agree (S2, S3).
+
+### F9: After an excuse under § 286(4) ends, does default resume at once?
+
+Provisions: BGB § 286(4).
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the day default begins`.
+The text: "Der Schuldner kommt nicht in Verzug, solange die Leistung infolge eines Umstands unterbleibt, den er nicht zu vertreten hat."
+
+- **resumesAtOnce** (taken): The debtor is not in default only while the excuse lasts ("solange"); when it ends, the earlier reminder or the thirty days still stand and default is on, with no new reminder.
+- **needsAFreshReminder** (live): The excuse breaks the chain: once it has ended, the debtor is in default only after a fresh reminder after its end.
+
+Taken: **resumesAtOnce**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: "solange" ties the bar to the time the excuse lasts, and says nothing that undoes the earlier reminder. The best case for the other reading is that a reminder given while the debtor was excused was not one he could act on. Whether he was not responsible for the circumstance is a judgment for a court (F19): the person states the stretch as a finding.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B11 (excuse before default would begin: default from the day after it; excuse inside default: not in default inside the stretch and again from the day after) and F1 (62,397 cents)
+Note: Hand calculation, not run: under needsAFreshReminder, interest in the S1 inside-excuse case stops at 24 June 2024: 1,000,000 x 0.12 x 10 / 365 = 3,287.7 cents, against 62,397 cents.
+
+### F10: Is the flat amount of § 288(5) owed once for each instalment in default, or once for the claim?
+
+Provisions: BGB § 288(5) sentence 1 and sentence 2.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the flat amount in cents on`.
+The text: "Dies gilt auch, wenn es sich bei der Entgeltforderung um eine Abschlagszahlung oder sonstige Ratenzahlung handelt."
+
+- **oncePerInstalment** (taken): Each instalment or advance payment in default is an Entgeltforderung of its own that earns the forty euros.
+- **oncePerClaim** (live): The flat amount is owed once for the whole claim, however many instalments are in default: the claim is the one the subsection names.
+
+Taken: **oncePerInstalment**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: Sentence 2 says the flat amount is owed "auch" where the Entgeltforderung is an instalment, which only has a use if each instalment can earn it. The best case for the other reading is that the subsection says "einen Anspruch", one claim. The creditor's seat has the twin question; the count of instalments in default is an input, and every instalment is taken to be in default from the same day (a limit: the encoding does not model a schedule of due days).
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 G (three instalments: 12,000 cents; once for the claim: 4,000 cents)
+Witness: vz-cases-seat.l4 Case A (120 euros and 40 euros)
+
+### F11: Does a higher rate from another legal ground replace the default rate, or is it added to it?
+
+Provisions: BGB § 288(3).
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the percent per year of default interest, reading the base rate on`.
+The text: "Der Gläubiger kann aus einem anderen Rechtsgrund höhere Zinsen verlangen."
+
+- **replaces** (taken): The higher rate applies instead of the default rate, for the days of default: "höhere Zinsen" is a higher rate, and the creditor can demand it.
+- **isAdded** (rejected): The other ground's rate is added to the default rate.
+
+Taken: **replaces**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: A creditor can demand "höhere Zinsen", a higher interest: the better of two rates, not the sum. The summed reading would make the debtor pay twice for the same money and is rejected. A lower rate from another ground leaves the default rate alone. The encoding takes the other rate as given: whether the other ground really gives it is not decided here.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 D and F (14.5 percent over 12 percent; 10 percent under 12 percent; S2 with 9.5 percent: 5,271 cents)
+Note: Hand calculation, not run: the rejected reading would give S2 17.5 percent: 250,000 x 0.175 x 81 / 365 = 9,708.9 cents, against 5,270.5 cents.
+
+### F12: Who must not be a consumer for the nine points of § 288(2)?
+
+Provisions: BGB § 288(2); BGB § 288(5) sentence 1.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the percentage points over the base rate`.
+The text: "Bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist, beträgt der Zinssatz für Entgeltforderungen neun Prozentpunkte über dem Basiszinssatz."
+
+- **noConsumerOnEitherSide** (taken): Nine points only where neither the debtor nor the creditor is a consumer: "an denen ein Verbraucher nicht beteiligt ist" speaks of the transaction, not of the debtor; subsection (5) says "dieser", the debtor, where it means the debtor.
+- **debtorNotAConsumer** (live): Nine points whenever the debtor is not a consumer: the transaction is one in which a consumer takes part only if the debtor is one.
+
+Taken: **noConsumerOnEitherSide**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The Code uses different words in subsection (2), "Rechtsgeschäfte, an denen ein Verbraucher nicht beteiligt ist", and in subsection (5), "wenn dieser kein Verbraucher ist", and a reading that gives them one meaning leaves one phrase idle. So the encoding takes the nine points to need no consumer on either side, and the flat amount to need only a debtor who is no consumer. The best case for the other reading is that the legislator meant a debtor protected as a consumer.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 D (a consumer creditor against a business debtor: five points, flat amount owed)
+Witness: vz-cases-seat.l4 Case D
+Note: Hand calculation, not run: under debtorNotAConsumer, S1 with a consumer creditor would bear 12 percent on 15 June 2024, not 8.
+Note: The same debt thus has a five-point rate and a forty-euro flat amount: the encoding does not hide that the two subsections ask different questions.
+
+### F13: How is the interest rounded?
+
+Provisions: BGB § 288(1).
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `rounded half up to a whole cent`.
+The text: "Eine Geldschuld ist während des Verzugs zu verzinsen."
+
+- **onceHalfUpAtTheEnd** (taken): Every sum is exact, and the total is rounded once, half up, to a whole cent.
+- **perPiece** (live): Each piece (one half-year) is rounded to the cent and the pieces are added.
+- **halfToEven** (live): The total is rounded half to even, as this build's ROUND does.
+
+Taken: **onceHalfUpAtTheEnd**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The Code says nothing about rounding. One rounding at the end loses the least, and half up is what an invoice does. The measurement is this: on this `l4` and on main build 98, ROUND 0.5 is 0, ROUND 1.5 is 2 and ROUND 2.5 is 2, so ROUND rounds half to even, and the encoding does not use it. For S1 the three readings give the same 65,945 cents (per piece: 5,260 + 57,973 + 2,712).
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 F6 (0.5 to 1, 2.5 to 3, 2.49 to 2; the exact interest of S1 is 4,814,000 / 73 cents)
+
+### F14: Is the debtor "not in default" or "no answer" where no route into default is met on the facts given?
+
+Provisions: BGB § 286(1) to (3).
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the debtor is in default on`.
+The text: "so kommt er durch die Mahnung in Verzug"
+
+- **notInDefault** (taken): JUST FALSE: § 286 says when the debtor "kommt ... in Verzug" and when he "nicht in Verzug" kommt; on the facts given no route is met, so he is not in default.
+- **noAnswer** (live): NOTHING: the facts given may be incomplete, and the Code does not say that these are the only routes.
+
+Taken: **notInDefault**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The conditions of § 286 are introduced by "wenn", "so" and "solange", words that give the text's own no where they fail, and the question "in default on this day?" has a day-level answer. The encoding returns NOTHING for the day default begins, where there is none, and for an agreement that departs (F19). The best case for noAnswer is that the person may have left a fact out; the seat's @desc asks for every route.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 B13 (nothing stated: not in default) and B5 (a consumer without the warning)
+
+### F15: Before default, does § 287 say the debtor does not answer for negligence or accident, or nothing?
+
+Provisions: BGB § 287 sentences 1 and 2.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `the debtor answers for every negligence on`.
+The text: "Der Schuldner hat während des Verzugs jede Fahrlässigkeit zu vertreten."
+
+- **silentBeforeDefault** (taken): NOTHING before default: the section widens the debtor's responsibility "während des Verzugs" and says nothing outside it; other law (such as § 276) decides.
+- **noBeforeDefault** (live): JUST FALSE before default: the debtor does not answer for what the section adds.
+
+Taken: **silentBeforeDefault**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: A scope limit with no "only" gives no no (the guide's ruling of 2026-11-05 on scope limits). The best case for noBeforeDefault is that the section is an exception to the ordinary rule, so outside it the ordinary rule holds; but the ordinary rule is in sections not deposited. Within default, sentence 2's "es sei denn" is the text's own exception, so where the damage would have happened anyway the answer is JUST FALSE.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 C (before default: no answer; during default: yes; the exception: no)
+
+### F16: Outside the gate of § 288(6), is an agreement "valid", or is there no answer?
+
+Provisions: BGB § 288(6) sentences 1 to 4.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `section 288(6) makes the agreement ineffective`.
+The text: "Die Sätze 1 bis 3 sind nicht anzuwenden, wenn sich der Anspruch gegen einen Verbraucher richtet."
+
+- **silentOutsideTheGate** (taken): The question is "does § 288(6) make it ineffective"; where the agreement was not made in advance or the claim is not an Entgeltforderung the subsection is silent: NOTHING. Against a consumer sentence 4 says the subsection does not apply: JUST FALSE.
+- **validOutsideTheGate** (rejected): An agreement the subsection does not reach is valid: JUST FALSE for "ineffective" in every case outside the gate.
+
+Taken: **silentOutsideTheGate**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: Subsection (6) makes some agreements ineffective and does not say that every other agreement is valid; other rules (§ 307, for one, not deposited) may still strike it. The function therefore never answers "valid". Against a consumer the subsection itself says its sentences do not apply, and that is answered JUST FALSE for the question the function asks.
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 H (six kinds of agreement, three findings of gross unfairness, and the three ways out of the gate) and vz-cases-seat.l4 Case I
+
+### F17: Where the debtor of an Entgeltforderung is a consumer, or not yet in default, is the flat amount nothing, or no answer?
+
+Provisions: BGB § 288(5) sentence 1.
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the flat amount in cents on`.
+The text: "Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro."
+
+- **zeroEuros** (taken): JUST 0: "bei Verzug" and "wenn dieser kein Verbraucher ist" are the text's own conditions, and where they fail the subsection gives no flat amount.
+- **noAnswer** (live): NOTHING: where a condition fails, the Code gives the creditor no flat amount here, and says nothing about whether another provision does.
+
+Taken: **zeroEuros**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The subsection is introduced by conditions it states itself, and the amount is a number; JUST 0 answers the question "what flat amount can I claim under this subsection". A claim that is not an Entgeltforderung is outside the subsection and answers NOTHING. The best case for noAnswer is that "nothing under this subsection" is not "nothing at all".
+Divergence: observable; status: resolved.
+Witness: vz-tests.l4 G (consumer debtor: 0; before default: 0; another debt for money: no answer)
+
+### F18: Which day is the day of payment: the day the debtor transfers the money, or the day it reaches the creditor?
+
+Provisions: BGB § 288(1); BGB § 286(3).
+Where: `legalese-sonnet-5.5-default/vz-law-zins.l4`, `the exact default interest up to a payment day`.
+The text: "Eine Geldschuld ist während des Verzugs zu verzinsen."
+
+- **theDayItReachesTheCreditor** (taken): The day the money reaches the creditor's account: performance is rendered when the creditor can dispose of the money.
+- **theDayTheDebtorTransfers** (live): The day the debtor makes the transfer: a debt for money is discharged by the act the debtor must do, and delay in the banks is not his.
+
+Taken: **theDayItReachesTheCreditor**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The Code does not say, and neither of the two sections deposited here does. The encoding does not choose: the day of payment is an input, the seat's @desc names the day it reaches the creditor, and a caller who holds the other view gives the other day. Both the interest and the question whether the thirty days were kept depend on it.
+Divergence: unassessed; status: resolved.
+Note: The Code points to nothing here; no commentary or case was read.
+Note: Where it shows (no test compares two answers): vz-seat-creditor.l4 and vz-seat-debtor.l4, the input `the day of payment`
+
+### F19: Which judgments does the Code leave to a court, and how are they stated?
+
+Provisions: BGB § 286(2) nos. 2 and 4; BGB § 286(3) sentence 2; BGB § 286(4); BGB § 286(5); BGB § 287 sentence 2; BGB § 288(6) sentences 2 and 3.
+Where: `legalese-sonnet-5.5-default/vz-law-verzug.l4`, `Facts about default` and `Terms of interest`.
+The text: "aus besonderen Gründen unter Abwägung der beiderseitigen Interessen der sofortige Eintritt des Verzugs gerechtfertigt ist"
+
+- **statedAsFindings** (taken): Each judgment is an input the person states as a finding ("a court finds ..."), and the answer is conditional on it: special reasons for immediate default, the reasonable time of a calendar period, the excuse, the uncertainty of the day of receipt, the gross unfairness of an agreement, whether the damage would have happened with timely performance.
+- **guessedByTheEncoding** (rejected): The encoding decides these itself from the facts.
+
+Taken: **statedAsFindings**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Why: The repository's design default: a judgment the law hands to someone else is answered conditionally, never guessed. For § 286(2) no. 2 the encoding takes the time the person gives to be reasonable, since the Code gives no figure. For § 286(5) an agreement that departs from subsections (1) to (3) is judged by § 271a, which is not deposited, and the encoding answers NOTHING.
+Divergence: unassessed; status: resolved.
+Note: No finding is built in.
+Note: Where it shows (no test compares two answers): vz-tests.l4 B11, B12 and H; vz-cases-seat.l4 Case G and Case I
+
+## 6. Answer table
+
+The 24 exported questions. "Inputs" counts the plain facts each takes.
+
+| seat | question | answers | inputs |
+| --- | --- | --- | --- |
+| creditor | `is my debtor in default on a day` | yes, no, or no answer | 21 |
+| creditor | `since what day is my debtor in default` | a date, or no answer | 20 |
+| creditor | `since what day is my debtor in default if the thirty days run from the due day` | a date, or no answer | 20 |
+| creditor | `since what day is my debtor in default if a rest day does not move the last day` | a date, or no answer | 20 |
+| creditor | `what default interest rate does my debt bear on a day` | a percent per year, or no answer | 6 |
+| creditor | `how much default interest do I get up to the day of payment, in euros` | an amount in euros, or no answer | 25 |
+| creditor | `how much default interest do I get if each calendar year is counted by its own days` | an amount in euros, or no answer | 25 |
+| creditor | `how much default interest do I get if a month is counted as thirty days over 360` | an amount in euros, or no answer | 25 |
+| creditor | `how much default interest do I get if the base rate of the first day of default is used throughout` | an amount in euros, or no answer | 25 |
+| creditor | `what flat amount can I claim on a day, in euros` | an amount in euros, or no answer | 22 |
+| creditor | `what flat amount can I claim on a day if it is owed once for the whole claim` | an amount in euros, or no answer | 21 |
+| creditor | `can I also claim further damage on a day` | yes, no, or no answer | 21 |
+| creditor | `how much of my damages for the costs of legal enforcement remain after the flat amount, in euros` | a number of euros | 2 |
+| creditor | `does my debtor answer for every negligence on a day` | yes, no, or no answer | 21 |
+| creditor | `does my debtor answer for accident as to the performance on a day` | yes, no, or no answer | 22 |
+| creditor | `does section 288(6) make my agreement ineffective` | yes, no, or no answer | 5 |
+| debtor | `am I in default on a day` | yes, no, or no answer | 21 |
+| debtor | `since what day am I in default` | a date, or no answer | 20 |
+| debtor | `how much default interest will I owe if I pay on a day, in euros` | an amount in euros, or no answer | 25 |
+| debtor | `what default interest rate applies to what I owe on a day` | a percent per year, or no answer | 6 |
+| debtor | `what flat amount will I owe on a day, in euros` | an amount in euros, or no answer | 22 |
+| debtor | `do I answer for every negligence on a day` | yes, no, or no answer | 21 |
+| debtor | `do I answer for accident as to the performance on a day` | yes, no, or no answer | 22 |
+| debtor | `does section 288(6) make the agreement I made ineffective` | yes, no, or no answer | 5 |
+
+## 7. Checks run
+
+All run on 2026-11-30 in the worktree, with `JL4_LIBRARY_PATH` unset, after the last change to any `.l4` file of the row; this file and `encoding.json` were written while the runs went on, and `check.sh` does not read them.
+
+**Run 1: the installed development build against the newest cached main build.** `./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set, run as `HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9 ./check.sh`.
+The proxy was set so that the release lookup of `fetch-main-l4.sh` fails and no request leaves the machine; the script then falls back, as it says it will, to the newest build already cached, build 112.
+The exit status of `check.sh` was 0. Standard output verbatim:
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
+vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-cases-seat.l4                               0       125       0        0         0 |      0       125       0        0  same
+vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
+vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
+vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
+vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-tests.l4                                    0       169       0        0         0 |      0       169       0        0  same
+TOTAL (10 modules)                             0       294       0        0           |      0       294       0        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
+Standard error of run 1, verbatim:
+
+```
+fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-112. It may not be the newest main build.
+```
+
+**Run 2: the installed development build against build 98.** `L4_MAIN_BUILD=98 ./check.sh` (no `L4_MAIN`; build 98 was already in the cache, so nothing was fetched); exit status 0. Standard output verbatim:
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.98 (main, 7689b0d, 2026-10-19)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
+vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-cases-seat.l4                               0       125       0        0         0 |      0       125       0        0  same
+vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
+vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
+vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
+vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-tests.l4                                    0       169       0        0         0 |      0       169       0        0  same
+TOTAL (10 modules)                             0       294       0        0           |      0       294       0        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
+Standard error of run 2, verbatim:
+
+```
+(empty)
+```
+
+Read: the counts of each module are in the table above, and for every module they are the same on the main build as on the development build.
+`vz-tests.l4` has 169 satisfied assertions and `vz-cases-seat.l4` 125, in both runs; the other modules have none, and are checked for errors only.
+The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
+Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
+**Other checks:**
+- `python3 -I srcrefs.py check --strict` over the deposited sources and every law, nouns and facts module: 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it).
+- `register-validate.mjs fork-register registers/fork-register.json` with `L4_GO_SCHEMA_DIR` set to the schema directory of `legalese/l4-pipeline`: ok, 17 rules checked, 2 skipped (`cross-refs-resolve` and `peer-subjects-agree`, which need files this subject does not have).
+- Every quotation in the register was compared with the deposited section text by a script: all found.
+- The two copied modules match the blobs of the limitation row at commit c70407275 (section 13).
+- A search of the added lines for the words the brief says the committed text must not contain returned nothing. The repository's own scan, which the brief says is defined by a "DO-NOT-NAME" entry under `docs/`, was looked for there, in the whole tree of the base commit and in its history, and no such definition was found; so that scan was not run, and the search above is the encoder's own.
+
+**Not run:** an independent test pass; a read of the encoding by a domain expert; any check against a German commentary or a court decision; the `#TRACE` comparison (none is needed here); `check.sh` on any main build between 98 and 112 other than those two.
+
+## 8. What the tests found
+
+The first run of the law layer's tests, `vz-tests.l4` at 168 assertions, had no failing assertion, and neither did the first run of the 125 cases but one.
+That means the tests found no defect in the code by failing; it is weaker evidence than a failure would be, and the independent pass that this row still lacks is the check that counts.
+What did turn up, in order:
+- **A wrong expected value, mine, found by the first run.** One case in `vz-cases-seat.l4` (Case H) had a reminder on 5 January, a due day of 10 January and a calendar day of 16 March; its comment said that the thirty-day rule gives 10 February, "which is earlier", and its expected value said 19 March. The code returned 10 February. The expected value contradicted its own comment, so it was a slip in writing the value down and not a finding about the text; it was corrected to 10 February, and the case after it (no invoice, so the calendar alone) stays at 19 March. This is the one expected value changed after a run.
+- **A wrong hand figure, mine, found by the worksheet before any run.** The 14.5 percent case was first written as 83,014 cents; the worksheet gave 83,027 (1,000,000 x 0.145 x 209 / 365 = 83,027.4), and the expected value was corrected then, not after a run.
+- **A test of the harness.** One expected value was changed on purpose (65,945 to 65,946); the run counted one failure, and the file was restored.
+- **A type slip in the generator of the tests:** the day a base rate took effect and the last day of a half-year answer a `DATE`, and the first version of the tests wrote `JUST` before them; `l4` refused it at once.
+- **The language.** Three facts found while writing, each now in the code or here:
+  `ROUND` in this build and in main build 98 rounds half to even (`ROUND 0.5` is 0, `ROUND 1.5` and `ROUND 2.5` are both 2), so the encoding rounds with `FLOOR (x PLUS 1/2)` and asserts it (F13);
+  `daydate` already defines `the day after`, so a helper of that name is ambiguous and the encoding calls its own `the day that follows`;
+  `NUMBER` arithmetic is exact (`(1 DIVIDED BY 3) TIMES 3` equals 1), which is why every sum is an exact fraction until the one rounding.
+- **What the text turned out to say that the brief's summary did not.** § 286(5) sends an agreement that departs from subsections (1) to (3) to § 271a (not deposited); § 288(6) has a fourth sentence that takes consumers out; § 247(1) does print a figure (3,62 Prozent, in italics, with a Fußnote saying the current value is in the Bundesanzeiger), and the figure is not the current rate; § 288(2) and § 288(5) use different tests for who is a consumer (F12).
+
+## 9. Independent testing
+
+None yet.
+The tests are the encoder's.
+An independent author who reads the brief and the deposited texts and writes expected values before opening any module, and a fresh reviewer, are the next steps; neither has happened, and nothing in this row is a result of either.
+
+## 10. WHAT L4 SHOWS HERE THAT A TREE CANNOT
+
+The comparison is with a decision tree of Boolean criteria whose nodes come out true, false or undefined (the format RUML 1.0.0 of Rulemapping, as the brief describes it; I have not read its specification and ran no tool on it).
+A tree of the default asks "was there a reminder?", "is the debtor a consumer?", "did the invoice carry the warning?", "is it an Entgeltforderung?" and ends in "in default", "not in default" or "undefined".
+The encoding gives that verdict too (`the debtor is in default on`).
+What the verdict leaves out is what the person asks next: since which day, at what rate on each day, how much money.
+The published format, as described, has nodes that are true, false or undefined; it does not give a place for a date that comes out of other dates, or for a sum that depends on which half-year each day fell in.
+That is a statement about nodes of that kind and not a test of any tool.
+Every figure below is asserted in `vz-tests.l4` or `vz-cases-seat.l4`, except those marked "by hand".
+
+**Scenario 1: an invoice, a due date, a payment (wall provisions § 286(3), § 288(1), (2), (5); Case A, tests B1, E and F).**
+Facts: a payment claim of 10,000.00 euros between two businesses; the invoice reached the debtor on 15 May 2024, the day the claim fell due; no reminder; the debtor paid on 10 January 2025.
+The base rates are those the scenario states, not published ones: 3 percent from 1 January 2024, 2.5 from 1 July 2024, 2 from 1 January 2025.
+
+| date | what happens | provision |
+| --- | --- | --- |
+| Wednesday 15 May 2024 | the invoice reaches the debtor and the claim falls due; the thirty days are counted from this day, which is not counted | § 286(3) sentence 1, § 187(1) |
+| Friday 14 June 2024 | day 30, the last day to pay in time; a working day, so no shift | § 286(3), § 188(1), § 193 |
+| Saturday 15 June 2024 | the first day of default; rate 3 + 9 = 12 percent; the creditor has a flat amount of 40 euros | § 286(3), § 288(1) and (2), § 288(5) |
+| Monday 1 July 2024 | the base rate changes to 2.5: the rate is 11.5 percent | § 247(1) sentence 2 |
+| Wednesday 1 January 2025 | the base rate changes to 2: the rate is 11 percent | § 247(1) sentence 2 |
+| Thursday 9 January 2025 | the last day that bears interest | § 288(1) |
+| Friday 10 January 2025 | the payment reaches the creditor: 16 + 184 + 9 = 209 days of default | § 288(1) |
+
+- Interest on the actual days over 365: 1,000,000 cents x (0.12 x 16 + 0.115 x 184 + 0.11 x 9) / 365 = 65,945.2 cents, so 659.45 euros.
+- Counted by calendar year (2024 has 366 days): 63,060.1 + 2,712.3 = 65,772.4 cents, so 657.72 euros.
+- Counted as thirty days to a month over 360 (16, 180 and 9 days): 65,583.3 cents, so 655.83 euros.
+- With the base rate of the first day of default (3 percent) throughout: 687.12 euros; with that of the day of payment (2 percent): 629.86 euros (F8).
+- Paid one day later, on 11 January: 662.47 euros, which is what counting the day of payment gives (F7).
+- With the flat amount of 40 euros the creditor's claim beyond the debt is 699.45 euros on the first count (by hand: 659.45 + 40).
+Two tree outcomes for these facts are the same, "in default" from 15 June, and the money differs by up to 31.29 euros (by hand: 687.12 - 655.83) depending on three conventions the Code does not state.
+The first day of default (15 June 2024, a Saturday) comes out of a date the debtor never sees: the last day of a period of days that starts the day after an event; the same arithmetic gives 3 April 2024 and not 1 April for an invoice of 1 March 2024, because day 30 is Easter Sunday and Monday is a holiday (scenario 3).
+
+**Scenario 2: the same invoice, one more fact (B2, Case H).**
+A debtor with the same invoice of 10 January 2024 would fall into default on 10 February 2024 (9 February + 1) by the thirty-day rule alone.
+If a reminder reaches him on 20 January, day 10, default begins on 20 January: 21 days earlier (by hand: 10 February - 20 January).
+"Is the debtor in default on 1 March?" is true on both fact patterns; the day default began, and so the interest, is not the same.
+A reminder before the due day, on 5 January, changes nothing: default begins on 10 February.
+And "spätestens" is why: the thirty days are a backstop and the earliest route wins, which a tree has to spell out as a node for every pair of routes, because the answer is the minimum of up to six dates.
+
+**Scenario 3: day 30 is Easter Sunday (B3, Case C; fork F3).**
+Due and invoiced on 1 March 2024: day 30 is Sunday 31 March; Monday 1 April is a holiday the scenario states; the next working day is Tuesday 2 April; default begins Wednesday 3 April 2024.
+Without the shift of § 193 it begins on 1 April.
+With the invoice reaching the debtor on 10 March instead, the thirty days run from 10 March and end on Tuesday 9 April: default from 10 April; from the due day alone, 3 April (F1).
+
+**Scenario 4: who the debtor and the creditor are (D, G, Case A and Case D).**
+The rate and the flat amount follow who is a consumer, and the three consumer tests of § 288 are not one: § 288(2) asks whether a consumer takes part in the transaction, § 288(5) whether the debtor is one, and § 288(6) sentence 4 whether the claim is against one.
+- Business creditor and business debtor, base rate 3 percent on 15 June 2024: 12 percent and 40 euros.
+- Consumer debtor: 8 percent, no flat amount; and no default by the thirty-day rule at all unless the invoice carried the warning (Case D: with the warning, default from 13 February 2024; without it, no day).
+- Consumer creditor against a business debtor: 8 percent (five points, a consumer takes part) and 40 euros (the debtor is no consumer): the same debt has a five-point rate and a flat amount (F12).
+
+**Scenario 5: performance withheld for a reason the debtor is not responsible for (B11, Case B).**
+In scenario 1, with performance withheld from 1 to 31 August 2024 for such a reason, the debtor is not in default on 15 August and is again on 1 September; the interest runs for 16 + 31 + 122 + 9 days and is 561.78 euros against 659.45; counted as thirty days to a month, exactly 560.00 euros.
+A tree has "was there an excuse?" as one node; the days it removes from a period that also crosses two rate changes are not a node.
+
+## 11. Open questions for a German-law expert
+
+1. F3: does § 193 move the last day of the thirty days of § 286(3), and the day the calendar fixes under § 286(2) no. 1, off a Saturday, Sunday or holiday?
+2. F2: does default begin on the day after the thirtieth day, or on the thirtieth day ("spätestens 30 Tage nach", sentence 2)?
+3. F6: how are the days of "das Jahr" counted in § 288(1): actual days over 365, by calendar year, or thirty days to a month over 360? Is any of them the settled practice?
+4. F1: from which day do the thirty days run: the later of the due day and receipt of the invoice, the due day, or receipt?
+5. F12: does "an dem ein Verbraucher nicht beteiligt ist" in § 288(2) look at both sides of the transaction, as this encoding reads it, or only at the debtor?
+6. F10: is the flat amount of § 288(5) owed once for each instalment in default, or once for the claim?
+7. F18: is a payment made on the day the debtor transfers it, or on the day it reaches the creditor, for the thirty days and for the interest?
+8. F9: after an excuse under § 286(4) ends, does default resume at once on the earlier reminder or invoice, or does it need a new one?
+9. F4 and F5: does a reminder on the due day itself count, and does default begin on the day it reaches the debtor?
+10. F7: do the first day of default and the day of payment bear interest?
+11. F8: is the base rate read on each day of default, on the first day, or on the day of payment?
+12. F11: does a higher rate from another legal ground replace the default rate, as read here?
+13. § 286(2) no. 2: is the time the person gives always "angemessen", or must a court say so; and what counts as an uncertain day of receipt in § 286(3) sentence 2?
+14. § 286(5) and § 271a, and § 34 BGBEG: which text governs a debt that arose before the present wording, and what does § 271a(1) to (5) do to an agreement that departs from the thirty days?
+15. Interest on interest (§ 289) and interest from the day an action is brought (§ 291) are not encoded: do they change any answer this encoding gives for a debt in default?
+
+## 12. What was not done, and what was not checked
+
+- No independent test pass and no independent review (section 9); no domain expert has read the encoding.
+- No reading of any German commentary, case law or other source beyond the four deposited sections and, through the copied module, §§ 187 to 193 of the limitation row; the forks are the encoder's readings of the text alone.
+- Transitional law (§ 34 BGBEG) is not read; the encoding applies today's text to every date.
+- § 271a, §§ 13 and 14, § 271, § 276 and the Directive are not deposited; each is an input or a NOTHING (section 4).
+- One debt and one payment: no part payments, no schedule of instalments with each instalment's own due day, no interest on a debt that is paid in parts.
+- The other readings of F2, F4, F5, F7 (the first day not counting), F9, F11 and F12 are hand calculations, not runs: the code has no switch for them.
+- 30/360 is one version of that count (the 31st counts as the 30th on both ends, February is not treated specially); other versions are not run.
+- The public holidays of a place and year are an input; none is built in, and nothing checks that the list is complete.
+- The base rates are the scenario's own figures; no published rate is asserted anywhere, and the encoding cannot say whether a rate the person gives is the published one.
+- The texts are the site's reading versions on 2026-11-30 and may change with the next amending law.
+- The test generator and the worksheet are kept outside the row; the assertions are committed, the worksheet is not.
+
+## 13. Copied modules
+
+Two modules are copied from another row of this subject, byte for byte, because this encoding counts periods of days.
+The source folder is `subjects/de/bgb-1896/encodings/legalese-sonnet-5.5/` (the limitation row, §§ 187 to 218), at commit c70407275af17f838626c7147b4dd49d82693b45; each copy was checked against the blob at that commit with `git show` and `shasum -a 256`.
+
+| module | sha256 | why |
+| --- | --- | --- |
+| `vj-law-fristen.l4` | `9b8a24433c7318153df723f3bbef0f612e51365614606cf2025cd7fb802b5044` | §§ 187 to 193: the last day of a period of days, weeks and months, the rest-day rule |
+| `vj-nouns.l4` | `bcaac4cce0b5929a11a9a74cbe6e0f248a29d5644bb12ad9b5f26232b17f21ab` | the nouns `vj-law-fristen.l4` imports |
+
+The brief names `vj-law-period.l4` as the period module to copy.
+That module holds §§ 194 to 202 (the lengths and starts of limitation periods) and imports the two above; nothing in this encoding reads it, and the counting of the thirty days is in `vj-law-fristen.l4`, so `vj-law-period.l4` was not copied.
+The names this encoding uses are different from every name in the two copies (the nouns of the copy are `Claim`, `Negotiation`, `Events`, `Start of a period` and others, and none is used or redefined here).
+The module `daydate` of the shipped library already has a `the day after`, which is why `vz-law-verzug.l4` calls its helper `the day that follows`.
+The copied modules are not edited; if one needs a fix it is fixed in the limitation row first.
+`check.sh`, `fetch-main-l4.sh` and `srcrefs.py` are copied from the limitation row as well: `fetch-main-l4.sh` and `srcrefs.py` are byte for byte the same; `check.sh` differs in its table of expected failures, which is reset to zero here (this row has no expected failure).
+
+## 14. Files
+
+| file | what it is |
+| --- | --- |
+| `vz-*.l4` | the eight modules of section 3 |
+| `vj-law-fristen.l4`, `vj-nouns.l4` | the two copied modules of section 13 |
+| `check.sh`, `fetch-main-l4.sh`, `srcrefs.py` | copied from the limitation row; `check.sh` runs every module on two builds, `srcrefs.py` checks the quotation lines |
+| `encoding.json` | status `draft`, the `not_reviewed` note, the checks and the counts |
+| `registers/fork-register.json` | the fork register of section 5 |
+| `SOURCE-LICENSE.md` | the terms of the sources this row added |
+| `../../registers/source-bundle/` | the four sections this row added (`bgb-247`, `bgb-286`, `bgb-287`, `bgb-288`, each with a `.meta.json`), beside the limitation row's files |
