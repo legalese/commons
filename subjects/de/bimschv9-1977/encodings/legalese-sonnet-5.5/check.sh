@@ -52,15 +52,21 @@
 #         L4_MAIN_TIMEOUT  seconds each module may take on the main build (default: 300; 0 = no limit).
 #                    A module that main cannot finish in that time is red: main is the compiler
 #                    that has to read it. Your own l4 is never timed.
-#         L4_F11_READING  a | c                          (default: a; unset prints and behaves as before)
-#                    The reading of fork F11 (NOTES.md) to check. `a` checks DIR as it stands. `c` copies DIR's .l4
-#                    files to a temporary folder, makes ONE edit there, the MEANS line of `the taken reading of fork
-#                    F11` in bis-reading.l4 (it must be present exactly once, or this exits 2), and checks the copy,
-#                    so the checked-in files are never touched. With `c` the expected failures are the second set in
-#                    expected_failed below, and each module's failed assertions must be at the declared LINES, not
-#                    only as many: tests-independent-added.l4 fails 8 assertions under (a) and 8 under (c), and they
-#                    are different eight, which a count cannot tell. The set under (c) is also in encoding.json,
-#                    expected_red_reading_c.
+#         L4_F11_READING  both | a | c                   (default: both when bis-reading.l4 is in DIR, else a)
+#                    Fork F11 (NOTES.md) has one switch, `the taken reading of fork F11` in bis-reading.l4, and a
+#                    check that runs one reading cannot see a wiring mistake that only shows on the other: a display
+#                    function that ignores the switch, a deemed service that counts its own weeks, a wrapper tied to the
+#                    pinned reading (a) all pass under (a) and fail under (c). So the default is TWO PASSES, each a full
+#                    run of this script, and the run is red if either pass is: pass 1 with the reading taken, (a), on
+#                    DIR as it stands; pass 2 with reading (c), on a temporary copy of DIR's .l4 files in which ONE line
+#                    is edited, the MEANS line of the switch in bis-reading.l4 (it must be present exactly once, or this
+#                    exits 2). The checked-in files are never touched. `a` runs only pass 1, which is how this script
+#                    behaved before the switch existed; `c` runs only pass 2. In pass 2 the expected failures are the
+#                    second set, expected_failed_c below (it states reading (a) in several places and so goes red under
+#                    (c) by design), also in encoding.json as expected_red_reading_c. In both passes each module's
+#                    failed assertions must be at the declared LINES, not only as many: tests-independent-added.l4
+#                    fails 8 assertions under (a) and 8 under (c), and they are different eight, which a count cannot
+#                    tell. Each pass is a full run, so the default takes about twice as long.
 #
 # Exit status: 0 only when no module has an error other than its expected failed
 # assertions, no assertion refused, each module fails exactly as often as
@@ -160,8 +166,18 @@ expected_failed_c() {
   esac
 }
 
-# Under (c) the failed assertions must be exactly these lines, in the module as it stands.
-# A line in a frozen file (tests-independent.l4, tests-independent-added.l4) cannot move; the others move only if the module is edited, and then this table is regenerated.
+# The failed assertions must be exactly these lines, in the module as it stands, under each reading.
+# A line in a frozen file (tests-independent.l4, tests-independent-added.l4) cannot move; the others move only if the module is edited, and then these tables are regenerated.
+# Under reading (a), the one taken: D13 and J4 (tests-independent.l4), E4 and K5 second limb (bis-tests-disagreements.l4), and C06 to C12 and C16 (tests-independent-added.l4), the eight that state (c).
+expected_failed_lines_a() {
+  case "$1" in
+    bis-tests-disagreements.l4) echo "33 36" ;;
+    tests-independent.l4) echo "221 378" ;;
+    tests-independent-added.l4) echo "217 221 225 229 233 237 241 246" ;;
+    *) echo "" ;;
+  esac
+}
+
 expected_failed_lines_c() {
   case "$1" in
     bis-tests-disagreements.l4) echo "33" ;;
@@ -193,9 +209,24 @@ if ! command -v "$L4" >/dev/null 2>&1; then
 fi
 
 # --- the reading of fork F11 ------------------------------------------------------------------
-# Unset or `a`: nothing happens here, and nothing is printed. `c`: check a copy of DIR with the one definition flipped.
+# Unset or `both`, with bis-reading.l4 in DIR: two passes, this script run once with `a` and once with `c`, and the run is red if either is.
+# `a`: nothing happens here. `c`: check a copy of DIR with the one definition flipped.
 # HERE stays where it is: fetch-main-l4.sh is found next to this script, not in the copy.
-F11="${L4_F11_READING:-a}"
+F11="${L4_F11_READING:-both}"
+F11_SWITCH_IN_DIR=0; [ -f "$DIR/bis-reading.l4" ] && F11_SWITCH_IN_DIR=1
+if [ "$F11" = both ]; then
+  if [ "$F11_SWITCH_IN_DIR" = 1 ]; then
+    echo "check.sh: pass 1 of 2: reading (a) of fork F11, the reading taken, on the directory as it stands. L4_F11_READING=a runs only this pass."
+    L4_F11_READING=a bash "${BASH_SOURCE[0]}" "$DIR"; rc_a=$?
+    echo "check.sh: pass 2 of 2: reading (c) of fork F11. L4_F11_READING=c runs only this pass."
+    L4_F11_READING=c bash "${BASH_SOURCE[0]}" "$DIR"; rc_c=$?
+    echo "check.sh: reading (a): exit status $rc_a; reading (c): exit status $rc_c."
+    if [ "$rc_a" = 2 ] || [ "$rc_c" = 2 ]; then exit 2; fi
+    if [ "$rc_a" != 0 ] || [ "$rc_c" != 0 ]; then exit 1; fi
+    exit 0
+  fi
+  F11=a
+fi
 case "$F11" in
   a) ;;
   c)
@@ -222,7 +253,7 @@ case "$F11" in
     DIR="$f11tmp"
     echo "F11 reading: c (VwVfG 31(4)): the MEANS line of \`the taken reading of fork F11\` in $SWITCH_FILE is flipped in a copy of the directory; the checked-in files are untouched."
     ;;
-  *) echo "check.sh: L4_F11_READING must be a or c, not '$F11'." >&2; exit 2 ;;
+  *) echo "check.sh: L4_F11_READING must be both, a or c, not '$F11'." >&2; exit 2 ;;
 esac
 
 # --- the main binary, when the target is main --------------------------------------------------
@@ -301,11 +332,12 @@ for f in "$DIR"/*.l4; do
     exit 2
   fi
   [ $((err - bad)) -eq 0 ] && [ "$ref" -eq 0 ] && [ "$bad" -eq "$exp" ] || status=1
-  if [ "$F11" = c ]; then
-    got_lines="$(failed_lines "$out")"; want_lines="$(expected_failed_lines_c "$m")"
+  if [ "$F11_SWITCH_IN_DIR" = 1 ]; then
+    got_lines="$(failed_lines "$out")"
+    if [ "$F11" = c ]; then want_lines="$(expected_failed_lines_c "$m")"; else want_lines="$(expected_failed_lines_a "$m")"; fi
     if [ "$got_lines" != "$want_lines" ]; then
       status=1
-      echo "check.sh: $m under reading (c): the failed assertions are at lines '$got_lines' and the declared ones are '$want_lines'." >&2
+      echo "check.sh: $m under reading ($F11): the failed assertions are at lines '$got_lines' and the declared ones are '$want_lines'." >&2
     fi
   fi
   total_err=$((total_err + err)) total_ok=$((total_ok + ok)) total_bad=$((total_bad + bad)) total_ref=$((total_ref + ref)) n=$((n + 1))
