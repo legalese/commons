@@ -1,0 +1,297 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-law-fristen`
+IMPORT `vz-nouns`
+
+-- Default of the debtor: BGB § 286 (when the debtor falls into default) and § 287 (responsibility during default).
+-- Target compiler: main (build 98 or later). Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- Dates are `Date day month year`. A day answers "from which day is the debtor in default": the first day of default, the day itself included.
+-- Where the text does not answer, the result is NOTHING in a MAYBE and the module says which case it is.
+-- The counting of the days of a period is the copied vj-law-fristen.l4 (§§ 187 to 193), unchanged.
+-- Facts the Code leaves to a court are stated by the person as findings, and the answer is conditional on them (CLAUDE.md of the repository, "a judgment the law hands to someone else").
+
+§ `Helpers on days`
+
+GIVEN a IS A DATE
+      b IS A DATE
+GIVETH A DATE
+`the later of two days` MEANS
+    IF a AT LEAST b THEN a ELSE b
+
+GIVEN d IS A DATE
+GIVETH A DATE
+`the day that follows` MEANS
+    Date ((Day d) PLUS 1)
+
+-- The earliest of the days that were given; a day that was not given (NOTHING) is passed over.
+GIVEN days IS A LIST OF (MAYBE DATE)
+GIVETH A MAYBE DATE
+`the earliest of the days given` MEANS
+    CONSIDER days
+    WHEN EMPTY THEN NOTHING
+    WHEN d FOLLOWED BY rest THEN
+        CONSIDER d
+        WHEN NOTHING THEN `the earliest of the days given` rest
+        WHEN JUST x THEN
+            CONSIDER `the earliest of the days given` rest
+            WHEN NOTHING THEN JUST x
+            WHEN JUST y THEN JUST (IF x AT MOST y THEN x ELSE y)
+
+-- The last day of a time that is counted from an event: § 187(1) (the day of the event is not counted) and § 188 (days, weeks, months), by the copied module.
+GIVEN `the event` IS A DATE
+      time IS A `Time after an event`
+GIVETH A DATE
+`the last day of a time after an event` MEANS
+    CONSIDER time
+    WHEN `a number of days` n THEN `the last day of a period of days` (`after an event on` `the event`) n
+    WHEN `a number of weeks` n THEN `the last day of a period of weeks` (`after an event on` `the event`) n
+    WHEN `a number of months` n THEN `the last day of a period of months` (`after an event on` `the event`) n
+
+-- Where performance is due on a day or within a period and the last day is a Sunday, a public holiday at the place of payment or a Saturday, § 193 puts the next working day in its place (fork F3 in NOTES.md).
+-- src:bgb-193:2 | Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag.
+@ref § 193 (src:bgb-193:2)
+GIVEN `the last day` IS A DATE
+      `a rest day moves it` IS A BOOLEAN
+      `public holidays at the place of payment` IS A LIST OF DATE
+GIVETH A DATE
+`the last day on which performance is in time` MEANS
+    IF `a rest day moves it`
+    THEN `the day that counts under section 193` `the last day` TRUE `public holidays at the place of payment`
+    ELSE `the last day`
+
+§ `§ 286(1): a reminder, an action, a dunning notice`
+
+-- A day counts only if it is on or after the day the debt fell due: "die nach dem Eintritt der Fälligkeit erfolgt" (fork F4: a reminder on the due day itself counts).
+-- Default begins on the day the reminder reaches the debtor (fork F5).
+-- src:bgb-286:2 | (1) Leistet der Schuldner auf eine Mahnung des Gläubigers nicht, die nach dem Eintritt der Fälligkeit erfolgt, so kommt er durch die Mahnung in Verzug. Der Mahnung stehen die Erhebung der Klage auf die Leistung sowie die Zustellung eines Mahnbescheids im Mahnverfahren gleich.
+@ref § 286(1) (src:bgb-286:2)
+GIVEN `the day it fell due` IS A DATE
+      `the day` IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`a day that is not before the due day` MEANS
+    CONSIDER `the day`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN IF x AT LEAST `the day it fell due` THEN JUST x ELSE NOTHING
+
+@ref § 286(1) (src:bgb-286:2)
+GIVEN debt IS A `The debt`
+      facts IS A `Facts about default`
+GIVETH A MAYBE DATE
+`the day default begins by a reminder or what stands in for one` MEANS
+    `the earliest of the days given`
+        (LIST `a day that is not before the due day` (debt's `the day it fell due`) (facts's `the day a reminder reached the debtor`)
+            , `a day that is not before the due day` (debt's `the day it fell due`) (facts's `the day an action for payment was served on the debtor`)
+            , `a day that is not before the due day` (debt's `the day it fell due`) (facts's `the day a dunning notice was served on the debtor`))
+
+§ `§ 286(2): no reminder is needed`
+
+-- No. 1: "für die Leistung eine Zeit nach dem Kalender bestimmt ist". The day the calendar fixes is the last day for performance; the debtor is in default from the day after it (fork F2).
+-- src:bgb-286:4 | 1. für die Leistung eine Zeit nach dem Kalender bestimmt ist,
+@ref § 286(2) no. 1 (src:bgb-286:4)
+GIVEN facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE DATE
+`the day default begins because the calendar fixes the time` MEANS
+    CONSIDER facts's `the day the calendar fixes for performance`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST d THEN
+        JUST (`the day that follows`
+                (`the last day on which performance is in time` d
+                    (readings's `a rest day moves the last day of a period`)
+                    (facts's `public holidays at the place of payment`)))
+
+-- No. 2: an event must come first, and a reasonable time after it is fixed so that the calendar gives its end.
+-- Whether the time fixed is "angemessen" is a judgment the Code leaves to a court; the person gives the time as it was fixed, and the encoding takes it to be reasonable.
+-- src:bgb-286:5 | 2. der Leistung ein Ereignis vorauszugehen hat und eine angemessene Zeit für die Leistung in der Weise bestimmt ist, dass sie sich von dem Ereignis an nach dem Kalender berechnen lässt,
+@ref § 286(2) no. 2 (src:bgb-286:5)
+GIVEN facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE DATE
+`the day default begins because a time after an event is fixed` MEANS
+    CONSIDER facts's `the day of the event that a fixed time runs from`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST e THEN
+        CONSIDER facts's `the time fixed after that event`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST t THEN
+            JUST (`the day that follows`
+                    (`the last day on which performance is in time` (`the last day of a time after an event` e t)
+                        (readings's `a rest day moves the last day of a period`)
+                        (facts's `public holidays at the place of payment`)))
+
+-- No. 3: the debtor refuses seriously and finally. Default cannot begin before the claim is due, which the combining function below sees to.
+-- src:bgb-286:6 | 3. der Schuldner die Leistung ernsthaft und endgültig verweigert,
+@ref § 286(2) no. 3 (src:bgb-286:6)
+GIVEN facts IS A `Facts about default`
+GIVETH A MAYBE DATE
+`the day default begins because the debtor refuses` MEANS
+    facts's `the day the debtor refused seriously and finally`
+
+-- No. 4: "aus besonderen Gründen unter Abwägung der beiderseitigen Interessen der sofortige Eintritt des Verzugs gerechtfertigt ist": a judgment for a court, so the person states it as a finding.
+-- Immediate default means default on the day the claim falls due.
+-- src:bgb-286:7 | 4. aus besonderen Gründen unter Abwägung der beiderseitigen Interessen der sofortige Eintritt des Verzugs gerechtfertigt ist.
+@ref § 286(2) no. 4 (src:bgb-286:7)
+GIVEN debt IS A `The debt`
+      facts IS A `Facts about default`
+GIVETH A MAYBE DATE
+`the day default begins because special reasons justify immediate default` MEANS
+    IF facts's `special reasons justify immediate default`
+    THEN JUST (debt's `the day it fell due`)
+    ELSE NOTHING
+
+§ `§ 286(3): thirty days after the due day and the invoice`
+
+-- Only for the debtor of an Entgeltforderung. "spätestens": this is the latest day; an earlier route of subsections (1) and (2) comes first (the combining function below takes the earliest).
+-- Sentence 1: thirty days "nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung". Against a consumer only if the invoice pointed out the consequence.
+-- Sentence 2: where the day the invoice reached the debtor is uncertain, a debtor who is not a consumer is in default at the latest thirty days after the due day and receipt of the counter-performance.
+-- The debtor can pay "innerhalb von 30 Tagen", so default begins on the day after the thirtieth day (fork F2); that thirtieth day is the last day of a period of days (§ 188(1)).
+-- src:bgb-286:8 | (3) Der Schuldner einer Entgeltforderung kommt spätestens in Verzug, wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung leistet; dies gilt gegenüber einem Schuldner, der Verbraucher ist, nur, wenn auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden ist. Wenn der Zeitpunkt des Zugangs der Rechnung oder Zahlungsaufstellung unsicher ist, kommt der Schuldner, der nicht Verbraucher ist, spätestens 30 Tage nach Fälligkeit und Empfang der Gegenleistung in Verzug.
+@ref § 286(3) (src:bgb-286:8)
+GIVEN `the day it fell due` IS A DATE
+      `the day the invoice reached the debtor` IS A DATE
+      reading IS A `From where the thirty days run`
+GIVETH A DATE
+`the day the thirty days run from` MEANS
+    CONSIDER reading
+    WHEN `from the later of the due day and the day the invoice reached the debtor`
+        THEN `the later of two days` `the day it fell due` `the day the invoice reached the debtor`
+    WHEN `from the due day` THEN `the day it fell due`
+    WHEN `from the day the invoice reached the debtor` THEN `the day the invoice reached the debtor`
+
+@ref § 286(3) (src:bgb-286:8)
+GIVEN `the day the thirty days run from` IS A DATE
+      readings IS A `Readings of when default begins`
+      `public holidays at the place of payment` IS A LIST OF DATE
+GIVETH A DATE
+`the day that follows the thirty days` MEANS
+    `the day that follows`
+        (`the last day on which performance is in time`
+            (`the last day of a period of days` (`after an event on` `the day the thirty days run from`) 30)
+            (readings's `a rest day moves the last day of a period`)
+            `public holidays at the place of payment`)
+
+@ref § 286(3) (src:bgb-286:8)
+GIVEN debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE DATE
+`the day default begins by the thirty-day rule` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a payment claim for goods or services` THEN
+        IF facts's `the day the invoice reached the debtor is uncertain`
+        THEN
+            -- sentence 2: not for a consumer, whatever the invoice said
+            IF debt's `the debtor is a consumer`
+            THEN NOTHING
+            ELSE CONSIDER facts's `the day the debtor received the counter-performance`
+                 WHEN NOTHING THEN NOTHING
+                 WHEN JUST c THEN
+                     JUST (`the day that follows the thirty days`
+                             (`the later of two days` (debt's `the day it fell due`) c)
+                             readings
+                             (facts's `public holidays at the place of payment`))
+        ELSE
+            -- sentence 1: needs the day the invoice reached the debtor; against a consumer, the warning too
+            CONSIDER facts's `the day an invoice reached the debtor`
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST inv THEN
+                IF debt's `the debtor is a consumer` AND (NOT (facts's `the invoice pointed out the consequences of late payment`))
+                THEN NOTHING
+                ELSE JUST (`the day that follows the thirty days`
+                             (`the day the thirty days run from` (debt's `the day it fell due`) inv (readings's `the thirty days run`))
+                             readings
+                             (facts's `public holidays at the place of payment`))
+    WHEN `another debt for money` THEN NOTHING
+    WHEN `a debt that is not for money` THEN NOTHING
+
+§ `§ 286(1) to (5): the day default begins`
+
+-- The earliest day of all the routes: "spätestens" in subsection (3) makes the thirty-day rule a backstop, and subsections (1) and (2) can bring default earlier.
+-- No route can put default before the day the claim falls due: a day before it is raised to it.
+-- § 286(5): an agreement that departs from subsections (1) to (3) is judged by § 271a(1) to (5), which is not deposited, so the answer is NOTHING (fork F10).
+-- § 286(4): while performance is withheld for a reason the debtor is not responsible for, he is not in default; if the first day of default falls inside that stretch, default begins on the day after it (fork F8).
+-- src:bgb-286:9 | (4) Der Schuldner kommt nicht in Verzug, solange die Leistung infolge eines Umstands unterbleibt, den er nicht zu vertreten hat.
+-- src:bgb-286:10 | (5) Für eine von den Absätzen 1 bis 3 abweichende Vereinbarung über den Eintritt des Verzugs gilt § 271a Absatz 1 bis 5 entsprechend.
+@ref § 286(1) to (5) (src:bgb-286:9-10)
+GIVEN debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE DATE
+`the day default begins` MEANS
+    IF facts's `an agreement departs from the Code on when default begins`
+    THEN NOTHING
+    ELSE
+        CONSIDER
+            `the earliest of the days given`
+                (LIST `the day default begins by a reminder or what stands in for one` debt facts
+                    , `the day default begins because the calendar fixes the time` facts readings
+                    , `the day default begins because a time after an event is fixed` facts readings
+                    , `the day default begins because the debtor refuses` facts
+                    , `the day default begins because special reasons justify immediate default` debt facts
+                    , `the day default begins by the thirty-day rule` debt facts readings)
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST first THEN
+            LET d MEANS `the later of two days` first (debt's `the day it fell due`)
+            IN CONSIDER facts's `the stretch in which performance is withheld for a reason the debtor is not responsible for`
+               WHEN NOTHING THEN JUST d
+               WHEN JUST ex THEN
+                   IF d AT LEAST (ex's `first day of the excuse`) AND d AT MOST (ex's `last day of the excuse`)
+                   THEN JUST (`the day that follows` (ex's `last day of the excuse`))
+                   ELSE JUST d
+
+-- Is the debtor in default on a day? On the facts given, no route of § 286 is met: JUST FALSE (the section says when the debtor "kommt ... in Verzug", and "kommt nicht in Verzug, solange" the excuse lasts).
+-- A day inside the excused stretch is no day of default.
+@ref § 286(1) to (5) (src:bgb-286:9-10)
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE BOOLEAN
+`the debtor is in default on` MEANS
+    IF facts's `an agreement departs from the Code on when default begins`
+    THEN NOTHING
+    ELSE
+        CONSIDER `the day default begins` debt facts readings
+        WHEN NOTHING THEN JUST FALSE
+        WHEN JUST s THEN
+            JUST (    day AT LEAST s
+                  AND (NOT (`the day is inside the excused stretch` day facts)))
+
+GIVEN day IS A DATE
+      facts IS A `Facts about default`
+GIVETH A BOOLEAN
+`the day is inside the excused stretch` MEANS
+    CONSIDER facts's `the stretch in which performance is withheld for a reason the debtor is not responsible for`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST ex THEN day AT LEAST (ex's `first day of the excuse`) AND day AT MOST (ex's `last day of the excuse`)
+
+§ `§ 287: responsibility during default`
+
+-- Sentence 1: during default the debtor answers for every negligence. Outside default the section is silent, so the answer is NOTHING, not "no": other law decides (fork F11).
+-- src:bgb-287:2 | Der Schuldner hat während des Verzugs jede Fahrlässigkeit zu vertreten. Er haftet wegen der Leistung auch für Zufall, es sei denn, dass der Schaden auch bei rechtzeitiger Leistung eingetreten sein würde.
+@ref § 287 sentence 1 (src:bgb-287:2)
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE BOOLEAN
+`the debtor answers for every negligence on` MEANS
+    CONSIDER `the debtor is in default on` day debt facts readings
+    WHEN JUST TRUE THEN JUST TRUE
+    WHEN JUST FALSE THEN NOTHING
+    WHEN NOTHING THEN NOTHING
+
+-- Sentence 2: during default the debtor also answers, as to the performance, for accident, unless the damage would have happened even if he had performed in time.
+-- The "es sei denn" is the text's own exception, so where the damage would have happened anyway the answer is JUST FALSE. The person states whether it would have, as a finding.
+@ref § 287 sentence 2 (src:bgb-287:2)
+GIVEN day IS A DATE
+      `the damage would have happened even with timely performance` IS A BOOLEAN
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE BOOLEAN
+`the debtor answers for accident as to the performance on` MEANS
+    CONSIDER `the debtor is in default on` day debt facts readings
+    WHEN JUST TRUE THEN JUST (NOT `the damage would have happened even with timely performance`)
+    WHEN JUST FALSE THEN NOTHING
+    WHEN NOTHING THEN NOTHING

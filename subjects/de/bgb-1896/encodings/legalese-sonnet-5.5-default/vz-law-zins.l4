@@ -1,0 +1,392 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-law-fristen`
+IMPORT `vz-nouns`
+IMPORT `vz-law-verzug`
+
+-- The base rate and default interest: BGB § 247 (when the base rate changes) and § 288 (default interest, the flat amount, further damage, advance agreements).
+-- Target compiler: main (build 98 or later). Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- Money is in whole cents and every sum is exact; a result is rounded once, at the end, half up to a whole cent (fork F13). This build's ROUND rounds half to even, so it is not used.
+-- No base rate is built in: the base rate for each half-year is an input, stated by the person or the scenario. The figure the Code prints in § 247(1) sentence 1 is not read.
+-- A day on which default bears interest is a day from the first day of default up to the day before the payment (fork F7: the day of payment does not bear interest).
+
+§ `§ 247: when the base rate changes`
+
+-- § 247(1) sentence 2: the base rate changes on 1 January and 1 July of each year, and at no other time.
+-- So the base rate that applies on a day is the one that took effect on the latest of those two dates that is not after the day. The encoding asserts no rate.
+-- src:bgb-247:2 | (1) Der Basiszinssatz beträgt 3,62 Prozent. Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres um die Prozentpunkte, um welche die Bezugsgröße seit der letzten Veränderung des Basiszinssatzes gestiegen oder gefallen ist. Bezugsgröße ist der Zinssatz für die jüngste Hauptrefinanzierungsoperation der Europäischen Zentralbank vor dem ersten Kalendertag des betreffenden Halbjahrs.
+@ref § 247(1) sentence 2 (src:bgb-247:2)
+GIVEN day IS A DATE
+GIVETH A DATE
+`the day the base rate that applies on a day took effect` MEANS
+    IF DATE_MONTH day AT LEAST 7
+    THEN Date 1 7 (DATE_YEAR day)
+    ELSE Date 1 1 (DATE_YEAR day)
+
+-- The last day of the half-year a day lies in: 30 June or 31 December.
+-- src:bgb-247:2 | (1) Der Basiszinssatz beträgt 3,62 Prozent. Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres um die Prozentpunkte, um welche die Bezugsgröße seit der letzten Veränderung des Basiszinssatzes gestiegen oder gefallen ist. Bezugsgröße ist der Zinssatz für die jüngste Hauptrefinanzierungsoperation der Europäischen Zentralbank vor dem ersten Kalendertag des betreffenden Halbjahrs.
+@ref § 247(1) sentence 2 (src:bgb-247:2)
+GIVEN day IS A DATE
+GIVETH A DATE
+`the last day of the half-year of` MEANS
+    IF DATE_MONTH day AT LEAST 7
+    THEN Date 31 12 (DATE_YEAR day)
+    ELSE Date 30 6 (DATE_YEAR day)
+
+-- The base rate on a day, from the rates the person states. A half-year for which no rate was given answers NOTHING: the Code does not hold the rate (§ 247(2) says where it is published).
+-- src:bgb-247:2 | (1) Der Basiszinssatz beträgt 3,62 Prozent. Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres um die Prozentpunkte, um welche die Bezugsgröße seit der letzten Veränderung des Basiszinssatzes gestiegen oder gefallen ist. Bezugsgröße ist der Zinssatz für die jüngste Hauptrefinanzierungsoperation der Europäischen Zentralbank vor dem ersten Kalendertag des betreffenden Halbjahrs.
+-- src:bgb-247:3 | (2) Die Deutsche Bundesbank gibt den geltenden Basiszinssatz unverzüglich nach den in Absatz 1 Satz 2 genannten Zeitpunkten im Bundesanzeiger bekannt.
+@ref § 247(1) sentence 2 (src:bgb-247:2); § 247(2) (src:bgb-247:3)
+GIVEN day IS A DATE
+      rates IS A LIST OF `Base rate from`
+GIVETH A MAYBE NUMBER
+`the base rate on a day` MEANS
+    `the base rate that took effect on` (`the day the base rate that applies on a day took effect` day) rates
+
+GIVEN `the day it took effect` IS A DATE
+      rates IS A LIST OF `Base rate from`
+GIVETH A MAYBE NUMBER
+`the base rate that took effect on` MEANS
+    CONSIDER rates
+    WHEN EMPTY THEN NOTHING
+    WHEN r FOLLOWED BY rest THEN
+        IF r's `in force from` EQUALS `the day it took effect`
+        THEN JUST (r's `percent per year`)
+        ELSE `the base rate that took effect on` `the day it took effect` rest
+
+-- § 247(1) sentence 2, the amount of a change: the old rate plus the movement of the reference rate since the last change (sentence 3: the rate of the latest main refinancing operation before the first calendar day of the half-year).
+-- The reference rates are inputs; no figure is built in.
+-- src:bgb-247:2 | (1) Der Basiszinssatz beträgt 3,62 Prozent. Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres um die Prozentpunkte, um welche die Bezugsgröße seit der letzten Veränderung des Basiszinssatzes gestiegen oder gefallen ist. Bezugsgröße ist der Zinssatz für die jüngste Hauptrefinanzierungsoperation der Europäischen Zentralbank vor dem ersten Kalendertag des betreffenden Halbjahrs.
+@ref § 247(1) sentences 2 and 3 (src:bgb-247:2)
+GIVEN `the base rate before the change` IS A NUMBER
+      `the reference rate when the base rate last changed` IS A NUMBER
+      `the reference rate before the new half-year` IS A NUMBER
+GIVETH A NUMBER
+`the base rate after a change` MEANS
+    `the base rate before the change` PLUS (`the reference rate before the new half-year` MINUS `the reference rate when the base rate last changed`)
+
+§ `§ 288(1) to (3): the rate of default interest`
+
+-- Subsection (1) sentence 2: five points over the base rate for a money debt.
+-- Subsection (2): nine points "bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist", for an Entgeltforderung. The encoding reads "beteiligt" as: neither the debtor nor the creditor is a consumer (fork F12).
+-- A debt that is not for money is outside subsection (1): NOTHING.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+-- src:bgb-288:3 | (2) Bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist, beträgt der Zinssatz für Entgeltforderungen neun Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) sentence 2 (src:bgb-288:2); § 288(2) (src:bgb-288:3)
+GIVEN debt IS A `The debt`
+GIVETH A MAYBE NUMBER
+`the percentage points over the base rate` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a debt that is not for money` THEN NOTHING
+    WHEN `another debt for money` THEN JUST 5
+    WHEN `a payment claim for goods or services` THEN
+        IF (NOT (debt's `the debtor is a consumer`)) AND (NOT (debt's `the creditor is a consumer`))
+        THEN JUST 9
+        ELSE JUST 5
+
+-- Subsection (3): the creditor may demand higher interest on another legal ground. Where that rate is higher than the statutory one, it is the one that applies (fork F9: it replaces, it is not added).
+-- The rate is read on the given day: the base rate is the one named by the reading `which day the base rate is read on`, and the day it is read on is passed in.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+-- src:bgb-288:3 | (2) Bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist, beträgt der Zinssatz für Entgeltforderungen neun Prozentpunkte über dem Basiszinssatz.
+-- src:bgb-288:4 | (3) Der Gläubiger kann aus einem anderen Rechtsgrund höhere Zinsen verlangen.
+@ref § 288(1) to (3) (src:bgb-288:2-4)
+GIVEN `the day the base rate is read on` IS A DATE
+      debt IS A `The debt`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the percent per year of default interest, reading the base rate on` MEANS
+    CONSIDER `the percentage points over the base rate` debt
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST points THEN
+        CONSIDER `the base rate on a day` `the day the base rate is read on` (terms's `the base rates`)
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST base THEN
+            LET statutory MEANS base PLUS points
+            IN CONSIDER terms's `a higher rate from another legal ground, in percent per year`
+               WHEN NOTHING THEN JUST statutory
+               WHEN JUST other THEN JUST (IF other GREATER THAN statutory THEN other ELSE statutory)
+
+-- The rate that applies on a day, as a person asks it: the base rate of that day.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+-- src:bgb-288:3 | (2) Bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist, beträgt der Zinssatz für Entgeltforderungen neun Prozentpunkte über dem Basiszinssatz.
+-- src:bgb-288:4 | (3) Der Gläubiger kann aus einem anderen Rechtsgrund höhere Zinsen verlangen.
+@ref § 288(1) to (3) (src:bgb-288:2-4)
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the percent per year of default interest on a day` MEANS
+    `the percent per year of default interest, reading the base rate on` day debt terms
+
+§ `§ 288(1): the interest for a stretch of days`
+
+-- Day counts. "für das Jahr" does not say how the days of a year are counted, so three counts are offered (fork F6).
+--   the actual days over 365: every day is 1/365 of a year (taken);
+--   the actual days over the days of each calendar year: 1/365 in an ordinary year, 1/366 in a leap year;
+--   thirty days to a month over 360: the German bank method, in which a month is 30 days and the 31st of a month counts as the 30th.
+-- A stretch of days is counted from its first day to its last day, both included, so a stretch of one day is one day.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) sentence 2 (src:bgb-288:2)
+GIVEN first IS A DATE
+      last IS A DATE
+      convention IS A `How the days of a year are counted`
+GIVETH A NUMBER
+`the days counted from the first day to the last day` MEANS
+    CONSIDER convention
+    WHEN `the actual days over 365` THEN (last MINUS first) PLUS 1
+    WHEN `the actual days over the days of each calendar year` THEN (last MINUS first) PLUS 1
+    WHEN `thirty days to a month over 360` THEN
+        LET after MEANS Date ((Day last) PLUS 1)
+        IN (360 TIMES ((DATE_YEAR after) MINUS (DATE_YEAR first)))
+           PLUS (30 TIMES ((DATE_MONTH after) MINUS (DATE_MONTH first)))
+           PLUS ((IF DATE_DAY after AT LEAST 30 THEN 30 ELSE DATE_DAY after) MINUS (IF DATE_DAY first AT LEAST 30 THEN 30 ELSE DATE_DAY first))
+
+-- The days that make up "a year": 365, or 366 in a leap year for the count by calendar year, or 360.
+-- A piece lies inside one calendar year because the base rate changes on 1 January and 1 July.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) sentence 2 (src:bgb-288:2)
+GIVEN `a day of the piece` IS A DATE
+      convention IS A `How the days of a year are counted`
+GIVETH A NUMBER
+`the days that make up a year` MEANS
+    CONSIDER convention
+    WHEN `the actual days over 365` THEN 365
+    WHEN `the actual days over the days of each calendar year` THEN
+        IF `is leap year` (DATE_YEAR `a day of the piece`) THEN 366 ELSE 365
+    WHEN `thirty days to a month over 360` THEN 360
+
+-- Which day the base rate is read on, for a piece that starts on a given day.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) sentence 2 (src:bgb-288:2)
+GIVEN `the start of the piece` IS A DATE
+      `the first day of default` IS A DATE
+      `the day of payment` IS A DATE
+      reading IS A `Which day the base rate is read on`
+GIVETH A DATE
+`the day the base rate is read on for a piece` MEANS
+    CONSIDER reading
+    WHEN `each day of default` THEN `the start of the piece`
+    WHEN `the first day of default` THEN `the first day of default`
+    WHEN `the day of payment` THEN `the day of payment`
+
+-- The interest on a stretch of days, in cents, exact, from its first day to its last day (both included): one piece for each half-year the stretch touches.
+-- An empty stretch (the first day after the last) has no interest. A half-year with no base rate given makes the whole answer NOTHING.
+-- A piece: principal times percent over 100, times the days counted over the days that make up a year; the division comes last.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) sentence 1 and sentence 2 (src:bgb-288:2)
+GIVEN first IS A DATE
+      last IS A DATE
+      `the first day of default` IS A DATE
+      `the day of payment` IS A DATE
+      debt IS A `The debt`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the exact default interest over a stretch of days` MEANS
+    IF first GREATER THAN last
+    THEN JUST 0
+    ELSE
+        LET pieceEnd MEANS
+                IF `the last day of the half-year of` first AT MOST last
+                THEN `the last day of the half-year of` first
+                ELSE last
+        IN CONSIDER `the percent per year of default interest, reading the base rate on`
+                        (`the day the base rate is read on for a piece` first `the first day of default` `the day of payment` (terms's `which day the base rate is read on`))
+                        debt terms
+           WHEN NOTHING THEN NOTHING
+           WHEN JUST percent THEN
+               CONSIDER `the exact default interest over a stretch of days`
+                            (`the day that follows` pieceEnd) last `the first day of default` `the day of payment` debt terms
+               WHEN NOTHING THEN NOTHING
+               WHEN JUST rest THEN
+                   JUST (((((debt's `the amount in cents`) TIMES percent)
+                            TIMES (`the days counted from the first day to the last day` first pieceEnd (terms's `how the days of a year are counted`)))
+                           DIVIDED BY (100 TIMES (`the days that make up a year` first (terms's `how the days of a year are counted`))))
+                         PLUS rest)
+
+-- Half up to a whole cent, once, at the end (fork F13). The sums here are never negative.
+GIVEN amount IS A NUMBER
+GIVETH A NUMBER
+`rounded half up to a whole cent` MEANS
+    FLOOR (amount PLUS (1 DIVIDED BY 2))
+
+-- Default interest up to a payment day, in cents. The day of payment is the day performance reaches the creditor and does not bear interest (fork F7).
+-- Interest runs for the days of default only: from the day default begins to the day before payment, less the days of the excused stretch of § 286(4).
+-- NOTHING where the interest cannot be worked out: the debt is not for money (subsection (1) speaks of a Geldschuld), an agreement departs from § 286(1) to (3), or a half-year has no base rate.
+-- JUST 0 where the facts show no default, or the payment is on or before the first day of default: the interest runs "während des Verzugs" and there is none to run.
+-- src:bgb-288:2 | (1) Eine Geldschuld ist während des Verzugs zu verzinsen. Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.
+@ref § 288(1) (src:bgb-288:2)
+GIVEN `the day of payment` IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the exact default interest up to a payment day` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a debt that is not for money` THEN NOTHING
+    WHEN `another debt for money` THEN `the exact interest of a money debt` `the day of payment` debt facts readings terms
+    WHEN `a payment claim for goods or services` THEN `the exact interest of a money debt` `the day of payment` debt facts readings terms
+
+GIVEN `the day of payment` IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the exact interest of a money debt` MEANS
+    IF facts's `an agreement departs from the Code on when default begins`
+    THEN NOTHING
+    ELSE
+        CONSIDER `the day default begins` debt facts readings
+        WHEN NOTHING THEN JUST 0
+        WHEN JUST s THEN
+            LET lastDay MEANS Date ((Day `the day of payment`) MINUS 1)
+            IN CONSIDER facts's `the stretch in which performance is withheld for a reason the debtor is not responsible for`
+               WHEN NOTHING THEN `the exact default interest over a stretch of days` s lastDay s `the day of payment` debt terms
+               WHEN JUST ex THEN
+                   CONSIDER `the exact default interest over a stretch of days`
+                                s
+                                (IF Date ((Day (ex's `first day of the excuse`)) MINUS 1) AT MOST lastDay THEN Date ((Day (ex's `first day of the excuse`)) MINUS 1) ELSE lastDay)
+                                s `the day of payment` debt terms
+                   WHEN NOTHING THEN NOTHING
+                   WHEN JUST before THEN
+                       CONSIDER `the exact default interest over a stretch of days`
+                                    (IF Date ((Day (ex's `last day of the excuse`)) PLUS 1) AT LEAST s THEN Date ((Day (ex's `last day of the excuse`)) PLUS 1) ELSE s)
+                                    lastDay s `the day of payment` debt terms
+                       WHEN NOTHING THEN NOTHING
+                       WHEN JUST after THEN JUST (before PLUS after)
+
+GIVEN `the day of payment` IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+      terms IS A `Terms of interest`
+GIVETH A MAYBE NUMBER
+`the default interest up to a payment day` MEANS
+    CONSIDER `the exact default interest up to a payment day` `the day of payment` debt facts readings terms
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST exact THEN JUST (`rounded half up to a whole cent` exact)
+
+§ `§ 288(4): further damage`
+
+-- "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen": default interest does not bar a claim for further damage. What further damage is owed is for §§ 249 ff., which are outside this encoding.
+-- JUST TRUE while the debtor of a money debt is in default; otherwise NOTHING, because the subsection is about the consequences of default.
+-- src:bgb-288:5 | (4) Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen.
+@ref § 288(4) (src:bgb-288:5)
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE BOOLEAN
+`default interest leaves a claim for further damage open on` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a debt that is not for money` THEN NOTHING
+    WHEN `another debt for money` THEN `the claim for further damage is open if the debtor is in default on` day debt facts readings
+    WHEN `a payment claim for goods or services` THEN `the claim for further damage is open if the debtor is in default on` day debt facts readings
+
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE BOOLEAN
+`the claim for further damage is open if the debtor is in default on` MEANS
+    CONSIDER `the debtor is in default on` day debt facts readings
+    WHEN JUST TRUE THEN JUST TRUE
+    WHEN JUST FALSE THEN NOTHING
+    WHEN NOTHING THEN NOTHING
+
+§ `§ 288(5): the flat amount`
+
+-- Sentence 1: the creditor of an Entgeltforderung has, if the debtor is in default and is not a consumer, a claim to a flat amount of 40 euros (4,000 cents). The creditor's own status does not matter.
+-- Sentence 2: this holds also where the claim is an instalment or an advance payment.
+-- Where the debtor is a consumer the subsection gives no flat amount: JUST 0. Where the claim is not an Entgeltforderung the subsection is silent: NOTHING.
+-- The flat amount is owed once for each instalment in default (fork F10); a claim that is not paid in instalments counts as one.
+-- src:bgb-288:6 | (5) Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro. Dies gilt auch, wenn es sich bei der Entgeltforderung um eine Abschlagszahlung oder sonstige Ratenzahlung handelt. Die Pauschale nach Satz 1 ist auf einen geschuldeten Schadensersatz anzurechnen, soweit der Schaden in Kosten der Rechtsverfolgung begründet ist.
+@ref § 288(5) sentences 1 and 2 (src:bgb-288:6)
+GIVEN day IS A DATE
+      `the number of instalments in default` IS A NUMBER
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE NUMBER
+`the flat amount in cents on` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a debt that is not for money` THEN NOTHING
+    WHEN `another debt for money` THEN NOTHING
+    WHEN `a payment claim for goods or services` THEN
+        IF debt's `the debtor is a consumer`
+        THEN JUST 0
+        ELSE CONSIDER `the debtor is in default on` day debt facts readings
+             WHEN NOTHING THEN NOTHING
+             WHEN JUST TRUE THEN JUST (4000 TIMES `the number of instalments in default`)
+             WHEN JUST FALSE THEN JUST 0
+
+-- The other reading of sentence 2: one flat amount for the whole claim, however many instalments are in default (fork F10).
+-- src:bgb-288:6 | (5) Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro. Dies gilt auch, wenn es sich bei der Entgeltforderung um eine Abschlagszahlung oder sonstige Ratenzahlung handelt. Die Pauschale nach Satz 1 ist auf einen geschuldeten Schadensersatz anzurechnen, soweit der Schaden in Kosten der Rechtsverfolgung begründet ist.
+@ref § 288(5) sentences 1 and 2 (src:bgb-288:6)
+GIVEN day IS A DATE
+      debt IS A `The debt`
+      facts IS A `Facts about default`
+      readings IS A `Readings of when default begins`
+GIVETH A MAYBE NUMBER
+`the flat amount in cents on, if it is owed once for the whole claim` MEANS
+    `the flat amount in cents on` day 1 debt facts readings
+
+-- Sentence 3: the flat amount is credited against damages the debtor owes for the costs of legal enforcement, so far as that damage lies in those costs.
+-- What is left of such damages is the costs less the flat amount, and not less than nothing.
+-- src:bgb-288:6 | (5) Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro. Dies gilt auch, wenn es sich bei der Entgeltforderung um eine Abschlagszahlung oder sonstige Ratenzahlung handelt. Die Pauschale nach Satz 1 ist auf einen geschuldeten Schadensersatz anzurechnen, soweit der Schaden in Kosten der Rechtsverfolgung begründet ist.
+@ref § 288(5) sentence 3 (src:bgb-288:6)
+GIVEN `the damages owed for the costs of legal enforcement, in cents` IS A NUMBER
+      `the flat amount in cents` IS A NUMBER
+GIVETH A NUMBER
+`the damages for the costs of legal enforcement that remain after the flat amount` MEANS
+    IF `the damages owed for the costs of legal enforcement, in cents` GREATER THAN `the flat amount in cents`
+    THEN `the damages owed for the costs of legal enforcement, in cents` MINUS `the flat amount in cents`
+    ELSE 0
+
+§ `§ 288(6): advance agreements`
+
+-- What the subsection says, sentence by sentence. The question is always: does § 288(6) make the agreement ineffective?
+-- Sentence 4 first: sentences 1 to 3 do not apply to a claim against a consumer. The subsection then does not make the agreement ineffective: JUST FALSE (the text's own no; other law may still do so).
+-- Outside the subsection's own gate, an agreement that is not an advance agreement or a claim that is not an Entgeltforderung, the subsection is silent: NOTHING (fork F11), never "valid".
+-- Sentence 1: an advance agreement that excludes default interest is ineffective, with no test of fairness.
+-- Sentence 2: an agreement that limits default interest, or limits the flat amount or damages for the costs of legal enforcement, is ineffective if it is grossly unfair to the creditor; one that excludes the flat amount or those damages is also, but sentence 3 puts the presumption: in doubt it is grossly unfair.
+-- Whether an agreement is grossly unfair is for a court. The person states it as a finding: JUST TRUE, JUST FALSE, or NOTHING where there is none (then sentence 3 applies to an exclusion of the flat amount or of those damages).
+-- src:bgb-288:7 | (6) Eine im Voraus getroffene Vereinbarung, die den Anspruch des Gläubigers einer Entgeltforderung auf Verzugszinsen ausschließt, ist unwirksam. Gleiches gilt für eine Vereinbarung, die diesen Anspruch beschränkt oder den Anspruch des Gläubigers einer Entgeltforderung auf die Pauschale nach Absatz 5 oder auf Ersatz des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ausschließt oder beschränkt, wenn sie im Hinblick auf die Belange des Gläubigers grob unbillig ist. Eine Vereinbarung über den Ausschluss der Pauschale nach Absatz 5 oder des Ersatzes des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ist im Zweifel als grob unbillig anzusehen. Die Sätze 1 bis 3 sind nicht anzuwenden, wenn sich der Anspruch gegen einen Verbraucher richtet.
+@ref § 288(6) sentences 1 to 4 (src:bgb-288:7)
+GIVEN agreement IS A `Kind of advance agreement`
+      `the agreement was made in advance` IS A BOOLEAN
+      `a court finds the agreement grossly unfair to the creditor` IS A MAYBE BOOLEAN
+      debt IS A `The debt`
+GIVETH A MAYBE BOOLEAN
+`section 288(6) makes the agreement ineffective` MEANS
+    BRANCH
+        IF NOT (`the debt is a payment claim for goods or services` debt) THEN NOTHING
+        IF NOT `the agreement was made in advance` THEN NOTHING
+        IF debt's `the debtor is a consumer` THEN JUST FALSE
+        OTHERWISE
+            CONSIDER agreement
+            WHEN `an agreement that excludes default interest` THEN JUST TRUE
+            WHEN `an agreement that limits default interest` THEN `a court finds the agreement grossly unfair to the creditor`
+            WHEN `an agreement that excludes the flat amount` THEN `grossly unfair, with the presumption of sentence 3` `a court finds the agreement grossly unfair to the creditor`
+            WHEN `an agreement that limits the flat amount` THEN `a court finds the agreement grossly unfair to the creditor`
+            WHEN `an agreement that excludes damages for the costs of legal enforcement` THEN `grossly unfair, with the presumption of sentence 3` `a court finds the agreement grossly unfair to the creditor`
+            WHEN `an agreement that limits damages for the costs of legal enforcement` THEN `a court finds the agreement grossly unfair to the creditor`
+
+GIVEN debt IS A `The debt`
+GIVETH A BOOLEAN
+`the debt is a payment claim for goods or services` MEANS
+    CONSIDER debt's `what the debt is for`
+    WHEN `a payment claim for goods or services` THEN TRUE
+    WHEN `another debt for money` THEN FALSE
+    WHEN `a debt that is not for money` THEN FALSE
+
+-- Sentence 3: "im Zweifel als grob unbillig anzusehen": where the court has found nothing, an exclusion is taken to be grossly unfair. A finding that it is not, rebuts the presumption.
+-- src:bgb-288:7 | (6) Eine im Voraus getroffene Vereinbarung, die den Anspruch des Gläubigers einer Entgeltforderung auf Verzugszinsen ausschließt, ist unwirksam. Gleiches gilt für eine Vereinbarung, die diesen Anspruch beschränkt oder den Anspruch des Gläubigers einer Entgeltforderung auf die Pauschale nach Absatz 5 oder auf Ersatz des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ausschließt oder beschränkt, wenn sie im Hinblick auf die Belange des Gläubigers grob unbillig ist. Eine Vereinbarung über den Ausschluss der Pauschale nach Absatz 5 oder des Ersatzes des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ist im Zweifel als grob unbillig anzusehen. Die Sätze 1 bis 3 sind nicht anzuwenden, wenn sich der Anspruch gegen einen Verbraucher richtet.
+@ref § 288(6) sentence 3 (src:bgb-288:7)
+GIVEN finding IS A MAYBE BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`grossly unfair, with the presumption of sentence 3` MEANS
+    CONSIDER finding
+    WHEN NOTHING THEN JUST TRUE
+    WHEN JUST x THEN JUST x
