@@ -1,0 +1,628 @@
+IMPORT prelude
+IMPORT `er-nouns`
+IMPORT `er-law-lines`
+IMPORT `er-law-remote`
+IMPORT `er-law-spouse`
+IMPORT `er-law-estate`
+IMPORT `er-fixtures`
+
+-- Tests of the law layer (BGB §§ 1924 to 1936).
+-- Every expected value below was worked out by hand from the German text, and written down in the comment above its group, before the encoding was run.
+-- A failing assertion is a finding and no expected value was edited to make it pass (NOTES.md says what, if anything, failed).
+-- Shares are exact fractions of the whole estate: 1 DIVIDED BY 3 is exactly one third, though a run prints it as a decimal.
+-- Target compiler: main (build 98 or later).
+
+-- What one heir takes in a case, in total, and how many separate shares he holds.
+GIVEN `the heir` IS A STRING, `the case` IS A `Succession case`
+GIVETH A NUMBER
+`what the heir takes in` MEANS `the total of the shares of` `the heir` (`the shares of the estate for a spouse or nobody` `the case`)
+
+GIVEN `the heir` IS A STRING, `the case` IS A `Succession case`
+GIVETH A NUMBER
+`how many separate shares the heir holds in` MEANS count (`the separate shares of` `the heir` (`the shares of the estate for a spouse or nobody` `the case`))
+
+GIVEN `the case` IS A `Succession case`
+GIVETH A NUMBER
+`the sum of all shares in` MEANS `the sum of the shares` (`the shares of the estate for a spouse or nobody` `the case`)
+
+GIVEN `the case` IS A `Succession case`
+GIVETH A NUMBER
+`how many shares there are in` MEANS count (`the shares of the estate for a spouse or nobody` `the case`)
+
+§ `A: the first order, to any depth (§ 1924)`
+
+-- Scenario A1, three generations deep. The decedent had three children: Ann, Ben and Cy.
+-- Ben died before the decedent; he left two children, Bea (living) and Bo (died before the decedent). Bo left Bia and Bix (both living) and Bud (died before the decedent, no children).
+-- By hand: the children Ann and Cy take 1/3 each (§ 1924(4)). Ben's stem takes 1/3: Bea and Bo's stem share it equally, 1/6 each (§ 1924(3), (4)); Bo's 1/6 passes to Bia and Bix, 1/12 each; Bud has nobody and counts for nothing.
+-- Check: 1/3 + 1/3 + 1/6 + 1/12 + 1/12 = 4/12 + 4/12 + 2/12 + 1/12 + 1/12 = 12/12 = 1.
+`A1 Bo` MEANS `a dead person with children` "Bo" (LIST (`a living person` "Bia"), (`a living person` "Bix"), (`a dead person with children` "Bud" EMPTY))
+`A1 Ben` MEANS `a dead person with children` "Ben" (LIST (`a living person` "Bea"), `A1 Bo`)
+`A1 family` MEANS `a family with only children` (LIST (`a living person` "Ann"), `A1 Ben`, (`a living person` "Cy"))
+`A1 case` MEANS `a case of` `A1 family` `no survivor`
+
+#ASSERT `what the heir takes in` "Ann" `A1 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Cy" `A1 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Bea" `A1 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `what the heir takes in` "Bia" `A1 case` EQUALS 1 DIVIDED BY 12
+#ASSERT `what the heir takes in` "Bix" `A1 case` EQUALS 1 DIVIDED BY 12
+#ASSERT `what the heir takes in` "Ben" `A1 case` EQUALS 0
+#ASSERT `what the heir takes in` "Bo" `A1 case` EQUALS 0
+#ASSERT `what the heir takes in` "Bud" `A1 case` EQUALS 0
+#ASSERT `the sum of all shares in` `A1 case` EQUALS 1
+#ASSERT `how many shares there are in` `A1 case` EQUALS 5
+#ASSERT `the first order with an heir` `A1 family` EQUALS JUST 1
+
+-- Scenario A2: the same family with a surviving spouse, Sam, in the community of accrued gains (§ 1931(1): a quarter next to the first order).
+-- By hand: Sam 1/4; the rest, 3/4, goes to the three stems: Ann 1/4, Cy 1/4, Ben's stem 1/4; Bea 1/8, Bo's stem 1/8; Bia 1/16, Bix 1/16.
+-- Check: Sam 4/16, Ann 4/16, Cy 4/16, Bea 2/16, Bia 1/16, Bix 1/16: 16/16 = 1.
+`A2 case` MEANS `a case of` `A1 family` `a spouse in the community of accrued gains`
+
+#ASSERT `what the heir takes in` "Sam" `A2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `A2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Cy" `A2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Bea" `A2 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Bia" `A2 case` EQUALS 1 DIVIDED BY 16
+#ASSERT `what the heir takes in` "Bix" `A2 case` EQUALS 1 DIVIDED BY 16
+#ASSERT `the sum of all shares in` `A2 case` EQUALS 1
+#ASSERT `how many shares there are in` `A2 case` EQUALS 6
+
+-- Scenarios A3 to A8: § 1931(4), separation of property with one or two children (fork F4: a dead child through whom someone takes counts as a child).
+-- The children of the decedent: A3 has Ann, Ben (dead; Bea and Bo living) and Cy, so three stems; A4 has Ann and Ben (dead; Bea and Bo), so two; A5 has Ann only, so one; A6 has one dead child Ben with Bea and Bo; A7 has Ann, Cy and Dee; A8 is A4 in the community of property.
+-- By hand:
+--   A3 three stems: § 1931(4) does not apply, so Sam 1/4 and the three stems 1/4 each: Ann 1/4, Cy 1/4, Ben's stem 1/4 split Bea 1/8, Bo 1/8.
+--   A4 two stems: Sam, Ann and Ben's stem take equal parts, 1/3 each; Bea 1/6, Bo 1/6.
+--   A5 one child: Sam 1/2, Ann 1/2.
+--   A6 one dead child with two living children: one stem, so Sam 1/2 and Bea, Bo 1/4 each (§ 1924(3) applies "auch in diesem Falle").
+--   A7 three living children: Sam 1/4 and 1/4 each.
+--   A8 community of property: the regular quarter, Sam 1/4, Ann 3/8, Ben's stem 3/8 (Bea 3/16, Bo 3/16).
+`A3 Ben` MEANS `a dead person with children` "Ben" (LIST (`a living person` "Bea"), (`a living person` "Bo"))
+`A3 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), `A3 Ben`, (`a living person` "Cy")))
+                           `a spouse in separation of property`
+`A4 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), `A3 Ben`))
+                           `a spouse in separation of property`
+`A5 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann")))
+                           `a spouse in separation of property`
+`A6 case` MEANS `a case of` (`a family with only children` (LIST `A3 Ben`))
+                           `a spouse in separation of property`
+`A7 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Cy"), (`a living person` "Dee")))
+                           `a spouse in separation of property`
+`A8 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), `A3 Ben`))
+                           (`a spouse under` `community of property`)
+
+#ASSERT `what the heir takes in` "Sam" `A3 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `A3 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Cy" `A3 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Bea" `A3 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Bo" `A3 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the sum of all shares in` `A3 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `A4 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Ann" `A4 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Bea" `A4 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `what the heir takes in` "Bo" `A4 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `the sum of all shares in` `A4 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `A5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ann" `A5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `A5 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `A6 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Bea" `A6 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Bo" `A6 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `A6 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `A7 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Dee" `A7 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `A7 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `A8 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `A8 case` EQUALS 3 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Bea" `A8 case` EQUALS 3 DIVIDED BY 16
+#ASSERT `the sum of all shares in` `A8 case` EQUALS 1
+
+-- Scenarios A9 to A13: who counts as a stem.
+--   A9: Ann and Cy living, Ben dead with no descendants: nobody steps into Ben's place, so Ann and Cy take 1/2 each.
+--   A10: Ann living, Rae renounced and her line steps in (Rae1, Rae2 living): Ann 1/2, Rae1 1/4, Rae2 1/4. Rae herself takes nothing.
+--   A11: the same with Rae's line cut off with her (fork F3): Ann takes all, 1.
+--   A12: both children dead, Ben with Bea and Bo, Cy with Cleo: two stems, 1/2 each: Bea 1/4, Bo 1/4, Cleo 1/2.
+--   A13: a chain five levels deep: Cy living; Ann dead, her child Ann1 dead, Ann2 dead, Ann3 dead, Ann4 living. Two stems: Cy 1/2 and Ann4 1/2 through four levels of substitution.
+`A9 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a dead person with children` "Ben" EMPTY), (`a living person` "Cy")))
+                           `no survivor`
+`A10 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a person who fell away and whose line steps in` "Rae" (LIST (`a living person` "Rae1"), (`a living person` "Rae2")))))
+                            `no survivor`
+`A11 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a person who fell away with his line` "Rae" (LIST (`a living person` "Rae1"), (`a living person` "Rae2")))))
+                            `no survivor`
+`A12 case` MEANS `a case of` (`a family with only children` (LIST `A3 Ben`, (`a dead person with children` "Cy" (LIST (`a living person` "Cleo")))))
+                            `no survivor`
+`A13 chain` MEANS
+    `a dead person with children` "Ann"
+        (LIST (`a dead person with children` "Ann1"
+                (LIST (`a dead person with children` "Ann2"
+                        (LIST (`a dead person with children` "Ann3" (LIST (`a living person` "Ann4"))))))))
+`A13 case` MEANS `a case of` (`a family with only children` (LIST `A13 chain`, (`a living person` "Cy"))) `no survivor`
+
+#ASSERT `what the heir takes in` "Ann" `A9 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Cy" `A9 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ben" `A9 case` EQUALS 0
+#ASSERT `the sum of all shares in` `A9 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ann" `A10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Rae1" `A10 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Rae2" `A10 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Rae" `A10 case` EQUALS 0
+#ASSERT `the sum of all shares in` `A10 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ann" `A11 case` EQUALS 1
+#ASSERT `what the heir takes in` "Rae1" `A11 case` EQUALS 0
+#ASSERT `the sum of all shares in` `A11 case` EQUALS 1
+#ASSERT `what the heir takes in` "Bea" `A12 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Bo" `A12 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Cleo" `A12 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `A12 case` EQUALS 1
+#ASSERT `what the heir takes in` "Cy" `A13 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ann4" `A13 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ann" `A13 case` EQUALS 0
+#ASSERT `the sum of all shares in` `A13 case` EQUALS 1
+#ASSERT `how many shares there are in` `A13 case` EQUALS 2
+
+-- Scenario A14 (§ 1927 in the first order): a grandchild who belongs to two stems.
+-- Ann and Ben are both dead; Xan is the child of both, Yul the child of Ann only. Both children of the decedent have stems, so each stem takes 1/2.
+-- By hand: Ann's stem 1/2 is divided between Xan and Yul, 1/4 each; Ben's stem 1/2 goes to Xan alone. Xan holds two separate shares, 1/4 and 1/2, in all 3/4; Yul holds 1/4. Check: 3/4 + 1/4 = 1.
+`A14 Xan` MEANS `a living person` "Xan"
+`A14 family` MEANS `a family with only children` (LIST (`a dead person with children` "Ann" (LIST `A14 Xan`, (`a living person` "Yul"))), (`a dead person with children` "Ben" (LIST `A14 Xan`)))
+`A14 case` MEANS `a case of` `A14 family` `no survivor`
+
+#ASSERT `what the heir takes in` "Xan" `A14 case` EQUALS 3 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Yul" `A14 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `how many separate shares the heir holds in` "Xan" `A14 case` EQUALS 2
+#ASSERT `how many separate shares the heir holds in` "Yul" `A14 case` EQUALS 1
+#ASSERT `the sum of all shares in` `A14 case` EQUALS 1
+#ASSERT `the total of the shares of` "Xan" (`the shares of the first order` 1 `A14 family`) EQUALS 3 DIVIDED BY 4
+
+§ `B: the second order (§ 1925), and the order of precedence (§ 1930)`
+
+-- The decedent left no descendants. Fay and Mia are the parents; Sid is a child of both, Hal a child of Mia only (a half-sibling).
+-- B1: both parents living, and Sid, a full sibling, too: § 1925(2): the parents take alone, 1/2 each. Sid takes nothing. (Sid stands in both parents' lists.)
+-- B2: Fay living, Mia dead; Mia's descendants are Sid and Hal: § 1925(3): Fay keeps his half (his descendant Sid does not step in while he lives); Mia's half goes to Sid and Hal, 1/4 each.
+-- B3: both parents dead; Fay left Sid and Sue (both his and Mia's), Hal is Mia's only: Fay's stem 1/2 is divided between Sid and Sue, 1/4 each; Mia's stem 1/2 among Sid, Sue and Hal, 1/6 each. Sid 1/4 + 1/6 = 5/12, Sue 5/12, Hal 1/6. Check: 5/12 + 5/12 + 2/12 = 1. Sid holds two separate shares (§ 1927).
+-- B4: Fay dead with no descendants other than the decedent, Mia living: § 1925(3) sentence 2: Mia takes alone, 1.
+-- B5: Mia living; Fay dead with a living child Sue and a dead child Pat who left Nell and Ned: Mia 1/2; Fay's stem 1/2 among Sue and Pat's stem, 1/4 each; Nell 1/8, Ned 1/8. Check: 1/2 + 1/4 + 1/8 + 1/8 = 1.
+-- B6: a child of the decedent takes first and shuts out the parents (§ 1930): Fay and Mia living, Ann a living child: Ann takes 1; the parents 0.
+`B1 case` MEANS `a case of` (`a family with only parents` (LIST (`a living person with children` "Fay" (LIST (`a living person` "Sid"))), (`a living person with children` "Mia" (LIST (`a living person` "Sid"), (`a living person` "Hal")))))
+                          `no survivor`
+`B2 case` MEANS `a case of` (`a family with only parents` (LIST (`a living person with children` "Fay" (LIST (`a living person` "Sid"))), (`a dead person with children` "Mia" (LIST (`a living person` "Sid"), (`a living person` "Hal")))))
+                          `no survivor`
+`B3 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sid"), (`a living person` "Sue"))), (`a dead person with children` "Mia" (LIST (`a living person` "Sid"), (`a living person` "Sue"), (`a living person` "Hal")))))
+                          `no survivor`
+`B4 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" EMPTY), (`a living person` "Mia")))
+                          `no survivor`
+`B5 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sue"), (`a dead person with children` "Pat" (LIST (`a living person` "Nell"), (`a living person` "Ned"))))), (`a living person` "Mia")))
+                          `no survivor`
+`B6 case` MEANS `a case of` (`a family of` (LIST (`a living person` "Ann")) (LIST (`a living person` "Fay"), (`a living person` "Mia")) EMPTY EMPTY EMPTY) `no survivor`
+
+#ASSERT `what the heir takes in` "Fay" `B1 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Mia" `B1 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Sid" `B1 case` EQUALS 0
+#ASSERT `the sum of all shares in` `B1 case` EQUALS 1
+#ASSERT `what the heir takes in` "Fay" `B2 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Sid" `B2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Hal" `B2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `B2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sid" `B3 case` EQUALS 5 DIVIDED BY 12
+#ASSERT `what the heir takes in` "Sue" `B3 case` EQUALS 5 DIVIDED BY 12
+#ASSERT `what the heir takes in` "Hal" `B3 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `how many separate shares the heir holds in` "Sid" `B3 case` EQUALS 2
+#ASSERT `how many separate shares the heir holds in` "Hal" `B3 case` EQUALS 1
+#ASSERT `the sum of all shares in` `B3 case` EQUALS 1
+#ASSERT `what the heir takes in` "Mia" `B4 case` EQUALS 1
+#ASSERT `how many shares there are in` `B4 case` EQUALS 1
+#ASSERT `what the heir takes in` "Mia" `B5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Sue" `B5 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Nell" `B5 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Ned" `B5 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the sum of all shares in` `B5 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ann" `B6 case` EQUALS 1
+#ASSERT `what the heir takes in` "Fay" `B6 case` EQUALS 0
+#ASSERT `what the heir takes in` "Mia" `B6 case` EQUALS 0
+#ASSERT `the first order with an heir` (`a family of` (LIST (`a living person` "Ann")) (LIST (`a living person` "Fay"), (`a living person` "Mia")) EMPTY EMPTY EMPTY) EQUALS JUST 1
+#ASSERT `the first order with an heir` (`B4 case`'s `family`) EQUALS JUST 2
+
+-- B7: a surviving spouse next to the parents (§ 1931(1): a half next to the second order). Fay and Mia living: Sam 1/2, Fay 1/4, Mia 1/4.
+-- B8: a surviving spouse, Mia living, Fay dead with a living child Sue: Sam 1/2; the other half is divided between Mia's stem and Fay's stem, 1/4 each: Mia 1/4, Sue 1/4.
+-- B9: a surviving spouse and no one but a sibling's stem: Fay and Mia dead, Sue Fay's living child: Sam 1/2, Sue 1/2.
+`B7 case` MEANS `a case of` (`a family with only parents` (LIST (`a living person` "Fay"), (`a living person` "Mia")))
+                          `a spouse in the community of accrued gains`
+`B8 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sue"))), (`a living person` "Mia")))
+                          `a spouse in the community of accrued gains`
+`B9 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sue"))), (`a dead person with children` "Mia" EMPTY)))
+                          `a spouse in separation of property`
+
+#ASSERT `what the heir takes in` "Sam" `B7 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Fay" `B7 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Mia" `B7 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `B7 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `B8 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Mia" `B8 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Sue" `B8 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `B8 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `B9 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Sue" `B9 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `B9 case` EQUALS 1
+
+-- B10 to B12 (forks F6 and F11).
+-- B10: Ann is the only child and fell away with her line, so nobody takes in the first order; Fay and Mia are living: § 1930 lets the second order take: Fay 1/2, Mia 1/2.
+-- B11: the same with a surviving spouse, Sam: the nearest order in which anyone takes is the second, so Sam takes a half and Fay and Mia a quarter each.
+-- B12: Fay and Mia are both dead; Fay has one living child Sue (a half-sibling of the decedent) and Mia has no descendants: Sue takes the whole of the order, 1.
+`B10 family` MEANS `a family of` (LIST (`a person who fell away with his line` "Ann" EMPTY)) (LIST (`a living person` "Fay"), (`a living person` "Mia")) EMPTY EMPTY EMPTY
+`B10 case` MEANS `a case of` `B10 family` `no survivor`
+`B11 case` MEANS `a case of` `B10 family` `a spouse in the community of accrued gains`
+`B12 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sue"))), (`a dead person with children` "Mia" EMPTY))) `no survivor`
+
+#ASSERT `what the heir takes in` "Fay" `B10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Mia" `B10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ann" `B10 case` EQUALS 0
+#ASSERT `the first order with an heir` `B10 family` EQUALS JUST 2
+#ASSERT `what the heir takes in` "Sam" `B11 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Fay" `B11 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Mia" `B11 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `B11 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sue" `B12 case` EQUALS 1
+#ASSERT `how many shares there are in` `B12 case` EQUALS 1
+
+§ `C: the third order (§ 1926)`
+
+-- The four grandparents: Gus and Gwen are one pair, Gil and Gina the other.
+-- C1: all four living: each pair takes 1/2 and each grandparent 1/4. Uncles and cousins of the decedent take nothing.
+-- C2: Gus dead with two living children Uma and Una, the other three living: pair one's half is divided between Gus's stem and Gwen, 1/4 each; Uma 1/8, Una 1/8, Gwen 1/4, Gil 1/4, Gina 1/4. Check: 1/8 + 1/8 + 3/4 = 1.
+-- C3: Gus dead with no descendants, the other three living: § 1926(3) sentence 2: Gus's share falls to Gwen, so Gwen takes the whole of pair one's half, 1/2; Gil and Gina 1/4 each.
+-- C4: Gus and Gwen both dead and without descendants (§ 1926(4)): Gil and Gina take alone, 1/2 each.
+-- C5: Gus dead, his child Uri dead, Uri's child Kay living; Gwen dead without descendants; Gil dead, his child Vee living; Gina dead without descendants: each pair has someone taking, so each takes half: Kay 1/2, Vee 1/2.
+-- C6: Gus living and Gwen dead without descendants, Gil and Gina both dead with no one: Gus takes alone, 1.
+`C1 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a living person` "Gus"), (`a living person` "Gwen"))
+                                                                 (LIST (`a living person` "Gil"), (`a living person` "Gina"))) `no survivor`
+`C2 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a dead person with children` "Gus" (LIST (`a living person` "Uma"), (`a living person` "Una"))), (`a living person` "Gwen"))
+                                                                 (LIST (`a living person` "Gil"), (`a living person` "Gina"))) `no survivor`
+`C3 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a dead person with children` "Gus" EMPTY), (`a living person` "Gwen"))
+                                                                 (LIST (`a living person` "Gil"), (`a living person` "Gina"))) `no survivor`
+`C4 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a dead person with children` "Gus" EMPTY), (`a dead person with children` "Gwen" EMPTY))
+                                                                 (LIST (`a living person` "Gil"), (`a living person` "Gina"))) `no survivor`
+`C5 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a dead person with children` "Gus" (LIST (`a dead person with children` "Uri" (LIST (`a living person` "Kay"))))), (`a dead person with children` "Gwen" EMPTY))
+                                                                 (LIST (`a dead person with children` "Gil" (LIST (`a living person` "Vee"))), (`a dead person with children` "Gina" EMPTY))) `no survivor`
+`C6 case` MEANS `a case of` (`a family with only grandparents` (LIST (`a living person` "Gus"), (`a dead person with children` "Gwen" EMPTY))
+                                                                 (LIST (`a dead person with children` "Gil" EMPTY), (`a dead person with children` "Gina" EMPTY))) `no survivor`
+
+#ASSERT `what the heir takes in` "Gus" `C1 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Gina" `C1 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `C1 case` EQUALS 1
+#ASSERT `the first order with an heir` (`C1 case`'s `family`) EQUALS JUST 3
+#ASSERT `what the heir takes in` "Uma" `C2 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Una" `C2 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gwen" `C2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Gil" `C2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Gina" `C2 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `C2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Gwen" `C3 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Gil" `C3 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Gina" `C3 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `the sum of all shares in` `C3 case` EQUALS 1
+#ASSERT `what the heir takes in` "Gil" `C4 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Gina" `C4 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `C4 case` EQUALS 1
+#ASSERT `what the heir takes in` "Kay" `C5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Vee" `C5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `C5 case` EQUALS 1
+#ASSERT `what the heir takes in` "Gus" `C6 case` EQUALS 1
+#ASSERT `how many shares there are in` `C6 case` EQUALS 1
+
+-- C7 to C10: a surviving spouse next to the third order (§ 1931(1) sentences 1 and 2, (2)).
+-- C7: all four grandparents living: Sam 1/2, each grandparent 1/8. Check: 1/2 + 4/8 = 1.
+-- C8: the family of C2 (Gus dead with Uma and Una living, the other three living): Sam takes a half, and the other half is divided as § 1926 would: Gus's stem 1/8 (Uma 1/16, Una 1/16), Gwen 1/8, Gil 1/8, Gina 1/8. What § 1926 would give to the descendants, 1/8, goes to Sam as well: Sam 1/2 + 1/8 = 5/8; Gwen, Gil and Gina 1/8 each; Uma and Una nothing. Check: 5/8 + 3/8 = 1.
+-- C9: the family of C5, where no grandparent lives, only descendants: every part of the other half is a descendant's, so Sam takes all, 1 (§ 1931(2)).
+-- C10: the family of C3 (Gus dead without descendants, the other three living): § 1926(3) gives his share to Gwen, a grandparent in person, so nothing goes to Sam beyond the half: Sam 1/2, Gwen 1/4, Gil 1/8, Gina 1/8. Pair one's half of the other half is 1/4, and Gwen takes all of it; each of Gil and Gina takes 1/8. Check: 1/2 + 1/4 + 1/8 + 1/8 = 1.
+`C7 case` MEANS `a case of` (`C1 case`'s `family`) `a spouse in separation of property`
+`C8 case` MEANS `a case of` (`C2 case`'s `family`) `a spouse in the community of accrued gains`
+`C9 case` MEANS `a case of` (`C5 case`'s `family`) `a spouse in the community of accrued gains`
+`C10 case` MEANS `a case of` (`C3 case`'s `family`) `a spouse in the community of accrued gains`
+
+#ASSERT `what the heir takes in` "Sam" `C7 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Gus" `C7 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gina" `C7 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the sum of all shares in` `C7 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `C8 case` EQUALS 5 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gwen" `C8 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gil" `C8 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gina" `C8 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Uma" `C8 case` EQUALS 0
+#ASSERT `what the heir takes in` "Una" `C8 case` EQUALS 0
+#ASSERT `the sum of all shares in` `C8 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `C9 case` EQUALS 1
+#ASSERT `what the heir takes in` "Kay" `C9 case` EQUALS 0
+#ASSERT `the sum of all shares in` `C9 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `C10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Gwen" `C10 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Gil" `C10 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `what the heir takes in` "Gina" `C10 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the sum of all shares in` `C10 case` EQUALS 1
+
+§ `D: the fourth order and the further orders (§§ 1928, 1929)`
+
+-- Great-grandparents are generation 3 above the decedent, great-great-grandparents generation 4. Degrees of relationship: a great-grandparent is in the third degree; his child in the fourth; his grandchild in the fifth.
+-- The grandparents and the orders below are empty in each of these cases, so the first order with an heir is the fourth (or the fifth in D7 and D8).
+-- D1: three great-grandparents living (Ali, Bo and Cam, from different lines): § 1928(2): they take alone, in equal parts, whichever line they belong to: 1/3 each. A great-uncle living under a fourth, dead great-grandparent, takes nothing.
+-- D2: no great-grandparent living; Dov, a child of the dead great-grandparent Eli (degree 4), and Ela, Dov's child (degree 5): § 1928(3): the nearest takes: Dov 1. Ela nothing.
+-- D3: no great-grandparent living; Dov, a child of Eli, and Fen, a child of the dead great-grandparent Gal, both in the fourth degree: 1/2 each.
+-- D4: no great-grandparent living; a person nearer through one line and farther through the other, Zed: a child of Eli (degree 4) and a grandchild of Gal (degree 5). He is one person and holds the nearest degree, 4: he takes 1, once.
+-- D5: nearest in the fifth degree and two equally near: Ela (Dov's child, Dov dead) and Eve (Fen's child, Fen dead), both in the fifth degree: 1/2 each.
+-- D6: Dov, nearer, fell away with his line, so Dov and his descendants are out; Fen's child Eve (degree 5) takes 1.
+-- D7: the fifth order (§ 1929): no one in orders 1 to 4; a great-great-grandparent living, Hux (generation 4): he takes alone, 1.
+-- D8: a living descendant of a great-grandparent (Dov, the fourth order) and a living great-great-grandparent (Hux, the fifth): § 1930: the nearer order excludes the further: Dov 1, Hux nothing.
+-- D9: the fifth order by degree: no great-great-grandparent living; Ida, a child of the dead great-great-grandparent Hux (generation 4, degree 5): she takes 1; the sixth-order relative Jon (a great-great-great-grandparent's child) does not.
+`D1 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a living person` "Ali")), (`a remote ancestor` 3 (`a living person` "Bo")), (`a remote ancestor` 3 (`a living person` "Cam")),
+                                                                       (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST (`a living person` "Gus1"))))))
+                          `no survivor`
+`D2 Dov` MEANS `a living person with children` "Dov" (LIST (`a living person` "Ela"))
+`D2 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST `D2 Dov`)))))
+                          `no survivor`
+`D3 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST (`a living person` "Dov")))),
+                                                                       (`a remote ancestor` 3 (`a dead person with children` "Gal" (LIST (`a living person` "Fen"))))))
+                          `no survivor`
+`D4 Zed` MEANS `a living person` "Zed"
+`D4 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST `D4 Zed`))),
+                                                                       (`a remote ancestor` 3 (`a dead person with children` "Gal" (LIST (`a dead person with children` "Gil2" (LIST `D4 Zed`)))))))
+                          `no survivor`
+`D5 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST (`a dead person with children` "Dov" (LIST (`a living person` "Ela")))))),
+                                                                       (`a remote ancestor` 3 (`a dead person with children` "Gal" (LIST (`a dead person with children` "Fen" (LIST (`a living person` "Eve"))))))))
+                          `no survivor`
+`D6 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST (`a person who fell away with his line` "Dov" (LIST (`a living person` "Dov1")))))),
+                                                                       (`a remote ancestor` 3 (`a dead person with children` "Gal" (LIST (`a dead person with children` "Fen" (LIST (`a living person` "Eve"))))))))
+                          `no survivor`
+`D7 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 4 (`a living person` "Hux")))) `no survivor`
+`D8 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 3 (`a dead person with children` "Eli" (LIST (`a living person` "Dov")))),
+                                                                       (`a remote ancestor` 4 (`a living person` "Hux"))))
+                          `no survivor`
+`D9 case` MEANS `a case of` (`a family with only remote ancestors` (LIST (`a remote ancestor` 4 (`a dead person with children` "Hux" (LIST (`a living person` "Ida")))),
+                                                                       (`a remote ancestor` 5 (`a dead person with children` "Kit" (LIST (`a living person` "Jon"))))))
+                          `no survivor`
+
+#ASSERT `what the heir takes in` "Ali" `D1 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Bo" `D1 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Cam" `D1 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Gus1" `D1 case` EQUALS 0
+#ASSERT `the sum of all shares in` `D1 case` EQUALS 1
+#ASSERT `the first order with an heir` (`D1 case`'s `family`) EQUALS JUST 4
+#ASSERT `what the heir takes in` "Dov" `D2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ela" `D2 case` EQUALS 0
+#ASSERT `the sum of all shares in` `D2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Dov" `D3 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Fen" `D3 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `D3 case` EQUALS 1
+#ASSERT `what the heir takes in` "Zed" `D4 case` EQUALS 1
+#ASSERT `how many shares there are in` `D4 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ela" `D5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Eve" `D5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the sum of all shares in` `D5 case` EQUALS 1
+#ASSERT `what the heir takes in` "Dov1" `D6 case` EQUALS 0
+#ASSERT `what the heir takes in` "Eve" `D6 case` EQUALS 1
+#ASSERT `what the heir takes in` "Hux" `D7 case` EQUALS 1
+#ASSERT `the first order with an heir` (`D7 case`'s `family`) EQUALS JUST 5
+#ASSERT `what the heir takes in` "Dov" `D8 case` EQUALS 1
+#ASSERT `what the heir takes in` "Hux" `D8 case` EQUALS 0
+#ASSERT `the first order with an heir` (`D8 case`'s `family`) EQUALS JUST 4
+#ASSERT `what the heir takes in` "Ida" `D9 case` EQUALS 1
+#ASSERT `what the heir takes in` "Jon" `D9 case` EQUALS 0
+#ASSERT `the first order with an heir` (`D9 case`'s `family`) EQUALS JUST 5
+
+-- D10: no one anywhere: the first order with an heir is none. And a family whose only relatives fell away with their lines.
+`D10 family` MEANS `a family of` EMPTY EMPTY EMPTY EMPTY EMPTY
+`D11 family` MEANS `a family of` (LIST (`a person who fell away with his line` "Ann" (LIST (`a living person` "Ann1")))) (LIST (`a dead person with children` "Fay" EMPTY)) EMPTY EMPTY EMPTY
+
+#ASSERT `the first order with an heir` `D10 family` EQUALS NOTHING
+#ASSERT `the first order with an heir` `D11 family` EQUALS NOTHING
+
+§ `E: the spouse alone, excluded, fallen away, and also a relative (§§ 1931 to 1934)`
+
+-- E1: a survivor and no relative at all: Sam takes the whole estate (§ 1931(2)).
+-- E2: a survivor and only remote relatives (the fourth order): Sam takes the whole estate, and Eli's descendant Dov nothing (§ 1931(2)).
+-- E3 to E8: § 1933. The text excludes the spouse where the conditions for divorce were met at the death and the decedent had applied for it or agreed, or where the decedent could apply to annul the marriage and had applied.
+--   E3: both limbs of the divorce condition: excluded, so the child Ann takes 1 and Sam nothing.
+--   E4: conditions met, but the decedent neither applied nor agreed: not excluded: Sam 1/4, Ann 3/4.
+--   E5: the decedent applied, but the conditions were not met: not excluded: Sam 1/4, Ann 3/4.
+--   E6: the decedent could apply to annul and had applied: excluded: Ann 1.
+--   E7: the decedent could apply to annul but had not: not excluded: Sam 1/4, Ann 3/4.
+--   E8: the survivor fell away (renounced): Ann 1.
+-- E9 (§ 1934): the survivor is also a relative. Fay is the decedent's only parent and is dead; Sam, the spouse, and Hal are Fay's children, so Sam is the decedent's half-sibling. Sam takes 1/2 as the spouse; the other half goes to Fay's stem, Sam and Hal, 1/4 each. Sam holds two separate shares and takes 3/4 in all.
+`E child family` MEANS `a family with only children` (LIST (`a living person` "Ann"))
+`E1 case` MEANS `a case of` `D10 family` `a spouse in the community of accrued gains`
+`E2 case` MEANS `a case of` (`D2 case`'s `family`) `a spouse in the community of accrued gains`
+`E3 case` MEANS `a case of` `E child family` (`the survivor with the facts of section 1933` `a spouse in the community of accrued gains` TRUE TRUE FALSE FALSE)
+`E4 case` MEANS `a case of` `E child family` (`the survivor with the facts of section 1933` `a spouse in the community of accrued gains` TRUE FALSE FALSE FALSE)
+`E5 case` MEANS `a case of` `E child family` (`the survivor with the facts of section 1933` `a spouse in the community of accrued gains` FALSE TRUE FALSE FALSE)
+`E6 case` MEANS `a case of` `E child family` (`the survivor with the facts of section 1933` `a spouse in the community of accrued gains` FALSE FALSE TRUE TRUE)
+`E7 case` MEANS `a case of` `E child family` (`the survivor with the facts of section 1933` `a spouse in the community of accrued gains` FALSE FALSE TRUE FALSE)
+`E8 survivor` MEANS
+    `Survivor` WITH `kind` IS `A spouse`, `name` IS "Sam", `regime` IS `community of accrued gains`, `fell away` IS TRUE
+                  , `divorce conditions were met` IS FALSE, `decedent applied for or agreed to divorce` IS FALSE
+                  , `decedent could apply to annul` IS FALSE, `decedent applied to annul` IS FALSE
+`E8 case` MEANS `a case of` `E child family` `E8 survivor`
+`E9 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sam"), (`a living person` "Hal")))))
+                          `a spouse in separation of property`
+
+#ASSERT `what the heir takes in` "Sam" `E1 case` EQUALS 1
+#ASSERT `how many shares there are in` `E1 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `E2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Dov" `E2 case` EQUALS 0
+#ASSERT `what the heir takes in` "Sam" `E3 case` EQUALS 0
+#ASSERT `what the heir takes in` "Ann" `E3 case` EQUALS 1
+#ASSERT `section 1933 excludes the survivor` (`E3 case`'s `survivor`)
+#ASSERT `what the heir takes in` "Sam" `E4 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `E4 case` EQUALS 3 DIVIDED BY 4
+#ASSERT NOT (`section 1933 excludes the survivor` (`E4 case`'s `survivor`))
+#ASSERT `what the heir takes in` "Sam" `E5 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `E5 case` EQUALS 3 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Sam" `E6 case` EQUALS 0
+#ASSERT `what the heir takes in` "Ann" `E6 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `E7 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `E7 case` EQUALS 3 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Sam" `E8 case` EQUALS 0
+#ASSERT `what the heir takes in` "Ann" `E8 case` EQUALS 1
+#ASSERT `what the heir takes in` "Sam" `E9 case` EQUALS 3 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Hal" `E9 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `how many separate shares the heir holds in` "Sam" `E9 case` EQUALS 2
+#ASSERT `the sum of all shares in` `E9 case` EQUALS 1
+
+-- E10 (§ 1933 and § 1934, fork F14): the same family, but the decedent had applied for divorce and its conditions were met, so Sam is excluded as the spouse.
+-- By hand: Sam has no spouse's share. The second order takes the whole estate: Fay's stem, Sam and Hal, 1/2 each. Sam still takes as a relative, 1/2, in one share.
+`E10 survivor` MEANS `the survivor with the facts of section 1933` `a spouse in separation of property` TRUE TRUE FALSE FALSE
+`E10 case` MEANS `a case of` (`a family with only parents` (LIST (`a dead person with children` "Fay" (LIST (`a living person` "Sam"), (`a living person` "Hal")))))
+                           `E10 survivor`
+
+#ASSERT `what the heir takes in` "Sam" `E10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Hal" `E10 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `how many separate shares the heir holds in` "Sam" `E10 case` EQUALS 1
+#ASSERT `the Voraus in` `E10 case` EQUALS `none because the survivor is not an heir`
+#ASSERT `the sum of all shares in` `E10 case` EQUALS 1
+
+§ `F: the Voraus (§ 1932)`
+
+-- The answer depends on which relatives the survivor takes beside (§ 1932(1)): the first order, the second order or grandparents in person.
+-- F1: beside a child (E4's family, the survivor not excluded): the household things as needed for an appropriate household.
+-- F2: beside the parents (B7): the household things and the wedding gifts.
+-- F3: beside a living grandparent (C8): the household things and the wedding gifts.
+-- F4: beside only descendants of grandparents (C9): the survivor takes the whole estate, so nothing is set apart.
+-- F5: no relatives (E1): the survivor takes the whole estate.
+-- F6: the remote relatives of E2: the whole estate again.
+-- F7: no survivor: not an heir. F8: excluded by § 1933 (E3): not an heir. F9: fell away (E8): not an heir.
+GIVEN `the case` IS A `Succession case`
+GIVETH A `Voraus`
+`the Voraus in` MEANS `the Voraus of the survivor` (`the case`'s `family`) (`the case`'s `survivor`)
+
+#ASSERT `the Voraus in` `E4 case` EQUALS `the household things the survivor needs for an appropriate household`
+#ASSERT `the Voraus in` `B7 case` EQUALS `the household things and the wedding gifts`
+#ASSERT `the Voraus in` `C8 case` EQUALS `the household things and the wedding gifts`
+#ASSERT `the Voraus in` `C7 case` EQUALS `the household things and the wedding gifts`
+#ASSERT `the Voraus in` `C9 case` EQUALS `none because the survivor is the sole heir`
+#ASSERT `the Voraus in` `E1 case` EQUALS `none because the survivor is the sole heir`
+#ASSERT `the Voraus in` `E2 case` EQUALS `none because the survivor is the sole heir`
+#ASSERT `the Voraus in` `A1 case` EQUALS `none because the survivor is not an heir`
+#ASSERT `the Voraus in` `E3 case` EQUALS `none because the survivor is not an heir`
+#ASSERT `the Voraus in` `E8 case` EQUALS `none because the survivor is not an heir`
+#ASSERT `the Voraus in` `A2 case` EQUALS `the household things the survivor needs for an appropriate household`
+
+§ `G: an increase of a share (§ 1935)`
+
+-- The heirs here are the decedent's children Ann, Bob and Cy unless said otherwise. A person who fell away is restored in the "before" run; a person who died before the death is not (fork F8).
+-- G1: Cy fell away and his line steps in, but he has no children: Ann 1/2, Bob 1/2. Before: 1/3 each. Increase 1/2 - 1/3 = 1/6 for Ann and for Bob; Cy has none.
+-- G2: Cy fell away and his line steps in, with Cy1 and Cy2 living: Ann 1/3, Bob 1/3, Cy1 1/6, Cy2 1/6. No increase for anyone: Cy1 and Cy2 take Cy's place and took nothing before.
+-- G3: Cy died before the death with no children: Ann 1/2, Bob 1/2, no increase (fork F8).
+-- G4: Cy fell away with his line, though he has children: Ann 1/2, Bob 1/2, increase 1/6 each.
+-- G5: Ann and Bob are the children, Sam the spouse in the community of accrued gains, and Sam fell away: Ann 1/2, Bob 1/2. Before: Sam 1/4, Ann 3/8, Bob 3/8. Increase 1/2 - 3/8 = 1/8 each.
+-- G6: Ann and Bob the children, Sam the spouse in the community of accrued gains, Bob fell away and his line steps in, with no children: Sam 1/4, Ann 3/4. Before: Sam 1/4, Ann 3/8, Bob 3/8. Ann's increase 3/4 - 3/8 = 3/8; Sam's none.
+-- G7: the same in separation of property: before, with two children, Sam 1/3, Ann 1/3, Bob 1/3; now one child: Sam 1/2, Ann 1/2: increase 1/6 each for Sam and Ann.
+-- G8: the parents Fay and Mia; Mia fell away and her line steps in, with no descendants: Fay takes 1; before, 1/2: increase 1/2.
+`G1 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Bob"), (`a person who fell away and whose line steps in` "Cy" EMPTY))) `no survivor`
+`G2 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Bob"), (`a person who fell away and whose line steps in` "Cy" (LIST (`a living person` "Cy1"), (`a living person` "Cy2"))))) `no survivor`
+`G3 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Bob"), (`a dead person with children` "Cy" EMPTY))) `no survivor`
+`G4 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Bob"), (`a person who fell away with his line` "Cy" (LIST (`a living person` "Cy1"))))) `no survivor`
+`G5 survivor` MEANS
+    `Survivor` WITH `kind` IS `A spouse`, `name` IS "Sam", `regime` IS `community of accrued gains`, `fell away` IS TRUE
+                  , `divorce conditions were met` IS FALSE, `decedent applied for or agreed to divorce` IS FALSE
+                  , `decedent could apply to annul` IS FALSE, `decedent applied to annul` IS FALSE
+`G5 case` MEANS `a case of` (`a family with only children` (LIST (`a living person` "Ann"), (`a living person` "Bob")))  `G5 survivor`
+`G6 family` MEANS `a family with only children` (LIST (`a living person` "Ann"), (`a person who fell away and whose line steps in` "Bob" EMPTY))
+`G6 case` MEANS `a case of` `G6 family` `a spouse in the community of accrued gains`
+`G7 case` MEANS `a case of` `G6 family` `a spouse in separation of property`
+`G8 case` MEANS `a case of` (`a family with only parents` (LIST (`a living person` "Fay"), (`a person who fell away and whose line steps in` "Mia" EMPTY))) `no survivor`
+
+#ASSERT `what the heir takes in` "Ann" `G1 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the increase in the share of` "Ann" `G1 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `the increase in the share of` "Bob" `G1 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `the increase in the share of` "Cy" `G1 case` EQUALS 0
+#ASSERT `the sum of all shares in` `G1 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ann" `G2 case` EQUALS 1 DIVIDED BY 3
+#ASSERT `what the heir takes in` "Cy1" `G2 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `the increase in the share of` "Ann" `G2 case` EQUALS 0
+#ASSERT `the increase in the share of` "Cy1" `G2 case` EQUALS 0
+#ASSERT `the sum of all shares in` `G2 case` EQUALS 1
+#ASSERT `what the heir takes in` "Ann" `G3 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the increase in the share of` "Ann" `G3 case` EQUALS 0
+#ASSERT `what the heir takes in` "Ann" `G4 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the increase in the share of` "Ann" `G4 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `what the heir takes in` "Cy1" `G4 case` EQUALS 0
+#ASSERT `what the heir takes in` "Ann" `G5 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Sam" `G5 case` EQUALS 0
+#ASSERT `the increase in the share of` "Ann" `G5 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the increase in the share of` "Bob" `G5 case` EQUALS 1 DIVIDED BY 8
+#ASSERT `the increase in the share of` "Sam" `G5 case` EQUALS 0
+#ASSERT `what the heir takes in` "Sam" `G6 case` EQUALS 1 DIVIDED BY 4
+#ASSERT `what the heir takes in` "Ann" `G6 case` EQUALS 3 DIVIDED BY 4
+#ASSERT `the increase in the share of` "Ann" `G6 case` EQUALS 3 DIVIDED BY 8
+#ASSERT `the increase in the share of` "Sam" `G6 case` EQUALS 0
+#ASSERT `what the heir takes in` "Sam" `G7 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `what the heir takes in` "Ann" `G7 case` EQUALS 1 DIVIDED BY 2
+#ASSERT `the increase in the share of` "Sam" `G7 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `the increase in the share of` "Ann" `G7 case` EQUALS 1 DIVIDED BY 6
+#ASSERT `what the heir takes in` "Fay" `G8 case` EQUALS 1
+#ASSERT `the increase in the share of` "Fay" `G8 case` EQUALS 1 DIVIDED BY 2
+
+§ `H: the State as heir (§ 1936)`
+
+-- No relative, no survivor who inherits: the State takes the whole estate, 1 (§ 1936).
+-- The Land is that of the last domicile; if no domicile is ascertainable, that of the habitual residence; a known domicile outside the Länder, or no Land found at all, leaves the Federation.
+-- H1: domicile in Bayern: "the Land Bayern". H2: domicile not ascertainable, residence in Hessen: "the Land Hessen". H3: domicile outside any Land, residence in Hessen: "the Federation" (the domicile is ascertainable, so the residence is not looked at; fork F9).
+-- H4: neither domicile nor residence ascertainable: "the Federation". H5: domicile not ascertainable, residence outside any Land: "the Federation".
+-- H6: a relative exists (a child): the State does not inherit. H7: all relatives fell away with their lines (D11): the State inherits. H8: the survivor is excluded by § 1933 and there is no relative (E3 without a child): the State inherits (fork F9).
+GIVEN `the case` IS A `Succession case`
+GIVETH A STRING
+`the first heir named in` MEANS
+    CONSIDER `the shares of the estate for a spouse or nobody` `the case`
+    WHEN EMPTY THEN "nobody"
+    WHEN `the first share` FOLLOWED BY `the rest` THEN `the first share`'s `heir`
+
+`H1 case` MEANS `a case living` `D10 family` `no survivor` (`in a Land` "Bayern") `not ascertainable`
+`H2 case` MEANS `a case living` `D10 family` `no survivor` `not ascertainable` (`in a Land` "Hessen")
+`H3 case` MEANS `a case living` `D10 family` `no survivor` `outside any Land` (`in a Land` "Hessen")
+`H4 case` MEANS `a case living` `D10 family` `no survivor` `not ascertainable` `not ascertainable`
+`H5 case` MEANS `a case living` `D10 family` `no survivor` `not ascertainable` `outside any Land`
+`H6 case` MEANS `a case living` `E child family` `no survivor` (`in a Land` "Bayern") `not ascertainable`
+`H7 case` MEANS `a case living` `D11 family` `no survivor` (`in a Land` "Berlin") `not ascertainable`
+`H8 case` MEANS `a case living` `D10 family` (`E3 case`'s `survivor`) (`in a Land` "Sachsen") `not ascertainable`
+
+#ASSERT `the first heir named in` `H1 case` EQUALS "the Land Bayern"
+#ASSERT `the first heir named in` `H2 case` EQUALS "the Land Hessen"
+#ASSERT `the first heir named in` `H3 case` EQUALS "the Federation"
+#ASSERT `the first heir named in` `H4 case` EQUALS "the Federation"
+#ASSERT `the first heir named in` `H5 case` EQUALS "the Federation"
+#ASSERT `the first heir named in` `H6 case` EQUALS "Ann"
+#ASSERT `the first heir named in` `H7 case` EQUALS "the Land Berlin"
+#ASSERT `the first heir named in` `H8 case` EQUALS "the Land Sachsen"
+#ASSERT `the sum of all shares in` `H1 case` EQUALS 1
+#ASSERT `how many shares there are in` `H1 case` EQUALS 1
+#ASSERT `the sum of all shares in` `H7 case` EQUALS 1
+#ASSERT (`the shares of the estate for a spouse or nobody` `H1 case`) EQUALS LIST (`Share` WITH `heir` IS "the Land Bayern", `basis` IS `the State`, `through` IS "", `part` IS 1)
+
+§ `I: the registered partner (fork F1), and § 1371 (fork F5)`
+
+-- I1: a registered partner survives and a child: the text deposited gives no share for the partner, so the encoding answers NOTHING for the whole estate. The twin that reads the partner as a spouse gives Sam 1/4, Ann 3/4.
+-- I2: the same family with a spouse gives JUST the shares.
+-- I3 to I7: whether § 1371 can change the shares. It can only where the survivor inherits as a spouse and the regime was the community of accrued gains: yes for A2; no for the separation of property (A3), the community of property (A8), a case with no survivor (A1), and a spouse excluded by § 1933 (E3).
+`I1 survivor` MEANS
+    `Survivor` WITH `kind` IS `A registered partner`, `name` IS "Sam", `regime` IS `community of accrued gains`, `fell away` IS FALSE
+                  , `divorce conditions were met` IS FALSE, `decedent applied for or agreed to divorce` IS FALSE
+                  , `decedent could apply to annul` IS FALSE, `decedent applied to annul` IS FALSE
+`I1 case` MEANS `a case of` `E child family` `I1 survivor`
+
+#ASSERT `the shares of the estate` `I1 case` EQUALS NOTHING
+#ASSERT `the total of the shares of` "Sam" (`the shares of the estate with a registered partner read as a spouse` `I1 case`) EQUALS 1 DIVIDED BY 4
+#ASSERT `the total of the shares of` "Ann" (`the shares of the estate with a registered partner read as a spouse` `I1 case`) EQUALS 3 DIVIDED BY 4
+#ASSERT `the shares of the estate` `E4 case` EQUALS JUST (`the shares of the estate for a spouse or nobody` `E4 case`)
+#ASSERT `section 1371 may change the shares` `A2 case`
+#ASSERT NOT (`section 1371 may change the shares` `A3 case`)
+#ASSERT NOT (`section 1371 may change the shares` `A8 case`)
+#ASSERT NOT (`section 1371 may change the shares` `A1 case`)
+#ASSERT NOT (`section 1371 may change the shares` `E3 case`)
+#ASSERT `section 1371 may change the shares` `E4 case`
+
+-- The shares add up to exactly 1 under each regime (the shares are those of §§ 1924 to 1936 alone, before § 1371).
+-- J1 to J4: the family of A1 with a survivor in each regime; the survivor's share is 1/4 in each (three stems, § 1931(4) does not apply).
+GIVEN `the regime` IS A `Property regime`
+GIVETH A `Succession case`
+`the A1 family under` MEANS `a case of` `A1 family` (`a spouse under` `the regime`)
+
+#ASSERT `the sum of all shares in` (`the A1 family under` `community of accrued gains`) EQUALS 1
+#ASSERT `the sum of all shares in` (`the A1 family under` `separation of property`) EQUALS 1
+#ASSERT `the sum of all shares in` (`the A1 family under` `community of property`) EQUALS 1
+#ASSERT `the sum of all shares in` (`the A1 family under` `another regime`) EQUALS 1
+#ASSERT `what the heir takes in` "Sam" (`the A1 family under` `separation of property`) EQUALS 1 DIVIDED BY 4
