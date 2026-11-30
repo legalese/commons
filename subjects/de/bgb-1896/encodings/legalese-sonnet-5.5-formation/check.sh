@@ -118,7 +118,12 @@ produced_output() {
 
 expected_failed() {
   case "$1" in
-    # No module of this row is meant to fail: every assertion is expected to be satisfied (NOTES.md section 7; encoding.json `expected_red` is empty).
+    # An independent author's assertions (370, expected answers fixed from the statute text alone before it opened the encoding; NOTES.md section 14).
+    # One fails by design: line 329, case I3, a timely acceptance of an offer whose binding the offeror excluded.
+    # The author expected NOTHING (the text does not say how an unbound offeror gets out); the encoding gives JUST TRUE (fork F13; encoding.json `expected_red`).
+    # The count is what this script compares; the failing line was read from the run's Range line (NOTES.md section 14), because a different failure with the same count would pass here.
+    tests-independent.l4) echo 1 ;;
+    # No other module of this row is meant to fail: every assertion is expected to be satisfied.
     *) echo 0 ;;
   esac
 }

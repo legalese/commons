@@ -1,9 +1,9 @@
 # Source license
 
-The deposited texts for this row are German statutory texts: sections 145 to 157 of the Bürgerliches Gesetzbuch (contract formation) and section 186 (the scope of the rules on counting periods).
+The deposited texts for this row are German statutory texts: sections 145 to 157 of the Bürgerliches Gesetzbuch (contract formation), section 186 (the scope of the rules on counting periods) and section 130 (when a declaration to a person absent takes effect).
 They are deposited and quoted in `../../registers/source-bundle/`:
 
-- `bgb-145` to `bgb-157` and `bgb-186`: Bürgerliches Gesetzbuch (BGB), one file per section (official-site), each from `https://www.gesetze-im-internet.de/bgb/__<n>.html`, where `<n>` is the section number.
+- `bgb-130`, `bgb-145` to `bgb-157` and `bgb-186`: Bürgerliches Gesetzbuch (BGB), one file per section (official-site), each from `https://www.gesetze-im-internet.de/bgb/__<n>.html`, where `<n>` is the section number.
 
 The encoding also quotes sections 187 to 193 of the same Code and reads the metadata file `bgb-stand`; both were deposited by the sibling row of this subject (`../legalese-sonnet-5.5/`) under the same terms and were not fetched again for this row.
 No commentary, no case law and no text from any other site was read or deposited.
@@ -18,7 +18,7 @@ No commentary, no case law and no text from any other site was read or deposited
   So the texts from that site are the site's reading versions, and the Reichsgesetzblatt (the law of 1896) and the Bundesgesetzblatt (the amendments, and the Neubekanntmachung of 2002) are where the law was promulgated.
 - **Terms checked**: 2026-11-30.
 - **Attribution**: Bundesamt für Justiz and juris GmbH, gesetze-im-internet.de, for the consolidated texts. Neither made or checked anything in this row.
-- **The Stand**: the per-norm pages state no Stand line. The one the site states for the whole Code is in `../../registers/source-bundle/bgb-stand.txt`: "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;" and "zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226". It is not a statement about any single section. The XML of the whole Code that the 14 sections of this row were compared with has the same sha256 as the one the Stand file was taken from.
+- **The Stand**: the per-norm pages state no Stand line. The one the site states for the whole Code is in `../../registers/source-bundle/bgb-stand.txt`: "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;" and "zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226". It is not a statement about any single section. The XML of the whole Code that the 15 sections of this row were compared with has the same sha256 as the one the Stand file was taken from.
 
 ## Language
 
