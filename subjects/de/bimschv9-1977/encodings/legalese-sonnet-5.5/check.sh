@@ -52,6 +52,15 @@
 #         L4_MAIN_TIMEOUT  seconds each module may take on the main build (default: 300; 0 = no limit).
 #                    A module that main cannot finish in that time is red: main is the compiler
 #                    that has to read it. Your own l4 is never timed.
+#         L4_F11_READING  a | c                          (default: a; unset prints and behaves as before)
+#                    The reading of fork F11 (NOTES.md) to check. `a` checks DIR as it stands. `c` copies DIR's .l4
+#                    files to a temporary folder, makes ONE edit there, the MEANS line of `the taken reading of fork
+#                    F11` in bis-reading.l4 (it must be present exactly once, or this exits 2), and checks the copy,
+#                    so the checked-in files are never touched. With `c` the expected failures are the second set in
+#                    expected_failed below, and each module's failed assertions must be at the declared LINES, not
+#                    only as many: tests-independent-added.l4 fails 8 assertions under (a) and 8 under (c), and they
+#                    are different eight, which a count cannot tell. The set under (c) is also in encoding.json,
+#                    expected_red_reading_c.
 #
 # Exit status: 0 only when no module has an error other than its expected failed
 # assertions, no assertion refused, each module fails exactly as often as
@@ -96,11 +105,12 @@ kill_tree() { # kill_tree PID: PID and everything it started, children first, qu
   fi
   kill -9 "$1" 2>/dev/null
 }
-mpid="" wd="" mtmp=""
+mpid="" wd="" mtmp="" f11tmp=""
 cleanup() {
   if [ -n "$wd" ]; then kill_tree "$wd"; wd=""; fi
   if [ -n "$mpid" ]; then kill_tree "$mpid"; mpid=""; fi
   if [ -n "$mtmp" ]; then rm -f -- "$mtmp" "$mtmp.timeout"; mtmp=""; fi
+  if [ -n "$f11tmp" ]; then rm -rf -- "$f11tmp"; f11tmp=""; fi
 }
 trap cleanup EXIT
 trap 'cleanup; exit 130' INT
@@ -117,6 +127,7 @@ produced_output() {
 }
 
 expected_failed() {
+  if [ "$F11" = c ]; then expected_failed_c "$1"; return; fi
   case "$1" in
     # tests-red.l4) echo 3 ;;
     # Two assertions of the independent test author's file, left failing on purpose: D13 (fork F2, the end of the check period as an event on its last day)
@@ -131,10 +142,88 @@ expected_failed() {
   esac
 }
 
+# The same table with the switch of fork F11 set to reading (c), VwVfG 31(4): the display ends on its last day.
+# The numbers come from a run, checked by hand against a prediction written before it (NOTES.md, fork F11).
+#   * The eight assertions of tests-independent-added.l4 that state (c) against the plain functions (C06 to C12 and C16) pass, and the eight that state (a) against them, its "alternative S", fail.
+#   * bis-tests-disagreements.l4: K5 second limb states (c) and passes; E4 (fork F9) still fails.
+#   * tests-independent.l4: D13 (fork F2) and J4 (fork F5) are not about the display and do not move.
+#   * The assertions in the other modules that state (a) against the plain functions fail.
+expected_failed_c() {
+  case "$1" in
+    bis-tests-disagreements.l4) echo 1 ;;
+    tests-independent.l4) echo 2 ;;
+    tests-independent-added.l4) echo 8 ;;
+    bis-tests.l4) echo 11 ;;
+    bis-cases-seat.l4) echo 3 ;;
+    bis-cases-seat-objector.l4) echo 5 ;;
+    *) echo 0 ;;
+  esac
+}
+
+# Under (c) the failed assertions must be exactly these lines, in the module as it stands.
+# A line in a frozen file (tests-independent.l4, tests-independent-added.l4) cannot move; the others move only if the module is edited, and then this table is regenerated.
+expected_failed_lines_c() {
+  case "$1" in
+    bis-tests-disagreements.l4) echo "33" ;;
+    tests-independent.l4) echo "221 378" ;;
+    tests-independent-added.l4) echo "218 222 226 230 234 238 242 247" ;;
+    bis-tests.l4) echo "445 446 447 449 467 553 557 560 562 616 649" ;;
+    bis-cases-seat.l4) echo "130 131 229" ;;
+    bis-cases-seat-objector.l4) echo "27 28 30 54 57" ;;
+    *) echo "" ;;
+  esac
+}
+
+# The start line of each failed assertion in one `l4 run` output, sorted, on one line.
+failed_lines() {
+  printf '%s\n' "$1" | awk '
+    function flush() { if (blk ~ /assertion failed|assertion could not be evaluated/ && rng != "") print rng; blk = ""; rng = "" }
+    /^Evaluation\[/ { flush(); stop = 1 }
+    /^File:/ { flush(); stop = 0 }
+    stop { next }
+    /^  Range:/ { split($2, p, ":"); rng = p[1] }
+    { blk = blk "\n" $0 }
+    END { flush() }
+  ' | sort -n | tr '\n' ' ' | sed 's/ $//'
+}
+
 if ! command -v "$L4" >/dev/null 2>&1; then
   echo "check.sh: no l4 binary at '$L4'. Set L4=/path/to/l4 or put l4 on PATH." >&2
   exit 2
 fi
+
+# --- the reading of fork F11 ------------------------------------------------------------------
+# Unset or `a`: nothing happens here, and nothing is printed. `c`: check a copy of DIR with the one definition flipped.
+# HERE stays where it is: fetch-main-l4.sh is found next to this script, not in the copy.
+F11="${L4_F11_READING:-a}"
+case "$F11" in
+  a) ;;
+  c)
+    SRC_DIR="$DIR"
+    SWITCH_FILE="bis-reading.l4"
+    SWITCH_A='`the taken reading of fork F11` MEANS `a display ends on the next working day`'
+    SWITCH_C='`the taken reading of fork F11` MEANS `a display ends on its last day`'
+    [ -f "$SRC_DIR/$SWITCH_FILE" ] || { echo "check.sh: L4_F11_READING=c needs $SWITCH_FILE in $SRC_DIR, and it is not there." >&2; exit 2; }
+    if [ "$(grep -c -x -F -- "$SWITCH_A" "$SRC_DIR/$SWITCH_FILE")" != 1 ]; then
+      echo "check.sh: $SRC_DIR/$SWITCH_FILE must have the line  $SWITCH_A  exactly once (reading (a) set), and it does not." >&2
+      exit 2
+    fi
+    f11tmp="$(mktemp -d "${TMPDIR:-/tmp}/check-f11.XXXXXX")" || { echo "check.sh: cannot make a temporary directory." >&2; exit 2; }
+    cp "$SRC_DIR"/*.l4 "$f11tmp"/ || { echo "check.sh: cannot copy the modules of $SRC_DIR." >&2; exit 2; }
+    # The one edit: rewrite the line, keeping the rest of the file byte for byte.
+    awk -v a="$SWITCH_A" -v c="$SWITCH_C" '$0 == a { print c; next } { print }' "$SRC_DIR/$SWITCH_FILE" > "$f11tmp/$SWITCH_FILE" \
+      || { echo "check.sh: cannot write the flipped $SWITCH_FILE." >&2; exit 2; }
+    # Prove it is the one edit: exactly one line differs, and it is the one we meant.
+    if [ "$(grep -c -x -F -- "$SWITCH_C" "$f11tmp/$SWITCH_FILE")" != 1 ] || [ "$(grep -c -x -F -- "$SWITCH_A" "$f11tmp/$SWITCH_FILE")" != 0 ] \
+       || [ "$(diff "$SRC_DIR/$SWITCH_FILE" "$f11tmp/$SWITCH_FILE" | grep -c '^[<>]')" != 2 ]; then
+      echo "check.sh: the flip of $SWITCH_FILE did not change exactly the one line it should have." >&2
+      exit 2
+    fi
+    DIR="$f11tmp"
+    echo "F11 reading: c (VwVfG 31(4)): the MEANS line of \`the taken reading of fork F11\` in $SWITCH_FILE is flipped in a copy of the directory; the checked-in files are untouched."
+    ;;
+  *) echo "check.sh: L4_F11_READING must be a or c, not '$F11'." >&2; exit 2 ;;
+esac
 
 # --- the main binary, when the target is main --------------------------------------------------
 MAIN="" MAIN_VERSION=""
@@ -212,6 +301,13 @@ for f in "$DIR"/*.l4; do
     exit 2
   fi
   [ $((err - bad)) -eq 0 ] && [ "$ref" -eq 0 ] && [ "$bad" -eq "$exp" ] || status=1
+  if [ "$F11" = c ]; then
+    got_lines="$(failed_lines "$out")"; want_lines="$(expected_failed_lines_c "$m")"
+    if [ "$got_lines" != "$want_lines" ]; then
+      status=1
+      echo "check.sh: $m under reading (c): the failed assertions are at lines '$got_lines' and the declared ones are '$want_lines'." >&2
+    fi
+  fi
   total_err=$((total_err + err)) total_ok=$((total_ok + ok)) total_bad=$((total_bad + bad)) total_ref=$((total_ref + ref)) n=$((n + 1))
   if [ "$TARGET" = main ]; then
     # The same module, the same counting, with the main build. JL4_LIBRARY_PATH is unset for it: a
