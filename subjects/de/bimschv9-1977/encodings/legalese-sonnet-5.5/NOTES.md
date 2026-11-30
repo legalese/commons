@@ -21,13 +21,14 @@ The occurrences that bear on a permit, a notification or a remedy were read in t
 **The weekend and holiday end of a display period (F11) is open; for a one-month display it changes the last day in about a third of cases.**
 Whether a display that ends on a Saturday, Sunday or holiday ends on its last day (VwVfG § 31(4)) or on the next working day (§ 31(3)) is one reading of two, and two independent readers working from the texts deposited took the other way from the encoding: the first for the display of the application (K5), the second for the display of the decision made public (C06 to C12 and C16).
 The encoding keeps § 31(3) as its answer and gives § 31(4) as a twin; the objection period, the earliest day of a hearing and the deemed service of the decision all run from the end of a display, so the other reading moves them too.
+The choice is now one definition, `the taken reading of fork F11` in `bis-reading.l4`, set to (a) by the encoder and not ruled; changing that one line moves every date that is counted from a display, and `L4_F11_READING=c ./check.sh` runs the whole suite that way (fork F11, (f)).
 By hand calculation with the independent calculator (not run in L4; nationwide holidays only), 84 of the 254 working days of 2026 taken as the first day of a one-month display give a last day on a Saturday, Sunday or holiday, and for the two-week display of the decision 7 of the 261 Monday-to-Friday notices of 2026 do.
 Fork F11 and OQ1 lead with it.
 
 The target compiler is `main`, build 98 or later.
 
 The modules, in reading order:
-`bis-nouns.l4` (the facts an applicant states), `bis-periods.l4` (the counting rules of BGB §§ 187 to 193 as VwVfG § 31 applies them, written out), `bis-law-check.l4` (9. BImSchV § 7 with BImSchG § 10a(4)), `bis-law-decision.l4` (the decision period and its extension, BImSchG §§ 10(6a), 10a(6), 16(3), 16b(2), (5), (7) and (8), 19), `bis-law-participation.l4` (consultation, display, objections, hearing, service, electronic conduct), `bis-law-applicant.l4` (the applicant's own periods and the early start), `bis-seat.l4` (the applicant's seat: 54 exported questions), `bis-seat-objector.l4` (the objector's seat: 7 exported questions), `bis-tests.l4` (354 assertions), `bis-cases-seat.l4` (129) and `bis-cases-seat-objector.l4` (26), `tests-independent.l4` (153 assertions by an independent author; 2 fail on purpose) `bis-tests-disagreements.l4` (2 assertions, both fail on purpose) and `tests-independent-added.l4` (135 assertions by a second independent author; 8 fail on purpose).
+`bis-nouns.l4` (the facts an applicant states), `bis-periods.l4` (the counting rules of BGB §§ 187 to 193 as VwVfG § 31 applies them, written out), `bis-law-check.l4` (9. BImSchV § 7 with BImSchG § 10a(4)), `bis-law-decision.l4` (the decision period and its extension, BImSchG §§ 10(6a), 10a(6), 16(3), 16b(2), (5), (7) and (8), 19), `bis-reading.l4` (the one definition that decides fork F11), `bis-law-participation.l4` (consultation, display, objections, hearing, service, electronic conduct), `bis-law-from-display.l4` (six dates that depend on the end of the objection period, counted from the first day of display so that they follow the switch), `bis-law-applicant.l4` (the applicant's own periods and the early start), `bis-seat.l4` (the applicant's seat: 54 exported questions), `bis-seat-objector.l4` (the objector's seat: 7 exported questions), `bis-tests.l4` (354 assertions), `bis-cases-seat.l4` (129) and `bis-cases-seat-objector.l4` (26), `tests-independent.l4` (153 assertions by an independent author; 2 fail on purpose) `bis-tests-disagreements.l4` (2 assertions, both fail on purpose) and `tests-independent-added.l4` (135 assertions by a second independent author; 8 fail on purpose), and `bis-tests-f11-switch.l4` (826 assertions that hold under either reading of fork F11).
 
 ## Seat
 
@@ -126,7 +127,7 @@ The deferred rows are time limits that the texts deposited do not give or that l
 | § 10(1) | Genehmigungsverfahren: application, supplements | inert | sentence 3: the applicant supplements "innerhalb einer angemessenen Frist" on request: the period is set by the authority (input of `bis-law-applicant.l4`) |
 | § 10(1a), (2) | Bericht über den Ausgangszustand; Geheimhaltung | out-of-scope | content of the documents |
 | § 10(3) sentence 1 | notice on the website once the documents are complete | inert | the notice date is an input |
-| § 10(3) sentence 2 | display for one month | encoded | `the last day of display`; its twin on the reading of VwVfG § 31(4): `the last day of display, ending on its last day even on a weekend or holiday` (fork F11) |
+| § 10(3) sentence 2 | display for one month | encoded | `the last day of display`, which follows the switch of fork F11, with its pinned reading (a), `the last day of display, rolling to the next working day`; its twin on the reading of VwVfG § 31(4): `the last day of display, ending on its last day even on a weekend or holiday` (fork F11) |
 | § 10(3) sentences 3 to 7 | how the documents are made available | out-of-scope | no period |
 | § 10(3) sentence 8 | objections until two weeks after the display (one month for an IED plant) | encoded | `the objection period ends on` |
 | § 10(3) sentences 9 and 10 | preclusion; objections on private-law titles | encoded | `what becomes of the objection` |
@@ -141,8 +142,8 @@ The deferred rows are time limits that the texts deposited do not give or that l
 | § 10(6) | hearing on the applicant's application; online consultation of at least a week | encoded | `the earliest day of a hearing`, `the online consultation period is at least a week`, `a hearing on the objections can be held` (the procedure and the application) and `a hearing on the objections can be held on`, which also asks for an objection made in time and a day after the objection period |
 | § 10(6a) | decision period: seven months, three in the simplified procedure, one extension, further extension, overrun | encoded | `the months of the decision period`, `the first extension counts`, `the further extension counts`, `the decision period ends on`, `the decision period has been overrun by`, `a further extension counts, for the special period or another`, `the decision period ends, before any extension, on, the end of the check period counted as an event` |
 | § 10(7) | service of the decision | encoded | sentence 2 only: from 1 January 2028 electronically (`the decision must be served on the applicant electronically`); the function takes no procedure, although § 19(2) disapplies "Absatz ... 7 Satz 2 und 3" in the simplified procedure, because that cross-reference looks stale; its twin `the decision must be served on the applicant electronically, the cross-reference of section 19(2) read as printed` gives the other reading (fork F28); which date is tested against 1 January 2028, the day of service or the date of the decision, is fork F30 |
-| § 10(8) sentence 3 | the decision made public lies open for two weeks from the day after the notice | encoded | `the display of the decision made public ends on`, `the first day of display of the decision made public`, and its twin on the reading of VwVfG § 31(4): `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` (fork F11) |
-| § 10(8) sentence 10 | deemed service on third parties at the end of the display | encoded | `the decision counts as served on third parties who made no objection on`, and `... , for the application`, which answers NOTHING in the simplified procedure (fork F28); the twins on the unmoved display, `... on, the display ending on its last day even on a weekend or holiday`, alone and `... , for the application, ...` (fork F11) |
+| § 10(8) sentence 3 | the decision made public lies open for two weeks from the day after the notice | encoded | `the display of the decision made public ends on`, which follows the switch of fork F11, with its pinned reading (a), `the display of the decision made public ends on, rolling to the next working day`, `the first day of display of the decision made public`, and its twin on the reading of VwVfG § 31(4): `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` (fork F11) |
+| § 10(8) sentence 10 | deemed service on third parties at the end of the display | encoded | `the decision counts as served on third parties who made no objection on`, which calls the display function and so follows the switch of fork F11, and `... , for the application`, which answers NOTHING in the simplified procedure (fork F28); the pinned reading (a) of each, `... on, the display rolling to the next working day`; the twins on the unmoved display, `... on, the display ending on its last day even on a weekend or holiday`, alone and `... , for the application, ...` (fork F11) |
 | § 10(8) sentence 9 | what the notice must state | inert | content of the notice; it refers to a request "nach Satz 11" |
 | § 10(8) sentence 11 | a person who made an objection may ask for the decision and its reasons after the notice until the Widerspruchsfrist ends | encoded | `the decision and its reasons may be asked for on`; the last day of the Widerspruchsfrist is an input, because its length and start are not in the texts deposited (scenarios E01 to E05, E07); false in the simplified procedure, where § 19(3) sentence 3 applies "Satz 2 bis 9" and not sentence 11 (fork F28) |
 | the Widerspruchsfrist of § 10(8) sentence 11 | its length and start | deferred | a period of the law on remedies, which is not deposited; scenario E06 of the second independent pass expected a date from knowledge outside the deposit, and nothing asserts it |
@@ -468,6 +469,8 @@ Scenarios the independent author could not write against the encoding's inputs, 
 | D35 | BImSchG § 19(4) sentence 3 | modelled | `a person may object in the procedure that section 19(4) forces`; whether an association meets § 3(1) or § 2(2) UmwRG, which is not deposited, is an input |
 | E01 to E05, E07 | BImSchG § 10(8) sentence 11 | modelled with an input | the last day of the Widerspruchsfrist is an input; false in the simplified procedure |
 | E06 | BImSchG § 10(8) sentence 11 | not modelled | the author's date comes from a period of the law on remedies, which is not deposited; nothing asserts it |
+| the switch of fork F11 and the functions that take the last day of the objection period | BImSchG § 10(3), (6); 9. BImSchV §§ 14(2), 20(1) and (1a) | follow the switch only through `bis-law-from-display.l4` | `what becomes of the objection`, `the statement of a consulted authority is left out of account`, `the earliest day of a hearing`, `the summary presentation is to be drawn up if possible by`, `the summary presentation is owed, and its target day is` and `a hearing on the objections can be held on` take that last day as an input, so they do not move when the switch does; the functions of `bis-law-from-display.l4` take the first day of display instead; the seat questions on them (`from what day can a hearing be held`, `by when is the summary presentation to be drawn up if possible`, `is a summary presentation owed for my plant and by when`, `can a hearing on the objections be held on the day I have in mind`, `what becomes of my objection`) still take the last day, and no seat question exposes the composed functions |
+| the text of the exported questions that call the plain display functions | BImSchG § 10(3) and (8); VwVfG § 31(3) | description states reading (a) | `on what date does the display end`, `on what date does the objection period end`, `on what date does the decision count as served on third parties` (alone and in `my procedure`), `until what date does the decision made public lie open`, `until what date can I object` and `until what date do the documents lie open for me` follow the switch, and their `@export` descriptions say that a last day on a weekend or holiday moves to the next working day; with the switch at (c) the answers are (c) and the descriptions are not changed |
 
 The fork register has four entries for what the independent pass showed and the first register did not cover: F23 (A9, the two days of receipt), F24 (H8, an objection before the display opens, which the encoding hears), F25 (E18, the duty for a change permit) and F26 (D7, a request made after the check period ran out).
 Three more came from the review of 2026-11-29: F27 (the 48 months of a complete replacement), F28 (the simplified procedure and the decision made public) and F29 (Werktage in § 16b(5)).
@@ -475,11 +478,11 @@ Two came from the second independent pass: F30 (the date tested against 1 Januar
 
 ## Checks run
 
-`./check.sh` in this folder, target `main`, on 2026-11-29, after the second independent pass.
+`./check.sh` in this folder, target `main`, on 2026-11-30, after fork F11 became one switch (`bis-reading.l4`); the 2026-11-29 runs, for 14 modules, are in the git history of this file.
 The `l4` used is `l4 --version` = `dev` (sha256 247377a643a185ea8fb1dee4de9b0266621fc6df622f182a3f1e957338d66b69); `XDG_DATA_HOME` pointed at an empty folder and `JL4_LIBRARY_PATH` was unset.
 Earlier runs are in the git history of this file; the numbers below replace them.
 
-Run 1: held to build 98, the minimum for target `main` (`L4_MAIN_BUILD=98`, no `L4_MAIN`):
+Run 1: held to build 98, the minimum for target `main` (`L4_MAIN_BUILD=98`, no `L4_MAIN`), with the switch at reading (a), the reading taken (the default):
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
@@ -490,21 +493,24 @@ bis-cases-seat.l4                              0       129       0        0     
 bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
 bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
+bis-law-from-display.l4                        0         0       0        0         0 |      0         0       0        0  same
 bis-law-participation.l4                       0         0       0        0         0 |      0         0       0        0  same
 bis-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
 bis-periods.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-reading.l4                                 0         0       0        0         0 |      0         0       0        0  same
 bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
 bis-tests-disagreements.l4                     2         0       2        0         2 |      2         0       2        0  same
+bis-tests-f11-switch.l4                        0       826       0        0         0 |      0       826       0        0  same
 bis-tests.l4                                   0       354       0        0         0 |      0       354       0        0  same
 tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
 tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
-TOTAL (14 modules)                            12       787      12        0           |     12       787      12        0
+TOTAL (17 modules)                            12      1613      12        0           |     12      1613      12        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-Run 2: with the newest `main` build the script fetches (`L4_MAIN` and `L4_MAIN_BUILD` unset):
+Run 2: held to build 112 (`L4_MAIN_BUILD=112`; on 2026-11-29 this run left `L4_MAIN_BUILD` unset and fetched the newest main build, which was 112):
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
@@ -515,27 +521,66 @@ bis-cases-seat.l4                              0       129       0        0     
 bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
 bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
+bis-law-from-display.l4                        0         0       0        0         0 |      0         0       0        0  same
 bis-law-participation.l4                       0         0       0        0         0 |      0         0       0        0  same
 bis-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
 bis-periods.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-reading.l4                                 0         0       0        0         0 |      0         0       0        0  same
 bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
 bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
 bis-tests-disagreements.l4                     2         0       2        0         2 |      2         0       2        0  same
+bis-tests-f11-switch.l4                        0       826       0        0         0 |      0       826       0        0  same
 bis-tests.l4                                   0       354       0        0         0 |      0       354       0        0  same
 tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
 tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
-TOTAL (14 modules)                            12       787      12        0           |     12       787      12        0
+TOTAL (17 modules)                            12      1613      12        0           |     12      1613      12        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-Reading the numbers: 14 modules, 787 assertions satisfied and 12 failed, 0 refused, on both builds; the 12 failed are the 12 expected ones and no others.
-`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed, `bis-tests-disagreements.l4` has 2 assertions, both failed, and `tests-independent-added.l4` has 135 assertions, 127 satisfied and 8 failed; the 2 error diagnostics of the first and the 8 of the third are those failed assertions, the `expected` column says 2, 2 and 8, from `expected_failed` in `check.sh`, and the exit status is 0 in both runs.
+Run 3: the same script with the switch at reading (c), `L4_F11_READING=c`, held to build 98 (not run with build 112):
+
+```
+F11 reading: c (VwVfG 31(4)): the MEANS line of `the taken reading of fork F11` in bis-reading.l4 is flipped in a copy of the directory; the checked-in files are untouched.
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.98 (main, 7689b0d, 2026-10-19)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+bis-cases-seat-objector.l4                     5        21       5        0         5 |      5        21       5        0  same
+bis-cases-seat.l4                              3       126       3        0         3 |      3       126       3        0  same
+bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
+bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
+bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
+bis-law-from-display.l4                        0         0       0        0         0 |      0         0       0        0  same
+bis-law-participation.l4                       0         0       0        0         0 |      0         0       0        0  same
+bis-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
+bis-periods.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-reading.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
+bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
+bis-tests-disagreements.l4                     1         1       1        0         1 |      1         1       1        0  same
+bis-tests-f11-switch.l4                        0       826       0        0         0 |      0       826       0        0  same
+bis-tests.l4                                  11       343      11        0        11 |     11       343      11        0  same
+tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
+tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
+TOTAL (17 modules)                            30      1595      30        0           |     30      1595      30        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
+Reading the numbers: with the switch at (a), 17 modules, 1613 assertions satisfied and 12 failed, 0 refused, on both builds; the 12 failed are the 12 expected ones and no others, and they are the 12 of the 14-module run.
+`bis-tests-f11-switch.l4` has 826 assertions, all satisfied; the other 787 satisfied are the 787 of the 14-module run.
+`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed, `bis-tests-disagreements.l4` has 2 assertions, both failed, and `tests-independent-added.l4` has 135 assertions, 127 satisfied and 8 failed; the 2 error diagnostics of the first and the 8 of the third are those failed assertions, the `expected` column says 2, 2 and 8, from `expected_failed` in `check.sh`, and the exit status is 0 in the three runs.
 `bis-tests.l4` has 354 assertions, `bis-cases-seat.l4` 129 and `bis-cases-seat-objector.l4` 26.
-`python3 -I srcrefs.py check --strict` on `bis-periods.l4`, `bis-law-check.l4`, `bis-law-decision.l4`, `bis-law-participation.l4` and `bis-law-applicant.l4`: 0 problems in each (12, 16, 42, 46 and 6 quote lines).
-`l4 check` on each of the 14 modules of the encoding printed `Check succeeded.`, and a case-insensitive search of each output for `warning` found none.
+Run 3 reads: 17 modules, 1595 satisfied and 30 failed, 0 refused, on both builds; the 30 failed are the 30 declared in `expected_failed_c` of `check.sh` and in `expected_red_reading_c` of `encoding.json`, and the script also checked that each module's failed assertions are at the declared lines (it prints a line on stderr if not; it printed none).
+It is the same 1625 assertions as Run 1, 1613 + 12.
+The first line of Run 3, which only a run with the variable set prints, says that the flip happened in a copy; the checked-in `bis-reading.l4` was not changed.
+`python3 -I srcrefs.py check --strict` on `bis-periods.l4`, `bis-law-check.l4`, `bis-law-decision.l4`, `bis-law-participation.l4`, `bis-law-applicant.l4`, `bis-law-from-display.l4` and `bis-reading.l4`: 0 problems in each (12, 16, 42, 54, 6, 0 and 0 quote lines; the two new modules quote no source, because no new law is stated in them).
+`l4 check` on each of the 17 modules of the encoding printed `Check succeeded.`, and a case-insensitive search of each output for `warning` found none.
 The check does not see a different trace outcome; the encoding has no regulative rule and no `#TRACE`.
-`registers/fork-register.json` validates with `register-validate.mjs fork-register` (17 rules checked, 2 skipped for want of peer files).
+`registers/fork-register.json` validates with `register-validate.mjs fork-register` (17 rules checked, 2 skipped for want of peer files), rerun on 2026-11-30 after the F11 entry gained the switch.
+Does `bis-tests-f11-switch.l4` bite?
+Seven mutations of a scratch copy of the modules were run against it on 2026-11-30, under reading (a) and under reading (c): the two branches of `the display of the decision made public ends on` swapped (42 assertions failed under each reading); `the decision counts as served on third parties who made no objection on` given back its own count of the weeks, as it was before the switch (0 failed under (a), 21 under (c)); `the earliest day of a hearing, counting from the first day of display` built on the pinned reading (a) objection period (0 and 14); `the objection period ends on` counting from the pinned reading (a) display (0 and 108); the hearing function of `bis-law-from-display.l4` given the first day of display where it needs the last day of the objection period (28 and 14); the (a) branch of `the last day of display` returning the twin (130 failed under (a), 0 under (c), which is why both readings are run); and, under (c) only, `the last day of display` ignoring the switch altogether (130 failed, the exit status was 1, and the line check of `check.sh` reported five modules, the new one among them, whose failed assertions were not at the declared lines).
+The mutations were made to a scratch copy, deleted afterwards, and the deposited modules were not touched.
 
 ## Fork register
 
@@ -611,6 +656,32 @@ Both are asserted in `bis-tests.l4`, section K, and asked in the seat as two que
 The twins that give (c) are `the last day of display, ending on its last day even on a weekend or holiday`, `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` and `the decision counts as served on third parties who made no objection on, the display ending on its last day even on a weekend or holiday`.
 A notice on Saturday 7 March 2026 gives the decision's display an end on Saturday 21 March under (c) and on Monday 23 March under (a), and the deemed service falls on the same day.
 Of the 254 working days of 2026 taken as the first day of a one-month display, 84 give a last day on a Saturday, Sunday or holiday (hand calculation with the independent calculator, not run in L4; nationwide holidays only), and the objection period then runs from the moved day under (a) and from the unmoved one under (c).
+(f) The choice is now one definition, so that every date counted from a display follows one reading and either reading can be run against the whole suite.
+`the taken reading of fork F11` in `bis-reading.l4` is the one line to change.
+It is set to (a), `a display ends on the next working day`, taken by the encoder; not ruled.
+The other value is `a display ends on its last day`, reading (c).
+The construct was probed before it was used: a type of two constructors, a definition with no inputs that returns one of them, and an IF on it in a second module that imports it by its hyphenated name, with the calling function written before the function it calls, type-checks and gives the same answers with my `l4` and with main builds 98 and 112, for either constructor (2026-11-30).
+What follows the switch, in `bis-law-participation.l4`: `the last day of display` and `the display of the decision made public ends on` keep their names and inputs and choose between a pinned reading (a) function (`the last day of display, rolling to the next working day`, `the display of the decision made public ends on, rolling to the next working day`, which hold the bodies the plain functions had) and the twins of reading (c), which are unchanged.
+`the objection period ends on` and `the decision counts as served on third parties who made no objection on, for the application` call those two functions and follow with no edit.
+`the decision counts as served on third parties who made no objection on` did not follow: its body counted the two weeks itself and never called the display function, and a reading of what each function calls found it; it now calls `the display of the decision made public ends on`.
+The pinned reading (a) of the objection period, of the deemed service and of its wrapper are `the objection period ends on, the display rolling to the next working day`, `the decision counts as served on third parties who made no objection on, the display rolling to the next working day` and the same with `, for the application,` before the last clause; each plain function is tested against the pinned function of the reading taken.
+The exported questions that call those functions follow too: `on what date does the display end`, `on what date does the objection period end`, `on what date does the decision count as served on third parties` (alone and `in my procedure`), `until what date does the decision made public lie open`, `until what date can I object` and `until what date do the documents lie open for me`.
+What does not follow it: the pinned functions and the twins, which are the two oracles; and six functions that take the last day of the objection period as an input, so that the date they use is whatever the caller passes: `what becomes of the objection` (the objection in time), `the statement of a consulted authority is left out of account` (the statement arrives after the end), `the earliest day of a hearing`, `the summary presentation is to be drawn up if possible by` and `the summary presentation is owed, and its target day is` (the 9. BImSchV § 20(1a) target and its "owed" wrapper), and `a hearing on the objections can be held on` in `bis-law-decision.l4`, with the five seat questions that wrap them (`what becomes of my objection`, `from what day can a hearing be held`, `by when is the summary presentation to be drawn up if possible`, `is a summary presentation owed for my plant and by when`, `can a hearing on the objections be held on the day I have in mind`).
+They are found by a search of every module of the encoding for a parameter named `the last day of the objection period`; `bis-seat.l4` and `bis-seat-objector.l4` hold the five wrappers, and `bis-law-applicant.l4` holds none.
+`bis-law-from-display.l4` adds six functions, one for each, that start from the first day of display, the Industrial Emissions Directive flag and the holidays, call `the objection period ends on`, and then call the existing function; the existing functions and their inputs are unchanged, and no seat question calls the new ones.
+With a hearing the summary day is counted from the hearing, so `the summary presentation is to be drawn up if possible by, counting from the first day of display` does not change with the reading when a hearing was held.
+The other forks that count a period are not touched: F27 (the weekend roll of the 48 months of BImSchG § 16b(2) is its own reading), F29 (whether a Saturday counts in the working days of § 16b(5)), F4 (whether an extension counts from the rolled end) and F2 (event or beginning of a day); the switch governs F11 only.
+The `@export` descriptions of the questions that follow the switch still say that a last day on a weekend or holiday moves to the next working day; with the switch at (c) their answers are (c) and the descriptions are not changed (a row in "What is not modelled").
+To run the suite on the other reading: `L4_F11_READING=c ./check.sh`.
+It copies the `.l4` files to a temporary folder, rewrites the one MEANS line of `bis-reading.l4` there, and checks the copy; if that line is not present exactly once, or the rewrite changes more than that line, it stops with status 2, and with the variable unset it does and prints what it did before.
+Under (c) the suite is not green by construction, because `bis-tests.l4`, `bis-cases-seat.l4` and `bis-cases-seat-objector.l4` state (a) against the plain functions and `tests-independent-added.l4` states both; the failures expected are declared in `check.sh` (`expected_failed_c`, with the line of every failed assertion, since 8 assertions of `tests-independent-added.l4` fail under each reading and they are not the same eight) and in `encoding.json` (`expected_red_reading_c`).
+Under (c) the numbers are 30 failed and 1595 satisfied, 0 refused, on my `l4` and on main build 98 (the full output is under "Checks run"): `bis-tests-f11-switch.l4` holds all 826, the eight assertions of `tests-independent-added.l4` that state (c) (C06 to C12, C16) pass and its eight "alternative S" assertions that state (a) fail, K5 second limb in `bis-tests-disagreements.l4` passes and E4 still fails, D13 and J4 of `tests-independent.l4` do not move, and 11 assertions of `bis-tests.l4`, 3 of `bis-cases-seat.l4` and 5 of `bis-cases-seat-objector.l4` that state (a) against a plain function fail.
+The prediction of those numbers was written down before the run, from a calendar written in another language that evaluated every assertion naming a function that follows the switch; it was one assertion short, because it looked for the seat question `on what date does the objection period end` under a wrong name and so did not see `bis-cases-seat.l4` line 131, and every other line matched.
+`bis-tests-f11-switch.l4` holds under either reading, and it compares the plain functions with the pinned function of the reading taken: a grid of 14 first days of display of the application (last day on a weekday, a Saturday, a Sunday, a holiday, a holiday that is also a Saturday, and a month end with no 31st), 11 notices of the decision made public (among them Saturday 7 March 2026 and Monday 11 May 2026, Whit Monday 25 May 2026), the objection period with and without the Industrial Emissions Directive, and the six dependents.
+Every dependent changes between the two readings on at least one row: for a display from Thursday 5 March 2026 outside the Directive the display ends Tuesday 7 April under (a) and Saturday 4 April under (c), the objection period Tuesday 21 April and Monday 20 April, the earliest day of a hearing Wednesday 22 April and Tuesday 21 April, and the summary target Thursday 21 May and Wednesday 20 May.
+On Tuesday 21 April an objection is heard under (a) and excluded under (c), a statement of a consulted authority is not left out of account under (a) and is under (c), and a hearing cannot be held under (a) and can under (c).
+Where the weekend or a holiday absorbs the difference, the grid says so: a Saturday or Sunday last day gives the same two-week objection period under both readings, and a display from Thursday 1 January 2026 gives different display ends and the same objection period.
+Only the summary target with a hearing never changes, which is by design: it is counted from the hearing.
 
 **F12. "soll" in § 20(2) sentence 2 and § 20(1) sentence 2.**
 (a) A rule with room for atypical cases, so the answer is "must unless atypical" and whether the case is atypical is stated by the caller; taken.
