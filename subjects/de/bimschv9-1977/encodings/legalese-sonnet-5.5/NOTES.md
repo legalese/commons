@@ -539,7 +539,7 @@ TOTAL (17 modules)                            12      1613      12        0     
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-Run 3: the same script with the switch at reading (c), `L4_F11_READING=c`, held to build 98 (not run with build 112):
+Run 3: the same script with the switch at reading (c), `L4_F11_READING=c`, held to build 98:
 
 ```
 F11 reading: c (VwVfG 31(4)): the MEANS line of `the taken reading of fork F11` in bis-reading.l4 is flipped in a copy of the directory; the checked-in files are untouched.
@@ -568,13 +568,42 @@ TOTAL (17 modules)                            30      1595      30        0     
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
+Run 4: the same as Run 3, held to build 112:
+
+```
+F11 reading: c (VwVfG 31(4)): the MEANS line of `the taken reading of fork F11` in bis-reading.l4 is flipped in a copy of the directory; the checked-in files are untouched.
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+bis-cases-seat-objector.l4                     5        21       5        0         5 |      5        21       5        0  same
+bis-cases-seat.l4                              3       126       3        0         3 |      3       126       3        0  same
+bis-law-applicant.l4                           0         0       0        0         0 |      0         0       0        0  same
+bis-law-check.l4                               0         0       0        0         0 |      0         0       0        0  same
+bis-law-decision.l4                            0         0       0        0         0 |      0         0       0        0  same
+bis-law-from-display.l4                        0         0       0        0         0 |      0         0       0        0  same
+bis-law-participation.l4                       0         0       0        0         0 |      0         0       0        0  same
+bis-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
+bis-periods.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-reading.l4                                 0         0       0        0         0 |      0         0       0        0  same
+bis-seat-objector.l4                           0         0       0        0         0 |      0         0       0        0  same
+bis-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
+bis-tests-disagreements.l4                     1         1       1        0         1 |      1         1       1        0  same
+bis-tests-f11-switch.l4                        0       826       0        0         0 |      0       826       0        0  same
+bis-tests.l4                                  11       343      11        0        11 |     11       343      11        0  same
+tests-independent-added.l4                     8       127       8        0         8 |      8       127       8        0  same
+tests-independent.l4                           2       151       2        0         2 |      2       151       2        0  same
+TOTAL (17 modules)                            30      1595      30        0           |     30      1595      30        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
 Reading the numbers: with the switch at (a), 17 modules, 1613 assertions satisfied and 12 failed, 0 refused, on both builds; the 12 failed are the 12 expected ones and no others, and they are the 12 of the 14-module run.
 `bis-tests-f11-switch.l4` has 826 assertions, all satisfied; the other 787 satisfied are the 787 of the 14-module run.
-`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed, `bis-tests-disagreements.l4` has 2 assertions, both failed, and `tests-independent-added.l4` has 135 assertions, 127 satisfied and 8 failed; the 2 error diagnostics of the first and the 8 of the third are those failed assertions, the `expected` column says 2, 2 and 8, from `expected_failed` in `check.sh`, and the exit status is 0 in the three runs.
+`tests-independent.l4` has 153 assertions, 151 satisfied and 2 failed, `bis-tests-disagreements.l4` has 2 assertions, both failed, and `tests-independent-added.l4` has 135 assertions, 127 satisfied and 8 failed; the 2 error diagnostics of the first and the 8 of the third are those failed assertions, the `expected` column says 2, 2 and 8, from `expected_failed` in `check.sh`, and the exit status is 0 in the four runs.
 `bis-tests.l4` has 354 assertions, `bis-cases-seat.l4` 129 and `bis-cases-seat-objector.l4` 26.
-Run 3 reads: 17 modules, 1595 satisfied and 30 failed, 0 refused, on both builds; the 30 failed are the 30 declared in `expected_failed_c` of `check.sh` and in `expected_red_reading_c` of `encoding.json`, and the script also checked that each module's failed assertions are at the declared lines (it prints a line on stderr if not; it printed none).
-It is the same 1625 assertions as Run 1, 1613 + 12.
-The first line of Run 3, which only a run with the variable set prints, says that the flip happened in a copy; the checked-in `bis-reading.l4` was not changed.
+Runs 3 and 4 read: 17 modules, 1595 satisfied and 30 failed, 0 refused, on my `l4` and on the main build, at the same lines on 98 and on 112 (a raw `l4 run` of the six modules with failures, on my `l4` and on both main builds, gave the same line list); the 30 failed are the 30 declared in `expected_failed_c` of `check.sh` and in `expected_red_reading_c` of `encoding.json`, and the script also checked that each module's failed assertions are at the declared lines (it prints a line on stderr if not; it printed none).
+It is the same 1625 assertions as Run 1, 1613 + 12 and 1595 + 30.
+The first line of Runs 3 and 4, which only a run with the variable set prints, says that the flip happened in a copy; the checked-in `bis-reading.l4` was not changed.
 `python3 -I srcrefs.py check --strict` on `bis-periods.l4`, `bis-law-check.l4`, `bis-law-decision.l4`, `bis-law-participation.l4`, `bis-law-applicant.l4`, `bis-law-from-display.l4` and `bis-reading.l4`: 0 problems in each (12, 16, 42, 54, 6, 0 and 0 quote lines; the two new modules quote no source, because no new law is stated in them).
 `l4 check` on each of the 17 modules of the encoding printed `Check succeeded.`, and a case-insensitive search of each output for `warning` found none.
 The check does not see a different trace outcome; the encoding has no regulative rule and no `#TRACE`.
@@ -677,7 +706,7 @@ One comment above the first twin in `bis-law-participation.l4`, which said that 
 To run the suite on the other reading: `L4_F11_READING=c ./check.sh`.
 It copies the `.l4` files to a temporary folder, rewrites the one MEANS line of `bis-reading.l4` there, and checks the copy; if that line is not present exactly once, or the rewrite changes more than that line, it stops with status 2, and with the variable unset it does and prints what it did before.
 Under (c) the suite is not green by construction, because `bis-tests.l4`, `bis-cases-seat.l4` and `bis-cases-seat-objector.l4` state (a) against the plain functions and `tests-independent-added.l4` states both; the failures expected are declared in `check.sh` (`expected_failed_c`, with the line of every failed assertion, since 8 assertions of `tests-independent-added.l4` fail under each reading and they are not the same eight) and in `encoding.json` (`expected_red_reading_c`).
-Under (c) the numbers are 30 failed and 1595 satisfied, 0 refused, on my `l4` and on main build 98 (the full output is under "Checks run"): `bis-tests-f11-switch.l4` holds all 826, the eight assertions of `tests-independent-added.l4` that state (c) (C06 to C12, C16) pass and its eight "alternative S" assertions that state (a) fail, K5 second limb in `bis-tests-disagreements.l4` passes and E4 still fails, D13 and J4 of `tests-independent.l4` do not move, and 11 assertions of `bis-tests.l4`, 3 of `bis-cases-seat.l4` and 5 of `bis-cases-seat-objector.l4` that state (a) against a plain function fail.
+Under (c) the numbers are 30 failed and 1595 satisfied, 0 refused, on my `l4` and on main builds 98 and 112 (the full output is under "Checks run"): `bis-tests-f11-switch.l4` holds all 826, the eight assertions of `tests-independent-added.l4` that state (c) (C06 to C12, C16) pass and its eight "alternative S" assertions that state (a) fail, K5 second limb in `bis-tests-disagreements.l4` passes and E4 still fails, D13 and J4 of `tests-independent.l4` do not move, and 11 assertions of `bis-tests.l4`, 3 of `bis-cases-seat.l4` and 5 of `bis-cases-seat-objector.l4` that state (a) against a plain function fail.
 The prediction of those numbers was written down before the run, from a calendar written in another language that evaluated every assertion naming a function that follows the switch; it was one assertion short, because it looked for the seat question `on what date does the objection period end` under a wrong name and so did not see `bis-cases-seat.l4` line 131, and every other line matched.
 `bis-tests-f11-switch.l4` holds under either reading, and it compares the plain functions with the pinned function of the reading taken: a grid of 14 first days of display of the application (last day on a weekday, a Saturday, a Sunday, a holiday, a holiday that is also a Saturday, and a month end with no 31st), 11 notices of the decision made public (among them Saturday 7 March 2026 and Monday 11 May 2026, Whit Monday 25 May 2026), the objection period with and without the Industrial Emissions Directive, and the six dependents.
 Every dependent changes between the two readings on at least one row: for a display from Thursday 5 March 2026 outside the Directive the display ends Tuesday 7 April under (a) and Saturday 4 April under (c), the objection period Tuesday 21 April and Monday 20 April, the earliest day of a hearing Wednesday 22 April and Tuesday 21 April, and the summary target Thursday 21 May and Wednesday 20 May.
