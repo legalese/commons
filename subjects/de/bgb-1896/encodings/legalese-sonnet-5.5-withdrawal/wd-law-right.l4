@@ -1,0 +1,510 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-nouns`
+IMPORT `vj-law-fristen`
+IMPORT `wd-nouns`
+
+-- The right of withdrawal and its period: BGB § 355(1) and (2), § 356, § 356a, § 356b, § 356c, § 356d, § 356e (Buch 2, Abschnitt 3, Titel 1, Untertitel 2, up to the consequences).
+-- For one contract this module answers: when the period begins, when its ordinary last day is, when the right ends at the latest, whether a declaration sent on a given day is in time, and whether the business's performance has ended the right early.
+-- Dates are `Date day month year`. A "last day" is the day at the end of which the period expires (§ 188). The calendar counting is the copied module `vj-law-fristen` (BGB §§ 187 to 193, from the limitation row), unchanged.
+-- Where an answer is a date that may not exist yet, it is a `MAYBE DATE`: NOTHING says "no such day can be named now" (the period has not begun, or no outer limit applies, or the day depends on an event that has not happened).
+-- Target compiler: main (build 98 or later). Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+
+§ `Small helpers on dates`
+
+GIVEN a IS A DATE
+      b IS A DATE
+GIVETH A DATE
+`the later of two withdrawal days` MEANS IF a AT LEAST b THEN a ELSE b
+
+GIVEN a IS A DATE
+      b IS A DATE
+GIVETH A DATE
+`the earlier of two withdrawal days` MEANS IF a AT MOST b THEN a ELSE b
+
+-- Both days are needed: if either is missing there is no day.
+GIVEN a IS A MAYBE DATE
+      b IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`the later of two required days` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN
+        CONSIDER b
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST y THEN JUST (`the later of two withdrawal days` x y)
+
+-- Either day will do: the earlier of those that exist.
+GIVEN a IS A MAYBE DATE
+      b IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`the earlier of two withdrawal days where there are any` MEANS
+    CONSIDER a
+    WHEN NOTHING THEN b
+    WHEN JUST x THEN
+        CONSIDER b
+        WHEN NOTHING THEN JUST x
+        WHEN JUST y THEN JUST (`the earlier of two withdrawal days` x y)
+
+GIVEN days IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the earliest of the days` MEANS
+    CONSIDER days
+    WHEN EMPTY THEN NOTHING
+    WHEN x FOLLOWED BY rest THEN
+        CONSIDER `the earliest of the days` rest
+        WHEN NOTHING THEN JUST x
+        WHEN JUST y THEN JUST (`the earlier of two withdrawal days` x y)
+
+GIVEN days IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the latest of the days` MEANS
+    CONSIDER days
+    WHEN EMPTY THEN NOTHING
+    WHEN x FOLLOWED BY rest THEN
+        CONSIDER `the latest of the days` rest
+        WHEN NOTHING THEN JUST x
+        WHEN JUST y THEN JUST (`the later of two withdrawal days` x y)
+
+GIVEN days IS A LIST OF MAYBE DATE
+GIVETH A MAYBE DATE
+`the earliest day that is given` MEANS
+    CONSIDER days
+    WHEN EMPTY THEN NOTHING
+    WHEN x FOLLOWED BY rest THEN `the earlier of two withdrawal days where there are any` x (`the earliest day that is given` rest)
+
+GIVEN condition IS A BOOLEAN
+      day IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`this day, if the condition holds` MEANS IF condition THEN day ELSE NOTHING
+
+§ `§ 355(1): the declaration`
+
+-- src:bgb-355:2 | (1) Wird einem Verbraucher durch Gesetz ein Widerrufsrecht nach dieser Vorschrift eingeräumt, so sind der Verbraucher und der Unternehmer an ihre auf den Abschluss des Vertrags gerichteten Willenserklärungen nicht mehr gebunden, wenn der Verbraucher seine Willenserklärung fristgerecht widerrufen hat. Der Widerruf erfolgt durch Erklärung gegenüber dem Unternehmer. Aus der Erklärung muss der Entschluss des Verbrauchers zum Widerruf des Vertrags eindeutig hervorgehen. Der Widerruf muss keine Begründung enthalten. Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs.
+@ref § 355(1) (src:bgb-355:2)
+GIVEN d IS A `Withdrawal declaration`
+GIVETH A BOOLEAN
+`the declaration is a withdrawal` MEANS
+        d's `declaration was made to the business`
+    AND d's `declaration clearly shows the decision to withdraw`
+
+-- "Der Widerruf muss keine Begründung enthalten": a flat negative, so FALSE.
+@ref § 355(1) (src:bgb-355:2)
+GIVETH A BOOLEAN
+`a withdrawal must give reasons` MEANS FALSE
+
+§ `§ 355(2) and § 356(2): where the period runs from`
+
+-- src:bgb-355:3 | (2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.
+@ref § 355(2) (src:bgb-355:3)
+GIVEN start IS A `Start of a period`
+GIVETH A DATE
+`the last day of the ordinary period of 14 days` MEANS `the last day of a period of days` start 14
+
+-- § 356(2) no. 1: the day the goods were received, by the way they are delivered. A carrier's receipt does not count: the days given are those on which the consumer, or a third party the consumer named who is not the carrier, received goods.
+-- Modes (b) and (c) need the last good or consignment: until `all goods or consignments have been received` there is no such day and the period has not begun.
+-- src:bgb-356:5 | a) der nicht unter die Buchstaben b bis d fällt, sobald der Verbraucher oder ein von ihm benannter Dritter, der nicht Frachtführer ist, die Waren erhalten hat,
+-- src:bgb-356:6 | b) bei dem der Verbraucher mehrere Waren im Rahmen einer einheitlichen Bestellung bestellt hat und die Waren getrennt geliefert werden, sobald der Verbraucher oder ein von ihm benannter Dritter, der nicht Frachtführer ist, die letzte Ware erhalten hat,
+-- src:bgb-356:7 | c) bei dem die Ware in mehreren Teilsendungen oder Stücken geliefert wird, sobald der Verbraucher oder ein vom Verbraucher benannter Dritter, der nicht Frachtführer ist, die letzte Teilsendung oder das letzte Stück erhalten hat,
+-- src:bgb-356:8 | d) der auf die regelmäßige Lieferung von Waren über einen festgelegten Zeitraum gerichtet ist, sobald der Verbraucher oder ein von ihm benannter Dritter, der nicht Frachtführer ist, die erste Ware erhalten hat,
+@ref § 356(2) no. 1 (a) to (d) (src:bgb-356:5-8)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the day the goods were received that starts the period` MEANS
+    CONSIDER w's `way the goods are delivered`
+    WHEN `all the goods in one delivery` THEN `the earliest of the days` (w's `days on which goods were received`)
+    WHEN `several goods ordered together and delivered separately` THEN
+        IF w's `all goods or consignments have been received`
+        THEN `the latest of the days` (w's `days on which goods were received`)
+        ELSE NOTHING
+    WHEN `one good delivered in several consignments or pieces` THEN
+        IF w's `all goods or consignments have been received`
+        THEN `the latest of the days` (w's `days on which goods were received`)
+        ELSE NOTHING
+    WHEN `regular delivery of goods over a fixed period` THEN `the earliest of the days` (w's `days on which goods were received`)
+
+-- The day named in § 356(2), in § 355(2) sentence 2 or, for a timeshare, in § 356c(2): the day the period would run from if nothing were missing, and the day the outer limit is counted from.
+-- src:bgb-355:3 | (2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.
+-- src:bgb-356:4 | 1. bei einem Verbrauchsgüterkauf,
+-- src:bgb-356:9 | 2. bei einem Vertrag, der die nicht in einem begrenzten Volumen oder in einer bestimmten Menge angebotene Lieferung von Wasser, Gas oder Strom, die Lieferung von Fernwärme oder die Lieferung von nicht auf einem körperlichen Datenträger befindlichen digitalen Inhalten zum Gegenstand hat, mit Vertragsschluss.
+-- src:bgb-356c:3 | (2) Die Widerrufsfrist beginnt mit dem Zeitpunkt des Vertragsschlusses oder des Abschlusses eines Vorvertrags. Erhält der Verbraucher die Vertragsurkunde oder die Abschrift des Vertrags erst nach Vertragsschluss, beginnt die Widerrufsfrist mit dem Zeitpunkt des Erhalts.
+@ref § 355(2) (src:bgb-355:3); § 356(2) (src:bgb-356:4, src:bgb-356:9); § 356c(2) (src:bgb-356c:3)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the base day of the period` MEANS
+    CONSIDER w's `kind of contract`
+    WHEN `a distance or off-premises sale of goods` THEN `the day the goods were received that starts the period` w
+    WHEN `a timeshare, holiday-product, brokerage or exchange contract` THEN
+        `the later of two required days` (JUST (w's `day of the contract`)) (w's `day the contract terms or document were received`)
+    OTHERWISE JUST (w's `day of the contract`)
+
+§ `§ 356(3), § 356b, § 356c, § 356d, § 356e: the period does not begin before the requirements are met`
+
+-- Each kind of contract names the events without which the period does not begin. All of them are needed: a missing one (NOTHING) means the period has not begun.
+-- src:bgb-356:10 | (3) Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbraucher entsprechend den Anforderungen des Artikels 246a § 1 Absatz 2 Satz 1 Nummer 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche unterrichtet hat. Bei Verträgen über Finanzdienstleistungen beginnt die Widerrufsfrist nicht, bevor der Verbraucher die Vertragsbestimmungen einschließlich der Allgemeinen Geschäftsbedingungen erhalten hat und der Unternehmer den Verbraucher entsprechend den Anforderungen des Artikels 246b § 2 Absatz 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche unterrichtet hat.
+-- src:bgb-356b:2 | (1) Die Widerrufsfrist beginnt auch nicht, bevor der Darlehensgeber dem Darlehensnehmer eine für diesen bestimmte Vertragsurkunde, den schriftlichen Antrag des Darlehensnehmers oder eine Abschrift der Vertragsurkunde oder seines Antrags zur Verfügung gestellt hat.
+-- src:bgb-356b:3 | (1a) Der Widerruf ist bei einem Allgemein-Verbraucherdarlehensvertrag auf Papier oder auf einem anderen im Darlehensvertrag benannten dauerhaften Datenträger nach Wahl des Darlehensnehmers zu erklären. Der Widerruf ist nicht allein deshalb unwirksam, weil er auf einem anderen dauerhaften Datenträger abgegeben wurde.
+-- src:bgb-356b:4 | (2) Enthält bei einem Allgemein-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben nach § 492 Absatz 2 nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. Enthält bei einem Immobiliar-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben zum Widerrufsrecht nach § 492 Absatz 2 in Verbindung mit Artikel 247 § 6 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. In den Fällen der Sätze 1 und 2 beträgt die Widerrufsfrist einen Monat. Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss oder nach dem in Absatz 1 genannten Zeitpunkt, wenn dieser nach dem Vertragsschluss liegt. Das Widerrufsrecht bei einem Allgemein-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss, wenn der Darlehensnehmer gemäß Artikel 247 § 6 Absatz 1 Satz 1 Nummer 17 und Absatz 2 Satz 1 und 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht informiert wurde.
+-- src:bgb-356b:5 | (3) Die Widerrufsfrist beginnt im Falle des § 494 Absatz 7 bei einem Allgemein-Verbraucherdarlehensvertrag erst, wenn der Darlehensnehmer die dort bezeichnete Abschrift des Vertrags erhalten hat. Absatz 2 Satz 5 bleibt unberührt.
+-- src:bgb-356c:4 | (3) Sind dem Verbraucher die in § 482 Absatz 1 bezeichneten vorvertraglichen Informationen oder das in Artikel 242 § 1 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche bezeichnete Formblatt vor Vertragsschluss nicht, nicht vollständig oder nicht in der in § 483 Absatz 1 vorgeschriebenen Sprache überlassen worden, so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vollständigen Erhalt der vorvertraglichen Informationen und des Formblatts in der vorgeschriebenen Sprache. Das Widerrufsrecht erlischt spätestens drei Monate und 14 Tage nach dem in Absatz 2 genannten Zeitpunkt.
+-- src:bgb-356c:5 | (4) Ist dem Verbraucher die in § 482a bezeichnete Widerrufsbelehrung vor Vertragsschluss nicht, nicht vollständig oder nicht in der in § 483 Absatz 1 vorgeschriebenen Sprache überlassen worden, so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vollständigen Erhalt der Widerrufsbelehrung in der vorgeschriebenen Sprache. Das Widerrufsrecht erlischt gegebenenfalls abweichend von Absatz 3 Satz 2 spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 genannten Zeitpunkt.
+-- src:bgb-356d:2 | (1) Bei einem Ratenlieferungsvertrag, der weder im Fernabsatz noch außerhalb von Geschäftsräumen geschlossenen wird, beginnt die Widerrufsfrist nicht, bevor der Unternehmer den Verbraucher gemäß Artikel 246 Absatz 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht unterrichtet hat.
+-- src:bgb-356e:2 | Bei einem Verbraucherbauvertrag (§ 650i Absatz 1) beginnt die Widerrufsfrist nicht, bevor der Unternehmer den Verbraucher gemäß Artikel 249 § 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht belehrt hat. Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in § 355 Absatz 2 Satz 2 genannten Zeitpunkt.
+@ref § 356(3) (src:bgb-356:10); § 356b(1) to (3) (src:bgb-356b:2-5); § 356c(3) and (4) (src:bgb-356c:4-5); § 356d(1) (src:bgb-356d:2); § 356e (src:bgb-356e:2)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the day the requirements are met` MEANS
+    CONSIDER w's `kind of contract`
+    WHEN `a distance or off-premises sale of goods` THEN w's `day the information was completed`
+    WHEN `a distance or off-premises supply of utilities or unlimited digital content` THEN w's `day the information was completed`
+    WHEN `another distance or off-premises contract` THEN w's `day the information was completed`
+    WHEN `a distance or off-premises financial-services contract` THEN
+        `the later of two required days` (w's `day the contract terms or document were received`) (w's `day the information was completed`)
+    WHEN `a general consumer loan` THEN
+        `the later of two required days`
+            (`the later of two required days`
+                (w's `day the contract terms or document were received`)
+                (IF w's `loan document lacked mandatory details`
+                 THEN w's `day the mandatory details were supplied`
+                 ELSE JUST (w's `day of the contract`)))
+            (IF w's `copy of the contract is owed under section 494(7)`
+             THEN w's `day the copy of the contract was received`
+             ELSE JUST (w's `day of the contract`))
+    WHEN `a consumer loan secured on land` THEN
+        `the later of two required days`
+            (w's `day the contract terms or document were received`)
+            (IF w's `loan document lacked mandatory details`
+             THEN w's `day the mandatory details were supplied`
+             ELSE JUST (w's `day of the contract`))
+    WHEN `a timeshare, holiday-product, brokerage or exchange contract` THEN
+        `the later of two required days` (w's `day the pre-contractual information was completed`) (w's `day the information was completed`)
+    WHEN `an instalment delivery contract, neither at a distance nor off premises` THEN w's `day the information was completed`
+    WHEN `a consumer construction contract` THEN w's `day the information was completed`
+    WHEN `a contract under section 355 alone` THEN JUST (w's `day of the contract`)
+
+-- The event after which the period's first day is counted: the later of the base day and the day the requirements are met (§ 187(1): the day of the event itself is not counted).
+-- src:bgb-355:3 | (2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.
+-- src:bgb-356:10 | (3) Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbraucher entsprechend den Anforderungen des Artikels 246a § 1 Absatz 2 Satz 1 Nummer 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche unterrichtet hat. Bei Verträgen über Finanzdienstleistungen beginnt die Widerrufsfrist nicht, bevor der Verbraucher die Vertragsbestimmungen einschließlich der Allgemeinen Geschäftsbedingungen erhalten hat und der Unternehmer den Verbraucher entsprechend den Anforderungen des Artikels 246b § 2 Absatz 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche unterrichtet hat.
+@ref § 355(2) (src:bgb-355:3); § 356(3) (src:bgb-356:10)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the day the period runs from` MEANS
+    `the later of two required days` (`the base day of the period` w) (`the day the requirements are met` w)
+
+-- § 356b(2) sentence 3: where the document lacked the mandatory details and they are supplied later, the period is one month and not 14 days.
+-- src:bgb-356b:4 | (2) Enthält bei einem Allgemein-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben nach § 492 Absatz 2 nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. Enthält bei einem Immobiliar-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben zum Widerrufsrecht nach § 492 Absatz 2 in Verbindung mit Artikel 247 § 6 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. In den Fällen der Sätze 1 und 2 beträgt die Widerrufsfrist einen Monat. Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss oder nach dem in Absatz 1 genannten Zeitpunkt, wenn dieser nach dem Vertragsschluss liegt. Das Widerrufsrecht bei einem Allgemein-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss, wenn der Darlehensnehmer gemäß Artikel 247 § 6 Absatz 1 Satz 1 Nummer 17 und Absatz 2 Satz 1 und 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht informiert wurde.
+@ref § 356b(2) (src:bgb-356b:4)
+GIVEN w IS A `Withdrawal case`
+GIVETH A BOOLEAN
+`the ordinary period is one month` MEANS
+    CONSIDER w's `kind of contract`
+    WHEN `a general consumer loan` THEN w's `loan document lacked mandatory details`
+    WHEN `a consumer loan secured on land` THEN w's `loan document lacked mandatory details`
+    OTHERWISE FALSE
+
+GIVEN w IS A `Withdrawal case`
+GIVETH A BOOLEAN
+`the period has begun` MEANS
+    CONSIDER `the day the period runs from` w
+    WHEN NOTHING THEN FALSE
+    WHEN JUST e THEN TRUE
+
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the first day of the period` MEANS
+    CONSIDER `the day the period runs from` w
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST e THEN JUST (`the first day counted` (`after an event on` e))
+
+-- The ordinary last day, before § 193 is applied.
+-- src:bgb-355:3 | (2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.
+-- src:bgb-356b:4 | (2) Enthält bei einem Allgemein-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben nach § 492 Absatz 2 nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. Enthält bei einem Immobiliar-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben zum Widerrufsrecht nach § 492 Absatz 2 in Verbindung mit Artikel 247 § 6 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. In den Fällen der Sätze 1 und 2 beträgt die Widerrufsfrist einen Monat. Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss oder nach dem in Absatz 1 genannten Zeitpunkt, wenn dieser nach dem Vertragsschluss liegt. Das Widerrufsrecht bei einem Allgemein-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss, wenn der Darlehensnehmer gemäß Artikel 247 § 6 Absatz 1 Satz 1 Nummer 17 und Absatz 2 Satz 1 und 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht informiert wurde.
+@ref § 355(2) (src:bgb-355:3); § 356b(2) (src:bgb-356b:4)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the last day of the ordinary period` MEANS
+    CONSIDER `the day the period runs from` w
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST e THEN
+        IF `the ordinary period is one month` w
+        THEN JUST (`the last day of a period of months` (`after an event on` e) 1)
+        ELSE JUST (`the last day of the ordinary period of 14 days` (`after an event on` e))
+
+§ `§ 356(4), § 356b(2), § 356c(3) and (4), § 356d(2), § 356e: the right ends at the latest`
+
+-- "zwölf Monate und 14 Tage nach" a day: the months are counted first (§ 188(2) and (3)) and the 14 days after them, as § 189(2) counts days last after whole months (fork F5).
+-- src:bgb-356:11 | (4) Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 oder § 355 Absatz 2 Satz 2 genannten Zeitpunkt. Bei Verträgen über Finanzdienstleistungen gilt Satz 1 nicht, wenn der Verbraucher nicht nach Artikel 246b § 1 Absatz 1 Nummer 16 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht belehrt wurde.
+@ref § 356(4) (src:bgb-356:11)
+GIVEN day IS A DATE
+GIVETH A DATE
+`twelve months and 14 days after` MEANS
+    Date (Day (`the last day of a period of months` (`after an event on` day) 12) PLUS 14)
+
+-- The other order, for the twin (fork F5): the 14 days first, then twelve months after the day they end.
+GIVEN day IS A DATE
+GIVETH A DATE
+`twelve months and 14 days after, counting the days first` MEANS
+    `the last day of a period of months`
+        (`after an event on` (`the last day of a period of days` (`after an event on` day) 14))
+        12
+
+-- src:bgb-356c:4 | (3) Sind dem Verbraucher die in § 482 Absatz 1 bezeichneten vorvertraglichen Informationen oder das in Artikel 242 § 1 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche bezeichnete Formblatt vor Vertragsschluss nicht, nicht vollständig oder nicht in der in § 483 Absatz 1 vorgeschriebenen Sprache überlassen worden, so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vollständigen Erhalt der vorvertraglichen Informationen und des Formblatts in der vorgeschriebenen Sprache. Das Widerrufsrecht erlischt spätestens drei Monate und 14 Tage nach dem in Absatz 2 genannten Zeitpunkt.
+@ref § 356c(3) (src:bgb-356c:4)
+GIVEN day IS A DATE
+GIVETH A DATE
+`three months and 14 days after` MEANS
+    Date (Day (`the last day of a period of months` (`after an event on` day) 3) PLUS 14)
+
+GIVEN day IS A MAYBE DATE
+GIVETH A MAYBE DATE
+`twelve months and 14 days after, if there is a day` MEANS
+    CONSIDER day
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN JUST (`twelve months and 14 days after` x)
+
+-- A timeshare's information or instruction counts as missing at the conclusion unless it was complete on or before the day of the contract (day grain, fork F13).
+GIVEN given IS A MAYBE DATE
+      `day of the contract` IS A DATE
+GIVETH A BOOLEAN
+`was missing at the conclusion` MEANS
+    CONSIDER given
+    WHEN NOTHING THEN TRUE
+    WHEN JUST g THEN g GREATER THAN `day of the contract`
+
+-- The last day of the outer limit, before § 193 is applied. NOTHING: no outer limit applies, or the day it is counted from has not come.
+-- src:bgb-356:11 | (4) Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 oder § 355 Absatz 2 Satz 2 genannten Zeitpunkt. Bei Verträgen über Finanzdienstleistungen gilt Satz 1 nicht, wenn der Verbraucher nicht nach Artikel 246b § 1 Absatz 1 Nummer 16 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht belehrt wurde.
+-- src:bgb-356b:4 | (2) Enthält bei einem Allgemein-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben nach § 492 Absatz 2 nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. Enthält bei einem Immobiliar-Verbraucherdarlehensvertrag die dem Darlehensnehmer nach Absatz 1 zur Verfügung gestellte Urkunde die Pflichtangaben zum Widerrufsrecht nach § 492 Absatz 2 in Verbindung mit Artikel 247 § 6 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche nicht, beginnt die Frist erst mit Nachholung dieser Angaben gemäß § 492 Absatz 6. In den Fällen der Sätze 1 und 2 beträgt die Widerrufsfrist einen Monat. Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss oder nach dem in Absatz 1 genannten Zeitpunkt, wenn dieser nach dem Vertragsschluss liegt. Das Widerrufsrecht bei einem Allgemein-Verbraucherdarlehensvertrag erlischt spätestens zwölf Monate und 14 Tage nach dem Vertragsschluss, wenn der Darlehensnehmer gemäß Artikel 247 § 6 Absatz 1 Satz 1 Nummer 17 und Absatz 2 Satz 1 und 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht informiert wurde.
+-- src:bgb-356c:4 | (3) Sind dem Verbraucher die in § 482 Absatz 1 bezeichneten vorvertraglichen Informationen oder das in Artikel 242 § 1 Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche bezeichnete Formblatt vor Vertragsschluss nicht, nicht vollständig oder nicht in der in § 483 Absatz 1 vorgeschriebenen Sprache überlassen worden, so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vollständigen Erhalt der vorvertraglichen Informationen und des Formblatts in der vorgeschriebenen Sprache. Das Widerrufsrecht erlischt spätestens drei Monate und 14 Tage nach dem in Absatz 2 genannten Zeitpunkt.
+-- src:bgb-356c:5 | (4) Ist dem Verbraucher die in § 482a bezeichnete Widerrufsbelehrung vor Vertragsschluss nicht, nicht vollständig oder nicht in der in § 483 Absatz 1 vorgeschriebenen Sprache überlassen worden, so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vollständigen Erhalt der Widerrufsbelehrung in der vorgeschriebenen Sprache. Das Widerrufsrecht erlischt gegebenenfalls abweichend von Absatz 3 Satz 2 spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 genannten Zeitpunkt.
+-- src:bgb-356d:3 | (2) § 356 Absatz 1 gilt entsprechend. Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in § 355 Absatz 2 Satz 2 genannten Zeitpunkt.
+-- src:bgb-356e:2 | Bei einem Verbraucherbauvertrag (§ 650i Absatz 1) beginnt die Widerrufsfrist nicht, bevor der Unternehmer den Verbraucher gemäß Artikel 249 § 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht belehrt hat. Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in § 355 Absatz 2 Satz 2 genannten Zeitpunkt.
+@ref § 356(4) (src:bgb-356:11); § 356b(2) (src:bgb-356b:4); § 356c(3) and (4) (src:bgb-356c:4-5); § 356d(2) (src:bgb-356d:3); § 356e (src:bgb-356e:2)
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the last day of the outer limit` MEANS
+    CONSIDER w's `kind of contract`
+    WHEN `a distance or off-premises sale of goods` THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+    WHEN `a distance or off-premises supply of utilities or unlimited digital content` THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+    WHEN `another distance or off-premises contract` THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+    WHEN `a distance or off-premises financial-services contract` THEN
+        IF w's `consumer was told of the right of withdrawal`
+        THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+        ELSE NOTHING
+    WHEN `a general consumer loan` THEN
+        IF w's `consumer was told of the right of withdrawal`
+        THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+        ELSE NOTHING
+    WHEN `a consumer loan secured on land` THEN
+        `twelve months and 14 days after, if there is a day`
+            (`the later of two required days` (`the base day of the period` w) (w's `day the contract terms or document were received`))
+    WHEN `a timeshare, holiday-product, brokerage or exchange contract` THEN
+        CONSIDER `the base day of the period` w
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST b THEN
+            IF `was missing at the conclusion` (w's `day the information was completed`) (w's `day of the contract`)
+            THEN JUST (`twelve months and 14 days after` b)
+            ELSE
+                IF `was missing at the conclusion` (w's `day the pre-contractual information was completed`) (w's `day of the contract`)
+                THEN JUST (`three months and 14 days after` b)
+                ELSE NOTHING
+    WHEN `an instalment delivery contract, neither at a distance nor off premises` THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+    WHEN `a consumer construction contract` THEN `twelve months and 14 days after, if there is a day` (`the base day of the period` w)
+    WHEN `a contract under section 355 alone` THEN NOTHING
+
+-- The twin of fork F5: the same outer limit with the 14 days counted first, for the kinds that count it from the base day.
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the last day of the outer limit, counting the 14 days first` MEANS
+    CONSIDER `the last day of the outer limit` w
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN
+        CONSIDER `the base day of the period` w
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST b THEN JUST (`twelve months and 14 days after, counting the days first` b)
+
+§ `§ 193: a last day on a rest day moves to the next working day`
+
+-- The declaration of withdrawal is "eine Willenserklärung ... innerhalb einer Frist abzugeben", so § 193 applies to its last day: fork F1.
+-- src:bgb-193:2 | Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag.
+@ref § 193 (src:bgb-193:2)
+GIVEN day IS A MAYBE DATE
+      holidays IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`moved off a rest day under section 193` MEANS
+    CONSIDER day
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST x THEN JUST (`the day that counts under section 193` x TRUE holidays)
+
+§ `§ 355(1) sentence 5: a declaration sent in time is in time`
+
+-- The last day on which a declaration may be sent: the earlier of the ordinary last day and the outer limit, each moved off a rest day by the consumer's holidays.
+-- src:bgb-355:2 | (1) Wird einem Verbraucher durch Gesetz ein Widerrufsrecht nach dieser Vorschrift eingeräumt, so sind der Verbraucher und der Unternehmer an ihre auf den Abschluss des Vertrags gerichteten Willenserklärungen nicht mehr gebunden, wenn der Verbraucher seine Willenserklärung fristgerecht widerrufen hat. Der Widerruf erfolgt durch Erklärung gegenüber dem Unternehmer. Aus der Erklärung muss der Entschluss des Verbrauchers zum Widerruf des Vertrags eindeutig hervorgehen. Der Widerruf muss keine Begründung enthalten. Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs.
+-- src:bgb-355:3 | (2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.
+@ref § 355(1) (src:bgb-355:2); § 355(2) (src:bgb-355:3)
+GIVEN w IS A `Withdrawal case`
+      holidays IS A `Holidays`
+GIVETH A MAYBE DATE
+`the last day to send the declaration` MEANS
+    `the earlier of two withdrawal days where there are any`
+        (`moved off a rest day under section 193` (`the last day of the ordinary period` w) (holidays's `holidays at the consumer's place`))
+        (`moved off a rest day under section 193` (`the last day of the outer limit` w) (holidays's `holidays at the consumer's place`))
+
+-- The twin of fork F1: § 193 moves neither last day.
+GIVEN w IS A `Withdrawal case`
+GIVETH A MAYBE DATE
+`the last day to send the declaration, if section 193 does not apply` MEANS
+    `the earlier of two withdrawal days where there are any` (`the last day of the ordinary period` w) (`the last day of the outer limit` w)
+
+-- The twin of fork F5: the 14 days of the outer limit counted before the twelve months.
+GIVEN w IS A `Withdrawal case`
+      holidays IS A `Holidays`
+GIVETH A MAYBE DATE
+`the last day to send the declaration, counting the 14 days of the outer limit first` MEANS
+    `the earlier of two withdrawal days where there are any`
+        (`moved off a rest day under section 193` (`the last day of the ordinary period` w) (holidays's `holidays at the consumer's place`))
+        (`moved off a rest day under section 193` (`the last day of the outer limit, counting the 14 days first` w) (holidays's `holidays at the consumer's place`))
+
+§ `§ 356(5) and (6): performance by the business ends the right early`
+
+-- Section 356 is the section for contracts made at a distance or off premises; its subsections (5) and (6) reach those kinds only.
+GIVEN w IS A `Withdrawal case`
+GIVETH A BOOLEAN
+`section 356 applies to the kind of contract` MEANS
+    CONSIDER w's `kind of contract`
+    WHEN `a distance or off-premises sale of goods` THEN TRUE
+    WHEN `a distance or off-premises supply of utilities or unlimited digital content` THEN TRUE
+    WHEN `another distance or off-premises contract` THEN TRUE
+    WHEN `a distance or off-premises financial-services contract` THEN TRUE
+    OTHERWISE FALSE
+
+-- The day at the end of which the right ended because the business had performed, or NOTHING. The right "erlischt mit der vollständigen Erbringung": the day of complete performance is the day it ended (fork F8 for the day itself).
+-- A consent or a confirmation is a fact stated as given before the business began (§ 356(5) no. 2 and no. 3: "vor Beginn der Erbringung"). For digital content (§ 356(6) no. 2) the right ends when the last of the conditions is met; the encoding dates the start and the confirmation of § 312f and takes the consent and the confirmation of knowledge as given by then.
+-- src:bgb-356:12 | (5) Das Widerrufsrecht erlischt bei Verträgen über die Erbringung von Dienstleistungen auch unter folgenden Voraussetzungen:
+-- src:bgb-356:13 | 1. bei einem Vertrag, der den Verbraucher nicht zur Zahlung eines Preises verpflichtet, wenn der Unternehmer die Dienstleistung vollständig erbracht hat,
+-- src:bgb-356:14 | 2. bei einem Vertrag, der den Verbraucher zur Zahlung eines Preises verpflichtet, mit der vollständigen Erbringung der Dienstleistung, wenn der Verbraucher vor Beginn der Erbringung
+-- src:bgb-356:15 | a) ausdrücklich zugestimmt hat, dass der Unternehmer mit der Erbringung der Dienstleistung vor Ablauf der Widerrufsfrist beginnt,
+-- src:bgb-356:16 | b) bei einem außerhalb von Geschäftsräumen geschlossenen Vertrag die Zustimmung nach Buchstabe a auf einem dauerhaften Datenträger übermittelt hat und
+-- src:bgb-356:17 | c) seine Kenntnis davon bestätigt hat, dass sein Widerrufsrecht mit vollständiger Vertragserfüllung durch den Unternehmer erlischt,
+-- src:bgb-356:18 | 3. bei einem Vertrag, bei dem der Verbraucher den Unternehmer ausdrücklich aufgefordert hat, ihn aufzusuchen, um Reparaturarbeiten auszuführen, mit der vollständigen Erbringung der Dienstleistung, wenn der Verbraucher die in Nummer 2 Buchstabe a und b genannten Voraussetzungen erfüllt hat,
+-- src:bgb-356:19 | 4. bei einem Vertrag über die Erbringung von Finanzdienstleistungen, wenn der Vertrag von beiden Seiten auf ausdrücklichen Wunsch des Verbrauchers vollständig erfüllt ist, bevor der Verbraucher sein Widerrufsrecht ausübt.
+-- src:bgb-356:20 | (6) Das Widerrufsrecht erlischt bei Verträgen über die Bereitstellung von nicht auf einem körperlichen Datenträger befindlichen digitalen Inhalten auch unter folgenden Voraussetzungen:
+-- src:bgb-356:21 | 1. bei einem Vertrag, der den Verbraucher nicht zur Zahlung eines Preises verpflichtet, wenn der Unternehmer mit der Vertragserfüllung begonnen hat,
+-- src:bgb-356:22 | 2. bei einem Vertrag, der den Verbraucher zur Zahlung eines Preises verpflichtet, wenn
+-- src:bgb-356:23 | a) der Unternehmer mit der Vertragserfüllung begonnen hat,
+-- src:bgb-356:24 | b) der Verbraucher ausdrücklich zugestimmt hat, dass der Unternehmer mit der Vertragserfüllung vor Ablauf der Widerrufsfrist beginnt,
+-- src:bgb-356:25 | c) der Verbraucher seine Kenntnis davon bestätigt hat, dass durch seine Zustimmung nach Buchstabe b mit Beginn der Vertragserfüllung sein Widerrufsrecht erlischt, und
+-- src:bgb-356:26 | d) der Unternehmer dem Verbraucher eine Bestätigung gemäß § 312f zur Verfügung gestellt hat.
+@ref § 356(5) (src:bgb-356:12-19); § 356(6) (src:bgb-356:20-26)
+GIVEN w IS A `Withdrawal case`
+      pf IS A `Performance facts`
+GIVETH A MAYBE DATE
+`the day the right ended by performance` MEANS
+    IF (NOT (`section 356 applies to the kind of contract` w))
+    THEN NOTHING
+    ELSE
+        `the earliest day that is given`
+            (LIST
+                `this day, if the condition holds`
+                    (pf's `contract is for services` AND (NOT (pf's `consumer must pay a price`)))
+                    (pf's `day the business completed performing`),
+                `this day, if the condition holds`
+                    (pf's `contract is for services`
+                        AND pf's `consumer must pay a price`
+                        AND pf's `consumer expressly agreed that performance begins before the period ends`
+                        AND ((NOT (pf's `contract was made off business premises`)) OR pf's `consumer sent that agreement on a durable medium`)
+                        AND pf's `consumer confirmed knowing that the right ends`)
+                    (pf's `day the business completed performing`),
+                `this day, if the condition holds`
+                    (pf's `contract is for services`
+                        AND pf's `consumer expressly asked the business to visit for repairs`
+                        AND pf's `consumer expressly agreed that performance begins before the period ends`
+                        AND ((NOT (pf's `contract was made off business premises`)) OR pf's `consumer sent that agreement on a durable medium`))
+                    (pf's `day the business completed performing`),
+                `this day, if the condition holds`
+                    (pf's `contract is for services` AND pf's `financial-services contract fully performed by both sides at the consumer's express wish`)
+                    (pf's `day the business completed performing`),
+                `this day, if the condition holds`
+                    (pf's `contract is for digital content without a physical medium` AND (NOT (pf's `consumer must pay a price`)))
+                    (pf's `day the business began performing`),
+                `this day, if the condition holds`
+                    (pf's `contract is for digital content without a physical medium`
+                        AND pf's `consumer must pay a price`
+                        AND pf's `consumer expressly agreed that performance begins before the period ends`
+                        AND pf's `consumer confirmed knowing that the right ends`)
+                    (`the later of two required days` (pf's `day the business began performing`) (pf's `day the business gave the confirmation under section 312f`)))
+
+§ `Is a declaration sent on a given day in time?`
+
+-- In time: not after the last day, and sent before the day the right ended by performance. A declaration sent on the day the right ended is too late (fork F8).
+-- Nothing in § 355 or § 356 says a declaration may not be sent before the period begins; the encoding sets no earlier limit (fork F9).
+GIVEN last IS A MAYBE DATE
+      day IS A DATE
+GIVETH A BOOLEAN
+`the day is not after the last day, if there is one` MEANS
+    CONSIDER last
+    WHEN NOTHING THEN TRUE
+    WHEN JUST x THEN day AT MOST x
+
+GIVEN ended IS A MAYBE DATE
+      day IS A DATE
+GIVETH A BOOLEAN
+`the day is before the day the right ended, if it ended` MEANS
+    CONSIDER ended
+    WHEN NOTHING THEN TRUE
+    WHEN JUST x THEN day LESS THAN x
+
+-- src:bgb-355:2 | (1) Wird einem Verbraucher durch Gesetz ein Widerrufsrecht nach dieser Vorschrift eingeräumt, so sind der Verbraucher und der Unternehmer an ihre auf den Abschluss des Vertrags gerichteten Willenserklärungen nicht mehr gebunden, wenn der Verbraucher seine Willenserklärung fristgerecht widerrufen hat. Der Widerruf erfolgt durch Erklärung gegenüber dem Unternehmer. Aus der Erklärung muss der Entschluss des Verbrauchers zum Widerruf des Vertrags eindeutig hervorgehen. Der Widerruf muss keine Begründung enthalten. Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs.
+@ref § 355(1) (src:bgb-355:2)
+GIVEN w IS A `Withdrawal case`
+      pf IS A `Performance facts`
+      holidays IS A `Holidays`
+      day IS A DATE
+GIVETH A BOOLEAN
+`a declaration sent on a day is in time` MEANS
+        `the day is not after the last day, if there is one` (`the last day to send the declaration` w holidays) day
+    AND `the day is before the day the right ended, if it ended` (`the day the right ended by performance` w pf) day
+
+-- The same, with the day of the declaration given as a `Withdrawal declaration`: a declaration never sent is not in time.
+@ref § 355(1) (src:bgb-355:2)
+GIVEN w IS A `Withdrawal case`
+      pf IS A `Performance facts`
+      holidays IS A `Holidays`
+      d IS A `Withdrawal declaration`
+GIVETH A BOOLEAN
+`the declaration was sent in time` MEANS
+    CONSIDER d's `day the declaration was sent`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST s THEN `a declaration sent on a day is in time` w pf holidays s
+
+§ `§ 356a: the online withdrawal function`
+
+-- § 356a(5): a declaration sent through the function before the period ends counts as received in the period. For the question whether the declaration is in time it adds nothing to § 355(1) sentence 5, which already lets the sending alone preserve the period (finding in NOTES.md).
+-- src:bgb-356a:9 | (5) Die Widerrufserklärung des Verbrauchers gilt als dem Unternehmer innerhalb der Widerrufsfrist zugegangen, wenn er die Widerrufserklärung nach Absatz 3 vor Ablauf dieser Frist über die Widerrufsfunktion versandt hat.
+@ref § 356a(5) (src:bgb-356a:9)
+GIVEN w IS A `Withdrawal case`
+      pf IS A `Performance facts`
+      holidays IS A `Holidays`
+      d IS A `Withdrawal declaration`
+GIVETH A BOOLEAN
+`the declaration counts as received in the period under section 356a(5)` MEANS
+        d's `declaration was sent through the online withdrawal function`
+    AND `the declaration was sent in time` w pf holidays d
+
+-- § 356a(1): the duty to offer the function falls on the business when the contract was made at a distance through an online interface. Where the contract was not, the section says nothing: a scope limit with no "only", so NOTHING.
+-- src:bgb-356a:2 | (1) Bei Fernabsatzverträgen, die über eine Online-Benutzeroberfläche geschlossen werden, hat der Unternehmer sicherzustellen, dass der Verbraucher auf der Online-Benutzeroberfläche durch das Nutzen einer Widerrufsfunktion eine Widerrufserklärung abgeben kann. Die Widerrufsfunktion muss gut lesbar mit „Vertrag widerrufen“ oder einer anderen gleichbedeutenden eindeutigen Formulierung beschriftet sein. Sie muss während des Laufs der Widerrufsfrist auf der Online-Benutzeroberfläche ständig verfügbar, hervorgehoben platziert und für den Verbraucher leicht zugänglich sein.
+@ref § 356a(1) (src:bgb-356a:2)
+GIVEN d IS A `Withdrawal declaration`
+GIVETH A MAYBE BOOLEAN
+`the business must offer an online withdrawal function` MEANS
+    IF d's `contract was concluded at a distance through an online interface`
+    THEN JUST TRUE
+    ELSE NOTHING
+
+-- § 356a(4): "wenn dieser die Bestätigungsfunktion aktiviert hat": a duty whose "wenn" gate has not been met is not owed, so FALSE (fork F12).
+-- src:bgb-356a:8 | (4) Der Unternehmer hat dem Verbraucher, wenn dieser die Bestätigungsfunktion aktiviert hat, auf einem dauerhaften Datenträger unverzüglich eine Eingangsbestätigung zu übermitteln, die zumindest den Inhalt der Widerrufserklärung nach Absatz 2 sowie das Datum und die Uhrzeit ihres Eingangs enthält.
+@ref § 356a(4) (src:bgb-356a:8)
+GIVEN d IS A `Withdrawal declaration`
+GIVETH A BOOLEAN
+`the business must confirm receipt on a durable medium without delay` MEANS
+        d's `contract was concluded at a distance through an online interface`
+    AND d's `consumer activated the confirmation function`
