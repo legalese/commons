@@ -1,0 +1,29 @@
+# Recipe: how the page of the Online Criminal Harms Act 2023 is made
+
+Status: draft, not read by a lawyer.
+This file is written by `ladder/make-recipe-md.py` from `decisions.json`, `recipe.pinned.json` and `hand-fixes.md`; the numbers in it are read from those files.
+Each step is marked DETERMINISTIC (a script gives the same result every time) or MODEL (a language model wrote it; a reviewer reads it).
+
+## Steps, in order
+
+1. Encode the key provisions: MODEL. Decisions that answer a plain yes or no, one module each: `ocha-s6.l4`, `ocha-s7.l4`, `ocha-s13.l4`, `ocha-s29.l4`, `ocha-s42.l4`, `ocha-s48.l4`, `ocha-s50.l4`, `ocha-s57.l4`. The proposal of which provisions are key, and the whole-Act coverage table, are in `../NOTES.md`.
+2. Check the encoding: DETERMINISTIC. In the row folder: `L4=<l4> L4_MAIN_BUILD=98 ./check.sh`, then `L4=<l4> ./check.sh`, then `python3 -I srcrefs.py check --refs` and `--strict`. Read the numbers, not the exit code; `../NOTES.md` says what they were.
+3. Find the decisions that can be drawn: DETERMINISTIC. `l4-ladder list <module>.l4` for each key module. Only a rule that answers BOOLEAN is listed.
+4. Write the captions, the provision lines and the quotation line ranges: MODEL. They are `decisions.json` (8 decisions, 17 quotations in the pinned recipe). The kit checks that every quotation is word for word in the Act's text and that every quoted span in a caption is too.
+5. Build the page: DETERMINISTIC. `L4LADDER="<the kit command>" ./ladder/build.sh`, which stages the key modules, the Act's text and its licence in `ladder/stage/`, writes `recipe.json` with `make-recipe.py` (quotations are cut from the Act's text by line range), pins it with `l4-ladder pin`, lists the decisions, builds the page with `l4-ladder build-page`, and copies it to `../page/`.
+   Environment: `L4LADDER` (required; the kit command), `L4_BIN`, `LSP_BIN` and `TAG` (optional; the compiler and language server to pin and the tag to record), `LOCK` (optional; a wrapper that runs one language server at a time), `STAMP` (the stamp line of the page).
+6. Look at the page: DETERMINISTIC measurements, a person's judgment of the result. The kit's `tools/browser-check.mjs <page.html> --out <folder> --width 390` and `--width 1280` (every value of its verdict must be true), and a read of the screenshots in light and dark.
+7. Replay: DETERMINISTIC. Export the committed tree (`git archive`), run step 5 there, and compare the new page with `page/ocha.html`; they must be identical (the stamp line is the same by default).
+
+## What the build pinned (from `recipe.pinned.json`)
+
+- l4 and jl4-lsp: tag `unstable-20261126-1be4053`; sha256 of l4 `6edb8bd3dd089a8cd2b81bc08123e75583eae5fd091f662f928ea35b3b6a6441`, of jl4-lsp `dbff339ad6b46e8775b4c009f8eaaec17a78607903e316f065a5144195aea881`.
+- Renderer commit: `5854b575c1ff`.
+- Page template: sha256 `696c5d61fb75d7ae74a6bab9ba229e1a6054e9079477820f4bb0706d18c4daf7` (the kit's own template).
+- Source text: `OCHA2023.txt`, sha256 `750110805110f13712428b4502a11d66ef61c32eac3c5bd94e8a4948345d3f72`.
+- Encoding files: 8, each with its sha256 in `recipe.pinned.json`.
+- The kit: `l4-ladder` at the tag `kit-rc2` (the kit's `bin/l4-ladder.mjs`; Node 24 or later).
+
+## Hand fixes
+
+None. No kit, template, script or `.l4` file was edited to make a build pass; the only hand-written input of the build is `decisions.json`.
