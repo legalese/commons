@@ -820,8 +820,8 @@ The wait device of s 215(6) and s 216A(3)(a) (a step nobody takes, then a helper
 
 ### What it cost, and why (so that a later job sizes a ruling like it before taking it)
 
-The independent review and its fixes cost about 63M tokens against an estimate of 12M.
-The figure is the session's token meter, the sum of every turn of the lead and of each agent: the first review 6.4M, the two builders of the first round 13.5M and 14.1M, two read-throughs of the fixes 8.4M, a third fixing round 4.0M, and the lead's own turns about 16.5M.
+The independent review and its fixes cost 64.9M tokens against an estimate of 12M (the session's token meter, 388.49M before the job and 453.43M after it).
+The meter is the sum of every turn of the lead and of each agent; the parts below were read before the last turns and sum to 62.9M, so about 2M of the total is not split by part: the first review 6.4M, the two builders of the first round 13.5M and 14.1M, two read-throughs of the fixes 8.4M, a third fixing round 4.0M, and the lead's own turns about 16.5M.
 The estimate was the size of the fixes to the UK and IL layers of the same kind, which cost one builder about 10.6M and 9.2M each.
 The cause was one ruling taken during the fix: that every do-once duty takes the same rule-level found-period input as its twin in the section modules.
 It reached about 20 duties in eight units, and each needed a new input passed down its chain and its traces re-argued, which the two builders found only as they went (13.5M and 14.1M instead of about 6M each).
