@@ -19,6 +19,7 @@ Each step is marked DETERMINISTIC (a script gives the same result every time) or
 
 - l4 and jl4-lsp: tag `unstable-20261126-1be4053`; sha256 of l4 `6edb8bd3dd089a8cd2b81bc08123e75583eae5fd091f662f928ea35b3b6a6441`, of jl4-lsp `dbff339ad6b46e8775b4c009f8eaaec17a78607903e316f065a5144195aea881`.
 - Renderer commit: `cc6019c99351`.
+- Label wrapping (`leaf_wrap` in `decisions.json`, one setting for the whole page): the label of a condition box is broken onto lines of up to 280 pixels, and onto at most 3 lines; a label that would need more lines takes that many and its lines run wider.
 - Page template: sha256 `696c5d61fb75d7ae74a6bab9ba229e1a6054e9079477820f4bb0706d18c4daf7` (the kit's own template).
 - Source text: `OCHA2023.txt`, sha256 `750110805110f13712428b4502a11d66ef61c32eac3c5bd94e8a4948345d3f72`.
 - Encoding files: 8, each with its sha256 in `recipe.pinned.json`.

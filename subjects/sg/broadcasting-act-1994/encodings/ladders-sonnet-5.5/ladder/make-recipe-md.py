@@ -33,7 +33,7 @@ Each step is marked DETERMINISTIC (a script gives the same result every time) or
 
 - l4 and jl4-lsp: tag `{t['l4']['tag']}`; sha256 of l4 `{t['l4']['sha256']}`, of jl4-lsp `{t['jl4_lsp']['sha256']}`.
 - Renderer commit: `{t.get('renderer_commit', '')}`.
-- Page template: sha256 `{p.get('template_sha256', '')}` (the kit's own template).
+{('- Label wrapping (`leaf_wrap` in `decisions.json`, one setting for the whole page): the label of a condition box is broken onto lines of up to ' + str(p['leaf_wrap']['max_text_width']) + ' pixels, and onto at most ' + str(p['leaf_wrap']['max_lines']) + ' lines; a label that would need more lines takes that many and its lines run wider.' + chr(10)) if p.get('leaf_wrap') else ''}- Page template: sha256 `{p.get('template_sha256', '')}` (the kit's own template).
 - Source text: `{p['source']['file']}`, sha256 `{p['source']['sha256']}`.
 - Encoding files: {len(p['encoding']['files'])}, each with its sha256 in `recipe.pinned.json`.
 - The kit: `l4-ladder` 0.2.1 at the tag `kit-rc5`, installed from the zip `l4-kit-20261201` (sha256 `7ba967e92ace83671cfcf61cbdf21265ec315d0c38f5ddc4c02e05b7927a95ad`), which carries its own Node 24 and the l4 and jl4-lsp named above.

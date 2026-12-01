@@ -31,6 +31,8 @@ recipe = {
     'checks': {'do_not_name': 'skip', 'l4_warnings': 'refuse'},
     'template_sha256': '',
 }
+if d.get('leaf_wrap'):
+    recipe['leaf_wrap'] = d['leaf_wrap']
 if d.get('findings_file'):
     recipe['findings'] = {'file': d['findings_file'], 'sha256': ''}
 json.dump(recipe, open(os.path.join(stage, 'recipe.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
