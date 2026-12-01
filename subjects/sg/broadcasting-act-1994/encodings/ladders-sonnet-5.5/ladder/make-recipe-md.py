@@ -36,7 +36,7 @@ Each step is marked DETERMINISTIC (a script gives the same result every time) or
 - Page template: sha256 `{p.get('template_sha256', '')}` (the kit's own template).
 - Source text: `{p['source']['file']}`, sha256 `{p['source']['sha256']}`.
 - Encoding files: {len(p['encoding']['files'])}, each with its sha256 in `recipe.pinned.json`.
-- The kit: `l4-ladder` at the tag `kit-rc2` (the kit's `bin/l4-ladder.mjs`; Node 24 or later).
+- The kit: `l4-ladder` 0.2.1 at the tag `kit-rc5`, installed from the zip `l4-kit-20261201` (sha256 `7ba967e92ace83671cfcf61cbdf21265ec315d0c38f5ddc4c02e05b7927a95ad`), which carries its own Node 24 and the l4 and jl4-lsp named above.
 
 ## Hand fixes
 

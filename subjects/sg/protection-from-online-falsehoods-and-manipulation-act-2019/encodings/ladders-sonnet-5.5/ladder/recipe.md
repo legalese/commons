@@ -18,11 +18,11 @@ Each step is marked DETERMINISTIC (a script gives the same result every time) or
 ## What the build pinned (from `recipe.pinned.json`)
 
 - l4 and jl4-lsp: tag `unstable-20261126-1be4053`; sha256 of l4 `6edb8bd3dd089a8cd2b81bc08123e75583eae5fd091f662f928ea35b3b6a6441`, of jl4-lsp `dbff339ad6b46e8775b4c009f8eaaec17a78607903e316f065a5144195aea881`.
-- Renderer commit: `5854b575c1ff`.
+- Renderer commit: `cc6019c99351`.
 - Page template: sha256 `696c5d61fb75d7ae74a6bab9ba229e1a6054e9079477820f4bb0706d18c4daf7` (the kit's own template).
 - Source text: `POFMA2019.txt`, sha256 `b895310bc2f9435578fb7eb608b66a4f0a5b2f4a589b0a7e7607bc9cc03eb1f8`.
 - Encoding files: 8, each with its sha256 in `recipe.pinned.json`.
-- The kit: `l4-ladder` at the tag `kit-rc2` (the kit's `bin/l4-ladder.mjs`; Node 24 or later).
+- The kit: `l4-ladder` 0.2.1 at the tag `kit-rc5`, installed from the zip `l4-kit-20261201` (sha256 `7ba967e92ace83671cfcf61cbdf21265ec315d0c38f5ddc4c02e05b7927a95ad`), which carries its own Node 24 and the l4 and jl4-lsp named above.
 
 ## Hand fixes
 
