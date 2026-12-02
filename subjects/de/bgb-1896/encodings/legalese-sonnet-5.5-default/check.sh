@@ -133,6 +133,26 @@ expected_failed() {
   esac
 }
 
+# WHICH assertions are expected to fail, by the line of the file they stand on: a count alone would stay green if one red line
+# were fixed and another broken. The file tests-independent.l4 is not edited here, so its line numbers hold; if its author changes it,
+# this table is the thing to update, together with encoding.json `expected_red`.
+#   1242 E2, 1248 E5, 1282 F11b, 1362 I4, 1388 J3, 1406 J12, 1458 W4c
+expected_failed_lines() {
+  case "$1" in
+    tests-independent.l4) echo "1242 1248 1282 1362 1388 1406 1458" ;;
+    *) echo "" ;;
+  esac
+}
+
+# The lines of the failed assertions in an l4 run's output, ascending, on one line. The outcome is on the Message line or on the next one.
+failed_lines() {
+  printf '%s\n' "$1" | tr -d '\000' | awk '
+    /^  Range:/ { split($2, a, ":"); r = a[1] }
+    /^[[:space:]]*Message:/ { if ($0 ~ /assertion failed|assertion could not be evaluated/) print r; else m = 1; next }
+    m { m = 0; if ($0 ~ /assertion failed|assertion could not be evaluated/) print r }
+  ' | sort -n | tr '\n' ' ' | sed 's/ $//'
+}
+
 if ! command -v "$L4" >/dev/null 2>&1; then
   echo "check.sh: no l4 binary at '$L4'. Set L4=/path/to/l4 or put l4 on PATH." >&2
   exit 2
@@ -214,6 +234,11 @@ for f in "$DIR"/*.l4; do
     exit 2
   fi
   [ $((err - bad)) -eq 0 ] && [ "$ref" -eq 0 ] && [ "$bad" -eq "$exp" ] || status=1
+  fl="" lines_note=""
+  if [ "$bad" -gt 0 ] || [ "$exp" -gt 0 ]; then
+    fl="$(failed_lines "$out")"; el="$(expected_failed_lines "$m")"
+    [ "$fl" = "$el" ] || { status=1; lines_note="    the failed assertions are on lines [$fl], expected on lines [$el]"; }
+  fi
   total_err=$((total_err + err)) total_ok=$((total_ok + ok)) total_bad=$((total_bad + bad)) total_ref=$((total_ref + ref)) n=$((n + 1))
   if [ "$TARGET" = main ]; then
     # The same module, the same counting, with the main build. JL4_LIBRARY_PATH is unset for it: a
@@ -249,15 +274,19 @@ for f in "$DIR"/*.l4; do
       verdict="reads differently on main"
     elif [ "$mrc" != 0 ] && [ "$merr" -eq 0 ] && [ "$rc" = 0 ]; then
       verdict="reads differently on main (it exited $mrc and printed no error)"
+    elif [ "$mbad" -gt 0 ] && [ "$(failed_lines "$mout")" != "$fl" ]; then
+      verdict="reads differently on main (the failed assertions are on other lines)"
     fi
     [ "$verdict" = same ] || { status=1; differ=$((differ + 1)); }
     printf '%-40s %7d %9d %7d %8d %9d | %6d %9d %7d %8d  %s\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp" "$merr" "$mok" "$mbad" "$mref" "$verdict"
+    [ -z "$lines_note" ] || printf '%s\n' "$lines_note"
     if [ "$verdict" != same ] && [ "$merr" -gt 0 ]; then
       printf '    main says: %s\n' "$(printf '%s\n' "$mout" | first_error)"
     fi
     m_err=$((m_err + merr)) m_ok=$((m_ok + mok)) m_bad=$((m_bad + mbad)) m_ref=$((m_ref + mref))
   else
     printf '%-40s %7d %9d %7d %8d %9d\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp"
+    [ -z "$lines_note" ] || printf '%s\n' "$lines_note"
   fi
 done
 if [ "$TARGET" = main ]; then
