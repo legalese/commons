@@ -1,11 +1,11 @@
 # NOTES: BGB standard terms (§§ 305 to 310), encoding `legalese-sonnet-5.5-standard-terms`
 
 **Status, read on 2026-11-30: draft.**
-One Sonnet 5.5 agent wrote it from a brief on 2026-11-30, and the same agent made the changes of a second round the same day, after an independent test author and an independent reviewer had worked on the first version (section 8).
+One Sonnet 5.5 agent wrote it from a brief on 2026-11-30, made the changes of a second round on 2026-11-30 and 2026-12-02 after an independent test author and an independent reviewer had worked on the first version, and made the changes of a third round on 2026-12-02 after an independent delta review of the second round (section 8).
 No domain expert has read this encoding against the text.
 The encoder's tests have expected values written from the German text before each run.
 In the first version none was changed afterwards to match the code, and every one passed on its first run, which is why section 7 also records mutation checks.
-In the second round two groups of expected values changed because a reading changed or a clause was re-posed (fork F6, and clause 2 of the worked scenario), each decided from the text before the run, and section 8.3 lists them.
+In the second round two groups of expected values changed because a reading changed or a clause was re-posed (fork F6, and clause 2 of the worked scenario), each decided from the text before the run, and section 8.3 lists them; in the third round assertions were added and none was changed (section 8.4).
 The independent test author's file `tests-independent.l4` has 278 assertions, of which 273 are satisfied and 5 fail by design (section 8, "Independent testing").
 Every reading marked "Taken by the encoder; not ruled" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
@@ -70,10 +70,10 @@ The conversion of the HTML is done by a script that is not deposited (it lives i
 | `ag-tests-309.l4` | tests of § 309, number by number | 129 |
 | `ag-tests-308-307.l4` | tests of § 308, number by number, and of § 307 | 84 |
 | `ag-tests-effects.l4` | tests of the stages together and of § 306 | 49 |
-| `ag-cases-seat.l4` | the worked scenario asked through both seats | 95 |
+| `ag-cases-seat.l4` | the worked scenario asked through both seats | 103 |
 | `tests-independent.l4` | the independent test author's file, written from the statute text before any module was opened; edited by the encoder only in three API adaptations, one line and two names (section 8.2) | 278 |
 
-**784 assertions in all: 506 of the encoder's, all satisfied, and 278 of the independent test author's, of which 273 are satisfied and 5 are declared expected failures (sections 7 and 8).**
+**792 assertions in all: 514 of the encoder's, all satisfied, and 278 of the independent test author's, of which 273 are satisfied and 5 are declared expected failures (sections 7 and 8).**
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **The stages are kept apart.**
 Whether a clause became part of the contract (§§ 305 to 305c), whether an individual agreement takes its place (§ 305b) and whether it is ineffective (§§ 307 to 309) are three answers, each JUST TRUE, JUST FALSE or NOTHING.
@@ -117,7 +117,7 @@ The reasons of the `inert` and `out-of-scope` rows are in the "where" column, in
 | 305(1) s. 3 | terms negotiated in detail are not standard terms | encoded | scope: the input `the parties negotiated it in detail` (fork F4), read in `the clause is standard terms under section 305(1)`; how a negotiated term comes into the contract is not in the sections: no answer (fork F18) | A2, C1, J8, N2 | every clause question |
 | 305(2) intro, no. 1, no. 2, closing words | the steps that bring standard terms into the contract | encoded | inclusion: `the user pointed the other party to the terms as section 305(2) no. 1 requires`, `the user gave the other party the chance to read the terms as section 305(2) no. 2 requires`, `section 305(2) is met`; "nur dann" closes the list, so a missing step answers no; "unverhältnismäßige Schwierigkeiten" and "zumutbar" are plain yes-or-no inputs (fork F25) | H1 to H3, I1, I2 | did this clause become part of my contract |
 | 305(3) | advance agreement on terms for a type of transaction | encoded | inclusion: `section 305(3) is met` (fork F5b) | H4, I3 | did this clause become part of my contract |
-| 305a intro, nos. 1, 2 a, 2 b, 3 | inclusion in special cases (transport tariffs, gazette terms, investment terms) | encoded | inclusion: `section 305a is met`, over the five-valued `Special case of section 305a` with the gazette and difficulty facts of no. 2 | H5, I4 | did this clause become part of my contract |
+| 305a intro, nos. 1, 2 a, 2 b, 3 | inclusion in special cases (transport tariffs, gazette terms, investment terms) | encoded | inclusion: `section 305a is met`, over the five-valued `Special case of section 305a` with the gazette and difficulty facts of no. 2 ("unverhältnismäßigen Schwierigkeiten" is a plain yes-or-no input: fork F25) | H5, I4 | did this clause become part of my contract |
 | 305b | Vorrang der Individualabrede | encoded | inclusion: `an individual agreement takes the place of the clause` (fork F11) | K1 to K3, N1 | does this clause bind me; what becomes of this clause |
 | 305c(1) | surprising clauses are not part of the contract | encoded | inclusion: `section 305c(1) keeps the clause out of the contract`; whether a clause is so unusual is the person's evaluation (fork F13), NOTHING where not given | J1 to J4, J6, J10; cases run A clause 4, run D clause 4 | did this clause become part of my contract |
 | 305c(2) | doubt in interpretation is resolved against the user | encoded | inclusion: `what the clause does once doubt is resolved against the user` (fork F9) | L1 to L5; 309 clause-level doubt tests; cases run A clause 5 | every clause question that tests the clause |
@@ -170,7 +170,7 @@ The reasons of the `inert` and `out-of-scope` rows are in the "where" column, in
 | 309 no. 12 a and b, closing words | Beweislast | encoded | 309: `section 309 no. 12 lists the effect` (any change to the other party's detriment) and `section 309 no. 12 b lists the effect` (with the exception for separately signed acknowledgements of receipt); "insbesondere" makes a) an example, so a) has no function of its own | § 309 nos. 10 to 15 | is this clause ineffective |
 | 309 no. 13 a, b and c | Form von Anzeigen und Erklärungen | encoded | 309: `section 309 no. 13 a and b list the effect`, `section 309 no. 13 c lists the effect`, with `the strictness of a form` (fork F17) | § 309 nos. 10 to 15 | is this clause ineffective |
 | 309 no. 14 | Klageverzicht | encoded | 309: `section 309 no. 14 lists the effect` | § 309 nos. 10 to 15 | is this clause ineffective |
-| 309 no. 15 a and b | Abschlagszahlungen und Sicherheitsleistung | encoded | 309: `section 309 no. 15 lists the effect`, in contracts for work; §§ 632a(1), 650m(1) and (2) are out of the deposit, so "wesentlich höher" is the person's fact (fork F16) | § 309 nos. 10 to 15 | is this clause ineffective |
+| 309 no. 15 a and b | Abschlagszahlungen und Sicherheitsleistung | encoded | 309: `section 309 no. 15 lists the effect`, in contracts for work; §§ 632a(1), 650m(1) and (2) are out of the deposit, so "wesentlich höher" is the person's fact (fork F16), a plain yes-or-no input that cannot be left open (fork F25) | § 309 nos. 10 to 15 | is this clause ineffective |
 | 310(1) s. 1 | no § 305(2) and (3), § 308 nos. 1 and 2 to 9, § 309 against an entrepreneur or a body of public law | encoded | scope: `the terms are used against an entrepreneur or a body of public law`, `the steps of section 305(2) and (3) are required`, `sections 308 nos. 1 and 2 to 9 and 309 reach the clause`; nos. 1a and 1b are not named and stay on | E2 to E4, I5 to I9 | every clause question |
 | 310(1) s. 2 | § 307(1) and (2) apply also to the clauses the lists name; customs and usages of commerce | encoded | scope and 307: `section 307(1) sentence 1 and (2) reach the clause` do not depend on the lists being on (fork F2); "angemessen Rücksicht" is an instruction to the person who evaluates, written into the descriptions of the fields (fork F13) | E2; § 307 group; cases run B clauses 3 and 6 | is this clause ineffective |
 | 310(1) s. 3 | contracts that take in the VOB/B as a whole | encoded | scope: `section 310(1) sentence 3 takes section 307(1) and (2) and section 308 nos. 1a and 1b away`; whether the VOB/B is taken in as a whole is a fact; applied to every clause of the contract (fork F23) | E5 | every clause question |
@@ -343,20 +343,21 @@ Divergence: observable; status: resolved.
 Witness: ag-tests-scope.l4 G6 and G7
 Note: Best case for otherConditionsStillApply: sentence 4 names parties, not a result, and a rule that switches off §§ 307 and 308 nos. 1a and 1b for any contract on a listed transaction made with a listed body would reach contracts that sentence 1 never meant; "auch" widens who counts, not what is required. See F7c for nos. 1 and 2 of sentence 1.
 
-### F7c: Do nos. 1 and 2 of § 310(1a) sentence 1 have one condition, or does no. 2 reach a large entrepreneur that can carry out any listed transaction?
+### F7c: Do nos. 1 and 2 of § 310(1a) sentence 1 have one condition, or does no. 2 reach a large entrepreneur that can carry out at least one listed transaction, whatever the contract's kind?
 
 Provisions: BGB § 310(1a) sentence 1 no. 1; BGB § 310(1a) sentence 1 no. 2; BGB § 310(1a) sentence 3.
 Where: `ag-law-scope.l4`, `section 310(1a) takes sections 307 and 308 nos. 1a and 1b away`.
 The text: "2. einem großen Unternehmer im Sinne des Satzes 3, der Geschäfte nach Satz 2 am Ort seines Sitzes oder einer Niederlassung auch als Erbringer der vertragstypischen Leistung rechtmäßig gewerbsmäßig tätigen kann."
 
-- **noTwoHasItsOwnJob** (taken): No. 1 says "solche Geschäfte": transactions of the kind the contract is about. No. 2 says "Geschäfte nach Satz 2": any transaction the list names. So no. 2 reaches a large entrepreneur that cannot carry out the contract's kind but can carry out another listed transaction, and the size test of sentence 3 has work to do.
+- **noTwoHasItsOwnJob** (taken): No. 1 says "solche Geschäfte": transactions of the kind the contract is about. No. 2 says "Geschäfte nach Satz 2": a transaction that the list names, whichever it is. So no. 2 reaches a large entrepreneur that cannot carry out the contract's kind but can carry out another listed transaction, and the size test of sentence 3 has work to do.
 - **oneConditionForBoth** (live): "Solche Geschäfte" in no. 1 means the transactions "nach Satz 2" too; the two numbers have the same condition on "tätigen kann", no. 2 only adds the size test, and a large entrepreneur is an entrepreneur, so no. 1 already reaches it and the size test does nothing.
 
 Taken: **noTwoHasItsOwnJob**. Taken by the encoder; not ruled (2026-11-30; no domain expert has reviewed it).
-Why: The two numbers use different words for what the other party can carry out, and a reading under which one limb of a sentence and its whole definition in sentence 3 do nothing is the less likely one. The first version of the encoding took the other reading (one condition, the size test dead code); the independent review of 2026-11-30 found it, and the record `Facts for section 310(1a)` now has a second fact for no. 2. The change broke the independent test author's helper, which builds that record field by field, and one line was added to that helper in a commit of its own (NOTES.md section 8.2).
+Why: The two numbers use different words for what the other party can carry out, and a reading under which one limb of a sentence and its whole definition in sentence 3 do nothing is the less likely one. The first version of the encoding took the other reading (one condition, the size test dead code); the independent review of 2026-11-30 found it, and the record `Facts for section 310(1a)` now has a second fact for no. 2. The change broke the independent test author's helper, which builds that record field by field, and one line was added to that helper in a commit of its own (NOTES.md section 8.2). THE TESTER'S FILE DOES NOT TEST THIS FORK, AND DISAGREES WITH IT. The independent tester's helper `t financial facts` builds the record field by field, and the field commit gave the new field the value of the old one (`canPractise`), which is the reading of the tester's assertion H07b (it expects the clause to be ineffective for a large entrepreneur that cannot carry out the transaction: the one-condition reading). That value is a choice, not a mechanical step: with it every input of the tester's file gives the same answer under the new rule as under the first version's, so the file cannot test F7c, and its counts stay 273 and 5 by construction. With the other value, `TRUE`, H07b fails (the tester expects JUST TRUE for "is this clause ineffective", the encoding gives JUST FALSE, because no. 2 applies and § 307 is off), and the file shows 272 satisfied and 6 failed; worked out by hand and confirmed by running a scratch copy of the file on main 98, not by editing the file in the row. So the tester and the encoding disagree about F7c in H07b, a disagreement that the five declared failures do not show.
 Divergence: observable; status: resolved.
 Witness: ag-tests-scope.l4 G10 to G15 (a large entrepreneur that cannot carry out the contract's kind but can carry out another listed transaction: yes; the same, not large: no; no listed transaction at all: no; the user not lawful: no; a consumer: no; not large, the contract's kind: yes)
 Witness: ag-tests-effects.l4 P1 to P3 (the same through the stages, with an unfair clause)
+Witness: tests-independent.l4 H07b (not exercised with the value the helper gives the new field; it would fail with TRUE)
 Note: Best case for oneConditionForBoth (the reading of the first version): "solche" means "such", that is, of the kind just named, and the only kind named in sentence 1 is "Geschäfte nach Satz 2"; the legislator may have written no. 2 to make the size test explicit without meaning a wider reach, and under the other reading no. 2 can be read as a safeguard that adds nothing. A person who holds that reading answers the two facts the same way and gets it from the same code.
 Note: The answer for a contract changes only where the other party is a large entrepreneur that cannot carry out the contract's kind of transaction but can carry out another listed one.
 
@@ -370,7 +371,7 @@ The text: "dies gilt nicht bei Waren oder Leistungen, die im Rahmen von Dauersch
 - **numberGivesNoAnswer** (live): The exception leaves the clause to other rules, so the number gives no answer (NOTHING).
 
 Taken: **numberAnswersNo**. Taken by the encoder; not ruled (2026-11-30; no domain expert has reviewed it).
-Why: The text states the exceptions as flat negatives ("gilt nicht", "es sei denn"), which the repository's encoding guide counts as the text's own no (docs/ENCODING-GUIDE.md, section "Rulings on negatives and legal effects", the paragraph on flat negatives), so JUST FALSE. A NOTHING would also make every later aggregation open for any clause with an exception.
+Why: The text states the exceptions as flat negatives ("gilt nicht", "es sei denn"), which the repository's encoding guide counts as the text's own no (docs/ENCODING-GUIDE.md, the paragraph on whether a flat negative counts as the text's no), so JUST FALSE. A NOTHING would also make every later aggregation open for any clause with an exception.
 Divergence: observable; status: resolved.
 Witness: ag-tests-309.l4 no. 1 (continuing obligation), no. 7 (carriage terms, lottery), no. 8 a
 Witness: ag-tests-308-307.l4 no. 3 (continuing obligation)
@@ -525,7 +526,7 @@ The text: "Allgemeine Geschäftsbedingungen liegen nicht vor, soweit die Vertrag
 - **negotiatedTermIsPart** (live): A term the parties negotiated in detail and agreed is part of the contract by that agreement, and the answer is yes; section 305b presupposes the individual agreement, and an answer of no answer would suggest that inclusion is in doubt where nobody doubts it.
 
 Taken: **sectionsAreSilent**. Taken by the encoder; not ruled (2026-11-30; no domain expert has reviewed it).
-Why: The encoding answers only from the ten sections it holds, and none of them says how an individually negotiated term comes in. The same convention gives NOTHING for a clause that was not put forward by the user and for a clause in a kind of contract § 310(4) leaves out. The independent tester expected yes (C05, X05, X15) and the encoding gives no answer; the four assertions are declared expected failures. The tester, as reported to the encoder, leans to the encoder's reading.
+Why: The encoding answers only from the ten sections it holds, and none of them says how an individually negotiated term comes in. The same convention gives NOTHING for a clause that was not put forward by the user and for a clause in a kind of contract § 310(4) leaves out. The independent tester expected yes (C05, X05, X15) and the encoding gives no answer; the four assertions are declared expected failures.
 Divergence: observable; status: resolved.
 Witness: ag-tests-inclusion.l4 J8
 Witness: ag-tests-effects.l4 N2
@@ -625,18 +626,19 @@ Note: Best case for limitsOnly: the letters name two things, exclusion and limit
 
 ### F25: Which evaluations of the Section are plain yes-or-no inputs that the person cannot leave open?
 
-Provisions: BGB § 305(2) no. 1; BGB § 305(2) no. 2; BGB § 307(2) nos. 1 and 2; BGB § 308 nos. 1 and 2; BGB § 308 no. 5 a.
-Where: `ag-nouns.l4`, `Presentation of the terms` (two fields), `Fairness view` (two fields), `What a clause does` (nos. 1 and 2, no. 5 a).
+Provisions: BGB § 305(2) no. 1; BGB § 305(2) no. 2; BGB § 305a no. 2 b; BGB § 307(2) nos. 1 and 2; BGB § 308 nos. 1 and 2; BGB § 308 no. 5 a; BGB § 309 no. 15 a.
+Where: `ag-nouns.l4`, `Presentation of the terms` (four fields), `Fairness view` (two fields), `What a clause does` (nos. 1, 2, 5 a and 15 a).
 The text: "der anderen Vertragspartei die Möglichkeit verschafft, in zumutbarer Weise, die auch eine für den Verwender erkennbare körperliche Behinderung der anderen Vertragspartei angemessen berücksichtigt, von ihrem Inhalt Kenntnis zu nehmen,"
 
-- **plainBooleanInputs** (taken): These evaluations are plain BOOLEAN inputs: the person must say yes or no. They are: whether an express reference was possible only with "unverhältnismäßige Schwierigkeiten" (§ 305(2) no. 1); whether the chance to read was given "in zumutbarer Weise" (no. 2); whether the clause is incompatible with essential basic ideas of the rule it departs from, and whether it restricts essential rights or duties so that the purpose is endangered (§ 307(2) nos. 1 and 2); whether a period is "nicht hinreichend bestimmt" (§ 308 nos. 1 and 2); and whether the period for an express declaration is "angemessen" (§ 308 no. 5 a).
+- **plainBooleanInputs** (taken): These ten evaluations are plain BOOLEAN inputs: the person must say yes or no. They are: whether an express reference was possible only with "unverhältnismäßige Schwierigkeiten" (§ 305(2) no. 1); whether the chance to read was given "in zumutbarer Weise" and whether the way of giving it took "angemessen" account of a disability the user could recognise (no. 2); whether the terms could be made available before the contract only with "unverhältnismäßigen Schwierigkeiten" (§ 305a no. 2 b); whether the clause is incompatible with essential basic ideas of the rule it departs from, and whether it restricts essential rights or duties so that the purpose is endangered (§ 307(2) nos. 1 and 2); whether a period is "nicht hinreichend bestimmt" (§ 308 nos. 1 and 2); whether the period for an express declaration is "angemessen" (§ 308 no. 5 a); and whether instalments are "wesentlich höher" than those of §§ 632a(1) and 650m(1) (§ 309 no. 15 a).
 - **maybeInputs** (live): Each of these is a MAYBE BOOLEAN, as the other evaluations are (F13), so that the person can leave it open and the answer is open.
 
 Taken: **plainBooleanInputs**. Taken by the encoder; not ruled (2026-11-30; no domain expert has reviewed it).
-Why: A gap, not a ruling: these are judgments and the encoding treats the other evaluations as inputs that can be left open (F13), so a person who cannot say yes or no to one of these has nowhere to say so. The change is to the type of seven fields, which touches the fixtures, every test file that builds these records, and the independent tester's file, which sets them as plain booleans and may not be edited in this round; it was not made. Of these, the two evaluations of § 307(2) are the ones that matter most, because a presumed unreasonable disadvantage overrides an evaluation of "fair".
+Why: A gap, not a ruling: these are judgments, and the encoding treats the other evaluations as inputs that can be left open (F13), so a person who cannot say yes or no to one of these has nowhere to say so. Changing a field to MAYBE BOOLEAN changes the type of the field in the record and of every value written for it. The independent tester's file sets six of the ten only inside its own helpers (the two of § 307(2) and four of § 305(2) and § 305a, each from a plain boolean parameter) and four inline, the constructor fields of § 308 nos. 1, 2 and 5 a at 12 places and of § 309 no. 15 a at 2; changing the types needs value rewrites at those places, which is not a mechanical adaptation of that file, and the file was not touched for this. The change was not made in the encoding either, because the fixtures and six test files would then disagree with the tester's file about the same record. Of the ten, the two evaluations of § 307(2) are the ones that matter most, because a presumed unreasonable disadvantage overrides an evaluation of "fair".
 Divergence: observable; status: resolved.
 Witness: ag-tests-inclusion.l4 H1 to H3 (the steps of § 305(2))
 Witness: ag-tests-308-307.l4 nos. 1, 2 and 5
+Witness: ag-tests-309.l4 no. 15
 Note: Best case for maybeInputs: the same reason as F13; an evaluation that the person cannot make should come out as an open answer, not as a "no" the person typed to get past the question. Best case for plainBooleanInputs: some of these are closer to facts a witness can state (a reference was or was not possible; a period was or was not given) than to the weighing the other evaluations need.
 
 ## 6. The answer table: what the seats ask and what they give
@@ -670,7 +672,7 @@ The encoding is written for the `main` compiler, build 98 or later.
 No module uses a section `GIVEN`, `REFUSE`, `YMD`, a set, `TYPICALLY` or an opaque `DECLARE`, which build 98 does not read.
 **What `check.sh` does and how it was run.**
 `check.sh` (copied from the limitation row; only its table of expected failures was edited: every module of this row is expected to have none except `tests-independent.l4`, which is expected to have 5, section 8.2) runs every module with the installed `l4` and again with a `main` build, and compares four counts for each module.
-The record runs below were made on 2026-11-30, from this folder, with `XDG_DATA_HOME` pointing at an empty folder (so that a library left in the user's data store cannot decide a run) and `L4_MAIN_TIMEOUT=1200`.
+The record runs below were made on 2026-12-02, from this folder, with `XDG_DATA_HOME` pointing at an empty folder (so that a library left in the user's data store cannot decide a run) and `L4_MAIN_TIMEOUT=1200`.
 The raised limit is a property of the machine's load and not of the modules: the independent reviewer ran the whole of `check.sh` on a free machine with the defaults, and no module needed more than the 300 seconds (section 8.1); the encoder's own runs were made at load averages of 25 to 70.
 The installed `l4` is the development build the installed command resolves to, which prints `dev` for its version (a build from a working tree), sha256 `5b63638c56c6a5a9214354dd51c426946a2af16f6d97698abd218fe83bb57ce8` (the first round used an earlier build of the same command, sha256 `247377a643a185ea8fb1dee4de9b0266621fc6df622f182a3f1e957338d66b69`; the command was reinstalled between the rounds, and both rounds' counts agree).
 **Run 1: the installed build against the newest cached `main` build (1.6.112).**
@@ -682,7 +684,7 @@ Exit status 0.
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-ag-cases-seat.l4                               0        95       0        0         0 |      0        95       0        0  same
+ag-cases-seat.l4                               0       103       0        0         0 |      0       103       0        0  same
 ag-fixtures.l4                                 0         0       0        0         0 |      0         0       0        0  same
 ag-law-307.l4                                  0         0       0        0         0 |      0         0       0        0  same
 ag-law-308.l4                                  0         0       0        0         0 |      0         0       0        0  same
@@ -702,7 +704,7 @@ ag-tests-scope.l4                              0        89       0        0     
 tests-independent.l4                           5       273       5        0         5 |      5       273       5        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (20 modules)                             5       779       5        0           |      5       779       5        0
+TOTAL (20 modules)                             5       787       5        0           |      5       787       5        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -715,7 +717,7 @@ Exit status 0.
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-ag-cases-seat.l4                               0        95       0        0         0 |      0        95       0        0  same
+ag-cases-seat.l4                               0       103       0        0         0 |      0       103       0        0  same
 ag-fixtures.l4                                 0         0       0        0         0 |      0         0       0        0  same
 ag-law-307.l4                                  0         0       0        0         0 |      0         0       0        0  same
 ag-law-308.l4                                  0         0       0        0         0 |      0         0       0        0  same
@@ -735,7 +737,7 @@ ag-tests-scope.l4                              0        89       0        0     
 tests-independent.l4                           5       273       5        0         5 |      5       273       5        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (20 modules)                             5       779       5        0           |      5       779       5        0
+TOTAL (20 modules)                             5       787       5        0           |      5       787       5        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -808,7 +810,7 @@ On main build 98 at the first version of the row, 273 of the 278 assertions were
 
 | tester's scenario | what the tester expected | what the encoding answers | the fork | the encoder's reading |
 | --- | --- | --- | --- | --- |
-| C05 (one assertion), X05 (two), X15 (one) | a clause negotiated in detail and agreed is part of the contract, so it binds | no answer (NOTHING) for "part of the contract" and for "binds"; `what becomes of this clause` says the Section does not reach it | F18 | §§ 305 to 310 have no rule on how a negotiated term comes into the contract; the encoding answers only from the sections it holds. The tester, as reported to the encoder, leans to the encoder's reading |
+| C05 (one assertion), X05 (two), X15 (one) | a clause negotiated in detail and agreed is part of the contract, so it binds | no answer (NOTHING) for "part of the contract" and for "binds"; `what becomes of this clause` says the Section does not reach it | F18 | §§ 305 to 310 have no rule on how a negotiated term comes into the contract; the encoding answers only from the sections it holds. |
 | D01 (one assertion) | with no hardship evaluation given and one clause fallen away, § 306(1) is the default: the contract stays in force without it | "the facts given do not settle it" | F20 | an evaluation that is delegated and not given leaves the answer open, as for § 305c(1) and § 307; the seat now tells the person to answer no where hardship is not in issue |
 
 The best case for the tester's reading of each is in the register, in the entry's notes: for F18, that nobody doubts that a term the parties negotiated and agreed is part of their contract and an open answer reads as doubt; for F20, that paragraph 1 states the default and paragraph 3 an exception that needs a finding, so that silence on the exception is no finding.
@@ -841,7 +843,7 @@ They are the only edits to that file since the tester wrote it.
 
 | commit | what it is | proof |
 | --- | --- | --- |
-| field commit | one line added to the helper `t financial facts`: the new seventh field of `Facts for section 310(1a)` (fork F7c) gets the value the helper already gave the old field (`canPractise`), which is the author's own reading (scenario H07b) | `git diff -U0` of the file shows one added line and no removed line; the file has one line more, so every later assertion moved down by one line |
+| field commit | one line added to the helper `t financial facts`: the new seventh field of `Facts for section 310(1a)` (fork F7c) gets the value the helper already gave the old field (`canPractise`); this is a choice and not a mechanical step, see the paragraph after the proof | `git diff -U0` of the file shows one added line and no removed line; the file has one line more, so every later assertion moved down by one line |
 | rename commit | the constructor of § 308 no. 1a, `reserves time to satisfy a payment claim of the other party`, renamed `reserves time to satisfy a claim of the other party for remuneration`, with no alias left behind (fork F6 and item 2 of section 8.3) | the old name occurs 10 times on 9 lines; the word diff shows only that name changing, on those lines; replacing the new name by the old one in the edited file gives the file as it was before the commit, byte for byte (the script check printed `identical`); the line count stays 1164 |
 | second rename commit (one commit with the encoding's change) | the constructor of § 308 no. 1b, `reserves time to check or accept the counter-performance before satisfying a payment claim`, renamed `reserves time to check or accept the counter-performance before satisfying a claim of the other party for remuneration`, with no alias left behind; the German of no. 1b is "eine Entgeltforderung des Vertragspartners erst nach unangemessen langer Zeit für die Überprüfung oder Abnahme der Gegenleistung zu erfüllen", which the new name says | the old name occurs 4 times on 4 lines of the tester's file; the word diff shows only that name changing, on those lines; replacing the new name by the old one gives the file as it was before the commit, byte for byte (`identical`); the line count stays 1164 |
 
@@ -867,6 +869,14 @@ $ git diff --word-diff=porcelain -U0 <before the no. 1b commit> <after it> -- te
 $ python3 -I -c "a = open('tests-independent.l4').read().replace('`reserves time to check or accept the counter-performance before satisfying a claim of the other party for remuneration`', '`reserves time to check or accept the counter-performance before satisfying a payment claim`'); print('identical' if a == <the file before the no. 1b commit> else 'DIFFERENT')"
 identical
 ```
+
+**The value given to the new field is a choice, and it hides a third disagreement.**
+The tester's helper builds the record field by field, so the new field needed a value, and the field commit gave it the value of the old field (`canPractise`).
+That is the reading of the tester's own assertion H07b, which expects the clause to be ineffective for a large entrepreneur that cannot carry out the transaction: the one-condition reading.
+It was a choice and not a mechanical step: with that value, for every input the tester wrote, the new rule gives the same answer as the first version's rule, so the tester's file cannot test fork F7c at all, and its counts (273 satisfied, 5 failed) stay the same by construction.
+With the other value, `TRUE` (the other party can carry out some other listed transaction), the tester's one input that has a large entrepreneur that cannot carry out the contract's kind of transaction, H07b, changes. H07b fails: the tester expects the clause ineffective (`is this clause ineffective` JUST TRUE) and the encoding answers JUST FALSE, because no. 2 applies and § 307 is switched off. This was worked out by hand before the run (every other input of the tester's file keeps the answer it has with the old value) and confirmed by running a scratch copy of the file with the other value on main 98, which showed 272 satisfied and 6 failed, the sixth being H07b.
+So the tester and the encoding disagree about F7c as well (H07b: the tester expects the clause ineffective, the encoding, on the reading it now takes, says it is not).
+That third disagreement is not among the five declared failures, because the committed file passes with the value it was given; it is declared here, in fork F7c and in `encoding.json` (`expected_red`, under `disagreements_not_exercised`), and it was found by running a scratch copy of the file with the other value, not by editing the file in the row.
 
 The field commit and the first rename commit do not compile with the encoding as it stands at those two commits, because the record and the constructor change in the encoding's own commit that follows them; that commit and every later one compile and pass, and the no. 1b commit compiles because it changes the encoding and the tester's uses together.
 The counts of the tester's file, 273 satisfied and 5 failed, are the same before the edits (measured on a snapshot of the commit that held the file as the tester wrote it, with the first version of the encoding: 273 and 5, none refused) and after them (measured at the head of this round, and again after the no. 1b rename: 273 and 5, none refused).
@@ -902,26 +912,43 @@ Each of the eleven items is answered here.
    The real work is the gating of §§ 308 and 309 and of § 307 by § 310 and § 307(3), inclusion, § 305c(2), the stages and § 306.
    Run B's clauses 1, 2 and 3 bind only because the fixtures give them `a fair view`; the scenario file says so, and clause 1 with `an unfair view` is asserted to fall under § 307.
    The contradiction in the old section 10 (a Boolean verdict "would have to be made true or false" against "undefined") is removed.
-   The plain yes-or-no evaluations that cannot be left open are registered as fork F25 with the list; the change to MAYBE was not made, because it changes the type of seven fields that the fixtures, six test files and the independent tester's file set as plain booleans, and the tester's file may not be edited beyond the one line above.
+   The plain yes-or-no evaluations that cannot be left open are registered as fork F25 with the list; the change to MAYBE was not made, because it changes the type of ten fields that the fixtures, six test files and the independent tester's file set as plain booleans (the review counted seven, and the delta review of the second round found three more: § 305(2) no. 2 "angemessen berücksichtigt", § 305a no. 2 b and § 309 no. 15 a).
+   The tester's file sets six of the ten only inside its own helpers and four inline, at 14 places; changing the types needs value rewrites at those places, which is not a mechanical adaptation, so it stays a registered gap, and all ten are real judgments.
 6. **Three forks missing from the register.**
    Registered with the best case for the other reading: § 309 no. 8 b bb "mindern oder ... nach seiner Wahl" read as both rights (F22), § 310(1) sentence 3 applied to every clause of a VOB/B contract (F23), and the no. 7 exception for "Haftungsbeschränkungen" applied to exclusions too (F24).
 7. **Coverage** was recounted by the reviewer and holds: 78 rows, with the same counts.
-8. **The starred cells of the table in section 10:** the D/5 cell is not a consequence of the fell-away answer; it is now marked as derived from the asserted binding answers of the other clauses and the open contract-level answer, and the text says what each star stands on.
+8. **The starred cells of the table in section 10:** the D/5 cell was derived from the fell-away list and the contract's open answer, which does not pin clause 5 (clauses 1 to 3 are open there too); the value was right. Run D clause 5 and clause 3 and the other clauses of run C are now asserted directly (2026-12-02), the table has no starred cell, and B/2 and D/2 are marked as resting on an evaluation of the fixtures and on F2.
 9. **The time limit:** corrected in section 8.1 and in section 7.
 10. **Mutations.**
     The reviewer's mutations: § 309 no. 9 a counted from the event (3 caught), § 308 no. 3 "OR" for "AND" (4 caught), the § 309 no. 8 b dd gate removed (not caught).
     Added tests for the gate of letters dd and ff in a contract that is not on newly made things or work performance (`ag-tests-309.l4`, four assertions); with each gate removed in a scratch copy, two of them fail, so both gates are now covered.
-11. **Hazards:** the personal path was removed from section 7, and the citation of a "ruling N2" in fork F8 now names the repository's encoding guide and its section.
+11. **Hazards:** the personal path was removed from section 7, and fork F8 cites the repository's encoding guide by the content of its paragraph on flat negatives and does not repeat that paragraph's label.
     The nit in `ag-cases-seat.l4` (the gym contract's services flag) is fixed: a membership is a contract of services.
+
+### 8.4 What the delta review of the second round changed
+
+An independent delta review read the second round (the commit before the renaming of the constructor of § 308 no. 1b).
+It confirmed the runs, the gate mutants, the tester's counts before and after the API adaptations, the four runs of the scenario from the German, and the consistency of fork F6.
+It found five things to fix, a point of judgment and some nits; each is answered here.
+
+1. **F7c: the value given to the new field in the tester's helper** is a choice and hides a disagreement (section 8.2, "The value given to the new field is a choice"); fork F7c says so, with the result for the other value.
+2. **The derivation of the D/5 cell** did not hold; run D clause 5 is asserted directly, with the other cells that had been derived (item 8 above).
+3. **Fork F25 counted seven fields and there are ten**; the list is corrected in the register, in `ag-nouns.l4` (each field is marked), in section 9 and above.
+   It stays a gap, for the reason above.
+4. **The sentence that the tester leans to the encoder's reading** is removed from the notes and from fork F18: nothing in the tester's file says so, and the row relies only on what is in the files.
+   Each side's best case stays.
+5. **Stale text**: the date of the record runs, the "same day" of the second round, the contradiction between section 7 and section 9 about a file of tests meant to fail, and the headers of the test files that still said every expected value was worked out before the module was first run.
+6. **The citation of the repository's encoding guide** (flat negatives, fork F8) stays, by the content of its paragraph; no sentence of the row says that anyone ruled on a reading, and every reading in the register is "Taken by the encoder; not ruled".
+7. **Nits**: the comment on the field of § 310(1a) no. 2 says that "any" in its name means at least one listed transaction (the name stays because the tester's helper uses it); cells B/2 and D/2 of section 10 are marked; and the constructor of no. 1b was renamed in the commit after that review (section 8.2).
 
 ## 9. What was not done
 
-- **No second independent pass over the second round, and no domain expert.**
-  An independent test author and an independent reviewer worked on the first version (section 8).
-  The changes of the second round (the second field for § 310(1a) no. 2, the re-posed clause 2 and the renamed constructor, the rule for a rebutted presumption, the new forks and the new tests) were written by the encoder and have not been read by anyone else.
+- **No second independent pass over the third round, and no domain expert.**
+  An independent test author and an independent reviewer worked on the first version, and an independent delta review read the second round up to the renaming of the constructor of § 308 no. 1b (section 8).
+  The changes of the third round (section 8.4: the assertions added on 2026-12-02, the notes and the two forks revised) and the renaming of that constructor were written by the encoder and have not been read by anyone else.
   No German lawyer has read the encoding or its fork register.
   The readings marked "arguable" in section 5 are readings the text does not foreclose and the encoder did not look up: no commentary, no case law and no practice was read, on purpose, because the brief asks for an encoding from the text.
-- **Seven evaluations still cannot be left open** (fork F25): the plain yes-or-no inputs of § 305(2) nos. 1 and 2, § 307(2) nos. 1 and 2, § 308 nos. 1 and 2 ("nicht hinreichend bestimmt") and § 308 no. 5 a.
+- **Ten evaluations still cannot be left open** (fork F25): the plain yes-or-no inputs of § 305(2) nos. 1 and 2 (three fields), § 305a no. 2 b, § 307(2) nos. 1 and 2, § 308 nos. 1 and 2 ("nicht hinreichend bestimmt"), § 308 no. 5 a and § 309 no. 15 a ("wesentlich höher"), all real judgments.
   A person who cannot answer one of them has no way to say so.
 - **No deployment and no form.**
   The seat questions take the contract as one record with a list of clauses, which the Interact form of Legalese Commons cannot ask; the questions are `@export`ed with `@desc` on every input and have not been called through a deployed service.
@@ -930,7 +957,6 @@ Each of the eleven items is answered here.
 - **Three rows are `inert`** (section 4): § 305(1) sentence 2 (what makes no difference), § 310(3) no. 3 (an instruction to whoever evaluates under § 307) and § 310(4) sentence 3 (collective agreements count as legal provisions; written into the description of one field).
   The labour-law weighing that § 310(4) sentence 2 asks for is likewise only an instruction in a field description; the rest of that sentence is encoded.
 - **No tool of Rulemapping was tested, and the RUML specification was not read** (section 10).
-- **No file of tests meant to fail** (section 7).
 - **The evaluations are inputs.**
   The encoding does not decide what is "unangemessen", "so ungewöhnlich", "sachlich gerechtfertigt", "zumutbar" or an unreasonable hardship; where the person gives none, the answer is open (fork F13).
   A reader who wants a prediction of what a court would do has not been given one.
@@ -990,18 +1016,22 @@ Clause 6: § 309 no. 7 b lists a limit of liability for gross negligence for oth
 Against an entrepreneur § 310(1) sentence 1 switches off § 305(2) and (3), § 308 nos. 1 and 2 to 9 and § 309 (so § 308 no. 4 and § 309 nos. 3, 7 b and 9 are off), and does not name § 305c, § 308 nos. 1a and 1b or § 307; sentence 2 brings § 307(1) and (2) back for exactly the clauses the lists name.
 
 **What the encoding gives, per clause and run.**
-"Binds" is the answer of `does this clause bind me`; a cell with a star is not asserted on its own: in run C it follows from the asserted answer of `which clauses of my contract fell away` (a clause that fell away does not bind), and in run D for clause 5 it follows from the same list not containing clause 5 together with the asserted answer "the facts given do not settle it" for the contract.
+"Binds" is the answer of `does this clause bind me`; every cell is asserted directly in `ag-cases-seat.l4` (the cells of runs C and D that the first version left to be derived from the list of clauses that fell away were asserted directly on 2026-12-02: the derivation for clause 5 of run D did not hold, because clauses 1 to 3 are open there too).
 
 | clause | A: consumer, steps taken | B: entrepreneur, agreed | C: consumer, no step | D: entrepreneur, no step, no agreement |
 | --- | --- | --- | --- | --- |
 | 1 | no (§ 309) | **yes** | no (not part; also ineffective) | open |
-| 2 | no (§ 308 no. 4) | **yes** | no\* | open |
-| 3 | no (§ 309) | **yes** | no\* | open |
-| 4 | no (not part, § 305c(1)) | no (not part) | no\* | no (not part) |
-| 5 | **yes** (rests wholly on F9) | yes | no | open\* |
-| 6 | no (§ 309 and § 307) | no (§ 307 alone) | no\* | no (§ 307; ineffective whatever inclusion is) |
+| 2 | no (§ 308 no. 4) | **yes**† | no | open† |
+| 3 | no (§ 309) | **yes** | no | open |
+| 4 | no (not part, § 305c(1)) | no (not part) | no | no (not part) |
+| 5 | **yes** (rests wholly on F9) | yes | no | open |
+| 6 | no (§ 309 and § 307) | no (§ 307 alone) | no | no (§ 307; ineffective whatever inclusion is) |
 | clauses that fell away | 1, 2, 3, 4, 6 | 4, 6 | 1, 2, 3, 4, 5, 6 | 4, 6 |
 | what remains (§ 306) | stays in force, the statute takes their place | the same | not asked beyond the list | the facts given do not settle it |
+
+† Cells B/2 and D/2 rest on an evaluation that the fixtures give clause 2 and on fork F2.
+The fixtures give clause 2 `a fair view` under § 307 and, under § 308 no. 4, the evaluation that the change is not reasonable for the other party; the two answer different questions (no disadvantage contrary to good faith, against a change that is unreasonable for the other party taking the user's interests into account), and a person who evaluated clause 2 as unfair under § 307 would see it fall in runs B and D as well.
+Against the entrepreneur § 308 no. 4 is switched off (§ 310(1) sentence 1), so only the § 307 evaluation is left, and F2 says that the encoding does not infer an unreasonable disadvantage from the fact that the same clause would be listed against a consumer.
 
 The asserted values are in `ag-cases-seat.l4`, under the headings "Run A" to "Run D" and "Mirror" (the same facts asked through the user's seat).
 With the hardship evaluation of § 306(3) varied on run A: given as yes, the contract is ineffective as a whole; not given, the answer is "the facts given do not settle it".
@@ -1040,7 +1070,7 @@ The assertions are in `ag-tests-309.l4` (`binds the other party for a fixed term
 It does not show that the encoding's readings are right; the ones that move the most answers are F2, F9 and F5 (section 1), and run A clause 5 rests on F9 alone.
 It does not show that a tree, or any tool of Rulemapping, gives a different or worse answer: no tool was run, the RUML specification was not read, and a tree could be run once per clause and per counterparty with the reasons carried as further outputs.
 What it shows is that this encoding answers all four runs from one set of rules, with one input record, with the section that did the work named in the answer, and with three answers kept apart where a tree's single verdict at the root would be one of true, false or undefined.
-The evaluations the sections turn on ("unangemessen", "so ungewöhnlich", the hardship) are the person's inputs, and seven of them cannot be left open (fork F25); no part of this is a prediction of what a court would do.
+The evaluations the sections turn on ("unangemessen", "so ungewöhnlich", the hardship) are the person's inputs, and ten of them cannot be left open (fork F25); no part of this is a prediction of what a court would do.
 
 ## 11. Open questions for a German-law reader
 
