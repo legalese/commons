@@ -1,10 +1,11 @@
 # NOTES: BGB consumer withdrawal (§§ 355 to 361), encoding `legalese-sonnet-5.5-withdrawal`
 
-**Status, read on 2026-11-30: draft.**
-One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
+**Status, read on 2026-12-02: draft.**
+One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30, and revised the encoding on 2026-12-02 after an independent test pass and two independent reviews.
 No domain expert has read this encoding against the text.
-A separate test author then wrote `tests-independent.l4` (316 assertions, 310 satisfied, 6 failing by design, each declared with its reason: section 9); every expected value in `wd-tests.l4` and `wd-cases-seat.l4` was written by the encoder, from the text and the calendar, before the run.
-Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
+A separate test author then wrote `tests-independent.l4` (316 assertions, 311 satisfied, 5 failing by design, each declared with its reason: section 9); every expected value in `wd-tests.l4` and `wd-cases-seat.l4` was written by the encoder, from the text and the calendar, before the run.
+Two independent reviews of the committed text followed the tests (section 8 and section 9 say what each found and what changed).
+Every reading marked "taken by Claude (2026-11-30, revised 2026-12-02)" below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
 ## 1. Scope, seats and target
@@ -16,7 +17,7 @@ The aim is to give the facts about one contract and get back until which day the
 The encoding answers whether a payment or a compensation is owed, for how many days a borrowing rate runs and on what basis a compensation is calculated; it does not work out an amount of money (the coverage rows say so for each).
 The kind of contract (a distance or off-premises sale, a loan, a timeshare and so on) is an input where the text routes by it; the definitions of those kinds are in other sections and are not encoded (fork W20, coverage table).
 **Seats.**
-Two, both a person to whom the law is applied: the consumer (`wd-seat-consumer.l4`, 39 questions) and the business (`wd-seat-business.l4`, 14 questions).
+Two, both a person to whom the law is applied: the consumer (`wd-seat-consumer.l4`, 41 questions) and the business (`wd-seat-business.l4`, 14 questions).
 Four of the consumer's questions are twins that answer on another reading of the text (forks W1, W5, W10, W15); each has "if" in its name and says which reading it takes.
 Neither a court nor an official has a seat.
 A question the business asks mirrors a consumer question where it can, and `wd-cases-seat.l4` asks both seats the same facts and expects the same answer.
@@ -58,17 +59,17 @@ The German is the only authoritative language; every English phrase in the modul
 | `wd-law-effects.l4` | §§ 355(3), 357 to 357e: the days for giving back, the right to hold the refund back, whether a refund is overdue, who bears the cost of the return, compensation for loss in value, for services, for financial services, for the accommodation and for work done, the borrowing rate | 0 |
 | `wd-law-linked.l4` | §§ 358 to 361: when contracts are linked, the effect of one withdrawal on the other, the loan's extended period, the lender's entry into the business's rights, objections against the loan, related contracts, the closing provisions | 0 |
 | `wd-seat-facts.l4` | builds the law layer's records from plain facts, so that the two seats cannot disagree about the law | 0 |
-| `wd-seat-consumer.l4` | the consumer's 39 questions, each `@export` with an `@desc` on every input | 0 |
+| `wd-seat-consumer.l4` | the consumer's 41 questions, each `@export` with an `@desc` on every input | 0 |
 | `wd-seat-business.l4` | the business's 14 questions, the same | 0 |
-| `wd-tests.l4` | tests of the law layer in sixteen groups (A to P), with the hand calculation in the comment above each | 304 |
-| `wd-cases-seat.l4` | cases asked through the seats, many of them through both | 142 |
-| `tests-independent.l4` | the independent test author's assertions (section 9); the author's file, not edited | 310 satisfied, 6 failing by design |
+| `wd-tests.l4` | tests of the law layer in seventeen groups (A to Q), with the hand calculation in the comment above each | 333 |
+| `wd-cases-seat.l4` | cases asked through the seats, many of them through both | 156 |
+| `tests-independent.l4` | the independent test author's assertions (section 9); the author's file, changed once by a mechanical rename of one constructor | 311 satisfied, 5 failing by design |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **The copied modules.**
 `vj-nouns.l4` and `vj-law-fristen.l4` were copied from `subjects/de/bgb-1896/encodings/legalese-sonnet-5.5/` at commons commit `c70407275af17f838626c7147b4dd49d82693b45` and not edited: `vj-nouns.l4` `bcaac4cce0b5929a11a9a74cbe6e0f248a29d5644bb12ad9b5f26232b17f21ab`, `vj-law-fristen.l4` `9b8a24433c7318153df723f3bbef0f612e51365614606cf2025cd7fb802b5044` (sha256).
 `check.sh`, `fetch-main-l4.sh` and `srcrefs.py` were copied from the same folder; the only edit is to the table of expected failures in `check.sh`, which here has none; `fetch-main-l4.sh` is `a57bc127cc15ff0e8e56d2793a9b156ac70cff0c3a9104b93ecd9f7138af34a9` and `srcrefs.py` `71dcc742fd85f0edefe657f4d154744be6376478429ecd6e534196d38679c4d3`.
-`vj-nouns.l4` carries comments that cite the forks F2 and F16 of the sibling's register (`vj-law-fristen.l4` carries none); this row's forks are numbered W1 to W28 so that the two cannot be mistaken for one another.
+`vj-nouns.l4` carries comments that cite the forks F2 and F16 of the sibling's register (`vj-law-fristen.l4` carries none); this row's forks are numbered W1 to W29 so that the two cannot be mistaken for one another.
 **How the period is counted.**
 Each period is a start (an event) and a length; the last day is found by the copied functions, which put the first day after the event (§ 187(1)), end a period of days on its last day, a period of months on the day with the same number (§ 188(2), with the month-end rule of § 188(3)), and move a last day off a Saturday, a Sunday or a holiday (§ 193).
 The 14 days of § 355(2) run from the later of the base day (the contract, or the receipt of the goods by kind of delivery) and the day the requirements are met (the instruction given, for a loan the document and the copy, for a timeshare the pre-contractual information).
@@ -77,8 +78,10 @@ Public holidays are an input: a list of dates at the consumer's place for the co
 **Inputs the seats ask, and inputs they do not.**
 The seats take 77 plain facts in all, each asked by name where a question needs it and fixed to a placeholder where it does not.
 A field a question does not ask gets: false for a yes-or-no fact, no day for a day, no item for a list of days, and 1 January 2000 for a day that cannot be absent; the placeholder is chosen so that the rules the question calls do not read it.
-Five fields of `Performance facts` are fixed in `wd-seat-facts.l4` for every question that does not ask them: that the contract is for digital content without a physical medium (§ 356(6)), the day the business began performing, that the consumer asked for a repair visit (§ 356(5) no. 3), the day of the confirmation under § 312f, and that a financial-services contract was fully performed at the consumer's wish (§ 356(5) no. 4).
-Three consumer questions ask them: `on what day does my right end because the business has performed completely`, `is my declaration of withdrawal in time if I send it on a day, whatever the business performed` (which adds the five to the older in-time question, whose 22 inputs are kept because the independent tests call it) and, for the digital-content flag only, `do I owe compensation for services or supplies the business already provided`.
+Five fields of `Performance facts` are facts about how the business performed: that the contract is for digital content without a physical medium (§ 356(6)), the day the business began performing, that the consumer asked for a repair visit (§ 356(5) no. 3), the day of the confirmation under § 312f, and that a financial-services contract was fully performed by both sides at the consumer's wish (§ 356(5) no. 4).
+What is closed: the five are inputs of `on what day does my right end because the business has performed completely`, of the three questions that end "whatever the business performed" (the declaration in time, the day the business must have paid back, the day the consumer must send back what was received), of four further consumer questions (the other reading of § 193 for the refund, the risk of the return, the time kept for sending back, the overdue refund), of the business's three questions that follow a declaration (in time, paid back, overdue), and, for the digital-content flag only, of the consumer's compensation question `do I owe compensation for services or supplies the business already provided`.
+What is left as a stated assumption: the three older consumer questions `is my declaration of withdrawal in time if I send it on a day`, `by what day must the business have paid me back` and `by what day must I send back what I received` keep their inputs, because the independent tests call them and adding arguments to the tester's call sites is not a mechanical adaptation; they assume no repair visit, no digital content and no performance by both sides, their `@export` descriptions say so, and each points to its twin that ends "whatever the business performed".
+Where the five are not inputs, `wd-seat-facts.l4` fixes them at false and no day.
 **Dates and numbers.**
 Dates are `Date day month year`; the last day is the day on which the period is last open.
 A refund is overdue on a day that is after the last day, on which nothing has been refunded and the business may no longer hold it back.
@@ -111,7 +114,7 @@ A script listed the lines of the 17 deposited files that no `-- src:` line quote
 | 356(3) sentence 2 | financial services: not before the consumer has the terms and the business has given the required information | encoded | right: `the day the requirements are met` | C4 | both |
 | 356(4) sentence 1 | the right ends at the latest twelve months and 14 days after the time of subsection (2) or § 355(2) sentence 2 | encoded | right: `the last day of the outer limit`, `twelve months and 14 days after` | A, C, G | both |
 | 356(4) sentence 2 | financial services: no outer limit if the consumer was not told of the right | encoded | right: `the last day of the outer limit` | C4 | both |
-| 356(5) nos. 1 to 4 | services: the right ends by complete performance, in four cases | encoded | right: `the day the right ended by performance` (whether nos. 1 to 3 reach a financial-services contract: fork W27) | H, K of the seat cases | consumer: `on what day does my right end because the business has performed completely` and the new `is my declaration of withdrawal in time if I send it on a day, whatever the business performed`, which take the repair-visit and financial-service facts; the older in-time question fixes them to false |
+| 356(5) nos. 1 to 4 | services: the right ends by complete performance, in four cases | encoded | right: `the day the right ended by performance`; nos. 1 to 3 apply to the service contracts other than a financial service and no. 4 only to a financial-services contract (fork W27) | H, group H4 for financial services | consumer: `on what day does my right end because the business has performed completely`, the in-time question that ends "whatever the business performed" and the twins for the refund and the return take the repair-visit and financial-service facts; the older in-time, refund and return questions assume none of them and say so |
 | 356(6) nos. 1 and 2 | digital content without a medium: the right ends when the business begins, in two cases | encoded | right: `the day the right ended by performance` | H | law layer and tests; the seats fix the digital-content flag to false (section 3) |
 | 356a(1) sentence 1 | a distance contract made through an online interface: the business must offer a withdrawal function | encoded | right: `the business must offer an online withdrawal function` | I | business |
 | 356a(1) sentences 2 and 3, (2), (3) | how the function is labelled, where it is placed, what it carries, the confirmation function | deferred | not done in this row: these are conditions on the business's website that a person could state as yes-or-no facts, and § 356a(1) sentence 3 ties the availability to "während des Laufs der Widerrufsfrist", a period the encoding computes; subsection (3) is relied on by subsection (5) ("nach Absatz 3"); the row encodes only the duty to offer the function (sentence 1) and the confirmation of subsection (4), which is where the subtitle attaches a consequence to the consumer's day (independent review of 2026-11-30) | none | not asked |
@@ -180,8 +183,8 @@ A script listed the lines of the 17 deposited files that no `-- src:` line quote
 
 ## 5. Fork register
 
-The register is `registers/fork-register.json` (28 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
-Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
+The register is `registers/fork-register.json` (29 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
+Every taken reading below is **taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it**.
 The ids carry the letter W (Widerruf), so that they cannot be mistaken for the forks F1 to F20 of the limitation row: the copied module `vj-nouns.l4` still carries that row's comments, which cite its F2 and F16, and it was not edited (`vj-law-fristen.l4` carries no fork citation).
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a twin function or question runs the reading, the entry names it (W1, W5, W10, W15).
 Each heading is the question the fork settles; `Where` names the definition the fork sits at.
@@ -196,7 +199,7 @@ The text: "Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willense
 - **shiftNeither** (live): The last day is fixed by § 188; § 193 is for the performance of a due act and does not reach the day a right of withdrawal expires. Run by the twin question "... if section 193 does not move the last day".
 - **shiftOrdinaryOnly** (live): § 193 moves the last day of the 14 days, a Frist, but not the day a right "erlischt spätestens", the outer limit.
 
-Taken: **shiftBoth**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **shiftBoth**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The declaration of withdrawal is the very case § 193 names, a declaration to be given within a period; the outer limit is the last day for that same declaration, so it is moved as well. The limitation row took the opposite reading for the end of a limitation period (no declaration or performance is due then); here one is. A reader should say whether the outer limit, on which the text says the right "erlischt", is a Frist in the sense of § 193.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 F1 (contract Saturday 7 February 2026: last day Saturday 21 February moved to Monday 23 February; with 23 February a holiday, Tuesday 24 February; the twin gives 21 February) and F2 (outer limit Sunday 21 February 2027 moved to Monday 22 February 2027).
@@ -213,7 +216,7 @@ The text: "Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbrauch
 - **dayAfterTheInformation** (taken): The completion of the information is an event within a day: § 187(1) does not count that day, the first day is the next, and the 14th day is the information day plus 14.
 - **informationDayCounts** (live): The period "beginnt" with the information; if the information is given at the beginning of a day that day counts (§ 187(2)) and the 14th day is the information day plus 13.
 
-Taken: **dayAfterTheInformation**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **dayAfterTheInformation**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: Nothing says the information is given at the beginning of a day, and a person who gives information does so at some time in the day. The same reading is taken for the other starting events (the contract, the receipt of goods, the supply of missing details).
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 A2 (information Thursday 19 November 2026: first day 20 November, last day 3 December 2026).
@@ -226,9 +229,9 @@ Where: `wd-law-right.l4`, `the last day to send the declaration`.
 The text: "Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 oder § 355 Absatz 2 Satz 2 genannten Zeitpunkt."
 
 - **outerLimitCutsTheFourteenDays** (taken): The 14 days run from the late instruction, and the right ends "spätestens" 12 months and 14 days after the delivery: whichever comes first ends it. An instruction on 25 March 2027 for a delivery on 16 March 2026 leaves 5 days, not 14.
-- **fourteenDaysAlwaysRun** (rejected): A late instruction always gives the consumer the full 14 days, because the period cannot start before the information; the outer limit matters only where no instruction was ever given. (rejected: § 356(3) sentence 1 only postpones the start of the period; § 356(4) sentence 1 is an unqualified "erlischt spätestens" counted from the time named in subsection (2), not from the instruction. The text of Directive 2011/83/EU Art. 10, read in a database copy of EUR-Lex on 2026-11-30 and not in the Official Journal, points the same way: where the trader gave no information the period expires 12 months from the end of the initial period (Art. 10(1)); where it gave it within 12 months of the delivery day the period expires 14 days after receipt (Art. 10(2)); information given after that is not within Art. 10(2), and my reading is that the 12-month end of Art. 10(1) stands)
+- **fourteenDaysAlwaysRun** (rejected): A late instruction always gives the consumer the full 14 days, because the period cannot start before the information; the outer limit matters only where no instruction was ever given. (rejected: § 356(3) sentence 1 only postpones the start of the period; § 356(4) sentence 1 is an unqualified "erlischt spätestens" counted from the time named in subsection (2), not from the instruction. The text of Directive 2011/83/EU Art. 10, read in the Legal Data Hunter database (source EU/EUR-Lex, document 32011L0083#art=10) on 2026-11-30 and not in the Official Journal, points the same way: where the trader gave no information the period expires 12 months from the end of the initial period (Art. 10(1)); where it gave it within 12 months of the delivery day the period expires 14 days after receipt (Art. 10(2)); information given after that is not within Art. 10(2), and my reading is that the 12-month end of Art. 10(1) stands)
 
-Taken: **outerLimitCutsTheFourteenDays**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **outerLimitCutsTheFourteenDays**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: "Erlischt spätestens" is a last day stated without exception, and its starting point is the time named in subsection (2), not the information. The cut bites only after the 12-month anniversary of the delivery: an instruction on the anniversary (16 March 2027 in the case below) still gets the full 14 days, to 30 March 2027; one on 17 March gets 13; one after 30 March gets none (hand calculation, not run, apart from the 25 March and 5 April cases). A reviewer may still check the reading against the Directive's Official Journal text and the case law, which this row did not read.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 A5 (information Thursday 25 March 2027: the 14 days would end on 8 April 2027, the right ends on 30 March 2027) and A6 (information Monday 5 April 2027, after the outer limit: a declaration sent on 10 April 2027 is too late).
@@ -243,7 +246,7 @@ The text: "sobald der Verbraucher oder ein von ihm benannter Dritter, der nicht 
 - **personStatesQualifyingReceipt** (taken): The person gives the days on which the consumer, or a third party the consumer named who is not the carrier, received goods, and says whether the last good or consignment has arrived. For modes (b) and (c) there is a last good only when the person says all have arrived.
 - **latestDayGivenIsTheLast** (rejected): The encoding takes the latest day given as the day of the last good, whether or not more are due, so the period begins with each delivery and moves on with the next. (rejected: the text says "die letzte Ware": until the last good has arrived there is none, and a period that began and was then moved on by a later delivery is not what the text says)
 
-Taken: **personStatesQualifyingReceipt**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **personStatesQualifyingReceipt**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The carrier exclusion and the notion of the last good are facts the person can state; the encoding does not guess which delivery is the last.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 B1 and B2 (the last good received: 25 March 2026; not yet received: no day, the period has not begun), B3 and B4.
@@ -256,9 +259,9 @@ Where: `wd-law-right.l4`, `twelve months and 14 days after`.
 The text: "Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in Absatz 2 oder § 355 Absatz 2 Satz 2 genannten Zeitpunkt."
 
 - **monthsFirst** (taken): The twelve months are counted first (§ 188(2) and (3)) and the 14 days after them, as § 189(2) counts the 15 days of a half month last after whole months.
-- **daysFirst** (live): The 14 days are counted first and twelve months after the day they end. Run by the twin `the last day of the outer limit, counting the 14 days first`. The best case for it: Directive 2011/83/EU Art. 10(1), in a database copy of EUR-Lex read on 2026-11-30, says the withdrawal period expires "12 months from the end of the initial withdrawal period", which is the 14 days first and the twelve months after them; a reviewer who reads the German text in conformity with the Directive would take this order, and it differs from the taken reading only where 29 February lies inside the 14 days of one count and not of the other.
+- **daysFirst** (live): The 14 days are counted first and twelve months after the day they end. Run by the twin `the last day of the outer limit, counting the 14 days first`. The best case for it: Directive 2011/83/EU Art. 10(1), in the Legal Data Hunter database (source EU/EUR-Lex, document 32011L0083#art=10), read on 2026-11-30, says the withdrawal period expires "12 months from the end of the initial withdrawal period", which is the 14 days first and the twelve months after them; a reviewer who reads the German text in conformity with the Directive would take this order, and it differs from the taken reading only where 29 February lies inside the 14 days of one count and not of the other.
 
-Taken: **monthsFirst**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **monthsFirst**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The words are "zwölf Monate und 14 Tage", months named first, and § 189(2) says that in a period of whole months and a half month the days are counted last. The two orders differ where 29 February lies inside the 14 days of one count and not of the other (the 14 days are counted a year apart in the two orders); G1 is such a case, A1 has no 29 February in either and agrees.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 G1 (contract Tuesday 15 February 2028: months first 1 March 2029, days first 28 February 2029).
@@ -274,7 +277,7 @@ The text: "Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbrauch
 - **onlyACompleteInstructionStartsThePeriod** (taken): The period starts only when the instruction is as complete and as correct as the cited Article of the Introductory Act requires; the person states the day it was complete, and the encoding makes no judgment of its own.
 - **anyInstructionStartsThePeriod** (rejected): Any instruction on the right starts the period, whatever it left out. (rejected: the text says "entsprechend den Anforderungen")
 
-Taken: **onlyACompleteInstructionStartsThePeriod**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **onlyACompleteInstructionStartsThePeriod**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The requirements are in the Introductory Act, which is not in the deposit; whether an instruction met them is a judgment handed to a court, answered here as a fact the person states. A faulty instruction is the same as none until the day a correct one is given.
 Divergence: unassessed; status: resolved.
 Note: No test: the day is an input.
@@ -288,7 +291,7 @@ The text: "Bestimmt das Gesetz eine Höchstfrist für die Rückgewähr, so begin
 - **abgabeIsTheSending** (taken): The consumer's 14 days run from the day the declaration was sent (its Abgabe) and need no receipt; the business's run from the day it reached the business (its Zugang).
 - **abgabeIsTheReceipt** (live): The consumer's days run from the same day as the business's, the day the declaration reached the business.
 
-Taken: **abgabeIsTheSending**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **abgabeIsTheSending**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The sentence sets Zugang for the business and Abgabe for the consumer side by side, so they are two days; "Abgabe" of a declaration that needs receipt is the sending of it, as § 355(1) sentence 5 treats the sending. A declaration made by telephone or in person has no separate sending day: the person gives the day it was made.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 J (sent Monday 30 November 2026: the consumer's last day is Monday 14 December; the business's, from receipt on 2 December, Wednesday 16 December).
@@ -303,7 +306,7 @@ The text: "Das Widerrufsrecht erlischt bei Verträgen über die Erbringung von D
 - **endedOnTheDay** (taken): The right ends "mit der vollständigen Erbringung": on the day of complete performance. A declaration sent that day is too late; one sent the day before is in time.
 - **endedAfterTheDay** (live): The right ends with the end of the day of complete performance: a declaration sent that day is still in time.
 
-Taken: **endedOnTheDay**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **endedOnTheDay**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: A day is the encoding's finest grain; the text gives the moment of complete performance and a declaration is sent at some time in the day. The earlier reading protects the business from a declaration sent after the performance it saw complete. A reviewer may prefer the later one, which favours the consumer.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 H1 (performance complete Friday 20 March 2026: sent 19 March in time, 20 March too late).
@@ -319,7 +322,7 @@ The text: "Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs."
 - **noEarlierLimit** (taken): A declaration sent before the period has begun (before the goods arrive, say) is in time: the text names only an end.
 - **onlyInsideThePeriod** (live): "Fristgerecht" means within the period: a declaration sent before the period begins is not in time.
 
-Taken: **noEarlierLimit**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **noEarlierLimit**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: Nothing in §§ 355 to 361 says the right cannot be exercised once the contract is made, and the period is set up as a time by which the declaration must have been sent. A reviewer should say whether the right can be exercised before the period begins.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 A1 (a declaration sent on 13 March 2026, before the goods arrived on 16 March, is in time).
@@ -334,7 +337,7 @@ The text: "Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willense
 - **shiftThePerformanceDay** (taken): The refund is "eine Leistung zu bewirken" within a period: § 193 moves a last day on a rest day at the business's place to the next working day; the consumer's return is moved by the consumer's holidays.
 - **noShiftOfTheDays** (live): The 14 (or 30) days are a maximum stated in days and end on the 14th day (or 30th), whatever the day of the week.
 
-Taken: **shiftThePerformanceDay**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **shiftThePerformanceDay**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: § 193 names a performance to be rendered within a period; a refund is one. The twin `... if section 193 does not apply` gives the other reading.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 K (received Saturday 6 February 2027: Monday 22 February 2027; the twin 20 February; financial services with a holiday on 1 January 2027: Monday 4 January 2027).
@@ -349,7 +352,7 @@ The text: "Die empfangenen Leistungen sind spätestens nach 30 Tagen zurückzuge
 - **loansTakeThirtyDays** (taken): § 357b is headed "Verträgen über Finanzdienstleistungen" and its subsection (3) deals with consumer loans, so subsection (1) reaches them: 30 days.
 - **loansHaveNoFixedDays** (live): Subsection (1) speaks of contracts for financial services and subsection (3) separately of loans; for a loan only the "unverzüglich" of § 355(3) sentence 1 applies, with no day.
 
-Taken: **loansTakeThirtyDays**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **loansTakeThirtyDays**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The section sits under one heading and (3) is one of its subsections; a consumer loan is a financial service. The reading is the encoder's and not a statement about how courts class a loan.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 K (a general loan and a loan secured on land: 30 days).
@@ -364,7 +367,7 @@ The text: "Der Verbraucher trägt die unmittelbaren Kosten der Rücksendung der 
 - **failedGateIsFalse** (taken): A duty or a liability the text lays down "wenn" or "ist" a condition holds answers JUST FALSE where the condition does not hold (the rule of the encoding guide for conditions the text introduces with "if").
 - **failedGateIsNothing** (live): Where the condition does not hold the section says nothing, and the consumer may still bear the cost or owe compensation under other law, so the answer is NOTHING.
 
-Taken: **failedGateIsFalse**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **failedGateIsFalse**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: Taken under the convention in docs/ENCODING-GUIDE.md, section "Rulings on negatives and legal effects", paragraph "In short": a condition the text introduces with "if" answers JUST FALSE where it fails. The guide calls it the convention of 2026-10-29 and leaves reading (a), that a failed "if" counts as the text's no, open for a lawyer (docs/design-question-false-or-nothing.md, section 2). The sites here are duties and liabilities of the consumer or the business, not grants: § 357(5), § 357a(1) and (2), § 357e, § 356a(4), § 357c(2), § 357b(2) sentence 1.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 L (§ 357(5): the business did not tell the consumer: FALSE) and M (§ 357a(1): not informed by the day of the declaration: FALSE).
@@ -378,9 +381,9 @@ The text: "Bei einem Verbrauchsgüterkauf kann der Unternehmer die Rückzahlung 
 
 - **theEventDayEndsIt** (taken): On the day the goods are back, or the proof of dispatch is given, the business may no longer refuse; and a timeshare instruction or information given on the day of the contract counts as given before it.
 - **theEventDayStillOpen** (live): The business may still refuse on that day, and the right to refuse ends with it; an instruction given on the day of the contract is "missing at the conclusion".
-- **noDueDayAfterTheRetention** (live): The subtitle sets a latest day for the refund (§ 357(1), counted from the receipt of the declaration) and a right to hold it back until the goods are back (§ 357(4)); where the retention ends after the latest day the text names no day on which the refund then falls due (§ 355(3) sentence 1, "unverzüglich", gives none), so "is the refund overdue" has no answer: NOTHING. This is the independent tester's reading (X02, an expected failure), and its best case is that "overdue" in German law is default, with rules of its own in other sections that this row did not read, so a day after which the refund is overdue is the encoder's word and not a statement of the Code.
+- **noDueDayAfterTheRetention** (live): The subtitle sets a latest day for the refund (§ 357(1), counted from the receipt of the declaration) and a right to hold it back until the goods are back (§ 357(4)); where the retention ends after the latest day the text names no day on which the refund then falls due (§ 355(3) sentence 1, "unverzüglich", gives none), so "is the refund overdue" has no answer: NOTHING. This is the independent tester's reading (X02, an expected failure), and its best case is that "overdue" in German law is default, with rules of its own in other sections that this row did not read, so a day after which the refund is overdue is the encoder's word and not a statement of the Code. Two further points for it: after the retention ends, "unverzüglich" (§ 355(3) sentence 1) still allows the business some time to pay, so the day the retention ends is not yet a day of default; and under the reading `theEventDayStillOpen` the independent test X02 itself answers FALSE (hand calculation, not run): the goods came back on 26 June 2026, and on that day the business may still refuse.
 
-Taken: **theEventDayEndsIt**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **theEventDayEndsIt**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: "Bis" with a perfect tense: once he "hat" the goods, he may no longer refuse. The same-day edge is a grain of the encoding (days) and not a ruling; a reviewer may prefer the other. The second site (a timeshare instruction on the contract day) has no test. The refund is read as due, once the retention ends after the latest day, on the day the retention ends (the question `the refund is overdue on a day`); the third reading above is the independent tester's and is not run by any twin.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 J (proof of dispatch on Friday 11 December 2026: may refuse on the 10th, not on the 11th).
@@ -397,7 +400,7 @@ The text: "der Unternehmer den Verbraucher nach Artikel 246a § 1 Absatz 2 Satz 
 - **informedBeforeTheHandling** (live): The information must have been given before the consumer handled the goods; the encoding has no day of handling and cannot run this reading.
 - **informedAtAnyTime** (live): Information given at any time counts, even after the declaration.
 
-Taken: **informedByTheDayOfTheDeclaration**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **informedByTheDayOfTheDeclaration**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The perfect tense is read at the time of the withdrawal, which is when the compensation is claimed; the handling has no day in the facts.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 M (information 19 November 2026, declaration sent 15 November: FALSE; sent 30 November: TRUE).
@@ -413,7 +416,7 @@ The text: "Im Falle des Widerrufs von Verbraucherdarlehensverträgen hat der Dar
 - **bothDaysCount** (live): The day of payout counts too: 215 days. Run by the twin `... counting the day of payout`.
 - **neitherDayCounts** (live): "Zwischen" excludes both: 213 days.
 
-Taken: **paymentDayExcludedRepaymentDayIncluded**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **paymentDayExcludedRepaymentDayIncluded**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: Interest on a loan runs from the day after payout to the day of repayment in the usual count; the text says only "Zeitraum zwischen".
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 M (payout Monday 4 May 2026, repayment Friday 4 December 2026: 214; twin 215).
@@ -429,7 +432,7 @@ The text: "Bei Verträgen über Finanzdienstleistungen gilt Satz 1 nicht, wenn d
 - **separateFacts** (taken): "Told of the right of withdrawal" (Art. 246b § 1(1) no. 16) and "the information was completed" (Art. 246b § 2(1)) are two facts: the first decides whether an outer limit applies, the second when the period begins.
 - **oneFact** (live): Telling the consumer of the right is part of the information whose completion starts the period; one date serves both.
 
-Taken: **separateFacts**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **separateFacts**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The text cites two different provisions of the Introductory Act for the two things.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 C4 (told: outer limit 16 March 2027; not told: none).
@@ -443,7 +446,7 @@ The text: "verlängert sich die Frist für die Erklärung des Widerrufs des Darl
 - **extendsTheOrdinaryPeriodOnly** (taken): The 14 days of the loan's period run to the end of the return period; the loan's outer limit still ends the right if it comes first.
 - **extendsTheWholeRight** (live): The right to withdraw from the loan lasts to the end of the return period whatever the outer limit.
 
-Taken: **extendsTheOrdinaryPeriodOnly**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **extendsTheOrdinaryPeriodOnly**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The text says "die Frist" and the outer limit is a separate "erlischt spätestens".
 Divergence: unassessed; status: resolved.
 Note: No test tells the two readings apart: the outer limit of the tested loans is a year away. The extension itself is tested: wd-tests.l4 N (a loan made 2 March 2026 linked with a purchase returnable until 15 April 2026: 15 April 2026).
@@ -458,7 +461,7 @@ The text: "Der Darlehensgeber tritt im Verhältnis zum Verbraucher hinsichtlich 
 - **strictlyBeforeTheDayOfReceipt** (live): "Bereits" means before the day the declaration reached the business.
 - **whenTheLenderLearns** (live): The withdrawal takes effect against the lender when the lender learns of it, which the facts do not give.
 
-Taken: **onOrBeforeTheDayOfReceipt**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **onOrBeforeTheDayOfReceipt**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The effect of a declaration that needs receipt begins with its receipt; the same-day edge is the grain of the encoding.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 N (loan paid 2 April 2026, the day the declaration reached the business: TRUE; 5 April: FALSE).
@@ -473,7 +476,7 @@ The text: "Der Verbraucher kann die Rückzahlung des Darlehens verweigern, sowei
 - **nothingOutsideTheGrant** (taken): For a case outside a grant (the business's right to refuse for a contract that is not a sale of goods; the consumer's right to refuse repayment with no objection) the section says nothing: NOTHING. Where the text closes the grant itself ("bis", "Dies gilt nicht", "erst") the answer is FALSE.
 - **falseOutsideTheGrant** (live): A grant that does not apply means the right does not exist: FALSE. The best case for it, and the independent tester's reading in F16 (an expected failure): § 357(4) is written for the sale of goods, so for a service contract the business has no right under it to hold the refund back, and a consumer asking "may the business hold my refund back?" is helped by a flat no; NOTHING looks like missing data and cannot be told from a question the encoding did not understand.
 
-Taken: **nothingOutsideTheGrant**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **nothingOutsideTheGrant**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: Taken under the entry "Functions named for a grant or a power" in docs/ENCODING-GUIDE.md, which the guide itself marks as not confirmed by the maintainer: a function named for a grant or a power whose "if" gate failed answers NOTHING, with one fork line; JUST FALSE stays where the text closes the gate itself ("only if", "unless", "until") and for a bar, a duty or the provision's own question; grants gated by "where", "when" or "upon" are listed and not changed. The functions here are the "may refuse" functions of § 357(4) and § 359(1) and the grants of § 357b(3) sentence 2; their gates are "bei" (in the case of) and "soweit" (to the extent), which the guide's list does not name, so they are listed here for the maintainer or a lawyer.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 K (case C1, a contract that is not a sale of goods: no retention right, NOTHING) and N (§ 359, no objection: NOTHING).
@@ -488,7 +491,7 @@ The text: "bei einem Verbrauchsgüterkauf,"
 - **kindIsAnInput** (taken): The person names the kind of contract; the definitions of distance and off-premises contracts, consumer sales, loans and timeshare contracts, which are outside §§ 355 to 361, are not encoded.
 - **kindIsDerived** (live): The kind is worked out from facts (where the contract was made, who the parties are, what is sold); this needs §§ 312b, 312c, 474 and 491 ff., which are not in the deposit.
 
-Taken: **kindIsAnInput**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **kindIsAnInput**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The brief puts those sections out of scope; the answer is conditional on the kind the person states.
 Divergence: unassessed; status: resolved.
 Note: No test: the kind is an input.
@@ -502,7 +505,7 @@ The text: "Die Widerrufserklärung des Verbrauchers gilt als dem Unternehmer inn
 - **refundClockFromTheActualReceipt** (taken): The fiction concerns the period, whether the declaration came "innerhalb der Widerrufsfrist"; the business's 14 days still run from the day the declaration actually reached it.
 - **refundClockFromTheSending** (live): The declaration is deemed received when sent through the function, so the business's days run from the sending.
 
-Taken: **refundClockFromTheActualReceipt**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **refundClockFromTheActualReceipt**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The sentence says the declaration is deemed received within the period; it does not say on which day. Subsection (4) makes the business confirm the date and time of receipt.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 I (§ 356a(5): sent through the function on the last day: counts as received in the period).
@@ -518,7 +521,7 @@ The text: "Das Widerrufsrecht bei einem Immobiliar-Verbraucherdarlehensvertrag e
 - **noDayWhileTheEventIsOutstanding** (taken): While the event that fixes the day the outer limit is counted from has not happened (the loan document not yet made available, the contract document of a timeshare contract not yet received, the last good not yet delivered), no outer day is named: NOTHING.
 - **provisionalDayFromTheContract** (live): Until then the outer limit is counted from the contract day, and moves later if the event comes after it.
 
-Taken: **noDayWhileTheEventIsOutstanding**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **noDayWhileTheEventIsOutstanding**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The answer "the latest day my right can end" would otherwise be a day that moves when the document arrives; the encoding names a day only when the day it is counted from has come. A reviewer may prefer the provisional day.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 D6 (a loan secured on land with no document yet: no outer day) and E5 (a timeshare contract whose document has not been received: no outer day), B2 (several goods, the last not yet received).
@@ -533,7 +536,7 @@ The text: "Der Widerruf ist in Textform zu erklären."
 - **nothingOutsideTheSection** (taken): A section that is limited in its own wording to a kind of contract (§ 356c(1) to the four kinds of § 356c; § 356a(1) to distance contracts made through an online interface) says nothing about a contract outside that kind, so a question about the duty answers NOTHING there.
 - **falseOutsideTheSection** (live): For the ordinary distance sale the answer to "must I make my declaration in text form?" is no: § 355(1) sentence 2 requires only a declaration to the business and no form; and for a telephone sale the answer to "must I offer an online withdrawal function?" is no, because § 356a(1) names only contracts made through an online interface. A flat no is the answer the person acting on the question needs, and NOTHING reads as missing data. This is the independent tester's reading (E06 and E08, expected failures).
 
-Taken: **nothingOutsideTheSection**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **nothingOutsideTheSection**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The convention of docs/ENCODING-GUIDE.md, section "Rulings on negatives and legal effects", gives NOTHING where the text limits a grant or a prohibition in its own wording and the case falls outside the limit, and docs/design-question-false-or-nothing.md records the question as open (reading (b) there); a duty or a form requirement limited to a kind of contract is treated alike, which is the encoder's extension of that wording. Fork W12 gives FALSE where a condition the person states has failed; the difference is that here the kind of contract, which the section itself names, is what takes the case outside.
 Divergence: observable; status: resolved.
 Witness: tests-independent.l4 E06 (a sale of goods: no text form, expected FALSE, got NOTHING) and E08 (a telephone sale: no online function, expected FALSE, got NOTHING); expected failures.
@@ -546,14 +549,14 @@ Provisions: BGB § 356c; BGB § 357c(1); BGB § 360(1) sentence 3.
 Where: `wd-nouns.l4`, `Kind of contract`.
 The text: "Widerruft der Verbraucher einen Teilzeit-Wohnrechtevertrag oder einen Vertrag über ein langfristiges Urlaubsprodukt, hat er auch für den zusammenhängenden Vertrag keine Kosten zu tragen"
 
-- **splitTheKind** (taken): § 356c and § 357c speak to four kinds of contract (timeshare, long-term holiday product, brokerage, exchange system), and § 360(1) sentence 3 only to the first two. The kind list keeps its existing constructor for the group (its name is kept because the independent tests were built on it) and adds a constructor for a brokerage or exchange contract; § 356c and § 357c treat both alike, and § 360(1) sentence 3 answers NOTHING for the new one.
-- **oneKindForFour** (rejected): One kind for all four, as before: § 360(1) sentence 3 answers JUST FALSE for a brokerage or exchange contract as well, which reads the sentence wider than its words (the independent review found this wrong). (rejected: the sentence names only the timeshare contract and the long-term holiday product, and the text is silent about the other two)
+- **splitTheKind** (taken): § 356c and § 357c speak to four kinds of contract (timeshare, long-term holiday product, brokerage, exchange system), and § 360(1) sentence 3 only to the first two. The kind list has the constructor `a timeshare contract or a long-term holiday product` for the first two and `a brokerage or exchange contract` for the others; § 356c and § 357c treat both alike, and § 360(1) sentence 3 answers NOTHING for the second.
+- **oneKindForFour** (rejected): One kind for all four: § 360(1) sentence 3 then answers JUST FALSE for a brokerage or exchange contract as well, which reads the sentence wider than its words (the independent review found this wrong in the first version of this row). (rejected: the sentence names only the timeshare contract and the long-term holiday product, and the text is silent about the other two)
 
-Taken: **splitTheKind**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: The words of § 360(1) sentence 3 are narrower than the kind list. The old constructor's name still lists brokerage and exchange contracts; renaming it would break the independent tests, so the name stays, its comment and the seat description say which constructor to choose, and a person who chooses the old one for an exchange contract gets the timeshare answer, which is a risk of the seat.
+Taken: **splitTheKind**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
+Why: The words of § 360(1) sentence 3 are narrower than § 356c and § 357c. The constructor that carried all four kinds under a name listing four was renamed after the independent review (an API adaptation of the independent tests' one use of it, in its own commit), so the name now says exactly what it covers. The row has nine match sites on the kind: eight (the base day, the requirements, the outer limit and the text form in wd-law-right.l4, and the four functions of § 357c in wd-law-effects.l4) treat both constructors alike, and one (§ 360(1) sentence 3 in wd-law-linked.l4) differs. No exported question reaches § 360(1) sentence 3, so the seats cannot give a wrong answer for it; a direct caller of the law module who chose the timeshare constructor for an exchange contract would get the timeshare answer there.
 Divergence: observable; status: resolved.
-Witness: wd-tests.l4 N (the related contract of a timeshare: JUST FALSE; of a brokerage or exchange contract: NOTHING; its other consequences under § 357c(1) the same).
-Note: Hand calculation, not run: under oneKindForFour the new kind would answer JUST FALSE there.
+Witness: wd-tests.l4 N (the related contract of a timeshare: JUST FALSE; of a brokerage or exchange contract: NOTHING) and group Q (the cases of group E asked for the new kind: all eight alike sites asserted, and the one difference).
+Note: Hand calculation, not run: under oneKindForFour the new kind would answer JUST FALSE at § 360(1) sentence 3.
 
 ### W25: Where it is not shown whether a loan and a contract are linked, does § 360(1) still free the consumer from a related contract?
 
@@ -564,7 +567,7 @@ The text: "und liegen die Voraussetzungen für einen verbundenen Vertrag nicht v
 - **unsettledLinkIsNotLinked** (taken): Where it is not shown that the contracts are linked (the loan finances the other contract but no economic unit is shown), the condition "the requirements for a linked contract are not met" counts as met, and § 360(1) answers yes for a related contract. § 358(1) and (2), which need a link, answer no answer.
 - **unsettledLinkNoAnswer** (live): The two sections exclude each other, so where the link is unsettled both stay open: § 360(1) also answers no answer. Its best case is the symmetry with § 358, and that a person whose link is unsettled is told that the question cannot be answered yet instead of being told they are free of the related contract.
 
-Taken: **unsettledLinkIsNotLinked**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **unsettledLinkIsNotLinked**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: "Liegen die Voraussetzungen ... nicht vor" is a negative condition; the encoding treats a link that is not shown as not present, so the related contract is answered. The reading is the encoder's, and the other leaves the person with no answer in a case the facts do not settle.
 Divergence: observable; status: resolved.
 Witness: wd-tests.l4 N (the loan finances the other contract, no economic unit shown, a related contract: yes).
@@ -579,25 +582,27 @@ The text: "so beginnt die Widerrufsfrist abweichend von Absatz 2 erst mit dem vo
 - **laterOfDocumentAndInformation** (taken): The period begins on the later of the day subsection (2) names (the contract, or the day the consumer received the document) and the day the complete pre-contractual information and the complete instruction were received: the information is a further requirement on top of subsection (2).
 - **informationReplacesTheDocumentDay** (live): "Abweichend von Absatz 2" displaces subsection (2)'s start: the period begins with the complete receipt of the information and the form, whatever day the document was received.
 
-Taken: **laterOfDocumentAndInformation**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **laterOfDocumentAndInformation**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: "Erst mit" says the period does not begin earlier; the text does not say that a document received after the information leaves the period unaffected. The readings differ only where the document comes after the complete information.
 Divergence: unassessed; status: resolved.
 Note: No test puts the document after the complete information for a timeshare contract; the readings differ only there.
 
 ### W27: Do § 356(5) nos. 1 to 3 reach a contract for a financial service?
 
-Provisions: BGB § 356(5) nos. 1 to 4.
+Provisions: BGB § 356(5) nos. 1 to 4; BGB § 356(3) sentence 2; BGB § 356(4) sentence 2.
 Where: `wd-law-right.l4`, `the day the right ended by performance`.
-The text: "Das Widerrufsrecht erlischt bei Verträgen über die Erbringung von Dienstleistungen auch unter folgenden Voraussetzungen:"
+The text: "4. bei einem Vertrag über die Erbringung von Finanzdienstleistungen, wenn der Vertrag von beiden Seiten auf ausdrücklichen Wunsch des Verbrauchers vollständig erfüllt ist, bevor der Verbraucher sein Widerrufsrecht ausübt."
 
-- **nosOneToThreeReachFinancialServices** (taken): The introductory words speak of "Verträgen über die Erbringung von Dienstleistungen" and nos. 1 to 3 add no limit; a financial-services contract that is also a service contract (the person says so) therefore ends by performance under nos. 1 to 3 as well as under no. 4.
-- **onlyNoFourForFinancialServices** (live): No. 4 is the provision for "Verträge über die Erbringung von Finanzdienstleistungen"; nos. 1 to 3 are for the other services. The best case: if nos. 1 to 3 reached financial services, a free financial service the business alone completed would end the right although no. 4 requires performance by both sides at the consumer's express wish, and that requirement would do nothing for it.
+- **onlyNoFourForFinancialServices** (taken): Nos. 1 to 3 are for the other service contracts, and no. 4 is the case for a contract for financial services, with its own conditions (performance by both sides at the consumer's express wish, before the consumer withdraws). For a financial service the business's performance alone does not end the right, whatever the price.
+- **nosOneToThreeReachFinancialServices** (live): The introductory words of subsection (5) speak of "Verträgen über die Erbringung von Dienstleistungen" and nos. 1 to 3 add no limit, so a financial service, which is a service in ordinary usage (the deposit defines no term), ends by performance under nos. 1 to 3 as well as under no. 4. The best case: no. 4 would not be redundant on this reading, because it ends the right on performance by both sides at the consumer's express wish without the confirmation of knowledge that no. 2 requires, and the "auch" that opens subsection (5) governs all four numbers alike and singles out none.
 
-Taken: **nosOneToThreeReachFinancialServices**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: Nothing in nos. 1 to 3 excludes a financial service, and no. 4 is introduced by "auch" as a further case; the encoding reads the introductory words as they stand. The independent tester's first draft of H13 assumed the second reading by accident and was corrected by the tester (a fixture error); the encoding's answer on the corrected line agrees.
+Taken: **onlyNoFourForFinancialServices**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
+Why: Taken on the argument of the independent delta review of 2026-12-02, after the first version of this row took the other reading (taken by Claude, not ruled): no. 4 names financial services and sets conditions of its own; if no. 2 also applied, the business's performance alone could end the right of a financial service and the words "von beiden Seiten" would do nothing for the cases nos. 1 and 2 cover; and sections 356(3) sentence 2 and 356(4) sentence 2 already take financial services out of the general rule for the start and the end of the period. The first version of this row took the other reading, and its register entry said no. 4 was "introduced by auch"; that was wrong: the "auch" opens subsection (5) and governs all four numbers, and it is no argument for either reading.
 Divergence: observable; status: resolved.
-Witness: tests-independent.l4 H13 (a financial service with no price: no. 1 ends the right on completion; the corrected line, with a price and both sides performing, ends it by no. 4) and wd-cases-seat.l4 case K.
-Note: Hand calculation, not run: under onlyNoFourForFinancialServices the first draft of H13 would pass and the right would not end under no. 1; the code has no switch for it.
+Witness: wd-tests.l4 H4 (a financial service the business alone performed, with no price, and with a price, consent and confirmation: the right did not end, and 11 March 2026 is in time; the same performance facts for another service contract end the right on 10 March).
+Witness: wd-cases-seat.l4 cases K and L.
+Witness: tests-independent.l4 H13 (the first draft: a financial service with no price and only one side performed: expected in time, and the encoding now agrees).
+Note: Hand calculation, not run: under nosOneToThreeReachFinancialServices the business-alone cases of H4 would end the right on 10 March 2026, and the first draft of H13 would be too late (that is the first version of this row, the code of commit 63d8ba3ca).
 
 ### W28: Do § 357b(2) sentences 4 and 5 give the basis for the compensation for financial services, or only for digital content under a financing aid?
 
@@ -608,10 +613,26 @@ The text: "Ist im Vertrag eine Gegenleistung bestimmt, ist sie bei der Berechnun
 - **sentencesFourAndFiveGovernTheWholeSubsection** (taken): The two sentences close subsection (2) and govern the compensation of sentence 1 (financial services) as well as that of sentence 3 (digital content under a financing aid); the basis is the agreed price, or the market value if it is disproportionately high.
 - **onlyTheFinancingAidDigitalContent** (live): The sentences follow the digital-content sentence directly and belong to it alone: the compensation for a financial service under sentence 1 has no stated basis.
 
-Taken: **sentencesFourAndFiveGovernTheWholeSubsection**, taken by Claude 2026-11-30, no domain expert has reviewed it.
+Taken: **sentencesFourAndFiveGovernTheWholeSubsection**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
 Why: The sentences speak of "dem Wertersatz" without limit, and are set off as a separate paragraph. The encoding does not apply them to § 357b(2): the row is deferred (NOTES.md section 4), so this fork records the question and no code runs either reading; the text is conditional ("Ist im Vertrag eine Gegenleistung bestimmt") and silent where no consideration is fixed, which the function for § 357a(2) cannot express.
 Divergence: unassessed; status: resolved.
 Note: Not encoded for § 357b(2): no test.
+
+### W29: Where the withdrawal is not effective, is the answer to "is the consumer no longer bound by the linked loan?" no, or no answer?
+
+Provisions: BGB § 358(1); BGB § 355(1) sentence 1.
+Where: `wd-law-linked.l4`, `the consumer is no longer bound by the linked loan`.
+The text: "so ist er auch an seine auf den Abschluss eines mit diesem Vertrag verbundenen Darlehensvertrags gerichtete Willenserklärung nicht mehr gebunden."
+
+- **nothingWhereNotEffective** (taken): § 358(1) says what follows from an effective withdrawal ("Hat der Verbraucher ... wirksam widerrufen, so ist er auch ... nicht mehr gebunden") and never says that a consumer whose withdrawal was not effective is "still bound"; where the withdrawal is not effective the subsection gives no answer: NOTHING. The release is a favour to the consumer, which fork W19 answers with NOTHING where its gate has not been met.
+- **stillBoundWhereNotEffective** (live): Where the withdrawal is not effective the consumer remains bound by the linked loan, so the question "is the consumer no longer bound?" answers JUST FALSE. This is the independent tester's reading (M01, an expected failure). The best case for it: a condition the text introduces with "wenn" or its equivalent fails, and fork W12 answers FALSE for that; the person asking whether they are still bound by a loan gets a flat no and not an empty answer.
+
+Taken: **nothingWhereNotEffective**, taken by Claude (2026-11-30, revised 2026-12-02), no domain expert has reviewed it.
+Why: The subsection is conditional on an effective withdrawal and names nothing for the case that it is not; whether the consumer is bound then is a matter of the loan contract and the rest of the Code, which this row does not encode. The fork lies between W12 (a failed gate of a duty or liability: FALSE) and W19 (a grant or release whose gate failed: NOTHING); the release of § 358(1) is read as the second.
+Divergence: observable; status: resolved.
+Witness: tests-independent.l4 M01 (the withdrawal is not effective: the tester expected JUST FALSE, the encoding answers NOTHING; an expected failure).
+Witness: wd-tests.l4 N (a withdrawal that is not effective: NOTHING).
+Note: Hand calculation, not run: under stillBoundWhereNotEffective the not-effective case of M01 would pass and the encoder's own N assertion for it would answer JUST FALSE.
 
 
 ## 6. Answer table
@@ -635,12 +656,14 @@ A number of days is a `MAYBE NUMBER`.
 | consumer | `may I choose paper or the durable medium named in my loan contract` | yes, no, or no answer | 1 |
 | consumer | `is my withdrawal from my loan ineffective only because I used another durable medium` | yes, no, or no answer | 1 |
 | consumer | `by what day must the business have paid me back` | a date, or no answer | 26 |
-| consumer | `by what day must the business have paid me back if section 193 does not apply` | a date, or no answer | 25 |
+| consumer | `by what day must the business have paid me back, whatever the business performed` | a date, or no answer | 31 |
+| consumer | `by what day must the business have paid me back if section 193 does not apply` | a date, or no answer | 30 |
 | consumer | `by what day must I send back what I received` | a date, or no answer | 25 |
-| consumer | `who bears the risk of the goods on their way back` | yes, no, or no answer | 25 |
-| consumer | `did I keep the time for sending the goods back` | yes, no, or no answer | 26 |
+| consumer | `by what day must I send back what I received, whatever the business performed` | a date, or no answer | 30 |
+| consumer | `who bears the risk of the goods on their way back` | yes, no, or no answer | 30 |
+| consumer | `did I keep the time for sending the goods back` | yes, no, or no answer | 31 |
 | consumer | `may the business still refuse to pay me back on a day` | yes, no, or no answer | 5 |
-| consumer | `is the business's refund overdue on a day` | yes, no, or no answer | 31 |
+| consumer | `is the business's refund overdue on a day` | yes, no, or no answer | 36 |
 | consumer | `must the business pay me back the delivery costs in full` | yes, no, or no answer | 2 |
 | consumer | `must the business pay me back by the means I paid with` | yes, no, or no answer | 3 |
 | consumer | `must I bear the direct costs of sending the goods back` | yes, no, or no answer | 3 |
@@ -663,11 +686,11 @@ A number of days is a `MAYBE NUMBER`.
 | consumer | `who must prove when my period began` | the business, the consumer, or no answer | 1 |
 | business | `has the consumer's period for withdrawing begun` | yes or no | 13 |
 | business | `until what day may the consumer still withdraw` | a date, or no answer | 14 |
-| business | `was the consumer's declaration sent in time` | yes or no | 25 |
+| business | `was the consumer's declaration sent in time` | yes or no | 30 |
 | business | `is the consumer's declaration a withdrawal` | yes or no | 4 |
-| business | `by what day must I have paid the consumer back` | a date, or no answer | 26 |
+| business | `by what day must I have paid the consumer back` | a date, or no answer | 31 |
 | business | `may I still refuse to pay the consumer back on a day` | yes, no, or no answer | 5 |
-| business | `is my refund overdue on a day` | yes, no, or no answer | 31 |
+| business | `is my refund overdue on a day` | yes, no, or no answer | 36 |
 | business | `must I refund the delivery costs in full` | yes, no, or no answer | 2 |
 | business | `must I collect the goods at my own cost` | yes, no, or no answer | 3 |
 | business | `does the consumer owe me compensation for loss in value of the goods` | yes, no, or no answer | 4 |
@@ -680,37 +703,37 @@ The inputs, with how many questions ask each; an input has the same name and mea
 
 | input | type | questions that ask it |
 | --- | --- | --- |
-| `what kind of contract` | `Kind of contract` | 39 |
-| `the day of the contract` | `DATE` | 20 |
-| `how the goods are delivered` | `Way goods are delivered` | 20 |
-| `the days on which you received goods` | `LIST OF DATE` | 20 |
-| `all the goods or consignments have arrived` | `BOOLEAN` | 20 |
-| `the day the business completed the information about your right of withdrawal` | `MAYBE DATE` | 20 |
-| `the day you received the contract terms or the contract document` | `MAYBE DATE` | 20 |
-| `the day you received all the pre-contractual information and the form` | `MAYBE DATE` | 20 |
-| `you were told of your right of withdrawal` | `BOOLEAN` | 20 |
-| `the loan document lacked mandatory details` | `BOOLEAN` | 20 |
-| `the day the missing mandatory details were supplied` | `MAYBE DATE` | 20 |
-| `a copy of the contract is owed to you under section 494(7)` | `BOOLEAN` | 20 |
-| `the day you received that copy` | `MAYBE DATE` | 20 |
-| `public holidays at your place` | `LIST OF DATE` | 16 |
-| `public holidays at the business's place` | `LIST OF DATE` | 4 |
-| `the contract is for services` | `BOOLEAN` | 13 |
-| `you must pay a price` | `BOOLEAN` | 13 |
-| `the contract was made off business premises` | `BOOLEAN` | 13 |
-| `before the service began you expressly agreed that the business may begin before the period ends` | `BOOLEAN` | 12 |
-| `you sent that agreement or demand on a durable medium` | `BOOLEAN` | 13 |
-| `you confirmed that you knew your right ends when the business has fully performed` | `BOOLEAN` | 12 |
-| `the day the business completed the service` | `MAYBE DATE` | 12 |
-| `the contract is for digital content without a physical medium` | `BOOLEAN` | 3 |
-| `the day the business began providing the digital content` | `MAYBE DATE` | 2 |
-| `you expressly asked the business to visit you for repairs` | `BOOLEAN` | 2 |
-| `the day the business gave you the confirmation of the contract on a durable medium` | `MAYBE DATE` | 2 |
-| `a contract for a financial service was fully performed by both sides at your express wish before you withdrew` | `BOOLEAN` | 2 |
-| `the day you sent your declaration of withdrawal` | `MAYBE DATE` | 13 |
-| `the day the business received your declaration` | `MAYBE DATE` | 11 |
-| `your declaration was made to the business and clearly shows that you withdraw` | `BOOLEAN` | 10 |
-| `you sent it through the business's online withdrawal function` | `BOOLEAN` | 10 |
+| `what kind of contract` | `Kind of contract` | 41 |
+| `the day of the contract` | `DATE` | 22 |
+| `how the goods are delivered` | `Way goods are delivered` | 22 |
+| `the days on which you received goods` | `LIST OF DATE` | 22 |
+| `all the goods or consignments have arrived` | `BOOLEAN` | 22 |
+| `the day the business completed the information about your right of withdrawal` | `MAYBE DATE` | 22 |
+| `the day you received the contract terms or the contract document` | `MAYBE DATE` | 22 |
+| `the day you received all the pre-contractual information and the form` | `MAYBE DATE` | 22 |
+| `you were told of your right of withdrawal` | `BOOLEAN` | 22 |
+| `the loan document lacked mandatory details` | `BOOLEAN` | 22 |
+| `the day the missing mandatory details were supplied` | `MAYBE DATE` | 22 |
+| `a copy of the contract is owed to you under section 494(7)` | `BOOLEAN` | 22 |
+| `the day you received that copy` | `MAYBE DATE` | 22 |
+| `public holidays at your place` | `LIST OF DATE` | 18 |
+| `public holidays at the business's place` | `LIST OF DATE` | 5 |
+| `the contract is for services` | `BOOLEAN` | 15 |
+| `you must pay a price` | `BOOLEAN` | 15 |
+| `the contract was made off business premises` | `BOOLEAN` | 15 |
+| `before the service began you expressly agreed that the business may begin before the period ends` | `BOOLEAN` | 14 |
+| `you sent that agreement or demand on a durable medium` | `BOOLEAN` | 15 |
+| `you confirmed that you knew your right ends when the business has fully performed` | `BOOLEAN` | 14 |
+| `the day the business completed the service` | `MAYBE DATE` | 14 |
+| `the contract is for digital content without a physical medium` | `BOOLEAN` | 12 |
+| `the day the business began providing the digital content` | `MAYBE DATE` | 11 |
+| `you expressly asked the business to visit you for repairs` | `BOOLEAN` | 11 |
+| `the day the business gave you the confirmation under section 312f` | `MAYBE DATE` | 11 |
+| `a contract for a financial service was fully performed by both sides at your express wish before you withdrew` | `BOOLEAN` | 11 |
+| `the day you sent your declaration of withdrawal` | `MAYBE DATE` | 15 |
+| `the day the business received your declaration` | `MAYBE DATE` | 13 |
+| `your declaration was made to the business and clearly shows that you withdraw` | `BOOLEAN` | 12 |
+| `you sent it through the business's online withdrawal function` | `BOOLEAN` | 12 |
 | `the business offered to collect the goods` | `BOOLEAN` | 5 |
 | `the day the business got the goods back` | `MAYBE DATE` | 4 |
 | `the day you proved that you sent the goods` | `MAYBE DATE` | 4 |
@@ -760,7 +783,7 @@ The inputs, with how many questions ask each; an input has the same name and mea
 
 ## 7. Checks run
 
-All run on 2026-11-30 in the worktree, with `JL4_LIBRARY_PATH` unset, on the installed `l4` (sha256 247377a643a185ea8fb1dee4de9b0266621fc6df622f182a3f1e957338d66b69; it prints `dev` as its version).
+All run on 2026-12-02 in the worktree, with `JL4_LIBRARY_PATH` unset, on the installed `l4` (sha256 5b63638c56c6a5a9214354dd51c426946a2af16f6d97698abd218fe83bb57ce8; it prints `dev` as its version).
 
 **Run 1: the installed `l4` against the newest cached main build.** `L4=l4 ./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set.
 With neither set, `fetch-main-l4.sh` looks up the newest main release on GitHub; this run was made with a dead proxy set for that lookup, so no request left the machine, and the script fell back, as it says it will, to the newest build already cached, build 112.
@@ -771,10 +794,10 @@ The exit status of `check.sh` was 0. Output verbatim:
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-tests-independent.l4                           6       310       6        0         6 |      6       310       6        0  same
+tests-independent.l4                           5       311       5        0         5 |      5       311       5        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-wd-cases-seat.l4                               0       142       0        0         0 |      0       142       0        0  same
+wd-cases-seat.l4                               0       156       0        0         0 |      0       156       0        0  same
 wd-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 wd-law-linked.l4                               0         0       0        0         0 |      0         0       0        0  same
 wd-law-right.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -782,8 +805,8 @@ wd-nouns.l4                                    0         0       0        0     
 wd-seat-business.l4                            0         0       0        0         0 |      0         0       0        0  same
 wd-seat-consumer.l4                            0         0       0        0         0 |      0         0       0        0  same
 wd-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-wd-tests.l4                                    0       304       0        0         0 |      0       304       0        0  same
-TOTAL (12 modules)                             6       756       6        0           |      6       756       6        0
+wd-tests.l4                                    0       333       0        0         0 |      0       333       0        0  same
+TOTAL (12 modules)                             5       800       5        0           |      5       800       5        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -795,10 +818,10 @@ Standard error was empty and the exit status 0. Output verbatim:
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-tests-independent.l4                           6       310       6        0         6 |      6       310       6        0  same
+tests-independent.l4                           5       311       5        0         5 |      5       311       5        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-wd-cases-seat.l4                               0       142       0        0         0 |      0       142       0        0  same
+wd-cases-seat.l4                               0       156       0        0         0 |      0       156       0        0  same
 wd-law-effects.l4                              0         0       0        0         0 |      0         0       0        0  same
 wd-law-linked.l4                               0         0       0        0         0 |      0         0       0        0  same
 wd-law-right.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -806,13 +829,13 @@ wd-nouns.l4                                    0         0       0        0     
 wd-seat-business.l4                            0         0       0        0         0 |      0         0       0        0  same
 wd-seat-consumer.l4                            0         0       0        0         0 |      0         0       0        0  same
 wd-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
-wd-tests.l4                                    0       304       0        0         0 |      0       304       0        0  same
-TOTAL (12 modules)                             6       756       6        0           |      6       756       6        0
+wd-tests.l4                                    0       333       0        0         0 |      0       333       0        0  same
+TOTAL (12 modules)                             5       800       5        0           |      5       800       5        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-The one module whose `failed` and `expected` columns are not zero is `tests-independent.l4`: its six failures are the declared expected failures of section 9, and `check.sh` counts them as expected (the `errors` and `failed` columns say 6 and the `expected` column says 6), so the exit status is 0.
+The one module whose `failed` and `expected` columns are not zero is `tests-independent.l4`: its 5 failures are the declared expected failures of section 9, and `check.sh` counts them as expected (the `errors` and `failed` columns say 5 and the `expected` column says 5), so the exit status is 0.
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112, and that no assertion differs between the installed `l4` and either.
 **Other checks:**
 - `python3 -I srcrefs.py check --strict` over the deposited source and every nouns and law module of the row: `138 src: lines, 73 runs, 109 locators, 0 problems`
@@ -837,8 +860,12 @@ Writing the test of a loan secured on land whose document had not come showed th
 Reading § 356a(5) against § 355(1) sentence 5 showed that the deemed receipt adds nothing to the timeliness test: a declaration sent through the function before the period ends is already in time because it was sent in time, so the function is kept for the record and group I holds the case, but no seat question asks it.
 One correction to the commit history: the commit whose subject begins "de/bgb-1896 withdrawal row: form rules, section 356c(5), the risk of the return, fork W22" describes in its body the website-form, text-form, loan-medium and exchange-contract rules, the risk of the return, group P and the five seat questions; those landed in the commit before it, whose subject begins "de/bgb-1896 withdrawal row: two seats", and the later commit itself changed only a comment in `wd-law-right.l4`, groups D and E of `wd-tests.l4` (fork W22) and the register; the history was not rewritten.
 After the independent tests and an independent review of head 6b5d59b57 (a fresh reader of the committed text), the encoder fixed two defects in the code and several statements in the text: `section 357a(2) reaches the contract` was true for the whole kind "utilities or unlimited digital content", although § 357a(2) names water, gas, electricity and district heating and § 357a(3) says no compensation is owed for digital content (it now answers no answer for a supply flagged as digital content, and the seat can say so); § 360(1) sentence 3 answered JUST FALSE for brokerage and exchange contracts, which it does not name (they now have a kind of their own and the answer is NOTHING, fork W24).
-The review also found that no test pinned the outer limit of a general loan to the contract day (a mutation that counted it from the later of the contract and the document turned nothing red); group D now asserts 16 March 2027 for a general loan whose copy came on 20 March 2026 (§ 356b(3) sentence 2).
-New assertions, each worked out from the German text before the run: the digital-content pair in group M, the outer limit in D5, the brokerage-or-exchange pair and the unsettled link in group N, and 16 seat cases (case K and the new kind) in `wd-cases-seat.l4`.
+The first review also found that no test pinned the outer limit of a general loan to the contract day: a mutation that counted it from the later of the contract and the document turned nothing red.
+Group D's case D5 did not help, because its document came on the contract day; the delta review said so and case D7 is the fix: a general loan whose document comes on 20 March 2026, after the contract of 2 March, with the outer limit 16 March 2027 asserted (the land-loan rule would give 3 April 2027).
+The mutation was run on a scratch copy of the row that was deleted afterwards: counting the general loan's outer limit from the later of the contract and the document turned one assertion of `wd-tests.l4` red (the outer limit of D7); making § 356(5) nos. 1 to 3 reach a financial-services contract again (fork W27) turned two assertions red (group H4).
+New assertions of the first fix round, each worked out from the German text before the run: the digital-content pair in group M, the outer limit in D5, the brokerage-or-exchange pair and the unsettled link in group N, and 16 seat cases (case K and the new kind) in `wd-cases-seat.l4`.
+The delta review (an independent read of the first fix round) found two wrong statements (the register's account of the word "auch" in § 356(5), and the claim that the five performance facts reached every seat question), three overstated or unsupported statements and two nits, and argued for the other reading of § 356(5) for financial services; the second fix round answered them: the five performance facts now reach every question that follows a declaration except the three older ones (section 3); § 356(5) nos. 1 to 3 no longer reach a financial-services contract and no. 4 reaches only it (fork W27, whose first register entry said no. 4 was "introduced by auch", which is not what the text says: the "auch" opens subsection (5) and governs all four numbers); the constructor for the timeshare kind was renamed so that its name says exactly the two kinds § 360(1) sentence 3 names (fork W24); fork W29 records the M01 difference; the answer to the independent test X02 and the best case for it are in fork W13; and the statute's own words, "Bestätigung gemäß § 312f", are now the seat wording.
+New assertions of the second round, each worked out from the German text before the run: the general loan whose document comes late (D7), the financial service performed by the business alone (H4), group Q (the cases of group E asked for a brokerage or exchange contract: every match site that treats the two kinds alike is now asserted), and 14 seat cases in `wd-cases-seat.l4` (case L, and the twins).
 The mutation check (section 7) is the nearest thing to an independent test here: five deliberate faults each turned assertions red, and the largest turned 22.
 
 ## 9. Independent testing
@@ -846,17 +873,29 @@ The mutation check (section 7) is the nearest thing to an independent test here:
 **Who and when.**
 A separate test author, an agent that had not written this encoding, wrote `tests-independent.l4` on 2026-11-30 in two commits, whose subjects begin "de/bgb-1896 withdrawal row: independent tests, 299 assertions from 167 scenarios" and "de/bgb-1896 withdrawal row: independent tests, re-transcribe the frozen \"no\" answers".
 The file's header says every expected value was copied from a list of 174 scenarios worked out by hand from the statute texts and §§ 187 to 193 before the author opened this row's modules for names, and that the list is frozen with sha256 `81c00c8d0748ce3d9c5261f43aae747c178433771cd1ef77a673cca57931ed3d`; this row did not re-derive that hash, and the author's file is not edited here.
-The file has 316 assertions: 310 satisfied and 6 failed on both builds, the same counts on each (a run of the development build alone, before the record runs, listed the six lines); the six are declared in `check.sh` and in `encoding.json` under `expected_red`, each with its reason.
-**The six failures, and what the encoder did.**
+The file has 316 assertions: 311 satisfied and 5 failed on both builds, the same counts on each; the 5 are declared in `check.sh` and in `encoding.json` under `expected_red`, each with its reason.
+**One change to the author's file.**
+The file was changed once, by a mechanical API adaptation in its own commit (the subject begins "API adaptation only: constructor renamed in 1 place"): the kind `a timeshare, holiday-product, brokerage or exchange contract`, which had four names for two kinds, is written `a timeshare contract or a long-term holiday product` on its one line (line 174).
+No assertion, expected value, call site or other token changed and no line moved. The changed words, from `git diff --word-diff=porcelain`:
+```
+-timeshare, holiday-product, brokerage
++timeshare contract
+-exchange contract`
++a long-term holiday product`
+```
+A script check: replacing the new name by the old one in the renamed file gives a file identical to the file before (1155 lines and 316 assertion lines both ways).
+A run on a scratch copy of the head before this round, with the rename applied to the modules and to the file and nothing else, gave 310 satisfied and 6 failed at the same six lines as before the rename (lines 694, 702, 769, 894, 1030 and 1130), so the rename moved no count.
+**The failures, and what the encoder did.** The six lines that failed before the second round are E06, E08, F16, H13's first draft, M01 and X02; after it H13's first draft passes and the five that remain are declared.
 - E06 (no text form for a sale of goods) and E08 (no online-function duty for a telephone sale): the author expected JUST FALSE; the encoding answers NOTHING, because § 356c(1) and § 356a(1) are limited in their own wording to kinds of contract.
   This is the open design question of `docs/design-question-false-or-nothing.md`, which is marked OPEN and not ruled there.
   Kept, declared, and fork W23 sets out both readings with the best case for the author's.
 - F16 (no right to hold the refund back in a service contract): the same difference for a grant; kept, declared; the author's reading is the second reading of fork W19 with its best case.
-- M01 (a withdrawal that is not effective leaves the consumer bound to the loan): the author expected JUST FALSE; the author now thinks the encoding is right, because § 358(1) is conditional on an effective withdrawal and says nothing otherwise; declared with that reason.
-- H13, first draft: the author's own line gave a financial service no price, so § 356(5) no. 1 ended the right on completion; the corrected line beside it passes; declared as a fixture error.
-  The slip showed that the encoding applies § 356(5) nos. 1 to 3 to a financial-services contract that is also a service contract; the encoder re-read the text (the introductory words speak of contracts for services without exclusion, and no. 4 is introduced by "auch" as a further case), kept it, and recorded fork W27 with the best case for the other reading.
+- M01 (a withdrawal that is not effective leaves the consumer bound to the loan): the author expected JUST FALSE; the encoding answers NOTHING, because § 358(1) is conditional on an effective withdrawal and never says that the consumer is "still bound"; this falls between fork W12 (a failed gate of a duty: FALSE) and fork W19 (a grant or release whose gate failed: NOTHING), and fork W29 sets out both readings with the best case for the author's; declared as a difference of reading.
+- H13, first draft (a financial service with no price, only the business performed, completed 10 June 2026; the author expected the right still alive on 11 June): the first round of this row read § 356(5) nos. 1 to 3 as reaching a financial-services contract, so no. 1 ended the right on completion and the line failed, which was declared a fixture error of the author's.
+  The delta review argued the author's first draft states the better reading, and the second round took it (fork W27): nos. 1 to 3 are for the other service contracts and no. 4, which needs performance by both sides at the consumer's express wish, is the case for a financial service; the line now passes and is no longer declared.
+  The comment in the author's file header that the draft "is red on purpose" is therefore out of date; the file's comments were not edited.
 - X02 (the goods come back after the last refund day): the author expected no answer, the encoding says the refund is overdue from the day the retention ends; the encoder re-read § 357(1) and (4), kept the reading, and added the author's to fork W13 with its best case; declared.
-**What the independent review changed** (a separate read of head 6b5d59b57 by a fresh reader; its eight findings are in section 8 and in the commit messages): the two code defects, the missing outer-limit assertion, the reasons for the deferred rows, four rows wrongly marked out-of-scope or inert (now deferred), the two missing forks (W25, W26), a comment about "limited digital content", and the best case for the days-first order in fork W5.
+**What the two independent reviews changed** (separate reads of head 6b5d59b57 and of the first fix round by fresh readers; their findings are in section 8 and in the commit messages): the code defects (§ 357a(2) and digital content; § 360(1) sentence 3 and brokerage and exchange), the outer-limit assertion and its mutation check, the reasons for the deferred rows, four rows wrongly marked out-of-scope or inert (now deferred), the forks W25, W26 and W29, the reading of § 356(5) for financial services (W27), the best case for the days-first order in fork W5 and for NOTHING in fork W13, and the seat wording.
 **What the author could not write, and whether that is deliberate or a gap.**
 | the author's item | what it asked | deliberate or gap |
 | --- | --- | --- |
@@ -869,10 +908,10 @@ The file has 316 assertions: 310 satisfied and 6 failed on both builds, the same
 | N03, second half | an agreement that extends the period in the consumer's favour | deliberate: § 361(2) forbids only a departure to the consumer's disadvantage, and the question covers that |
 | X01 | "unverzüglich": no day | deliberate: coverage row § 355(3) sentence 1 (out-of-scope) |
 | X03 | the receipt of an email | deliberate: the day the declaration reached the business is an input; the text names no rule for email |
-| H07, H08, H10 to H13 at the seat | a repair visit, digital content, performance by both sides | was a gap, now closed: the older in-time question keeps its 22 inputs because the author's file calls it, and a new consumer question takes the five extra facts; seat cases of case K ask them |
+| H07, H08, H10 to H13 at the seat | a repair visit, digital content, performance by both sides | gap, closed except for three questions: the five facts are inputs of the new twins and of the four other consumer and three business questions that follow a declaration; the older in-time question and the older refund and return questions keep their inputs because the author's file calls them, assume none of the three, and say so in their descriptions (section 3) |
 **What was not changed.**
-The encoding still answers NOTHING where a section is limited to a kind of contract (E06, E08, F16), still says the refund is overdue from the day the retention ends (X02), and still applies § 356(5) nos. 1 to 3 to a financial-services contract (H13); a reader who prefers the author's reading on any of them should look at the register entry named, which carries its best case, and none has been ruled between.
-The author's file was not edited, and no expected value in this row was changed to match an output.
+The encoding still answers NOTHING where a section is limited to a kind of contract (E06, E08, F16), still answers NOTHING where the withdrawal is not effective (M01), and still says the refund is overdue from the day the retention ends (X02); a reader who prefers the author's reading on any of them should look at the register entry named (W23, W19, W29, W13), which carries its best case, and none has been ruled between.
+No expected value in this row was changed to match an output, and the author's file was changed only by the rename above.
 
 ## 10. WHAT L4 SHOWS HERE THAT A TREE CANNOT
 
@@ -957,6 +996,7 @@ Each is a place where the text did not settle the matter and the encoder took a 
 22. In § 356c(3) and (4), does the late information replace the document day or only add to it? (fork W26)
 23. Do § 356(5) nos. 1 to 3 reach a contract for a financial service? (fork W27)
 24. Do § 357b(2) sentences 4 and 5 give the basis for the compensation for financial services, or only for digital content under a financing aid? (fork W28)
+25. Where the withdrawal is not effective, is the consumer still bound by the linked loan, or does § 358(1) give no answer? (fork W29)
 
 **Where the text was unclear, in the order met:** § 193 on a withdrawal and on an expiry; the first day after an event; § 356(4) and a late instruction; the order of months and days; "entsprechend den Anforderungen"; "die letzte Ware"; "Abgabe"; "mit der vollständigen Erbringung"; "bis er ... zurückerhalten hat"; § 357b as a heading over loans; "bereits zugeflossen"; § 356a(5)'s "gilt als ... zugegangen".
 

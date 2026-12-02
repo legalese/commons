@@ -118,12 +118,12 @@ produced_output() {
 
 expected_failed() {
   case "$1" in
-    # tests-independent.l4: the independent test author's file. Six of its assertions fail by design, each a place where the author's reading
-    # of the text differs from the encoding's and the register says so (NOTES.md section 9; encoding.json `expected_red` gives each line and its reason):
-    #   E06 and E08 and F16 (the author expected a flat no where the encoding gives no answer: forks W23 and W19),
-    #   X02 (the author expected no answer where the encoding says the refund is overdue: fork W13),
-    #   M01 (the author now agrees with the encoding), H13 (the first draft of the author's own line, kept red on purpose: a fixture error).
-    tests-independent.l4) echo 6 ;;
+    # tests-independent.l4: the independent test author's file. Five of its assertions fail by design, each a difference of reading
+    # that the register records with the best case for the author's (NOTES.md section 9; encoding.json `expected_red` gives each line and its reason):
+    #   E06, E08 and F16 (the author expected a flat no where the encoding gives no answer: forks W23 and W19),
+    #   M01 (the same for the release of section 358(1): fork W29),
+    #   X02 (the author expected no answer where the encoding says the refund is overdue: fork W13).
+    tests-independent.l4) echo 5 ;;
     # No other module of this row is meant to fail: the encoder's tests (wd-tests.l4, wd-cases-seat.l4) hold on both builds.
     *) echo 0 ;;
   esac
