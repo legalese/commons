@@ -71,7 +71,7 @@ The conversion of the HTML is done by a script that is not deposited (it lives i
 | `ag-tests-308-307.l4` | tests of § 308, number by number, and of § 307 | 84 |
 | `ag-tests-effects.l4` | tests of the stages together and of § 306 | 49 |
 | `ag-cases-seat.l4` | the worked scenario asked through both seats | 95 |
-| `tests-independent.l4` | the independent test author's file, written from the statute text before any module was opened; edited by the encoder only in two API adaptations of one line and one name (section 8.2) | 278 |
+| `tests-independent.l4` | the independent test author's file, written from the statute text before any module was opened; edited by the encoder only in three API adaptations, one line and two names (section 8.2) | 278 |
 
 **784 assertions in all: 506 of the encoder's, all satisfied, and 278 of the independent test author's, of which 273 are satisfied and 5 are declared expected failures (sections 7 and 8).**
 The law is split along the statute's own structure; the seats call it and restate nothing.
@@ -801,7 +801,7 @@ A trimmed copy of the scenario file that imports only the nouns, the scope and i
 
 **What the independent test author did.**
 A fresh session that had read only the brief and the ten deposited section files worked out 273 scenarios from the statute text before it opened any module of this row (the expectations file has the sha256 `eed9c20f4442ed82f45cd3310c898bc56f3c9c669bff28aa447a04a2035a67ff`), read the modules for the names of records, constructors and questions only, and wrote `tests-independent.l4`: 267 of the scenarios in 278 assertions.
-The encoder's only edits to that file are two API adaptations, each in a commit of its own that touches that file and nothing else, described at the end of this subsection.
+The encoder's only edits to that file are three API adaptations (one line and two constructor names), described at the end of this subsection.
 On main build 98 at the first version of the row, 273 of the 278 assertions were satisfied and 5 failed, none was refused.
 
 **The five that fail are two disagreements, and both are declared expected failures** in `check.sh` and in `encoding.json` (`expected_red`):
@@ -833,15 +833,17 @@ A reader should not count them as independent coverage: G07 (a restriction of th
 `is this clause ineffective` gives no answer where the Section does not reach a clause (a clause negotiated in detail, a contract of a kind § 310(4) leaves out): that is deliberate (the Section says nothing about it), and `what becomes of this clause` says "the Section does not reach it" in the same breath.
 § 310(1a) could not be seen through the seat in the first version, because the size test of sentence 3 did nothing there (the code made nos. 1 and 2 one condition), and the tester's scenarios for it all pass with the size test dead: H08 to H14 ask the size function directly, and the seat-level ones (H05 to H07b and H15 to H17) give the same answers whether or not the size test counts.
 After fix 1 (fork F7c) it can be seen, and it is asserted through the seat's own questions: `ag-cases-seat.l4`, section "§ 310(1a) through the seat", asks `is this clause ineffective` and `does this clause bind me` of one unfair clause in a contract on a listed transaction, and the answer differs between a large entrepreneur that can carry out another listed transaction (not ineffective, binds), a small business with the same facts (ineffective, does not bind) and a large entrepreneur that can carry out no listed transaction (ineffective); `ag-tests-scope.l4` G10 to G15 and `ag-tests-effects.l4` P1 to P3 ask the same of the rule itself and of the stage function.
-**The two edits to the tester's file, and nothing else.**
-The review of 2026-11-30 asked for two changes to the encoding's records that the tester's helpers build field by field or by constructor name.
-Both are treated as API adaptations, not as edits of the tester's expectations (taken, not ruled), and each is in its own commit that touches `tests-independent.l4` and nothing else.
+**The three edits to the tester's file, and nothing else.**
+The review of 2026-11-30 asked for changes to the encoding's records and constructors that the tester's helpers build field by field or by constructor name.
+All three are treated as API adaptations, not as edits of the tester's expectations (taken, not ruled).
+The first two are each in a commit of their own that touches `tests-independent.l4` and nothing else; the third changes the encoding's constructor and the tester's uses of it together, in one commit, because the two cannot compile apart.
 They are the only edits to that file since the tester wrote it.
 
 | commit | what it is | proof |
 | --- | --- | --- |
 | field commit | one line added to the helper `t financial facts`: the new seventh field of `Facts for section 310(1a)` (fork F7c) gets the value the helper already gave the old field (`canPractise`), which is the author's own reading (scenario H07b) | `git diff -U0` of the file shows one added line and no removed line; the file has one line more, so every later assertion moved down by one line |
 | rename commit | the constructor of § 308 no. 1a, `reserves time to satisfy a payment claim of the other party`, renamed `reserves time to satisfy a claim of the other party for remuneration`, with no alias left behind (fork F6 and item 2 of section 8.3) | the old name occurs 10 times on 9 lines; the word diff shows only that name changing, on those lines; replacing the new name by the old one in the edited file gives the file as it was before the commit, byte for byte (the script check printed `identical`); the line count stays 1164 |
+| second rename commit (one commit with the encoding's change) | the constructor of § 308 no. 1b, `reserves time to check or accept the counter-performance before satisfying a payment claim`, renamed `reserves time to check or accept the counter-performance before satisfying a claim of the other party for remuneration`, with no alias left behind; the German of no. 1b is "eine Entgeltforderung des Vertragspartners erst nach unangemessen langer Zeit für die Überprüfung oder Abnahme der Gegenleistung zu erfüllen", which the new name says | the old name occurs 4 times on 4 lines of the tester's file; the word diff shows only that name changing, on those lines; replacing the new name by the old one gives the file as it was before the commit, byte for byte (`identical`); the line count stays 1164 |
 
 The proof, as run (the word diff lines are each of 10 tokens on 9 lines; `identical` is the script's own output):
 
@@ -857,10 +859,17 @@ $ git diff --word-diff=porcelain -U0 <before the rename commit> <after it> -- te
 
 $ python3 -I -c "a = open('tests-independent.l4').read().replace('`reserves time to satisfy a claim of the other party for remuneration`', '`reserves time to satisfy a payment claim of the other party`'); print('identical' if a == <the file before the rename commit> else 'DIFFERENT')"
 identical
+
+$ git diff --word-diff=porcelain -U0 <before the no. 1b commit> <after it> -- tests-independent.l4 | grep -E '^[-+][^-+]' | sort | uniq -c
+      4 -payment claim`
+      4 +claim of the other party for remuneration`
+
+$ python3 -I -c "a = open('tests-independent.l4').read().replace('`reserves time to check or accept the counter-performance before satisfying a claim of the other party for remuneration`', '`reserves time to check or accept the counter-performance before satisfying a payment claim`'); print('identical' if a == <the file before the no. 1b commit> else 'DIFFERENT')"
+identical
 ```
 
-The field commit and the rename commit do not compile with the encoding as it stands at those two commits, because the record and the constructor change in the encoding's own commit that follows them; that commit and every later one compile and pass.
-The counts of the tester's file, 273 satisfied and 5 failed, are the same before the edits (measured on a snapshot of the commit that held the file as the tester wrote it, with the first version of the encoding: 273 and 5, none refused) and after them (measured at the head of this round: 273 and 5, none refused).
+The field commit and the first rename commit do not compile with the encoding as it stands at those two commits, because the record and the constructor change in the encoding's own commit that follows them; that commit and every later one compile and pass, and the no. 1b commit compiles because it changes the encoding and the tester's uses together.
+The counts of the tester's file, 273 satisfied and 5 failed, are the same before the edits (measured on a snapshot of the commit that held the file as the tester wrote it, with the first version of the encoding: 273 and 5, none refused) and after them (measured at the head of this round, and again after the no. 1b rename: 273 and 5, none refused).
 The 5 are the same five scenarios (C05, D01, X05 twice, X15) before and after; `check.sh` and `encoding.json` declare them by count and by scenario id, and neither names a line number, so the one added line did not move a declared failure.
 
 ### 8.3 What the review of 2026-11-30 changed
@@ -880,7 +889,7 @@ Each of the eleven items is answered here.
    Point 1 of section 10 no longer cites § 308 no. 1a, and point 5 rests on clause 6.
    New assertions: clause 2 with the evaluation not given (open, in run A), and the effect of that open clause on § 306.
    The noun is fixed: the constructor for no. 1a is now `reserves time to satisfy a claim of the other party for remuneration`, renamed straight, with no alias, in the encoding and in the tester's file (section 8.2).
-   The constructor for no. 1b keeps its name, `reserves time to check or accept the counter-performance before satisfying a payment claim`, which has the same width problem in a milder form (it too means the claim for remuneration of no. 1b) and is used four times in the tester's file; a comment at the constructor says what it means.
+   The constructor for no. 1b, `reserves time to check or accept the counter-performance before satisfying a payment claim`, had the same width problem in a milder form; in a later commit of the same round it was renamed `reserves time to check or accept the counter-performance before satisfying a claim of the other party for remuneration`, straight and with no alias, in the encoding and in the four places the tester's file uses it (section 8.2).
 3. **F6 applied two ways (wrong).**
    With the facts of § 307(2) holding, the user's showing that the presumption does not hold, and the evaluation yes, § 307 gave JUST TRUE and § 308 no. 1a JUST FALSE.
    Decided from the text: the presumption is inside a rule, and a showing that defeats it does not answer the question of the rule itself, so the person's evaluation then decides.
