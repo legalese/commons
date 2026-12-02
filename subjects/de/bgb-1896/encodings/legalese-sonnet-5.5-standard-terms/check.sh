@@ -117,9 +117,13 @@ produced_output() {
 }
 
 expected_failed() {
-  # Every module of this row is expected to run with no failed assertion: there is no file of tests meant to fail (NOTES.md section 7).
-  # A module that is meant to fail would be listed here with its exact count and named in encoding.json `expected_red`.
+  # Every module of this row is expected to run with no failed assertion, except the independent test author's file.
+  # tests-independent.l4: 278 assertions, expected answers fixed from the statute text alone before the author opened the encoding.
+  # 5 fail by design, each a reading the encoding takes and the author did not (NOTES.md section 8.2; fork-register.json; encoding.json `expected_red`):
+  #   4 fork F18, a clause negotiated in detail: the author expected "part of the contract" and "binds" yes, the encoding gives no answer (C05; X05, two assertions; X15);
+  #   1 fork F20, no hardship evaluation given: the author expected the contract to stay in force, the encoding says the facts do not settle it (D01).
   case "$1" in
+    tests-independent.l4) echo 5 ;;
     *) echo 0 ;;
   esac
 }
