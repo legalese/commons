@@ -368,6 +368,83 @@ pin — is **derived from the tree by CI and published as a release asset per ta
 from its sources the moment someone forgets a regeneration step. The tree is the database;
 the index is a view.
 
+### 4.8 Source pointers: a source text that lives in another public repository
+
+**Status (2026-12-03): PROPOSED, NOT LANDED.**
+It is a draft on a branch, written for Meng's review, and nothing in `subjects/` follows it yet.
+What would make it true: a ruling on the open questions below, the schema and checker (`docs/source-pointer.schema.json`, `docs/source-pointers.py`) merged, and a subject converted by a pull request of its own.
+
+**The row.**
+Section 4.1 lets an encoding be a vendored directory or a pointer file, and never both.
+A deposited source text can be treated the same way.
+Today a source is normally a vendored pair, `registers/source-bundle/<id>.txt` and `<id>.meta.json`; 1,187 of the 5,888 deposited sources are a meta file with no text, and section 6 already gives the case where the licence forbids copying: a `source-bundle.json` that records a URL, a retrieval date and a digest.
+A source pointer is the other case, where the text may be copied and need not be: it names a git commit of a public repository that holds it.
+It replaces the pair with one file, `registers/source-bundle/<id>.pointer.json`.
+A source is a pair or a pointer and never both, and the checker refuses a folder that holds `<id>.pointer.json` beside `<id>.txt` or `<id>.meta.json`.
+Whether this pointer and section 6's URL-and-digest record should become one form is the fourth open question below.
+
+**The fields** (schema `commons-source-pointer/1`):
+- `source_id` and `title`: the id that quotation lines name (`-- src:ID:N | ...`), and the first line of the text. For the view `verbatim/1` the first line must equal the file's own; for `lexifina-md/1` the title is the pointer's, so line 1 of that text is the pointer's by construction.
+- `source`: `host` (`github`), `repo`, `commit`, `path`, `blob`, and optionally `ref`.
+- `view`: the named, fixed transformation from the fetched file to the text the quotations are checked against.
+- `text_sha256`: the sha256 of that text.
+- `retrieved`, `authoritative` (the official instrument itself, or an aid such as a mirror of a consolidation).
+- `licence` (`statement`, `basis`, optionally `url`) and `origin` (`landing_url`, `kind`, optionally `note`).
+
+**The pin rule.**
+`commit` is mandatory: 40 lowercase hex digits.
+A pointer with no commit, a short commit, a branch or tag name, or a `ref` alone is refused by the checker, which says so in words, and the schema states the same rule; no JSON-Schema validator is run by anything in this change, so the two are kept in step by a test that compares their patterns.
+`blob` is the git blob id of the file at the commit, the answer of `git rev-parse <commit>:<path>`; it is a fetch-integrity check, and SHA-1 is not a trust anchor.
+`text_sha256` is the strong check, and it is over the text after the view, so it pins what the text is, not only where it was found.
+This is section 4.3's rule for encodings, applied to sources.
+
+**Fetching.**
+`docs/source-pointers.py fetch` makes a depth-1 treeless fetch of the pinned commit into a cache that lives outside the repository (`$COMMONS_SOURCE_CACHE`, default `~/.cache/commons-sources`, one folder per owner and repository; the tool refuses a cache inside the repository, however the path is spelled, and clears every `GIT_*` variable from the environment of the git commands it runs), then checks every pinned blob id against git.
+`materialise` reads only the cache and never fetches: it checks that the pinned path holds the pinned blob at the pinned commit, re-hashes the blob, applies the view, checks the result against `text_sha256`, and writes `<id>.txt` for each pointer into a folder.
+`srcrefs.py` reads `ID.txt` beside its raw file, so the existing quotation and `@ref` checks run unchanged against that folder.
+
+**What the pilot showed** (`docs/source-pointers-pilot/de-bgb-1896/`, run 2026-12-03 against `lexifina/germany-law` at commit `5577a22be350e9f304003db9ef2c3f6aa9eaa328`):
+- The 32 BGB sections of `subjects/de/bgb-1896` (sections 187 to 218) pin cleanly: 32 blob ids equal `git rev-parse` of the pinned path, and 32 materialised texts equal their `text_sha256`.
+- 29 of the 32 texts are byte-identical to the vendored deposit.
+  Three (sections 187, 188 and 204) differ only because the mirror leaves out footnotes, which the deposit keeps.
+- `srcrefs.py check --strict` over the encoding's modules gives the same result on the pointed text as on the vendored deposit: 162 quotation lines, 58 runs, 93 locators, 0 problems.
+  A one-word change on a quoted line of the pointed text is caught.
+- From an empty cache the fetch took 66 and 70 seconds in two runs and left about 177 MB of tree objects for this one repository at one commit; with the cache filled, the same fetch took under a second.
+
+**How it fails, sorted by whether it announces itself.**
+Loud, each with a message and exit code 1: no commit; a commit that is not 40 hex digits (a trailing newline included); a blob id that is not what the path holds at the commit, at fetch and again at materialise; a materialised text whose sha256 differs; a pointer beside a vendored pair; two pointers with one source id; a folder with no pointer file in it, or one that does not exist; a cache or an output folder inside the repository; a cache folder whose remote is not the pointer's repository.
+Silent, and the reason the pilot's limits matter more than its successes:
+- **A mirror may leave out what the deposit keeps.** The pointer pins the text of the view, so a footnote that the mirror omits is simply not in the pointed text, and a quotation of that footnote would then fail at once but a reader who never quotes it would not know it was missing. The three sections above are the measured case.
+- **A pointer pins one version.** The pinned text does not move, which is the point, and it does not say that the text is still the law in force; the retrieval date and `authoritative: false` say so, and a newer consolidation is a new pointer beside the old one.
+- **A mirror's licence note is a claim.** The pointer copies the basis (here: no copyright in statutes under UrhG section 5(1), and CC0 for the repository's own work); it does not verify it.
+- **The quotation checker is blind to case and punctuation.** `srcrefs.py` compares after folding both, so once a pointer replaces a vendored text only `text_sha256` guards the exact wording; a conversion pull request should compare the materialised text byte for byte with the deposit it replaces, as the pilot does.
+- **A converted subject is a mixed bundle.** The pilot's subject has a 33rd source, `bgb-stand`, that no mirror holds; `srcrefs.py` reads one folder, so the vendored sources must be copied beside the materialised ones. A citation in a NOTES file to a line of a source that the mirror lacks (the pilot's NOTES cites the footnote lines of `bgb-187`) is not checked by anything.
+- **A pointer does not carry the deposit's other facts** (`in_force`, `verified_how`, the HTML hash), and its `retrieved` date is the day the pointer was made, not the mirror's own as-of date.
+- **A commit pin does not prove the commit is in the repository's own history.** GitHub serves a commit by id from anywhere in a fork network, so a pointer to a repository could be satisfied by a commit that only exists in a fork (known behaviour of the host, not tested here).
+- **Rot.** Section 4.5 applies: a repository that disappears takes the text with it, which is what the commit pin and `text_sha256` make detectable and nothing makes survivable.
+
+**How much could be pointed at** (`docs/source-pointers-pilot/measure-pointable.py`, result `measure-result-2026-12-03.txt`, over the 5,888 deposited sources that have a meta file, 577.5 MB of text, on commons main `5c5fb2f5a`):
+- About 71% of sources and 74% of bytes meet three conditions as the script reads them: an https landing URL on a named host (the host is not checked to be official), an open basis in their subject's `SOURCE-LICENSE.md`, and a mirror repository of that country on `lexifina`.
+  1,187 of the 5,888 have no text, and a pointer replaces a text: over the 4,701 that have one, 3,528 (75%) meet the three conditions.
+- This is the most that could be pointed at if every mirror matched its deposit, and only 32 sources (the pilot's) are measured text for text.
+  The mirror condition is only that a repository of that country exists: the READMEs of the largest candidates say they are partial (the Commonwealth of Australia's holds 1,230 of 5,338 titles) or render the law another way (a provision per file, not a document), so a pointer to them needs its own view and its own measurement.
+- The licence condition is a keyword rule.
+  A review by hand of 34 `SOURCE-LICENSE.md` files found ten misclassified by the first version of the rule; the version in the script fixes those ten and has not been checked on the other subjects.
+- Singapore Statutes Online texts are out: the Singapore mirror holds the Gazette's Revised Editions to 2022, and the deposits are the 2026 current versions.
+- Not counted: 96 `.txt` files (11.6 MB) with no meta file beside them, and the sources of a few subjects that keep them in other folders.
+  Whether a country marked "no mirror" really has none (Queensland, 49 sources) was not checked, and upstream repositories other than `lexifina` were not looked at.
+
+**What this does not touch.**
+No existing subject is edited; a conversion is a pull request of its own, one subject at a time.
+Nothing here replaces the vendored row, which stays the way an encoder makes their work outlive any repository (section 4.5's one durability path).
+Nothing is sent to the owners of a mirror.
+
+**Open questions for a ruling.**
+1. Is a pointed source an equal row beside a vendored one, as encodings are (section 4.4), or a second-class one because its text can change under a fetch?
+2. Should `text_sha256` be over the view's text (this draft) or over the mirror's file?
+3. Who owns the view functions: this repository, one per mirror family, or the mirror?
+4. Should this pointer and section 6's URL-and-digest record (`registers/source-bundle.json`, for sources whose terms forbid copying) be one form with two cases, or stay two forms?
+
 ---
 
 ## 5. Versioning: two axes, and what stays out of paths
