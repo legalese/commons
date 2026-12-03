@@ -239,11 +239,12 @@ Each reading A below is the one the decision takes ("decided by Claude 2026-12-0
 - Reading A (taken for the picture): subsections (1) to (3) are drawn as written; the Illustration is an example that the formula does not reproduce.
   The decision has seven leaves.
 - Reading B: add a leaf, "the accused had reason to believe the words or communication would be seen by the target person", as a condition.
-  The decision would have eight leaves, and the Illustration would come out as the Act says.
-- Effect on the tests: with the inputs of the Illustration's facts (intent true; a letter containing threatening words written, so a threatening communication; Y alarmed; no defence proved), reading A answers TRUE and the Act's answer is FALSE.
-  `pha-s3-illustration-tests.l4` holds that one assertion, with the Act's answer as the expected value and the Act's words quoted in its comment; under reading A it fails.
+  The decision would have eight leaves, and the Illustration would come out as it says.
+- Effect on the tests: with the inputs of the Illustration's facts (intent true; a letter containing threatening words written, so a threatening communication; Y alarmed; no defence proved), reading A answers TRUE and the Illustration's answer is FALSE.
+  `pha-s3-illustration-tests.l4` holds that one assertion, with the Illustration's answer as the expected value and the Illustration's words quoted in its comment; under reading A it fails.
   The same input values are in `pha-s3-tests.l4` ("s 3(1)(b): a communication alone is enough") with the expected value TRUE: the two assertions cannot both hold for one decision.
   The one failure is declared as an expected failure in `encoding.json` (`expected_failed`: 1 for that module).
+  Section 7A of the Interpretation Act says that an example or illustration is not to be taken as exhaustive and that, if it is inconsistent with the provision, the provision prevails. Whether the Illustration and section 3(1) are inconsistent turns on how "communication" in section 3(1)(b) is read; this note draws no conclusion either way.
   It is in its own module so that the one red assertion is named by `check.sh` and the other tests of section 3 stay green.
 - The inputs of that test are the encoder's mapping of the Illustration's facts: the letter is taken as a threatening communication that was made.
   Whether writing a letter that is never sent is to "make" a communication, and whether Y's alarm on finding a discarded letter is caused "as a result", are left open by the words of section 3(1).
