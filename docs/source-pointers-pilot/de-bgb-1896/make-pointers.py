@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location("sp", os.path.join(ROOT, "docs", "
 sp = importlib.util.module_from_spec(spec); spec.loader.exec_module(sp)
 import hashlib
 commit = sys.argv[1]
-assert sp.HEX40.match(commit), "give the full 40-hex commit"
+assert sp.HEX40.fullmatch(commit), "give the full 40-hex commit"
 BUN = os.path.join(ROOT, "subjects", "de", "bgb-1896", "registers", "source-bundle")
 cache = sp.cache_dir(None)
 d = sp.repo_cache(cache, "lexifina/germany-law")

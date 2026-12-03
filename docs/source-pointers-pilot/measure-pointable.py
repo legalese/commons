@@ -3,11 +3,10 @@
   python3 -I measure-pointable.py [REPO_ROOT]
 
 A deposited source (one subjects/**/registers/source-bundle/<id>.meta.json and its <id>.txt) is POINTABLE when all three hold:
-  PUBLIC    its meta file gives an https landing URL on an official host (anyone can read the origin without an account);
+  PUBLIC    its meta file gives an https landing URL (keys landing_url, url or source_url) on a named host; the host is NOT checked to be official;
   STABLE    a public git repository holds the same text at a commit that can be pinned (the table MIRRORS below, probed with
             `gh api repos/lexifina/<name>` on 2026-12-03; 'scope' says how far that was checked);
-  LICENSED  the subject's SOURCE-LICENSE.md states an open basis (Creative Commons, Open Government Licence, public domain, no copyright in the law /
-            not protected by copyright) and none of 'all rights reserved' or 'not an open licence'.
+  LICENSED  the subject's SOURCE-LICENSE.md states an open basis by the rule printed below (STRONG_CLOSED, NC, OPEN).
 Everything else must stay vendored.  The three conditions are counted apart and together.
 Limits, stated where the numbers are: STABLE is an upper bound except for Germany, where the text was compared line by line
 (docs/source-pointers-pilot/de-bgb-1896); a mirror that carries a different version or a different edition of the text does
@@ -43,15 +42,25 @@ MIRRORS = {
     "www.irishstatutebook.ie": ("lexifina/ireland-law", "UNREAD"),
     "www.elegislation.gov.hk": ("lexifina/hong-kong-law", "UNREAD"),
 }
-OPEN = re.compile(r"Creative Commons|CC BY|CC-BY|Open Government Licen[cs]e|public domain|not protected by copyright|keinen urheberrechtlichen Schutz|UrhG|no copyright in|no copyright subsists")
-CLOSED = re.compile(r"not an open licen[cs]e|all rights reserved|All rights reserved")
+# Licence rule (applied to the subject's SOURCE-LICENSE.md with white space collapsed, case ignored):
+#   1. a statement that the licence is NOT open ("not an open licence", "not a standard open licence such as CC BY", "recorded as not open") closes it;
+#   2. otherwise an open basis opens it: Creative Commons BY or BY-SA (the NonCommercial and NoDerivatives variants are removed before looking),
+#      Open Government Licence, public domain, "not protected by copyright", "no copyright" in the law, UrhG, "nicht geschuetzt" (URG Art. 5);
+#   3. anything else is closed; "all rights reserved" does not close a text whose basis is open (a quoted site footer often says so).
+# A review of 34 SOURCE-LICENSE.md files by hand found ten misclassified by the first version of this rule (capitals, negation, line breaks,
+# NC licences); the rule above fixes those ten and has not been checked on the other subjects.
+STRONG_CLOSED = re.compile(r"not an? (standard )?open licen[cs]e|recorded as not open", re.I)
+NC = re.compile(r"creative commons attribution[- ]non-?commercial[^.;]*|cc[- ]by-nc[-a-z0-9. ]*|creative commons attribution[- ]no-?derivatives[^.;]*|cc[- ]by-nd[-a-z0-9. ]*", re.I)
+OPEN = re.compile(r"creative commons|cc[- ]by|open government licen[cs]e|public domain|not protected by copyright|keinen urheberrechtlichen schutz|urhg|no copyright (in|subsists)|there is no copyright|nicht gesch.tzt", re.I)
 
 subj_lic = {}
 def licence_open(sd):
     if sd not in subj_lic:
         f = os.path.join(ROOT, sd, "SOURCE-LICENSE.md")
         t = open(f, encoding="utf-8", errors="replace").read() if os.path.exists(f) else ""
-        subj_lic[sd] = bool(OPEN.search(t)) and not CLOSED.search(t)
+        t = re.sub(r"\s+", " ", t)
+        if STRONG_CLOSED.search(t): subj_lic[sd] = False
+        else: subj_lic[sd] = bool(OPEN.search(NC.sub(" ", t)))
     return subj_lic[sd]
 
 PILOT = set(("subjects/de/bgb-1896", os.path.basename(x)[:-len(".pointer.json")]) for x in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "de-bgb-1896", "pointers", "*.pointer.json")))
@@ -62,10 +71,11 @@ for f in glob.glob(os.path.join(ROOT, "subjects", "**", "registers", "source-bun
     except ValueError: continue
     t = f[:-len(".meta.json")] + ".txt"
     size = os.path.getsize(t) if os.path.exists(t) else 0
+    has_text = os.path.exists(t)
     u = d.get("landing_url") or d.get("url") or d.get("source_url") or ""
     host = urllib.parse.urlparse(u).netloc.lower() if u.startswith("https://") else ""
     mirror, scope = MIRRORS.get(host, (None, "NO-MIRROR"))
-    rows.append(dict(sid=os.path.basename(f)[:-len(".meta.json")], public=bool(host), stable=scope in ("MEASURED", "PARTIAL-OR-OTHER", "UNREAD"), scope=scope, licensed=licence_open(sd), size=size, host=host, subject=sd))
+    rows.append(dict(has_text=has_text, sid=os.path.basename(f)[:-len(".meta.json")], public=bool(host), stable=scope in ("MEASURED", "PARTIAL-OR-OTHER", "UNREAD"), scope=scope, licensed=licence_open(sd), size=size, host=host, subject=sd))
 
 def tally(label, pred):
     n = sum(1 for r in rows if pred(r)); b = sum(r["size"] for r in rows if pred(r))
@@ -84,7 +94,17 @@ tally("POINTABLE, upper bound: PUBLIC and STABLE and LICENSED", lambda r: r["pub
 tally("POINTABLE, MEASURED text-for-text: the 32 BGB sections of the pilot", lambda r: (r["subject"], r["sid"]) in PILOT)
 tally("POINTABLE, same host and kind as the pilot, unmeasured, LICENSED", lambda r: r["scope"] == "MEASURED" and r["licensed"] and (r["subject"], r["sid"]) not in PILOT)
 tally("MUST STAY VENDORED (not the upper bound above)", lambda r: not (r["public"] and r["stable"] and r["licensed"]))
-print("\nBy host, the upper bound's largest parts (sources, MB), then why the rest is out:")
+wt = [r for r in rows if r["has_text"]]
+tb = sum(r["size"] for r in wt)
+print(f"\nOf the {len(rows)} sources, {len(rows) - len(wt)} have no .txt (a meta file only); a pointer replaces a text, so the figures that matter are over the {len(wt)} that have one ({tb/1e6:.1f} MB):")
+for label, pred in (("  with text, PUBLIC and STABLE and LICENSED (upper bound)", lambda r: r["public"] and r["stable"] and r["licensed"]),
+                    ("  with text, LICENSED but no mirror or another version", lambda r: r["licensed"] and not (r["public"] and r["stable"])),
+                    ("  with text, not LICENSED by the rule above", lambda r: not r["licensed"])):
+    n = sum(1 for r in wt if pred(r)); b = sum(r["size"] for r in wt if pred(r))
+    print(f"{label:62} {n:6} sources  {b/1e6:8.1f} MB  {100*n/len(wt):5.1f}% of sources with text  {100*b/tb:5.1f}% of their bytes")
+stray = [x for x in glob.glob(os.path.join(ROOT, "subjects", "**", "registers", "source-bundle", "*.txt"), recursive=True) if not os.path.exists(x[:-4] + ".meta.json")]
+print(f"Not counted above: {len(stray)} .txt files with no .meta.json beside them ({sum(os.path.getsize(x) for x in stray)/1e6:.1f} MB).")
+print("\nBy host, the upper bound\'s largest parts (sources, MB), then why the rest is out:")
 by = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
 for r in rows:
     h = r["host"] or "(no https landing URL)"
