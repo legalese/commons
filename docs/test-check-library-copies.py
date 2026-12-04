@@ -259,6 +259,10 @@ class T(unittest.TestCase):
             "/*\n" + END + "*/\n",
             "{- outer {- inner -}\n" + END + "-}\n",
             '`a note` MEANS "\n' + END + '"\n',
+            "<<\n" + END + ">>\n",
+            "[\n" + END + "]\n",
+            "<<a \\> mark\n" + END + ">>\n",
+            "[a \\] mark\n" + END + "]\n",
         ):
             f2 = self.window(head + hidden)
             self.assertEqual(len(f2), 1, hidden)
@@ -266,7 +270,7 @@ class T(unittest.TestCase):
             self.assertIn("(found 0)", f2[0])
 
     def test_comment_marks_inside_strings_and_names_do_not_hide_the_window(self):
-        before = '`a -- b` MEANS "see https://example.test/ {- \\" -- "\n'
+        before = '`a -- [ << b` MEANS "see https://example.test/ {- [ << @desc \\" -- "\n'
         self.assertEqual(self.window("IMPORT prelude\n" + before + START + END), [])
 
     def test_window_definition_that_goes_on_fails(self):
@@ -279,11 +283,18 @@ class T(unittest.TestCase):
             " {-\n-}PLUS 366\n",
             "\n{- why -}PLUS 366\n",
             "\n    WHERE\n        x MEANS 1\n",
+            "\n<<a ref>>\n    PLUS 366\n",
+            "\n[a note]\n    PLUS 366\n",
+            "\n<<a ref>>    PLUS 366\n",
+            "\n<<a\nref \\> > more>>    PLUS 366\n",
+            "\n[a\n\\] note]    PLUS 366\n",
+            "\n    @nonassertable PLUS 366\n",
         ):
             f2 = self.window("IMPORT prelude\n" + START + end + tail)
             self.assertEqual(len(f2), 1, repr(tail))
             self.assertIn("(found 0)", f2[0])
-        for tail in ("\n", "", "\n\n    -- an indented remark\n\nGIVETH A DATE\n", "\n    @desc a note\n"):
+        for tail in ("\n", "", "\n\n    -- an indented remark\n\nGIVETH A DATE\n", "\n    @desc a note\n",
+                     "\n    <<an indented ref>>\n\nGIVETH A DATE\n", "\n[a note]\n\nGIVETH A DATE\n", "\n    @nonassertablex PLUS 366\n"):
             self.assertEqual(self.window("IMPORT prelude\n" + START + end + tail), [], repr(tail))
         self.assertEqual(self.window("IMPORT prelude\n" + START + "`the table ends on` MEANS\n    YMD 2026 12 31\n\nGIVETH A DATE\n"), [])
 

@@ -37,7 +37,7 @@ Two checks, both read-only.
        `... table starts on` MEANS YMD 2021 1 1
        `... table ends on`   MEANS YMD 2029 12 31
 
-   The check reads the module with its comments, its `@` annotations and the contents of its
+   The check reads the module with its comments, its annotations and the contents of its
    string literals taken out, and compares these two definitions with first_day and last_day.
    It does not run the module, and it does not read its comments, messages or tests, so those
    can still disagree with the window.
@@ -111,10 +111,15 @@ def iso(s):
         return None
 
 
+NONASSERTABLE = re.compile(r"@nonassertable(?!\w)")
+
+
 def code_only(text):
     """An L4 module's text without its comments (`--`, `//`, and the nesting `{- -}` and
-    `/* */`) and `@` annotations, and with the contents of its string literals blanked.  Quoted
-    names stay.  Whatever stays keeps its line and column, which is what L4 reads layout by."""
+    `/* */`) and annotations (`<<...>>`, `[...]`, and `@` to the end of its line), and with the
+    contents of its string literals blanked.  Quoted names stay.  `@nonassertable` takes only
+    itself out, because what follows it on its line is still read as code.  Whatever stays
+    keeps its line and column, which is what L4 reads layout by."""
     out, closers, i, n = [], [], 0, len(text)
     while i < n:
         two = text[i:i + 2]
@@ -130,6 +135,19 @@ def code_only(text):
             else:
                 out.append("\n" if text[i] == "\n" else " ")
                 i += 1
+        elif two == "<<" or text[i] == "[":
+            # An annotation that may run over lines; a backslash escapes its closing mark.
+            opening, closing, escapable = ("<<", ">>", ("\\", ">")) if two == "<<" else ("[", "]", ("\\", "%", "]", "["))
+            j = i + len(opening)
+            while j < n and not text.startswith(closing, j):
+                j += 2 if text[j] == "\\" and text[j + 1:j + 2] in escapable else 1
+            j = min(j + len(closing), n)
+            out.append(re.sub(r"[^\n]", " ", text[i:j]))
+            i = j
+        elif NONASSERTABLE.match(text, i):
+            end = NONASSERTABLE.match(text, i).end()
+            out.append(" " * (end - i))
+            i = end
         elif two in ("--", "//") or text[i] == "@":
             end = text.find("\n", i)
             i = n if end < 0 else end
