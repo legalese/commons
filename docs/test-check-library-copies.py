@@ -263,6 +263,8 @@ class T(unittest.TestCase):
             "[\n" + END + "]\n",
             "<<a \\> mark\n" + END + ">>\n",
             "[a \\] mark\n" + END + "]\n",
+            # `\^\` is one control character, so the quote after it closes the string.
+            '`x` MEANS "\\^\\"\n`y` MEANS "\n' + END + '"\n',
         ):
             f2 = self.window(head + hidden)
             self.assertEqual(len(f2), 1, hidden)

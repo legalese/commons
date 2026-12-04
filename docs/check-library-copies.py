@@ -159,7 +159,8 @@ def code_only(text):
         elif text[i] == '"':
             j = i + 1
             while j < n and text[j] != '"':
-                j += 2 if text[j] == "\\" else 1
+                # `\^X` is a control character, and X may itself be a backslash.
+                j += 3 if text[j:j + 2] == "\\^" else 2 if text[j] == "\\" else 1
             out.append('"' + re.sub(r"[^\n]", " ", text[i + 1:j]) + '"')
             i = j + 1
         else:
