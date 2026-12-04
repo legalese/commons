@@ -265,11 +265,16 @@ class T(unittest.TestCase):
             "[a \\] mark\n" + END + "]\n",
             # `\^\` is one control character, so the quote after it closes the string.
             '`x` MEANS "\\^\\"\n`y` MEANS "\n' + END + '"\n',
+            # L4 ends a comment at a line feed; a bare carriage return stays inside it.
+            "-- old line ending\r" + END,
         ):
             f2 = self.window(head + hidden)
             self.assertEqual(len(f2), 1, hidden)
             self.assertIn("exactly once", f2[0])
             self.assertIn("(found 0)", f2[0])
+
+    def test_a_module_with_crlf_line_endings_is_read(self):
+        self.assertEqual(self.window(("IMPORT prelude\n" + START + END).replace("\n", "\r\n")), [])
 
     def test_comment_marks_inside_strings_and_names_do_not_hide_the_window(self):
         before = '`a -- [ << b` MEANS "see https://example.test/ {- [ << @desc \\" -- "\n'

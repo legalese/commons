@@ -47,7 +47,9 @@ list, and an entry whose value is a plain path (counted, as above).  A library t
 PROVENANCE.json.  Whether any date in a table is right.  Nothing is evaluated: a module that
 gives `YMD` another meaning, or whose functions do not use the two window definitions, passes.
 Whether the original is the library of the encoding's own jurisdiction.  No workflow runs this
-check: it says something only when someone runs it.
+check: it says something only when someone runs it.  Source written to mislead the check: it
+follows how L4 reads ordinary source, as a guard against a window moving by accident, and a
+module contrived so that L4 and this check read it differently may pass.
 
 No network.  No file is written.
 """
@@ -296,7 +298,7 @@ def check_provenance(root, verbose):
         if os.path.islink(mod):
             findings.append(f"{rel}: its module {doc['module']} is a symbolic link")
             continue
-        with open(mod, encoding="utf-8") as f:
+        with open(mod, encoding="utf-8", newline="") as f:  # a bare carriage return is not a new line to L4
             text = f.read()
         window = window_in_code(text)
         for key, which in (("first_day", "starts"), ("last_day", "ends")):
