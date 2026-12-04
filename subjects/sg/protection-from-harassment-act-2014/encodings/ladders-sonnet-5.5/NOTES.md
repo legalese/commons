@@ -2,10 +2,10 @@
 
 Status: draft, not read by a lawyer.
 It describes what the Act says and takes no view on whether the Act is good policy.
-Every reading choice below is marked "decided by Claude 2026-12-01, pending Meng's review".
+Every reading choice below is marked "decided by Claude 2026-12-01, pending Meng's review", except fork F-PHA-14, which is dated 2026-12-04.
 
 Findings: 1 (`findings.json`): F1, Illustration (b) to section 3 gives as its reason a test (no reason to believe the letter would be seen by Y) that section 3 does not state (kind `example-vs-text`, status open).
-The one declared expected-failed assertion is line 15 of `pha-s3-illustration-tests.l4`; no other assertion in the row fails.
+The one declared expected-failed assertion is line 33 of `pha-s3-illustration-tests.l4`; no other assertion in the row fails.
 
 ## Seat
 
@@ -55,12 +55,12 @@ Also considered, and left out with the reason in the coverage table: sections 8,
 
 ## What each decision says, in the Act's order
 
-**`Is the conduct an offence under section 3?`** (`pha-s3.l4`, seven inputs)
+**`Is the conduct an offence under section 3?`** (`pha-s3.l4`, one record input holding twenty-five yes or no facts)
 
-- The accused acted with intent to cause harassment, alarm, distress or humiliation to another person (the target person); AND
-- one of three kinds of conduct (section 3(1)(a), (b), (c): words or behaviour; a communication; publishing identity information); AND
-- as a result the target person, or any other person, was caused the harm; AND NOT
-- the accused proves that the accused's conduct was reasonable (section 3(3)).
+- The accused intended to cause harassment, alarm, distress or humiliation to another person (the target person), each its own fact; AND
+- one of three kinds of conduct: (a) words or behaviour used (two facts) AND one of five qualities (five facts); OR (b) a communication of one of five qualities (five facts); OR (c) identity information published, of the target person or of a related person (two facts); AND
+- as a result, the target person or some other person (two facts) AND one of the four harms (four facts); AND NOT
+- the accused proves that the conduct was reasonable (section 3(3)).
 
 **`May the court make a protection order against the respondent under section 12(2)?`** (`pha-s12-2.l4`, seven inputs)
 
@@ -114,19 +114,20 @@ Also considered, and left out with the reason in the coverage table: sections 8,
 
 ### Inputs
 
-Every input is a supplied yes or no fact.
+Every input is a supplied yes or no fact, except that `s3` takes one record, `Accused`, whose parts are supplied yes or no facts (fork F-PHA-14).
 Where the Act leaves a point to a judgment (threatening, abusive, insulting, sexual or indecent; reasonable; just and equitable; likely; reasonable time; reasonable excuse), the judgment is the input, named in the Act's words.
 The meanings the Act gives to "communication", "identity information", "publish" and "related person" in section 2(1) are inside the inputs that use those words; section 2(1) is not encoded.
 
-`pha-s3.l4`:
+`pha-s3.l4` (one input, `accused`, of type `Accused`):
 
-1. the accused acted with intent to cause harassment, alarm, distress or humiliation to another person (the target person)
-2. the accused used any threatening, abusive, insulting, sexual or indecent words or behaviour
-3. the accused made any threatening, abusive, insulting, sexual or indecent communication
-4. the accused published any identity information of the target person or a related person of the target person
-5. as a result the target person was caused harassment, alarm, distress or humiliation
-6. as a result any other person was caused harassment, alarm, distress or humiliation
-7. the accused proves that the accused's conduct was reasonable
+- `intent`, a `Harm`: `harassment`, `alarm`, `distress`, `humiliation`
+- `conduct`, a `Quality`: `threatening`, `abusive`, `insulting`, `sexual`, `indecent`
+- `words`; `behaviour`
+- `communication`, a `Quality`
+- `published identity of the target person`; `published identity of a related person`
+- `affected the target person`; `affected some other person`
+- `effect`, a `Harm`
+- `proved the conduct reasonable`
 
 `pha-s12-2.l4`:
 
@@ -206,7 +207,8 @@ The meanings the Act gives to "communication", "identity information", "publish"
 
 ## How this differs from the naive row
 
-The naive row's section 3 has the same shape as `s3` here (intent AND a limb AND a result AND NOT the defence), with the five qualities as a record of five yes or no fields; here each limb is one input in the Act's words.
+The naive row's section 3 has the same shape as `s3` here (intent AND a limb AND a result AND NOT the defence), with the five qualities as a record of five yes or no fields.
+Since 2026-12-04 `s3` here also holds the five qualities in a record, used for paragraph (a) and again for paragraph (b), and the four harms in another, used for the intent and for the effect.
 Its section 11A function (`pha-civil.l4`) calls a helper for the section 11 claim and has no input for "just and equitable"; `s11A` here has one input for the section 11 proceedings and one for "just and equitable" (section 11A(1): "if it thinks just and equitable").
 Its section 12 function merges "likely to continue or to commit another contravention" into one input and handles section 12(9) in a helper for the section 3 case; `s12-2` here splits the two likelihoods into the two branches of section 12(2)(b), and carries section 12(9) in the first leaf's label.
 Its section 12 function takes the section alleged as an enumerated input (`the section alleged` IS AN OffenceSection); `s12-2` names "section 3, 4, 5, 6 or 7" in its inputs.
@@ -220,7 +222,7 @@ The key-provision list gave `s10-1` 5 leaves (6 with the knowledge fork) and `s1
 ## Fork register
 
 Each fork is two readings of the text.
-Each reading A below is the one the decision takes ("decided by Claude 2026-12-01, pending Meng's review").
+Each reading A below is the one the decision takes ("decided by Claude 2026-12-01, pending Meng's review", except F-PHA-14, dated 2026-12-04).
 
 ### F-PHA-01: Illustration (b) to section 3 states a reason that section 3 does not (touches the formula by one leaf)
 
@@ -237,9 +239,9 @@ Each reading A below is the one the decision takes ("decided by Claude 2026-12-0
 - Section 3(1) to (3) contain no condition about reason to believe that the words or communication would be seen by the target person.
   The same reason is written as a defence in section 4(3)(a) (lines 534-543), in section 5(3)(a) (lines 643-653) and in section 6(4)(a) (lines 751-760).
 - Reading A (taken for the picture): subsections (1) to (3) are drawn as written; on the first sense of "make" below, and with Y's alarm caused "as a result", the Illustration is an example that the formula does not reproduce.
-  The decision has seven leaves.
+  The decision has twenty-five facts (seven before it was split on 2026-12-04, fork F-PHA-14).
 - Reading B: add a leaf, "the accused had reason to believe the words or communication would be seen by the target person", as a condition.
-  The decision would have eight leaves, and the Illustration would come out as it says.
+  The decision would have twenty-six facts, and the Illustration would come out as it says.
 - Effect on the tests: with the inputs of the Illustration's facts (intent true; writing the letter counted as making a threatening communication, the first sense of "make" below; Y's alarm counted as caused "as a result"; no defence proved), reading A answers TRUE and the Illustration's answer is FALSE.
   `pha-s3-illustration-tests.l4` holds that one assertion, with the Illustration's answer as the expected value and the Illustration's words quoted in its comment; under reading A it fails.
   The same input values are in `pha-s3-tests.l4` ("s 3(1)(b): a communication alone is enough") with the expected value TRUE: the two assertions cannot both hold for one decision.
@@ -382,6 +384,18 @@ Each reading A below is the one the decision takes ("decided by Claude 2026-12-0
 - Reading B: the Illustration does not fix who A is, so the first input would be TRUE only if A is a related person of Y, and the Illustration's answer would rest on a fact it does not give.
 - The first input is a supplied fact, so the fork touches no formula (decided by Claude 2026-12-01, pending Meng's review).
 
+### F-PHA-14: section 3 split into single facts, held in a record (the shape of `s3`)
+
+- Why `s3` alone has this shape: it was asked for by Meng on 2026-12-04, with a box for each alternative the section lists and the facts held in a record; the other seven decisions keep one input for each limb.
+- The Act: section 3(1) asks for intent "to cause harassment, alarm, distress or humiliation to another person", one of three kinds of conduct, "and as a result causing the target person or any other person (each called in this section the victim) harassment, alarm, distress or humiliation" (lines 425-440).
+- Reading A (taken, decided by Claude 2026-12-04, pending Meng's review): any one of the harms intended together with any one of the harms caused is enough, whether or not they are the same harm.
+  The seven-input form read it this way too, without showing it.
+- Reading B: the harm caused must be a harm that was intended.
+  The formula would pair each harm intended with the same harm caused, and six of the 44 assertions in `pha-s3-tests.l4` would change their answer (counted by script from the test file, 2026-12-04).
+- The facts describe one act and one victim (decided by Claude 2026-12-04, pending Meng's review): where there are several acts or several victims, the decision is asked once for each.
+  In paragraph (a) the five qualities and the two facts `words` and `behaviour` describe the same words or behaviour; in the closing words, who was affected and what harm describe the same victim.
+- A quality that is TRUE under `communication` says that a communication with that quality was made; there is no separate fact "a communication was made".
+
 ## What the Act does not say, and where each case is folded (FALSE versus not covered)
 
 Every folding choice in this section is decided by Claude 2026-12-01, pending Meng's review.
@@ -401,7 +415,7 @@ These are the cases the decisions do not answer by the text, and where each land
 - **Regulations under section 11A(3)** (a maximum for enhanced damages; the Limitation Act 1959) are not a condition of section 11A(1); no input.
   Whether such regulations exist: not checked beyond one search of a subsidiary-legislation corpus that found none.
 - **The burden of the section 3(3) defence.** The Act says it is "a defence for the accused ... to prove" that the conduct was reasonable.
-  The input is "the accused proves that the accused's conduct was reasonable"; a case where the accused has not proved it is FALSE for that input, which is the Act's own allocation.
+  The fact is `proved the conduct reasonable`; a case where the accused has not proved it is FALSE for that fact, which is the Act's own allocation.
 - **Orders under section 12(2E), (2F) and (2G)** against third parties, internet intermediaries and administrators are not encoded (they follow from the section 12(2)(a) contravention but are separate powers).
 - **Which version applies.** The decisions state the text of the deposit.
   They take no date as an input, and nothing in them selects an earlier text.
@@ -466,10 +480,13 @@ The five decisions of the second batch follow the same rule, and `pha-s7.l4` nes
 The brief for the second batch says the kit's sandbox now allows `IMPORT`; that was not re-measured here, and no key module imports anything.
 That the respondent "has contravened section 3, 4, 5, 6 or 7" is one plain supplied input in `s12-2`, and the section 11 proceedings are one plain supplied input in `s11A`.
 `s3` is drawn flat, with no helper "section 3(1) is contravened", for the reason in the last bullet above; its formula is not repeated elsewhere.
+Its `WHERE` block only names four parts of the record, so that a box reads as the whole path.
 
 ## What `check.sh` prints
 
-Run in this folder on 2026-12-01, after the changes made in answer to the adversarial review, with the installed dev `l4` (it prints `dev` for `--version`; sha256 98a002e75e503444a6bcaf5680474b0cc66ef007b995c253c5b4aa1915a294e1) as `L4`.
+The two blocks and the counts in this section are of the runs of 2026-12-04, after `s3` was split.
+
+Run in this folder on 2026-12-04, after `s3` was split, with the installed dev `l4` (it prints `dev` for `--version`; sha256 730474515ef363f14524baab6b2715f85200e62cd8b3d46878409f6e8e7c51d3) as `L4`.
 Exit status 0 on both runs.
 The one failed assertion in the row is the declared one: `pha-s3-illustration-tests.l4` (fork F-PHA-01).
 `check.sh` reads expected failures only from its own `expected_failed` function, and that function carries an entry for this module (the one line by which `check.sh` differs from the Broadcasting row's copy, `check.sh` line 121); `encoding.json` records the same expected failure under `expected_failed`.
@@ -490,7 +507,7 @@ pha-s12-2.l4                                   0         0       0        0     
 pha-s15a-tests.l4                              0        14       0        0         0 |      0        14       0        0  same
 pha-s15a.l4                                    0         0       0        0         0 |      0         0       0        0  same
 pha-s3-illustration-tests.l4                   1         0       1        0         1 |      1         0       1        0  same
-pha-s3-tests.l4                                0        19       0        0         0 |      0        19       0        0  same
+pha-s3-tests.l4                                0        44       0        0         0 |      0        44       0        0  same
 pha-s3.l4                                      0         0       0        0         0 |      0         0       0        0  same
 pha-s4-tests.l4                                0        25       0        0         0 |      0        25       0        0  same
 pha-s4.l4                                      0         0       0        0         0 |      0         0       0        0  same
@@ -498,16 +515,16 @@ pha-s5-1a-tests.l4                             0        14       0        0     
 pha-s5-1a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 pha-s7-tests.l4                                0        23       0        0         0 |      0        23       0        0  same
 pha-s7.l4                                      0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1       131       1        0           |      1       131       1        0
+TOTAL (17 modules)                             1       156       1        0           |      1       156       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-`./check.sh` with no `L4_MAIN_BUILD` (the newest main build `fetch-main-l4.sh` returned; it was 1.6.112 on this run):
+`./check.sh` with no `L4_MAIN_BUILD` (the newest main build `fetch-main-l4.sh` returned; it was 1.6.113 on the run of 2026-12-04):
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
+main build: 1.6.113 (main, 96cbcca, 2026-12-03)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 pha-s10-tests.l4                               0        11       0        0         0 |      0        11       0        0  same
 pha-s10.l4                                     0         0       0        0         0 |      0         0       0        0  same
@@ -518,7 +535,7 @@ pha-s12-2.l4                                   0         0       0        0     
 pha-s15a-tests.l4                              0        14       0        0         0 |      0        14       0        0  same
 pha-s15a.l4                                    0         0       0        0         0 |      0         0       0        0  same
 pha-s3-illustration-tests.l4                   1         0       1        0         1 |      1         0       1        0  same
-pha-s3-tests.l4                                0        19       0        0         0 |      0        19       0        0  same
+pha-s3-tests.l4                                0        44       0        0         0 |      0        44       0        0  same
 pha-s3.l4                                      0         0       0        0         0 |      0         0       0        0  same
 pha-s4-tests.l4                                0        25       0        0         0 |      0        25       0        0  same
 pha-s4.l4                                      0         0       0        0         0 |      0         0       0        0  same
@@ -526,32 +543,33 @@ pha-s5-1a-tests.l4                             0        14       0        0     
 pha-s5-1a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 pha-s7-tests.l4                                0        23       0        0         0 |      0        23       0        0  same
 pha-s7.l4                                      0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1       131       1        0           |      1       131       1        0
+TOTAL (17 modules)                             1       156       1        0           |      1       156       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
 
-Per module (errors, satisfied, failed, refused), the same on the dev build, main build 98 and main build 112: `pha-s3-tests.l4` 0, 19, 0, 0; `pha-s3-illustration-tests.l4` 1, 0, 1, 0; `pha-s12-2-tests.l4` 0, 14, 0, 0; `pha-s11a-tests.l4` 0, 11, 0, 0; `pha-s7-tests.l4` 0, 23, 0, 0; `pha-s4-tests.l4` 0, 25, 0, 0; `pha-s10-tests.l4` 0, 11, 0, 0; `pha-s5-1a-tests.l4` 0, 14, 0, 0; `pha-s15a-tests.l4` 0, 14, 0, 0; the eight decision modules 0, 0, 0, 0 (they hold no assertions).
-That is 131 assertions satisfied and 1 failed in all (132 assertions; the count before the review was 108 and 1).
-The 131 are not 131 distinct cases: by the input values and the expected answer (counted by script from the test files), `pha-s3-tests.l4` has 19 assertions on 11 distinct rows, `pha-s12-2-tests.l4` 14 on 10, `pha-s11a-tests.l4` 11 on 9, `pha-s7-tests.l4` 23 on 16, `pha-s4-tests.l4` 25 on 16, `pha-s10-tests.l4` 11 on 8, `pha-s5-1a-tests.l4` 14 on 9 and `pha-s15a-tests.l4` 14 on 10; a repeated row carries a different quotation (an Illustration, the words of a subsection, or a scenario card).
+Per module (errors, satisfied, failed, refused), the same on the dev build, main build 98 and main build 113: `pha-s3-tests.l4` 0, 44, 0, 0; `pha-s3-illustration-tests.l4` 1, 0, 1, 0; `pha-s12-2-tests.l4` 0, 14, 0, 0; `pha-s11a-tests.l4` 0, 11, 0, 0; `pha-s7-tests.l4` 0, 23, 0, 0; `pha-s4-tests.l4` 0, 25, 0, 0; `pha-s10-tests.l4` 0, 11, 0, 0; `pha-s5-1a-tests.l4` 0, 14, 0, 0; `pha-s15a-tests.l4` 0, 14, 0, 0; the eight decision modules 0, 0, 0, 0 (they hold no assertions).
+That is 156 assertions satisfied and 1 failed in all (157 assertions; the count before the review was 108 and 1, and the section 3 tests grew from 19 to 44 on 2026-12-04).
+The 156 are not 156 distinct cases: by the input values and the expected answer (counted by script from the test files), `pha-s3-tests.l4` has 44 assertions on 38 distinct rows, `pha-s12-2-tests.l4` 14 on 10, `pha-s11a-tests.l4` 11 on 9, `pha-s7-tests.l4` 23 on 16, `pha-s4-tests.l4` 25 on 16, `pha-s10-tests.l4` 11 on 8, `pha-s5-1a-tests.l4` 14 on 9 and `pha-s15a-tests.l4` 14 on 10; a repeated row carries a different quotation or comment (an Illustration, the words of a subsection, or a scenario card), except that in `pha-s3-tests.l4` the cases `facts 31`, `facts 37` and `facts 42` repeat the row and the quotation of `facts 4`, `facts 5` and `facts 7`.
 The two section 12(9) tests exercise only the first leaf of `s12-2`, which carries the rule of subsection (9) in its label.
 `check.sh` does not see a different `#TRACE` outcome; these modules have no `#TRACE`.
 
 Of the 23 assertions added after the review, 18 come from scenario cards (each quotes the Act's words above it), and five do not: three variants of section 4 cases (a second perceiving person; the exception on the words and on the communication, one at a time), the publication leaf of `s5-1A` flipped alone, and the case in `s15A` where the publication input and the carve-out are both TRUE; the card that puts Illustration (b) to section 3 to a reader has the Illustration's facts, which are the one declared assertion in `pha-s3-illustration-tests.l4`, so no second assertion was added for it.
 A blind reader answered 51 scenario cards from the Act's words alone: all 51 answers agreed with the decisions (review of 2026-12-01; the cards are not part of this folder).
+The cards for section 3 were answered against its seven-input form and were not run again against the split form.
 Two of the agreements do not isolate the leaf the card was written for: the card for fork F-PHA-08 (the reader's reason is an inference from the Act's silence on what follows once the presumption is rebutted, and it leans partly on "without reasonable excuse"), and a section 7 card that sets "on one occasion" for conduct over eleven nights (the reader's reason is either the protracted limb or the 2-or-more-occasions limb).
 Neither agreement is independent support for the reading the decision takes.
 
 A mutation check, run on copies in a scratch folder on 2026-12-01 after the review changes, with the dev `l4`: for each of the five decisions of the second batch, a copy with every `NOT` dropped from the formula, and a copy with the first `OR` of the formula turned into `AND`, each made its test module fail at least once (distinct failing assertions per mutant: `s7` 13 and 3, `s4` 15 and 8, `s10-1` 8 and 3, `s5-1A` 11 and 4, `s15A` 5 and 4).
 The mutants were not kept.
 
-`srcrefs.py` (2026-12-01, after the review changes):
+`srcrefs.py` (2026-12-04, after `s3` was split):
 
 ```
 python3 -I srcrefs.py check --refs ../../registers/source-bundle/PHA2014.txt pha-*.l4
-srcrefs check: 857 src: lines, 140 runs, 10 locators, 0 problems
+srcrefs check: 919 src: lines, 165 runs, 55 locators, 0 problems
 python3 -I srcrefs.py check --strict ../../registers/source-bundle/PHA2014.txt pha-*.l4
-srcrefs check: 857 src: lines, 140 runs, 10 locators, 0 problems
+srcrefs check: 919 src: lines, 165 runs, 55 locators, 0 problems
 ```
 
 ## Pictures
@@ -576,25 +594,28 @@ The text of every box was extracted from the light SVG of each picture and compa
 `s5-1A` draws the two nested ORs of the Act as one fan of four boxes.
 The first drawings were made in the encoder's scratch folder with the dev `jl4-lsp`, and are not part of this folder.
 The page build in `ladder/` draws all eight again with the `jl4-lsp` its recipe pins and writes the pictures into `page/` (section "Page" below).
-Sizes in the built page's manifest (`page/poha.manifest.json`, 2026-12-01): `s3` 3521 x 311 px; `s4` 4984 x 424 px; `s5-1A` 3326 x 376 px; `s7` 5792 x 432 px; `s10-1` 2437 x 432 px; `s11A` 6038 x 204 px; `s12-2` 4496 x 311 px; `s15A` 6888 x 245 px.
+Sizes in the manifest of the build of 2026-12-01, before the labels were wrapped (`leaf_wrap`, 2026-12-02): `s3` 3521 x 311 px; `s4` 4984 x 424 px; `s5-1A` 3326 x 376 px; `s7` 5792 x 432 px; `s10-1` 2437 x 432 px; `s11A` 6038 x 204 px; `s12-2` 4496 x 311 px; `s15A` 6888 x 245 px.
+Since 2026-12-04 `s3` is drawn from the split form, twenty-five boxes and a NOT mark (the sizes above for `s3` are of the seven-input form).
+Sizes in the built page's manifest (`page/poha.manifest.json`, 2026-12-04): `s3` 3141 x 960 px; `s4` 2177 x 581 px; `s5-1A` 1601 x 533 px; `s7` 2624 x 589 px; `s10-1` 1340 x 550 px; `s11A` 2542 x 243 px; `s12-2` 1916 x 428 px; `s15A` 3063 x 284 px.
 `s4` was split into one group for words or behaviour and one for a communication (finding 3 of the review): read from the page's outline, it has nine boxes and three NOT marks, and one fan of four branches (two for words or behaviour, two for a communication) before the box for the likelihood of harm.
 
 ## Page
 
 `page/poha.html` is built by `ladder/build.sh` from `ladder/decisions.json` (the captions, the provision lines, the intro and the quotation line numbers), the eight decision modules, `pha-s3-illustration-tests.l4` (the module of finding F1) and `findings.json`.
 The recipe (`ladder/recipe.pinned.json`) pins `l4` and `jl4-lsp` to the prerelease `unstable-20261126-1be4053`, which is not the target compiler of the encoding below: the tests and `check.sh` target `main`, and the pictures are drawn by the pinned prerelease build.
-`ladder/build-output.txt` (2026-12-01) lists 50 receipts and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
+`ladder/build-output.txt` (2026-12-04) lists 52 receipts and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
 Two receipts passed by skipping (the kit's file hashes, because the kit is a source checkout; the do-not-name list, because the recipe says skip).
-The build checks what the page contains and not what it looks like; the browser check was not run.
+The build checks what the page contains and not what it looks like; the browser check was run on the build of 2026-12-04 at 390 and then at 1280 pixels, and every value of its verdict was true both times (the page's manifest records the later run).
 `ladder/recipe.md` records the steps and the versions pinned.
 
 ## Target compiler
 
 The target is `main`, build 98 or later, because the brief names it and `dialects.md` makes `main` the default.
-`fetch-main-l4.sh` can fall back to a cached build without saying so (`dialects.md`); 1.6.112 is the build it printed here.
-`l4 --version` on the dev build prints `dev`; the two main builds run are `1.6.98 (main, 7689b0d, 2026-10-19)` and `1.6.112 (main, e4f4bf3, 2026-11-18)`.
-The decision modules use only `GIVEN`, `GIVETH A BOOLEAN`, `DECIDE ...
+`fetch-main-l4.sh` can fall back to a cached build without saying so (`dialects.md`); 1.6.113 is the build it printed on 2026-12-04.
+`l4 --version` on the dev build prints `dev`; the two main builds run on 2026-12-04 are `1.6.98 (main, 7689b0d, 2026-10-19)` and `1.6.113 (main, 96cbcca, 2026-12-03)`.
+The decision modules other than `pha-s3.l4` use only `GIVEN`, `GIVETH A BOOLEAN`, `DECIDE ...
 IF`, `AND`, `OR`, `NOT`, `@ref` and `@desc`; the test modules add `IMPORT`, `WITH` and `#ASSERT`.
+`pha-s3.l4` also uses `DECLARE ... HAS`, `'s`, `WHERE` with `MEANS`, quoted strings, `..` and `...`, and its test modules add `MEANS`.
 Every `NOT` is either last in its chain or bracketed (`(NOT leaf)` in `pha-s15a.l4`), so `main` and `unstable` read it the same (`dialects.md`, the row on `NOT a AND b`).
 A first draft of `pha-s7.l4` printed three `lint/and-or-same-indentation` warnings from `l4 check`, which `check.sh` does not count.
 Moving the `OR` lines of the `NOT` group sideways by one column removed them; trying that group's operator column from 9 to 23, only column 13 (counting from 0) warned.
@@ -639,10 +660,10 @@ Plainly not checked:
    Fork F-PHA-05 is the same question for the defences in section 7(7); under reading A of both the defences answer an application under section 12 for section 7 and not for sections 3 to 6.
    It decides the contents of any later "section N is contravened" decision.
 3. Fork F-PHA-03 and F-PHA-04: the finding of contravention in section 11A, and the victim's application in section 12(2).
-4. Forks F-PHA-06 to F-PHA-13: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), and "related person" in Illustration (b) to section 5.
+4. Forks F-PHA-06 to F-PHA-14: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), "related person" in Illustration (b) to section 5, and whether the harm caused under section 3 must be one that was intended.
 5. Whether the picture tool can draw a decision that calls a helper in another module, outside its sandbox.
    The brief for the second batch says the sandbox now allows `IMPORT`; that was not re-measured, and no key module imports anything.
-6. The pictures are 2,437 to 6,214 px wide; a label cannot wrap.
+6. The pictures in the built page are 1,340 to 3,141 px wide; labels wrap at 280 px, onto at most 3 lines (`leaf_wrap`).
    Whether to shorten labels at the cost of the Act's words is a choice not taken here.
    The `s15A` leaf for "statement of fact" was shortened to those three words, with the meaning in section 2(2)(a) kept in a comment, and its leaves for "false" and "misleading" carry "wholly or in part" without the second qualifier ("whether on its own or in the context in which it appears"), which a comment records.
 7. No lawyer has read the expected values, which are the encoder's, from the Act's words.
