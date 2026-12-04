@@ -27,11 +27,16 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): the automated extraction that produced
-  this file was carried out between 3 a.m. and 7 a.m. Singapore Time, and was
-  rate-limited to SSO's published crawl-delay. The text in `source/` was not
-  extracted automatically: the user downloaded the PDF by hand, and whether the
-  window applies to that is undetermined.
+- **Extraction window** (cl.13(d)(i)): undetermined. The text in `source/`
+  was not extracted automatically: the user downloaded the PDF by hand, and
+  whether the window applies to that is undetermined.
+- **Revocation or change** (cl.16 and cl.17 of SSO's Terms of Use, as read
+  on 2026-12-04): anyone who has reproduced Singapore legislation in
+  electronic material or on an electronic platform must remove it from there
+  if AGC later revokes the permission; if AGC later modifies the permission
+  or its conditions, they must ensure that the continued reproduction
+  complies with them as modified or, if they are not able to comply, remove
+  it.
 
 ## Status of the text (cl.8)
 
