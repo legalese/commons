@@ -8,7 +8,7 @@ This folder holds the sources, the rules, the dated list, the module and its tes
 | | |
 |---|---|
 | Official source | GOV.UK, "UK bank holidays": https://www.gov.uk/bank-holidays.json (the page https://www.gov.uk/bank-holidays) |
-| Licence | Open Government Licence v3.0, stated in the page footer ("All content is available under the Open Government Licence v3.0"): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ |
+| Licence | Open Government Licence v3.0, stated in the page footer ("All content is available under the Open Government Licence v3.0, except where otherwise stated"): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ |
 | Attribution | Contains public sector information licensed under the Open Government Licence v3.0. (in the module header, the tests header and `uk-holidays.PROVENANCE.json`, with the source URL and the retrieval date) |
 | Retrieved | 2026-12-02 |
 | sha256 of what was retrieved | `d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c` (20,070 bytes) |
