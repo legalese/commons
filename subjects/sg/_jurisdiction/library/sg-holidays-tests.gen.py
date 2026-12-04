@@ -33,8 +33,15 @@ GIVETH A BOOLEAN
 for y in (2025, 2026, 2027):
     days = sorted(r["date"] for r in rows if r["date"].startswith(str(y)))
     out.append(f"-- {y}: {len(days)} days\n#ASSERT `the module lists exactly these days` {y} (LIST {', '.join(ymd(d) for d in days)})\n")
-out.append("§§ `The whole-table list holds as many days as the dated list`\n")
-out.append(f"#ASSERT (count `the Singapore public holidays over the whole table`) EQUALS {len(rows)}\n")
+out.append("""§§ `The whole-table list is the dated list`
+
+GIVEN expected IS A LIST OF DATE
+GIVETH A BOOLEAN
+`the whole-table list is exactly these days` expected MEANS
+        (count `the Singapore public holidays over the whole table`) EQUALS (count expected)
+    AND all (GIVEN d IS A DATE YIELD elem d `the Singapore public holidays over the whole table`) expected
+""")
+out.append(f"-- all {len(rows)} days\n#ASSERT `the whole-table list is exactly these days` (LIST {', '.join(ymd(d) for d in sorted(r['date'] for r in rows))})\n")
 out.append("""§§ `Section 4(2): a Schedule day on a Sunday is followed by a public holiday`
 
 -- Vesak Day 2026 is Sunday 31 May; a footnote in the 2026 notice marks the Monday after it as a holiday too.
