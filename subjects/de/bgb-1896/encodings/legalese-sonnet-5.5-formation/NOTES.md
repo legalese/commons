@@ -1,12 +1,12 @@
 # NOTES: BGB contract formation (§§ 145 to 157), encoding `legalese-sonnet-5.5-formation`
 
-**Status, read on 2026-11-30: draft.**
+**Status, read on 2026-11-30, with fix rounds up to 2026-12-05: draft.**
 One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
 No domain expert has read this encoding against the text.
-The tests in `vf-tests.l4`, `vf-tests-sections.l4` and the three case files have expected values written by the encoder from the text and the calendar; the head comments of `vf-tests.l4` and `vf-tests-sections.l4` say that the values were worked out by hand before the first run, except seven that were revised after a run (section 14).
+The tests in `vf-tests.l4`, `vf-tests-sections.l4` and the three case files have expected values written by the encoder from the text and the calendar; the head comments of `vf-tests.l4` and `vf-tests-sections.l4` say that the values were worked out by hand before the first run, except the ones they name as revised: seven revised after a run in the first fix round (section 14), one in the third (section 17 item 2), and in the fourth some revised because a reading changed and four revised after a screening run (section 18).
 An independent test author wrote `tests-independent.l4` (370 assertions) from the German text, and an independent reviewer read the first version of this row; section 14 records what they found and what was changed, and section 15 answers the review item by item.
 Neither is a domain expert, and the independent pass found 13 failing assertions in the first version, of which one is left failing on purpose and declared (section 14).
-Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
+Every reading marked "taken by Claude", with its date, below is the encoder's, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
 ## 1. Scope, seats and target
@@ -68,17 +68,17 @@ The German is the only authoritative language; every English phrase in the modul
 | `vf-seat-offeree.l4` | the offeree's 16 questions, each `@export` with an `@desc` on every input | 0 |
 | `vf-seat-offeror.l4` | the offeror's 8 questions, the same | 0 |
 | `vf-builders.l4` | plain facts to records, for the tests and the cases | 0 |
-| `vf-tests.l4` | 63 scenarios, each with the day-by-day state worked out by hand in the comment above it | 405 |
-| `vf-tests-sections.l4` | one group per rule of §§ 145 to 156, both sides of every edge | 143 |
-| `vf-cases-seat.l4` | cases asked through the offeree's seat, and the questions of §§ 151 to 156 | 103 |
-| `vf-cases-seat-offeror.l4` | the same facts asked through the offeror's seat | 63 |
+| `vf-tests.l4` | 84 scenarios, each with the day-by-day state worked out by hand in the comment above it | 542 |
+| `vf-tests-sections.l4` | one group per rule of §§ 145 to 156, both sides of every edge | 145 |
+| `vf-cases-seat.l4` | cases asked through the offeree's seat, and the questions of §§ 151 to 156 | 115 |
+| `vf-cases-seat-offeror.l4` | the same facts asked through the offeror's seat | 74 |
 | `vf-cases-mirror.l4` | the key questions of both seats in one module, same facts, same expected answer | 54 |
 | `tests-independent.l4` | an independent author's assertions through the offeree's seat only, 1 left failing on purpose (section 14) | 370 |
 
 The law is split along the statute's own structure; the seats call it and restate nothing.
 **Which definitions carry a `@ref`.**
-Counted by a script that looks for an `@ref` line between a definition and the blank line above it: 52 of this row's 62 law definitions carry one, and none of the 29 seat definitions does, because the seats restate no provision (the sibling row has the same shape: 57 of its 127 law definitions and 0 of its 34 seat definitions).
-The 10 law definitions without one are helpers: `a day is given and falls on or before` (`vf-law-agreement.l4`), `a day is given and falls on` (`vf-law-agreement.l4`), `the day of the ending` (`vf-law-exchange.l4`), `the ending is a rejection` (`vf-law-exchange.l4`), `the kind of the answer to the offer from a day` (`vf-law-exchange.l4`), `the kind of answer that tied with a withdrawal on or before` (`vf-law-exchange.l4`), `an answer to the new offer reached the other side by` (`vf-law-exchange.l4`), `the offeree can accept in the tie of a withdrawal and an acceptance` (`vf-law-exchange.l4`), `a withdrawal and a changed acceptance tied and the new offer is unanswered on` (`vf-law-exchange.l4`), `no binding and no contract in the tie of a withdrawal and a changed acceptance` (`vf-law-exchange.l4`). Two of them, `the offeree can accept in the tie of a withdrawal and an acceptance` and `no binding and no contract in the tie of a withdrawal and a changed acceptance`, carry the answers of fork F14 for the two acceptance ties; no sentence of the Code states them, so the comment above them cites that fork instead of a `@ref`.
+Counted by a script that looks for an `@ref` line between a definition and the blank line above it: 56 of this row's 68 law definitions carry one, and none of the 29 seat definitions does, because the seats restate no provision (the sibling row has the same shape: 57 of its 127 law definitions and 0 of its 34 seat definitions).
+The 12 law definitions without one are helpers: `a day is given and falls on or before` (`vf-law-agreement.l4`), `a day is given and falls on` (`vf-law-agreement.l4`), `the day of the ending` (`vf-law-exchange.l4`), `the ending is a rejection` (`vf-law-exchange.l4`), `the ending is a withdrawal` (`vf-law-exchange.l4`), `the ending is the running out of its time` (`vf-law-exchange.l4`), `the ending in the other order of a tie` (`vf-law-exchange.l4`), `the state in the other order of a tie on` (`vf-law-exchange.l4`), `no in a tie only where the other order says no too` (`vf-law-exchange.l4`), `the offeree can accept in the state` (`vf-law-exchange.l4`), `the first offeror can accept the new offer in the state` (`vf-law-exchange.l4`), `a contract exists in the state` (`vf-law-exchange.l4`). Three of the tie helpers of `vf-law-exchange.l4` (`the ending in the other order of a tie`, `the state in the other order of a tie on` and `no in a tie only where the other order says no too`) carry the tie rule of fork F14, which no sentence of the Code states and which the comment above them sets out; `the offeree can accept in the state`, `the first offeror can accept the new offer in the state` and `a contract exists in the state` say what a question answers in one state and are read only by the questions, which carry the `@ref`.
 `srcrefs.py check --strict` checks the `@ref`s that exist and cannot find a missing one.
 `vf-tests.l4`, `vf-cases-seat.l4`, `vf-cases-seat-offeror.l4` and `vf-cases-mirror.l4` were generated from one table each (the scripts are not deposited) and edited by hand in the fix round; the generated lines are plain `#ASSERT` lines.
 **The computation.**
@@ -107,11 +107,11 @@ Every provision in scope has a row, by sentence where a section has two, with it
 | 145 | es sei denn, dass er die Gebundenheit ausgeschlossen hat | encoded | the input `the offeror excluded being bound`; a withdrawal of an offer that did not bind, exchange: `the day the offer was withdrawn` (fork F13) | vf-tests A9 to A9h | both (the day of withdrawal is an input) |
 | 146 | the offer ends when it is rejected to the offeror | encoded | exchange: `how the first offer ends by the answer and the time alone` (a rejection in time is `it was refused`) | vf-tests A8, A8b | both |
 | 146 | the offer ends when it is not accepted in time under §§ 147 to 149 | encoded | exchange: `its time ran out after`; offer: `the answer reached the offeror in time` | vf-tests A2, A3 | both |
-| 147(1) sentence 1 | an offer made to a person present can be accepted only at once | encoded | offer: `the answer reached the offeror in time` (for an offer to a person present with no time set the person states whether the answer came while the exchange went on, fork F1; the day of the exchange counts as open, fork F28); exchange: `the last day on which the offer counts as open` | vf-tests C1 to C5b; vf-tests-sections § 146 with §§ 147 and 148 | both |
+| 147(1) sentence 1 | an offer made to a person present can be accepted only at once | encoded | offer: `the answer reached the offeror in time` (for an offer to a person present with no time set the person states whether the answer came while the exchange went on, fork F1; the day of the exchange counts as open, fork F28; a withdrawal, or a death with a different will, on that day ties with the end of the exchange, fork F14); exchange: `the last day on which the offer counts as open` | vf-tests C1 to C5b, P1 to P7; vf-tests-sections § 146 with §§ 147 and 148 | both |
 | 147(1) sentence 2 | the same for an offer made by telephone or another technical means from person to person | encoded | the input `how the offer was made` (fork F2) | vf-tests C1 to C6 | both |
 | 147(2) | an offer made to a person absent can be accepted until the moment the offeror may expect the answer under regular circumstances | encoded | offer: `the last day on which an answer can reach the offeror` (an input period in days, forks F3, F24) | vf-tests A1, A2, A3; vf-tests-sections §§ 147 and 148 | both |
 | 148 | where the offeror set a time, the acceptance can be made only within it | encoded | offer: `the last day on which an answer can reach the offeror` (a last day, or a number of days from the day the offer reached, then § 193; forks F4, F5, F6, F7) | vf-tests B1 to B6, C6 | both |
-| 149 sentence 1 | a late acceptance sent so that regular carriage would have brought it in time, which the offeror had to recognise: the offeror must tell the offeree without delay | encoded | offer: `the offeror had to tell the offeree that the answer was late`, `the notice of lateness was prompt` (forks F8, F9; no duty where the notice went out before the answer arrived); exchange: `the offeror has to tell the offeree that the answer was late`, `the last day on which the notice of lateness is still prompt` (answered only where the duty exists) | vf-tests A4a to A6; vf-tests-sections § 149 | offeror; offeree sees it through the contract |
+| 149 sentence 1 | a late acceptance sent so that regular carriage would have brought it in time, which the offeror had to recognise: the offeror must tell the offeree without delay | encoded | offer: `the offeror had to tell the offeree that the answer was late`, `the notice of lateness was prompt` (forks F8, F9; no duty where the notice went out before the answer arrived, no answer where it is dated that day, forks F14 and F31); exchange: `the offeror has to tell the offeree that the answer was late`, `the last day on which the notice of lateness is still prompt` (answered only where the duty exists) | vf-tests A4a to A6, A4g to A4i; vf-tests-sections § 149 | offeror; offeree sees it through the contract |
 | 149 sentence 2 | if the offeror delays the notice, the acceptance counts as not late | encoded | offer: `the late acceptance counts as not late`, `the answer counts as in time` (fork F10) | vf-tests A4b, A4c, A4e | both |
 | 150(1) | a late acceptance counts as a new offer | encoded | reply: `the answer is a new offer because the acceptance was late`; exchange: `the day the new offer was made` (forks F11, F12) | vf-tests A3 to A3f, A4a, A5, A6, C3 to C5b | both |
 | 150(2) | an acceptance with changes counts as a rejection together with a new offer | encoded | reply: `the answer is a rejection together with a new offer because it changes the offer` | vf-tests A7, A7b | both |
@@ -119,7 +119,7 @@ Every provision in scope has a row, by sentence where a section has two, with it
 | 151 sentence 2 | the time the offer ends is the offeror's will, from the offer or the circumstances | encoded | the input `the last day the offer stayed open on the offeror's will` (fork F16) | vf-tests-sections § 151 | offeree |
 | 152 sentence 1 | a notarised contract, the sides not present together: the contract is made on the notarisation of the acceptance, unless otherwise provided | encoded | reply: `a notarised contract is made on` (fork F18) | vf-tests-sections § 152 | offeree |
 | 152 sentence 2 | § 151 sentence 2 applies | encoded | the same input and function (fork F18) | vf-tests-sections § 152 | offeree |
-| 153 | the offeror's death or incapacity before the acceptance does not prevent the contract, unless a different will is to be assumed | encoded | reply: `the offeror's death or incapacity before the acceptance leaves the contract open`; exchange: `the day the offeror's death or incapacity ended the offer` (fork F15) | vf-tests A10 to A10f; vf-tests-sections § 153 | offeree (the question); both (through the timeline) |
+| 153 | the offeror's death or incapacity before the acceptance does not prevent the contract, unless a different will is to be assumed | encoded | reply: `the offeror's death or incapacity before the acceptance leaves the contract open`; exchange: `the day the offeror's death or incapacity ended the offer` (forks F15; on the day of an answer or of an offer made to a person present, F14) | vf-tests A10 to A10i, A9m, P6; vf-tests-sections § 153 | offeree (the question); both (through the timeline) |
 | 154(1) sentence 1 | until the parties agree on every point on which a party declared an agreement should be made, the contract is in doubt not made | encoded | agreement: `the contract is presumed not made because a point is open` (fork F19) | vf-tests-sections § 154(1) | offeree |
 | 154(1) sentence 2 | an understanding on a single point does not bind, even if recorded | encoded | agreement: `an understanding on a single point binds` | vf-tests-sections § 154(1) | offeree |
 | 154(2) | where a Beurkundung was agreed, the contract is in doubt not made until it has happened | encoded | agreement: `the contract is presumed not made until the Beurkundung has taken place` (the person says whether a Beurkundung was agreed and has taken place, fork F25) | vf-tests-sections § 154(2) | offeree |
@@ -153,7 +153,7 @@ A time set inside the late answer itself (the new offer "stands until the 20th")
 ## 5. Fork register
 
 The register is `registers/fork-register.json` (31 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
-Every taken reading below is **taken by Claude (F1 to F29 on 2026-11-30, F30 and F31 on 2026-12-02), no domain expert has reviewed it**.
+Every taken reading below is **taken by Claude (on 2026-11-30, except F30 on 2026-12-02 and F14 and F31 on 2026-12-05), no domain expert has reviewed it**.
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it.
 Each heading is the question the fork settles, one plain line; it is the first note of the entry in the register (the schema has no title field), and `Where` names the definition the fork sits at.
 The brief for this slice listed telephone and video calls as "present" among the likely forks; the text of § 147(1) sentence 2 itself settles the telephone and covers a video call, so the fork (F2) is the live exchange of typed messages and the like.
@@ -312,10 +312,10 @@ Why: The text gives no number. The brief asks for such standards to be inputs wi
 Divergence: observable; status: open.
 Witness: vf-tests.l4 A4a (notice 12 March: prompt), A4d (13 March, the last prompt day: prompt), A4e (14 March: delayed), A4f (9 March, before the answer arrived: prompt).
 Witness: vf-tests-sections.l4, the group of § 149: was the notice prompt?.
-Witness: vf-tests.l4 A4f and A4g, vf-tests-sections.l4 § 149 sentence 1 (a notice sent on 9 March, before the answer reached the offeror on 10 March: no duty and no deadline; sent on 10 March, the day it reached: the duty exists), vf-cases-seat-offeror.l4 case C3.
+Witness: vf-tests.l4 A4f and A4g, vf-tests-sections.l4 § 149 sentence 1 (a notice sent on 9 March, before the answer reached the offeror on 10 March: no duty and no deadline; sent on 10 March, the day it reached: no answer), vf-cases-seat-offeror.l4 cases C3 and L.
 Note: Hand calculation, not run: with 2 days in place of 3 the notice of A4d, sent 13 March, would be a day late: the acceptance would count as not late and the contract would be made on 10 March.
 Note: The notice deadline (`the last day on which the notice of lateness is still prompt`) is answered only where § 149 sentence 1 puts the duty on the offeror; elsewhere the text sets none and the answer is NOTHING (found by the independent review: the first version answered a date for an acceptance in time and for a rejection).
-Note: § 149 sentence 1 ends "sofern es nicht schon vorher geschehen ist": a notice that went out before the answer reached the offeror needs no second one, so there is no duty and no deadline (found by the second review; the first version answered yes and a date). A notice sent on the day the answer reached the offeror is not "vorher": it is read as after the receipt, with no time of day (fork F24).
+Note: § 149 sentence 1 ends "sofern es nicht schon vorher geschehen ist": a notice that went out before the answer reached the offeror needs no second one, so there is no duty and no deadline (found by the second review; the first version answered yes and a date). A notice dated the day the answer reached the offeror may have gone out before the receipt ("vorher") or after it: with no time of day, the duty and the deadline get no answer (forks F14 and F31). The first three fix rounds read it as after the receipt.
 Note: How early a notice may be and still count as already given ("schon vorher") is a separate fork, F31: the text sets no lower bound, and the row takes any day before the receipt, so a notice dated before the acceptance was even sent also removes the duty.
 Delegated to: `Notice of lateness`'s `days after receipt within which a notice still counts as prompt`.
 
@@ -368,6 +368,7 @@ Divergence: observable; status: open.
 Witness: vf-tests.l4 A9b (withdrawn before the acceptance arrived: no contract), A10 (the offeror's death with a different will: no contract); vf-cases-seat.l4 case J2 (does the answer count as a new offer: no answer).
 Note: Hand calculation, not run: under alwaysANewOffer the acceptance of A9b, reaching on 9 March, would be a new offer from 9 March through 16 March.
 Note: F12 is about an acceptance that arrives after the offer ended. A rejection is never a new offer, because § 150 speaks of an Annahme: `the answer counts as a new offer` is JUST FALSE for a rejection whatever happened to the first offer (case A9l, and A9i for the tie). The second fix round's NOTHING for a rejection in A9i applied this doubt to a case where it cannot arise, and was changed (NOTES section 17 item 2).
+Note: The row's answers after an offer ended by withdrawal, or by death with a different will, are no on the contract, also where the first offeror then accepts an answer as if it were a new offer: `the answer counts as a new offer` has no answer there, and under alwaysANewOffer there would be a contract. The ties of fork F14 take the row's answers for the order in which the event came first.
 
 ### F13: What is an offer whose binding the offeror excluded, and how does the offeror get out of it?
 
@@ -387,27 +388,31 @@ Witness: vf-cases-seat.l4 case I; vf-tests-sections.l4 § 145.
 Witness: tests-independent.l4 I3 (expected NOTHING, the encoding answers JUST TRUE): the one assertion of that file declared as an expected failure in check.sh and encoding.json.
 Note: Hand calculation, not run: under anInvitationToMakeOffers the acceptance of A9, reaching on 9 March, would be a new offer from 9 March, and there would be no contract until the offeror accepted it.
 Note: The tester's reading nothingBecauseTheTextIsSilent has no twin function; the assertion is left failing on purpose and declared.
+Note: Not modelled: a withdrawal that reaches the offeree before or together with the offer (§ 130(1) sentence 2), which would keep the offer from taking effect, binding or not. The seats say that a withdrawal of an offer that binds has no effect, which is not so for one of that kind; a withdrawal of an offer that does not bind, dated the day the offer reached, is read like a withdrawal of any other day, with the ties of fork F14.
 
 ### F14: Which comes first when two things happen on one day?
 
-Provisions: BGB § 145; BGB § 153.
+Provisions: BGB § 145; BGB § 146; BGB § 147(1); BGB § 149 sentence 1; BGB § 153.
 Where: `vf-law-exchange.l4`, `how the first offer ended given the answer and the time`.
 The text: "Das Zustandekommen des Vertrags wird nicht dadurch gehindert, dass der Antragende vor der Annahme stirbt oder geschäftsunfähig wird, es sei denn, dass ein anderer Wille des Antragenden anzunehmen ist."
 
-- **sameDayWithdrawalIsUnknownDeathYields** (taken): Where a withdrawal and an acceptance come on the same day the order is unknown (NOTHING from that day); where the offeror's death or incapacity comes on the day the acceptance arrives, the acceptance came first: "vor der Annahme" is read strictly.
-- **theOfferorFirstOnTheSameDay** (live): On the same day the withdrawal (or death) takes effect first: the offeror's declaration beats the acceptance.
-- **theAnswerFirstOnTheSameDay** (live): On the same day the acceptance takes effect first and the contract is made.
+- **definiteOnlyWhereEveryOrderAgrees** (taken): Where two events fall on one day and neither the text nor the facts give their order, a question is answered only where every order gives the same answer; otherwise there is no answer.
+- **theAnswerBeatsADeathOfItsDay** (live): A death or incapacity on the day the answer arrives comes after it, because § 153 speaks of one "vor der Annahme" and a day is not before itself: an acceptance of that day makes the contract. Every version of this row before the fourth fix round took this.
+- **theOfferorFirstOnTheSameDay** (live): On one day the withdrawal, or the death or incapacity, takes effect first: the offeror's side beats the answer.
+- **theAnswerFirstOnTheSameDay** (live): On one day the answer takes effect first: an acceptance makes the contract.
 
-Taken: **sameDayWithdrawalIsUnknownDeathYields**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: No time of day is modelled (fork F24), so two things on one day have no order. The text of § 153 says "vor der Annahme", which makes a death on the day of the acceptance not before it; for a withdrawal the text of § 145 says nothing. Where the answer is NOTHING the state from that day is NOTHING and a person who knows the order gives a different day.
+Taken: **definiteOnlyWhereEveryOrderAgrees**, taken by Claude 2026-12-05, no domain expert has reviewed it.
+Why: No time of day is modelled (fork F24), so two things on one day have no order, and the deposited sections give none: § 153 speaks of a death "vor der Annahme" without saying how a death and an acceptance of one day are ordered; §§ 145 and 146 say nothing of the order of a withdrawal and an answer; § 147(1) ends an offer made to a person present with the exchange, so an event of that day may fall before that end or after it. A definite answer the days do not support is what this reading avoids. Its cost is that a person who knows the order cannot tell the encoding, which takes days only, and gets no answer.
 Divergence: observable; status: open.
-Witness: vf-tests.l4 A9c (withdrawal and acceptance on 9 March: NOTHING from 9 March), A10c (death on the day of the acceptance, a different will to be assumed: contract).
-Witness: vf-tests.l4 A9i (a withdrawal and a rejection on one day: the offer is over from that day, whichever came first), A9c, A9j and A9k (a withdrawal and an acceptance, or an acceptance with changes, on one day: the state is NOTHING, but can-accept is no, and after a changed acceptance bound and contract are no until an answer to the new offer arrives), A9l (a rejection the day after a withdrawal: no new offer), vf-cases-seat.l4 cases I2 and I3.
-Note: The one-day tie is rare; the NOTHING is the encoding saying that it cannot tell, rather than a rule of law.
-Note: § 130(1) (deposited in the fix round): sentence 1 says a declaration to a person absent takes effect when it reaches them, and sentence 2 says it does not take effect if a revocation reaches the other side before or at the same time. Sentence 2 governs the revocation of a declaration that has not yet taken effect, so it is a pointer for the tie of a withdrawal and an acceptance on one day, not a rule for it: the offer was already effective when it reached the offeree, and the text deposited says nothing on a withdrawal of an effective offer arriving together with the acceptance. The encoding does not apply it.
-Note: What the row answers for each tie. A withdrawal and a rejection on one day (A9i): the offer is over whichever came first (§ 145: no contract on a withdrawn offer; § 146: a rejection ends it), so can-accept, bound and contract-exists answer no from that day, the state reads `the offer was withdrawn or refused`, and the answer is no new offer (§ 150 makes only an acceptance one); the first version answered NOTHING for all of them. A withdrawal and an acceptance (A9c) or an acceptance with changes (A9j, A9k) on one day: the order decides whether there is a contract, a new offer or a withdrawn offer, so the state from that day is NOTHING, and so is the new-offer question; but a question that both orders answer the same way is answered. Can the offeree still accept: no from that day (a contract made, a new offer in its place, or a withdrawn offer). After an acceptance with changes: is the offeror bound, and is there a contract: no, until an answer to the new offer has reached the other side (then the order decides, and the answer is NOTHING). After an acceptance in time: bound and contract-exists stay NOTHING, because a contract exists in one order and not in the other. A death and a rejection on one day: refused.
-Note: An exception to the acceptance ties: a late acceptance by a later call on the day of a telephone offer, with a withdrawal on that day. The withdrawal on the last open day ends the offer first by fork F28's day convention, so the state reads withdrawn and the new-offer question is NOTHING, although the order decides there too (accepted first: the offer had lapsed at the end of the call and the acceptance is a new offer).
-Note: A rejection and an acceptance on one day cannot be stated: the exchange takes one answer per round (fork F23), so the row answers nothing for it and no probe was possible.
+Witness: vf-tests.l4 A9c, A9i, A9j, A9k, A9m (with the control A9m2), A9n, A9o, A10c, A10g, A10h, A10i, P1 to P7 (with the controls P1c to P4c and P6c).
+Witness: vf-cases-seat.l4 cases I2, I3, K and L; vf-cases-seat-offeror.l4 cases K and L.
+Note: Which pairs tie: a withdrawal, or a death or incapacity with a different will of the offeror, against (a) the answer to the offer arriving that day; (b) the end of the exchange in which an offer made to a person present with no time set could be accepted, whether no answer came, or one came by a later call or message that day or on a later day; and (c) each other. Where the offer's time is a calendar day and no answer arrived on that day, there is no tie: the offer lasts to the end of that day, so the event came first. A death or incapacity without a different will ties with nothing (§ 153, first clause). The notice of lateness and the receipt of the late answer on one day are fork F31.
+Note: How a question is answered in a tie. In the order where the withdrawal or the death came first, the offer simply ended: it cannot be accepted, it binds nobody, there is no contract and no new offer is open (the row's answers after an offer ended that way, forks F12 and F15). In the other order the course is the one the answer and the time give. So a question answers no exactly where the other order answers no too, and has no answer otherwise. The state from that day has no answer, and neither does `the answer counts as a new offer` unless the answer is a rejection, which § 150 never makes a new offer. A withdrawal and a rejection of one day keep a state of their own, `the offer was withdrawn or refused`, because the offer is over by one or the other whichever came first.
+Note: On the day of an offer made to a person present, the order in which the event came after the exchange counts the offer as open that day (fork F28), so `can the offeree still accept` has no answer that day, and neither has `is the offeror bound` for an offer that binds. From the next day the answers are no, unless that order makes a contract.
+Note: Limits. The row does not reason that a person who accepted a new offer in a later call was then alive: with a death of that day it asks both orders even so, and may give no answer where the facts allow one order only. In the order where the event came first the row does not follow a new offer made by an answer to the ended offer (fork F12); the row's no there is its own reading, not a statement of the text.
+Note: What the earlier versions answered definitely and the fourth fix round stopped: a death on the day of an acceptance read as after it; a death and a rejection of one day read as refused; a withdrawal and a death of one day read as withdrawn; a withdrawal on the day of an offer made to a person present read as ending it before any later answer, so that the row said no contract and not bound where the offeror had accepted the new offer in a later call; and, after a withdrawal and a changed acceptance of one day, no answer for the contract after the first offeror rejected the new offer or accepted it late, where every order gives no.
+Note: § 130(1) (deposited in the first fix round): sentence 1 says a declaration to a person absent takes effect when it reaches them, and sentence 2 says it does not take effect if a revocation reaches the other side before or at the same time. Sentence 2 governs the revocation of a declaration that has not yet taken effect, so it is a pointer for the tie of a withdrawal and an answer on one day and not a rule for it: the offer was already effective when it reached the offeree. The encoding does not apply it.
+Note: A rejection and an acceptance on one day cannot be stated: the exchange takes one answer per round (fork F23), so the row answers nothing for it.
 
 ### F15: What follows where a different will of the offeror is to be assumed?
 
@@ -423,6 +428,7 @@ Why: "Es sei denn" is an exception to the sentence that the contract is not prev
 Divergence: observable; status: open.
 Witness: vf-tests.l4 A10, A10b, A10c, A10d, A10e, A10f; vf-tests-sections.l4 § 153; vf-cases-seat.l4 cases J and J2.
 Note: Hand calculation, not run: under theSectionIsSilent the state of A10 from 5 March would be NOTHING instead of lapsed.
+Note: Where the death or incapacity falls on the day of the answer, or on the day of an offer made to a person present with no time set, which answers can be given is fork F14.
 
 ### F16: When does an offer end where the acceptance needs no declaration to the offeror?
 
@@ -630,6 +636,7 @@ Note: Hand calculation, not run: under notOpenAtTheEndOfTheDay case C2 would rea
 Note: A new offer made to a person present follows the same rule: it is open on the day it was made and lapsed from the next day (case C5b); the seat questions about the new offer carry the same warning as the first offer's (an acceptance by a later call that day is late and gives no contract while the question says yes).
 Note: A rejection that reaches the other side on or before the last open day ends the offer. For an offer with a calendar last day this is what the first version already gave. It changes an answer only for an offer made to a person present, on the day of the exchange, where an answer given after the call has ended is otherwise late: the rule rests on this fork's day convention, not on a rule of § 146, which ends a living offer, whereas an offer made to a person present that is not accepted at once has already lapsed when the call ends. Cases C7 and C8 guard it. Without it a present offer stayed open, with can-accept yes, on a day the offeree had already rejected it by a later call (found by a probe in the first fix round).
 Note: An acceptance with changes after the call ends the first offer as `its time ran out`, a plain rejection after the call as `refused`, although § 150(2) says the first counts as a rejection; only the label differs, and the state on that day is `a new offer is open` either way.
+Note: A withdrawal, or a death or incapacity with a different will, on the day of an offer made to a person present may have come during the exchange or after it. The order in which it came after counts the offer as open that day, so `can the offeree still accept` then has no answer, and neither has `is the offeror bound` for an offer that binds (fork F14).
 
 ### F29: Which comes first when a higher bid or a closing falls on the day of the knock-down?
 
@@ -670,15 +677,17 @@ Provisions: BGB § 149 sentence 1.
 Where: `vf-law-offer.l4`, `a notice of lateness was sent before the answer reached the offeror`.
 The text: "Ist eine dem Antragenden verspätet zugegangene Annahmeerklärung dergestalt abgesendet worden, dass sie bei regelmäßiger Beförderung ihm rechtzeitig zugegangen sein würde, und musste der Antragende dies erkennen, so hat er die Verspätung dem Annehmenden unverzüglich nach dem Empfang der Erklärung anzuzeigen, sofern es nicht schon vorher geschehen ist. Verzögert er die Absendung der Anzeige, so gilt die Annahme als nicht verspätet."
 
-- **anyNoticeBeforeTheReceipt** (taken): "Sofern es nicht schon vorher geschehen ist": a notice sent on any day before the answer reached the offeror counts as already given, whatever day it was sent; there is no lower bound. A notice sent on the day the answer reached the offeror is read as after the receipt.
+- **anyNoticeBeforeTheReceipt** (taken): "Sofern es nicht schon vorher geschehen ist": a notice sent on any day before the day the answer reached the offeror counts as already given, whatever day it was sent; there is no lower bound. A notice dated the day of the receipt may be before it or after it, so the duty and the deadline get no answer (fork F14).
+- **aNoticeOfTheReceiptDayIsAfterTheReceipt** (live): No lower bound, and a notice dated the day the answer reached the offeror is read as sent after the receipt: the duty exists, the notice is prompt, and the deadline is the receipt day plus the days that count as prompt. The row took this until the fourth fix round.
 - **onlyANoticeAfterTheLastOpenDay** (live): "Die Verspätung anzuzeigen" presupposes a lateness to announce: a notice counts as already given only if it was sent after the offer's last open day and before the answer reached the offeror. An earlier notice (the 9 March notice of case A4f falls on the last open day itself, a notice dated 5 March falls before the acceptance was even sent) says nothing about this acceptance, and the duty stays.
 
-Taken: **anyNoticeBeforeTheReceipt**, taken by Claude 2026-12-02, no domain expert has reviewed it.
-Why: The text sets no lower bound, and the encoding takes the day the person gives for the notice as the day of a notice about this answer. The offeror seat's description of that input asks for "the day you sent the other side notice that their answer was late" and does not tell a person whose earlier notice was about something else to leave it out: that limit is the encoding's, not guidance the seat gives. The row does not decide when a notice becomes a notice "of the lateness", which needs a judgment on what the notice said.
+Taken: **anyNoticeBeforeTheReceipt**, taken by Claude 2026-12-05, no domain expert has reviewed it.
+Why: The text sets no lower bound, and the encoding takes the day the person gives for the notice as the day of a notice about this answer. The offeror seat's description of that input asks for "the day you sent the other side notice that their answer was late" and does not tell a person whose earlier notice was about something else to leave it out: that limit is the encoding's, not guidance the seat gives. The row does not decide when a notice becomes a notice "of the lateness", which needs a judgment on what the notice said. For a notice of the receipt day no time of day is modelled, so the duty and the deadline get no answer; § 149 sentence 2 saves the acceptance in neither order (no duty, or a duty met that day), so the contract, the new offer and the state are as they would be either way.
 Divergence: observable; status: open.
-Witness: vf-tests.l4 A4f and A4g, vf-tests-sections.l4 § 149 sentence 1, vf-cases-seat-offeror.l4 case C3.
+Witness: vf-tests.l4 A4f, A4g, A4h and A4i, vf-tests-sections.l4 § 149 sentence 1, vf-cases-seat-offeror.l4 cases C3 and L.
 Note: Hand calculation, not run: under onlyANoticeAfterTheLastOpenDay the 9 March notice of case A4f (the last open day) is not already given, so the duty stays: must-tell yes, deadline 13 March. The state then depends on a point the row does not decide: the row's promptness test is "sent on or before the receipt day plus the days that count as prompt" with no lower bound, so it would still call the 9 March notice prompt and the state (a new offer from 10 March) would not change; if a notice sent before the lateness is no notice at all, the acceptance counts as not late (§ 149 sentence 2) and there is a contract from 10 March, as in the shape of case A4e.
 Note: Found by the third review.
+Note: Hand calculation, not run: under aNoticeOfTheReceiptDayIsAfterTheReceipt case A4g gives must-tell yes and a deadline of 13 March.
 
 
 ## 6. Answer table
@@ -746,18 +755,19 @@ The exact wording of each question and each input is the `@desc` in the seat mod
 
 ## 7. Checks run
 
-The record runs below were made after the third fix round (the commits that answer the review of the second fix round, NOTES section 17), one after the other, through a shared run lock that lets one heavy command run at a time, at low priority, in the worktree, with `JL4_LIBRARY_PATH` unset in the calling shell; none of the `.l4` files, `check.sh`, `fetch-main-l4.sh` or `srcrefs.py` was changed after the runs began, and the commit that records these results changes none of them. These runs replace the ones of the commit before them, which were made before the last text change to the two seats' new-offer questions.
-One-minute, five-minute and fifteen-minute load averages at the start: 6.74 8.87 18.01 for run 2, 11.76 11.84 15.79 for run 1.
-Run 2 took 7 minutes 48 seconds (on 2026-12-02, 10:41:14 to 10:49:02 UTC) and run 1 took 47 seconds (10:49:02 to 10:49:49 UTC); the run lock reported no wait in either run, and the machine was loaded by other sessions; no module needed a raised `L4_MAIN_TIMEOUT`, the 300-second default held for every module. The first record runs, before the fix rounds and with 16 modules, took 17 minutes 2 seconds and 1 minute 28 seconds on a loaded machine; the record runs of the first fix round (17 modules, 1059 satisfied) and of the second (17 modules, 1105 satisfied) are superseded by these.
-Sentences in the messages of five unpushed commits were later shown to be wrong or too wide. History is not rewritten; each sentence and what is true:
+The record runs below were made after the fourth fix round (the commits that answer the review of the third, NOTES section 18), one after the other, through a shared run lock that lets one heavy command run at a time, at low priority, in the worktree, with `JL4_LIBRARY_PATH` unset in the calling shell; none of the `.l4` files, `check.sh`, `fetch-main-l4.sh` or `srcrefs.py` was changed after the runs began, and the commit that records these results changes none of them. These runs replace those of the third fix round.
+One-minute, five-minute and fifteen-minute load averages at the start: 4.08 5.08 5.28 for run 2, 4.39 5.10 5.27 for run 1.
+Run 2 took 6 minutes 17 seconds (on 2026-12-04, 19:55:47 to 20:02:04 UTC) and run 1 took 42 seconds (on 2026-12-04, 20:02:05 to 20:02:47 UTC); the run lock reported no wait in either run, and the machine was loaded by other sessions; no module needed a raised `L4_MAIN_TIMEOUT`, the 300-second default held for every module. The first record runs, before the fix rounds and with 16 modules, took 17 minutes 2 seconds and 1 minute 28 seconds on a loaded machine; the record runs of the first fix round (17 modules, 1059 satisfied), of the second (17 modules, 1105 satisfied) and of the third (17 modules, 1137 satisfied) are superseded by these.
+Sentences in the messages of six unpushed commits were later shown to be wrong or too wide. History is not rewritten; each sentence and what is true:
 - `e03dcc110`, "each worked out by hand before the module was run" (for the seven revised expected values): not true. The reading changed, the old values were run and failed at exactly those seven lines, and the new values were then written. Five of them (C2, C4, C5 and C5b, twice) follow from fork F28's convention, not from the German text, which gives the old values; the two auction values follow from § 156 sentence 2.
 - `e03dcc110`, "Seats: descriptions only ...; no question or signature changed": not true. The three input names of the § 154(2) question were changed (to say Beurkundung) as well as descriptions. No exported question's name changed.
 - `e13568aa1`, a rejection "ends the offer, whether or not it came while the exchange went on ... (§ 146 asks no timeliness of a rejection)": too wide. The rule changes an answer only for an offer made to a person present on the day of the exchange, and it rests on fork F28's convention, not on a rule of § 146 (NOTES section 15 item 10, fork F28).
 - `3444a9ec8`, "new values written from the text" for the seven revised values: for the five C values, from fork F28's convention (see the first item).
 - `b79334fff`, "each expected value worked out by hand before the run": the method held, but one value so derived was wrong. `vf-tests.l4` A9i's `the answer counts as a new offer` was NOTHING (it carried fork F12's doubt, an answer after a withdrawal, over to a rejection) and is JUST FALSE since the third fix round (NOTES section 17 item 2). The same message's "No existing expected value changed" is true: that value was new in that commit.
+- `f495b899b`, "F14 now says what each tie answers, names the exception of a late acceptance by a later call on the day of a telephone offer": too wide. The exception covered a changed acceptance as well, and the contract question answered no there although two of the orders give a contract; both are fixed in the fourth fix round (NOTES section 18 item 1).
 - The message of the commit that added the fork register and the source license (`a02a9fc18`): see the next paragraph.
 A commit of the first version, the one whose title lists the fork register, the source license, the course of the exchange computed once and the cases split in three, did not do the last two: its diff changed only `SOURCE-LICENSE.md`, `registers/fork-register.json` and two comment lines, and the restructure and the split had landed in the commit before it. History was not rewritten, because the independent test author's commits sit on top of it (section 15, item e).
-The one failing assertion of `tests-independent.l4` is declared in `check.sh` (`tests-independent.l4) echo 1`) and in `encoding.json` (`expected_red`); `check.sh` compares counts, so the failing line was read from runs on the development build and on builds 112 and 98: line 329, case I3.
+The one failing assertion of `tests-independent.l4` is declared in `check.sh` (`tests-independent.l4) echo 1`) and in `encoding.json` (`expected_red`); `check.sh` compares counts, so the failing line was read from single-module runs on the development build and on builds 113 and 98: line 329, case I3.
 
 **Run 1: the development build against the newest cached main build.** `L4=l4 ./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set, and a dead proxy set for the release lookup so that no request left the machine.
 The exit status of `check.sh` was 0.
@@ -765,13 +775,13 @@ Output verbatim:
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
+main build: 1.6.113 (main, 96cbcca, 2026-12-03)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 tests-independent.l4                           1       369       1        0         1 |      1       369       1        0  same
 vf-builders.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vf-cases-mirror.l4                             0        54       0        0         0 |      0        54       0        0  same
-vf-cases-seat-offeror.l4                       0        63       0        0         0 |      0        63       0        0  same
-vf-cases-seat.l4                               0       103       0        0         0 |      0       103       0        0  same
+vf-cases-seat-offeror.l4                       0        74       0        0         0 |      0        74       0        0  same
+vf-cases-seat.l4                               0       115       0        0         0 |      0       115       0        0  same
 vf-law-agreement.l4                            0         0       0        0         0 |      0         0       0        0  same
 vf-law-exchange.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-law-offer.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -780,11 +790,11 @@ vf-nouns.l4                                    0         0       0        0     
 vf-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeree.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeror.l4                             0         0       0        0         0 |      0         0       0        0  same
-vf-tests-sections.l4                           0       143       0        0         0 |      0       143       0        0  same
-vf-tests.l4                                    0       405       0        0         0 |      0       405       0        0  same
+vf-tests-sections.l4                           0       145       0        0         0 |      0       145       0        0  same
+vf-tests.l4                                    0       542       0        0         0 |      0       542       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1      1137       1        0           |      1      1137       1        0
+TOTAL (17 modules)                             1      1299       1        0           |      1      1299       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -792,7 +802,7 @@ TOTAL (17 modules)                             1      1137       1        0     
 Standard error of run 1, verbatim:
 
 ```
-fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-112. It may not be the newest main build.
+fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-113. It may not be the newest main build.
 ```
 
 **Run 2: the development build against build 98.** `L4=l4 L4_MAIN_BUILD=98 ./check.sh` (no `L4_MAIN`; build 98 was already in the cache, so nothing was fetched); exit status 0. Output verbatim:
@@ -804,8 +814,8 @@ module                                    errors satisfied  failed  refused  exp
 tests-independent.l4                           1       369       1        0         1 |      1       369       1        0  same
 vf-builders.l4                                 0         0       0        0         0 |      0         0       0        0  same
 vf-cases-mirror.l4                             0        54       0        0         0 |      0        54       0        0  same
-vf-cases-seat-offeror.l4                       0        63       0        0         0 |      0        63       0        0  same
-vf-cases-seat.l4                               0       103       0        0         0 |      0       103       0        0  same
+vf-cases-seat-offeror.l4                       0        74       0        0         0 |      0        74       0        0  same
+vf-cases-seat.l4                               0       115       0        0         0 |      0       115       0        0  same
 vf-law-agreement.l4                            0         0       0        0         0 |      0         0       0        0  same
 vf-law-exchange.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-law-offer.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -814,11 +824,11 @@ vf-nouns.l4                                    0         0       0        0     
 vf-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeree.l4                             0         0       0        0         0 |      0         0       0        0  same
 vf-seat-offeror.l4                             0         0       0        0         0 |      0         0       0        0  same
-vf-tests-sections.l4                           0       143       0        0         0 |      0       143       0        0  same
-vf-tests.l4                                    0       405       0        0         0 |      0       405       0        0  same
+vf-tests-sections.l4                           0       145       0        0         0 |      0       145       0        0  same
+vf-tests.l4                                    0       542       0        0         0 |      0       542       0        0  same
 vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
 vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             1      1137       1        0           |      1      1137       1        0
+TOTAL (17 modules)                             1      1299       1        0           |      1      1299       1        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -830,22 +840,24 @@ Standard error of run 2, verbatim:
 ```
 
 
-Read: both runs print `TOTAL (17 modules)` with 1 error(s), 1137 satisfied, 1 failed and 0 refused on the development build and the same four counts on the main build, and every module is `same`; the exit status is 0 (run 1) and 0 (run 2), because the one failed assertion, which is also the one error, is the declared expected failure of `tests-independent.l4` (section 14); the other 16 modules have no error and no failed assertion, and the 11 that hold no assertions only had to type-check on both builds.
+Read: both runs print `TOTAL (17 modules)` with 1 error(s), 1299 satisfied, 1 failed and 0 refused on the development build and the same four counts on the main build, and every module is `same`; the exit status is 0 (run 1) and 0 (run 2), because the one failed assertion, which is also the one error, is the declared expected failure of `tests-independent.l4` (section 14); the other 16 modules have no error and no failed assertion, and the 11 that hold no assertions only had to type-check on both builds.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE` and no regulative rule).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by the newest cached main build, and that each module finished in the time `check.sh` allows.
 **Other checks:**
-- `python3 -I srcrefs.py check --strict` over the deposited source and every nouns and law module of this row and the two copied modules (`vf-nouns.l4`, `vf-law-offer.l4`, `vf-law-reply.l4`, `vf-law-exchange.l4`, `vf-law-agreement.l4`, `vj-nouns.l4`, `vj-law-fristen.l4`): 181 src: lines, 88 runs, 133 locators, 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it).
+- `python3 -I srcrefs.py check --strict` over the deposited source and every nouns and law module of this row and the two copied modules (`vf-nouns.l4`, `vf-law-offer.l4`, `vf-law-reply.l4`, `vf-law-exchange.l4`, `vf-law-agreement.l4`, `vj-nouns.l4`, `vj-law-fristen.l4`): 186 src: lines, 92 runs, 138 locators, 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it).
 - `register-validate.mjs fork-register registers/fork-register.json` with `L4_GO_SCHEMA_DIR` set to the schema directory of `legalese/l4-pipeline` (`spec/schemas`): ok, 17 rules checked, 2 skipped (`cross-refs-resolve` and `peer-subjects-agree`, which need files this subject does not have).
 - Every quotation in the register was compared with the deposited section texts (this row's bundle and the sibling's) by a script: 31 of 31 found.
 - `shasum -a 256` of each of the 15 new `.txt` files equals the `text_sha256` of its `.meta.json`.
-- A search of the modules for `YMD`, `REFUSE`, `#TRACE` and any `NOT` not followed by an opening bracket found nothing outside comments.
+- A search of the modules for `YMD`, `REFUSE`, `#TRACE` and any `NOT` not followed by an opening bracket found nothing outside comments in this row's own modules; the copied `vj-law-fristen.l4` has one `NOT` that is bracketed on the outside, `(NOT ...)`, and was left as copied.
 - A negative control of the test harness (section 8): one expected state of `vf-tests.l4` flipped in a scratch copy of the first version of the file gave 1 failed and 289 satisfied assertions, and exit status 1.
 - Four mutants of the law (the same-day tie of a bid, a second acceptance one day late, a withdrawal on the last open day, the notice-deadline gate removed), each applied alone to a scratch copy on the development build, make 3, 4, 3 and 6 assertions of `vf-tests.l4` and `vf-tests-sections.l4` fail (section 15, item 4). Four mutants of the second fix round (the withdrawal-and-rejection tie rule removed, the guard against an answer that arrived before the offer removed, the check for a notice sent before the receipt removed, the same guard for the new offer removed) make 6, 7, 3 and 3 fail (section 16). Four mutants of the third fix round (the can-accept tie rule removed, the bound-and-contract tie rule removed, the rule that a rejection is no new offer removed, the new-offer arrival check made always false), each applied alone to a scratch copy on the development build, make 6, 8, 2 and 4 assertions of `vf-tests.l4`, `vf-tests-sections.l4` and `vf-cases-seat.l4` fail (section 17).
+- The development build of the fourth fix round is a newer binary than the one the earlier rounds used (`encoding.json` records this round's hash). The earlier rounds' mutants were not run again, and the tie rules that the third round's mutants removed were replaced in the fourth.
+- Mutants of the fourth fix round, each applied alone to a scratch copy on this round's development build and run over `vf-tests.l4`, `vf-tests-sections.l4` and the three case files, with the number of assertions that fail: the tie on the day of a present offer removed, 33; every lapse on the day of an event made a tie, 3; a question in a tie always answered no, 40; never answered, 61; `can the offeree still accept` in a tie always no (the first form of the round), 3; `is the offeror bound` in a tie no unless the other order gives a contract (the first form), 1; `can the first offeror accept the new offer` in a tie never answered, 11; a withdrawal and a death of one day taken as the withdrawal, 2; a death of a day yielding to the answer, or to the end of the exchange, of that day, 17; the withdrawal-and-rejection state made unknown, 2; the notice of the receipt day read as after it in the duty question, 5; that notice giving no answer even where a condition fails, 1. `tests-independent.l4` gave 369 satisfied and 1 failed under each.
 **Not run:** a read of the encoding by a domain expert; any check against a German commentary or a court decision; any run of the RUML tool or of any decision-tree tool.
 
 ## 8. What the tests found
 
-On the development build every assertion of `vf-tests.l4` (405), `vf-tests-sections.l4` (143) and the three case files (220) is satisfied, and the same counts hold on builds 98 and 112 (section 7).
+On the development build every assertion of `vf-tests.l4` (542), `vf-tests-sections.l4` (145) and the three case files (243) is satisfied, and the same counts hold on build 98 and on the newest cached main build, 113 (section 7).
 The expected values were written by the encoder from the German text and the calendar, the weekdays from a date calculation made outside the encoding; the working for each scenario is in the comment above it.
 The encoder wrote every expected value of these five files; the independent author's are in `tests-independent.l4` (section 14).
 **A check that the harness can fail.**
@@ -857,13 +869,13 @@ That shows the harness can fail; it says nothing about whether the encoding is r
   Because they were made together and the load varied, I cannot say which of the two mattered.
   In the first record runs build 112 took 1 minute 28 seconds for the 16 modules and build 98 took 17 minutes 2 seconds. The independent reviewer measured the same modules on a quiet machine: 26 seconds with build 112 and 267 seconds with build 98, the slowest module `vf-cases-mirror.l4` at 73 seconds on 98 (1 second on 112); the slow modules are the two seat modules, which carry no directive, and the case modules that import them; the reviewer found that assertion count and the arity of a call are not the cause, and did not isolate the construct. "Build 98 re-checks shared imports along every import path" is a hypothesis, not a finding. The time is not a finding about the law.
 The default `L4_MAIN_TIMEOUT` of 300 seconds does not trip on a quiet machine; at the load the machine had during the first record run (a load average of 80 to 100) modules ran several times slower, and a module that trips the limit should be run alone, with `L4_MAIN_TIMEOUT` raised, before it is treated as a finding.
-- A withdrawal and an acceptance on the same day made the whole timeline `NOTHING`, including the days before; the state now has its own ending and is `NOTHING` only from that day (test A9c).
+- A withdrawal and an acceptance on the same day made the whole timeline `NOTHING`, including the days before; the ending of such a day now has a constructor of its own, and the state is `NOTHING` only from that day (test A9c).
 - An unused constructor of `How an offer ended` was removed.
 - `srcrefs.py check --strict` rejected `@ref` lines with no quotation line in the same block; the quotation lines were added.
 - Two forms did not parse: a `CONSIDER ... WHEN ...` written on one line, and a list literal written `LIST (Date 3 4 2026, Date 6 4 2026)`; helper functions and `LIST (Date 3 4 2026), (Date 6 4 2026)` replaced them.
 **What reading the text against the brief found:**
 - the brief expected the telephone to be a likely fork on "present"; the text of § 147(1) sentence 2 names it (fork F2);
-- § 152 has a second sentence (§ 151 sentence 2 applies), and § 153 says "vor der Annahme"; both are in the code (forks F14, F18).
+- § 152 has a second sentence (§ 151 sentence 2 applies), and § 153 says "vor der Annahme", which does not order two events of one day; both are in the code (forks F14, F18).
 **What the independent test and review found afterwards:** section 14 and section 15.
 The register records the readings seen, with the best case for each one not taken.
 
@@ -873,7 +885,7 @@ A decision tree for an offer asks "was the acceptance in time?", "could the offe
 A tree that asks only that has one branch for several fact patterns that give different days here, because the answer turns on a day counted from another day, on the order of two events, or on an event that comes after the day asked about.
 The brief's comparison is with decision trees of Boolean criteria whose nodes come out true, false or undefined, the format RUML 1.0.0 of Rulemapping.
 I did not run a tool of that format and did not read its specification, so what is said below about a tree is about a tree of Boolean nodes in general; "the published format does not give a place for it" is the brief's wording for such a gap when no tool was tested, and it is not a finding of this row.
-The states in the tables were computed by running `l4` (a development build, and builds 98 and 112 through `check.sh`) on the law layer or a seat; each is asserted in `vf-tests.l4`, `vf-cases-seat.l4`, `vf-cases-seat-offeror.l4` or `vf-cases-mirror.l4`, with the expected value worked out by hand from the text and the calendar.
+The states in the tables were computed by running `l4` (a development build, and main builds through `check.sh`) on the law layer or a seat; each is asserted in `vf-tests.l4`, `vf-cases-seat.l4`, `vf-cases-seat-offeror.l4` or `vf-cases-mirror.l4`, with the expected value worked out by hand from the text and the calendar.
 The weekdays were taken from a date script that does not use the encoding: 2 March 2026 was a Monday, 9 and 16 March Mondays, 14 March a Saturday.
 
 ### Scenario 1: one offer by letter, eight acceptances, and what each one leads to (the wall provisions § 149 and § 150(1))
@@ -929,7 +941,7 @@ Whether § 193 applies to a time the offeror set at all is fork F5, and whether 
 ### Scenario 5: the offer that ends before the answer, and the day order of two events (§ 145, § 153)
 
 An offer that does not bind (§ 145), withdrawn on Friday 6 March, with the acceptance reaching Monday 9 March: no contract, and the offer was withdrawn from 6 March (A9b); withdrawn on Monday 9 March, the day the acceptance arrived: the state from 9 March is `NOTHING`, because no time of day is modelled and the text does not say which came first (A9c).
-The offeror dies on Thursday 5 March, a different will to be assumed: the offer lapsed on 5 March and the acceptance of 9 March makes no contract (A10); the same death on 9 March, the day the acceptance arrived, leaves the contract standing, since the death is not "vor der Annahme" (A10c); without a different will, the contract is made on 9 March whatever the death (A10b).
+The offeror dies on Thursday 5 March, a different will to be assumed: the offer lapsed on 5 March and the acceptance of 9 March makes no contract (A10); the same death on 9 March, the day the acceptance arrived, gives no answer on whether there is a contract, because one order of the two gives one and the other does not (A10c, fork F14); without a different will, the contract is made on 9 March whatever the order (A10b, A10i). The same holds for an offer by telephone: withdrawn on the day it was made, and answered with changes by a call back that the offeror accepts, it may have lapsed with the first call before the withdrawal came, so whether there is a contract is again unknown (P1), while the same offer withdrawn with no answer makes none in either order (P5).
 These are orderings: the same facts in a different order give a different contract here, and a tree whose nodes are the Booleans "died?", "withdrew?", "accepted?" would need the order as a further input.
 
 ## 10. Copied modules
@@ -972,15 +984,20 @@ Each is a place where the text did not settle the matter and the encoder took a 
 18. Is an offer made to a person present open on the day it was made? (fork F28)
 19. What is the state of a bid that a knock-down is given to after it has lapsed, and what when a higher bid or a closing falls on the day of the knock-down? (forks F21, F29)
 20. What does an answer that reached the other side before the offer reached the offeree mean? (fork F30)
-21. How early may a notice of lateness have been sent and still count as "schon vorher geschehen"? (fork F31)
+21. How early may a notice of lateness have been sent and still count as "schon vorher geschehen", and what of one dated the day the late answer arrived? (fork F31)
+22. Where an offer made to a person present is withdrawn, or its maker dies, on the day it was made, does the answer depend on whether this came during the exchange, and how is that to be shown? (forks F14, F28)
+23. How are a withdrawal or a death and an answer of one day ordered where the facts give no time? (fork F14)
 
 ## 12. What was not done, and what was not checked
 
 - No domain expert has read this row against the text. The independent test author and reviewer are not domain experts, and the tester's 16 rows that could not be written and the surrogates are listed in section 14.
-- No time of day is modelled: an offeror's deadline fixed at an hour, and two events on one day, are outside it (fork F24).
+- No time of day is modelled: an offeror's deadline fixed at an hour is outside it (fork F24), and where two events fall on one day a question is answered only where every order gives the same answer (fork F14).
+- Not modelled: a withdrawal that reaches the offeree before or with the offer (§ 130(1) sentence 2). The seats say that a withdrawal of an offer that binds has no effect, which is not so for one of that kind (fork F13).
+- In a tie the row asks both orders even where the facts rule one out: a person who accepted a new offer in a later call was alive then, and with a death of that day the row may give no answer where only one order is possible (fork F14).
+- After an offer ended by withdrawal, or by death with a different will, the row answers that there is no contract even if the other side then accepts the answer as a new offer; whether that answer is a new offer it leaves open (fork F12).
 - One round after a new offer is followed (fork F23).
 - A time set inside the late answer that makes the new offer is not modelled (fork F11).
-- The row cannot state a rejection and an acceptance on the same day, or two answers to one offer (one answer per round, fork F23); the tie rows of fork F14 say what each stateable tie answers.
+- The row cannot state a rejection and an acceptance on the same day, or two answers to one offer (one answer per round, fork F23); fork F14 says how every stateable tie is answered.
 - Sections 121 and 128 are not deposited and not encoded; § 130(1) sentence 2, (2) and (4) are deposited and not encoded; the days an offer and an answer reached the other side are inputs.
 - The public holidays of a place and year are an input; none is built in.
 - The texts are the site's reading versions on 2026-11-30 and may change with the next amending law.
@@ -1060,7 +1077,7 @@ A second independent review read the fix round (the commits after the independen
 5. **"Written from the text" for the five C values (overstated).** Corrected in section 14: from fork F28's convention; § 147(1) gives the old values.
 6. **"Fixed before the author opened the encoding" for all 370 values (overstated).** Corrected in `check.sh` and `encoding.json`: 241 assertions come from rows fixed from the German text before the author opened any module, and 129 from day-by-day rows fixed after the author read the names and the seat descriptions and before any run (section 14).
 7. **§ 130(3) called encoded (overstated).** It is a pointer, now `inert` in the coverage table; the counts are 25 encoded, 2 inert, 12 out-of-scope, 1 deferred.
-8. **A notice sent before the receipt (nit).** Fixed: no duty and no deadline where the notice went out before the answer reached the offeror (§ 149 sentence 1, "sofern es nicht schon vorher geschehen ist"); a notice sent on the day it reached is after the receipt. `vf-tests.l4` A4f, A4g, `vf-tests-sections.l4` § 149 sentence 1, `vf-cases-seat-offeror.l4` case C3; fork F9.
+8. **A notice sent before the receipt (nit).** Fixed: no duty and no deadline where the notice went out before the answer reached the offeror (§ 149 sentence 1, "sofern es nicht schon vorher geschehen ist"); a notice sent on the day it reached was then read as after the receipt (changed in the fourth fix round, section 18 item 2). `vf-tests.l4` A4f, A4g, `vf-tests-sections.l4` § 149 sentence 1, `vf-cases-seat-offeror.l4` case C3; fork F9.
 9. **Stale or garbled text (nit).** Corrected: the sentence on the copied `check.sh` (section 10), the status header, the F21 citation in `vf-tests-sections.l4` (now F29), the F3 note. The § 154(2) law function is renamed for the Beurkundung; the exported question keeps the name `is the contract presumed not made until it is notarised` because the independent tests call it by that name (fork F25 says so). The rejection branch cites § 130(1) sentence 1. The label difference between an acceptance with changes after the call (`its time ran out`) and a plain rejection (`refused`) is noted in fork F28; the state on that day is the same.
 10. **An answer that arrived before the offer (nit).** Fixed: NOTHING from the day the offer reached the offeree, for the first offer and for the new offer (fork F30); `vf-tests.l4` A14, A14b, A3g.
 11. **Messages of unpushed commits.** Not rewritten; section 7 lists each sentence and what is true.
@@ -1070,7 +1087,7 @@ The four mutants of the second fix round were each applied alone to a scratch co
 ## 17. The review of the second fix round, item by item
 
 A third independent review read the commits after `3444a9ec8` and left the numbered findings below.
-1. **The acceptance ties answered NOTHING to questions that both orders answer the same way (wrong).** Fixed. A withdrawal and an acceptance with changes on one day (A9j, A9k): can-accept, bound and contract-exists answer no from that day (after the first answer to the new offer reaches the other side, bound and contract-exists are NOTHING, because the order then decides whether the new offer made a contract); a withdrawal and an acceptance in time (A9c): can-accept is no from that day, bound and contract-exists stay NOTHING (a contract exists in one order and not in the other). The state and the new-offer question stay NOTHING. Expected values were derived by hand before the run; section 16 item 1 and fork F14 are corrected, and F14 now names the exception of a late acceptance by a later call on the day of a telephone offer (the withdrawal on the last open day ends the offer first by fork F28's convention).
+1. **The acceptance ties answered NOTHING to questions that both orders answer the same way (wrong).** Fixed. A withdrawal and an acceptance with changes on one day (A9j, A9k): can-accept, bound and contract-exists answer no from that day (that round made bound and contract-exists NOTHING once any answer to the new offer reached the other side, which was too wide: only an acceptance in time makes the orders differ, section 18 item 4); a withdrawal and an acceptance in time (A9c): can-accept is no from that day, bound and contract-exists stay NOTHING (a contract exists in one order and not in the other). The state and the new-offer question stay NOTHING. Expected values were derived by hand before the run; section 16 item 1 and fork F14 were corrected, and F14 then named an exception for a late acceptance by a later call on the day of a telephone offer; the exception was too narrow and gave a wrong no, and both it and the tie rules of that round were replaced in the fourth fix round (section 18 item 1).
 2. **A rejection counted as a possible new offer (wrong, narrow).** Fixed: `the answer counts as a new offer` is JUST FALSE for a rejection whatever happened to the first offer (§ 150 makes only an acceptance one). The one expected value that did not recompute was `vf-tests.l4` A9i's: it was NOTHING when it was added in the second fix round (worked out by hand before that run, but from fork F12's doubt, an answer after a withdrawal, applied to a rejection); it is now JUST FALSE, by hand from § 150. A9l asserts the rejection after a withdrawal.
 3. **The fork F28 warning on three of the questions it governs (overstated).** All six seat questions that can say yes on a day of a present offer or a present new offer now carry it, and the wording "open at the end of that day" is replaced by "counts as open on that day". The two seat questions "does the answer count as a new offer" now say that a rejection is never a new offer whatever became of the offer before, and that the carve-out for an offer already withdrawn is for an acceptance (they had said both "no for a rejection" and "no answer if the offer had already been withdrawn").
 4. **The § 154(2) name (unsupported).** The exported question is renamed to the text's word, in one commit with the frozen tester file's six calls (section 14, fork F25); its @export sentence no longer says "notarised".
@@ -1079,3 +1096,27 @@ A third independent review read the commits after `3444a9ec8` and left the numbe
 7. **Stale text (nit).** The coverage row for § 147(1), the comments that still said "open at the end of the day" and "counts as in time", and the C7 comment that still said § 146 asks no timeliness of a rejection are corrected.
 8. **The F30 guard (nit).** Fork F30 now says that the guard tests arrival only and that `the offeror has to tell the offeree` is not guarded; it is dated 2026-12-02, the day it was added.
 9. **"Decision B" without an antecedent (nit).** Replaced by the name of the convention (fork F28).
+
+## 18. The review of the third fix round, item by item
+
+A narrow review read the commits of the third fix round and left the findings below. Every reading in this section is **taken by Claude 2026-12-05, no domain expert has reviewed it**.
+Where two things fall on one day and the text gives no order, a question now has a definite answer only where every order gives that answer, and otherwise none (fork F14).
+
+1. **A withdrawal and a later-call answer to a telephone offer of one day said no contract and not bound (wrong).** Fixed, and wider than the review reported: the same held where the answer came by e-mail that evening or by letter on a later day, where no answer came, and for a death with a different will on that day. A withdrawal or such a death on the day of an offer made to a person present with no time set now ties with the end of the exchange (§ 147(1)). The state from that day is unknown, and each question is asked of both orders. Asserted: `vf-tests.l4` P1 to P7 with the controls P1c to P4c and P6c, and case K of both seats.
+2. **A notice of lateness dated the day the late answer arrived gave a duty and a deadline (a definite answer the order decides).** Both questions now have no answer; the contract, the new offer and the state are as before, because § 149 sentence 2 saves the acceptance in neither order. The law function `the offeror had to tell the offeree that the answer was late` now answers yes, no or nothing; sentence 2 reads `the conditions of the duty to tell of lateness are met`, in which such a notice counts as after the receipt. Asserted: A4g, A4h (a condition fails: no), A4i, the sections rows of § 149 sentence 1, and case L of the offeror seat. The reading "after the receipt" is the live alternative in fork F31.
+3. **A death with a different will on the day of the answer made the contract (a definite answer the order decides).** For an acceptance, the contract, the binding, the day of the contract and the new-offer question now have no answer there, and whether the offer can still be accepted is no; after a changed acceptance or a rejection of that day the contract and the binding are no (A10g, A10h). The claim that § 153's "vor der Annahme" settles a tie of one day is dropped; the earlier reading is the live alternative in fork F14. A death without a different will still gives the contract (§ 153, first clause; A10i).
+Two pairs the review did not list follow the same rule: a withdrawal and a death of one day (the state was `withdrawn`; now unknown, A9m, with the control A9m2), and a death and a rejection of one day (the state was `refused`; now unknown, A10h).
+4. **No answer where both orders give no (the first offeror rejects the new offer, or accepts it late, after a withdrawal and a changed acceptance).** Fixed by asking both orders: no (A9n, A9o). The three sentences that said more than was true (two in fork F14's earlier text and one in section 17 item 1) are replaced.
+5. **A comment stated the row's no after a withdrawn offer as the text's (nit).** The comment of case A9k and fork F12 now say that it is the row's answer.
+6. **An unreachable guard (nit).** It went with the tie helpers, which this round replaced; no mutation was needed to show it equivalent.
+
+**Found on a second look at the round's own fix, before the record run.** The first form of the fix answered no for "can the offeree still accept" on the day of a present offer, and no for "is the offeror bound" on a binding one, although the order in which the event came after the exchange answers yes under the day convention of fork F28. Both now have no answer there. Four values that had passed a first screening run were revised: P4 and P5 "can accept" on 3 March, and P6 "can accept" and "bound" on 3 March, each from no to nothing; the comments of the cases say so.
+
+**Expected values changed in this round, and why.** None was changed to match a run's output.
+- `vf-tests.l4` A10c: the state on 9, 20 and 31 March, from a contract to no answer (the reading changed, fork F14; changed before the round's code was run).
+- `vf-tests.l4` A4g: must tell, from yes to no answer; the deadline, from 13 March to no answer (the reading changed; before the run).
+- `vf-tests-sections.l4` § 149 sentence 1: the notice of 10 March, from yes to no answer (before the run). The other thirteen rows of that group changed their form only (`NOT (...)` or a bare assertion to `EQUALS JUST FALSE` or `EQUALS JUST TRUE`), because the function is now three-valued.
+- P4, P5 and P6: the four values named above, after a screening run.
+- No value in the seat case files that existed before this round, and none in `tests-independent.l4`, was changed.
+
+The round's mutants are listed in section 7.
