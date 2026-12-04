@@ -236,23 +236,29 @@ Each reading A below is the one the decision takes ("decided by Claude 2026-12-0
 
 - Section 3(1) to (3) contain no condition about reason to believe that the words or communication would be seen by the target person.
   The same reason is written as a defence in section 4(3)(a) (lines 534-543), in section 5(3)(a) (lines 643-653) and in section 6(4)(a) (lines 751-760).
-- Reading A (taken for the picture): subsections (1) to (3) are drawn as written; the Illustration is an example that the formula does not reproduce.
+- Reading A (taken for the picture): subsections (1) to (3) are drawn as written; on the first sense of "make" below, and with Y's alarm caused "as a result", the Illustration is an example that the formula does not reproduce.
   The decision has seven leaves.
 - Reading B: add a leaf, "the accused had reason to believe the words or communication would be seen by the target person", as a condition.
   The decision would have eight leaves, and the Illustration would come out as it says.
-- Effect on the tests: with the inputs of the Illustration's facts (intent true; a letter containing threatening words written, so a threatening communication; Y alarmed; no defence proved), reading A answers TRUE and the Illustration's answer is FALSE.
+- Effect on the tests: with the inputs of the Illustration's facts (intent true; writing the letter counted as making a threatening communication, the first sense of "make" below; Y's alarm counted as caused "as a result"; no defence proved), reading A answers TRUE and the Illustration's answer is FALSE.
   `pha-s3-illustration-tests.l4` holds that one assertion, with the Illustration's answer as the expected value and the Illustration's words quoted in its comment; under reading A it fails.
   The same input values are in `pha-s3-tests.l4` ("s 3(1)(b): a communication alone is enough") with the expected value TRUE: the two assertions cannot both hold for one decision.
   The one failure is declared as an expected failure in `encoding.json` (`expected_failed`: 1 for that module).
-  Section 7A of the Interpretation Act says that an example or illustration is not to be taken as exhaustive and that, if it is inconsistent with the provision, the provision prevails. Whether the Illustration and section 3(1) are inconsistent turns on how "communication" in section 3(1)(b) is read; this note draws no conclusion either way.
+  Section 7A of the Interpretation Act says that an example or illustration is not to be taken as exhaustive and that, if it is inconsistent with the provision, the provision prevails. Whether the Illustration's answer is inconsistent with section 3(1) turns on points section 3(1) leaves open: what it is to "make" a communication (the two senses below), whether writing the words was to "use" them under section 3(1)(a), and whether Y's alarm was caused "as a result"; this note draws no conclusion on any of them.
   It is in its own module so that the one red assertion is named by `check.sh` and the other tests of section 3 stay green.
-- The inputs of that test are the encoder's mapping of the Illustration's facts: the letter is taken as a threatening communication that was made.
-  Whether writing a letter that is never sent is to "make" a communication, and whether Y's alarm on finding a discarded letter is caused "as a result", are left open by the words of section 3(1).
-- A different mapping of the facts (the letter was written and thrown away, so no words were "used" and no communication was "made") would give FALSE under reading A.
-  The Illustration's own stated reason is not that, so the test does not use it.
+- The inputs of that test are one mapping of the Illustration's facts: X made a threatening communication by writing the letter.
+- Two senses of "make" in section 3(1)(b), set side by side and not chosen between:
+  - To bring into being.
+    A written letter is words that can be perceived, which is how section 2(1) defines a communication (lines 186-189); that defines the thing and not what it is to make it, so it settles neither sense.
+    X made one, so on the test's inputs reading A answers TRUE where the Illustration answers FALSE.
+  - To send out, post or utter.
+    X threw the letter away unsent and made no communication; if writing the words was not to "use" them under section 3(1)(a) either, reading A answers FALSE, which is the Illustration's answer.
+    The text suggests that on this sense the communication need not reach the target person: in Illustration (c) to section 3, Y does not see the posts and X is guilty (lines 475-482), although the Illustration does not say which paragraph of section 3(1) the first post falls under.
+    Section 4(1) also states making a communication and its being perceived as separate requirements (lines 498-508).
+- Whether Y's alarm on finding a discarded letter is caused "as a result" is a separate question, which the words of section 3(1) leave open; if it is not, reading A answers FALSE on either sense of "make".
 - What the Illustration adds is its reason, that X "had no reason to believe that the letter would be seen by Y".
   Section 3 does not state that test; sections 4(3)(a), 5(3)(a) and 6(4)(a) state it as a defence for the accused to prove.
-- What the Interpretation Act 1965 says about an Illustration that does not match its section: not checked.
+  On the second sense of "make" (with no "use" of words) the drawn formula already gives the Illustration's answer whatever X had reason to believe, so a test on that sense would pass without testing the reason.
 
 ### F-PHA-02: "has contravened" and the defences (inside one input of `s12-2`)
 
@@ -627,6 +633,7 @@ Plainly not checked:
 ## Open questions
 
 1. Fork F-PHA-01: does the reason given by the Act's Illustration (b) (no reason to believe the letter would be seen by Y) add a condition to section 3(1) (reading B), or is it an example the formula need not reproduce (reading A)?
+   The answer depends in part on what it is to "make" a communication in section 3(1)(b).
    Until that is ruled, `pha-s3-illustration-tests.l4` carries one declared expected failure, and `check.sh` carries the matching entry, so it exits 0.
 2. Fork F-PHA-02: do the Part 2 defences answer an application under section 12, or a claim under section 11?
    Fork F-PHA-05 is the same question for the defences in section 7(7); under reading A of both the defences answer an application under section 12 for section 7 and not for sections 3 to 6.
