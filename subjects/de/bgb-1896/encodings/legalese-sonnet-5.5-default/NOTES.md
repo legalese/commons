@@ -661,6 +661,54 @@ Read: the counts of each module are in the table above, and for every module the
 `vz-tests.l4` has 226 satisfied assertions and `vz-cases-seat.l4` 158, in both runs; `tests-independent.l4` has 179 satisfied and 7 failed in both, which is the number `check.sh` expects for it (the column "expected"; the table in `check.sh` lists the seven by name and reason, and `check.sh` also compares the lines of the failed assertions with a list of the seven lines, so a run that fixed one and broke another goes red), so the run is green with those failures counted and named (section 9); the other modules have none, and are checked for errors only.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
 Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
+**A later change of text only (2026-12-04), verified on another machine.**
+The descriptions (`@desc`) of the three flat-amount questions and of the further-damage question now say what they answer where the facts contradict each other or an agreement departs from the Code (section 12).
+Nothing else in any `.l4` file changed: four lines differ, each only in the text of its `@export` description.
+Those four sentences were first checked by a probe through the seats (22 assertions on builds 98 and 112, all satisfied, with one deliberately wrong assertion added afterwards to show that the probe is evaluated; the probe is not part of the row).
+`check.sh` was then run on another machine with build 112 as "your l4", once against the newest `main` build of that day (1.6.113 (main, 96cbcca, 2026-12-03)) and once against build 98 (`L4_MAIN_BUILD=98`): 11 modules, 563 satisfied, 7 failed on the declared lines, 0 refused, every module "same", exit status 0.
+The development build on this machine was reinstalled on 2026-12-04, so the development-build runs above, of 2026-12-02, stand for the code of the `.l4` files and were not repeated.
+That run also printed `printf: write error: Broken pipe` lines from the `produced_output` function of `check.sh`, which closes its pipe early; they change no count, and they are left out below.
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.113 (main, 96cbcca, 2026-12-03)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+tests-independent.l4                           7       179       7        0         7 |      7       179       7        0  same
+vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
+vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-cases-seat.l4                               0       158       0        0         0 |      0       158       0        0  same
+vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
+vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
+vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
+vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
+TOTAL (11 modules)                             7       563       7        0           |      7       563       7        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.98 (main, 7689b0d, 2026-10-19)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+tests-independent.l4                           7       179       7        0         7 |      7       179       7        0  same
+vj-law-fristen.l4                              0         0       0        0         0 |      0         0       0        0  same
+vj-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-cases-seat.l4                               0       158       0        0         0 |      0       158       0        0  same
+vz-law-verzug.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-law-zins.l4                                 0         0       0        0         0 |      0         0       0        0  same
+vz-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
+vz-seat-creditor.l4                            0         0       0        0         0 |      0         0       0        0  same
+vz-seat-debtor.l4                              0         0       0        0         0 |      0         0       0        0  same
+vz-seat-facts.l4                               0         0       0        0         0 |      0         0       0        0  same
+vz-tests.l4                                    0       226       0        0         0 |      0       226       0        0  same
+TOTAL (11 modules)                             7       563       7        0           |      7       563       7        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+```
+
 **Other checks:**
 - `python3 -I srcrefs.py check --strict` over the deposited sources and every law, nouns and facts module: 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it).
 - `register-validate.mjs fork-register registers/fork-register.json` with `L4_GO_SCHEMA_DIR` set to the schema directory of `legalese/l4-pipeline`: ok, 17 rules checked, 2 skipped (`cross-refs-resolve` and `peer-subjects-agree`, which need files this subject does not have).
@@ -853,7 +901,7 @@ A node "was there an excuse?" is true or false; the published format, as describ
 - The other readings of F2, F4, F5, F7 (the first day not counting), F9, F11, F12 and F20 are hand calculations or have no figure, not runs: the code has no switch for them.
 - `the debtor is in default on` and the flat-amount question take no day of payment, so they answer for days after payment too; a caller who asks about a later day gets "in default" and a flat amount, and the interest functions are the ones that take the payment day.
 - The eleven scenarios of the independent author that could not be written are listed with their reasons in section 9.
-- Under contradictory facts the questions that need the day default begins answer NOTHING: the interest figure for a payment after the due day, and the flat amount on a day from the due day on, because they depend on the day default begins, which is what the facts leave open. The interest for a payment on or before the due day is JUST 0 (no reading puts default before the claim is due, and the day of payment bears no interest), and the flat amount and "in default on a day" for a day before the due day are 0 and no (F21); an agreement that departs from the Code leaves every answer NOTHING (F19).
+- Under contradictory facts the questions that need the day default begins answer NOTHING: the interest figure for a payment after the due day, and the flat amount on a day from the due day on, because they depend on the day default begins, which is what the facts leave open. The interest for a payment on or before the due day is JUST 0 (no reading puts default before the claim is due, and the day of payment bears no interest), and the flat amount and "in default on a day" for a day before the due day are 0 and no (F21); the claim for further damage has no answer on any day under contradictory facts, since a day on which default has not begun gets no answer to that question and not a no; an agreement that departs from the Code leaves every answer NOTHING (F19).
 - 30/360 is one version of that count (the 31st counts as the 30th on both ends, February is not treated specially); other versions are not run.
 - The public holidays of a place and year are an input; none is built in, and nothing checks that the list is complete.
 - The base rates are the scenario's own figures; no published rate is asserted anywhere, and the encoding cannot say whether a rate the person gives is the published one.
