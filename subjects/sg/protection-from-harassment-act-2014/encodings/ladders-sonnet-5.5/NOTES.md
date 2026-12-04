@@ -25,7 +25,7 @@ That departs from the ruling for those decisions: decided by Claude 2026-12-01, 
   `cmp` printed no difference for `fetch-main-l4.sh` and `srcrefs.py` on 2026-12-01.
   `check.sh` differs from that row's copy by one line, the `expected_failed` entry for `pha-s3-illustration-tests.l4` (`diff` on 2026-12-01 printed that one added line, 121).
 - `encoding.json` and `SOURCE-LICENSE.md`.
-- `ladder/` (the picture build: `decisions.json`, `build.sh`, `make-recipe.py`, `recipe.md`, `recipe.pinned.json`, `build-output.txt`, `list-output.txt`) and `page/` (the built page, its manifest and receipts); see the section 'Page' below.
+- `ladder/` (the picture build: `decisions.json`, `build.sh`, `make-recipe.py`, `recipe.md`, `recipe.pinned.json`; a build also writes two logs there, which are not committed) and `page/` (the built page, its manifest and receipts); see the section 'Page' below.
 - The naive row beside this one (`../naive-2026-10/`) was not edited, and no module was copied from it.
   Read: its `encoding.json`; `pha-offences.l4` lines 1 to 140 (the quality definitions, section 3 and the start of section 4); `pha-cases.l4` lines 70 to 98 (the Illustrations to section 3); `pha-civil.l4` lines 150 to 275 (section 11A, and section 12 up to subsection (2E)).
   Not read: the rest of those files, its other modules and its `NOTES.md`.
@@ -603,7 +603,7 @@ Sizes in the built page's manifest (`page/poha.manifest.json`, 2026-12-04): `s3`
 
 `page/poha.html` is built by `ladder/build.sh` from `ladder/decisions.json` (the captions, the provision lines, the intro and the quotation line numbers), the eight decision modules, `pha-s3-illustration-tests.l4` (the module of finding F1) and `findings.json`.
 The recipe (`ladder/recipe.pinned.json`) pins `l4` and `jl4-lsp` to the prerelease `unstable-20261126-1be4053`, which is not the target compiler of the encoding below: the tests and `check.sh` target `main`, and the pictures are drawn by the pinned prerelease build.
-`ladder/build-output.txt` (2026-12-04) lists 52 receipts and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
+The build of 2026-12-04 wrote 52 receipts (`page/poha.receipts.json`) and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
 Two receipts passed by skipping (the kit's file hashes, because the kit is a source checkout; the do-not-name list, because the recipe says skip).
 The build checks what the page contains and not what it looks like; the browser check was run on the build of 2026-12-04 at 390 and then at 1280 pixels, and every value of its verdict was true both times (the page's manifest records the later run).
 `ladder/recipe.md` records the steps and the versions pinned.

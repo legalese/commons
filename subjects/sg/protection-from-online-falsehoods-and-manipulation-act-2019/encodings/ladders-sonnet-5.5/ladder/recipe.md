@@ -23,7 +23,7 @@ Each step is marked DETERMINISTIC (a script gives the same result every time) or
 - Page template: sha256 `696c5d61fb75d7ae74a6bab9ba229e1a6054e9079477820f4bb0706d18c4daf7` (the kit's own template).
 - Source text: `POFMA2019.txt`, sha256 `b895310bc2f9435578fb7eb608b66a4f0a5b2f4a589b0a7e7607bc9cc03eb1f8`.
 - Encoding files: 8, each with its sha256 in `recipe.pinned.json`.
-- The kit: `l4-ladder` 0.2.1 at the tag `kit-rc5`, installed from the zip `l4-kit-20261201` (sha256 `7ba967e92ace83671cfcf61cbdf21265ec315d0c38f5ddc4c02e05b7927a95ad`), which carries its own Node 24 and the l4 and jl4-lsp named above.
+- The kit: `l4-ladder` 0.2.1 at the tag `kit-rc6`, run from the unpacked zip `l4-kit-20261204` (sha256 `fd56f8d3aca97aaa762b3106a7878b540bc2e714151f33a4e1edd56c3e7f1043`), which carries its own Node 24 and the l4 and jl4-lsp named above; the pages as committed were built on 2026-12-04.
 
 ## Hand fixes
 

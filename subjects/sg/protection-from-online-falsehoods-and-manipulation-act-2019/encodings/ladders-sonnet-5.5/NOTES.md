@@ -34,7 +34,7 @@ That departs from the ruling for those decisions: decided by Claude 2026-12-01, 
 - `check.sh`, `fetch-main-l4.sh` and `srcrefs.py`, copied byte for byte from the Broadcasting Act row (`../../../broadcasting-act-1994/encodings/legalese-sonnet-5.5/`); `cmp` printed no difference on 2026-12-01.
 - `encoding.json` and `SOURCE-LICENSE.md`.
 - `ladder/` and `page/`, the picture build.
-  `ladder/decisions.json` holds the captions, provision lines and quotation ranges of the page and is written by hand (a model step); `ladder/build.sh` and `ladder/make-recipe.py` are scripts, and `build.sh` writes `ladder/list-output.txt`, `ladder/build-output.txt`, `ladder/recipe.pinned.json`, a scratch folder `ladder/stage/` (which `ladder/.gitignore` leaves out) and the finished page `page/pofma.html` with its manifest and receipts.
+  `ladder/decisions.json` holds the captions, provision lines and quotation ranges of the page and is written by hand (a model step); `ladder/build.sh` and `ladder/make-recipe.py` are scripts, and `build.sh` writes the logs `ladder/list-output.txt` and `ladder/build-output.txt` (not committed), `ladder/recipe.pinned.json`, a scratch folder `ladder/stage/` (which `ladder/.gitignore` leaves out) and the finished page `page/pofma.html` with its manifest and receipts.
   `ladder/recipe.md` records the steps.
 - The naive row beside this one (`../naive-2026-10/`) was not edited, and no module was copied from it.
   Read: its `NOTES.md` lines 1 to 60; `pofma-falsehoods.l4` lines 180 to 215 (section 10 and section 15) and lines 255 to 290 (section 32(1), section 38 and the start of section 57).
