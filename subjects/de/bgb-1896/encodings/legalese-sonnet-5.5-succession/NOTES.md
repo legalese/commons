@@ -1,11 +1,11 @@
 # NOTES: BGB statutory succession (§§ 1924 to 1936), encoding `legalese-sonnet-5.5-succession`
 
-**Status, read on 2026-11-30: draft.**
-One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30.
+**Status, read on 2026-12-05: draft.**
+One Sonnet 5.5 agent worked alone from a brief, on 2026-11-30, and made two rounds of fixes after others had read the row (2026-11-30 and 2026-12-02).
 No domain expert has read this encoding against the text.
-An independent test author (`tests-independent.l4`) and an independent reviewer have each been through it once; section 9 says what they found and what was changed or declared, and a second pass after those fixes has not been made.
+An independent test author (`tests-independent.l4`) and an independent reviewer have each been through it, and an independent delta review has read the first round of fixes; section 9 says what they found and what was changed or declared, and no independent pass has been made after the second round.
 The expected values in `er-tests.l4` and `er-cases-seat.l4` are the encoder's own, worked out by hand from the German text before each run.
-Every reading marked "taken by Claude 2026-11-30" below is the encoder's, and none is a legal ruling.
+Every reading marked "taken by Claude" below, dated 2026-11-30 (fork F19: 2026-12-02), was taken by a Claude agent, and none is a legal ruling.
 The file `encoding.json` says the same in its `not_reviewed` field.
 
 ## 1. Scope, seats and target
@@ -60,8 +60,8 @@ This slice counts no period, so none of the limitation row's period modules was 
 | `er-law-estate.l4` | §§ 1935 and 1936 and the whole estate: the State, the shares of the estate, § 1371 flag, the increase of a share | 0 |
 | `er-fixtures.l4` | builders for the families, survivors and cases the tests and cases use; no rule | 0 |
 | `er-seat.l4` | the heir's seat: 7 questions, each `@export` with an `@desc` on every input | 0 |
-| `er-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 328 |
-| `er-cases-seat.l4` | cases asked through the seat | 47 |
+| `er-tests.l4` | tests of the law layer, with the hand calculation in the comment above each group | 359 |
+| `er-cases-seat.l4` | cases asked through the seat | 52 |
 | `tests-independent.l4` | the independent author's 540 assertions, not edited by the encoder (section 9); 15 fail by design | 525 satisfied, 15 failed (expected) |
 
 The law is split along the statute's own structure; the seat calls it and restates nothing.
@@ -78,7 +78,7 @@ A share is a NUMBER, which in L4 is an exact rational: `1 DIVIDED BY 3` is one t
 Runs print a share as a decimal (`0.3333333333333333`), but the value is exact: `#ASSERT (1 DIVIDED BY 3) EQUALS 0.3333333333333333` fails (probed on build 98 and the development build, 2026-11-30).
 Every complete answer adds up to exactly 1, and the tests assert it for each scenario.
 **One share per line, and a total by name.**
-A person who stands in two lines (a full sibling under both parents, a grandchild of two children) holds one `Share` for each (§ 1927), and the spouse who is also a relative holds one more (§ 1934); `the total of the shares of` adds them by name.
+A person who stands in two lines (a full sibling under both parents, a grandchild of two children) holds one `Share` for each (§ 1927), and the spouse who is also a relative of the first or second order holds one more (§ 1934; in the third order, what falls to him as a descendant of grandparents is part of his one share as the spouse, fork F19); `the total of the shares of` adds them by name.
 **Dates:** none are counted.
 
 ## 4. Coverage table
@@ -101,7 +101,7 @@ Every provision in scope has a row, with its disposition: **encoded**, **inert**
 | 1926(3) | one of a pair dead: his descendants step in; none: the other of the pair, or his descendants | encoded | lines: `the shares among stems` over a pair | C2, C3, C8, C10 | through every share |
 | 1926(4) | a pair gone without descendants: the other grandparents or their descendants take alone | encoded | lines: a pair through which nobody takes drops out | C4, C5, C6 | through every share |
 | 1926(5) | descendants who step in take by the first-order rules | encoded | the same recursion | C2, C5 | through every share |
-| 1927 | one person in several stems: a share from each, each a separate share | encoded | lines: one `Share` per stem; `the separate shares of`, `the total of the shares of` (forks F15, F18) | A14, B3, E9, E11, E12 | separate shares |
+| 1927 | one person in several stems: a share from each, each a separate share | encoded | lines: one `Share` per stem; `the separate shares of`, `the total of the shares of` (forks F15, F18) | A14, B3, E9 | separate shares |
 | 1928(1) | vierte Ordnung: the great-grandparents and their descendants | encoded | remote: `Remote ancestor` with 3 generations above the decedent | D1 to D6 | through every share |
 | 1928(2) | living great-grandparents take alone, equal parts, whatever their line | encoded | remote: `the shares of a remote order` | D1 | through every share |
 | 1928(3) | none living: the nearest in degree among their descendants; equally near, equal parts | encoded | remote: `the relatives at a degree below`, `the shares of a remote order` (fork F7) | D2 to D6 | through every share |
@@ -109,8 +109,8 @@ Every provision in scope has a row, with its disposition: **encoded**, **inert**
 | 1929(2) | § 1928(2) and (3) apply | encoded | remote: one rule for every order from the fourth | D7 to D9 | through every share |
 | 1930 | a nearer order excludes a further one | encoded | remote: `the first order with an heir`, `some relative takes in order` (fork F6) | B6, B10, D8, D10, D11 | through every share |
 | 1931(1) sentence 1 | the spouse takes a quarter beside the first order, a half beside the second order or grandparents | encoded | spouse: `the spouse's part next to the first order`, `the shares with a surviving spouse` | A2, A3, B7, B8, C7 | share, who inherits |
-| 1931(1) sentence 2 | descendants of grandparents beside grandparents: the spouse also takes their part of the other half | encoded | spouse: `the shares with a surviving spouse`, third order (fork F2) | C8, C10 | share, who inherits |
-| 1931(2) | no relatives of the first or second order and no grandparents: the spouse takes the whole estate | encoded | spouse: the third order with no grandparent living, and every further order | C9, E1, E2 | share, who inherits |
+| 1931(1) sentence 2 | descendants of grandparents beside grandparents: the spouse also takes their part of the other half | encoded | spouse: `the shares with a surviving spouse`, third order; where the spouse is himself a descendant of grandparents, his own part is part of his share as the spouse (forks F2, F19) | C8, C10, E11, E12, E21 | share, who inherits |
+| 1931(2) | no relatives of the first or second order and no grandparents: the spouse takes the whole estate | encoded | spouse: the third order with no grandparent living, and every further order, also where the spouse is himself a relative (fork F19) | C9, E1, E2, E13 to E18 | share, who inherits |
 | 1931(3) | § 1371 stays untouched | out-of-scope | § 1371 is not deposited and was not read; the encoding gives the shares of §§ 1924 to 1936 and says through `section 1371 may change the shares` whether § 1371 can change them (fork F5) | I, J | can § 1371 change the shares |
 | 1931(4) | separation of property and one or two children: spouse and each child equal parts; § 1924(3) applies | encoded | spouse: `the number of children through whom someone takes`, `the spouse's part next to the first order` (fork F4) | A3 to A8, A16 | share, who inherits |
 | 1931 (partner) | the surviving registered partner | deferred | the deposited text of §§ 1931 and 1933 names only the "Ehegatte"; the partner's share is in a text not deposited; every question that needs a share answers NOTHING, and a twin function reads the partner as a spouse (fork F1); the question whether the State inherits is answered from § 1936's own words, which name the Lebenspartner; done when the text that gives the partner his rights is deposited and the twin becomes the main answer | I1, H9 to H12 | six questions answer NOTHING; the State question is answered |
@@ -118,7 +118,7 @@ Every provision in scope has a row, with its disposition: **encoded**, **inert**
 | 1932(2) | the rules on legacies apply to the Voraus | out-of-scope | § 1932(2) sends the Voraus to the rules on legacies (Vermächtnisse), which belong to testamentary succession, which the slice file puts out and which are not in the deposit; applying them would need rules on who may demand the thing, from whom and when, and none of that can be stated as a fact about a family tree; the encoding says what kind of Voraus the survivor has and leaves the claim itself to the rules the sentence names | none | not asked |
 | 1933 sentences 1 and 2 | the spouse's right and the Voraus are excluded: divorce conditions met and the decedent applied or agreed; or the decedent could apply to annul the marriage and had | encoded | spouse: `section 1933 excludes the survivor` | E3 to E8, E10 | through every share |
 | 1933 sentence 3 | the excluded spouse is entitled to maintenance under §§ 1569 to 1586b | out-of-scope | the sentence gives the excluded spouse a right to maintenance "nach Maßgabe" of §§ 1569 to 1586b, sections of family law that are not deposited; it states no share and no amount, and the slice file asks for the heirs and their shares; the encoding therefore says only that the spouse is excluded and takes no Voraus, not what the spouse may claim instead; the independent author's X09 and X10 asked for it and could not be written, which is deliberate scope and not a gap in the shares | none | not asked |
-| 1934 | a spouse who is also a relative takes as a relative too; the relative's share is a separate share | encoded | lines, spouse and estate: one `Share` for each capacity, in every order (forks F14, F19) | E9, E10, E11, E12; independent H01 | separate shares |
+| 1934 | a spouse who is also a relative takes as a relative too; the relative's share is a separate share | encoded | lines, spouse and estate: one `Share` for each capacity in the first and second order and where the spouse is excluded by § 1933 (fork F14); in the third order the spouse's own part is part of his share as the spouse by § 1931(1) sentence 2 and (2) (fork F19) | E9, E10, E20; E11 to E21 for the third order; independent H01 | separate shares |
 | 1935 | an increase of a share through another heir's falling away counts as a separate share | encoded | estate: `the increase in the share of`, by running the rules twice (fork F8) | G1 to G8 | increase of my share |
 | 1935 (effect) | the separate share for legacies, charges and equalisation | out-of-scope | testamentary law and the duty of equalisation (Ausgleichungspflicht) that § 1935 names, outside the slice; the encoding gives the increase and no more | none | not asked |
 | 1936 sentence 1 | no relative, spouse or partner present: the Land of the last domicile, or of the habitual residence, inherits | encoded | estate: `the State that inherits`, `the State's share`, `the State inherits under section 1936` (which also answers where a registered partner survives) (forks F1, F9, F10) | H1 to H12 | does the State inherit |
@@ -139,7 +139,7 @@ Under-coverage inside the encoded rows: the Voraus is a kind and not a list of t
 ## 5. Fork register
 
 The register is `registers/fork-register.json` (19 entries, validated against the `fork-register` schema, section 7); this section is generated from it, so the two cannot differ.
-Every taken reading below is **taken by Claude 2026-11-30, no domain expert has reviewed it**.
+Every taken reading below is **taken by Claude 2026-11-30 (fork F19: retaken 2026-12-02), no domain expert has reviewed it**.
 "Hand calculation, not run" marks a figure for another reading that the code has no switch for, so no test runs it; where a reading is a constructor of an input (forks F3, F13) or a twin function (fork F1), the entry says so and a test runs it.
 The code comments cite the fork numbers.
 Each heading is the question the fork settles, one plain line.
@@ -159,7 +159,7 @@ Why: The text that gives the partner his rights is not in the deposit, and the r
 Divergence: observable; status: resolved.
 Witness: er-tests.l4 I1 (NOTHING, and the twin gives Sam 1/4, Ann 3/4); er-cases-seat.l4 K partner (six questions answer NOTHING); tests-independent.l4 L01, L02, L03 (expected failures, 5 assertions).
 Note: Hand calculation for the twin: a child and a registered partner read as a spouse: the partner a quarter, the child three quarters; the twin runs it.
-Note: The question whether the State inherits is not left to NOTHING: § 1936 names the Lebenspartner itself, so `the State inherits under section 1936` answers JUST FALSE where a relative takes or a registered partner is present, and JUST TRUE where the partner renounced and no relative takes (as for a spouse, fork F9). It answers NOTHING only where the person gives the partner a fact of the kind § 1933 asks about, because the deposited text does not say whether a partner's right can be excluded that way. Tests er-tests.l4 H9 to H12 and er-cases-seat.l4; the independent author's T05 and L03 (State) pass.
+Note: The question whether the State inherits is not left to NOTHING: § 1936 names the Lebenspartner itself, so `the State inherits under section 1936` answers JUST FALSE where a relative takes or a registered partner is present, and JUST TRUE where the partner renounced and no relative takes (as for a spouse, fork F9). JUST FALSE for a bare partner presumes that the registered-partnership statute, which is not deposited, gives the partner a right to inherit (fork F9 says how); JUST TRUE for a renounced partner rests on F9. It answers NOTHING where the person gives the partner any one fact of the kind § 1933 asks about, because the deposited text does not say whether a partner's right can be excluded that way. Tests er-tests.l4 H9 to H12 and er-cases-seat.l4; the independent author's T05 and L03 (State) pass.
 Note: The independent author expected the partner to take the spouse's shares (L01 to L03) from the statute on registered partnerships, which is not deposited; its five assertions that need a share for the partner fail on purpose.
 
 ### F2: In § 1931(1) sentence 2, is what descendants of grandparents would get counted in the other half, or in the whole estate?
@@ -261,7 +261,7 @@ Provisions: BGB § 1935.
 Where: `er-law-estate.l4`, `the increase in the share of`.
 The text: "Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil."
 
-- **notIfPredeceased** (taken): A person who died before the death was never an heir, so he does not "fall weg": only a person who fell away, whether before the death or after it, is put back in the "before" run. The increase of an heir is what he holds now less what he would hold with those persons back, if that is more than nothing and he would hold something even so.
+- **notIfPredeceased** (taken): A person who died before the death was never an heir, so he does not fall away: only a person who fell away, whether before the death or after it, is put back in the "before" run. The increase of an heir is what he holds now less what he would hold with those persons back, if that is more than nothing and he would hold something even so.
 - **alsoIfPredeceased** (arguable): A relative who died before the death also "fällt ... weg", "vor oder nach dem Erbfall", so a sibling's share is partly an increase whenever another sibling died earlier without descendants.
 
 Taken: **notIfPredeceased**, taken by Claude 2026-11-30, no domain expert has reviewed it.
@@ -284,6 +284,7 @@ Why: The State is the heir of last resort, and a reading that leaves an estate w
 Divergence: observable; status: resolved.
 Witness: er-tests.l4 H7 (all relatives fell away with their lines: the State inherits); er-tests.l4 H8 (the only survivor is excluded by § 1933: the State inherits).
 Note: Hand calculation, not run: H8 under aliveAtTheDeath: no heir; the encoding would have to answer NOTHING.
+Note: A surviving registered partner (fork F1): JUST FALSE for a partner present with none of the facts of § 1933 is what § 1936's words give under aliveAtTheDeath outright; under ableToTake, the reading taken, it presumes that the registered-partnership statute, which is not deposited (only § 1936 is), gives the partner a right to inherit. JUST TRUE for a partner who renounced and with no relative rests on ableToTake, so on this fork. Any one of the four facts of the § 1933 kind alone gives NOTHING, because the deposited text does not say whether a partner's right can be excluded in that way (er-tests.l4 H12).
 
 ### F10: If the last domicile is known but is not in a German Land, is it "nicht feststellbar"?
 
@@ -422,21 +423,22 @@ Divergence: observable; status: resolved.
 Witness: er-tests.l4 B3 (Sid holds two separate shares); er-tests.l4 A14; er-cases-seat.l4 K parents (Sid: 2); tests-independent.l4 C05 (an uncle through both grandparents of a pair: 1/4 and 1/4, which passes).
 Note: Hand calculation, not run: B3 under onePerPair: Sid holds one share of 5/12, Sue one of 5/12 and Hal one of 1/6; the totals are the same.
 
-### F19: Beside grandparents, how many separate shares does a spouse hold who is also a descendant of grandparents, and does his kinship share stay apart from his share as the spouse?
+### F19: Beside grandparents, how many separate shares does a spouse hold who is also a descendant of grandparents, and does his own kinship share stay apart from his share as the spouse?
 
-Provisions: BGB § 1934; BGB § 1931(1) sentence 2; BGB § 1927.
+Provisions: BGB § 1934; BGB § 1931(1) sentence 2; BGB § 1931(2); BGB § 1927.
 Where: `er-law-spouse.l4`, `the shares with a surviving spouse`.
 The text: "Gehört der überlebende Ehegatte zu den erbberechtigten Verwandten, so erbt er zugleich als Verwandter. Der Erbteil, der ihm auf Grund der Verwandtschaft zufällt, gilt als besonderer Erbteil."
 
-- **ownShareStaysSeparate** (taken): Beside grandparents, the survivor is also a descendant of grandparents. What falls to him on the ground of his kinship stays apart from his share as the spouse, as in the second order, one separate share for each stem he belongs to (§ 1927); only what falls to other descendants of grandparents is added to his share as the spouse. The total is the same.
-- **oneKinshipShare** (live): § 1934 sentence 2 speaks of "Der Erbteil" in the singular: what falls to the survivor on the ground of kinship is ONE separate share, the sum of his parts from each stem, beside his share as the spouse. For the survivor of the test H01 (a cousin through both grandparents of a pair): 1/2 as the spouse and one share of 1/4 as a relative.
-- **foldedIntoTheSpousesShare** (live): § 1931(1) sentence 2 gives the spouse, from the other half, the share that § 1926 would give to descendants, so his own kinship share is a descendant's share like any other and is part of the spouse's share; he holds one share as the spouse, and the same total.
+- **foldedIntoTheSpousesShare** (taken): § 1931(1) sentence 2 gives "der Ehegatte", from the other half, "den Anteil, der nach § 1926 den Abkömmlingen zufallen würde"; the survivor's own part as a descendant of grandparents is such a part, so it is part of his share as the spouse, in one share. § 1934 applies where the spouse belongs to the "erbberechtigten Verwandten", and beside a spouse a descendant of grandparents inherits as a relative neither under sentence 2 nor under § 1931(2), which gives the spouse "die ganze Erbschaft" where no grandparent lives. The second order has no sentence 2, so there the kinship share is a separate share (E9, E20).
+- **ownShareStaysSeparatePerStem** (live): What falls to the survivor on the ground of his kinship stays apart from his share as the spouse, as in the second order, one separate share for each stem he belongs to (§ 1927); only what falls to other descendants of grandparents is added to his share as the spouse. The total is the same.
+- **oneKinshipShare** (live): § 1934 sentence 2 speaks of "Der Erbteil" in the singular: what falls to the survivor on the ground of kinship is ONE separate share, the sum of his parts from each stem, beside his share as the spouse. For the survivor of the independent test H01 (a cousin through both grandparents of a pair): 1/2 as the spouse and one share of 1/4 as a relative.
 
-Taken: **ownShareStaysSeparate**, taken by Claude 2026-11-30, no domain expert has reviewed it.
-Why: § 1934 sentence 2 says the share that falls to him on the ground of kinship counts as a separate share, and the encoding already keeps it separate in the first and second order (E9); the third order should not differ. The first version of this encoding folded it in (the third order added every descendant's share to the spouse's), which was inconsistent with the second order, where the spouse's own kinship share was already kept apart (E9); the independent author's H01, which asks for the count of the parts, was what led to the comparison. The encoding keeps one separate share for each stem the survivor belongs to, as § 1927 gives each person who belongs to several stems, and as it does for a relative who is not the spouse (the independent C05, an uncle through both grandparents of a pair, 1/4 and 1/4, passes, and the author's own correction P1 of its D01 counts four portions of 1/4 for a person in four grandparent stems). The author's H01 takes the other reading, oneKinshipShare: one share of 1/4 where the encoding gives two of 1/8; the totals are the same (3/4 for the survivor) and the count differs. Case for oneKinshipShare: the singular of sentence 2 is the plain words of the text, and § 1927 speaks of persons who belong to different stems and does not mention the spouse. Case for foldedIntoTheSpousesShare: sentence 2 of § 1931(1) names the descendants' share without exception for a descendant who is the spouse, and a person cannot take the same part both as the spouse and as the relative, so the part is the spouse's. The two readings give the same total and a different number of separate shares.
+Taken: **foldedIntoTheSpousesShare**, taken by Claude 2026-12-02, no domain expert has reviewed it.
+Why: The first draft of this encoding (2026-11-30) folded the survivor's own part into his share as the spouse. A later round changed it to ownShareStaysSeparatePerStem, on the premise that the third order should match the second, where E9 keeps the kinship share apart. An independent review of that change showed that the premise fails and that the change broke § 1931(2): the second order has no sentence 2, so § 1934 has work to do there, while in the third order sentence 2 gives the spouse what would fall to descendants, which includes his own part (E12: a stranger's part goes to the spouse, an identical part of the survivor would not); and with no grandparent living the per-stem code gave the survivor 1/2 as the spouse and two shares of 1/4 as a relative where § 1931(2) says "die ganze Erbschaft" (a spouse who is a relative of the fourth order already gets one share of 1). The reading is taken again on 2026-12-02, after the independent delta review, and restores the folded code; tests E11 to E21 and the seat cases work it out. The independent author's H01 expects one share of 1/4 beside the spouse's 1/2; the encoding gives one share of 3/4 as the spouse, so the count of the parts (line 1001) stays an expected failure and the shares and the total pass. Case for ownShareStaysSeparatePerStem: § 1934 sentence 2 says that the share that falls to the spouse on the ground of kinship is a separate share, § 1926(3) puts the descendants of a dead grandparent in his place beside living grandparents, so the survivor is among the relatives who may inherit, and § 1927 gives a separate share for each stem (the independent C05, an uncle through both grandparents of a pair, 1/4 and 1/4, and the author's correction P1 of its D01 counts the same way); on that reading § 1934 would otherwise be idle in the third order. Case for oneKinshipShare: the singular of sentence 2 is the plain words of the text, and § 1927 speaks of persons in different stems and does not mention the spouse. The three readings give the same total (3/4 for the survivor of E11) and a different number of separate shares: one, two, or one beside the spouse's share.
 Divergence: observable; status: resolved.
-Witness: er-tests.l4 E11, E12 (Sam holds three separate shares); tests-independent.l4 H01 (the shares and the total pass; the count of the separate parts, line 1001, is an expected failure).
-Note: The first draft of the third-order code, which folded the survivor's own kinship share into his share as the spouse, was put back as a mutation (NOTES.md section 7, mutation 5): E11 and E12 fail by 5 assertions, on the spouse's part and on the count of separate shares, and the total holds. Under that reading Sam of E11 holds one share of 3/4 as the spouse; under oneKinshipShare he holds 1/2 and 1/4.
+Witness: er-tests.l4 E11, E12, E13 to E18 (Sam holds one share, as the spouse), E19, E20 (a second-order control: two shares), E21; er-cases-seat.l4 K cousin alone, K cousin beside a grandparent; tests-independent.l4 H01 (the shares and the total pass; the count of the separate parts, line 1001, is an expected failure).
+Note: Under ownShareStaysSeparatePerStem (run as mutation 5, NOTES.md section 7, and worked out by hand): E11 gives Sam 1/2 as the spouse and 1/8 and 1/8 as a relative, three shares; E13 gives him 1/2 as the spouse and 1/4 and 1/4, three shares, where § 1931(2) says the whole estate. Under oneKinshipShare (hand calculation, not run) E11 gives him 1/2 as the spouse and one share of 1/4.
+Note: The per-stem code of the previous round, put back as a mutation (NOTES.md section 7, mutation 5), turns 12 assertions of er-tests.l4 (E11 to E15 and E21) and 3 of er-cases-seat.l4 red, and none of tests-independent.l4 beyond its 15 expected failures; the shares still sum to 1, so only the spouse's share and the counts move.
 
 ## 6. Answer table
 
@@ -454,9 +456,10 @@ The shares are those of §§ 1924 to 1936 alone (fork F5); "the rest" is divided
 | spouse, relatives of the second order | 1/2 | the parents' stems, the other half | § 1931(1) | B7, B8, B9, B11 |
 | spouse, grandparents, no descendants of grandparents | 1/2 | the grandparents, the other half, by § 1926 | § 1931(1) | C7, C10 |
 | spouse, grandparents and descendants of grandparents | 1/2 plus the descendants' parts of the other half (5/8 in C8) | the grandparents in person (1/8 each in C8) | § 1931(1) sentence 2 (fork F2) | C8 |
-| spouse, no relative of the first or second order, no grandparent living | the whole estate | nobody | § 1931(2) | C9, E1, E2 |
+| spouse, no relative of the first or second order, no grandparent living (also where the spouse is himself a relative of the third order or beyond) | the whole estate, in one share as the spouse | nobody | § 1931(2) | C9, E1, E2, E13 to E18 |
 | spouse excluded by § 1933, or fallen away (the survivor states it, fork F3) | nothing as the spouse | as with no survivor | § 1933 | E3 to E8, G5 |
-| spouse who is also a descendant of grandparents, beside grandparents | 1/2 plus what falls to the other descendants; his own kinship shares stay separate shares as a relative | the grandparents in person; the other descendants' parts go to the spouse | § 1934, § 1931(1) sentence 2 (forks F2, F19) | E9, E11, E12 |
+| spouse who is also a descendant of grandparents, beside grandparents in person | 1/2 plus what falls to every descendant of grandparents, his own part included, in one share as the spouse | the grandparents in person | § 1931(1) sentence 2, § 1934 (forks F2, F19) | E11, E12, E21 |
+| spouse who is also a relative of the second order | 1/2 as the spouse, and what falls to him as a relative in a separate share | the other relatives of the second order | § 1931(1), § 1934 | E9, E20 |
 | no relative takes, no spouse takes | nothing | the State: the Land, or the Federation | § 1936 | H1 to H8 |
 | a registered partner survives | no share, the text that gives it is not deposited (fork F1) | for the State question only: the State does not inherit while the partner is present or a relative takes; it does if the partner renounced and no relative takes | § 1936 | H9 to H12 |
 
@@ -464,17 +467,21 @@ The Voraus (§ 1932(1)) is a kind, not an amount: the household things and the w
 
 ## 7. Checks run
 
-All run on 2026-11-30 in the worktree, with `JL4_LIBRARY_PATH` unset.
+The two `check.sh` runs below and the timings were made on 2026-12-04, after the second round of fixes, in the worktree, with `JL4_LIBRARY_PATH` unset; no `.l4` file and not `check.sh` changed between those runs and the commit.
+The mutation checks were made on 2026-12-02; `srcrefs.py`, the register validator and the scan of added lines were run again on 2026-12-05 before the commit.
+The `l4` of both runs is a copy of the installed development build taken at the start of the record run, because the installed file can be replaced during a run; its sha256 is 730474515ef363f14524baab6b2715f85200e62cd8b3d46878409f6e8e7c51d3 (`encoding.json`, `L4_BIN`).
+It is not the file of either earlier record run (2026-11-30, sha256 247377a6...; 2026-12-02, sha256 5b63638c...): the installed `l4` changed in between, and I did not build it.
+The two runs went through the shared run lock, one heavy run at a time.
 
 **Run 1: the installed development build against the newest cached main build.** `L4=<development build> ./check.sh`, with neither `L4_MAIN` nor `L4_MAIN_BUILD` set.
-With neither set, `fetch-main-l4.sh` looks up the newest main release on GitHub; this run was made with a dead proxy set for that lookup so that no request left the machine (the brief allows fetching only from the statute site), and the script fell back, as it says it will, to the newest build already cached, build 112.
+With neither set, `fetch-main-l4.sh` looks up the newest main release on GitHub; this run was made with a dead proxy set for that lookup so that no request left the machine (the brief allows fetching only from the statute site), and the script fell back, as it says it will, to the newest build already cached, build 113.
 The standard error below says so; the exit status of `check.sh` was 0. Output verbatim:
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.112 (main, e4f4bf3, 2026-11-18)
+main build: 1.6.113 (main, 96cbcca, 2026-12-03)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-er-cases-seat.l4                               0        47       0        0         0 |      0        47       0        0  same
+er-cases-seat.l4                               0        52       0        0         0 |      0        52       0        0  same
 er-fixtures.l4                                 0         0       0        0         0 |      0         0       0        0  same
 er-law-estate.l4                               0         0       0        0         0 |      0         0       0        0  same
 er-law-lines.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -482,9 +489,9 @@ er-law-remote.l4                               0         0       0        0     
 er-law-spouse.l4                               0         0       0        0         0 |      0         0       0        0  same
 er-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 er-seat.l4                                     0         0       0        0         0 |      0         0       0        0  same
-er-tests.l4                                    0       328       0        0         0 |      0       328       0        0  same
+er-tests.l4                                    0       359       0        0         0 |      0       359       0        0  same
 tests-independent.l4                          15       525      15        0        15 |     15       525      15        0  same
-TOTAL (10 modules)                            15       900      15        0           |     15       900      15        0
+TOTAL (10 modules)                            15       936      15        0           |     15       936      15        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -492,7 +499,7 @@ TOTAL (10 modules)                            15       900      15        0     
 Standard error of run 1, verbatim:
 
 ```
-fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-112. It may not be the newest main build.
+fetch-main-l4: warning: could not look up the newest release (network failure?); using the newest build already cached, l4-ide-build-113. It may not be the newest main build.
 ```
 
 **Run 2: the installed development build against build 98.** `L4=<development build> L4_MAIN_BUILD=98 ./check.sh` (no `L4_MAIN`; build 98 was already in the cache, so nothing was fetched); exit status 0. Output verbatim:
@@ -501,7 +508,7 @@ fetch-main-l4: warning: could not look up the newest release (network failure?);
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.98 (main, 7689b0d, 2026-10-19)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-er-cases-seat.l4                               0        47       0        0         0 |      0        47       0        0  same
+er-cases-seat.l4                               0        52       0        0         0 |      0        52       0        0  same
 er-fixtures.l4                                 0         0       0        0         0 |      0         0       0        0  same
 er-law-estate.l4                               0         0       0        0         0 |      0         0       0        0  same
 er-law-lines.l4                                0         0       0        0         0 |      0         0       0        0  same
@@ -509,9 +516,9 @@ er-law-remote.l4                               0         0       0        0     
 er-law-spouse.l4                               0         0       0        0         0 |      0         0       0        0  same
 er-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 er-seat.l4                                     0         0       0        0         0 |      0         0       0        0  same
-er-tests.l4                                    0       328       0        0         0 |      0       328       0        0  same
+er-tests.l4                                    0       359       0        0         0 |      0       359       0        0  same
 tests-independent.l4                          15       525      15        0        15 |     15       525      15        0  same
-TOTAL (10 modules)                            15       900      15        0           |     15       900      15        0
+TOTAL (10 modules)                            15       936      15        0           |     15       936      15        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -524,21 +531,21 @@ Standard error of run 2, verbatim:
 
 Read: both runs exit 0. Every module but one has 0 errors, 0 failed and 0 refused on both builds, and the main column equals the left one.
 The exception is `tests-independent.l4`: it has 15 failed assertions (counted as 15 errors), which is the number `check.sh` expects for that file (the column "expected"), so the run is green with the failures counted and named (section 9).
-The counts are the same on the development build, build 98 and build 112 (900 satisfied in all: 328 in `er-tests.l4`, 47 in `er-cases-seat.l4` and 525 in `tests-independent.l4`, which also has 15 failed by design).
+The counts are the same on the development build, build 98 and build 113 (936 satisfied in all: 359 in `er-tests.l4`, 52 in `er-cases-seat.l4` and 525 in `tests-independent.l4`, which also has 15 failed by design).
 The expected-failure table of `check.sh` equals the failures that occur, by count; the 15 are named, with the assertion lines, in section 9.
 The diagnostics were read, not the exit codes: `check.sh` counts error diagnostics and assertion lines, and it does not see a different `#TRACE` outcome (this encoding has no `#TRACE`).
-Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 112.
+Equal counts do not prove that the same assertions passed on each side; they do show that no module is rejected by build 98 or by build 113.
 **Time on build 98.**
-On build 98, `er-tests.l4` took 8 seconds and `tests-independent.l4` took 21 seconds on this machine (measured by timing the run on 2026-11-30 after the last change, on a shared machine with a load average of 11), against `check.sh`'s limit of 300 seconds per module on the main build.
+On build 98, `er-tests.l4` took 9 seconds and `tests-independent.l4` took 19 seconds on this machine (measured by timing the run on 2026-12-04 just before the record run, on a shared machine with a load average of about 6), against `check.sh`'s limit of 300 seconds per module on the main build.
 Earlier, with 268 and then 301 assertions, `er-tests.l4` took 33 and 54 seconds. A module that grows several times this size would need splitting.
 **Other checks:**
 - `python3 -I srcrefs.py check --strict` over the deposited source and every module: 0 problems (every `-- src:` line is a verbatim line of the deposited file, every `@ref` is covered by the quotation above it; 82 quote lines, 51 runs, 61 locators).
 - `register-validate.mjs fork-register registers/fork-register.json` with `L4_GO_SCHEMA_DIR` set to the schema directory of the private pipeline repository: ok, 17 rules checked, 2 skipped (`cross-refs-resolve` and `peer-subjects-agree`, which need files this subject does not have).
 - Every quotation in the register was compared with the deposited section text by a script before the file was written: all found.
-- Mutation checks, run on copies in the scratch directory and not kept (2026-11-30, with the development `l4`, on copies of the final modules; the copies were not kept; figures as counted by source range): each count is the number of assertions that fail, each counted once by its source range; the 15 expected failures of `tests-independent.l4` fail with no mutation at all, so its figures include them. (1) The spouse's quarter next to the first order changed to a fifth: 34 of `er-tests.l4`, 5 of `er-cases-seat.l4`, 57 of `tests-independent.l4` fail. (2) The second order made to read the decedent's children instead of his parents (the first-order rule run on the second order): 45, 6 and 85 fail. (3) A living child who has children treated as dead, so that his children take (§ 1924(2) ignored): 7, 1 and 65 fail; on the code of the first draft no assertion of the encoder's failed on this, and A17 was added after the independent review found the gap. (4) The third order labelled as order 2 in the share's basis: 0 of `er-tests.l4`, 1 of `er-cases-seat.l4` (the whole `Share` record of the third order), 0 more of `tests-independent.l4`; on the first draft nothing failed on this. (5) The third-order code of the first draft, which folded the spouse's own kinship share into the spouse's share, put back: 5 of `er-tests.l4` (E11 and E12) fail and no other. The harness can fail, and the three added after the independent review (a living child with a child; the basis label of each order; the spouse's own kinship share) each turn at least one assertion red.
-- A scan of every added line for the words and kinds of statement that the brief says must not be committed: none found. The brief points to a do-not-name scan in `docs/`; no definition of one is in `docs/` or anywhere else at `origin/main` of this worktree (grepped for `do-not-name` on 2026-11-30), so the scan above is a grep for those words and kinds of statement.
+- Mutation checks, run on copies in the scratch directory and not kept (2026-12-02, with the development `l4` of that day, on copies of the modules of the second round; the only changes to a module since then are comment lines in `er-nouns.l4` and `er-tests.l4`; the copies were not kept): each count is the number of assertions that fail, each counted once; the 15 expected failures of `tests-independent.l4` fail with no mutation at all, so its figures include them. (1) The spouse's quarter next to the first order changed to a fifth: 34 of `er-tests.l4`, 5 of `er-cases-seat.l4`, 57 of `tests-independent.l4` fail. (2) The second order made to read the decedent's children instead of his parents (the first-order rule run on the second order): 51, 6 and 85 fail. (3) A living child who has children treated as dead, so that his children take (§ 1924(2) ignored): 7, 1 and 65 fail; on the code of the first draft no assertion of the encoder's failed on this, and A17 was added after the first independent review found the gap. (4) The third order labelled as order 2 in the share's basis: 0 of `er-tests.l4`, 1 of `er-cases-seat.l4` (the whole `Share` record of the third order), 0 more of `tests-independent.l4`; on the first draft nothing failed on this. (5) The per-stem third-order code of the first fix round put back (the survivor's own kinship share kept apart under § 1931(1) sentence 2 and (2)): 12 of `er-tests.l4` (E11 to E15 and E21) and 3 of `er-cases-seat.l4` fail, and nothing of `tests-independent.l4` beyond its 15; the sums of the shares stay 1, so only the spouse's share and the counts move. (6) Sentence 2 not applied, so that the descendants' parts of the other half are not added to the spouse: 17, 2 and 32 fail. (7) The third-order code of the first draft, which is the code now in the row, put back from the first commit: 0 fail beyond the baseline. The harness can fail, and the tests added after the independent reviews (a living child with a child; the basis label of each order; the spouse who is a cousin) each turn at least one assertion red under mutations 3 to 5.
+- A scan of every line added since the base of the branch, committed or not, with `git diff c70407275af17f838626c7147b4dd49d82693b45` (the working tree against the base) and the untracked files, for the words and kinds of statement that the brief says must not be committed: none found in the more than 7,000 lines scanned. The brief points to a do-not-name scan in `docs/`; no definition of one is in `docs/` or anywhere else at `origin/main` of this worktree (grepped for `do-not-name` on 2026-11-30), so the scan is a grep for those words and kinds of statement. The helper script I first used (kept in scratch, not committed) read only the uncommitted lines, so after a commit it scanned nothing and still printed its closing line; it now diffs against the base and prints how many lines it scanned.
 
-**Not run:** a read of the encoding by a domain expert; any check against a German commentary or a court decision; a second independent test pass after the fixes of this round; deployment of the seat to Legalese Cloud (section 12); the `#TRACE` comparison (none is needed here).
+**Not run:** a read of the encoding by a domain expert; any check against a German commentary or a court decision; an independent pass over the second round of fixes; deployment of the seat to Legalese Cloud (section 12); the `#TRACE` comparison (none is needed here).
 
 ## 8. What the tests found
 
@@ -548,7 +555,7 @@ A first run with nothing failing is weak evidence on its own, so two mutations w
 What the work did find, before the tests ran:
 - **The tree needs a status for a person who falls away, not a flag.** The text says only "nicht mehr lebend"; what renunciation does to a person's descendants is in sections outside the deposit. The first design had a Boolean `excluded`. It was replaced by four standings, two of which say what happens to the line (fork F3).
 - **A surviving registered partner is not in the text deposited.** The slice file names the partner in §§ 1931 and 1933; the deposited sections say only "Ehegatte", and "Lebenspartner" appears only in § 1936. The first design treated the partner as a spouse. It now answers NOTHING, with the spouse reading as a twin (fork F1).
-- **§ 1931(1) sentence 2 and § 1931(2) are one sum.** Worked by hand for C9 (no grandparent living, only descendants of grandparents): every part of the other half is a descendant's part, so the spouse takes the whole, which is § 1931(2). The encoding therefore has no separate case for "no grandparent living" in the third order.
+- **§ 1931(1) sentence 2 and § 1931(2) are one sum.** Worked by hand for C9 (no grandparent living, only descendants of grandparents): every part of the other half is a descendant's part, so the spouse takes the whole, which is § 1931(2). The encoding therefore has no separate case for "no grandparent living" in the third order. This holds also where the spouse is himself one of the descendants (E13 to E15: one share of 1 as the spouse); the code of the first fix round, which kept his own part apart, broke it and was replaced (fork F19).
 - **§ 1931(4) counts stems.** The sentence ends "§ 1924 Abs. 3 gilt auch in diesem Falle". The tests run one, two and three stems (A5, A4, A7) and one dead child with two living children (A6).
 - **On build 98, a lambda or `GIVEN` name that equals a top-level name is an error** (`There are multiple definitions for the identifier c`), found in a probe before any module was written. Every lambda variable in the modules has a name no fixture uses.
 - **Layout and binding.** `f r's foo` reads as `(f r)'s foo`, so every genitive after an argument is bracketed; a `GIVEN` of two list-typed inputs on one line separated by a comma does not parse (the comma continues the list type), so those are one per line; a function application continued on a new line must be indented past the start of the expression.
@@ -556,7 +563,7 @@ The scenarios of the next section were each computed by the encoding and checked
 One mistake of the encoder's was in a probe file, not in a test: a sum of six fractions written out by hand came to 13/12, and `#ASSERT … EQUALS 1` failed, as it should (probe, not kept).
 What the independent test author and the independent reviewer found, and the encoder had not (section 9):
 - **The State question over-refused for a registered partner**: § 1936 names the Lebenspartner, so its own words answer whether the State inherits; the encoding answered NOTHING for every question when a partner survived. Fixed (fork F1).
-- **The third order folded a spouse's own kinship share into the spouse's share, the second order did not** (found by comparing the orders after the author's H01, which asks for the count of the parts). § 1934 sentence 2 makes the share that comes from kinship a separate share, so the third order now keeps it separate too (fork F19).
+- **The spouse who is himself a cousin**: the first draft folded his own part into his share as the spouse; the first fix round kept it apart per stem; the delta review showed that the second was wrong under § 1931(2) and that its premise (match the second order) fails, because only the third order has sentence 2; the first reading is taken again (fork F19; section 9).
 - **No test shut out the children of a living child** (review finding 3): turning the first order so that a living child with children counted as dead left every assertion green. A17 and the author's A03 now do.
 - **The basis and line of a share were hardly asserted** (review nit): labelling the third order as "order 2" survived every assertion. Whole `Share` records are now asserted for the first to fifth orders, the spouse and the State in `er-cases-seat.l4`, and the same mislabel turns them red.
 - **Three readings that had no fork**: whether "diese Gegenstände" includes the wedding gifts (F17), whether each parent and grandparent heads a stem (F18), and the separate share of a spouse who is a cousin (F19).
@@ -573,14 +580,14 @@ The section headed "Post-freeze assertions" (from line 1096) and the 80 random f
 By its header the file tags each scenario `B` (decided by the text of §§ 1924 to 1936), `R` (rests on a rule outside that text, recalled, not in the bundle) or `RS` (the text can be read another way).
 **Result.**
 At 6167acf55 the file gave 523 satisfied and 17 failed, 0 refused.
-After the fixes of this round it gives 525 satisfied and 15 failed, 0 refused, the same on the development build and on builds 98 and 112; all failures are in the frozen part (lines 777 to 1081).
+After both rounds of fixes it gives 525 satisfied and 15 failed, 0 refused, the same on the development build, build 98 and build 113; all failures are in the frozen part (lines 777 to 1081).
 The file was not edited; its failing lines are the 15 declared in `check.sh` (`expected_failed`) and in `encoding.json` (`expected_red`), by fork:
 
 | failures | the author's assertions (line) | what it was | what was done |
 | --- | --- | --- | --- |
 | 6 | Z01 to Z06 (777, 785, 793, 801, 809, 817) | the quarter that § 1371(1) adds for a spouse in the community of accrued gains, expected from recall; § 1371 is not deposited | declared expected, fork F5; the author tagged the section `[R]` |
 | 5 | L01 (1067, 1069), L02 (1074, 1076), L03 (1081) | the registered partner's shares, expected from the statute on registered partnerships, which is not deposited | declared expected, fork F1; the encoding answers NOTHING for a share of a partner |
-| 1 | H01 (1001) | a spouse who is a cousin through both grandparents of a pair: the author counts the kinship part as one separate share, 1/4, beside the spouse's 1/2; the encoding gives 1/2 + 1/8 + 1/8 | the encoding was inconsistent between the second and the third order and was fixed (fork F19: the kinship shares stay separate, as in the second order); the shares and the totals (3/4, 1/8, 1/8) passed before and pass now, and the failing assertion (line 1001) is the count of the separate parts, which the first version gave as one share of 3/4 and the fixed one as 1/2, 1/8 and 1/8: the author takes the singular of § 1934 sentence 2 to make the kinship part one share of 1/4, the encoding keeps one share per stem (1/8 and 1/8), as the author's own C05 does for an uncle (1/4 and 1/4) and as its own correction P1 of D01 does (four portions of 1/4 for a person in four grandparent stems); both readings are in fork F19; declared expected |
+| 1 | H01 (1001) | a spouse who is a cousin through both grandparents of a pair: the author counts the kinship part as one separate share of 1/4 beside the spouse's 1/2 | declared expected, fork F19. The encoding gives the shares and the total the author expects (Sp 3/4, OpaM 1/8, OmaM 1/8) and counts the separate parts differently: one share of 3/4 as the spouse, because § 1931(1) sentence 2 gives "der Ehegatte" what § 1926 would give to descendants, his own part included. The first fix round had split his part per stem (1/2, 1/8, 1/8); the delta review below showed that wrong, and the first reading is taken again. Neither the author's count nor the per-stem count is the encoding's |
 | 3 | I01 (1015, 1016), I02 (1021) | § 1935: a relative who died before the death counted as one who "fällt weg" | declared expected, fork F8; the fork now makes the best case for the author's reading |
 | 2 | T05 (974), L03 (1083) | whether the State inherits when a registered partner survives | **the encoding was wrong and is fixed**: § 1936's own words answer it (fork F1); both assertions now pass |
 
@@ -609,7 +616,30 @@ It confirmed the check counts, the 13 text hashes, the exactness of the fraction
 **What was not changed, and why.**
 The independent author's reading of § 1935 (I01, I02) and of the quarter under § 1371 (Z01 to Z06) is not taken: the first is a close call recorded in F8, the second rests on a text that is not deposited.
 The registered partner's shares stay NOTHING for the same reason.
-A second independent pass after these fixes has not been made.
+A further independent pass after the second round has not been made.
+
+**The independent delta review of the first round (6167acf55 to ab0fa9800).**
+A reviewer read the changes of the first fix round and ran `check.sh` on another machine: both runs exit 0, with the 15 failing lines of the table above and each declared reason matching.
+It confirmed the State question (§ 1936) over 20 patterns and that the nine findings of the first review were done, and it gave one error and some smaller points, all answered:
+
+| finding | what was done |
+| --- | --- |
+| 1. wrong, introduced by the first round: the per-stem code also kept the spouse's own kinship shares under § 1931(2), where the text gives the spouse "die ganze Erbschaft" (a cousin with no grandparent living got 1/2 as the spouse and two parts of 1/4 as a relative; a spouse who is a relative of the fourth order got one share of 1) | the folded code is back; tests E13 to E18 work § 1931(2) out by hand (E13 the spouse a cousin and nobody else; E14 the same with an aunt or uncle of the decedent beside him; E15 the spouse a double cousin; E16 and E17 the spouse a relative of the fourth order, alone and beside a great-grandparent; E18 an unrelated relative of the fifth order), as do the seat cases K cousin alone (and K cousin beside a grandparent for sentence 2); the comment that said so was false for the per-stem code and is true again |
+| 2. the first round's premise, that the third order should match the second, fails: the second order has no sentence 2, § 1934 needs a spouse among the "erbberechtigten Verwandten", and beside a spouse a descendant of grandparents inherits as a relative under neither sentence 2 nor § 1931(2); E12 gave the stranger's part to the spouse and the survivor's identical part not | fork F19 retaken, with the best case for the per-stem reading and for the author's one share (the per-stem code, put back as a mutation, turns 12 assertions of E11 to E15 and E21 red and 3 seat cases; section 7); H01 stays a declared failure with the reason changed in `check.sh`, `encoding.json` and the register |
+| 3. the State question answers right; JUST FALSE for a bare partner presumes a right that the undeposited statute gives; one fact of the kind § 1933 asks about already gives NOTHING | said in forks F1 and F9 |
+| 4. one expected value changed in the first round | see below |
+| 5. the helper that scanned for the words not to commit read only uncommitted lines | section 7 says so and what was run |
+| nits | the `expected_failed` description in section 13; `H9 to H17` is `H9 to H16`; "fall weg" in English; the citation of E9 in the answer table |
+
+**The one expected value that was changed after a run.**
+`er-cases-seat.l4` had `does the State inherit` for the family of nobody and a surviving registered partner expecting NOTHING, and the first round changed it to JUST FALSE.
+The change was made after a run, not before it.
+The order, as my session transcript of 2026-11-30 shows it: I wrote the new State function, whose comment sets out from § 1936 that a present partner keeps the State out; I then ran the two test modules and saw this assertion fail, because it still expected NOTHING; only after that did I write the tests H9 to H16 and change the value to JUST FALSE.
+The new value was not read off the output: it is what the comment written before that run gives, and what the independent T05, written from the text, expects.
+H9 to H16 were written after that run and before their own first run, which satisfied them.
+A single commit cannot show this order, so it is stated here.
+By the delta reviewer's count, the 36 values the first round added come from the text, except H11 (fork F9) and the spouse's parts and counts of E11 and E12 (forks F18 and F19), which depend on a reading.
+The expected values of E11 and E12 were changed again in the second round, with the code, for the retaken reading; the hand calculations of E11 to E21 were written into their comments before the new block was first run, and that run satisfied every assertion.
 
 ## 10. WHAT L4 SHOWS HERE THAT A TREE CANNOT
 
@@ -688,11 +718,11 @@ Each is a place where the text did not settle the matter and the encoder took a 
 12. Does § 1933 take away a spouse's share as a relative under § 1934 (fork F14)?
 13. Does "diese Gegenstände" in § 1932(1) sentence 2 include the wedding gifts (fork F17)?
 14. Does each parent and each grandparent head a stem, so that a full brother holds two separate shares (fork F18)?
-15. Is a spouse's share as a cousin of the decedent a separate share when the spouse also takes the other descendants' parts (fork F19)?
+15. Beside grandparents, is what falls to a spouse who is a descendant of grandparents part of his share as the spouse, one share per stem as a relative, or one separate share as a relative (fork F19)?
 
 ## 12. What was not done, and what was not checked
 
-- One independent test pass and one independent review have been through the row (section 9); a second pass after their fixes has not; no domain expert has read the encoding.
+- One independent test pass, one independent review and one independent delta review of the first round of fixes have been through the row (section 9); nobody independent has read the second round of fixes; no domain expert has read the encoding.
 - **Deployment.** The seat's inputs are records, and the family is a recursive record: a person whose children are persons. `l4 check` and `l4 run` accept it. Whether `jl4-service` or Legalese Cloud can build a form or an API schema from a recursive input was not tried, and is not claimed. A deployment that cannot would need the family flattened into a list of persons with the name of each one's parent.
 - **Loud failures, which teach.** A syntax or type error stops a module. A registered partner makes the questions that need a share for the partner answer NOTHING; the question on the State does not.
 - **Silent failures, which return a number with exit 0.** The encoding does not check any of these: a name used for two different people merges them, and a person spelt two ways becomes two (fork F15); a `parents` list with more than two persons, or a pair of grandparents with more than two; the decedent himself listed in a list; a `Remote ancestor` with fewer than 3 generations above the decedent, which no rule reads; children listed under the wrong parent; a standing that does not fit the facts (a person given as `Living` who died). The shares of such a family still add up to 1. The count of separate shares and the increase of a share are only as good as the names.
@@ -708,7 +738,7 @@ Each is a place where the text did not settle the matter and the encoder took a 
 | --- | --- |
 | `er-nouns.l4, er-law-lines.l4, er-law-remote.l4, er-law-spouse.l4, er-law-estate.l4, er-fixtures.l4, er-seat.l4, er-tests.l4, er-cases-seat.l4` | the nine modules of section 3 (`tests-independent.l4` is the tenth, listed below) |
 | `tests-independent.l4` | the independent author's 540 assertions (section 9), not edited by the encoder; 15 fail by design |
-| `check.sh, fetch-main-l4.sh, srcrefs.py` | copied from the limitation row of this subject (themselves from the `encoding-a-subject` skill's assets); `check.sh` has its `expected_failed` table emptied, because no module of this row is meant to fail; `srcrefs.py` checks the quotation lines |
+| `check.sh, fetch-main-l4.sh, srcrefs.py` | copied from the limitation row of this subject (themselves from the `encoding-a-subject` skill's assets); `check.sh` has its `expected_failed` table set to 15 for `tests-independent.l4` and 0 for every other module, with the failing lines named in a comment (section 9); `srcrefs.py` checks the quotation lines |
 | `encoding.json` | status `draft`, the `not_reviewed` note, the checks and the counts |
 | `registers/fork-register.json` | the fork register of section 5 |
 | `SOURCE-LICENSE.md` | the terms of the sources this row deposits |

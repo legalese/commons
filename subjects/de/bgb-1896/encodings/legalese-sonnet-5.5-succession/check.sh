@@ -121,10 +121,10 @@ expected_failed() {
     # An independent author's assertions (540, written from the statute text before it opened this encoding; NOTES.md section 9).
     # 15 fail by design, each a reading the encoding takes and the author did not, or a rule the author recalled from a text that is not deposited
     # (NOTES.md section 9; registers/fork-register.json; encoding.json `expected_red`):
-    #   6 fork F5, the quarter that section 1371(1) adds for a spouse in the community of accrued gains, which is not deposited (Z01 to Z06);
-    #   5 fork F1, the registered partner's share, which the deposited text does not give (L01: 2, L02: 2, L03: 1);
-    #   1 fork F19, how many separate shares of a kinship part a spouse holds who is a cousin through both grandparents of a pair (H01, the count of the parts; the shares and totals pass);
-    #   3 fork F8, a relative who died before the death counted as one who "fällt weg" for section 1935 (I01: 2, I02: 1).
+    #   6 fork F5, the quarter that section 1371(1) adds for a spouse in the community of accrued gains, which is not deposited (Z01 to Z06; lines 777, 785, 793, 801, 809, 817);
+    #   5 fork F1, the registered partner's share, which the deposited text does not give (L01: lines 1067, 1069; L02: 1074, 1076; L03: 1081);
+    #   1 fork F19, how many separate parts a spouse holds who is a cousin through both grandparents of a pair: the author expects the kinship part as one separate share of 1/4 beside the spouse's 1/2, the encoding gives one share of 3/4 as the spouse (H01, line 1001, the count of the parts; the shares and totals pass);
+    #   3 fork F8, a relative who died before the death counted as one who falls away for section 1935 (I01: lines 1015, 1016; I02: 1021).
     tests-independent.l4) echo 15 ;;
     *) echo 0 ;;
   esac
