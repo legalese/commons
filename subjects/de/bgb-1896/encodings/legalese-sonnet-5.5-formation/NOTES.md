@@ -388,7 +388,7 @@ Witness: vf-cases-seat.l4 case I; vf-tests-sections.l4 § 145.
 Witness: tests-independent.l4 I3 (expected NOTHING, the encoding answers JUST TRUE): the one assertion of that file declared as an expected failure in check.sh and encoding.json.
 Note: Hand calculation, not run: under anInvitationToMakeOffers the acceptance of A9, reaching on 9 March, would be a new offer from 9 March, and there would be no contract until the offeror accepted it.
 Note: The tester's reading nothingBecauseTheTextIsSilent has no twin function; the assertion is left failing on purpose and declared.
-Note: Not modelled: a withdrawal that reaches the offeree before or together with the offer (§ 130(1) sentence 2), which would keep the offer from taking effect, binding or not. The seats say that a withdrawal of an offer that binds has no effect, which is not so for one of that kind; a withdrawal of an offer that does not bind, dated the day the offer reached, is read like a withdrawal of any other day, with the ties of fork F14.
+Note: Not modelled: a withdrawal that reaches the offeree before or together with the offer (§ 130(1) sentence 2), which would keep the offer from taking effect, binding or not. The seats' descriptions of the withdrawal day say that such a withdrawal is not covered and tell the person not to rely on the answers for it; a withdrawal of an offer that does not bind, dated the day the offer reached, is read like a withdrawal of any other day, with the ties of fork F14.
 
 ### F14: Which comes first when two things happen on one day?
 
@@ -756,6 +756,7 @@ The exact wording of each question and each input is the `@desc` in the seat mod
 ## 7. Checks run
 
 The record runs below were made after the fourth fix round (the commits that answer the review of the third, NOTES section 18), one after the other, through a shared run lock that lets one heavy command run at a time, at low priority, in the worktree, with `JL4_LIBRARY_PATH` unset in the calling shell; none of the `.l4` files, `check.sh`, `fetch-main-l4.sh` or `srcrefs.py` was changed after the runs began, and the commit that records these results changes none of them. These runs replace those of the third fix round.
+After these runs one further commit changed text only: the end of the `@desc` of the withdrawal day in the two seat modules (14 places), one comment in `vf-law-exchange.l4`, and the two notes that describe it; the record runs below were not repeated for it, and the seat and seat-case modules were checked again on the development build alone.
 One-minute, five-minute and fifteen-minute load averages at the start: 4.08 5.08 5.28 for run 2, 4.39 5.10 5.27 for run 1.
 Run 2 took 6 minutes 17 seconds (on 2026-12-04, 19:55:47 to 20:02:04 UTC) and run 1 took 42 seconds (on 2026-12-04, 20:02:05 to 20:02:47 UTC); the run lock reported no wait in either run, and the machine was loaded by other sessions; no module needed a raised `L4_MAIN_TIMEOUT`, the 300-second default held for every module. The first record runs, before the fix rounds and with 16 modules, took 17 minutes 2 seconds and 1 minute 28 seconds on a loaded machine; the record runs of the first fix round (17 modules, 1059 satisfied), of the second (17 modules, 1105 satisfied) and of the third (17 modules, 1137 satisfied) are superseded by these.
 Sentences in the messages of six unpushed commits were later shown to be wrong or too wide. History is not rewritten; each sentence and what is true:
@@ -992,7 +993,7 @@ Each is a place where the text did not settle the matter and the encoder took a 
 
 - No domain expert has read this row against the text. The independent test author and reviewer are not domain experts, and the tester's 16 rows that could not be written and the surrogates are listed in section 14.
 - No time of day is modelled: an offeror's deadline fixed at an hour is outside it (fork F24), and where two events fall on one day a question is answered only where every order gives the same answer (fork F14).
-- Not modelled: a withdrawal that reaches the offeree before or with the offer (§ 130(1) sentence 2). The seats say that a withdrawal of an offer that binds has no effect, which is not so for one of that kind (fork F13).
+- Not modelled: a withdrawal that reaches the offeree before or with the offer (§ 130(1) sentence 2). The seats' descriptions of the withdrawal day say that such a withdrawal is not covered and tell the person not to rely on the answers for it (fork F13).
 - In a tie the row asks both orders even where the facts rule one out: a person who accepted a new offer in a later call was alive then, and with a death of that day the row may give no answer where only one order is possible (fork F14).
 - After an offer ended by withdrawal, or by death with a different will, the row answers that there is no contract even if the other side then accepts the answer as a new offer; whether that answer is a new offer it leaves open (fork F12).
 - One round after a new offer is followed (fork F23).
