@@ -60,7 +60,9 @@ Nothing in them was encoded.
 
 ## What each decision says, in the Act's order
 
-**`May a designated officer give a Part 2 direction under section 6(1)?`** (`ocha-s6.l4`, seven inputs, 3182 x 311 px)
+The size given with each decision is that of its picture on the committed page (`decisions[].size` in `page/ocha.manifest.json`).
+
+**`May a designated officer give a Part 2 direction under section 6(1)?`** (`ocha-s6.l4`, seven inputs, 1559 x 428 px)
 
 - The person giving the direction is a designated officer; AND EITHER
 - limb (a): the offence is a specified offence, AND the officer reasonably suspects it has been committed, AND the officer reasonably suspects that online activity is in furtherance of it; OR
@@ -69,20 +71,20 @@ Nothing in them was encoded.
 There is no exception clause.
 The Act says "may", so the decision answers whether the power is available on the facts, not whether a direction must be given.
 
-**`Does a person commit an offence under section 50 by not complying with a Part 2 direction?`** (`ocha-s50.l4`, six inputs, 4217 x 301 px)
+**`Does a person commit an offence under section 50 by not complying with a Part 2 direction?`** (`ocha-s50.l4`, six inputs, 2234 x 380 px)
 
 - The person is given a Part 2 direction; AND
 - the person fails to comply with any requirement of it; AND NOT
 - the person has a reasonable excuse; AND NOT
 - the section 54(3) defence: the direction is NOT a stop communication direction, AND (the accused proves that it was not reasonably practicable to do more than was in fact done, OR the accused proves that there was no better practicable means than was in fact used).
 
-**`Must the recipient still comply with a Part 2 direction under section 13(5)?`** (`ocha-s13.l4`, five inputs, 1403 x 498 px)
+**`Must the recipient still comply with a Part 2 direction under section 13(5)?`** (`ocha-s13.l4`, five inputs, 720 x 616 px)
 
 - NOT any one of: the stated expiry date and time is reached; the direction is cancelled or substituted under section 14(1); cancelled or substituted under section 17(1); cancelled under section 41(3); or (reading A, fork F-OCHA-05) an access blocking direction is deemed cancelled under section 13(8).
 
-The picture draws the second and third of those as one five-way OR, with the Act's grouping of section 13(5)(b) flattened.
+The picture draws all five as one stacked OR inside one NOT; the module brackets the second, third and fourth together, as section 13(5)(b) has them, and the picture does not show that grouping.
 
-**`May this kind of Part 2 direction be given to this person under section 7?`** (`ocha-s7.l4`, twelve inputs, 1737 x 564 px)
+**`May this kind of Part 2 direction be given to this person under section 7?`** (`ocha-s7.l4`, twelve inputs, 1204 x 681 px)
 
 - The direction is a stop communication direction, AND the person has control of the relevant material OR is the proprietor of the relevant location; OR
 - the direction is a disabling direction OR an account restriction direction, AND the person is the provider of an online service, AND NOT (the online service is an internet access service OR the online service is an app distribution service); OR
@@ -94,7 +96,7 @@ The disabling row and the account restriction row have the same words in the rec
 Drawn as five rows the decision would have 15 boxes; drawn this way it has 12, and no answer changes.
 The Act says "may", so the decision answers whether the direction may be given to the person, not whether it must be.
 
-**`May a Reviewing Tribunal cancel a Part 2 direction under section 42(1)?`** (`ocha-s42.l4`, three inputs, 1139 x 311 px)
+**`May a Reviewing Tribunal cancel a Part 2 direction under section 42(1)?`** (`ocha-s42.l4`, three inputs, 598 x 389 px)
 
 - ANY ONE of: the requirements of section 6(1) were not satisfied; the person that was given the direction was not a person to whom the direction may be given under section 7; it is not reasonably practicable to comply with the direction.
 
@@ -104,7 +106,7 @@ Each ground is a plain fact worded as the Act words it, so the decision draws as
 The first two grounds correspond to the answers of two other decisions in this row, which this module does not import: input 1 is TRUE when `ocha-s6.l4` answers FALSE on the true facts (fork F-OCHA-08, reading A), and input 2 is TRUE when `ocha-s7.l4` answers FALSE on the facts.
 Input 3 is a judgment and has no counterpart.
 
-**`May an online location be specified in an access blocking order under section 29(2)?`** (`ocha-s29.l4`, nine inputs, 3864 x 442 px)
+**`May an online location be specified in an access blocking order under section 29(2)?`** (`ocha-s29.l4`, nine inputs, 1779 x 579 px)
 
 - Limb (a): the relevant location is an online location of a proprietor, AND the proprietor did not comply with a Part 2 direction in respect of that online location or online material accessible at that online location; OR
 - limb (b): the relevant location is an online location at which an online service of an online service provider can be accessed, AND the provider did not comply with (a Part 2 direction OR a rectification notice OR an implementation directive OR a Part 6 order), AND the non-compliance is in relation to (that online service OR any online activity, online service, online material, online account, app or online location that can be accessed on or through that online service).
@@ -114,7 +116,7 @@ Limb (a) is drawn as two boxes, because its words state two things about the loc
 Section 28(1) is quoted in the module for context and is not a box (fork F-OCHA-10).
 The two "in relation to" boxes are about the same non-compliance as the instrument box that is TRUE, because the Act ties them in one clause (lines 1261 to 1265); a non-compliance with something that is not one of the four instruments, such as a written notice under section 48, sets none of those boxes (fork F-OCHA-09).
 
-**`May a police officer or enforcement officer require information by written notice under section 48(1)?`** (`ocha-s48.l4`, eight inputs, 3933 x 311 px)
+**`May a police officer or enforcement officer require information by written notice under section 48(1)?`** (`ocha-s48.l4`, eight inputs, 1981 x 428 px)
 
 - The officer is a police officer of or above the rank of sergeant OR an enforcement officer; AND
 - the offence is a specified offence; AND
@@ -127,7 +129,7 @@ The offence is split from the officer's suspicion as section 6(1)(a) is (fork F-
 The three places are worded as suspicions of the officer, because paragraph (b) is read whole as what the officer reasonably suspects (fork F-OCHA-12, reading A).
 The Act says "may", so the decision answers whether the power is available on the facts.
 
-**`Is a person protected from liability by section 57(1)?`** (`ocha-s57.l4`, eight inputs, 2506 x 508 px)
+**`Is a person protected from liability by section 57(1)?`** (`ocha-s57.l4`, eight inputs, 1291 x 743 px)
 
 - The act is done or omitted to be done with reasonable care; AND
 - in good faith; AND
@@ -389,11 +391,12 @@ First batch: reversing the `NOT` on the reasonable-excuse input of `ocha-s50.l4`
 Second batch, with the number of error diagnostics each produced: `ocha-s7.l4` with the exclusion leaves swapped for the person-level facts, which is reading B of F-OCHA-06 (7), with the `NOT` removed (9), and with the account restriction fact removed (1); `ocha-s42.l4` with one OR changed to AND (2); `ocha-s29.l4` with the whole "in relation to" group removed (4), and with the "in relation to" group attached to the Part 6 order alone, which is reading B of F-OCHA-09 (3); `ocha-s48.l4` with the officer OR changed to AND (6) and with one place removed (1); `ocha-s57.l4` with the AND between care and good faith changed to OR (3).
 So the tests do not pass whatever the decision says, and they tell reading A from reading B in both forks that touch a formula.
 
-The ladder tool (`l4-ladder`, `list` and `draw` with the dev `jl4-lsp`) listed all eight decisions and drew them: 3182 x 311, 4217 x 301 and 1403 x 498 px (first batch), then 1737 x 564 (`ocha-s7.l4`), 1139 x 311 (`ocha-s42.l4`), 3864 x 442 (`ocha-s29.l4`), 3933 x 311 (`ocha-s48.l4`) and 2506 x 508 px (`ocha-s57.l4`).
+On 2026-12-01 the ladder tool (`l4-ladder`, `list` and `draw` with the dev `jl4-lsp`), with the renderer of that time, which kept each label on one line, listed all eight decisions and drew them at these sizes, which are not those of the committed page: 3182 x 311, 4217 x 301 and 1403 x 498 px (first batch), then 1737 x 564 (`ocha-s7.l4`), 1139 x 311 (`ocha-s42.l4`), 3864 x 442 (`ocha-s29.l4`), 3933 x 311 (`ocha-s48.l4`) and 2506 x 508 px (`ocha-s57.l4`).
 The pictures were looked at before those changes; each box is one input, worded as the Act words it.
-After `ocha-s29.l4` and `ocha-s48.l4` were relabelled they were drawn again (the sizes above); their box labels were read from the page's text version, and the two pictures were not looked at again.
+After `ocha-s29.l4` and `ocha-s48.l4` were relabelled they were drawn again (their sizes in the list just given); their box labels were read from the page's text version, and the two pictures were not looked at again.
 `ocha-s7.l4` draws as four rows, with the disabling and account restriction facts as two stacked boxes before the shared recipient boxes and the exclusion inside one dashed NOT frame.
-`ocha-s29.l4` and `ocha-s48.l4` are the widest because two or three long boxes sit in series, and `ocha-s57.l4` is the tallest of the long ones because six whole sentences sit in parallel.
+On the committed page the widest pictures are `ocha-s50.l4` (2234 px), `ocha-s48.l4` (1981 px) and `ocha-s29.l4` (1779 px), and the tallest is `ocha-s57.l4` (743 px), in which six whole sentences sit in parallel.
+The label of a box is broken onto at most three lines (`page/ocha.manifest.json` records `leaf_wrap` with `max_text_width` 280 and `max_lines` 3), and a long label still makes a wide box: the widest box is 663 px, in `ocha-s29.l4`.
 
 ## Target compiler and why
 
@@ -704,7 +707,7 @@ Every folding choice below is decided by Claude 2026-12-01, pending Meng's revie
 - Whether the page should connect `ocha-s42.l4` to `ocha-s6.l4` and `ocha-s7.l4` by calling them (each drawn as one box) instead of taking their answers as plain facts; the key modules import nothing, so this row does the second.
 - Whether `ocha-s7.l4` should be drawn as five rows (15 boxes) instead of four groups (12), and whether the exclusion is about the service or the person (F-OCHA-06).
 - Whether limb (a) of section 29(2) should be one box, as the Act prints it as one limb, or two as here; and whether section 28(1) should be a box (F-OCHA-10, which would make row 28 `encoded (in part)`).
-- Whether the long leaf labels of `ocha-s57.l4` (the phrase "for the purpose of complying with or giving effect to" repeated in six parallel boxes, so that each box is a whole sentence) should be shortened with one leading box, as was done for the places in `ocha-s48.l4`; the boxes are parallel, so the picture's width does not depend on it.
+- Whether the long leaf labels of `ocha-s57.l4` (the phrase "for the purpose of complying with or giving effect to" repeated in six parallel boxes, so that each box is a whole sentence) should be shortened with one leading box, as was done for the places in `ocha-s48.l4`; the six boxes are parallel, and the widest of them is 444 px on the committed page.
 - Whether the four key provisions considered and not encoded (K6, K10, K11, K12) should be encoded.
 - Whether the section 54(1) matters should be shown on a picture as inputs that do not change the answer, which the decision does not do (F-OCHA-03).
 - Which reading of F-OCHA-14 (the section 54(3) matters for a stop communication direction), F-OCHA-15 (control of material) and F-OCHA-16 (a direction that is given outside section 7) is wanted.

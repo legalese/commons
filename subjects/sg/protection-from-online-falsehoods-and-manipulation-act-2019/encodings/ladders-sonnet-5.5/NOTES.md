@@ -906,27 +906,37 @@ The counts of failed assertions in both tables were measured before the third pa
 ## Pictures
 
 The decisions are named as plain questions in sentence case, in the wording of the key-provision list, because the page prints a decision's name as its card heading.
+
+### The pictures on the committed page
+
+The sizes here are the `decisions[].size` values of `page/pofma.manifest.json`: `s7` 2384 x 743 px, `s9` 2174 x 589 px, `s10` 1063 x 284 px, `s15` 1339 x 223 px, `s17` 559 x 455 px, `s32` 1331 x 219 px, `s38` 1898 x 324 px and `s40` 1611 x 324 px.
+The label of a box is broken onto at most three lines (the manifest records `leaf_wrap` with `max_text_width` 280 and `max_lines` 3), and a long label still makes a wide box: the widest box is 937 px, the sixth listed effect of `s7`, 339 characters on three lines.
+The text of every box in each light SVG of the page was compared by script with the inputs of the modules: in all eight the boxes are exactly the inputs, each of the two boxes of `s32` with "AT LEAST 3" after its input.
+`s7` draws as: the act, the belief about falsity, six stacked beliefs, and a dotted NOT frame around four stacked services.
+`s9` draws as: three stacked verbs, the inducement or reward, the knowing, the use in fact, and a dotted NOT frame around four stacked services.
+`s10` has four boxes (the two "communicated" boxes stacked as an OR), `s15` four boxes with a NOT mark over the last, and `s38` six boxes, with a dotted NOT frame around "(service provider OR digital advertising intermediary) AND consideration".
+`s17` draws as four stacked boxes in one OR; the tool merges the inner OR of ground (b) with the outer OR, so the grouping of "(b) is not a statement of fact, or is a true statement of fact" is not shown.
+`s32` draws as two boxes in a row, each ending in "AT LEAST 3", so the thresholds read from the picture.
+`s40` draws as the account, two stacked alternatives, two stacked determinations and the opinion, in a row.
+
+### The first drawings (2026-12-01)
+
+What follows was done or measured on 2026-12-01 with the renderer of that time, which kept each label on one line; none of the sizes below is that of a picture on the committed page.
 `l4-ladder list` printed exactly one decision for each key module, and `draw` wrote the pictures (light and dark SVG, a small page, a manifest) with the dev `jl4-lsp` (measured 2026-12-01).
 Sizes as drawn: `s10` 1832 x 245 px; `s15` 1927 x 204 px; `s38` 3787 x 301 px.
-The tool draws one row and does not wrap a label, so the width follows the length of the Act's words in the labels.
-`s38` is the widest because inputs 2 and 3 carry the whole of "supports, helps or promotes the communication of false statements of fact in Singapore on a declared online location"; they cannot be shortened without dropping words of the Act, and fork F-POFMA-06 reading B would add a leaf and not shorten them.
+The width followed the length of the Act's words in the labels.
+Of those three, `s38` was the widest because inputs 2 and 3 carry the whole of "supports, helps or promotes the communication of false statements of fact in Singapore on a declared online location"; they cannot be shortened without dropping words of the Act, and fork F-POFMA-06 reading B would add a leaf and not shorten them.
 The text of every box was extracted from the light SVG of each picture and compared with the inputs, and each light SVG was rendered to an image and looked at (`s10` and `s15` whole; `s38` right half, from 1887 px; its left half, which holds inputs 1 to 3, by extracted text only).
-`s10` has four boxes (the two "communicated" boxes stacked as an OR), `s15` four boxes with a NOT mark over the last, and `s38` six boxes, with a dotted NOT frame around "(service provider OR digital advertising intermediary) AND consideration".
 
 Second run (2026-12-01, the dev `jl4-lsp`, run under the machine's one-language-server lock): `l4-ladder list` printed exactly one decision for each of the five new modules, and `draw` wrote each picture.
 Sizes as drawn: `s7` 5669 x 508 px; `s9` 4557 x 432 px; `s17` 810 x 376 px; `s32` 3291 x 180 px; `s40` 3524 x 245 px.
-The text of every box in each light SVG was extracted and compared with the inputs of the module (for `s32` with the input and the words "AT LEAST 3"): in each of the five, the boxes are exactly the inputs, and `s7` and `s9` carry a NOT mark.
+The text of every box in each light SVG was extracted and compared with the inputs of the module (for `s32` with the input and the words "AT LEAST 3"): in each of the five, the boxes were exactly the inputs, and `s7` and `s9` carried a NOT mark.
 Each light SVG was rendered to an image and looked at (the wide ones scaled to 2,800 px, so their small text was read from the extracted text and not from the image).
-`s7` is the widest by far: the column of six effects is as wide as its longest label, the sixth effect, 339 characters, and the act, the belief about falsity, the column of effects and the NOT frame stand in a row.
-The six effects are one stacked OR, so the picture is tall and not long, and the width is the labels of the Act, which cannot wrap.
-`s7` draws as: the act, the belief about falsity, six stacked beliefs, and a dotted NOT frame around four stacked services.
-`s9` draws as: three stacked verbs, the inducement or reward, the knowing, the use in fact, and a dotted NOT frame around four stacked services.
-`s17` draws as four stacked boxes in one OR; the tool merges the inner OR of ground (b) with the outer OR, so the grouping of "(b) is not a statement of fact, or is a true statement of fact" is not shown.
-`s32` draws as two boxes in a row, each ending in "AT LEAST 3", so the thresholds read from the picture.
+`s7` was the widest by far: the column of six effects was as wide as its longest label, the sixth effect, 339 characters, and the act, the belief about falsity, the column of effects and the NOT frame stood in a row.
+The six effects are one stacked OR, so they added height and not length, and the width came from the labels of the Act.
 A first form of `s32` that put each comparison in a helper rule was drawn too, and read "OF n" at the end of each box; it was dropped.
-`s40` draws as the account, two stacked alternatives, two stacked determinations and the opinion, in a row.
 
-Third pass (2026-12-01): the three renamed questions (`s7`, `s9`, `s17`) are headings and change no picture; the sizes were read again from the rebuilt page: `s7` 5669 x 508 px, `s9` 4557 x 432 px, `s10` 1832 x 245 px, `s15` 1927 x 204 px, `s17` 810 x 376 px, `s32` 3291 x 180 px, `s38` 3787 x 301 px and `s40` 3524 x 245 px (the same sizes as in the earlier runs).
+Third pass (2026-12-01): the three renamed questions (`s7`, `s9`, `s17`) are headings and changed no picture; the sizes were read again from the page as then rebuilt: `s7` 5669 x 508 px, `s9` 4557 x 432 px, `s10` 1832 x 245 px, `s15` 1927 x 204 px, `s17` 810 x 376 px, `s32` 3291 x 180 px, `s38` 3787 x 301 px and `s40` 3524 x 245 px (the same sizes as in the earlier runs).
 `ladder/build.sh` listed all eight decisions and built the page with no refusal.
 
 ## Target compiler
@@ -990,7 +1000,7 @@ Plainly not checked:
 2. Section 10 and the election period: whether a later page should show "the Minister" or "the alternate authority" in the picture (section 52(2)).
    The decision keeps the Minister and carries the substitution in a comment.
 3. Whether the other key provisions should use the same wording for "false statement of fact" and "communicated in Singapore" as `s10` does, so that a later helper can be shared.
-4. The pictures are 810 to 5,669 px wide; a label cannot wrap.
+4. The pictures on the committed page are 559 to 2,384 px wide, with each label on at most three lines.
    Whether to shorten the two long section 38 labels, and the six long section 7 labels (the longest is 339 characters), at the cost of the Act's words is a choice not taken here.
    A helper rule for the six effects would draw as one box with its arguments in the label; it was not tried for `s7`.
 5. The independent test pass has not been run; the expected values here are the encoder's, from the Act's words.

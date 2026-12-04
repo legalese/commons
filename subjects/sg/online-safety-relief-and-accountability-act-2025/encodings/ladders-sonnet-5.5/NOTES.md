@@ -273,40 +273,50 @@ Every input below is a supplied yes or no fact, as above.
 
 ## Pictures
 
-Drawn with the picture kit's `draw` and a dev `jl4-lsp`; `list` shows each of the fourteen decisions below.
+These are the fourteen pictures of the committed `page/osraa.html`; every size in the table is a `decisions[].size` value of `page/osraa.manifest.json`.
+The label of a box is broken onto at most three lines (the manifest records `leaf_wrap` with `max_text_width` 280 and `max_lines` 3), and a long label still makes a wide box: the widest box is 663 px, in `osraa-s9.l4`.
+The text of every box in each light SVG of the page was compared by script with the inputs of the modules: in all fourteen the boxes are exactly the inputs, with two inputs of the `s9` key picture drawn twice.
+The picture tool's `list` shows each of the fourteen decisions below.
 The picture tool lists three decisions for `osraa-s13.l4`, and only the first is the key; a page that makes one card per listed name would show all three.
 It lists two for `osraa-s9.l4` and four for `osraa-s22.l4`, and in each the first is the key.
 
 | module | decision | leaves | size (px) |
 |---|---|---|---|
-| `osraa-s71.l4` | Is failing to comply with a Part 5 direction an offence under section 71? | 6 | 3381 x 301 |
-| `osraa-s13.l4` | Is the communication intimate image abuse under section 13? | 6 | 2860 x 311 |
-| `osraa-s13.l4` | Is the image or recording an intimate image or recording under section 13(2)? | 4 | 1921 x 311 |
-| `osraa-s13.l4` | Is the person doing a private act under section 13(3)? | 4 | 2089 x 311 |
-| `osraa-s26.l4` | May the Commissioner give a Part 5 direction other than a right-of-reply direction under section 26? | 11 | 5988 x 554 |
-| `osraa-s9.l4` | Is the communication online harassment under section 9? | 12 | 4385 x 508 |
-| `osraa-s9.l4` | May a person to whom the communication is not directed also be a victim under section 9(3)? | 2 | 2484 x 180 |
-| `osraa-s22.l4` | Is the person eligible to make a report to the Commissioner under section 22? | 3 | 1272 x 311 |
-| `osraa-s22.l4` | Is the victim eligible to make a report to the Commissioner under section 22(1)? | 6 | 2517 x 311 |
-| `osraa-s22.l4` | Is the person eligible to make a report on behalf of a victim under section 22(2)? | 5 | 2261 x 311 |
-| `osraa-s22.l4` | Is the person eligible to make a report about incitement of enmity or incitement of violence under section 22(3)? | 6 | 3108 x 311 |
-| `osraa-s91.l4` | Is the administrator presumed under section 91(6) to have failed to take the reasonable steps? | 7 | 5745 x 180 |
-| `osraa-s43.l4` | May the Commissioner give an access blocking order under sections 43 and 44? | 11 | 5741 x 508 |
-| `osraa-s15.l4` | Is the online activity online impersonation under section 15? | 4 | 3856 x 204 |
+| `osraa-s71.l4` | Is failing to comply with a Part 5 direction an offence under section 71? | 6 | 1844 x 360 |
+| `osraa-s13.l4` | Is the communication intimate image abuse under section 13? | 6 | 1543 x 409 |
+| `osraa-s13.l4` | Is the image or recording an intimate image or recording under section 13(2)? | 4 | 973 x 409 |
+| `osraa-s13.l4` | Is the person doing a private act under section 13(3)? | 4 | 984 x 409 |
+| `osraa-s26.l4` | May the Commissioner give a Part 5 direction other than a right-of-reply direction under section 26? | 11 | 2726 x 750 |
+| `osraa-s9.l4` | Is the communication online harassment under section 9? | 12 | 2291 x 645 |
+| `osraa-s9.l4` | May a person to whom the communication is not directed also be a victim under section 9(3)? | 2 | 1057 x 219 |
+| `osraa-s22.l4` | Is the person eligible to make a report to the Commissioner under section 22? | 3 | 653 x 428 |
+| `osraa-s22.l4` | Is the victim eligible to make a report to the Commissioner under section 22(1)? | 6 | 1608 x 370 |
+| `osraa-s22.l4` | Is the person eligible to make a report on behalf of a victim under section 22(2)? | 5 | 1181 x 409 |
+| `osraa-s22.l4` | Is the person eligible to make a report about incitement of enmity or incitement of violence under section 22(3)? | 6 | 1713 x 370 |
+| `osraa-s91.l4` | Is the administrator presumed under section 91(6) to have failed to take the reasonable steps? | 7 | 2624 x 219 |
+| `osraa-s43.l4` | May the Commissioner give an access blocking order under sections 43 and 44? | 11 | 2542 x 606 |
+| `osraa-s15.l4` | Is the online activity online impersonation under section 15? | 4 | 1668 x 243 |
 
 The `s26` picture has eleven leaves against the aim of three to nine; fork F-OSRAA-07 says why.
-The second batch has the same departures from the aim: the `s9` key picture has twelve boxes for ten inputs (the sexual and indecent inputs are drawn twice; fork F-OSRAA-11), `s43` has eleven (fork F-OSRAA-23), and `s91` has seven but is the widest, at 5,745 px, because its labels are the Act's sentences.
-Each picture was drawn into the encoder's scratch folder and looked at as an image; every box is one of the input sentences above.
+The second batch has the same departures from the aim: the `s9` key picture has twelve boxes for ten inputs (the sexual and indecent inputs are drawn twice; fork F-OSRAA-11), and `s43` has eleven (fork F-OSRAA-23).
+The widest pictures are `s26` (2,726 px) and `s91` (2,624 px); `s91` has seven boxes, in one row.
+
+### The first drawings (2026-12-01)
+
+The pictures were first drawn on 2026-12-01 with the picture kit's `draw` and a dev `jl4-lsp`, and with the renderer of that time, which kept each label on one line.
+Each of those was drawn into the encoder's scratch folder and looked at as an image; every box was one of the input sentences above.
 For the second batch, the `s9`, `s43`, `s91`, `s15` and `s22` key pictures and the `s22(3)` picture were rendered to PNG and looked at, and for all nine pictures the leaf labels in the picture tool's JSON were compared with the decision's inputs: the same set in each, with twelve boxes for ten distinct inputs in the `s9` key picture and one box per input in the other eight.
-The SVGs are not filed in this folder.
-After the fixes that followed the adversarial review, the sizes of the three changed pictures (`s71`, the `s13` key and `s26`) are read from the page's manifest, drawn with the pinned `unstable-20261126-1be4053` build; the other eleven sizes are the same in the table and in the manifest.
+The SVG files that `draw` wrote are not filed in this folder; the committed page holds its pictures inline.
 
 ## The page
 
 `ladder/` holds what builds the page: `decisions.json` (the captions, the provision lines, the intro and the quotation line numbers, written by a model), `build.sh` and `make-recipe.py` (scripts), `recipe.md` (the steps, each marked deterministic or model) and `recipe.pinned.json`.
-`page/osraa.html` is the built page, with its manifest and receipts: fourteen pictures, 35 quotations sliced from the deposit by line number, 41 receipts, none refused (`ladder/build-output.txt`, the build of 2026-12-01 after the fixes that followed the adversarial review).
+`page/osraa.html` is the built page, with its manifest and receipts: fourteen pictures, 35 quotations sliced from the deposit by line number, and 42 receipts, each marked ok (`page/osraa.receipts.json`).
+Two of the 42 record a check that did not run: the comparison of the kit's files with `MANIFEST.sha256`, because the kit folder used was a source checkout and not an installed kit, and the do-not-name list, which the recipe skips.
+The manifest records `l4-ladder 0.2.1`, renderer commit `cc6019c99351ab147c2e889d12b853e3da916af1` and the stamp `2026-12-01T00:00:00Z`, which is a value handed to the build and not the time of the last build.
 The pictures on the page are drawn with `l4` and `jl4-lsp` of prerelease `unstable-20261126-1be4053` (`ladder/recipe.pinned.json`), which are not the dev build and the main builds that `check.sh` runs; `check.sh` and the page build are separate runs.
-The browser check of the page has not been run (open question 7).
+The browser check of the page (the kit's `tools/browser-check.mjs`) passed on 2026-12-04 at 390 and 1280 pixels, with every value of its verdict true both times; `page/osraa.manifest.json` records the later run, at width 1280 (`2026-12-04T13:05:36Z`, light and dark).
+It tests the page's layout properties, not what a reader makes of the pictures (open question 7).
 `decisions.json` carries no `findings_file` because the row has no `findings.json`.
 
 ## In-force position
@@ -518,7 +528,7 @@ For every case in which the facts and the proof are consistent the two layouts g
 **F-OSRAA-04** (`s13`; sections 13(1), (2) and (3)): how the definitions sit with the key decision.
 Layout A: the key decision does not call the decisions for sections 13(2) and 13(3); the answer of each is the supplied fact of the one above it, and each is its own picture.
 Layout B: the key decision calls the decision for section 13(2), which calls the one for section 13(3).
-Measured on 2026-12-01: the kit draws a call as one box labelled with the helper's name and every argument, and the first design (a call with seven arguments) drew at 7,509 x 311 px against 2,899 x 311 px for the decoupled design, so Layout A was taken.
+Measured on 2026-12-01 with the renderer of that time, which kept each label on one line: the kit drew a call as one box labelled with the helper's name and every argument, and the first design (a call with seven arguments) drew at 7,509 x 311 px against 2,899 x 311 px for the decoupled design, so Layout A was taken.
 
 **F-OSRAA-07** (`s26`; section 26(5)(a) to (g)).
 How to lay out the exception "unless the false material published contains or consists of a false statement of fact that the victim (a) approved, endorsed, promoted, provided a testimonial for or invested in; or (b) is affiliated or associated with, any genuine or purported (c) trade; (d) investment; (e) business; (f) commercial activity; or (g) online location soliciting funding, donations or financial support" (lines 2003 to 2022).
@@ -529,7 +539,7 @@ The Boolean is the same provided each of the five leaves is read as tied to the 
 
 **F-OSRAA-15** (`s22`; sections 22(1) to (3)): how the limbs sit with the key decision.
 Layout A: the key decision is an OR of three supplied facts and does not call the three limb decisions; each of the four is its own picture, and the answer of a limb decision is the supplied fact of the key decision (as F-OSRAA-04).
-Layout B: the key decision calls the three limb decisions; the first batch measured a seven-argument call at 7,509 x 311 px, and the calls here were not drawn.
+Layout B: the key decision calls the three limb decisions; the first batch measured a seven-argument call at 7,509 x 311 px (on 2026-12-01, with each label on one line), and the calls here were not drawn.
 
 **F-OSRAA-20** (`s91`; section 91(6)).
 The words "if the victim proves that" begin the list of limbs (a) to (d) once and govern all four.
@@ -539,7 +549,7 @@ For every case in which the facts and the proof are consistent the two layouts g
 
 **F-OSRAA-23** (`s43`; section 44(2)).
 How to lay out section 44(2)(a) and (b).
-Layout A: a lead-in input ending "in respect of" and the three items under it as an OR, twice, as the Act lays them out (as F-OSRAA-07); this gives eleven inputs, above the aim of three to nine, and a picture 5,741 x 508 px.
+Layout A: a lead-in input ending "in respect of" and the three items under it as an OR, twice, as the Act lays them out (as F-OSRAA-07); this gives eleven inputs, above the aim of three to nine, and a picture 2,542 x 606 px on the committed page.
 Layout B: a decision of its own for section 44(2), called from the key decision, or the three items of each paragraph as one input.
 The Boolean is the same.
 
@@ -615,7 +625,7 @@ No `ASSUME`, no `REFUSE`, no section `GIVEN`.
 5. The matters the Act leaves to regulations (the prescribed connection in section 22, the prescribed manner and form of a report) are inside the supplied facts and are not in the deposit.
 6. No lawyer has read the encoding.
    A blind reading of 69 scenario cards and an adversarial review were run on 2026-12-01 by the lead of the job; their files are not in this row, and this folder was revised after them.
-7. The browser check of the page (the kit's `tools/browser-check.mjs`) has not been run: the build checked what the page contains, not what it looks like.
+7. What a reader makes of the pictures is not tested: the browser check of the page (the kit's `tools/browser-check.mjs`) passed on 2026-12-04 at 390 and 1280 pixels, and it tests the page's layout properties only.
 8. Section 91: the companion question "May the victim bring civil proceedings against the administrator under section 91(5)?" (the duty in section 91(3), the standing in section 91(5)(a) and (b), and the defence of section 91(7)) is not encoded, and neither are the factors and Illustrations of section 91(4).
 9. Section 9: which meaning of "online harassment" applies for a Part other than 4, 5, 6, 11 and 12 is not given by section 3(1); the decision closes the combination route for them (fork F-OSRAA-10).
 10. Section 43: the decision takes no input for the recipient of the order, and section 4(2) is not encoded there (open question 3); section 45 (app removal order) has the same shape as section 44 and is not encoded.

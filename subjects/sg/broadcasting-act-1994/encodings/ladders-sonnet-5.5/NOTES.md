@@ -320,29 +320,36 @@ It answers FALSE only where the text itself says no; the cases below are folded 
 - **Section 31, a condition of an approval.** The conditions that subsection (4) mentions (a limit on the number of persons able to receive the service, a suspension) are folded into input 5, which asks only whether a condition imposed under subsection (3)(a) is not complied with.
 - **Section 31, input 5 alone.** The words of subsection (5) join the two limbs with "or", so a person who fails to comply with a condition answers TRUE whatever else is present; the test module has the case with an approval held, because a condition exists only on an approval (subsection (3)(a)).
 
-## What the pictures look like (drawn 2026-12-01 from the final files)
+## What the pictures look like
 
-The sizes below are those of the pictures in `page/ba.html`, read from the view boxes of its SVGs; the page's manifest records `l4-ladder 0.2.1` and renderer commit `5854b575c1ffcadf2025e93bc21cc0cb398d6465`, and the pictures were drawn one language server at a time.
-The three rows for sections 8, 12 and 48 are from the first run and the six after them from the second; the second run drew each decision from its final decision text (a later regeneration changed only comment lines in `ba-s45e.l4`), and checked each picture's boxes against its module in the ladder JSON, and the labels in the SVG text for sections 20, 31 and 45H: every box reads as the condition the module names, and each NOT sits where the module puts it.
+The sizes in the table are the `decisions[].size` values of `page/ba.manifest.json`, the manifest of the committed `page/ba.html`; it records `l4-ladder 0.2.1` and renderer commit `cc6019c99351ab147c2e889d12b853e3da916af1`.
+The label of a box is broken onto at most three lines (the manifest records `leaf_wrap` with `max_text_width` 280 and `max_lines` 3), and a long label still makes a wide box: the widest box is 953 px, the act of section 30(2) about decoding equipment.
+The text of every box in each light SVG of the page was compared by script with the inputs of the modules: in all nine the boxes are exactly the inputs.
 
 | decision | picture size | what it shows |
 | --- | --- | --- |
-| section 8(1) | 5133 x 301 | one row of seven boxes joined in series; three NOT circles, and one NOT group that contains two licences in parallel |
-| section 12(1) | 1788 x 663 | eight branches in parallel; the liquidation branch is two boxes in series, the second under NOT |
-| section 48 | 2291 x 269 | two rows in parallel, one per limb, three boxes each; the last box of the second row is under NOT |
-| section 20(1) | 3615 x 432 | one row: the apparatus box, then a block of three parallel branches (install; sell; operate-or-have then services-received in series), then a NOT block of four parallel boxes |
-| section 45E(1) | 5712 x 180 | one row of six boxes in series |
-| section 45G | 2876 x 180 | one row of two boxes in series |
-| section 45H(1) | 6583 x 204 | one row of five boxes in series; the third and fourth are under NOT |
-| section 30(2) | 4168 x 573 | two boxes in series, then seven parallel branches, one per act |
-| section 31(5) | 3876 x 269 | two parallel rows: four boxes in series with the last under NOT, over the one box for the condition |
+| section 8(1) | 2530 x 380 | one row of six steps in series, holding seven boxes: three single boxes each under NOT, and one NOT group that contains two licences in parallel |
+| section 12(1) | 973 x 918 | eight branches in parallel; the liquidation branch is two boxes in series, the second under NOT |
+| section 48 | 1280 x 348 | two rows in parallel, one per limb, three boxes each; the last box of the second row is under NOT |
+| section 20(1) | 1914 x 589 | one row: the apparatus box, then a block of three parallel branches (install; sell; operate-or-have then services-received in series), then a NOT block of four parallel boxes |
+| section 45E(1) | 2552 x 219 | one row of six boxes in series |
+| section 45G | 1214 x 219 | one row of two boxes in series |
+| section 45H(1) | 2741 x 243 | one row of five boxes in series; the third and fourth are under NOT |
+| section 30(2) | 1777 x 828 | two boxes in series, then seven parallel branches, one per act |
+| section 31(5) | 1815 x 328 | two parallel rows: four boxes in series with the last under NOT, over the one box for the condition |
 
-Box labels do not wrap, so the width is the sum of the labels in one row; section 8 is wide because seven long sentences sit in one row, and sections 45E and 45H are wide for the same reason: the labels are the Act's own words and were not shortened.
-After the review pass, `ladder/build.sh` built the page `page/ba.html` for all nine decisions from the final modules and `ladder/decisions.json` on 2026-12-01 (stamp `2026-12-01T00:00:00Z`, kit `l4-ladder 0.2.1`), with `l4` and `jl4-lsp` tag `unstable-20261126-1be4053`, an unstable build from the kit zip, while the modules target `main`; the sizes in the table are the sizes in that page, and only sections 8 and 31 changed (5109 to 5133 and 3814 to 3876, because their reworded labels are longer).
-In the second run the section 45H decision first carried a sixth input for paragraphs (c) and (d) and drew 8301 x 204; that input was dropped (fork F-LB-13), and the picture is 6583 x 204.
-A call to a rule that takes inputs is drawn as one box whose label is the rule's name, then `OF`, then every argument.
-A first version of section 48 called two helper rules (nine acts; unauthorised decoder); its main picture was 8002 x 269 and the helper for the nine acts drew 645 x 704, so those helpers were dropped and their subject matter is now one input each.
-The kit's manifest records an option `expandCalls` (false in these drawings); it was not tried.
+The widest pictures are those of sections 45H(1), 45E(1) and 8(1), each of which sets its steps in one row; the labels are the Act's own words and were not shortened.
+The pinned recipe (`ladder/recipe.pinned.json`) records the option `expandCalls` as false; drawing with it set to true was not tried.
+The stamp in the manifest, `2026-12-01T00:00:00Z`, is a value handed to the build and not a clock reading: the page has been rebuilt since the build described below.
+
+### How the pictures were first drawn (2026-12-01)
+
+What follows was done or measured on 2026-12-01 with the renderer of that time, which kept each label on one line; the sizes here are not those of the committed page.
+The pictures of sections 8, 12 and 48 are from the first run and the other six from the second, and they were drawn one language server at a time; the second run drew each decision from its final decision text (a later regeneration changed only comment lines in `ba-s45e.l4`), and checked each picture's boxes against its module in the ladder JSON, and the labels in the SVG text for sections 20, 31 and 45H: every box read as the condition the module names, and each NOT sat where the module puts it.
+After the review pass, `ladder/build.sh` built the page `page/ba.html` for all nine decisions from the final modules and `ladder/decisions.json` (stamp `2026-12-01T00:00:00Z`, kit `l4-ladder 0.2.1`, renderer commit `5854b575c1ffcadf2025e93bc21cc0cb398d6465`), with `l4` and `jl4-lsp` tag `unstable-20261126-1be4053`, an unstable build from the kit zip, while the modules target `main`; the widths in that page were, in pixels, 5133 for section 8(1), 1788 for 12(1), 2291 for 48, 3615 for 20(1), 5712 for 45E(1), 2876 for 45G, 6583 for 45H(1), 4168 for 30(2) and 3876 for 31(5), and against the drawings made before the review pass only sections 8 and 31 had changed (5109 to 5133 and 3814 to 3876, because their reworded labels are longer).
+In the second run the section 45H decision first carried a sixth input for paragraphs (c) and (d) and drew 8301 x 204; that input was dropped (fork F-LB-13), and the picture then drew 6583 x 204.
+A call to a rule that takes inputs was drawn as one box whose label is the rule's name, then `OF`, then every argument.
+A first version of section 48 called two helper rules (nine acts; unauthorised decoder); its main picture was then 8002 x 269 and the helper for the nine acts drew 645 x 704, so those helpers were dropped and their subject matter is now one input each.
 
 ## What `check.sh` prints
 
@@ -407,13 +414,13 @@ No formula changed: the reviewer found no connective swapped and no exception on
 1. Rulings on F-LB-01 to F-LB-05.
 2. Whether an exemption order under section 60(b) belongs in the pictures of sections 12, 30, 31, 45E, 45G, 45H and 48 as it does in sections 8 and 20 (F-LB-03, F-LB-09); no search was made for orders that exempt from those sections.
 3. Whether the informal consolidation in force from 25 September 2024 is still the text in force; the one Singapore Statutes Online attempt gave no readable result.
-4. Whether to shorten the section 8 labels so the picture is narrower, given that labels do not wrap; the labels are the Act's words and were not shortened.
+4. Whether to shorten the section 8 labels so the picture is narrower (2530 px on the committed page, with each label on at most three lines); the labels are the Act's words and were not shortened.
 5. Whether helper rules can be drawn readably with the kit's `expandCalls` option, which was not tried.
 6. Whether section 12 should be drawn for an apparatus licensee through section 21.
 7. Rulings on F-LB-06 to F-LB-18.
 8. Whether the section 45G defence belongs inside the section 45E decision as an exception (F-LB-10), which would make it one picture of eight boxes.
 9. Whether what a section 45H direction may require (paragraphs (c) and (d)) should be a leaf of `ba-s45h.l4` (F-LB-12, F-LB-13); it was left out, as the key-provision list's shape leaves it out.
-10. Whether the width of the pictures for sections 45E (5712) and 45H (6583) is acceptable, given that labels do not wrap; the labels are the Act's own words and were not shortened.
+10. Whether the width of the pictures for sections 45E (2552 px) and 45H (2741 px) is acceptable, with each label on at most three lines; the labels are the Act's own words and were not shortened.
 11. Whether a decision for section 45D (egregious content) or for the Third Schedule's pairs belongs in the row as a helper; each is one plain input in this run.
 12. Whether section 45F (the twin of section 45E for internet access providers) and section 45I (the blocking direction) should be encoded; they are `deferred` in the coverage table.
 13. Whether "operation of day-to-day running" in section 30(2)(a) is the official wording; `ba-s30.l4` keeps it as the deposit prints it (`BA1994.txt:1689-1691`); the four deposited editions print the same words (`BA1994.20030731.txt:919`, `BA1994.20120831.txt:915`, `BA1994.20211231.txt:891`, `BA1994.txt:1690`).
