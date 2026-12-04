@@ -10,7 +10,7 @@ IMPORT `vf-law-reply`
 -- Target compiler: main (build 98 or later). Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
 -- One pure function from the facts of the exchange and a day to a state. No regulative rule and no #TRACE are used, so check.sh can compare the two builds.
 -- Days are whole calendar days and the state is the one at the end of the day (fork F24). One round after a late or changed answer, and no more (fork F23).
--- Where two things happen on the same day the order of which the text does not give, the answer is NOTHING (fork F14).
+-- Where two things happen on one day and the text does not give their order, a question gets a definite answer only if every order gives that answer; otherwise it is NOTHING (fork F14).
 
 § `The last day on which an offer counts as open`
 
@@ -47,7 +47,7 @@ GIVETH A MAYBE DATE
     THEN ex's `other events`'s `the offeror died or lost capacity on`
     ELSE NOTHING
 
--- The earlier of the two, where there is one. On the same day the withdrawal is taken first (fork F14).
+-- The earlier of the two, where there is one. Where both are on one day, the text does not say which ended the offer: the state from that day is not known, and the other questions are answered as in either order (fork F14).
 -- src:bgb-145:2 | Wer einem anderen die Schließung eines Vertrags anträgt, ist an den Antrag gebunden, es sei denn, dass er die Gebundenheit ausgeschlossen hat.
 -- src:bgb-153:2 | Das Zustandekommen des Vertrags wird nicht dadurch gehindert, dass der Antragende vor der Annahme stirbt oder geschäftsunfähig wird, es sei denn, dass ein anderer Wille des Antragenden anzunehmen ist.
 @ref § 145 (src:bgb-145:2); § 153 (src:bgb-153:2)
@@ -63,9 +63,10 @@ GIVETH A MAYBE `How an offer ended`
         CONSIDER `the day the offeror's death or incapacity ended the offer` ex
         WHEN NOTHING THEN JUST (`it was withdrawn` withdrawn)
         WHEN JUST died THEN
-            IF died LESS THAN withdrawn
-            THEN JUST (`the offeror died or lost capacity and the offer lapsed` died)
-            ELSE JUST (`it was withdrawn` withdrawn)
+            BRANCH
+                IF died LESS THAN withdrawn THEN JUST (`the offeror died or lost capacity and the offer lapsed` died)
+                IF withdrawn LESS THAN died THEN JUST (`it was withdrawn` withdrawn)
+                OTHERWISE JUST (`the order of two events on one day is not known` withdrawn (`the offeror died or lost capacity and the offer lapsed` died))
 
 § `How the first offer ends by the answer and the time alone (§§ 146 to 149)`
 
@@ -112,8 +113,8 @@ GIVETH A DATE
     WHEN `its time ran out after` day THEN day
     WHEN `it was withdrawn` day THEN day
     WHEN `the offeror died or lost capacity and the offer lapsed` day THEN day
-    WHEN `a withdrawal and an answer came on one day` day THEN day
     WHEN `a withdrawal and a rejection came on one day` day THEN day
+    WHEN `the order of two events on one day is not known` day other THEN day
 
 -- Is the ending a rejection? Used for the tie of a withdrawal and a rejection on one day.
 GIVEN end IS A `How an offer ended`
@@ -123,14 +124,33 @@ GIVETH A BOOLEAN
     WHEN `it was refused` day THEN TRUE
     OTHERWISE FALSE
 
--- An event that ended the offer before an answer arrived beats that answer; the offeror's death does not beat an acceptance that came on the same day ("vor der Annahme", fork F14).
--- Where a withdrawal and an acceptance (or an acceptance with changes) came on the same day, the order is not known and decides whether there is a contract or a new offer: the state from that day is NOTHING (fork F14).
--- Where a withdrawal and a rejection came on the same day, the offer is over whichever came first (§ 145: no contract and nothing to accept; § 146: a rejection ends it): the state from that day is that the offer was withdrawn or refused (fork F14).
--- An offer that lapsed by time before the event is not ended by it.
+-- Is the ending a withdrawal?
+GIVEN end IS A `How an offer ended`
+GIVETH A BOOLEAN
+`the ending is a withdrawal` MEANS
+    CONSIDER end
+    WHEN `it was withdrawn` day THEN TRUE
+    OTHERWISE FALSE
+
+-- Did the offer end by its time running out?
+GIVEN end IS A `How an offer ended`
+GIVETH A BOOLEAN
+`the ending is the running out of its time` MEANS
+    CONSIDER end
+    WHEN `its time ran out after` day THEN TRUE
+    OTHERWISE FALSE
+
+-- A withdrawal (§ 145), or a death or incapacity with a different will of the offeror (§ 153), against how the offer ended by the answer and the time (§§ 146 to 149).
+-- The earlier day wins. On one day:
+-- an offer whose time is a calendar day lasts to the end of that day, so an event on that day came first (an answer on a later day, or none);
+-- a withdrawal and a rejection: the offer is over by one or the other whichever came first (§ 145: no contract and nothing to accept; § 146: a rejection ends it), so the state from that day is that the offer was withdrawn or refused;
+-- anything else, the order is not known (fork F14): an answer on that day, or an offer made to a person present with no time set, which could be accepted only while the exchange went on (§ 147(1)), so that an event of that day may have come during the exchange or after the offer had lapsed with its end.
+-- A death or incapacity without a different will ends nothing and so ties with nothing (§ 153, first clause).
 -- The answer-and-time ending is computed once by the caller and passed in, so that it is evaluated once.
 -- src:bgb-145:2 | Wer einem anderen die Schließung eines Vertrags anträgt, ist an den Antrag gebunden, es sei denn, dass er die Gebundenheit ausgeschlossen hat.
+-- src:bgb-147:2 | (1) Der einem Anwesenden gemachte Antrag kann nur sofort angenommen werden.
 -- src:bgb-153:2 | Das Zustandekommen des Vertrags wird nicht dadurch gehindert, dass der Antragende vor der Annahme stirbt oder geschäftsunfähig wird, es sei denn, dass ein anderer Wille des Antragenden anzunehmen ist.
-@ref § 145 (src:bgb-145:2); § 153 (src:bgb-153:2)
+@ref § 145 (src:bgb-145:2); § 147(1) (src:bgb-147:2); § 153 (src:bgb-153:2)
 GIVEN ex IS A `Exchange`
       base IS A `How an offer ended`
 GIVETH A MAYBE `How an offer ended`
@@ -138,20 +158,12 @@ GIVETH A MAYBE `How an offer ended`
     CONSIDER `the event that ended the first offer before an answer` ex
     WHEN NOTHING THEN JUST base
     WHEN JUST event THEN
-        CONSIDER base
-        WHEN `its time ran out after` lastDay THEN
-            IF (`the day of the ending` event) AT MOST lastDay THEN JUST event ELSE JUST base
-        OTHERWISE
-            CONSIDER event
-            WHEN `it was withdrawn` withdrawn THEN
-                BRANCH
-                    IF withdrawn LESS THAN (`the day of the ending` base) THEN JUST event
-                    IF (withdrawn EQUALS (`the day of the ending` base)) AND (`the ending is a rejection` base) THEN JUST (`a withdrawal and a rejection came on one day` withdrawn)
-                    IF withdrawn EQUALS (`the day of the ending` base) THEN JUST (`a withdrawal and an answer came on one day` withdrawn)
-                    OTHERWISE JUST base
-            WHEN `the offeror died or lost capacity and the offer lapsed` died THEN
-                IF died LESS THAN (`the day of the ending` base) THEN JUST event ELSE JUST base
-            OTHERWISE JUST base
+        BRANCH
+            IF (`the day of the ending` event) LESS THAN (`the day of the ending` base) THEN JUST event
+            IF (`the day of the ending` base) LESS THAN (`the day of the ending` event) THEN JUST base
+            IF (`the ending is the running out of its time` base) AND (`the time of the offer is a calendar day` (ex's `the offer`)) THEN JUST event
+            IF (`the ending is a withdrawal` event) AND (`the ending is a rejection` base) THEN JUST (`a withdrawal and a rejection came on one day` (`the day of the ending` event))
+            OTHERWISE JUST (`the order of two events on one day is not known` (`the day of the ending` event) base)
 
 -- An answer that reached the other side before the offer reached the offeree is a fact that cannot be (the offeree answers an offer they have not yet received): NOTHING, not a contract dated before the offer (fork F30).
 -- src:bgb-130:2 | (1) Eine Willenserklärung, die einem anderen gegenüber abzugeben ist, wird, wenn sie in dessen Abwesenheit abgegeben wird, in dem Zeitpunkt wirksam, in welchem sie ihm zugeht.
@@ -193,8 +205,8 @@ GIVETH A MAYBE DATE
         CONSIDER end
         WHEN `it was withdrawn` day THEN NOTHING
         WHEN `the offeror died or lost capacity and the offer lapsed` day THEN NOTHING
-        WHEN `a withdrawal and an answer came on one day` day THEN NOTHING
         WHEN `a withdrawal and a rejection came on one day` day THEN NOTHING
+        WHEN `the order of two events on one day is not known` day other THEN NOTHING
         OTHERWISE
             CONSIDER ex's `the answer to the offer`
             WHEN NOTHING THEN NOTHING
@@ -291,6 +303,21 @@ GIVETH A MAYBE `How an offer ended`
 
 § `The course of the exchange, worked out once`
 
+-- The course that follows from a given ending of the first offer: the day the new offer was made and how the new offer ended.
+-- src:bgb-150:2 | (1) Die verspätete Annahme eines Antrags gilt als neuer Antrag.
+@ref § 150(1) (src:bgb-150:2)
+GIVEN ex IS A `Exchange`
+      first IS A MAYBE `How an offer ended`
+GIVETH A `Course of the exchange`
+`the course given how the first offer ended` MEANS
+    `Course of the exchange` WITH
+        `the first offer ended` IS first
+        `the new offer was made on` IS made
+        `the new offer ended` IS newEnd
+    WHERE
+        made MEANS `the day the new offer was made given the end of the first offer` ex first
+        newEnd MEANS `how the new offer ended given the day it was made` ex made
+
 -- The first offer's ending, the day the new offer was made and the new offer's ending, computed once and read by every question below.
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
 -- src:bgb-150:2 | (1) Die verspätete Annahme eines Antrags gilt als neuer Antrag.
@@ -299,14 +326,7 @@ GIVETH A MAYBE `How an offer ended`
 GIVEN ex IS A `Exchange`
 GIVETH A `Course of the exchange`
 `the course of the exchange` MEANS
-    `Course of the exchange` WITH
-        `the first offer ended` IS first
-        `the new offer was made on` IS made
-        `the new offer ended` IS newEnd
-    WHERE
-        first MEANS `how the first offer ended` ex
-        made MEANS `the day the new offer was made given the end of the first offer` ex first
-        newEnd MEANS `how the new offer ended given the day it was made` ex made
+    `the course given how the first offer ended` ex (`how the first offer ended` ex)
 
 § `Where the exchange stands on a day`
 
@@ -334,8 +354,8 @@ GIVETH A MAYBE `State of the exchange`
             IF day AT MOST lastDay THEN JUST `a new offer is open to the first offeror` ELSE JUST `the new offer has lapsed because its time ran out`
         WHEN `it was withdrawn` withdrawn THEN NOTHING
         WHEN `the offeror died or lost capacity and the offer lapsed` died THEN NOTHING
-        WHEN `a withdrawal and an answer came on one day` sameDay THEN NOTHING
         WHEN `a withdrawal and a rejection came on one day` sameDay THEN NOTHING
+        WHEN `the order of two events on one day is not known` sameDay other THEN NOTHING
 
 -- The state of the exchange on a day, from the course: the provisions are those of the definitions it reads (§§ 145, 146, 150, 153).
 -- src:bgb-145:2 | Wer einem anderen die Schließung eines Vertrags anträgt, ist an den Antrag gebunden, es sei denn, dass er die Gebundenheit ausgeschlossen hat.
@@ -374,10 +394,10 @@ GIVETH A MAYBE `State of the exchange`
                 IF day LESS THAN withdrawn THEN JUST `the offer is open to the offeree` ELSE JUST `the offer was withdrawn by the offeror`
             WHEN `the offeror died or lost capacity and the offer lapsed` died THEN
                 IF day LESS THAN died THEN JUST `the offer is open to the offeree` ELSE JUST `the offer lapsed with the offeror's death or incapacity`
-            WHEN `a withdrawal and an answer came on one day` sameDay THEN
-                IF day LESS THAN sameDay THEN JUST `the offer is open to the offeree` ELSE NOTHING
             WHEN `a withdrawal and a rejection came on one day` sameDay THEN
                 IF day LESS THAN sameDay THEN JUST `the offer is open to the offeree` ELSE JUST `the offer was withdrawn or refused`
+            WHEN `the order of two events on one day is not known` sameDay other THEN
+                IF day LESS THAN sameDay THEN JUST `the offer is open to the offeree` ELSE NOTHING
 
 -- The state of the exchange on a day (§ 146).
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
@@ -390,64 +410,71 @@ GIVETH A MAYBE `State of the exchange`
 
 § `Questions the two seats ask of the state`
 
--- A withdrawal and an acceptance (or an acceptance with changes) on one day: whichever came first, the first offer can no longer be accepted from that day (a contract was made, a new offer took its place, or the offer was withdrawn), so "can the offeree still accept" is no; and where the answer was an acceptance with changes, the offer is not binding and no contract exists either way until an answer to the new offer arrives (fork F14).
--- Whether there is a contract after an acceptance in the tie, and whether the offeror is bound, depend on the order: NOTHING.
+-- The questions in a tie (fork F14). Where the order of two events on the first offer's day is not known, the state from that day is NOTHING, and each question is asked of both orders.
+-- In the order where the withdrawal or the death came first, the offer simply ended, and the row's answers after an offer ended that way are all no: it cannot be accepted, it binds nobody, there is no contract, and no new offer is open (whether the answer is then a new offer the row leaves open, forks F12 and F15, so `the answer counts as a new offer` stays NOTHING in a tie unless the answer is a rejection).
+-- In the other order the course is that of the answer and the time.
+-- So a question answers no in a tie exactly where the other order answers no too, and is NOTHING otherwise. On the day of an offer made to a person present with no time set, the other order counts the offer as open that day (fork F28), so there "can the offeree still accept" is NOTHING, and so is "is the offeror bound" for an offer that binds.
 GIVEN ex IS A `Exchange`
-      from IS A DATE
-      day IS A DATE
-GIVETH A MAYBE `Kind of answer`
-`the kind of the answer to the offer from a day` MEANS
-    IF day LESS THAN from THEN NOTHING
-    ELSE
-        CONSIDER ex's `the answer to the offer`
-        WHEN NOTHING THEN NOTHING
-        WHEN JUST answer THEN JUST (answer's `kind of answer`)
-
-GIVEN ex IS A `Exchange`
-      day IS A DATE
-GIVETH A MAYBE `Kind of answer`
-`the kind of answer that tied with a withdrawal on or before` MEANS
+GIVETH A MAYBE `How an offer ended`
+`the ending in the other order of a tie` MEANS
     CONSIDER `how the first offer ended` ex
     WHEN NOTHING THEN NOTHING
     WHEN JUST end THEN
         CONSIDER end
-        WHEN `a withdrawal and an answer came on one day` tieDay THEN `the kind of the answer to the offer from a day` ex tieDay day
+        WHEN `the order of two events on one day is not known` sameDay other THEN JUST other
         OTHERWISE NOTHING
 
+-- The state on a day in the other order of a tie; NOTHING where there is no tie, or where that order's state is not known either.
 GIVEN ex IS A `Exchange`
       day IS A DATE
-GIVETH A BOOLEAN
-`an answer to the new offer reached the other side by` MEANS
-    CONSIDER ex's `the answer to the new offer`
-    WHEN NOTHING THEN FALSE
-    WHEN JUST answer THEN
-        CONSIDER answer's `the answer reached the other side on`
-        WHEN NOTHING THEN FALSE
-        WHEN JUST arrived THEN arrived AT MOST day
-
-GIVEN ex IS A `Exchange`
-      day IS A DATE
-GIVETH A MAYBE BOOLEAN
-`the offeree can accept in the tie of a withdrawal and an acceptance` MEANS
-    CONSIDER `the kind of answer that tied with a withdrawal on or before` ex day
+GIVETH A MAYBE `State of the exchange`
+`the state in the other order of a tie on` MEANS
+    CONSIDER `the ending in the other order of a tie` ex
     WHEN NOTHING THEN NOTHING
-    WHEN JUST kind THEN JUST FALSE
+    WHEN JUST other THEN `the state of the exchange on the course` ex (`the course given how the first offer ended` ex (JUST other)) day
 
-GIVEN ex IS A `Exchange`
-      day IS A DATE
-GIVETH A BOOLEAN
-`a withdrawal and a changed acceptance tied and the new offer is unanswered on` MEANS
-    CONSIDER `the kind of answer that tied with a withdrawal on or before` ex day
-    WHEN NOTHING THEN FALSE
-    WHEN JUST kind THEN (kind EQUALS `an acceptance with changes`) AND (NOT (`an answer to the new offer reached the other side by` ex day))
-
-GIVEN ex IS A `Exchange`
-      day IS A DATE
+GIVEN `the answer in the other order` IS A MAYBE BOOLEAN
 GIVETH A MAYBE BOOLEAN
-`no binding and no contract in the tie of a withdrawal and a changed acceptance` MEANS
-    IF `a withdrawal and a changed acceptance tied and the new offer is unanswered on` ex day
+`no in a tie only where the other order says no too` MEANS
+    IF `the answer in the other order` EQUALS JUST FALSE
     THEN JUST FALSE
     ELSE NOTHING
+
+§ `What each question answers in a state`
+
+-- NOTHING before the offer reached the offeree, as for "is the offeror bound": the effect of an offer before it reaches the offeree is not encoded (fork F27).
+GIVEN state IS A `State of the exchange`
+GIVETH A MAYBE BOOLEAN
+`the offeree can accept in the state` MEANS
+    CONSIDER state
+    WHEN `no offer has yet reached the offeree` THEN NOTHING
+    OTHERWISE JUST (state EQUALS `the offer is open to the offeree`)
+
+-- While the offer is open: bound unless the binding was excluded (§ 145). Once it has ended otherwise than by a contract, the offer no longer binds. Once a contract has been made the offer is spent and § 145 says nothing of the contract: NOTHING. Before the offer reached the offeree: NOTHING.
+-- src:bgb-145:2 | Wer einem anderen die Schließung eines Vertrags anträgt, ist an den Antrag gebunden, es sei denn, dass er die Gebundenheit ausgeschlossen hat.
+@ref § 145 (src:bgb-145:2)
+GIVEN ex IS A `Exchange`
+      state IS A `State of the exchange`
+GIVETH A MAYBE BOOLEAN
+`the offeror is bound in the state` MEANS
+    CONSIDER state
+    WHEN `no offer has yet reached the offeree` THEN NOTHING
+    WHEN `the offer is open to the offeree` THEN JUST (`the offeror is bound by the offer unless the binding was excluded` (ex's `the offer`))
+    WHEN `a contract has been made on the offer` THEN NOTHING
+    WHEN `a contract has been made on the new offer` THEN NOTHING
+    OTHERWISE JUST FALSE
+
+GIVEN state IS A `State of the exchange`
+GIVETH A MAYBE BOOLEAN
+`the first offeror can accept the new offer in the state` MEANS
+    JUST (state EQUALS `a new offer is open to the first offeror`)
+
+GIVEN state IS A `State of the exchange`
+GIVETH A MAYBE BOOLEAN
+`a contract exists in the state` MEANS
+    JUST ((state EQUALS `a contract has been made on the offer`) OR (state EQUALS `a contract has been made on the new offer`))
+
+§ `The questions asked of a day`
 
 -- Can the offeree still accept the offer on a day? Yes exactly when the first offer counts as open on the day (fork F28); NOTHING before the offer reached the offeree, as for "is the offeror bound": the effect of an offer before it reaches the offeree is not encoded (fork F27).
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
@@ -457,11 +484,11 @@ GIVEN ex IS A `Exchange`
 GIVETH A MAYBE BOOLEAN
 `the offeree can still accept the offer on` MEANS
     CONSIDER `the state of the exchange on` ex day
-    WHEN NOTHING THEN `the offeree can accept in the tie of a withdrawal and an acceptance` ex day
-    WHEN JUST state THEN
-        CONSIDER state
-        WHEN `no offer has yet reached the offeree` THEN NOTHING
-        OTHERWISE JUST (state EQUALS `the offer is open to the offeree`)
+    WHEN JUST state THEN `the offeree can accept in the state` state
+    WHEN NOTHING THEN
+        CONSIDER `the state in the other order of a tie on` ex day
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST other THEN `no in a tie only where the other order says no too` (`the offeree can accept in the state` other)
 
 -- Is the offeror bound by the offer on a day? While the offer is open: yes unless the binding was excluded (§ 145). Once it has ended by lapse, refusal, withdrawal or the offeror's death or incapacity, the offer no longer binds.
 -- Once a contract has been made the offer is spent and § 145 says nothing of the contract: NOTHING. Before the offer reached the offeree: NOTHING.
@@ -472,14 +499,11 @@ GIVEN ex IS A `Exchange`
 GIVETH A MAYBE BOOLEAN
 `the offeror is bound by the offer on` MEANS
     CONSIDER `the state of the exchange on` ex day
-    WHEN NOTHING THEN `no binding and no contract in the tie of a withdrawal and a changed acceptance` ex day
-    WHEN JUST state THEN
-        CONSIDER state
-        WHEN `no offer has yet reached the offeree` THEN NOTHING
-        WHEN `the offer is open to the offeree` THEN JUST (`the offeror is bound by the offer unless the binding was excluded` (ex's `the offer`))
-        WHEN `a contract has been made on the offer` THEN NOTHING
-        WHEN `a contract has been made on the new offer` THEN NOTHING
-        OTHERWISE JUST FALSE
+    WHEN JUST state THEN `the offeror is bound in the state` ex state
+    WHEN NOTHING THEN
+        CONSIDER `the state in the other order of a tie on` ex day
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST other THEN `no in a tie only where the other order says no too` (`the offeror is bound in the state` ex other)
 
 -- Is the person who made the new offer bound by it on a day? While it is open: yes (§ 145), because the answer is taken not to have excluded being bound (fork F11).
 -- Before the new offer was made, and once it has ended or a contract has been made, § 145 does not apply to it: NOTHING.
@@ -495,7 +519,7 @@ GIVETH A MAYBE BOOLEAN
         IF state EQUALS `a new offer is open to the first offeror` THEN JUST TRUE ELSE NOTHING
 
 -- Can the first offeror still accept the new offer on a day? Yes exactly when the new offer counts as open on the day (fork F28).
--- NOTHING where the state is not known.
+-- NOTHING where the state is not known, except that in a tie the answer is no where no order leaves the new offer open (fork F14).
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
 @ref § 146 (src:bgb-146:2)
 GIVEN ex IS A `Exchange`
@@ -503,11 +527,14 @@ GIVEN ex IS A `Exchange`
 GIVETH A MAYBE BOOLEAN
 `the first offeror can still accept the new offer on` MEANS
     CONSIDER `the state of the exchange on` ex day
-    WHEN NOTHING THEN NOTHING
-    WHEN JUST state THEN JUST (state EQUALS `a new offer is open to the first offeror`)
+    WHEN JUST state THEN `the first offeror can accept the new offer in the state` state
+    WHEN NOTHING THEN
+        CONSIDER `the state in the other order of a tie on` ex day
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST other THEN `no in a tie only where the other order says no too` (`the first offeror can accept the new offer in the state` other)
 
 -- Is there a contract on a day? JUST TRUE from the day the contract was made on the first or the new offer, JUST FALSE otherwise.
--- NOTHING where the state is not known.
+-- NOTHING where the state is not known, except that in a tie the answer is no where no order gives a contract (fork F14).
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
 @ref § 146 (src:bgb-146:2)
 GIVEN ex IS A `Exchange`
@@ -515,8 +542,11 @@ GIVEN ex IS A `Exchange`
 GIVETH A MAYBE BOOLEAN
 `a contract exists on` MEANS
     CONSIDER `the state of the exchange on` ex day
-    WHEN NOTHING THEN `no binding and no contract in the tie of a withdrawal and a changed acceptance` ex day
-    WHEN JUST state THEN JUST ((state EQUALS `a contract has been made on the offer`) OR (state EQUALS `a contract has been made on the new offer`))
+    WHEN JUST state THEN `a contract exists in the state` state
+    WHEN NOTHING THEN
+        CONSIDER `the state in the other order of a tie on` ex day
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST other THEN `no in a tie only where the other order says no too` (`a contract exists in the state` other)
 
 -- The day the contract was made, on the first offer or on the new offer. NOTHING where no contract is made on these facts.
 -- src:bgb-146:2 | Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt oder wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.
@@ -567,7 +597,7 @@ GIVETH A MAYBE BOOLEAN
     WHEN JUST answer THEN
         CONSIDER answer's `the answer reached the other side on`
         WHEN NOTHING THEN NOTHING
-        WHEN JUST arrived THEN JUST (`the offeror had to tell the offeree that the answer was late` (ex's `the offer`) answer (ex's `the notice of lateness`))
+        WHEN JUST arrived THEN `the offeror had to tell the offeree that the answer was late` (ex's `the offer`) answer (ex's `the notice of lateness`)
 
 -- The last day on which the notice is still prompt: the day the answer reached the offeror plus the days that count as prompt, but only where § 149 sentence 1 puts the duty on the offeror: NOTHING where it does not (an acceptance in time, a rejection, a late answer not sent in time for regular carriage or that the offeror could not tell was sent in time), because the text sets no deadline there.
 -- src:bgb-149:2 | Ist eine dem Antragenden verspätet zugegangene Annahmeerklärung dergestalt abgesendet worden, dass sie bei regelmäßiger Beförderung ihm rechtzeitig zugegangen sein würde, und musste der Antragende dies erkennen, so hat er die Verspätung dem Annehmenden unverzüglich nach dem Empfang der Erklärung anzuzeigen, sofern es nicht schon vorher geschehen ist.
@@ -609,6 +639,6 @@ GIVETH A MAYBE BOOLEAN
                     CONSIDER end
                     WHEN `it was withdrawn` day THEN NOTHING
                     WHEN `the offeror died or lost capacity and the offer lapsed` day THEN NOTHING
-                    WHEN `a withdrawal and an answer came on one day` day THEN NOTHING
                     WHEN `a withdrawal and a rejection came on one day` day THEN NOTHING
+                    WHEN `the order of two events on one day is not known` day other THEN NOTHING
                     OTHERWISE `the answer makes a new offer` (ex's `the offer`) answer (ex's `the notice of lateness`)
