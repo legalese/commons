@@ -149,7 +149,8 @@ The same 128 rows were run on the unedited module and agree with the mirror.
 The kit's browser check (`tools/browser-check.mjs`, headless Chrome with outside hosts blocked, at width 390, in a light and a dark scheme) was run on the before and after pages of t2 and t5, the widest pictures: 4 pages.
 Every value of its verdict was true on all four: markers found, dark and light CSS paths work, no sideways page scroll at the width, one SVG visible per decision in each scheme, every wide picture has a scroll frame, banner visible in both, and no request beyond the file.
 It was not run on the pages of t1, t3, t4 and t6, and a person has not looked at any of the pages.
-Each of the twelve builds printed 34 `ok` receipt lines and no refusal; the receipts check what a page contains, not what it looks like.
+Each of the twelve builds printed 35 `ok` receipt lines and no refusal; the receipts check what a page contains, not what it looks like.
 The kit is `l4-ladder 0.2.1` and the pinned `l4` and `jl4-lsp` are prerelease `unstable-20261126-1be4053`, as for the row's own page (`../ladder/recipe.pinned.json`).
-`list-output.txt` and `build-output.txt` in each `ladder/` folder are the kit's logs, with the folder prefix of the machine replaced by `tweaks/`.
+The pages were rebuilt on 2026-12-04 with the same copy of the kit as the row's own page, to reword the licence statement; the pictures in them did not change.
+`list-output.txt` and `build-output.txt` in each `ladder/` folder are the kit's logs, written by a build and not committed, with the folder prefix of the machine replaced by `tweaks/`.
 The edits touch no file outside `tweaks/`; `../NOTES.md`, the fork register and `../encoding.json` are not updated for t2 and t3, because the register lines above are proposals.
