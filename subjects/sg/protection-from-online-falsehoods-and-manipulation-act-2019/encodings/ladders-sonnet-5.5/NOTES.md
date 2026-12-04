@@ -1086,5 +1086,5 @@ Word counts and deposit line numbers are as that table gave them; the build of t
 - Decisions: `pofma-s7.l4`, `pofma-s9.l4`, `pofma-s10.l4`, `pofma-s15.l4`, `pofma-s17.l4`, `pofma-s32.l4`, `pofma-s38.l4`, `pofma-s40.l4`.
 - Tests: `pofma-s7-tests.l4`, `pofma-s9-tests.l4`, `pofma-s10-tests.l4`, `pofma-s15-tests.l4`, `pofma-s17-tests.l4`, `pofma-s32-tests.l4`, `pofma-s38-tests.l4`, `pofma-s40-tests.l4`.
 - Scripts and metadata: `check.sh`, `fetch-main-l4.sh`, `srcrefs.py`, `encoding.json`, `SOURCE-LICENSE.md`.
-- The picture build: `ladder/` (`decisions.json`, `build.sh`, `make-recipe.py`, `recipe.md`, and the outputs `build.sh` writes) and `page/` (`pofma.html`, its manifest and its receipts).
+- The picture build: `ladder/` (`decisions.json`, `hand-fixes.md`, `build.sh`, `make-recipe.py`, `make-recipe-md.py`, `recipe.md`, `recipe.pinned.json`) and `page/` (`pofma.html`, its manifest and its receipts).
   `ladder/build.sh` makes `page/` from the eight key modules, `ladder/decisions.json` and the deposited text.

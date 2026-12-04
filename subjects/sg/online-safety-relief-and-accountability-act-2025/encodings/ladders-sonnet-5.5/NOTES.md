@@ -312,10 +312,10 @@ The SVG files that `draw` wrote are not filed in this folder; the committed page
 
 `ladder/` holds what builds the page: `decisions.json` (the captions, the provision lines, the intro and the quotation line numbers, written by a model), `build.sh` and `make-recipe.py` (scripts), `recipe.md` (the steps, each marked deterministic or model) and `recipe.pinned.json`.
 `page/osraa.html` is the built page, with its manifest and receipts: fourteen pictures, 35 quotations sliced from the deposit by line number, and 42 receipts, each marked ok (`page/osraa.receipts.json`).
-Two of the 42 record a check that did not run: the comparison of the kit's files with `MANIFEST.sha256`, because the kit folder used was a source checkout and not an installed kit, and the do-not-name list, which the recipe skips.
+Two of the 42 record a check that did not run: the comparison of the kit's files with `MANIFEST.sha256`, because the kit was run from the unpacked zip without being installed, which the receipt words as a source checkout, and the do-not-name list, which the recipe skips.
 The manifest records `l4-ladder 0.2.1`, renderer commit `cc6019c99351ab147c2e889d12b853e3da916af1` and the stamp `2026-12-01T00:00:00Z`, which is a value handed to the build and not the time of the last build.
 The pictures on the page are drawn with `l4` and `jl4-lsp` of prerelease `unstable-20261126-1be4053` (`ladder/recipe.pinned.json`), which are not the dev build and the main builds that `check.sh` runs; `check.sh` and the page build are separate runs.
-The browser check of the page (the kit's `tools/browser-check.mjs`) passed on 2026-12-04 at 390 and 1280 pixels, with every value of its verdict true both times; `page/osraa.manifest.json` records the later run, at width 1280 (`2026-12-04T13:05:36Z`, light and dark).
+The browser check of the page (the kit's `tools/browser-check.mjs`, run from the kit's source at `kit-rc6`; the zip does not carry it) passed on 2026-12-04 at 390 and 1280 pixels, with every value of its verdict true both times; `page/osraa.manifest.json` records the later run, at width 1280 (`2026-12-04T13:05:36Z`, light and dark).
 It tests the page's layout properties, not what a reader makes of the pictures (open question 7).
 `decisions.json` carries no `findings_file` because the row has no `findings.json`.
 
@@ -625,7 +625,7 @@ No `ASSUME`, no `REFUSE`, no section `GIVEN`.
 5. The matters the Act leaves to regulations (the prescribed connection in section 22, the prescribed manner and form of a report) are inside the supplied facts and are not in the deposit.
 6. No lawyer has read the encoding.
    A blind reading of 69 scenario cards and an adversarial review were run on 2026-12-01 by the lead of the job; their files are not in this row, and this folder was revised after them.
-7. What a reader makes of the pictures is not tested: the browser check of the page (the kit's `tools/browser-check.mjs`) passed on 2026-12-04 at 390 and 1280 pixels, and it tests the page's layout properties only.
+7. What a reader makes of the pictures is not tested: the browser check of the page (the kit's `tools/browser-check.mjs`, run from the kit's source at `kit-rc6`; the zip does not carry it) passed on 2026-12-04 at 390 and 1280 pixels, and it tests the page's layout properties only.
 8. Section 91: the companion question "May the victim bring civil proceedings against the administrator under section 91(5)?" (the duty in section 91(3), the standing in section 91(5)(a) and (b), and the defence of section 91(7)) is not encoded, and neither are the factors and Illustrations of section 91(4).
 9. Section 9: which meaning of "online harassment" applies for a Part other than 4, 5, 6, 11 and 12 is not given by section 3(1); the decision closes the combination route for them (fork F-OSRAA-10).
 10. Section 43: the decision takes no input for the recipient of the order, and section 4(2) is not encoded there (open question 3); section 45 (app removal order) has the same shape as section 44 and is not encoded.

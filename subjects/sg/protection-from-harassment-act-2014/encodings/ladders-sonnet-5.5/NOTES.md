@@ -574,13 +574,16 @@ srcrefs check: 919 src: lines, 165 runs, 55 locators, 0 problems
 
 ## Pictures
 
+This section records the first drawings of 2026-12-01.
+The pictures in the page are drawn by a later renderer, which wraps long labels; their sizes are in the section "Page" below.
+
 The eight decisions are named as plain questions in sentence case, in the wording of the key-provision list, because the page prints a decision's name as its card heading: `Is the conduct an offence under section 3?`, `May the court make a protection order against the respondent under section 12(2)?` and `May the court award enhanced damages under section 11A?`.
 `l4-ladder list` and `draw` accepted the question mark (measured 2026-12-01).
 Each `@desc` is one sentence whose subject is the same words as the decision's name, and the tests call the decisions by those names.
 
 `l4-ladder list` printed exactly one decision for each decision module, and `draw` wrote the pictures (light and dark SVG, a small page, a manifest) with the dev `jl4-lsp`.
 Sizes as drawn: `s3` 3521 x 311 px; `s12-2` 4496 x 311 px; `s11A` 6038 x 204 px.
-The tool draws one row and does not wrap a label, so the width follows the length of the Act's words in the labels; the labels were trimmed only of words that are not part of a condition.
+The tool as it then was drew one row and did not wrap a label, so the width followed the length of the Act's words in the labels; the labels were trimmed only of words that are not part of a condition.
 The text of every box was extracted from the light and the dark SVG of each picture (the two are identical) and compared with the decision's inputs: `s3` has seven boxes and a NOT mark, `s12-2` seven boxes, `s11A` six boxes and a NOT mark.
 The right-hand parts of each picture were also looked at as images (`s3` and `s12-2` from 1500 px, `s11A` from 4040 px); the left-hand parts were checked by their extracted text only.
 `s3` and `s12-2` draw the ORs as stacked fans, and the NOT leaf of `s3` and `s11A` draws as a box marked NOT before a small circle.
@@ -604,7 +607,7 @@ Sizes in the built page's manifest (`page/poha.manifest.json`, 2026-12-04): `s3`
 `page/poha.html` is built by `ladder/build.sh` from `ladder/decisions.json` (the captions, the provision lines, the intro and the quotation line numbers), the eight decision modules, `pha-s3-illustration-tests.l4` (the module of finding F1) and `findings.json`.
 The recipe (`ladder/recipe.pinned.json`) pins `l4` and `jl4-lsp` to the prerelease `unstable-20261126-1be4053`, which is not the target compiler of the encoding below: the tests and `check.sh` target `main`, and the pictures are drawn by the pinned prerelease build.
 The build of 2026-12-04 wrote 52 receipts (`page/poha.receipts.json`) and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
-Two receipts passed by skipping (the kit's file hashes, because the kit is a source checkout; the do-not-name list, because the recipe says skip).
+Two receipts passed by skipping (the kit's file hashes, because the kit was run from the unpacked zip without being installed, which the receipt words as a source checkout; the do-not-name list, because the recipe says skip).
 The build checks what the page contains and not what it looks like; the browser check was run on the build of 2026-12-04 at 390 and then at 1280 pixels, and every value of its verdict was true both times (the page's manifest records the later run).
 `ladder/recipe.md` records the steps and the versions pinned.
 
