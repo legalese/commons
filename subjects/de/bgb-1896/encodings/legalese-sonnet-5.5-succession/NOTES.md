@@ -500,6 +500,9 @@ The Voraus (§ 1932(1)) is a kind, not an amount: the household things and the w
 
 ## 7. Checks run
 
+On 2026-12-05 the integration run on the merged tree, which holds the bytes of this row as deposited, ran `check.sh` twice with one saved copy of the development build (sha256 `730474515ef363f14524baab6b2715f85200e62cd8b3d46878409f6e8e7c51d3`), against main 1.6.113 and against 1.6.98: 10 modules, 949 satisfied, 15 failed (the declared ones), 0 refused, every module the same on main, exit status 0 both times.
+It is later than the record runs quoted below, after which only the label saying who took one decision was reworded in comments, notes and the register.
+
 The two `check.sh` runs below, the timings and the mutation checks were made on 2026-12-05, after the third round of fixes and the change to the Voraus that followed it, in the worktree, with `JL4_LIBRARY_PATH` unset; no `.l4` file and not `check.sh` changed between those runs and the commit.
 `srcrefs.py`, the register validator and the scan of added lines were run on 2026-12-05 too, before the commit.
 The `l4` of both runs is a copy of the installed development build taken at the start of the record run, because the installed file can be replaced during a run; its sha256 is 730474515ef363f14524baab6b2715f85200e62cd8b3d46878409f6e8e7c51d3 (`encoding.json`, `L4_BIN`).

@@ -667,6 +667,8 @@ Nothing else in any `.l4` file changed: four lines differ, each only in the text
 Those four sentences were first checked by a probe through the seats (22 assertions on builds 98 and 112, all satisfied, with one deliberately wrong assertion added afterwards to show that the probe is evaluated; the probe is not part of the row).
 `check.sh` was then run on another machine with build 112 as "your l4", once against the newest `main` build of that day (1.6.113 (main, 96cbcca, 2026-12-03)) and once against build 98 (`L4_MAIN_BUILD=98`): 11 modules, 563 satisfied, 7 failed on the declared lines, 0 refused, every module "same", exit status 0.
 The development build on this machine was reinstalled on 2026-12-04, so the development-build runs above, of 2026-12-02, stand for the code of the `.l4` files and were not repeated.
+
+On 2026-12-05 the integration run on the merged tree, which holds the bytes of this row as deposited, ran `check.sh` twice with one saved copy of the development build (sha256 `730474515ef363f14524baab6b2715f85200e62cd8b3d46878409f6e8e7c51d3`), against main 1.6.113 and against 1.6.98: 11 modules, 563 satisfied, 7 failed (the declared ones), 0 refused, every module the same on main, exit status 0 both times.
 That run also printed `printf: write error: Broken pipe` lines from the `produced_output` function of `check.sh`, which closes its pipe early; they change no count, and they are left out below.
 
 ```
