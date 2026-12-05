@@ -86,7 +86,7 @@ The ones that matter most for a reader:
   The module reads it as how DBS recognises a merchant and who bears bad information, and answers as before.
   The other reading would leave no yuu Bonus certain anywhere.
 - `F-yuu-posting-month`: whether a purchase dated in one month and posted in the next counts toward the first month's S$800.
-  The module counts it, by transaction date.
+  Both are returned: the floor gives such a purchase the cl.7(a) tier alone, the ceiling treats it as the transaction month's.
 - `F-womans-cap-straddle`: how the per-transaction bonus of a purchase that crosses the Woman's S$1,000 cap is calculated.
   Both readings are returned: the floor shares the whole transaction's bonus in proportion to the dollars inside the cap, rounded down; the ceiling applies the formula to those dollars.
   They differ only on some crossing purchases.
@@ -136,8 +136,11 @@ Each of these is a choice this run made that a reader could reasonably make diff
     The reading taken is the one that pays more, and it is not returned as a floor and a ceiling.
     The other reading would leave no yuu Bonus certain at any merchant.
     The answers do not carry this open reading: no floor is lowered for it and no condition in `depends on` comes from it, so a reader of an answer cannot tell that it is open.
-14. `F-yuu-posting-month`: a yuu purchase counts toward the S$800 of its transaction month whenever it posts.
-    The 28,800-point cap is dated the same way, although cl.7 names no date basis for it.
+14. `F-yuu-posting-month` is answered as a floor and a ceiling, for the purchase asked about only; the month's other spend and merchants are the caller's figures, reckoned by transaction date.
+    The floor of a purchase that posts late is the cl.7(a) tier alone, even where the month's other spend already reaches S$800.
+    The floor of a purchase not yet posted assumes it posts inside its transaction month, so that floor can fall once it posts.
+    S$20 at foodpanda dated 31 October, on an October at S$790 with three merchants, is answered 540 yuu Points certain while unposted and 200 certain if it posts on 2 November; no condition in the answer names the assumption.
+    The 28,800-point cap is dated by transaction date, although cl.7 names no date basis for it.
 15. The Max Miles figures of the Trust page of 21 October stay as the ceiling of `F-trust-tier-additivity` although the page no longer carries them.
 
 ## 7. For a successor
@@ -186,7 +189,7 @@ The row is revised in place, as on 22 October: `docs/directory-conventions.md` s
 
 | document | editions | what changed | effect here |
 | --- | --- | --- | --- |
-| DBS yuu terms | 7 August to 30 October 2026 | a new cl.9 on merchant identification information from Minden; the old cl.9 is numbered 10 and later numbers did not move, so two consecutive clauses are numbered 10 | no answer changes; `F-yuu-merchant-data`; two functions renamed from `cl.9` to `cl.10` |
+| DBS yuu terms | 7 August to 30 October 2026 | a new cl.9 on merchant identification information from Minden; the old cl.9 is numbered 10 and later numbers did not move, so two consecutive clauses are numbered 10 | the new text changes no answer; `F-yuu-merchant-data`; two functions renamed from `cl.9` to `cl.10` |
 | DBS Woman's Card terms | 27 July to 5 November 2026 | Base and Bonus DBS Points are calculated for each transaction, and the Online bonus is then accumulated under the S$1,000 cap; cl.19(b) to (d) and cl.23(b) to (d) re-lettered; the code and description tables and the exclusions read the same | the Online bonus is rounded per purchase (Base and Overseas already were); a purchase crossing the cap is bracketed (`F-womans-cap-straddle`); sixteen assertions |
 | UOB PRVI Miles terms | Ver 3.4 (31 July) to Ver 3.6 (6 November 2026) | the Expedia "any other eligible products/services" row names "Activities" and no longer "Activities, Cars"; airport-lounge access terms changed; page breaks moved. The cl.1(ii) exclusions, the rates, cl.1(xi) and (xii), cl.4 and the Agoda perk read the same | no answer changes: neither the activities row nor the lounge terms are encoded |
 | Citi Visa discontinuation FAQ | June to November 2026 | the version line, and in Q2 the fee refund is credited to the "Citi Visa Card account" where it said "Citi Mastercard". Q4 reads the same and there is still no date | no answer changes |
@@ -198,12 +201,16 @@ The text extracted from the capture has the same digest as the page retrieved di
 
 **The yuu dating question.** `dbs-yuu.l4` dates both the S$800 and the 28,800-point cap by transaction date (`the yuu pot's date basis`).
 The second cl.10 dates Eligible Spend that way, cl.13 counts only posted transactions, and cl.7(b)(i) asks each calendar month for Eligible Spend "charged and posted".
+cl.15 says DBS is not responsible for a delay in posting "which may result in Cardmembers being ineligible for the Base or Bonus Rewards".
 Whether posting must also fall in the month was not recorded until now, although the 7 August edition had the same words; it is `F-yuu-posting-month`.
+Until this revision a purchase that posted in a later month than its transaction date was answered like any other; its floor is now the cl.7(a) tier alone, even where the month's other spend already reaches S$800.
+The floor of a purchase not yet posted (`Authorised but not posted`) assumes it posts inside its transaction month: it can carry the cl.7(b) rate, and falls to the cl.7(a) tier if the purchase then posts in a later month.
 
 **Checks, 2026-12-05.** `source/fetch.sh`: `ok` for all 30, exit 0.
-`L4=$HOME/.local/bin/l4 ./check.sh` with the default target: exit 0, 22 files, 878 assertions satisfied, 0 failed, 0 refused, 0 other errors, every module `same` on the `main` build (1.6.113, `96cbcca`, 2026-12-03).
+`L4=$HOME/.local/bin/l4 ./check.sh` with the default target: exit 0, 22 files, 889 assertions satisfied, 0 failed, 0 refused, 0 other errors, every module `same` on the `main` build (1.6.113, `96cbcca`, 2026-12-03).
 That `l4` prints `dev` for `--version`; it is a link into the cabal store dated 2026-12-04, and its provenance was not verified.
-The eighteen added assertions are in `dbs-womans.l4` (38 to 54) and `trust-freedom-miles.l4` (24 to 26); no other module's count moved, and no assertion held before this revision had its expected value changed.
+`L4_TARGET=unstable ./check.sh` with the `l4` of the prerelease `unstable-20261204-2a1e22b` (`legalese/prereleases`, `l4-ide` commit `2a1e22b`, digest matched against its `SHA256SUMS`): exit 0, 889 satisfied, the same counts on every module.
+The twenty-nine added assertions are in `dbs-womans.l4` (38 to 54), `dbs-yuu.l4` (73 to 84) and `trust-freedom-miles.l4` (24 to 26); no other module's count moved, and no assertion held before this revision had its expected value changed.
 All 38 earlier Woman's assertions hold under both the old and the new rounding, so they could not show the change.
 Nine of the sixteen new ones fail with the old month-total formula put back for both readings, and four fail if the floor is made to use the ceiling's formula.
 The three registers validate.

@@ -49,7 +49,10 @@ IMPORT fixtures
 --            merchant settlement date.
 --   cl.12    "1 yuu Point is equivalent to 0.5% cash rebate or 0.28 miles or more,
 --            depending on the redemption item".
---   cl.13    Only posted transactions count.
+--   cl.13    Only posted transactions count toward Eligible Spend.
+--   cl.15    DBS "shall not be responsible for any failure or delay in posting of
+--            sales transactions which may result in Cardmembers being ineligible
+--            for the Base or Bonus Rewards".
 --   cl.18    Supplementary-card spend counts toward the principal's Eligible Spend.
 --   cl.22    Foreign-currency spend counts at the posted Singapore-dollar amount.
 --   App.1    Per merchant: what earns no Base Rewards, no Bonus Rewards, or neither;
@@ -88,11 +91,17 @@ IMPORT fixtures
 --     Bonus would be certain anywhere. The module takes the first and answers a
 --     Bonus as it did before cl.9 was added. ASSUMED, NOT RULED.
 --   F-yuu-posting-month: cl.7(b)(i) asks "each calendar month" for Eligible Spend
---     "charged and posted"; the second cl.10 dates it by transaction date, and
---     cl.13 counts only posted transactions. Does a purchase whose transaction
---     date is in one month and which posts in the next still count toward the
---     first month's S$800? The module counts it, by transaction date. ASSUMED,
---     NOT RULED.
+--     "charged and posted"; the second cl.10 dates it by transaction date, cl.13
+--     counts only posted transactions, and cl.15 contemplates that a delay in
+--     posting may leave a Cardmember ineligible. Does a purchase whose
+--     transaction date is in one month and which posts in the next still belong
+--     to the first month for the cl.7(b) bonus? The module takes both: for such a
+--     purchase the floor is the cl.7(a) tier whatever the month's other spend,
+--     the ceiling treats it as the first month's, and the open reading is named.
+--     cl.7(a) asks no monthly minimum, so the floor keeps it. The bracket reaches
+--     only the purchase asked about: the month's other spend and merchants arrive
+--     as figures, which the caller reckons by transaction date. ASSUMED, NOT
+--     RULED.
 -- ===========================================================================
 
 
@@ -423,6 +432,27 @@ GIVETH A BOOLEAN
     AND (`the number of Participating Merchants among` (`the Participating Merchants with this purchase` p m)) AT LEAST `the number of Participating Merchants required under cl.7(b)`
 
 
+-- F-yuu-posting-month. `date charged` stands for the transaction date, which
+-- the second cl.10 defines as the merchant settlement date.
+GIVEN p IS A Purchase
+GIVETH A BOOLEAN
+`the purchase posts after the calendar month of its transaction date` p MEANS
+    p's `posting status` EQUALS `Posted to the account`
+    AND Month (p's `date posted`) GREATER THAN Month (p's `date charged`)
+
+-- The cl.7(b) rate is certain only if the minimum is met with the purchase and
+-- the purchase belongs to that month on both readings. On the narrower one, a
+-- purchase that posts in a later month neither counts toward the S$800 nor takes
+-- that month's cl.7(b) rate. A purchase not yet posted is taken to post inside
+-- its transaction month, so the floor given for it can fall once it posts.
+GIVEN p IS A Purchase
+      m IS A `yuu month`
+GIVETH A BOOLEAN
+`the cl.7(b) rate is certain on` p `in the month` m MEANS
+    `the Minimum Spend Requirement is met with` p `in the month` m
+    AND NOT (`the purchase posts after the calendar month of its transaction date` p)
+
+
 §§ `The points on one purchase`
 
 -- The Bonus Points at a per-S$1 rate, limited by the room under the monthly cap.
@@ -476,14 +506,16 @@ GIVETH AN `Earn answer`
 `yuu answer from the points under both readings` c p m MEANS
     `an answer for` c `in` `yuu Points` `of` (`the yuu certain points` c p m) `to` (`the yuu best points` c p m) `wanting` (`the yuu Bonus Points wanted at` (`the yuu Bonus Points per S$1 when (a) and (b) add on` p) `on` c p) `at` (JUST `the miles at least per yuu Point`) `excluded` FALSE `drawing on` `yuu bonus` `depending on` (`yuu conditions for` c p m) `per` "DBS yuu T&C cl.6, cl.7, cl.12, Appendix 1"
 
--- The certain points: the lower of the two readings if the minimum is already
--- met with this purchase; the cl.7(a) tier alone otherwise.
+-- The certain points: the lower of the two readings of F-yuu-stack if the cl.7(b)
+-- rate is certain (the minimum is met with this purchase, and it posts in its
+-- transaction month or has not posted: F-yuu-posting-month); the cl.7(a) tier
+-- alone otherwise.
 GIVEN c IS A Card
       p IS A Purchase
       m IS A `yuu month`
 GIVETH A NUMBER
 `the yuu certain points` c p m MEANS
-    IF `the Minimum Spend Requirement is met with` p `in the month` m
+    IF `the cl.7(b) rate is certain on` p `in the month` m
     THEN min (`the yuu Points at a Bonus rate of` (`the yuu Bonus Points per S$1 when (a) and (b) add on` p) `on` c p `in the month` m) (`the yuu Points at a Bonus rate of` (`the yuu Bonus Points per S$1 when (b) replaces (a) on` p) `on` c p `in the month` m)
     ELSE `the yuu Points at a Bonus rate of` (`the yuu cl.7(a) Bonus Points per S$1 on` p) `on` c p `in the month` m
 
@@ -610,6 +642,25 @@ GIVETH A `yuu month`
 #ASSERT `the Minimum Spend Requirement is met with` `S$20 at foodpanda` `a yuu month at S$790 with three merchants`
 #ASSERT NOT (`the Minimum Spend Requirement is met with` `S$10 at Cold Storage` `a yuu month at S$790 with three merchants`)
 #ASSERT NOT (`the Minimum Spend Requirement is met with` `S$20 at foodpanda` `a fresh yuu month`)
+
+-- F-yuu-posting-month: the same S$20 with a transaction date of 31 October, posted on 2 November, on October at S$790 with
+-- three merchants. Floor: not October's for cl.7(b), so cl.7(a) alone: 20 + 9 x 20 = 200. Ceiling: 720.
+`S$20 at foodpanda dated 31 October and posted 2 November` MEANS `purchase posted on` (`purchase charged on` `S$20 at foodpanda` (Date 31 10 2026)) (Date 2 11 2026)
+`a yuu month at S$800 with three merchants` MEANS `a yuu month with` 800 `of Eligible Spend, merchants` (LIST `Cold Storage`, `Giant`, `Guardian`) `and` 0 `bonus yuu Points`
+#ASSERT `the purchase posts after the calendar month of its transaction date` `S$20 at foodpanda dated 31 October and posted 2 November`
+#ASSERT NOT (`the purchase posts after the calendar month of its transaction date` `S$20 at foodpanda`)
+#ASSERT `the purchase posts after the calendar month of its transaction date` (`purchase posted on` (`purchase charged on` `S$20 at foodpanda` (Date 31 12 2026)) (Date 2 1 2027))
+#ASSERT NOT (`the purchase posts after the calendar month of its transaction date` (`purchase with status` `S$20 at foodpanda dated 31 October and posted 2 November` `Authorised but not posted`))
+#ASSERT (`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` `a yuu month at S$790 with three merchants`)'s `units certain` EQUALS 200
+#ASSERT (`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` `a yuu month at S$790 with three merchants`)'s `units at best` EQUALS 720
+#ASSERT elem `A reading of the text is open (see the fork register)` ((`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` `a yuu month at S$790 with three merchants`)'s `depends on`)
+#ASSERT NOT (elem `yuu: S$800 of Eligible Spend and four Participating Merchants by month end` ((`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` `a yuu month at S$790 with three merchants`)'s `depends on`))
+-- ... posted on 31 October itself, it counts on both readings: the floor is 540.
+#ASSERT (`DBS yuu earns on` `the yuu Visa` (`purchase posted on` `S$20 at foodpanda dated 31 October and posted 2 November` (Date 31 10 2026)) `a yuu month at S$790 with three merchants`)'s `units certain` EQUALS 540
+-- ... and where the month's other spend already reaches S$800, the floor is still cl.7(a) alone: 200.
+#ASSERT (`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` `a yuu month at S$800 with three merchants`)'s `units certain` EQUALS 200
+-- ... on a month at S$500, short even with this purchase, the ceiling waits on the month-end condition, which is named.
+#ASSERT elem `yuu: S$800 of Eligible Spend and four Participating Merchants by month end` ((`DBS yuu earns on` `the yuu Visa` `S$20 at foodpanda dated 31 October and posted 2 November` (`a yuu month with` 500 `of Eligible Spend, merchants` (LIST `Cold Storage`, `Giant`, `Guardian`) `and` 0 `bonus yuu Points`))'s `depends on`)
 
 -- cl.7: the cap, 28,800 Bonus Points a month. With 28,700 earned, S$100 at Giant earns Base 100 + the 100 of room = 200.
 #ASSERT (`DBS yuu earns on` `the yuu Visa` `S$100 at Giant` (`a yuu month with` 100 `of Eligible Spend, merchants` (LIST `Giant`) `and` 28700 `bonus yuu Points`))'s `units certain` EQUALS 200
