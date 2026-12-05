@@ -1,0 +1,1585 @@
+IMPORT prelude
+IMPORT `er-nouns`
+IMPORT `er-law-lines`
+IMPORT `er-law-remote`
+IMPORT `er-law-spouse`
+IMPORT `er-law-estate`
+IMPORT `er-seat`
+
+-- Independent test file for BGB sections 1924 to 1936 (statutory succession).
+-- Written by a separate author from the German text of the shared source bundle, with every expected value fixed by hand before this encoding was opened; only the names of the functions, records and constructors were read here.
+-- Each scenario below has an id (A01, B07, ...) that is the id of the hand-worked scenario; the comment names the sections that decide it.
+-- Tags: B = decided by the text of sections 1924 to 1936; R = rests on a rule outside that text (recalled, not in the bundle); RS = the text can be read another way.
+-- An assertion that fails is a disagreement between two readings and is left failing.
+-- Shares are exact fractions of the whole estate. A person not listed in an expectation takes 0, and the check also fails if anyone not listed takes a share.
+-- Target compiler: main (build 98 or later). Dates are not used.
+
+§ `Helpers: building a family tree and comparing answers`
+
+DECLARE `Expected` HAS
+    `who`     IS A STRING
+    `part`    IS A NUMBER
+
+GIVEN w IS A STRING, n IS A NUMBER, d IS A NUMBER
+GIVETH AN `Expected`
+t_ex MEANS `Expected` WITH `who` IS w, `part` IS n DIVIDED BY d
+
+GIVEN nm IS A STRING
+GIVETH A `Person`
+t_liv MEANS `Person` WITH `name` IS nm, `standing` IS `Living`, `children` IS EMPTY
+
+GIVEN nm IS A STRING, ks IS A LIST OF `Person`
+GIVETH A `Person`
+t_livk MEANS `Person` WITH `name` IS nm, `standing` IS `Living`, `children` IS ks
+
+GIVEN nm IS A STRING, ks IS A LIST OF `Person`
+GIVETH A `Person`
+t_ded MEANS `Person` WITH `name` IS nm, `standing` IS `Died before the death`, `children` IS ks
+
+GIVEN nm IS A STRING, ks IS A LIST OF `Person`
+GIVETH A `Person`
+t_fell MEANS `Person` WITH `name` IS nm, `standing` IS `Fell away and his line steps in`, `children` IS ks
+
+GIVEN g IS A NUMBER, p IS A `Person`
+GIVETH A `Remote ancestor`
+t_ra MEANS `Remote ancestor` WITH `generations above the decedent` IS g, `the ancestor` IS p
+
+GIVEN
+    cs IS A LIST OF `Person`
+    ps IS A LIST OF `Person`
+    gs1 IS A LIST OF `Person`
+    gs2 IS A LIST OF `Person`
+    rs IS A LIST OF `Remote ancestor`
+GIVETH A `Family of the decedent`
+t_fam MEANS `Family of the decedent` WITH `children of the decedent` IS cs, `parents` IS ps, `grandparents on one side` IS gs1, `grandparents on the other side` IS gs2, `remote ancestors` IS rs
+
+GIVEN k IS A `Survivor kind`, nm IS A STRING, rg IS A `Property regime`, fa IS A BOOLEAN, dm IS A BOOLEAN, da IS A BOOLEAN, ac IS A BOOLEAN, aa IS A BOOLEAN
+GIVETH A `Survivor`
+t_surv MEANS `Survivor` WITH `kind` IS k, `name` IS nm, `regime` IS rg, `fell away` IS fa, `divorce conditions were met` IS dm, `decedent applied for or agreed to divorce` IS da, `decedent could apply to annul` IS ac, `decedent applied to annul` IS aa
+
+t_nosurv MEANS t_surv `No spouse or partner` "nobody" `another regime` FALSE FALSE FALSE FALSE FALSE
+
+t_domBY MEANS `in a Land` "Bayern"
+t_domNA MEANS `not ascertainable`
+
+-- The answer is the list of shares with exactly the expected total for every listed person, shares adding up to 1, and nobody unlisted holding a share.
+GIVEN ms IS A MAYBE (LIST OF `Share`), want IS A LIST OF `Expected`
+GIVETH A BOOLEAN
+`the shares are exactly` MEANS
+    CONSIDER ms
+    WHEN NOTHING THEN FALSE
+    WHEN JUST sh THEN
+            (all (GIVEN e YIELD `the total of the shares of` (e's `who`) sh EQUALS e's `part`) want)
+        AND (`the sum of the shares` sh EQUALS 1)
+        AND (all (GIVEN s YIELD elem (s's `heir`) (map (GIVEN e YIELD e's `who`) want)) sh)
+
+-- The sum of the shares whose basis is the spouse.
+GIVEN ms IS A MAYBE (LIST OF `Share`)
+GIVETH A MAYBE NUMBER
+`the spouse part` MEANS
+    CONSIDER ms
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST sh THEN JUST (`the sum of the shares` (filter (GIVEN s YIELD s's `basis` EQUALS `the spouse`) sh))
+
+-- The separate shares (portions) of one person, as a list of parts, compared without regard to order.
+GIVEN who IS A STRING, ms IS A MAYBE (LIST OF `Share`), want IS A LIST OF NUMBER
+GIVETH A BOOLEAN
+`the separate parts are` MEANS
+    CONSIDER ms
+    WHEN NOTHING THEN FALSE
+    WHEN JUST sh THEN
+        LET got MEANS map (GIVEN s YIELD s's `part`) (`the separate shares of` who sh)
+        IN     (count got EQUALS count want)
+           AND (all (GIVEN x YIELD elem x got) want)
+           AND (all (GIVEN x YIELD elem x want) got)
+
+GIVEN fm IS A `Family of the decedent`, k IS A NUMBER
+GIVETH A BOOLEAN
+`the order called is` MEANS
+    CONSIDER `the first order with an heir` fm
+    WHEN NOTHING THEN FALSE
+    WHEN JUST o THEN o EQUALS k
+
+GIVEN fm IS A `Family of the decedent`
+GIVETH A BOOLEAN
+`no order has an heir` MEANS
+    CONSIDER `the first order with an heir` fm
+    WHEN NOTHING THEN TRUE
+    WHEN JUST o THEN FALSE
+
+GIVEN mv IS A MAYBE `Voraus`
+GIVETH A STRING
+`the Voraus category` MEANS
+    CONSIDER mv
+    WHEN NOTHING THEN "NO ANSWER"
+    WHEN JUST v THEN
+        CONSIDER v
+        WHEN `the household things and the wedding gifts` THEN "FULL"
+        WHEN `the household things the survivor needs for an appropriate household` THEN "LIMITED"
+        WHEN `none because the survivor is the sole heir` THEN "NONE"
+        WHEN `none because the survivor is not an heir` THEN "NONE"
+
+GIVEN who IS A STRING, fm IS A `Family of the decedent`, sv IS A `Survivor`, d1 IS A `Where the decedent lived`, d2 IS A `Where the decedent lived`, n IS A NUMBER, d IS A NUMBER
+GIVETH A BOOLEAN
+`the increase is` MEANS
+    CONSIDER `by how much was my share increased` who fm sv d1 d2
+    WHEN NOTHING THEN FALSE
+    WHEN JUST x THEN x EQUALS n DIVIDED BY d
+
+
+§ `A. First order (section 1924), no spouse`
+
+-- A01 [B] 1924(1): one child
+`A01 family` MEANS t_fam (LIST (t_liv "C1")) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 1))
+#ASSERT `the order called is` `A01 family` 1
+
+-- A02 [B] 1924(4): three children
+`A02 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3")) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 3), (t_ex "C2" 1 3), (t_ex "C3" 1 3))
+#ASSERT `the order called is` `A02 family` 1
+
+-- A03 [B] 1924(2): a living child excludes his own child
+`A03 family` MEANS t_fam (LIST (t_livk "C1" (LIST (t_liv "G1"))), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "C2" 1 2), (t_ex "G1" 0 1))
+#ASSERT `the order called is` `A03 family` 1
+
+-- A04 [B] 1924(3),(4): dead child with two living children
+`A04 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"), (t_liv "G2")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "G1" 1 4), (t_ex "G2" 1 4))
+#ASSERT `the order called is` `A04 family` 1
+
+-- A05 [B] 1924(3): dead child with one living child
+`A05 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "G1" 1 2))
+#ASSERT `the order called is` `A05 family` 1
+
+-- A06 [B] 1924(3): dead child with no living descendant is no stem
+`A06 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_ded "C3" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "C2" 1 2), (t_ex "C3" 0 1))
+#ASSERT `the order called is` `A06 family` 1
+
+-- A07 [B] 1924(2)-(4): three generations, predeceased child, grandchildren
+`A07 family` MEANS t_fam (LIST (t_ded "A" (LIST (t_liv "A1"), (t_ded "A2" (LIST (t_liv "A2a"), (t_liv "A2b"))))), (t_liv "B"), (t_ded "C" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A07 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "B" 1 2), (t_ex "A1" 1 4), (t_ex "A2a" 1 8), (t_ex "A2b" 1 8))
+#ASSERT `the order called is` `A07 family` 1
+
+-- A08 [B] 1924(3): three generations, third stem
+`A08 family` MEANS t_fam (LIST (t_ded "A" (LIST (t_liv "A1"), (t_ded "A2" (LIST (t_liv "A2a"), (t_liv "A2b"))))), (t_liv "B"), (t_ded "C" (LIST (t_liv "C1x")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A08 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "B" 1 3), (t_ex "A1" 1 6), (t_ex "A2a" 1 12), (t_ex "A2b" 1 12), (t_ex "C1x" 1 3))
+#ASSERT `the order called is` `A08 family` 1
+
+-- A09 [B] 1924(3) depth: depth three, only descendant at the bottom
+`A09 family` MEANS t_fam (LIST (t_ded "C" (LIST (t_ded "G" (LIST (t_liv "K")))))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A09 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "K" 1 1))
+#ASSERT `the order called is` `A09 family` 1
+
+-- A10 [B] 1924(3) depth: depth four stem beside a living child
+`A10 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_ded "G" (LIST (t_ded "K" (LIST (t_liv "L")))))))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A10 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "L" 1 2))
+#ASSERT `the order called is` `A10 family` 1
+
+-- A11 [B] 1924(3),(4): stem splits twice
+`A11 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"), (t_ded "G2" (LIST (t_liv "K1"), (t_liv "K2"), (t_liv "K3")))))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A11 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "G1" 1 4), (t_ex "K1" 1 12), (t_ex "K2" 1 12), (t_ex "K3" 1 12))
+#ASSERT `the order called is` `A11 family` 1
+
+-- A12 [B] 1924(3): dead child whose only child is dead childless
+`A12 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_ded "G" EMPTY)))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A12 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 1))
+#ASSERT `the order called is` `A12 family` 1
+
+-- A13 [B] 1924(4): five children
+`A13 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3"), (t_liv "C4"), (t_liv "C5")) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A13 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 5), (t_ex "C2" 1 5), (t_ex "C3" 1 5), (t_ex "C4" 1 5), (t_ex "C5" 1 5))
+#ASSERT `the order called is` `A13 family` 1
+
+-- A14 [B] 1924(3),(4): two dead children, stems of one and three
+`A14 family` MEANS t_fam (LIST (t_ded "C1" (LIST (t_liv "G1"))), (t_ded "C2" (LIST (t_liv "H1"), (t_liv "H2"), (t_liv "H3")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A14 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "G1" 1 2), (t_ex "H1" 1 6), (t_ex "H2" 1 6), (t_ex "H3" 1 6))
+#ASSERT `the order called is` `A14 family` 1
+
+-- A15 [B] 1924(3),(4): four children, three live stems
+`A15 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"))), (t_ded "C3" (LIST (t_liv "H1"), (t_liv "H2"))), (t_ded "C4" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A15 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 3), (t_ex "G1" 1 3), (t_ex "H1" 1 6), (t_ex "H2" 1 6))
+#ASSERT `the order called is` `A15 family` 1
+
+-- A16 [B] 1930, 1925(2): first order empty, parents inherit
+`A16 family` MEANS t_fam (LIST (t_ded "C1" EMPTY), (t_ded "C2" EMPTY)) (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `A16 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `A16 family` 2
+
+
+§ `B. Second order (section 1925), no spouse`
+
+-- B01 [B] 1925(2): both parents alive, no siblings
+`B01 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `B01 family` 2
+
+-- B02 [B] 1925(2): parents alive exclude siblings
+`B02 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_livk "M" (LIST (t_liv "S1"), (t_liv "S2")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2), (t_ex "S1" 0 1), (t_ex "S2" 0 1))
+#ASSERT `the order called is` `B02 family` 2
+
+-- B03 [B] 1925(3) s.2: father alive, mother dead without descendants
+`B03 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" EMPTY)) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 1))
+#ASSERT `the order called is` `B03 family` 2
+
+-- B04 [B] 1925(3) s.1: mother alive, father dead leaving a full sibling
+`B04 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"))), (t_livk "M" (LIST (t_liv "S")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "M" 1 2), (t_ex "S" 1 2))
+#ASSERT `the order called is` `B04 family` 2
+
+-- B05 [B] 1925(3) s.1, 1924(4): father alive, mother dead leaving two full siblings
+`B05 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_ded "M" (LIST (t_liv "S1"), (t_liv "S2")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "S1" 1 4), (t_ex "S2" 1 4))
+#ASSERT `the order called is` `B05 family` 2
+
+-- B06 [B] 1925(3) s.1: mother alive, father dead leaving a half-sibling
+`B06 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "H"))), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "M" 1 2), (t_ex "H" 1 2))
+#ASSERT `the order called is` `B06 family` 2
+
+-- B07 [B] 1925(3), 1927: both parents dead, two full siblings
+`B07 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_ded "M" (LIST (t_liv "S1"), (t_liv "S2")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B07 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S1" 1 2), (t_ex "S2" 1 2))
+#ASSERT `the order called is` `B07 family` 2
+#ASSERT `the separate parts are` "S1" (`who inherits and in what shares` `B07 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+#ASSERT `the separate parts are` "S2" (`who inherits and in what shares` `B07 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- B08 [B] 1925(3), 1927: both parents dead, full sibling and paternal half-sibling
+`B08 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"), (t_liv "H"))), (t_ded "M" (LIST (t_liv "S")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B08 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S" 3 4), (t_ex "H" 1 4))
+#ASSERT `the order called is` `B08 family` 2
+#ASSERT `the separate parts are` "S" (`who inherits and in what shares` `B08 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 2))
+#ASSERT `the separate parts are` "H" (`who inherits and in what shares` `B08 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4))
+
+-- B09 [B] 1925(3),1924(3): both parents dead, one full sibling dead leaving a nephew
+`B09 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S1" (LIST (t_liv "N"))), (t_liv "S2"))), (t_ded "M" (LIST (t_ded "S1" (LIST (t_liv "N"))), (t_liv "S2")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B09 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "N" 1 2), (t_ex "S2" 1 2))
+#ASSERT `the order called is` `B09 family` 2
+#ASSERT `the separate parts are` "N" (`who inherits and in what shares` `B09 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+#ASSERT `the separate parts are` "S2" (`who inherits and in what shares` `B09 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- B10 [B,RS] 1925(3) s.2: both parents dead, only the father has descendants
+`B10 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"))), (t_ded "M" EMPTY)) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B10 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S" 1 1))
+#ASSERT `the order called is` `B10 family` 2
+
+-- B11 [B] 1925(3): father alive, mother dead, her descendant a nephew
+`B11 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" (LIST (t_ded "S" (LIST (t_liv "N")))))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B11 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "N" 1 2))
+#ASSERT `the order called is` `B11 family` 2
+
+-- B13 [B] 1925(3), 1927: full sibling, paternal and maternal half-siblings
+`B13 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_ded "M" (LIST (t_liv "S1"), (t_liv "S3")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B13 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S1" 1 2), (t_ex "S2" 1 4), (t_ex "S3" 1 4))
+#ASSERT `the order called is` `B13 family` 2
+#ASSERT `the separate parts are` "S1" (`who inherits and in what shares` `B13 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+#ASSERT `the separate parts are` "S2" (`who inherits and in what shares` `B13 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4))
+#ASSERT `the separate parts are` "S3" (`who inherits and in what shares` `B13 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4))
+
+-- B14 [B] 1925(3), 1924(3): full sibling and a dead half-sibling leaving two children
+`B14 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S1"), (t_ded "S2" (LIST (t_liv "X"), (t_liv "Y"))))), (t_ded "M" (LIST (t_liv "S1")))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B14 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S1" 3 4), (t_ex "X" 1 8), (t_ex "Y" 1 8))
+#ASSERT `the order called is` `B14 family` 2
+#ASSERT `the separate parts are` "S1" (`who inherits and in what shares` `B14 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 2))
+#ASSERT `the separate parts are` "X" (`who inherits and in what shares` `B14 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 8))
+#ASSERT `the separate parts are` "Y" (`who inherits and in what shares` `B14 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 8))
+
+-- B15 [B] 1925(3) s.2: mother dead, her only descendant dead childless
+`B15 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" (LIST (t_ded "S" EMPTY)))) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B15 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 1))
+#ASSERT `the order called is` `B15 family` 2
+
+-- B16 [B] 1925(2): living parents exclude half-sibling and nephew
+`B16 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_livk "H" (LIST (t_liv "N"))))), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `B16 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2), (t_ex "H" 0 1), (t_ex "N" 0 1))
+#ASSERT `the order called is` `B16 family` 2
+
+
+§ `C. Third order (section 1926), no spouse`
+
+-- C01 [B] 1926(2): four grandparents alive
+`C01 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OpaP" 1 4), (t_ex "OmaP" 1 4), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C01 family` 3
+
+-- C02 [B] 1926(3) s.2: paternal grandfather dead childless
+`C02 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaP" 1 2), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C02 family` 3
+
+-- C03 [B] 1926(3) s.1: paternal grandfather dead leaving an aunt
+`C03 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au"))), (t_livk "OmaP" (LIST (t_liv "Au")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaP" 1 4), (t_ex "Au" 1 4), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C03 family` 3
+
+-- C04 [B] 1926(4): paternal pair dead without descendants
+`C04 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OpaM" 1 2), (t_ex "OmaM" 1 2))
+#ASSERT `the order called is` `C04 family` 3
+
+-- C05 [B] 1926(3): paternal pair dead leaving an uncle
+`C05 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "U"))), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "U" 1 2), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C05 family` 3
+#ASSERT `the separate parts are` "U" (`who inherits and in what shares` `C05 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- C06 [B] 1926(3): paternal pair dead leaving an uncle, maternal grandfather dead childless
+`C06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "U"))), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "U" 1 2), (t_ex "OmaM" 1 2))
+#ASSERT `the order called is` `C06 family` 3
+
+-- C07 [B] 1926(5),1924: paternal pair dead, uncle dead leaving two cousins
+`C07 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "X"), (t_liv "Y"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "X"), (t_liv "Y")))))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C07 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "X" 1 4), (t_ex "Y" 1 4), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C07 family` 3
+
+-- C08 [B] 1926(3),(5): grandfather dead, aunt and dead uncle with two children
+`C08 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au"), (t_ded "Un" (LIST (t_liv "Ca"), (t_liv "Cb"))))), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C08 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaP" 1 4), (t_ex "Au" 1 8), (t_ex "Ca" 1 16), (t_ex "Cb" 1 16), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C08 family` 3
+
+-- C09 [B] 1926(3), 1927: uncle and half-uncle (one person in two stems)
+`C09 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "U1"), (t_liv "H"))), (t_ded "OmaP" (LIST (t_liv "U1")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C09 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "U1" 3 8), (t_ex "H" 1 8), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `C09 family` 3
+#ASSERT `the separate parts are` "U1" (`who inherits and in what shares` `C09 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 8), (1 DIVIDED BY 4))
+#ASSERT `the separate parts are` "H" (`who inherits and in what shares` `C09 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 8))
+
+-- C10 [B] 1926(3),(4): one grandmother alive, all other lines empty
+`C10 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C10 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaM" 1 1))
+#ASSERT `the order called is` `C10 family` 3
+
+-- C11 [B] 1926(5): no grandparent alive, one cousin on each side
+`C11 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "X"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "X")))))) (LIST (t_ded "OpaM" (LIST (t_ded "A" (LIST (t_liv "Y"))))), (t_ded "OmaM" (LIST (t_ded "A" (LIST (t_liv "Y")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C11 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "X" 1 2), (t_ex "Y" 1 2))
+#ASSERT `the order called is` `C11 family` 3
+
+-- C12 [B] 1926(5), 1927: no grandparent alive, three cousins against one (per stem, not per head)
+`C12 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "X1"), (t_liv "X2"), (t_liv "X3"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "X1"), (t_liv "X2"), (t_liv "X3")))))) (LIST (t_ded "OpaM" (LIST (t_ded "A" (LIST (t_liv "Y"))))), (t_ded "OmaM" (LIST (t_ded "A" (LIST (t_liv "Y")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C12 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "X1" 1 6), (t_ex "X2" 1 6), (t_ex "X3" 1 6), (t_ex "Y" 1 2))
+#ASSERT `the order called is` `C12 family` 3
+#ASSERT `the separate parts are` "X1" (`who inherits and in what shares` `C12 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 12), (1 DIVIDED BY 12))
+#ASSERT `the separate parts are` "X2" (`who inherits and in what shares` `C12 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 12), (1 DIVIDED BY 12))
+#ASSERT `the separate parts are` "X3" (`who inherits and in what shares` `C12 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 12), (1 DIVIDED BY 12))
+#ASSERT `the separate parts are` "Y" (`who inherits and in what shares` `C12 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- C13 [B] 1926(3): one survivor in each pair
+`C13 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C13 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OpaP" 1 2), (t_ex "OmaM" 1 2))
+#ASSERT `the order called is` `C13 family` 3
+
+-- C14 [B] 1926(3), 1927: paternal grandfather alive, grandmother dead leaving an uncle; maternal pair dead leaving an aunt
+`C14 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_liv "U"))), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_ded "OpaM" (LIST (t_liv "A"))), (t_ded "OmaM" (LIST (t_liv "A")))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C14 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OpaP" 1 4), (t_ex "U" 1 4), (t_ex "A" 1 2))
+#ASSERT `the order called is` `C14 family` 3
+#ASSERT `the separate parts are` "A" (`who inherits and in what shares` `C14 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- C15 [B] 1926(3): maternal grandfather dead leaving two aunts, grandmother alive
+`C15 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_ded "OpaM" (LIST (t_liv "Au1"), (t_liv "Au2"))), (t_livk "OmaM" (LIST (t_liv "Au1"), (t_liv "Au2")))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C15 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OpaP" 1 4), (t_ex "OmaP" 1 4), (t_ex "OmaM" 1 4), (t_ex "Au1" 1 8), (t_ex "Au2" 1 8))
+#ASSERT `the order called is` `C15 family` 3
+
+-- C16 [B] 1926(3),(4): only a maternal grandmother alive, her dead husband leaves an aunt
+`C16 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_liv "Au"))), (t_livk "OmaM" (LIST (t_liv "Au")))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `C16 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaM" 1 2), (t_ex "Au" 1 2))
+#ASSERT `the order called is` `C16 family` 3
+
+
+§ `D. One person in several stems (section 1927)`
+
+-- D01 [B] 1927: double cousin through both grandparent pairs
+`D01 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "Au" (LIST (t_liv "Z"))))), (t_ded "OmaP" (LIST (t_ded "Au" (LIST (t_liv "Z")))))) (LIST (t_ded "OpaM" (LIST (t_ded "Un" (LIST (t_liv "Z"))))), (t_ded "OmaM" (LIST (t_ded "Un" (LIST (t_liv "Z")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `D01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "Z" 1 1))
+#ASSERT `the order called is` `D01 family` 3
+
+
+§ `E. Fourth and further orders (sections 1928, 1929), no spouse`
+
+-- E01 [B] 1928(2): three great-grandparents alive, in different lines
+`E01 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")), (t_ra 3 (t_ded "UG2" EMPTY)), (t_ra 3 (t_liv "UG3")), (t_ra 3 (t_ded "UG4" EMPTY)), (t_ra 3 (t_ded "UG5" EMPTY)), (t_ra 3 (t_ded "UG6" EMPTY)), (t_ra 3 (t_liv "UG7")), (t_ra 3 (t_ded "UG8" EMPTY)))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UG1" 1 3), (t_ex "UG3" 1 3), (t_ex "UG7" 1 3))
+#ASSERT `the order called is` `E01 family` 4
+
+-- E02 [B] 1928(2): all eight great-grandparents alive
+`E02 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")), (t_ra 3 (t_liv "UG2")), (t_ra 3 (t_liv "UG3")), (t_ra 3 (t_liv "UG4")), (t_ra 3 (t_liv "UG5")), (t_ra 3 (t_liv "UG6")), (t_ra 3 (t_liv "UG7")), (t_ra 3 (t_liv "UG8")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UG1" 1 8), (t_ex "UG2" 1 8), (t_ex "UG3" 1 8), (t_ex "UG4" 1 8), (t_ex "UG5" 1 8), (t_ex "UG6" 1 8), (t_ex "UG7" 1 8), (t_ex "UG8" 1 8))
+#ASSERT `the order called is` `E02 family` 4
+
+-- E03 [B] 1928(2): one great-grandparent alive
+`E03 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" EMPTY)), (t_ra 3 (t_ded "UG2" EMPTY)), (t_ra 3 (t_ded "UG3" EMPTY)), (t_ra 3 (t_ded "UG4" EMPTY)), (t_ra 3 (t_liv "UG5")), (t_ra 3 (t_ded "UG6" EMPTY)), (t_ra 3 (t_ded "UG7" EMPTY)), (t_ra 3 (t_ded "UG8" EMPTY)))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UG5" 1 1))
+#ASSERT `the order called is` `E03 family` 4
+
+-- E04 [B] 1928(2): two great-grandparents of the same line alive
+`E04 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")), (t_ra 3 (t_liv "UG2")), (t_ra 3 (t_ded "UG3" EMPTY)), (t_ra 3 (t_ded "UG4" EMPTY)), (t_ra 3 (t_ded "UG5" EMPTY)), (t_ra 3 (t_ded "UG6" EMPTY)), (t_ra 3 (t_ded "UG7" EMPTY)), (t_ra 3 (t_ded "UG8" EMPTY)))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UG1" 1 2), (t_ex "UG2" 1 2))
+#ASSERT `the order called is` `E04 family` 4
+
+-- E05 [B] 1928(3): great-aunt (degree 4) excludes her child (degree 5)
+`E05 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_livk "GA" (LIST (t_liv "GC")))))), (t_ra 3 (t_ded "UG2" (LIST (t_livk "GA" (LIST (t_liv "GC")))))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GA" 1 1), (t_ex "GC" 0 1))
+#ASSERT `the order called is` `E05 family` 4
+
+-- E06 [B] 1928(3): two great-uncles of degree 4 in different lines
+`E06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_liv "GU1")))), (t_ra 3 (t_ded "UG2" (LIST (t_liv "GU1")))), (t_ra 3 (t_ded "UG5" (LIST (t_liv "GU2")))), (t_ra 3 (t_ded "UG6" (LIST (t_liv "GU2")))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GU1" 1 2), (t_ex "GU2" 1 2))
+#ASSERT `the order called is` `E06 family` 4
+
+-- E07 [B] 1928(3): three cousins once removed on one side, one on the other (per head)
+`E07 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_ded "GA1" (LIST (t_liv "GC1a"), (t_liv "GC1b"), (t_liv "GC1c")))))), (t_ra 3 (t_ded "UG2" (LIST (t_ded "GA1" (LIST (t_liv "GC1a"), (t_liv "GC1b"), (t_liv "GC1c")))))), (t_ra 3 (t_ded "UG5" (LIST (t_ded "GU2" (LIST (t_liv "GC2")))))), (t_ra 3 (t_ded "UG6" (LIST (t_ded "GU2" (LIST (t_liv "GC2")))))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E07 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GC1a" 1 4), (t_ex "GC1b" 1 4), (t_ex "GC1c" 1 4), (t_ex "GC2" 1 4))
+#ASSERT `the order called is` `E07 family` 4
+
+-- E08 [B] 1928(3): degree 5 excludes degree 6
+`E08 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_ded "GA" (LIST (t_liv "GC")))))), (t_ra 3 (t_ded "UG2" (LIST (t_ded "GA" (LIST (t_liv "GC")))))), (t_ra 3 (t_ded "UG5" (LIST (t_ded "GU" (LIST (t_ded "GCx" (LIST (t_liv "GGC")))))))), (t_ra 3 (t_ded "UG6" (LIST (t_ded "GU" (LIST (t_ded "GCx" (LIST (t_liv "GGC")))))))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E08 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GC" 1 1), (t_ex "GGC" 0 1))
+#ASSERT `the order called is` `E08 family` 4
+
+-- E09 [B] 1928(3): two second cousins (degree 6) from different lines
+`E09 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_ded "GA1" (LIST (t_ded "K1" (LIST (t_liv "SC1")))))))), (t_ra 3 (t_ded "UG2" (LIST (t_ded "GA1" (LIST (t_ded "K1" (LIST (t_liv "SC1")))))))), (t_ra 3 (t_ded "UG5" (LIST (t_ded "GU2" (LIST (t_ded "K2" (LIST (t_liv "SC2")))))))), (t_ra 3 (t_ded "UG6" (LIST (t_ded "GU2" (LIST (t_ded "K2" (LIST (t_liv "SC2")))))))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E09 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "SC1" 1 2), (t_ex "SC2" 1 2))
+#ASSERT `the order called is` `E09 family` 4
+
+-- E10 [B] 1928(2),(3): a great-grandparent alive excludes a great-aunt
+`E10 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_liv "GA")))), (t_ra 3 (t_livk "UG2" (LIST (t_liv "GA")))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E10 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UG2" 1 1), (t_ex "GA" 0 1))
+#ASSERT `the order called is` `E10 family` 4
+
+-- E11 [B] 1929(2): two great-great-grandparents alive
+`E11 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 4 (t_liv "UUG1")), (t_ra 4 (t_liv "UUG2")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E11 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UUG1" 1 2), (t_ex "UUG2" 1 2))
+#ASSERT `the order called is` `E11 family` 5
+
+-- E12 [B] 1929(2): two great-great-aunts of degree 5
+`E12 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 4 (t_ded "UUG1" (LIST (t_liv "GGA1")))), (t_ra 4 (t_ded "UUG5" (LIST (t_liv "GGA2")))))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E12 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GGA1" 1 2), (t_ex "GGA2" 1 2))
+#ASSERT `the order called is` `E12 family` 5
+
+-- E13 [B] 1929(1),(2): sixth order: one ancestor alive
+`E13 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 5 (t_liv "UUUG1")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E13 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UUUG1" 1 1))
+#ASSERT `the order called is` `E13 family` 6
+
+-- E14 [B] 1930: fourth order excludes fifth
+`E14 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_ded "UG1" (LIST (t_liv "GA")))), (t_ra 4 (t_liv "UUG1")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `E14 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "GA" 1 1), (t_ex "UUG1" 0 1))
+#ASSERT `the order called is` `E14 family` 4
+
+
+§ `F. Rank of the orders (section 1930), no spouse`
+
+-- F01 [B] 1930: child excludes parents and grandparents
+`F01 family` MEANS t_fam (LIST (t_liv "C")) (LIST (t_liv "F"), (t_liv "M")) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C" 1 1), (t_ex "F" 0 1), (t_ex "M" 0 1))
+#ASSERT `the order called is` `F01 family` 1
+
+-- F02 [B] 1930: parents exclude grandparents
+`F02 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `F02 family` 2
+
+-- F03 [B] 1930: sibling excludes grandparents
+`F03 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"))), (t_ded "M" (LIST (t_liv "S")))) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S" 1 1))
+#ASSERT `the order called is` `F03 family` 2
+
+-- F04 [B] 1930: grandmother excludes great-grandparent
+`F04 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "OmaP" 1 1), (t_ex "UG1" 0 1))
+#ASSERT `the order called is` `F04 family` 3
+
+-- F05 [B] 1930, 1924(3): living grandchild of a dead child excludes the parents
+`F05 family` MEANS t_fam (LIST (t_ded "C" (LIST (t_liv "G")))) (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "G" 1 1), (t_ex "F" 0 1), (t_ex "M" 0 1))
+#ASSERT `the order called is` `F05 family` 1
+
+-- F06 [B] 1930: aunt (third order) excludes a great-grandparent
+`F06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au"))), (t_ded "OmaP" (LIST (t_liv "Au")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "Au" 1 1), (t_ex "UG1" 0 1))
+#ASSERT `the order called is` `F06 family` 3
+
+-- F07 [B] 1930: sibling excludes uncle
+`F07 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"))), (t_ded "M" (LIST (t_liv "S")))) (LIST (t_ded "OpaP" (LIST (t_liv "U"))), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `F07 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S" 1 1), (t_ex "U" 0 1))
+#ASSERT `the order called is` `F07 family` 2
+
+
+§ `G. The surviving spouse (section 1931), regime community of property`
+
+-- G01 [B] 1931(1): spouse and one child
+`G01 family` MEANS t_fam (LIST (t_liv "C1")) EMPTY EMPTY EMPTY EMPTY
+`G01 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G01 family` `G01 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 3 4))
+#ASSERT `the order called is` `G01 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `G01 family` `G01 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- G02 [B] 1931(1): spouse and two children
+`G02 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`G02 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G02 family` `G02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 3 8), (t_ex "C2" 3 8))
+#ASSERT `the order called is` `G02 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `G02 family` `G02 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- G03 [B] 1931(1): spouse and three children
+`G03 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3")) EMPTY EMPTY EMPTY EMPTY
+`G03 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G03 family` `G03 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 1 4), (t_ex "C2" 1 4), (t_ex "C3" 1 4))
+#ASSERT `the order called is` `G03 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `G03 family` `G03 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- G04 [B] 1931(1),1924(3): spouse, a child and a dead child leaving two
+`G04 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"), (t_liv "G2")))) EMPTY EMPTY EMPTY EMPTY
+`G04 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G04 family` `G04 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 3 8), (t_ex "G1" 3 16), (t_ex "G2" 3 16))
+#ASSERT `the order called is` `G04 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `G04 family` `G04 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- G05 [B] 1931(1), 1932: spouse and both parents
+`G05 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`G05 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G05 family` `G05 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `G05 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G05 family` `G05 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `G05 family` `G05 survivor` t_domBY t_domNA) EQUALS "FULL"
+
+-- G06 [B] 1931(1),1925(3): spouse and one parent, other parent dead without descendants
+`G06 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" EMPTY)) EMPTY EMPTY EMPTY
+`G06 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G06 family` `G06 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 2))
+#ASSERT `the order called is` `G06 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G06 family` `G06 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G07 [B] 1931(1),1925(3): spouse, mother, and a full sibling of a dead father
+`G07 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S"))), (t_livk "M" (LIST (t_liv "S")))) EMPTY EMPTY EMPTY
+`G07 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G07 family` `G07 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "M" 1 4), (t_ex "S" 1 4))
+#ASSERT `the order called is` `G07 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G07 family` `G07 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G08 [B] 1931(1): spouse and two siblings, parents dead
+`G08 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_ded "M" (LIST (t_liv "S1"), (t_liv "S2")))) EMPTY EMPTY EMPTY
+`G08 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G08 family` `G08 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "S1" 1 4), (t_ex "S2" 1 4))
+#ASSERT `the order called is` `G08 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G08 family` `G08 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G09 [B] 1931(1): spouse and four grandparents
+`G09 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G09 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G09 family` `G09 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaP" 1 8), (t_ex "OmaP" 1 8), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `G09 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G09 family` `G09 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G10 [B] 1931(1),1926(3): spouse, paternal grandfather dead childless
+`G10 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G10 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G10 family` `G10 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OmaP" 1 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `G10 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G10 family` `G10 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G11 [B] 1931(1) s.2: spouse takes the share of an aunt who would stand in for a dead grandfather
+`G11 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au"))), (t_livk "OmaP" (LIST (t_liv "Au")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G11 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G11 family` `G11 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 5 8), (t_ex "OmaP" 1 8), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8), (t_ex "Au" 0 1))
+#ASSERT `the order called is` `G11 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G11 family` `G11 survivor` t_domBY t_domNA) EQUALS (JUST (5 DIVIDED BY 8))
+
+-- G12 [B] 1931(1) s.2: spouse takes the share of an uncle who would stand in for a dead pair
+`G12 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "U"))), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G12 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G12 family` `G12 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8), (t_ex "U" 0 1))
+#ASSERT `the order called is` `G12 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G12 family` `G12 survivor` t_domBY t_domNA) EQUALS (JUST (3 DIVIDED BY 4))
+
+-- G13 [B] 1931(2): no grandparent alive, cousins alive: the spouse takes all
+`G13 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "X"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "X")))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`G13 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G13 family` `G13 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1), (t_ex "X" 0 1))
+#ASSERT `the spouse part` (`who inherits and in what shares` `G13 family` `G13 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 1))
+
+-- G14 [B] 1931(2): spouse alone
+`G14 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`G14 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G14 family` `G14 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `G14 family`
+#ASSERT `the spouse part` (`who inherits and in what shares` `G14 family` `G14 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 1))
+
+-- G15 [B] 1931(2): a great-grandparent alive does not stop the spouse taking all
+`G15 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")))
+`G15 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G15 family` `G15 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1), (t_ex "UG1" 0 1))
+#ASSERT `the spouse part` (`who inherits and in what shares` `G15 family` `G15 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 1))
+
+-- G16 [B] 1931(1) s.2: spouse and one grandmother, three other places pass to descendants
+`G16 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au1"))), (t_liv "OmaP")) (LIST (t_ded "OpaM" (LIST (t_liv "Au2"))), (t_ded "OmaM" (LIST (t_liv "Au2")))) EMPTY
+`G16 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G16 family` `G16 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 7 8), (t_ex "OmaP" 1 8))
+#ASSERT `the order called is` `G16 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G16 family` `G16 survivor` t_domBY t_domNA) EQUALS (JUST (7 DIVIDED BY 8))
+
+-- G17 [B] 1931(1),1926(3),(4): spouse and one grandmother, everything else empty
+`G17 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+`G17 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G17 family` `G17 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OmaM" 1 2))
+#ASSERT `the order called is` `G17 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G17 family` `G17 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G18 [B] 1931(1),1930: only child dead childless, parents alive
+`G18 family` MEANS t_fam (LIST (t_ded "C" EMPTY)) (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`G18 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G18 family` `G18 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `G18 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G18 family` `G18 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G19 [B] 1931(1),1930: a child excludes the parents
+`G19 family` MEANS t_fam (LIST (t_liv "C")) (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`G19 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G19 family` `G19 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4), (t_ex "F" 0 1), (t_ex "M" 0 1))
+#ASSERT `the order called is` `G19 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `G19 family` `G19 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- G20 [B] 1931(1),1926(4): spouse and the maternal pair
+`G20 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G20 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G20 family` `G20 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaM" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `G20 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G20 family` `G20 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G21 [B] 1931(1),1925(3),1924(3): spouse and a nephew standing in for a full sibling
+`G21 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S" (LIST (t_liv "N"))))), (t_ded "M" (LIST (t_ded "S" (LIST (t_liv "N")))))) EMPTY EMPTY EMPTY
+`G21 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G21 family` `G21 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "N" 1 2))
+#ASSERT `the order called is` `G21 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `G21 family` `G21 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- G22 [B,RS] 1931(1) s.2: one grandfather dead childless, his wife dead leaving a half-uncle
+`G22 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_liv "U")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`G22 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `G22 family` `G22 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8), (t_ex "U" 0 1))
+#ASSERT `the order called is` `G22 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `G22 family` `G22 survivor` t_domBY t_domNA) EQUALS (JUST (3 DIVIDED BY 4))
+
+
+§ `GT. Separation of property (section 1931(4))`
+
+-- GT01 [B] 1931(4): spouse and one child
+`GT01 family` MEANS t_fam (LIST (t_liv "C1")) EMPTY EMPTY EMPTY EMPTY
+`GT01 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT01 family` `GT01 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 2))
+#ASSERT `the order called is` `GT01 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT01 family` `GT01 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- GT02 [B] 1931(4): spouse and two children
+`GT02 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`GT02 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT02 family` `GT02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 3), (t_ex "C1" 1 3), (t_ex "C2" 1 3))
+#ASSERT `the order called is` `GT02 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT02 family` `GT02 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 3))
+
+-- GT03 [B] 1931(4),(1): spouse and three children: the general rule
+`GT03 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3")) EMPTY EMPTY EMPTY EMPTY
+`GT03 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT03 family` `GT03 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 1 4), (t_ex "C2" 1 4), (t_ex "C3" 1 4))
+#ASSERT `the order called is` `GT03 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT03 family` `GT03 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- GT04 [B] 1931(4),(1): spouse and four children
+`GT04 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3"), (t_liv "C4")) EMPTY EMPTY EMPTY EMPTY
+`GT04 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT04 family` `GT04 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 3 16), (t_ex "C2" 3 16), (t_ex "C3" 3 16), (t_ex "C4" 3 16))
+#ASSERT `the order called is` `GT04 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT04 family` `GT04 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- GT05 [B,RS] 1931(4),1924(3): spouse, a child, a dead child leaving two (two stems)
+`GT05 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"), (t_liv "G2")))) EMPTY EMPTY EMPTY EMPTY
+`GT05 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT05 family` `GT05 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 3), (t_ex "C1" 1 3), (t_ex "G1" 1 6), (t_ex "G2" 1 6))
+#ASSERT `the order called is` `GT05 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT05 family` `GT05 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 3))
+
+-- GT06 [B,RS] 1931(4),1924(3): spouse, two children, a dead child leaving two (three stems)
+`GT06 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_ded "C3" (LIST (t_liv "H1"), (t_liv "H2")))) EMPTY EMPTY EMPTY EMPTY
+`GT06 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT06 family` `GT06 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C1" 1 4), (t_ex "C2" 1 4), (t_ex "H1" 1 8), (t_ex "H2" 1 8))
+#ASSERT `the order called is` `GT06 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT06 family` `GT06 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- GT07 [B,RS] 1931(4),1924(3): spouse and one dead child leaving three (one stem)
+`GT07 family` MEANS t_fam (LIST (t_ded "C" (LIST (t_liv "G1"), (t_liv "G2"), (t_liv "G3")))) EMPTY EMPTY EMPTY EMPTY
+`GT07 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT07 family` `GT07 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "G1" 1 6), (t_ex "G2" 1 6), (t_ex "G3" 1 6))
+#ASSERT `the order called is` `GT07 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT07 family` `GT07 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- GT08 [B,RS] 1931(4),1924(3): spouse and two dead children (two stems)
+`GT08 family` MEANS t_fam (LIST (t_ded "C1" (LIST (t_liv "G1"))), (t_ded "C2" (LIST (t_liv "H1"), (t_liv "H2")))) EMPTY EMPTY EMPTY EMPTY
+`GT08 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT08 family` `GT08 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 3), (t_ex "G1" 1 3), (t_ex "H1" 1 6), (t_ex "H2" 1 6))
+#ASSERT `the order called is` `GT08 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT08 family` `GT08 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 3))
+
+-- GT09 [B] 1931(1): separation does not change the share next to parents
+`GT09 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`GT09 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT09 family` `GT09 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `GT09 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT09 family` `GT09 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- GT10 [B] 1931(4),1933: spouse excluded by section 1933, two children
+`GT10 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`GT10 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT10 family` `GT10 survivor` t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "C2" 1 2), (t_ex "Sp" 0 1))
+#ASSERT `the order called is` `GT10 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT10 family` `GT10 survivor` t_domBY t_domNA) EQUALS (JUST (0 DIVIDED BY 1))
+#ASSERT `section 1933 excludes the survivor` `GT10 survivor`
+
+-- GT11 [B] 1931(4): a child dead childless does not count
+`GT11 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+`GT11 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT11 family` `GT11 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 2))
+#ASSERT `the order called is` `GT11 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT11 family` `GT11 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- GT12 [B,RS] 1931(4),1924(3): one stem at depth
+`GT12 family` MEANS t_fam (LIST (t_ded "C" (LIST (t_ded "G" (LIST (t_liv "K1"), (t_liv "K2")))))) EMPTY EMPTY EMPTY EMPTY
+`GT12 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT12 family` `GT12 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "K1" 1 4), (t_ex "K2" 1 4))
+#ASSERT `the order called is` `GT12 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT12 family` `GT12 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- GT13 [B] 1931(2): spouse alone
+`GT13 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`GT13 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT13 family` `GT13 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `GT13 family`
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT13 family` `GT13 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 1))
+
+-- GT14 [B] 1931(1): separation, four grandparents
+`GT14 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`GT14 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `GT14 family` `GT14 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaP" 1 8), (t_ex "OmaP" 1 8), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `GT14 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `GT14 family` `GT14 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+
+§ `Z. Regime of accrued gains (section 1371(1), outside the bundle; recalled)`
+
+-- Each Z scenario has two assertions from the frozen file: the total shares including the quarter increase of section 1371(1) (R), and the spouse share under section 1931 alone. A third assertion asks the encoding whether section 1371 may change the shares (post-freeze, from the seat question).
+-- Z01 [R] 1931(3),1371(1): spouse and one child
+`Z01 family` MEANS t_fam (LIST (t_liv "C1")) EMPTY EMPTY EMPTY EMPTY
+`Z01 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z01 family` `Z01 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 2))
+#ASSERT `the order called is` `Z01 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z01 family` `Z01 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+#ASSERT `can section 1371 change the shares` `Z01 family` `Z01 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z02 [R] 1931(3),1371(1): spouse and two children
+`Z02 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`Z02 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z02 family` `Z02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 4), (t_ex "C2" 1 4))
+#ASSERT `the order called is` `Z02 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z02 family` `Z02 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+#ASSERT `can section 1371 change the shares` `Z02 family` `Z02 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z03 [R] 1931(3),1371(1): spouse and three children
+`Z03 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3")) EMPTY EMPTY EMPTY EMPTY
+`Z03 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z03 family` `Z03 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 6), (t_ex "C2" 1 6), (t_ex "C3" 1 6))
+#ASSERT `the order called is` `Z03 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z03 family` `Z03 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+#ASSERT `can section 1371 change the shares` `Z03 family` `Z03 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z04 [R] 1931(3),1371(1),1924(3): spouse, a child, a dead child leaving two
+`Z04 family` MEANS t_fam (LIST (t_liv "C1"), (t_ded "C2" (LIST (t_liv "G1"), (t_liv "G2")))) EMPTY EMPTY EMPTY EMPTY
+`Z04 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z04 family` `Z04 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "C1" 1 4), (t_ex "G1" 1 8), (t_ex "G2" 1 8))
+#ASSERT `the order called is` `Z04 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z04 family` `Z04 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+#ASSERT `can section 1371 change the shares` `Z04 family` `Z04 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z05 [R] 1931(3),1371(1): spouse and both parents
+`Z05 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`Z05 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z05 family` `Z05 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "F" 1 8), (t_ex "M" 1 8))
+#ASSERT `the order called is` `Z05 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z05 family` `Z05 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+#ASSERT `can section 1371 change the shares` `Z05 family` `Z05 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z06 [R] 1931(3),1371(1): spouse and four grandparents
+`Z06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`Z06 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z06 family` `Z06 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaP" 1 16), (t_ex "OmaP" 1 16), (t_ex "OpaM" 1 16), (t_ex "OmaM" 1 16))
+#ASSERT `the order called is` `Z06 family` 3
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z06 family` `Z06 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+#ASSERT `can section 1371 change the shares` `Z06 family` `Z06 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z07 [R] 1931(2): spouse alone
+`Z07 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`Z07 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z07 family` `Z07 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `Z07 family`
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z07 family` `Z07 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 1))
+#ASSERT `can section 1371 change the shares` `Z07 family` `Z07 survivor` t_domBY t_domNA EQUALS (JUST TRUE)
+
+-- Z08 [R] 1931(3),1371(1),1933: spouse excluded by section 1933, one child
+`Z08 family` MEANS t_fam (LIST (t_liv "C1")) EMPTY EMPTY EMPTY EMPTY
+`Z08 survivor` MEANS t_surv `A spouse` "Sp" `community of accrued gains` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `Z08 family` `Z08 survivor` t_domBY t_domNA) (LIST (t_ex "C1" 1 1), (t_ex "Sp" 0 1))
+#ASSERT `the order called is` `Z08 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `Z08 family` `Z08 survivor` t_domBY t_domNA) EQUALS (JUST (0 DIVIDED BY 1))
+#ASSERT `section 1933 excludes the survivor` `Z08 survivor`
+
+
+§ `V. The Voraus (section 1932)`
+
+-- V01 [B] 1932(1) s.2: next to a child
+`V01 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`V01 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V01 family` `V01 survivor` t_domBY t_domNA) EQUALS "LIMITED"
+
+-- V02 [B] 1932(1) s.1: next to both parents
+`V02 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`V02 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V02 family` `V02 survivor` t_domBY t_domNA) EQUALS "FULL"
+
+-- V03 [B] 1932(1) s.1: next to four grandparents
+`V03 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`V03 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V03 family` `V03 survivor` t_domBY t_domNA) EQUALS "FULL"
+
+-- V04 [B] 1932(1) s.1: next to siblings, parents dead
+`V04 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S1"), (t_liv "S2"))), (t_ded "M" (LIST (t_liv "S1"), (t_liv "S2")))) EMPTY EMPTY EMPTY
+`V04 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V04 family` `V04 survivor` t_domBY t_domNA) EQUALS "FULL"
+
+-- V05 [B] 1932, 1931(2): spouse alone
+`V05 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`V05 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V05 family` `V05 survivor` t_domBY t_domNA) EQUALS "NONE"
+
+-- V06 [B] 1932, 1933: spouse excluded by section 1933, parents alive
+`V06 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`V06 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V06 family` `V06 survivor` t_domBY t_domNA) EQUALS "NONE"
+#ASSERT `section 1933 excludes the survivor` `V06 survivor`
+
+-- V07 [B] 1932(1) s.2,1924(3): next to a grandchild standing in for a dead child
+`V07 family` MEANS t_fam (LIST (t_ded "C" (LIST (t_liv "G")))) EMPTY EMPTY EMPTY EMPTY
+`V07 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V07 family` `V07 survivor` t_domBY t_domNA) EQUALS "LIMITED"
+
+-- V08 [B] 1932, 1931(2): no grandparent alive, cousins alive
+`V08 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "X"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "X")))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`V08 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V08 family` `V08 survivor` t_domBY t_domNA) EQUALS "NONE"
+
+-- V09 [B] 1932, 1931(2): a great-grandparent alive
+`V09 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 3 (t_liv "UG1")))
+`V09 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V09 family` `V09 survivor` t_domBY t_domNA) EQUALS "NONE"
+
+-- V10 [B] 1932(1) s.1,1931(1) s.2: grandparents present, an aunt stands in for a dead grandfather
+`V10 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "Au"))), (t_livk "OmaP" (LIST (t_liv "Au")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`V10 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the Voraus category` (`what can the spouse claim as the Voraus` `V10 family` `V10 survivor` t_domBY t_domNA) EQUALS "FULL"
+
+
+§ `X. Exclusion of the spouse (section 1933); spouse and one child, community of property`
+
+-- X01 [B] 1933 s.1: grounds for divorce existed and the decedent had applied
+`X01 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X01 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X01 family` `X01 survivor` t_domBY t_domNA) (LIST (t_ex "C" 1 1), (t_ex "Sp" 0 1))
+#ASSERT `section 1933 excludes the survivor` `X01 survivor`
+
+-- X02 [B] 1933 s.1: grounds existed and the decedent had agreed to the spouse's application (the encoding has one fact for "applied or agreed")
+`X02 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X02 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X02 family` `X02 survivor` t_domBY t_domNA) (LIST (t_ex "C" 1 1), (t_ex "Sp" 0 1))
+#ASSERT `section 1933 excludes the survivor` `X02 survivor`
+
+-- X03 [B] 1933 s.1: grounds existed; the spouse applied; the decedent neither applied nor agreed
+`X03 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X03 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X03 family` `X03 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT NOT (`section 1933 excludes the survivor` `X03 survivor`)
+
+-- X04 [B] 1933 s.1: grounds existed; nobody applied
+`X04 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X04 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X04 family` `X04 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT NOT (`section 1933 excludes the survivor` `X04 survivor`)
+
+-- X05 [B] 1933 s.1: grounds did not exist; the decedent had applied
+`X05 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X05 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X05 family` `X05 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT NOT (`section 1933 excludes the survivor` `X05 survivor`)
+
+-- X06 [B] 1933 s.2: the decedent was entitled to apply for annulment and had applied
+`X06 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X06 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE TRUE TRUE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X06 family` `X06 survivor` t_domBY t_domNA) (LIST (t_ex "C" 1 1), (t_ex "Sp" 0 1))
+#ASSERT `section 1933 excludes the survivor` `X06 survivor`
+
+-- X07 [B] 1933 s.2: entitled to apply for annulment, no application
+`X07 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X07 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE TRUE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X07 family` `X07 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT NOT (`section 1933 excludes the survivor` `X07 survivor`)
+
+-- X08 [B] 1933 s.2: applied for annulment but was not entitled
+`X08 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`X08 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE TRUE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X08 family` `X08 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT NOT (`section 1933 excludes the survivor` `X08 survivor`)
+
+-- X11 [B] 1933, 1925: excluded spouse, both parents alive, no child
+`X11 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`X11 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `X11 family` `X11 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2), (t_ex "Sp" 0 1))
+#ASSERT `the order called is` `X11 family` 2
+#ASSERT `section 1933 excludes the survivor` `X11 survivor`
+
+
+§ `T. The State as heir (section 1936)`
+
+-- T01 [B] 1936 s.1: no relative, domicile in a Land
+`T01 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T01 family` t_nosurv (`in a Land` "Bayern") t_domNA) (LIST (t_ex "the Land Bayern" 1 1))
+
+-- T02 [B] 1936 s.1: domicile not ascertainable, habitual residence in a Land
+`T02 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T02 family` t_nosurv t_domNA (`in a Land` "Hessen")) (LIST (t_ex "the Land Hessen" 1 1))
+
+-- T03 [B] 1936 s.2: neither domicile nor residence ascertainable
+`T03 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T03 family` t_nosurv t_domNA t_domNA) (LIST (t_ex "the Federation" 1 1))
+
+-- T04 [B] 1936 s.1: a spouse alone: the State does not inherit
+`T04 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`T04 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T04 family` `T04 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `does the State inherit` `T04 family` `T04 survivor` t_domBY t_domNA EQUALS (JUST FALSE)
+
+-- T05 [B] 1936 s.1: a registered partner alone: the State does not inherit
+`T05 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`T05 survivor` MEANS t_surv `A registered partner` "Partner" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `does the State inherit` `T05 family` `T05 survivor` t_domBY t_domNA EQUALS (JUST FALSE)
+
+-- T06 [B] 1936 s.1, 1929: a relative of the seventh order exists
+`T06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) (LIST (t_ra 6 (t_liv "R7")))
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T06 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "R7" 1 1))
+
+-- T07 [B,RS] 1936 s.2: domicile known but outside any Land, habitual residence in a Land
+`T07 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T07 family` t_nosurv (`outside any Land`) (`in a Land` "Sachsen")) (LIST (t_ex "the Federation" 1 1))
+
+-- T08 [B,RS] 1936 s.1, 1933: a spouse excluded by section 1933 does not keep the State out
+`T08 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`T08 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T08 family` `T08 survivor` (`in a Land` "Berlin") t_domNA) (LIST (t_ex "the Land Berlin" 1 1))
+
+-- T09 [B] 1936 s.1: domicile and habitual residence in different Länder: the domicile wins
+`T09 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `T09 family` t_nosurv (`in a Land` "Bremen") (`in a Land` "Hamburg")) (LIST (t_ex "the Land Bremen" 1 1))
+
+
+§ `H. A spouse who is also a relative (section 1934)`
+
+-- H01 [B] 1934, 1931(1) s.2: the spouse is the cousin who stands in for the dead paternal pair
+`H01 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "U" (LIST (t_liv "Sp"))))), (t_ded "OmaP" (LIST (t_ded "U" (LIST (t_liv "Sp")))))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`H01 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `H01 family` `H01 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `H01 family` 3
+#ASSERT `the separate parts are` "Sp" (`who inherits and in what shares` `H01 family` `H01 survivor` t_domBY t_domNA) (LIST (1 DIVIDED BY 2), (1 DIVIDED BY 4))
+
+-- H02 [B] 1934, 1926(5): living grandparents exclude the spouse as a relative
+`H02 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_livk "U" (LIST (t_liv "Sp"))))), (t_livk "OmaP" (LIST (t_livk "U" (LIST (t_liv "Sp")))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`H02 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `H02 family` `H02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaP" 1 4), (t_ex "OmaP" 1 4))
+#ASSERT `the order called is` `H02 family` 3
+
+
+§ `I. Increase of a share (section 1935)`
+
+-- I01 [B,RS] 1935: a child dead before the death without descendants
+`I01 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_ded "C3" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `I01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "C2" 1 2))
+#ASSERT `the increase is` "C1" `I01 family` t_nosurv t_domBY t_domNA 1 6
+#ASSERT `the increase is` "C2" `I01 family` t_nosurv t_domBY t_domNA 1 6
+
+-- I02 [B,RS] 1935: mother dead without descendants
+`I02 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" EMPTY)) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `I02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 1))
+#ASSERT `the increase is` "F" `I02 family` t_nosurv t_domBY t_domNA 1 2
+
+-- I03 [B] 1935: nobody falls away
+`I03 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_liv "C3")) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `I03 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 3), (t_ex "C2" 1 3), (t_ex "C3" 1 3))
+#ASSERT `the increase is` "C1" `I03 family` t_nosurv t_domBY t_domNA 0 1
+#ASSERT `the increase is` "C2" `I03 family` t_nosurv t_domBY t_domNA 0 1
+#ASSERT `the increase is` "C3" `I03 family` t_nosurv t_domBY t_domNA 0 1
+
+-- I04 [B] 1935, 1924(3): a grandchild stands in, so nobody falls away
+`I04 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_ded "C3" (LIST (t_liv "G")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `I04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 3), (t_ex "C2" 1 3), (t_ex "G" 1 3))
+#ASSERT `the increase is` "C1" `I04 family` t_nosurv t_domBY t_domNA 0 1
+#ASSERT `the increase is` "C2" `I04 family` t_nosurv t_domBY t_domNA 0 1
+#ASSERT `the increase is` "G" `I04 family` t_nosurv t_domBY t_domNA 0 1
+
+
+§ `K. An heir treated as not alive (section 1953(2), outside the bundle; recalled)`
+
+-- K01 [R] 1953(2),1924(3): a child disclaims; his two children take his place
+`K01 family` MEANS t_fam (LIST (t_liv "C1"), (t_fell "C2" (LIST (t_liv "G1"), (t_liv "G2")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `K01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C1" 1 2), (t_ex "G1" 1 4), (t_ex "G2" 1 4))
+#ASSERT `the order called is` `K01 family` 1
+
+-- K02 [R] 1953(2): both children disclaim, one has a child
+`K02 family` MEANS t_fam (LIST (t_fell "C1" EMPTY), (t_fell "C2" (LIST (t_liv "G1")))) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `K02 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "G1" 1 1))
+#ASSERT `the order called is` `K02 family` 1
+
+-- K03 [R] 1953(2),1931(1): the spouse disclaims; parents alive
+`K03 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`K03 survivor` MEANS t_surv `A spouse` "Sp" `community of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `K03 family` `K03 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2), (t_ex "Sp" 0 1))
+#ASSERT `the order called is` `K03 family` 2
+
+-- K04 [R] 1953(2),1930: the only child disclaims, no descendant; parents alive
+`K04 family` MEANS t_fam (LIST (t_fell "C" EMPTY)) (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `K04 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `K04 family` 2
+
+
+§ `L. The registered partner (Life Partnership Act section 10, outside the bundle; recalled)`
+
+-- L01 [R] LPartG 10(1): partner and two children
+`L01 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`L01 survivor` MEANS t_surv `A registered partner` "Partner" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `L01 family` `L01 survivor` t_domBY t_domNA) (LIST (t_ex "Partner" 1 4), (t_ex "C1" 3 8), (t_ex "C2" 3 8))
+#ASSERT `the order called is` `L01 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `L01 family` `L01 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+-- L02 [R] LPartG 10(1): partner and both parents
+`L02 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) EMPTY EMPTY EMPTY
+`L02 survivor` MEANS t_surv `A registered partner` "Partner" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `L02 family` `L02 survivor` t_domBY t_domNA) (LIST (t_ex "Partner" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `L02 family` 2
+#ASSERT `the spouse part` (`who inherits and in what shares` `L02 family` `L02 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 2))
+
+-- L03 [R] LPartG 10(2),1936: partner alone
+`L03 family` MEANS t_fam EMPTY EMPTY EMPTY EMPTY EMPTY
+`L03 survivor` MEANS t_surv `A registered partner` "Partner" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `L03 family` `L03 survivor` t_domBY t_domNA) (LIST (t_ex "Partner" 1 1))
+#ASSERT `no order has an heir` `L03 family`
+#ASSERT `does the State inherit` `L03 family` `L03 survivor` t_domBY t_domNA EQUALS (JUST FALSE)
+
+
+§ `N. Where the bundle gives no answer`
+
+-- N02 [B] 1931(1),(3): the regime is not stated: the share under section 1931(1) alone
+`N02 family` MEANS t_fam (LIST (t_liv "C")) EMPTY EMPTY EMPTY EMPTY
+`N02 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `N02 family` `N02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C" 3 4))
+#ASSERT `the order called is` `N02 family` 1
+#ASSERT `the spouse part` (`who inherits and in what shares` `N02 family` `N02 survivor` t_domBY t_domNA) EQUALS (JUST (1 DIVIDED BY 4))
+
+
+§ `Post-freeze assertions (written after the encoding was opened; they are not part of the frozen file)`
+
+-- P1: errata for the frozen D01. The frozen file says the double cousin holds portions 1/2 + 1/2; that is inconsistent with C05, C09 and C12 of the same file, which count one portion per grandparent stem. Corrected expectation: four portions of 1/4.
+`P1 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "Au" (LIST (t_liv "Z"))))), (t_ded "OmaP" (LIST (t_ded "Au" (LIST (t_liv "Z")))))) (LIST (t_ded "OpaM" (LIST (t_ded "Un" (LIST (t_liv "Z"))))), (t_ded "OmaM" (LIST (t_ded "Un" (LIST (t_liv "Z")))))) EMPTY
+#ASSERT `the separate parts are` "Z" (`who inherits and in what shares` `P1 family` t_nosurv t_domBY t_domNA) (LIST (1 DIVIDED BY 4), (1 DIVIDED BY 4), (1 DIVIDED BY 4), (1 DIVIDED BY 4))
+
+-- P2: the same increase question for a child who disclaims (the encoding treats a disclaimer, not a death before the Erbfall, as falling away).
+`P2 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2"), (t_fell "C3" EMPTY)) EMPTY EMPTY EMPTY EMPTY
+#ASSERT `the increase is` "C1" `P2 family` t_nosurv t_domBY t_domNA 1 6
+#ASSERT `the increase is` "C2" `P2 family` t_nosurv t_domBY t_domNA 1 6
+
+-- P3: the registered partner read as a spouse (the encoding offers this twin of its answer): the frozen shares of L01 and L02 for comparison.
+`P3 family` MEANS t_fam (LIST (t_liv "C1"), (t_liv "C2")) EMPTY EMPTY EMPTY EMPTY
+`P3 survivor` MEANS t_surv `A registered partner` "Partner" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (JUST (`the shares of the estate with a registered partner read as a spouse` (`the case from the facts` `P3 family` `P3 survivor` t_domBY t_domNA))) (LIST (t_ex "Partner" 1 4), (t_ex "C1" 3 8), (t_ex "C2" 3 8))
+
+
+§ `P4. Random families against a reference written from the same reading (post-freeze)`
+
+-- Each family is drawn at random with a fixed seed; the expected shares come from a short independent program that applies the frozen reading of sections 1924 to 1931 and 1936 to the same tree.
+-- Statuses used: living, died before the death, and disclaimed with his line stepping in; survivors: none, a spouse (community, separation or another regime), a spouse who disclaims, a spouse excluded by section 1933.
+-- R01 [post-freeze] 1924-1931, 1936: random family 1
+`R01 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R01 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "the Land Bayern" 1 1))
+#ASSERT `no order has an heir` `R01 family`
+
+-- R02 [post-freeze] 1924-1931, 1936: random family 2
+`R02 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_ded "UM2x0" (LIST (t_ded "UM2x0a" EMPTY), (t_liv "UM2x0b"), (t_fell "UM2x0c" EMPTY)))))) EMPTY
+`R02 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R02 family` `R02 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OmaP" 1 4))
+#ASSERT `the order called is` `R02 family` 3
+
+-- R03 [post-freeze] 1924-1931, 1936: random family 3
+`R03 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S3x0" (LIST (t_liv "S3x0a"))), (t_ded "S3x1" EMPTY))), (t_ded "M" (LIST (t_ded "S3x1" EMPTY)))) (LIST (t_ded "OpaP" (LIST (t_liv "UP3x0"), (t_liv "UP3x1"))), (t_livk "OmaP" (LIST (t_liv "UP3x0")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_liv "UM3x0"), (t_ded "UM3x1" (LIST (t_ded "UM3x1a" EMPTY), (t_fell "UM3x1b" EMPTY)))))) EMPTY
+`R03 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R03 family` `R03 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "S3x0a" 1 2))
+#ASSERT `the order called is` `R03 family` 2
+
+-- R04 [post-freeze] 1924-1931, 1936: random family 4
+`R04 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S4x0" EMPTY))), (t_livk "M" (LIST (t_ded "S4x0" EMPTY)))) (LIST (t_ded "OpaP" (LIST (t_liv "UP4x0"))), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_ded "UM4x0" EMPTY), (t_liv "UM4x1"))), (t_ded "OmaM" (LIST (t_ded "UM4x0" EMPTY), (t_liv "UM4x1")))) EMPTY
+`R04 survivor` MEANS t_surv `A spouse` "Sp" `community of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R04 family` `R04 survivor` t_domBY t_domNA) (LIST (t_ex "M" 1 1))
+#ASSERT `the order called is` `R04 family` 2
+
+-- R05 [post-freeze] 1924-1931, 1936: random family 5
+`R05 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_liv "S5x0"), (t_fell "S5x1" (LIST (t_liv "S5x1a"), (t_liv "S5x1b"), (t_liv "S5x1c"))))), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_fell "UP5x0" (LIST (t_liv "UP5x0a"), (t_liv "UP5x0b"))), (t_liv "UP5x1"))), (t_ded "OmaP" (LIST (t_fell "UP5x0" (LIST (t_liv "UP5x0a"), (t_liv "UP5x0b"))), (t_liv "UP5x1")))) (LIST (t_ded "OpaM" (LIST (t_liv "UM5x0"))), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R05 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S5x0" 1 2), (t_ex "S5x1a" 1 6), (t_ex "S5x1b" 1 6), (t_ex "S5x1c" 1 6))
+#ASSERT `the order called is` `R05 family` 2
+
+-- R06 [post-freeze] 1924-1931, 1936: random family 6
+`R06 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP6x0" EMPTY))), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`R06 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R06 family` `R06 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OmaP" 1 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `R06 family` 3
+
+-- R07 [post-freeze] 1924-1931, 1936: random family 7
+`R07 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_liv "UM7x0"))), (t_ded "OmaM" (LIST (t_ded "UM7x1" EMPTY)))) EMPTY
+`R07 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R07 family` `R07 survivor` t_domBY t_domNA) (LIST (t_ex "OpaP" 1 2), (t_ex "OpaM" 1 2))
+#ASSERT `the order called is` `R07 family` 3
+
+-- R08 [post-freeze] 1924-1931, 1936: random family 8
+`R08 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_liv "S8x0"))), (t_livk "M" (LIST (t_liv "S8x0")))) (LIST (t_ded "OpaP" (LIST (t_livk "UP8x0" (LIST (t_ded "UP8x0a" EMPTY), (t_liv "UP8x0b"), (t_fell "UP8x0c" EMPTY))))), (t_ded "OmaP" (LIST (t_liv "UP8x1")))) (LIST (t_ded "OpaM" (LIST (t_liv "UM8x0"))), (t_livk "OmaM" (LIST (t_liv "UM8x0")))) EMPTY
+`R08 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R08 family` `R08 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `R08 family` 2
+
+-- R09 [post-freeze] 1924-1931, 1936: random family 9
+`R09 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP9x1" EMPTY))), (t_livk "OmaP" (LIST (t_ded "UP9x0" EMPTY)))) (LIST (t_ded "OpaM" (LIST (t_ded "UM9x0" (LIST (t_liv "UM9x0a"), (t_ded "UM9x0b" EMPTY))))), (t_livk "OmaM" (LIST (t_liv "UM9x1")))) EMPTY
+`R09 survivor` MEANS t_surv `A spouse` "Sp" `another regime` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R09 family` `R09 survivor` t_domBY t_domNA) (LIST (t_ex "OmaP" 1 2), (t_ex "UM9x0a" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `R09 family` 3
+
+-- R10 [post-freeze] 1924-1931, 1936: random family 10
+`R10 family` MEANS t_fam (LIST (t_liv "C10x0"), (t_liv "C10x1"), (t_liv "C10x2")) (LIST (t_livk "F" (LIST (t_liv "S10x0"))), (t_livk "M" (LIST (t_liv "S10x0")))) (LIST (t_ded "OpaP" EMPTY), (t_livk "OmaP" (LIST (t_ded "UP10x0" (LIST (t_liv "UP10x0a"), (t_liv "UP10x0b"), (t_liv "UP10x0c")))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_ded "UM10x0" (LIST (t_ded "UM10x0a" EMPTY), (t_fell "UM10x0b" EMPTY), (t_ded "UM10x0c" EMPTY)))))) EMPTY
+`R10 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R10 family` `R10 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C10x0" 1 4), (t_ex "C10x1" 1 4), (t_ex "C10x2" 1 4))
+#ASSERT `the order called is` `R10 family` 1
+
+-- R11 [post-freeze] 1924-1931, 1936: random family 11
+`R11 family` MEANS t_fam (LIST (t_liv "C11x0"), (t_ded "C11x1" EMPTY), (t_ded "C11x2" (LIST (t_liv "C11x2a")))) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP11x0" EMPTY))), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R11 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R11 family` `R11 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C11x0" 3 8), (t_ex "C11x2a" 3 8))
+#ASSERT `the order called is` `R11 family` 1
+
+-- R12 [post-freeze] 1924-1931, 1936: random family 12
+`R12 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R12 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R12 family` `R12 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `R12 family`
+
+-- R13 [post-freeze] 1924-1931, 1936: random family 13
+`R13 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+`R13 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R13 family` `R13 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OmaP" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `R13 family` 3
+
+-- R14 [post-freeze] 1924-1931, 1936: random family 14
+`R14 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_livk "S14x0" (LIST (t_ded "S14x0a" EMPTY), (t_liv "S14x0b"))))), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP14x0" EMPTY), (t_livk "UP14x1" (LIST (t_liv "UP14x1a"))))), (t_ded "OmaP" (LIST (t_livk "UP14x1" (LIST (t_liv "UP14x1a")))))) (LIST (t_ded "OpaM" EMPTY), (t_livk "OmaM" (LIST (t_liv "UM14x0")))) EMPTY
+`R14 survivor` MEANS t_surv `A spouse` "Sp" `community of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R14 family` `R14 survivor` t_domBY t_domNA) (LIST (t_ex "S14x0" 1 1))
+#ASSERT `the order called is` `R14 family` 2
+
+-- R15 [post-freeze] 1924-1931, 1936: random family 15
+`R15 family` MEANS t_fam (LIST (t_liv "C15x0")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP15x1" EMPTY))), (t_livk "OmaP" (LIST (t_ded "UP15x0" EMPTY), (t_ded "UP15x1" EMPTY)))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R15 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R15 family` `R15 survivor` t_domBY t_domNA) (LIST (t_ex "C15x0" 1 1))
+#ASSERT `the order called is` `R15 family` 1
+
+-- R16 [post-freeze] 1924-1931, 1936: random family 16
+`R16 family` MEANS t_fam (LIST (t_fell "C16x0" EMPTY), (t_ded "C16x1" EMPTY)) (LIST (t_liv "F"), (t_liv "M")) (LIST (t_ded "OpaP" (LIST (t_liv "UP16x0"), (t_fell "UP16x1" (LIST (t_liv "UP16x1a"))))), (t_livk "OmaP" (LIST (t_fell "UP16x1" (LIST (t_liv "UP16x1a")))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R16 survivor` MEANS t_surv `A spouse` "Sp" `another regime` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R16 family` `R16 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R16 family` 2
+
+-- R17 [post-freeze] 1924-1931, 1936: random family 17
+`R17 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_ded "S17x0" (LIST (t_ded "S17x0a" EMPTY))))), (t_livk "M" (LIST (t_ded "S17x0" (LIST (t_ded "S17x0a" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_ded "UP17x0" (LIST (t_liv "UP17x0a"), (t_liv "UP17x0b"), (t_ded "UP17x0c" EMPTY)))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R17 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R17 family` `R17 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `R17 family` 2
+
+-- R18 [post-freeze] 1924-1931, 1936: random family 18
+`R18 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_liv "M")) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R18 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R18 family` `R18 survivor` t_domBY t_domNA) (LIST (t_ex "M" 1 1))
+#ASSERT `the order called is` `R18 family` 2
+
+-- R19 [post-freeze] 1924-1931, 1936: random family 19
+`R19 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_liv "M")) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R19 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R19 family` 2
+
+-- R20 [post-freeze] 1924-1931, 1936: random family 20
+`R20 family` MEANS t_fam (LIST (t_liv "C20x0"), (t_liv "C20x1"), (t_liv "C20x2")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R20 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R20 family` `R20 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C20x0" 1 4), (t_ex "C20x1" 1 4), (t_ex "C20x2" 1 4))
+#ASSERT `the order called is` `R20 family` 1
+
+-- R21 [post-freeze] 1924-1931, 1936: random family 21
+`R21 family` MEANS t_fam (LIST (t_livk "C21x0" (LIST (t_ded "C21x0a" EMPTY))), (t_liv "C21x1"), (t_liv "C21x2")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_fell "UP21x0" EMPTY))), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`R21 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R21 family` `R21 survivor` t_domBY t_domNA) (LIST (t_ex "C21x0" 1 3), (t_ex "C21x1" 1 3), (t_ex "C21x2" 1 3))
+#ASSERT `the order called is` `R21 family` 1
+
+-- R22 [post-freeze] 1924-1931, 1936: random family 22
+`R22 family` MEANS t_fam (LIST (t_fell "C22x0" (LIST (t_ded "C22x0a" EMPTY), (t_liv "C22x0b")))) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_livk "UM22x0" (LIST (t_ded "UM22x0a" EMPTY), (t_ded "UM22x0b" EMPTY))), (t_liv "UM22x1"))), (t_livk "OmaM" (LIST (t_liv "UM22x1")))) EMPTY
+`R22 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R22 family` `R22 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C22x0b" 3 4))
+#ASSERT `the order called is` `R22 family` 1
+
+-- R23 [post-freeze] 1924-1931, 1936: random family 23
+`R23 family` MEANS t_fam (LIST (t_fell "C23x0" (LIST (t_ded "C23x0a" (LIST (t_fell "C23x0aa" EMPTY), (t_liv "C23x0ab"), (t_ded "C23x0ac" EMPTY))))), (t_liv "C23x1")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP23x0" (LIST (t_ded "UP23x0a" EMPTY), (t_ded "UP23x0b" EMPTY))), (t_ded "UP23x1" EMPTY))), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_liv "UM23x0"), (t_liv "UM23x1"))), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R23 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C23x0ab" 1 2), (t_ex "C23x1" 1 2))
+#ASSERT `the order called is` `R23 family` 1
+
+-- R24 [post-freeze] 1924-1931, 1936: random family 24
+`R24 family` MEANS t_fam (LIST (t_ded "C24x0" (LIST (t_liv "C24x0a"), (t_ded "C24x0b" EMPTY), (t_ded "C24x0c" (LIST (t_ded "C24x0ca" EMPTY))))), (t_liv "C24x1"), (t_liv "C24x2"), (t_liv "C24x3")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_livk "UP24x0" (LIST (t_ded "UP24x0a" EMPTY))), (t_liv "UP24x1"))), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+`R24 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R24 family` `R24 survivor` t_domBY t_domNA) (LIST (t_ex "C24x0a" 1 4), (t_ex "C24x1" 1 4), (t_ex "C24x2" 1 4), (t_ex "C24x3" 1 4))
+#ASSERT `the order called is` `R24 family` 1
+
+-- R25 [post-freeze] 1924-1931, 1936: random family 25
+`R25 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R25 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R25 family` `R25 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `R25 family`
+
+-- R26 [post-freeze] 1924-1931, 1936: random family 26
+`R26 family` MEANS t_fam (LIST (t_livk "C26x0" (LIST (t_liv "C26x0a"))), (t_liv "C26x1"), (t_liv "C26x2")) (LIST (t_livk "F" (LIST (t_liv "S26x0"))), (t_livk "M" (LIST (t_liv "S26x1")))) (LIST (t_ded "OpaP" (LIST (t_liv "UP26x1"))), (t_ded "OmaP" (LIST (t_ded "UP26x0" EMPTY)))) (LIST (t_ded "OpaM" (LIST (t_livk "UM26x0" (LIST (t_ded "UM26x0a" EMPTY), (t_liv "UM26x0b"))))), (t_ded "OmaM" (LIST (t_livk "UM26x0" (LIST (t_ded "UM26x0a" EMPTY), (t_liv "UM26x0b")))))) EMPTY
+`R26 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R26 family` `R26 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C26x0" 1 4), (t_ex "C26x1" 1 4), (t_ex "C26x2" 1 4))
+#ASSERT `the order called is` `R26 family` 1
+
+-- R27 [post-freeze] 1924-1931, 1936: random family 27
+`R27 family` MEANS t_fam (LIST (t_liv "C27x0"), (t_ded "C27x1" EMPTY)) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_liv "OmaP")) (LIST (t_ded "OpaM" (LIST (t_livk "UM27x0" (LIST (t_liv "UM27x0a"), (t_ded "UM27x0b" EMPTY))), (t_ded "UM27x1" (LIST (t_liv "UM27x1a"))))), (t_ded "OmaM" (LIST (t_livk "UM27x0" (LIST (t_liv "UM27x0a"), (t_ded "UM27x0b" EMPTY)))))) EMPTY
+`R27 survivor` MEANS t_surv `A spouse` "Sp" `community of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R27 family` `R27 survivor` t_domBY t_domNA) (LIST (t_ex "C27x0" 1 1))
+#ASSERT `the order called is` `R27 family` 1
+
+-- R28 [post-freeze] 1924-1931, 1936: random family 28
+`R28 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "UP28x1"))), (t_livk "OmaP" (LIST (t_liv "UP28x0")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R28 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R28 family` `R28 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OmaP" 1 4))
+#ASSERT `the order called is` `R28 family` 3
+
+-- R29 [post-freeze] 1924-1931, 1936: random family 29
+`R29 family` MEANS t_fam (LIST (t_ded "C29x0" EMPTY)) (LIST (t_livk "F" (LIST (t_ded "S29x0" EMPTY), (t_ded "S29x1" (LIST (t_liv "S29x1a"), (t_liv "S29x1b"), (t_ded "S29x1c" EMPTY))))), (t_ded "M" (LIST (t_ded "S29x0" EMPTY)))) (LIST (t_ded "OpaP" (LIST (t_liv "UP29x0"))), (t_ded "OmaP" (LIST (t_liv "UP29x0")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_ded "UM29x0" EMPTY)))) EMPTY
+`R29 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R29 family` `R29 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 1))
+#ASSERT `the order called is` `R29 family` 2
+
+-- R30 [post-freeze] 1924-1931, 1936: random family 30
+`R30 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_liv "M")) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+`R30 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R30 family` `R30 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R30 family` 2
+
+-- R31 [post-freeze] 1924-1931, 1936: random family 31
+`R31 family` MEANS t_fam (LIST (t_ded "C31x0" (LIST (t_ded "C31x0a" EMPTY), (t_livk "C31x0b" (LIST (t_liv "C31x0ba"), (t_ded "C31x0bb" EMPTY), (t_fell "C31x0bc" EMPTY)))))) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_ded "UP31x0" (LIST (t_liv "UP31x0a"))), (t_ded "UP31x1" EMPTY))), (t_ded "OmaP" (LIST (t_ded "UP31x1" EMPTY)))) (LIST (t_liv "OpaM"), (t_livk "OmaM" (LIST (t_fell "UM31x0" (LIST (t_fell "UM31x0a" EMPTY)))))) EMPTY
+`R31 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R31 family` `R31 survivor` t_domBY t_domNA) (LIST (t_ex "C31x0b" 1 1))
+#ASSERT `the order called is` `R31 family` 1
+
+-- R32 [post-freeze] 1924-1931, 1936: random family 32
+`R32 family` MEANS t_fam (LIST (t_ded "C32x0" EMPTY), (t_livk "C32x1" (LIST (t_liv "C32x1a"), (t_liv "C32x1b"))), (t_ded "C32x2" (LIST (t_fell "C32x2a" (LIST (t_ded "C32x2aa" EMPTY), (t_ded "C32x2ab" EMPTY), (t_ded "C32x2ac" EMPTY))))), (t_fell "C32x3" EMPTY)) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_livk "OmaM" (LIST (t_ded "UM32x0" EMPTY), (t_liv "UM32x1")))) EMPTY
+`R32 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R32 family` `R32 survivor` t_domBY t_domNA) (LIST (t_ex "C32x1" 1 1))
+#ASSERT `the order called is` `R32 family` 1
+
+-- R33 [post-freeze] 1924-1931, 1936: random family 33
+`R33 family` MEANS t_fam (LIST (t_liv "C33x0"), (t_ded "C33x1" EMPTY)) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_ded "UM33x1" EMPTY))), (t_ded "OmaM" (LIST (t_liv "UM33x0")))) EMPTY
+`R33 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R33 family` `R33 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C33x0" 3 4))
+#ASSERT `the order called is` `R33 family` 1
+
+-- R34 [post-freeze] 1924-1931, 1936: random family 34
+`R34 family` MEANS t_fam (LIST (t_liv "C34x0"), (t_ded "C34x1" (LIST (t_livk "C34x1a" (LIST (t_ded "C34x1aa" EMPTY), (t_liv "C34x1ab"))), (t_fell "C34x1b" (LIST (t_liv "C34x1ba"))), (t_ded "C34x1c" EMPTY))), (t_liv "C34x2"), (t_liv "C34x3")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "UP34x0"))), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`R34 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R34 family` `R34 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C34x0" 3 16), (t_ex "C34x1a" 3 32), (t_ex "C34x1ba" 3 32), (t_ex "C34x2" 3 16), (t_ex "C34x3" 3 16))
+#ASSERT `the order called is` `R34 family` 1
+
+-- R35 [post-freeze] 1924-1931, 1936: random family 35
+`R35 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_fell "S35x0" EMPTY), (t_liv "S35x1"))), (t_liv "M")) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R35 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R35 family` `R35 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "S35x1" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `R35 family` 2
+
+-- R36 [post-freeze] 1924-1931, 1936: random family 36
+`R36 family` MEANS t_fam (LIST (t_fell "C36x0" EMPTY), (t_fell "C36x1" (LIST (t_liv "C36x1a"))), (t_fell "C36x2" (LIST (t_ded "C36x2a" EMPTY)))) (LIST (t_livk "F" (LIST (t_livk "S36x0" (LIST (t_liv "S36x0a"))))), (t_ded "M" (LIST (t_livk "S36x0" (LIST (t_liv "S36x0a")))))) (LIST (t_ded "OpaP" (LIST (t_liv "UP36x0"))), (t_ded "OmaP" (LIST (t_liv "UP36x0")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R36 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R36 family` `R36 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C36x1a" 3 4))
+#ASSERT `the order called is` `R36 family` 1
+
+-- R37 [post-freeze] 1924-1931, 1936: random family 37
+`R37 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_liv "S37x0"), (t_liv "S37x1"))), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_liv "UM37x0")))) EMPTY
+`R37 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R37 family` `R37 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 1))
+#ASSERT `the order called is` `R37 family` 2
+
+-- R38 [post-freeze] 1924-1931, 1936: random family 38
+`R38 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_ded "UP38x0" (LIST (t_liv "UP38x0a"))), (t_ded "UP38x1" EMPTY))), (t_livk "OmaP" (LIST (t_ded "UP38x0" (LIST (t_liv "UP38x0a")))))) (LIST (t_ded "OpaM" (LIST (t_liv "UM38x1"))), (t_livk "OmaM" (LIST (t_ded "UM38x0" (LIST (t_liv "UM38x0a"), (t_liv "UM38x0b"), (t_ded "UM38x0c" EMPTY))), (t_liv "UM38x1")))) EMPTY
+`R38 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R38 family` `R38 survivor` t_domBY t_domNA) (LIST (t_ex "OpaP" 1 4), (t_ex "OmaP" 1 4), (t_ex "UM38x1" 1 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `R38 family` 3
+
+-- R39 [post-freeze] 1924-1931, 1936: random family 39
+`R39 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" (LIST (t_fell "S39x0" (LIST (t_liv "S39x0a"), (t_liv "S39x0b"))), (t_liv "S39x1")))) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_ded "UM39x0" (LIST (t_liv "UM39x0a"))))), (t_ded "OmaM" (LIST (t_ded "UM39x0" (LIST (t_liv "UM39x0a")))))) EMPTY
+`R39 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R39 family` `R39 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "S39x0a" 1 16), (t_ex "S39x0b" 1 16), (t_ex "S39x1" 1 8))
+#ASSERT `the order called is` `R39 family` 2
+
+-- R40 [post-freeze] 1924-1931, 1936: random family 40
+`R40 family` MEANS t_fam (LIST (t_ded "C40x0" (LIST (t_fell "C40x0a" EMPTY), (t_liv "C40x0b"), (t_livk "C40x0c" (LIST (t_liv "C40x0ca"), (t_ded "C40x0cb" EMPTY), (t_ded "C40x0cc" EMPTY))))), (t_ded "C40x1" (LIST (t_livk "C40x1a" (LIST (t_ded "C40x1aa" EMPTY))), (t_ded "C40x1b" (LIST (t_liv "C40x1ba"))))), (t_ded "C40x2" (LIST (t_ded "C40x2a" (LIST (t_ded "C40x2aa" EMPTY), (t_liv "C40x2ab"))), (t_liv "C40x2b"), (t_liv "C40x2c"))), (t_liv "C40x3")) (LIST (t_ded "F" (LIST (t_liv "S40x0"), (t_liv "S40x1"))), (t_ded "M" (LIST (t_liv "S40x0"), (t_liv "S40x1")))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_ded "UP40x0" (LIST (t_ded "UP40x0a" EMPTY), (t_ded "UP40x0b" EMPTY), (t_liv "UP40x0c")))))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R40 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C40x0b" 1 8), (t_ex "C40x0c" 1 8), (t_ex "C40x1a" 1 8), (t_ex "C40x1ba" 1 8), (t_ex "C40x2ab" 1 12), (t_ex "C40x2b" 1 12), (t_ex "C40x2c" 1 12), (t_ex "C40x3" 1 4))
+#ASSERT `the order called is` `R40 family` 1
+
+-- R41 [post-freeze] 1924-1931, 1936: random family 41
+`R41 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_livk "OpaM" (LIST (t_ded "UM41x1" (LIST (t_fell "UM41x1a" EMPTY))))), (t_livk "OmaM" (LIST (t_livk "UM41x0" (LIST (t_ded "UM41x0a" EMPTY), (t_ded "UM41x0b" EMPTY), (t_ded "UM41x0c" EMPTY))), (t_ded "UM41x1" (LIST (t_fell "UM41x1a" EMPTY)))))) EMPTY
+`R41 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R41 family` `R41 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaP" 1 8), (t_ex "OmaP" 1 8), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `R41 family` 3
+
+-- R42 [post-freeze] 1924-1931, 1936: random family 42
+`R42 family` MEANS t_fam (LIST (t_livk "C42x0" (LIST (t_ded "C42x0a" (LIST (t_ded "C42x0aa" EMPTY), (t_ded "C42x0ab" EMPTY), (t_liv "C42x0ac"))))), (t_liv "C42x1")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_ded "OpaM" (LIST (t_liv "UM42x0"), (t_fell "UM42x1" EMPTY))), (t_ded "OmaM" (LIST (t_fell "UM42x1" EMPTY)))) EMPTY
+`R42 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R42 family` `R42 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 3), (t_ex "C42x0" 1 3), (t_ex "C42x1" 1 3))
+#ASSERT `the order called is` `R42 family` 1
+
+-- R43 [post-freeze] 1924-1931, 1936: random family 43
+`R43 family` MEANS t_fam (LIST (t_livk "C43x0" (LIST (t_ded "C43x0a" EMPTY), (t_fell "C43x0b" EMPTY))), (t_livk "C43x1" (LIST (t_liv "C43x1a"), (t_liv "C43x1b"), (t_ded "C43x1c" EMPTY))), (t_liv "C43x2"), (t_liv "C43x3")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_ded "UM43x0" EMPTY))), (t_livk "OmaM" (LIST (t_ded "UM43x0" EMPTY)))) EMPTY
+`R43 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R43 family` `R43 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C43x0" 3 16), (t_ex "C43x1" 3 16), (t_ex "C43x2" 3 16), (t_ex "C43x3" 3 16))
+#ASSERT `the order called is` `R43 family` 1
+
+-- R44 [post-freeze] 1924-1931, 1936: random family 44
+`R44 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_liv "M")) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_liv "UP44x0")))) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+`R44 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R44 family` `R44 survivor` t_domBY t_domNA) (LIST (t_ex "M" 1 1))
+#ASSERT `the order called is` `R44 family` 2
+
+-- R45 [post-freeze] 1924-1931, 1936: random family 45
+`R45 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R45 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R45 family` `R45 survivor` t_domBY t_domNA) (LIST (t_ex "the Land Bayern" 1 1))
+#ASSERT `no order has an heir` `R45 family`
+
+-- R46 [post-freeze] 1924-1931, 1936: random family 46
+`R46 family` MEANS t_fam (LIST (t_liv "C46x0"), (t_liv "C46x1"), (t_liv "C46x2")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "UP46x0"))), (t_liv "OmaP")) (LIST (t_ded "OpaM" (LIST (t_fell "UM46x0" EMPTY))), (t_ded "OmaM" (LIST (t_fell "UM46x0" EMPTY)))) EMPTY
+`R46 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R46 family` `R46 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C46x0" 1 4), (t_ex "C46x1" 1 4), (t_ex "C46x2" 1 4))
+#ASSERT `the order called is` `R46 family` 1
+
+-- R47 [post-freeze] 1924-1931, 1936: random family 47
+`R47 family` MEANS t_fam (LIST (t_ded "C47x0" (LIST (t_liv "C47x0a"))), (t_livk "C47x1" (LIST (t_fell "C47x1a" (LIST (t_ded "C47x1aa" EMPTY), (t_ded "C47x1ab" EMPTY))), (t_ded "C47x1b" EMPTY), (t_ded "C47x1c" (LIST (t_fell "C47x1ca" EMPTY)))))) (LIST (t_ded "F" (LIST (t_ded "S47x0" (LIST (t_ded "S47x0a" EMPTY))), (t_livk "S47x1" (LIST (t_ded "S47x1a" EMPTY), (t_liv "S47x1b"), (t_ded "S47x1c" EMPTY))))), (t_livk "M" (LIST (t_ded "S47x0" (LIST (t_ded "S47x0a" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_liv "UP47x0")))) (LIST (t_ded "OpaM" (LIST (t_fell "UM47x0" EMPTY), (t_ded "UM47x1" EMPTY))), (t_ded "OmaM" (LIST (t_fell "UM47x0" EMPTY)))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R47 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C47x0a" 1 2), (t_ex "C47x1" 1 2))
+#ASSERT `the order called is` `R47 family` 1
+
+-- R48 [post-freeze] 1924-1931, 1936: random family 48
+`R48 family` MEANS t_fam (LIST (t_ded "C48x0" EMPTY), (t_ded "C48x1" (LIST (t_liv "C48x1a"), (t_liv "C48x1b"), (t_fell "C48x1c" EMPTY))), (t_livk "C48x2" (LIST (t_ded "C48x2a" (LIST (t_ded "C48x2aa" EMPTY))), (t_liv "C48x2b"), (t_ded "C48x2c" (LIST (t_liv "C48x2ca")))))) (LIST (t_liv "F"), (t_ded "M" (LIST (t_ded "S48x0" (LIST (t_liv "S48x0a"), (t_ded "S48x0b" EMPTY), (t_fell "S48x0c" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_liv "UM48x0"), (t_fell "UM48x1" (LIST (t_liv "UM48x1a"), (t_liv "UM48x1b"), (t_ded "UM48x1c" EMPTY))))), (t_ded "OmaM" (LIST (t_liv "UM48x0"), (t_fell "UM48x1" (LIST (t_liv "UM48x1a"), (t_liv "UM48x1b"), (t_ded "UM48x1c" EMPTY)))))) EMPTY
+`R48 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R48 family` `R48 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C48x1a" 3 16), (t_ex "C48x1b" 3 16), (t_ex "C48x2" 3 8))
+#ASSERT `the order called is` `R48 family` 1
+
+-- R49 [post-freeze] 1924-1931, 1936: random family 49
+`R49 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" (LIST (t_liv "S49x0")))) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R49 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "S49x0" 1 2))
+#ASSERT `the order called is` `R49 family` 2
+
+-- R50 [post-freeze] 1924-1931, 1936: random family 50
+`R50 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_livk "M" (LIST (t_liv "S50x0"), (t_ded "S50x1" (LIST (t_fell "S50x1a" EMPTY), (t_ded "S50x1b" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R50 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "M" 1 1))
+#ASSERT `the order called is` `R50 family` 2
+
+-- R51 [post-freeze] 1924-1931, 1936: random family 51
+`R51 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_liv "UP51x0"), (t_livk "UP51x1" (LIST (t_ded "UP51x1a" EMPTY), (t_liv "UP51x1b"), (t_liv "UP51x1c")))))) (LIST (t_ded "OpaM" (LIST (t_ded "UM51x0" EMPTY))), (t_livk "OmaM" (LIST (t_ded "UM51x0" EMPTY)))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R51 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "UP51x0" 1 4), (t_ex "UP51x1" 1 4), (t_ex "OmaM" 1 2))
+#ASSERT `the order called is` `R51 family` 3
+
+-- R52 [post-freeze] 1924-1931, 1936: random family 52
+`R52 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S52x1" (LIST (t_fell "S52x1a" EMPTY), (t_ded "S52x1b" EMPTY), (t_liv "S52x1c"))))), (t_ded "M" (LIST (t_ded "S52x0" EMPTY), (t_ded "S52x1" (LIST (t_fell "S52x1a" EMPTY), (t_ded "S52x1b" EMPTY), (t_liv "S52x1c")))))) (LIST (t_ded "OpaP" (LIST (t_ded "UP52x0" (LIST (t_ded "UP52x0a" EMPTY), (t_ded "UP52x0b" EMPTY))))), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_ded "OmaM" (LIST (t_fell "UM52x0" (LIST (t_liv "UM52x0a"), (t_liv "UM52x0b"), (t_liv "UM52x0c")))))) EMPTY
+`R52 survivor` MEANS t_surv `A spouse` "Sp" `community of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R52 family` `R52 survivor` t_domBY t_domNA) (LIST (t_ex "S52x1c" 1 1))
+#ASSERT `the order called is` `R52 family` 2
+
+-- R53 [post-freeze] 1924-1931, 1936: random family 53
+`R53 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_liv "UM53x0"))), (t_ded "OmaM" (LIST (t_liv "UM53x0"), (t_liv "UM53x1")))) EMPTY
+`R53 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R53 family` `R53 survivor` t_domBY t_domNA) (LIST (t_ex "UM53x0" 3 4), (t_ex "UM53x1" 1 4))
+#ASSERT `the order called is` `R53 family` 3
+
+-- R54 [post-freeze] 1924-1931, 1936: random family 54
+`R54 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP54x0" EMPTY))), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_ded "OmaM" (LIST (t_ded "UM54x0" EMPTY)))) EMPTY
+`R54 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R54 family` `R54 survivor` t_domBY t_domNA) (LIST (t_ex "OpaM" 1 1))
+#ASSERT `the order called is` `R54 family` 3
+
+-- R55 [post-freeze] 1924-1931, 1936: random family 55
+`R55 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_ded "S55x0" (LIST (t_liv "S55x0a"), (t_liv "S55x0b"))), (t_liv "S55x1"))), (t_livk "M" (LIST (t_ded "S55x0" (LIST (t_liv "S55x0a"), (t_liv "S55x0b"))), (t_liv "S55x1")))) (LIST (t_ded "OpaP" (LIST (t_fell "UP55x0" (LIST (t_liv "UP55x0a"), (t_ded "UP55x0b" EMPTY))))), (t_ded "OmaP" (LIST (t_livk "UP55x1" (LIST (t_ded "UP55x1a" EMPTY), (t_ded "UP55x1b" EMPTY), (t_ded "UP55x1c" EMPTY)))))) (LIST (t_ded "OpaM" (LIST (t_liv "UM55x0"))), (t_livk "OmaM" (LIST (t_liv "UM55x0")))) EMPTY
+`R55 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R55 family` `R55 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `R55 family` 2
+
+-- R56 [post-freeze] 1924-1931, 1936: random family 56
+`R56 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_liv "M")) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R56 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "M" 1 1))
+#ASSERT `the order called is` `R56 family` 2
+
+-- R57 [post-freeze] 1924-1931, 1936: random family 57
+`R57 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_liv "S57x0"))), (t_livk "M" (LIST (t_liv "S57x0")))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R57 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R57 family` `R57 survivor` t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R57 family` 2
+
+-- R58 [post-freeze] 1924-1931, 1936: random family 58
+`R58 family` MEANS t_fam (LIST (t_liv "C58x0"), (t_fell "C58x1" (LIST (t_liv "C58x1a"), (t_ded "C58x1b" (LIST (t_ded "C58x1ba" EMPTY), (t_ded "C58x1bb" EMPTY), (t_liv "C58x1bc"))), (t_fell "C58x1c" (LIST (t_ded "C58x1ca" EMPTY), (t_liv "C58x1cb"))))), (t_liv "C58x2"), (t_liv "C58x3")) (LIST (t_ded "F" EMPTY), (t_liv "M")) (LIST (t_ded "OpaP" (LIST (t_fell "UP58x0" (LIST (t_ded "UP58x0a" EMPTY))))), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R58 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C58x0" 1 4), (t_ex "C58x1a" 1 12), (t_ex "C58x1bc" 1 12), (t_ex "C58x1cb" 1 12), (t_ex "C58x2" 1 4), (t_ex "C58x3" 1 4))
+#ASSERT `the order called is` `R58 family` 1
+
+-- R59 [post-freeze] 1924-1931, 1936: random family 59
+`R59 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_liv "OpaM"), (t_ded "OmaM" (LIST (t_liv "UM59x0")))) EMPTY
+`R59 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R59 family` `R59 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaM" 1 4))
+#ASSERT `the order called is` `R59 family` 3
+
+-- R60 [post-freeze] 1924-1931, 1936: random family 60
+`R60 family` MEANS t_fam (LIST (t_ded "C60x0" (LIST (t_liv "C60x0a"), (t_livk "C60x0b" (LIST (t_ded "C60x0ba" EMPTY), (t_liv "C60x0bb"), (t_fell "C60x0bc" EMPTY))))), (t_ded "C60x1" EMPTY), (t_liv "C60x2"), (t_ded "C60x3" EMPTY)) (LIST (t_liv "F"), (t_ded "M" (LIST (t_fell "S60x0" (LIST (t_liv "S60x0a")))))) (LIST (t_livk "OpaP" (LIST (t_ded "UP60x0" (LIST (t_liv "UP60x0a"), (t_ded "UP60x0b" EMPTY))))), (t_ded "OmaP" (LIST (t_ded "UP60x0" (LIST (t_liv "UP60x0a"), (t_ded "UP60x0b" EMPTY)))))) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R60 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C60x0a" 1 4), (t_ex "C60x0b" 1 4), (t_ex "C60x2" 1 2))
+#ASSERT `the order called is` `R60 family` 1
+
+-- R61 [post-freeze] 1924-1931, 1936: random family 61
+`R61 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_livk "S61x0" (LIST (t_ded "S61x0a" EMPTY))))), (t_livk "M" (LIST (t_livk "S61x0" (LIST (t_ded "S61x0a" EMPTY))), (t_liv "S61x1")))) (LIST (t_ded "OpaP" (LIST (t_liv "UP61x0"), (t_ded "UP61x1" EMPTY))), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_liv "UM61x1"))), (t_ded "OmaM" (LIST (t_ded "UM61x0" EMPTY)))) EMPTY
+`R61 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R61 family` `R61 survivor` t_domBY t_domNA) (LIST (t_ex "S61x0" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R61 family` 2
+
+-- R62 [post-freeze] 1924-1931, 1936: random family 62
+`R62 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP62x0" (LIST (t_liv "UP62x0a"))))), (t_livk "OmaP" (LIST (t_ded "UP62x0" (LIST (t_liv "UP62x0a")))))) (LIST (t_ded "OpaM" (LIST (t_ded "UM62x0" (LIST (t_ded "UM62x0a" EMPTY), (t_ded "UM62x0b" EMPTY), (t_ded "UM62x0c" EMPTY))))), (t_ded "OmaM" EMPTY)) EMPTY
+`R62 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R62 family` `R62 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OmaP" 1 4))
+#ASSERT `the order called is` `R62 family` 3
+
+-- R63 [post-freeze] 1924-1931, 1936: random family 63
+`R63 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_ded "S63x0" EMPTY))), (t_livk "M" (LIST (t_ded "S63x0" EMPTY)))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_livk "UM63x0" (LIST (t_liv "UM63x0a"), (t_liv "UM63x0b"))), (t_liv "UM63x1"))), (t_ded "OmaM" (LIST (t_livk "UM63x0" (LIST (t_liv "UM63x0a"), (t_liv "UM63x0b")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R63 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R63 family` 2
+
+-- R64 [post-freeze] 1924-1931, 1936: random family 64
+`R64 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP64x0" (LIST (t_liv "UP64x0a"), (t_ded "UP64x0b" EMPTY), (t_ded "UP64x0c" EMPTY))))), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+`R64 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R64 family` `R64 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OmaM" 1 4))
+#ASSERT `the order called is` `R64 family` 3
+
+-- R65 [post-freeze] 1924-1931, 1936: random family 65
+`R65 family` MEANS t_fam EMPTY (LIST (t_livk "F" (LIST (t_ded "S65x0" (LIST (t_liv "S65x0a"), (t_liv "S65x0b"))), (t_ded "S65x1" (LIST (t_ded "S65x1a" EMPTY))))), (t_livk "M" (LIST (t_ded "S65x1" (LIST (t_ded "S65x1a" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R65 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R65 family` `R65 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 4), (t_ex "M" 1 4))
+#ASSERT `the order called is` `R65 family` 2
+
+-- R66 [post-freeze] 1924-1931, 1936: random family 66
+`R66 family` MEANS t_fam (LIST (t_fell "C66x0" (LIST (t_liv "C66x0a"), (t_livk "C66x0b" (LIST (t_liv "C66x0ba"), (t_liv "C66x0bb"), (t_ded "C66x0bc" EMPTY))), (t_ded "C66x0c" (LIST (t_liv "C66x0ca"))))), (t_liv "C66x1")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" (LIST (t_ded "UM66x0" (LIST (t_ded "UM66x0a" EMPTY), (t_liv "UM66x0b"))))), (t_livk "OmaM" (LIST (t_ded "UM66x0" (LIST (t_ded "UM66x0a" EMPTY), (t_liv "UM66x0b")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R66 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C66x0a" 1 6), (t_ex "C66x0b" 1 6), (t_ex "C66x0ca" 1 6), (t_ex "C66x1" 1 2))
+#ASSERT `the order called is` `R66 family` 1
+
+-- R67 [post-freeze] 1924-1931, 1936: random family 67
+`R67 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_livk "M" (LIST (t_liv "S67x0")))) (LIST (t_ded "OpaP" (LIST (t_liv "UP67x0"))), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R67 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "F" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R67 family` 2
+
+-- R68 [post-freeze] 1924-1931, 1936: random family 68
+`R68 family` MEANS t_fam (LIST (t_liv "C68x0"), (t_liv "C68x1"), (t_liv "C68x2")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" (LIST (t_liv "UP68x0")))) (LIST (t_ded "OpaM" EMPTY), (t_liv "OmaM")) EMPTY
+`R68 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R68 family` `R68 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C68x0" 1 4), (t_ex "C68x1" 1 4), (t_ex "C68x2" 1 4))
+#ASSERT `the order called is` `R68 family` 1
+
+-- R69 [post-freeze] 1924-1931, 1936: random family 69
+`R69 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_ded "UP69x0" (LIST (t_fell "UP69x0a" EMPTY))))), (t_liv "OmaP")) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+`R69 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R69 family` `R69 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaP" 1 8), (t_ex "OmaP" 1 8), (t_ex "OpaM" 1 4))
+#ASSERT `the order called is` `R69 family` 3
+
+-- R70 [post-freeze] 1924-1931, 1936: random family 70
+`R70 family` MEANS t_fam (LIST (t_livk "C70x0" (LIST (t_ded "C70x0a" (LIST (t_ded "C70x0aa" EMPTY))), (t_liv "C70x0b"), (t_livk "C70x0c" (LIST (t_liv "C70x0ca"), (t_liv "C70x0cb"), (t_liv "C70x0cc"))))), (t_liv "C70x1"), (t_ded "C70x2" (LIST (t_ded "C70x2a" (LIST (t_ded "C70x2aa" EMPTY))))), (t_liv "C70x3")) (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_ded "UP70x0" EMPTY))), (t_ded "OmaP" (LIST (t_liv "UP70x1")))) (LIST (t_ded "OpaM" (LIST (t_liv "UM70x0"))), (t_livk "OmaM" (LIST (t_liv "UM70x1")))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R70 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "C70x0" 1 3), (t_ex "C70x1" 1 3), (t_ex "C70x3" 1 3))
+#ASSERT `the order called is` `R70 family` 1
+
+-- R71 [post-freeze] 1924-1931, 1936: random family 71
+`R71 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R71 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "the Land Bayern" 1 1))
+#ASSERT `no order has an heir` `R71 family`
+
+-- R72 [post-freeze] 1924-1931, 1936: random family 72
+`R72 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_livk "S72x0" (LIST (t_ded "S72x0a" EMPTY), (t_ded "S72x0b" EMPTY))))), (t_ded "M" (LIST (t_livk "S72x0" (LIST (t_ded "S72x0a" EMPTY), (t_ded "S72x0b" EMPTY)))))) (LIST (t_ded "OpaP" EMPTY), (t_livk "OmaP" (LIST (t_ded "UP72x0" (LIST (t_ded "UP72x0a" EMPTY), (t_ded "UP72x0b" EMPTY)))))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_liv "UM72x0"), (t_livk "UM72x1" (LIST (t_liv "UM72x1a"), (t_liv "UM72x1b")))))) EMPTY
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R72 family` t_nosurv t_domBY t_domNA) (LIST (t_ex "S72x0" 1 1))
+#ASSERT `the order called is` `R72 family` 2
+
+-- R73 [post-freeze] 1924-1931, 1936: random family 73
+`R73 family` MEANS t_fam (LIST (t_liv "C73x0"), (t_liv "C73x1"), (t_ded "C73x2" EMPTY), (t_ded "C73x3" (LIST (t_liv "C73x3a")))) (LIST (t_ded "F" (LIST (t_ded "S73x0" (LIST (t_fell "S73x0a" EMPTY), (t_ded "S73x0b" EMPTY))))), (t_ded "M" (LIST (t_ded "S73x0" (LIST (t_fell "S73x0a" EMPTY), (t_ded "S73x0b" EMPTY)))))) (LIST (t_liv "OpaP"), (t_liv "OmaP")) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_liv "UM73x0"), (t_ded "UM73x1" (LIST (t_ded "UM73x1a" EMPTY)))))) EMPTY
+`R73 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R73 family` `R73 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C73x0" 1 4), (t_ex "C73x1" 1 4), (t_ex "C73x3a" 1 4))
+#ASSERT `the order called is` `R73 family` 1
+
+-- R74 [post-freeze] 1924-1931, 1936: random family 74
+`R74 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_liv "UP74x0"))), (t_ded "OmaP" (LIST (t_liv "UP74x0")))) (LIST (t_liv "OpaM"), (t_liv "OmaM")) EMPTY
+`R74 survivor` MEANS t_surv `A spouse` "Sp" `separation of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R74 family` `R74 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 3 4), (t_ex "OpaM" 1 8), (t_ex "OmaM" 1 8))
+#ASSERT `the order called is` `R74 family` 3
+
+-- R75 [post-freeze] 1924-1931, 1936: random family 75
+`R75 family` MEANS t_fam EMPTY (LIST (t_ded "F" (LIST (t_ded "S75x0" EMPTY), (t_liv "S75x1"))), (t_livk "M" (LIST (t_liv "S75x1")))) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R75 survivor` MEANS t_surv `A spouse` "Sp" `another regime` TRUE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R75 family` `R75 survivor` t_domBY t_domNA) (LIST (t_ex "S75x1" 1 2), (t_ex "M" 1 2))
+#ASSERT `the order called is` `R75 family` 2
+
+-- R76 [post-freeze] 1924-1931, 1936: random family 76
+`R76 family` MEANS t_fam EMPTY (LIST (t_liv "F"), (t_ded "M" (LIST (t_ded "S76x0" EMPTY)))) (LIST (t_livk "OpaP" (LIST (t_ded "UP76x0" (LIST (t_ded "UP76x0a" EMPTY), (t_liv "UP76x0b"))), (t_livk "UP76x1" (LIST (t_ded "UP76x1a" EMPTY), (t_fell "UP76x1b" EMPTY))))), (t_ded "OmaP" (LIST (t_ded "UP76x0" (LIST (t_ded "UP76x0a" EMPTY), (t_liv "UP76x0b"))), (t_livk "UP76x1" (LIST (t_ded "UP76x1a" EMPTY), (t_fell "UP76x1b" EMPTY)))))) (LIST (t_liv "OpaM"), (t_livk "OmaM" (LIST (t_livk "UM76x0" (LIST (t_liv "UM76x0a"), (t_liv "UM76x0b"), (t_liv "UM76x0c")))))) EMPTY
+`R76 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R76 family` `R76 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "F" 1 2))
+#ASSERT `the order called is` `R76 family` 2
+
+-- R77 [post-freeze] 1924-1931, 1936: random family 77
+`R77 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" EMPTY), (t_ded "OmaP" EMPTY)) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" EMPTY)) EMPTY
+`R77 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R77 family` `R77 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 1))
+#ASSERT `no order has an heir` `R77 family`
+
+-- R78 [post-freeze] 1924-1931, 1936: random family 78
+`R78 family` MEANS t_fam (LIST (t_liv "C78x0"), (t_ded "C78x1" EMPTY), (t_ded "C78x2" (LIST (t_ded "C78x2a" EMPTY)))) (LIST (t_liv "F"), (t_livk "M" (LIST (t_ded "S78x0" (LIST (t_liv "S78x0a")))))) (LIST (t_liv "OpaP"), (t_ded "OmaP" EMPTY)) (LIST (t_livk "OpaM" (LIST (t_liv "UM78x0"))), (t_livk "OmaM" (LIST (t_liv "UM78x0"), (t_liv "UM78x1")))) EMPTY
+`R78 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R78 family` `R78 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 4), (t_ex "C78x0" 3 4))
+#ASSERT `the order called is` `R78 family` 1
+
+-- R79 [post-freeze] 1924-1931, 1936: random family 79
+`R79 family` MEANS t_fam EMPTY (LIST (t_ded "F" EMPTY), (t_ded "M" EMPTY)) (LIST (t_ded "OpaP" (LIST (t_ded "UP79x0" (LIST (t_ded "UP79x0a" EMPTY))))), (t_ded "OmaP" (LIST (t_ded "UP79x0" (LIST (t_ded "UP79x0a" EMPTY)))))) (LIST (t_liv "OpaM"), (t_ded "OmaM" EMPTY)) EMPTY
+`R79 survivor` MEANS t_surv `A spouse` "Sp" `community of property` FALSE FALSE FALSE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R79 family` `R79 survivor` t_domBY t_domNA) (LIST (t_ex "Sp" 1 2), (t_ex "OpaM" 1 2))
+#ASSERT `the order called is` `R79 family` 3
+
+-- R80 [post-freeze] 1924-1931, 1936: random family 80
+`R80 family` MEANS t_fam (LIST (t_liv "C80x0"), (t_livk "C80x1" (LIST (t_liv "C80x1a"))), (t_ded "C80x2" (LIST (t_liv "C80x2a")))) (LIST (t_liv "F"), (t_ded "M" EMPTY)) (LIST (t_livk "OpaP" (LIST (t_liv "UP80x0"))), (t_ded "OmaP" (LIST (t_liv "UP80x0")))) (LIST (t_ded "OpaM" EMPTY), (t_ded "OmaM" (LIST (t_livk "UM80x0" (LIST (t_ded "UM80x0a" EMPTY), (t_ded "UM80x0b" EMPTY), (t_ded "UM80x0c" EMPTY)))))) EMPTY
+`R80 survivor` MEANS t_surv `A spouse` "Sp" `another regime` FALSE TRUE TRUE FALSE FALSE
+#ASSERT `the shares are exactly` (`who inherits and in what shares` `R80 family` `R80 survivor` t_domBY t_domNA) (LIST (t_ex "C80x0" 1 3), (t_ex "C80x1" 1 3), (t_ex "C80x2a" 1 3))
+#ASSERT `the order called is` `R80 family` 1
+
+-- Scenarios of the frozen file that cannot be written with the encoding's inputs and outputs:
+--   B12: order called when no relative of any order is named: the encoding answers NOTHING for "first order with an heir", and the frozen expectation says "order 3" with no heir; no quantity matches
+--   C17: all grandparents dead without descendants, "order 4 called": no heir is named, so the encoding answers NOTHING for the order; no quantity matches
+--   G13 order: frozen "order 0 (spouse alone)": the encoding's order function ignores the spouse and answers 3 (the cousins exist); it cannot say "no order is called because the spouse takes all"
+--   G15 order: frozen "order 0 (spouse alone)": same reason as G13
+--   X09, X10: maintenance entitlement under sections 1569 to 1586b (1933 s.3): the encoding exposes no such quantity
+--   N01: adoption in a case of section 1756 (1925(4)): the encoding has no input for it; the caller leaves a person out of the lists

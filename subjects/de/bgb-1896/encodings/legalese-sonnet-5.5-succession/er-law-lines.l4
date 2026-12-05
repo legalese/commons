@@ -1,0 +1,157 @@
+IMPORT prelude
+IMPORT `er-nouns`
+
+-- Law layer, first part: the first three orders of heirs, and the rule that a person who stands in two lines takes a share from each.
+-- §§ 1924 (descendants), 1925 (parents and their descendants), 1926 (grandparents and their descendants), 1927 (several shares).
+-- Each rule takes the PORTION of the estate its stem is to divide, an exact fraction, and returns the shares of those who take.
+-- Target compiler: main (build 98 or later). German is the only authoritative language; the English is a gloss.
+
+§ `Who takes through a person`
+
+-- A person is "living" only if his standing says so; the others are not.
+-- § 1924(2) gives the rule; the standing is the person's to state (fork F3).
+-- src:bgb-1924:3 | (2) Ein zur Zeit des Erbfalls lebender Abkömmling schließt die durch ihn mit dem Erblasser verwandten Abkömmlinge von der Erbfolge aus.
+@ref § 1924(2) (src:bgb-1924:3)
+GIVEN `the person` IS A `Person`
+GIVETH A BOOLEAN
+`the person is living` MEANS
+    CONSIDER `the person`'s `standing`
+    WHEN `Living` THEN TRUE
+    WHEN `Died before the death` THEN FALSE
+    WHEN `Fell away and his line steps in` THEN FALSE
+    WHEN `Fell away with his line` THEN FALSE
+
+-- Someone takes through a person if he is living, or if his line steps in and anyone below him takes.
+-- Recursion without a bound: a grandchild of a grandchild takes as readily as a child (§ 1924(3) is applied again at each level).
+-- src:bgb-1924:3 | (2) Ein zur Zeit des Erbfalls lebender Abkömmling schließt die durch ihn mit dem Erblasser verwandten Abkömmlinge von der Erbfolge aus.
+-- src:bgb-1924:4 | (3) An die Stelle eines zur Zeit des Erbfalls nicht mehr lebenden Abkömmlings treten die durch ihn mit dem Erblasser verwandten Abkömmlinge (Erbfolge nach Stämmen).
+-- src:bgb-1924:5 | (4) Kinder erben zu gleichen Teilen.
+@ref § 1924(2) to (4) (src:bgb-1924:3-5)
+GIVEN `the person` IS A `Person`
+GIVETH A BOOLEAN
+`someone takes through` MEANS
+    CONSIDER `the person`'s `standing`
+    WHEN `Living` THEN TRUE
+    WHEN `Died before the death` THEN any (GIVEN `each child to try` YIELD `someone takes through` `each child to try`) (`the person`'s `children`)
+    WHEN `Fell away and his line steps in` THEN any (GIVEN `each child to try` YIELD `someone takes through` `each child to try`) (`the person`'s `children`)
+    WHEN `Fell away with his line` THEN FALSE
+
+-- The shares that fall to the people below a person whose line steps in.
+-- § 1924(3) and (4): the children take equal parts and a dead child's descendants take his part by stems ("Erbfolge nach Stämmen"; fork F12).
+-- A child through whom nobody takes is not counted: his part goes to his brothers and sisters, because nobody steps into his place.
+-- src:bgb-1924:4 | (3) An die Stelle eines zur Zeit des Erbfalls nicht mehr lebenden Abkömmlings treten die durch ihn mit dem Erblasser verwandten Abkömmlinge (Erbfolge nach Stämmen).
+-- src:bgb-1924:5 | (4) Kinder erben zu gleichen Teilen.
+@ref § 1924(3) and (4) (src:bgb-1924:4-5)
+GIVEN `the portion` IS A NUMBER, `the head` IS A STRING, `the order` IS A NUMBER, `the person` IS A `Person`
+GIVETH A LIST OF `Share`
+`the shares of the descendants of` MEANS
+    LET `the children through whom someone takes` MEANS
+            filter (GIVEN `each child to try` YIELD `someone takes through` `each child to try`) (`the person`'s `children`)
+    IN concat (map (GIVEN `each child who takes` YIELD
+                        `the shares through` (`the portion` DIVIDED BY (count `the children through whom someone takes`)) `the head` `the order` `each child who takes`)
+                   `the children through whom someone takes`)
+
+-- A living person takes the portion; a person whose line steps in passes it to his descendants; a person who fell away with his line passes it to nobody.
+-- src:bgb-1924:3 | (2) Ein zur Zeit des Erbfalls lebender Abkömmling schließt die durch ihn mit dem Erblasser verwandten Abkömmlinge von der Erbfolge aus.
+-- src:bgb-1924:4 | (3) An die Stelle eines zur Zeit des Erbfalls nicht mehr lebenden Abkömmlings treten die durch ihn mit dem Erblasser verwandten Abkömmlinge (Erbfolge nach Stämmen).
+@ref § 1924(2) and (3) (src:bgb-1924:3-4)
+GIVEN `the portion` IS A NUMBER, `the head` IS A STRING, `the order` IS A NUMBER, `the person` IS A `Person`
+GIVETH A LIST OF `Share`
+`the shares through` MEANS
+    CONSIDER `the person`'s `standing`
+    WHEN `Living` THEN
+        LIST (`Share` WITH `heir` IS `the person`'s `name`
+                         , `basis` IS `relative of order` `the order`
+                         , `through` IS `the head`
+                         , `part` IS `the portion`)
+    WHEN `Died before the death` THEN `the shares of the descendants of` `the portion` `the head` `the order` `the person`
+    WHEN `Fell away and his line steps in` THEN `the shares of the descendants of` `the portion` `the head` `the order` `the person`
+    WHEN `Fell away with his line` THEN EMPTY
+
+§ `The stems of one order`
+
+-- Divide a portion equally among the stems through which someone takes. Each parent, and each grandparent, heads a stem of his own (fork F18).
+-- § 1925(2) and (3): the parents take equal parts; where one is no longer living his descendants take his place by the first-order rules; where he has none the other takes alone.
+-- § 1926(3) has the same shape within a pair of grandparents.
+-- Where both parents are dead and only one of them has descendants, those descendants take the whole of the order (fork F11).
+-- src:bgb-1925:3 | (2) Leben zur Zeit des Erbfalls die Eltern, so erben sie allein und zu gleichen Teilen.
+-- src:bgb-1925:4 | (3) Lebt zur Zeit des Erbfalls der Vater oder die Mutter nicht mehr, so treten an die Stelle des Verstorbenen dessen Abkömmlinge nach den für die Beerbung in der ersten Ordnung geltenden Vorschriften. Sind Abkömmlinge nicht vorhanden, so erbt der überlebende Teil allein.
+@ref § 1925(2) and (3) (src:bgb-1925:3-4)
+GIVEN `the portion` IS A NUMBER, `the order` IS A NUMBER, `the stems` IS A LIST OF `Person`
+GIVETH A LIST OF `Share`
+`the shares among stems` MEANS
+    LET `the stems through which someone takes` MEANS
+            filter (GIVEN `each stem to try` YIELD `someone takes through` `each stem to try`) `the stems`
+    IN concat (map (GIVEN `each stem that takes` YIELD
+                        `the shares through` (`the portion` DIVIDED BY (count `the stems through which someone takes`)) (`each stem that takes`'s `name`) `the order` `each stem that takes`)
+                   `the stems through which someone takes`)
+
+-- First order: the decedent's descendants. The children are the stems (§ 1924(4)); a dead child's descendants take his place (§ 1924(3)).
+-- src:bgb-1924:2 | (1) Gesetzliche Erben der ersten Ordnung sind die Abkömmlinge des Erblassers.
+-- src:bgb-1924:3 | (2) Ein zur Zeit des Erbfalls lebender Abkömmling schließt die durch ihn mit dem Erblasser verwandten Abkömmlinge von der Erbfolge aus.
+-- src:bgb-1924:4 | (3) An die Stelle eines zur Zeit des Erbfalls nicht mehr lebenden Abkömmlings treten die durch ihn mit dem Erblasser verwandten Abkömmlinge (Erbfolge nach Stämmen).
+-- src:bgb-1924:5 | (4) Kinder erben zu gleichen Teilen.
+@ref § 1924 (src:bgb-1924:2-5)
+GIVEN `the portion` IS A NUMBER, `the family` IS A `Family of the decedent`
+GIVETH A LIST OF `Share`
+`the shares of the first order` MEANS
+    `the shares among stems` `the portion` 1 (`the family`'s `children of the decedent`)
+
+-- Second order: the parents are the stems.
+-- § 1925(4), the persons who are not heirs of the second order in relation to each other after an adoption of a kind § 1756 covers, is not encoded: the caller leaves such a person out of the lists or gives him the standing `Fell away with his line` (fork F13).
+-- src:bgb-1925:2 | (1) Gesetzliche Erben der zweiten Ordnung sind die Eltern des Erblassers und deren Abkömmlinge.
+-- src:bgb-1925:3 | (2) Leben zur Zeit des Erbfalls die Eltern, so erben sie allein und zu gleichen Teilen.
+-- src:bgb-1925:4 | (3) Lebt zur Zeit des Erbfalls der Vater oder die Mutter nicht mehr, so treten an die Stelle des Verstorbenen dessen Abkömmlinge nach den für die Beerbung in der ersten Ordnung geltenden Vorschriften. Sind Abkömmlinge nicht vorhanden, so erbt der überlebende Teil allein.
+-- src:bgb-1925:5 | (4) In den Fällen des § 1756 sind das angenommene Kind und die Abkömmlinge der leiblichen Eltern oder des anderen Elternteils des Kindes im Verhältnis zueinander nicht Erben der zweiten Ordnung.
+@ref § 1925 (src:bgb-1925:2-5)
+GIVEN `the portion` IS A NUMBER, `the family` IS A `Family of the decedent`
+GIVETH A LIST OF `Share`
+`the shares of the second order` MEANS
+    `the shares among stems` `the portion` 2 (`the family`'s `parents`)
+
+-- Third order: the two pairs of grandparents, as the caller lists them: the parents of one of the decedent's parents, and the parents of the other (fork F16).
+-- A pair of grandparents: A pair through which someone takes is a stem of half the portion; a pair through which nobody takes drops out and the other pair takes alone (§ 1926(4)).
+-- Within a pair the two grandparents are stems of the pair's part (§ 1926(3)).
+-- A grandparent who died without descendants leaves his part to the other of the pair (§ 1926(3) sentence 2), also beside a spouse (fork F20).
+-- src:bgb-1926:2 | (1) Gesetzliche Erben der dritten Ordnung sind die Großeltern des Erblassers und deren Abkömmlinge.
+-- src:bgb-1926:3 | (2) Leben zur Zeit des Erbfalls die Großeltern, so erben sie allein und zu gleichen Teilen.
+-- src:bgb-1926:4 | (3) Lebt zur Zeit des Erbfalls von einem Großelternpaar der Großvater oder die Großmutter nicht mehr, so treten an die Stelle des Verstorbenen dessen Abkömmlinge. Sind Abkömmlinge nicht vorhanden, so fällt der Anteil des Verstorbenen dem anderen Teil des Großelternpaars und, wenn dieser nicht mehr lebt, dessen Abkömmlingen zu.
+-- src:bgb-1926:5 | (4) Lebt zur Zeit des Erbfalls ein Großelternpaar nicht mehr und sind Abkömmlinge der Verstorbenen nicht vorhanden, so erben die anderen Großeltern oder ihre Abkömmlinge allein.
+-- src:bgb-1926:6 | (5) Soweit Abkömmlinge an die Stelle ihrer Eltern oder ihrer Voreltern treten, finden die für die Beerbung in der ersten Ordnung geltenden Vorschriften Anwendung.
+@ref § 1926 (src:bgb-1926:2-6)
+GIVEN `the portion` IS A NUMBER, `the family` IS A `Family of the decedent`
+GIVETH A LIST OF `Share`
+`the shares of the third order` MEANS
+    LET `the pairs through which someone takes` MEANS
+            filter (GIVEN `each pair to try` YIELD any (GIVEN `each grandparent to try` YIELD `someone takes through` `each grandparent to try`) `each pair to try`)
+                   (LIST (`the family`'s `grandparents on one side`), (`the family`'s `grandparents on the other side`))
+    IN concat (map (GIVEN `each pair that takes` YIELD
+                        `the shares among stems` (`the portion` DIVIDED BY (count `the pairs through which someone takes`)) 3 `each pair that takes`)
+                   `the pairs through which someone takes`)
+
+§ `Several shares in one person`
+
+-- § 1927: a person who belongs to different stems takes the share that falls to him in each; each share counts as a separate share.
+-- The encoding returns one Share per stem, so the separate shares of a person are the shares that carry his name.
+-- src:bgb-1927:2 | Wer in der ersten, der zweiten oder der dritten Ordnung verschiedenen Stämmen angehört, erhält den in jedem dieser Stämme ihm zufallenden Anteil. Jeder Anteil gilt als besonderer Erbteil.
+@ref § 1927 (src:bgb-1927:2)
+GIVEN `the heir` IS A STRING, `the shares` IS A LIST OF `Share`
+GIVETH A LIST OF `Share`
+`the separate shares of` MEANS
+    filter (GIVEN `each share to try` YIELD `each share to try`'s `heir` EQUALS `the heir`) `the shares`
+
+-- The whole a person takes is the sum of his separate shares.
+-- src:bgb-1927:2 | Wer in der ersten, der zweiten oder der dritten Ordnung verschiedenen Stämmen angehört, erhält den in jedem dieser Stämme ihm zufallenden Anteil. Jeder Anteil gilt als besonderer Erbteil.
+@ref § 1927 (src:bgb-1927:2)
+GIVEN `the heir` IS A STRING, `the shares` IS A LIST OF `Share`
+GIVETH A NUMBER
+`the total of the shares of` MEANS
+    sum (map (GIVEN `each share of the heir` YIELD `each share of the heir`'s `part`) (`the separate shares of` `the heir` `the shares`))
+
+-- What a list of shares adds up to. A complete answer adds up to 1 (before § 1371, fork F5).
+-- src:bgb-1924:5 | (4) Kinder erben zu gleichen Teilen.
+@ref § 1924(4) (src:bgb-1924:5)
+GIVEN `the shares` IS A LIST OF `Share`
+GIVETH A NUMBER
+`the sum of the shares` MEANS
+    sum (map (GIVEN `each share to add` YIELD `each share to add`'s `part`) `the shares`)

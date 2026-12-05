@@ -1,0 +1,130 @@
+IMPORT prelude
+IMPORT `er-nouns`
+IMPORT `er-law-lines`
+
+-- Law layer, second part: the fourth order and the further orders, and which order inherits.
+-- §§ 1928 (great-grandparents and their descendants), 1929 (further orders), 1930 (the nearer order excludes the further).
+-- From the fourth order on the text stops dividing by stems: the ancestors who are living take alone, and failing them the relatives nearest in degree take.
+-- Target compiler: main (build 98 or later). German is the only authoritative language; the English is a gloss.
+
+§ `The fourth order and the further orders`
+
+-- Every living relative below an ancestor, with his degree: the generations from the decedent up to the ancestor, plus the generations down from him.
+-- A person who fell away with his line cuts off everyone below him.
+-- A person whose standing is any other (dead, or fallen away with his line stepping in) is not himself a candidate, and the people below him still are.
+-- The head himself (depth 0) is not collected here: § 1928(2) deals with the living ancestors before this rule is reached.
+-- src:bgb-1928:4 | (3) Leben zur Zeit des Erbfalls Urgroßeltern nicht mehr, so erbt von ihren Abkömmlingen derjenige, welcher mit dem Erblasser dem Grade nach am nächsten verwandt ist; mehrere gleich nahe Verwandte erben zu gleichen Teilen.
+@ref § 1928(3) (src:bgb-1928:4)
+GIVEN `the generation` IS A NUMBER, `the depth` IS A NUMBER, `the head` IS A STRING, `the person` IS A `Person`
+GIVETH A LIST OF `Relative at a degree`
+`the relatives at a degree below` MEANS
+    IF `the person`'s `standing` EQUALS `Fell away with his line`
+    THEN EMPTY
+    ELSE append
+            (IF (`the person is living` `the person`) AND (`the depth` GREATER THAN 0)
+             THEN LIST (`Relative at a degree` WITH `name` IS `the person`'s `name`
+                                                  , `degree` IS `the generation` PLUS `the depth`
+                                                  , `through` IS `the head`)
+             ELSE EMPTY)
+            (concat (map (GIVEN `each child below` YIELD
+                              `the relatives at a degree below` `the generation` (`the depth` PLUS 1) `the head` `each child below`)
+                         (`the person`'s `children`)))
+
+-- The shares of the order whose ancestors are `the order` minus one generations above the decedent.
+-- § 1928(2): living ancestors take alone, in equal parts, whichever line they belong to.
+-- § 1928(3): if none lives, the descendant nearest to the decedent in degree takes; several equally near take equal parts.
+-- § 1929(2): the same for the fifth order and further, which is why one rule serves every order from the fourth.
+-- "Grad" is not defined in the sections deposited (the definition is in a section that is not deposited): the degree is counted in births, generations up to the ancestor plus generations down (fork F7).
+-- src:bgb-1928:3 | (2) Leben zur Zeit des Erbfalls Urgroßeltern, so erben sie allein; mehrere erben zu gleichen Teilen, ohne Unterschied, ob sie derselben Linie oder verschiedenen Linien angehören.
+-- src:bgb-1928:4 | (3) Leben zur Zeit des Erbfalls Urgroßeltern nicht mehr, so erbt von ihren Abkömmlingen derjenige, welcher mit dem Erblasser dem Grade nach am nächsten verwandt ist; mehrere gleich nahe Verwandte erben zu gleichen Teilen.
+-- src:bgb-1929:3 | (2) Die Vorschrift des § 1928 Abs. 2, 3 findet entsprechende Anwendung.
+@ref § 1928(2) and (3) (src:bgb-1928:3-4); § 1929(2) (src:bgb-1929:3)
+GIVEN `the portion` IS A NUMBER, `the order` IS A NUMBER, `the family` IS A `Family of the decedent`
+GIVETH A LIST OF `Share`
+`the shares of a remote order` MEANS
+    LET `the heads` MEANS
+            map (GIVEN `each remote ancestor` YIELD `each remote ancestor`'s `the ancestor`)
+                (filter (GIVEN `each remote ancestor to try` YIELD
+                            `each remote ancestor to try`'s `generations above the decedent` EQUALS (`the order` MINUS 1))
+                        (`the family`'s `remote ancestors`))
+        `the living heads` MEANS filter (GIVEN `each head to try` YIELD `the person is living` `each head to try`) `the heads`
+        `the candidates` MEANS
+            concat (map (GIVEN `each head` YIELD
+                            `the relatives at a degree below` (`the order` MINUS 1) 0 (`each head`'s `name`) `each head`)
+                        `the heads`)
+        `the nearest degree` MEANS minimum (map (GIVEN `each candidate` YIELD `each candidate`'s `degree`) `the candidates`)
+        `the nearest candidates` MEANS
+            filter (GIVEN `each candidate to compare` YIELD `each candidate to compare`'s `degree` EQUALS `the nearest degree`) `the candidates`
+        `the nearest names` MEANS nub (map (GIVEN `each nearest candidate` YIELD `each nearest candidate`'s `name`) `the nearest candidates`)
+    IN IF count `the living heads` GREATER THAN 0
+       THEN map (GIVEN `each living head` YIELD
+                    `Share` WITH `heir` IS `each living head`'s `name`
+                               , `basis` IS `relative of order` `the order`
+                               , `through` IS `each living head`'s `name`
+                               , `part` IS `the portion` DIVIDED BY (count `the living heads`))
+                `the living heads`
+       ELSE map (GIVEN `each nearest name` YIELD
+                    `Share` WITH `heir` IS `each nearest name`
+                               , `basis` IS `relative of order` `the order`
+                               , `through` IS (at (filter (GIVEN `each candidate to find` YIELD `each candidate to find`'s `name` EQUALS `each nearest name`) `the nearest candidates`) 0)'s `through`
+                               , `part` IS `the portion` DIVIDED BY (count `the nearest names`))
+                `the nearest names`
+
+§ `Which order inherits`
+
+-- Whether anyone takes in a given order. A relative who cannot take (he fell away, or his line did) does not count as present (fork F6).
+-- § 1930: a relative of a nearer order excludes every relative of a further one, so the first order in which anyone takes is the only one that does.
+-- src:bgb-1930:2 | Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.
+@ref § 1930 (src:bgb-1930:2)
+GIVEN `the family` IS A `Family of the decedent`, `the order` IS A NUMBER
+GIVETH A BOOLEAN
+`some relative takes in order` MEANS
+    BRANCH
+        IF `the order` EQUALS 1 THEN any (GIVEN `each person to try` YIELD `someone takes through` `each person to try`) (`the family`'s `children of the decedent`)
+        IF `the order` EQUALS 2 THEN any (GIVEN `each person to try` YIELD `someone takes through` `each person to try`) (`the family`'s `parents`)
+        IF `the order` EQUALS 3 THEN
+            any (GIVEN `each person to try` YIELD `someone takes through` `each person to try`)
+                (append (`the family`'s `grandparents on one side`) (`the family`'s `grandparents on the other side`))
+        OTHERWISE
+            any (GIVEN `each remote ancestor to try` YIELD
+                    (`each remote ancestor to try`'s `generations above the decedent` EQUALS (`the order` MINUS 1))
+                    AND (`someone takes through` (`each remote ancestor to try`'s `the ancestor`)))
+                (`the family`'s `remote ancestors`)
+
+-- The highest order the family has anyone listed for: 3, or one more than the furthest remote ancestor's generation.
+-- src:bgb-1929:2 | (1) Gesetzliche Erben der fünften Ordnung und der ferneren Ordnungen sind die entfernteren Voreltern des Erblassers und deren Abkömmlinge.
+@ref § 1929(1) (src:bgb-1929:2)
+GIVEN `the family` IS A `Family of the decedent`
+GIVETH A NUMBER
+`the highest order listed` MEANS
+    foldr max 3 (map (GIVEN `each remote ancestor` YIELD `each remote ancestor`'s `generations above the decedent` PLUS 1) (`the family`'s `remote ancestors`))
+
+-- The first order, from a given order upward, in which someone takes; NOTHING if no relative takes at all.
+-- src:bgb-1930:2 | Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.
+@ref § 1930 (src:bgb-1930:2)
+GIVEN `the family` IS A `Family of the decedent`, `the order tried` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the first order with an heir from` MEANS
+    BRANCH
+        IF `the order tried` GREATER THAN (`the highest order listed` `the family`) THEN NOTHING
+        IF `some relative takes in order` `the family` `the order tried` THEN JUST `the order tried`
+        OTHERWISE `the first order with an heir from` `the family` (`the order tried` PLUS 1)
+
+-- src:bgb-1930:2 | Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.
+@ref § 1930 (src:bgb-1930:2)
+GIVEN `the family` IS A `Family of the decedent`
+GIVETH A MAYBE NUMBER
+`the first order with an heir` MEANS
+    `the first order with an heir from` `the family` 1
+
+-- The shares of a given order, whichever order it is.
+-- src:bgb-1930:2 | Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.
+@ref § 1930 (src:bgb-1930:2)
+GIVEN `the portion` IS A NUMBER, `the order` IS A NUMBER, `the family` IS A `Family of the decedent`
+GIVETH A LIST OF `Share`
+`the shares of an order` MEANS
+    BRANCH
+        IF `the order` EQUALS 1 THEN `the shares of the first order` `the portion` `the family`
+        IF `the order` EQUALS 2 THEN `the shares of the second order` `the portion` `the family`
+        IF `the order` EQUALS 3 THEN `the shares of the third order` `the portion` `the family`
+        OTHERWISE `the shares of a remote order` `the portion` `the order` `the family`

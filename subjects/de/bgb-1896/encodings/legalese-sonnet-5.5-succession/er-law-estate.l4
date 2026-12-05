@@ -1,0 +1,220 @@
+IMPORT prelude
+IMPORT `er-nouns`
+IMPORT `er-law-lines`
+IMPORT `er-law-remote`
+IMPORT `er-law-spouse`
+
+-- Law layer, fourth part: the whole estate.
+-- §§ 1924 to 1934 put together (the relatives of the first order that takes, with or without a surviving spouse), § 1935 (an increase of a share), § 1936 (the State).
+-- Shares are exact fractions of the whole estate and add up to exactly 1, before § 1371 (fork F5).
+-- Target compiler: main (build 98 or later). German is the only authoritative language; the English is a gloss.
+
+§ `The State as heir`
+
+-- § 1936: the Land of the last domicile inherits; if no domicile can be established, the Land of the habitual residence; otherwise the Federation.
+-- A domicile that is known but is not in a German Land is not "nicht feststellbar": the Federation inherits (fork F10).
+-- src:bgb-1936:2 | Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte. Im Übrigen erbt der Bund.
+@ref § 1936 (src:bgb-1936:2)
+GIVEN `the place` IS A `Where the decedent lived`
+GIVETH A MAYBE STRING
+`the Land named by` MEANS
+    CONSIDER `the place`
+    WHEN `in a Land` `the Land` THEN JUST `the Land`
+    WHEN `outside any Land` THEN NOTHING
+    WHEN `not ascertainable` THEN NOTHING
+
+-- src:bgb-1936:2 | Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte. Im Übrigen erbt der Bund.
+@ref § 1936 (src:bgb-1936:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A STRING
+`the State that inherits` MEANS
+    CONSIDER `the case`'s `last domicile`
+    WHEN `in a Land` `the Land of the domicile` THEN CONCAT "the Land ", `the Land of the domicile`
+    WHEN `outside any Land` THEN "the Federation"
+    WHEN `not ascertainable` THEN
+        CONSIDER `the Land named by` (`the case`'s `habitual residence`)
+        WHEN JUST `the Land of the residence` THEN CONCAT "the Land ", `the Land of the residence`
+        WHEN NOTHING THEN "the Federation"
+
+-- src:bgb-1936:2 | Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte. Im Übrigen erbt der Bund.
+@ref § 1936 (src:bgb-1936:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A `Share`
+`the State's share` MEANS
+    `Share` WITH `heir` IS `the State that inherits` `the case`
+               , `basis` IS `the State`
+               , `through` IS ""
+               , `part` IS 1
+
+§ `Who inherits, and how much`
+
+-- The shares of the whole estate, with a surviving spouse counted as a spouse or with no survivor at all.
+-- If no relative takes and no survivor inherits as a spouse, the State inherits the whole (§ 1936).
+-- A spouse excluded by § 1933 still takes as a relative where he is one (§ 1934; fork F14): his relative's share is among the relatives' shares and is not touched here.
+-- "vorhanden" in § 1936 is read as "able to take": a survivor who fell away or is excluded by § 1933 does not keep the State out (fork F9).
+-- src:bgb-1930:2 | Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.
+-- src:bgb-1936:2 | Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte. Im Übrigen erbt der Bund.
+@ref § 1930 (src:bgb-1930:2); § 1936 (src:bgb-1936:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A LIST OF `Share`
+`the shares of the estate for a spouse or nobody` MEANS
+    CONSIDER `the first order with an heir` (`the case`'s `family`)
+    WHEN NOTHING THEN
+        IF `the survivor inherits as a spouse` (`the case`'s `survivor`)
+        THEN LIST (`the spouse's share of` (`the case`'s `survivor`) 1)
+        ELSE LIST (`the State's share` `the case`)
+    WHEN JUST `the order found` THEN
+        IF `the survivor inherits as a spouse` (`the case`'s `survivor`)
+        THEN `the shares with a surviving spouse` (`the case`'s `family`) (`the case`'s `survivor`) `the order found`
+        ELSE `the shares of an order` 1 `the order found` (`the case`'s `family`)
+
+-- The registered partner, read as taking the spouse's place. This is the twin reading of fork F1, not the encoding's answer.
+-- src:bgb-1931:2 | (1) Der überlebende Ehegatte des Erblassers ist neben Verwandten der ersten Ordnung zu einem Viertel, neben Verwandten der zweiten Ordnung oder neben Großeltern zur Hälfte der Erbschaft als gesetzlicher Erbe berufen. Treffen mit Großeltern Abkömmlinge von Großeltern zusammen, so erhält der Ehegatte auch von der anderen Hälfte den Anteil, der nach § 1926 den Abkömmlingen zufallen würde.
+@ref § 1931(1) (src:bgb-1931:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A `Succession case`
+`the case with a registered partner read as a spouse` MEANS
+    `Succession case` WITH
+        `family` IS `the case`'s `family`
+        , `survivor` IS (`Survivor` WITH
+            `kind` IS (IF `the case`'s `survivor`'s `kind` EQUALS `A registered partner` THEN `A spouse` ELSE `the case`'s `survivor`'s `kind`)
+            , `name` IS `the case`'s `survivor`'s `name`
+            , `regime` IS `the case`'s `survivor`'s `regime`
+            , `fell away` IS `the case`'s `survivor`'s `fell away`
+            , `divorce conditions were met` IS `the case`'s `survivor`'s `divorce conditions were met`
+            , `decedent applied for or agreed to divorce` IS `the case`'s `survivor`'s `decedent applied for or agreed to divorce`
+            , `decedent could apply to annul` IS `the case`'s `survivor`'s `decedent could apply to annul`
+            , `decedent applied to annul` IS `the case`'s `survivor`'s `decedent applied to annul`)
+        , `last domicile` IS `the case`'s `last domicile`
+        , `habitual residence` IS `the case`'s `habitual residence`
+
+-- The answer: the shares of the estate, or NOTHING where the text does not say: a registered partner survives (fork F1).
+-- src:bgb-1931:2 | (1) Der überlebende Ehegatte des Erblassers ist neben Verwandten der ersten Ordnung zu einem Viertel, neben Verwandten der zweiten Ordnung oder neben Großeltern zur Hälfte der Erbschaft als gesetzlicher Erbe berufen. Treffen mit Großeltern Abkömmlinge von Großeltern zusammen, so erhält der Ehegatte auch von der anderen Hälfte den Anteil, der nach § 1926 den Abkömmlingen zufallen würde.
+@ref § 1931(1) (src:bgb-1931:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A MAYBE (LIST OF `Share`)
+`the shares of the estate` MEANS
+    IF `the case`'s `survivor`'s `kind` EQUALS `A registered partner`
+    THEN NOTHING
+    ELSE JUST (`the shares of the estate for a spouse or nobody` `the case`)
+
+-- The same, with the registered partner read as a spouse.
+-- src:bgb-1931:2 | (1) Der überlebende Ehegatte des Erblassers ist neben Verwandten der ersten Ordnung zu einem Viertel, neben Verwandten der zweiten Ordnung oder neben Großeltern zur Hälfte der Erbschaft als gesetzlicher Erbe berufen. Treffen mit Großeltern Abkömmlinge von Großeltern zusammen, so erhält der Ehegatte auch von der anderen Hälfte den Anteil, der nach § 1926 den Abkömmlingen zufallen würde.
+@ref § 1931(1) (src:bgb-1931:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A LIST OF `Share`
+`the shares of the estate with a registered partner read as a spouse` MEANS
+    `the shares of the estate for a spouse or nobody` (`the case with a registered partner read as a spouse` `the case`)
+
+-- Whether § 1371 may change these shares: the survivor inherits as a spouse and the regime was the community of accrued gains (the encoding takes § 1371 to concern that regime alone, by its name; it has not read the text).
+-- § 1931(3): "Die Vorschrift des § 1371 bleibt unberührt." The text of § 1371 is not deposited and is not encoded (fork F5).
+-- src:bgb-1931:4 | (3) Die Vorschrift des § 1371 bleibt unberührt.
+@ref § 1931(3) (src:bgb-1931:4)
+GIVEN `the case` IS A `Succession case`
+GIVETH A BOOLEAN
+`section 1371 may change the shares` MEANS
+        (`the survivor inherits as a spouse` (`the case`'s `survivor`))
+    AND (`the case`'s `survivor`'s `regime` EQUALS `community of accrued gains`)
+
+§ `An increase of a share`
+
+-- § 1935: where an heir falls away, before or after the death, and another heir's share rises as a result,
+-- the part by which it rises counts as a separate share (for legacies, charges and equalisation: all outside this slice).
+-- The encoding finds the increase by running the same rules twice: with everyone who fell away restored, and as the facts stand.
+-- Persons who died before the death are not restored: they were never heirs (fork F8).
+-- The standing with the falling away undone:
+-- src:bgb-1935:2 | Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.
+@ref § 1935 (src:bgb-1935:2)
+GIVEN `the standing` IS A `Standing at the death`
+GIVETH A `Standing at the death`
+`the standing with the falling away undone` MEANS
+    CONSIDER `the standing`
+    WHEN `Living` THEN `Living`
+    WHEN `Died before the death` THEN `Died before the death`
+    WHEN `Fell away and his line steps in` THEN `Living`
+    WHEN `Fell away with his line` THEN `Living`
+
+-- src:bgb-1935:2 | Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.
+@ref § 1935 (src:bgb-1935:2)
+GIVEN `the person` IS A `Person`
+GIVETH A `Person`
+`the person with those who fell away restored` MEANS
+    `Person` WITH `name` IS `the person`'s `name`
+                , `standing` IS `the standing with the falling away undone` (`the person`'s `standing`)
+                , `children` IS map (GIVEN `each child to restore` YIELD `the person with those who fell away restored` `each child to restore`) (`the person`'s `children`)
+
+-- src:bgb-1935:2 | Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.
+@ref § 1935 (src:bgb-1935:2)
+GIVEN `the remote ancestor` IS A `Remote ancestor`
+GIVETH A `Remote ancestor`
+`the remote ancestor with those who fell away restored` MEANS
+    `Remote ancestor` WITH `generations above the decedent` IS `the remote ancestor`'s `generations above the decedent`
+                         , `the ancestor` IS `the person with those who fell away restored` (`the remote ancestor`'s `the ancestor`)
+
+-- src:bgb-1935:2 | Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.
+@ref § 1935 (src:bgb-1935:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A `Succession case`
+`the case with those who fell away restored` MEANS
+    `Succession case` WITH
+        `family` IS (`Family of the decedent` WITH
+            `children of the decedent` IS map (GIVEN `each person to restore` YIELD `the person with those who fell away restored` `each person to restore`) (`the case`'s `family`'s `children of the decedent`)
+            , `parents` IS map (GIVEN `each person to restore` YIELD `the person with those who fell away restored` `each person to restore`) (`the case`'s `family`'s `parents`)
+            , `grandparents on one side` IS map (GIVEN `each person to restore` YIELD `the person with those who fell away restored` `each person to restore`) (`the case`'s `family`'s `grandparents on one side`)
+            , `grandparents on the other side` IS map (GIVEN `each person to restore` YIELD `the person with those who fell away restored` `each person to restore`) (`the case`'s `family`'s `grandparents on the other side`)
+            , `remote ancestors` IS map (GIVEN `each ancestor to restore` YIELD `the remote ancestor with those who fell away restored` `each ancestor to restore`) (`the case`'s `family`'s `remote ancestors`))
+        , `survivor` IS (`Survivor` WITH
+            `kind` IS `the case`'s `survivor`'s `kind`
+            , `name` IS `the case`'s `survivor`'s `name`
+            , `regime` IS `the case`'s `survivor`'s `regime`
+            , `fell away` IS FALSE
+            , `divorce conditions were met` IS `the case`'s `survivor`'s `divorce conditions were met`
+            , `decedent applied for or agreed to divorce` IS `the case`'s `survivor`'s `decedent applied for or agreed to divorce`
+            , `decedent could apply to annul` IS `the case`'s `survivor`'s `decedent could apply to annul`
+            , `decedent applied to annul` IS `the case`'s `survivor`'s `decedent applied to annul`)
+        , `last domicile` IS `the case`'s `last domicile`
+        , `habitual residence` IS `the case`'s `habitual residence`
+
+-- The increase in an heir's total share through the falling away of another heir: what he holds now, less what he would hold if all who fell away were restored.
+-- Only an heir who would take something even so has an increase; someone who takes only because a person who fell away is replaced by his descendants has none.
+-- src:bgb-1935:2 | Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.
+@ref § 1935 (src:bgb-1935:2)
+GIVEN `the heir` IS A STRING, `the case` IS A `Succession case`
+GIVETH A NUMBER
+`the increase in the share of` MEANS
+    LET `the total before` MEANS
+            `the total of the shares of` `the heir` (`the shares of the estate for a spouse or nobody` (`the case with those who fell away restored` `the case`))
+        `the total now` MEANS
+            `the total of the shares of` `the heir` (`the shares of the estate for a spouse or nobody` `the case`)
+    IN IF (`the total before` GREATER THAN 0) AND (`the total now` GREATER THAN `the total before`)
+       THEN `the total now` MINUS `the total before`
+       ELSE 0
+
+§ `The State, where a registered partner survives`
+
+-- Whether the State inherits, answered from § 1936's own words where they settle it, including where a registered partner survives.
+-- § 1936 lets the State inherit only if "kein Verwandter, Ehegatte oder Lebenspartner" is present.
+--   A relative who takes: the State does not inherit, whatever the survivor is.
+--   No relative takes, and a registered partner is present: the partner is "vorhanden", so the State does not inherit, unless the person says the partner fell away (the same reading as for a spouse, fork F9: then the State inherits).
+--   Where the person gives for the partner a fact of the kind § 1933 asks about, the deposited text does not say whether the partner's right can be excluded in that way, so there is no answer (fork F1).
+--   Any other survivor: the State inherits exactly when the shares of the estate are the State's.
+-- src:bgb-1936:2 | Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte. Im Übrigen erbt der Bund.
+@ref § 1936 (src:bgb-1936:2)
+GIVEN `the case` IS A `Succession case`
+GIVETH A MAYBE BOOLEAN
+`the State inherits under section 1936` MEANS
+    IF `the case`'s `survivor`'s `kind` EQUALS `A registered partner`
+    THEN
+        BRANCH
+            IF `the first order with an heir` (`the case`'s `family`) EQUALS NOTHING THEN
+                BRANCH
+                    IF `the case`'s `survivor`'s `fell away` THEN JUST TRUE
+                    IF    (`the case`'s `survivor`'s `divorce conditions were met`)
+                       OR (`the case`'s `survivor`'s `decedent applied for or agreed to divorce`)
+                       OR (`the case`'s `survivor`'s `decedent could apply to annul`)
+                       OR (`the case`'s `survivor`'s `decedent applied to annul`) THEN NOTHING
+                    OTHERWISE JUST FALSE
+            OTHERWISE JUST FALSE
+    ELSE JUST (any (GIVEN `each share to look at` YIELD `each share to look at`'s `basis` EQUALS `the State`)
+                   (`the shares of the estate for a spouse or nobody` `the case`))
+
