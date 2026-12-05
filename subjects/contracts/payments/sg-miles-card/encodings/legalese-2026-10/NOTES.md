@@ -88,6 +88,8 @@ The ones that matter most for a reader:
 - `F-yuu-posting-month`: whether a purchase dated in one month and posted in the next counts toward the first month's S$800.
   The module counts it, by transaction date.
 - `F-womans-cap-straddle`: how the per-transaction bonus of a purchase that crosses the Woman's S$1,000 cap is calculated.
+  Both readings are returned: the floor shares the whole transaction's bonus in proportion to the dollars inside the cap, rounded down; the ceiling applies the formula to those dollars.
+  They differ only on some crossing purchases.
 
 ## 4. Checks
 
@@ -128,7 +130,8 @@ Each of these is a choice this run made that a reader could reasonably make diff
 10. ATM transactions are read as cash advances.
     `SingPost-SAM` is left out of the AXS and SAM exclusion because the page does not name it (`sc-exclusions.l4`).
 11. The Woman's Card terms of 5 November 2026 are applied to a purchase of any date; they state no effective day, and the row has no rule-version axis.
-12. `F-womans-cap-straddle`: a purchase crossing S$1,000 earns the bonus on the part inside the cap, rounded as one transaction.
+12. `F-womans-cap-straddle` is answered as a floor and a ceiling.
+    For a purchase crossing S$1,000 the floor is the whole transaction's bonus shared in proportion to the dollars inside the cap, rounded down, and the ceiling is the formula on those dollars.
 13. `F-yuu-merchant-data`: the yuu Bonus answers are unchanged by the new cl.9.
     The reading taken is the one that pays more, and it is not returned as a floor and a ceiling.
     The other reading would leave no yuu Bonus certain at any merchant.
@@ -184,7 +187,7 @@ The row is revised in place, as on 22 October: `docs/directory-conventions.md` s
 | document | editions | what changed | effect here |
 | --- | --- | --- | --- |
 | DBS yuu terms | 7 August to 30 October 2026 | a new cl.9 on merchant identification information from Minden; the old cl.9 is numbered 10 and later numbers did not move, so two consecutive clauses are numbered 10 | no answer changes; `F-yuu-merchant-data`; two functions renamed from `cl.9` to `cl.10` |
-| DBS Woman's Card terms | 27 July to 5 November 2026 | Base and Bonus DBS Points are calculated for each transaction, and the Online bonus is then accumulated under the S$1,000 cap; cl.19(b) to (d) and cl.23(b) to (d) re-lettered; the code and description tables and the exclusions read the same | the Online bonus is rounded per purchase (Base and Overseas already were); `F-womans-cap-straddle`; six assertions |
+| DBS Woman's Card terms | 27 July to 5 November 2026 | Base and Bonus DBS Points are calculated for each transaction, and the Online bonus is then accumulated under the S$1,000 cap; cl.19(b) to (d) and cl.23(b) to (d) re-lettered; the code and description tables and the exclusions read the same | the Online bonus is rounded per purchase (Base and Overseas already were); a purchase crossing the cap is bracketed (`F-womans-cap-straddle`); sixteen assertions |
 | UOB PRVI Miles terms | Ver 3.4 (31 July) to Ver 3.6 (6 November 2026) | the Expedia "any other eligible products/services" row names "Activities" and no longer "Activities, Cars"; airport-lounge access terms changed; page breaks moved. The cl.1(ii) exclusions, the rates, cl.1(xi) and (xii), cl.4 and the Agoda perk read the same | no answer changes: neither the activities row nor the lounge terms are encoded |
 | Citi Visa discontinuation FAQ | June to November 2026 | the version line, and in Q2 the fee refund is credited to the "Citi Visa Card account" where it said "Citi Mastercard". Q4 reads the same and there is still no date | no answer changes |
 | Trust Freedom Miles page | as held 21 October to as served 5 December 2026 | the welcome offer is gone; new sentences "Earn miles on every eligible dollar, with no cap." and "Earn 1.3 miles per S$1 with no cap" | no answer changes; two assertions; new marker lines |
@@ -198,10 +201,11 @@ The second cl.10 dates Eligible Spend that way, cl.13 counts only posted transac
 Whether posting must also fall in the month was not recorded until now, although the 7 August edition had the same words; it is `F-yuu-posting-month`.
 
 **Checks, 2026-12-05.** `source/fetch.sh`: `ok` for all 30, exit 0.
-`L4=$HOME/.local/bin/l4 ./check.sh` with the default target: exit 0, 22 files, 868 assertions satisfied, 0 failed, 0 refused, 0 other errors, every module `same` on the `main` build (1.6.113, `96cbcca`, 2026-12-03).
+`L4=$HOME/.local/bin/l4 ./check.sh` with the default target: exit 0, 22 files, 878 assertions satisfied, 0 failed, 0 refused, 0 other errors, every module `same` on the `main` build (1.6.113, `96cbcca`, 2026-12-03).
 That `l4` prints `dev` for `--version`; it is a link into the cabal store dated 2026-12-04, and its provenance was not verified.
-The eight added assertions are in `dbs-womans.l4` (38 to 44) and `trust-freedom-miles.l4` (24 to 26); no other module's count moved.
-All 38 earlier Woman's assertions hold under both the old and the new rounding, so they could not show the change; five of the six new ones fail with the old function body put back.
+The eighteen added assertions are in `dbs-womans.l4` (38 to 54) and `trust-freedom-miles.l4` (24 to 26); no other module's count moved, and no assertion held before this revision had its expected value changed.
+All 38 earlier Woman's assertions hold under both the old and the new rounding, so they could not show the change.
+Nine of the sixteen new ones fail with the old month-total formula put back for both readings, and four fail if the floor is made to use the ceiling's formula.
 The three registers validate.
 
 **Not done.**
