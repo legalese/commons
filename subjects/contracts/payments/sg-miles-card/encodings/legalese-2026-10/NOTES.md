@@ -212,7 +212,7 @@ The three registers validate.
 
 - No Ver 3.5 of the PRVI terms was seen.
 - No search for further changes was run, and `external-modifications.json` keeps its `swept` date; only the wording of `EM-CITI-VISA-DATE` was brought up to date.
-  Its search records `SRCH-yuu`, `SRCH-womans` and `SRCH-uob` are marked as run about editions since superseded (yuu, Woman's, PRVI Miles).
+  The search records that rest on one of the five documents since replaced (`SRCH-citi`, `SRCH-yuu`, `SRCH-womans`, `SRCH-uob`, `SRCH-trust`) now say so.
 - The other documents matched their digests, which shows unchanged bytes and not currency (`registers/source-bundle.json`, note 2).
 - No web archive copy of the four superseded PDFs was looked for.
 - No statement or points award was checked against any reading.
