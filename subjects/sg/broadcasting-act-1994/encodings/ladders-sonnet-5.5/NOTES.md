@@ -292,7 +292,7 @@ It answers FALSE only where the text itself says no; the cases below are folded 
 
 - **Section 8, the time of the conduct.** The deposited Second Schedule and the deposited definition are the 25 September 2024 text. A reader asking about conduct at another time answers input 1 for that time and input 3 ("is, or has ever been") over all time; this row does not model earlier or later texts.
 - **Section 8, a class licence.** A class licence is determined by notification and is not granted to a named person; input 6 asks whether such a licence covers the person's service, and the notification is not read.
-- **Section 8, a licence for another service.** Section 2(1) defines a broadcasting licence as a licence granted under section 8 or 9 "for the provision of a licensable broadcasting service" (`BA1994.txt:286-288`), so input 5 asks about a licence for the service in question: a person who holds a section 8 licence for one service and provides another service without a licence for it answers input 5 FALSE.
+- **Section 8, a licence for another service.** Section 2(1) defines a broadcasting licence as a licence granted under section 8 or 9 "for the provision of a licensable broadcasting service" (`BA1994.txt:286-288`), and does not say which service. Input 5 is read as asking about a licence for the service in question: a person who holds a section 8 licence for one service and provides another service without a licence for it answers input 5 FALSE. On the other reading any broadcasting licence will do, that person answers input 5 TRUE, and the decision answers FALSE.
 - **Section 8, a licence of another kind.** A licence under another provision (for example an apparatus licence under section 20) is not a licence granted under section 8 or 9, so it makes inputs 5 and 6 FALSE.
 - **Section 12, an apparatus licensee.** Section 21 applies section 12 to apparatus licences with the necessary modifications; this decision is written for a broadcasting licence and does not draw section 21.
 - **Section 12, the licensee in ground (d).** Grounds (a) to (c) name "a broadcasting licensee" and ground (d) does not; the decision does not add a leaf for it.
@@ -392,7 +392,7 @@ The second run's tests follow the same plan: `ba-s20-tests.l4` has one case for 
 Every expected value is written from the Act's text and quoted above its assertions; no assertion failed on any run, and no expected value was edited to make one pass.
 One assertion is a reading taken and not a decision of the Act's words: `ba-s20-tests.l4` with inputs 1, 3, 7 (fork F-LB-08), whose comment says so.
 The positional vectors were laid out by a script from the case tables, so that the order of the inputs is not typed by hand.
-Each test module ends with a block of scenario cards, which is documentation: a card's inputs repeat an assertion above, so a card cannot fail on its own, and the block quotes the Act's words that decide it.
+Each test module ends with a block of scenario cards, which is documentation: a card's inputs repeat an assertion above, so a card cannot fail on its own, and the block quotes the Act's words that decide it, or says that a card is a reading.
 The review pass added two assertions, `ba-s20-tests.l4` (inputs 1, 3, 7, fork F-LB-08 reading A as drawn) and `ba-s31-tests.l4` (input 1 alone).
 
 ## Changes after the independent review (2026-12-01)

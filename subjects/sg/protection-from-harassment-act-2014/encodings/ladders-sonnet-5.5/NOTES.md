@@ -606,9 +606,9 @@ Sizes in the built page's manifest (`page/poha.manifest.json`, 2026-12-04): `s3`
 
 `page/poha.html` is built by `ladder/build.sh` from `ladder/decisions.json` (the captions, the provision lines, the intro and the quotation line numbers), the eight decision modules, `pha-s3-illustration-tests.l4` (the module of finding F1) and `findings.json`.
 The recipe (`ladder/recipe.pinned.json`) pins `l4` and `jl4-lsp` to the prerelease `unstable-20261126-1be4053`, which is not the target compiler of the encoding below: the tests and `check.sh` target `main`, and the pictures are drawn by the pinned prerelease build.
-The build of 2026-12-04 wrote 52 receipts (`page/poha.receipts.json`) and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
+The build of 2026-12-05 wrote 52 receipts (`page/poha.receipts.json`) and none refused: 8 decisions drawn, 35 quotations on the page equal to the deposited text, `l4 check` clean on every encoding file, the one failing assertion declared in `findings.json`, and the quoted spans in captions found in the source.
 Two receipts passed by skipping (the kit's file hashes, because the kit was run from the unpacked zip without being installed, which the receipt words as a source checkout; the do-not-name list, because the recipe says skip).
-The build checks what the page contains and not what it looks like; the browser check was run on the build of 2026-12-04 at 390 and then at 1280 pixels, and every value of its verdict was true both times (the page's manifest records the later run).
+The build checks what the page contains and not what it looks like; the browser check was run on the page as built on 2026-12-05 at 390 and 1280 pixels, and every value of its verdict was true both times (the page's manifest records the last run).
 `ladder/recipe.md` records the steps and the versions pinned.
 
 ## Target compiler
@@ -663,7 +663,7 @@ Plainly not checked:
    Fork F-PHA-05 is the same question for the defences in section 7(7); under reading A of both the defences answer an application under section 12 for section 7 and not for sections 3 to 6.
    It decides the contents of any later "section N is contravened" decision.
 3. Fork F-PHA-03 and F-PHA-04: the finding of contravention in section 11A, and the victim's application in section 12(2).
-4. Forks F-PHA-06 to F-PHA-14: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), "related person" in Illustration (b) to section 5, and whether the harm caused under section 3 must be one that was intended (the reading taken was ruled by Meng 2026-12-04 (card PHA14, option A); no lawyer has answered it).
+4. Forks F-PHA-06 to F-PHA-14: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), "related person" in Illustration (b) to section 5, whether the facts of section 3 are read for one act and one victim at a time, and whether the harm caused under section 3 must be one that was intended (the reading taken was ruled by Meng 2026-12-04 (card PHA14, option A); no lawyer has answered it).
 5. Whether the picture tool can draw a decision that calls a helper in another module, outside its sandbox.
    The brief for the second batch says the sandbox now allows `IMPORT`; that was not re-measured, and no key module imports anything.
 6. The pictures in the built page are 1,340 to 3,141 px wide; labels wrap at 280 px, onto at most 3 lines (`leaf_wrap`).
