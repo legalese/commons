@@ -1,0 +1,1557 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vz-law-zins`
+
+-- Tests of the law layer: BGB §§ 247, 286, 287 and 288. Every expected value was worked out by hand from the German text and the calendar
+-- (and, for the sums, in a worksheet kept outside the row: every sum by pieces of a half-year, and the sums on the actual-day counts also day by day; the thirty-days-to-a-month sums and the sums with a higher rate from another legal ground or an excused stretch by pieces only) before the module was run for the first time.
+-- The comment above each assertion is the working. Dates are `Date day month year`. Money is in whole cents. Every base rate in this file is a figure the scenario states; none is a published rate.
+-- Weekdays used: 15 May 2024 Wednesday; 14 June 2024 Friday; 15 June 2024 Saturday; 9 February 2024 Friday; 31 March 2024 Sunday (Easter Sunday), 1 April 2024 Monday (Easter Monday), 2 April 2024 Tuesday; 11 February 2024 Sunday; 16 March 2024 Saturday.
+
+§ `Fixtures`
+
+`readings taken` MEANS `Readings of when default begins` WITH
+    `the thirty days run` IS `from the later of the due day and the day the invoice reached the debtor`
+    `a rest day moves the last day of a period` IS TRUE
+
+`readings due` MEANS `Readings of when default begins` WITH
+    `the thirty days run` IS `from the due day`
+    `a rest day moves the last day of a period` IS TRUE
+
+`readings invday` MEANS `Readings of when default begins` WITH
+    `the thirty days run` IS `from the day the invoice reached the debtor`
+    `a rest day moves the last day of a period` IS TRUE
+
+`readings noshift` MEANS `Readings of when default begins` WITH
+    `the thirty days run` IS `from the later of the due day and the day the invoice reached the debtor`
+    `a rest day moves the last day of a period` IS FALSE
+
+`debt S1` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 1000000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts S1` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`terms R` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R actact` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over the days of each calendar year`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R 30/360` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `thirty days to a month over 360`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R first` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `the first day of default`
+
+`terms R payment` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `the day of payment`
+
+`terms R 30/360 payment` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `thirty days to a month over 360`
+    `which day the base rate is read on` IS `the day of payment`
+
+`terms R other 14.5` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS (JUST 14.5)
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R other 10` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5), (`Base rate from` WITH `in force from` IS (Date 1 1 2025), `percent per year` IS 2)
+    `a higher rate from another legal ground, in percent per year` IS (JUST 10)
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R 2024 H1 only` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms no rates` MEANS `Terms of interest` WITH
+    `the base rates` IS EMPTY
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`facts S1 excused August` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS (JUST (`Excused stretch` WITH `first day of the excuse` IS (Date 1 8 2024), `last day of the excuse` IS (Date 31 8 2024)))
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts S1 excused before` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS (JUST (`Excused stretch` WITH `first day of the excuse` IS (Date 10 6 2024), `last day of the excuse` IS (Date 20 6 2024)))
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts S1 excused inside` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS (JUST (`Excused stretch` WITH `first day of the excuse` IS (Date 25 6 2024), `last day of the excuse` IS (Date 5 7 2024)))
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts departs` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS TRUE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts S1 excused inverted` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 15 5 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS (JUST (`Excused stretch` WITH `first day of the excuse` IS (Date 31 8 2024), `last day of the excuse` IS (Date 1 8 2024)))
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts nothing` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt S2` MEANS `The debt` WITH
+    `what the debt is for` IS `another debt for money`
+    `the day it fell due` IS (Date 5 1 2024)
+    `the amount in cents` IS 250000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts S2` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 10 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt S3` MEANS `The debt` WITH
+    `what the debt is for` IS `another debt for money`
+    `the day it fell due` IS (Date 10 6 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS TRUE
+    `the creditor is a consumer` IS FALSE
+
+`facts S3` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 20 6 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`terms R S3` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3), (`Base rate from` WITH `in force from` IS (Date 1 7 2024), `percent per year` IS 2.5)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R S2` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R S2 other 9.5` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3)
+    `a higher rate from another legal ground, in percent per year` IS (JUST 9.5)
+    `how the days of a year are counted` IS `the actual days over 365`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R S2 actact` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `the actual days over the days of each calendar year`
+    `which day the base rate is read on` IS `each day of default`
+
+`terms R S2 30/360` MEANS `Terms of interest` WITH
+    `the base rates` IS LIST (`Base rate from` WITH `in force from` IS (Date 1 1 2024), `percent per year` IS 3)
+    `a higher rate from another legal ground, in percent per year` IS NOTHING
+    `how the days of a year are counted` IS `thirty days to a month over 360`
+    `which day the base rate is read on` IS `each day of default`
+
+`debt B` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 10 1 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts B2 plain` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts B2 reminder day 10` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 20 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts B2 reminder before due` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 5 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts B2 reminder on due day` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 10 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts B2 three routes` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 20 1 2024))
+    `the day an action for payment was served on the debtor` IS (JUST (Date 25 1 2024))
+    `the day a dunning notice was served on the debtor` IS (JUST (Date 18 1 2024))
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts B2 action only` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS (JUST (Date 25 1 2024))
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt E` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts E` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 1 3 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS LIST (Date 29 3 2024), (Date 1 4 2024)
+
+`debt F` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts F` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 3 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS LIST (Date 29 3 2024), (Date 1 4 2024)
+
+`debt G` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 10 1 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS TRUE
+    `the creditor is a consumer` IS FALSE
+
+`facts G warned` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 12 1 2024))
+    `the invoice pointed out the consequences of late payment` IS TRUE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts G not warned` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 12 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts G not warned reminder` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 12 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 15 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt H` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 2 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt H consumer` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 2 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS TRUE
+    `the creditor is a consumer` IS FALSE
+
+`facts H` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS TRUE
+    `the day the debtor received the counter-performance` IS (JUST (Date 5 2 2024))
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts H no counter` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS TRUE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt H2` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 2 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts H2` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS TRUE
+    `the day the debtor received the counter-performance` IS (JUST (Date 1 2 2024))
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt I` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts I Saturday` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS (JUST (Date 16 3 2024))
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt I16` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 16 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt I15` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts I Friday` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS (JUST (Date 15 3 2024))
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts I days` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 14))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts I weeks` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of weeks` 2))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts I months` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 31 1 2024))
+    `the time fixed after that event` IS (JUST (`a number of months` 1))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts I event only` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt J` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 1 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt K` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 10 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts K early` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS (JUST (Date 2 3 2024))
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K late` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS (JUST (Date 15 3 2024))
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K special` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS TRUE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt K60` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 1 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt K60 end` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 30 4 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt K60 late` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 10 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts K60` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 1 3 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 only` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 invoice 20 April` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 20 4 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 excuse` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 1 3 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS (JUST (`Excused stretch` WITH `first day of the excuse` IS (Date 1 4 2024), `last day of the excuse` IS (Date 5 5 2024)))
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 reminder 10 March` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 10 3 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 reminder 30 April` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 30 4 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 refusal 30 April` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS (JUST (Date 30 4 2024))
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 reminder 1 May` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 1 5 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 refusal` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS (JUST (Date 15 4 2024))
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 special` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS TRUE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 calendar` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS (JUST (Date 1 3 2024))
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`facts K60 end reminder` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 30 4 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS (JUST (Date 1 3 2024))
+    `the time fixed after that event` IS (JUST (`a number of days` 60))
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt M` MEANS `The debt` WITH
+    `what the debt is for` IS `another debt for money`
+    `the day it fell due` IS (Date 10 1 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt N` MEANS `The debt` WITH
+    `what the debt is for` IS `a debt that is not for money`
+    `the day it fell due` IS (Date 10 1 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts M reminder` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS (JUST (Date 10 1 2024))
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS (JUST (Date 20 1 2024))
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS NOTHING
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt I20` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 20 3 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`facts I Wednesday` MEANS `Facts about default` WITH
+    `the day an invoice reached the debtor` IS NOTHING
+    `the invoice pointed out the consequences of late payment` IS FALSE
+    `the day the invoice reached the debtor is uncertain` IS FALSE
+    `the day the debtor received the counter-performance` IS NOTHING
+    `the day a reminder reached the debtor` IS NOTHING
+    `the day an action for payment was served on the debtor` IS NOTHING
+    `the day a dunning notice was served on the debtor` IS NOTHING
+    `the day the calendar fixes for performance` IS (JUST (Date 20 3 2024))
+    `the day of the event that a fixed time runs from` IS NOTHING
+    `the time fixed after that event` IS NOTHING
+    `the day the debtor refused seriously and finally` IS NOTHING
+    `special reasons justify immediate default` IS FALSE
+    `the stretch in which performance is withheld for a reason the debtor is not responsible for` IS NOTHING
+    `an agreement departs from the Code on when default begins` IS FALSE
+    `public holidays at the place of payment` IS EMPTY
+
+`debt P biz` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS FALSE
+
+`debt P debtor consumer` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS TRUE
+    `the creditor is a consumer` IS FALSE
+
+`debt P creditor consumer` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS TRUE
+
+`debt P both consumers` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS TRUE
+    `the creditor is a consumer` IS TRUE
+
+`debt P creditor consumer 2` MEANS `The debt` WITH
+    `what the debt is for` IS `a payment claim for goods or services`
+    `the day it fell due` IS (Date 15 5 2024)
+    `the amount in cents` IS 100000
+    `the debtor is a consumer` IS FALSE
+    `the creditor is a consumer` IS TRUE
+
+
+§ `A. § 247: the day a base rate took effect, and the base rate on a day`
+
+-- 1 January 2024 is a Monday and a change day itself
+#ASSERT `the day the base rate that applies on a day took effect` (Date 1 1 2024) EQUALS (Date 1 1 2024)
+-- 30 June 2024 is still in the first half-year
+#ASSERT `the day the base rate that applies on a day took effect` (Date 30 6 2024) EQUALS (Date 1 1 2024)
+-- 1 July 2024
+#ASSERT `the day the base rate that applies on a day took effect` (Date 1 7 2024) EQUALS (Date 1 7 2024)
+-- 31 December 2024
+#ASSERT `the day the base rate that applies on a day took effect` (Date 31 12 2024) EQUALS (Date 1 7 2024)
+-- 29 February 2024
+#ASSERT `the day the base rate that applies on a day took effect` (Date 29 2 2024) EQUALS (Date 1 1 2024)
+-- the last day of the half-year of 15 June 2024
+#ASSERT `the last day of the half-year of` (Date 15 6 2024) EQUALS (Date 30 6 2024)
+-- the last day of the half-year of 1 July 2024
+#ASSERT `the last day of the half-year of` (Date 1 7 2024) EQUALS (Date 31 12 2024)
+-- the last day of the half-year of 31 December 2024
+#ASSERT `the last day of the half-year of` (Date 31 12 2024) EQUALS (Date 31 12 2024)
+-- the rates stated by the scenario: 3 from 1 January 2024
+#ASSERT `the base rate on a day` (Date 15 6 2024) (`terms R`'s `the base rates`) EQUALS JUST 3
+-- 2.5 from 1 July 2024
+#ASSERT `the base rate on a day` (Date 1 7 2024) (`terms R`'s `the base rates`) EQUALS JUST 2.5
+-- 2 from 1 January 2025
+#ASSERT `the base rate on a day` (Date 9 1 2025) (`terms R`'s `the base rates`) EQUALS JUST 2
+-- no rate stated for the half-year from 1 July 2025
+#ASSERT `the base rate on a day` (Date 1 7 2025) (`terms R`'s `the base rates`) EQUALS NOTHING
+-- a change: old rate 3, reference rate then 4, reference rate now 3.5: 3 + (3.5 - 4) = 2.5 (illustrative figures)
+#ASSERT `the base rate after a change` 3 4 3.5 EQUALS 2.5
+-- a rise: old rate 1, reference rate then 2, now 2.75: 1 + 0.75 = 1.75 (illustrative figures)
+#ASSERT `the base rate after a change` 1 2 2.75 EQUALS 1.75
+
+§ `B. § 286: the day default begins`
+
+-- B1 thirty-day rule alone: due and invoice 15 May 2024; 15 May + 30 days = 14 June 2024 (Friday), a working day; default from 15 June 2024
+#ASSERT `the day default begins` `debt S1` `facts S1` `readings taken` EQUALS JUST (Date 15 6 2024)
+-- B1 the day before: not in default
+#ASSERT `the debtor is in default on` (Date 14 6 2024) `debt S1` `facts S1` `readings taken` EQUALS JUST FALSE
+-- B1 the first day: in default
+#ASSERT `the debtor is in default on` (Date 15 6 2024) `debt S1` `facts S1` `readings taken` EQUALS JUST TRUE
+-- B1 a later day
+#ASSERT `the debtor is in default on` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` EQUALS JUST TRUE
+-- B2 no reminder: 10 January + 30 days = 9 February 2024 (Friday), default from 10 February 2024 (Saturday)
+#ASSERT `the day default begins` `debt B` `facts B2 plain` `readings taken` EQUALS JUST (Date 10 2 2024)
+-- B2 "spätestens": a reminder reaches the debtor on 20 January, day 10 after the due day, so default begins then and not on 10 February
+#ASSERT `the day default begins` `debt B` `facts B2 reminder day 10` `readings taken` EQUALS JUST (Date 20 1 2024)
+-- B2 "in default on 1 March 2024" is true on both fact patterns: with no reminder default began on 10 February
+#ASSERT `the debtor is in default on` (Date 1 3 2024) `debt B` `facts B2 plain` `readings taken` EQUALS JUST TRUE
+-- B2 and with the reminder on 20 January, default having begun on 20 January
+#ASSERT `the debtor is in default on` (Date 1 3 2024) `debt B` `facts B2 reminder day 10` `readings taken` EQUALS JUST TRUE
+-- B2 a reminder on 5 January, before the claim fell due, is no reminder in the sense of § 286(1); the thirty-day rule decides
+#ASSERT `the day default begins` `debt B` `facts B2 reminder before due` `readings taken` EQUALS JUST (Date 10 2 2024)
+-- B2 a reminder on the due day itself counts (fork F4)
+#ASSERT `the day default begins` `debt B` `facts B2 reminder on due day` `readings taken` EQUALS JUST (Date 10 1 2024)
+-- B2 reminder 20 January, action 25 January, dunning notice 18 January: the earliest, 18 January
+#ASSERT `the day default begins` `debt B` `facts B2 three routes` `readings taken` EQUALS JUST (Date 18 1 2024)
+-- B2 an action for payment served on 25 January stands in for a reminder
+#ASSERT `the day default begins` `debt B` `facts B2 action only` `readings taken` EQUALS JUST (Date 25 1 2024)
+-- B3 due and invoice 1 March 2024: day 30 is Sunday 31 March; Monday 1 April 2024 is Easter Monday (stated holiday); the next working day is Tuesday 2 April; default from Wednesday 3 April 2024
+#ASSERT `the day default begins` `debt E` `facts E` `readings taken` EQUALS JUST (Date 3 4 2024)
+-- B3 the other reading of fork F3: no shift, day 30 is 31 March, default from 1 April 2024
+#ASSERT `the day default begins` `debt E` `facts E` `readings noshift` EQUALS JUST (Date 1 4 2024)
+-- B4 due 1 March, invoice reached the debtor 10 March: the later day is 10 March; 10 March + 30 days = 9 April 2024 (Tuesday); default from 10 April 2024
+#ASSERT `the day default begins` `debt F` `facts F` `readings taken` EQUALS JUST (Date 10 4 2024)
+-- B4 other reading of fork F1: the thirty days from the due day: 31 March is Sunday, 1 April a holiday, so 2 April; default from 3 April 2024
+#ASSERT `the day default begins` `debt F` `facts F` `readings due` EQUALS JUST (Date 3 4 2024)
+-- B4 other reading of fork F1: from the day the invoice reached the debtor: the same 10 April 2024
+#ASSERT `the day default begins` `debt F` `facts F` `readings invday` EQUALS JUST (Date 10 4 2024)
+-- B5 consumer debtor, invoice reached him 12 January with the warning: 12 January + 30 days = 11 February 2024 (Sunday); no holidays stated, so Monday 12 February is the last day in time; default from 13 February 2024
+#ASSERT `the day default begins` `debt G` `facts G warned` `readings taken` EQUALS JUST (Date 13 2 2024)
+-- B5 other reading of fork F3: no shift, default from 12 February 2024
+#ASSERT `the day default begins` `debt G` `facts G warned` `readings noshift` EQUALS JUST (Date 12 2 2024)
+-- B5 the same consumer, invoice without the warning: the thirty-day rule does not apply, and nothing else is stated, so no day
+#ASSERT `the day default begins` `debt G` `facts G not warned` `readings taken` EQUALS NOTHING
+-- B5 not in default on the facts given (no route is met)
+#ASSERT `the debtor is in default on` (Date 1 6 2024) `debt G` `facts G not warned` `readings taken` EQUALS JUST FALSE
+-- B5 the same consumer, no warning, but a reminder on 15 January (after the due day): default from 15 January 2024
+#ASSERT `the day default begins` `debt G` `facts G not warned reminder` `readings taken` EQUALS JUST (Date 15 1 2024)
+-- B6 receipt of the invoice uncertain, the debtor is not a consumer: 5 February (counter-performance, after the due day 1 February) + 30 days = 6 March 2024 (Wednesday); default from 7 March 2024
+#ASSERT `the day default begins` `debt H` `facts H` `readings taken` EQUALS JUST (Date 7 3 2024)
+-- B6 a consumer debtor: sentence 2 gives him no such rule, so no day
+#ASSERT `the day default begins` `debt H consumer` `facts H` `readings taken` EQUALS NOTHING
+-- B6 the day of the counter-performance is not stated: no day
+#ASSERT `the day default begins` `debt H` `facts H no counter` `readings taken` EQUALS NOTHING
+-- B6 the goods were received on 1 February 2024 but the claim fell due only on 15 February: the later day is 15 February; 15 February + 30 days = Saturday 16 March, which § 193 moves to Monday 18 March; default from 19 March 2024
+#ASSERT `the day default begins` `debt H2` `facts H2` `readings taken` EQUALS JUST (Date 19 3 2024)
+-- B6 sentence 2 under the other reading of fork F1, from the due day: the same 19 March 2024
+#ASSERT `the day default begins` `debt H2` `facts H2` `readings due` EQUALS JUST (Date 19 3 2024)
+-- B6 sentence 2 from the day of receipt of the counter-performance alone, 1 February: 1 February + 30 days = Saturday 2 March, moved to Monday 4 March; default from 5 March 2024
+#ASSERT `the day default begins` `debt H2` `facts H2` `readings invday` EQUALS JUST (Date 5 3 2024)
+-- B6 without the shift of § 193: 16 March is the last day, default from 17 March 2024
+#ASSERT `the day default begins` `debt H2` `facts H2` `readings noshift` EQUALS JUST (Date 17 3 2024)
+-- B7 the calendar fixes Saturday 16 March 2024 and the claim fell due that day: § 193 moves the last day to Monday 18 March, default from 19 March 2024
+#ASSERT `the day default begins` `debt I16` `facts I Saturday` `readings taken` EQUALS JUST (Date 19 3 2024)
+-- B7 other reading of fork F3: default from 17 March 2024
+#ASSERT `the day default begins` `debt I16` `facts I Saturday` `readings noshift` EQUALS JUST (Date 17 3 2024)
+-- B7 the due day (1 March) is before the day the calendar fixes for performance (16 March): the facts contradict each other, so no day (fork F21)
+#ASSERT `the day default begins` `debt I` `facts I Saturday` `readings taken` EQUALS NOTHING
+-- B7 and no answer to "in default" on 1 June 2024 either
+#ASSERT `the debtor is in default on` (Date 1 6 2024) `debt I` `facts I Saturday` `readings taken` EQUALS NOTHING
+-- B7 and no interest figure
+#ASSERT `the default interest up to a payment day` (Date 1 7 2024) `debt I` `facts I Saturday` `readings taken` `terms R` EQUALS NOTHING
+-- B7 and none for the flat amount
+#ASSERT `the flat amount in cents on` (Date 1 6 2024) 1 `debt I` `facts I Saturday` `readings taken` EQUALS NOTHING
+-- B7 the calendar fixes Friday 15 March 2024, the day the claim fell due, a working day: default from 16 March 2024
+#ASSERT `the day default begins` `debt I15` `facts I Friday` `readings taken` EQUALS JUST (Date 16 3 2024)
+-- B7 the same calendar day with a due day of 1 March: no day (fork F21)
+#ASSERT `the day default begins` `debt I` `facts I Friday` `readings taken` EQUALS NOTHING
+-- B8 delivery on 1 March 2024, 14 days after it: the last day is 15 March (Friday), default from 16 March 2024
+#ASSERT `the day default begins` `debt I` `facts I days` `readings taken` EQUALS JUST (Date 16 3 2024)
+-- B8 two weeks after 1 March 2024 (a Friday): 15 March, default from 16 March 2024
+#ASSERT `the day default begins` `debt I` `facts I weeks` `readings taken` EQUALS JUST (Date 16 3 2024)
+-- B8 31 January 2024 and one month: the last day is the last day of February, 29 February 2024 (§ 188(3), a leap year), default from 1 March 2024
+#ASSERT `the day default begins` `debt J` `facts I months` `readings taken` EQUALS JUST (Date 1 3 2024)
+-- B8 an event with no time fixed after it: no day
+#ASSERT `the day default begins` `debt I` `facts I event only` `readings taken` EQUALS NOTHING
+-- B9 a refusal on 2 March, before the claim is due on 10 March: default cannot begin before the due day, 10 March 2024
+#ASSERT `the day default begins` `debt K` `facts K early` `readings taken` EQUALS JUST (Date 10 3 2024)
+-- B9 a refusal on 15 March, after the due day: default from 15 March 2024
+#ASSERT `the day default begins` `debt K` `facts K late` `readings taken` EQUALS JUST (Date 15 3 2024)
+-- B10 special reasons justify immediate default: from the day the claim fell due, 10 March 2024
+#ASSERT `the day default begins` `debt K` `facts K special` `readings taken` EQUALS JUST (Date 10 3 2024)
+-- B8b delivery on 1 March 2024, payable 60 days after it (2 March is day 1, so day 60 is Tuesday 30 April), nothing else stated: default from 1 May 2024
+#ASSERT `the day default begins` `debt K60` `facts K60 only` `readings taken` EQUALS JUST (Date 1 5 2024)
+-- B8b the same with an invoice that reached the debtor on 1 March: the thirty-day rule gives 31 March (a Sunday), which § 193 moves to Monday 1 April (Easter Monday, but no holiday is stated, so a working day), so default from 2 April, inside the time fixed (which ends 30 April, after the due day of 1 March): the facts contradict each other, so no day (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60` `readings taken` EQUALS NOTHING
+-- B8b the invoice reached the debtor on 20 April, inside the time fixed: under the taken reading the thirty days run from 20 April and end on 20 May, so default would be 21 May and the event route gives 1 May, the earlier: default from 1 May 2024, no contradiction
+#ASSERT `the day default begins` `debt K60` `facts K60 invoice 20 April` `readings taken` EQUALS JUST (Date 1 5 2024)
+-- B8b the same facts with the thirty days counted from the due day (fork F1): 1 March + 30 days is 31 March (Sunday), moved to Monday 1 April, default from 2 April, inside the time fixed: the contradiction depends on the reading, and the answer is NOTHING
+#ASSERT `the day default begins` `debt K60` `facts K60 invoice 20 April` `readings due` EQUALS NOTHING
+-- B8b a reminder on 10 March, after the due day, inside the time fixed: it would put default on 10 March, inside the time: no day (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 reminder 10 March` `readings taken` EQUALS NOTHING
+-- B8b a reminder on 30 April, the last day of the time fixed: default on 30 April is on the last day of the time, so the guard fires and there is no day, although the thirty days counted from a due day lifted to 30 April give 30 April as well: a known over-block (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 reminder 30 April` `readings taken` EQUALS NOTHING
+-- B8b a reminder on 1 May, the day after the time fixed ends: no contradiction, and default from 1 May 2024 on both routes
+#ASSERT `the day default begins` `debt K60` `facts K60 reminder 1 May` `readings taken` EQUALS JUST (Date 1 5 2024)
+-- B8b a refusal on 30 April, the last day of the time fixed: the same known over-block as the reminder on that day, since a refusal before the due day lifted to 30 April also gives 30 April (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 refusal 30 April` `readings taken` EQUALS NOTHING
+-- B8b an excuse from 1 April to 5 May covers both the thirty-day route (2 April) and the end of the time (1 May), so default would begin on 6 May on either reading, but the guard looks at the route before § 286(4) and fires: a known over-block (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 excuse` `readings taken` EQUALS NOTHING
+-- B8b a refusal on 15 April, inside the time fixed: no day (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 refusal` `readings taken` EQUALS NOTHING
+-- B8b a day fixed by the calendar as well, 1 March (the due day, so no contradiction of the first kind): the calendar route gives 2 March, inside the time fixed after the event, which ends 30 April: no day (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 calendar` `readings taken` EQUALS NOTHING
+-- B8b the due day given as the end of the time, 30 April, and a reminder on that day: a reminder on the due day counts (fork F4) and the time ends on the due day, so there is nothing to contradict: default from 30 April 2024
+#ASSERT `the day default begins` `debt K60 end` `facts K60 end reminder` `readings taken` EQUALS JUST (Date 30 4 2024)
+-- B8b special reasons for immediate default, which would put default on the due day, 1 March, inside the time fixed: no day (fork F21)
+#ASSERT `the day default begins` `debt K60` `facts K60 special` `readings taken` EQUALS NOTHING
+-- B8b and no answer to "in default" on 25 April 2024
+#ASSERT `the debtor is in default on` (Date 25 4 2024) `debt K60` `facts K60` `readings taken` EQUALS NOTHING
+-- B8b and no interest figure for a payment on 25 April 2024
+#ASSERT `the default interest up to a payment day` (Date 25 4 2024) `debt K60` `facts K60` `readings taken` `terms R` EQUALS NOTHING
+-- B8b and no flat amount on 25 April 2024
+#ASSERT `the flat amount in cents on` (Date 25 4 2024) 1 `debt K60` `facts K60` `readings taken` EQUALS NOTHING
+-- B8b a day before the due day (29 February 2024) is a day of no default on either reading
+#ASSERT `the debtor is in default on` (Date 29 2 2024) `debt K60` `facts K60` `readings taken` EQUALS JUST FALSE
+-- B8b the due day itself: no answer
+#ASSERT `the debtor is in default on` (Date 1 3 2024) `debt K60` `facts K60` `readings taken` EQUALS NOTHING
+-- B8b the same invoice with the due day given as the end of the time, 30 April: the time ends on the due day, so there is nothing to contradict; the thirty days from 30 April end on 30 May, the event route gives 1 May, the earlier of the two: default from 1 May 2024
+#ASSERT `the day default begins` `debt K60 end` `facts K60` `readings taken` EQUALS JUST (Date 1 5 2024)
+-- B8c the time fixed ends on 30 April, before the due day of 10 May: the event route gives 1 May, and default cannot begin before the claim is due, so 10 May 2024 (fork F26)
+#ASSERT `the day default begins` `debt K60 late` `facts K60 only` `readings taken` EQUALS JUST (Date 10 5 2024)
+-- B11 default would begin 15 June 2024, but performance is withheld for a reason the debtor is not responsible for from 10 to 20 June 2024: default begins on 21 June 2024
+#ASSERT `the day default begins` `debt S1` `facts S1 excused before` `readings taken` EQUALS JUST (Date 21 6 2024)
+-- B11 the excuse (25 June to 5 July) begins after default began: default began 15 June 2024
+#ASSERT `the day default begins` `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST (Date 15 6 2024)
+-- B11 a day in the excused stretch: not in default
+#ASSERT `the debtor is in default on` (Date 25 6 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST FALSE
+-- B11 the last day of the excuse: not in default
+#ASSERT `the debtor is in default on` (Date 5 7 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST FALSE
+-- B11 the day after the excuse: in default again
+#ASSERT `the debtor is in default on` (Date 6 7 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST TRUE
+-- B11 the day before the excuse: in default
+#ASSERT `the debtor is in default on` (Date 24 6 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST TRUE
+-- B11b an excuse given with its last day (1 August) before its first (31 August) contradicts itself: the facts leave default open, so no day (fork F21)
+#ASSERT `the day default begins` `debt S1` `facts S1 excused inverted` `readings taken` EQUALS NOTHING
+-- B11b and no answer to "in default" on 15 August 2024
+#ASSERT `the debtor is in default on` (Date 15 8 2024) `debt S1` `facts S1 excused inverted` `readings taken` EQUALS NOTHING
+-- B12 an agreement departs from § 286(1) to (3): the Code points to § 271a, which is not here, so no day
+#ASSERT `the day default begins` `debt S1` `facts departs` `readings taken` EQUALS NOTHING
+-- B12 and no answer to "in default"
+#ASSERT `the debtor is in default on` (Date 1 9 2024) `debt S1` `facts departs` `readings taken` EQUALS NOTHING
+-- B13 nothing is stated that begins default: no day
+#ASSERT `the day default begins` `debt S1` `facts nothing` `readings taken` EQUALS NOTHING
+-- B13 so not in default on the facts given
+#ASSERT `the debtor is in default on` (Date 1 9 2024) `debt S1` `facts nothing` `readings taken` EQUALS JUST FALSE
+-- B14 another debt for money: a reminder works as for any performance, default from 20 January 2024
+#ASSERT `the day default begins` `debt M` `facts M reminder` `readings taken` EQUALS JUST (Date 20 1 2024)
+-- B14 a debt not for money: § 286(1) is not limited to money, default from 20 January 2024
+#ASSERT `the day default begins` `debt N` `facts M reminder` `readings taken` EQUALS JUST (Date 20 1 2024)
+-- B14 the thirty-day rule is only for an Entgeltforderung: another money debt
+#ASSERT `the day default begins by the thirty-day rule` `debt M` `facts M reminder` `readings taken` EQUALS NOTHING
+-- B14 the thirty-day rule: a debt that is not for money
+#ASSERT `the day default begins by the thirty-day rule` `debt N` `facts M reminder` `readings taken` EQUALS NOTHING
+-- B15 the calendar fixes Friday 15 March 2024 but the claim fell due only on Wednesday 20 March: the calendar route gives 16 March, and default cannot begin before the claim is due, so 20 March 2024 (fork F26)
+#ASSERT `the day default begins` `debt I20` `facts I Friday` `readings taken` EQUALS JUST (Date 20 3 2024)
+-- B15 the calendar fixes Wednesday 20 March 2024 and the claim fell due that day: default from 21 March 2024, the day after, so the same facts one day apart differ by one day (fork F26)
+#ASSERT `the day default begins` `debt I20` `facts I Wednesday` `readings taken` EQUALS JUST (Date 21 3 2024)
+-- B15 delivery on 1 March 2024, 14 days after it (15 March), the claim due on 20 March: the event route gives 16 March, raised to the due day, 20 March 2024 (fork F26)
+#ASSERT `the day default begins` `debt I20` `facts I days` `readings taken` EQUALS JUST (Date 20 3 2024)
+-- B16 the facts contradict each other (calendar 16 March, due 1 March), and 29 February 2024, before the due day, is a day of no default
+#ASSERT `the debtor is in default on` (Date 29 2 2024) `debt I` `facts I Saturday` `readings taken` EQUALS JUST FALSE
+-- B16 and the flat amount on that day is nil
+#ASSERT `the flat amount in cents on` (Date 29 2 2024) 1 `debt I` `facts I Saturday` `readings taken` EQUALS JUST 0
+-- B16 the due day itself, 1 March 2024: no answer
+#ASSERT `the debtor is in default on` (Date 1 3 2024) `debt I` `facts I Saturday` `readings taken` EQUALS NOTHING
+-- B16 an excuse given the wrong way round, 14 May 2024, before the due day of 15 May: no default
+#ASSERT `the debtor is in default on` (Date 14 5 2024) `debt S1` `facts S1 excused inverted` `readings taken` EQUALS JUST FALSE
+-- B16 an agreement departs, 14 May 2024, before the due day: no answer, because the agreement may have put default earlier
+#ASSERT `the debtor is in default on` (Date 14 5 2024) `debt S1` `facts departs` `readings taken` EQUALS NOTHING
+
+§ `C. § 287: responsibility during default`
+
+-- in default on 15 June 2024: answers for every negligence
+#ASSERT `the debtor answers for every negligence on` (Date 15 6 2024) `debt S1` `facts S1` `readings taken` EQUALS JUST TRUE
+-- not yet in default on 14 June 2024: the section is silent
+#ASSERT `the debtor answers for every negligence on` (Date 14 6 2024) `debt S1` `facts S1` `readings taken` EQUALS NOTHING
+-- in default, the damage would not have happened with timely performance: answers for accident
+#ASSERT `the debtor answers for accident as to the performance on` (Date 1 9 2024) FALSE `debt S1` `facts S1` `readings taken` EQUALS JUST TRUE
+-- in default, the damage would have happened anyway: no liability for accident (the text's own exception)
+#ASSERT `the debtor answers for accident as to the performance on` (Date 1 9 2024) TRUE `debt S1` `facts S1` `readings taken` EQUALS JUST FALSE
+-- not in default: silent
+#ASSERT `the debtor answers for accident as to the performance on` (Date 1 6 2024) FALSE `debt S1` `facts S1` `readings taken` EQUALS NOTHING
+-- inside the excused stretch: not in default, so silent
+#ASSERT `the debtor answers for accident as to the performance on` (Date 1 7 2024) FALSE `debt S1` `facts S1 excused inside` `readings taken` EQUALS NOTHING
+
+§ `D. § 288(1) to (3): the rate`
+
+-- an Entgeltforderung, no consumer on either side: 9 points
+#ASSERT `the percentage points over the base rate` `debt P biz` EQUALS JUST 9
+-- an Entgeltforderung against a consumer: 5 points
+#ASSERT `the percentage points over the base rate` `debt P debtor consumer` EQUALS JUST 5
+-- an Entgeltforderung of a consumer creditor against a business: 5 points, a consumer takes part in the transaction (fork F12)
+#ASSERT `the percentage points over the base rate` `debt P creditor consumer` EQUALS JUST 5
+-- another debt for money: 5 points
+#ASSERT `the percentage points over the base rate` `debt M` EQUALS JUST 5
+-- a debt that is not for money: no answer
+#ASSERT `the percentage points over the base rate` `debt N` EQUALS NOTHING
+-- 15 June 2024: 3 + 9 = 12
+#ASSERT `the percent per year of default interest on a day` (Date 15 6 2024) `debt S1` `terms R` EQUALS JUST 12
+-- 1 July 2024: 2.5 + 9 = 11.5
+#ASSERT `the percent per year of default interest on a day` (Date 1 7 2024) `debt S1` `terms R` EQUALS JUST 11.5
+-- 9 January 2025: 2 + 9 = 11
+#ASSERT `the percent per year of default interest on a day` (Date 9 1 2025) `debt S1` `terms R` EQUALS JUST 11
+-- a consumer debtor, 15 June 2024: 3 + 5 = 8
+#ASSERT `the percent per year of default interest on a day` (Date 15 6 2024) `debt P debtor consumer` `terms R` EQUALS JUST 8
+-- no rate stated for 2025 H2: no answer
+#ASSERT `the percent per year of default interest on a day` (Date 1 8 2025) `debt S1` `terms R` EQUALS NOTHING
+-- a higher rate from another legal ground, 14.5: it applies (fork F11)
+#ASSERT `the percent per year of default interest on a day` (Date 15 6 2024) `debt S1` `terms R other 14.5` EQUALS JUST 14.5
+-- a lower rate from another legal ground, 10: the statutory 12 applies
+#ASSERT `the percent per year of default interest on a day` (Date 15 6 2024) `debt S1` `terms R other 10` EQUALS JUST 12
+
+§ `E. § 288(1): counting the days`
+
+-- 1 to 29 February 2024, actual days: 29
+#ASSERT `the days counted from the first day to the last day` (Date 1 2 2024) (Date 29 2 2024) `the actual days over 365` EQUALS 29
+-- the same, thirty days to a month: 30 (February is not treated specially)
+#ASSERT `the days counted from the first day to the last day` (Date 1 2 2024) (Date 29 2 2024) `thirty days to a month over 360` EQUALS 30
+-- 31 January 2024 alone: 1 day actual
+#ASSERT `the days counted from the first day to the last day` (Date 31 1 2024) (Date 31 1 2024) `the actual days over 365` EQUALS 1
+-- 31 January 2024 alone, 30/360: the 31st counts as the 30th, so 1 day
+#ASSERT `the days counted from the first day to the last day` (Date 31 1 2024) (Date 31 1 2024) `thirty days to a month over 360` EQUALS 1
+-- 1 July to 31 December 2024: 184 actual days
+#ASSERT `the days counted from the first day to the last day` (Date 1 7 2024) (Date 31 12 2024) `the actual days over 365` EQUALS 184
+-- 1 July to 31 December 2024, 30/360: 180
+#ASSERT `the days counted from the first day to the last day` (Date 1 7 2024) (Date 31 12 2024) `thirty days to a month over 360` EQUALS 180
+-- 10 January to 30 March 2024, actual: 81 (22 + 29 + 30)
+#ASSERT `the days counted from the first day to the last day` (Date 10 1 2024) (Date 30 3 2024) `the actual days over 365` EQUALS 81
+-- 10 January to 30 March 2024, 30/360: 80
+#ASSERT `the days counted from the first day to the last day` (Date 10 1 2024) (Date 30 3 2024) `thirty days to a month over 360` EQUALS 80
+-- a year in 2024 by calendar year: 366
+#ASSERT `the days that make up a year` (Date 15 6 2024) `the actual days over the days of each calendar year` EQUALS 366
+-- a year in 2025 by calendar year: 365
+#ASSERT `the days that make up a year` (Date 5 1 2025) `the actual days over the days of each calendar year` EQUALS 365
+-- a year, 30/360: 360
+#ASSERT `the days that make up a year` (Date 5 1 2025) `thirty days to a month over 360` EQUALS 360
+
+§ `F. § 288(1): the default interest, in cents`
+
+-- F1 worked scenario: 10,000.00 euros, default from 15 June 2024, paid 10 January 2025, base rates 3 / 2.5 / 2, nine points; actual days over 365: 1,000,000 x 24.07 / 365 = 65,945.2 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R` EQUALS JUST 65945
+-- F1 actual days over the days of each calendar year: 63,060.1 + 2,712.3 = 65,772.4 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R actact` EQUALS JUST 65772
+-- F1 thirty days to a month over 360: 16 + 180 + 9 days: 1,000,000 x 23.61 / 360 = 65,583.3 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R 30/360` EQUALS JUST 65583
+-- F1 the base rate of the first day of default (3) throughout: 12 % x 209 / 365 x 1,000,000 = 68,712.3 cents (fork F8)
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R first` EQUALS JUST 68712
+-- F1 the base rate of the day of payment (2) throughout: 11 % x 209 / 365 x 1,000,000 = 62,986.3 cents (fork F8)
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R payment` EQUALS JUST 62986
+-- F1 thirty days to a month with the base rate of the day of payment (2): 11 % x 205 / 360 x 1,000,000 = 62,638.9 cents, the lowest of the nine combinations of day count and base-rate day (fork F6 with fork F8; the highest is 68,712, actual days with the first day's rate)
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R 30/360 payment` EQUALS JUST 62639
+-- F1 paid on 11 January 2025 instead: the same as counting the day of payment on 10 January: 66,246.6 cents (fork F7)
+#ASSERT `the default interest up to a payment day` (Date 11 1 2025) `debt S1` `facts S1` `readings taken` `terms R` EQUALS JUST 66247
+-- F1 with an excused stretch of 1 to 31 August 2024: 178 days: 20,505,000 / 365 = 56,178.1 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1 excused August` `readings taken` `terms R` EQUALS JUST 56178
+-- F1 the excused stretch, thirty days to a month: 16 + 30 + 120 + 9 days: 56,000 cents exactly
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1 excused August` `readings taken` `terms R 30/360` EQUALS JUST 56000
+-- F1 the excuse before default would have begun: default begins 21 June, so the interest is that of 21 June to 9 January: 12 % x 10 days + 11.5 % x 184 + 11 % x 9, over 365: (1.2 + 21.16 + 0.99) x 1,000,000 / 365 = 63,972.6 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1 excused before` `readings taken` `terms R` EQUALS JUST 63973
+-- F1 the excuse inside default (25 June to 5 July 2024): 15 to 24 June (10 days at 12 %), 6 July to 31 December (179 days at 11.5 %), 1 to 9 January 2025 (9 days at 11 %): 1,000,000 x 22.775 / 365 = 62,397.3 cents (fork F9: default resumes after the excuse)
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1 excused inside` `readings taken` `terms R` EQUALS JUST 62397
+-- F1 an interest rate of another legal ground, 14.5 %, throughout: 1,000,000 x 0.145 x 209 / 365 = 83,027.4 cents
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R other 14.5` EQUALS JUST 83027
+-- F1 the excuse given the wrong way round: no interest figure (it was 65,945 cents, the same as with no excuse, in the first version, which ignored such an excuse; the rule changed on review)
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1 excused inverted` `readings taken` `terms R` EQUALS NOTHING
+-- F2 another debt for money, reminder on 10 January 2024, 2,500.00 euros, paid 31 March 2024, base rate 3, five points: 250,000 x 0.08 x 81 / 365 = 4,438.4 cents
+#ASSERT `the default interest up to a payment day` (Date 31 3 2024) `debt S2` `facts S2` `readings taken` `terms R S2` EQUALS JUST 4438
+-- F2 actual days over the days of each calendar year (366 in 2024): 250,000 x 0.08 x 81 / 366 = 4,426.2 cents
+#ASSERT `the default interest up to a payment day` (Date 31 3 2024) `debt S2` `facts S2` `readings taken` `terms R S2 actact` EQUALS JUST 4426
+-- F2 thirty days to a month: 80 days: 250,000 x 0.08 x 80 / 360 = 4,444.4 cents
+#ASSERT `the default interest up to a payment day` (Date 31 3 2024) `debt S2` `facts S2` `readings taken` `terms R S2 30/360` EQUALS JUST 4444
+-- F2 a higher rate of 9.5 % from another legal ground: 250,000 x 0.095 x 81 / 365 = 5,270.5 cents
+#ASSERT `the default interest up to a payment day` (Date 31 3 2024) `debt S2` `facts S2` `readings taken` `terms R S2 other 9.5` EQUALS JUST 5271
+-- F3 a consumer debtor, 1,000.00 euros, default from 20 June 2024, paid 5 July 2024, base rates 3 and 2.5: 11 days at 8 % and 4 days at 7.5 %: 241.1 + 82.2 = 323.3 cents
+#ASSERT `the default interest up to a payment day` (Date 5 7 2024) `debt S3` `facts S3` `readings taken` `terms R S3` EQUALS JUST 323
+-- F4 paid on the first day of default: no day bears interest
+#ASSERT `the default interest up to a payment day` (Date 15 6 2024) `debt S1` `facts S1` `readings taken` `terms R` EQUALS JUST 0
+-- F4 paid before default began: nothing
+#ASSERT `the default interest up to a payment day` (Date 1 6 2024) `debt S1` `facts S1` `readings taken` `terms R` EQUALS JUST 0
+-- F4 no route into default: nothing to pay
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts nothing` `readings taken` `terms R` EQUALS JUST 0
+-- F5 a half-year with no base rate stated (the stretch runs into 1 July 2024): no answer
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R 2024 H1 only` EQUALS NOTHING
+-- F5 no base rates at all: no answer
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms no rates` EQUALS NOTHING
+-- F5 an agreement departs from § 286(1) to (3): no answer
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts departs` `readings taken` `terms R` EQUALS NOTHING
+-- F5 a debt that is not for money: § 288(1) speaks of a Geldschuld, no answer
+#ASSERT `the default interest up to a payment day` (Date 10 1 2025) `debt N` `facts M reminder` `readings taken` `terms R` EQUALS NOTHING
+-- F6 the exact interest before rounding, S1 actual days: 1,000,000 x 24.07 / 365 = 24,070,000 / 365 = 4,814,000 / 73
+#ASSERT `the exact default interest up to a payment day` (Date 10 1 2025) `debt S1` `facts S1` `readings taken` `terms R` EQUALS JUST (4814000 DIVIDED BY 73)
+-- F6 rounding half up: 0.5 cent goes up
+#ASSERT `rounded half up to a whole cent` 0.5 EQUALS 1
+-- F6 2.5 goes to 3 (this build's ROUND would give 2)
+#ASSERT `rounded half up to a whole cent` 2.5 EQUALS 3
+-- F6 2.49 stays 2
+#ASSERT `rounded half up to a whole cent` 2.49 EQUALS 2
+-- B17 the facts contradict each other (calendar 16 March, due 1 March) and the payment is on 29 February 2024, before the due day: no day bears interest on any reading
+#ASSERT `the default interest up to a payment day` (Date 29 2 2024) `debt I` `facts I Saturday` `readings taken` `terms R` EQUALS JUST 0
+-- B17 the same, paid on the due day, 1 March 2024: the day of payment bears no interest and default cannot begin before the due day: nothing
+#ASSERT `the default interest up to a payment day` (Date 1 3 2024) `debt I` `facts I Saturday` `readings taken` `terms R` EQUALS JUST 0
+-- B17 the same, paid on 2 March 2024: default may have begun on 1 March, and which day it begins is what the contradiction leaves open: no answer
+#ASSERT `the default interest up to a payment day` (Date 2 3 2024) `debt I` `facts I Saturday` `readings taken` `terms R` EQUALS NOTHING
+-- B17 a time fixed after an event that another route cuts short (B8b), paid on 29 February 2024, before the due day of 1 March: nothing
+#ASSERT `the default interest up to a payment day` (Date 29 2 2024) `debt K60` `facts K60` `readings taken` `terms R` EQUALS JUST 0
+-- B17 the same, paid on the due day: nothing
+#ASSERT `the default interest up to a payment day` (Date 1 3 2024) `debt K60` `facts K60` `readings taken` `terms R` EQUALS JUST 0
+-- B17 an excuse given the wrong way round, due 15 May 2024, paid on 14 May: nothing
+#ASSERT `the default interest up to a payment day` (Date 14 5 2024) `debt S1` `facts S1 excused inverted` `readings taken` `terms R` EQUALS JUST 0
+-- B17 the same, paid on the due day, 15 May 2024: nothing
+#ASSERT `the default interest up to a payment day` (Date 15 5 2024) `debt S1` `facts S1 excused inverted` `readings taken` `terms R` EQUALS JUST 0
+-- B17 the same, paid on 16 May 2024: no answer
+#ASSERT `the default interest up to a payment day` (Date 16 5 2024) `debt S1` `facts S1 excused inverted` `readings taken` `terms R` EQUALS NOTHING
+-- B17 an agreement departs from § 286(1) to (3), paid on 14 May 2024, before the due day of 15 May: no answer, because the agreement may have put default earlier and § 271a is not deposited (fork F19)
+#ASSERT `the default interest up to a payment day` (Date 14 5 2024) `debt S1` `facts departs` `readings taken` `terms R` EQUALS NOTHING
+
+§ `G. § 288(4) and (5): further damage, the flat amount`
+
+-- business debtor in default on 15 June 2024, one payment: 4,000 cents
+#ASSERT `the flat amount in cents on` (Date 15 6 2024) 1 `debt S1` `facts S1` `readings taken` EQUALS JUST 4000
+-- three instalments in default: 12,000 cents (fork F10)
+#ASSERT `the flat amount in cents on` (Date 15 6 2024) 3 `debt S1` `facts S1` `readings taken` EQUALS JUST 12000
+-- three instalments, one flat amount for the claim: 4,000 cents
+#ASSERT `the flat amount in cents on, if it is owed once for the whole claim` (Date 15 6 2024) `debt S1` `facts S1` `readings taken` EQUALS JUST 4000
+-- before default: nothing is owed
+#ASSERT `the flat amount in cents on` (Date 14 6 2024) 1 `debt S1` `facts S1` `readings taken` EQUALS JUST 0
+-- a consumer debtor: no flat amount
+#ASSERT `the flat amount in cents on` (Date 1 9 2024) 1 `debt G` `facts G warned` `readings taken` EQUALS JUST 0
+-- a consumer creditor against a business debtor: the flat amount is owed all the same
+#ASSERT `the flat amount in cents on` (Date 15 6 2024) 1 `debt P creditor consumer 2` `facts S1` `readings taken` EQUALS JUST 4000
+-- another debt for money: the subsection is silent
+#ASSERT `the flat amount in cents on` (Date 1 9 2024) 1 `debt M` `facts M reminder` `readings taken` EQUALS NOTHING
+-- a debt that is not for money: silent
+#ASSERT `the flat amount in cents on` (Date 1 9 2024) 1 `debt N` `facts M reminder` `readings taken` EQUALS NOTHING
+-- an agreement departs: no answer on whether he is in default
+#ASSERT `the flat amount in cents on` (Date 1 9 2024) 1 `debt S1` `facts departs` `readings taken` EQUALS NOTHING
+-- the flat amount stays earned through a later excuse: 1 July 2024 lies in the stretch 25 June to 5 July, default began 15 June (fork F20)
+#ASSERT `the flat amount in cents on` (Date 1 7 2024) 1 `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST 4000
+-- and before default, with the same facts: nothing
+#ASSERT `the flat amount in cents on` (Date 14 6 2024) 1 `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST 0
+-- the flat amount is still asked for after payment: 1 March 2025, payment was 10 January 2025 (the question takes no payment day)
+#ASSERT `the flat amount in cents on` (Date 1 3 2025) 1 `debt S1` `facts S1` `readings taken` EQUALS JUST 4000
+-- whereas "in default on" is false inside the excuse (25 June 2024)
+#ASSERT `the debtor is in default on` (Date 25 6 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST FALSE
+-- further damage inside the excuse: default has begun, so open (fork F20)
+#ASSERT `default interest leaves a claim for further damage open on` (Date 1 7 2024) `debt S1` `facts S1 excused inside` `readings taken` EQUALS JUST TRUE
+-- credit: costs of enforcement 7,000 less the flat amount 4,000: 3,000 remain
+#ASSERT `the damages for the costs of legal enforcement that remain after the flat amount` 7000 4000 EQUALS 3000
+-- credit: costs 3,000 less 4,000: nothing remains
+#ASSERT `the damages for the costs of legal enforcement that remain after the flat amount` 3000 4000 EQUALS 0
+-- credit: costs equal to the flat amount: nothing remains
+#ASSERT `the damages for the costs of legal enforcement that remain after the flat amount` 4000 4000 EQUALS 0
+-- further damage on 15 June 2024, in default
+#ASSERT `default interest leaves a claim for further damage open on` (Date 15 6 2024) `debt S1` `facts S1` `readings taken` EQUALS JUST TRUE
+-- further damage before default: the subsection says nothing
+#ASSERT `default interest leaves a claim for further damage open on` (Date 1 6 2024) `debt S1` `facts S1` `readings taken` EQUALS NOTHING
+-- further damage, a debt not for money: nothing
+#ASSERT `default interest leaves a claim for further damage open on` (Date 1 9 2024) `debt N` `facts M reminder` `readings taken` EQUALS NOTHING
+
+§ `H. § 288(6): advance agreements`
+
+-- an agreement that excludes default interest; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that excludes default interest; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE (JUST FALSE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that excludes default interest; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE NOTHING `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits default interest; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits default interest; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` TRUE (JUST FALSE) `debt P biz` EQUALS JUST FALSE
+-- an agreement that limits default interest; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` TRUE NOTHING `debt P biz` EQUALS NOTHING
+-- an agreement that excludes the flat amount; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that excludes the flat amount; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` TRUE (JUST FALSE) `debt P biz` EQUALS JUST FALSE
+-- an agreement that excludes the flat amount; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` TRUE NOTHING `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits the flat amount; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits the flat amount; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` TRUE (JUST FALSE) `debt P biz` EQUALS JUST FALSE
+-- an agreement that limits the flat amount; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` TRUE NOTHING `debt P biz` EQUALS NOTHING
+-- an agreement that excludes damages for the costs of legal enforcement; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that excludes damages for the costs of legal enforcement; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` TRUE (JUST FALSE) `debt P biz` EQUALS JUST FALSE
+-- an agreement that excludes damages for the costs of legal enforcement; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` TRUE NOTHING `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits damages for the costs of legal enforcement; a court finds it grossly unfair: T
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt P biz` EQUALS JUST TRUE
+-- an agreement that limits damages for the costs of legal enforcement; a court finds it grossly unfair: F
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` TRUE (JUST FALSE) `debt P biz` EQUALS JUST FALSE
+-- an agreement that limits damages for the costs of legal enforcement; a court finds it grossly unfair: N
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` TRUE NOTHING `debt P biz` EQUALS NOTHING
+-- an agreement that excludes default interest: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that excludes default interest: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that excludes default interest: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- an agreement that limits default interest: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that limits default interest: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that limits default interest: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits default interest` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- an agreement that excludes the flat amount: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that excludes the flat amount: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that excludes the flat amount: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes the flat amount` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- an agreement that limits the flat amount: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that limits the flat amount: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that limits the flat amount: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits the flat amount` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- an agreement that excludes damages for the costs of legal enforcement: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that excludes damages for the costs of legal enforcement: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that excludes damages for the costs of legal enforcement: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- an agreement that limits damages for the costs of legal enforcement: against a consumer sentences 1 to 3 do not apply (sentence 4)
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt P debtor consumer` EQUALS JUST FALSE
+-- an agreement that limits damages for the costs of legal enforcement: not made in advance, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` FALSE (JUST TRUE) `debt P biz` EQUALS NOTHING
+-- an agreement that limits damages for the costs of legal enforcement: the claim is not an Entgeltforderung, the subsection is silent
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that limits damages for the costs of legal enforcement` TRUE (JUST TRUE) `debt M` EQUALS NOTHING
+-- a consumer creditor and a business debtor: the claim is not against a consumer, so sentence 1 applies
+#ASSERT `section 288(6) makes the agreement ineffective` `an agreement that excludes default interest` TRUE NOTHING `debt P creditor consumer` EQUALS JUST TRUE
