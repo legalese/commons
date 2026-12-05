@@ -130,6 +130,9 @@ Each of these is a choice this run made that a reader could reasonably make diff
 11. The Woman's Card terms of 5 November 2026 are applied to a purchase of any date; they state no effective day, and the row has no rule-version axis.
 12. `F-womans-cap-straddle`: a purchase crossing S$1,000 earns the bonus on the part inside the cap, rounded as one transaction.
 13. `F-yuu-merchant-data`: the yuu Bonus answers are unchanged by the new cl.9.
+    The reading taken is the one that pays more, and it is not returned as a floor and a ceiling.
+    The other reading would leave no yuu Bonus certain at any merchant.
+    The answers do not carry this open reading: no floor is lowered for it and no condition in `depends on` comes from it, so a reader of an answer cannot tell that it is open.
 14. `F-yuu-posting-month`: a yuu purchase counts toward the S$800 of its transaction month whenever it posts.
     The 28,800-point cap is dated the same way, although cl.7 names no date basis for it.
 15. The Max Miles figures of the Trust page of 21 October stay as the ceiling of `F-trust-tier-additivity` although the page no longer carries them.
