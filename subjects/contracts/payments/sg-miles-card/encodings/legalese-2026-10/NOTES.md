@@ -167,6 +167,7 @@ What it did not do:
 - It did not touch the earlier row, `../legalese`, which holds no Standard Chartered terms.
 - The fraud, rolled-over-amount and tax-refund classes and the closing catch-all of the exclusions page are not encoded (`sc-exclusions.l4` header).
 - `registers/source-bundle.json` note (3) still says four web pages where `source/fetch.sh` says five; not changed here.
+  Corrected on 2026-12-05.
 
 ## 9. Revision of 2026-12-05
 
@@ -204,8 +205,8 @@ The three registers validate.
 
 - No Ver 3.5 of the PRVI terms was seen.
 - No search for further changes was run, and `external-modifications.json` keeps its `swept` date; only the wording of `EM-CITI-VISA-DATE` was brought up to date.
+  Its search records for the DBS yuu and Woman's terms are about the editions then held.
 - The other documents matched their digests, which shows unchanged bytes and not currency (`registers/source-bundle.json`, note 2).
 - No web archive copy of the four superseded PDFs was looked for.
 - No statement or points award was checked against any reading.
-- The count of web pages in `registers/source-bundle.json` note (3), flagged in section 8, is corrected.
 - The earlier row, `../legalese`, was not touched. It pins the DBS yuu and Woman's terms at digests that those URLs no longer served on 5 December, so its `source/fetch.sh` can be expected to report both; it was not run.
