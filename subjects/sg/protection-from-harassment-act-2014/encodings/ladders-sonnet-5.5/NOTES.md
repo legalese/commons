@@ -2,7 +2,7 @@
 
 Status: draft, not read by a lawyer.
 It describes what the Act says and takes no view on whether the Act is good policy.
-Every reading choice below is marked "decided by Claude 2026-12-01, pending Meng's review", except fork F-PHA-14, which is dated 2026-12-04.
+Every reading choice below is marked "decided by Claude 2026-12-01, pending Meng's review", except fork F-PHA-14, which is dated 2026-12-04; its reading of the harms was ruled by Meng 2026-12-04 (card PHA14, option A), and its reading that the facts describe one act and one victim is pending.
 
 Findings: 1 (`findings.json`): F1, Illustration (b) to section 3 gives as its reason a test (no reason to believe the letter would be seen by Y) that section 3 does not state (kind `example-vs-text`, status open).
 The one declared expected-failed assertion is line 33 of `pha-s3-illustration-tests.l4`; no other assertion in the row fails.
@@ -222,7 +222,7 @@ The key-provision list gave `s10-1` 5 leaves (6 with the knowledge fork) and `s1
 ## Fork register
 
 Each fork is two readings of the text.
-Each reading A below is the one the decision takes ("decided by Claude 2026-12-01, pending Meng's review", except F-PHA-14, dated 2026-12-04).
+Each reading A below is the one the decision takes ("decided by Claude 2026-12-01, pending Meng's review", except F-PHA-14, dated 2026-12-04, whose reading of the harms was ruled by Meng 2026-12-04 (card PHA14, option A)).
 
 ### F-PHA-01: Illustration (b) to section 3 states a reason that section 3 does not (touches the formula by one leaf)
 
@@ -388,7 +388,7 @@ Each reading A below is the one the decision takes ("decided by Claude 2026-12-0
 
 - Why `s3` alone has this shape: it was asked for by Meng on 2026-12-04, with a box for each alternative the section lists and the facts held in a record; the other seven decisions keep one input for each limb.
 - The Act: section 3(1) asks for intent "to cause harassment, alarm, distress or humiliation to another person", one of three kinds of conduct, "and as a result causing the target person or any other person (each called in this section the victim) harassment, alarm, distress or humiliation" (lines 425-440).
-- Reading A (taken, decided by Claude 2026-12-04, pending Meng's review): any one of the harms intended together with any one of the harms caused is enough, whether or not they are the same harm.
+- Reading A (taken, decided by Claude 2026-12-04; ruled by Meng 2026-12-04 (card PHA14, option A)): any one of the harms intended together with any one of the harms caused is enough, whether or not they are the same harm.
   The seven-input form read it this way too, without showing it.
 - Reading B: the harm caused must be a harm that was intended.
   The formula would pair each harm intended with the same harm caused, and six of the 44 assertions in `pha-s3-tests.l4` would change their answer (counted by script from the test file, 2026-12-04).
@@ -663,7 +663,7 @@ Plainly not checked:
    Fork F-PHA-05 is the same question for the defences in section 7(7); under reading A of both the defences answer an application under section 12 for section 7 and not for sections 3 to 6.
    It decides the contents of any later "section N is contravened" decision.
 3. Fork F-PHA-03 and F-PHA-04: the finding of contravention in section 11A, and the victim's application in section 12(2).
-4. Forks F-PHA-06 to F-PHA-14: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), "related person" in Illustration (b) to section 5, and whether the harm caused under section 3 must be one that was intended.
+4. Forks F-PHA-06 to F-PHA-14: the listed acts in section 7(3) (twelve or nineteen leaves), the reach of the exception in section 4(1A), the presumption of knowledge in section 10(1A), the section 21(1)(c) leaf in `s15A`, section 6 and "has contravened", section 10(4) as a leaf, "that contravention" in section 12(2)(b), "related person" in Illustration (b) to section 5, and whether the harm caused under section 3 must be one that was intended (the reading taken was ruled by Meng 2026-12-04 (card PHA14, option A); no lawyer has answered it).
 5. Whether the picture tool can draw a decision that calls a helper in another module, outside its sandbox.
    The brief for the second batch says the sandbox now allows `IMPORT`; that was not re-measured, and no key module imports anything.
 6. The pictures in the built page are 1,340 to 3,141 px wide; labels wrap at 280 px, onto at most 3 lines (`leaf_wrap`).
