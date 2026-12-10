@@ -1,7 +1,9 @@
 # Encoding guide for Claude sessions
 
 21 October 2026. For any Claude session that helps encode law in `legalese/commons`.
-Read it after [`CLAUDE.md`](../CLAUDE.md). Where the two disagree, CLAUDE.md wins and this guide should be fixed.
+Read it after [`CLAUDE.md`](../CLAUDE.md).
+The rules on seats, seat layers and the other design defaults (sections 2, 3 and 4) live in this guide, and on those this guide is the authority.
+On anything else, where the two disagree, CLAUDE.md wins and this guide should be fixed.
 
 Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, scenarios and the website live elsewhere (`legalese/workbench`, `legalese/l4-ide`, `legalese/legalese.github.io`). Nothing under `subjects/` may depend on them.
 
@@ -17,6 +19,7 @@ Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, s
 ## 2. Whose seat
 
 An encoding answers the questions that one kind of person asks about the law that applies to them. That person's position is the **seat**.
+These rules were ruled on 2026-10-18, and the rule on more than one seat on 2026-10-21.
 
 **The individual comes first, and is required.** Every Act gets a seat for the individual to whom the law is applied: the employee, the tenant, the driver, the accused, the heir, the applicant, the pensioner.
 - **Questions** are phrased as that person asks them: "Must I …?", "Am I entitled to …?", "How much … do I get?", "What is the most I can be fined?".
@@ -31,13 +34,20 @@ An encoding answers the questions that one kind of person asks about the law tha
 
 A small business owner or a company is fine.
 
+**More than one seat (ruled 2026-10-21).**
+Further seat layers are welcome for any other party the text puts duties or liabilities on, each as its own module beside the first (`<prefix>-seat-<party>.l4`), drawing on the same longer modules so that the seats cannot disagree about the law.
+
 **Never a seat for an official or the government:** not the regulator, the court, the department, the police or a minister. Their powers appear in the encoding only as what they mean for the person in the seat.
 
 Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` section) and in `encoding.json` (`"seat"`, or `"seats": [...]`).
 
 ## 3. Longer encodings and seat layers
 
+Ruled 2026-10-21.
+
 **Never delete or replace an existing encoding to add a seat.** If an Act already has a longer encoding (a whole-Act encoding, a multi-module first pass, a named encoding), add a **seat layer** in the same folder.
+A layer has to live in the same folder, because the stable `l4` resolves IMPORT only within the importing file's folder and the libraries.
+The Employment Act, Road Traffic Act and Penal Code encodings in `subjects/sg/` have seat layers.
 
 A seat layer is one module, `<prefix>-seat.l4` for the individual or `<prefix>-seat-<party>.l4` for another party. It:
 - IMPORTs the longer modules and calls their rules, never copying or restating a rule;
@@ -53,11 +63,12 @@ A seat layer is one module, `<prefix>-seat.l4` for the individual or `<prefix>-s
 
 Each seat layer gets its own case file. Where an Act has two seats, include **mirror cases**: the same facts asked from both seats, with answers that agree.
 
-Write a separate shorter **baseline** (`encodings/baseline-<date>/`) only where no longer encoding exists. The worked example of two seats over one long encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
+Write a separate shorter **baseline** (`encodings/baseline-<date>/`) only where no longer encoding exists. Where both already exist, both stay: neither deletes the other. The worked example of two seats over one long encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
 
 ## 4. The other design defaults
 
-These follow CLAUDE.md, ruled 2026-10-18:
+Ruled 2026-10-18.
+Every other design choice takes the recommended default, the one Legalese Studio's Design stage would recommend:
 
 - **Scope:** the Act alone, plus the instruments that set its numbers or dates. Use them if they are deposited; otherwise make the number an input and say so.
 - **Actors:** the ones the text names.
@@ -65,7 +76,9 @@ These follow CLAUDE.md, ruled 2026-10-18:
 - **Definitions:** work the Act's own definitions out from facts. Ask borrowed terms as facts.
 - **One case:** the text's natural unit, such as one employment, one vehicle or one act.
 - **Terms:** use the Act's own words, each with a plain gloss in a comment.
-- **Machinery out:** boards, commencement and regulation-making powers.
+- **Machinery out:** boards, commencement and regulation-making powers. The operative sections are in scope.
+
+These rulings exist so that any encoding here can be taken into Legalese Studio and run through Resolve, Refine and Test with the owner confirming the design rather than remaking it.
 
 ## 5. Writing L4 that the stable binary accepts
 
@@ -228,6 +241,7 @@ subjects/<jurisdiction>/<slug>/          the subject
 [`subjects/jp/ai-promotion-act-2025/`](../subjects/jp/ai-promotion-act-2025/) is a small example with this layout.
 Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
 Use the tree above for anything new.
+Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (the human review signatures).
 
 `SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
 If you cannot find out what those terms are, write that they are undetermined and say why.
@@ -341,6 +355,27 @@ In the pull request, say which `l4` build you checked with (`l4 --version` print
 A pull request is public as soon as you open it.
 Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
 If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
+
+### Human review and findings
+
+There are two human gates.
+
+- **HG1, fidelity.**
+  A domain expert certifies that the encoding is isomorphic to its source, reviewable section by section against it.
+  HG1 may be waived, with the reason recorded.
+- **HG2, anything outward-facing.**
+  Meng agrees to a specific act that other people will see, such as publishing a conversion report, or sending findings to a ministry, a regulator or a drafting office.
+  HG2 cannot be waived.
+
+The [README](../README.md#gates-human-sign-off-you-can-verify-yourself) shows how to verify a gate's signature; for HG2 the namespace is `l4-go-gate-hg2`.
+An agent may verify a signature and may never make one.
+
+Where the authoritative text is not in the language the encoder worked in, whoever signs HG1 must have read the authoritative text, because certifying an encoding against a translation certifies the translation.
+Say so in the subject's `NOTES.md`.
+
+If you are looking for defects in the law, put the incident register, coverage register and conversion report in the subject's folder.
+Every finding must be traceable to a provision and reproducible by machine: one that cannot be shown by an assertion or a worked scenario is an opinion, not a finding.
+Keep a finding that turns out to be sound drafting, and mark it as verified with no defect, because knowing what was checked is part of the result.
 
 ## 10. Using it: Legalese Cloud and the website
 

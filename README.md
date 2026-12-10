@@ -37,23 +37,8 @@ Your contribution is welcome as a draft; say in `NOTES.md` what you did not cove
 
 ## Layout: one class, many instances
 
-```
-subjects/
-  <jurisdiction>/<slug>/       one body of law, such as uk/criminal-damage-act-1971
-    subject.json               facts about the law: its title, citation and source
-    SOURCE-LICENSE.md          the terms the quoted legal text carries (see Licensing)
-    registers/source-bundle/   the deposited text of the law
-    encodings/
-      <name>/                  one encoding of that law; several can sit side by side
-        encoding.json          facts about the encoding: who made it, its status, version and scope
-        NOTES.md               what it covers, what it leaves out, and its forks
-        SOURCE-LICENSE.md      a copy of the licence terms
-        *.l4                   the rules, and the case files that test them
-```
-
-Contract forms sit under `subjects/contracts/<genre>/<slug>/`.
-Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (see Gates), and some older folders are laid out differently.
-[docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md) section 9 says what to write in each file, and how to send a contribution.
+Each body of law has its own folder, `subjects/<jurisdiction>/<slug>/`, and its encodings sit side by side under `encodings/` inside it.
+[docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md), section 9, gives the folder tree, what to write in each file, and how to send a contribution.
 
 The layout is a **class/instance** design: the generic "⟨body of law⟩: go" template (the
 subject-sidecar shape) is the class; each encoding job is an instance expected to veer, and
@@ -112,7 +97,5 @@ never an absence. Agents can verify signatures; they cannot make them.
 
 ## Tooling
 
-Encodings here are produced and checked by the pipeline in
-[legalese/l4-ide](https://github.com/legalese/l4-ide) — the `etc/go/` orchestrator, whose
-subject sidecars mirror this repository's layout. This repository holds law; that one holds
-tools.
+This repository holds law, and the tools live elsewhere.
+[docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md) says which skills to load and which `l4` to check an encoding with.

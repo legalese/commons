@@ -484,5 +484,5 @@ shared by every row (§6). That one is not yet uniform, and the tree is the hone
 puts `registers/` there, and the `sg/` rows keep both inside the encoding row. Do not read the
 table above as contradicting the conventions document.
 
-The stages an encoding passes through, and what the HG1 and HG2 gates certify, are in
-[`PIPELINE.md`](../PIPELINE.md).
+What the HG1 and HG2 gates certify is in
+[`docs/ENCODING-GUIDE.md`](../docs/ENCODING-GUIDE.md), section 9.
