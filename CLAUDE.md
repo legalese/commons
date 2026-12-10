@@ -24,7 +24,8 @@ It carries two skills:
 If `/skills` does not list `encoding-a-subject`, the installed plugin predates it; read it at [`skills/encoding-a-subject/`](https://github.com/legalese/l4-ide/tree/unstable/skills/encoding-a-subject) in l4-ide.
 
 **Get a current `l4`.** The plugin's `scripts/install-l4.sh` installs the release it was built against; otherwise take the newest archive from [`legalese/prereleases`](https://github.com/legalese/prereleases/releases).
-`l4` has no `--version`; the archive's `BUILD-INFO.txt` names the commit.
+`l4 --version` says which build you have, for example `unstable-20261209-17d951a (unstable, 17d951a, 2026-12-09)`.
+A binary that answers ``Invalid option `--version'`` is from before mid-October 2026, so replace it.
 A binary older than the skills rejects constructs the skills tell you exist, and the error reads like your mistake.
 Leave `JL4_LIBRARY_PATH` unset.
 

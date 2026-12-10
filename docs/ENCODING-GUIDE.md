@@ -194,6 +194,154 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
 - **One encoding per commit,** with its ledger line. The message starts `<jurisdiction>/<slug>: …` and ends with the co-author line your session's instructions give. Members of the `legalese` organisation commit to `main`; others fork and open a pull request.
 - **When talking to Michael,** name the encoding (for example "the Employment Act's employer seat"); don't call it a "row".
 
+### The folder tree
+
+A **subject** is one law, regulation or contract, and it has its own folder.
+An **encoding** is one rendering of that subject in L4, and it has its own folder inside the subject's.
+Several encodings of the same law can sit side by side.
+
+```
+subjects/<jurisdiction>/<slug>/          the subject
+  subject.json                           facts about the law, true whoever encodes it
+  SOURCE-LICENSE.md                      the terms the legal text carries
+  registers/
+    source-bundle/
+      <source-id>.txt                    the deposited text of the law
+      <source-id>.meta.json              where that text came from, and when
+  encodings/
+    <name>/                              one encoding
+      encoding.json                      facts about this encoding
+      NOTES.md                           what it covers and what it found
+      SOURCE-LICENSE.md                  a copy of the one above
+      *.l4                               the rules, and the case files that test them
+      check.sh                           optional: a script that re-runs the checks
+      fetch-main-l4.sh                   optional: check.sh uses it to download the stable l4
+```
+
+- `<jurisdiction>` is the lowercase two-letter ISO 3166 code for whoever made the law, such as `sg`, `uk` or `eu`.
+  A state or province goes one level further down, as in `au/wa` or `us/ca`.
+- A contract goes in `subjects/contracts/<genre>/<slug>/` instead, with a genre listed in [`subjects/contracts/GENRES.md`](../subjects/contracts/GENRES.md).
+- `<slug>` is a short lowercase name with hyphens, usually the title and the year, such as `criminal-damage-act-1971`.
+- `<name>` says who made the encoding, and if it helps, when: for example `legalese-aswathy` or `baseline-2026-10`.
+- If the subject's folder already exists, add your own folder under its `encodings/` and leave the other encodings as they are.
+
+[`subjects/jp/ai-promotion-act-2025/`](../subjects/jp/ai-promotion-act-2025/) is a small example with this layout.
+Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
+Use the tree above for anything new.
+
+`SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
+If you cannot find out what those terms are, write that they are undetermined and say why.
+Whether such text may go into a pull request is not settled, so ask Michael before you include it.
+Never state a permission that you have not found.
+
+### The fields in `subject.json`
+
+You write this file only when you create a new subject.
+This is a complete one:
+
+```json
+{
+  "id": "criminal-damage-act-1971",
+  "display_name": "Criminal Damage Act 1971",
+  "jurisdiction": "UK",
+  "citation": "Criminal Damage Act 1971",
+  "source": {
+    "provider": "legislation.gov.uk (The National Archives)",
+    "source_id": "ukpga/1971/48",
+    "url": "https://www.legislation.gov.uk/ukpga/1971/48",
+    "retrieved_date": "2026-10-21"
+  },
+  "corpus_modules": [],
+  "projections": [],
+  "encoding_version": "0.0.0",
+  "status": "draft"
+}
+```
+
+| Field | What to write |
+|---|---|
+| `id` | the folder's name (the `<slug>`) |
+| `display_name` | the title people know the law by |
+| `jurisdiction` | the code that other subjects in the same folder use, so look at a neighbour's `subject.json`; it is usually the folder names in capitals (`sg/` is `SG`, `us/ca/` is `US-CA`), but Australian federal law, directly under `au/`, is `AU-CTH` |
+| `citation` | how the law is formally cited |
+| `source` | who publishes the text (`provider`), their identifier for it (`source_id`), its web address (`url`), and the day you fetched it (`retrieved_date`); add a `note` if there is something to know about the version |
+| `corpus_modules`, `projections`, `encoding_version` | for a new subject, copy the values in the example |
+| `status` | `draft` |
+
+Where they help, you can add `extent` (where the law applies), `authority` (who made it, if the folder path does not say) and `title_native` (the title in its own language).
+
+For a contract, leave out `jurisdiction` and `citation`, and add these two fields:
+
+| Field | What to write |
+|---|---|
+| `form_kind` | `standard-form` for a published form that many parties use, or `bespoke` for a one-off agreement that is already public |
+| `governing_law` | the law that the contract says governs it, such as `sg`; if that differs between versions of the form, say so |
+
+[`subjects/contracts/GENRES.md`](../subjects/contracts/GENRES.md) explains both, and [`subjects/contracts/payments/sg-miles-card/subject.json`](../subjects/contracts/payments/sg-miles-card/subject.json) is an example.
+
+### The fields in `encoding.json`
+
+Every new encoding has one.
+
+| Field | What to write |
+|---|---|
+| `id` | the name of the encoding's folder |
+| `encoder` | who made it: a person, an organisation, or the model that wrote it |
+| `display_name` | one line saying what is encoded |
+| `status` | `draft`, until a domain expert has reviewed it |
+| `version` | the encoding's version number, starting at `0.1.0` |
+| `license` | `Apache-2.0` for your L4; you can add the terms of the quoted legal text |
+| `maintainer` | who looks after it, such as `"legalese"`, or `"unassigned"` |
+| `modules` | the list of the `.l4` files that hold your rules, in the order to read them |
+| `cases` | the list of the `.l4` files that test those rules |
+| `scope` | which provisions are encoded, and which are not |
+| `edition_encoded` | which version of the legal text you encoded (some files call this `edition`) |
+| `seat` or `seats` | whose seat the encoding is written from (section 2) |
+| `checks` | what you ran to check it, and what came out |
+| `not_reviewed` | who has, and has not, read the encoding against the legal text |
+| `expected_red` | only if some tests are meant to fail: which file, and how many |
+
+You will see other fields in existing files.
+They are optional.
+
+### Contributing from outside Legalese: fork and pull request
+
+Contributions from outside Legalese are welcome.
+You send them as a **pull request** from a **fork**, which is your own copy of the repository on GitHub.
+You need a GitHub account, `git`, and GitHub's command-line tool [`gh`](https://cli.github.com/), signed in with `gh auth login`.
+
+In the commands below, replace each part in angle brackets with your own, and leave the brackets out.
+
+```bash
+# 1. Fork the repository and download your copy.
+#    The two options after "--" keep the download small.
+gh repo fork legalese/commons --clone -- --filter=blob:none --sparse
+cd commons
+
+# 2. Fetch the folders you will work in, and start a branch.
+git sparse-checkout add docs subjects/<jurisdiction>/<slug>
+git switch -c <jurisdiction>-<slug>
+
+# 3. Write your files, then commit them.
+git add subjects/<jurisdiction>/<slug> subjects/README.md NOTICE
+#    If your encoding closes an entry in a requirement ledger (section 7),
+#    the ledger goes in the same commit, so remove the "# " from the next line.
+# git add subjects/<jurisdiction>/requirements.jsonl
+git commit -m "<jurisdiction>/<slug>: <what this encodes, in one line>"
+
+# 4. Send the branch to your fork, and open the pull request.
+git push -u origin HEAD
+gh pr create --repo legalese/commons --base main
+```
+
+If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](../subjects/README.md) and its attribution to [`NOTICE`](../NOTICE), in the same commit.
+In the pull request, say which `l4` build you checked with (`l4 --version` prints it) and what you did not cover.
+
+**Check the source's licence before you send its text.**
+A pull request is public as soon as you open it.
+Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
+If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
+
 ## 10. Using it: Legalese Cloud and the website
 
 - **What gets deployed:** an encoding's seat or baseline module is deployed to Legalese Cloud, for example `sg-employment-act-1968-employee` (deployment names are at most 36 characters). The website's "Ask your questions" form for that Act then asks its questions.
