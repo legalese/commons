@@ -76,7 +76,7 @@ Every subject declares exactly one of:
 
 ## Versioning: two axes, deliberately separate
 
-The **encoding version** (semver, in `subject.json`) numbers the encoding itself — it
+The **encoding version** (semver, `version` in each encoding's `encoding.json`) numbers the encoding itself — it
 increments when the L4 changes. The **law-time axis** is inside the encoding: L4's
 `EVAL UNDER RULES EFFECTIVE AT` evaluates any entry under the rules effective at a chosen
 date, so amended regimes are dated arms in one artifact, not forked files. An encoding at

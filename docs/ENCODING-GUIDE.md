@@ -225,12 +225,14 @@ subjects/<jurisdiction>/<slug>/          the subject
 - `<name>` says who made the encoding, and if it helps, when: for example `legalese-aswathy` or `baseline-2026-10`.
 - If the subject's folder already exists, add your own folder under its `encodings/` and leave the other encodings as they are.
 
-[`subjects/uk/criminal-damage-act-1971/`](../subjects/uk/criminal-damage-act-1971/) is a small example with this layout.
+[`subjects/jp/ai-promotion-act-2025/`](../subjects/jp/ai-promotion-act-2025/) is a small example with this layout.
 Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
 Use the tree above for anything new.
 
 `SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
-If you cannot find out what those terms are, write that they are undetermined and say why.
+Section 8 says which terms are fine, and which must go to Michael before the text is deposited.
+If you cannot find out what the terms are, record them in this file as undetermined and say why.
+Then leave the text of the law out of your pull request, including quotations of it in your `.l4` files and notes, and ask Michael before you add it.
 Never state a permission that you have not found.
 
 ### The fields in `subject.json`
@@ -261,13 +263,22 @@ This is a complete one:
 |---|---|
 | `id` | the folder's name (the `<slug>`) |
 | `display_name` | the title people know the law by |
-| `jurisdiction` | the jurisdiction's code in capitals, such as `SG`, `UK` or `AU-WA` |
+| `jurisdiction` | the code that other subjects in the same folder use, so look at a neighbour's `subject.json`; it is usually the folder names in capitals (`sg/` is `SG`, `us/ca/` is `US-CA`), but Australian federal law, directly under `au/`, is `AU-CTH` |
 | `citation` | how the law is formally cited |
 | `source` | who publishes the text (`provider`), their identifier for it (`source_id`), its web address (`url`), and the day you fetched it (`retrieved_date`); add a `note` if there is something to know about the version |
 | `corpus_modules`, `projections`, `encoding_version` | for a new subject, copy the values in the example |
 | `status` | `draft` |
 
 Where they help, you can add `extent` (where the law applies), `authority` (who made it, if the folder path does not say) and `title_native` (the title in its own language).
+
+For a contract, leave out `jurisdiction` and `citation`, and add these two fields:
+
+| Field | What to write |
+|---|---|
+| `form_kind` | `standard-form` for a published form that many parties use, or `bespoke` for a one-off agreement that is already public |
+| `governing_law` | the law that the contract says governs it, such as `sg`; if that differs between versions of the form, say so |
+
+[`subjects/contracts/GENRES.md`](../subjects/contracts/GENRES.md) explains both, and [`subjects/contracts/payments/sg-miles-card/subject.json`](../subjects/contracts/payments/sg-miles-card/subject.json) is an example.
 
 ### The fields in `encoding.json`
 
@@ -282,7 +293,8 @@ Every new encoding has one.
 | `version` | the encoding's version number, starting at `0.1.0` |
 | `license` | `Apache-2.0` for your L4; you can add the terms of the quoted legal text |
 | `maintainer` | who looks after it, such as `"legalese"`, or `"unassigned"` |
-| `modules` | the list of your `.l4` files, in the order to read them |
+| `modules` | the list of the `.l4` files that hold your rules, in the order to read them |
+| `cases` | the list of the `.l4` files that test those rules |
 | `scope` | which provisions are encoded, and which are not |
 | `edition_encoded` | which version of the legal text you encoded (some files call this `edition`) |
 | `seat` or `seats` | whose seat the encoding is written from (section 2) |
@@ -313,6 +325,9 @@ git switch -c <jurisdiction>-<slug>
 
 # 3. Write your files, then commit them.
 git add subjects/<jurisdiction>/<slug> subjects/README.md NOTICE
+#    If your encoding closes an entry in a requirement ledger (section 7),
+#    the ledger goes in the same commit, so remove the "# " from the next line.
+# git add subjects/<jurisdiction>/requirements.jsonl
 git commit -m "<jurisdiction>/<slug>: <what this encodes, in one line>"
 
 # 4. Send the branch to your fork, and open the pull request.
@@ -326,6 +341,7 @@ In the pull request, say which `l4` build you checked with (`l4 --version` print
 **Check the source's licence before you send its text.**
 A pull request is public as soon as you open it.
 Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
+If you cannot find out what the terms are, leave the text out and ask him about that too.
 If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
 
 ## 10. Using it: Legalese Cloud and the website
