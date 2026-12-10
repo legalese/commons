@@ -345,7 +345,9 @@ git commit -m "<jurisdiction>/<slug>: <what this encodes, in one line>"
 
 # 4. Send the branch to your fork, and open the pull request.
 git push -u origin HEAD
-gh pr create --repo legalese/commons --base main
+gh pr create --repo legalese/commons --base main \
+  --title "<jurisdiction>/<slug>: <what this encodes, in one line>" \
+  --body "<which l4 build you checked with, and what you did not cover>"
 ```
 
 If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](../subjects/README.md) and its attribution to [`NOTICE`](../NOTICE), in the same commit.
