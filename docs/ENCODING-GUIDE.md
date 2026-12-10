@@ -1,7 +1,9 @@
 # Encoding guide for Claude sessions
 
 21 October 2026. For any Claude session that helps encode law in `legalese/commons`.
-Read it after [`CLAUDE.md`](../CLAUDE.md). Where the two disagree, CLAUDE.md wins and this guide should be fixed.
+Read it after [`CLAUDE.md`](../CLAUDE.md).
+The rules on seats, seat layers and the other design defaults (sections 2, 3 and 4) live in this guide, and on those this guide is the authority.
+On anything else, where the two disagree, CLAUDE.md wins and this guide should be fixed.
 
 Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, scenarios and the website live elsewhere (`legalese/workbench`, `legalese/l4-ide`, `legalese/legalese.github.io`). Nothing under `subjects/` may depend on them.
 
@@ -18,12 +20,23 @@ Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, s
 
 An encoding answers the questions that one kind of person asks about the law that applies to them. That person's position is the **seat**.
 
-**The individual comes first, and is required.** Every Act gets a seat for the individual to whom the law is applied: the employee, the tenant, the driver, the accused, the heir, the applicant, the pensioner.
-- **Questions** are phrased as that person asks them: "Must I …?", "Am I entitled to …?", "How much … do I get?", "What is the most I can be fined?".
-- **Facts** are ones that person could state.
-- **Provisions that address only an official** are encoded for what they mean to the person: what may be done to them, what they must be given, and by when.
+This is the rule of 2026-10-18:
 
-**Other seats, where they matter.** Add a further seat for any other party the text puts duties or liabilities on, when that party is important to the Act. Typical cases:
+**Every encoding is written from the seat of the individual to whom the law is applied** — the employee, the vehicle owner, the accused, the heir, the applicant — never the regulator, the court, the insurer or the department.
+Decisions are phrased as that person would ask them ("Must I …?", "Am I …?", "What can I be made to pay?"), and the facts are ones that person could state.
+Where a provision addresses only an official, encode what it means for the individual: what may be done to them, what they must be given, by when.
+Record the seat in the encoding's NOTES.md.
+
+That individual may also be, for example, the tenant, the driver or the pensioner, and may ask "Am I entitled to …?", "How much … do I get?" or "What is the most I can be fined?".
+
+**More than one seat (ruled 2026-10-21).** The individual's seat comes first and is required. Further seat layers are welcome for any other party the text puts duties or liabilities on — the employer, the landlord, the seller, the business — each as its own module beside the first (`<prefix>-seat-<party>.l4`), drawing on the same longer modules so the seats cannot disagree about the law.
+Officials still get no seat: not the regulator, the court or the department.
+Each seat layer keeps its own names (two layers must never define the same one) and records its seat in NOTES.md. The first example is `subjects/sg/employment-act-1968/encodings/naive-2026-10/` (employee and employer).
+
+The rule of 2026-10-18 excludes the insurer's seat.
+The list of 2026-10-21 of who gets no seat does not name the insurer.
+
+Typical cases of a further seat:
 - the employer, under employment law;
 - the landlord, under tenancy law;
 - the seller or business, under consumer law;
@@ -37,7 +50,14 @@ Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` sectio
 
 ## 3. Longer encodings and seat layers
 
-**Never delete or replace an existing encoding to add a seat.** If an Act already has a longer encoding (a whole-Act encoding, a multi-module first pass, a named encoding), add a **seat layer** in the same folder.
+**Never delete or replace an existing encoding to add a seat.**
+These are the rules of 2026-10-21:
+
+**A seat encoding never replaces a longer one.** Where an Act already has a longer encoding (a whole-Act or multi-module encoding, a first pass, a named encoding), keep it.
+Meet the seat rule by adding a **seat layer** in the same encoding folder: a `<prefix>-seat.l4` module that IMPORTs the longer modules and asks the individual's questions, with `@export` and `@desc` on each, as the Employment Act, Road Traffic Act and Penal Code encodings in `subjects/sg/` do.
+A layer has to live in the same folder, because the stable `l4` resolves IMPORT only within the importing file's folder and the libraries.
+Write a separate shorter baseline (`encodings/baseline-<date>/`) only where no longer encoding exists. Where both already exist, both stay: neither deletes the other.
+Legalese Commons' Interact form needs seat questions with `@export`/`@desc`, from a baseline or a seat layer.
 
 A seat layer is one module, `<prefix>-seat.l4` for the individual or `<prefix>-seat-<party>.l4` for another party. It:
 - IMPORTs the longer modules and calls their rules, never copying or restating a rule;
@@ -53,19 +73,29 @@ A seat layer is one module, `<prefix>-seat.l4` for the individual or `<prefix>-s
 
 Each seat layer gets its own case file. Where an Act has two seats, include **mirror cases**: the same facts asked from both seats, with answers that agree.
 
-Write a separate shorter **baseline** (`encodings/baseline-<date>/`) only where no longer encoding exists. The worked example of two seats over one long encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
+The worked example of two seats over one long encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
 
 ## 4. The other design defaults
 
-These follow CLAUDE.md, ruled 2026-10-18:
+These are the rules of 2026-10-18:
+
+**Every other design choice takes the recommended default**, the one Legalese Studio's Design stage would recommend:
+
+- the Act alone, with the instruments that set its numbers or dates brought in;
+- the actors the text names;
+- a judgment the law hands to someone else answered conditionally ("X, if the officer is satisfied that …"), never guessed;
+- the Act's own definitions worked out from facts, borrowed terms asked as facts;
+- one case is the text's natural unit (one employment, one vehicle, one act);
+- the Act's own terms, each with a plain gloss;
+- the operative sections in scope; the machinery (boards, powers to make regulations, commencement) out.
+
+These rulings exist so that any row here can be taken into Legalese Studio and run through Resolve, Refine and Test with the owner confirming the design rather than remaking it.
+
+In practice:
 
 - **Scope:** the Act alone, plus the instruments that set its numbers or dates. Use them if they are deposited; otherwise make the number an input and say so.
-- **Actors:** the ones the text names.
 - **Judgments left to someone else:** answer them conditionally, as an input ("…, if the Commissioner is satisfied that …"). Never guess them.
-- **Definitions:** work the Act's own definitions out from facts. Ask borrowed terms as facts.
-- **One case:** the text's natural unit, such as one employment, one vehicle or one act.
 - **Terms:** use the Act's own words, each with a plain gloss in a comment.
-- **Machinery out:** boards, commencement and regulation-making powers.
 
 ## 5. Writing L4 that the stable binary accepts
 
@@ -228,6 +258,7 @@ subjects/<jurisdiction>/<slug>/          the subject
 [`subjects/jp/ai-promotion-act-2025/`](../subjects/jp/ai-promotion-act-2025/) is a small example with this layout.
 Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
 Use the tree above for anything new.
+Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (the human review signatures).
 
 `SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
 If you cannot find out what those terms are, write that they are undetermined and say why.
@@ -331,7 +362,9 @@ git commit -m "<jurisdiction>/<slug>: <what this encodes, in one line>"
 
 # 4. Send the branch to your fork, and open the pull request.
 git push -u origin HEAD
-gh pr create --repo legalese/commons --base main
+gh pr create --repo legalese/commons --base main \
+  --title "<jurisdiction>/<slug>: <what this encodes, in one line>" \
+  --body "<which l4 build you checked with, and what you did not cover>"
 ```
 
 If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](../subjects/README.md) and its attribution to [`NOTICE`](../NOTICE), in the same commit.
@@ -341,6 +374,50 @@ In the pull request, say which `l4` build you checked with (`l4 --version` print
 A pull request is public as soon as you open it.
 Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
 If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
+
+### Human review and findings
+
+The rules below were written for the pipeline, which is internal, so they name some of its stages and scripts.
+They are given in their original words.
+
+#### The two human gates
+
+An agent may verify a signature and may never make one.
+The [README](../README.md#gates-human-sign-off-you-can-verify-yourself) shows how to verify one.
+
+**HG1 — fidelity.** After P5, a domain expert certifies that the inert-style L4 is isomorphic to the source: reviewable section by section against it.
+Namespace `l4-go-gate`.
+In the driver it blocks `p6-tests`, every projection leg and `p9-report`.
+It **may** be waived with a recorded reason (`--waive HG1="…"`), because that work is often reviewed by other means.
+
+**HG2 — anything outward-facing.** Meng agrees to a specific act other people will see: creating a corpus-of-law repository, publishing the conversion report, any lexipedia contact.
+Namespace `l4-go-gate-hg2`, so an HG1 signature cannot be replayed as an HG2 one.
+It blocks `p10-publish`.
+**HG2 cannot be waived** — `go.sh run --waive HG2=…` exits 2, enforced by the driver rather than by documentation.
+
+A waiver is a verdict with a reason attached, never an absence: it lands on the journal and prints in the report's Gates section.
+Signatures and waivers both bind to content — edit any module of the encoding and the gate re-opens.
+
+**Where the authoritative text is not in the language the encoders worked in**, HG1 needs care the shipped machinery does not supply: the payload names corpus files, not a translation chain.
+The Israeli subjects are the live case — Hebrew governs, the consolidated text is unofficial, and an English working translation is an aid only.
+An HG1 signer must have read the Hebrew, because certifying an encoding against a translation certifies the translation.
+Put that in the subject's `NOTES.md`, where a subject's idiosyncrasies belong.
+
+#### Legislative quality assurance
+
+The corpus-side artifacts an LQA job produces — incident register, coverage register, conversion report — belong in the subject directory here.
+The discipline is that **every finding is traceable to a provision and reproducible by machine**: an incident that cannot be demonstrated by an assertion or a worked scenario is an opinion, not a finding.
+Findings that turn out to be sound drafting are kept and marked verified-no-defect, because knowing what was checked is part of the result.
+In a register, that mark is the status `VERIFIED-NO-DEFECT`.
+
+Releasing any of it — sending findings to a ministry, a regulator or a drafting office, or publishing them — is an HG2 act, and HG2 has no waiver route.
+
+#### Who may assert a status
+
+The progress tracker and review queue (kept outside Commons with the other tools) use Indexed → Source text → AI pass #1 → Human pass #1 → AI pass #2 → Human pass #2.
+That is a **project-management** view, for deciding which of 700-odd Acts a human should look at next.
+It is not P0-P10, it produces no receipts, and "Done" in a spreadsheet cell is not a status in the sense `status-vocabulary.md` means.
+Keep the vocabularies apart: a pipeline status is a function of bytes on disk, written by `receipt.mjs`, and nothing else may assert one.
 
 ## 10. Using it: Legalese Cloud and the website
 
