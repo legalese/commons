@@ -39,17 +39,21 @@ Your contribution is welcome as a draft; say in `NOTES.md` what you did not cove
 
 ```
 subjects/
-  <subject-id>/          one body of law
-    subject.json         the descriptor: sources, corpus modules, projections, version
-    NOTES.md             this subject's idiosyncrasies, in prose
-    SOURCE-LICENSE.md    the terms the quoted legal text carries (see Licensing)
-    *.l4                 the encoding
-    cases/               dated scenario cases with expected values, machine-evaluated
-    projections/         emitted DMN / BPMN / other artifacts, with fidelity reports
-    registers/           fork register · external-modification register · source bundle
-    report/              the conversion report
-    gates/               HG1/HG2 grant artifacts — signatures and waivers (see Gates)
+  <jurisdiction>/<slug>/       one body of law, such as uk/criminal-damage-act-1971
+    subject.json               facts about the law: its title, citation and source
+    SOURCE-LICENSE.md          the terms the quoted legal text carries (see Licensing)
+    registers/source-bundle/   the deposited text of the law
+    encodings/
+      <name>/                  one encoding of that law; several can sit side by side
+        encoding.json          facts about the encoding: who made it, its status, version and scope
+        NOTES.md               what it covers, what it leaves out, and its forks
+        SOURCE-LICENSE.md      a copy of the licence terms
+        *.l4                   the rules, and the case files that test them
 ```
+
+Contract forms sit under `subjects/contracts/<genre>/<slug>/`.
+Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (see Gates), and some older folders are laid out differently.
+[docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md) section 9 says what to write in each file, and how to send a contribution.
 
 The layout is a **class/instance** design: the generic "⟨body of law⟩: go" template (the
 subject-sidecar shape) is the class; each encoding job is an instance expected to veer, and
@@ -57,7 +61,7 @@ its divergences are recorded in its own `NOTES.md` — never by forking the temp
 
 How the tree **above** these leaves is organised — jurisdictions and their subdivisions,
 commercial-contract genres, and leaves that index an encoding hosted in someone else's
-repository instead of vendoring it here — is proposed, not yet adopted, in
+repository instead of vendoring it here — is set out in
 [docs/directory-conventions.md](docs/directory-conventions.md).
 
 ## Status vocabulary
