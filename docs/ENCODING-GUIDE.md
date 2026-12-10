@@ -230,9 +230,8 @@ Some older folders are laid out differently, with the source texts in `source/`,
 Use the tree above for anything new.
 
 `SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
-Section 8 says which terms are fine, and which must go to Michael before the text is deposited.
-If you cannot find out what the terms are, record them in this file as undetermined and say why.
-Then leave the text of the law out of your pull request, including quotations of it in your `.l4` files and notes, and ask Michael before you add it.
+If you cannot find out what those terms are, write that they are undetermined and say why.
+Whether such text may go into a pull request is not settled, so ask Michael before you include it.
 Never state a permission that you have not found.
 
 ### The fields in `subject.json`
@@ -341,7 +340,6 @@ In the pull request, say which `l4` build you checked with (`l4 --version` print
 **Check the source's licence before you send its text.**
 A pull request is public as soon as you open it.
 Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
-If you cannot find out what the terms are, leave the text out and ask him about that too.
 If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
 
 ## 10. Using it: Legalese Cloud and the website
