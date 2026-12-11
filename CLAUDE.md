@@ -42,7 +42,7 @@ These rules live in [`docs/ENCODING-GUIDE.md`](docs/ENCODING-GUIDE.md): section 
 The layout is ruled in [`docs/directory-conventions.md`](docs/directory-conventions.md) (rulings of 2026-08-05; the ISO spelling ruled again 2026-09-26).
 
 In short: `subjects/<jurisdiction>/<slug>/` for the law, with `<jurisdiction>` an ISO 3166 code in lowercase (`sg`, `il`, `us/ca`); `subjects/contracts/<genre>/<slug>/` for contract forms; and each encoding as its own row at `encodings/<row>/`, with an `encoding.json`, a `NOTES.md` and a `SOURCE-LICENSE.md` beside the `.l4`.
-The `encoding-a-subject` skill's `references/canon-deposit.md` walks through it.
+The `encoding-a-subject` skill's `references/commons-deposit.md` walks through it.
 
 Before creating a subject, check whether the law already has one: a second encoding of a law is a new row beside the others, and rows are equal.
 
