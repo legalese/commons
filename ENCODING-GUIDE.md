@@ -1,18 +1,23 @@
 # Encoding guide for Claude sessions
 
-21 October 2026. For any Claude session that helps encode law in `legalese/commons`.
-Read it after [`CLAUDE.md`](../CLAUDE.md).
-The rules on seats, seat layers and the other design defaults (sections 2, 3 and 4) live in this guide, and on those this guide is the authority.
-On anything else, where the two disagree, CLAUDE.md wins and this guide should be fixed.
-
-Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, scenarios and the website live elsewhere (`legalese/workbench`, `legalese/l4-ide`, `legalese/legalese.github.io`). Nothing under `subjects/` may depend on them. The one exception is the `encoding-a-subject` skill, which lives here in [`.claude/skills/encoding-a-subject/`](../.claude/skills/encoding-a-subject/SKILL.md).
+21 October 2026. For any session that helps encode law in `legalese/commons`.
+Read it after [`AGENTS.md`](AGENTS.md), which says what this repository is.
+This guide is the one home for the rules on encoding and contributing, and `AGENTS.md` does not repeat them.
+Older briefs and notes cite these rules as `CLAUDE.md` (now `AGENTS.md`) or `docs/ENCODING-GUIDE.md` (now this file), by the dates given here.
 
 ---
 
 ## 1. Before you start
 
-1. **Load the L4 skills.** Use `encoding-a-subject` for the workflow (it comes with this repository) and `writing-l4-rules` for the language (from the L4 plugin; CLAUDE.md says how to install it).
-2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, and the skill's `check.sh` runs every module with it. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Leave `JL4_LIBRARY_PATH` unset.
+1. **Load the L4 skills.**
+   - **`encoding-a-subject`** is the workflow for encoding an Act, a regulation or a contract and filing it here. Start with it for any request to "encode" something. It comes with this repository, in [`.claude/skills/encoding-a-subject/`](.claude/skills/encoding-a-subject/SKILL.md), so a session started in a Commons checkout has it.
+   - **`writing-l4-rules`** is the language. It comes from the L4 plugin in `legalese/l4-ide`:
+
+     ```
+     /plugin marketplace add legalese/l4-ide
+     /plugin install l4-computational-law@legalese
+     ```
+2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, whose **L4: Install L4 CLI** command puts it on your `PATH`. The skill's `check.sh` runs every module with it. `l4 --version` names the build, with `main` in the brackets; a build that does not say `main` is a pre-release. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Leave `JL4_LIBRARY_PATH` unset.
 3. **Find out what already exists.** Before you write anything for an Act, look in `subjects/<jurisdiction>/<slug>/encodings/`. A second encoding of a law sits beside the others as an equal; it never replaces one.
 4. **Take your work from the priorities and the ledger** (sections 6 and 7), not from whatever looks interesting.
 
@@ -180,7 +185,7 @@ Each jurisdiction that runs scenarios keeps a **requirement ledger** beside its 
 | `subjects/au/wa/requirements.jsonl` | Western Australia |
 | `subjects/nz/requirements.jsonl` | New Zealand (empty so far) |
 
-A question goes in the ledger of the law that answers it. Refer across ledgers by folder prefix, as in `au/wa:REQ-0012`. The format, the nine kinds and the lifecycle are in [`docs/ledger/LEDGER.md`](ledger/LEDGER.md). The working rules are in [`docs/ledger/NOTE-TO-ENCODER.md`](ledger/NOTE-TO-ENCODER.md).
+A question goes in the ledger of the law that answers it. Refer across ledgers by folder prefix, as in `au/wa:REQ-0012`. The format, the nine kinds and the lifecycle are in [`docs/ledger/LEDGER.md`](docs/ledger/LEDGER.md). The working rules are in [`docs/ledger/NOTE-TO-ENCODER.md`](docs/ledger/NOTE-TO-ENCODER.md).
 
 **Working the queue:**
 1. Run `python docs/ledger/check-ledger.py <ledger>`. It validates the file and prints the open queue in order: priority 1 first (raised by a scenario), then 2, 3, 4; within a priority, the higher count first.
@@ -212,7 +217,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
 
 ## 9. Files, notes and commits
 
-- **Where an encoding goes:** `subjects/<jurisdiction>/<slug>/encodings/<name>/` (for example `naive-2026-10`, `baseline-2026-10`, `legalese-aswathy`). It holds the `.l4` modules, the case files, `encoding.json` (with the seat, scope, edition and checks), `NOTES.md`, and a copy of `SOURCE-LICENSE.md`. The layout is ruled in [`docs/directory-conventions.md`](directory-conventions.md).
+- **Where an encoding goes:** `subjects/<jurisdiction>/<slug>/encodings/<name>/` (for example `naive-2026-10`, `baseline-2026-10`, `legalese-aswathy`). It holds the `.l4` modules, the case files, `encoding.json` (with the seat, scope, edition and checks), `NOTES.md`, and a copy of `SOURCE-LICENSE.md`. The layout is ruled in [`docs/directory-conventions.md`](docs/directory-conventions.md).
 - **NOTES.md says:**
   - the method;
   - the edition encoded;
@@ -250,12 +255,15 @@ subjects/<jurisdiction>/<slug>/          the subject
 
 - `<jurisdiction>` is the lowercase two-letter ISO 3166 code for whoever made the law, such as `sg`, `uk` or `eu`.
   A state or province goes one level further down, as in `au/wa` or `us/ca`.
-- A contract goes in `subjects/contracts/<genre>/<slug>/` instead, with a genre listed in [`subjects/contracts/GENRES.md`](../subjects/contracts/GENRES.md).
+- A contract goes in `subjects/contracts/<genre>/<slug>/` instead, with a genre listed in [`subjects/contracts/GENRES.md`](subjects/contracts/GENRES.md).
 - `<slug>` is a short lowercase name with hyphens, usually the title and the year, such as `criminal-damage-act-1971`.
 - `<name>` says who made the encoding, and if it helps, when: for example `legalese-aswathy` or `baseline-2026-10`.
 - If the subject's folder already exists, add your own folder under its `encodings/` and leave the other encodings as they are.
 
-[`subjects/jp/ai-promotion-act-2025/`](../subjects/jp/ai-promotion-act-2025/) is a small example with this layout.
+[`subjects/jp/ai-promotion-act-2025/`](subjects/jp/ai-promotion-act-2025/) is a small example with this layout. Two more worked examples are worth reading first:
+
+- [`subjects/il/hvac-work-licensing-2025/encodings/legalese/`](subjects/il/hvac-work-licensing-2025/encodings/legalese/): a Law and its fee regulations in three vintages, with a scope statement, a fork register, a table of every fee in each vintage, and a test file that is meant to fail and says how many times.
+- [`subjects/sg/child-support/`](subjects/sg/child-support/): a subject whose primary source is an announcement rather than a statute, and says so.
 Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
 Use the tree above for anything new.
 Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (the human review signatures).
@@ -308,7 +316,7 @@ For a contract, leave out `jurisdiction` and `citation`, and add these two field
 | `form_kind` | `standard-form` for a published form that many parties use, or `bespoke` for a one-off agreement that is already public |
 | `governing_law` | the law that the contract says governs it, such as `sg`; if that differs between versions of the form, say so |
 
-[`subjects/contracts/GENRES.md`](../subjects/contracts/GENRES.md) explains both, and [`subjects/contracts/payments/sg-miles-card/subject.json`](../subjects/contracts/payments/sg-miles-card/subject.json) is an example.
+[`subjects/contracts/GENRES.md`](subjects/contracts/GENRES.md) explains both, and [`subjects/contracts/payments/sg-miles-card/subject.json`](subjects/contracts/payments/sg-miles-card/subject.json) is an example.
 
 ### The fields in `encoding.json`
 
@@ -368,7 +376,7 @@ gh pr create --repo legalese/commons --base main \
   --body "<which l4 build you checked with, and what you did not cover>"
 ```
 
-If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](../subjects/README.md) and its attribution to [`NOTICE`](../NOTICE), in the same commit.
+If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](subjects/README.md) and its attribution to [`NOTICE`](NOTICE), in the same commit.
 In the pull request, say which `l4` build you checked with (`l4 --version` prints it) and what you did not cover.
 
 **Check the source's licence before you send its text.**
@@ -378,13 +386,14 @@ If you have no other way to reach him, [open an issue](https://github.com/legale
 
 ### Human review and findings
 
-The rules below were written for the pipeline, which is internal, so they name some of its stages and scripts.
+The pipeline that takes a finished encoding further is internal ([`PIPELINE.md`](PIPELINE.md)), and you do not need it to produce a good encoding.
+The rules below were written for it, so they name some of its stages and scripts.
 They are given in their original words.
 
 #### The two human gates
 
 An agent may verify a signature and may never make one.
-The [README](../README.md#gates-human-sign-off-you-can-verify-yourself) shows how to verify one.
+The [README](README.md#gates-human-sign-off-you-can-verify-yourself) shows how to verify one.
 
 **HG1 — fidelity.** After P5, a domain expert certifies that the inert-style L4 is isomorphic to the source: reviewable section by section against it.
 Namespace `l4-go-gate`.

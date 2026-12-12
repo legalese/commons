@@ -6,7 +6,7 @@ description: Encodes a whole body of law — an Act, a set of regulations, a fee
 # Encoding a body of law in L4
 
 This skill is the workflow for producing a complete, reviewable L4 encoding of one body of law and filing it in this repository, [`legalese/commons`](https://github.com/legalese/commons).
-The rules an encoding must meet are in the [encoding guide](../../../docs/ENCODING-GUIDE.md); this skill is how to do the work so that it meets them.
+The rules an encoding must meet are in the [encoding guide](../../../ENCODING-GUIDE.md); this skill is how to do the work so that it meets them.
 Where the two disagree, follow the guide.
 
 For the language itself, use `writing-l4-rules`, from the L4 plugin in `legalese/l4-ide`:
@@ -30,7 +30,7 @@ An encoding answers the questions that a person asks about the law that applies 
 There is always the seat of the individual the law is applied to (the tenant, under a tenancy law), and there may be others beside it, for other parties the law puts duties on (the landlord).
 So a request to encode an Act "from the seat of the landlord" asks for that seat, and the tenant's is still required.
 Settle the seats before you write the brief, and name them there.
-Which seats a law needs, how their questions are put and where to record them are in the guide, under [Whose seat](../../../docs/ENCODING-GUIDE.md#2-whose-seat); to add a seat to a law that already has a longer encoding, read [Longer encodings and seat layers](../../../docs/ENCODING-GUIDE.md#3-longer-encodings-and-seat-layers).
+Which seats a law needs, how their questions are put and where to record them are in the guide, under [Whose seat](../../../ENCODING-GUIDE.md#2-whose-seat); to add a seat to a law that already has a longer encoding, read [Longer encodings and seat layers](../../../ENCODING-GUIDE.md#3-longer-encodings-and-seat-layers).
 
 ## The workflow
 
@@ -42,7 +42,7 @@ Which seats a law needs, how their questions are put and where to record them ar
 - **Look things up rather than guess.** Read the L4 documentation for any construct you are unsure of before you write it.
   An `l4` older than the newest release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
 - **Leave `JL4_LIBRARY_PATH` unset.** The standard library is compiled into the binary and always matches it; pointing the variable elsewhere produces a cascade of `could not find a definition` errors.
-- **Work in a checkout of this repository**, or of your fork of it if you are not in the Legalese GitHub organisation (step 10), and read the [encoding guide](../../../docs/ENCODING-GUIDE.md) first.
+- **Work in a checkout of this repository**, or of your fork of it if you are not in the Legalese GitHub organisation (step 10), and read the [encoding guide](../../../ENCODING-GUIDE.md) first.
 
 ### 1. Gather the sources, with provenance
 
@@ -55,7 +55,7 @@ Put every source file in one `inputs/` directory and record, for each: where it 
 - **Look for the versions that matter.** A draft and the text as made; the text before and after an amendment. Each is a **vintage**, and each is in scope as its own answer.
 - **Record the in-force date** the text is stated at — the consolidation banner, or the gazette date.
 - **Quote from the fetched text, mechanically.** Every string you later put in the encoding should be copied from these files, never reconstructed from memory.
-- **Deposit the text.** `inputs/` is your working directory; in Commons the text of the law goes in the subject's `registers/source-bundle/`. The guide's [Sources](../../../docs/ENCODING-GUIDE.md#8-sources) section says what goes beside it, how to fetch, and which licences allow a deposit.
+- **Deposit the text.** `inputs/` is your working directory; in Commons the text of the law goes in the subject's `registers/source-bundle/`. The guide's [Sources](../../../ENCODING-GUIDE.md#8-sources) section says what goes beside it, how to fetch, and which licences allow a deposit.
 
 ### 2. Write the brief
 
@@ -101,7 +101,7 @@ The rules that decide whether a reviewer can trust the result:
 - **Vintages are inputs, never merged.** Where the law exists in two versions, take the vintage (the date the rules are read at) as an explicit `GIVEN` input, and give each vintage its own tests.
   A vintage that is silent on something answers with silence — never with a number borrowed from another vintage.
 - **Say so where the sources do not answer** — never `FALSE`, `0` or a plausible default.
-  Use the form the guide's [section 5](../../../docs/ENCODING-GUIDE.md#5-writing-l4-that-the-stable-binary-accepts) asks for; `MAYBE` / `NOTHING` where the source itself names an absent case.
+  Use the form the guide's [section 5](../../../ENCODING-GUIDE.md#5-writing-l4-that-the-stable-binary-accepts) asks for; `MAYBE` / `NOTHING` where the source itself names an absent case.
   Do not invent your own three-valued logic (`Established` / `Rejected` / `Unresolved` enums threaded through every rule): the language already has these, and a home-made version is one more thing a reviewer must learn before they can read a single rule.
 - **Inputs as `GIVEN`**, threading a record where there are many facts. Do not use `ASSUME` for inputs.
 - **`BRANCH IF … IF … OTHERWISE`, not chains of `ELSE IF`.**
@@ -178,7 +178,7 @@ A reviewer reads this first. It carries:
 
 ### 10. Deposit it in Commons
 
-What a contribution must look like is in the [encoding guide](../../../docs/ENCODING-GUIDE.md); [`references/commons-deposit.md`](references/commons-deposit.md) has the commands.
+What a contribution must look like is in the [encoding guide](../../../ENCODING-GUIDE.md); [`references/commons-deposit.md`](references/commons-deposit.md) has the commands.
 In short: `subjects/<jurisdiction>/<slug>/` for the law, with its text in `registers/source-bundle/`, and `encodings/<name>/` for your encoding of it.
 Members of the Legalese GitHub organisation commit to `main`; anyone else is welcome through a fork and a pull request.
 
