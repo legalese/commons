@@ -5,14 +5,14 @@ Read it after [`CLAUDE.md`](../CLAUDE.md).
 The rules on seats, seat layers and the other design defaults (sections 2, 3 and 4) live in this guide, and on those this guide is the authority.
 On anything else, where the two disagree, CLAUDE.md wins and this guide should be fixed.
 
-Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, scenarios and the website live elsewhere (`legalese/workbench`, `legalese/l4-ide`, `legalese/legalese.github.io`). Nothing under `subjects/` may depend on them.
+Commons holds law: deposited sources and their L4 encodings. Tools, pipelines, scenarios and the website live elsewhere (`legalese/workbench`, `legalese/l4-ide`, `legalese/legalese.github.io`). Nothing under `subjects/` may depend on them. The one exception is the `encoding-a-subject` skill, which lives here in [`.claude/skills/encoding-a-subject/`](../.claude/skills/encoding-a-subject/SKILL.md).
 
 ---
 
 ## 1. Before you start
 
-1. **Load the L4 skills.** Use `encoding-a-subject` for the workflow and `writing-l4-rules` for the language (see CLAUDE.md for how to install them).
-2. **Check with the stable `l4`.** That is the one in the L4 VS Code extension (1.6.98 at the time of writing). It is what Legalese Cloud runs, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Leave `JL4_LIBRARY_PATH` unset.
+1. **Load the L4 skills.** Use `encoding-a-subject` for the workflow (it comes with this repository) and `writing-l4-rules` for the language (from the L4 plugin; CLAUDE.md says how to install it).
+2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, and the skill's `check.sh` runs every module with it. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Leave `JL4_LIBRARY_PATH` unset.
 3. **Find out what already exists.** Before you write anything for an Act, look in `subjects/<jurisdiction>/<slug>/encodings/`. A second encoding of a law sits beside the others as an equal; it never replaces one.
 4. **Take your work from the priorities and the ledger** (sections 6 and 7), not from whatever looks interesting.
 
@@ -346,11 +346,12 @@ In the commands below, replace each part in angle brackets with your own, and le
 ```bash
 # 1. Fork the repository and download your copy.
 #    The two options after "--" keep the download small.
+#    Keep .claude in the sparse checkout below: the encoding skill lives there.
 gh repo fork legalese/commons --clone -- --filter=blob:none --sparse
 cd commons
 
 # 2. Fetch the folders you will work in, and start a branch.
-git sparse-checkout add docs subjects/<jurisdiction>/<slug>
+git sparse-checkout add .claude docs subjects/<jurisdiction>/<slug>
 git switch -c <jurisdiction>-<slug>
 
 # 3. Write your files, then commit them.

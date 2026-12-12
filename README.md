@@ -20,11 +20,14 @@ This repository was called `canon` until October 2026; old links redirect here.
 
 ## Contributor's guide: add your country's law
 
-1. In [Claude Code](https://claude.com/claude-code), install the L4 plugin:
-   `/plugin marketplace add legalese/l4-plugin`, then `/plugin install l4-computational-law@legalese`.
-2. Point it at a law and ask for the whole job, for example:
+1. Fork this repository and open your copy in [Claude Code](https://claude.com/claude-code).
+   [docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md), section 9, gives the commands.
+   The `encoding-a-subject` skill comes with the repository, in `.claude/skills/`.
+2. Install the L4 plugin, which teaches the language:
+   `/plugin marketplace add legalese/l4-ide`, then `/plugin install l4-computational-law@legalese`.
+3. Point it at a law and ask for the whole job, for example:
    *"Encode the Interpretation Act of Malaysia for the L4 Commons, solo, with the `encoding-a-subject` skill, and finish with a pull request to legalese/commons."*
-3. That is one session doing the whole job: it installs `l4` (the plugin's `scripts/install-l4.sh`), gathers the official text, writes a brief, encodes the law section by section with citations, tests it, has an independent pass write tests from the source alone, writes `NOTES.md`, and opens a pull request from your fork.
+4. That is one session doing the whole job: it gathers the official text, writes a brief, encodes the law section by section with citations, tests it with the newest main release of `l4`, has an independent pass write tests from the source alone, writes `NOTES.md`, and opens a pull request from your fork.
 
 What we care about most in a contribution is **the forks**.
 Wherever the text can reasonably be read two ways (an "and" that might be an "or", an exception that might attach at either level, a deadline that might count calendar or working days), do not quietly pick one:
@@ -97,5 +100,6 @@ never an absence. Agents can verify signatures; they cannot make them.
 
 ## Tooling
 
-This repository holds law, and the tools live elsewhere.
+This repository holds law, and the tools live in [legalese/l4-ide](https://github.com/legalese/l4-ide).
+The exception is the skill for encoding a law for Commons, which lives here in [`.claude/skills/encoding-a-subject/`](.claude/skills/encoding-a-subject/SKILL.md).
 [docs/ENCODING-GUIDE.md](docs/ENCODING-GUIDE.md) says which skills to load and which `l4` to check an encoding with.
