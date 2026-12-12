@@ -1,0 +1,117 @@
+-- SAFE AI Act: REVIEW DRAFT encoding v0.1 (12 December 2026). Not for deployment.
+-- Encodes a congressional DISCUSSION DRAFT (108 pp.), which is neither enacted nor known to this file to be introduced.
+-- Not reviewed by a lawyer; not legal advice. Section references are to the discussion draft.
+-- This file: ss 702, 405(a)(3)-(4) duration, 706(f) duration, civil penalties and remediation before penalty. Map, assumptions and open points: NOTES.md.
+IMPORT prelude
+
+§ `Title VII - Enforcement and emergency powers`
+
+§§ `Section 702(d) and (i) - Civil penalties for covered developers`
+
+DECLARE `Violation kind` IS ONE OF
+    `procedural violation`
+    , `substantive safety violation`
+
+DECLARE Violation HAS
+    kind IS A `Violation kind`
+    `was committed knowingly or willfully` IS A BOOLEAN
+    `is a false statement under section 701(c)` IS A BOOLEAN
+    `violates an emergency order under section 706` IS A BOOLEAN
+    `is a deliberate withholding of a section 603 notification` IS A BOOLEAN
+
+@desc Section 702(i)(2): all three conditions must be proved by the Government for the enhanced maximum
+GIVEN `the notification was overdue` IS A BOOLEAN
+      `a responsible person actually knew the facts and consciously decided to withhold` IS A BOOLEAN
+      `the decision was not a reasonable good-faith judgment that notice was not required` IS A BOOLEAN
+GIVETH A BOOLEAN
+`deliberate withholding of a notification is established` `the notification was overdue` `a responsible person actually knew the facts and consciously decided to withhold` `the decision was not a reasonable good-faith judgment that notice was not required` MEANS
+        `the notification was overdue`
+    AND `a responsible person actually knew the facts and consciously decided to withhold`
+    AND `the decision was not a reasonable good-faith judgment that notice was not required`
+
+GIVEN violation IS A Violation
+GIVETH A NUMBER
+@ref Section 702(d) of the SAFE AI Act
+DECIDE `maximum civil penalty per day for` violation IS
+    IF     violation's `violates an emergency order under section 706`
+        OR violation's `is a false statement under section 701(c)`
+        OR violation's `is a deliberate withholding of a section 603 notification`
+        OR (    violation's kind EQUALS `substantive safety violation`
+            AND violation's `was committed knowingly or willfully`)
+    THEN 10_000_000
+    ELSE IF violation's kind EQUALS `substantive safety violation`
+         THEN 1_000_000
+         ELSE 100_000
+
+GIVEN violation IS A Violation
+      `days of violation` IS A NUMBER
+GIVETH A NUMBER
+`maximum total civil penalty for` violation `days of violation` MEANS
+    `maximum civil penalty per day for` violation TIMES `days of violation`
+
+@ref Section 702(e) of the SAFE AI Act
+`maximum civil penalty per violation for a verification organization` MEANS 1_000_000
+
+§§ `Section 702(a) to (c) and (f) - Remediation before penalty`
+
+DECLARE `Penalty facts` HAS
+    `is a failure of the kind that triggers a findings letter` IS A BOOLEAN
+    `a findings letter was transmitted` IS A BOOLEAN
+    `the developer then failed to remediate as described in section 702(c)` IS A BOOLEAN
+    `knowing or willful violation before the findings letter` IS A BOOLEAN
+    `bad faith in preparing or implementing a remediation plan` IS A BOOLEAN
+    `failed to evaluate or act before a required deployment` IS A BOOLEAN
+    `knew of and did not report under section 602 or 603` IS A BOOLEAN
+
+GIVEN facts IS A `Penalty facts`
+GIVETH A BOOLEAN
+@ref Section 702(f) of the SAFE AI Act
+DECIDE `a civil penalty may be assessed on` facts IF
+        NOT facts's `is a failure of the kind that triggers a findings letter`
+    OR  facts's `knowing or willful violation before the findings letter`
+    OR  facts's `bad faith in preparing or implementing a remediation plan`
+    OR  facts's `failed to evaluate or act before a required deployment`
+    OR  facts's `knew of and did not report under section 602 or 603`
+    OR  (    facts's `a findings letter was transmitted`
+         AND facts's `the developer then failed to remediate as described in section 702(c)`)
+
+§§ `Section 405(a) - How long an adequacy notice can stay in effect`
+
+GIVEN `days since the first notice or objection on this deficiency` IS A NUMBER
+      `days since the latest issuance or continuation` IS A NUMBER
+      `the Director has found the mitigation adequate` IS A BOOLEAN
+      `a court order under section 705(a) is in force` IS A BOOLEAN
+GIVETH A BOOLEAN
+@ref Section 405(a)(3) and (4) of the SAFE AI Act
+`an adequacy notice is in effect` `days since the first notice or objection on this deficiency` `days since the latest issuance or continuation` `the Director has found the mitigation adequate` `a court order under section 705(a) is in force` MEANS
+    IF `the Director has found the mitigation adequate`
+    THEN FALSE
+    ELSE    `a court order under section 705(a) is in force`
+         OR (    `days since the latest issuance or continuation` AT MOST 30
+             AND `days since the first notice or objection on this deficiency` AT MOST 90)
+
+§§ `Section 706(f) - Life of an emergency order`
+
+DECLARE Ruling IS ONE OF
+    `ruling pending`
+    `ruling extends the order` HAS `hours from issuance to the ruling` IS A NUMBER
+    `ruling denies extension`
+
+GIVEN `hours since issuance` IS A NUMBER
+      `hours from issuance to the petition` IS A MAYBE NUMBER @desc NOTHING if no petition for extension was filed
+      ruling IS A Ruling
+GIVETH A BOOLEAN
+@ref Section 706(f)(2) and (3) of the SAFE AI Act
+`an emergency order is in effect` `hours since issuance` `hours from issuance to the petition` ruling MEANS
+    CONSIDER `hours from issuance to the petition`
+        WHEN NOTHING THEN `hours since issuance` LESS THAN 72
+        WHEN JUST petition THEN
+            IF petition GREATER THAN 72
+            THEN `hours since issuance` LESS THAN 72
+            ELSE CONSIDER ruling
+                WHEN `ruling pending` THEN `hours since issuance` LESS THAN petition PLUS 336
+                WHEN `ruling denies extension` THEN FALSE
+                WHEN `ruling extends the order` ruledAt THEN `hours since issuance` LESS THAN ruledAt PLUS 2160
+
+-- REVIEW CHOICE R2 (GAPS.md, G2): s 706(f)(3) caps an extension at 90 days (2160 hours) but does not say from when. It is read here as running
+-- from the ruling. A later renewal needs a further petition and finding, which this function does not model.
