@@ -18,11 +18,12 @@
 #   P3  trace L (a referral by the Director of Legal Services), then a complainant applies
 #
 # Usage, from this folder:   L4=/path/to/an/unstable/l4 ./check-display.sh
-# Needs main builds 112 and 115 in the cache (./fetch-main-l4.sh 112 and 115). Exit status 0 when all
-# is as expected, 1 when not.
+# Needs the main builds in the cache (./fetch-main-l4.sh 112 and 115); BUILDS="98 112 115" names others
+# (default "112 115"). Exit status 0 when all is as expected, 1 when not.
 set -eu
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 L4="${L4:-l4}"
+BUILDS="${BUILDS:-112 115}"
 export L4
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -52,10 +53,10 @@ EOF
 python3 -I "$HERE/twin.py" "$tmp/unstable" "$tmp/main" part7-act.l4 >/dev/null
 total=$((base + 3))
 status=0
-out="$(python3 -I "$HERE/compare.py" "$tmp/unstable/part7-act.l4" "$tmp/main/part7-act.l4" 112 115)" || status=1
+out="$(python3 -I "$HERE/compare.py" "$tmp/unstable/part7-act.l4" "$tmp/main/part7-act.l4" $BUILDS)" || status=1
 printf '%s\n' "$out" | sed "s#$tmp/main/##"
-for b in 112 115; do
+for b in $BUILDS; do
   printf '%s\n' "$out" | grep -q "build $b: $total unstable, $total main, $total same outcome (5 clause(s) in 2 trace(s) matched through the display rule)" || status=1
 done
-if [ "$status" -eq 0 ]; then echo "check-display: ok ($total traces on builds 112 and 115; only K and L needed the display rule)"; else echo "check-display: NOT as expected" >&2; fi
+if [ "$status" -eq 0 ]; then echo "check-display: ok ($total traces on builds $BUILDS; only K and L needed the display rule)"; else echo "check-display: NOT as expected" >&2; fi
 exit "$status"

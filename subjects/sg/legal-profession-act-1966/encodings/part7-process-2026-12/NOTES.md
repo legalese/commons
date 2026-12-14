@@ -163,7 +163,7 @@ The register is not a ruling on any of them.
    Not taken: the wider reading, which *Iskandar* uses when it describes the scheme.
    At [21(b)] it lists "ordered to comply with remedial measures" among the outcomes of s 87(1)(b).
    At [22(b)] it says that after a determination under "ss 87(1)(a) or 87(1)(b)", "under s 96(1), the complainant may apply to a Judge".
-   At [34(b)]: "Where the Council does not refer the complaint for a formal investigation, the complainant may apply to a Judge under s 96".
+   At [34(b)] it says that where the Council does not refer the complaint for a formal investigation "the complainant may apply to a Judge under s 96".
    This is obiter, given in describing the scheme, and does not discuss the list in s 96(1)(b) (verified on deposit against the judgment's text as LawPlain serves it).
    The diagram twin follows the wider reading (box 15, remedial measures included, leads to s 96); the Act twin follows the words of s 96(1)(b).
    The heading's "section 87(1)(a) or (b)" also points to the wider reading.
@@ -215,7 +215,7 @@ The register is not a ruling on any of them.
     The diagram names two orders that move the matter on: a direction to apply to the C3J, and a set-aside with a rehearing.
     Section 97(4)(b) lets the Judge "make such orders as the Judge thinks fit, including" those, so `leave the determination standing` is a third value and ends that branch.
     Not taken: only the two orders the diagram draws.
-    The court's "better view" at [22(d)(i)(D)] is that a Judge "may either order that the matter be advanced to the C3J or that the Disciplinary Tribunal rehear and reinvestigate the matter or that a different Disciplinary Tribunal be established", because "It seems to us to run contrary to the entire scheme of Part VII of the LPA that a Judge could, in effect, substitute the findings of a Disciplinary Tribunal."
+    The court's "better view" at [22(d)(i)(D)] is that a Judge may advance the matter to the C3J, have the same Tribunal rehear it, or have a different Tribunal established, because it would "run contrary to the entire scheme of Part VII" for a Judge to "substitute the findings of a Disciplinary Tribunal".
     That excludes a Judge substituting the Tribunal's findings; it does not say whether a Judge may decline to disturb the determination, which is how the files read the third value, `leave the determination standing`.
     The files keep the Act's wider words.
 15. **The Council informs the parties before the remedies run** (file).
@@ -291,7 +291,7 @@ The register is not a ruling on any of them.
 **F. Other readings added on deposit**
 
 27. **Section 87(2)(a): may the Council refer a report back when a formal investigation is recommended?** (noticed; decided by Claude 2026-12-14, pending Meng's review).
-    Taken in both files: a recommendation of a formal investigation binds the Council from the first report, so that a referral back after it does not count and the Council's duty to determine stays open (trace 3a; [34(b)]: "the Council is obliged to act accordingly"; [22]: "such a determination must be given effect: see s 85(10) in the case of the Review Committee, s 87(2)(a) in the case of the Inquiry Committee").
+    Taken in both files: a recommendation of a formal investigation binds the Council from the first report, so that a referral back after it does not count and the Council's duty to determine stays open (trace 3a; [34(b)]: "the Council is obliged to act accordingly"; [22]: a determination to advance the complaint "must be given effect", citing s 87(2)(a) for the Inquiry Committee).
     Not taken: s 87(2) opens "If the Inquiry Committee in its report, read with any response or further report submitted under subsection (1A)(b), recommends" (l.12027-12028), which contemplates a referral back under s 87(1)(d) before the recommendation binds, so that (2)(a) bites on the report read with the further report.
     The judgment supports the encoding's reading; for the Act twin the words leave it open.
 28. **The diagram twin's s 97 step takes box 28 as it names the three parties** (decided by Claude 2026-12-14, pending Meng's review).
@@ -335,7 +335,7 @@ The register is not a ruling on any of them.
    *Iskandar* reads s 96 the wider way, in passing.
    At [21(b)] it lists "ordered to comply with remedial measures" among the outcomes of s 87(1)(b).
    At [22(b)] it says that after a determination under "ss 87(1)(a) or 87(1)(b)", "under s 96(1), the complainant may apply to a Judge".
-   At [34(b)]: "Where the Council does not refer the complaint for a formal investigation, the complainant may apply to a Judge under s 96".
+   At [34(b)] it says that where the Council does not refer the complaint for a formal investigation "the complainant may apply to a Judge under s 96".
    That is obiter, given while describing the scheme, and does not discuss the list in s 96(1)(b); the diagram twin follows it and the Act twin takes the words (fork 4).
    It is the court's working description of the scheme, in the judgment the other file encodes.
    Hansard, searched by the session that wrote the files and re-read in part on deposit:
@@ -425,7 +425,8 @@ The register is not a ruling on any of them.
 
 Citation: *Iskandar bin Rahmat v Law Society of Singapore* [2021] SGCA 1, Civil Appeal No 9 of 2020 (Summons No 44 of 2020), decided 8 January 2021 by Sundaresh Menon CJ, Andrew Phang Boon Leong JCA, Judith Prakash JCA, Steven Chong JCA and Quentin Loh JAD.
 Link: https://www.elitigation.sg/gd/s/2021_SGCA_1 (the URL LawPlain gives for it; not opened by the assembling session).
-**The judgment is cited and linked and its text is not deposited.** The files quote a few short extracts from it, for identification, and this file quotes more; no licence is claimed for any of them, and the judgment's own terms of use were not looked up, so they are undetermined (ENCODING-GUIDE section 8 allows encoding only from a deposited source: this is a departure from it, decided by Claude 2026-12-14, pending Meng's review).
+**The judgment is cited and linked and its text is not deposited.** The files and this file quote it in fragments of about a sentence or less, each with its paragraph number, and the diagram's box labels one box at a time (at [35], shortened where they run long); the rest is paraphrased.
+No licence is claimed for any of the fragments, and the judgment's own terms of use were not looked up, so they are undetermined (ENCODING-GUIDE section 8 allows encoding only from a deposited source: this is a departure from it, decided by Claude 2026-12-14, pending Meng's review).
 
 What trace 1 uses (verified on deposit against the judgment's text at [4] to [9], as LawPlain serves it):
 
@@ -480,9 +481,9 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
 - **The slices give the same outcomes.** `python3 -I compare.py unstable/<file> <file> 112 115` runs the source on the unstable `l4` and the twin on each named `main` build and compares every trace's outcome, which is FULFILLED, or a breach, or the list of (party, modal, step) clauses still open, counted with multiplicity.
   It ignores layout, day numbers and the twin's pattern-variable names, so it is a comparison of what a reader would act on, not of the whole printed result.
   It allows one display difference and nothing wider (next bullet), and says how many clauses needed it.
-  On 2026-12-14: `iskandar-para35.l4`, builds 112 and 115: 10 unstable, 10 main, 10 same outcome, 0 clauses through the display rule, in each.
-  `part7-act.l4`, builds 112 and 115: 16 unstable, 16 main, 16 same outcome, 5 clauses in 2 traces through the display rule, in each.
-  That is 52 of 52.
+  On 2026-12-14: `iskandar-para35.l4`, builds 98, 112 and 115: 10 unstable, 10 main, 10 same outcome, 0 clauses through the display rule, in each.
+  `part7-act.l4`, builds 98, 112 and 115: 16 unstable, 16 main, 16 same outcome, 5 clauses in 2 traces through the display rule, in each.
+  That is 78 of 78 (52 of 52 on builds 112 and 115 alone).
   `check.sh` cannot see this, because a trace prints no assertion line and so no count moves.
 - **A display difference between the slices, and the limit of the comparison.**
   A `main` build prints a permission that nothing has used yet as `PARTY applicant MAY ...`, the list variable of `twin.py`'s recursion, where the unstable build prints the party it belongs to.
@@ -492,7 +493,7 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
   Any other difference makes it exit 1; `test-compare.py` pins that rule with 14 cases (`python3 -I test-compare.py`: 14 of 14 as expected).
   **The limit, stated plainly: for K and L, which are the traces that pin s 92, `compare.py` checks the count, the modal and the step of the s 97 permissions and not which party holds them.**
   A reviewer showed it: replacing `the Attorney-General` with `the complainant` in the referral branch of the main twin's `who may apply under section 97` leaves K and L passing.
-  `check-display.sh` (`L4=<unstable l4> ./check-display.sh`) covers that.
+  `check-display.sh` (`L4=<unstable l4> ./check-display.sh`; `BUILDS="98 112 115"` adds builds) covers that.
   It adds three probe traces to a copy of `unstable/part7-act.l4`, each with an event after the determination, regenerates the twin, runs `compare.py` and requires that only K and L need the display rule:
 
   | trace | s 97 permissions open, unstable | main 112 | main 115 |
@@ -504,7 +505,7 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
   | P3: L, then a complainant applies | the solicitor, the Council | the same, named | the same, named |
 
   The other open clauses (the Judge's duties to order on each application) are the same on all three builds in all five rows.
-  On 2026-12-14 the script printed 19 unstable, 19 main, 19 same outcome on each build, with 5 clauses in 2 traces through the display rule, and `check-display: ok`.
+  On 2026-12-14 the script printed 19 unstable, 19 main, 19 same outcome on each of builds 98, 112 and 115 (`BUILDS="98 112 115"`; its default is 112 and 115), with 5 clauses in 2 traces through the display rule, and `check-display: ok`.
   With the reviewer's mutation applied to the probe's main twin, the same comparison reported differences in P1 and P2 and exited 1; with the Tribunal's finding removed from P3 in the twin it also exited 1.
   The probe is a script and a heredoc, not a `.l4` file, so that `check.sh` does not count it as a module.
 - **Provenance of the scripts.** `check.sh` and `fetch-main-l4.sh` are copies of the `encoding-a-subject` skill's `assets/` in `legalese/l4-ide` as of 2026-12-14 (`check.sh`'s last change there is commit `d3d834292c`).
@@ -539,6 +540,7 @@ The builds, by `l4 --version`:
 | writer (the `l4` that ran every module) | `unstable-20261213-b21254d (unstable, b21254d, 2026-12-13)` |
 | main build compared with, default | `1.7.115 (main, bf26802, 2026-12-12)` |
 | main build compared with, pinned (`L4_MAIN_BUILD=112`; the L4 Notebook's checker) | `1.6.112 (main, e4f4bf3, 2026-11-18)` |
+| main build compared with, the skill's default minimum (`L4_MAIN_BUILD=98`, no `L4_MAIN`) | `1.6.98 (main, 7689b0d, 2026-10-19)` |
 
 The `l4` on `PATH` when the second round of checks was run answered `dev`, which `check.sh` records no row for.
 The writer was therefore the prerelease archive `l4-unstable-20261213-b21254d-darwin-arm64.tar.gz` from `legalese/prereleases`, its sha256 (2455111112e81efd0f0209d61fb2e662fe5a1e645e58a85f2104634ed58b8405) equal to the one in that release's `SHA256SUMS`, unpacked outside the repository.
@@ -554,6 +556,8 @@ TOTAL (2 modules)                              0         0       0        0     
 
 Exit status 0; it recorded `writer ... clean=true; main-check 1.7.115 ... clean=true`.
 Again with `L4_MAIN_BUILD=112`, against build 112: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.112 ... clean=true`.
+Again with `L4_MAIN_BUILD=98` and no `L4_MAIN`, against build 98: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.98 ... clean=true`.
+Build 98 reads both main files the same, so no construct in them needs a later build than 98; the minimum main build for the main slice is not raised above 98 by anything run here, and it was not run on any build earlier than 98 (`compare.py` and the direct runs below include build 98 too).
 
 **The unstable slice**, `L4=<the unstable prerelease> L4_TARGET=unstable ../check.sh .` in `unstable/`:
 
@@ -570,12 +574,12 @@ Exit status 0; `check.sh` said that the target is unstable, so the main check wa
 That says the modules load and run on both builds, with no error, and nothing about whether the traces come out as intended: `check.sh` does not read the traces' `Expected:` comments.
 The traces are checked in two other ways, and neither is a test that can fail by itself:
 
-- `compare.py`, 52 of 52 (section 7), which shows the slices agree and not that either is right.
+- `compare.py`, 78 of 78 (section 7), which shows the slices agree and not that either is right.
 - Reading the printed result of each trace against its `Expected:` comment, by the assembling session on 2026-12-14: all 26 agree (the 20 that were read first, whose results did not change; K and L, read after s 92 was encoded; and M to P, read after the fixes of the review).
   The files have 10 and 16 traces (`#TRACE` count 10 in `iskandar-para35.l4` and 16 in `part7-act.l4`, in both slices).
   The hand-written `Expected:` comments are the only record of what each trace is meant to give.
 
-Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the six file and build pairs (the two unstable files, and the two main files on each of builds 112 and 115) exited 0 and printed 10 evaluations (`iskandar-para35.l4`) or 16 (`part7-act.l4`) with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 78 severity lines are `DiagnosticSeverity_Information`, the traces' results.
+Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the eight file and build pairs (the two unstable files, and the two main files on each of builds 98, 112 and 115) exited 0 and printed 10 evaluations (`iskandar-para35.l4`) or 16 (`part7-act.l4`) with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 104 severity lines are `DiagnosticSeverity_Information`, the traces' results.
 
 The traces (the results are the ones printed on 2026-12-14, all as the `Expected:` comments say):
 
