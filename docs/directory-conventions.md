@@ -370,9 +370,10 @@ the index is a view.
 
 ### 4.8 Source pointers: a source text that lives in another public repository
 
-**Status (2026-12-03): PROPOSED, NOT LANDED.**
-It is a draft on a branch, written for Meng's review, and nothing in `subjects/` follows it yet.
-What would make it true: a ruling on the open questions below, the schema and checker (`docs/source-pointer.schema.json`, `docs/source-pointers.py`) merged, and a subject converted by a pull request of its own.
+**Status (2026-12-14): PROPOSED, NOT LANDED; its four open questions are ruled.**
+It is a draft on a branch, and nothing in `subjects/` follows it yet.
+Meng ruled on the four questions on 2026-12-14 (see "The ruling" at the end of this section).
+What would make it true now: the schema and checker (`docs/source-pointer.schema.json`, `docs/source-pointers.py`) brought into line with the ruling and merged, and a subject converted by a pull request of its own.
 
 **The row.**
 Section 4.1 lets an encoding be a vendored directory or a pointer file, and never both.
@@ -381,7 +382,7 @@ Today a source is normally a vendored pair, `registers/source-bundle/<id>.txt` a
 A source pointer is the other case, where the text may be copied and need not be: it names a git commit of a public repository that holds it.
 It replaces the pair with one file, `registers/source-bundle/<id>.pointer.json`.
 A source is a pair or a pointer and never both, and the checker refuses a folder that holds `<id>.pointer.json` beside `<id>.txt` or `<id>.meta.json`.
-Whether this pointer and section 6's URL-and-digest record should become one form is the fourth open question below.
+The ruling below (item 4) makes this pointer and section 6's URL-and-digest record one form with two cases; that merger is not yet written.
 
 **The fields** (schema `commons-source-pointer/1`):
 - `source_id` and `title`: the id that quotation lines name (`-- src:ID:N | ...`), and the first line of the text. For the view `verbatim/1` the first line must equal the file's own; for `lexifina-md/1` the title is the pointer's, so line 1 of that text is the pointer's by construction.
@@ -439,11 +440,23 @@ No existing subject is edited; a conversion is a pull request of its own, one su
 Nothing here replaces the vendored row, which stays the way an encoder makes their work outlive any repository (section 4.5's one durability path).
 Nothing is sent to the owners of a mirror.
 
-**Open questions for a ruling.**
-1. Is a pointed source an equal row beside a vendored one, as encodings are (section 4.4), or a second-class one because its text can change under a fetch?
-2. Should `text_sha256` be over the view's text (this draft) or over the mirror's file?
-3. Who owns the view functions: this repository, one per mirror family, or the mirror?
-4. Should this pointer and section 6's URL-and-digest record (`registers/source-bundle.json`, for sources whose terms forbid copying) be one form with two cases, or stay two forms?
+**The ruling.**
+Four questions were put to Meng; he ruled on 2026-12-14, by voice, accepting the recommendation on each ("I will accept all four recommendations").
+The ruling is also recorded on the pull request that proposed this section (legalese/commons#113).
+1. *Is a pointed source an equal row beside a vendored one, or second-class because its text can change under a fetch?*
+   **Equal row**, as encodings are (section 4.4).
+   The commit pin and `text_sha256` mean the text cannot change silently; the risk that remains is the mirror disappearing (deletion or a force-push), so a vendored copy is kept as a fallback for any source that a published result depends on.
+2. *Should `text_sha256` be over the view's text or over the mirror's file?*
+   **Over the view's text**, as this draft has it.
+   The quotations are checked against that text, and the mirror's file is already pinned by `blob`.
+3. *Who owns the view functions: this repository, one per mirror family, or the mirror?*
+   **This repository.**
+   The view decides what is verified, so it is not left with a third party.
+4. *Should this pointer and section 6's URL-and-digest record (`registers/source-bundle.json`, for sources whose terms forbid copying) be one form with two cases, or stay two forms?*
+   **One form with two cases**: in both, the text lives elsewhere, and the record says how to prove we have the right one.
+   The merged form is not yet written; until it is, the two stay as they are.
+
+The footnote finding above still stands under the ruling: a pointer pins what the mirror holds, which need not be the official text.
 
 ---
 
