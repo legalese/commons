@@ -1,0 +1,546 @@
+# Legal Profession Act 1966, Part 7, as a process: the Court of Appeal's diagram and the Act
+
+Status at 2026-12-14: `draft`.
+No lawyer or other domain expert has read either file against the Act or against the judgment.
+Three kinds of claim appear below, and each says which it is.
+**Carried** means it comes from the working notes of the session that wrote the two files, and was not re-checked when this folder was assembled.
+**Verified on deposit** means the assembling session checked it against the text or by running the command named beside it.
+**Noticed on deposit** means the assembling session found it while writing this file, and the `.l4` files do not say it.
+The `.l4` files are exactly as received.
+Where a comment inside one of them is out of date, section 8 lists it.
+
+## 1. What is encoded and what is not
+
+The folder holds two readings of one process, the disciplinary process that follows a complaint against an advocate and solicitor.
+Each reading is a model of what each party may or must do next, run by `#TRACE` scenarios.
+Neither file has a function that answers a question about the law for a user, and neither has an `#ASSERT`; the only `DECIDE` functions are guards on a step (fork 7).
+A trace's result is `FULFILLED`, or a list of the duties and permissions still open.
+
+- `iskandar-para35.l4` is the flowchart the Court of Appeal drew at [35] of *Iskandar bin Rahmat v Law Society of Singapore* [2021] SGCA 1, box by box, as the Act stood in January 2021.
+  The judgment was given on 8 January 2021 and cites the 2009 Revised Edition (verified on deposit, from the judgment's text as LawPlain serves it: decision date 2021-01-08, "Cap 161, 2009 Rev Ed" at [1]).
+  No text of the Act as it stood in January 2021 is deposited, so every comparison with the Act in this folder is made against the 2025 text.
+- `part7-act.l4` is its twin, read from the Act in force from 17 April 2025 (2020 Revised Edition, informal consolidation, as deposited in `../../registers/source-bundle/LPA1966.txt`, retrieved from Singapore Statutes Online on 2026-10-01).
+  It keeps the participant, step and rule names of the first file wherever the two agree.
+  It marks every step the diagram lacks `NOT IN THE DIAGRAM` and every step the diagram draws differently `DIFFERS`.
+- `unstable/` holds the two files as written, for an `unstable` build.
+  The `.l4` files beside this one are the same two files for a `main` build, generated from them (section 7).
+
+Part 7 is ss 81A to 106 of the Act: 36 sections.
+The process runs through ss 85 to 98.
+The table in section 3 gives every section a disposition.
+
+Not encoded, whatever the section:
+
+- **The amounts of penalties.** The Council's ($10,000, s 88(1)), the Tribunal-route Council's ($20,000, s 94(3)) and the court's ($100,000, s 98(1)) are not in either file.
+  A sanction is a name, not a sum.
+- **What the court of 3 Judges orders.** `the C3J decides` is a last step with no outcomes.
+  The orders in s 98(1) and the court's powers in s 98(8) are not modelled.
+- **The remedial measures themselves.** They are prescribed by rules the Council makes under s 97A with the Minister's approval, and those rules are not deposited.
+  The files treat an order to comply as one step with a time allowed.
+- **Periods.** No period in the Act is a condition in either file, except the time the Council sets for complying with remedial measures (fork 16).
+- **Respondents other than an advocate and solicitor** (and, in s 94A only, a lawyer (NP) with a provisional practising certificate): ss 82A, 82B and 83A.
+- **Appeals and judicial review beyond the diagram.** The right of appeal to the Court of Appeal from a Judge's decision under s 96, which is what *Iskandar* decided ([3] and [17]), is not encoded, and [18] leaves ss 95 and 97 for a later occasion (verified on deposit).
+  Each judicial-review box is an end step with no consequence.
+- **The formalities of a complaint** (s 85(1): in writing, a statutory declaration, a statement about other complaints), and the procedure inside each body.
+  Both files take a complaint as one that satisfies s 85(1).
+
+## 2. Seats, and the guide's defaults
+
+The encoding is written for two seats.
+
+- **The solicitor**: the advocate and solicitor whose conduct is complained of or referred to the Council.
+  This is the individual the law is applied to, the required seat (ENCODING-GUIDE section 2).
+- **The complainant**: the person who made the complaint, to whom the Act also gives the review rights in ss 85(19A), 96 and 97.
+  This is a further seat, for a party the text puts duties or liabilities on, as ENCODING-GUIDE section 2 ("More than one seat") allows: the complainant must furnish declarations, affidavits, translations and transcripts, may be required to deposit up to $1,000, and can be ordered to pay costs of a frivolous or vexatious complaint (s 85(17) to (19)).
+
+The Council, the Law Society, the Chairman of the Inquiry Panel, the Review Committee, the Inquiry Committee, the Disciplinary Tribunal, a Judge, the High Court, the court of 3 Judges and the Attorney-General are **parties** of the process and not seats.
+The guide gives officials no seat, so their steps appear only as what they mean for the solicitor and the complainant.
+Each seat appears as the party whose permissions and duties the trace shows: what the solicitor and the complainant may do next is the part of a trace's result that is theirs.
+
+The guide's defaults (section 4), each followed or departed from:
+
+| default | here |
+| --- | --- |
+| the Act alone, with the instruments that set its numbers or dates | departed from for `iskandar-para35.l4`, which is encoded from a judgment's diagram. `part7-act.l4` follows it. |
+| the actors the text names | followed, with one renaming: the Act's "Chairperson" is `the Chairman of the Inquiry Panel`, the diagram's word (fork 20) |
+| a judgment the law hands to someone else, answered conditionally | followed: each body's decision (the direction, the recommendation, the determination, the finding, the order) is a value carried by the step, never decided by the encoding |
+| the Act's own definitions worked out from facts, borrowed terms asked as facts | followed in part: "made within 6 years", "asks for a Tribunal" and "an offence of fraud or dishonesty disclosed" are given as `BOOLEAN` inputs; the Review Committee's grounds for a dismissal direction (s 85(8)(a)) are not modelled at all, and the direction is a value |
+| one case is the text's natural unit | followed: one complaint, one solicitor (*Iskandar*'s complaint was against his trial counsel, six advocates and solicitors; trace 1 has one `the solicitor`) |
+| the Act's own terms, each with a plain gloss | partly: terms are the Act's, glosses are in the comments |
+| the operative sections in scope, the machinery out | the process is the Society's machinery for the profession and is in scope; the constitution of the Inquiry Panel and the Tribunal is out |
+
+Three further departures from the guide's form, stated so that a reader does not have to find them:
+
+- **No seat-layer module, no `@export`, no `@desc`.** The files are process models run by traces, not questionnaires.
+  The website's Interact form has nothing to ask of them.
+- **Officials as `PARTY` in the model.** That is how a process with several bodies is drawn; the seats are the two above.
+- **No assertions.** ENCODING-GUIDE section 5 asks for "assertions written equal to assertions satisfied" in every case file.
+  Here the cases are `#TRACE` scenarios whose expected results are comments, and `check.sh` counts 0 assertions (section 9).
+
+This deposit stands beside `naive-2026-10`, which is untouched and shares no module with it.
+
+## 3. Coverage
+
+The table is Part 7's sections as the Act numbers them.
+**Every number and heading below was taken from the section's own body text in `LPA1966.txt` (its "N.—(1)" or "N." line, and the heading just above it).**
+The table of contents at the head of Part 7 in that file is misaligned by one line in places and was not used.
+The dispositions are those of the `encoding-a-subject` skill, with `inert` read as: states a status, a definition or a limit that no step of the process turns on.
+"Encoded" in a row means a step or rule carries it; the last column says what the section has that the files do not.
+The sections were read in the Act's text on 2026-12-14 (verified on deposit): ss 85 to 106 in full, and ss 81A to 84 in their opening subsections, enough to see whom each covers and what it orders (for s 83, subsections (3) to (7) as well).
+
+| section | heading | disposition | what the files do, or why not |
+| --- | --- | --- | --- |
+| 81A | Reference to regulated legal practitioner excludes lawyer (NP) | inert | In Part 7, "regulated legal practitioner" leaves out a lawyer (NP) with a provisional practising certificate. It fixes who `the solicitor` is. Not cited in the files. Section 94A(1B) names that class again and is encoded. |
+| 82 | Jurisdiction of Supreme Court over lawyers (NP), solicitors, Judicial Service Officers, Legal Service Officers and PD Officers | inert | Makes them officers of the Supreme Court. No step turns on it. |
+| 82A | Disciplinary proceedings against Judicial Service Officers, Legal Service Officers, PD Officers, non-practising solicitors, and lawyers (NP) with no provisional practising certificates | out-of-scope | A separate route for people the rest of Part 7 does not apply to: the Chief Justice's permission, then a Tribunal under s 90 (s 82A(1), (4) to (6)). It has no Council, Review Committee or Inquiry Committee. The solicitor encoded here holds a practising certificate; this is another respondent's process and would be an encoding of its own. |
+| 82B | Disciplinary proceedings against regulated non-practitioners | out-of-scope | Another class of respondent (s 82B(1): divestment, a penalty of up to $100,000, censure). |
+| 83 | Power to strike off roll of advocates and solicitors, etc. | out-of-scope | The grounds ("due cause", s 83(2)) and the sanctions the court may order (s 83(1)) are the law of what misconduct is, not the process. The files take "cause of sufficient gravity exists" as the Tribunal's determination, an input. `naive-2026-10` encodes s 83(1) and (2) (its `encoding.json`, scope). Not encoded either: s 83(3) (a practice trainee, or a lawyer (NP) with a provisional practising certificate, is under "the same jurisdiction ... under this Part", with modifications), s 83(5) (past conduct) and s 83(6) (a conviction is final and conclusive). |
+| 83A | Power to discipline regulated foreign lawyers | out-of-scope | Another class of respondent. |
+| 84 | Appointment of Inquiry Panel | out-of-scope | The Chief Justice appoints the Panel, its terms, and its Chairperson and Deputy Chairperson. The files take the Panel as constituted and name its head as a participant (fork 20). |
+| 85 | Complaints against regulated legal practitioners | encoded | Both files: (1A) the Council's referral; (6) the Chairman constitutes a Review Committee; (8) its direction, to dismiss or to refer back; (9) the Council dismisses; (10) the Chairman constitutes an Inquiry Committee; (19) and (19A) to (19C) costs for a frivolous or vexatious complaint, as a field of the report, and the complainant's application to a Judge. `part7-act.l4` adds (2) the Council's own motion, (3) an authority's referral, and (4A) to (4D) the 6-year bar and the court's permission. Not encoded: (1) formalities, (4) deferring or joining complaints, (4E) service, (5) telling the solicitor of the referral, (7) the Review Committee's requests, (8A) extension, (11) to (17B) procedure, translation and transcripts, (18) the deposit of up to $1,000, (20), (21) the offence of a knowingly false complaint. |
+| 86 | Inquiry | encoded | The Inquiry Committee's report and its recommendation ((5), (7)), with the costs order and, in `part7-act.l4`, the disclosed offence ((9), with s 87(3)(b)) as fields of the report. The three recommendations are those of [34(b)]; a recommendation to dismiss ((7)(b)(v)) and a finding of no grounds ((5)) are read as `recommends no formal investigation` (fork 5). Not encoded: (1) to (4) periods and extensions, (6) calling the solicitor to answer, (8) an inquiry on the Committee's own motion, (10) the Council's continuing a withdrawn complaint, (11) to (13) powers and the offence of non-compliance. |
+| 87 | Council's consideration of report | encoded | (1)(a) to (d) the four determinations; (1A) the referral back and the further report; (2)(a) the limit when a formal investigation is recommended; (4) informing the parties. `part7-act.l4` adds (3)(b), the police referral. Not encoded: (2)(b) as a step of its own (fork 6), (3)(a) a further charge, the periods. |
+| 88 | Council's power to give warning, reprimand or order penalty | encoded | In `part7-act.l4`: (1) the Council's sanction, (1A) remedial measures and the failure to comply, (2) s 95 applies to a penalty. In `iskandar-para35.l4` it is the one box "warning, reprimand, remedial measure or penalty". Not encoded: the $10,000 limit, (1B) the cap on the total, (3) notice and a hearing before a sanction, (4) to (6) publication in the Gazette. |
+| 89 | Application to appoint Disciplinary Tribunal | encoded | The Council applies to the Chief Justice (step `the Tribunal stage`). Not encoded: (2) deferring matters, (3) adding matters, (4) an additional charge. |
+| 90 | Appointment of Disciplinary Tribunal | encoded | Cited at the same step. The Tribunal is taken as appointed once the Council applies. Not encoded: its composition, term, removal, secretary and remuneration. |
+| 91 | Proceedings and powers of Disciplinary Tribunal | out-of-scope | Rules for hearings, a split decided by the president's decision, oaths, subpoenas, the Penal Code applied to its members: procedure inside the Tribunal, which changes no one else's next step. |
+| 91A | Restriction of judicial review | inert | No judicial review of the Tribunal's acts except under ss 82A, 97 and 98. Not cited. The files draw no judicial review after the Tribunal, which agrees with it and with the last sentence of [34(c)] (verified on deposit). |
+| 92 | Complaint made by Judge, etc., or Attorney-General | deferred | Where a Supreme Court Judge, a Judicial Commissioner, a Senior Judge, an International Judge, the Presiding Judge of the Family Justice Courts or the Presiding Judge of the State Courts, or the Attorney-General, refers information to the Society, "every reference in this Part to a person who made the complaint includes a reference to the Attorney-General" (s 92(1)). Not encoded. `part7-act.l4` reads every referral as having no complainant, which s 92(1) qualifies for a referral by a judge or the Attorney-General (finding 3, open question 1). |
+| 93 | Findings of Disciplinary Tribunal | encoded | (1) the three determinations, with the Tribunal unable to give a warning ((1)(b)(ii) says "reprimanded"). Not encoded: (2) and (2A) costs orders, (2B), (3) the six-month direction, (4) to (6) the report and its publication. |
+| 94 | Society to apply to court if cause of sufficient gravity exists | encoded | (1) the Society applies after a finding of cause; (2) no further action after a finding of no cause; (3) and (3A) the Council agrees (and reprimands, penalises or orders remedial measures) or disagrees (and applies); (3A)(b) the failure to comply. Not encoded: (3B) the cap, (4) informing the parties of the Tribunal's determination and the Council's decision, the amounts. |
+| 94A | Society to apply to court for cases involving fraud or dishonesty, or under section 33 | encoded | In `part7-act.l4` only (the diagram has no conviction route): (1), (1A), (1B). Not encoded: (2) the wait for an appeal against the conviction, (3). |
+| 95 | Provisions as to penalties ordered by Council under section 88(1) or 94(3)(a) | encoded | (1) the solicitor applies to a Judge; (3) the Judge affirms, varies or sets aside. Not encoded: (2) procedure and costs, (4) and (5) payment and recovery. |
+| 96 | Procedure for complainant dissatisfied with Council's determination under section 87(1)(a) or (b) | encoded | (1) the complainant applies; (4) the Judge affirms or directs the Society to apply for a Tribunal. Not encoded: (2) and (3) what accompanies the application, (5) the applicant's conduct of the proceedings (fork 11). |
+| 97 | Application for review of Disciplinary Tribunal's decision | encoded | (1) the complainant, the solicitor or the Council applies; (4)(b) the Judge's orders; (6) the person directed applies to the C3J (the one-month period is not encoded). Not encoded: (2) and (3) service and the record, (4)(b)(iii) costs, (5) the person directed having conduct. |
+| 97A | Remedial measures | inert | The Council's power, with the Minister's approval, to make rules prescribing remedial measures and the requirements for complying. Cited at the compliance step; the rules are not deposited. |
+| 98 | Application for order that solicitor be struck off roll of advocates and solicitors, etc. | encoded | The application (`apply to the C3J`) and the last step `the C3J decides`. Not encoded: (1) the orders, (2) to (6) service, hearing and setting aside, (8) the court's powers, (9) the Chief Justice and other Judges standing aside. |
+| 98A | Provisions as to penalties ordered by court | out-of-scope | A penalty ordered by the court is paid to the Registrar and recovered as a judgment debt: after the process ends. |
+| 99 | Drawing up of order | out-of-scope | If the applicant has not drawn up an order within a week the Society may, and later proceedings go as if the Society had applied: post-judgment procedure. |
+| 100 | Solicitor's or lawyer (NP)'s application to remove own name | out-of-scope | A separate application, not a step of the complaint process (s 100(5) bars an order while disciplinary action is pending). |
+| 101 | Adverse orders to be noted on roll of advocates and solicitors | out-of-scope | The Society tells the Registrar of every adverse order and the Registrar notes it on the roll; remedial measures need not be entered (s 101(3)). An administrative consequence after an order. |
+| 102 | Replacement on roll of advocates and solicitors of name of solicitor who has been struck off | out-of-scope | A later application before a court of 3 Judges that includes the Chief Justice, after the process. |
+| 102A | Adverse orders to be noted on roll of lawyers (NP) | out-of-scope | As s 101, for lawyers (NP). |
+| 102B | Replacement on roll of lawyers (NP) of name of lawyer (NP) who has been struck off | out-of-scope | As s 102, for lawyers (NP). |
+| 102C | Applications under sections 102 and 102B may be made and heard at same time | out-of-scope | Joins two applications of the kind above. |
+| 103 | Costs | out-of-scope | Subsections (1) and (2) are deleted. Subsections (3) and (4) leave the costs of proceedings under ss 97, 98, 100, 102 and 102B to the Judge or the court. Costs are not modelled; the diagram's two "costs may be ordered" boxes are left out (forks 8 and 9). |
+| 104 | Absence of person under inquiry | out-of-scope | An inquiry or proceeding may go on without notice on proof of service if the person does not attend: procedure. |
+| 105 | Provisions as to evidence | out-of-scope | The status of English professional publications as evidence, and affidavit evidence before a Tribunal. |
+| 106 | No action in absence of bad faith | inert | An immunity of the Attorney-General, the Society, the Council, the committees and the Tribunal. No step turns on it. |
+
+**Counts by disposition (36 rows):** encoded 13 (ss 85, 86, 87, 88, 89, 90, 93, 94, 94A, 95, 96, 97, 98); inert 5 (ss 81A, 82, 91A, 97A, 106); deferred 1 (s 92); out-of-scope 17 (ss 82A, 82B, 83, 83A, 84, 91, 98A, 99, 100, 101, 102, 102A, 102B, 102C, 103, 104, 105).
+Row 92 is deferred because the section bears on a reading `part7-act.l4` takes (finding 3), not because it was set aside.
+
+## 4. Fork register
+
+Every reading taken, the readings not taken, and the text for each.
+Where the court or the regulator settled a fork it says so; no fork here is settled by anyone.
+Each fork says where it comes from: a comment in a file ("file"), the working notes ("notes"), or a finding of the assembling session ("noticed").
+The register is not a ruling on any of them.
+
+**A. Where the diagram and the Act differ (the two files take different readings)**
+
+1. **The solicitor's s 95 route after a sanction without formal investigation** (file, notes).
+   Boxes 19 and 31 and [34(b)] give the solicitor the route to a Judge under s 95 after "a warning, reprimand or penalty".
+   Section 95(1) opens for a practitioner "ordered to pay a penalty".
+   Taken: `iskandar-para35.l4` follows the court (the route is open after any of them); `part7-act.l4` follows s 95(1) (open only where the sanction has a penalty).
+   Not taken: the other in each.
+2. **The Council's response to a no-cause finding** (file, notes).
+   [34(c)]: "The Council may agree or disagree with the course recommended in the first two" determinations.
+   Section 94(2) says no further action is needed on a no-cause determination unless the court directs it, and s 94(3) covers only s 93(1)(b).
+   Taken: the diagram twin follows [34(c)]; the Act twin follows s 94(2) and (3), so only the three s 97 permissions remain.
+   Whether the diagram's lines really join box 22 to boxes 29 and 30 is not clear from the raster; [34(c)] decides it (notes).
+3. **Who may apply under ss 96 and 97 when there is no complainant** (file).
+   Taken in `part7-act.l4`: a matter begun on the Council's own motion or by a referral has no complainant, so there is no s 96 application and no s 97 application by a complainant, and no judicial review by one.
+   Not taken: s 92(1) for a referral by a judge or the Attorney-General (finding 3).
+   In `iskandar-para35.l4` every matter has a complainant.
+4. **The s 96 scope** (file).
+   Taken: s 96(1)(b) lists "a warning, reprimanded or ordered to pay a penalty", so a determination of remedial measures alone gives the complainant no s 96 application.
+   Not taken: the heading's "section 87(1)(a) or (b)", which would include s 87(1)(b)(iii).
+   Finding 2.
+
+**B. Readings of the diagram's own boxes**
+
+5. **The Inquiry Committee's recommendation has three values** (notes; the folding of dismissal and of the sanctions noticed on deposit).
+   [34(b)] lists three.
+   Section 86(7)(b)(v) ("that the complaint be dismissed") and s 86(5) (no grounds) are read into `recommends no formal investigation`.
+   The sanction a committee recommends under s 86(7)(b)(i) to (iv) is not named: one value, `recommends a sanction without formal investigation`.
+   Not taken: separate values for dismissal and for each recommended sanction.
+6. **Section 87(2)(b) is not a route of its own** (notes).
+   Where the Committee recommends no formal investigation, the Council may if it disagrees ask the Chief Justice to appoint a Tribunal.
+   Taken: the Council may determine `formal investigation necessary` whatever the recommendation, so s 87(2)(b) needs no step.
+   Not taken: a separate step in which the Council asks the Chief Justice.
+7. **Limits on the Council's determination** (file).
+   (a) If the Committee recommends a formal investigation, the Council must determine one ([34(b)], s 87(2)(a)).
+   (b) After a further report the Council may not refer the matter back again, because s 87(1A)(c) applies only s 87(1)(a) to (c) to it.
+   The diagram draws the loop with no limit.
+   Taken: a determination outside these limits is not taken as the Council's act, and its duty to determine stays open (traces 3a and 4).
+   Not taken: treating it as a breach, or allowing it as the diagram draws (b).
+   The guards `a determination the Council may make`, `a determination the Tribunal may make`, `an order the Judge may make under section 97` and `section 96 covers` answer true or false, and a false means "does not count as that body's act", not "the Act forbids it".
+   No function in either file answers `JUST FALSE`, `NOTHING` or `REFUSE`, so the corpus rulings on those and the `2026S1bC` marker do not apply (verified on deposit by search: none of those words, and no `#ASSERT`, `@export` or `@desc`, is in either file).
+8. **The costs order is a field of the report, not a box** (file).
+   Box 9 is a part of `the Inquiry Committee reports` (`costs ordered against the complainant`), and the complainant's s 85(19A) application runs beside the Council's determination.
+   Not taken: a step of its own that must come first.
+9. **The Tribunal's costs orders are not encoded** (file).
+   The two "costs may be ordered" boxes (23 and 25) are left out because, in the file's words, a costs order "changes nothing about who may act next, since s 97(1) is open on the first two determinations anyway".
+   Not taken: encoding s 93(2) and (2A) costs orders and the review of them that s 97(1) mentions.
+10. **Section 97 applications are independent** (file).
+    The complainant, the solicitor and the Council each have their own permission and each application gets its own Judge, though in practice they would probably be heard together.
+    Not taken: one hearing for all applicants.
+    A set-aside under s 97 does not undo an earlier penalty (trace 4: the solicitor's s 95 permission on it stays open).
+11. **One box for the Tribunal application, and conduct of proceedings** (file).
+    Box 20 is reached after the Council's determination (s 89(1): the Council applies) and after a s 96 order (s 96(4)(b): the Society applies).
+    Taken: `the Tribunal stage`, with the Council as the applicant, for both.
+    Not taken: a Society step; the applicant's conduct of the proceedings under ss 96(5) and 97(5), which the files do not model.
+12. **The direction under s 97(4)(b)(i) goes only to the complainant or the Council** (file).
+    A direction to anyone else is not taken as the Judge's act (trace 8).
+    In `part7-act.l4` the complainant counts only where there is one.
+13. **A rehearing is one value** (noticed).
+    `set aside the determination and direct a rehearing` goes back to the Tribunal box.
+    Section 97(4)(b)(ii) gives two orders: the Tribunal rehears, or the Society applies to the Chief Justice for another Tribunal.
+    The second has its own application and is not a separate step here.
+    The Act sets no limit on the rounds, and the encoding sets none.
+14. **A Judge's s 97 order may leave the determination standing** (file).
+    The diagram names two orders that move the matter on: a direction to apply to the C3J, and a set-aside with a rehearing.
+    Section 97(4)(b) lets the Judge "make such orders as the Judge thinks fit, including" those, so `leave the determination standing` is a third value and ends that branch.
+    Not taken: only the two orders the diagram draws.
+15. **The Council informs the parties before the remedies run** (file).
+    Section 87(4) has the Council inform the solicitor and the complainant within 14 days, and s 96(1) counts 14 days "of being notified of the determination".
+    Taken: the notice is a step the Council must take (`inform the complainant and the solicitor`) and the s 96 and s 95 permissions follow it; in `part7-act.l4` the Council's own sanction follows it too, so the Council imposes only after informing.
+    Not taken: imposing first or at the same time; the 14-day period; the separate notice and hearing before a sanction that s 88(3) requires, which is not encoded.
+
+**C. Readings in `part7-act.l4`**
+
+16. **Deadlines** (file, notes).
+    No period in the Act is encoded, in either file.
+    The reason, from the judgment ([9]): the Judge held that the Inquiry Committee's one-day delay did not invalidate its report, so a late act by a body is not void; and whether a party's late application can be heard is not in the diagram.
+    The exception is the time the Council sets for complying with remedial measures (ss 88(1A)(b), 94(3A)(b)): `WITHIN days`, and missing it is the condition for a further sanction.
+    The periods are listed in a comment in `iskandar-para35.l4`, read from the 2025 text; whether they were the same in January 2021 is inferred from the amendment markers and not checked against a 2021 text (the comment says so).
+    Not taken: periods as conditions, with a breach.
+17. **A sanction is one of seven** (file).
+    `Sanction` has seven values (a penalty, a reprimand, a warning, remedial measures, and remedial measures with each of the other three), where the diagram has one box, so that s 95 attaches to a penalty only and s 96 covers all but remedial measures alone.
+    The Tribunal cannot give a warning (s 93(1)(b)(ii) says "reprimanded").
+    Costs and their review are left out (fork 9).
+18. **Remedial measures: may after the Council, must after a Tribunal** (file; the second half noticed).
+    After the Council's own determination the Council "may" sanction a failure to comply in time (s 88(1A)(b)); after a Tribunal it "must, if the determination so provides" (s 94(3A)(b)).
+    Taken: a duty in the second case, whatever the determination says; `then a duty` is `TRUE` after a Tribunal.
+    Not taken: an input for whether the Tribunal's determination provides for it.
+    The content of the measures is opaque (s 97A rules not deposited), and the number of days is a field of the order.
+19. **How a matter begins** (file).
+    The 6-year clock (from the conduct or, for fraud, from its discovery) is a `BOOLEAN`, not computed from dates.
+    Out of time, the Council may apply for the court's permission, the High Court must decide, and the Council may then refer (s 85(4C): "may, with the permission of the court").
+    "The court" is read as `the High Court` and "a Judge" as `a Judge`, which agrees with s 2(1) (verified on deposit: "court" is the General Division of the High Court or a Judge sitting in open court in it; "Judge" is a Judge sitting in chambers in it).
+    The Council's own motion is a `may` (s 85(2)), with its own bar (s 85(4B), (4C)(b)).
+    A referral by an authority that asks for a Tribunal goes straight to the Council's application (s 85(3)(b)), with no committee.
+    An offence of fraud or dishonesty disclosed by the report is a `BOOLEAN` field of the report, and the Council must then refer the matter to the police (s 87(3)(b)); that duty runs beside the determination, and a conviction that follows starts `a conviction`.
+    A conviction goes straight to the C3J (s 94A): the Society must apply for fraud or dishonesty, or if the convicted person is a lawyer (NP) with a provisional practising certificate; for an offence under s 33 of an advocate and solicitor the Society may apply, or the Attorney-General may ask it to and then it must (an either-or, `ROR`).
+    Not taken: the Attorney-General's request as a `BOOLEAN` input.
+
+**D. Names and classes (noticed on deposit)**
+
+20. **`the Chairman of the Inquiry Panel`** is the diagram's word.
+    The Act says "Chairperson", and ss 85(6), (8A) and (10) let the Deputy Chairperson act in the same way.
+    One participant stands for both.
+21. **Who `the solicitor` is.**
+    `part7-act.l4` says `the solicitor` is the Act's "regulated legal practitioner".
+    The definition in s 2(1) is wider: an advocate and solicitor, a regulated foreign lawyer or, "except as otherwise expressly provided", a lawyer (NP) with a provisional practising certificate (verified on deposit); s 81A takes the last out for Part 7, and s 83(3) puts practice trainees and those lawyers (NP) under "the same jurisdiction ... under this Part", with modifications.
+    The files model an advocate and solicitor, and, in s 94A(1B) only, a lawyer (NP) with a provisional practising certificate.
+22. **A dismissal by the Review Committee gives the complainant leave to apply for judicial review** (file, [34(a)]) **and so does the Council's determination, for the complainant and for the solicitor** ([34(b)]).
+    No section of Part 7 gives these; s 91A restricts judicial review of the Tribunal only.
+    `part7-act.l4` keeps them (filed under `@ref LPA s 85`), because the judgment draws them.
+    The period for leave is in the Rules of Court and was not looked up.
+    The solicitor's is offered only after a sanction, never after "no formal investigation necessary" (in both files), although [34(b)] says only that "a complainant or solicitor" may seek it "concurrently" with the s 96 application.
+    Not taken: leaving them out of the Act twin because the Act does not mention them; offering the solicitor's after every Council determination.
+
+## 5. Findings: what the Act turns out to say
+
+1. **The diagram against the Act, in four places** (verified on deposit against the Act's text; a fifth, that the complainant's remedies exist only where there is a complainant, is fork 3).
+   - The solicitor's s 95 route after a warning or reprimand: [34(b)] and the diagram give it; s 95(1) says "ordered to pay a penalty" (fork 1).
+   - A no-cause finding: [34(c)] has the Council agree or disagree; s 94(2) says no further action unless the court directs it (fork 2).
+   - Remedial measures alone give the complainant no s 96 application (finding 2).
+   - The loop from the Council's referral back to the Inquiry Committee has no limit in the diagram; s 87(1A)(c) allows it once (fork 7).
+
+   What the Act has and the diagram does not: the Council's own motion (s 85(2)); a referral by a judge, the Attorney-General, the Director of Legal Services or the Institute, which can go straight to a Tribunal (s 85(3)(b)); the 6-year bar and the court's permission (s 85(4A) to (4D)); the police referral (s 87(3)(b)); the Council's sanction under s 88(1) and remedial measures with a time the Council sets (s 88(1A)); a conviction, straight to the C3J (s 94A); and a Judge's power under s 97(4)(b) to leave a determination standing.
+
+2. **Section 96 and remedial measures** (verified on deposit against `LPA1966.txt`; a reading of the text that Hansard does not explain).
+   Section 96(1) gives a complainant an application to a Judge where the Council has determined under s 87(1) "(a) that a formal investigation is not necessary; or (b) that no sufficient cause for a formal investigation exists but that the regulated legal practitioner concerned should be given a warning, reprimanded or ordered to pay a penalty".
+   Remedial measures (s 87(1)(b)(iii) and, with a sanction, (iv)) are not in the list.
+   So where the Council orders remedial measures alone, the text of s 96(1) gives the complainant no application, although the heading ("determination under section 87(1)(a) or (b)") would cover it.
+   The 2018 amendment marker (22/2018, Act 22 of 2018) is on s 87(1) and ss 88(1A), 94(3A) and 97A; s 96(1) carries only [8/2011; 40/2014].
+   That is consistent with the list in s 96(1)(b) not having been updated when remedial measures were added.
+   It is a candidate drafting gap, not a finding that anyone meant to exclude them.
+   Hansard, searched by the session that wrote the files and re-read in part on deposit:
+   - 20 March 2018, second reading of the Legal Profession (Amendment) Bill: LawPlain speeches 2018-03-20-060 to -065, all six re-read in full on deposit.
+     They describe remedial measures as rehabilitative and not punitive (-060, -063, -065), imposed "in addition to, or in lieu of" a warning, reprimand or penalty (-060, -065), and (in -065) not entered against the lawyer's name on the roll.
+     None of the six mentions s 96 or a complainant's application to a Judge.
+     The Part 7 sections they name are ss 87, 88, 94(3A), 95 and 97A.
+   - 2 February 2021, written answer (LawPlain 2021-02-02-120, re-read on deposit), topic "Review of Legal Profession Act to Clarify Jurisdiction of The Courts and Routes of Reviews and Appeals": the Minister for Law said the Ministry "has noted the remarks of the Court of Appeal, and will study the issue and consult the relevant stakeholders".
+   - 7 November 2023, second reading of a Legal Profession (Amendment) Bill (LawPlain 2023-11-07-062, re-read in full on deposit): the Ministry is "currently conducting a broader review of the Act's disciplinary proceedings framework as a whole"; the speech does not mention s 96 or the complainant's route.
+   - The debates on the 2022 amendments were searched by the session that wrote the files and are not re-read here (carried); they were found not to mention it, and the pages were read only in part verbatim.
+   - A LawPlain search of judgments found no case on the point (carried; not checked further against case law).
+
+   Status: a reading of the text with no explanation found.
+3. **Section 92 bears on a reading in `part7-act.l4`** (noticed on deposit, verified against `LPA1966.txt`).
+   The file says (line 89 of `unstable/part7-act.l4`) that "a matter begun any other way has no complainant", and so switches off a complainant's s 96 and s 97 applications, the s 97(4)(b)(i) direction to the complainant and the complainant's judicial review, for every referral and for the Council's own motion.
+   Section 92(1) says that where a judge named in s 92(2) or the Attorney-General refers information to the Society, "every reference in this Part to a person who made the complaint includes a reference to the Attorney-General".
+   Sections 97(1) and 97(4)(b)(i) use that exact phrase, "the person who made the complaint", so on their words s 92 reaches them: for those referrals the Attorney-General would have the s 97 application and could be directed to apply to the C3J (ss 97(5) and (6) give that person the conduct and the one-month period).
+   Section 96(1) is worded "Where a person has made a complaint to the Society", not as "a person who made the complaint", so whether s 92 reaches s 96 is itself a reading.
+   For a referral by the Director of Legal Services or the Institute, and for the Council's own motion, s 92 does not apply, and the file's reading stands.
+   Neither file encodes s 92, and the `.l4` files are as received; the section is `deferred` in the coverage table.
+4. **January 2021 and now** (notes; markers re-read on deposit).
+   For an advocate and solicitor the markers on ss 85 to 98A show no amendment since January 2021 that changes who acts next.
+   The markers on those sections after that date sit on:
+   - Act 25 of 2021 (from 1 April 2022): procedural lines in ss 85, 91, 93, 95, 96, 97 and 98: those I could place in context are an originating application (ss 85(4D)(a), 85(19B)(a), 95(2), 96(2), 97(2)(a)) and the Registrar's assessment of costs (ss 85(19)(a)(ii), 93(2) and (2A)); the others were not examined;
+   - Act 33 of 2021 (from 14 January 2022): the lines that say who sits on a Review or Inquiry Committee, ss 85(6)(b)(i) and 85(10)(d), and ss 94A(3) and 98A;
+   - Act 23 of 2022 (from 1 December 2022): ss 94A(3) and 98A;
+   - Act 37 of 2023 (from 17 April 2025): s 94A(1B) and (2), s 98 (on s 98(1)(a)(i), from 17 July 2024) and s 98A.
+
+   The only new branch of the flow is s 94A(1B), for a lawyer (NP) with a provisional practising certificate, a class that did not exist in January 2021.
+   What the other Acts changed is read from where their markers sit and from the words around them, not from the amending Acts, and no 2021 text of the Act is deposited.
+   The header of `part7-act.l4` names Acts 25 and 33 of 2021 only; Acts 23 of 2022 and 37 of 2023 also appear (section 8).
+5. **The box-by-box table** (carried from the working notes; the diagram is an image that the text of the judgment as LawPlain serves it does not carry, so this table was not re-checked against page 29; [34] was, and the rule names were checked to exist in `iskandar-para35.l4`).
+   The diagram has 32 boxes, read top to bottom.
+
+   | # | box on page 29 | rule in `iskandar-para35.l4` | how |
+   | --- | --- | --- | --- |
+   | 1 | Complaint made to the Law Society | `the disciplinary process` | the start of the rule |
+   | 2 | Council refers complaint to Chairman | `the disciplinary process` | the Council must |
+   | 3 | Chairman constitutes Review Committee | `the Review Committee stage` | the Chairman must |
+   | 4 | Review Committee refers matter back to Chairman | `the Review Committee stage` | `give a direction`, one of two values |
+   | 5 | Review Committee directs Council to dismiss matter | same | the other value |
+   | 6 | Council dismisses matter | `after the Review Committee's direction` | the Council must |
+   | 7 | Complainant may apply to the High Court for leave (after dismissal) | `the complainant may seek judicial review` | may; the diagram ends there |
+   | 8 | Chairman constitutes Inquiry Committee | `after the Review Committee's direction` | the Chairman must |
+   | 9 | Inquiry Committee may order costs if frivolous or vexatious | `the Inquiry Committee reports` | a field of the report, not its own step (fork 8) |
+   | 10 | Complainant may apply to a Judge under s 85(19A) | `the complainant may challenge costs` | may, then a Judge must; runs beside the Council's determination |
+   | 11 | Inquiry Committee reports findings and recommendations to Council | `the Inquiry Committee reports` | must, carrying the recommendation |
+   | 12 | Council makes one of the following determinations | `the Council determines` | must, with two limits (fork 7) |
+   | 13 | Matter is referred back to Inquiry Committee | `after the Council's determination` | back to box 11, as a further report |
+   | 14 | No formal investigation necessary | same | then boxes 17 and 18, at once |
+   | 15 | No formal investigation ... but warning, reprimand, remedial measure or penalty | same | then boxes 17, 19 and 18 (complainant and solicitor), at once |
+   | 16 | Formal investigation necessary | same | then box 20 |
+   | 17 | Complainant may apply to a Judge under s 96(1) | `the complainant may apply under section 96` | may, then a Judge must affirm or direct a Tribunal |
+   | 18 | Complainant may apply to the High Court for leave (after the Council) | `the complainant may seek judicial review`, `the solicitor may seek judicial review` | the solicitor's from [34(b)], "a complainant or solicitor" |
+   | 19 | Solicitor may apply to a Judge under s 95(1) (after the Council) | `the solicitor may apply under section 95` | may, then a Judge must |
+   | 20 | Council applies for appointment of Disciplinary Tribunal | `the Tribunal stage` | the Council must; also reached from box 17 (fork 11) |
+   | 21 | Disciplinary Tribunal records its findings and makes one of the following determinations | `the Tribunal hears the matter` | must, one of three values |
+   | 22 | No cause of sufficient gravity | `after the Tribunal's determination` | then boxes 29 and 30 and 28, at once |
+   | 23 | Costs may be ordered (under 22) | not encoded | fork 9 |
+   | 24 | No cause ... but reprimand or penalty | `after the Tribunal's determination` | then boxes 29 and 30 and 28, at once |
+   | 25 | Costs may be ordered (under 24) | not encoded | fork 9 |
+   | 26 | Cause of sufficient gravity | `after the Tribunal's determination` | then box 27 only |
+   | 27 | Law Society applies to C3J | same | the Law Society must, then box 32 |
+   | 28 | Complainant, solicitor or Council may apply to a Judge under s 97(1) | `anyone aggrieved may apply under section 97` | each of the three may; each application gets a Judge (fork 10) |
+   | 29 | Council agrees and imposes penalty | `after the Council's response` | on box 24: must impose, then box 31; on box 22: nothing to impose |
+   | 30 | Council disagrees and applies to C3J | same | then box 32 |
+   | 31 | Solicitor may apply to a Judge under s 95(1) (after the Tribunal) | `the solicitor may apply under section 95` | the same rule as box 19 |
+   | 32 | C3J has full power to set aside ... | `the C3J decides` | must; the diagram ends here |
+
+   Not in the diagram, added to the diagram twin: the Council informing the parties (s 87(4)), because s 96(1) counts from "being notified"; the limits on box 12; a Judge under s 97 leaving the determination standing (s 97(4)(b), "such orders as the Judge thinks fit"); and the Judge directing only the complainant or the Council to apply to the C3J (s 97(4)(b)(i)).
+
+## 6. The case
+
+Citation: *Iskandar bin Rahmat v Law Society of Singapore* [2021] SGCA 1, Civil Appeal No 9 of 2020 (Summons No 44 of 2020), decided 8 January 2021 by Sundaresh Menon CJ, Andrew Phang Boon Leong JCA, Judith Prakash JCA, Steven Chong JCA and Quentin Loh JAD.
+Link: https://www.elitigation.sg/gd/s/2021_SGCA_1 (the URL LawPlain gives for it; not opened by the assembling session).
+**The judgment's text is not deposited.** The files quote a few phrases from it, and its own terms of use were not looked up.
+
+What trace 1 uses (verified on deposit against the judgment's text at [4] to [9], as LawPlain serves it):
+
+| date | event | in the judgment |
+| --- | --- | --- |
+| 14 February 2018 | the complainant writes to the Law Society, against his trial counsel | [6] |
+| 3 August 2018 | the Inquiry Committee is appointed | [6] |
+| 7 February 2019 | the Committee's report: no formal investigation, and the complaint be dismissed | [7] |
+| 20 March 2019 | the Law Society's letter: the Council determined that no formal investigation was necessary | [7] |
+| 7 June 2019 | the s 96 application (HC/OS 716/2019) | [8] |
+| 10 October 2019 | the Judge dismisses it | [9] |
+
+The Council's determination is not dated in the judgment; trace 1 puts it on the day of the letter.
+The referral to the Chairman (1 June 2018), the constitution of the Review Committee (15 June 2018) and its direction (13 July 2018) are not in the judgment, and their dates are made up; they only put the events in order, since no deadline is encoded.
+Trace 1 ends with the complainant's judicial-review permission still open, because he never used it and no period is encoded.
+Trace A of `part7-act.l4` repeats these events under the Act.
+The complaint was against six advocates and solicitors, his trial counsel ([4]); the trace has one `the solicitor`.
+
+What the court decided, in one sentence: that an appeal lies to the Court of Appeal from a Judge's decision under s 96, and that *Law Society of Singapore v Top Ten Entertainment Pte Ltd* [2011] 2 SLR 1279 was wrongly decided on that point ([3]).
+The diagram at [35] reflects the court's summary of the process at [34], which it gives before turning to the jurisdiction question ([36]).
+What happened in the case after that, and any later authority, was not examined.
+
+## 7. The universal binary
+
+The deposit holds the same two encodings twice, in two dialects, the way a universal binary holds one program for two processors.
+
+- **Why two slices.** Commons wants encodings a `main` build can read: Legalese Cloud runs `main` releases, and an encoding only an `unstable` build accepts cannot be deployed there (ENCODING-GUIDE section 1).
+  The two files as written use two things that `main` builds 112 and 115 reject (verified on deposit, 2026-12-14).
+  Run on either build, each file in `unstable/` stops at its `EVERY applicant IN ...` line with `parse/unexpected-IN`.
+  A `#TRACE` time written as a date, tried on a copy of the main slice with one start time put back as `AT (YMD 2018 2 14)`, gives `check/type-mismatch` on both builds: the timestamp "is expected to be of type NUMBER".
+  So the files as written are kept as the source, in `unstable/`, and the `main` slice is derived from them.
+- **What `twin.py` changes: exactly two things.**
+  1. An `EVERY x IN xs MAY act x UPON EACH HENCE body` rule becomes a rule that recurses down the list, one `PARTY x MAY act ... PROVIDED ...` for each member, joined with `RAND`, which is what `UPON EACH` means.
+     `main` reads a bare name in an action as a fresh pattern variable, so the member is pinned with `PROVIDED`.
+  2. The times in a `#TRACE` become numbers: `main` takes a number, not a date.
+     Every `AT (YMD y m d)` becomes the number of days from that trace's own start date, with the date kept in a comment.
+  Everything else is copied byte for byte, except the GENERATED comment written at the top of each file.
+  The script stops with an error on any `EVERY` it does not recognise.
+  It rewrote one `EVERY` rule in each file.
+- **Never edit the `main` slice by hand.** Change the file in `unstable/` and regenerate.
+- **To regenerate and prove it is current**, from this folder:
+
+  ```
+  d=$(mktemp -d) && python3 -I twin.py unstable "$d" iskandar-para35.l4 part7-act.l4 \
+    && diff "$d/iskandar-para35.l4" iskandar-para35.l4 && diff "$d/part7-act.l4" part7-act.l4 \
+    && echo "regeneration identical"; rm -rf "$d"
+  ```
+
+  To overwrite the `main` slice, run `python3 -I twin.py unstable . iskandar-para35.l4 part7-act.l4`.
+  Nothing in Commons runs this for you: there is no CI that regenerates and diffs.
+  On 2026-12-14 the command above printed `regeneration identical`.
+- **The slices give the same outcomes.** `python3 -I compare.py unstable/<file> <file> 112 115` runs the source on the unstable `l4` and the twin on each named `main` build and compares every trace's outcome, which is FULFILLED, or a breach, or the list of (party, modal, step) clauses still open, counted with multiplicity.
+  It ignores layout, day numbers and the twin's pattern-variable names, so it is a comparison of what a reader would act on, not of the whole printed result.
+  On 2026-12-14: both files, builds 112 and 115, 10 traces each, 10 of 10 the same outcome in all four runs (40 of 40).
+  `check.sh` cannot see this, because a trace prints no assertion line and so no count moves.
+- **Provenance of the scripts.** `check.sh` and `fetch-main-l4.sh` are copies of the `encoding-a-subject` skill's `assets/` in `legalese/l4-ide` as of 2026-12-14 (`check.sh`'s last change there is commit `d3d834292c`).
+  This repository's own copy of the skill is older and has no `checked_with` recording in its `check.sh`, which is why the l4-ide copies are used.
+  `twin.py` and `compare.py` were written by the encoding session and edited on deposit: the paths in their docstrings are the deposited layout; `twin.py`'s GENERATED header names `unstable/<file>`, relative to the folder the main slice is in; `compare.py` reads the main builds from the cache `fetch-main-l4.sh` fills, takes the unstable `l4` from `$L4` or `PATH`, leaves `JL4_LIBRARY_PATH` unset, and exits 1 unless there is at least one trace and all agree.
+
+## 8. Comments in the files that are out of date
+
+The `.l4` files are as received, and these comments are in both slices (the main slice copies the source below its header, differing only in the `EVERY` rule and the `#TRACE` times).
+They are listed so that a reader does not take them as claims about this folder.
+The line numbers are those of the files in `unstable/`; for the main slice, add 5 for a line above the `EVERY` rule.
+
+- Both files: "written for and checked with the unstable l4 (unstable-20261213-b21254d); not run on a main build" (line 26 of `iskandar-para35.l4`, line 31 of `part7-act.l4`).
+  The main slice was run on main builds 112 and 115 (section 9).
+- `iskandar-para35.l4` line 8: "Comparing the two is a separate step, not done here".
+  `part7-act.l4` is that comparison.
+- `iskandar-para35.l4` line 7 names Acts 25 and 33 of 2021 and Act 37 of 2023 as having amended Part 7 since; `part7-act.l4` line 17 names Acts 25 and 33 of 2021.
+  The markers on ss 85 to 98A also show Act 23 of 2022 (finding 4).
+- Both files, in the "WHO TAKES EACH STEP" comment: "the fix is on branch feat/actor-check-constructor-actions, proposed, not landed".
+  When first checked on 2026-12-14, the branch's tip and `origin/unstable` in the `l4-ide` checkout were the same commit (`7c8a28c41b`), and the change was uncommitted in the branch's worktree.
+  When checked again at 15:39 (+0800) the same day, the branch had one commit of its own, `1cec27db3a` ("typecheck: compare party and performer for an obligation whose action is a constructor with fields", committed 15:27:57 +0800), on no remote branch, with a clean worktree.
+  So the comment was not true when the files were written and is true now, as far as that goes: the fix is committed in that repository, not pushed, not landed.
+- `part7-act.l4` line 22: `"the solicitor" is the Act's "regulated legal practitioner"` (fork 21).
+- `part7-act.l4` line 89: "a matter begun any other way has no complainant" (finding 3).
+
+## 9. What was run
+
+Target: `main` for the files beside this one (the Commons deposit), `unstable` for the files in `unstable/` (the source).
+The builds, by `l4 --version`:
+
+| role | `--version` |
+| --- | --- |
+| writer (the `l4` that ran every module) | `unstable-20261213-b21254d (unstable, b21254d, 2026-12-13)` |
+| main build compared with, default | `1.7.115 (main, bf26802, 2026-12-12)` |
+| main build compared with, pinned (`L4_MAIN_BUILD=112`; the L4 Notebook's checker) | `1.6.112 (main, e4f4bf3, 2026-11-18)` |
+
+**The main slice**, `L4=$(which l4) ./check.sh` in this folder, against build 115:
+
+```
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+iskandar-para35.l4                             0         0       0        0         0 |      0         0       0        0  same
+part7-act.l4                                   0         0       0        0         0 |      0         0       0        0  same
+TOTAL (2 modules)                              0         0       0        0           |      0         0       0        0
+```
+
+Exit status 0; it recorded `writer ... clean=true; main-check 1.7.115 ... clean=true`.
+Again with `L4_MAIN_BUILD=112`, against build 112: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.112 ... clean=true`.
+
+**The unstable slice**, `L4=$(which l4) L4_TARGET=unstable ../check.sh .` in `unstable/`:
+
+```
+module                                    errors satisfied  failed  refused  expected
+iskandar-para35.l4                             0         0       0        0         0
+part7-act.l4                                   0         0       0        0         0
+TOTAL (2 modules)                              0         0       0        0
+```
+
+Exit status 0; `check.sh` said that the target is unstable, so the main check was skipped.
+
+**Neither file has an `#ASSERT`, so `check.sh` counts no assertions: 0 satisfied, 0 failed, 0 refused, in every row above.**
+That says the modules load and run on both builds, with no error, and nothing about whether the traces come out as intended: `check.sh` does not read the traces' `Expected:` comments.
+The traces are checked in two other ways, and neither is a test that can fail by itself:
+
+- `compare.py`, 40 of 40 (section 7), which shows the slices agree and not that either is right.
+- Reading the printed result of each trace against its `Expected:` comment, once, by the assembling session on 2026-12-14: all 20 agree.
+  The files have 10 traces each (`#TRACE` count 10 and 10, in both slices).
+  The hand-written `Expected:` comments are the only record of what each trace is meant to give.
+
+Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the six file and build pairs (the two unstable files, and the two main files on each of builds 112 and 115) exited 0 and printed 10 evaluations with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 60 severity lines are `DiagnosticSeverity_Information`, the traces' results.
+
+The traces (the results are the ones printed on 2026-12-14, all as the `Expected:` comments say):
+
+| `iskandar-para35.l4` | path | result |
+| --- | --- | --- |
+| 1 | the complaint in *Iskandar* ([6] to [9]): Inquiry Committee, no formal investigation, s 96, Judge affirms | the complainant's permission to seek judicial review is still open |
+| 2 | the Review Committee directs dismissal; judicial review | FULFILLED |
+| 3 | formal investigation; cause of sufficient gravity; the Law Society to the C3J | FULFILLED |
+| 3a | the Council goes against a formal-investigation recommendation | the Council's duty to determine is still open |
+| 4 | referred back once (a second attempt does not count); s 97 rehearing; cause; the C3J | the solicitor's s 95 permission and the solicitor's and the Council's s 97 permissions are open |
+| 5 | a sanction without formal investigation; ss 95 and 96 heard | both judicial-review permissions are open |
+| 6 | s 96 Judge directs a Tribunal; no cause; the Council agrees | the three s 97 permissions and the complainant's judicial review are open |
+| 7 | reprimand; the Council disagrees; the C3J | the three s 97 permissions are open |
+| 8 | no cause; s 97; a direction to the solicitor does not count, to the complainant does; the C3J | the solicitor's and the Council's s 97 permissions are open |
+| 9 | costs ordered; s 85(19A); the Council determines no formal investigation | the complainant's s 96 and judicial-review permissions are open |
+
+| `part7-act.l4` | path | result |
+| --- | --- | --- |
+| A | the same events as trace 1, under the Act | the complainant's judicial-review permission is open |
+| B | the Council's own motion | FULFILLED (no complainant, so nothing complainant-side) |
+| C | a complaint after 6 years, with the court's permission | the Chairman's duty to constitute a Review Committee is open |
+| D | the Attorney-General refers and asks for a Tribunal; cause found | FULFILLED, with no committee at all |
+| E | remedial measures alone from the Council; the solicitor misses the 90 days | the Council may sanction the failure; both judicial-review permissions are open; no s 96 or s 95 |
+| F | the Tribunal finds no cause | the three s 97 permissions only; a Council response does not count |
+| G | the Tribunal orders remedial measures and a reprimand; the Council agrees, orders 60 days; the solicitor misses them | the Council must sanction the failure; the three s 97 permissions are open; no s 95 |
+| H | a lawyer (NP) with a provisional practising certificate convicted under s 33 | FULFILLED |
+| I | an advocate and solicitor convicted under s 33 | both sides of the either-or are open: the Society may apply, or the Attorney-General may ask |
+| J | the Attorney-General asks; the Society applies; the court decides | FULFILLED |
+
+**The actor check** (probed on deposit, 2026-12-14, on `unstable-20261213-b21254d`, on copies of `unstable/iskandar-para35.l4`).
+Every `Step` carries its performer as its first field, `by`, so that a step names its performer twice, once as the party bound and once in the step.
+L4's actor check then rejects a `#TRACE` event in which a party takes another party's step: with the solicitor as the party of an event that is the Council's step, `l4 run` gave one error, `check/regulative-actor-mismatch`, "An actor may only perform its own actions."
+It does not yet check a `MUST` or `MAY` written with fields: with `the solicitor` as the performer in the Council's `MUST`, `l4 run` gave no error and printed the ten trace results.
+A fix is on `l4-ide` branch `feat/actor-check-constructor-actions`: commit `1cec27db3a`, committed at 15:27:57 (+0800) on 2026-12-14, on no remote branch when checked at 15:39.
+It is proposed, not landed.
+Whether it catches the `MUST` case probed above was not tried.
+Until it lands, the performer of a step in a rule is the encoder's word and is not checked.
+
+## 10. The `@ref` links
+
+Each rule cites the sections it encodes with `@ref`, and `@ref-map` lines near the top of each file turn `LPA s N` into a link in SSO's usual section-anchor format: `https://sso.agc.gov.sg/Act/LPA1966?ProvIds=prN-#prN-` (ss 85 to 98, and 94A and 97A in `part7-act.l4`).
+`iskandar-para35.l4` also maps `Iskandar [2021] SGCA 1` to https://www.elitigation.sg/gd/s/2021_SGCA_1.
+**The SSO links are section-level and were not opened.** The session that wrote them could not, because SSO refused its requests on 2026-12-14, and the session that assembled this folder made no request to SSO.
+They are built to SSO's format, not checked against it.
+Subsection citations appear only in comments.
+
+## 11. Open questions for a domain expert
+
+1. **Section 92.** Where a judge or the Attorney-General refers information, does the Attorney-General have the complainant's remedies under ss 96 and 97 (and conduct under ss 96(5) and 97(5))?
+   Does a referral by the Director of Legal Services or the Institute leave nobody with them?
+2. **Section 96(1)(b) and remedial measures.** Is the omission of remedial measures a drafting gap or meant?
+   Is there another route for a complainant aggrieved by a remedial-measures-only determination (judicial review)?
+   Was it noticed in the review the Ministry announced in 2021 and 2023?
+3. **Section 95(1) and a warning or reprimand.** [34(b)] has the solicitor apply to a Judge after a warning or reprimand as well as a penalty; s 95(1) says "ordered to pay a penalty".
+   Which is right, and has a later decision settled it?
+4. **A no-cause finding.** After s 93(1)(a), may the Council still apply under s 98 (the diagram) or only when the court directs it (s 94(2))?
+5. **Lawyers (NP) and practice trainees.** Do ss 85 to 97 run for a lawyer (NP) with a provisional practising certificate, given s 81A's exclusion and s 83(3)'s "same jurisdiction ... under this Part"?
+   The files give them only s 94A(1B).
+6. **Section 94(3A)(b).** When does a Tribunal's determination "provide" that the Council must sanction a failure to comply?
+7. **Section 97(4)(b)(ii)(B).** What are the steps when a Judge directs the Society to apply for another Tribunal?
+8. **Late acts.** Can a late application (14 days in ss 96 and 97, 21 days in s 95) be heard, by an extension under the Rules of Court?
+9. **Appeals.** *Iskandar* decided an appeal lies from a s 96 decision and left ss 95 and 97 to be decided ([18]).
+   What is the law on them now, and what follows from it for the diagram?
+10. **Judicial review.** Are the judicial-review steps in boxes 7 and 18 still the law, and what is the period for leave?
+11. **The Act in January 2021.** Is the flow of Part 7 for an advocate and solicitor the same in a January 2021 text as in the 2025 text?
+    Only the 2025 text is deposited.
+12. **Since 1 October 2026.** The deposited text was retrieved on 2026-10-01 and is the version in force from 17 April 2025.
+    Has the Ministry's review of the disciplinary framework produced legislation since?
+
+## 12. Before anyone relies on this
+
+- A domain expert reads both files against the Act, section by section (the HG1 review), and rules on the forks and the questions above.
+- Section 92 is resolved, and `part7-act.l4` corrected or the reading recorded.
+- An independent author writes expectations for the traces from the Act before reading the files, as the `encoding-a-subject` skill recommends (none is recorded in this folder); the `Expected:` comments here are the encoder's own.
+- The actor-check fix lands and the files are re-run, so that a wrong performer in a `MUST` is caught.
+- A text of the Act as it stood in January 2021 is deposited, if the diagram twin's date is to be tested against it.
+- The periods the Act sets are encoded, if the process is to say when something is late.
+
+Copied modules: none.
+Answer table: none (the files answer by trace, not by a table of figures).
