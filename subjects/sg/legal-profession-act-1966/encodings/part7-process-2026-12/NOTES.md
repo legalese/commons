@@ -1,8 +1,8 @@
 # Legal Profession Act 1966, Part 7, as a process: the Court of Appeal's diagram and the Act
 
-Status at 2026-12-14: `draft`.
+Status at 2026-12-15: `draft`.
 No lawyer or other domain expert has read either file against the Act or against the judgment.
-One blind adversarial review has run, the review of 2026-12-14, of the state whose source files have sha256 prefixes 932acbbc4004 (unstable/iskandar-para35.l4) and a68907cb361d (unstable/part7-act.l4); the same reviewer then checked the fixes twice on the same day and closed every finding; the last change, to the wording of the reason in fork 29, was checked by the encoding session against that reviewer's own probe.
+One blind adversarial review has run, the review of 2026-12-14, of the state whose source files have sha256 prefixes 932acbbc4004 (unstable/iskandar-para35.l4) and a68907cb361d (unstable/part7-act.l4); the same reviewer then checked the fixes twice on the same day and closed every finding; the last change to a rule, to the wording of the reason in fork 29, was checked by the encoding session against that reviewer's own probe. Since then only a comment has changed: on 2026-12-15 the "WHO TAKES EACH STEP" comment in both files was brought up to date when the performer check reached `unstable` (section 8).
 The reviewer wrote expectations for nine situations from the Act before opening the files, and compared them with the traces; no independent test file was written, and the `Expected:` comments on the traces are the encoder's own.
 Three kinds of claim appear below, and each says which it is.
 **Carried** means it comes from the working notes of the session that wrote the two files, and was not re-checked when this folder was assembled.
@@ -496,9 +496,9 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
 - **The slices give the same outcomes.** `python3 -I compare.py unstable/<file> <file> 112 115` runs the source on the unstable `l4` and the twin on each named `main` build and compares every trace's outcome, which is FULFILLED, or a breach, or the list of (party, modal, step) clauses still open, counted with multiplicity.
   It ignores layout, day numbers and the twin's pattern-variable names, so it is a comparison of what a reader would act on, not of the whole printed result.
   It allows one display difference and nothing wider (next bullet), and says how many clauses needed it.
-  On 2026-12-14: `iskandar-para35.l4`, builds 98, 112 and 115: 10 unstable, 10 main, 10 same outcome, 0 clauses through the display rule, in each.
-  `part7-act.l4`, builds 98, 112 and 115: 16 unstable, 16 main, 16 same outcome, 5 clauses in 2 traces through the display rule, in each.
-  That is 78 of 78 (52 of 52 on builds 112 and 115 alone).
+  On 2026-12-15, with the unstable prerelease `unstable-20261214-1dc5b9d`: `iskandar-para35.l4`, builds 98, 112, 115 and 116: 10 unstable, 10 main, 10 same outcome, 0 clauses through the display rule, in each.
+  `part7-act.l4`, builds 98, 112, 115 and 116: 16 unstable, 16 main, 16 same outcome, 5 clauses in 2 traces through the display rule, in each.
+  That is 104 of 104.
   `check.sh` cannot see this, because a trace prints no assertion line and so no count moves.
 - **A display difference between the slices, and the limit of the comparison.**
   A `main` build prints a permission that nothing has used yet as `PARTY applicant MAY ...`, the list variable of `twin.py`'s recursion, where the unstable build prints the party it belongs to.
@@ -508,7 +508,7 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
   Any other difference makes it exit 1; `test-compare.py` pins that rule with 14 cases (`python3 -I test-compare.py`: 14 of 14 as expected).
   **The limit, stated plainly: for K and L, which are the traces that pin s 92, `compare.py` checks the count, the modal and the step of the s 97 permissions and not which party holds them.**
   A reviewer showed it: replacing `the Attorney-General` with `the complainant` in the referral branch of the main twin's `who may apply under section 97` leaves K and L passing.
-  `check-display.sh` (`L4=<unstable l4> ./check-display.sh`; `BUILDS="98 112 115"` adds builds) covers that.
+  `check-display.sh` (`L4=<unstable l4> ./check-display.sh`; `BUILDS="98 112 115 116"` adds builds) covers that.
   It adds three probe traces to a copy of `unstable/part7-act.l4`, each with an event after the determination, regenerates the twin, runs `compare.py` and requires that only K and L need the display rule:
 
   | trace | s 97 permissions open, unstable | main 112 | main 115 |
@@ -520,7 +520,7 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
   | X3: L, then a complainant applies | the solicitor, the Council | the same, named | the same, named |
 
   The other open clauses (the Judge's duties to order on each application) are the same on all three builds in all five rows.
-  On 2026-12-14 the script printed 19 unstable, 19 main, 19 same outcome on each of builds 98, 112 and 115 (`BUILDS="98 112 115"`; its default is 112 and 115), with 5 clauses in 2 traces through the display rule, and `check-display: ok`.
+  The table is from the run of 2026-12-14. On 2026-12-15 the script printed 19 unstable, 19 main, 19 same outcome on each of builds 98, 112, 115 and 116 (`BUILDS="98 112 115 116"`; its default is 112 and 115), with 5 clauses in 2 traces through the display rule, and `check-display: ok`.
   With the reviewer's mutation applied to the probe's main twin, the same comparison reported differences in X1 and X2 and exited 1; with the Tribunal's finding removed from X3 in the twin it also exited 1.
   The probe is a script and a heredoc, not a `.l4` file, so that `check.sh` does not count it as a module.
 - **Provenance of the scripts.** `check.sh` and `fetch-main-l4.sh` are copies of the `encoding-a-subject` skill's `assets/` in `legalese/l4-ide` as of 2026-12-14 (`check.sh`'s last change there is commit `d3d834292c`).
@@ -539,11 +539,9 @@ Two comments that were out of date were fixed in the source files, in `unstable/
 The "Periods" comment in `iskandar-para35.l4` is fixed too: it now says that ss 85(6) and 85(10) carry Act 33 of 2021 (who sits on the committee, not the period), and its table has s 89(1).
 One comment depends on a date:
 
-- Both files, in the "WHO TAKES EACH STEP" comment: "the fix is on branch feat/actor-check-constructor-actions, proposed, not landed".
-  When first checked on 2026-12-14, the branch's tip and `origin/unstable` in the `l4-ide` checkout were the same commit (`7c8a28c41b`), and the change was uncommitted in the branch's worktree.
-  When checked again at 15:39 (+0800) the same day, the branch had one commit of its own, `1cec27db3a` ("typecheck: compare party and performer for an obligation whose action is a constructor with fields", committed 15:27:57 +0800), on no remote branch, with a clean worktree.
-  At 15:52 the same day it was unchanged: that one commit, on no remote branch, and not in `origin/unstable`.
-  So the comment was not true when the files were written and is true now, as far as that goes: the fix is committed in that repository, not pushed, not landed.
+- Both files, in the "WHO TAKES EACH STEP" comment: since legalese/l4-ide#1033 (on `unstable` from 2026-12-14) the actor check also checks a `MUST` or `MAY` written with fields, and main builds 98, 112, 115 and 116 do not have that change.
+  Verified on deposit, 2026-12-15: see "The actor check" in section 9.
+  Until 2026-12-15 the comment said the fix was on a branch, proposed, not landed; on 2026-12-14 the branch first had no commit of the change and then one commit on no remote branch.
 
 ## 9. What was run
 
@@ -552,15 +550,16 @@ The builds, by `l4 --version`:
 
 | role | `--version` |
 | --- | --- |
-| writer (the `l4` that ran every module) | `unstable-20261213-b21254d (unstable, b21254d, 2026-12-13)` |
-| main build compared with, default | `1.7.115 (main, bf26802, 2026-12-12)` |
+| writer (the `l4` that ran every module) | `unstable-20261214-1dc5b9d (unstable, 1dc5b9d, 2026-12-14)` |
+| main build compared with, default (the newest `main` release on 2026-12-15) | `1.7.116 (main, e6f53e1, 2026-12-14)` |
+| main build compared with, pinned (`L4_MAIN_BUILD=115`) | `1.7.115 (main, bf26802, 2026-12-12)` |
 | main build compared with, pinned (`L4_MAIN_BUILD=112`; the L4 Notebook's checker) | `1.6.112 (main, e4f4bf3, 2026-11-18)` |
 | main build compared with, the skill's default minimum (`L4_MAIN_BUILD=98`, no `L4_MAIN`) | `1.6.98 (main, 7689b0d, 2026-10-19)` |
 
-The `l4` on `PATH` when the second round of checks was run answered `dev`, which `check.sh` records no row for.
-The writer was therefore the prerelease archive `l4-unstable-20261213-b21254d-darwin-arm64.tar.gz` from `legalese/prereleases`, its sha256 (2455111112e81efd0f0209d61fb2e662fe5a1e645e58a85f2104634ed58b8405) equal to the one in that release's `SHA256SUMS`, unpacked outside the repository.
+These checks were last run on 2026-12-15, on the files as they are now.
+The writer was the prerelease archive `l4-unstable-20261214-1dc5b9d-darwin-arm64.tar.gz` from `legalese/prereleases`, its sha256 (6ccd315aa51c81a3b493b37c8d7d0b049d6e2e692a6973e769ac16f60effccb9) equal to the one in that release's `SHA256SUMS`, unpacked outside the repository; a `dev` build gets no row from `check.sh`.
 
-**The main slice**, `L4=<the unstable prerelease> ./check.sh` in this folder, against build 115:
+**The main slice**, `L4=<the unstable prerelease> ./check.sh` in this folder, against build 116:
 
 ```
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
@@ -569,7 +568,8 @@ part7-act.l4                                   0         0       0        0     
 TOTAL (2 modules)                              0         0       0        0           |      0         0       0        0
 ```
 
-Exit status 0; it recorded `writer ... clean=true; main-check 1.7.115 ... clean=true`.
+Exit status 0; it recorded `writer ... clean=true; main-check 1.7.116 ... clean=true`.
+Again with `L4_MAIN_BUILD=115`, against build 115: the same three rows, `same` for both modules, exit status 0; `main-check 1.7.115 ... clean=true`.
 Again with `L4_MAIN_BUILD=112`, against build 112: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.112 ... clean=true`.
 Again with `L4_MAIN_BUILD=98` and no `L4_MAIN`, against build 98: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.98 ... clean=true`.
 Build 98 reads both main files the same, so no construct in them needs a later build than 98; the minimum main build for the main slice is not raised above 98 by anything run here, and it was not run on any build earlier than 98 (`compare.py` and the direct runs below include build 98 too).
@@ -589,12 +589,12 @@ Exit status 0; `check.sh` said that the target is unstable, so the main check wa
 That says the modules load and run on both builds, with no error, and nothing about whether the traces come out as intended: `check.sh` does not read the traces' `Expected:` comments.
 The traces are checked in two other ways, and neither is a test that can fail by itself:
 
-- `compare.py`, 78 of 78 (section 7), which shows the slices agree and not that either is right.
+- `compare.py`, 104 of 104 (section 7), which shows the slices agree and not that either is right.
 - Reading the printed result of each trace against its `Expected:` comment, by the assembling session on 2026-12-14: all 26 agree (the 20 that were read first, whose results did not change; K and L, read after s 92 was encoded; and M to P, read after the fixes of the review).
   The files have 10 and 16 traces (`#TRACE` count 10 in `iskandar-para35.l4` and 16 in `part7-act.l4`, in both slices).
   The hand-written `Expected:` comments are the only record of what each trace is meant to give.
 
-Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the eight file and build pairs (the two unstable files, and the two main files on each of builds 98, 112 and 115) exited 0 and printed 10 evaluations (`iskandar-para35.l4`) or 16 (`part7-act.l4`) with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 104 severity lines are `DiagnosticSeverity_Information`, the traces' results.
+Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the ten file and build pairs (the two unstable files, and the two main files on each of builds 98, 112, 115 and 116) exited 0 and printed 10 evaluations (`iskandar-para35.l4`) or 16 (`part7-act.l4`) with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 130 severity lines are `DiagnosticSeverity_Information`, the traces' results.
 
 The traces (the results are the ones printed on 2026-12-14, all as the `Expected:` comments say):
 
@@ -630,14 +630,14 @@ The traces (the results are the ones printed on 2026-12-14, all as the `Expected
 | O | the same after a referral by a judge or the Attorney-General | FULFILLED: a referral is information, so there is no costs order and no costs review (fork 26); no s 96 for the Attorney-General (fork 23) |
 | P | the same after a complaint | the complainant's costs-review, s 96 and judicial-review permissions are open |
 
-**The actor check** (probed on deposit, 2026-12-14, on `unstable-20261213-b21254d`, on copies of `unstable/iskandar-para35.l4`).
+**The actor check** (probed on deposit, 2026-12-14, on `unstable-20261213-b21254d`, and again on 2026-12-15, on copies of `unstable/iskandar-para35.l4` and of the main slice's `iskandar-para35.l4`).
 Every `Step` carries its performer as its first field, `by`, so that a step names its performer twice, once as the party bound and once in the step.
 L4's actor check then rejects a `#TRACE` event in which a party takes another party's step: with the solicitor as the party of an event that is the Council's step, `l4 run` gave one error, `check/regulative-actor-mismatch`, "An actor may only perform its own actions."
-It does not yet check a `MUST` or `MAY` written with fields: with `the solicitor` as the performer in the Council's `MUST`, `l4 run` gave no error and printed the ten trace results.
-A fix is on `l4-ide` branch `feat/actor-check-constructor-actions`: commit `1cec27db3a`, committed at 15:27:57 (+0800) on 2026-12-14, on no remote branch when checked at 15:39 and 15:52.
-It is proposed, not landed.
-Whether it catches the `MUST` case probed above was not tried.
-Until it lands, the performer of a step in a rule is the encoder's word and is not checked.
+On `unstable-20261213-b21254d` it did not check a `MUST` or `MAY` written with fields: with `the solicitor` as the performer in the Council's `MUST` (`refer the complaint to the Chairman`), `l4 run` gave no error and printed the ten trace results.
+legalese/l4-ide#1033, merged into `unstable` on 2026-12-14, added that check, and #1038 (merged the same day) narrowed it to what can be decided.
+On 2026-12-15 the same probe on `unstable-20261214-1dc5b9d` gave `check/regulative-actor-mismatch`, "An actor may only perform its own actions.", and `l4 check` exited 1, while the unchanged files checked with exit 0 and no mismatch.
+The same probe on the main slice gave no error on main builds 98, 112, 115 and 116 (`l4 check`, exit 0), so on `main` the performer of a step in a rule is still the encoder's word.
+Every `Step` here names its performer first, which is the field the check reads as the performer; where a step's first actor field names a different known party from the one bound (an object written first, as in `hire Alice`), the obligation is refused, and that refusal was ruled to stand on 2026-12-14 (the ruling is in legalese/l4-ide#1040, open on 2026-12-15).
 
 ## 10. The `@ref` links
 
