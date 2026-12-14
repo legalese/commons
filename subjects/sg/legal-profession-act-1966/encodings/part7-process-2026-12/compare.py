@@ -11,8 +11,10 @@ rule that recurses down the list, and a build of `main` prints a permission that
 as `PARTY applicant MAY ...` (the list variable) where the unstable build prints the party it belongs to.
 So a clause on the main side whose party is a bare lower-case identifier (not a backticked name) matches
 an unstable clause with the same modal and the same step, whichever party that is. Every such clause is
-counted and reported. Once an event uses one of those permissions, main prints the named parties again
-(NOTES.md, section 7, has the traces that show this). Any other difference is a difference.
+counted and reported. Once an event follows, main prints the named parties again. The limit: for a trace
+that needs the rule, this script checks the count, the modal and the step of those clauses and NOT which
+party holds them. check-display.sh covers that, with probe traces that have an event after the point at
+which main prints the variable. Any other difference is a difference.
 
 check.sh does not do this comparison: a #TRACE prints no assertion line, so the counts it compares never
 move when a trace's outcome does.

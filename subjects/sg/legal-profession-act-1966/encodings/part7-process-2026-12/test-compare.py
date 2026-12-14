@@ -1,6 +1,6 @@
-"""test_compare.py: checks that compare.py's outcome rule accepts the one display difference and nothing wider.
+"""test-compare.py: checks that compare.py's outcome rule accepts the one display difference and nothing wider.
 
-Run from this folder:  python3 -I test_compare.py
+Run from this folder:  python3 -I test-compare.py
 """
 import importlib.util, os, sys
 
