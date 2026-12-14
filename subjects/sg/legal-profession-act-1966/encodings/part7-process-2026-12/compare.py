@@ -6,8 +6,16 @@ Two results count as the same outcome when both are FULFILLED, both name a BREAC
 (party, modal, step) clauses are open, counted with multiplicity. Layout, parentheses, day
 numbers and the twin's pattern variable names are ignored; the clause list is what a reader acts on.
 
-check.sh does not do this: a #TRACE prints no assertion line, so the counts it compares never move
-when a trace's outcome does.
+One display difference is allowed, and nothing wider. twin.py turns `EVERY applicant IN xs ...` into a
+rule that recurses down the list, and a build of `main` prints a permission that has not been used yet
+as `PARTY applicant MAY ...` (the list variable) where the unstable build prints the party it belongs to.
+So a clause on the main side whose party is a bare lower-case identifier (not a backticked name) matches
+an unstable clause with the same modal and the same step, whichever party that is. Every such clause is
+counted and reported. Once an event uses one of those permissions, main prints the named parties again
+(NOTES.md, section 7, has the traces that show this). Any other difference is a difference.
+
+check.sh does not do this comparison: a #TRACE prints no assertion line, so the counts it compares never
+move when a trace's outcome does.
 
 Usage, from this folder (the one that holds `unstable/`):
 
@@ -16,12 +24,15 @@ Usage, from this folder (the one that holds `unstable/`):
 
 that is, `python3 -I compare.py SOURCE TWIN BUILD ...`. A main build must already be in the cache:
 `./fetch-main-l4.sh 112` puts build 112 there and prints its path. For each build it prints how many
-traces gave the same outcome, and shows the first 300 characters of each side for any that did not.
-It exits 1 unless there is at least one trace and every trace gave the same outcome on every build named.
+traces gave the same outcome and how many clauses needed the display rule, and shows the first 300
+characters of each side for any trace that did not agree. It exits 1 unless there is at least one trace
+and every trace gave the same outcome on every build named.
 """
 import collections, os, re, subprocess, sys
 
 CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'l4-main')
+CLAUSE = re.compile(r'PARTY (`[^`]+`|\w+) (MUST|MAY|SHANT) (`[^`]+`|\w+)')
+BARE = re.compile(r"[a-z_][A-Za-z0-9_']*")
 
 def results(binary, path):
     # JL4_LIBRARY_PATH stays unset: the standard library is compiled into each build and matches it.
@@ -35,21 +46,40 @@ def results(binary, path):
         res.append(re.sub(r'\s+', ' ', r.split('\nTrace:')[0].replace('(', ' ').replace(')', ' ')).strip())
     return res
 
-def key(r):
-    c = collections.Counter(re.findall(r'PARTY (`[^`]+`|\w+) (MUST|MAY|SHANT) (`[^`]+`|\w+)', r))
-    return ('BREACH' in r, r == 'FULFILLED', tuple(sorted(c.items())))
+def outcome_same(unstable, main):
+    """(same, n): whether the two printed results have the same outcome, and how many main-side clauses
+    needed the display rule to match (a bare lower-case party matches any party with the same modal and step)."""
+    if ('BREACH' in unstable) != ('BREACH' in main) or (unstable == 'FULFILLED') != (main == 'FULFILLED'):
+        return False, 0
+    cu, cm = collections.Counter(CLAUSE.findall(unstable)), collections.Counter(CLAUSE.findall(main))
+    left_u, left_m = cu - cm, cm - cu
+    if not all(BARE.fullmatch(party) for (party, _, _) in left_m):
+        return False, 0
+    need_u, need_m = collections.Counter(), collections.Counter()
+    for (_, modal, step), n in left_u.items():
+        need_u[(modal, step)] += n
+    for (_, modal, step), n in left_m.items():
+        need_m[(modal, step)] += n
+    if need_u != need_m:
+        return False, 0
+    return True, sum(need_m.values())
 
-if len(sys.argv) < 4:
-    sys.exit(__doc__)
-src, twin, builds = sys.argv[1], sys.argv[2], sys.argv[3:]
-bad = False
-a = results(os.environ.get('L4', 'l4'), src)
-for b in builds:
-    m = results(os.path.join(CACHE, b, 'l4'), twin)
-    same = sum(key(x) == key(y) for x, y in zip(a, m))
-    print(f'{twin} build {b}: {len(a)} unstable, {len(m)} main, {same} same outcome')
-    bad = bad or not (len(a) > 0 and len(a) == len(m) == same)
-    for i, (x, y) in enumerate(zip(a, m)):
-        if key(x) != key(y):
-            print(f'   [{i}] unstable: {x[:300]}\n       main:     {y[:300]}')
-sys.exit(1 if bad else 0)
+if __name__ == '__main__':
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
+    src, twin, builds = sys.argv[1], sys.argv[2], sys.argv[3:]
+    bad = False
+    a = results(os.environ.get('L4', 'l4'), src)
+    for b in builds:
+        m = results(os.path.join(CACHE, b, 'l4'), twin)
+        verdicts = [outcome_same(x, y) for x, y in zip(a, m)]
+        same = sum(ok for ok, _ in verdicts)
+        needed = sum(n for ok, n in verdicts if ok)
+        via = sum(1 for ok, n in verdicts if ok and n)
+        print(f'{twin} build {b}: {len(a)} unstable, {len(m)} main, {same} same outcome'
+              f' ({needed} clause(s) in {via} trace(s) matched through the display rule)')
+        bad = bad or not (len(a) > 0 and len(a) == len(m) == same)
+        for i, (x, y) in enumerate(zip(a, m)):
+            if not verdicts[i][0]:
+                print(f'   [{i}] unstable: {x[:300]}\n       main:     {y[:300]}')
+    sys.exit(1 if bad else 0)

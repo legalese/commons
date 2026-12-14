@@ -2,6 +2,8 @@
 
 Status at 2026-12-14: `draft`.
 No lawyer or other domain expert has read either file against the Act or against the judgment.
+No blind adversarial review of this deposit has run; one is to follow.
+No independent test pass has run; the `Expected:` comments on the traces are the encoder's own.
 Three kinds of claim appear below, and each says which it is.
 **Carried** means it comes from the working notes of the session that wrote the two files, and was not re-checked when this folder was assembled.
 **Verified on deposit** means the assembling session checked it against the text or by running the command named beside it.
@@ -64,7 +66,7 @@ The guide's defaults (section 4), each followed or departed from:
 | the Act alone, with the instruments that set its numbers or dates | departed from for `iskandar-para35.l4`, which is encoded from a judgment's diagram. `part7-act.l4` follows it. |
 | the actors the text names | followed, with one renaming: the Act's "Chairperson" is `the Chairman of the Inquiry Panel`, the diagram's word (fork 20) |
 | a judgment the law hands to someone else, answered conditionally | followed: each body's decision (the direction, the recommendation, the determination, the finding, the order) is a value carried by the step, never decided by the encoding |
-| the Act's own definitions worked out from facts, borrowed terms asked as facts | followed in part: "made within 6 years", "asks for a Tribunal" and "an offence of fraud or dishonesty disclosed" are given as `BOOLEAN` inputs; the Review Committee's grounds for a dismissal direction (s 85(8)(a)) are not modelled at all, and the direction is a value |
+| the Act's own definitions worked out from facts, borrowed terms asked as facts | followed in part: "made within 6 years", "by a judge or the Attorney-General", "asks for a Tribunal" and "an offence of fraud or dishonesty disclosed" are given as `BOOLEAN` inputs; the Review Committee's grounds for a dismissal direction (s 85(8)(a)) are not modelled at all, and the direction is a value |
 | one case is the text's natural unit | followed: one complaint, one solicitor (*Iskandar*'s complaint was against his trial counsel, six advocates and solicitors; trace 1 has one `the solicitor`) |
 | the Act's own terms, each with a plain gloss | partly: terms are the Act's, glosses are in the comments |
 | the operative sections in scope, the machinery out | the process is the Society's machinery for the profession and is in scope; the constitution of the Inquiry Panel and the Tribunal is out |
@@ -105,7 +107,7 @@ The sections were read in the Act's text on 2026-12-14 (verified on deposit): ss
 | 90 | Appointment of Disciplinary Tribunal | encoded | Cited at the same step. The Tribunal is taken as appointed once the Council applies. Not encoded: its composition, term, removal, secretary and remuneration. |
 | 91 | Proceedings and powers of Disciplinary Tribunal | out-of-scope | Rules for hearings, a split decided by the president's decision, oaths, subpoenas, the Penal Code applied to its members: procedure inside the Tribunal, which changes no one else's next step. |
 | 91A | Restriction of judicial review | inert | No judicial review of the Tribunal's acts except under ss 82A, 97 and 98. Not cited. The files draw no judicial review after the Tribunal, which agrees with it and with the last sentence of [34(c)] (verified on deposit). |
-| 92 | Complaint made by Judge, etc., or Attorney-General | deferred | Where a Supreme Court Judge, a Judicial Commissioner, a Senior Judge, an International Judge, the Presiding Judge of the Family Justice Courts or the Presiding Judge of the State Courts, or the Attorney-General, refers information to the Society, "every reference in this Part to a person who made the complaint includes a reference to the Attorney-General" (s 92(1)). Not encoded. `part7-act.l4` reads every referral as having no complainant, which s 92(1) qualifies for a referral by a judge or the Attorney-General (finding 3, open question 1). |
+| 92 | Complaint made by Judge, etc., or Attorney-General | encoded | In `part7-act.l4` only. Where a Supreme Court Judge, a Judicial Commissioner, a Senior Judge, an International Judge, the Presiding Judge of the Family Justice Courts or the Presiding Judge of the State Courts, or the Attorney-General, refers information to the Society, "every reference in this Part to a person who made the complaint includes a reference to the Attorney-General" (s 92(1)). `How the matter began` has one value for a referral by a judge or the Attorney-General and another for one by the Director of Legal Services or the Institute, and `an authority refers information` takes `by a judge or the Attorney-General` as its first input (whether the referrer is one of s 92(2)'s office holders is that input). In s 97, `who may apply under section 97` and `an order the Judge may make under section 97` put the Attorney-General in the complainant's place after the first kind (fork 3); s 92 is read as not reaching s 96 (fork 23). Not encoded: the other places where Part 7 says "the person who made the complaint" (for instance ss 85(19A), 96(5) and 97(5)), which the files do not give the Attorney-General (fork 24). |
 | 93 | Findings of Disciplinary Tribunal | encoded | (1) the three determinations, with the Tribunal unable to give a warning ((1)(b)(ii) says "reprimanded"). Not encoded: (2) and (2A) costs orders, (2B), (3) the six-month direction, (4) to (6) the report and its publication. |
 | 94 | Society to apply to court if cause of sufficient gravity exists | encoded | (1) the Society applies after a finding of cause; (2) no further action after a finding of no cause; (3) and (3A) the Council agrees (and reprimands, penalises or orders remedial measures) or disagrees (and applies); (3A)(b) the failure to comply. Not encoded: (3B) the cap, (4) informing the parties of the Tribunal's determination and the Council's decision, the amounts. |
 | 94A | Society to apply to court for cases involving fraud or dishonesty, or under section 33 | encoded | In `part7-act.l4` only (the diagram has no conviction route): (1), (1A), (1B). Not encoded: (2) the wait for an appeal against the conviction, (3). |
@@ -127,8 +129,8 @@ The sections were read in the Act's text on 2026-12-14 (verified on deposit): ss
 | 105 | Provisions as to evidence | out-of-scope | The status of English professional publications as evidence, and affidavit evidence before a Tribunal. |
 | 106 | No action in absence of bad faith | inert | An immunity of the Attorney-General, the Society, the Council, the committees and the Tribunal. No step turns on it. |
 
-**Counts by disposition (36 rows):** encoded 13 (ss 85, 86, 87, 88, 89, 90, 93, 94, 94A, 95, 96, 97, 98); inert 5 (ss 81A, 82, 91A, 97A, 106); deferred 1 (s 92); out-of-scope 17 (ss 82A, 82B, 83, 83A, 84, 91, 98A, 99, 100, 101, 102, 102A, 102B, 102C, 103, 104, 105).
-Row 92 is deferred because the section bears on a reading `part7-act.l4` takes (finding 3), not because it was set aside.
+**Counts by disposition (36 rows):** encoded 14 (ss 85, 86, 87, 88, 89, 90, 92, 93, 94, 94A, 95, 96, 97, 98); inert 5 (ss 81A, 82, 91A, 97A, 106); deferred 0; out-of-scope 17 (ss 82A, 82B, 83, 83A, 84, 91, 98A, 99, 100, 101, 102, 102A, 102B, 102C, 103, 104, 105).
+No row is deferred.
 
 ## 4. Fork register
 
@@ -149,9 +151,12 @@ The register is not a ruling on any of them.
    Section 94(2) says no further action is needed on a no-cause determination unless the court directs it, and s 94(3) covers only s 93(1)(b).
    Taken: the diagram twin follows [34(c)]; the Act twin follows s 94(2) and (3), so only the three s 97 permissions remain.
    Whether the diagram's lines really join box 22 to boxes 29 and 30 is not clear from the raster; [34(c)] decides it (notes).
-3. **Who may apply under ss 96 and 97 when there is no complainant** (file).
-   Taken in `part7-act.l4`: a matter begun on the Council's own motion or by a referral has no complainant, so there is no s 96 application and no s 97 application by a complainant, and no judicial review by one.
-   Not taken: s 92(1) for a referral by a judge or the Attorney-General (finding 3).
+3. **Who may apply under ss 96 and 97 when there is no complaint** (file).
+   Taken in `part7-act.l4`: after a complaint, the complainant, the solicitor and the Council may apply under s 97.
+   After a referral by a judge or the Attorney-General, the Attorney-General takes the complainant's place in s 97 (s 92(1)), and may be directed to apply to the C3J under s 97(4)(b)(i).
+   After a referral by the Director of Legal Services or the Institute, or on the Council's own motion, there is no complainant, and only the solicitor and the Council may apply.
+   The complainant's s 96 application (fork 23) and judicial review (fork 22) exist only after a complaint.
+   Not taken: no Attorney-General in s 97 (a referral has no complainant); the Attorney-General in s 97 after every referral by an authority.
    In `iskandar-para35.l4` every matter has a complainant.
 4. **The s 96 scope** (file).
    Taken: s 96(1)(b) lists "a warning, reprimanded or ordered to pay a penalty", so a determination of remedial measures alone gives the complainant no s 96 application.
@@ -241,8 +246,8 @@ The register is not a ruling on any of them.
     The Act says "Chairperson", and ss 85(6), (8A) and (10) let the Deputy Chairperson act in the same way.
     One participant stands for both.
 21. **Who `the solicitor` is.**
-    `part7-act.l4` says `the solicitor` is the Act's "regulated legal practitioner".
-    The definition in s 2(1) is wider: an advocate and solicitor, a regulated foreign lawyer or, "except as otherwise expressly provided", a lawyer (NP) with a provisional practising certificate (verified on deposit); s 81A takes the last out for Part 7, and s 83(3) puts practice trainees and those lawyers (NP) under "the same jurisdiction ... under this Part", with modifications.
+    `part7-act.l4` says `the solicitor` stands for the Act's "regulated legal practitioner" in the case the file follows, an advocate and solicitor, and that s 2(1) defines the term more widely.
+    That is so: s 2(1) gives it a wider meaning, an advocate and solicitor, a regulated foreign lawyer or, "except as otherwise expressly provided", a lawyer (NP) with a provisional practising certificate (verified on deposit); s 81A takes the last out for Part 7, and s 83(3) puts practice trainees and those lawyers (NP) under "the same jurisdiction ... under this Part", with modifications.
     The files model an advocate and solicitor, and, in s 94A(1B) only, a lawyer (NP) with a provisional practising certificate.
 22. **A dismissal by the Review Committee gives the complainant leave to apply for judicial review** (file, [34(a)]) **and so does the Council's determination, for the complainant and for the solicitor** ([34(b)]).
     No section of Part 7 gives these; s 91A restricts judicial review of the Tribunal only.
@@ -250,6 +255,18 @@ The register is not a ruling on any of them.
     The period for leave is in the Rules of Court and was not looked up.
     The solicitor's is offered only after a sanction, never after "no formal investigation necessary" (in both files), although [34(b)] says only that "a complainant or solicitor" may seek it "concurrently" with the s 96 application.
     Not taken: leaving them out of the Act twin because the Act does not mention them; offering the solicitor's after every Council determination.
+
+**E. Readings of s 92 in `part7-act.l4`**
+
+23. **Section 92 does not reach s 96** (file).
+    Section 92(1) makes the Attorney-General "a person who made the complaint" in "every reference in this Part to a person who made the complaint".
+    Sections 97(1) and 97(4)(b)(i) use those words.
+    Section 96(1) says "Where a person has made a complaint to the Society", and the file reads s 92 as not reaching it, so a referral gets no s 96 application, whoever referred.
+    Not taken: s 92 reaches s 96, so that the Attorney-General may apply to a Judge under s 96 after a referral by a judge or the Attorney-General, where the Council determines that no formal investigation is necessary or imposes a warning, reprimand or penalty.
+24. **The Attorney-General takes the complainant's place only in s 97** (noticed).
+    The files put the Attorney-General in the complainant's place in the s 97 application and the s 97(4)(b)(i) direction (trace K).
+    They do not give the Attorney-General the other things Part 7 says of "the person who made the complaint": the costs review under s 85(19A) (`the complainant may challenge costs` is the complainant's after every kind of start), the conduct of proceedings under ss 96(5) and 97(5), and the judicial-review steps, which come from [34] and not from a section of Part 7.
+    Not taken: the Attorney-General in each of them.
 
 ## 5. Findings: what the Act turns out to say
 
@@ -279,13 +296,12 @@ The register is not a ruling on any of them.
    - A LawPlain search of judgments found no case on the point (carried; not checked further against case law).
 
    Status: a reading of the text with no explanation found.
-3. **Section 92 bears on a reading in `part7-act.l4`** (noticed on deposit, verified against `LPA1966.txt`).
-   The file says (line 89 of `unstable/part7-act.l4`) that "a matter begun any other way has no complainant", and so switches off a complainant's s 96 and s 97 applications, the s 97(4)(b)(i) direction to the complainant and the complainant's judicial review, for every referral and for the Council's own motion.
+3. **Section 92 and the person who made the complaint** (verified against `LPA1966.txt`; the readings are forks 3, 23 and 24).
    Section 92(1) says that where a judge named in s 92(2) or the Attorney-General refers information to the Society, "every reference in this Part to a person who made the complaint includes a reference to the Attorney-General".
-   Sections 97(1) and 97(4)(b)(i) use that exact phrase, "the person who made the complaint", so on their words s 92 reaches them: for those referrals the Attorney-General would have the s 97 application and could be directed to apply to the C3J (ss 97(5) and (6) give that person the conduct and the one-month period).
-   Section 96(1) is worded "Where a person has made a complaint to the Society", not as "a person who made the complaint", so whether s 92 reaches s 96 is itself a reading.
-   For a referral by the Director of Legal Services or the Institute, and for the Council's own motion, s 92 does not apply, and the file's reading stands.
-   Neither file encodes s 92, and the `.l4` files are as received; the section is `deferred` in the coverage table.
+   Sections 97(1) and 97(4)(b)(i) use that phrase, so on their words s 92 reaches them: after such a referral the Attorney-General may apply under s 97 and may be directed to apply to the C3J (ss 97(5) and (6) give that person the conduct and the one-month period).
+   Section 96(1) is worded "Where a person has made a complaint to the Society", so whether s 92 reaches s 96 is a reading (fork 23).
+   For a referral by the Director of Legal Services or the Institute, and for the Council's own motion, s 92 does not apply.
+   `part7-act.l4` encodes these readings, and traces K and L pin them (section 9).
 4. **January 2021 and now** (notes; markers re-read on deposit).
    For an advocate and solicitor the markers on ss 85 to 98A show no amendment since January 2021 that changes who acts next.
    The markers on those sections after that date sit on:
@@ -395,11 +411,53 @@ The deposit holds the same two encodings twice, in two dialects, the way a unive
   On 2026-12-14 the command above printed `regeneration identical`.
 - **The slices give the same outcomes.** `python3 -I compare.py unstable/<file> <file> 112 115` runs the source on the unstable `l4` and the twin on each named `main` build and compares every trace's outcome, which is FULFILLED, or a breach, or the list of (party, modal, step) clauses still open, counted with multiplicity.
   It ignores layout, day numbers and the twin's pattern-variable names, so it is a comparison of what a reader would act on, not of the whole printed result.
-  On 2026-12-14: both files, builds 112 and 115, 10 traces each, 10 of 10 the same outcome in all four runs (40 of 40).
+  It allows one display difference and nothing wider (next bullet), and says how many clauses needed it.
+  On 2026-12-14: `iskandar-para35.l4`, builds 112 and 115: 10 unstable, 10 main, 10 same outcome, 0 clauses through the display rule, in each.
+  `part7-act.l4`, builds 112 and 115: 12 unstable, 12 main, 12 same outcome, 5 clauses in 2 traces through the display rule, in each.
+  That is 44 of 44.
   `check.sh` cannot see this, because a trace prints no assertion line and so no count moves.
+- **A display difference between the slices.**
+  A `main` build prints a permission that nothing has used yet as `PARTY applicant MAY ...`, the list variable of `twin.py`'s recursion, where the unstable build prints the party it belongs to.
+  It shows in the two traces that end at the Tribunal's determination, K and L of `part7-act.l4`, and in no other.
+  In every trace with an event after the determination (F and G, and the probe traces below) the two builds list the same named parties.
+  `compare.py` therefore accepts a clause on the main side whose party is a bare lower-case identifier (not a backticked name) against an unstable clause with the same modal and the same step, whichever party that is, and prints how many clauses it matched this way.
+  Any other difference makes it exit 1.
+  `test_compare.py` pins that rule with 14 cases (`python3 -I test_compare.py`: 14 of 14 as expected).
+  The evidence that the difference is display only is three traces added to a scratch copy of `unstable/part7-act.l4`, which was then run through `twin.py` and on the unstable build and on main builds 112 and 115 (nothing from the probe is deposited):
+
+  ```
+  -- M1. Trace K, then the Attorney-General uses the s 97 permission.
+  #TRACE `an authority refers information` TRUE TRUE AT (YMD 2025 5 1) WITH
+      AT (YMD 2025 5 10)  PARTY `the Council` DOES `apply for the appointment of a Disciplinary Tribunal` `the Council`
+      AT (YMD 2025 9 1)   PARTY `the Disciplinary Tribunal` DOES `record findings and determine` `the Disciplinary Tribunal` `no cause of sufficient gravity for disciplinary action exists`
+      AT (YMD 2025 9 5)   PARTY `the Attorney-General` DOES `apply under section 97` `the Attorney-General`
+
+  -- M2. Trace K, then a complainant, who does not exist after a referral, applies.
+  (the same three lines, with the last event: PARTY `the complainant` DOES `apply under section 97` `the complainant`)
+
+  -- M3. Trace L (a referral by the Director of Legal Services), then a complainant applies.
+  (the same, with `an authority refers information` FALSE TRUE and the last event as in M2)
+  ```
+
+  | trace | s 97 permissions open, unstable | main 112 | main 115 |
+  | --- | --- | --- | --- |
+  | K (in the file; no event after the determination) | the Attorney-General, the solicitor, the Council | `applicant`, three times | `applicant`, three times |
+  | L (in the file; no event after the determination) | the solicitor, the Council | `applicant`, twice | `applicant`, twice |
+  | M1: K, then the Attorney-General applies | the solicitor, the Council | the solicitor, the Council | the solicitor, the Council |
+  | M2: K, then a complainant applies (the event does not count: there is none) | the Attorney-General, the solicitor, the Council | the same, named | the same, named |
+  | M3: L, then a complainant applies | the solicitor, the Council | the same, named | the same, named |
+
+  The other open clauses (the Judge's duties to order on each application) are the same on all three builds in all five rows.
+  `compare.py` on the probe file: 15 unstable, 15 main, 15 same outcome on each build, with the same 5 clauses in 2 traces through the display rule.
+  With the Tribunal's finding removed from M3 in the twin, `compare.py` reported a difference in that trace and exited 1.
 - **Provenance of the scripts.** `check.sh` and `fetch-main-l4.sh` are copies of the `encoding-a-subject` skill's `assets/` in `legalese/l4-ide` as of 2026-12-14 (`check.sh`'s last change there is commit `d3d834292c`).
   This repository's own copy of the skill is older and has no `checked_with` recording in its `check.sh`, which is why the l4-ide copies are used.
-  `twin.py` and `compare.py` were written by the encoding session and edited on deposit: the paths in their docstrings are the deposited layout; `twin.py`'s GENERATED header names `unstable/<file>`, relative to the folder the main slice is in; `compare.py` reads the main builds from the cache `fetch-main-l4.sh` fills, takes the unstable `l4` from `$L4` or `PATH`, leaves `JL4_LIBRARY_PATH` unset, and exits 1 unless there is at least one trace and all agree.
+  `twin.py` and `compare.py` were written by the encoding session and edited on deposit: the paths in their docstrings are the deposited layout; `twin.py`'s GENERATED header names `unstable/<file>`, relative to the folder the main slice is in; `compare.py` reads the main builds from the cache `fetch-main-l4.sh` fills, takes the unstable `l4` from `$L4` or `PATH`, leaves `JL4_LIBRARY_PATH` unset, applies the display rule above, and exits 1 unless there is at least one trace and all agree; `test_compare.py` is the test of that rule, written on deposit.
+- **Two known issues with the layout** (decided by Claude 2026-12-14, pending Meng's review).
+  1. It departs from `docs/directory-conventions.md` section 6, which keeps generated artifacts under a row's `projections/` and authored files at its top.
+     Here the generated main slice sits at the row's top, and the authored source sits in `unstable/`, a row inside a row with its own `encoding.json`; section 4.1's row grammar does not mention a sub-row.
+     The reason for the placement, carried from the brief and not tested here: `open_from_commons` and the L4 Notebook find a main encoding at the row's top.
+  2. The MCP index, `.github/mcp-index/build-index.mjs` (read, not run), files `unstable/*.l4` under the same row as the files above, so each rule is indexed twice, and it does not read `unstable/encoding.json`.
 
 ## 8. Comments in the files that are out of date
 
@@ -407,18 +465,17 @@ The `.l4` files are as received, and these comments are in both slices (the main
 They are listed so that a reader does not take them as claims about this folder.
 The line numbers are those of the files in `unstable/`; for the main slice, add 5 for a line above the `EVERY` rule.
 
-- Both files: "written for and checked with the unstable l4 (unstable-20261213-b21254d); not run on a main build" (line 26 of `iskandar-para35.l4`, line 31 of `part7-act.l4`).
-  The main slice was run on main builds 112 and 115 (section 9).
-- `iskandar-para35.l4` line 8: "Comparing the two is a separate step, not done here".
-  `part7-act.l4` is that comparison.
-- `iskandar-para35.l4` line 7 names Acts 25 and 33 of 2021 and Act 37 of 2023 as having amended Part 7 since; `part7-act.l4` line 17 names Acts 25 and 33 of 2021.
+- `iskandar-para35.l4` line 7: "Acts 25 and 33 of 2021 and Act 37 of 2023 have amended Part 7 since".
   The markers on ss 85 to 98A also show Act 23 of 2022 (finding 4).
+- `part7-act.l4` lines 16 to 22 give the amending Acts since January 2021 as: Act 25 of 2021 and Act 33 of 2021, and "Act 23 of 2022 (from 1 December 2022) and Act 37 of 2023 (from 17 July 2024) amend parts of s 94A and s 98".
+  That is loose.
+  Verified on deposit against the markers: Act 23 of 2022 sits on s 94A(3) and s 98A, not s 98; Act 37 of 2023 sits on s 94A(1B) and (2) and on s 98A from 17 April 2025, and on s 98 from both 17 April 2025 (most lines) and 17 July 2024 (s 98(1)(a)(i) and the deletion of s 98(10)).
+  The conclusion the comment draws, that none of them changes who acts next, is unaffected for an advocate and solicitor (finding 4).
 - Both files, in the "WHO TAKES EACH STEP" comment: "the fix is on branch feat/actor-check-constructor-actions, proposed, not landed".
   When first checked on 2026-12-14, the branch's tip and `origin/unstable` in the `l4-ide` checkout were the same commit (`7c8a28c41b`), and the change was uncommitted in the branch's worktree.
   When checked again at 15:39 (+0800) the same day, the branch had one commit of its own, `1cec27db3a` ("typecheck: compare party and performer for an obligation whose action is a constructor with fields", committed 15:27:57 +0800), on no remote branch, with a clean worktree.
+  At 15:52 the same day it was unchanged: that one commit, on no remote branch, and not in `origin/unstable`.
   So the comment was not true when the files were written and is true now, as far as that goes: the fix is committed in that repository, not pushed, not landed.
-- `part7-act.l4` line 22: `"the solicitor" is the Act's "regulated legal practitioner"` (fork 21).
-- `part7-act.l4` line 89: "a matter begun any other way has no complainant" (finding 3).
 
 ## 9. What was run
 
@@ -431,7 +488,10 @@ The builds, by `l4 --version`:
 | main build compared with, default | `1.7.115 (main, bf26802, 2026-12-12)` |
 | main build compared with, pinned (`L4_MAIN_BUILD=112`; the L4 Notebook's checker) | `1.6.112 (main, e4f4bf3, 2026-11-18)` |
 
-**The main slice**, `L4=$(which l4) ./check.sh` in this folder, against build 115:
+The `l4` on `PATH` when the second round of checks was run answered `dev`, which `check.sh` records no row for.
+The writer was therefore the prerelease archive `l4-unstable-20261213-b21254d-darwin-arm64.tar.gz` from `legalese/prereleases`, its sha256 (2455111112e81efd0f0209d61fb2e662fe5a1e645e58a85f2104634ed58b8405) equal to the one in that release's `SHA256SUMS`, unpacked outside the repository.
+
+**The main slice**, `L4=<the unstable prerelease> ./check.sh` in this folder, against build 115:
 
 ```
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
@@ -443,7 +503,7 @@ TOTAL (2 modules)                              0         0       0        0     
 Exit status 0; it recorded `writer ... clean=true; main-check 1.7.115 ... clean=true`.
 Again with `L4_MAIN_BUILD=112`, against build 112: the same three rows, `same` for both modules, exit status 0; `main-check 1.6.112 ... clean=true`.
 
-**The unstable slice**, `L4=$(which l4) L4_TARGET=unstable ../check.sh .` in `unstable/`:
+**The unstable slice**, `L4=<the unstable prerelease> L4_TARGET=unstable ../check.sh .` in `unstable/`:
 
 ```
 module                                    errors satisfied  failed  refused  expected
@@ -458,12 +518,12 @@ Exit status 0; `check.sh` said that the target is unstable, so the main check wa
 That says the modules load and run on both builds, with no error, and nothing about whether the traces come out as intended: `check.sh` does not read the traces' `Expected:` comments.
 The traces are checked in two other ways, and neither is a test that can fail by itself:
 
-- `compare.py`, 40 of 40 (section 7), which shows the slices agree and not that either is right.
-- Reading the printed result of each trace against its `Expected:` comment, once, by the assembling session on 2026-12-14: all 20 agree.
-  The files have 10 traces each (`#TRACE` count 10 and 10, in both slices).
+- `compare.py`, 44 of 44 (section 7), which shows the slices agree and not that either is right.
+- Reading the printed result of each trace against its `Expected:` comment, once, by the assembling session on 2026-12-14: all 22 agree (the 20 that were read before s 92 was encoded, whose results did not change, and the two new ones, K and L).
+  The files have 10 and 12 traces (`#TRACE` count 10 in `iskandar-para35.l4` and 12 in `part7-act.l4`, in both slices).
   The hand-written `Expected:` comments are the only record of what each trace is meant to give.
 
-Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the six file and build pairs (the two unstable files, and the two main files on each of builds 112 and 115) exited 0 and printed 10 evaluations with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 60 severity lines are `DiagnosticSeverity_Information`, the traces' results.
+Run directly (`l4 run` with `JL4_LIBRARY_PATH` unset), each of the six file and build pairs (the two unstable files, and the two main files on each of builds 112 and 115) exited 0 and printed 10 evaluations (`iskandar-para35.l4`) or 12 (`part7-act.l4`) with 0 `DiagnosticSeverity_Error` and 0 `DiagnosticSeverity_Warning`; all 66 severity lines are `DiagnosticSeverity_Information`, the traces' results.
 
 The traces (the results are the ones printed on 2026-12-14, all as the `Expected:` comments say):
 
@@ -485,19 +545,21 @@ The traces (the results are the ones printed on 2026-12-14, all as the `Expected
 | A | the same events as trace 1, under the Act | the complainant's judicial-review permission is open |
 | B | the Council's own motion | FULFILLED (no complainant, so nothing complainant-side) |
 | C | a complaint after 6 years, with the court's permission | the Chairman's duty to constitute a Review Committee is open |
-| D | the Attorney-General refers and asks for a Tribunal; cause found | FULFILLED, with no committee at all |
+| D | a judge or the Attorney-General refers and asks for a Tribunal; cause found | FULFILLED, with no committee at all |
 | E | remedial measures alone from the Council; the solicitor misses the 90 days | the Council may sanction the failure; both judicial-review permissions are open; no s 96 or s 95 |
 | F | the Tribunal finds no cause | the three s 97 permissions only; a Council response does not count |
 | G | the Tribunal orders remedial measures and a reprimand; the Council agrees, orders 60 days; the solicitor misses them | the Council must sanction the failure; the three s 97 permissions are open; no s 95 |
 | H | a lawyer (NP) with a provisional practising certificate convicted under s 33 | FULFILLED |
 | I | an advocate and solicitor convicted under s 33 | both sides of the either-or are open: the Society may apply, or the Attorney-General may ask |
 | J | the Attorney-General asks; the Society applies; the court decides | FULFILLED |
+| K | s 92(1): a judge refers and asks for a Tribunal; no cause found | the Attorney-General, the solicitor and the Council may each apply to a Judge under s 97; nothing for the complainant (there is none), and no Council response (s 94(2)) |
+| L | the same, referred by the Director of Legal Services | only the solicitor and the Council may apply under s 97 |
 
 **The actor check** (probed on deposit, 2026-12-14, on `unstable-20261213-b21254d`, on copies of `unstable/iskandar-para35.l4`).
 Every `Step` carries its performer as its first field, `by`, so that a step names its performer twice, once as the party bound and once in the step.
 L4's actor check then rejects a `#TRACE` event in which a party takes another party's step: with the solicitor as the party of an event that is the Council's step, `l4 run` gave one error, `check/regulative-actor-mismatch`, "An actor may only perform its own actions."
 It does not yet check a `MUST` or `MAY` written with fields: with `the solicitor` as the performer in the Council's `MUST`, `l4 run` gave no error and printed the ten trace results.
-A fix is on `l4-ide` branch `feat/actor-check-constructor-actions`: commit `1cec27db3a`, committed at 15:27:57 (+0800) on 2026-12-14, on no remote branch when checked at 15:39.
+A fix is on `l4-ide` branch `feat/actor-check-constructor-actions`: commit `1cec27db3a`, committed at 15:27:57 (+0800) on 2026-12-14, on no remote branch when checked at 15:39 and 15:52.
 It is proposed, not landed.
 Whether it catches the `MUST` case probed above was not tried.
 Until it lands, the performer of a step in a rule is the encoder's word and is not checked.
@@ -512,8 +574,9 @@ Subsection citations appear only in comments.
 
 ## 11. Open questions for a domain expert
 
-1. **Section 92.** Where a judge or the Attorney-General refers information, does the Attorney-General have the complainant's remedies under ss 96 and 97 (and conduct under ss 96(5) and 97(5))?
-   Does a referral by the Director of Legal Services or the Institute leave nobody with them?
+1. **Section 92 and section 96.** Does s 92(1) reach s 96(1), which says "Where a person has made a complaint to the Society" (the file reads not; fork 23)?
+   Does the Attorney-General take the complainant's place in the other places Part 7 says "the person who made the complaint", such as ss 85(19A), 96(5) and 97(5) (fork 24)?
+   Does a referral by the Director of Legal Services or the Institute leave nobody with a complainant's remedies?
 2. **Section 96(1)(b) and remedial measures.** Is the omission of remedial measures a drafting gap or meant?
    Is there another route for a complainant aggrieved by a remedial-measures-only determination (judicial review)?
    Was it noticed in the review the Ministry announced in 2021 and 2023?
@@ -536,7 +599,8 @@ Subsection citations appear only in comments.
 ## 12. Before anyone relies on this
 
 - A domain expert reads both files against the Act, section by section (the HG1 review), and rules on the forks and the questions above.
-- Section 92 is resolved, and `part7-act.l4` corrected or the reading recorded.
+- The readings of s 92 (forks 3, 23 and 24) are ruled on.
+- A blind adversarial review of the deposit runs (none has), and an independent test pass (none has).
 - An independent author writes expectations for the traces from the Act before reading the files, as the `encoding-a-subject` skill recommends (none is recorded in this folder); the `Expected:` comments here are the encoder's own.
 - The actor-check fix lands and the files are re-run, so that a wrong performer in a `MUST` is caught.
 - A text of the Act as it stood in January 2021 is deposited, if the diagram twin's date is to be tested against it.
