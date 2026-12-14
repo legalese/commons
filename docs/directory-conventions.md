@@ -446,6 +446,9 @@ The ruling is also recorded on the pull request that proposed this section (lega
 1. *Is a pointed source an equal row beside a vendored one, or second-class because its text can change under a fetch?*
    **Equal row**, as encodings are (section 4.4).
    The commit pin and `text_sha256` mean the text cannot change silently; the risk that remains is the mirror disappearing (deletion or a force-push), so a vendored copy is kept as a fallback for any source that a published result depends on.
+   **Pointing is not required** (Meng, 2026-12-14, by voice): a source is never converted to a pointer just to save space.
+   Where the remote text is unavailable, or suspect in any way, the source stays a local, vendored copy, and that is a normal row, not a lesser one.
+   "Suspect" includes a mirror whose text differs from the deposit, as the footnotes of BGB sections 187, 188 and 204 do in the pilot.
 2. *Should `text_sha256` be over the view's text or over the mirror's file?*
    **Over the view's text**, as this draft has it.
    The quotations are checked against that text, and the mirror's file is already pinned by `blob`.
