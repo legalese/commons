@@ -320,12 +320,13 @@ The register is not a ruling on any of them.
     The open "disagrees and applies to the C3J" branch would begin a second s 98 application after the C3J has decided.
     Taken: not restructured.
     The reason is not that L4 cannot discharge the duty.
-    An `ROR` can: the reviewer's probe (a scratch file, not deposited) writes the s 97 branch under both sides of an `ROR`, and on a set-aside the result is FULFILLED on the unstable build and on main builds 98 and 115, with the Council's duty coming back if the Judge leaves the determination standing.
-    But an `ROR` ends the other branch on the first act of either branch.
-    Here the Council's response and the s 97 applications run side by side in law (the court calls the arrangement anomalous and overlapping, [25] and [33]), so an `ROR` written the simple way would end everyone's s 97 permissions as soon as the Council responds, or end the Council's duty as soon as anyone applies.
-    The probe avoids that for one applicant by writing the s 97 branch twice; the deposit has three applicants and a rehearing loop, and `twin.py` would have to carry an `ROR` through its `EVERY` rewrite, so this is a restructuring and not a patch.
+    An `ROR` can: the reviewer's first probe (`ror/ror-probe.l4`, a scratch file, not deposited) writes the s 97 branch once under each side of an `ROR`, for one applicant (on the left under the Council's response, on the right as the side itself, with the Council's response required again if the Judge leaves the determination standing), and on a set-aside the result is FULFILLED on a dev build and on main builds 98 and 115.
+    But an `ROR` ends as soon as either side is fulfilled, and drops whatever is still pending on the other side.
+    The reviewer's second probe (`ror3/ror-first-act.l4`, not deposited) takes the Council's response and the s 97 application as the two sides and gives the same results on a dev build and on main 98, 112 and 115: both sides stay open while either acts, and once the Council's side is completed the result is FULFILLED, with the Judge's pending duty to decide the solicitor's application dropped.
+    So the Council's response and the s 97 applications written as an `ROR` would end the matter when either side finished, dropping a pending s 97 application and the Judge's duty to decide it, or the Council's pending response, where the Act keeps both alive (the court calls the arrangement anomalous and overlapping, [25] and [33]).
+    The deposit has three applicants and a rehearing loop, and `twin.py` would have to carry an `ROR` through its `EVERY` rewrite, so a restructuring on the first probe's lines is not a patch.
     Not taken: that restructuring.
-    A candidate L4 feature: a duty that ends on one particular later event, here a set-aside under s 97(4)(b)(ii), which `ROR` does not give.
+    A candidate L4 feature: a duty that ends on one particular later event, here a set-aside under s 97(4)(b)(ii), which `ROR` does not give, because an `ROR` ends on either side's completion and drops what is pending on the other side.
     The limit is recorded in a comment at each rule in both files and here.
     The same limit is in `iskandar-para35.l4`, with a comment at each rule; its trace 4 has the Council respond before the set-aside, so no trace of that file shows it, and trace M is the one that does.
 
@@ -672,7 +673,7 @@ Subsection citations appear only in comments.
 12. **Since 1 October 2026.** The deposited text was retrieved on 2026-10-01 and is the version in force from 17 April 2025.
     Has the Ministry's review of the disciplinary framework produced legislation since?
 13. **A set-aside under s 97(4)(b)(ii).** Once a Judge has set a Tribunal's determination aside, does the Council have anything left to respond to under ss 94(3) and (3A), and may the other parties' unused s 97 applications on it still be made (fork 29)?
-    An `ROR` would discharge the Council's duty but ends the other branch on the first act of either, and the response and the s 97 applications run side by side; what is missing from L4 is a duty that ends on one particular later event, here a set-aside.
+    An `ROR` would discharge the Council's duty, but it ends as soon as either side is fulfilled and drops what is still pending on the other side, and the Act keeps the Council's response and the s 97 applications both alive; what is missing from L4 is a duty that ends on one particular later event, here a set-aside.
 14. **Penalty for failing to comply, and publication.** Is it intended that a penalty for failing to comply with remedial measures (ss 88(1A)(b)(iii), 94(3A)(b)(ii)) has no s 95 route and is not gazetted (finding 6), and does s 88(6)'s reference to an application "under section 97(1)" mean s 96(1) (finding 7)?
 
 ## 12. Before anyone relies on this
