@@ -2,7 +2,7 @@
 
 Status at 2026-12-14: `draft`.
 No lawyer or other domain expert has read either file against the Act or against the judgment.
-One blind adversarial review has run, the review of 2026-12-14, of the state whose source files have sha256 prefixes 932acbbc4004 (unstable/iskandar-para35.l4) and a68907cb361d (unstable/part7-act.l4); this state answers its findings and has not itself been reviewed.
+One blind adversarial review has run, the review of 2026-12-14, of the state whose source files have sha256 prefixes 932acbbc4004 (unstable/iskandar-para35.l4) and a68907cb361d (unstable/part7-act.l4); the same reviewer then checked the fixes twice on the same day and closed every finding; the last change, to the wording of the reason in fork 29, was checked by the encoding session against that reviewer's own probe.
 The reviewer wrote expectations for nine situations from the Act before opening the files, and compared them with the traces; no independent test file was written, and the `Expected:` comments on the traces are the encoder's own.
 Three kinds of claim appear below, and each says which it is.
 **Carried** means it comes from the working notes of the session that wrote the two files, and was not re-checked when this folder was assembled.
@@ -680,7 +680,7 @@ Subsection citations appear only in comments.
 
 - A domain expert reads both files against the Act, section by section (the HG1 review), and rules on the forks and the questions above.
 - The readings of s 92 (forks 3 and 23 to 26) are ruled on, and so are forks 27 to 29.
-- This state is reviewed (it has not been), and an independent author writes a test file (none has).
+- An independent author writes a test file (none has); the review so far is the one blind review and its two checks of the fixes (section at the top).
 - An independent author writes expectations for the traces from the Act before reading the files, as the `encoding-a-subject` skill recommends (none is recorded in this folder); the `Expected:` comments here are the encoder's own.
 - The actor-check fix lands and the files are re-run, so that a wrong performer in a `MUST` is caught.
 - A text of the Act as it stood in January 2021 is deposited, if the diagram twin's date is to be tested against it.
