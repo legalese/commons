@@ -13,9 +13,9 @@
 # file; if a probe trace needed the rule too, the numbers would be higher and this script fails.
 # Nothing is written outside a temporary directory.
 #
-#   P1  trace K, then the Attorney-General applies under s 97
-#   P2  trace K, then a complainant (there is none after a referral) applies
-#   P3  trace L (a referral by the Director of Legal Services), then a complainant applies
+#   X1  trace K, then the Attorney-General applies under s 97
+#   X2  trace K, then a complainant (there is none after a referral) applies
+#   X3  trace L (a referral by the Director of Legal Services), then a complainant applies
 #
 # Usage, from this folder:   L4=/path/to/an/unstable/l4 ./check-display.sh
 # Needs the main builds in the cache (./fetch-main-l4.sh 112 and 115); BUILDS="98 112 115" names others
@@ -32,19 +32,19 @@ cp "$HERE/unstable/part7-act.l4" "$tmp/unstable/part7-act.l4"
 base="$(grep -c '^#TRACE' "$HERE/unstable/part7-act.l4")"
 cat >> "$tmp/unstable/part7-act.l4" <<'EOF'
 
--- P1. Trace K, then the Attorney-General uses the s 97 permission.
+-- X1. Trace K, then the Attorney-General uses the s 97 permission.
 #TRACE `an authority refers information` TRUE TRUE AT (YMD 2025 5 1) WITH
     AT (YMD 2025 5 10)  PARTY `the Council` DOES `apply for the appointment of a Disciplinary Tribunal` `the Council`
     AT (YMD 2025 9 1)   PARTY `the Disciplinary Tribunal` DOES `record findings and determine` `the Disciplinary Tribunal` `no cause of sufficient gravity for disciplinary action exists`
     AT (YMD 2025 9 5)   PARTY `the Attorney-General` DOES `apply under section 97` `the Attorney-General`
 
--- P2. Trace K, then a complainant, who does not exist after a referral, applies.
+-- X2. Trace K, then a complainant, who does not exist after a referral, applies.
 #TRACE `an authority refers information` TRUE TRUE AT (YMD 2025 5 1) WITH
     AT (YMD 2025 5 10)  PARTY `the Council` DOES `apply for the appointment of a Disciplinary Tribunal` `the Council`
     AT (YMD 2025 9 1)   PARTY `the Disciplinary Tribunal` DOES `record findings and determine` `the Disciplinary Tribunal` `no cause of sufficient gravity for disciplinary action exists`
     AT (YMD 2025 9 5)   PARTY `the complainant` DOES `apply under section 97` `the complainant`
 
--- P3. Trace L (a referral by the Director of Legal Services), then a complainant applies.
+-- X3. Trace L (a referral by the Director of Legal Services), then a complainant applies.
 #TRACE `an authority refers information` FALSE TRUE AT (YMD 2025 5 1) WITH
     AT (YMD 2025 5 10)  PARTY `the Council` DOES `apply for the appointment of a Disciplinary Tribunal` `the Council`
     AT (YMD 2025 9 1)   PARTY `the Disciplinary Tribunal` DOES `record findings and determine` `the Disciplinary Tribunal` `no cause of sufficient gravity for disciplinary action exists`
