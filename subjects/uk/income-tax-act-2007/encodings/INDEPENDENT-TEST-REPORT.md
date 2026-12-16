@@ -64,7 +64,7 @@ The code tests "taxable income at most the basic rate limit" (`I pay no more tha
 
 ## Change after the pass (encoder)
 
-- **Order of the allowance between savings and dividends (s 25(2)).** Accepted. Both orders are computed and the one giving less tax is taken. Both assertions pass.
+- **Order of the allowance between savings and dividends (s 25(2)).** Accepted. The rest of the allowance is split between savings and dividends in the way giving the least tax, of which the two orders are the ends (NOTES.md, F1). Both assertions pass.
 - **Gaining party with savings at the savings nil rate above the limit (s 55B(2)(b)).** Accepted. The basic-rate test now allows savings above the basic rate limit at the starting or savings nil rate, but no dividends above it. Both assertions pass.
 - **s 55C(2).** The brief's Goal 3 wording was corrected.
 - The remaining gaps are recorded in NOTES.md (F5, F9 and known limits).

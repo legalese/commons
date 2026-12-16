@@ -17,7 +17,7 @@ There is one top-level goal, `the taxpayer position for` (`ita-goal.l4`). It is 
 All three goals sit in `ita-rules.l4`:
 
 1. **Personal allowance:** ss 35, 55B(6), 58 and 415.
-2. **Income tax liability:** ss 8, 10(2)-(3A), (5)-(6), 12, 12A, 12B, 13, 13A, 16, 23 Steps 3-6, 25(3A) and 414(2).
+2. **Income tax liability:** ss 8, 10(2)-(3A), (5)-(6), 12, 12A, 12B, 13, 13A, 16, 23 Steps 3-6, 25(2)-(3A) and 414(2).
 3. **Marriage allowance:** ss 55B(1)-(5) and 55C(1).
 
 The source is the revised text at 16 September 2026.
@@ -52,7 +52,7 @@ The facts it asks for are ones that person can state from their payslips, bank a
 | s 16 | applied: savings, then dividends, as the highest part of income |
 | ss 17-21 | out of scope |
 | s 23 | Steps 3-6 applied; Step 2 reliefs and Step 7 charges are out of scope (income is given net) |
-| ss 24-30 | out of scope, except s 25(3A) (the order of deducting the allowance) |
+| ss 24-30 | out of scope, except s 25(2)-(3A) (how the allowance is deducted) |
 | s 35 | encoded |
 | ss 36-55 | out of scope: blind person's and married couple's allowances |
 | ss 55A-55C | encoded for UK residents (s 55C(2) applies only under s 56(3)); ss 55D-55E (procedure, limits) are out of scope |
@@ -66,7 +66,17 @@ The facts it asks for are ones that person can state from their payslips, bank a
 
 ## Forks (readings taken)
 
-- **F1, s 25(2)-(3A) (changed after the independent pass).** The personal allowance is deducted from non-savings income first (s 25(3A)). Between savings and dividends it is deducted in whichever order gives less tax (s 25(2)), so it may go against dividends and keep savings at the starting rate.
+- **F1, s 25(2)-(5).** The personal allowance is deducted from non-savings income first (s 25(3A)).
+  What is left is split between savings and dividends "in the way which will result in the greatest reduction" (s 25(2)), read as any split: part may go against savings and the rest against dividends, so that savings stay at the starting rate and the savings nil rate.
+  The total taxable income does not depend on the split, so neither does the savings allowance (F5).
+  The tax is then a straight line in the split between the points where a slice of savings or dividends crosses a rate boundary, so the encoding tries those points and the two ends and takes the least (`the splits worth trying for`).
+  The other reading takes "way" as an order, all of the rest against one of the two before the other; with savings 8,000 and dividends 20,000 and no other income it gives 1,144.975 where the split gives 959.975 (`ita-tests.l4`).
+  The split is chosen on the tax before reductions (Step 5), while s 25(2) speaks of the "liability to income tax".
+  Under F6 as encoded the two choices agree.
+  A split exists only when the allowance exceeds non-savings income, so taxable non-savings income is nil.
+  Then either all taxable income is within the basic rate limit whatever the split, or some is above it whatever the split.
+  So the Step 6 marriage allowance reduction is the same for every split.
+  They can differ only if the F6 question below is answered the other way.
 - **F2, s 35(3).** The tapered allowance is rounded up to a whole pound, and is not below nil.
 - **F3, s 10(5A).** The higher rate limit is 2 × £12,570 + £100,000 = £125,140. Gift Aid and pension contributions increase it and the basic rate limit by the grossed-up and gross amounts (s 414(2)(b), s 10(6)).
 - **F4, ss 12, 12A, 13A.** Income at the starting rate for savings, the savings nil rate and the dividend nil rate still uses up the bands. The starting rate covers taxable savings within the first £5,000 of taxable income.
@@ -81,8 +91,13 @@ The facts it asks for are ones that person can state from their payslips, bank a
 
 ## Checks
 
-`L4=~/.local/bin/l4 ./check.sh` (l4 built from l4-ide unstable at 7768812fa), run on 2026-10-19: 5 modules: 127 assertions satisfied, 0 failed, 0 other errors — 42 the encoder's (`ita-tests.l4`), 85 independent (`tests-independent.l4`). No assertion is expected to fail.
+`L4=<l4> ./check.sh` with the `l4` of main release 1.7.116 (e6f53e1, from the VS Code extension), run on 2026-12-16: 5 modules: 140 assertions satisfied, 0 failed, 0 other errors, and no warnings — 55 the encoder's (`ita-tests.l4`), 85 independent (`tests-independent.l4`).
+No assertion is expected to fail.
 
 ## Open questions for a UK lawyer
 
-- **F6:** is a gaining party whose dividends fall within the £500 nil band but above the basic rate limit excluded (s 55B(2)(ba))? The encoding excludes them, but allows savings above the limit at the savings nil rate.
+- **F6:** is a gaining party whose dividends fall within the £500 nil band but above the basic rate limit excluded (s 55B(2)(ba))?
+  The encoding excludes them, but allows savings above the limit at the savings nil rate.
+  If they are not excluded, the split of F1 would have to be chosen on the liability after the reduction.
+  For example, a gaining party with savings 49,170 and dividends 1,300 pays 6,356 with all of the allowance against savings and no reduction.
+  With 11,770 against savings the tax before reductions is 6,380, and every dividend is at the nil rate, so the reduction of 252 would leave 6,128.
