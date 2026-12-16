@@ -13,6 +13,8 @@ This script is the check for those results.  An expect line is
 Run it with each l4 build the encoding is checked with: the printing differs in layout between builds, so a `has` text is one that appears on one line of the result.
 The optional second argument is the number of expectations that are EXPECTED not to be met (a file whose disagreements are recorded as forks, NOTES.md section 15):
 the run then exits 0 when exactly that many are unmet, and prints the lines that are.
+An instalment act carries the day it is paid, and the clock of the trace (`AT (Day ...)`) is the day the rule is re-armed from: the two must be the same day, or a backdated instalment would re-arm the window past the date specified (NOTES.md, F-INSTALMENTS).
+So every event line that names an instalment act is checked: the date written in the act and the date written after `AT` must be the same, and a line where they differ is reported and counts as not met.
 Exit status: 0 when every trace met every expectation (or exactly the expected number were unmet), 1 otherwise, 2 when the module could not be run.
 """
 import os, re, subprocess, sys
@@ -57,6 +59,12 @@ def main():
         mm = re.search(r"\nResult:\n(.*?)\n\n", b, re.S)
         results[line] = (mm.group(1) if mm else "")
     bad = 0
+    for n, l in enumerate(src, 1):
+        if l.lstrip().startswith("PARTY") and "instalment" in l and " AT (Day " in l:
+            act_days = re.findall(r"\(Date (\d+ \d+ \d+)\)", l.split(" AT (Day ")[0])
+            at_days = re.findall(r"\(Date (\d+ \d+ \d+)\)", l.split(" AT (Day ")[1])
+            if act_days and at_days and act_days[-1] != at_days[0]:
+                print(f"{path}:{n}: the instalment is dated {act_days[-1]} and its AT is {at_days[0]}: they must be the same day"); bad += 1
     for line, exp in sorted(traces.items()):
         got = results.get(line)
         if got is None:
