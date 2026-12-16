@@ -1,0 +1,447 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `clc-nouns`
+IMPORT `clc-dates`
+IMPORT `clc-division-x`
+IMPORT `clc-division-xi`
+
+-- clc-seat-employee.l4
+--
+-- Canada Labour Code (R.S.C., 1985, c. L-2), Part III, Divisions X and XI (individual terminations and severance pay),
+-- with the Canada Labour Standards Regulations (C.R.C., c. 986), ss 29 to 32: THE EMPLOYEE'S SEAT LAYER.
+--
+-- SEAT: the employee whose employment is being ended, or who has been laid off, by an employer under federal jurisdiction. One person, one employment, one employer.
+-- This layer phrases the rules already encoded in the modules imported above as the questions that person would ask:
+-- whether the termination rules cover me, whether my lay-off counts as a termination, how many weeks of notice or wages in place of notice I am owed,
+-- how much that is, by when I must be given my statement of benefits and pay, when my job is protected after the notice ends, when I must be told my position has become redundant, and what severance pay I am owed.
+-- Nothing here is new law.
+-- The employer's seat is a separate layer beside this one, clc-seat-employer.l4, over the same modules, so the two cannot disagree about the law.
+--
+-- PLAIN INPUTS. Every question takes plain inputs: yes or no, a number, a date, or a choice from a short list, one for each fact the employee can state, each with an @desc worded as the employee would be asked.
+-- The records the long modules expect (Case, Employment, Termination, Lay-off, Week, Route, Redundancy) are built inside each question, in its WHERE, or by the helpers at the end of this file, from those answers, and the SAME module rule is then called.
+-- No rule is restated here.
+-- A record field that the rule called never reads is given a fixed placeholder, with a comment saying so.
+--
+-- WHAT THIS LAYER FIXES, and the answers it would change if the fact were different:
+--   * The Code as consolidated is the law asked about.
+--     The amendments of 2018, c. 27 that are not in force (a new section 229.1 and a new subsection 189(1.5)) are not offered: an employee asks about the law as it is.
+--   * The days on which sections 457 and 485 of 2018, c. 27 came into force are not in the deposited sources (forks F-519, F-522), and the employee cannot state them, so both are NOTHING.
+--     A question about Division X therefore gets no answer (NOTHING) when the day the employer first acted is before 29 October 2026, the day the consolidation is current to.
+--     That day is the day written notice was given where that is earlier than the date of termination, and otherwise the date of termination (section 522 of 2018, c. 27, fork F-522).
+--     So the questions about coverage, weeks, wages and the statement ask how the employer is ending the job and the day written notice was given.
+--     A day on or after 29 October 2026 gets an answer.
+--   * Section 189 (a transfer of the business) is not asked: the employee's first day of continuous employment is a plain input.
+--     An employee whose employment began with a first employer must give the first day of the continuous employment that section 189 carries over, and that is the employee's own working-out, not this layer's.
+--   * Absences are not asked, for the same reason: the first day of continuous employment is given as the employee counts it.
+--   * Judgments the Code hands to someone else are taken as facts the employee states, and the answer is conditional on them: whether the termination is a dismissal for just cause.
+--   * The wages of Division X and XI need the regular rate of wages and the regular hours of work (Regulations ss 31 and 32): the hourly rate, whether hours are averaged, and the hours of the four most recent complete weeks are asked.
+--
+-- NAMES. Every name defined here is the employee's own first-person phrasing ("I", "my", "Am I ...", "How many ... am I owed"), so that no name can clash with the employer's layer, whose names begin "As the employer, ".
+-- The names built in each WHERE are local to their question.
+--
+-- Each question is published with @export so that it can be deployed and asked from a form.
+-- Where an answer has no figure to give, the answer is NOTHING, never 0 and never FALSE (NOTES.md, section on the seats).
+
+§ `Canada Labour Code, Part III -- the employee's questions`
+
+§§ `Does the termination Division cover me?`
+
+-- Section 229.1: "This Division does not apply to an employee whose termination of employment is by way of dismissal for just cause."
+-- Section 522 of 2018, c. 27 (Related Provisions) decides which text of the Division governs by the day the employer first acted.
+-- The answer is TRUE when section 229.1 does not take the employee out and the consolidated text governs, FALSE when it does (a dismissal for just cause), and NOTHING when the sources do not say which text governs: the day the employer first acted is before 29 October 2026.
+-- Nothing asks whether the employer is federally regulated: whether Part III applies at all is outside this encoding (F-HELPERS), so an employee of a provincially regulated employer is not covered whatever this answers.
+@export Does Division X of the Canada Labour Code cover my termination, if my employer is federally regulated (s 229.1)?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `how my employer is ending my job` IS A `How my employer is ending my job` @desc How is your employer ending your employment, or how did it end it: by written notice, by wages in place of notice, or by both?
+      `the day my employer gave me written notice` IS A DATE @desc If you were given, or will be given, written notice, on what day? (Give any date if you were only paid in place of notice.)
+      `the day my employment ends` IS A DATE @desc On what day did your employment end, or on what day will it end? (The date of termination: the date your notice names, or the last day you were employed.)
+GIVETH A MAYBE BOOLEAN
+DECIDE `Does Division X cover my termination` IS
+    `Division X as consolidated applies to the employee` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `the day my employment ends` NOTHING FALSE EMPTY)  -- Placeholders: the first day of employment, the rate of wages, whether hours are averaged and the weeks worked are not read by section 229.1 or section 522; the route is read (it gives the day the employer first acted), and the lay-off is NOTHING because the question is about a termination.
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING (JUST (`my route from these facts` `how my employer is ending my job` `the day my employer gave me written notice`)) `my case has no redundancy`)
+
+§§ `If I have been laid off`
+
+-- This group arises only for an employee who has been laid off: the form should ask "Have you been laid off?" before showing it.
+-- Section 230(3) and Regulations s 30(1) (and, for Division XI, section 235(2)(a)): "an employer shall ... be deemed to have terminated the employment of an employee when the employer lays off that employee",
+-- except where a lay-off "shall not be deemed to be a termination" under Regulations s 30(1)(a) to (f).
+-- Each of the facts below is a fact the employee states.
+-- A fact the employee is not sure of is answered no and is read as absent (fork F-LAYOFF-UNKNOWN): an employee who does not know whether the lay-off was the result of a strike answers no, and the lay-off is then treated as a termination unless another paragraph saves it.
+-- Each of those answers says so in its description, because the form shows the description and not this comment.
+-- The answer is TRUE when the lay-off is treated as a termination.
+@export Is my lay-off treated as a termination of my employment (s 230(3), Regulations s 30)?
+GIVEN `the first day of my lay-off` IS A DATE @desc On what day did your lay-off begin?
+      `the day I returned to work` IS A DATE @desc On what day did you return to work after the lay-off? (If you have not returned, give the day you are asking about.)
+      `my lay-off was the result of a strike` IS A BOOLEAN @desc Was your lay-off the result of a strike? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `my lay-off was the result of a lockout` IS A BOOLEAN @desc Was your lay-off the result of a lockout? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `my lay-off was mandatory under a minimum work guarantee` IS A BOOLEAN @desc Was your lay-off mandatory under a minimum work guarantee in a collective agreement? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `I was notified in writing of my recall` IS A BOOLEAN @desc Did your employer notify you in writing, at or before the time of the lay-off, that you would be recalled to work? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `how my recall was fixed` IS A `How my recall was fixed` @desc Did that notice fix a date for your return, or a period within which you would be recalled?
+      `the fixed date or the last day of the fixed period` IS A DATE @desc If it fixed a date or a period, what was that date, or the last day of that period? (Give any date if it fixed neither.)
+      `my employer kept paying me` IS A BOOLEAN @desc During the lay-off, did you keep receiving payments from your employer in an amount you and your employer agreed on? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `my employer kept paying into a pension plan` IS A BOOLEAN @desc Did your employer keep making payments for your benefit to a pension plan registered under the Pension Benefits Standards Act? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `my employer kept paying into an insurance plan` IS A BOOLEAN @desc Did your employer keep making payments for your benefit to a group or employee insurance plan? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `I received supplementary unemployment benefits` IS A BOOLEAN @desc Did you receive supplementary unemployment benefits? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `I was disqualified from supplementary unemployment benefits` IS A BOOLEAN @desc Would you have been entitled to supplementary unemployment benefits but for being disqualified under the Employment Insurance Act? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `I kept my recall rights` IS A BOOLEAN @desc Did you keep recall rights under a collective agreement throughout the lay-off? (Answer no if you are not sure; the answer then assumes it did not happen.)
+      `I worked for my employer again during the lay-off` IS A BOOLEAN @desc Did you work for your employer again for a time during the lay-off?
+      `the first day I worked again` IS A DATE @desc If so, on what day did that work begin? (Give any date if you did not work again.)
+      `the last day I worked again` IS A DATE @desc If so, on what day did that work end? (Give any date if you did not work again.)
+GIVETH A BOOLEAN
+DECIDE `Is my lay-off treated as a termination` IF
+    `the employer is deemed to have terminated the employment, Division X` `my case`
+    WHERE
+        `my lay-off` MEANS `Lay-off` WITH
+            `first day of the lay-off`                                                                  IS `the first day of my lay-off`
+            `day the employee returned to work`                                                         IS `the day I returned to work`
+            `re-employments`                                                                            IS `the times I worked for my employer again` `I worked for my employer again during the lay-off` `the first day I worked again` `the last day I worked again`
+            strike                                                                                      IS `my lay-off was the result of a strike`
+            lockout                                                                                     IS `my lay-off was the result of a lockout`
+            `mandatory pursuant to a minimum work guarantee in a collective agreement`                  IS `my lay-off was mandatory under a minimum work guarantee`
+            `notified in writing at or before the time of the lay-off`                                  IS `I was notified in writing of my recall`
+            `recall fixed for a date`                                                                   IS `the date my recall was fixed for` `how my recall was fixed` `the fixed date or the last day of the fixed period`
+            `recall fixed within a period ending on`                                                    IS `the last day of the period my recall was fixed within` `how my recall was fixed` `the fixed date or the last day of the fixed period`
+            `continues during the term of the lay-off to receive payments from the employer in an amount agreed on` IS `my employer kept paying me`
+            `payments to a registered pension plan`                                                     IS `my employer kept paying into a pension plan`
+            `payments to a group insurance plan`                                                        IS `my employer kept paying into an insurance plan`
+            -- One answer for "a group or employee insurance plan": the two leaves of Regulations s 30(1)(e)(ii) are alternatives, so setting both from one answer gives the same disjunction.
+            `payments to an employee insurance plan`                                                    IS `my employer kept paying into an insurance plan`
+            `supplementary unemployment benefits`                                                       IS `I received supplementary unemployment benefits`
+            `would be entitled to supplementary unemployment benefits but disqualified`                 IS `I was disqualified from supplementary unemployment benefits`
+            `recall rights under a collective agreement throughout the term of the lay-off`             IS `I kept my recall rights`
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `the first day of my lay-off` NOTHING FALSE EMPTY)  -- Placeholders: nothing else about the employment is read by the rule that decides whether a lay-off is deemed a termination.
+                (`my termination from these facts` `the day I returned to work` FALSE (JUST `my lay-off`) NOTHING `my case has no redundancy`)
+
+§§ `Notice of termination, or wages in place of notice`
+
+-- Section 230(1.1): the applicable number of weeks, by the completed months of continuous employment at the date of termination.
+-- The answer is the number of weeks.
+-- It is NOTHING when the Code gives no number: the employee has under three months of continuous employment (the table sets out nothing for under three months, fork F-UNDER-3-MONTHS), the Division does not cover the termination, or the day the employer first acted is before 29 October 2026 (see above).
+-- Ask "Does Division X cover my termination?" first, to tell those apart.
+@export How many weeks of notice, or of wages in place of notice, am I owed (s 230(1.1))?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `my first day of continuous employment` IS A DATE @desc What was the first day of your continuous employment with this employer?
+      `how my employer is ending my job` IS A `How my employer is ending my job` @desc How is your employer ending your employment, or how did it end it: by written notice, by wages in place of notice, or by both?
+      `the day my employer gave me written notice` IS A DATE @desc If you were given, or will be given, written notice, on what day? (Give any date if you were only paid in place of notice.)
+      `the day my employment ends` IS A DATE @desc On what day did your employment end, or on what day will it end? (The date of termination: the date your notice names, or the last day you were employed.)
+GIVETH A MAYBE NUMBER
+DECIDE `How many weeks of notice or of wages in place of notice am I owed` IS
+    `the weeks I am owed in a case` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `my first day of continuous employment` NOTHING FALSE EMPTY)  -- Placeholders: the weeks do not read the rate of wages, whether hours are averaged, or the weeks worked.
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING (JUST (`my route from these facts` `how my employer is ending my job` `the day my employer gave me written notice`)) `my case has no redundancy`)
+
+-- Section 230(1)(b): wages in lieu of notice, at the regular rate of wages for the regular hours of work, for at least the applicable number of weeks.
+-- Regulations ss 31 and 32 give the regular hours of work in a week: the hours worked, overtime excluded, in the four complete weeks before the termination divided by four, or 40 where hours are averaged.
+-- The answer is in dollars, and is the least: paragraph (b) says "for at least the applicable number of weeks", and the figure assumes that none of the notice is worked (a combination of notice and wages in lieu pays less).
+-- It is NOTHING when the number of weeks is NOTHING (above).
+@export What is the least I must be paid in place of notice, in dollars, if none of the notice is worked (s 230(1)(b))?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `my first day of continuous employment` IS A DATE @desc What was the first day of your continuous employment with this employer?
+      `how my employer is ending my job` IS A `How my employer is ending my job` @desc How is your employer ending your employment, or how did it end it: by written notice, by wages in place of notice, or by both?
+      `the day my employer gave me written notice` IS A DATE @desc If you were given, or will be given, written notice, on what day? (Give any date if you were only paid in place of notice.)
+      `the day my employment ends` IS A DATE @desc On what day did your employment end, or on what day will it end? (The date of termination: the date your notice names, or the last day you were employed.)
+      `my regular rate of wages per hour` IS A NUMBER @desc What is your regular rate of wages for one hour, in dollars? (This asks for an hourly rate: if you are not paid by the hour, Regulations s 20 says how to work one out, and this form does not.)
+      `my hours of work are averaged` IS A BOOLEAN @desc Are your hours of work averaged over a period (for example, under an averaging agreement)?
+      `hours in my most recent complete week` IS A NUMBER @desc How many hours did you work in the most recent complete week before your employment ended, overtime excluded? (A complete week has no general holiday, no annual vacation and no other absence.)
+      `hours in my second most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that one, overtime excluded?
+      `hours in my third most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that, overtime excluded?
+      `hours in my fourth most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that, overtime excluded?
+GIVETH A MAYBE NUMBER
+DECIDE `How much must I be paid in place of notice` IS
+    `the wages in lieu of notice for the applicable weeks` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `my first day of continuous employment` (JUST `my regular rate of wages per hour`) `my hours of work are averaged` `my four complete weeks`)
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING (JUST (`my route from these facts` `how my employer is ending my job` `the day my employer gave me written notice`)) `my case has no redundancy`)
+        `my four complete weeks` MEANS
+            LIST (`one of my complete weeks of work` `hours in my most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my second most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my third most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my fourth most recent complete week`)
+
+-- Section 230(2.2): the employer must give the employee a statement in writing of vacation benefits, wages, severance pay and any other benefits and pay, by a day that depends on the route the employer takes under subsection (1).
+-- The answer is the latest day.
+-- It is NOTHING when the Division does not cover the termination, or when the day the employer first acted is before 29 October 2026.
+@export By what day must I be given my statement of benefits and pay (s 230(2.2))?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `how my employer is ending my job` IS A `How my employer is ending my job` @desc How is your employer ending your employment: by written notice, by wages in place of notice, or by both?
+      `the day my employer gave me written notice` IS A DATE @desc If you were given, or will be given, written notice, on what day? (Give any date if you were only paid in place of notice.)
+      `the day my employment ends` IS A DATE @desc On what day does your employment end, as your employer has set it? (The date of termination: the date your notice names.)
+GIVETH A MAYBE DATE
+DECIDE `By what day must I be given my statement of benefits and pay` IS
+    `the latest day for the statement of benefits in the case` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `the day my employment ends` NOTHING FALSE EMPTY)  -- Placeholders: the statement rule does not read the first day of employment, the rate of wages, whether hours are averaged or the weeks worked.
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING (JUST (`my route from these facts` `how my employer is ending my job` `the day my employer gave me written notice`)) `my case has no redundancy`)
+
+§§ `If I was given written notice`
+
+-- Section 232: where an employee given notice "continues to be employed by the employer for more than two weeks after the date specified in the notice",
+-- the employment may not be terminated, except with the employee's written consent, for just cause, or if the employer again complies with subsection 230(1).
+-- The answer is the first day on which that protection applies: the day after two weeks from the date the notice names (fork F-232-DAY).
+-- This group arises only for an employee who has been given written notice: the form should ask "Were you given written notice?" before showing it.
+-- Section 232 protects only an employee who "continues to be employed by the employer for more than two weeks after the date specified in the notice".
+@export From what day am I protected after the date named in my notice, if I am still working for my employer then (s 232)?
+GIVEN `the date named in my notice` IS A DATE @desc What date does your written notice name as the day your employment ends?
+GIVETH A DATE
+DECIDE `From what day am I protected after the date named in my notice` IS
+    `the first day on which section 232 protects the employment` `the date named in my notice`
+
+§§ `Notice that my position has become redundant`
+
+-- This group arises only for an employee in a unionised position that is becoming redundant: the form should ask "Is your position becoming redundant?" before showing it.
+-- Section 230(2): where the employer is bound by a collective agreement that lets an employee whose position becomes redundant displace another on seniority, and the position of an employee so authorized becomes redundant,
+-- the employer must give the trade union and the employee notice in writing, at least the applicable number of weeks before.
+-- The answer is the last day for that notice, counted back from the day the position becomes redundant (fork F-230-2-DAY).
+-- It is NOTHING when the three conditions are not met, when the weeks are not given (the employee has under three months of continuous employment), or when the day the position becomes redundant is before 29 October 2026 (which text governs on that day is not known: F-522, F-522-CURRENT).
+@export By what day must I be told that my position has become redundant (s 230(2))?
+GIVEN `my employer is bound by a collective agreement` IS A BOOLEAN @desc Is your employer bound by a collective agreement?
+      `my collective agreement lets a displaced employee bump on seniority` IS A BOOLEAN @desc Does that agreement let an employee whose position becomes redundant displace another employee on the basis of seniority?
+      `my position has become redundant` IS A BOOLEAN @desc Has your position, as an employee with that right, become redundant?
+      `the day my position becomes redundant` IS A DATE @desc On what day does your position become redundant?
+      `my first day of continuous employment` IS A DATE @desc What was the first day of your continuous employment with this employer?
+GIVETH A MAYBE DATE
+DECIDE `By what day must I be told that my position has become redundant` IS
+    `the last day for the notice of redundancy in the case` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `my first day of continuous employment` NOTHING FALSE EMPTY)  -- Placeholders: the notice of redundancy does not read the rate of wages, whether hours are averaged, or the weeks worked.
+                (`my termination from these facts` `the day my position becomes redundant` FALSE NOTHING NOTHING `my redundancy`)  -- The date of termination is a placeholder, and no dismissal for just cause is in question.
+        `my redundancy` MEANS Redundancy WITH
+            `employer bound by a collective agreement`                                                  IS `my employer is bound by a collective agreement`
+            `agreement lets an employee whose position becomes redundant displace another on seniority` IS `my collective agreement lets a displaced employee bump on seniority`
+            `position of an employee so authorized becomes redundant`                                   IS `my position has become redundant`
+            `day the position becomes redundant`                                                        IS JUST `the day my position becomes redundant`
+
+§§ `Severance pay`
+
+-- Section 235(1): an employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment shall, except where the termination is by way of dismissal for just cause, pay the greater of two days' wages for each completed year and five days' wages.
+-- TRUE when severance pay is payable.
+-- FALSE when the Code excludes the employee by a dismissal for just cause.
+-- NOTHING when the employee has under twelve months of continuous employment, because the section is silent about that employee (fork F-SEAT-UNDER-12).
+-- The question assumes the employment has ended and does not read a lay-off: an employee who was only laid off should first ask whether the lay-off is treated as a termination (the answer of the rule for a lay-off that is not a termination is `there is no termination under Division XI`, which this question is not given).
+@export Am I owed severance pay (s 235)?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `my first day of continuous employment` IS A DATE @desc What was the first day of your continuous employment with this employer?
+      `the day my employment ends` IS A DATE @desc On what day did your employment end, or on what day will it end? (The date of termination: the date your notice names, or the last day you were employed.)
+GIVETH A MAYBE BOOLEAN
+DECIDE `Am I owed severance pay` IS
+    `whether severance pay is owed in a case` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `my first day of continuous employment` NOTHING FALSE EMPTY)  -- Placeholders: whether severance pay is owed does not read the rate of wages, whether hours are averaged, or the weeks worked.
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING NOTHING `my case has no redundancy`)
+
+-- Section 235(1) with Regulations ss 31(2) and 32(2): a day's wages is the regular rate of wages for the regular hours of work in a day (the hours of the four complete weeks, overtime excluded, divided by 20, or 8 where hours are averaged).
+-- The answer is in dollars: the greater of two days' wages for each completed year and five days' wages.
+-- It is NOTHING in every case in which the answer above is not TRUE.
+@export How much severance pay am I owed, in dollars (s 235)?
+GIVEN `I was dismissed for just cause` IS A BOOLEAN @desc Was your employment ended by way of dismissal for just cause?
+      `my first day of continuous employment` IS A DATE @desc What was the first day of your continuous employment with this employer?
+      `the day my employment ends` IS A DATE @desc On what day did your employment end, or on what day will it end? (The date of termination: the date your notice names, or the last day you were employed.)
+      `my regular rate of wages per hour` IS A NUMBER @desc What is your regular rate of wages for one hour, in dollars? (This asks for an hourly rate: if you are not paid by the hour, Regulations s 20 says how to work one out, and this form does not.)
+      `my hours of work are averaged` IS A BOOLEAN @desc Are your hours of work averaged over a period (for example, under an averaging agreement)?
+      `hours in my most recent complete week` IS A NUMBER @desc How many hours did you work in the most recent complete week before your employment ended, overtime excluded? (A complete week has no general holiday, no annual vacation and no other absence.)
+      `hours in my second most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that one, overtime excluded?
+      `hours in my third most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that, overtime excluded?
+      `hours in my fourth most recent complete week` IS A NUMBER @desc How many hours did you work in the complete week before that, overtime excluded?
+GIVETH A MAYBE NUMBER
+DECIDE `How much severance pay am I owed` IS
+    `the severance pay I am owed in a case` `my case`
+    WHERE
+        `my case` MEANS
+            `my case from these facts`
+                (`my employment from these facts` `my first day of continuous employment` (JUST `my regular rate of wages per hour`) `my hours of work are averaged` `my four complete weeks`)
+                (`my termination from these facts` `the day my employment ends` `I was dismissed for just cause` NOTHING NOTHING `my case has no redundancy`)
+        `my four complete weeks` MEANS
+            LIST (`one of my complete weeks of work` `hours in my most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my second most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my third most recent complete week`),
+                 (`one of my complete weeks of work` `hours in my fourth most recent complete week`)
+
+§ `Choices and records this layer builds from the employee's answers`
+
+-- The two short lists of choices the employee is offered.
+-- They are the employee's own words, and no module defines them.
+DECLARE `How my employer is ending my job` IS ONE OF
+    `by written notice`
+    `by wages in place of notice`
+    `by written notice together with wages in place of notice`
+
+-- A notice of recall in writing may fix a date, or a period within which the employee will be recalled (Regulations s 30(1)(d)(i)).
+-- The choice offers one of the two, or neither: an employee told both a date and a period gives the date and is asked nothing further (fork F-SEAT-RECALL).
+DECLARE `How my recall was fixed` IS ONE OF
+    `I was told to return on a fixed date`
+    `I was told to return within a fixed period`
+    `I was told no date or period`
+
+GIVEN how IS A `How my recall was fixed`
+      day IS A DATE
+GIVETH A MAYBE DATE
+`the date my recall was fixed for` MEANS
+    CONSIDER how
+    WHEN `I was told to return on a fixed date` THEN JUST day
+    WHEN `I was told to return within a fixed period` THEN NOTHING
+    WHEN `I was told no date or period` THEN NOTHING
+
+GIVEN how IS A `How my recall was fixed`
+      day IS A DATE
+GIVETH A MAYBE DATE
+`the last day of the period my recall was fixed within` MEANS
+    CONSIDER how
+    WHEN `I was told to return on a fixed date` THEN NOTHING
+    WHEN `I was told to return within a fixed period` THEN JUST day
+    WHEN `I was told no date or period` THEN NOTHING
+
+-- The times the employee worked for the employer again during the lay-off: none, or one period (fork F-SEAT-REEMPLOYMENT).
+-- Regulations s 30(2) leaves a period of re-employment of less than two weeks out of the term of the lay-off.
+GIVEN yes   IS A BOOLEAN
+      first IS A DATE
+      last  IS A DATE
+GIVETH A LIST OF `Period of days`
+`the times I worked for my employer again` MEANS
+    IF yes THEN LIST (`Period of days` WITH `first day` IS first, `last day` IS last) ELSE EMPTY
+
+-- One complete week of work, overtime excluded: the employee is asked for the hours of the four most recent complete weeks, so none has a general holiday, an annual vacation or another absence in it (Regulations s 31(3)).
+GIVEN hours IS A NUMBER
+GIVETH A Week
+`one of my complete weeks of work` MEANS
+    Week WITH
+        `hours worked excluding overtime` IS hours
+        `general holiday occurs`          IS FALSE
+        `annual vacation taken`           IS FALSE
+        `absent for any other reason`     IS FALSE
+
+-- The route the employer takes under subsection 230(1): paragraph (a) notice, (b) wages in lieu, (c) a combination.
+GIVEN how   IS A `How my employer is ending my job`
+      given IS A DATE
+GIVETH A Route
+`my route from these facts` MEANS
+    CONSIDER how
+    WHEN `by written notice` THEN `notice under paragraph 230(1)(a)` given
+    WHEN `by wages in place of notice` THEN `wages in lieu under paragraph 230(1)(b)`
+    WHEN `by written notice together with wages in place of notice` THEN `a combination under paragraph 230(1)(c)` given
+
+-- No collective agreement displacement rights in play: the three conditions of subsection 230(2) are false and there is no day.
+`my case has no redundancy` MEANS
+    Redundancy WITH
+        `employer bound by a collective agreement`                                                  IS FALSE
+        `agreement lets an employee whose position becomes redundant displace another on seniority` IS FALSE
+        `position of an employee so authorized becomes redundant`                                   IS FALSE
+        `day the position becomes redundant`                                                        IS NOTHING
+
+-- The employee's employment, as far as a question asks about it.
+-- Section 189 (a transfer of the business) and the absences of Regulations s 29 are not asked, so there is no transfer, no absence and no day on which the work became federal.
+GIVEN first    IS A DATE
+      rate     IS A MAYBE NUMBER
+      averaged IS A BOOLEAN
+      weeks    IS A LIST OF Week
+GIVETH AN Employment
+`my employment from these facts` MEANS
+    Employment WITH
+        `first day of employment by the employer`                   IS first
+        `day the work became a federal work`                        IS NOTHING
+        `became a federal work due to a change in its activities`   IS FALSE
+        absences                                                    IS EMPTY
+        transfer                                                    IS NOTHING
+        `regular rate of wages per hour`                            IS rate
+        `hours of work are averaged`                                IS averaged
+        `weeks before the termination, most recent first`           IS weeks
+
+-- The termination, as far as a question asks about it.
+-- The route is read: it gives the day the employer first acted, which decides which text of Division X governs (section 522 of 2018, c. 27), so the questions about Division X ask how the job is being ended and the day written notice was given.
+-- The lay-off is NOTHING in every question except the lay-off question, so that a question means a termination and not a lay-off.
+-- The fields that no rule asked in this layer reads are fixed placeholders:
+-- the day the employer set about terminating and the last day the employee was employed are read only by the duties of sections 230(2.2), 231 and 232, which are not asked here as duties;
+-- the right to a procedure for redress changes nothing in Division X or XI (subsections 230(1.01) and 235(1.1));
+-- being displaced under a seniority provision changes nothing (subsection 230(2.1));
+-- the redundant employee of subsection 212.1(1) is read only by the text of section 229.1 that 2018, c. 27 would put in, and this layer asks about the Code as consolidated;
+-- the day the employer must pay by sets no time, and nothing here asks for one.
+GIVEN ended      IS A DATE
+      justcause  IS A BOOLEAN
+      layoff     IS A MAYBE `Lay-off`
+      route      IS A MAYBE Route
+      redundancy IS A Redundancy
+GIVETH A Termination
+`my termination from these facts` MEANS
+    Termination WITH
+        `date of termination`                                     IS ended
+        `day the employer set about terminating`                  IS ended
+        `lay-off`                                                 IS layoff
+        `dismissal for just cause`                                IS justcause
+        `right to a procedure for redress`                        IS TRUE
+        `displaced under a seniority provision`                   IS FALSE
+        `redundant employee to whom subsection 212.1(1) applies`  IS NOTHING
+        route                                                     IS route
+        redundancy                                                IS redundancy
+        `day the employer must pay by`                            IS NOTHING
+        `last day the employee was employed`                      IS ended
+
+-- The case: the Code as consolidated, an employer that employs the employee, and no day for sections 457 and 485 of 2018, c. 27 (forks F-519, F-522).
+GIVEN e IS AN Employment
+      t IS A Termination
+GIVETH A Case
+`my case from these facts` MEANS
+    Case WITH
+        vintage      IS `the Code as consolidated`
+        employer     IS Employer WITH name IS "my employer", `employs one or more employees` IS TRUE
+        employee     IS Employee WITH name IS "me"
+        employment   IS e
+        termination  IS t
+        commencement IS Commencement WITH `day section 457 of 2018, c. 27 came into force` IS NOTHING, `day section 485 of 2018, c. 27 came into force` IS NOTHING
+
+-- The number of weeks the employee is owed, as the answer of Division X gives it.
+-- Only an applicable number of weeks is a number: the other three answers have none to give.
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`the weeks I am owed in a case` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN NOTHING
+        WHEN `there is no termination under Division X` THEN NOTHING
+        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF weeks THEN JUST weeks
+
+-- Whether severance pay is owed, as the answer of Division XI gives it (fork F-SEAT-UNDER-12 for under twelve months).
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`whether severance pay is owed in a case` MEANS
+    CONSIDER `the severance outcome` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply, the termination being a dismissal for just cause` THEN JUST FALSE
+        WHEN `there is no termination under Division XI` THEN JUST FALSE
+        WHEN `less than twelve consecutive months of continuous employment` THEN NOTHING
+        WHEN `severance pay is payable` OF amount THEN JUST TRUE
+        WHEN `severance pay is payable for this many days of wages` OF days THEN JUST TRUE
+
+-- The severance pay in dollars, where the answer of Division XI gives an amount.
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`the severance pay I am owed in a case` MEANS
+    CONSIDER `the severance outcome` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply, the termination being a dismissal for just cause` THEN NOTHING
+        WHEN `there is no termination under Division XI` THEN NOTHING
+        WHEN `less than twelve consecutive months of continuous employment` THEN NOTHING
+        WHEN `severance pay is payable` OF amount THEN JUST amount
+        WHEN `severance pay is payable for this many days of wages` OF days THEN NOTHING

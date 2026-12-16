@@ -1,0 +1,196 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `clc-nouns`
+IMPORT `clc-dates`
+IMPORT `clc-regulations`
+IMPORT `clc-code-ss-166-189`
+
+-- clc-division-xi.l4
+--
+-- Canada Labour Code, Part III, Division XI (Severance Pay), ss 235 to 237.
+-- Money is in Canadian dollars.  Target: `main`, build 98 or later.
+
+§ `Section 235(2): where the employer is deemed to terminate the employment`
+
+-- (a) "except where otherwise provided by regulation, an employer shall be deemed to have terminated the employment of an employee when the employer lays off that employee".
+-- The regulation is Regulations s 30(1), which names Division XI.  Paragraph (b) is repealed (2011, c. 24, s. 167).
+-- src:3494 | (a) except where otherwise provided by regulation, an employer shall be deemed to have terminated the employment of an employee when the employer lays off that employee.
+@ref Code s 235(2)(a) (src:3494-3494)
+GIVEN c IS A Case
+GIVETH A BOOLEAN
+`the employer is deemed to have terminated the employment, Division XI` MEANS
+    CONSIDER c's termination's `lay-off`
+    WHEN NOTHING THEN TRUE
+    WHEN JUST l THEN NOT `a lay-off is not deemed a termination under Regulations s 30(1)` l
+
+§ `Section 235(1): the amount`
+
+-- A day's wages: the regular rate of wages for the regular hours of work in a day (Regulations ss 31(2) and 32(2)).
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+-- src:3488 | (a) two days wages at the employee’s regular rate of wages for his regular hours of work in respect of each completed year of employment that is within the term of the employee’s continuous employment by the employer, and
+-- src:3489 | (b) five days wages at the employee’s regular rate of wages for his regular hours of work.
+@ref Code s 235(1) (src:3487-3489)
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`a day's wages at the regular rate for the regular hours of work, Division XI` MEANS
+    CONSIDER c's employment's `regular rate of wages per hour`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST rate THEN
+        CONSIDER `regular hours of work in a day, for Division XI` (c's employment)
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST hours THEN JUST (rate TIMES hours)
+
+-- "the greater of (a) two days wages ... in respect of each completed year of employment that is within the term of the employee's continuous employment, and (b) five days wages".
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+-- src:3488 | (a) two days wages at the employee’s regular rate of wages for his regular hours of work in respect of each completed year of employment that is within the term of the employee’s continuous employment by the employer, and
+-- src:3489 | (b) five days wages at the employee’s regular rate of wages for his regular hours of work.
+@ref Code s 235(1) (src:3487-3489)
+GIVEN daily IS A NUMBER
+      years IS A NUMBER
+GIVETH A NUMBER
+`the greater of two days wages for each completed year and five days wages` MEANS
+    max (2 TIMES years TIMES daily) (5 TIMES daily)
+
+-- The days of wages, which need no rate of wages: two for each completed year, or five, whichever is greater.
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+-- src:3488 | (a) two days wages at the employee’s regular rate of wages for his regular hours of work in respect of each completed year of employment that is within the term of the employee’s continuous employment by the employer, and
+-- src:3489 | (b) five days wages at the employee’s regular rate of wages for his regular hours of work.
+@ref Code s 235(1) (src:3487-3489)
+GIVEN years IS A NUMBER
+GIVETH A NUMBER
+`the days of wages under subsection 235(1)` MEANS max (2 TIMES years) 5
+
+-- The answer for a case, in the order the section reads: the exception for just cause; whether there is a termination;
+-- whether twelve consecutive months of continuous employment are completed; then the amount.
+-- The completed years are counted to the date of termination (fork F-AT-TERMINATION).
+-- With no day's wages known the answer is the number of days of wages (fork F-RATE); the dollars need the rate.
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN c IS A Case
+GIVETH A MAYBE `Severance outcome`
+`the severance outcome` MEANS
+    IF c's termination's `dismissal for just cause`
+    THEN JUST `the Division does not apply, the termination being a dismissal for just cause`
+    ELSE IF NOT `the employer is deemed to have terminated the employment, Division XI` c
+         THEN JUST `there is no termination under Division XI`
+         ELSE
+             CONSIDER `first day of the period of continuous employment, Division XI` c
+             WHEN NOTHING THEN NOTHING
+             WHEN JUST first THEN
+                 IF `months completed` first (c's termination's `date of termination`) LESS THAN 12
+                 THEN JUST `less than twelve consecutive months of continuous employment`
+                 ELSE
+                     CONSIDER `a day's wages at the regular rate for the regular hours of work, Division XI` c
+                     WHEN NOTHING THEN JUST (`severance pay is payable for this many days of wages` (`the days of wages under subsection 235(1)` (`years completed` first (c's termination's `date of termination`))))
+                     WHEN JUST daily THEN
+                         JUST (`severance pay is payable` (`the greater of two days wages for each completed year and five days wages` daily (`years completed` first (c's termination's `date of termination`))))
+
+§ `Section 235(1.1): clarification`
+
+-- "The employer's obligation to pay and the employee's right to receive the amount under subsection (1) apply whether or not the employee has a right to avail themselves of any procedure for redress".
+-- Nothing in this Division turns on it, so the answer of subsection (1) does not read `right to a procedure for redress` (fork F-235-1-1).
+-- src:3491 | (1.1) The employer’s obligation to pay and the employee’s right to receive the amount under subsection (1) apply whether or not the employee has a right to avail themselves of any procedure for redress under this Part, including under subsection 240(1), with respect to the termination of their employment.
+@ref Code s 235(1.1) (src:3491-3491)
+GIVEN c IS A Case
+GIVETH A MAYBE `Severance outcome`
+`the severance outcome, whether or not the employee has a right to redress` MEANS `the severance outcome` c
+
+§ `Section 235(1): the duty to pay`
+
+-- The section sets no time for the payment.  The caller may supply a day from another source (`day the employer must pay by`); with none, the rule has no WITHIN (fork F-235-TIME).
+-- Nothing says the pay is paid in one payment: each payment takes its dollars off what is still owed (fork F-INSTALMENTS).
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN amount IS A NUMBER
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 235(1), with no day set` MEANS
+    PARTY `the employer`
+    MUST `pay severance pay` paid
+         PROVIDED paid GREATER THAN 0
+    HENCE (IF paid AT LEAST amount
+           THEN FULFILLED
+           ELSE `the employer's duty under subsection 235(1), with no day set` (amount MINUS paid))
+
+-- With a day set: payments with the one-payment act and instalments both count towards the sum, whatever size (fork F-INSTALMENTS).
+-- An instalment carries the day it is paid and is shut out if that is after the day set; a payment with the one-payment act carries none, so only the first is dated exactly, by the trace clock.
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN owed IS A NUMBER
+      from IS A DATE
+      end  IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 235(1), with a day set, by a payment with no day` MEANS
+    PARTY `the employer`
+    MUST `pay severance pay` paid
+         PROVIDED paid GREATER THAN 0
+    WITHIN max 0 (`days from a to b` from end)
+    HENCE (IF paid AT LEAST owed
+           THEN FULFILLED
+           ELSE `the employer's duty under subsection 235(1), with a day set, still owed` (owed MINUS paid) from end)
+    LEST BREACH BY `the employer` BECAUSE "the severance pay was not paid by the day set"
+
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN owed IS A NUMBER
+      from IS A DATE
+      end  IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 235(1), with a day set, by an instalment with its day` MEANS
+    PARTY `the employer`
+    MUST `pay an instalment of severance pay` paid day
+         PROVIDED paid GREATER THAN 0 AND day AT MOST end
+    WITHIN max 0 (`days from a to b` from end)
+    HENCE (IF paid AT LEAST owed
+           THEN FULFILLED
+           ELSE `the employer's duty under subsection 235(1), with a day set, still owed` (owed MINUS paid) day end)
+    LEST BREACH BY `the employer` BECAUSE "the severance pay was not paid by the day set"
+
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN owed IS A NUMBER
+      from IS A DATE
+      end  IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 235(1), with a day set, still owed` MEANS
+        `the employer's duty under subsection 235(1), with a day set, by a payment with no day` owed from end
+    ROR `the employer's duty under subsection 235(1), with a day set, by an instalment with its day` owed from end
+
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN amount IS A NUMBER
+      arming IS A DATE
+      end    IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 235(1), with a day set` MEANS
+    `the employer's duty under subsection 235(1), with a day set, still owed` amount arming end
+
+-- src:3487 | 235 (1) An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of
+@ref Code s 235(1) (src:3487-3487)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under subsection 235(1) in the case` MEANS
+    CONSIDER `the severance outcome` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply, the termination being a dismissal for just cause` THEN JUST FULFILLED
+        WHEN `there is no termination under Division XI` THEN JUST FULFILLED
+        WHEN `less than twelve consecutive months of continuous employment` THEN JUST FULFILLED
+        WHEN `severance pay is payable for this many days of wages` OF days THEN NOTHING
+        WHEN `severance pay is payable` OF amount THEN
+            CONSIDER c's termination's `day the employer must pay by`
+            WHEN NOTHING THEN JUST (`the employer's duty under subsection 235(1), with no day set` amount)
+            WHEN JUST end THEN JUST (`the employer's duty under subsection 235(1), with a day set` amount (c's termination's `day the employer set about terminating`) end)
+
+§ `Sections 235(2)(b), 236 and 237`
+
+-- Paragraph 235(2)(b) is repealed.  Section 236 is the power to make the regulations encoded in clc-regulations.l4: it is inert.
+-- Section 237, "Section 189 applies for the purposes of this Division", is carried out in clc-code-ss-166-189.l4
+-- (`first day of the period of continuous employment, Division XI`), which the answer above reads.
+-- src:3495 | (b) [Repealed, 2011, c. 24, s. 167]
+-- src:3497 | 236 The Governor in Council may make regulations for the purposes of this Division
+-- src:3498 | (a) prescribing circumstances in which a lay-off of an employee shall not be deemed to be a termination of the employee’s employment by his employer;
+-- src:3499 | (b) [Repealed, R.S., 1985, c. 9 (1st Supp.), s. 12]
+-- src:3500 | (c) establishing methods for determining whether severance benefits provided to an employee under a plan established by an employer are equivalent to any benefits required to be paid to the employee under this Division; and
+-- src:3501 | (d) defining the absences from employment that shall be deemed not to have interrupted continuity of employment and the expression “regular hours of work”.
+-- src:3503 | 237 Section 189 applies for the purposes of this Division.

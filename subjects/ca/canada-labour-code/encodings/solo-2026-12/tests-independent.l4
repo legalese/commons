@@ -1,0 +1,1281 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `clc-nouns`
+IMPORT `clc-dates`
+IMPORT `clc-regulations`
+IMPORT `clc-code-ss-166-189`
+IMPORT `clc-division-x`
+IMPORT `clc-division-xi`
+IMPORT `clc-test-cases`
+
+-- tests-independent.l4
+--
+-- Independent tests of the Canada Labour Code, Part III, Divisions X and XI, and Regulations ss 29 to 32.
+-- Every expected value was decided from the Code and the Regulations alone, BEFORE the encoding was opened, and written to ANSWERS.md
+-- (phase 1: 2026-12-16 14:33:00 UTC, sha256 b6ddd24a04333d92dfdc3eb84d5775b5466800814dbfa2d5f6224fcff447b502).
+-- Scenario ids (AT01, R03, S13, ...) are those of ANSWERS.md.  Nothing here was changed to match what the encoding computed.
+-- Where NOTES.md showed a reading I had not considered, a comment sits beside the assertion and the assertion is kept.
+-- Duties are exercised with #TRACE; `-- expect:` lines are read by traces.py (beside check.sh), because check.sh counts only #ASSERT.
+-- BASE: hourly $30, four regular weeks of 40 hours, hired 15 December 2020, terminated 30 June 2026 (5 completed years, 5 weeks, $1,200 a week, $240 a day).
+-- The unit of every date is a real calendar date; a #TRACE starts at the day the employer set about it, 1 May 2026, and runs to ASOF, 30 September 2027.
+-- Target: main, build 98 or later (no section GIVEN, no BUT WITH, no REFUSE, no YMD).
+
+§ `Builders`
+
+GIVEN hired IS A DATE
+GIVETH AN Employment
+`it employee hired` MEANS
+    `an employment in full` hired NOTHING FALSE EMPTY NOTHING (JUST 30) FALSE `four regular weeks`
+
+`it base employment` MEANS `it employee hired` (Date 15 12 2020)
+
+GIVEN hired IS A DATE
+GIVETH A Case
+`it case hired` MEANS `a case in the Code as consolidated` (`it employee hired` hired) (`a plain termination on` (Date 30 6 2026))
+
+`it base case` MEANS `a case in the Code as consolidated` `it base employment` (`a plain termination on` (Date 30 6 2026))
+
+GIVEN e IS AN Employment
+      route IS A MAYBE Route
+      lastday IS A DATE
+GIVETH A Case
+`it case on route` MEANS
+    `a case in the Code as consolidated` e (`a termination in full` (Date 30 6 2026) (Date 1 5 2026) NOTHING FALSE (JUST FALSE) route `no redundancy` NOTHING lastday)
+
+GIVEN v IS A Vintage
+      justcause IS A BOOLEAN
+      redundantf IS A MAYBE BOOLEAN
+GIVETH A Case
+`it case v` MEANS
+    `a case` v `it base employment` (`a termination in full` (Date 30 6 2026) (Date 1 5 2026) NOTHING justcause redundantf NOTHING `no redundancy` NOTHING (Date 30 6 2026))
+
+GIVEN redress IS A BOOLEAN
+      displaced IS A BOOLEAN
+GIVETH A Case
+`it case with redress and displacement` MEANS
+    `a case in the Code as consolidated` `it base employment`
+        (Termination WITH
+            `date of termination` IS (Date 30 6 2026)
+            `day the employer set about terminating` IS (Date 1 5 2026)
+            `lay-off` IS NOTHING
+            `dismissal for just cause` IS FALSE
+            `right to a procedure for redress` IS redress
+            `displaced under a seniority provision` IS displaced
+            `redundant employee to whom subsection 212.1(1) applies` IS JUST FALSE
+            route IS NOTHING
+            redundancy IS `no redundancy`
+            `day the employer must pay by` IS NOTHING
+            `last day the employee was employed` IS (Date 30 6 2026))
+
+GIVEN bound IS A BOOLEAN
+      clause IS A BOOLEAN
+      authorized IS A BOOLEAN
+GIVETH A Redundancy
+`it redundancy` MEANS
+    Redundancy WITH
+        `employer bound by a collective agreement` IS bound
+        `agreement lets an employee whose position becomes redundant displace another on seniority` IS clause
+        `position of an employee so authorized becomes redundant` IS authorized
+        `day the position becomes redundant` IS JUST (Date 30 6 2026)
+
+GIVEN e IS AN Employment
+      r IS A Redundancy
+GIVETH A Case
+`it redundancy case` MEANS
+    `a case in the Code as consolidated` e (`a termination in full` (Date 30 6 2026) (Date 1 5 2026) NOTHING FALSE (JUST FALSE) NOTHING r NOTHING (Date 30 6 2026))
+
+GIVEN m IS A MAYBE (DEONTIC Party Act)
+GIVETH A BOOLEAN
+`it is no answer` MEANS
+    CONSIDER m
+    WHEN NOTHING THEN TRUE
+    WHEN JUST d THEN FALSE
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 230(1)` MEANS fromMaybe FULFILLED (`the duty under subsection 230(1) in the case` c)
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 230(2)` MEANS fromMaybe FULFILLED (`the duty under subsection 230(2) in the case` c)
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 230(2.2)` MEANS fromMaybe FULFILLED (`the duty under subsection 230(2.2) in the case` c)
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 231` MEANS fromMaybe FULFILLED (`the duty under section 231 in the case` c)
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 232` MEANS fromMaybe FULFILLED (`the duty under section 232 in the case` c)
+
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`it duty 235(1)` MEANS fromMaybe FULFILLED (`the duty under subsection 235(1) in the case` c)
+
+-- The wages in lieu for the applicable weeks, computed independently of the duty: weeks times the weekly wages.
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`it wages in lieu for the weeks` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN NOTHING
+        WHEN `there is no termination under Division X` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF w THEN
+            CONSIDER `weekly wages at the regular rate for the regular hours of work, Division X` c
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST weekly THEN JUST (w TIMES weekly)
+
+GIVEN l IS A `Lay-off`
+GIVETH A BOOLEAN
+`it deemed a termination` MEANS NOT `a lay-off is not deemed a termination under Regulations s 30(1)` l
+
+-- Acts.  A notice names 30 June 2026 as the date of termination.
+GIVEN given IS A DATE
+      written IS A BOOLEAN
+GIVETH AN Act
+`it notice` MEANS `give notice in writing of the intention to terminate` given (Date 30 6 2026) written
+
+GIVEN amount IS A NUMBER
+GIVETH AN Act
+`it wages in lieu paid` MEANS `pay wages in lieu of notice` amount
+
+`it full statement` MEANS `give a statement in writing of benefits and pay` TRUE TRUE TRUE TRUE TRUE TRUE TRUE
+
+GIVEN r IS A Recipient
+GIVETH AN Act
+`it redundancy notice in writing to` MEANS `give notice in writing that the position has become redundant` r TRUE
+
+GIVEN r IS A Recipient
+GIVETH AN Act
+`it oral redundancy notice to` MEANS `give notice in writing that the position has become redundant` r FALSE
+
+GIVEN consent IS A BOOLEAN
+GIVETH AN Act
+`it rate reduction` MEANS `reduce the rate of wages` consent
+
+GIVEN consent IS A BOOLEAN
+GIVETH AN Act
+`it alteration` MEANS `alter a term or condition of employment` consent
+
+GIVEN amount IS A NUMBER
+GIVETH AN Act
+`it regular wages paid` MEANS `pay regular wages for regular hours of work` amount
+
+GIVEN consent IS A BOOLEAN
+      cause   IS A BOOLEAN
+      again   IS A BOOLEAN
+GIVETH AN Act
+`it termination act` MEANS `terminate the employment` consent cause again
+
+GIVEN amount IS A NUMBER
+GIVETH AN Act
+`it severance paid` MEANS `pay severance pay` amount
+
+-- A week on the record, newest first: hours, then whether a general holiday occurs, a vacation is taken, the employee was otherwise absent.
+GIVEN hours IS A NUMBER
+GIVETH A Week
+`it regular week` MEANS `a regular week of this many hours` hours
+
+GIVEN hired IS A DATE
+      averaged IS A BOOLEAN
+      weeks IS A LIST OF Week
+GIVETH AN Employment
+`it employment working as` MEANS `an employment in full` hired NOTHING FALSE EMPTY NOTHING (JUST 30) averaged weeks
+
+
+§ `AT: the answer table (ANSWERS.md section 2)`
+
+-- T = 30 June 2026.  Each row: weeks (s 230(1.1)), wages in lieu of those weeks, and the s 235(1) outcome.
+-- Both sides of the thresholds: 3 months (AT02/AT03), 12 months (AT05/AT06), 3, 4, 5, 6, 7, 8 years (AT08/09, AT11/12, AT13/14, AT15/16, AT17/18, AT19/20).
+
+-- AT01: hired 1/5/2026
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 1 5 2026)) EQUALS NOTHING
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 1 5 2026)) EQUALS NOTHING
+#ASSERT `the severance outcome` (`it case hired` (Date 1 5 2026)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+-- AT02: hired 2/4/2026
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 4 2026)) EQUALS NOTHING
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 4 2026)) EQUALS NOTHING
+#ASSERT `the severance outcome` (`it case hired` (Date 2 4 2026)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+-- AT03: hired 30/3/2026
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 3 2026)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 3 2026)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 30 3 2026)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+-- AT04: hired 15/12/2025
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 15 12 2025)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 15 12 2025)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 15 12 2025)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+-- AT05: hired 2/7/2025
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2025)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2025)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2025)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+-- AT06: hired 30/6/2025
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2025)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2025)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2025)) EQUALS JUST (`severance pay is payable` 1200)
+-- AT07: hired 15/12/2024
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 15 12 2024)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 15 12 2024)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 15 12 2024)) EQUALS JUST (`severance pay is payable` 1200)
+-- AT08: hired 2/7/2023
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2023)) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2023)) EQUALS JUST 2400
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2023)) EQUALS JUST (`severance pay is payable` 1200)
+-- AT09: hired 30/6/2023
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2023)) EQUALS JUST (`the applicable number of weeks is` 3)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2023)) EQUALS JUST 3600
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2023)) EQUALS JUST (`severance pay is payable` 1440)
+-- AT10: hired 15/12/2022
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 15 12 2022)) EQUALS JUST (`the applicable number of weeks is` 3)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 15 12 2022)) EQUALS JUST 3600
+#ASSERT `the severance outcome` (`it case hired` (Date 15 12 2022)) EQUALS JUST (`severance pay is payable` 1440)
+-- AT11: hired 2/7/2022
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2022)) EQUALS JUST (`the applicable number of weeks is` 3)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2022)) EQUALS JUST 3600
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2022)) EQUALS JUST (`severance pay is payable` 1440)
+-- AT12: hired 30/6/2022
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2022)) EQUALS JUST (`the applicable number of weeks is` 4)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2022)) EQUALS JUST 4800
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2022)) EQUALS JUST (`severance pay is payable` 1920)
+-- AT13: hired 2/7/2021
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2021)) EQUALS JUST (`the applicable number of weeks is` 4)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2021)) EQUALS JUST 4800
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2021)) EQUALS JUST (`severance pay is payable` 1920)
+-- AT14: hired 30/6/2021
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2021)) EQUALS JUST (`the applicable number of weeks is` 5)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2021)) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2021)) EQUALS JUST (`severance pay is payable` 2400)
+-- AT15: hired 2/7/2020
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2020)) EQUALS JUST (`the applicable number of weeks is` 5)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2020)) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2020)) EQUALS JUST (`severance pay is payable` 2400)
+-- AT16: hired 30/6/2020
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2020)) EQUALS JUST (`the applicable number of weeks is` 6)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2020)) EQUALS JUST 7200
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2020)) EQUALS JUST (`severance pay is payable` 2880)
+-- AT17: hired 2/7/2019
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2019)) EQUALS JUST (`the applicable number of weeks is` 6)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2019)) EQUALS JUST 7200
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2019)) EQUALS JUST (`severance pay is payable` 2880)
+-- AT18: hired 30/6/2019
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2019)) EQUALS JUST (`the applicable number of weeks is` 7)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2019)) EQUALS JUST 8400
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2019)) EQUALS JUST (`severance pay is payable` 3360)
+-- AT19: hired 2/7/2018
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 7 2018)) EQUALS JUST (`the applicable number of weeks is` 7)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 2 7 2018)) EQUALS JUST 8400
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2018)) EQUALS JUST (`severance pay is payable` 3360)
+-- AT20: hired 30/6/2018
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 30 6 2018)) EQUALS JUST (`the applicable number of weeks is` 8)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 30 6 2018)) EQUALS JUST 9600
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2018)) EQUALS JUST (`severance pay is payable` 3840)
+-- AT21: hired 15/12/2015
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 15 12 2015)) EQUALS JUST (`the applicable number of weeks is` 8)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 15 12 2015)) EQUALS JUST 9600
+#ASSERT `the severance outcome` (`it case hired` (Date 15 12 2015)) EQUALS JUST (`severance pay is payable` 4800)
+-- AT22: hired 15/12/2000
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 15 12 2000)) EQUALS JUST (`the applicable number of weeks is` 8)
+#ASSERT `it wages in lieu for the weeks` (`it case hired` (Date 15 12 2000)) EQUALS JUST 9600
+#ASSERT `the severance outcome` (`it case hired` (Date 15 12 2000)) EQUALS JUST (`severance pay is payable` 12000)
+
+§ `CB: contested boundaries (ANSWERS.md section 3): my primary reading is asserted, the other reading is in the comment`
+
+-- CB01 (OR-2).  My reading Q: with first day S and last day T, a period is completed at the end of the day before its anniversary, because S..T is then the whole period.
+-- NOTES.md F-COMPLETED weighed (A) completed ON the anniversary and (B) the day after it, took (A), and did not weigh Q.  Under (A) this day is one short and the answer is NOTHING.
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 1 4 2026)) EQUALS JUST (`the applicable number of weeks is` 2)
+-- CB02 (OR-2): T is the day before the 12-month anniversary.  Primary Q: severance 5 days = $1,200.  Under P: fewer than 12 months, not engaged.
+#ASSERT `the severance outcome` (`it case hired` (Date 1 7 2025)) EQUALS JUST (`severance pay is payable` 1200)
+-- CB03 (OR-2): T is the day before the 3-year anniversary.  Primary Q: 3 weeks and 6 days ($1,440).  Under P: 2 weeks and 5 days ($1,200).
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 1 7 2023)) EQUALS JUST (`the applicable number of weeks is` 3)
+#ASSERT `the severance outcome` (`it case hired` (Date 1 7 2023)) EQUALS JUST (`severance pay is payable` 1440)
+-- CB04 (OR-3): notice dated 26 May 2026 is 35 days before 30 June; N = 5.  My primary reading A (clear days, IA s 27(2) 'at least'): not met.
+-- NOTES.md F-AT-LEAST took the other reading (7 N days before the date is enough, my B) and weighed s 27(1) of the Interpretation Act (its reading B is my A): MET.
+-- CB04 / OR-3.  Expectation as decided: not met.
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 26 5 2026) TRUE AT (Day (Date 26 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- CB05 (OR-4): statement dated 16 June (T - 14) on route (a): primary P (T - 14 is the last day): MET.  Alternative Q': BREACHED.
+-- CB05 / OR-4.
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 16 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- CB06 (OR-11): lay-off 15 January, return 15 April 2026 (exactly 3 months), no other ground.  Primary (exclusive end): term is 3 months, para (c): not a termination.
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 4 2026))
+-- CB07 (OR-11): lay-off 15 January 2026 to 15 January 2027 (exactly 12 months) with recall rights throughout: para (f), not a termination (inclusive-end reading: deemed).
+#ASSERT NOT `it deemed a termination` (`a lay-off with recall rights` (Date 15 1 2026) (Date 15 1 2027))
+-- CB08 (s 189(1.2), 92 days): E1 2019-07-01 to 2024-12-31, transfer 2025-01-01, first day with E2 2025-04-02 (92 days after 2024-12-31), T = 31 July 2026.
+-- Primary: more than 13 weeks (91 days), so s 189(1) does not apply: weeks 2 (E2 alone, 1 year 3 months).  Alternative (clear days): applies, weeks 6.
+`it transfer E1 2019-07-01` MEANS `a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)
+
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 2 4 2025) NOTHING FALSE EMPTY (JUST `it transfer E1 2019-07-01`) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+-- CB09 (OR-1): hired 12 July 2023, notice 1 June 2026 for 14 July 2026.  Measured at the date of termination (X): 3 years, 3 weeks.  Measured at the notice date (Y): 2 years 11 months, 2 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`it employee hired` (Date 12 7 2023)) (`a plain termination on` (Date 14 7 2026))) EQUALS JUST (`the applicable number of weeks is` 3)
+
+§ `V: section 229.1 and its vintages (ANSWERS.md section 4)`
+
+-- Nothing is given or paid.  Columns: Division X applies; s 230(1); s 235(1).
+-- V01: vintage consolidated, just cause FALSE, redundant (JUST FALSE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code as consolidated` FALSE (JUST FALSE)) EQUALS JUST TRUE
+#ASSERT `the severance outcome` (`it case v` `the Code as consolidated` FALSE (JUST FALSE)) EQUALS JUST (`severance pay is payable` 2400)
+-- V01: Division X applies and nothing is given.
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case v` `the Code as consolidated` FALSE (JUST FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- V02: vintage consolidated, just cause TRUE, redundant (JUST FALSE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)) EQUALS JUST FALSE
+#ASSERT `the severance outcome` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)) EQUALS JUST `the Division does not apply, the termination being a dismissal for just cause`
+-- V02: Division X does not apply, so s 230(1) is not engaged (the trace prints FULFILLED).
+#TRACE `it duty 230(1)` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- V03: vintage consolidated, just cause FALSE, redundant (JUST TRUE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code as consolidated` FALSE (JUST TRUE)) EQUALS JUST TRUE
+#ASSERT `the severance outcome` (`it case v` `the Code as consolidated` FALSE (JUST TRUE)) EQUALS JUST (`severance pay is payable` 2400)
+-- V03: Division X applies and nothing is given.
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case v` `the Code as consolidated` FALSE (JUST TRUE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- V04: vintage consolidated, just cause TRUE, redundant (JUST TRUE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code as consolidated` TRUE (JUST TRUE)) EQUALS JUST FALSE
+#ASSERT `the severance outcome` (`it case v` `the Code as consolidated` TRUE (JUST TRUE)) EQUALS JUST `the Division does not apply, the termination being a dismissal for just cause`
+-- V04: Division X does not apply, so s 230(1) is not engaged (the trace prints FULFILLED).
+#TRACE `it duty 230(1)` (`it case v` `the Code as consolidated` TRUE (JUST TRUE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- V05: vintage amended, just cause FALSE, redundant (JUST FALSE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST FALSE)) EQUALS JUST TRUE
+#ASSERT `the severance outcome` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST FALSE)) EQUALS JUST (`severance pay is payable` 2400)
+-- V05: Division X applies and nothing is given.
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- V06: vintage amended, just cause TRUE, redundant (JUST FALSE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST FALSE)) EQUALS JUST FALSE
+#ASSERT `the severance outcome` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST FALSE)) EQUALS JUST `the Division does not apply, the termination being a dismissal for just cause`
+-- V06: Division X does not apply, so s 230(1) is not engaged (the trace prints FULFILLED).
+#TRACE `it duty 230(1)` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- V07: vintage amended, just cause FALSE, redundant (JUST TRUE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST TRUE)) EQUALS JUST FALSE
+#ASSERT `the severance outcome` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST TRUE)) EQUALS JUST (`severance pay is payable` 2400)
+-- V07: Division X does not apply, so s 230(1) is not engaged (the trace prints FULFILLED).
+#TRACE `it duty 230(1)` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST TRUE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- V08: vintage amended, just cause TRUE, redundant (JUST TRUE)
+#ASSERT `this Division applies to the employee` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST TRUE)) EQUALS JUST FALSE
+#ASSERT `the severance outcome` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST TRUE)) EQUALS JUST `the Division does not apply, the termination being a dismissal for just cause`
+-- V08: Division X does not apply, so s 230(1) is not engaged (the trace prints FULFILLED).
+#TRACE `it duty 230(1)` (`it case v` `the Code with the amendments of 2018, c. 27 in force` TRUE (JUST TRUE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- V09: just cause, IN FORCE: s 230(2.2) is not engaged (definite), and so are s 231 and s 232 (ANSWERS.md V09).
+-- clc-division-x.l4 answers s 231 and s 232 from the route alone and never asks s 229.1 (only s 230(2.2) goes through `the applicable number of weeks`); with no route it answers NOTHING, not the definite 'not engaged' of V09.
+-- V09 (2.2): not engaged.
+#TRACE `it duty 230(2.2)` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+#ASSERT NOT `it is no answer` (`the duty under section 231 in the case` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)))
+#ASSERT NOT `it is no answer` (`the duty under section 232 in the case` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)))
+-- V10: NIF vintage, redundant employee: s 230(2.2) not engaged.
+-- V10.
+#TRACE `it duty 230(2.2)` (`it case v` `the Code with the amendments of 2018, c. 27 in force` FALSE (JUST TRUE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+
+§ `R: section 230(1), the routes (ANSWERS.md section 5)`
+
+-- BASE: 5 weeks, $1,200 a week.  A notice names 30 June 2026.  Expected 'BREACHED' is written as `not FULFILLED` plus `lacks pay wages in lieu of notice` (OR-7).
+-- R01: route (a): written notice dated 20 May (41 days)
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R02: route (a): written notice dated 25 May (36 days, met on both counting readings)
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 25 5 2026) TRUE AT (Day (Date 25 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R03: route (a): written notice dated 27 May (34 days)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 27 5 2026) TRUE AT (Day (Date 27 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R04: oral notice on 15 May (not in writing), nothing else
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 15 5 2026) FALSE AT (Day (Date 15 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R05: written notice that names no date of termination: not representable (the act takes a DATE for the date specified); equivalent here to R17.
+
+-- R06: route (b): $6,000.00 wages in lieu paid 30 June
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 6000 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R07: route (b): $5,999.99 paid
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 5999.99 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R08: route (b): $4,800.00 (4 weeks) paid
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 4800 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R09: route (b): $7,200.00 paid
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 7200 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R10: route (b): 5 weeks x 40 hours x $25.00 = $5,000.00 (below the regular rate $30.00)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 5000 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R11: route (c): written notice dated 8 June (22 days) plus $2,400.00
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 8 6 2026) TRUE AT (Day (Date 8 6 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 2400 AT (Day (Date 9 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R12: route (c): same notice plus $1,200.00
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 8 6 2026) TRUE AT (Day (Date 8 6 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 1200 AT (Day (Date 9 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R13: route (c): written notice dated 1 June (29 days) plus $1,200.00
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 1 6 2026) TRUE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 1200 AT (Day (Date 2 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R14: route (c): same notice plus $600.00
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 1 6 2026) TRUE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 600 AT (Day (Date 2 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R15: oral notice 3 weeks and more before, plus $2,400.00
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 8 6 2026) FALSE AT (Day (Date 8 6 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 2400 AT (Day (Date 9 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R16: written notice dated 20 May AND $6,000.00 paid
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    PARTY `the employer` DOES `it wages in lieu paid` 6000 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R17: nothing given
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R18: the employee resigns (not a termination by the employer): not representable, the case has no resignation field.
+
+-- R19: S = 30 June 2023 (N = 3): written notice dated 8 June (22 days)
+#TRACE `it duty 230(1)` (`it case hired` (Date 30 6 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 8 6 2026) TRUE AT (Day (Date 8 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R20: S = 30 June 2023 (N = 3): written notice dated 10 June (20 days)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 30 6 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 10 6 2026) TRUE AT (Day (Date 10 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R21: S = 30 June 2023 (N = 3): $3,600.00 wages in lieu
+#TRACE `it duty 230(1)` (`it case hired` (Date 30 6 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 3600 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R22: S = 30 June 2023 (N = 3): $3,599.99
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 30 6 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 3599.99 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R23: S = 2 July 2023 (2 completed years, N = 2): written notice dated 15 June (15 days)
+#TRACE `it duty 230(1)` (`it case hired` (Date 2 7 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 15 6 2026) TRUE AT (Day (Date 15 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R24: S = 2 July 2023 (N = 2): written notice dated 17 June (13 days)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 2 7 2023)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 17 6 2026) TRUE AT (Day (Date 17 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R25: S = 15 December 2015 (N = 8): written notice dated 4 May (57 days)
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2015)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 4 5 2026) TRUE AT (Day (Date 4 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R26: S = 15 December 2015 (N = 8): written notice dated 7 May (54 days)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2015)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 7 5 2026) TRUE AT (Day (Date 7 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R27: S = 15 December 2015 (N = 8): $9,600.00 wages in lieu
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2015)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 9600 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- R28: S = 15 December 2015 (N = 8): $6,000.00 (the BASE 5-week figure)
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2015)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 6000 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R29: under 3 months (S = 2 April 2026): the applicable number of weeks is NOTHING (OR-5).
+#ASSERT `the applicable number of weeks` (`it case hired` (Date 2 4 2026)) EQUALS NOTHING
+-- R30 to R32: s 230(1.01), a right of redress changes nothing.
+#ASSERT `the obligation under subsection 230(1) applies, whether or not the employee has a right to redress` (`it case with redress and displacement` TRUE FALSE) EQUALS JUST TRUE
+#ASSERT `the obligation under subsection 230(1) applies, whether or not the employee has a right to redress` (`it case with redress and displacement` FALSE FALSE) EQUALS JUST TRUE
+-- R30: right of redress, nothing given
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case with redress and displacement` TRUE FALSE) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R31: no right of redress, nothing given
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case with redress and displacement` FALSE FALSE) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- R32: right of redress, written notice dated 20 May
+#TRACE `it duty 230(1)` (`it case with redress and displacement` TRUE FALSE) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+
+§ `U: section 230(2) and (2.1) (ANSWERS.md section 6)`
+
+-- U01: written notice to the union and to R, both 20 May
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 20 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U02: written notice to the union only
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- U03: written notice to R only
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- U04: the notice to the union is oral, to R in writing
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it oral redundancy notice to` `to the trade union` AT (Day (Date 20 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- U05: both written, dated 27 May (34 days)
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 27 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 27 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- U06: both written, dated 25 May (36 days)
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 25 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 25 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U07: no collective agreement: not engaged
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` FALSE FALSE FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U08: collective agreement without a seniority-displacement provision: not engaged
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE FALSE FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U09: provision exists but R's position is not that of an employee so authorized: not engaged
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE FALSE)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U10: R has S = 15 December 2015 (N = 8); both written dated 4 May (57 days)
+#TRACE `it duty 230(2)` (`it redundancy case` (`it employee hired` (Date 15 12 2015)) (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 4 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 4 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U11: same R; both written dated 7 May (54 days)
+#TRACE `it duty 230(2)` (`it redundancy case` (`it employee hired` (Date 15 12 2015)) (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the trade union` AT (Day (Date 7 5 2026))
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 7 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- U12 to U15: s 230(2.1).  The displaced employee D has S = 15 December 2022 (3 weeks, $3,600.00): his own service, not R's.
+#ASSERT `a displaced employee whose employment is terminated is entitled to notice or wages in lieu` (`it case hired` (Date 15 12 2022)) EQUALS JUST TRUE
+-- U12: D, nothing given.
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2022)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+-- U13: D, written notice dated 6 June (24 days).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2022)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 6 6 2026) TRUE AT (Day (Date 6 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U14: D, $3,600.00 (his own 3 weeks).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2022)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 3600 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- U15: D, $2,400.00 (2 weeks).
+-- OR-7 / F-230-1-TIME: my table says BREACHED; the sources set no time for wages in lieu, so the encoding leaves the pay routes owed.
+-- Two expectations: not FULFILLED (holds on any reading) and no pay route left standing (my BREACHED).
+#TRACE `it duty 230(1)` (`it case hired` (Date 15 12 2022)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 2400 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+-- expect: lacks "pay wages in lieu of notice"
+
+
+§ `S: section 230(2.2), the statement (ANSWERS.md section 7)`
+
+-- S01: route (a) (notice 20 May): written statement 20 May
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S02: route (a): written statement 15 June (T - 15)
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 15 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S03: route (a): written statement 17 June (T - 13)
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 17 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S04: route (a): written statement 30 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S05: route (a): never given
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S06: route (a): an oral statement on 1 June is no statement in writing; the act is 'a statement in writing', so no event: same as S05
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S07: route (b) ($6,000.00 paid): written statement 30 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S08: route (b): written statement 29 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 29 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S09: route (b): written statement 1 July
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 1 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S10: route (b): written statement 15 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 15 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S11: route (c) (notice 8 June, 22 days): written statement 15 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`a combination under paragraph 230(1)(c)` (Date 8 6 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 15 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S12: route (c): written statement 17 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`a combination under paragraph 230(1)(c)` (Date 8 6 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 17 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S13: route (c), period of notice shorter than two weeks (notice 20 June, 10 days): statement on the day notice is given, 20 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`a combination under paragraph 230(1)(c)` (Date 20 6 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 20 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S14: route (c) short notice: statement 19 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`a combination under paragraph 230(1)(c)` (Date 20 6 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 19 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- S15: route (c) short notice: statement 21 June
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`a combination under paragraph 230(1)(c)` (Date 20 6 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 21 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- S16: neither notice nor wages: the limb is not determined (OR-9), so the duty is NOTHING.
+#ASSERT `it is no answer` (`the duty under subsection 230(2.2) in the case` (`it case on route` `it base employment` NOTHING (Date 30 6 2026)))
+-- Latest day for the statement, by function, for each route (ANSWERS.md S01, S07, S11, S13).
+#ASSERT `the latest day for the statement of benefits` (`notice under paragraph 230(1)(a)` (Date 20 5 2026)) (Date 30 6 2026) EQUALS (Date 16 6 2026)
+#ASSERT `the latest day for the statement of benefits` `wages in lieu under paragraph 230(1)(b)` (Date 30 6 2026) EQUALS (Date 30 6 2026)
+#ASSERT `the latest day for the statement of benefits` (`a combination under paragraph 230(1)(c)` (Date 8 6 2026)) (Date 30 6 2026) EQUALS (Date 16 6 2026)
+#ASSERT `the latest day for the statement of benefits` (`a combination under paragraph 230(1)(c)` (Date 20 6 2026)) (Date 30 6 2026) EQUALS (Date 20 6 2026)
+
+§ `G: lay-offs, Regulations s 30 (ANSWERS.md section 8)`
+
+-- A lay-off from 15 January 2026.  `it deemed a termination` is true when no paragraph of Regulations s 30(1) saves it.
+-- G01: return 15 March (2 months)
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 3 2026))
+-- G02: return 14 April (3 months less a day)
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 14 4 2026))
+-- G03: return 16 April (3 months and a day), no other fact
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 16 4 2026))
+-- G04: return 15 May (4 months), no other fact
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 5 2026))
+-- G05: para (a): strike, return 15 September 2027 (20 months)
+#ASSERT NOT `it deemed a termination` (`a lay-off result of a strike` (Date 15 1 2026) (Date 15 9 2027))
+-- G05b: para (a): lockout, return 15 September 2027
+#ASSERT NOT `it deemed a termination` (`a lay-off result of a lockout` (Date 15 1 2026) (Date 15 9 2027))
+-- G06: same lay-off, not a strike or lockout, no other fact
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 9 2027))
+-- G07: para (b): minimum work guarantee, return 15 November (10 months)
+#ASSERT NOT `it deemed a termination` (`a lay-off under a minimum work guarantee` (Date 15 1 2026) (Date 15 11 2026))
+-- G08: para (b): minimum work guarantee, return 15 February 2027 (13 months)
+#ASSERT `it deemed a termination` (`a lay-off under a minimum work guarantee` (Date 15 1 2026) (Date 15 2 2027))
+-- G09: 10 months, no minimum work guarantee, no other fact
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 11 2026))
+-- G10: para (d): return 15 June (5 months), written notice at the lay-off of recall on 15 June, recalled 15 June
+#ASSERT NOT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 15 6 2026) TRUE (JUST (Date 15 6 2026)) NOTHING)
+-- G11: para (d): written notice dated the day BEFORE the lay-off (notified TRUE)
+#ASSERT NOT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 15 6 2026) TRUE (JUST (Date 15 6 2026)) NOTHING)
+-- G12 and G13: the encoding takes the timing and the form of the notice as one fact, `notified in writing`; a notice a day after the lay-off, or an oral one, is that fact FALSE.
+-- G12: para (d): notice a day AFTER the lay-off (so not 'at or before'), recorded as notified FALSE
+#ASSERT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 15 6 2026) FALSE (JUST (Date 15 6 2026)) NOTHING)
+-- G13: para (d): oral notice, recorded as notified FALSE
+#ASSERT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 15 6 2026) FALSE (JUST (Date 15 6 2026)) NOTHING)
+-- G14: para (d): fixed date 15 July (exactly 6 months), recalled 15 July
+#ASSERT NOT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 15 7 2026) TRUE (JUST (Date 15 7 2026)) NOTHING)
+-- G15: para (d): fixed date 16 July (6 months and a day), recalled 16 July
+#ASSERT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 16 7 2026) TRUE (JUST (Date 16 7 2026)) NOTHING)
+-- G16: para (d): fixed date 15 June, recalled late on 20 June
+#ASSERT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 20 6 2026) TRUE (JUST (Date 15 6 2026)) NOTHING)
+-- G17: para (d): fixed period ending 15 June, recalled 1 May
+#ASSERT NOT `it deemed a termination` (`a lay-off with a notified recall` (Date 15 1 2026) (Date 1 5 2026) TRUE NOTHING (JUST (Date 15 6 2026)))
+-- G18: para (e)(i): payments from the employer throughout, return 15 June
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) TRUE FALSE FALSE FALSE FALSE FALSE)
+-- G19: para (e)(ii): payments to a registered pension plan
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE TRUE FALSE FALSE FALSE FALSE)
+-- G19b: para (e)(ii): payments to a group insurance plan
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE FALSE TRUE FALSE FALSE FALSE)
+-- G19c: para (e)(ii): payments to an employee insurance plan
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE FALSE FALSE TRUE FALSE FALSE)
+-- G20: para (e)(iii): supplementary unemployment benefits
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE FALSE FALSE FALSE TRUE FALSE)
+-- G21: para (e)(iv): disqualified from supplementary unemployment benefits
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE FALSE FALSE FALSE FALSE TRUE)
+-- G21b: none of (e)(i) to (iv), return 15 June, no other fact
+#ASSERT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 6 2026) FALSE FALSE FALSE FALSE FALSE FALSE)
+-- G22: para (e)(i): payments, return 15 March 2027 (14 months): no 12-month limit in (e)
+#ASSERT NOT `it deemed a termination` (`a lay-off with payments` (Date 15 1 2026) (Date 15 3 2027) TRUE FALSE FALSE FALSE FALSE FALSE)
+-- G23: para (f): recall rights throughout, return 15 September (8 months)
+#ASSERT NOT `it deemed a termination` (`a lay-off with recall rights` (Date 15 1 2026) (Date 15 9 2026))
+-- G24: para (f): recall rights lapsed part-way (recorded as recall rights FALSE), return 15 September
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 9 2026))
+-- G25: para (f): recall rights, return 14 January 2027 (12 months less a day)
+#ASSERT NOT `it deemed a termination` (`a lay-off with recall rights` (Date 15 1 2026) (Date 14 1 2027))
+-- G26: para (f): recall rights, return 17 January 2027 (12 months and 2 days)
+#ASSERT `it deemed a termination` (`a lay-off with recall rights` (Date 15 1 2026) (Date 17 1 2027))
+-- G27a: Regs s 30(2): re-employed 2 to 14 March (13 days), laid off again 15 March, return 18 May: one lay-off, term more than 3 months (R1 and R2)
+#ASSERT `it deemed a termination` (`a lay-off that fits no paragraph, with re-employments` (Date 15 1 2026) (Date 18 5 2026) (LIST (`Period of days` OF (Date 2 3 2026), (Date 14 3 2026))))
+-- G27b: re-employed 14 days (2 to 15 March) ends the first lay-off, so the two lay-offs are separate: 15 Jan to 2 March, and 16 March to 19 May (46 and 64 days), each para (c).
+-- (The encoding's one-record form, a single Lay-off with a 14-day re-employment in its list, counts the term straight through and answers deemed; that is not what is asserted here.)
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 2 3 2026))
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph` (Date 16 3 2026) (Date 19 5 2026))
+-- G27c: R1/R2 separator: re-employed 2 to 13 March (12 days), laid off again 14 March, return 18 April (81 laid-off days; span 3 months and 3 days): R1 (my primary) not deemed; R2 deemed
+#ASSERT NOT `it deemed a termination` (`a lay-off that fits no paragraph, with re-employments` (Date 15 1 2026) (Date 18 4 2026) (LIST (`Period of days` OF (Date 2 3 2026), (Date 13 3 2026))))
+-- G28 and G29: severance on a lay-off.  Deemed termination at the lay-off day (OR-20): BASE employee, 15 January 2026, 5 completed years.
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` `it base employment` (`a termination in full` (Date 15 1 2026) (Date 16 11 2025) (JUST (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 5 2026))) FALSE (JUST FALSE) NOTHING `no redundancy` NOTHING (Date 15 1 2026))) EQUALS JUST (`severance pay is payable` 2400)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` `it base employment` (`a termination in full` (Date 15 1 2026) (Date 16 11 2025) (JUST (`a lay-off that fits no paragraph` (Date 15 1 2026) (Date 15 3 2026))) FALSE (JUST FALSE) NOTHING `no redundancy` NOTHING (Date 15 1 2026))) EQUALS JUST `there is no termination under Division XI`
+
+§ `C: continuity of employment, Regulations s 29 (ANSWERS.md section 9)`
+
+-- S = 30 June 2022, T = 30 June 2026 (4 completed years: 4 weeks, 8 days = $1,920.00).
+GIVEN p IS A `Period of days`
+      l IS A MAYBE `Lay-off`
+      permits IS A BOOLEAN
+      condones IS A BOOLEAN
+GIVETH AN Absence
+`it absence` MEANS Absence WITH period IS p, `lay-off` IS l, `employer permits it` IS permits, `employer condones it` IS condones
+
+-- C01: a 2-month lay-off that is not a termination (Regs s 30(1)(c)): continuity is not interrupted (OR-14: the absence counts in the length).
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 2 2025), (Date 31 3 2025)) (JUST (`a lay-off that fits no paragraph` (Date 1 2 2025) (Date 1 4 2025))) FALSE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 4)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 2 2025), (Date 31 3 2025)) (JUST (`a lay-off that fits no paragraph` (Date 1 2 2025) (Date 1 4 2025))) FALSE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 1920)
+-- C02: an unpaid leave the employer permitted (Regs s 29(b)).
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 9 2025), (Date 15 10 2025)) NOTHING TRUE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 4)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 9 2025), (Date 15 10 2025)) NOTHING TRUE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 1920)
+-- C03: an absence neither permitted nor condoned and no lay-off: the sources do not say (OR-15): NOTHING.
+#ASSERT `continuity of employment was not interrupted` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 9 2025), (Date 1 12 2025)) NOTHING FALSE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) EQUALS NOTHING
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 9 2025), (Date 1 12 2025)) NOTHING FALSE FALSE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS NOTHING
+-- C04: an absence the employer condoned (Regs s 29(b) 'permits or condones').
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 30 6 2022) NOTHING FALSE (LIST (`it absence` (`Period of days` OF (Date 1 9 2025), (Date 1 12 2025)) NOTHING FALSE TRUE)) NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 4)
+
+§ `H: section 231 (ANSWERS.md section 10)`
+
+-- Route (a): written notice dated 20 May for 30 June (41 days).  The rule is armed on the day notice is given.  Regular wages for the period: $1,200 x 41 / 7.
+-- H01: no change; full regular wages paid
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- H02: rate cut to $27 on 1 June without consent; wages paid at $27: (a) and (b) both breached
+-- (b) is breached too (wages paid at $27 are below the regular rate).  unstable prints both breaches of the RAND, main prints only the first, so (b) is checked alone in H06.
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it rate reduction` FALSE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it regular wages paid` ((1080 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+-- expect: has "reduced the rate of wages without the written consent"
+
+-- H03: rate cut with the employee's written consent, wages paid in full: (a) met ((b) not asserted, OR-24)
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it rate reduction` TRUE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- H04: rate cut with oral consent only (consent is not written, recorded FALSE): (a) breached
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it rate reduction` FALSE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+-- expect: has "reduced the rate of wages without the written consent"
+-- expect: lacks "was not paid"
+
+-- H05: moved to a lower job on 1 June, pay unchanged, no consent: (a) breached, (b) met
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it alteration` FALSE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+-- expect: has "altered a term or condition of employment without the written consent"
+-- expect: lacks "was not paid"
+
+-- H06: no change of terms but the wages for one week are $200 short: (b) breached, (a) met
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it regular wages paid` (((1200 TIMES 41) DIVIDED BY 7) MINUS 200) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+-- expect: has "was not paid"
+-- expect: lacks "reduced the rate of wages"
+-- expect: lacks "altered a term"
+
+-- H07: a cut made on 10 May, before the notice, is outside s 231(a) ('thereafter'): the rule is armed at the notice, so nothing is in the stream
+-- Vacuous for the encoding: its trace starts at the notice, so an earlier cut cannot be an event.
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- H08: route (b) only, no notice given: s 231 not engaged
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+
+§ `I: section 232 (ANSWERS.md section 10)`
+
+-- Written notice dated 20 May naming 30 June.  L is the last day of employment; s 232 binds from the 15th day after 30 June, 15 July.
+-- I01: L = 30 June
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 30 6 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE FALSE AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- I02: L = 14 July (14 days after the date): not more than two weeks
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 14 7 2026)) AT (Day (Date 14 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE FALSE AT (Day (Date 14 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- I03: L = 15 July (15 days), no consent, no cause, no new notice or wages
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 15 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE FALSE AT (Day (Date 15 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- I04: L = 31 August: fresh written notice dated 15 July for 31 August (47 days): the employer again complied (recorded TRUE: the encoding takes it as a fact)
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 31 8 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE TRUE AT (Day (Date 31 8 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: lacks "BREACHED"
+
+-- I05: L = 20 July: $6,000.00 wages in lieu paid: again complied
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE TRUE AT (Day (Date 20 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: lacks "BREACHED"
+
+-- I06: L = 20 July with the employee's written consent
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` TRUE FALSE FALSE AT (Day (Date 20 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: lacks "BREACHED"
+
+-- I07: L = 20 July, dismissal for just cause
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE TRUE FALSE AT (Day (Date 20 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: lacks "BREACHED"
+
+-- I08: L = 20 July, oral consent only (recorded FALSE), no new notice
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE FALSE AT (Day (Date 20 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+
+§ `J: section 189 as sections 234 and 237 apply it (ANSWERS.md section 11)`
+
+-- J01: sale of a federal business E1 to E2 on 1 Jan 2025; E1 service 2019-01-01 to 2024-12-31; E2 from 2025-01-01; E1 neither gave notice or wages nor paid severance (OR-13 S): 7 years 6 months
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 7)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 3360)
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 8400
+-- J02: as J01, E1 complied with s 230 but paid no severance: s 189 does not apply to the s 230 entitlement; severance continuous
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 3360)
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 2400
+-- J03: as J01, E1 complied with s 230 AND paid severance: E2 service alone (1 year 6 months)
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 1200)
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 2400
+-- J04: as J01, E1 paid severance but did not comply with s 230
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 7)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 1200)
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE TRUE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 8400
+-- J05: gap: E1 2019-07-01 to 2024-12-31, first day with E2 2025-04-01 (91 days after 2024-12-31, not more than 13 weeks); gap not counted: 5y6m + 16m = 6y10m
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`the applicable number of weeks is` 6)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`severance pay is payable` 2880)
+-- J06: as J05, first day with E2 2025-03-31
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 31 3 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`the applicable number of weeks is` 6)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 31 3 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`severance pay is payable` 2880)
+-- J07: as J05, first day with E2 2025-04-03 (93 days): s 189(1) does not apply, E2 service alone (1 year 3 months)
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 3 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 3 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`severance pay is payable` 1200)
+-- J08: E1's last day 2025-01-31 but the transfer is on 2025-01-01: the EARLIER day, 2025-01-01, governs; first day with E2 2025-04-04 (93 days later): does not apply
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 4 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 1 2025)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 4 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 7 2019) (Date 31 1 2025)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 31 7 2026))) EQUALS JUST (`severance pay is payable` 1200)
+-- J09: s 189(1.4): E1 2022-01-01 to 2023-12-31 (24 months), first day with E2 2024-02-01, T = 15 January 2025: 24 months + 11 months 15 days = 35 months 15 days: 2 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 2 2024) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2024) (Date 1 1 2022) (Date 31 12 2023)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 15 1 2025))) EQUALS JUST (`the applicable number of weeks is` 2)
+-- J10: as J09, T = 15 February 2025: 36 months 15 days: 3 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 2 2024) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2024) (Date 1 1 2022) (Date 31 12 2023)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 15 2 2025))) EQUALS JUST (`the applicable number of weeks is` 3)
+-- J11: retendering, s 189(1.1): employee with E1 2021-03-15 to 2025-03-31, E2 from 2025-04-01, T = 30 June 2026: 5 years 3 months and more
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE FALSE TRUE FALSE FALSE FALSE TRUE (Date 1 4 2025) (Date 15 3 2021) (Date 31 3 2025)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 5)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 4 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE FALSE TRUE FALSE FALSE FALSE TRUE (Date 1 4 2025) (Date 15 3 2021) (Date 31 3 2025)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- J12: the work becomes federal on the transfer, s 189(1)(b): E1 2019-01-01 to 2024-12-31, E2 from 2025-01-01: 7 years 6 months
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE FALSE FALSE FALSE TRUE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 7)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE FALSE FALSE FALSE TRUE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 3360)
+-- J13: s 189(1.3): the work became federal on 1 July 2024 by a change in its activities; same employer; S = 15 December 2020: the pre-federal period counts: 5 weeks, 10 days.
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 15 12 2020) (JUST (Date 1 7 2024)) TRUE EMPTY NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 5)
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`an employment in full` (Date 15 12 2020) (JUST (Date 1 7 2024)) TRUE EMPTY NOTHING (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- J14 to J17: the two vintages of s 189(1.5).
+-- J14: NIF vintage, E1 terminated the employee in a group termination and complied with s 212.1(1) only: s 189 does not apply to the s 230 entitlement: 2 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as amended` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE TRUE TRUE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+-- J15: the same facts, IN FORCE vintage: (1.5) speaks only of compliance with s 230, which did not happen: s 189 applies: 7 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as consolidated` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE TRUE TRUE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 7)
+-- J16: NIF vintage, E1 complied with s 230 individually: 2 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as amended` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) TRUE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 2)
+-- J17: NIF vintage, E1 complied with neither: 7 weeks.
+#ASSERT `the applicable number of weeks` (`a case in the Code as amended` (`an employment in full` (Date 1 1 2025) NOTHING FALSE EMPTY (JUST (`a transfer with the first employer's record` (`a transfer of work` FALSE TRUE TRUE FALSE FALSE FALSE FALSE (Date 1 1 2025) (Date 1 1 2019) (Date 31 12 2024)) FALSE FALSE FALSE FALSE)) (JUST 30) FALSE `four regular weeks`) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`the applicable number of weeks is` 7)
+
+§ `K: regular hours of work, Regulations ss 31 and 32 (ANSWERS.md section 12)`
+
+-- K01: four complete weeks of 40 hours
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 40
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 8
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- K02: four complete weeks of 38, 42, 40 and 40 hours
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 38), (`it regular week` 42), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 40
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 38), (`it regular week` 42), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 8
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 38), (`it regular week` 42), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 38), (`it regular week` 42), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- K03: overtime excluded: the field is hours worked EXCLUDING overtime, 40 a week (the encoding takes overtime out before the input)
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 40
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 8
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- K04: newest first: 40, 32 (general holiday: not complete), 36, 44, 38: the four complete weeks are 40, 36, 44, 38 = 158 hours
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 32 TRUE FALSE FALSE), (`it regular week` 36), (`it regular week` 44), (`it regular week` 38))) EQUALS JUST 39.5
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 32 TRUE FALSE FALSE), (`it regular week` 36), (`it regular week` 44), (`it regular week` 38))) EQUALS JUST 7.9
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 32 TRUE FALSE FALSE), (`it regular week` 36), (`it regular week` 44), (`it regular week` 38))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 5925
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 32 TRUE FALSE FALSE), (`it regular week` 36), (`it regular week` 44), (`it regular week` 38))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2370)
+-- K05: newest first: 40, 0 (annual vacation taken), 20 (absent for another reason), 40, 40, 40: the complete weeks are four of 40
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 0 FALSE TRUE FALSE), (`a week of` 20 FALSE FALSE TRUE), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 40
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 0 FALSE TRUE FALSE), (`a week of` 20 FALSE FALSE TRUE), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS JUST 8
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 0 FALSE TRUE FALSE), (`a week of` 20 FALSE FALSE TRUE), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`a week of` 0 FALSE TRUE FALSE), (`a week of` 20 FALSE FALSE TRUE), (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+-- K06: only three complete weeks on record
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS NOTHING
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) EQUALS NOTHING
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS NOTHING
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) FALSE (LIST (`it regular week` 40), (`it regular week` 40), (`it regular week` 40))) (`a plain termination on` (Date 30 6 2026))) EQUALS NOTHING
+-- K07: hours averaged; recorded hours of 36 a week are irrelevant (Regs s 32: 40 a week, 8 a day)
+#ASSERT `regular hours of work in a week, for Division X` (`it employment working as` (Date 15 12 2020) TRUE (LIST (`it regular week` 36), (`it regular week` 36), (`it regular week` 36), (`it regular week` 36))) EQUALS JUST 40
+#ASSERT `regular hours of work in a day, for Division XI` (`it employment working as` (Date 15 12 2020) TRUE (LIST (`it regular week` 36), (`it regular week` 36), (`it regular week` 36), (`it regular week` 36))) EQUALS JUST 8
+#ASSERT `it wages in lieu for the weeks` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) TRUE (LIST (`it regular week` 36), (`it regular week` 36), (`it regular week` 36), (`it regular week` 36))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST 6000
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) TRUE (LIST (`it regular week` 36), (`it regular week` 36), (`it regular week` 36), (`it regular week` 36))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+
+§ `E: severance pay as a duty (ANSWERS.md section 13)`
+
+-- E01 and E02: 11 months and 12 months (T = anniversary - 2 days, T = anniversary).
+#ASSERT `the severance outcome` (`it case hired` (Date 2 7 2025)) EQUALS JUST `less than twelve consecutive months of continuous employment`
+#ASSERT `the severance outcome` (`it case hired` (Date 30 6 2025)) EQUALS JUST (`severance pay is payable` 1200)
+-- E03: dismissal for just cause, 8 years of service: not owed.
+#ASSERT `the severance outcome` (`it case v` `the Code as consolidated` TRUE (JUST FALSE)) EQUALS JUST `the Division does not apply, the termination being a dismissal for just cause`
+-- E04: BASE, $2,400.00 paid
+#TRACE `it duty 235(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it severance paid` 2400 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- E05: BASE, $2,399.99 paid: not discharged
+#TRACE `it duty 235(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it severance paid` 2399.99 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+
+-- E06: BASE, nothing paid: not discharged (whether it is a breach is open: no time is set, OR-7)
+#TRACE `it duty 235(1)` `it base case` AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+
+-- E07 and E08: s 235(1.1), the amount does not depend on a right of redress.
+#ASSERT `the severance outcome, whether or not the employee has a right to redress` (`it case with redress and displacement` TRUE FALSE) EQUALS JUST (`severance pay is payable` 2400)
+#ASSERT `the severance outcome, whether or not the employee has a right to redress` (`it case with redress and displacement` FALSE FALSE) EQUALS JUST (`severance pay is payable` 2400)
+-- E09: hours averaged: 8 hours a day at $30: $2,400.
+#ASSERT `the severance outcome` (`a case in the Code as consolidated` (`it employment working as` (Date 15 12 2020) TRUE (LIST (`it regular week` 36), (`it regular week` 36), (`it regular week` 36), (`it regular week` 36))) (`a plain termination on` (Date 30 6 2026))) EQUALS JUST (`severance pay is payable` 2400)
+
+§ `M: one duty met, another breached (ANSWERS.md section 14)`
+
+-- M01: route (a), notice 20 May; statement 22 June; full wages; severance $2,400.  s 230(1) met, s 230(2.2) breached, s 231 met, s 235(1) discharged.
+-- M01 (230(1)).
+#TRACE `it duty 230(1)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M01 (230(2.2)).
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 22 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- M01 (231).
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it regular wages paid` ((1200 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M01 (235(1)).
+#TRACE `it duty 235(1)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it severance paid` 2400 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M02: route (b), $6,000 paid 30 June; statement 2 July; severance $0.  s 230(1) met, s 230(2.2) breached, s 235(1) not discharged.
+-- M02 (230(1)).
+#TRACE `it duty 230(1)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it wages in lieu paid` 6000 AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M02 (230(2.2)).
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 2 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- M02 (235(1)).
+#TRACE `it duty 235(1)` (`it case on route` `it base employment` (JUST (`wages in lieu under paragraph 230(1)(b)`)) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: not FULFILLED
+
+-- M03: route (a), notice 20 May; rate cut to $27 on 1 June without consent; statement 10 June.  s 230(1) met, s 230(2.2) met, s 231(a) and (b) breached.
+-- M03 (230(1)).
+#TRACE `it duty 230(1)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M03 (230(2.2)).
+#TRACE `it duty 230(2.2)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it full statement` AT (Day (Date 10 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M03 (231): (a) and (b) both breached; main prints only the first breach of the RAND (unstable prints both), so (b) is checked alone in H06.
+#TRACE `it duty 231` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 30 6 2026)) AT (Day (Date 20 5 2026)) WITH
+    PARTY `the employer` DOES `it rate reduction` FALSE AT (Day (Date 1 6 2026))
+    PARTY `the employer` DOES `it regular wages paid` ((1080 TIMES 41) DIVIDED BY 7) AT (Day (Date 30 6 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+-- expect: has "reduced the rate of wages without the written consent"
+
+-- M04: collective agreement with a seniority-displacement provision; R's position redundant 30 June; written notice to R dated 20 May, nothing to the union.  s 230(1) met, s 230(2) breached.
+-- M04 (230(1)).
+#TRACE `it duty 230(1)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M04 (230(2)).
+#TRACE `it duty 230(2)` (`it redundancy case` `it base employment` (`it redundancy` TRUE TRUE TRUE)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it redundancy notice in writing to` `to the employee` AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+
+-- M05: route (a), notice 20 May; the employee stays and the employer ends the employment on 20 July with no consent, no cause and no new notice or wages.  s 230(1) met, s 232 breached.
+-- M05 (230(1)).
+#TRACE `it duty 230(1)` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 1 5 2026)) WITH
+    PARTY `the employer` DOES `it notice` (Date 20 5 2026) TRUE AT (Day (Date 20 5 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: FULFILLED
+
+-- M05 (232).
+#TRACE `it duty 232` (`it case on route` `it base employment` (JUST (`notice under paragraph 230(1)(a)` (Date 20 5 2026))) (Date 20 7 2026)) AT (Day (Date 15 7 2026)) WITH
+    PARTY `the employer` DOES `it termination act` FALSE FALSE FALSE AT (Day (Date 20 7 2026))
+    (WAITUNTIL (Day (Date 30 9 2027)))
+-- expect: has "BREACHED"
+

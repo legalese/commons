@@ -1,0 +1,782 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `clc-nouns`
+IMPORT `clc-dates`
+IMPORT `clc-regulations`
+IMPORT `clc-code-ss-166-189`
+
+-- clc-division-x.l4
+--
+-- Canada Labour Code, Part III, Division X (Individual Terminations of Employment), ss 229.1 to 234.
+-- Decision functions for what can be computed, and regulative rules (#TRACE them) for the duties of ss 230(1), 230(2), 230(2.2), 231 and 232.
+-- The unit of every `WITHIN` is the day, and a #TRACE starts at `Day` of a real date: `AT (Day (Date 1 6 2026))`.
+-- Where the source gives no number or no time, the answer is NOTHING in a MAYBE, or the rule has no `WITHIN`: NOTES.md, fork register.
+-- Target: `main`, build 98 or later.
+
+§ `Section 229.1: application`
+
+-- The vintage is an input.  The Code as consolidated: "does not apply to an employee whose termination of employment is by way of dismissal for just cause".
+-- src:3443 | 229.1 This Division does not apply to an employee whose termination of employment is by way of dismissal for just cause.
+@ref Code s 229.1 as consolidated (src:3443-3443)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`section 229.1 as consolidated: this Division applies` MEANS
+    JUST (NOT c's termination's `dismissal for just cause`)
+
+-- As replaced by 2018, c. 27, s. 484 (not in force): "does not apply to an employee (a) who is a redundant employee to whom subsection 212.1(1) applies; or (b) whose termination ... is by way of dismissal for just cause".
+-- Paragraph (a) needs section 212.1(1), which is not in the Code as consolidated and is Division IX, out of scope: it is an input that may be NOTHING (fork F-229-1-A).
+-- src:4873 | 229.1 This Division does not apply to an employee
+-- src:4874 | (a) who is a redundant employee to whom subsection 212.1(1) applies; or
+-- src:4875 | (b) whose termination of employment is by way of dismissal for just cause.
+@ref Code s 229.1 as replaced by 2018, c. 27, s. 484 (src:4873-4875)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`section 229.1 as replaced: this Division applies` MEANS
+    IF c's termination's `dismissal for just cause`
+    THEN JUST FALSE
+    ELSE
+        CONSIDER c's termination's `redundant employee to whom subsection 212.1(1) applies`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST redundant THEN JUST (NOT redundant)
+
+-- src:3443 | 229.1 This Division does not apply to an employee whose termination of employment is by way of dismissal for just cause.
+@ref Code s 229.1 (src:3443-3443)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`this Division applies to the employee` MEANS
+    CONSIDER c's vintage
+    WHEN `the Code as consolidated` THEN `section 229.1 as consolidated: this Division applies` c
+    WHEN `the Code with the amendments of 2018, c. 27 in force` THEN `section 229.1 as replaced: this Division applies` c
+
+§ `Section 230(3): where the employer is deemed to terminate the employment`
+
+-- "Except where otherwise prescribed by regulation": Regulations s 30(1), which names Division X.
+-- src:3470 | (3) Except where otherwise prescribed by regulation, an employer shall, for the purposes of this Division, be deemed to have terminated the employment of an employee when the employer lays off that employee.
+@ref Code s 230(3) (src:3470-3470)
+GIVEN c IS A Case
+GIVETH A BOOLEAN
+`the employer is deemed to have terminated the employment, Division X` MEANS
+    CONSIDER c's termination's `lay-off`
+    WHEN NOTHING THEN TRUE
+    WHEN JUST l THEN NOT `a lay-off is not deemed a termination under Regulations s 30(1)` l
+
+§ `Section 230(1.1): the applicable number of weeks`
+
+-- Completed months of continuous employment at the date of termination (fork F-AT-TERMINATION).
+-- Each paragraph (a) to (g) is one arm; "at least three consecutive years" is 36 completed months, and so on (fork F-COMPLETED).
+-- The table sets out nothing for under three months, so that answer is NOTHING, not 0 (fork F-UNDER-3-MONTHS).
+-- src:3452 | (1.1) The applicable number of weeks for the purposes of subsections (1) and (2) is
+-- src:3453 | (a) two weeks, if the employee has completed at least three consecutive months of continuous employment with the employer;
+-- src:3454 | (b) three weeks, if the employee has completed at least three consecutive years of continuous employment with the employer;
+-- src:3455 | (c) four weeks, if the employee has completed at least four consecutive years of continuous employment with the employer;
+-- src:3456 | (d) five weeks, if the employee has completed at least five consecutive years of continuous employment with the employer;
+-- src:3457 | (e) six weeks, if the employee has completed at least six consecutive years of continuous employment with the employer;
+-- src:3458 | (f) seven weeks, if the employee has completed at least seven consecutive years of continuous employment with the employer; and
+-- src:3459 | (g) eight weeks, if the employee has completed at least eight consecutive years of continuous employment with the employer.
+@ref Code s 230(1.1) (src:3452-3459)
+GIVEN months IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the weeks set out in subsection 230(1.1) for completed months` MEANS
+    BRANCH IF months AT LEAST 96 THEN JUST 8    -- (g) eight weeks, at least eight consecutive years
+           IF months AT LEAST 84 THEN JUST 7    -- (f) seven weeks, at least seven consecutive years
+           IF months AT LEAST 72 THEN JUST 6    -- (e) six weeks, at least six consecutive years
+           IF months AT LEAST 60 THEN JUST 5    -- (d) five weeks, at least five consecutive years
+           IF months AT LEAST 48 THEN JUST 4    -- (c) four weeks, at least four consecutive years
+           IF months AT LEAST 36 THEN JUST 3    -- (b) three weeks, at least three consecutive years
+           IF months AT LEAST 3  THEN JUST 2    -- (a) two weeks, at least three consecutive months
+           OTHERWISE NOTHING
+
+-- 2018, c. 27, s. 522 (Related Provisions): "If an employer gives notice to an employee under paragraph 230(1)(a) ... before the day on which section 485 of this Act comes into force, Division X ..., as it read immediately before that coming into force, applies".
+-- The day is not in the deposit.  A day before 1 January 2018 is before it whatever it was; from then on the case must give the day, and the answer is NOTHING without it (fork F-522).
+-- The day looked at is the day the employer first acted: the day notice was given where a notice route was taken, if earlier than the date of termination, else the date of termination.
+-- src:4706 | 522 If an employer gives notice to an employee under paragraph 230(1)(a) of the Canada Labour Code before the day on which section 485 of this Act comes into force, Division X of Part III of the Canada Labour Code, as it read immediately before that coming into force, applies to the employer and to the employee in respect of that individual termination of employment.
+@ref Related Provisions, 2018, c. 27, s. 522 (src:4706-4706)
+GIVEN c IS A Case
+GIVETH A DATE
+`the day the employer first acted under section 230(1)` MEANS
+    CONSIDER c's termination's route
+    WHEN NOTHING THEN c's termination's `date of termination`
+    WHEN JUST route THEN
+        CONSIDER route
+        WHEN `notice under paragraph 230(1)(a)` OF notice THEN
+            IF notice LESS THAN c's termination's `date of termination` THEN notice ELSE c's termination's `date of termination`
+        WHEN `wages in lieu under paragraph 230(1)(b)` THEN c's termination's `date of termination`
+        WHEN `a combination under paragraph 230(1)(c)` OF notice THEN
+            IF notice LESS THAN c's termination's `date of termination` THEN notice ELSE c's termination's `date of termination`
+
+-- The question for any day: a day before 1 January 2018 is before the commencement of a section of an Act of 2018 whatever day that was; a day on or after the day the consolidation is current to is after it;
+-- from 1 January 2018 to the day before, the case must give the day, and the answer is NOTHING without it (forks F-522, F-522-CURRENT).
+-- src:4706 | 522 If an employer gives notice to an employee under paragraph 230(1)(a) of the Canada Labour Code before the day on which section 485 of this Act comes into force, Division X of Part III of the Canada Labour Code, as it read immediately before that coming into force, applies to the employer and to the employee in respect of that individual termination of employment.
+@ref Related Provisions, 2018, c. 27, s. 522 (src:4706-4706)
+GIVEN c   IS A Case
+      day IS A DATE
+GIVETH A MAYBE BOOLEAN
+`the text of Division X as consolidated governs a duty on a day` MEANS
+    IF day LESS THAN Date 1 1 2018
+    THEN JUST FALSE
+    ELSE IF day AT LEAST `the day the consolidation is current to`
+         THEN JUST TRUE
+         ELSE
+             CONSIDER c's commencement's `day section 485 of 2018, c. 27 came into force`
+             WHEN NOTHING THEN NOTHING
+             WHEN JUST k THEN JUST (day AT LEAST k)
+
+-- src:4706 | 522 If an employer gives notice to an employee under paragraph 230(1)(a) of the Canada Labour Code before the day on which section 485 of this Act comes into force, Division X of Part III of the Canada Labour Code, as it read immediately before that coming into force, applies to the employer and to the employee in respect of that individual termination of employment.
+@ref Related Provisions, 2018, c. 27, s. 522 (src:4706-4706)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`the text of Division X as consolidated governs the case` MEANS
+    `the text of Division X as consolidated governs a duty on a day` c (`the day the employer first acted under section 230(1)` c)
+
+-- For the duties: the consolidated Division applies to the employee when s 522 lets its text govern and s 229.1 does not take the employee out.
+-- Where an earlier text governs the sources deposited do not say what it was, so there is no answer (NOTHING), not "the Division does not apply".
+-- src:4706 | 522 If an employer gives notice to an employee under paragraph 230(1)(a) of the Canada Labour Code before the day on which section 485 of this Act comes into force, Division X of Part III of the Canada Labour Code, as it read immediately before that coming into force, applies to the employer and to the employee in respect of that individual termination of employment.
+@ref Related Provisions, 2018, c. 27, s. 522 (src:4706-4706)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`Division X as consolidated applies to the employee` MEANS
+    CONSIDER `the text of Division X as consolidated governs the case` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST governs THEN
+        IF governs THEN `this Division applies to the employee` c ELSE NOTHING
+
+-- The weeks, with the service counted to a day.  Used for the date of termination (subsection (1)) and for the day the position becomes redundant (subsection (2)).
+-- src:3452 | (1.1) The applicable number of weeks for the purposes of subsections (1) and (2) is
+@ref Code s 230(1.1) (src:3452-3452)
+GIVEN c    IS A Case
+      asat IS A DATE
+GIVETH A MAYBE `Notice outcome`
+`the weeks for an employee to whom the Division applies, as at a day` MEANS
+    CONSIDER `this Division applies to the employee` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST applies THEN
+        IF NOT applies
+        THEN JUST `the Division does not apply`
+        ELSE
+            CONSIDER `first day of the period of continuous employment, Division X` c
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST first THEN
+                CONSIDER `the weeks set out in subsection 230(1.1) for completed months` (`months completed` first asat)
+                WHEN NOTHING THEN NOTHING
+                WHEN JUST weeks THEN JUST (`the applicable number of weeks is` weeks)
+
+-- src:3452 | (1.1) The applicable number of weeks for the purposes of subsections (1) and (2) is
+@ref Code s 230(1.1) (src:3452-3452)
+GIVEN c IS A Case
+GIVETH A MAYBE `Notice outcome`
+`the applicable number of weeks` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN JUST `there is no termination under Division X`
+    ELSE
+        CONSIDER `the text of Division X as consolidated governs the case` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST governs THEN
+            IF NOT governs
+            THEN JUST `an earlier text of Division X governs the case`
+            ELSE `the weeks for an employee to whom the Division applies, as at a day` c (c's termination's `date of termination`)
+
+§ `Section 230(1.01) and (2.1): clarifications`
+
+-- "whether or not the employee has a right to avail themselves of any procedure for redress": nothing in this Division turns on it.
+-- So the obligation of subsection (1) applies exactly as often as the Division does, and the answer does not read `right to a procedure for redress` (fork F-230-1-01).
+-- src:3450 | (1.01) The employer’s obligation to give and the employee’s right to receive notice or wages in lieu of notice under subsection (1) apply whether or not the employee has a right to avail themselves of any procedure for redress under this Part, including under subsection 240(1), with respect to the termination of their employment.
+@ref Code s 230(1.01) (src:3450-3450)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`the obligation under subsection 230(1) applies, whether or not the employee has a right to redress` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN JUST FALSE
+        WHEN `there is no termination under Division X` THEN JUST FALSE
+        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF weeks THEN JUST TRUE
+
+-- "For greater certainty, any employee who is displaced and whose employment is terminated is entitled to and shall be given notice or wages in lieu of notice under subsection (1)."
+-- Being displaced changes nothing: the answer is the answer of subsection (1), and does not read `displaced under a seniority provision`.
+-- src:3463 | (2.1) For greater certainty, any employee who is displaced and whose employment is terminated is entitled to and shall be given notice or wages in lieu of notice under subsection (1).
+@ref Code s 230(2.1) (src:3463-3463)
+GIVEN c IS A Case
+GIVETH A MAYBE BOOLEAN
+`a displaced employee whose employment is terminated is entitled to notice or wages in lieu` MEANS
+    `the obligation under subsection 230(1) applies, whether or not the employee has a right to redress` c
+
+§ `Regular wages for the period`
+
+-- src:3447 | (b) wages in lieu of notice, at their regular rate of wages for their regular hours of work, for at least the applicable number of weeks set out in subsection (1.1); or
+@ref Code s 230(1)(b) (src:3447-3447)
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`weekly wages at the regular rate for the regular hours of work, Division X` MEANS
+    CONSIDER c's employment's `regular rate of wages per hour`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST rate THEN
+        CONSIDER `regular hours of work in a week, for Division X` (c's employment)
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST hours THEN JUST (rate TIMES hours)
+
+-- The wages in lieu of notice for the applicable weeks, in dollars: the weeks of subsection (1.1) times the weekly wages at the regular rate for the regular hours of work.
+-- It has an answer only where the applicable number of weeks is set and the rate of wages is known; otherwise NOTHING, never 0 (forks F-RATE, F-UNDER-3-MONTHS).
+-- src:3447 | (b) wages in lieu of notice, at their regular rate of wages for their regular hours of work, for at least the applicable number of weeks set out in subsection (1.1); or
+@ref Code s 230(1)(b) (src:3447-3447)
+GIVEN c IS A Case
+GIVETH A MAYBE NUMBER
+`the wages in lieu of notice for the applicable weeks` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN NOTHING
+        WHEN `there is no termination under Division X` THEN NOTHING
+        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF weeks THEN
+            CONSIDER `weekly wages at the regular rate for the regular hours of work, Division X` c
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST weekly THEN JUST (weeks TIMES weekly)
+
+§ `Section 230(1): the employer's duty to give notice, wages in lieu or both`
+
+-- (a): notice in writing of the intention to terminate on a date specified in the notice, at least the applicable number of weeks before that date.
+-- The notice is "at least" N weeks before the date when the day it is given is no later than N weeks before it (fork F-AT-LEAST).
+-- src:3446 | (a) notice in writing of the employer’s intention to terminate their employment on a date specified in the notice, at least the applicable number of weeks set out in subsection (1.1) before that date;
+@ref Code s 230(1)(a) (src:3446-3446)
+GIVEN weeks    IS A NUMBER
+      arming   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 230(1)(a)` MEANS
+    PARTY `the employer`
+    MUST `give notice in writing of the intention to terminate` given specified written
+         PROVIDED written AND specified EQUALS end AND given AT MOST specified AND `days from a to b` given specified AT LEAST `days in weeks` weeks
+    WITHIN max 0 (`days from a to b` arming (`the day this many weeks before` weeks end))
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "notice in writing was not given at least the applicable number of weeks before the date specified"
+
+-- (b): wages in lieu of notice, at the regular rate of wages for the regular hours of work, for at least the applicable number of weeks.
+-- No time is set for paying them (fork F-230-1-TIME), and nothing says the wages are paid in one payment (fork F-INSTALMENTS): each payment takes its weeks off what is still owed.
+-- src:3447 | (b) wages in lieu of notice, at their regular rate of wages for their regular hours of work, for at least the applicable number of weeks set out in subsection (1.1); or
+@ref Code s 230(1)(b) (src:3447-3447)
+GIVEN weeks   IS A NUMBER
+      weekly  IS A NUMBER
+GIVETH A DEONTIC Party Act
+`paragraph 230(1)(b)` MEANS
+    PARTY `the employer`
+    MUST `pay wages in lieu of notice` paid
+         PROVIDED paid GREATER THAN 0
+    HENCE (IF paid AT LEAST weeks TIMES weekly
+           THEN FULFILLED
+           ELSE `paragraph 230(1)(b)` (weeks MINUS (paid DIVIDED BY weekly)) weekly)
+
+-- (c): any combination of notice and wages in lieu so that the weeks of notice and the weeks for which wages are paid in lieu total at least the applicable number of weeks.
+-- A week of wages in lieu is `weekly` dollars; the weeks of notice are the days between the day notice is given and the date specified, over seven (fork F-FRACTIONS).
+-- Wages may be paid before the notice or after it, in instalments (fork F-INSTALMENTS).  The notice, if given, must name the date of termination and be given on or before it.
+-- After a payment the window for the notice is counted again from that payment (a late notice is still shut out by the day the notice itself carries).
+-- src:3448 | (c) any combination of notice and amounts of wages in lieu of notice so that the total of the number of weeks of notice in writing and the number of weeks for which wages are paid in lieu of notice is equivalent to at least the applicable number of weeks set out in subsection (1.1).
+@ref Code s 230(1)(c) (src:3448-3448)
+GIVEN weeks    IS A NUMBER
+      weekly   IS A NUMBER
+      arming   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 230(1)(c)` MEANS
+    (   PARTY `the employer`
+        MUST `give notice in writing of the intention to terminate` given specified written
+             PROVIDED written AND specified EQUALS end AND given AT MOST specified
+        WITHIN max 0 (`days from a to b` arming end)
+        HENCE (IF `days from a to b` given specified DIVIDED BY `days in a week` AT LEAST weeks
+               THEN FULFILLED
+               ELSE `paragraph 230(1)(b)` (weeks MINUS (`days from a to b` given specified DIVIDED BY `days in a week`)) weekly)
+        LEST BREACH BY `the employer` BECAUSE "notice in writing of the date of termination was not given" )
+    ROR
+    (   PARTY `the employer`
+        MUST `pay wages in lieu of notice` paid
+             PROVIDED paid GREATER THAN 0
+        HENCE (IF paid AT LEAST weeks TIMES weekly
+               THEN FULFILLED
+               ELSE `paragraph 230(1)(c)` (weeks MINUS (paid DIVIDED BY weekly)) weekly arming end) )
+
+-- src:3445 | 230 (1) An employer who terminates the employment of an employee must give the employee
+-- src:3446 | (a) notice in writing of the employer’s intention to terminate their employment on a date specified in the notice, at least the applicable number of weeks set out in subsection (1.1) before that date;
+-- src:3447 | (b) wages in lieu of notice, at their regular rate of wages for their regular hours of work, for at least the applicable number of weeks set out in subsection (1.1); or
+-- src:3448 | (c) any combination of notice and amounts of wages in lieu of notice so that the total of the number of weeks of notice in writing and the number of weeks for which wages are paid in lieu of notice is equivalent to at least the applicable number of weeks set out in subsection (1.1).
+@ref Code s 230(1) (src:3445-3448)
+GIVEN weeks    IS A NUMBER
+      weekly   IS A NUMBER
+      arming   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 230(1)` MEANS
+        `paragraph 230(1)(a)` weeks arming end
+    ROR `paragraph 230(1)(b)` weeks weekly
+    ROR `paragraph 230(1)(c)` weeks weekly arming end
+
+-- The paragraph (a) rule needs only the weeks, so a case with no regular rate of wages still has it (fork F-RATE).
+-- src:3446 | (a) notice in writing of the employer’s intention to terminate their employment on a date specified in the notice, at least the applicable number of weeks set out in subsection (1.1) before that date;
+@ref Code s 230(1)(a) (src:3446-3446)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under paragraph 230(1)(a) in the case` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN JUST FULFILLED
+        WHEN `there is no termination under Division X` THEN JUST FULFILLED
+        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF weeks THEN
+            JUST (`paragraph 230(1)(a)` weeks (c's termination's `day the employer set about terminating`) (c's termination's `date of termination`))
+
+-- src:3445 | 230 (1) An employer who terminates the employment of an employee must give the employee
+@ref Code s 230(1) (src:3445-3445)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under subsection 230(1) in the case` MEANS
+    CONSIDER `the applicable number of weeks` c
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST outcome THEN
+        CONSIDER outcome
+        WHEN `the Division does not apply` THEN JUST FULFILLED
+        WHEN `there is no termination under Division X` THEN JUST FULFILLED
+        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+        WHEN `the applicable number of weeks is` OF weeks THEN
+            CONSIDER `weekly wages at the regular rate for the regular hours of work, Division X` c
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST weekly THEN
+                JUST (`the employer's duty under subsection 230(1)` weeks weekly
+                          (c's termination's `day the employer set about terminating`) (c's termination's `date of termination`))
+
+§ `Section 230(2): notice to the trade union and the employee`
+
+-- The sources count the weeks of notice from no day.  The encoding counts them back from the day the position becomes redundant (fork F-230-2-DAY).
+-- Two recipients, each its own leaf: the trade union, and the employee.
+-- src:3461 | (2) If an employer is bound by a collective agreement that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority, and the position of an employee who is so authorized becomes redundant, the employer must give at least the applicable number of weeks’ notice set out in subsection (1.1) in writing to the trade union that is a party to the collective agreement and to the employee that the employee’s position has become redundant.
+@ref Code s 230(2) (src:3461-3461)
+GIVEN weeks    IS A NUMBER
+      arming   IS A DATE
+      redundant IS A DATE
+      recipient IS A Recipient
+GIVETH A DEONTIC Party Act
+`the notice of redundancy to one recipient` MEANS
+    PARTY `the employer`
+    MUST `give notice in writing that the position has become redundant` given written
+         PROVIDED given EQUALS recipient AND written
+    WITHIN max 0 (`days from a to b` arming (`the day this many weeks before` weeks redundant))
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "notice in writing that the position has become redundant was not given in time to one of the recipients"
+
+-- src:3461 | (2) If an employer is bound by a collective agreement that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority, and the position of an employee who is so authorized becomes redundant, the employer must give at least the applicable number of weeks’ notice set out in subsection (1.1) in writing to the trade union that is a party to the collective agreement and to the employee that the employee’s position has become redundant.
+@ref Code s 230(2) (src:3461-3461)
+GIVEN weeks    IS A NUMBER
+      arming   IS A DATE
+      redundant IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 230(2)` MEANS
+        `the notice of redundancy to one recipient` weeks arming redundant `to the trade union`
+    RAND `the notice of redundancy to one recipient` weeks arming redundant `to the employee`
+
+-- The three conditions of subsection (2), each its own leaf: a collective agreement binds the employer; it has a displacement-on-seniority provision; the position of an employee so authorized becomes redundant.
+-- src:3461 | (2) If an employer is bound by a collective agreement that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority, and the position of an employee who is so authorized becomes redundant, the employer must give at least the applicable number of weeks’ notice set out in subsection (1.1) in writing to the trade union that is a party to the collective agreement and to the employee that the employee’s position has become redundant.
+@ref Code s 230(2) (src:3461-3461)
+GIVEN c IS A Case
+GIVETH A BOOLEAN
+`subsection 230(2) applies to the case` MEANS
+        "the employer is bound by a collective agreement" ... c's termination's redundancy's `employer bound by a collective agreement`
+    AND "that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority" ... c's termination's redundancy's `agreement lets an employee whose position becomes redundant displace another on seniority`
+    AND "and the position of an employee who is so authorized becomes redundant" ... c's termination's redundancy's `position of an employee so authorized becomes redundant`
+
+-- Subsection (2) turns on its three conditions and on no termination: the employee whose position becomes redundant may displace another and stay (fork F-230-2-NOTERM).
+-- The weeks are those of subsection (1.1) for the service completed on the day the position becomes redundant (fork F-230-2-DAY); section 229.1 is asked as it is for every duty of the Division.
+-- src:3461 | (2) If an employer is bound by a collective agreement that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority, and the position of an employee who is so authorized becomes redundant, the employer must give at least the applicable number of weeks’ notice set out in subsection (1.1) in writing to the trade union that is a party to the collective agreement and to the employee that the employee’s position has become redundant.
+@ref Code s 230(2) (src:3461-3461)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under subsection 230(2) in the case` MEANS
+    IF NOT `subsection 230(2) applies to the case` c
+    THEN JUST FULFILLED
+    ELSE
+        CONSIDER c's termination's redundancy's `day the position becomes redundant`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST redundant THEN
+            CONSIDER `the text of Division X as consolidated governs a duty on a day` c redundant
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST governs THEN
+                IF NOT governs
+                THEN NOTHING
+                ELSE
+                    CONSIDER `the weeks for an employee to whom the Division applies, as at a day` c redundant
+                    WHEN NOTHING THEN NOTHING
+                    WHEN JUST outcome THEN
+                        CONSIDER outcome
+                        WHEN `the Division does not apply` THEN JUST FULFILLED
+                        WHEN `there is no termination under Division X` THEN JUST FULFILLED
+                        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+                        WHEN `the applicable number of weeks is` OF weeks THEN
+                            JUST (`the employer's duty under subsection 230(2)` weeks (c's termination's `day the employer set about terminating`) redundant)
+
+-- The last day for the notice of redundancy to the trade union and the employee: the applicable weeks before the day the position becomes redundant (fork F-230-2-DAY).
+-- NOTHING when subsection (2) does not apply, when the day or the weeks are not given, when the Division does not apply, or when which text of the Division governs on the day the position becomes redundant is not known (a day from 1 January 2018 to 28 October 2026: F-522, F-522-CURRENT).
+-- The duty itself, with its FULFILLED and NOTHING, is `the duty under subsection 230(2) in the case`: this day is NOTHING wherever that duty is NOTHING or FULFILLED, and a day wherever it is a rule with weeks.
+-- src:3461 | (2) If an employer is bound by a collective agreement that contains a provision authorizing an employee whose position becomes redundant to displace another employee on the basis of seniority, and the position of an employee who is so authorized becomes redundant, the employer must give at least the applicable number of weeks’ notice set out in subsection (1.1) in writing to the trade union that is a party to the collective agreement and to the employee that the employee’s position has become redundant.
+@ref Code s 230(2) (src:3461-3461)
+GIVEN c IS A Case
+GIVETH A MAYBE DATE
+`the last day for the notice of redundancy in the case` MEANS
+    IF NOT `subsection 230(2) applies to the case` c
+    THEN NOTHING
+    ELSE
+        CONSIDER c's termination's redundancy's `day the position becomes redundant`
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST redundant THEN
+            CONSIDER `the text of Division X as consolidated governs a duty on a day` c redundant
+            WHEN NOTHING THEN NOTHING
+            WHEN JUST governs THEN
+                IF NOT governs
+                THEN NOTHING
+                ELSE
+                    CONSIDER `the weeks for an employee to whom the Division applies, as at a day` c redundant
+                    WHEN NOTHING THEN NOTHING
+                    WHEN JUST outcome THEN
+                        CONSIDER outcome
+                        WHEN `the Division does not apply` THEN NOTHING
+                        WHEN `there is no termination under Division X` THEN NOTHING
+                        WHEN `an earlier text of Division X governs the case` THEN NOTHING
+                        WHEN `the applicable number of weeks is` OF weeks THEN JUST (`the day this many weeks before` weeks redundant)
+
+§ `Section 230(2.2): the statement of benefits`
+
+-- The latest day for the statement, by the route the employer took under subsection (1).
+-- (a) notice: not later than two weeks before the date of termination.
+-- (b) wages in lieu: not later than the date of termination.
+-- (c) combination: not later than two weeks before the date of termination, "unless the period of notice is shorter, in which case, the day on which notice is given".
+-- src:3466 | (a) in the case of an employee who receives notice under paragraph (1)(a), as soon as possible, but not later than two weeks before the date of the termination of their employment;
+-- src:3467 | (b) in the case of an employee who receives wages in lieu of notice under paragraph (1)(b), not later than the date of the termination of their employment; and
+-- src:3468 | (c) in the case of an employee who receives a combination of notice and wages in lieu of notice under paragraph (1)(c), as soon as possible, but not later than two weeks before the date of the termination of their employment unless the period of notice is shorter, in which case, the day on which notice is given to the employee of the date of the termination of their employment.
+@ref Code s 230(2.2)(a) to (c) (src:3466-3468)
+GIVEN route IS A Route
+      end   IS A DATE
+GIVETH A DATE
+`the latest day for the statement of benefits` MEANS
+    CONSIDER route
+    WHEN `notice under paragraph 230(1)(a)` OF notice THEN `the day this many weeks before` 2 end
+    WHEN `wages in lieu under paragraph 230(1)(b)` THEN end
+    WHEN `a combination under paragraph 230(1)(c)` OF notice THEN
+        IF `days from a to b` notice end LESS THAN `days in weeks` 2
+        THEN notice
+        ELSE `the day this many weeks before` 2 end
+
+-- "as soon as possible" is in paragraphs (a) and (c) and not in (b).
+-- src:3466 | (a) in the case of an employee who receives notice under paragraph (1)(a), as soon as possible, but not later than two weeks before the date of the termination of their employment;
+-- src:3467 | (b) in the case of an employee who receives wages in lieu of notice under paragraph (1)(b), not later than the date of the termination of their employment; and
+-- src:3468 | (c) in the case of an employee who receives a combination of notice and wages in lieu of notice under paragraph (1)(c), as soon as possible, but not later than two weeks before the date of the termination of their employment unless the period of notice is shorter, in which case, the day on which notice is given to the employee of the date of the termination of their employment.
+@ref Code s 230(2.2)(a) to (c) (src:3466-3468)
+GIVEN route IS A Route
+GIVETH A BOOLEAN
+`the statement must be given as soon as possible` MEANS
+    CONSIDER route
+    WHEN `notice under paragraph 230(1)(a)` OF notice THEN TRUE
+    WHEN `wages in lieu under paragraph 230(1)(b)` THEN FALSE
+    WHEN `a combination under paragraph 230(1)(c)` OF notice THEN TRUE
+
+-- "a statement in writing that sets out their vacation benefits, wages, severance pay and any other benefits and pay arising from their employment with the employer as at the date of the statement."
+-- Five things it sets out, each its own leaf (vacation benefits, wages, severance pay, any other benefits, any other pay), and the date they are as at; "as soon as possible" is a fact the case supplies (fork F-ASAP), required only where `soonrequired`.
+-- src:3465 | (2.2) An employer must give any employee whose employment is terminated a statement in writing that sets out their vacation benefits, wages, severance pay and any other benefits and pay arising from their employment with the employer as at the date of the statement. The statement must be given to the employee
+@ref Code s 230(2.2) (src:3465-3465)
+GIVEN end          IS A DATE
+      latest       IS A DATE
+      arming       IS A DATE
+      soonrequired IS A BOOLEAN
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 230(2.2)` MEANS
+    PARTY `the employer`
+    MUST `give a statement in writing of benefits and pay` vacation wages severance otherbenefits otherpay asat soon
+         PROVIDED vacation AND wages AND severance AND otherbenefits AND otherpay AND asat AND ((NOT soonrequired) OR soon)
+    WITHIN max 0 (`days from a to b` arming latest)
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "the statement of benefits and pay was not given as subsection 230(2.2) requires: by the latest day and, in paragraphs (a) and (c), as soon as possible"
+
+-- Where the route taken is not known the duty is still owed ("An employer must give any employee whose employment is terminated a statement"): the rule has no WITHIN (fork F-230-2-2-ROUTE).
+-- src:3465 | (2.2) An employer must give any employee whose employment is terminated a statement in writing that sets out their vacation benefits, wages, severance pay and any other benefits and pay arising from their employment with the employer as at the date of the statement. The statement must be given to the employee
+@ref Code s 230(2.2) (src:3465-3465)
+GIVEN c IS A Case
+GIVETH A DEONTIC Party Act
+`the employer's duty under subsection 230(2.2), route not known` MEANS
+    PARTY `the employer`
+    MUST `give a statement in writing of benefits and pay` vacation wages severance otherbenefits otherpay asat soon
+         PROVIDED vacation AND wages AND severance AND otherbenefits AND otherpay AND asat
+    HENCE FULFILLED
+
+-- src:3465 | (2.2) An employer must give any employee whose employment is terminated a statement in writing that sets out their vacation benefits, wages, severance pay and any other benefits and pay arising from their employment with the employer as at the date of the statement. The statement must be given to the employee
+@ref Code s 230(2.2) (src:3465-3465)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under subsection 230(2.2) in the case` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN JUST FULFILLED
+    ELSE
+        CONSIDER `Division X as consolidated applies to the employee` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST applies THEN
+            IF NOT applies
+            THEN JUST FULFILLED
+            ELSE
+                CONSIDER c's termination's route
+                WHEN NOTHING THEN JUST (`the employer's duty under subsection 230(2.2), route not known` c)
+                WHEN JUST route THEN
+                    JUST (`the employer's duty under subsection 230(2.2)`
+                              (c's termination's `date of termination`)
+                              (`the latest day for the statement of benefits` route (c's termination's `date of termination`))
+                              (c's termination's `day the employer set about terminating`)
+                              (`the statement must be given as soon as possible` route))
+
+-- The latest day for the statement of benefits and pay in a case: by the route the employer took, when the employer is taken to have terminated the employment and the Division applies to the employee.
+-- NOTHING when there is no termination, when the Division does not apply, when no route is known (the duty then has no day: fork F-230-2-2-ROUTE), or when which text of the Division governs the day the employer first acted is not known (a day from 1 January 2018 to 28 October 2026: F-522, F-522-CURRENT).
+-- The day the employer first acted is the day notice was given where a notice was given, if earlier than the date of termination, so a notice given before 29 October 2026 for a termination after it gives NOTHING.
+-- The duty itself is `the duty under subsection 230(2.2) in the case`: this day is NOTHING wherever that duty is NOTHING or FULFILLED, and wherever it is the rule with no route.
+-- src:3466 | (a) in the case of an employee who receives notice under paragraph (1)(a), as soon as possible, but not later than two weeks before the date of the termination of their employment;
+-- src:3467 | (b) in the case of an employee who receives wages in lieu of notice under paragraph (1)(b), not later than the date of the termination of their employment; and
+-- src:3468 | (c) in the case of an employee who receives a combination of notice and wages in lieu of notice under paragraph (1)(c), as soon as possible, but not later than two weeks before the date of the termination of their employment unless the period of notice is shorter, in which case, the day on which notice is given to the employee of the date of the termination of their employment.
+@ref Code s 230(2.2)(a) to (c) (src:3466-3468)
+GIVEN c IS A Case
+GIVETH A MAYBE DATE
+`the latest day for the statement of benefits in the case` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN NOTHING
+    ELSE
+        CONSIDER `Division X as consolidated applies to the employee` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST applies THEN
+            IF NOT applies
+            THEN NOTHING
+            ELSE
+                CONSIDER c's termination's route
+                WHEN NOTHING THEN NOTHING
+                WHEN JUST route THEN JUST (`the latest day for the statement of benefits` route (c's termination's `date of termination`))
+
+§ `Section 231: conditions of employment during the notice`
+
+-- "Where notice is given by an employer pursuant to subsection 230(1)": routes (a) and (c).
+-- THE RULES OF THIS SECTION ARE ARMED ON THE DAY NOTICE IS GIVEN: start a #TRACE of them there, `AT (Day notice day)`, not on the day the employer set about terminating (fork F-231-START).
+-- (a) the employer "shall not thereafter reduce the rate of wages or alter any other term or condition of employment ... except with the written consent of the employee".
+-- "Thereafter" has no end in the text; the encoding ends it on the date specified in the notice (fork F-231-END).
+-- src:3473 | (a) shall not thereafter reduce the rate of wages or alter any other term or condition of employment of the employee to whom the notice was given except with the written consent of the employee; and
+@ref Code s 231(a) (src:3473-3473)
+GIVEN notice   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(a), the rate of wages` MEANS
+    PARTY `the employer`
+    SHANT `reduce the rate of wages` consent
+          PROVIDED NOT consent
+    WITHIN max 0 (`days from a to b` notice end)
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "the employer reduced the rate of wages without the written consent of the employee"
+
+-- src:3473 | (a) shall not thereafter reduce the rate of wages or alter any other term or condition of employment of the employee to whom the notice was given except with the written consent of the employee; and
+@ref Code s 231(a) (src:3473-3473)
+GIVEN notice   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(a), a term or condition of employment` MEANS
+    PARTY `the employer`
+    SHANT `alter a term or condition of employment` consent
+          PROVIDED NOT consent
+    WITHIN max 0 (`days from a to b` notice end)
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "the employer altered a term or condition of employment without the written consent of the employee"
+
+-- src:3473 | (a) shall not thereafter reduce the rate of wages or alter any other term or condition of employment of the employee to whom the notice was given except with the written consent of the employee; and
+@ref Code s 231(a) (src:3473-3473)
+GIVEN notice   IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(a)` MEANS
+        `paragraph 231(a), the rate of wages` notice end
+    RAND `paragraph 231(a), a term or condition of employment` notice end
+
+-- (b) the employer "shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work".
+-- No day within the period is named, so the rule counts the regular wages for the whole period, pro rata the days over seven, and puts the deadline at the date specified (fork F-231-B).
+-- The wages may be paid in one payment (`pay regular wages for regular hours of work`) or in instalments, each carrying the day it is paid (`pay an instalment of ...`): fork F-INSTALMENTS.
+-- Both acts count towards the sum, whatever size: a payment made with the one-payment act takes its dollars off what is still owed, as an instalment does (fork F-INSTALMENTS).
+-- The difference is the day: an instalment carries the day it is paid and is shut out if that is after the date specified; a payment made with the one-payment act carries none, so only the first is dated exactly (by the trace clock), and after it the window is counted again from the last day known.
+-- src:3474 | (b) shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work.
+@ref Code s 231(b) (src:3474-3474)
+GIVEN owed     IS A NUMBER
+      from     IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(b), by a payment with no day` MEANS
+    PARTY `the employer`
+    MUST `pay regular wages for regular hours of work` paid
+         PROVIDED paid GREATER THAN 0
+    WITHIN max 0 (`days from a to b` from end)
+    HENCE (IF paid AT LEAST owed
+           THEN FULFILLED
+           ELSE `paragraph 231(b), the wages still owed` (owed MINUS paid) from end)
+    LEST BREACH BY `the employer` BECAUSE "the regular rate of wages for the regular hours of work was not paid between the notice and the date specified"
+
+-- src:3474 | (b) shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work.
+@ref Code s 231(b) (src:3474-3474)
+GIVEN owed     IS A NUMBER
+      from     IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(b), by an instalment with its day` MEANS
+    PARTY `the employer`
+    MUST `pay an instalment of regular wages for regular hours of work` paid day
+         PROVIDED paid GREATER THAN 0 AND day AT MOST end
+    WITHIN max 0 (`days from a to b` from end)
+    HENCE (IF paid AT LEAST owed
+           THEN FULFILLED
+           ELSE `paragraph 231(b), the wages still owed` (owed MINUS paid) day end)
+    LEST BREACH BY `the employer` BECAUSE "the regular rate of wages for the regular hours of work was not paid between the notice and the date specified"
+
+-- src:3474 | (b) shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work.
+@ref Code s 231(b) (src:3474-3474)
+GIVEN owed     IS A NUMBER
+      from     IS A DATE
+      end      IS A DATE
+GIVETH A DEONTIC Party Act
+`paragraph 231(b), the wages still owed` MEANS
+        `paragraph 231(b), by a payment with no day` owed from end
+    ROR `paragraph 231(b), by an instalment with its day` owed from end
+
+-- src:3474 | (b) shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work.
+@ref Code s 231(b) (src:3474-3474)
+GIVEN notice   IS A DATE
+      end      IS A DATE
+      weekly   IS A NUMBER
+GIVETH A DEONTIC Party Act
+`paragraph 231(b)` MEANS
+    `paragraph 231(b), the wages still owed` (weekly TIMES (`days from a to b` notice end DIVIDED BY `days in a week`)) notice end
+
+-- src:3472 | 231 Where notice is given by an employer pursuant to subsection 230(1), the employer
+-- src:3473 | (a) shall not thereafter reduce the rate of wages or alter any other term or condition of employment of the employee to whom the notice was given except with the written consent of the employee; and
+-- src:3474 | (b) shall, between the time when the notice is given and the date specified therein, pay to the employee his regular rate of wages for his regular hours of work.
+@ref Code s 231 (src:3472-3474)
+GIVEN notice   IS A DATE
+      end      IS A DATE
+      weekly   IS A NUMBER
+GIVETH A DEONTIC Party Act
+`the employer's duty under section 231` MEANS
+        `paragraph 231(a)` notice end
+    RAND `paragraph 231(b)` notice end weekly
+
+-- The notice of the route, or NOTHING; wages in lieu alone gives no notice, so the section does not arise.
+-- src:3472 | 231 Where notice is given by an employer pursuant to subsection 230(1), the employer
+@ref Code s 231 (src:3472-3472)
+GIVEN c IS A Case
+GIVETH A MAYBE DATE
+`the day notice was given, if the route gave one` MEANS
+    CONSIDER c's termination's route
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST route THEN
+        CONSIDER route
+        WHEN `wages in lieu under paragraph 230(1)(b)` THEN NOTHING
+        WHEN `notice under paragraph 230(1)(a)` OF notice THEN JUST notice
+        WHEN `a combination under paragraph 230(1)(c)` OF notice THEN JUST notice
+
+-- Section 231 is in Division X, so section 229.1 and section 522 are asked first, as for every duty of the Division.
+-- src:3473 | (a) shall not thereafter reduce the rate of wages or alter any other term or condition of employment of the employee to whom the notice was given except with the written consent of the employee; and
+@ref Code s 231(a) (src:3473-3473)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under paragraph 231(a) in the case` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN JUST FULFILLED
+    ELSE
+        CONSIDER `Division X as consolidated applies to the employee` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST applies THEN
+            IF NOT applies
+            THEN JUST FULFILLED
+            ELSE
+                CONSIDER c's termination's route
+                WHEN NOTHING THEN NOTHING
+                WHEN JUST route THEN
+                    CONSIDER `the day notice was given, if the route gave one` c
+                    WHEN NOTHING THEN JUST FULFILLED
+                    WHEN JUST notice THEN JUST (`paragraph 231(a)` notice (c's termination's `date of termination`))
+
+-- src:3472 | 231 Where notice is given by an employer pursuant to subsection 230(1), the employer
+@ref Code s 231 (src:3472-3472)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under section 231 in the case` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN JUST FULFILLED
+    ELSE
+        CONSIDER `Division X as consolidated applies to the employee` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST applies THEN
+            IF NOT applies
+            THEN JUST FULFILLED
+            ELSE
+                CONSIDER c's termination's route
+                WHEN NOTHING THEN NOTHING
+                WHEN JUST route THEN
+                    CONSIDER `the day notice was given, if the route gave one` c
+                    WHEN NOTHING THEN JUST FULFILLED
+                    WHEN JUST notice THEN
+                        CONSIDER `weekly wages at the regular rate for the regular hours of work, Division X` c
+                        WHEN NOTHING THEN NOTHING
+                        WHEN JUST weekly THEN JUST (`the employer's duty under section 231` notice (c's termination's `date of termination`) weekly)
+
+§ `Section 232: expiration of notice`
+
+-- The employment is protected when the employee "continues to be employed by the employer for more than two weeks after the date specified in the notice": from the 15th day after it (fork F-232-DAY).
+-- src:3476 | 232 Where an employee to whom notice is given by his employer pursuant to subsection 230(1) continues to be employed by the employer for more than two weeks after the date specified in the notice, his employment shall not, except with the written consent of the employee, be terminated except by way of dismissal for just cause unless the employer again complies with subsection 230(1) in respect of the employee.
+@ref Code s 232 (src:3476-3476)
+GIVEN end IS A DATE
+GIVETH A DATE
+`the first day on which section 232 protects the employment` MEANS `the day this many days after` (`days in weeks` 2 PLUS 1) end
+
+-- "his employment shall not, except with the written consent of the employee, be terminated except by way of dismissal for just cause unless the employer again complies with subsection 230(1)".
+-- Three ways out, each its own leaf.  The rule is a SHANT with no WITHIN: it stays in force while the employment lasts.
+-- src:3476 | 232 Where an employee to whom notice is given by his employer pursuant to subsection 230(1) continues to be employed by the employer for more than two weeks after the date specified in the notice, his employment shall not, except with the written consent of the employee, be terminated except by way of dismissal for just cause unless the employer again complies with subsection 230(1) in respect of the employee.
+@ref Code s 232 (src:3476-3476)
+GIVEN end IS A DATE
+GIVETH A DEONTIC Party Act
+`the employer's duty under section 232` MEANS
+    PARTY `the employer`
+    SHANT `terminate the employment` consent cause again
+          PROVIDED NOT (       "with the written consent of the employee" ... consent
+                         OR    "by way of dismissal for just cause" ... cause
+                         OR    "unless the employer again complies with subsection 230(1)" ... again )
+    HENCE FULFILLED
+    LEST BREACH BY `the employer` BECAUSE "the employment was terminated after the notice expired, without consent, without just cause and without again complying with subsection 230(1)"
+
+-- src:3476 | 232 Where an employee to whom notice is given by his employer pursuant to subsection 230(1) continues to be employed by the employer for more than two weeks after the date specified in the notice, his employment shall not, except with the written consent of the employee, be terminated except by way of dismissal for just cause unless the employer again complies with subsection 230(1) in respect of the employee.
+@ref Code s 232 (src:3476-3476)
+GIVEN c IS A Case
+GIVETH A MAYBE (DEONTIC Party Act)
+`the duty under section 232 in the case` MEANS
+    IF NOT `the employer is deemed to have terminated the employment, Division X` c
+    THEN JUST FULFILLED
+    ELSE
+        CONSIDER `Division X as consolidated applies to the employee` c
+        WHEN NOTHING THEN NOTHING
+        WHEN JUST applies THEN
+            IF NOT applies
+            THEN JUST FULFILLED
+            ELSE
+                CONSIDER c's termination's route
+                WHEN NOTHING THEN NOTHING
+                WHEN JUST route THEN
+                    CONSIDER `the day notice was given, if the route gave one` c
+                    WHEN NOTHING THEN JUST FULFILLED
+                    WHEN JUST notice THEN
+                        IF c's termination's `last day the employee was employed` AT LEAST `the first day on which section 232 protects the employment` (c's termination's `date of termination`)
+                        THEN JUST (`the employer's duty under section 232` (c's termination's `date of termination`))
+                        ELSE JUST FULFILLED
+
+§ `Sections 233 and 234`
+
+-- Section 233 is the power to make the regulations that are encoded in clc-regulations.l4: it is inert.
+-- Section 234, "Section 189 applies for the purposes of this Division", is carried out in clc-code-ss-166-189.l4
+-- (`first day of the period of continuous employment, Division X`), which the weeks above read.
+-- src:3478 | 233 The Governor in Council may make regulations
+-- src:3479 | (a) prescribing circumstances in which a lay-off of an employee shall not be deemed to be a termination of his employment by his employer; and
+-- src:3480 | (b) [Repealed, R.S., 1985, c. 9 (1st Supp.), s. 11]
+-- src:3481 | (c) defining for the purposes of this Division the absences from employment that shall be deemed not to have interrupted continuity of employment and the expression “regular hours of work”.
+-- src:3483 | 234 Section 189 applies for the purposes of this Division.
