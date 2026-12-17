@@ -254,7 +254,7 @@ python3 -I check-z1-model.py z1-graph.json
 ```
 
 `l4 explore` builds the graph by running the rules: from every position it tries every act the rules offer, on every day up to day 75 (`--grid 1`: the clock is part of a position), and the passing of every deadline.
-On unstable-20261217-57c6410 (2026-12-17) it built 185 states and 3607 transitions for the literal reading and 230 and 3981 for the purposive one.
+On unstable-20261217-57c6410 (2026-12-17) it built 185 states and 3607 transitions for the literal reading and 230 and 3981 for the purposive one, and unstable-20261217-dc89348, which has the fix for legalese/l4-ide#1085, prints the same `--json` as a build without it, byte for byte.
 The explorer's own property flags (`--always`, `--reachable`) take ledger cells as inputs, and this model keeps no ledger; the property below is also about the moves out of a position, not about one position, so the explorer could carry it only through a recorded fact such as "the summons duty was entered after its deadline".
 So the question is put to the graph `--json` prints, by `check-z1-model.py`.
 A **trap** there is a position that is not breached, in which the competent body owes the summons, and from which every move, the summons itself included, ends in a breach that names the competent body.
@@ -289,20 +289,42 @@ What the result depends on, loud first:
 - **One move is untried in both readings (exit 2).** The coverage line says `UNTRIED 1: time runs out on `doręczyć petycję podmiotowi właściwemu` (no WITHIN: the obligation has no deadline to tick past)`.
   Delivery has no deadline, so there is no lapse to try; delivery itself was tried on every day up to 75.
   Because `l4 explore` ranks its exit status 2 above 3, this entry would also hide a search cut off by `--max-states`; the script therefore reads the coverage itself and exits 3 when the frontier was not exhausted, an act was refused or anything else was left untried (with `--max-states 70` it exits 3).
-- **Without a horizon the search finds nothing, and says nothing more (silent).** `l4 explore pet-z1-model.l4`, with no `--until` and no `--grid`, builds 6 states for each reading, no trap, and exits 2 only for the delivery entry above.
-  Delivery has no deadline of its own, and with no clock bound the default time scheme tries it only at the first instants its window is open and at the tie with the summons deadline it would start (`explore.md`, "What the explorer tries": "With no live deadline and no `--until`, the instants are the first one the act's window is open and the one after it"), so it is never tried after day 30, and no line says so.
-  With `--until 75` and no `--grid` the default scheme does find the trap (7 states: forwarded on day 0, received on day 31); `--grid 1` is needed to read the forwarding days and the shortest delay, because without it positions at different clocks are merged.
-  This is not one of the silent cases `explore.md` lists under "Where the region scheme stops being exact" (an earlier draft of this section said it was gap (2) there; the review showed that gap needs a fresh countdown beside the anchor, which this model does not have).
-- **The exported models do not carry the property.** `--emit` writes `.aut` (mCRL2), `.pnml` (TAPAAL), `.smv`, `.tla` with `.cfg`, and `.dot` files for both readings; their labels are the acts, the passing of deadlines and `terminal`, no state is marked as breached, and the `.smv` and `.tla` headers say `INCOMPLETE` because of the delivery entry, so a model checker given those files could not state the trap property as they stand.
-  Neither mCRL2 nor TAPAAL was run.
+- **With neither `--grid` nor `--until`, the explorer finds a trap on this model only from unstable-20261217-dc89348 on, and on some models it misses such positions.** `l4 explore pet-z1-model.l4`, with no `--until` and no `--grid`, builds 7 states and 11 transitions for the literal reading, one of them a trap (state 4: forwarded on day 0, received on day 31; it stands for every day of receipt from 31 on, because without `--grid` the clock is not part of a position), and 6 states and 8 transitions for the purposive reading, with none, and exits 2 only for the delivery entry above.
+  The script, given that graph's `--json`, counts the one trap and exits 3, because the graph was not built with `--grid`.
+  Delivery has no deadline of its own, and from unstable-20261217-dc89348 on, in a position that holds no deadline, the default time scheme also tries an act one instant past the last instant it would otherwise try (`explore.md`, "What the explorer tries": "and, when the position holds no deadline at all and there is no `--until`, one whole instant past the last of them").
+  Here that is delivery on day 31, one day past the tie with the summons deadline, and the literal reading's coverage line says `instants: 4 acts tried at 13 instants (1 tie, 4 gaps)`.
+  Builds without legalese/l4-ide#1091 (prereleases before unstable-20261217-dc89348, `unstable-20261217-57c6410` among them) do not try that instant: they build 6 states for each reading, find no trap, and no line says so (legalese/l4-ide#1085).
+  With `--grid 1` and no `--until`, builds with and without the fix find the trap reached by forwarding on day 30 and receipt on day 31 (98 states for the literal reading), and the script exits 3, because the explorer reports deliveries past one day after forwarding (and, in one state, the summons) as untried (`at the grid points past one step after its window opens`).
+  That instant does not reach every such position: legalese/l4-ide#1088 gives two shapes of contract, a cure anchored to the deadline that lapsed and a recurring duty beside the delivery, in which neither the default run nor `--chains` finds them, while `--grid 1` with a horizon finds 15 and 60 (`explore.md`, "Silent: not on the coverage line either").
+  On those two contracts the default run's coverage line has an untried entry for ties through chains of acts, which suggests `--chains`; `--chains` clears that entry without finding the positions, and then no line names the miss (measured on unstable-20261217-dc89348).
+  This model has neither shape, but the finding rests on `--grid 1` with a horizon past the last deadline, which also gives the forwarding days and the shortest delay that a run without `--grid` merges.
+- **The exported models mark breaches, and NuSMV confirms the script's traps.** `--emit` writes `.aut` (mCRL2), `.pnml` (TAPAAL), `.smv` (NuSMV), `.tla` with `.cfg` (TLC) and `.dot` files for both readings.
+  From unstable-20261217-dc89348 on, each model file says which states are in breach and whom the breach names (`explore.md`, "Handing the graph to other tools"); builds without legalese/l4-ide#1091 mark no state, and the `.cfg` names no breach in either.
+  `breached`, `breached_by_podmiot_w_a_ciwy` (the competent body) and `breached_by_adresat_petycji` (the wrong addressee) are `DEFINE`s in `.smv`, operators in `.tla` and places in `.pnml`; `.aut` has self-loops labelled `breached` and ``breached by `podmiot właściwy` `` (L4's spelling, not the identifier), and `.dot` has the same words in its node labels.
+  The `.pnml`, `.smv` and `.tla` headers say `INCOMPLETE` because of the delivery entry above.
+  `l4 explore pet-z1-model.l4 --grid 1 --until 75 --emit DIR` writes `DIR/pet_z1_model_1.smv` (literal) and `pet_z1_model_2.smv` (purposive); in both, the edges and the states in breach are those of the `--json` the script reads, under the same numbers.
+  With these two lines appended to the literal reading's file, `NuSMV pet_z1_model_1.smv` (2.7.0) finds both true: the states that are not in breach and from which every step leads into breach are exactly the script's 45 traps (the explorer's states 64 to 108), whether or not the breach must name the competent body.
+  The set 64..108 is the script's, so NuSMV confirms it rather than finding it.
+
+  ```
+  SPEC AG ((!breached & AX breached_by_podmiot_w_a_ciwy) <-> s in 64..108)
+  SPEC AG ((!breached & AX breached) <-> s in 64..108)
+  ```
+
+  For the purposive reading `SPEC EF (!breached & AX breached)`, and the same with `breached_by_podmiot_w_a_ciwy`, are false: there is no such state.
+  On the files the run without flags writes, the same holds with state 4 alone for the literal reading.
+  `NuSMV -ctt` reports each transition relation total, so no `AX` holds for want of a successor.
+  Every state is reachable from state 0, and the only self-loops are the explorer's `terminal` ones, on states already breached or fulfilled.
+  These answers are about the graph explored up to day 75, as the script's are, and they check the script's reading of the graph, not the graph.
+  mCRL2, TAPAAL and TLC were not run.
 - **Fault controls.** With the literal reading's summons period counted from receipt the script finds no trap in either reading; with the purposive reading's counted from filing it finds 45 in each; with art. 6(1) cut to 0 days the shortest delay is 31 days; it exits 1 all three times.
 - **Not run on `main`.** `main` 1.7.117 rejects the model at `WITHIN 30 OF 0` (`parse/unexpected-OF`); `l4 explore` and the encoding's target are `unstable`.
-- **Not in the gate.** `check.sh` runs the model's two traces but not the search; run the two commands above by hand.
+- **Not in the gate.** `check.sh` runs the model's two traces but neither the search nor the NuSMV check; run the two commands above, and the `--emit` and NuSMV steps, by hand.
 
 ## Checks
 
 ```
-check.sh (L4_TARGET=unstable), l4 unstable-20261217-57c6410 (the first-pass files also passed on unstable-20261216-c9fac6b)
+check.sh (L4_TARGET=unstable), l4 unstable-20261217-dc89348, the same counts as on unstable-20261217-57c6410 (the first-pass files also passed on unstable-20261216-c9fac6b)
 module                                    errors satisfied  failed  refused  expected
 pet-biegi.l4                                   0         0       0        0         0
 pet-informacje.l4                              0         0       0        0         0
