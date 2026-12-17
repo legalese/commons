@@ -369,13 +369,14 @@ b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {c
 b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)', kind='`the United States`')} EQUALS TRUE")
 b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)')} EQUALS FALSE")
 
-b.append("-- The aggregate loss of (I) is the caller's: the claimant's own costs only show that the claimant suffered loss, and are not added to it.")
-b.append("-- A claimant with $1,000,000 of own loss, and an aggregate field left at 0, has suffered loss and has no civil action: the gate reads the aggregate.")
-OWN = "(`a loss of` 1000000)"
-b.append(f"#ASSERT `the claimant is a person who suffers damage or loss by reason of a violation of this section` {claim('`no harm`', damage='`no impairment`', loss=OWN)} EQUALS TRUE")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('`no harm`', damage='`no impairment`', loss=OWN)} EQUALS FALSE")
-b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {claim('`no harm`', damage='`no impairment`', loss=OWN)} {G} EQUALS {NOCIVIL}")
-b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {claim('(`harm of loss` 1000000)', damage='`no impairment`', loss=OWN)} {G} EQUALS {ECON}")
+b.append("-- The claimant is one of the persons whose loss is aggregated: (g) counts the greater of the aggregate field and the claimant's own loss, not their sum.")
+def own(d): return f"(`a loss of` {d})"
+for ownv, agg, ok in [("1000000", "0", True), ("5000", "0", True), ("4999.99", "0", False), ("5000.01", "0", True), ("1000", "5000", True),
+                      ("5000", "4999.99", True), ("3000", "4000", False), ("0", "5000", True), ("0", "4999.99", False)]:
+    h = "`no harm`" if agg == "0" else f"(`harm of loss` {agg})"
+    cl = claim(h, damage=('`damage to the integrity of data`' if ownv == '0' else '`no impairment`'), loss=own(ownv))   # a claimant with no own loss needs damage, or has no standing
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} EQUALS {'TRUE' if ok else 'FALSE'}")
+    b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {cl} {G} EQUALS {ECON if ok else NOCIVIL}")
 
 b.append("\n§§ `Damages for a violation involving only (I) are limited to economic damages`\n")
 b.append("@@Q 5292 5292@@")
@@ -531,6 +532,9 @@ def which(h, d, act_, disc, r=VG): return f"`which relief may I get under (g)` {
 b.append(f"#ASSERT {may(H1, dt(15,3,2026), ACT, 'NOTHING')} EQUALS TRUE")
 b.append(f"#ASSERT {may(H1, dt(16,3,2026), ACT, 'NOTHING')} EQUALS FALSE")
 b.append(f"#ASSERT {may('(`harm of protected computers` 10)', dt(15,3,2026), ACT, 'NOTHING')} EQUALS FALSE")
+b.append("-- A claimant who has stated only their own costs, $5,000, and left the aggregate loss at 0: the greater of the two is counted.")
+b.append(f"#ASSERT `may I bring a civil action under (g)` {claim('`no harm`', damage='`no impairment`', loss='(`a loss of` 5000)')} {VG} {dt(15,3,2026)} {ACT} NOTHING EQUALS TRUE")
+b.append(f"#ASSERT `may I bring a civil action under (g)` {claim('`no harm`', damage='`no impairment`', loss='(`a loss of` 4999.99)')} {VG} {dt(15,3,2026)} {ACT} NOTHING EQUALS FALSE")
 b.append(f"#ASSERT {which(H1, dt(15,3,2026), ACT, 'NOTHING')} EQUALS {ECON}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(15,3,2026), ACT, 'NOTHING')} EQUALS {FULL}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(16,3,2026), ACT, 'NOTHING')} EQUALS {NOCIVIL}")
