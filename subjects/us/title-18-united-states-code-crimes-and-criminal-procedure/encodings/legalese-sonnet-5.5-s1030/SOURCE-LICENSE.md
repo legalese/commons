@@ -32,6 +32,6 @@ Deposited 2026-10-21 as a stub (no encoding yet) from the OLRC USLM XML at relea
 **Statute text deposited**:
 
 - `registers/source-bundle/usc18.txt` -- the whole of Title 18 (Crimes and Criminal Procedure): 1,399 sections (78 of them repealed, transferred or renumbered and shown in brackets), 3,130,566 characters; sha256 of the download `81e57f161a5429473af7c1bf3f841aedf9b9f00782223adeda9dad892d16e1ca`; sha256 of the text `b5271181ee52437f6509a42edea5333ea271b154f3ea468d4b2a42cc08294eac`.
-- `registers/source-bundle/usc18-notes.txt` -- three notes under 18 U.S.C. 1030, each whole, copied from the USLM XML at release point Public Law 119-142 (download https://uscode.house.gov/download/releasepoints/us/pl/119/142/xml_usc18@119-142.zip, sha256 `14d9cf0ecaeb557246546fb837d2fa2e0871ae0d73e27ab8ea954d0f1de57836`); `usc18.txt` omits every note; 21,451 characters; sha256 of the text `7da87b99df16dbe65c6ec185a8b3a28c66be93a220bde89b86be4ae1033a6d84`.
+- `registers/source-bundle/usc18-notes.txt` -- three notes under 18 U.S.C. 1030, each whole, copied from the USLM XML at release point Public Law 119-142 (download https://uscode.house.gov/download/releasepoints/us/pl/119/142/xml_usc18@119-142.zip, sha256 `14d9cf0ecaeb557246546fb837d2fa2e0871ae0d73e27ab8ea954d0f1de57836`); `usc18.txt` omits every note; 21,454 characters; sha256 of the text `a02fd9397b66332098ac505f63c7578947e3ad95431f7eebeab4652347cf312f`.
 
 `subject.json` records this OLRC source.

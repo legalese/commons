@@ -572,6 +572,11 @@ for d, m, y in [(1,6,1990), (12,9,1994)]:
     b.append(f'#ASSERT REFUSED `the relief available under (g) for an action begun on` {CL} {GT} {dt(1,6,2025)} {dt(d,m,y)} (JUST {dt(1,3,2025)}) BECAUSE "{ADDED}"')
 for d in (13, 14):
     b.append(f"#ASSERT `the relief available under (g) for an action begun on` {CL} {GT} {dt(1,6,2025)} {dt(d,9,1994)} (JUST {dt(1,3,2025)}) EQUALS {ECON}")
+b.append("-- The time limit is tested first, and then the other conditions: where either says no, the answer is no whatever the act's date,")
+b.append("-- because it is no whether or not (g) reaches an act that old. The refusal is for an action that would otherwise be given.")
+for d, m, y, disc in [(1,6,1990, "(JUST " + dt(2,6,1990) + ")"), (12,9,1994, "NOTHING")]:
+    b.append(f"#ASSERT `the relief available under (g) for an action begun on` {CL} {GT} {dt(1,6,2025)} {dt(d,m,y)} {disc} EQUALS {NOCIVIL}")
+b.append(f"#ASSERT `the relief available under (g) for an action begun on` {claim('`no harm`')} {GT} {dt(1,6,2025)} {dt(1,6,1990)} (JUST {dt(1,3,2025)}) EQUALS {NOCIVIL}")
 write("s1030-test-g", ["s1030-e-definitions", "s1030-harm-factors", "s1030-g-civil-action"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -674,5 +679,10 @@ for act_ in (ACT90, dt(12,9,1994)):
 b.append(f'#ASSERT {may(H1, dt(1,6,2025), dt(13,9,1994), "(JUST " + dt(1,3,2025) + ")")} EQUALS TRUE')
 b.append(f'#ASSERT {which(H1, dt(1,6,2025), dt(13,9,1994), "(JUST " + dt(1,3,2025) + ")")} EQUALS {ECON}')
 b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {dt(13,9,1994)} NOTHING {CLD} EQUALS (`By when` OF {dt(13,9,1996)}, TRUE)")
+b.append("-- An action out of time, or failing another condition of (g), is answered FALSE whatever the act's date.")
+b.append(f'#ASSERT {may(H1, dt(1,6,2025), ACT90, "(JUST " + dt(2,6,1990) + ")")} EQUALS FALSE')
+b.append(f'#ASSERT {which(H1, dt(1,6,2025), ACT90, "(JUST " + dt(2,6,1990) + ")")} EQUALS {NOCIVIL}')
+b.append(f'#ASSERT {may(H1, dt(1,6,2025), dt(12,9,1994), "NOTHING")} EQUALS FALSE')
+b.append(f'#ASSERT {may("`no harm`", dt(1,6,2025), ACT90, "(JUST " + dt(1,3,2025) + ")")} EQUALS FALSE')
 write("s1030-test-seat", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties", "s1030-g-civil-action", "s1030-seat", "s1030-seat-victim"], "\n".join(b))
 print("ok")

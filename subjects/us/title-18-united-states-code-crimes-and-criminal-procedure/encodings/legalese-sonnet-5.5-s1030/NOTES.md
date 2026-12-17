@@ -319,8 +319,9 @@ The other reading keeps the two records apart and asks the caller to set both.
 
 **F16. May an action be brought under (g) for an act done before (g) was added?**
 (g) was added by Pub. L. 103-322, § 290001(d), enacted on 13 September 1994, and no note states an application date of its own (usc18-notes lines 21 and 101; the source credit at line 5302).
-Taken: the claimant's three questions refuse an act done before that day, saying that this encoding does not say whether (g) reaches it (decided by Claude 2026-12-17, pending Meng's review).
-The other readings answer: that (g) reaches it (which would make an act in 1990 actionable, as the encoding answered before this revision), or that it does not (ordinary non-retroactivity, which would be a "no").
+Taken: the claimant's questions refuse an act done before that day where the answer would turn on the point, saying that this encoding does not say whether (g) reaches it (decided by Claude 2026-12-17, pending Meng's review).
+The answer turns on it where the action is begun in time and the other conditions of (g) are met; `may I` and `which relief` answer no where either fails, because that is the answer under both readings, and `by when`, which has no date of action to test, refuses for every act before that day.
+The other readings answer: that (g) reaches it (which would make an act in 1990, discovered and sued in 2025, actionable, as the encoding answered before the notes were read), or that it does not (ordinary non-retroactivity, which would be a "no").
 An act on 13 September 1994 or later is answered.
 
 ## What the Act turns out to say (findings)
@@ -408,6 +409,7 @@ No expected value was changed.
 **S17. The section-text deposit omits notes, and an act before 1994 was answered.**
 Before this revision `may I bring a civil action under (g)` answered TRUE for an act on 1 June 1990 discovered and sued in 2025 (F16).
 The claimant's three questions now refuse it.
+An action for an act that old that is out of time, or that fails another condition of (g), is still answered no.
 **Not covered:** (g) was also changed by Pub. L. 104-294 (1996), Pub. L. 107-56 (2001, which brought in the factor gate and the design and manufacture exclusion) and Pub. L. 110-326 (2008); an act done between 13 September 1994 and one of those changes is answered under the present text, with nothing to say so.
 The accused's seat takes no date at all.
 
@@ -417,7 +419,7 @@ The test files are generated: `generator/gentests.py` writes `s1030-test-*.l4`, 
 The expected values are the tables in that file, typed by hand from the text, with the source lines quoted above each group of assertions; none was copied from the encoding's output, and no assertion was edited to agree with the code.
 Two things in the c4 file are rules written in Python, not tables: which harm factors are met for a prosecution and for a private claimant, and which paragraph follows.
 They are the same reading of the text as the encoding's, typed a second time by the same reader, so they are not an independent check.
-Seven files of mine, 958 assertions, none expected to fail:
+Seven files of mine, 965 assertions, none expected to fail:
 
 | file | assertions | what it covers |
 | --- | --- | --- |
@@ -425,9 +427,9 @@ Seven files of mine, 958 assertions, none expected to fail:
 | `s1030-test-a2.l4` | 39 | an (a)(2) first offence at $5,000 and $5,000.01 with no purpose; (c)(2)(B)(i), (ii) and (iii) alone, each leaf of each list alone; (a)(3) and (a)(6) never reach (B) |
 | `s1030-test-prior.l4` | 64 | the prior-conviction branch of (c)(1), (c)(2)(C), (c)(3)(B), (c)(4)(C) and (D); a State conviction at 0.5, 1, 1.5 and 2 years and life, with and without an element, and a conviction that does not precede the offence; a State conviction at both values of F9; (b) attempts and conspiracies at both values of F2 |
 | `s1030-test-c4.l4` | 577 | each harm factor alone, for (c)(4)(A), (c)(4)(B), (c)(4)(G) and (g)'s gate; each leaf of (II) and (V); (VI) at 9, 10 and 11; none of the factors; (E) and (F) with each state of mind alone; serious bodily injury and death caused or attempted, as factor (III) (F15); every value of F1a and F1b, and each of their combinations; F3 at both values |
-| `s1030-test-g.l4` | 163 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act and a 28 February act, at both values of F4 (S14); the claimant's own loss is counted with the aggregate (F11); both values of F6a with the reviewer's probe case; both values of F7; an act the day before, the day of and the day after (g) was added, and one in 1990 (F16) |
+| `s1030-test-g.l4` | 166 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act and a 28 February act, at both values of F4 (S14); the claimant's own loss is counted with the aggregate (F11); both values of F6a with the reviewer's probe case; both values of F7; an act the day before, the day of and the day after (g) was added, and one in 1990, in time, out of time and failing a condition (F16) |
 | `s1030-test-definitions.l4` | 35 | (e)(8) each pair; (e)(11) each component and their sum; (e)(10) at 0.5, 1, 1.01 and 2 years and life, and at both values of F9 |
-| `s1030-test-seat.l4` | 33 | the two seats' exports, including the `REFUSE`s with their messages (the third of the accused's, a charge no paragraph reaches, cannot arise: the last proof of obligation 4), and the claimant's three questions on each side of the date of F16 |
+| `s1030-test-seat.l4` | 37 | the two seats' exports, including the `REFUSE`s with their messages (the third of the accused's, a charge no paragraph reaches, cannot arise: the last proof of obligation 4), and the claimant's three questions on each side of the date of F16 |
 | `s1030-test-independent.l4` | 613 | not mine: written by a second session from the text, before it opened the encoding, and self-contained (it imports none of my fixtures); 610 pass and 3 are expected failures (S15); the call-shape edits are S16 |
 
 The scenario list of the brief is covered as follows.
@@ -440,7 +442,7 @@ The scenario list of the brief is covered as follows.
 - (g)'s 2-year limit and economic-damages limit: `s1030-test-g`.
 
 The independent test pass of the encoding-a-subject skill was run by a second session, which wrote `s1030-test-independent.l4` (613 assertions) from the text before reading the encoding; I read only its header, its commit message and the rows around the failing assertion.
-My own 958 assertions, and the proofs, come from the same reader as the code.
+My own 965 assertions, and the proofs, come from the same reader as the code.
 
 ## Checks
 
@@ -473,11 +475,11 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       577       0        0         0 |      0       577       0        0  same
 s1030-test-comparators.l4                      0        47       0        0         0 |      0        47       0        0  same
 s1030-test-definitions.l4                      0        35       0        0         0 |      0        35       0        0  same
-s1030-test-g.l4                                0       163       0        0         0 |      0       163       0        0  same
+s1030-test-g.l4                                0       166       0        0         0 |      0       166       0        0  same
 s1030-test-independent.l4                      3       610       3        0         3 |      3       610       3        0  same
 s1030-test-prior.l4                            0        64       0        0         0 |      0        64       0        0  same
-s1030-test-seat.l4                             0        33       0        0         0 |      0        33       0        0  same
-TOTAL (17 modules)                             3      1568       3        0           |      3      1568       3        0
+s1030-test-seat.l4                             0        37       0        0         0 |      0        37       0        0  same
+TOTAL (17 modules)                             3      1575       3        0           |      3      1575       3        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
@@ -504,18 +506,18 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       577       0        0         0 |      0       577       0        0  same
 s1030-test-comparators.l4                      0        47       0        0         0 |      0        47       0        0  same
 s1030-test-definitions.l4                      0        35       0        0         0 |      0        35       0        0  same
-s1030-test-g.l4                                0       163       0        0         0 |      0       163       0        0  same
+s1030-test-g.l4                                0       166       0        0         0 |      0       166       0        0  same
 s1030-test-independent.l4                      3       610       3        0         3 |      3       610       3        0  same
 s1030-test-prior.l4                            0        64       0        0         0 |      0        64       0        0  same
-s1030-test-seat.l4                             0        33       0        0         0 |      0        33       0        0  same
-TOTAL (17 modules)                             3      1568       3        0           |      3      1568       3        0
+s1030-test-seat.l4                             0        37       0        0         0 |      0        37       0        0  same
+TOTAL (17 modules)                             3      1575       3        0           |      3      1575       3        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
 checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
 ```
 
-1,568 of 1,571 assertions are satisfied; the 3 that fail are the independent file's expected failures (S15), which `check.sh` expects, so the run is clean; none refuses; every module reads the same on both `main` builds.
+1,575 of 1,578 assertions are satisfied; the 3 that fail are the independent file's expected failures (S15), which `check.sh` expects, so the run is clean; none refuses; every module reads the same on both `main` builds.
 There is no regulative rule and no `#TRACE` in this encoding, so the check's blind spot for traces does not apply.
 
 ## Proofs
@@ -599,7 +601,7 @@ Done in a scratch copy outside the deposit: factor (VI) added to `the conduct in
 
 - **`REFUSE`.** The guide's section 5 says to write for the stable binary and not to use `REFUSE`; the common brief for this encoding sets the target at `main` build 109 or later, the first build that reads it, and asks for honest abstention.
   Three `REFUSE`s are in the accused's seat, each with its reason in words (a conspiracy no paragraph names, an (a)(4) charge inside the carve-out, and a charge no paragraph reaches, which the proofs show cannot arise).
-  The claimant's seat refuses in one case, an act done before (g) was added (F16).
+  The claimant's seat refuses in one case, an act done before (g) was added, where the answer would turn on it (F16).
 - **Records on the seats.** Section 3 of the guide asks for plain inputs, one for each fact the person can state; the seats take records (see O2).
 - **Tests beside the modules.** See O3.
 
