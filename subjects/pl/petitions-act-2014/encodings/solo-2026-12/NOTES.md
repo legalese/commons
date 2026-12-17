@@ -275,7 +275,7 @@ Edits made to `tests-independent.l4` after it was written: renamed identifiers, 
 No expected value was changed.
 The second pass did not touch it.
 
-Second round, for the provisions added in the second pass (arts. 5(3), 6(2), 7(2) warning, 8, 11(3)-(4), 12(2), 13(1) forms, 14 contents, KPA 36 and 37): a third agent (Claude Sonnet, a fresh context, no advisor) wrote its expected answers from the Act and the KPA excerpt alone, with dates from its own calculator, before the encoding of those provisions existed; only then did it read the modules for names and write `tests-independent-2.l4`.
+Second round, for the provisions added in the second pass (arts. 5(3), 6(2), 7(2) warning, 8, 11(3)-(4), 12(2), 13(1) forms, 14 contents, KPA 36 and 37): a third agent (Claude Sonnet, a fresh context, no advisor) wrote its expected answers from the Act and the KPA excerpt alone, with dates from its own calculator, without seeing the encoding of those provisions, which was being written at the same time; only then did it read the modules for names and write `tests-independent-2.l4`.
 Result: 162 assertions, all satisfied; 92 traces, of which 87 have the standing it expected and 5 differ.
 The five differences, none fixed in code:
 
