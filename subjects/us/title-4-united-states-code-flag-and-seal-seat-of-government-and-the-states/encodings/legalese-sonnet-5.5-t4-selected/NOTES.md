@@ -38,7 +38,7 @@ That is the house form 1 of the `writing-l4-rules` skill and the resolution the 
 
 ## What is encoded
 
-Sections 1 and 2 (the 48 stars as enacted, one star added on each admission, effective on "the fourth day of July then next succeeding such admission"); section 3 in full (the three limbs, the definition, the punishment); sections 105, 106, 107, 109 and 110; section 114(a), (b)(1) to (4), the closing sentences of (b)(1), and (e); section 120, with sections 119(a), 121 and 124 as far as section 120 needs them.
+Sections 1 and 2 (the 48 stars as enacted, one star added on each admission, effective on "the fourth day of July then next succeeding such admission"); section 3 in full (the three limbs, the definition, the punishment, and, as an input, whether 18 U.S.C. 3571 raises its fine, which takes 18 U.S.C. 3559(a)(8) and 3571(b)(1), (6) and (e) from the Title 18 deposit); sections 105, 106, 107, 109 and 110; section 114(a), (b)(1) to (4), the closing sentences of (b)(1), and (e); section 120, with sections 119(a), 121 and 124 as far as section 120 needs them.
 It is **not** an encoding of Title 4: 47 sections are in the bundle, and this encodes sections 1, 2, 3, 105, 106, 107, 109, 110, 114, 120 and parts of 119, 121 and 124 (section 114 without its never-enacted (c) and (d), section 119 only as an input, section 121 only its deeming, section 124 only paragraphs (4) and (5)).
 Section 10 is read and answered in section 4 below and is not encoded.
 
@@ -52,7 +52,7 @@ Modules, in the order to read them:
 | `t4-federal-areas.l4` | ss 105-107, 109, 110. Four exported questions. |
 | `t4-retirement-income.l4` | s 114. Two exported questions. Imports `t4-federal-areas.l4` for `the tax is an income tax` (s 114(b)(2) points at s 110(c)). |
 | `t4-mobile-sourcing.l4` | ss 119(a), 120, 121, 124. Two exported questions. |
-| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 78, 137, 183, 134 and 174, 706 in all. |
+| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 78, 165, 183, 134 and 174, 734 in all. |
 | `proofs/t4-proofs.l4`, `proofs/prove.sh` | the four proof obligations of the brief (section 8). |
 
 How the tests were made: for each definition made of lists, the expected values come from the structure of the text, and the leaf cases were generated from that structure by a throwaway script that is not kept here (for a list joined by "or", each member alone gives `TRUE` and none gives `FALSE`; for a list joined by "and", each member missing on its own gives `FALSE`; under a "not" or "except", the leaf true gives `FALSE`; leaves the rule does not read are true together and change nothing).
@@ -69,13 +69,13 @@ Those mutations are not kept as files.
 - **Inert style, one leaf for each alternative.** Each rule quotes the source on `-- src:N | ...` lines, cites it with an `@ref ... (src:N)`, and is written as the source reads: inert strings carry the connecting words and a leaf is a field of a record (`placing's matter`), joined with `...` (and) and `..` / `OR` (or), a bracket round every list.
 - **Dates are `DATE`**, built with `DATE_FROM_DMY day month year`; compared with `AT MOST`, `LESS THAN`, `GREATER THAN`, `EQUALS`; month arithmetic only with `add months` and `add years`. No module calls `DATE_SERIAL` or `Day`, none subtracts dates or adds days to a date (checked by `grep` over the modules); `YMD` and `Date` are not used.
   The only periods stated in days are in section 3 (thirty days of imprisonment), which is a `NUMBER` of days compared with a `NUMBER`, not a date calculation.
-- **Money** is a `NUMBER` named in dollars (`fine in dollars`, section 3). Each threshold has a test one cent below ($99.99), at ($100) and one cent above ($100.01); days are tested at 29, 30 and 31.
+- **Money** is a `NUMBER` named in dollars (`fine in dollars`, section 3). Each threshold has a test one cent below ($99.99), at ($100) and one cent above ($100.01), and, under the input F42 TRUE, at $4,999.99, $5,000 and $5,000.01; days are tested at 29, 30 and 31, and the Class C edges at 5, 5.01, 30 and 30.01.
 - **What the law leaves to a court, a jury or an official is an input or a refusal, never a guess.** Findings the text hands to the finder are named inputs: "evidently purporting" and "the average person ... may believe" (s 3); "having jurisdiction to levy" (s 105); "permitted ... under regulations promulgated by the departmental Secretary" (s 107(b)); "otherwise taxed" (s 109); "substantially equal" (s 114); "due diligence" and whether the presumption was rebutted (s 120(a)); and every "described in section ... of the Internal Revenue Code".
 - **What a rule prescribes is kept apart from whether it was complied with.** Section 3's maximum is one function and a check that a punishment imposed is within it is another; section 120(a)'s duty to designate one jurisdiction is one function and whether the provider did it is another; section 2's effective date is one function and "has the star taken effect by D" is another.
 - **What the law permits is kept apart from what was done.** `section 105 gives the State the power to levy ...` takes no fact about whether a State levied a tax; `the State levied the tax` is an input only to the two questions about relief from a liability.
 - **One event, one call.** One State's admission, one act (`What the person did` is a sum type), one sale, one stream of retirement income, one assignment. The list form of the star count only adds up single-State answers.
 - **No `ASSUME`, no `TYPICALLY`, no `SUBJECT TO`, no section `GIVEN`, no `BUT WITH`** in any module of the encoding (the proofs use section `GIVEN`s and are for `unstable`).
-- **Refusals.** Twelve `REFUSE` sites, each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission up to 1947, for the earliest and the latest possible date (s 2); a tax to which section 104 applies (s 105, s 105 relief); a punishment the First Amendment may bar (s 3, twice); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date (s 120(b)).
+- **Refusals.** Thirteen `REFUSE` sites, each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission up to 1947, for the earliest and the latest possible date (s 2); a tax to which section 104 applies (s 105, s 105 relief); a punishment the First Amendment may bar (s 3, twice); a fine for an offence that is not a Class C misdemeanor (18 U.S.C. 3571(b), not encoded); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date (s 120(b)).
 
 ## 3. Coverage table
 
@@ -95,6 +95,9 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | s 3, the punishment | a fine not exceeding $100 or thirty days, or both | encoded | the maximum, the check, the text-level answer |
 | s 3, the heading "mutilation of flag" | a heading with no operative words of mutilation | inert | finding 7.2 |
 | s 3, the First Amendment | not in the statute | encoded | the two exported questions refuse, naming the cases |
+| 18 U.S.C. 3571(b)(1), (6), (e) | the fine an individual may be given: the greatest of the offence's own amount and $5,000 for a Class B or C misdemeanor; a lower fine kept only by specific reference | encoded | `t4-flag-in-dc.l4`, as the input F42 and the function it selects; the text is in `usc18.txt` (another subject's deposit) |
+| 18 U.S.C. 3559(a)(8) | a Class C misdemeanor: thirty days or less but more than five days | encoded | `18 U.S.C. 3559(a)(8) classes ...` |
+| 18 U.S.C. 3571(c), (d) | the fine for an organization; twice the gross gain or loss | out-of-scope | not encoded: (c) is another seat, (d) needs facts about gain and loss, and both can raise the figure |
 | s 4 | the pledge of allegiance, how rendered | out-of-scope | not named by the brief, and no encoded provision refers to it |
 | s 5 | codification of rules and customs of display; the flag "defined according to sections 1 and 2 ... and Executive Order 10834" | out-of-scope | read for section 4 below; its definition of the flag points at ss 1-2 (encoded) and at an Executive Order that is not deposited |
 | ss 6-9 | time and occasions, position and manner, respect, conduct | out-of-scope | rules and customs of display, "should" not "shall"; not named by the brief |
@@ -142,7 +145,7 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | ss 125, 126 | nonseverability; no inference | out-of-scope | not named by the brief |
 | 26 U.S.C. 401 etc., ERISA s 514, 10 U.S.C. ch. 71 | the sections s 114 cites | out-of-scope | not deposited; each is an input |
 
-**Row counts by disposition: 35 encoded, 4 inert, 18 out-of-scope, 0 deferred; 57 rows.**
+**Row counts by disposition: 37 encoded, 4 inert, 19 out-of-scope, 0 deferred; 60 rows.**
 
 ## 4. Sections 10 and 5: does the President's power reach the stars?
 
@@ -192,7 +195,7 @@ Nothing here has been ruled by a court or an agency.
 | F9 | s 3, third limb | does "to advertise, call attention to, decorate, mark, or distinguish" qualify the placing of the representation, or the manufacture or sale? | the placing of the representation on the article ("upon which ... placed a representation ..., to advertise ...") | the dealing |
 | F10 | s 3, third limb | "article or thing for carrying or transporting merchandise": two lists crossing | four leaves (article or thing, for carrying or transporting) | one leaf; no case separates them |
 | F11 | s 3, second and third limbs | "any such flag": the defined term? | yes, the term as defined | an actual flag only |
-| F12 | s 3, punishment | "a fine not exceeding $100 or ... imprisonment for not more than thirty days, or both" | the most is $100 and thirty days together; "in the discretion of the court" adds nothing to encode | the most is one or the other |
+| F12 | s 3, punishment | "a fine not exceeding $100 or ... imprisonment for not more than thirty days, or both" | the most is the fine and thirty days together (the fine is F42); "in the discretion of the court" adds nothing to encode | the most is one or the other |
 | F13 | s 3 | the First Amendment | not encoded as law: the two individual's questions refuse wherever the text would punish, naming the cases; where the text does not reach the act the answer is FALSE and the punishment is nothing | none (the brief fixes this) |
 | F14 | s 110(b) | does "of tangible personal property" qualify all five of "sales, receipts from sales, purchases, storage, or use"? | all five | only "use" |
 | F15 | s 107(a), second limb | does "any tax with respect to" cover a tax "levied on" or "measured by" those things as well as one "with respect to" them? | yes, all three relations | only "with respect to"; then a tax levied on sales would escape the exception |
@@ -221,6 +224,7 @@ Nothing here has been ruled by a court or an agency.
 | F38 | s 124(4) | "a United States postal zip code of 9 or more digits" | `digits in the zip code it employs` AT LEAST 9 | none |
 | F39 | s 107(a), second limb, and s 110(b) | is a tax on "receipts from sales" (which s 110(b) lists) a tax "with respect to sale, purchase, storage, or use" (which is all s 107(a)'s second limb lists)? | **input** `a tax on receipts from sales counts as a tax with respect to the sale`; both values tested and proved over (finding 7.3). FALSE keeps to the section's own list, TRUE counts such a tax | n/a |
 | F40 | ss 105, 106 against s 114 | an exported question about a grant answers FALSE where the grant does not apply, but s 114's question about a limit refuses where the limit does not apply | the two sections do different things: ss 105 and 106 are grants, so "do these sections give the State the power?" is answered FALSE (not given) with no refusal, and the question and its `@export` say that FALSE is not a bar; s 114 only limits, so "may the State tax it?" has no answer from the text where the limit does not apply and refuses | refuse in both, or answer FALSE in both |
+| F42 | s 3 and 18 U.S.C. 3571, 3559 | does 3571(b) replace section 3's "$100"? | **input** `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3`, both values tested. TRUE takes the greatest of $100 and 3571(b)(6)'s $5,000 (section 3's thirty days make it a Class C misdemeanor under 3559(a)(8)); FALSE takes the $100 that section 3 states. Section 3 makes no reference to 3571 or any other section (searched), so 3571(e)'s condition for keeping a lower fine, "by specific reference, exempts the offense", is not met on the face of section 3, and section 3 (last amended in 1968) predates 3571 (added in 1984) and could not have made one | n/a; 3571(d) (twice the gross gain or loss) and (c) (an organization) are not encoded and would raise the figure further |
 | F41 | s 2, years up to 1947 | the earliest and the latest date a star can take effect for a State admitted "during" a year | for 1948 and later, 4 July of that year and of the next; for 1947 and earlier, refuse: a State admitted on or before 30 July 1947 is one of the 48 and gets no star, and the year alone does not say which | give 4 July 1948 for 1947 on the assumption that the State is a new State |
 
 ## 7. What the text turns out to say (findings)
@@ -256,8 +260,24 @@ Each section keeps its own definition and nothing carries one over to the other.
 7.6. **A gross receipts tax on sales is both a "sales or use tax" (s 110(b), "receipts from sales") and an "income tax" (s 110(c), "gross receipts").** Sections 105 and 106 can both speak to it, with commencement dates on events and on receipts respectively; both are 31 December 1940.
 The tests assert this (`tests-federal-areas.l4`).
 
-7.7. **Section 3's punishment may not be the whole of the law.** Section 3 says "a fine not exceeding $100", and the encoding returns what the text says and nothing else.
-A later or general statute on the sentence of a fine, which is not in the bundle and was not read, may bear on the maximum fine; this is flagged for a lawyer (section 10), and nothing in the encoding depends on it.
+7.7. **Section 3's "$100" is probably not the whole of the law, and whether it stands is an input (F42).**
+Section 3 says "a fine not exceeding $100".
+18 U.S.C. 3571(b) (text in the Title 18 deposit, `usc18.txt`, which is at release point Public Law 119-121, where Title 4 is at 119-142) lets an individual who has been found guilty of an offense be fined "not more than the greatest of" the amount the offence's own law specifies and several others, among them "(6) for a Class B or C misdemeanor that does not result in death, not more than $5,000":
+
+> Except as provided in subsection (e) of this section, an individual who has been found guilty of an offense may be fined not more than the greatest of— (`usc18.txt` line 14949)
+> (1) the amount specified in the law setting forth the offense; (`usc18.txt` line 14950)
+> (6) for a Class B or C misdemeanor that does not result in death, not more than $5,000; or (`usc18.txt` line 14955)
+
+3571(e) keeps a lower fine in the offence's own law only in one case:
+
+> If a law setting forth an offense specifies no fine or a fine that is lower than the fine otherwise applicable under this section and such law, by specific reference, exempts the offense from the applicability of the fine otherwise applicable under this section, the defendant may not be fined more than the amount specified in the law setting forth the offense. (`usc18.txt` line 14969)
+
+Section 3's text has no reference to any section, title or Code, and no "exempt", "notwithstanding" or "specific" (line 26 was searched for each; its only mention of a fine is "$100"), so on the face of section 3 that condition is not met.
+Section 3's last amendment is 1968 and 3571 was added in 1984, so section 3 could not have referred to it; whether 3571(e) then leaves a pre-1984 fine in place, or 3571(b) replaces it, is a question of law, and the encoding does not answer it.
+18 U.S.C. 3559(a)(8) classes an offense not otherwise graded by letter "if the maximum term of imprisonment authorized is ... (8) thirty days or less but more than five days, as a Class C misdemeanor", and section 3's thirty days fit.
+The input `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3` takes the fine from 3571(b): TRUE gives $5,000, FALSE keeps section 3's $100, and the two exported punishment questions take it.
+Not encoded, and each could raise the figure: 3571(d) (a fine of "twice the gross gain or twice the gross loss" where the person gained or another lost money), 3571(c) (an organization: $10,000 for a Class B or C misdemeanor), and every class of misdemeanor but the one section 3 falls in.
+The lead's relay of a web-fetch report gave the same 3571(b)(6) figure, the (e) condition and the 3559(a)(8) class; I checked all three against the deposit rather than the report, and the deposit adds the "greatest of" wording and (d).
 
 7.8. **Source quirks, quoted as data.** The heading of section 107 carries a footnote ("Probably should be 'purchasers'") and the heading of section 104 another ("Probably should be followed by a semicolon"); section 114 has no subsections (c) and (d); section 121 has no subsection (b).
 The bundle's text keeps them as the OLRC prints them.
@@ -284,11 +304,11 @@ t4-mobile-sourcing.l4                          0         0       0        0     
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
 tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
-tests-flag-in-dc.l4                            0       137       0        0         0 |      0       137       0        0  same
+tests-flag-in-dc.l4                            0       165       0        0         0 |      0       165       0        0  same
 tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
 tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
 tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       706       0        0           |      0       706       0        0
+TOTAL (11 modules)                             0       734       0        0           |      0       734       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
@@ -307,11 +327,11 @@ t4-mobile-sourcing.l4                          0         0       0        0     
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
 tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
-tests-flag-in-dc.l4                            0       137       0        0         0 |      0       137       0        0  same
+tests-flag-in-dc.l4                            0       165       0        0         0 |      0       165       0        0  same
 tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
 tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
 tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       706       0        0           |      0       706       0        0
+TOTAL (11 modules)                             0       734       0        0           |      0       734       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -385,7 +405,7 @@ The two date obligations will need a version of `l4 prove` that reads dates; unt
 ## 10. Open questions for a domain expert
 
 1. Section 2: should a State admitted on 4 July get its star that day? (F1)
-2. Section 3: do the qualifiers of the definition reach an actual flag; must the colors, the stars and the stripes all be shown; and does a general statute on the sentence of a fine, which is not deposited and was not read, change the $100? (F5, F6, 7.7)
+2. Section 3: do the qualifiers of the definition reach an actual flag; must the colors, the stars and the stripes all be shown; and does 18 U.S.C. 3571(b) replace the $100, given that section 3 makes no reference to it and predates it? (F5, F6, F42, 7.7)
 3. Section 107(a): is a tax on receipts from a sale a tax "with respect to" the sale, so that the omission of "receipts from sales" from its list changes nothing? (F39, 7.3)
 4. Section 114: is a political subdivision tested for residence against itself or against its State (F22), and what does "not less frequently than annually" ask (F24)?
 5. Section 120: does the harbor still apply on the termination date (F31), and what does "the later of" mean when a limb never happens (F32)?
@@ -400,6 +420,9 @@ None. No module was copied from another encoding.
 
 - A lawyer reads each module section by section against the statute (the brief's step 11, "HG1") and rules on the forks of section 6.
 - An independent test pass: a fresh session given the brief and the source decides the answers first, then writes `tests-independent.l4`. It was not run here.
-- A general statute on the sentence of a fine (7.7) and Texas v. Johnson are read against their primary sources. *Spence v. Washington*, 418 U.S. 405 (1974) (per curiam) is cited as the brief gives it (the brief's author checked it against govinfo's U.S. Reports listing on 2026-12-17; I did not check it again). *Texas v. Johnson*, 491 U.S. 397 (1989), was checked here only against the page addresses (`/491/397`) that Cornell LII and Justia returned in a web search on 2026-12-17 and the search's summary (decided 1989, 5-4, Brennan writing, the burning of a flag in political protest held to be protected expression); the opinion itself was not read, and a fetch agent's report was not delivered. The encoding names both cases and applies neither.
+- Whether 18 U.S.C. 3571 reaches section 3 (F42, 7.7) is settled by a lawyer, who also reads 3571(c) and (d), which are not encoded. *Spence v. Washington*, 418 U.S. 405 (1974) (per curiam) is cited as the brief gives it (the brief's author checked it against govinfo's U.S. Reports listing on 2026-12-17; I did not check it again).
+*Texas v. Johnson*, 491 U.S. 397 (1989): a web search I ran on 2026-12-17 returned the page addresses `/491/397` at Cornell LII and Justia and a summary (decided 1989, 5-4, Brennan writing, the burning of a flag in political protest held to be protected expression); a web-fetch report of the Cornell page, relayed to me by the lead, gives the decision date as 21 June 1989 and "We hold that it is not" as the answer to whether a conviction under Tex. Penal Code 42.09(a)(3) is consistent with the First Amendment.
+I did not read that report or the opinion myself.
+The encoding names both cases and applies neither.
 - Executive Order 10834, section 5's incorporation, is read.
 - The Internal Revenue Code, ERISA and 26 U.S.C. 3797 findings (every "described in" input) are made by someone who has the sections.
