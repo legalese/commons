@@ -14,8 +14,10 @@
 -- Interpretive inputs (named for the question they answer; the fork register in NOTES.md says what each value means):
 --   F31 (until) `the harbor still applies on the termination date itself`
 --   F32 (later)  `with a limb that never happens, the later of (1) and (2) waits for it`
--- "18 months after" and "6 months after" use `add months` from daydate, which clamps to the last day of a shorter month:
--- 31 August 2027 plus 18 months is 28 February 2029 (NOTES.md says whether that matches "18 months after").
+--   F28, F34     the two fields of `Readings of section 120`
+--
+-- When it applies: sections 116 to 126 apply only to customer bills issued after 1 August 2002 (Pub. L. 106-252 section 3(b), copied into
+-- ../../registers/source-bundle/usc04-notes.txt), so the date a question asks about is the date the customer bill was issued, and an earlier bill is refused.
 
 IMPORT prelude
 IMPORT daydate
@@ -154,19 +156,35 @@ GIVETH A BOOLEAN
 
 -- "the later of (1) 18 months after the nationwide standard numeric code described in section 119(a) has been approved by the Federation of Tax
 -- Administrators and the Multistate Tax Commission; or (2) 6 months after such State or a designated database provider in such State provides such
--- database as prescribed in section 119(a)". The dates are inputs; `add months` clamps to the last day of a shorter month.
+-- database as prescribed in section 119(a)". The dates are inputs.
+-- F34: where the later month has no such day (31 August plus 18 months), `add months` of daydate gives its last day (28 February). The other reading
+-- carries the days over into the next month (31 February is 3 March). No text of Title 4 says which, so it is a field of the readings.
+GIVEN start IS A DATE
+      months IS A NUMBER
+      readings IS A `Readings of section 120`
+GIVETH A DATE
+`the date this many months after` MEANS
+    IF readings's `a day that the later month does not have carries over into the next month`
+    THEN IF DATE_DAY `the last day where the month is short` EQUALS DATE_DAY start
+         THEN `the last day where the month is short`
+         ELSE DATE_FROM_DMY (DATE_DAY start MINUS DATE_DAY `the last day where the month is short`) (DATE_MONTH `the last day where the month is short` PLUS 1) (DATE_YEAR `the last day where the month is short`)
+    ELSE `the last day where the month is short`
+    WHERE `the last day where the month is short` MEANS `add months` start months
+
 -- src:282 | Subsection (a) applies to a home service provider that is in compliance with the requirements of subsection (a), with respect to a State for which an electronic database is not provided under section 119 until the later of—
 -- src:283 | (1) 18 months after the nationwide standard numeric code described in section 119(a) has been approved by the Federation of Tax Administrators and the Multistate Tax Commission; or
 -- src:284 | (2) 6 months after such State or a designated database provider in such State provides such database as prescribed in section 119(a).
 @ref 4 U.S.C. s 120(b)(1), 18 months after the nationwide standard numeric code is approved (src:282-284)
 GIVEN `the date the code was approved` IS A DATE
+      readings IS A `Readings of section 120`
 GIVETH A DATE
-`the date 18 months after the code was approved` MEANS `add months` `the date the code was approved` 18
+`the date 18 months after the code was approved` MEANS `the date this many months after` `the date the code was approved` 18 readings
 
 @ref 4 U.S.C. s 120(b)(2), 6 months after the database is provided (src:284)
 GIVEN `the date the database was provided` IS A DATE
+      readings IS A `Readings of section 120`
 GIVETH A DATE
-`the date 6 months after the database was provided` MEANS `add months` `the date the database was provided` 6
+`the date 6 months after the database was provided` MEANS `the date this many months after` `the date the database was provided` 6 readings
 
 GIVEN `one date` IS A DATE
       `another date` IS A DATE
@@ -177,11 +195,12 @@ GIVETH A DATE
 @ref 4 U.S.C. s 120(b), until the later of (1) and (2), when both have occurred (src:282-284)
 GIVEN `the date the code was approved` IS A DATE
       `the date the database was provided` IS A DATE
+      readings IS A `Readings of section 120`
 GIVETH A DATE
 `the date the safe harbor terminates when both limbs have occurred` MEANS
     `the later of two dates`
-        (`the date 18 months after the code was approved` `the date the code was approved`)
-        (`the date 6 months after the database was provided` `the date the database was provided`)
+        (`the date 18 months after the code was approved` `the date the code was approved` readings)
+        (`the date 6 months after the database was provided` `the date the database was provided` readings)
 
 -- The status of a limb: it has HAPPENED on a date, or it has NOT HAPPENED YET (and may), or it NEVER WILL. The date inputs are `MAYBE DATE`s, NOTHING when
 -- the limb has not happened; two BOOLEAN inputs say whether a limb that has not happened is one that never will. Telling the two apart is finding 4 of the
@@ -202,27 +221,28 @@ GIVEN `the date the code was approved, if it has been` IS A MAYBE DATE
       `the code will never be approved` IS A BOOLEAN
       `no database will ever be provided` IS A BOOLEAN
       `with a limb that never happens, the later of (1) and (2) waits for it` IS A BOOLEAN
+      readings IS A `Readings of section 120`
 GIVETH AN `End of the safe harbor`
 `the end of the safe harbor` MEANS
     CONSIDER `the date the code was approved, if it has been`
     WHEN JUST approved THEN
         CONSIDER `the date the database was provided, if one has been`
         WHEN JUST provided THEN
-            `ends on` (`the date the safe harbor terminates when both limbs have occurred` approved provided)
+            `ends on` (`the date the safe harbor terminates when both limbs have occurred` approved provided readings)
         WHEN NOTHING THEN
             IF `no database will ever be provided`
             THEN IF `with a limb that never happens, the later of (1) and (2) waits for it`
                  THEN `does not end`
-                 ELSE `ends on` (`the date 18 months after the code was approved` approved)
-            ELSE `ends no earlier than` (`the date 18 months after the code was approved` approved)
+                 ELSE `ends on` (`the date 18 months after the code was approved` approved readings)
+            ELSE `ends no earlier than` (`the date 18 months after the code was approved` approved readings)
     WHEN NOTHING THEN
         CONSIDER `the date the database was provided, if one has been`
         WHEN JUST provided THEN
             IF `the code will never be approved`
             THEN IF `with a limb that never happens, the later of (1) and (2) waits for it`
                  THEN `does not end`
-                 ELSE `ends on` (`the date 6 months after the database was provided` provided)
-            ELSE `ends no earlier than` (`the date 6 months after the database was provided` provided)
+                 ELSE `ends on` (`the date 6 months after the database was provided` provided readings)
+            ELSE `ends no earlier than` (`the date 6 months after the database was provided` provided readings)
         WHEN NOTHING THEN
             IF `the code will never be approved` AND `no database will ever be provided`
             THEN `does not end`
@@ -238,48 +258,51 @@ GIVETH AN `End of the safe harbor`
 GIVEN `the date the code was approved, if it has been` IS A MAYBE DATE
       `the date the database was provided, if one has been` IS A MAYBE DATE
       `with a limb that never happens, the later of (1) and (2) waits for it` IS A BOOLEAN
+      readings IS A `Readings of section 120`
 GIVETH A MAYBE DATE
 `the date the safe harbor terminates, if it does` MEANS
-    CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` TRUE TRUE `with a limb that never happens, the later of (1) and (2) waits for it`
+    CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` TRUE TRUE `with a limb that never happens, the later of (1) and (2) waits for it` readings
     WHEN `ends on` date THEN JUST date
     WHEN `does not end` THEN NOTHING
     WHEN `ends no earlier than` date THEN NOTHING
     WHEN `has no end date yet` THEN NOTHING
 
--- What the encoding takes as the date before which section 120 gives no answer: the enactment, 28 July 2000, which is the only date the bundle gives
--- (the source credit, line 285). Pub. L. 106-252 may apply the section only to customer bills issued after a later day: a web search, on 2026-12-17,
--- returned a codification note saying the provisions apply only to customer bills issued after the first day of the first month beginning more than two
--- years after the enactment, which is 1 August 2002 by arithmetic. That is a note's summary, not the Act, and is not in the bundle (the statutory
--- notes are omitted from it), so it is NOT applied. Decided by Claude 2026-12-17, pending Meng's review (F44 in NOTES.md).
--- src:285 | (Added Pub. L. 106–252, § 2(a), July 28, 2000, 114 Stat. 628.)
-@ref 4 U.S.C. s 120, source credit: the date section 120 was added (src:285)
+-- When the harbor can apply at all. Sections 116 to 126 were enacted on 28 July 2000 and took effect that day, but "shall apply only to customer bills
+-- issued after the first day of the first month beginning more than 2 years after" the enactment (Pub. L. 106-252, section 3(b)): 28 July 2000 and two
+-- years is 28 July 2002, the first month beginning more than two years after is August 2002, and its first day is 1 August 2002. So a bill issued on or
+-- before 1 August 2002 gets no answer, and one issued on 2 August 2002 does. The notes are copied into the source bundle; they are not part of Title 4.
+-- src:usc04-notes:46 | Pub. L. 106–252, § 3, July 28, 2000, 114 Stat. 633, provided that: “(a) Effective Date.—Except as provided in subsection (b), this Act [enacting this section and sections 117 to 126 of this title and provisions set out as a note under section 1 of this title] and the amendment made by this Act shall take effect on the date of the enactment of this Act [July 28, 2000].
+-- src:usc04-notes:46 | “(b) Application of Act.—The amendment made by this Act [enacting this section and sections 117 to 126 of this title] shall apply only to customer bills issued after the first day of the first month beginning more than 2 years after the date of the enactment of this Act [July 28, 2000].”
+-- src:usc04-notes:52 | Section effective July 28, 2000, and applicable only to customer bills issued after the first day of the first month beginning more than 2 years after July 28, 2000, see section 3 of Pub. L. 106–252, set out as a note under section 116 of this title.
+@ref Pub. L. 106-252, s 3(a) and (b), set out as a note under 4 U.S.C. 116, and the note under s 120 (src:usc04-notes:46) (src:usc04-notes:52)
 GIVETH A DATE
-`the date section 120 was enacted` MEANS DATE_FROM_DMY 28 7 2000
+`the first day of the first month beginning more than 2 years after the enactment` MEANS DATE_FROM_DMY 1 8 2002
 
 -- "applies ... until the later of": whether the harbor still applies on the termination date itself is F31.
 -- src:282 | Subsection (a) applies to a home service provider that is in compliance with the requirements of subsection (a), with respect to a State for which an electronic database is not provided under section 119 until the later of—
 @ref 4 U.S.C. s 120(b), subsection (a) applies until the later of (1) and (2) (src:282)
-GIVEN `the date asked about` IS A DATE
+GIVEN `the date the customer bill was issued` IS A DATE
       `the date the code was approved, if it has been` IS A MAYBE DATE
       `the date the database was provided, if one has been` IS A MAYBE DATE
       `the harbor still applies on the termination date itself` IS A BOOLEAN
       `with a limb that never happens, the later of (1) and (2) waits for it` IS A BOOLEAN
       `the code will never be approved` IS A BOOLEAN
       `no database will ever be provided` IS A BOOLEAN
+      readings IS A `Readings of section 120`
 GIVETH A BOOLEAN
 `the safe harbor still applies on this date` MEANS
-    IF `the date asked about` LESS THAN `the date section 120 was enacted`
-    THEN REFUSE "section 120 was added by Pub. L. 106-252 on 28 July 2000 and gives no answer for an earlier date"
-    ELSE CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the code will never be approved` `no database will ever be provided` `with a limb that never happens, the later of (1) and (2) waits for it`
+    IF `the date the customer bill was issued` AT MOST `the first day of the first month beginning more than 2 years after the enactment`
+    THEN REFUSE "sections 116 to 126 apply only to customer bills issued after 1 August 2002, the first day of the first month beginning more than 2 years after their enactment on 28 July 2000 (Pub. L. 106-252, section 3(b)), and give no answer for a bill issued on or before that day"
+    ELSE CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the code will never be approved` `no database will ever be provided` `with a limb that never happens, the later of (1) and (2) waits for it` readings
          WHEN `ends on` terminates THEN
-                 `the date asked about` LESS THAN terminates
+                 `the date the customer bill was issued` LESS THAN terminates
              OR  (       `the harbor still applies on the termination date itself`
-                     ... (`the date asked about` EQUALS terminates) )
+                     ... (`the date the customer bill was issued` EQUALS terminates) )
          WHEN `does not end` THEN TRUE
          WHEN `ends no earlier than` earliest THEN
-             IF (    `the date asked about` LESS THAN earliest
+             IF (    `the date the customer bill was issued` LESS THAN earliest
                  OR  (       `the harbor still applies on the termination date itself`
-                         ... (`the date asked about` EQUALS earliest) ))
+                         ... (`the date the customer bill was issued` EQUALS earliest) ))
              THEN TRUE
              ELSE REFUSE "the harbor ends no earlier than the date of the limb that has occurred, and the other limb has not occurred yet, so no end date can be given yet"
          WHEN `has no end date yet` THEN REFUSE "no end date can be given yet: section 120(b) ends the harbor at the later of 18 months after approval of the code and 6 months after the database is provided, and neither limb that could settle it has occurred"
@@ -292,43 +315,44 @@ GIVETH A BOOLEAN
 -- A binding notice under section 121(a)(2), given and not complied with, ends the harbor for that assignment from the date of the notice (finding 8 of the
 -- review; decided by Claude 2026-12-17, pending Meng's review: section 120(a) is "subject to section 121", and 121(a)(2) lets a notice change the assignment
 -- "on a prospective basis from the date of notice").
-@export Am I, as a home service provider, held harmless in this State on this date from a liability due solely to assigning a street address to the wrong taxing jurisdiction?
+@export Am I, as a home service provider, held harmless in this State from a liability on a customer bill issued on this date, due solely to assigning a street address to the wrong taxing jurisdiction?
 GIVEN
     provider IS A `Home service provider` @desc What you did: who you are (carrier or reseller), the zip code you employ and its digits, whether you assign each street address to a specific taxing jurisdiction at each level, any overlap and your designation, whether the assignment was changed in accordance with section 121, the date of any binding notice under section 121(a)(2) to change this assignment that you have not complied with, and whether the liability is due solely to a wrong assignment.
     evidence IS A `Due diligence evidence` @desc Your due diligence: what you can demonstrate (resources, controls, data), whether the presumption has been rebutted, and your finding of due diligence on the evidence as a whole.
-    `the date asked about` IS A DATE @desc The date on which you want to know whether you are held harmless, on or after 28 July 2000, such as 2028-09-01.
+    `the date the customer bill was issued` IS A DATE @desc The date on which the customer bill that carried the tax, charge or fee was issued, such as 2028-09-01. Sections 116 to 126 apply only to bills issued after 1 August 2002; an earlier one gets no answer.
     `the date the code was approved, if it has been` IS A MAYBE DATE @desc The date on which the Federation of Tax Administrators and the Multistate Tax Commission had both approved the nationwide standard numeric code; leave empty if it has not been approved.
     `the date the database was provided, if one has been` IS A MAYBE DATE @desc The date on which this State, or its designated database provider, provided the electronic database prescribed in section 119(a); leave empty if none has been provided.
     `the harbor still applies on the termination date itself` IS A BOOLEAN @desc TRUE if the safe harbor still applies on the last day, the later of the two dates; FALSE if it ends the day before.
     `with a limb that never happens, the later of (1) and (2) waits for it` IS A BOOLEAN @desc Only matters if the code will never be approved or no database will ever be provided. TRUE: the harbor does not end until both have happened, so it never ends. FALSE: it ends at the date of the limb that did happen.
     `the code will never be approved` IS A BOOLEAN @desc Only matters if the code has not been approved. TRUE: it never will be. FALSE: it has not been approved yet and may be.
     `no database will ever be provided` IS A BOOLEAN @desc Only matters if no database has been provided. TRUE: none ever will be. FALSE: none has been provided yet and one may be, so the end of the harbor is not yet known.
-    readings IS A `Readings of section 120` @desc One reading of section 120 that the text leaves open: whether the duty to designate one specific jurisdiction where an enhanced zip code overlaps is a condition of the harbor (TRUE) or not (FALSE).
+    readings IS A `Readings of section 120` @desc Two readings of section 120 that the text leaves open, TRUE or FALSE each. Designation: whether the duty to designate one specific jurisdiction where an enhanced zip code overlaps is a condition of the harbor. Month ends: whether "18 months after" or "6 months after" a day that the later month does not have carries over into the next month (TRUE: 31 August 2027 and 18 months is 3 March 2029) or ends on that month's last day (FALSE: 28 February 2029).
 GIVETH A BOOLEAN
 `am I held harmless on this date` MEANS
     BRANCH
-        IF `the date asked about` LESS THAN `the date section 120 was enacted`
-            THEN REFUSE "section 120 was added by Pub. L. 106-252 on 28 July 2000 and gives no answer for an earlier date"
+        IF `the date the customer bill was issued` AT MOST `the first day of the first month beginning more than 2 years after the enactment`
+            THEN REFUSE "sections 116 to 126 apply only to customer bills issued after 1 August 2002, the first day of the first month beginning more than 2 years after their enactment on 28 July 2000 (Pub. L. 106-252, section 3(b)), and give no answer for a bill issued on or before that day"
         IF NOT `section 120(a) holds the provider harmless from this liability` provider evidence readings
             THEN FALSE
         IF (CONSIDER provider's `date of a binding notice under section 121(a)(2) to change this assignment, not complied with`
             WHEN NOTHING THEN FALSE
-            WHEN JUST notice THEN NOT (`the date asked about` LESS THAN notice))
+            WHEN JUST notice THEN NOT (`the date the customer bill was issued` LESS THAN notice))
             THEN FALSE
         OTHERWISE
             `the safe harbor still applies on this date`
-                `the date asked about` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the harbor still applies on the termination date itself` `with a limb that never happens, the later of (1) and (2) waits for it` `the code will never be approved` `no database will ever be provided`
+                `the date the customer bill was issued` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the harbor still applies on the termination date itself` `with a limb that never happens, the later of (1) and (2) waits for it` `the code will never be approved` `no database will ever be provided` readings
 
-@export On what date does my safe harbor end?
+@export On what date does my safe harbor end? (It takes no bill date: whenever it ends, the harbor covers only customer bills issued after 1 August 2002.)
 GIVEN
     `the date the code was approved, if it has been` IS A MAYBE DATE @desc The date on which the nationwide standard numeric code was approved by the Federation of Tax Administrators and the Multistate Tax Commission; leave empty if it has not been approved.
     `the date the database was provided, if one has been` IS A MAYBE DATE @desc The date on which this State, or its designated database provider, provided the electronic database prescribed in section 119(a); leave empty if none has been provided.
     `with a limb that never happens, the later of (1) and (2) waits for it` IS A BOOLEAN @desc Only matters if a limb will never happen. TRUE: the harbor does not end until both have happened, so it never ends. FALSE: it ends at the date of the limb that did happen.
     `the code will never be approved` IS A BOOLEAN @desc Only matters if the code has not been approved. TRUE: it never will be. FALSE: it has not been approved yet and may be.
     `no database will ever be provided` IS A BOOLEAN @desc Only matters if no database has been provided. TRUE: none ever will be. FALSE: none has been provided yet and one may be.
+    readings IS A `Readings of section 120` @desc Only its month-end reading is used here: whether "18 months after" or "6 months after" a day that the later month does not have carries over into the next month (TRUE) or ends on that month's last day (FALSE).
 GIVETH A DATE
 `the date my safe harbor ends` MEANS
-    CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the code will never be approved` `no database will ever be provided` `with a limb that never happens, the later of (1) and (2) waits for it`
+    CONSIDER `the end of the safe harbor` `the date the code was approved, if it has been` `the date the database was provided, if one has been` `the code will never be approved` `no database will ever be provided` `with a limb that never happens, the later of (1) and (2) waits for it` readings
     WHEN `ends on` terminates THEN terminates
     WHEN `does not end` THEN REFUSE "the harbor has no end date on these facts: a limb of the later of (1) and (2) will never happen, and on the reading chosen the later of waits for it, so section 120(b) never ends the harbor"
     WHEN `ends no earlier than` earliest THEN REFUSE "the harbor ends no earlier than the date of the limb that has occurred, and the other limb has not occurred yet, so no end date can be given yet"

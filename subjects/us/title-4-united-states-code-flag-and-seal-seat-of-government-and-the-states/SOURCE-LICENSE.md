@@ -38,4 +38,11 @@ Deposited 2026-12-17 as source text only (no encoding yet), from the OLRC USLM X
 
 - `registers/source-bundle/usc04.txt` -- the whole of Title 4 (Flag and Seal, Seat of Government, and the States): 47 sections (0 of them repealed, transferred or renumbered and shown in brackets), 62,610 characters; sha256 of the download `008f379bd68fe0d1aa6a0113d3f4ef106d90b8065debbee304bd70db4c568518`; sha256 of the text `5afb1f44edc54784a87231b9ca1cc8ae32dae0bfc9e0f0b8e7f0a5b6a77ff0c8`.
 
+**Notes deposited** (added 2026-12-17, copied mechanically from the same XML; they are not part of the text of the titles, and `usc04.txt` still omits all notes):
+
+- `registers/source-bundle/usc04-notes.txt` -- 15 selected notes of Title 4, release point Public Law 119-142 (the zip whose sha256 is above): effective dates and applications of ss 114 and 116 to 126, the amendment notes of ss 3 and 107, the reference note of s 110, the notes under ss 104 and 105, and parts of Executive Order 10834 printed under s 1. sha256 of the text `7796d245ab280e8618603ac26a597aaa996632068bde127cb99437aabc9f86a8`.
+- `registers/source-bundle/usc18-notes-3559-3571.txt` -- 4 notes to 18 U.S.C. 3559 and 3571 (effective date, prior provisions, amendments), release point Public Law 119-121, from the zip https://uscode.house.gov/download/releasepoints/us/pl/119/121/xml_usc18@119-121.zip (sha256 `81e57f161a5429473af7c1bf3f841aedf9b9f00782223adeda9dad892d16e1ca`), the release point of the Title 18 deposit. sha256 of the text `f5b27721416259d93b75141782917194d2ec619b7af9608e30c4efec6a0acadd`.
+
+Both are public domain under 17 U.S.C. 105, on the terms above. The zips were downloaded again on 2026-12-17 and their sha256 matched the ones recorded for the deposits.
+
 `subject.json` records this OLRC source.
