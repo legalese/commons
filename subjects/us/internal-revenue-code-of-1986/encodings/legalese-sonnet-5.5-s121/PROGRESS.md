@@ -45,8 +45,8 @@ ALL DONE. Nothing is in progress.
 ## Revision 2026-12-17 (fork F31: a home got from a person who died in 2010)
 
 - Decided by Claude 2026-12-17, pending Meng's review.
-- Twelve seat questions gained a last input about the election of s 301(c) of Pub. L. 111-312; where the answer on the person's own periods could change, the answer is not covered. The tacking of former (d)(11) is not encoded. See NOTES.md, fork F31.
+- Twelve seat questions gained a last input about the election of s 301(c) of Pub. L. 111-312; where days up to December 31, 2010 could change the answer on the person's own periods, the answer is not covered. The tacking of former (d)(11) is not encoded. See NOTES.md, fork F31.
 - The deposit `.l4` files, `NOTES.md` and `coverage.py` were edited directly. The templates under `<run>/work/src/` and `notes_gen.py` were NOT updated, so regenerating from them would silently undo this revision.
-- No expected value changed. Existing calls of the twelve questions gained a last argument FALSE (`s121-cases-seat.l4`, `s121-tests-independent.l4`), and 48 assertions were added to `s121-cases-seat.l4`.
-- `check.sh` (target main, 1.7.115 against 1.7.116): 18 modules, 730 satisfied, 0 failed, 0 refused on both builds. `srcrefs.py check --refs` and `--strict`: 238 quote lines, 78 runs, 96 locators, 0 problems each. `coverage.py`: 0 problems.
-- Mutation check, run in scratch on `s121-cases-seat.l4`: a comparison that never fires fails 17 of the new assertions; one that fires whenever the election was made fails 20.
+- No expected value changed. Existing calls of the twelve questions gained a last argument FALSE (`s121-cases-seat.l4`, `s121-tests-independent.l4`), and 79 assertions were added to `s121-cases-seat.l4`.
+- `check.sh` (target main, 1.7.115 against 1.7.116): 18 modules, 761 satisfied, 0 failed, 0 refused on both builds. `srcrefs.py check --refs` and `--strict`: 238 quote lines, 78 runs, 96 locators, 0 problems each. `coverage.py`: 0 problems.
+- Mutation check, run in scratch on `s121-cases-seat.l4`: a comparison that never fires fails 27 of the new assertions; one that fires whenever the election was made fails 34; adding days with no December 31, 2010 bound fails 12; a bound one day early fails 7 and one day late fails 8.

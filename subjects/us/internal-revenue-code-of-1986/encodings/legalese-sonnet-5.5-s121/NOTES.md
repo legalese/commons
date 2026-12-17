@@ -47,7 +47,7 @@ The two-year tests, the reduced exclusion, the limit on a joint return, deprecia
 
 Twelve of the questions also ask, as their last input, whether the home was acquired from a person who died in 2010 whose executor made the election of section 301(c) of Pub. L. 111-312 (former s 121(d)(11), fork F31).
 They are the two-year tests, the surviving spouse's limit, the limit on a joint return, the reduced exclusion, the most that can be left out filing alone, nonqualified use, the amounts left out and still taxed filing alone and on a joint return, what stops or reduces the exclusion, and the days a former spouse had the use.
-Where the person answers yes and the person's own periods could change the answer, the answer is not covered (decided by Claude 2026-12-17, pending Meng's review).
+Where the person answers yes and days up to December 31, 2010, the latest the decedent can have owned or used the home, could change the answer on the person's own periods, the answer is not covered (decided by Claude 2026-12-17, pending Meng's review).
 
 The layer-1 module `s121-whole.l4` takes every such fact, as the two records `Individual facts` and `Sale facts`, and the seat builds those records from plain inputs with the constructors there.
 
@@ -481,18 +481,29 @@ Decided by Claude 2026-12-17, pending Meng's review.
 
 The source text (line 143) shows only that the paragraph is repealed by Pub. L. 111-312 s 301(a).
 The rest is outside the sources.
-s 301(c) of that Act lets the executor of a decedent who died in 2010 elect to apply the Code as though s 301(a) had not been enacted, including "with respect to property acquired or passing from a decedent"; these words are as given to this revision and were not checked against the public law.
+s 301(c) of that Act provides that the executor of a decedent who died after December 31, 2009 and before January 1, 2011 "may elect to apply such Code as though the amendments made by subsection (a) do not apply with respect to chapter 11 of such Code and with respect to property acquired or passing from such decedent (within the meaning of section 1014(b) of such Code)".
+These words were read on govinfo (PLAW-111publ312) on 2026-12-17; the provision is not deposited among the sources.
 The OLRC's amendment note (context only, `usc26-s121-notes.txt`) quotes the struck paragraph: the exclusion applies to property sold by the decedent's estate, by an individual who acquired the property from the decedent (within the meaning of section 1022), and by a qualified revocable trust of the decedent, "determined by taking into account the ownership and use by the decedent".
 
-Readings: (i) where the person says the election was made, answer not covered wherever the answer on the person's own periods differs from the answer had the person owned and lived in the home all along; (ii) encode the counting of the decedent's periods from the note's quotation; (iii) answer on the person's own periods; (iv) as (i), but only where the 5-year period, as extended, begins on or before December 31, 2010.
+Readings: (i) where the person says the election was made, answer not covered wherever the answer on the person's own periods differs from the answer had the person also owned and lived in the home on every day up to December 31, 2010; (ii) encode the counting of the decedent's periods from the note's quotation; (iii) answer on the person's own periods; (iv) as (i), but compare with the person having owned and lived in the home on every day up to the sale.
 Taken: (i).
 (ii) is not taken because neither s 301(c) nor the struck paragraph is a source.
 (iii) is not taken because it can give a "no", or a smaller amount, that is wrong.
-(iv) is not taken because it rests on how the struck paragraph places the decedent's periods, which the sources do not say; the cost of (i) is that a late sale, for instance in 2026 with a short stay, is answered not covered although the decedent's years may well not count in it.
+(iv) is not taken because it refuses answers that no day of the decedent's could change.
 
-So an answer that longer periods would not change is given as before: a "yes" to the two-year tests, an amount where the person's own periods are enough or the dollar limit binds either way, and a "no" that rests on something else (an election under (f), a sale more than 2 years after a spouse's death, no reason for a reduced exclusion).
-Three answers are not covered for a less obvious reason: a "yes" to whether the reduced exclusion applies that rests on short periods, because with longer periods the full exclusion would apply instead; the share taxed for nonqualified use, because the decedent's ownership would lengthen the period owned and shrink that share; and the days a former spouse had the use, where the use began before the person became an owner.
-On a joint return the question is whether the person or the spouse acquired the home so, and the comparison gives both of them the longer periods.
+(i) rests on one thing the sources do not say: that the decedent's ownership and use are counted on the days they happened, so that none is later than December 31, 2010.
+The note's words "the ownership and use by the decedent" give no ground for moving them.
+
+What (i) does:
+- a test that counts only days inside a look-back period is not covered only where that period, as a suspension under (d)(9) or (d)(12) extends it, begins on or before December 31, 2010 and the days up to then could make the difference: (a) (and so (b)(2) and (d)(1)), (c)(1)(B)(i)(I), and (b)(4), whose period ends the day before the spouse's death and not at the sale;
+- where such a period begins before 2011 but even every day up to December 31, 2010 cannot close the shortfall, the answer is given as before;
+- a count of every day owned can change at any sale date: the share taxed for nonqualified use, which is measured against "the period such property was owned by the taxpayer" ((b)(5)(B)(ii), line 37), and with it the amounts that take that share off;
+- the days a former spouse had the use count "during any period of ownership" ((d)(3)(B), line 76), with no look-back period, so they are not covered where a grant takes in a day on or before December 31, 2010 on which the person did not own the home;
+- a "yes" to whether the reduced exclusion applies that rests on short periods is not covered where the added days would meet the tests, because the full exclusion would then apply instead;
+- an answer that the added days would not change is given as before: a "yes" to the two-year tests, an amount the dollar limit fixes either way, and a "no" that rests on something else (an election under (f), a sale more than 2 years after a spouse's death, no reason for a reduced exclusion).
+
+The seat questions that ask about the election ask about no service, so their period is the plain 5 years; that the comparison follows a period extended by a suspension is asserted by calling the guard on the records of layer 1.
+On a joint return the question is whether the person or the spouse acquired the home so, and the comparison gives both of them the added days.
 Of the eight questions that do not ask it, seven read no period of ownership or use, and the eighth is the stay in a care facility, below.
 
 Not determined, and not guarded:
@@ -501,7 +512,7 @@ Not determined, and not guarded:
 - the estate and the trust of the struck paragraph are not the seat, which is an individual;
 - layer 1 does not take the election: a caller of `s121-whole.l4` is answered on the periods it gives.
 
-Rule: s121-d9-service: former s 121(d)(11): not covered where the decedent's periods could change the answer, and the same for the list of reasons; s121-seat: the same person, had they owned and lived in the home all along (asserted in `s121-cases-seat.l4`, the section on a person who died in 2010).
+Rule: s121-d9-service: former s 121(d)(11): not covered where the decedent's periods could change the answer, and the same for the list of reasons; s121-seat: the same person, had they also owned and lived in the home on every day up to 31 December 2010 (asserted in `s121-cases-seat.l4`, the sections on a person who died in 2010 and on the date edge).
 
 ### The rulings the `NOTHING`-kind tags follow, recorded word for word
 
@@ -664,7 +675,7 @@ module                                    errors satisfied  failed  refused  exp
 s121-a-exclusion.l4                            0         0       0        0         0 |      0         0       0        0  same
 s121-b-limitations.l4                          0         0       0        0         0 |      0         0       0        0  same
 s121-c-reduced.l4                              0         0       0        0         0 |      0         0       0        0  same
-s121-cases-seat.l4                             0       194       0        0         0 |      0       194       0        0  same
+s121-cases-seat.l4                             0       225       0        0         0 |      0       225       0        0  same
 s121-d1-special.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-d9-service.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-efg.l4                                    0         0       0        0         0 |      0         0       0        0  same
@@ -679,7 +690,7 @@ s121-tests-d9.l4                               0        62       0        0     
 s121-tests-independent.l4                      0       130       0        0         0 |      0       130       0        0  same
 s121-tests-whole.l4                            0        98       0        0         0 |      0        98       0        0  same
 s121-whole.l4                                  0         0       0        0         0 |      0         0       0        0  same
-TOTAL (18 modules)                             0       730       0        0           |      0       730       0        0
+TOTAL (18 modules)                             0       761       0        0           |      0       761       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -688,7 +699,7 @@ TOTAL (18 modules)                             0       730       0        0     
 
 `l4 run` was also read for warnings: `DiagnosticSeverity_Warning` appears in no module's output (the last run is in the progress note).
 
-The case file ends with assertions written equal to assertions satisfied (194 and 194).
+The case file ends with assertions written equal to assertions satisfied (225 and 225).
 
 ## What would need doing before the encoding is worth relying on
 
