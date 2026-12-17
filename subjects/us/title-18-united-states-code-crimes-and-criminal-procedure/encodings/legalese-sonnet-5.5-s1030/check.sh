@@ -148,6 +148,8 @@ produced_output() {
 expected_failed() {
   case "$1" in
     # tests-red.l4) echo 3 ;;
+    # Three expectations of the independent test author that the ruling on factor (III) of 2026-12-17 (serious bodily injury or death caused is physical injury) overturns: NOTES.md, S15.
+    s1030-test-independent.l4) echo 3 ;;
     *) echo 0 ;;
   esac
 }

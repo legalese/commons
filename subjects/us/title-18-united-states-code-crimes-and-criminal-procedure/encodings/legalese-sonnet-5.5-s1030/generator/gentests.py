@@ -76,14 +76,14 @@ b.append("""
 b.append("§§ `(a)(4): the use of the computer is worth not more than $5,000 in any 1-year period`\n")
 b.append("@@Q 5204 5204@@")
 for v, carve in [("4999.99", "TRUE"), ("5000", "TRUE"), ("5000.01", "FALSE")]:
-    b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`only the use of the computer, worth` {v}) EQUALS {carve}")
+    b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`only the use of the computer, worth` {v}) {R} EQUALS {carve}")
 for v, expected in [("4999.99", NONE_CARVE), ("5000", NONE_CARVE), ("5000.01", para("(c)(3)(A)", 5))]:
     b.append(f"#ASSERT {pen(use(quiet('(a)(4)'), f'(`only the use of the computer, worth` {v})'))} EQUALS {expected}")
 b.append("-- The carve-out needs both the object of the fraud and the thing obtained to be only the use: with either not so, it does not apply, even at $100.")
-b.append("#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF FALSE, TRUE, 100) EQUALS FALSE")
-b.append("#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF TRUE, FALSE, 100) EQUALS FALSE")
-b.append("#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF TRUE, TRUE, 100) EQUALS TRUE")
-b.append("#ASSERT `the use-of-computer carve-out of (a)(4) applies` `more than the use of the computer` EQUALS FALSE")
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF FALSE, TRUE, 100, 100) {R} EQUALS FALSE")
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF TRUE, FALSE, 100, 100) {R} EQUALS FALSE")
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`Use of the computer` OF TRUE, TRUE, 100, 100) {R} EQUALS TRUE")
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` `more than the use of the computer` {R} EQUALS FALSE")
 
 b.append("\n§§ `(c)(2)(B)(iii): the value of the information obtained exceeds $5,000`\n")
 b.append("@@Q 5227 5227@@")
@@ -103,8 +103,22 @@ for v, f, pb, pa, g_ok in [("4999.99", "FALSE", para("(c)(4)(G)", 1), para("(c)(
     b.append(f"#ASSERT {pen(harm(quiet('(a)(5)(B)'), h))} EQUALS {pb}")
     b.append(f"#ASSERT {pen(harm(quiet('(a)(5)(A)'), h))} EQUALS {pa}")
     cl = f"(`a claim by an individual with damage, about` {h})"
-    b.append(f"#ASSERT `the conditions of (g) other than the time limit are met` {cl} EQUALS {g_ok}")
+    b.append(f"#ASSERT `the conditions of (g) other than the time limit are met` {cl} {G} EQUALS {g_ok}")
     b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {cl} {G} EQUALS {NOCIVIL if g_ok == 'FALSE' else ECON}")
+b.append("\n§§ `(a)(4): \"in any 1-year period\" is the 1-year period of greatest use, or the whole course of conduct (F10)`\n")
+b.append("@@Q 5204 5204@@")
+RW = "`the readings with the whole course of conduct for (a)(4)`"
+b.append("-- A use worth $5,000 in its busiest 1-year period and $20,000 over the whole course of conduct: inside the carve-out on the first reading, outside it on the second.")
+U1 = "(`only the use of the computer, worth` 5000 20000)"
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` {U1} {R} EQUALS TRUE")
+b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` {U1} {RW} EQUALS FALSE")
+b.append(f"#ASSERT {pen(use(quiet('(a)(4)'), U1))} EQUALS {NONE_CARVE}")
+b.append(f"#ASSERT {pen(use(quiet('(a)(4)'), U1), RW)} EQUALS {para('(c)(3)(A)', 5)}")
+b.append("-- At the edge, on each figure: the whole-course reading compares the total, the other reading the busiest period.")
+for v, carve in [("4999.99", "TRUE"), ("5000", "TRUE"), ("5000.01", "FALSE")]:
+    b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`only the use of the computer, worth` 0 {v}) {RW} EQUALS {carve}")
+    b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`only the use of the computer, worth` 0 {v}) {R} EQUALS TRUE")
+    b.append(f"#ASSERT `the use-of-computer carve-out of (a)(4) applies` (`only the use of the computer, worth` {v} {v}) {RW} EQUALS {carve}")
 write("s1030-test-comparators", ["s1030-a-offences", "s1030-harm-factors", "s1030-c-penalties", "s1030-g-civil-action"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -208,6 +222,17 @@ for off, p, y in [("(a)(1)", "(c)(1)(A)", 10), ("(a)(2)", "(c)(2)(A)", 1), ("(a)
 b.append("-- An attempt at an (a)(5)(B) offence that would, if completed, have caused a harm is a (c)(4)(A) offence: the harm is read as if completed.")
 b.append(eqp(form(harm(quiet("(a)(5)(B)"), HARM), A), "(c)(4)(A)", 5))
 b.append(eqp(form(after(quiet("(a)(2)")), A), "(c)(2)(C)", 10))
+b.append("\n§§ `(e)(10): a State conviction \"for another offense under this section\" (F9)`\n")
+b.append("@@Q 5286 5286@@")
+RS = "`the readings with a State conviction not counting`"
+b.append("-- A State conviction that (e)(10) counts is, at FALSE, still not a conviction for another offense under this section; a federal conviction is, at both values.")
+b.append(eqp(f"(`the charge after` {base} {st(2, 'TRUE', 'FALSE')})", "(c)(1)(B)", 20))
+b.append(eqp(f"(`the charge after` {base} {st(2, 'TRUE', 'FALSE')})", "(c)(1)(A)", 10, RS))
+b.append(eqp(f"(`the charge after` {base} {st(None, 'FALSE', 'TRUE')})", "(c)(1)(A)", 10, RS))
+b.append(eqp(f"(`the charge after` {base} `a conviction for another offence under this section`)", "(c)(1)(B)", 20, RS))
+b.append(eqp(after(quiet("(a)(5)(A)")), "(c)(4)(C)", 20, RS))
+b.append(eqp(f"(`the charge after` {quiet('(a)(5)(C)')} {st(2, 'TRUE', 'FALSE')})", "(c)(4)(G)", 1, RS))
+b.append(eqp(f"(`the charge after` {quiet('(a)(5)(C)')} {st(2, 'TRUE', 'FALSE')})", "(c)(4)(D)", 10))
 write("s1030-test-prior", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -288,7 +313,7 @@ for title, h, met, rng in cases:
     b.append(eqp(harm(quiet("(a)(5)(A)"), h), "(c)(4)(B)" if in_c else "(c)(4)(G)", 10 if in_c else 1))
     b.append(eqp(harm(quiet("(a)(5)(C)"), h), "(c)(4)(G)", 1))
     cl = f"(`a claim by an individual with damage, about` {h})"
-    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} EQUALS {'TRUE' if in_g else 'FALSE'}")
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} {G} EQUALS {'TRUE' if in_g else 'FALSE'}")
 
 b.append("\n§§ `(c)(4)(E) and (F): serious bodily injury and death`\n")
 b.append("@@Q 5251 5252@@")
@@ -309,14 +334,54 @@ b.append(eqp(bodily(A5, "`serious bodily injury and death`"), "(c)(4)(F)", None)
 b.append(eqp(bodily(A5, "`serious bodily injury and death`"), "(c)(4)(E)", 20, "`the readings with the lesser term governing`"))
 b.append("-- (E) and (F) are about conduct in violation of (a)(5)(A) alone: (a)(5)(B) and (a)(5)(C) offences are untouched by them.")
 b.append(eqp(bodily(harm(quiet("(a)(5)(B)"), HARM), "`death knowingly caused`"), "(c)(4)(A)", 5))
-b.append(eqp(bodily(quiet("(a)(5)(B)"), "`death knowingly caused`"), "(c)(4)(G)", 1))
+b.append("-- Serious bodily injury or death that the offender knowingly or recklessly causes is \"physical injury to any person\", factor (III): an (a)(5)(B) offence")
+b.append("-- that caused it is a (c)(4)(A) offence with nothing else said; an offender who only attempts to cause it has caused no injury, and factor (III) does not hold.")
+for nm in ("serious bodily injury knowingly caused", "serious bodily injury recklessly caused", "death knowingly caused", "death recklessly caused"):
+    b.append(eqp(bodily(quiet("(a)(5)(B)"), f"`{nm}`"), "(c)(4)(A)", 5))
+    b.append(eqp(bodily(quiet("(a)(5)(C)"), f"`{nm}`"), "(c)(4)(G)", 1))
+for nm in ("serious bodily injury attempted", "death attempted"):
+    b.append(eqp(bodily(quiet("(a)(5)(B)"), f"`{nm}`"), "(c)(4)(G)", 1))
 b.append(eqp(bodily(quiet("(a)(5)(C)"), "`serious bodily injury knowingly caused`"), "(c)(4)(G)", 1))
 b.append(eqp(bodily(after(quiet("(a)(5)(B)")), "`death knowingly caused`"), "(c)(4)(C)", 20))
 b.append("-- An attempt is conduct in violation of (a)(5)(A) only on the reading that it is.")
 b.append(eqp(bodily(form(A5, "an attempt to commit it under (b)"), "`death knowingly caused`"), "(c)(4)(F)", None))
-b.append(eqp(bodily(form(A5, "an attempt to commit it under (b)"), "`death knowingly caused`"), "(c)(4)(G)", 1, "`the readings with an attempt not in violation`"))
+b.append(eqp(bodily(form(A5, "an attempt to commit it under (b)"), "`death knowingly caused`"), "(c)(4)(B)", 10, "`the readings with an attempt not in violation`"))
+b.append(eqp(bodily(form(A5, "an attempt to commit it under (b)"), "`death attempted`"), "(c)(4)(G)", 1, "`the readings with an attempt not in violation`"))
 b.append(eqp(bodily(form(harm(A5, HARM), "an attempt to commit it under (b)"), "`serious bodily injury knowingly caused`"), "(c)(4)(B)", 10, "`the readings with an attempt not in violation`"))
 b.append(eqp(bodily(form(A5, "a conspiracy to commit it under (b)"), "`death knowingly caused`"), "(c)(4)(F)", None))
+b.append("\n§§ `Where (c)(2)(B) and (c)(2)(C) both apply, and where (c)(4)(E) and (c)(4)(F) both apply (F1)`\n")
+b.append("@@Q 5224 5224@@")
+b.append("@@Q 5228 5228@@")
+b.append("@@Q 5251 5252@@")
+b.append("-- (B) and (C): an (a)(2) offence after a conviction that is also committed for gain. The greater governs: (C), 10. The lesser governs: (B), 5, so the")
+b.append("-- aggravating fact lowers the maximum. On the third reading (B) is an exception to (A) alone, so (C) governs a repeat offence: 10, and (B) still governs a first one.")
+BCV = info_rec(after(quiet('(a)(2)')), purpose('comm'))
+BCF = info_rec(quiet('(a)(2)'), purpose('comm'))
+RC = "`the readings with (C) governing a repeat offence`"
+RLB = "`the readings with the lesser term governing for (B) and (C) only`"
+RLE = "`the readings with the lesser term governing for (E) and (F) only`"
+RL = "`the readings with the lesser term governing`"
+b.append(eqp(BCV, "(c)(2)(C)", 10))
+b.append(eqp(BCV, "(c)(2)(B)", 5, RL))
+b.append(eqp(BCV, "(c)(2)(B)", 5, RLB))
+b.append(eqp(BCV, "(c)(2)(C)", 10, RLE))
+b.append(eqp(BCV, "(c)(2)(C)", 10, RC))
+b.append(eqp(BCF, "(c)(2)(B)", 5))
+b.append(eqp(BCF, "(c)(2)(B)", 5, RL))
+b.append(eqp(BCF, "(c)(2)(B)", 5, RC))
+b.append("-- The same pair when only (C) applies, or only (B) applies, or neither: no reading matters.")
+b.append(eqp(after(quiet('(a)(2)')), "(c)(2)(C)", 10, RL))
+b.append(eqp(after(quiet('(a)(2)')), "(c)(2)(C)", 10, RC))
+b.append(eqp(quiet('(a)(2)'), "(c)(2)(A)", 1, RC))
+b.append("-- (E) and (F): serious bodily injury and death together. The greater governs: (F), life. The lesser governs: (E), 20, so the aggravating fact lowers the maximum.")
+EF = bodily(A5, "`serious bodily injury and death`")
+b.append(eqp(EF, "(c)(4)(F)", None))
+b.append(eqp(EF, "(c)(4)(E)", 20, RL))
+b.append(eqp(EF, "(c)(4)(E)", 20, RLE))
+b.append(eqp(EF, "(c)(4)(F)", None, RLB))
+b.append(eqp(EF, "(c)(4)(F)", None, RC))
+b.append(eqp(bodily(A5, "`death knowingly caused`"), "(c)(4)(F)", None, RLE))
+b.append(eqp(bodily(A5, "`serious bodily injury knowingly caused`"), "(c)(4)(E)", 20, RLE))
 write("s1030-test-c4", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties", "s1030-g-civil-action"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -344,7 +409,7 @@ b.append(f"#ASSERT `the claimant is a person who suffers damage or loss by reaso
 b.append(f"#ASSERT `the claimant is a person who suffers damage or loss by reason of a violation of this section` {claim(H1, damage='`no impairment`', loss='(`a loss of` 0.01)')} EQUALS TRUE")
 b.append(f"#ASSERT `the claimant is a person who suffers damage or loss by reason of a violation of this section` {claim(H1, damage='`no impairment`', loss='(`a loss of` 0)')} EQUALS FALSE")
 b.append(f"#ASSERT `the claimant is a person who suffers damage or loss by reason of a violation of this section` {claim(H1, reason='FALSE')} EQUALS FALSE")
-b.append(f"#ASSERT `the conditions of (g) other than the time limit are met` {claim(H1, reason='FALSE')} EQUALS FALSE")
+b.append(f"#ASSERT `the conditions of (g) other than the time limit are met` {claim(H1, reason='FALSE')} {G} EQUALS FALSE")
 
 b.append("\n§§ `The factor gate: (I) to (V) open it, (VI) alone does not, and none does not`\n")
 b.append("@@Q 5292 5292@@")
@@ -360,14 +425,14 @@ gate_cases = [
 ]
 for nm, h, gate in gate_cases:
     cl = claim(h)
-    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} EQUALS {'TRUE' if gate else 'FALSE'}")
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} {G} EQUALS {'TRUE' if gate else 'FALSE'}")
     b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {cl} {G} EQUALS {NOCIVIL if not gate else (ECON if nm == '(I)' else FULL)}")
 b.append("-- The United States as claimant: the related-course loss of (I) counts, because the proceeding is brought by the United States.")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)', kind='`the United States`')} EQUALS TRUE")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)')} EQUALS FALSE")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)', kind='`a governmental entity other than the United States`')} EQUALS FALSE")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)', kind='`the United States`')} EQUALS TRUE")
-b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)')} EQUALS FALSE")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)', kind='`the United States`')} {G} EQUALS TRUE")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)')} {G} EQUALS FALSE")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 0 5000)', kind='`a governmental entity other than the United States`')} {G} EQUALS FALSE")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)', kind='`the United States`')} {G} EQUALS TRUE")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {claim('(`harm of loss and related loss` 4999.99 0.01)')} {G} EQUALS FALSE")
 
 b.append("-- The claimant is one of the persons whose loss is aggregated: (g) counts the greater of the aggregate field and the claimant's own loss, not their sum.")
 def own(d): return f"(`a loss of` {d})"
@@ -375,9 +440,21 @@ for ownv, agg, ok in [("1000000", "0", True), ("5000", "0", True), ("4999.99", "
                       ("5000", "4999.99", True), ("3000", "4000", False), ("0", "5000", True), ("0", "4999.99", False)]:
     h = "`no harm`" if agg == "0" else f"(`harm of loss` {agg})"
     cl = claim(h, damage=('`damage to the integrity of data`' if ownv == '0' else '`no impairment`'), loss=own(ownv))   # a claimant with no own loss needs damage, or has no standing
-    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} EQUALS {'TRUE' if ok else 'FALSE'}")
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cl} {G} EQUALS {'TRUE' if ok else 'FALSE'}")
     b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {cl} {G} EQUALS {ECON if ok else NOCIVIL}")
 
+b.append("\n§§ `The related-course loss in a civil action by the United States (F7)`\n")
+b.append("@@Q 5235 5235@@")
+b.append("@@Q 5292 5292@@")
+GU = "`the (g) readings with a civil action by the United States not counting the related loss`"
+b.append("-- The United States sues. Whether its civil action is a \"proceeding brought by the United States\" decides whether the related-course loss counts: at TRUE it does, at FALSE never.")
+for (l_, rl_), (a1, a2) in [(("0", "5000"), ("TRUE", "FALSE")), (("4999.99", "0.01"), ("TRUE", "FALSE")), (("5000", "0"), ("TRUE", "TRUE")), (("4999.99", "0"), ("FALSE", "FALSE")), (("3000", "2000"), ("TRUE", "FALSE"))]:
+    cu = claim(f"(`harm of loss and related loss` {l_} {rl_})", kind="`the United States`")
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cu} {G} EQUALS {a1}")
+    b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {cu} {GU} EQUALS {a2}")
+b.append("-- Nobody else's civil action counts it, at either value.")
+ci = claim("(`harm of loss and related loss` 0 5000)")
+b.append(f"#ASSERT `the conduct involves 1 of the factors for a civil action` {ci} {GU} EQUALS FALSE")
 b.append("\n§§ `Damages for a violation involving only (I) are limited to economic damages`\n")
 b.append("@@Q 5292 5292@@")
 def hh(loss=0, med_=None, phys=False, pub_=None, gov_=None, comp=0):
@@ -414,40 +491,67 @@ for a in [act(d=1), act(m=1), act(hw=1), act(sw=1), act(fw=1), act()]:
     b.append(f"#ASSERT `the action is for the negligent design or manufacture of computer hardware, software or firmware` {claim(H1, action=a)} EQUALS FALSE")
 b.append(f"#ASSERT `the relief available under (g), apart from the time limit` {claim(H1, action=act(d=1))} {G} EQUALS {ECON}")
 
+CLD = claim(H1)    # a claimant who suffered damage: the discovery of the damage counts for them on either reading of F6a
+def inT(begun, act_, disc, r): return f"`the action is begun in time` {CLD} {r} {begun} {act_} {disc}"
+def ends(act_, disc, may="TRUE"): return f"`the date on which the 2 years end` {act_} {disc} {may}"
 b.append("\n§§ `The 2-year limit, from the act: the day before, the day of and the day after the second anniversary`\n")
 b.append("@@Q 5292 5292@@")
 ACT = dt(15, 3, 2024)
 GT, GF = "`the (g) readings I take`", "`the (g) readings with the anniversary not within`"
 b.append("-- The date on which the 2 years end is the same on both readings; the readings differ on whether that date itself is in time.")
-b.append(f"#ASSERT `the date on which the 2 years end` {ACT} NOTHING EQUALS {dt(15,3,2026)}")
+b.append(f"#ASSERT {ends(ACT, 'NOTHING')} EQUALS {dt(15,3,2026)}")
 for d, tt, ff in [(14, "TRUE", "TRUE"), (15, "TRUE", "FALSE"), (16, "FALSE", "FALSE")]:
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} NOTHING {GT} EQUALS {tt}")
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} NOTHING {GF} EQUALS {ff}")
+    b.append(f"#ASSERT {inT(dt(d,3,2026), ACT, 'NOTHING', GT)} EQUALS {tt}")
+    b.append(f"#ASSERT {inT(dt(d,3,2026), ACT, 'NOTHING', GF)} EQUALS {ff}")
 b.append("-- The same with the damage discovered on the day of the act: discovery brings the limit no later than the act does.")
 for d, tt, ff in [(14, "TRUE", "TRUE"), (15, "TRUE", "FALSE"), (16, "FALSE", "FALSE")]:
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} (JUST {ACT}) {GT} EQUALS {tt}")
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} (JUST {ACT}) {GF} EQUALS {ff}")
-b.append("-- A 29 February act: daydate takes the second anniversary to 28 February 2026.")
+    b.append(f"#ASSERT {inT(dt(d,3,2026), ACT, f'(JUST {ACT})', GT)} EQUALS {tt}")
+    b.append(f"#ASSERT {inT(dt(d,3,2026), ACT, f'(JUST {ACT})', GF)} EQUALS {ff}")
+b.append("-- A 29 February act: daydate takes the second anniversary to 28 February 2026, so an act on 29 February gets the same date as an act on 28 February")
+b.append("-- and its 2 years are a day shorter (NOTES.md, S14). Both days, at both values of F4.")
 LEAP = dt(29, 2, 2024)
-b.append(f"#ASSERT `the date on which the 2 years end` {LEAP} NOTHING EQUALS {dt(28,2,2026)}")
-for d, m, tt in [(27, 2, "TRUE"), (28, 2, "TRUE"), (1, 3, "FALSE")]:
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,m,2026)} {LEAP} NOTHING {GT} EQUALS {tt}")
+LEAP28 = dt(28, 2, 2024)
+b.append(f"#ASSERT {ends(LEAP, 'NOTHING')} EQUALS {dt(28,2,2026)}")
+b.append(f"#ASSERT {ends(LEAP28, 'NOTHING')} EQUALS {dt(28,2,2026)}")
+for a_ in (LEAP, LEAP28):
+    for d, m, tt, ff in [(27, 2, "TRUE", "TRUE"), (28, 2, "TRUE", "FALSE"), (1, 3, "FALSE", "FALSE")]:
+        b.append(f"#ASSERT {inT(dt(d,m,2026), a_, 'NOTHING', GT)} EQUALS {tt}")
+        b.append(f"#ASSERT {inT(dt(d,m,2026), a_, 'NOTHING', GF)} EQUALS {ff}")
 
 b.append("\n§§ `The 2-year limit, from the discovery of the damage`\n")
 b.append("@@Q 5292 5292@@")
 DISC = dt(1, 8, 2025)
-b.append(f"#ASSERT `the date on which the 2 years end` {ACT} (JUST {DISC}) EQUALS {dt(1,8,2027)}")
+b.append(f"#ASSERT {ends(ACT, f'(JUST {DISC})')} EQUALS {dt(1,8,2027)}")
 b.append("-- Either date will do, so the later of the two second anniversaries ends the 2 years; a discovery date before the act cannot make it earlier.")
-b.append(f"#ASSERT `the date on which the 2 years end` {ACT} (JUST {dt(1,1,2024)}) EQUALS {dt(15,3,2026)}")
+b.append(f"#ASSERT {ends(ACT, f'(JUST {dt(1,1,2024)})')} EQUALS {dt(15,3,2026)}")
 for d, m, y, tt, ff in [(31, 7, 2027, "TRUE", "TRUE"), (1, 8, 2027, "TRUE", "FALSE"), (2, 8, 2027, "FALSE", "FALSE")]:
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,m,y)} {ACT} (JUST {DISC}) {GT} EQUALS {tt}")
-    b.append(f"#ASSERT `the action is begun in time` {dt(d,m,y)} {ACT} (JUST {DISC}) {GF} EQUALS {ff}")
+    b.append(f"#ASSERT {inT(dt(d,m,y), ACT, f'(JUST {DISC})', GT)} EQUALS {tt}")
+    b.append(f"#ASSERT {inT(dt(d,m,y), ACT, f'(JUST {DISC})', GF)} EQUALS {ff}")
 b.append("-- Either date will do: after the second anniversary of the act, and before that of the discovery, the action is in time.")
-b.append(f"#ASSERT `the action is begun in time` {dt(1,6,2026)} {ACT} (JUST {DISC}) {GT} EQUALS TRUE")
-b.append(f"#ASSERT `the action is begun in time` {dt(1,6,2026)} {ACT} NOTHING {GT} EQUALS FALSE")
+b.append(f"#ASSERT {inT(dt(1,6,2026), ACT, f'(JUST {DISC})', GT)} EQUALS TRUE")
+b.append(f"#ASSERT {inT(dt(1,6,2026), ACT, 'NOTHING', GT)} EQUALS FALSE")
 b.append("-- A discovery on 29 February 2024 and an act long before: the discovery limb alone, clamped to 28 February 2026.")
-b.append(f"#ASSERT `the date on which the 2 years end` {dt(1,1,2020)} (JUST {LEAP}) EQUALS {dt(28,2,2026)}")
-b.append(f"#ASSERT `the action is begun in time` {dt(1,3,2026)} {dt(1,1,2020)} (JUST {LEAP}) {GT} EQUALS FALSE")
+b.append(f"#ASSERT {ends(dt(1,1,2020), f'(JUST {LEAP})')} EQUALS {dt(28,2,2026)}")
+b.append(f"#ASSERT {inT(dt(1,3,2026), dt(1,1,2020), f'(JUST {LEAP})', GT)} EQUALS FALSE")
+
+b.append("\n§§ `Whose damage is discovered, and may a claimant who suffered only loss count from it? (F6a)`\n")
+b.append("@@Q 5292 5292@@")
+b.append("-- A claimant with $10,000 of loss and no damage, an act on 1 January 2020, an action begun on 1 June 2024, damage discovered on 1 January 2023.")
+b.append("-- On the reading that the discovery counts for a loss-only claimant, the 2 years end on 1 January 2025 and the action is in time; on the other, the act alone counts and it is not.")
+LOSSONLY = claim("(`harm of loss` 10000)", damage="`no impairment`", loss="(`a loss of` 10000)")
+GL = "`the (g) readings with no discovery for a claimant who suffered loss and no damage`"
+A20 = dt(1, 1, 2020)
+D23 = f"(JUST {dt(1,1,2023)})"
+b.append(f"#ASSERT `the date of the discovery of the damage may be counted from` {LOSSONLY} {GT} EQUALS TRUE")
+b.append(f"#ASSERT `the date of the discovery of the damage may be counted from` {LOSSONLY} {GL} EQUALS FALSE")
+b.append(f"#ASSERT `the date of the discovery of the damage may be counted from` {CLD} {GT} EQUALS TRUE")
+b.append(f"#ASSERT `the date of the discovery of the damage may be counted from` {CLD} {GL} EQUALS TRUE")
+b.append(f"#ASSERT `the action is begun in time` {LOSSONLY} {GT} {dt(1,6,2024)} {A20} {D23} EQUALS TRUE")
+b.append(f"#ASSERT `the action is begun in time` {LOSSONLY} {GL} {dt(1,6,2024)} {A20} {D23} EQUALS FALSE")
+b.append(f"#ASSERT `the action is begun in time` {CLD} {GL} {dt(1,6,2024)} {A20} {D23} EQUALS TRUE")
+b.append(f"#ASSERT `the relief available under (g) for an action begun on` {LOSSONLY} {GT} {dt(1,6,2024)} {A20} {D23} EQUALS {ECON}")
+b.append(f"#ASSERT `the relief available under (g) for an action begun on` {LOSSONLY} {GL} {dt(1,6,2024)} {A20} {D23} EQUALS {NOCIVIL}")
+b.append(f"#ASSERT `the relief available under (g) for an action begun on` {LOSSONLY} {GL} {dt(1,6,2024)} {A20} NOTHING EQUALS {NOCIVIL}")
 
 b.append("\n§§ `All of (g): relief for an action begun on a given day`\n")
 b.append("@@Q 5292 5292@@")
@@ -490,8 +594,13 @@ b.append("\n§§ `(e)(10) conviction: the term in the State conviction`\n")
 b.append("@@Q 5286 5286@@")
 for years, exp in [("(`not more than` 0.5)", "FALSE"), ("(`not more than` 1)", "FALSE"), ("(`not more than` 1.01)", "TRUE"), ("(`not more than` 2)", "TRUE"), ("`any term of years or for life`", "TRUE")]:
     b.append(f"#ASSERT `punishable for more than 1 year` {years} EQUALS {exp}")
-b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` `no earlier conviction` EQUALS FALSE")
-b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` `a conviction for another offence under this section` EQUALS TRUE")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` `no earlier conviction` TRUE EQUALS FALSE")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` `a conviction for another offence under this section` TRUE EQUALS TRUE")
+b.append("-- Whether (e)(10)'s State conviction is a conviction \"for another offense under this section\" is a reading (F9): at FALSE only the federal one counts.")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` `a conviction for another offence under this section` FALSE EQUALS TRUE")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` (`a conviction under the law of a State` OF (`not more than` 2), TRUE, FALSE) TRUE EQUALS TRUE")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` (`a conviction under the law of a State` OF (`not more than` 2), TRUE, FALSE) FALSE EQUALS FALSE")
+b.append("#ASSERT `the earlier conviction is a conviction for the purposes of (c)` (`a conviction under the law of a State` OF `any term of years or for life`, FALSE, TRUE) FALSE EQUALS FALSE")
 write("s1030-test-definitions", ["s1030-e-definitions"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -538,8 +647,11 @@ b.append(f"#ASSERT `may I bring a civil action under (g)` {claim('`no harm`', da
 b.append(f"#ASSERT {which(H1, dt(15,3,2026), ACT, 'NOTHING')} EQUALS {ECON}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(15,3,2026), ACT, 'NOTHING')} EQUALS {FULL}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(16,3,2026), ACT, 'NOTHING')} EQUALS {NOCIVIL}")
-b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} NOTHING EQUALS (`By when` OF {dt(15,3,2026)}, TRUE)")
-b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {DISC}) EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
-b.append(f"#ASSERT `by when must I begin my action under (g)` `the (g) readings with the anniversary not within` {ACT} NOTHING EQUALS (`By when` OF {dt(15,3,2026)}, FALSE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} NOTHING {CLD} EQUALS (`By when` OF {dt(15,3,2026)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {DISC}) {CLD} EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {DISC}) {LOSSONLY} EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {GL} {ACT} (JUST {DISC}) {LOSSONLY} EQUALS (`By when` OF {dt(15,3,2026)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {GL} {ACT} (JUST {DISC}) {CLD} EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` `the (g) readings with the anniversary not within` {ACT} NOTHING {CLD} EQUALS (`By when` OF {dt(15,3,2026)}, FALSE)")
 write("s1030-test-seat", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties", "s1030-g-civil-action", "s1030-seat", "s1030-seat-victim"], "\n".join(b))
 print("ok")

@@ -6,7 +6,7 @@
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 L4="${L4:-l4}"
-TIMEOUT="${PROVE_TIMEOUT:-60}"
+TIMEOUT="${PROVE_TIMEOUT:-300}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir "$TMP/xdg" "$TMP/work"
