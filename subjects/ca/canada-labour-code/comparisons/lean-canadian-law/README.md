@@ -20,7 +20,10 @@ Fifteen worked examples: the fourteen `example` lines at the end of that file (l
 
 **Our side.**
 The L4 encoding at commons `52df79801` (its version 0.7.1).
-The seven rule modules the comparison imports are copied here byte for byte from `encodings/solo-2026-12/`, so this folder runs on its own and stays pinned to the version compared:
+The seven rule modules the comparison imports are copied here byte for byte from `encodings/solo-2026-12/`, so this folder runs on its own and stays pinned to the version compared.
+The encoding has since moved to 0.8.0, which refuses, with a reason, many cases that 0.7.1 answered with NOTHING.
+Running this folder's two probe files against the 0.8.0 modules on build 109 (2026-12-17, not committed) changed no value and no trace: four assertions that expected NOTHING were refused.
+The pinned copies are:
 
 | module                   | sha256                                                             |
 | ------------------------ | ------------------------------------------------------------------ |
