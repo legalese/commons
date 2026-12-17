@@ -50,13 +50,13 @@ Modules, in the order to read them:
 
 | file | what it holds |
 | --- | --- |
-| `t4-nouns.l4` | `DECLARE` only: 28 records and 3 enumerations, 216 fields (202 `BOOLEAN`, 6 `NUMBER`, 1 `MAYBE DATE`, 7 records or enumerations), grouped by unit. Four of the records hold the readings (`Readings of section 3`, `... of sections 105 to 110`, `... of section 114`, `... of section 120`): one `BOOLEAN` for each question the text leaves open, named for the question. |
+| `t4-nouns.l4` | `DECLARE` only: 28 records and 3 enumerations, 217 fields (202 `BOOLEAN`, 6 `NUMBER`, 1 `MAYBE DATE`, 1 `DATE`, 7 records or enumerations), grouped by unit. Four of the records hold the readings (`Readings of section 3`, `... of sections 105 to 110`, `... of section 114`, `... of section 120`): one `BOOLEAN` for each question the text leaves open, named for the question. |
 | `t4-flag-stars.l4` | ss 1-2. Five exported questions. The date section 2 gives is computed by a function with no refusal, `the fourth day of July next succeeding the admission`, which the exported question calls after refusing; obligation 1 is stated over it. |
 | `t4-flag-in-dc.l4` | s 3. Two exported questions. |
 | `t4-federal-areas.l4` | ss 105-107, 109, 110. Four exported questions. |
 | `t4-retirement-income.l4` | s 114. Two exported questions. Imports `t4-federal-areas.l4` for `the tax is an income tax` (s 114(b)(2) points at s 110(c)). |
 | `t4-mobile-sourcing.l4` | ss 119(a), 120, 121, 124. Two exported questions. |
-| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 87, 205, 218, 181 and 334, 1025 in all. |
+| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 87, 213, 218, 181 and 334, 1033 in all. |
 | `t4-test-independent.l4` | the independent test pass: 1818 assertions written by another session from the brief and the source before it read this encoding. I changed only its call shapes (section 13 lists each kind of edit) and no expected value. |
 | `proofs/t4-proofs.l4`, `proofs/prove.sh` | the proof obligations of the brief, obligation 4 in ten parts (section 8). |
 
@@ -83,7 +83,7 @@ Every one made at least one assertion fail. Those mutations are not kept as file
 - **What the law permits is kept apart from what was done.** `section 105 gives the State the power to levy ...` takes no fact about whether a State levied a tax; `the State levied the tax` is an input only to the two questions about relief from a liability.
 - **One event, one call.** One State's admission, one act (`What the person did` is a sum type), one sale, one stream of retirement income, one assignment. The list form of the star count only adds up single-State answers.
 - **No `ASSUME`, no `TYPICALLY`, no `SUBJECT TO`, no section `GIVEN`, no `BUT WITH`** in any module of the encoding (the proofs use section `GIVEN`s and are for `unstable`).
-- **Refusals.** 31 `REFUSE` sites (counted by `grep` over the six rule modules; several are the same message repeated in the functions that need it), each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission before 1947 (the year alone says the State is among the 48) and the year 1947 (it depends on which side of 30 July), each for the earliest date, the latest date and the year function, with a message that names the missing fact (s 2); a tax to which section 104 applies (s 105, s 105 relief); no levy, a body that is not a State or its authority with jurisdiction, a tax that is not of the kind the subsection names, and no connection with a Federal area, each for 105(a) and 106(a) (the two relief questions: finding 7.12); a punishment the First Amendment may bar (s 3, twice); a fine for an offence that is not a Class C misdemeanor (18 U.S.C. 3571(b), not encoded); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date, with an end date that cannot yet be given, or with no end date yet known, and a date before section 120 was added (s 120(b), and F44).
+- **Refusals.** 32 `REFUSE` sites (counted by `grep` over the six rule modules; several are the same message repeated in the functions that need it), each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission before 1947 (the year alone says the State is among the 48) and the year 1947 (it depends on which side of 30 July), each for the earliest date, the latest date and the year function, with a message that names the missing fact (s 2); a tax to which section 104 applies (s 105, s 105 relief); no levy, a body that is not a State or its authority with jurisdiction, a tax that is not of the kind the subsection names, and no connection with a Federal area, each for 105(a) and 106(a) (the two relief questions: finding 7.12); a punishment the First Amendment may bar (s 3, twice); a fine for an offence that is not a Class C misdemeanor (18 U.S.C. 3571(b), not encoded); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date, with an end date that cannot yet be given, or with no end date yet known, and a date before section 120 was added (s 120(b), and F44).
 
 ## 3. Coverage table
 
@@ -103,7 +103,7 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | s 3, the punishment | a fine not exceeding $100 or thirty days, or both | encoded | the maximum, the check, the text-level answer |
 | s 3, the heading "mutilation of flag" | a heading with no operative words of mutilation | inert | finding 7.2 |
 | s 3, the First Amendment | not in the statute | encoded | the two exported questions refuse, naming the cases |
-| 18 U.S.C. 3571(b)(1), (4), (6), (c)(1), (4), (6), (e) | the fine an individual or an organization may be given: the greatest of the offence's own amount and $5,000 or $10,000 for a Class B or C misdemeanor that does not result in death, and $250,000 or $500,000 for a misdemeanor resulting in death; a lower fine kept only by specific reference | encoded | `t4-flag-in-dc.l4`, as the input F42, the inputs `an individual` and `the offense resulted in death`, and the function they select; the text is in `usc18.txt` (another subject's deposit) |
+| 18 U.S.C. 3571(b)(1), (4), (6), (c)(1), (4), (6), (e) | the fine an individual or an organization may be given: the greatest of the offence's own amount and $5,000 or $10,000 for a Class B or C misdemeanor that does not result in death, and $250,000 or $500,000 for a misdemeanor resulting in death; a lower fine kept only by specific reference | encoded | `t4-flag-in-dc.l4`, as the input F42, the facts `an individual`, `the offense resulted in death` and `the date the offense was committed` (from 1 November 1987 only), and the function they select; the text is in `usc18.txt` (another subject's deposit) |
 | 18 U.S.C. 3559(a)(8) | a Class C misdemeanor: thirty days or less but more than five days | encoded | `18 U.S.C. 3559(a)(8) classes ...` |
 | 18 U.S.C. 3571(d) | twice the gross gain or loss | out-of-scope | not encoded: it needs facts about gain and loss and can raise the figure |
 | s 4 | the pledge of allegiance, how rendered | out-of-scope | not named by the brief, and no encoded provision refers to it |
@@ -251,6 +251,7 @@ Nothing here has been ruled by a court or an agency.
 | F45 | s 120(b) | a limb of "the later of (1) and (2)" that has not happened **yet**, against one that **never** will | the dates are `MAYBE DATE`s, NOTHING when a limb has not happened, and two inputs `the code will never be approved` and `no database will ever be provided` say whether such a limb never will. One limb has happened and the other has not yet: the harbor ends no earlier than the date of the one that has, and no end date is stated (a question about a date at or before it is answered, one after it refuses); neither limb has happened yet: no end date can be given; a limb that never will: F32 decides. The first deposit read NOTHING as "never" and stated a definite end date that a later database would have moved (finding 4 of the review) | state the date the limb that has happened gives |
 | F46 | ss 120(a), 121(a)(2) | "subject to section 121": what follows if a provider does not comply with a binding notice to change an assignment? | a fact in the provider's record, `date of a binding notice under section 121(a)(2) to change this assignment, not complied with` (a `MAYBE DATE`); from that date the harbor does not cover the assignment, whatever else holds; no notice, or a notice complied with, is NOTHING. The text says "on a prospective basis from the date of notice" and nothing on how long a provider has to comply, so the date taken is the notice's own | the harbor continues until the provider is found not to comply with a notice, or for a period the text does not give (finding 8 of the review) |
 | F47 | s 114, the application of the Act | which amounts section 114 reaches | amounts received after 31 December 1995 (Pub. L. 104-95 section 1(c)); the 2006 amendment applies from the same day (Pub. L. 109-264 section 1(b)), so there is no earlier version of the text to answer with | n/a |
+| F48 | 18 U.S.C. 3571 and 3559, application | offenses before the sections took effect | the notes say the sections apply to offenses committed after they took effect on 1 November 1987, and a prior section 3571 to offenses before that day, so an offense on 1 November 1987 or later is under them; under F42 TRUE an earlier act is **refused**, because the fine an earlier law allowed is not encoded; under F42 FALSE section 3's $100 stands and the date is not read. The text is as amended by Pub. L. 100-185 (December 1987), and an offense between 1 November and that amendment is answered with the amended figures (the notes give the amendment no application date) | answer $100 under F42 TRUE for an earlier act |
 
 ### 6.1 The readings kept as constants, and why none is an input
 
@@ -291,7 +292,7 @@ The brief asks for a function that "answers when the year alone settles the date
 
 7.2. **The heading of section 3 says "mutilation of flag", and no word of the text is of that kind: the limb was struck out in 1968.**
 The amendment note says Pub. L. 90-381 struck out "or who, within the District of Columbia, shall publicly mutilate, deface, defile or defy, trample upon, or cast contempt, either by word or act, upon any such flag, standard, colors, or ensign" (`usc04-notes.txt` line 25).
-The heading is left over from the text as it was. The encoding is of the present text and takes no date of the act, so an act before the amendment is answered without that limb. A search of line 26 for `mutilat`, `burn`, `destroy`, `deface`, `cut`, `tear`, `trample` and `desecrat` finds none.
+The heading is left over from the text as it was. The encoding is of the present text, and the three limbs take no date of the act, so an act before 5 July 1968 (the source credit, `usc04.txt` line 27) is answered without that limb. A search of line 26 for `mutilat`, `burn`, `destroy`, `deface`, `cut`, `tear`, `trample` and `desecrat` finds none.
 The acts the text lists are placing matter on a flag, exposing a flag that bears matter, and making or dealing in merchandise that bears a picture of one; the nearest to mutilation is placing a word, mark or design upon a flag.
 The brief's phrase "advertising on or mutilating the flag" is therefore taken from the heading, not the text.
 
@@ -337,7 +338,7 @@ Section 3 says "a fine not exceeding $100".
 
 Section 3's text has no reference to any section, title or Code, and no "exempt", "notwithstanding" or "specific" (line 26 was searched for each; its only mention of a fine is "$100"), so on the face of section 3 that condition is not met.
 Section 3's last amendment is 1968 and 3571 was added in 1984, so section 3 could not have referred to it; whether 3571(e) then leaves a pre-1984 fine in place, or 3571(b) replaces it, is a question of law, and the encoding does not answer it.
-The notes to 3559 and 3571 say that both apply only to offenses committed from 1 November 1987 (`usc18-notes-3559-3571.txt` lines 6, 9 and 15). The fine questions take no date of the act, so the input F42 must not be TRUE for an act before that day: nothing in the rules stops it.
+The notes to 3559 and 3571 say that both apply only to offenses committed from 1 November 1987 (`usc18-notes-3559-3571.txt` lines 6, 9 and 15), so the fine takes the date of the act, and under F42 TRUE an earlier act is refused (F48): what an earlier fine law allowed is not encoded.
 18 U.S.C. 3559(a)(8) classes an offense not otherwise graded by letter "if the maximum term of imprisonment authorized is ... (8) thirty days or less but more than five days, as a Class C misdemeanor", and section 3's thirty days fit.
 The input `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3` takes the fine from 3571: TRUE takes the figure for the person (the inputs `an individual` and `the offense resulted in death`), FALSE keeps section 3's $100, and the punishment questions take it.
 Section 3 punishes "any person", so the figure depends on the person; what an "organization" is (18 U.S.C. 18) was not read, and `an individual` FALSE means one.
@@ -377,11 +378,11 @@ t4-nouns.l4                                    0         0       0        0     
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
 t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
 tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
-tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
+tests-flag-in-dc.l4                            0       213       0        0         0 |      0       213       0        0  same
 tests-flag-stars.l4                            0        87       0        0         0 |      0        87       0        0  same
 tests-mobile-sourcing.l4                       0       334       0        0         0 |      0       334       0        0  same
 tests-retirement-income.l4                     0       181       0        0         0 |      0       181       0        0  same
-TOTAL (12 modules)                             0      2843       0        0           |      0      2843       0        0
+TOTAL (12 modules)                             0      2851       0        0           |      0      2851       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
@@ -401,11 +402,11 @@ t4-nouns.l4                                    0         0       0        0     
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
 t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
 tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
-tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
+tests-flag-in-dc.l4                            0       213       0        0         0 |      0       213       0        0  same
 tests-flag-stars.l4                            0        87       0        0         0 |      0        87       0        0  same
 tests-mobile-sourcing.l4                       0       334       0        0         0 |      0       334       0        0  same
 tests-retirement-income.l4                     0       181       0        0         0 |      0       181       0        0  same
-TOTAL (12 modules)                             0      2843       0        0           |      0      2843       0        0
+TOTAL (12 modules)                             0      2851       0        0           |      0      2851       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -419,10 +420,10 @@ The `checked_with` list in `encoding.json` has the rows `check.sh` wrote: one fo
 
 ```
 $ python3 -I srcrefs.py check --refs usc04.txt <the six modules and five test files>
-srcrefs check: 123 src: lines, 77 runs, 107 locators, 0 problems
+srcrefs check: 125 src: lines, 78 runs, 109 locators, 0 problems
 exit status 0
 $ python3 -I srcrefs.py check --strict usc04.txt <the six modules and five test files>
-srcrefs check: 123 src: lines, 77 runs, 107 locators, 0 problems
+srcrefs check: 125 src: lines, 78 runs, 109 locators, 0 problems
 exit status 0
 ```
 
