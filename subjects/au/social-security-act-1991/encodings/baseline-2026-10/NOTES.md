@@ -40,7 +40,7 @@ its latest); the words around each formula were checked identical to the deposit
 case files (`ssa-cases-claims.l4`, 74 assertions, 70 built by the scratchpad generator
 `gen_social-security-act-1991_baseline.py` and 4 added by hand; `ssa-cases-formulas.l4`, 30
 assertions, written by hand). Result on `l4` 1.6.110: 104 assertions satisfied, 0 errors,
-0 warnings in every file. A deliberately wrong assertion, added to a scratch copy, was reported
+0 warnings in every file. An earlier deliberately wrong assertion, added to a scratch copy, was reported
 as failed.
 
 ## Seat
