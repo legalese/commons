@@ -29,17 +29,16 @@ This is the rule of 2026-10-18:
 
 **Every encoding is written from the seat of the individual to whom the law is applied** — the employee, the vehicle owner, the accused, the heir, the applicant — never the regulator, the court, the insurer or the department.
 Decisions are phrased as that person would ask them ("Must I …?", "Am I …?", "What can I be made to pay?"), and the facts are ones that person could state.
-Where a provision addresses only an official, encode what it means for the individual: what may be done to them, what they must be given, by when.
+In the individual's seat, where a provision addresses only an official, encode what it means for the individual: what may be done to them, what they must be given, by when.
 Record the seat in the encoding's NOTES.md.
 
 That individual may also be, for example, the tenant, the driver or the pensioner, and may ask "Am I entitled to …?", "How much … do I get?" or "What is the most I can be fined?".
 
 **More than one seat (ruled 2026-10-21).** The individual's seat comes first and is required. Further seat layers are welcome for any other party the text puts duties or liabilities on — the employer, the landlord, the seller, the business — each as its own module beside the first (`<prefix>-seat-<party>.l4`), drawing on the same longer modules so the seats cannot disagree about the law.
-Officials still get no seat: not the regulator, the court or the department.
+That includes an official or a public body (ruled 2026-12-18): a regulator, a court, the police, a department, a minister, or a State under a treaty may have a seat layer like any other party.
 Each seat layer keeps its own names (two layers must never define the same one) and records its seat in NOTES.md. The first example is `subjects/sg/employment-act-1968/encodings/naive-2026-10/` (employee and employer).
 
-The rule of 2026-10-18 excludes the insurer's seat.
-The list of 2026-10-21 of who gets no seat does not name the insurer.
+The "never" in the rule of 2026-10-18 limits only the first, required seat: each party it names may have a further seat layer (rulings of 2026-10-21 and 2026-12-18).
 
 Typical cases of a further seat:
 - the employer, under employment law;
@@ -48,8 +47,6 @@ Typical cases of a further seat:
 - the insurer's customer and the insurer, under insurance contracts law.
 
 A small business owner or a company is fine.
-
-**Never a seat for an official or the government:** not the regulator, the court, the department, the police or a minister. Their powers appear in the encoding only as what they mean for the person in the seat.
 
 Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` section) and in `encoding.json` (`"seat"`, or `"seats": [...]`).
 
