@@ -43,7 +43,7 @@ That is the house form 1 of the `writing-l4-rules` skill and the resolution the 
 
 Sections 1 and 2 (the 48 stars as enacted, one star added on each admission, effective on "the fourth day of July then next succeeding such admission"); section 3 in full (the three limbs, the definition, the punishment, and, as an input, whether 18 U.S.C. 3571 raises its fine, which takes 18 U.S.C. 3559(a)(8), 3571(b)(1), (4), (6), (c)(1), (4), (6) and (e) from the Title 18 deposit); sections 105, 106, 107, 109 and 110; section 114(a), (b)(1) to (4), the closing sentences of (b)(1), and (e); section 116 (what sections 116 to 126 apply to and what they do not reach); section 120, with sections 119(a), 121 and 124 as far as sections 116 and 120 need them.
 Three dates limit what is answered: section 114 applies to amounts received after 31 December 1995, sections 116 to 126 only to customer bills issued after 1 August 2002, and 18 U.S.C. 3571, which gives the $5,000 reading of section 3's fine, only to offenses committed from 1 November 1987.
-It is **not** an encoding of Title 4: 47 sections are in the bundle, and this encodes sections 1, 2, 3, 105, 106, 107, 109, 110, 114, 116, 120 and parts of 119, 121 and 124 (section 114 without its never-enacted (c) and (d), section 119 only as an input, section 121 only its deeming and the date of a binding notice not complied with, section 124 only paragraphs (2), (4), (5), (7), (9) and (12)).
+It is **not** an encoding of Title 4: 47 sections are in the bundle, and this encodes sections 1, 2, 3, 105, 106, 107, 109, 110, 114, 116, 120 and parts of 119, 121 and 124 (section 114 without its never-enacted (c) and (d), section 119 only as an input, section 121 only its deeming and the date of a binding notice not complied with, section 124 only paragraphs (4), (5), (9) and (12)).
 Section 10 is read and answered in section 4 below and is not encoded.
 
 Modules, in the order to read them:
@@ -162,12 +162,13 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | s 124(3) | "designated database provider" | out-of-scope | the date of provision is one input, whoever provided it |
 | s 124(8) | "place of primary use" | out-of-scope | only s 121(a)(1) uses it, and s 121(a)(1) is not encoded |
 | s 124(9) | "prepaid telephone calling service" | encoded | the words the input of section 116(c)(1) is asked in; its elements are in the `@desc`, not separate leaves |
-| s 124(2), (7), (12) | "customer", "mobile telecommunications service", "taxing jurisdiction" | encoded | the words the facts of section 116(a) are asked in; (2) and (12) are summarised in the `@desc`, not separate leaves |
+| s 124(12) | "taxing jurisdiction" | encoded | the words the first fact of section 116(a) is asked in; quoted and cited at the record of that fact, summarised in its `@desc`, not separate leaves |
+| s 124(2), (7) | "customer", "mobile telecommunications service" | out-of-scope | only the words the facts of section 116(a) are asked in; no rule reads them. The `@desc` tells a caller who is not a customer (s 124(2)(B): a reseller, and a serving carrier outside the licensed service area); no leaf asks it |
 | s 124(1), (6), (10), (11) | other definitions | out-of-scope | not used by the encoded provisions |
 | ss 125, 126 | nonseverability; no inference | out-of-scope | not named by the brief |
 | 26 U.S.C. 401 etc., ERISA s 514, 10 U.S.C. ch. 71 | the sections s 114 cites | out-of-scope | not deposited; each is an input |
 
-**Row counts by disposition: 45 encoded, 5 inert, 21 out-of-scope, 0 deferred; 71 rows.**
+**Row counts by disposition: 45 encoded, 5 inert, 22 out-of-scope, 0 deferred; 72 rows.**
 
 ## 4. Sections 10 and 5: does the President's power reach the stars?
 
@@ -306,7 +307,7 @@ For each, this says whether an answer would change if the other reading were tak
 | F49 | **Yes,** for facts stated as of an earlier time than the bill: a limb that happened in between would be missed. The encoding cannot know when facts were stated, so it says what it assumes. Not an input. |
 | F50 | **Yes:** FALSE where this gives no answer. It is the form of the answer, not a reading of words, and it follows the application date (F44). Not an input. |
 | F52 | No: a sale that may not be taxed leaves no liability for the harbor to relieve. |
-| F53 | **Yes:** a charge (a) does not describe would be answered. Not treated as open: (a) is the section's statement of what the sections apply to, and read as not limiting they would apply to a tax on anything at all. The argument from (b)(3) against this is recorded (7.13). Not an input. |
+| F53 | **Yes:** a charge (a) does not describe would be answered. Giving it no answer was asked for in review; that "levied by a taxing jurisdiction" governs both ways of levying is a choice of this encoding. Not treated as open: (a) is the section's statement of what the sections apply to, and read as not limiting they would apply to a tax on anything at all. The argument from (b)(3) against this is recorded (7.13). Not an input. |
 
 ## 7. What the text turns out to say (findings)
 
