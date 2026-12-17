@@ -132,7 +132,7 @@ Both switches of `Wykładnia dalsza` are FALSE in `wykładnia dalsza domyślna` 
     The Act does not say what the notice says about which part went where; not modelled.
     The KPA switch (fork 22) is not read for the own part: its lapse is the "MILCZY" breach.
 15. **Art. 8: who is the duty-holder, and what "niezwłocznie" is.**
-    Both paragraphs are in the passive; the Act says whose website it is: "podmiotu rozpatrującego petycję lub urzędu go obsługującego".
+    Paragraph 1 is impersonal ("zamieszcza się") and paragraph 2 passive ("jest niezwłocznie aktualizowana"); the Act says whose website it is: "podmiotu rozpatrującego petycję lub urzędu go obsługującego".
     Encoded as one actor with that name, apart from `podmiot właściwy`, because the Act names the office beside the body here and in art. 4(3).
     Art. 13(1) says "podmiot rozpatrujący petycję" alone and the existing encoding reads it as `podmiot właściwy`; that reading is unchanged.
     "Niezwłocznie" has no number, so neither duty has a deadline, and without a deadline there is no lapse and no `LEST` (as in fork 7).
@@ -181,7 +181,7 @@ Both switches of `Wykładnia dalsza` are FALSE in `wykładnia dalsza domyślna` 
     One is the petitioner's power to file a ponaglenie (art. 37), then the 7 days of § 4 (forward, if there is a higher organ) and § 5 (consider).
     One is the body's duty to go on and consider the petition, with no deadline: art. 36 § 1 has the notice name a new term, and art. 37 § 6 pkt 2 lit. a and § 8 take the duty to dispose of the matter to survive a finding of inaction; the excerpt sets it no time of its own (under art. 37 § 6 pkt 2 lit. a a higher organ names one in a decision on a ponaglenie that finds inaction; where there is no higher organ, § 8 excludes § 6 and the body "niezwłocznie załatwia sprawę"; the encoding models neither), so it is untimed like art. 13(1).
     Without that third duty the delay state would end `FULFILLED` with the petition never considered.
-    The lapse of the 7 days has no consequence in the excerpt, so those breaches carry "KPA MILCZY (w wycinku art. 36, 37, 57, 64, 65 i 227)", the counterpart of the Act's candidate wording.
+    The lapse of the 7 days has no consequence in the excerpt, so those breaches carry "KPA MILCZY (w wycinku art. 36, 37, 57, 64, 65 i 227)", the counterpart of "USTAWA O PETYCJACH MILCZY", the encoding's marker for K-1 candidates in the Act.
     Same events, two readings, two traces in `pet-testy-2.l4` ("K-1: te same zdarzenia pod dwiema wykładniami"): breach on one, a state that is still open on the other.
     The open state has no end of its own: the right to a ponaglenie is not limited in time in the excerpt, so once the body has given the notice, considered and notified, the state is still "in progress" with only that right left, unless a ponaglenie is filed and dealt with.
     Whether there is a higher organ (art. 37 § 3) is a fact, kept in `Wykładnia dalsza` so that one record is passed through the rules.
