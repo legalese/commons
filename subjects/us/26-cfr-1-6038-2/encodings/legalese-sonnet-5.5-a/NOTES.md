@@ -19,12 +19,13 @@ The proofs target `unstable` (they use a section `GIVEN`, which `main` does not 
 A United States person who controls a foreign corporation, asking which form to file for one annual accounting period.
 Why this seat: paragraph (a) says "Every U.S. person shall make a separate annual information return", so the person to whom the law is applied is the filer.
 There is no seat for the Internal Revenue Service.
-The seat layer is `c6038-seat.l4`: two exported questions, each with `@export` and a `@desc` on every input, and the cases in `c6038-cases-seat.l4`.
+The seat layer is `c6038-seat.l4`: three exported questions (does the section apply to the year; which form must I file; and what (a)(1) to (a)(3) prescribe for a taxable year ending on a given date, as the rule is written), each with `@export` and a `@desc` on every input, and the cases in `c6038-cases-seat.l4`.
+The individual's question, `which form must I file`, refuses for a taxable year that began before 3 October 2018, because paragraph (m)(1) says the 2025 section does not govern it (fork F4, decided by Claude 2026-12-17, pending Meng's review).
 Whether the person is a U.S. person (paragraph (d)) and whether the person controls the foreign corporation (paragraphs (b) and (c)) are asked as two yes/no facts and are not decided here.
 
 ## What is encoded and what is not
 
-Encoded: the lead-in of paragraph (a) (who is obliged), paragraphs (a)(1), (a)(2) and (a)(3) (which form, by the date a taxable year ends), and, as a separate question that the brief did not ask for, paragraph (m)(1) (the taxable years the section applies to; see finding 1).
+Encoded: the lead-in of paragraph (a) (who is obliged), paragraphs (a)(1), (a)(2) and (a)(3) (which form, by the date a taxable year ends), and, beyond the brief, paragraph (m)(1) (the taxable years the section applies to), which gates the individual's question; see finding 1.
 Not encoded: paragraphs (b) to (l) and (m)(2) to (m)(5), each with a row in the coverage table.
 One edition only: the annual edition revised as of 1 April 2025, the authoritative text deposited as `cfr26-1.6038-2.txt`.
 The 1985 text (T.D. 8040, 50 FR 30163), which first published this paragraph in the form that reads "1963", is read as evidence for forks F1, F2 and F3 and is not encoded; vintages are not merged.
@@ -66,7 +67,7 @@ Line numbers are those of `registers/source-bundle/cfr26-1.6038-2.txt`.
 | 15 | (j) Two or more persons required to submit the same information | 71-82 | out-of-scope | joint returns and exceptions, outside the brief's scope |
 | 16 | (k) Failure to furnish information, (k)(1) to (k)(5) with the illustrations | 83-117 | out-of-scope | penalties, outside the brief's scope; the illustrations, Example 1 (a 1980 year, Form 2952) and Example 2 (a 1982 year, "Form 2952 or Form 5471"), are read as evidence for fork F1 (`src:98-113`) |
 | 17 | (l) Other persons excepted from filing | 118-120 | out-of-scope | an exception to the duty to furnish information, outside the brief's scope |
-| 18 | (m)(1) Applicability: taxable years beginning on or after October 3, 2018 | 121 | encoded | `paragraph (m)(1) makes this section apply to the taxable year`, a separate question (added beyond the brief; finding 1) |
+| 18 | (m)(1) Applicability: taxable years beginning on or after October 3, 2018 | 121 | encoded | `paragraph (m)(1) makes this section apply to the taxable year`; `which form must I file` refuses where it is false, and `does this section apply to the taxable year` asks it alone (added beyond the brief; finding 1; fork F4) |
 | 19 | (m)(2) to (m)(5) applicability of (f)(16) to (f)(18), hybrid arrangements, section 250 | 122-125 | out-of-scope | they date the later paragraphs of (f), not (a) |
 | 20 | Citation line, T.D. 8040 and fourteen later documents | 126 | inert | a source credit |
 
@@ -82,14 +83,14 @@ Every one is tested at both values (`c6038-tests.l4`, `c6038-cases-seat.l4`).
 
 - `as written: 1963`. Text supporting it: (a)(3) is printed "on or after December 31, 1982 and before December 31, 1963" (`src:7`), and the 1985 page prints the same words (`src:fr50-30163:57-60`); on the scanned page the last digits are 1963 (the 6 is plainly a 6, unlike the 8 of "1983" in (a)(2), four lines above, and of "1982" on the line above). Under this reading no date satisfies (a)(3), because its upper bound is before its lower bound. A taxable year ending on or after 31 December 1982 and before 31 December 1983 is then covered by none of (a)(1) to (a)(3), and the encoding refuses.
 - `a misprint for 1983`. Text supporting it, from inside the section: the second illustration under (k)(5) takes a calendar-year taxpayer and a calendar-year foreign corporation "in or with respect to the 1982 taxable year", so a year ending 31 December 1982, says M "did not file Form 2952 or Form 5471" for it and has M file "a complete Form 5471" for the 1982 annual accounting period (`src:98`, `src:113`); that is the answer (a)(3) gives for a year ending 31 December 1982 if its upper bound is 1983, and it is no answer at all as written. And, from the paragraphs themselves: (a)(1) ends at "before December 31, 1982" (`src:5`) and (a)(2) begins at "on or after December 31, 1983" (`src:6`), so exactly the dates from 31 December 1982 to 30 December 1983 are left over; (a)(3) begins "on or after December 31, 1982", the first of them (`src:7`), and with 1983 as its upper bound it ends on the day before (a)(2) begins, so (1), (2) and (3) then cover every date exactly once; the paragraph's own purpose (a form for the dates between the other two) can be read only if its upper bound is 1983. Other years do not do this: 1982 makes (a)(3) empty again, 1984 makes it overlap (a)(2) for a year. The same text carries other one-character print slips, in the illustrations under (k)(5): "On June 1, 1961" in Example 1, between 15 March 1981 and 30 November 1981 (`src:99`); "section 8038(c)" and "section 8038 (b)" in the same example, for section 6038 (`src:111`); "On March 15, 1983. M filed" in Example 2, a full stop for a comma (`src:113`); the eCFR aid text carries the first two as well. So a slip of a digit in (a)(3) would not be alone in the section; that is no proof that it is one. A possible source of the slip, which is a guess and not text: the 1985 paragraph (a) a few lines above (`src:fr50-30163:38-39`) says "beginning after December 31, 1962", so the digits 1962 and 1963 are in the paragraph's neighbourhood.
-- Taken: no default. The seat asks. The individual's function, `which form must I file`, refuses at the gap under `as written: 1963`, with the reason that none of (a)(1), (a)(2) and (a)(3) applies to the date, so the text prescribes no form for it.
+- Taken: no default; the seat asks. The gap is met by the exported rule as written, `what paragraphs (a)(1) to (a)(3) prescribe for a taxable year ending on this date`, which refuses under `as written: 1963` with the reason that none of (a)(1), (a)(2) and (a)(3) applies to the date, so the text prescribes no form for it. The individual's question, `which form must I file`, does not reach the gap: it refuses first, under (m)(1), for every year that ends in the gap (fork F4).
 
 **F2. Whose year's end "such taxable year" is.** Input `which year's end paragraphs (a)(1) to (a)(3) test`, two values.
 The 2025 text says "if such taxable year ends" in each of (1) to (3) (`src:5-7`) but the lead-in that gave "such taxable year" something to refer to is gone (finding 2).
 
 - `the United States person's taxable year`. Text supporting it: the 1985 lead-in reads "The return shall be made, with respect to annual accounting periods ending with or within the United States person's taxable year, on—" (`src:fr50-30163:49-52`), after which "such taxable year" can only be the person's; paragraph (e) in 2025 still says the information is furnished "for the annual accounting period of the foreign corporation ending with or within the United States person's taxable year" (`src:20`).
 - `the foreign corporation's annual accounting period`. Text supporting it: in the 2025 text, the only year-like thing paragraph (a) names before (1) is "each annual accounting period" and "such annual accounting period" (`src:4`), and (1) to (3) follow directly; paragraph (e) treats a specified foreign corporation's taxable year as its annual accounting period (`src:20`); paragraph (m)(1) speaks of "taxable years of foreign corporations" (`src:121`). The brief's own seat question is put in terms of the period.
-- The two readings give different forms when the person's year and the corporation's period end on different sides of a cut-off date (`c6038-cases-seat.l4`, section "fork F2 matters").
+- The two readings give different forms in the rule as written when the person's year and the corporation's period end on different sides of a cut-off date. Through `which form must I file` the choice cannot change an answer for a year the section governs, because every such year ends in 2018 or later and (a)(2) covers it; it is checked on the helper that makes the choice (`c6038-cases-seat.l4`, section "Whose year's end is tested").
 - Taken: no default; the seat takes both dates and asks which one is tested.
 
 **F3. Whether (a)(1) has a lower bound.** Not an input.
@@ -99,22 +100,24 @@ Taken: the 2025 text as it reads (the brief's test of a period ending in 1960 ex
 Whether the omission is deliberate, and whether a year beginning before 1963 is within the section, I did not establish.
 
 **F4. Whether the form question refuses where paragraph (m)(1) disapplies the section.** Not an input.
-Taken (assumed, not ruled): it does not.
-`which form must I file` answers on the terms of paragraphs (a)(1) to (a)(3) alone, as the brief scopes it, and a separate exported question, `does this section apply to the taxable year`, answers (m)(1).
-The other reading, that the form question should refuse for any year beginning before 3 October 2018, would make every test date the brief asks for refuse, because they all end before 1985.
-The reader who asks first whether the section applies is told, in both exports' descriptions, to do so.
+Decided by Claude 2026-12-17, pending Meng's review (the Bommarito session's lead decided it on my hand-back): `which form must I file` refuses whenever (m)(1) says the 2025 section does not govern the year, and the reason says which revision does: 26 CFR 1.6038-2 (revised as of April 1, 2018), which is not in the sources.
+The brief's rule "never return a form the text does not prescribe" decides it: for a year beginning before 3 October 2018 the 2025 text prescribes no form; it points elsewhere.
+My first reading (assumed, not ruled) was the other one: answer on the terms of (a)(1) to (a)(3) alone, as the brief scopes the question, and leave (m)(1) to a separate question; that was replaced.
+Paragraphs (a)(1) to (a)(3) stay callable as the rule as written, over the date a taxable year ends (`what paragraphs (a)(1) to (a)(3) prescribe for a taxable year ending on this date`): that is what the F1 tests and the three proof obligations use, and it is not an answer to anyone's question.
+The order of the refusals is: not a United States person, does not control, year not governed by (m)(1), then the gap; each has its own reason.
 
 **F5. A person paragraph (a) does not oblige.** Not an input.
-Where the person is not a United States person, or does not control the foreign corporation at any time during the period, the seat refuses, with a reason that names (a) and is not the gap's reason.
+Where the person is not a United States person, or does not control the foreign corporation at any time during the period, the seat refuses, with a reason that names (a) and is neither (m)(1)'s nor the gap's.
 The text of (a) says who must file and is silent on what anyone else files, so the answer is a refusal and not "no return is required" (the guide's rule for a duty whose condition is unmet is case by case; this is the case-by-case choice).
 
 No ambiguity was found in the three comparators themselves: "before" is strict and "on or after" is inclusive, in the text's own words, and each edge is tested on both sides and at the edge.
 
 ## Answer table
 
-Each cell is the form the text prescribes for a taxable year ending on the date, with the paragraph that does it.
+Each cell is the form that paragraphs (a)(1) to (a)(3) prescribe for a taxable year ending on the date, with the paragraph that does it: the rule as written, `what paragraphs (a)(1) to (a)(3) prescribe for a taxable year ending on this date`.
 "refuses" means no paragraph covers the date and the encoding says so.
-Tested in `c6038-tests.l4`, section "The form the text prescribes".
+Through the individual's question, `which form must I file`, every row but the last refuses under (m)(1), because a year ending then began before 3 October 2018; the last row gets Form 5471 if the year began on or after that date.
+Tested in `c6038-tests.l4`, section "The form the text prescribes", and in `c6038-cases-seat.l4`.
 
 | Taxable year ends | As written (1963) | If 1963 is a misprint for 1983 |
 | --- | --- | --- |
@@ -131,13 +134,12 @@ Every row of the table was run (`#ASSERT` in `c6038-tests.l4`), not only read of
 
 ## What the text turns out to say
 
-1. **Paragraph (m)(1) disapplies the 2025 section, (a)(1) to (a)(3) included, to every year the question is about.**
+1. **Paragraph (m)(1) disapplies the 2025 section to every year in which the "1963" gap could bite.**
    It reads "This section applies to taxable years of foreign corporations beginning on or after October 3, 2018. See 26 CFR 1.6038-2 (revised as of April 1, 2018) for rules applicable to taxable years of foreign corporations beginning before such date." (`src:121`).
-   A taxable year ending before 1984 began long before 2018, so for it the 2025 section says to read the 2018 revision, which is not in the sources.
-   A taxable year that begins on or after 3 October 2018 ends after 31 December 1983, so (a)(2) always covers it, whichever way "1963" is read, and the gap in (a)(3) can never arise for a year the 2025 section governs.
-   So (a)(1) and (a)(3) can govern no year, and the misprint matters only to someone applying the 1985 text, or the unseen 2018 revision, to a year before 1984.
-   I encoded (a)(1) to (a)(3) on their own terms, as the brief asks, and put (m)(1) in a separate question rather than let it make every one of the brief's test dates refuse; that is fork F4, and it is the one design choice here I would most want the Bommarito session to look at.
-   Asserted: `c6038-tests.l4`, section "Paragraph (m)(1)", and the three assertions after it (a taxable year beginning 3 October 2018 is within the section and one beginning 2 October 2018 is not; years ending in October 2019 and December 2018 get Form 5471 under both readings).
+   A year beginning on or after 3 October 2018 ends after 31 December 1983, so (a)(2) always covers it, whichever way "1963" is read: in the 2025 text the gap can never bite, and (a)(1) and (a)(3) govern no year.
+   The misprint matters only in a vintage that governs years ending in 1982-83: the text as T.D. 8040 left it in 1985, or a later revision in force before 3 October 2018, the revision as of April 1, 2018 included. None of these is encoded.
+   So `which form must I file` refuses for a year that began before 3 October 2018, naming the 2018 revision (fork F4, decided by Claude 2026-12-17, pending Meng's review).
+   Asserted: `c6038-tests.l4`, section "Paragraph (m)(1)" and the three assertions after it, and `c6038-cases-seat.l4`, the sections on the year the section applies to and on a year it does not.
 2. **The 2025 paragraph (a) has lost the lead-in that made (a)(1) to (a)(3) read.**
    The 1985 text has, after the sentences that survive, "The return shall be made, with respect to annual accounting periods ending with or within the United States person's taxable year, on—" (`src:fr50-30163:49-52`), and then (1), (2) and (3).
    The 2025 text has none of that sentence: (a) ends with "at any time during such annual accounting period." (`src:4`), and (1) to (3) follow as three paragraphs with no verb and with "such taxable year" referring to nothing (the deposited XML has them as three `<P>` elements beside the one that holds (a), not inside it).
@@ -171,11 +173,11 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.7.116 (main, e6f53e1, 2026-12-14)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 c6038-a.l4                                     0         0       0        0         0 |      0         0       0        0  same
-c6038-cases-seat.l4                            0        24       0        0         0 |      0        24       0        0  same
+c6038-cases-seat.l4                            0        37       0        0         0 |      0        37       0        0  same
 c6038-nouns.l4                                 0         0       0        0         0 |      0         0       0        0  same
 c6038-seat.l4                                  0         0       0        0         0 |      0         0       0        0  same
 c6038-tests.l4                                 0        71       0        0         0 |      0        71       0        0  same
-TOTAL (5 modules)                              0        95       0        0           |      0        95       0        0
+TOTAL (5 modules)                              0       108       0        0           |      0       108       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
@@ -188,11 +190,11 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.6.109 (main, 4c887e0, 2026-11-04)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 c6038-a.l4                                     0         0       0        0         0 |      0         0       0        0  same
-c6038-cases-seat.l4                            0        24       0        0         0 |      0        24       0        0  same
+c6038-cases-seat.l4                            0        37       0        0         0 |      0        37       0        0  same
 c6038-nouns.l4                                 0         0       0        0         0 |      0         0       0        0  same
 c6038-seat.l4                                  0         0       0        0         0 |      0         0       0        0  same
 c6038-tests.l4                                 0        71       0        0         0 |      0        71       0        0  same
-TOTAL (5 modules)                              0        95       0        0           |      0        95       0        0
+TOTAL (5 modules)                              0       108       0        0           |      0       108       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -202,7 +204,7 @@ checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac
 No assertion is expected to fail (`expected_failed` is empty): there is no test file that is meant to be red.
 I did not run `L4_MAIN_BUILD=98`, because the encoding uses `REFUSE`, which build 98 does not read (the brief's target is build 109 or later).
 
-Mutations: before the (m)(1) question was added, the tests were run against a copy of the rules with one deliberate change at a time ((a)(1) made `AT MOST`, (a)(2) made strict, the lower edge of (a)(3) made strict, the corrected year made 1984, the as-written year made 1983, the two dates of fork F2 swapped in the seat); each change made at least two assertions fail (5, 3, 2, 4, 9 and 3 assertions failed respectively), so the tests are not restating the code.
+Mutations: the tests and cases were run against a copy of the rules with one deliberate change at a time ((a)(1) made `AT MOST`; (a)(2) made strict; the lower edge of (a)(3) made strict; the corrected year made 1984; the as-written year made 1983; the two dates of fork F2 swapped in the helper; the (m)(1) date made 3 October 2019; the (m)(1) comparison made strict; the (m)(1) refusal removed from the seat); each change made at least two assertions fail across the two files (7, 3, 2, 4, 12, 2, 3, 2 and 8 assertions failed respectively), so the tests are not restating the code.
 
 The quotations and `@ref` locators, `srcrefs.py check --refs` then `--strict`, run in this folder with `../../registers/source-bundle/cfr26-1.6038-2.txt` as the raw file:
 
@@ -259,7 +261,8 @@ Nothing in this encoding uses `ASSUME`, `TYPICALLY`, `SUBJECT TO` or `BUT WITH` 
 1. Is the "1963" in (a)(3) a misprint, and for what year? What does the revision of 26 CFR 1.6038-2 as of April 1, 2018 (which (m)(1) points to) print in (a)(3), and in the lead-in of (a)?
 2. Whose year's end is "such taxable year" in the 2025 text: the person's taxable year, or the foreign corporation's annual accounting period?
 3. Which later document removed the lead-in "The return shall be made ... on—" and the words "beginning after December 31, 1962"? Was the removal meant to leave (1) to (3) as they now read?
-4. Should the form question refuse for a year to which (m)(1) says the section does not apply (fork F4)?
+4. Should the 1985 vintage be encoded as well? The text as T.D. 8040 left it (50 FR 30163, deposited as `fr50-30163.txt` and the scanned page) governs years ending in 1982-83, so it is the vintage in which the gap and the misprint matter. It would need its own lead-in, its lower bound (F3), its 30-day control test and its consolidated-return exception; that is not done here.
+5. Is refusing under (m)(1) the right answer for a year that began before 3 October 2018 (fork F4, decided by Claude, pending Meng's review)?
 
 ## Copied modules
 
