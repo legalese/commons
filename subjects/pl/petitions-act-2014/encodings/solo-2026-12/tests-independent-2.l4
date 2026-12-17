@@ -1,0 +1,1070 @@
+-- tests-independent-2.l4: independent test author "indep2" (phase 2).
+-- Every expected value comes from notes-expected.md (phase 1, written from the Act and the KPA excerpt
+-- BEFORE any encoding was read). No expected value was changed to match what the code computes.
+-- Marks: FIRM = the text dictates it; INTERP = a reading (the id names it, e.g. R5-b, G4).
+-- "Sn.m" = scenario id in notes-expected.md; "Tx.y" = row in its Appendix A.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-pojecia`
+IMPORT `pet-terminy`
+IMPORT `pet-biegi`
+IMPORT `pet-wymogi`
+IMPORT `pet-tresc`
+IMPORT `pet-informacje`
+IMPORT `pet-kpa`
+IMPORT `pet-postepowanie`
+
+§ `Fixtures`
+
+-- Statutory days off 2025 and 2026 other than Sundays (my notes 0.3; Sundays are days off by weekday).
+`moje święta` MEANS LIST
+    YMD 2025 1 1, YMD 2025 1 6, YMD 2025 4 21, YMD 2025 5 1, YMD 2025 5 3, YMD 2025 6 19,
+    YMD 2025 8 15, YMD 2025 11 1, YMD 2025 11 11, YMD 2025 12 24, YMD 2025 12 25, YMD 2025 12 26,
+    YMD 2026 1 1, YMD 2026 1 6, YMD 2026 4 6, YMD 2026 5 1, YMD 2026 6 4, YMD 2026 8 15,
+    YMD 2026 11 11, YMD 2026 12 24, YMD 2026 12 25, YMD 2026 12 26
+
+-- A petition history that starts at filing day d. Nothing forwarded, summoned or supplemented.
+GIVEN d IS A DATE
+GIVETH A `Bieg petycji`
+`bieg od` d MEANS `Bieg petycji` WITH
+    `dzień złożenia petycji`                  IS d
+    `dzień otrzymania przez podmiot właściwy`  IS NOTHING
+    `dzień doręczenia wezwania`                IS NOTHING
+    `dzień uzupełnienia lub wyjaśnienia`       IS NOTHING
+    `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie`  IS FALSE
+    `dni ustawowo wolne od pracy poza niedzielami`  IS `moje święta`
+
+-- The same, with art. 10 ust. 3 circumstances.
+GIVEN d IS A DATE
+GIVETH A `Bieg petycji`
+`bieg od z okolicznościami` d MEANS
+    (`bieg od` d) BUT WITH
+        `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie` IS TRUE
+
+-- A history where a competent body received the petition (art. 6) on day r.
+GIVEN d IS A DATE
+      r IS A DATE
+GIVETH A `Bieg petycji`
+`bieg przekazany` d r MEANS
+    (`bieg od` d) BUT WITH `dzień otrzymania przez podmiot właściwy` IS JUST r
+
+-- A history where the petition was supplemented on day u (art. 10 ust. 2).
+GIVEN d IS A DATE
+      u IS A DATE
+GIVETH A `Bieg petycji`
+`bieg uzupełniony` d u MEANS
+    (`bieg od` d) BUT WITH `dzień uzupełnienia lub wyjaśnienia` IS JUST u
+
+-- Readings. `moja wykładnia`: the switch that matches my notes (G7: 30 days from filing, R7-e left open).
+`moja wykładnia` MEANS `Wykładnia` WITH
+    `termin na wezwanie liczony od otrzymania przez podmiot właściwy`  IS FALSE
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA`  IS FALSE
+
+-- My reading of fork "warning matters" is R5-d / R7-b primary (switch TRUE); K0 / K1 are both tried for art. 15.
+GIVEN k1 IS A BOOLEAN
+GIVETH A `Wykładnia dalsza`
+`dalsza` k1 MEANS `Wykładnia dalsza` WITH
+    `skutek braku uzupełnienia lub potwierdzenia zależy od pouczenia`  IS TRUE
+    `do zwłoki w rozpatrzeniu stosuje się art. 36 i 37 KPA`           IS k1
+    `adresat ma organ wyższego stopnia`                               IS FALSE
+
+
+-- A well-formed petition by a natural person, filed in writing. Variants are made with BUT WITH.
+`petycja bez braków` MEANS Petycja WITH
+    `wnoszący`                                        IS `osoba fizyczna`
+    `adresat`                                         IS `organ władzy publicznej`
+    `w związku z zadaniami zleconymi adresata`        IS FALSE
+    `w interesie`                                     IS `podmiotu wnoszącego petycję`
+    `forma`                                           IS `pisemna`
+    `zawiera żądanie`                                 IS TRUE
+    `oznaczenie podmiotu wnoszącego petycję`          IS TRUE
+    `oznaczenie każdego z podmiotów grupy`            IS FALSE
+    `osoba reprezentująca podmiot wnoszący petycję`   IS FALSE
+    `miejsce zamieszkania albo siedziba`              IS TRUE
+    `adres do korespondencji`                         IS TRUE
+    `miejsce zamieszkania lub siedziba każdego z podmiotów grupy`  IS FALSE
+    `oznaczenie adresata petycji`                     IS TRUE
+    `wskazanie przedmiotu petycji`                    IS TRUE
+    `zgoda na ujawnienie danych osobowych`            IS FALSE
+    `podpisana przez właściwą osobę`                  IS TRUE
+    `adres poczty elektronicznej`                     IS FALSE
+    `dane podmiotu trzeciego`                         IS FALSE
+    `zgoda podmiotu trzeciego dołączona`              IS FALSE
+
+`petycja elektroniczna` MEANS `petycja bez braków` BUT WITH
+    `forma` IS `za pomocą środków komunikacji elektronicznej`
+    `adres poczty elektronicznej` IS TRUE
+    `podpisana przez właściwą osobę` IS FALSE        -- a signature is not required of an electronic petition
+
+`petycja w interesie podmiotu trzeciego` MEANS `petycja bez braków` BUT WITH
+    `w interesie` IS `podmiotu trzeciego`
+    `dane podmiotu trzeciego` IS TRUE
+    `zgoda podmiotu trzeciego dołączona` IS TRUE
+
+`wykładnia z art. 64 § 2 KPA` MEANS `moja wykładnia` BUT WITH
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA` IS TRUE
+
+-- Histories used by several sections.
+`bieg A` MEANS `bieg od` (YMD 2025 3 3)
+
+-- A summons served on day s of a history filed on day d (art. 7 ust. 2).
+GIVEN d IS A DATE
+      s IS A DATE
+GIVETH A `Bieg petycji`
+`bieg wezwany` d s MEANS
+    (`bieg od` d) BUT WITH `dzień doręczenia wezwania` IS JUST s
+
+§ `Liczenie: dni wolne i przesunięcie (art. 57 § 4 KPA; notes 0.3, G4)`
+
+-- FIRM given G1/G2 and §4 as the brief directs; the day-off list is my own (notes 0.3).
+-- 24 Dec 2025 is a statutory day off: a closing day on Wed 2025-12-24 moves over 25, 26, Sat, Sun to Mon 2025-12-29.
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2025 12 24) `moje święta` EQUALS YMD 2025 12 29
+-- Bridge days are working days: Fri 2025-05-02, Fri 2026-01-02, Fri 2026-06-05 do not move.
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2025 5 2) `moje święta` EQUALS YMD 2025 5 2
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2026 1 2) `moje święta` EQUALS YMD 2026 1 2
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2026 6 5) `moje święta` EQUALS YMD 2026 6 5
+-- Thu 2026-12-24 -> Fri 25 (holiday), Sat 26 (holiday and Saturday), Sun 27 -> Mon 2026-12-28 (T14.14).
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2026 12 24) `moje święta` EQUALS YMD 2026 12 28
+-- Sat 2025-11-01 (All Saints) -> Sun -> Mon 2025-11-03; Sat 2026-08-15 -> Sun -> Mon 2026-08-17.
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2025 11 1) `moje święta` EQUALS YMD 2025 11 3
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2026 8 15) `moje święta` EQUALS YMD 2026 8 17
+-- A plain Saturday and a plain Sunday.
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2025 4 12) `moje święta` EQUALS YMD 2025 4 14
+#ASSERT `pierwszy dzień roboczy nie wcześniejszy niż` (YMD 2025 4 13) `moje święta` EQUALS YMD 2025 4 14
+-- art. 57 par. 3: month periods. 30 Nov + 3 months = 28 Feb (no 30 Feb); 31 Jan + 1 month = 28 Feb; 31 Mar + 1 month = 30 Apr.
+-- INTERP G3 (settled doctrine: the day of the event is the "początkowy dzień").
+#ASSERT `koniec terminu w miesiącach` (YMD 2025 11 30) 3 EQUALS YMD 2026 2 28
+#ASSERT `koniec terminu w miesiącach` (YMD 2025 11 28) 3 EQUALS YMD 2026 2 28
+#ASSERT `koniec terminu w miesiącach` (YMD 2025 1 31) 1 EQUALS YMD 2025 2 28
+#ASSERT `koniec terminu w miesiącach` (YMD 2025 3 31) 1 EQUALS YMD 2025 4 30
+#ASSERT `koniec terminu w miesiącach` (YMD 2025 3 3) 3 EQUALS YMD 2025 6 3
+-- FIRM (art. 57 par. 1): the day of the event is not counted.
+#ASSERT `koniec terminu w dniach` (YMD 2025 3 3) 30 EQUALS YMD 2025 4 2
+
+§ `Art. 5 ust. 3 — potwierdzenie zgody: pytania`
+
+-- S5.1 FIRM (G1, G2): filed Mon 2025-03-03, window first day 03-04, last day Wed 2025-04-02 (T30.1).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 3 3)) EQUALS YMD 2025 4 2
+-- S5.3 INTERP G4: filed Thu 2025-03-13, raw Sat 2025-04-12, last day Mon 2025-04-14 (T30.2).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 3 13)) EQUALS YMD 2025 4 14
+-- S5.4 INTERP G4: filed Fri 2025-03-14, raw Sun 2025-04-13, last day Mon 2025-04-14 (T30.11).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 3 14)) EQUALS YMD 2025 4 14
+-- S5.5 INTERP G4: filed Thu 2025-04-03, raw Sat 2025-05-03 (holiday), Sun, last day Mon 2025-05-05 (T30.3).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 4 3)) EQUALS YMD 2025 5 5
+-- S5.6 INTERP G4: filed Mon 2025-11-24, raw Wed 2025-12-24, last day Mon 2025-12-29 (T30.6).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 11 24)) EQUALS YMD 2025 12 29
+-- S5.7 INTERP G4: filed Tue 2025-04-01, raw Thu 2025-05-01 (holiday), last day Fri 2025-05-02, a working day (T30.4).
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` (`bieg od` (YMD 2025 4 1)) EQUALS YMD 2025 5 2
+
+-- S5.2 INTERP R5-b (14 days from delivery of the request): delivered Wed 2025-03-19, last day Wed 2025-04-02 (T14.1).
+#ASSERT `ostatni dzień na potwierdzenie zgody` (YMD 2025 3 19) `moje święta` EQUALS YMD 2025 4 2
+-- S5.8 INTERP R5-b, G4: delivered Fri 2025-08-01, raw Fri 2025-08-15 (Assumption), last day Mon 2025-08-18 (T14.3).
+#ASSERT `ostatni dzień na potwierdzenie zgody` (YMD 2025 8 1) `moje święta` EQUALS YMD 2025 8 18
+-- S5.9 INTERP R5-b, G4: delivered Wed 2025-12-10, last day Mon 2025-12-29 (T14.4).
+#ASSERT `ostatni dzień na potwierdzenie zgody` (YMD 2025 12 10) `moje święta` EQUALS YMD 2025 12 29
+-- S5.10 INTERP R5-b, G4: delivered Sat 2026-08-01, raw Sat 2026-08-15, last day Mon 2026-08-17 (T14.8).
+#ASSERT `ostatni dzień na potwierdzenie zgody` (YMD 2026 8 1) `moje święta` EQUALS YMD 2026 8 17
+-- S5.11 INTERP R5-b: request sent and delivered Wed 2025-04-02, last day Wed 2025-04-16 (T14.18).
+#ASSERT `ostatni dzień na potwierdzenie zgody` (YMD 2025 4 2) `moje święta` EQUALS YMD 2025 4 16
+
+-- S5.2: confirmation posted on the last day is in time (INTERP R5-b, G5); the day after is late.
+#ASSERT `potwierdzenie zgody jest skuteczne` (YMD 2025 3 19) (YMD 2025 4 2) `pisemna` `moje święta`
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (YMD 2025 3 19) (YMD 2025 4 3) `pisemna` `moje święta`)
+-- S5.8: delivered 2025-08-01: Mon 2025-08-18 in time, Tue 2025-08-19 late.
+#ASSERT `potwierdzenie zgody jest skuteczne` (YMD 2025 8 1) (YMD 2025 8 18) `pisemna` `moje święta`
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (YMD 2025 8 1) (YMD 2025 8 19) `pisemna` `moje święta`)
+-- art. 5 ust. 3 second sentence FIRM: the confirmation is in the form of ust. 2: written or electronic. Oral does not count.
+#ASSERT `potwierdzenie zgody jest skuteczne` (YMD 2025 3 19) (YMD 2025 4 1) `za pomocą środków komunikacji elektronicznej` `moje święta`
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (YMD 2025 3 19) (YMD 2025 4 1) `ustna lub inna` `moje święta`)
+-- FIRM: the power is a power ("może") and arises only on doubt about the existence or scope of the consent.
+#ASSERT `adresat może zwrócić się o potwierdzenie zgody` `petycja w interesie podmiotu trzeciego` TRUE
+#ASSERT NOT (`adresat może zwrócić się o potwierdzenie zgody` `petycja w interesie podmiotu trzeciego` FALSE)
+-- FIRM: written or electronic are the two forms.
+#ASSERT `forma pisemna lub elektroniczna` `pisemna`
+#ASSERT `forma pisemna lub elektroniczna` `za pomocą środków komunikacji elektronicznej`
+#ASSERT NOT (`forma pisemna lub elektroniczna` `ustna lub inna`)
+-- S5.12 FIRM (no text restarts the 3 months for art. 5 ust. 3): filed 2025-03-03, confirmation 2025-04-02.
+-- The consideration period still ends Tue 2025-06-03 (T3M.1), and not 2025-07-02.
+#ASSERT `ostatni dzień na rozpatrzenie` `bieg A` EQUALS YMD 2025 6 3
+#ASSERT NOT (`ostatni dzień na rozpatrzenie` `bieg A` EQUALS YMD 2025 7 2)
+
+§ `Art. 6 ust. 2 — przekazanie: pytania`
+
+-- S6.1 FIRM (G1, G2): outer limit 30 days from filing: filed Mon 2025-03-03, last day Wed 2025-04-02 (T30.1).
+#ASSERT `ostatni dzień na przesłanie petycji` `bieg A` EQUALS YMD 2025 4 2
+-- S6.3 INTERP G4: filed Thu 2025-03-13 -> Mon 2025-04-14 (T30.2).
+#ASSERT `ostatni dzień na przesłanie petycji` (`bieg od` (YMD 2025 3 13)) EQUALS YMD 2025 4 14
+-- S6.4: filed Thu 2025-04-03 -> Mon 2025-05-05 (T30.3).
+#ASSERT `ostatni dzień na przesłanie petycji` (`bieg od` (YMD 2025 4 3)) EQUALS YMD 2025 5 5
+-- S6.5: filed Thu 2025-10-02, raw Sat 2025-11-01 (All Saints), last day Mon 2025-11-03 (T30.5).
+#ASSERT `ostatni dzień na przesłanie petycji` (`bieg od` (YMD 2025 10 2)) EQUALS YMD 2025 11 3
+-- S6.6: filed Mon 2025-11-24 -> Mon 2025-12-29 (T30.6).
+#ASSERT `ostatni dzień na przesłanie petycji` (`bieg od` (YMD 2025 11 24)) EQUALS YMD 2025 12 29
+-- S6.7: filed Sat 2026-03-07, raw Mon 2026-04-06 (Easter Monday), last day Tue 2026-04-07 (T30.7).
+#ASSERT `ostatni dzień na przesłanie petycji` (`bieg od` (YMD 2026 3 7)) EQUALS YMD 2026 4 7
+
+-- S6.8 each body's own 3 months. B receives the forwarded petition Thu 2025-03-20: last day Fri 2025-06-20 (T3M.16). FIRM (art. 10 ust. 2).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg przekazany` (YMD 2025 3 3) (YMD 2025 3 20)) EQUALS YMD 2025 6 20
+-- S6.8 B receives Fri 2025-11-28: raw Sat 2026-02-28, last day Mon 2026-03-02 (T3M.17). INTERP G3, G4.
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg przekazany` (YMD 2025 11 24) (YMD 2025 11 28)) EQUALS YMD 2026 3 2
+-- S6.8 the addressee's own share runs from filing, Tue 2025-06-03 (T3M.1). INTERP R6-a.
+#ASSERT `ostatni dzień na rozpatrzenie` `bieg A` EQUALS YMD 2025 6 3
+
+§ `Art. 7 ust. 2 — wezwanie i pouczenie: pytania`
+
+-- S7.1 FIRM (G1, G2): filed Tue 2025-06-03, last day to summon Thu 2025-07-03 (T30.10).
+#ASSERT `ostatni dzień na wezwanie` (`bieg od` (YMD 2025 6 3)) `moja wykładnia` EQUALS YMD 2025 7 3
+-- 30 days run "od dnia złożenia petycji", even if the competent body got the petition later (art. 7 ust. 2 text). FIRM.
+#ASSERT `ostatni dzień na wezwanie` (`bieg przekazany` (YMD 2025 6 3) (YMD 2025 6 20)) `moja wykładnia` EQUALS YMD 2025 7 3
+-- Closing days (INTERP G4): Sat 2025-04-12 -> Mon 04-14; 3 May -> Mon 05-05; Christmas Eve -> Mon 12-29.
+#ASSERT `ostatni dzień na wezwanie` (`bieg od` (YMD 2025 3 13)) `moja wykładnia` EQUALS YMD 2025 4 14
+#ASSERT `ostatni dzień na wezwanie` (`bieg od` (YMD 2025 4 3)) `moja wykładnia` EQUALS YMD 2025 5 5
+#ASSERT `ostatni dzień na wezwanie` (`bieg od` (YMD 2025 11 24)) `moja wykładnia` EQUALS YMD 2025 12 29
+
+-- 14 days from delivery of the summons (INTERP G6). T14 rows.
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 6 3) (YMD 2025 7 4)) EQUALS JUST (YMD 2025 7 18)       -- S7.1 T14.2
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 7 2) (YMD 2025 8 1)) EQUALS JUST (YMD 2025 8 18)       -- S7.2 T14.3 Assumption
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 11 10) (YMD 2025 12 10)) EQUALS JUST (YMD 2025 12 29)  -- S7.3 T14.4
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 11 12) (YMD 2025 12 12)) EQUALS JUST (YMD 2025 12 29)  -- S7.3 T14.5
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 11 18) (YMD 2025 12 18)) EQUALS JUST (YMD 2026 1 2)    -- S7.3 T14.6 New Year, Fri 2 Jan working
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 11 23) (YMD 2025 12 23)) EQUALS JUST (YMD 2026 1 7)    -- S7.3 T14.7 Epiphany
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2026 2 20) (YMD 2026 3 23)) EQUALS JUST (YMD 2026 4 7)     -- S7.4 T14.10 Easter Monday 2026
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2026 4 20) (YMD 2026 5 21)) EQUALS JUST (YMD 2026 6 5)     -- S7.4 T14.11 Corpus Christi, Fri 5 Jun working
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2026 7 1) (YMD 2026 8 1)) EQUALS JUST (YMD 2026 8 17)      -- S7.4 T14.8
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2026 11 10) (YMD 2026 12 10)) EQUALS JUST (YMD 2026 12 28) -- S7.4 T14.14
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 4 10) (YMD 2025 5 10)) EQUALS JUST (YMD 2025 5 26)    -- S7.5 T14.13 Saturday
+#ASSERT `ostatni dzień na uzupełnienie` (`bieg wezwany` (YMD 2025 4 11) (YMD 2025 5 11)) EQUALS JUST (YMD 2025 5 26)    -- S7.5 T14.16 Sunday
+-- No summons served: no period to supplement runs.
+#ASSERT `ostatni dzień na uzupełnienie` `bieg A` EQUALS NOTHING
+
+-- art. 10 ust. 2 FIRM: after a supplement on Fri 2025-07-18 the 3 months end Sat 2025-10-18, moved to Mon 2025-10-20 (T3M.18; G3, G4).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg uzupełniony` (YMD 2025 6 3) (YMD 2025 7 18)) EQUALS YMD 2025 10 20
+-- S7.1 supplement in time: consideration deadline exists. Supplement one day late (Sat 2025-07-19): no consideration deadline (not considered).
+#ASSERT `termin na rozpatrzenie petycji` ((`bieg uzupełniony` (YMD 2025 6 3) (YMD 2025 7 18)) BUT WITH `dzień doręczenia wezwania` IS JUST (YMD 2025 7 4)) EQUALS JUST (YMD 2025 10 20)
+#ASSERT `termin na rozpatrzenie petycji` ((`bieg wezwany` (YMD 2025 6 3) (YMD 2025 7 4)) BUT WITH `dzień uzupełnienia lub wyjaśnienia` IS JUST (YMD 2025 7 19)) EQUALS NOTHING
+
+§ `Art. 7 ust. 2 — skutek braków: pytania`
+
+-- S7.9 FIRM: which defects lead where. A well-formed petition has no defect.
+#ASSERT `skutek braków formalnych` `petycja bez braków` `moja wykładnia` EQUALS `petycja nie ma braków`
+-- no addressee named (art. 4 ust. 2 pkt 3): summons.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `oznaczenie adresata petycji` IS FALSE) `moja wykładnia` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- no subject (pkt 4): summons.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `wskazanie przedmiotu petycji` IS FALSE) `moja wykładnia` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- neither written nor electronic (art. 4 ust. 1): summons.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `forma` IS `ustna lub inna`) `moja wykładnia` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- third-party particulars missing (art. 5 ust. 1): summons.
+#ASSERT `skutek braków formalnych` (`petycja w interesie podmiotu trzeciego` BUT WITH `dane podmiotu trzeciego` IS FALSE) `moja wykładnia` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- third-party consent not attached (art. 5 ust. 2): summons (to the petitioner).
+#ASSERT `skutek braków formalnych` (`petycja w interesie podmiotu trzeciego` BUT WITH `zgoda podmiotu trzeciego dołączona` IS FALSE) `moja wykładnia` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- petitioner not identified (art. 4 ust. 2 pkt 1): left unconsidered at once, art. 7 ust. 1, no summons.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `oznaczenie podmiotu wnoszącego petycję` IS FALSE) `moja wykładnia` EQUALS `pozostawia się bez rozpatrzenia`
+-- no correspondence address (pkt 2): art. 7 ust. 1.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `adres do korespondencji` IS FALSE) `moja wykładnia` EQUALS `pozostawia się bez rozpatrzenia`
+-- unsigned written petition (art. 4 ust. 4): named in neither art. 7 ust. 1 nor ust. 2. FIRM that the Act's own text gives no consequence.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `moja wykładnia` EQUALS `ustawa o petycjach nie określa skutku`
+-- electronic petition without email (art. 4 ust. 5): same.
+#ASSERT `skutek braków formalnych` (`petycja elektroniczna` BUT WITH `adres poczty elektronicznej` IS FALSE) `moja wykładnia` EQUALS `ustawa o petycjach nie określa skutku`
+-- INTERP R7-e (my notes leave it open: art. 15 may bring in KPA art. 64 par. 2): under the switch TRUE the gap is filled by KPA art. 64 par. 2.
+#ASSERT `skutek braków formalnych` (`petycja bez braków` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `wykładnia z art. 64 § 2 KPA` EQUALS `wezwanie na podstawie art. 64 § 2 KPA`
+-- An electronic petition needs no signature (art. 4 ust. 5: "może").
+#ASSERT `skutek braków formalnych` `petycja elektroniczna` `moja wykładnia` EQUALS `petycja nie ma braków`
+
+§ `Art. 8 — treść informacji na stronie: pytania`
+
+-- art. 8 ust. 1 FIRM: scan and filing date always; the name only with the art. 4 ust. 3 consent.
+`informacja z imieniem` MEANS `Informacja o petycji` WITH
+    `zawiera odwzorowanie cyfrowe (skan) petycji`  IS TRUE
+    `zawiera datę złożenia petycji`                IS TRUE
+    `zawiera imię i nazwisko albo nazwę`           IS TRUE
+`informacja bez imienia` MEANS `informacja z imieniem` BUT WITH `zawiera imię i nazwisko albo nazwę` IS FALSE
+`petycja ze zgodą na ujawnienie` MEANS `petycja bez braków` BUT WITH `zgoda na ujawnienie danych osobowych` IS TRUE
+
+-- S8.1 FIRM: with consent, the information contains scan, date and name.
+#ASSERT `informacja spełnia art. 8 ust. 1` `petycja ze zgodą na ujawnienie` `informacja z imieniem`
+-- S8.1 FIRM: with consent a page without the name does not comply.
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na ujawnienie` `informacja bez imienia`)
+-- S8.2 FIRM: without consent the page has scan and date and must not carry the name.
+#ASSERT `informacja spełnia art. 8 ust. 1` `petycja bez braków` `informacja bez imienia`
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja bez braków` `informacja z imieniem`)
+-- FIRM: scan and date are always required.
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na ujawnienie` (`informacja z imieniem` BUT WITH `zawiera odwzorowanie cyfrowe (skan) petycji` IS FALSE))
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na ujawnienie` (`informacja z imieniem` BUT WITH `zawiera datę złożenia petycji` IS FALSE))
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja bez braków` (`informacja bez imienia` BUT WITH `zawiera datę złożenia petycji` IS FALSE))
+
+§ `Art. 11 ust. 3 i 4 — petycja wielokrotna: pytania`
+
+-- S11.1 INTERP R11-a (14 days from the day of announcement), G4: announced Mon 2025-04-07, raw Mon 2025-04-21 (Easter Monday), last day Tue 2025-04-22 (T14.9).
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (YMD 2025 4 7) `moje święta` EQUALS YMD 2025 4 22
+-- S11.2: announced Thu 2025-06-05, raw Thu 2025-06-19 (Corpus Christi), last day Fri 2025-06-20 (T14.12).
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (YMD 2025 6 5) `moje święta` EQUALS YMD 2025 6 20
+-- S11.3: announced Sat 2025-05-10, raw Sat 2025-05-24, last day Mon 2025-05-26 (T14.13).
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (YMD 2025 5 10) `moje święta` EQUALS YMD 2025 5 26
+-- S11.4: announced Wed 2025-12-10, last day Mon 2025-12-29 (T14.4).
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (YMD 2025 12 10) `moje święta` EQUALS YMD 2025 12 29
+-- S11.5: announced Fri 2025-06-06, last day Fri 2025-06-20, no shift (T14.15).
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (YMD 2025 6 6) `moje święta` EQUALS YMD 2025 6 20
+
+-- S11.7 INTERP G4c (a cap, not a time for an act: no par. 4): announced Mon 2025-03-10, cap Sat 2025-05-10 (T2M.1).
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (YMD 2025 3 10) EQUALS YMD 2025 5 10
+-- announced Wed 2025-03-12: cap Mon 2025-05-12 (T2M.3).
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (YMD 2025 3 12) EQUALS YMD 2025 5 12
+-- announced Wed 2025-12-31: cap Sat 2026-02-28 (clamp; T2M.2).
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (YMD 2025 12 31) EQUALS YMD 2026 2 28
+-- S11.8 INTERP R11-h, G3, G4: waiting period ended Sat 2025-05-10, 3 months: raw Sun 2025-08-10, last day Mon 2025-08-11 (T3M.14).
+#ASSERT `podstawowy termin rozpatrzenia petycji wielokrotnej` (YMD 2025 5 10) `moje święta` EQUALS YMD 2025 8 11
+-- ended Mon 2025-05-12: last day Tue 2025-08-12 (T3M.15).
+#ASSERT `podstawowy termin rozpatrzenia petycji wielokrotnej` (YMD 2025 5 12) `moje święta` EQUALS YMD 2025 8 12
+-- S11.11 INTERP G4c, G3: the one-month window of ust. 1.
+-- first petition received Mon 2025-03-31: a further petition on 2025-04-30 counts, on 2025-05-01 does not (T1M.2).
+#ASSERT `można zarządzić łączne rozpatrywanie` (YMD 2025 3 31) (YMD 2025 4 30) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (YMD 2025 3 31) (YMD 2025 5 1) TRUE)
+-- received Fri 2025-01-31: window to Fri 2025-02-28 (T1M.3).
+#ASSERT `można zarządzić łączne rozpatrywanie` (YMD 2025 1 31) (YMD 2025 2 28) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (YMD 2025 1 31) (YMD 2025 3 1) TRUE)
+-- received Tue 2025-04-01: window ends Thu 2025-05-01 (G4c); Fri 2025-05-02 is outside (T1M.4).
+#ASSERT `można zarządzić łączne rozpatrywanie` (YMD 2025 4 1) (YMD 2025 5 1) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (YMD 2025 4 1) (YMD 2025 5 2) TRUE)
+-- received Wed 2025-05-07: window ends Sat 2025-06-07 (G4c); Mon 2025-06-09 is outside (T1M.5).
+#ASSERT `można zarządzić łączne rozpatrywanie` (YMD 2025 5 7) (YMD 2025 6 7) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (YMD 2025 5 7) (YMD 2025 6 9) TRUE)
+-- FIRM: a petition on another matter is not a further petition.
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (YMD 2025 3 31) (YMD 2025 4 15) FALSE)
+
+-- S11.d INTERP R11-d: a component with an art. 4 ust. 2 pkt 1 defect is left unconsidered at once (no announcement).
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `oznaczenie podmiotu wnoszącego petycję` IS FALSE) `moja wykładnia` EQUALS `pozostawia się bez rozpatrzenia`
+-- FIRM: for a defect of art. 7 ust. 2 the announcement replaces the summons.
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `wskazanie przedmiotu petycji` IS FALSE) `moja wykładnia` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja w interesie podmiotu trzeciego` BUT WITH `zgoda podmiotu trzeciego dołączona` IS FALSE) `moja wykładnia` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+
+§ `Art. 12 — powtórna petycja: pytania`
+
+-- art. 12 ust. 1 FIRM (conditions): same matter already considered by this body, and no new fact or evidence unknown to it.
+-- S12.1 available.
+#ASSERT `wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE FALSE FALSE
+-- S12.2 a new fact, or new evidence, unknown to the body: unavailable.
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE TRUE FALSE)
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE FALSE TRUE)
+-- S12.4 the matter was not considered by this body (considered by another body): unavailable.
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` FALSE FALSE FALSE)
+-- S12.6 a fact new only to the petitioner but known to the body is not "nieznane podmiotowi": input FALSE, available.
+#ASSERT `wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE FALSE FALSE
+-- art. 12 ust. 2 FIRM content: two items, (1) left unconsidered, (2) the previous manner of settling.
+`informacja o powtórnej petycji pełna` MEANS `Informacja o pozostawieniu petycji bez rozpatrzenia` WITH
+    `wskazuje pozostawienie petycji bez rozpatrzenia` IS TRUE
+    `wskazuje poprzedni sposób załatwienia petycji`   IS TRUE
+#ASSERT `informacja spełnia art. 12 ust. 2` `informacja o powtórnej petycji pełna`
+#ASSERT NOT (`informacja spełnia art. 12 ust. 2` (`informacja o powtórnej petycji pełna` BUT WITH `wskazuje poprzedni sposób załatwienia petycji` IS FALSE))
+#ASSERT NOT (`informacja spełnia art. 12 ust. 2` (`informacja o powtórnej petycji pełna` BUT WITH `wskazuje pozostawienie petycji bez rozpatrzenia` IS FALSE))
+
+§ `Art. 10 i 13 — terminy rozpatrzenia: pytania`
+
+-- S13.1 FIRM given G1-G3: filed Mon 2025-03-03, 3 months: first day Tue 03-04, last day Tue 2025-06-03 (T3M.1).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 3 3)) EQUALS YMD 2025 6 3
+-- S13.2 filed Sat 2025-03-15: raw Sun 2025-06-15, last day Mon 2025-06-16 (T3M.2).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 3 15)) EQUALS YMD 2025 6 16
+-- S13.3 filed Thu 2025-05-15: raw Fri 2025-08-15 (Assumption), last day Mon 2025-08-18 (T3M.3).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 5 15)) EQUALS YMD 2025 8 18
+-- S13.4 filed Sun 2025-11-30: no 30 Feb, raw Sat 2026-02-28, last day Mon 2026-03-02 (T3M.4); filed Fri 2025-11-28: same (T3M.6).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 11 30)) EQUALS YMD 2026 3 2
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 11 28)) EQUALS YMD 2026 3 2
+-- S13.5 filed Sat 2025-05-31: raw Sun 2025-08-31, last day Mon 2025-09-01 (T3M.5).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 5 31)) EQUALS YMD 2025 9 1
+-- S13.6 filed Fri 2025-08-01: raw Sat 2025-11-01, last day Mon 2025-11-03 (T3M.7); filed Sat 2026-08-01: raw Sun 2026-11-01, last day Mon 2026-11-02 (T3M.8).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 8 1)) EQUALS YMD 2025 11 3
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2026 8 1)) EQUALS YMD 2026 11 2
+-- S13.7 filed Wed 2025-09-24: raw Wed 2025-12-24, last day Mon 2025-12-29 (T3M.9).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 9 24)) EQUALS YMD 2025 12 29
+-- S13.8 art. 10 ust. 3 (independent circumstances): up to 3 months from expiry of the ust. 1 term.
+-- filed Mon 2025-03-03: original last day Tue 2025-06-03, cap Wed 2025-09-03 (EXT.1 / T3M.13).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od z okolicznościami` (YMD 2025 3 3)) EQUALS YMD 2025 9 3
+-- filed Fri 2025-11-28: original last day Mon 2026-03-02; INTERP R10-a: the cap counts from the term as moved by par. 4, Tue 2026-06-02 (T3M.11).
+#ASSERT `ostatni dzień na rozpatrzenie` (`bieg od z okolicznościami` (YMD 2025 11 28)) EQUALS YMD 2026 6 2
+-- S36.2 own-fault delay: no extension, the term stays Tue 2025-06-03.
+#ASSERT NOT (`ostatni dzień na rozpatrzenie` (`bieg od` (YMD 2025 3 3)) EQUALS YMD 2025 9 3)
+-- art. 13 ust. 2 FIRM: the manner of settling cannot be the subject of a complaint.
+#ASSERT NOT `sposób załatwienia petycji może być przedmiotem skargi`
+
+§ `Art. 14 — informacja zbiorcza: pytania`
+
+-- S14.1 FIRM: the summary for petitions considered in 2025 is due "do dnia 30 czerwca" 2026, a Tuesday.
+#ASSERT `ostatni dzień na zbiorczą informację` 2025 `moje święta` EQUALS YMD 2026 6 30
+-- S14.2 FIRM: for 2024, due Mon 2025-06-30.
+#ASSERT `ostatni dzień na zbiorczą informację` 2024 `moje święta` EQUALS YMD 2025 6 30
+-- S14.8 INTERP G4 (optional, other years): 30 June 2024 is a Sunday, last day Mon 2024-07-01; 30 June 2029 is a Saturday, last day Mon 2029-07-02.
+#ASSERT `ostatni dzień na zbiorczą informację` 2023 `moje święta` EQUALS YMD 2024 7 1
+#ASSERT `ostatni dzień na zbiorczą informację` 2028 `moje święta` EQUALS YMD 2029 7 2
+-- S14.3 FIRM: minimum contents are number, subject and manner of settling.
+`pełna informacja zbiorcza` MEANS `Zbiorcza informacja o petycjach` WITH
+    `zawiera dane dotyczące liczby petycji`        IS TRUE
+    `zawiera dane dotyczące przedmiotu petycji`    IS TRUE
+    `zawiera dane dotyczące sposobu załatwienia petycji`  IS TRUE
+#ASSERT `zbiorcza informacja spełnia art. 14` `pełna informacja zbiorcza`
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`pełna informacja zbiorcza` BUT WITH `zawiera dane dotyczące przedmiotu petycji` IS FALSE))
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`pełna informacja zbiorcza` BUT WITH `zawiera dane dotyczące sposobu załatwienia petycji` IS FALSE))
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`pełna informacja zbiorcza` BUT WITH `zawiera dane dotyczące liczby petycji` IS FALSE))
+
+§ `Art. 36 i 37 KPA — pytania (zakładając, że się stosują; K1)`
+
+-- art. 36 par. 1 KPA: the notice gives reasons, a new term and the instruction on the ponaglenie. Any one missing: not compliant.
+`pełne zawiadomienie o zwłoce` MEANS `Zawiadomienie o zwłoce` WITH
+    `podaje przyczyny zwłoki`                  IS TRUE
+    `wskazuje nowy termin załatwienia sprawy`  IS JUST (YMD 2025 9 3)
+    `poucza o prawie do wniesienia ponaglenia`  IS TRUE
+#ASSERT `zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` `pełne zawiadomienie o zwłoce`
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`pełne zawiadomienie o zwłoce` BUT WITH `podaje przyczyny zwłoki` IS FALSE))
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`pełne zawiadomienie o zwłoce` BUT WITH `wskazuje nowy termin załatwienia sprawy` IS NOTHING))
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`pełne zawiadomienie o zwłoce` BUT WITH `poucza o prawie do wniesienia ponaglenia` IS FALSE))
+
+-- S36.3 FIRM under K1 (art. 37 par. 3a): a ponaglenie filed on the last day of the term (Tue 2025-06-03) is premature; Wed 2025-06-04 is admissible for inaction.
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 6 3) NOTHING FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 6 4) NOTHING FALSE
+-- S36.4 INTERP R37-a: with a new term Wed 2025-07-16, inaction is admissible only from Thu 2025-07-17.
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 7 16) (JUST (YMD 2025 7 16)) FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 7 17) (JUST (YMD 2025 7 16)) FALSE
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 6 20) (JUST (YMD 2025 7 16)) FALSE)
+-- S36.4 INTERP R37-a: a ponaglenie for protraction (pt 2) after the term, within the new term, is not caught by par. 3a.
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 6 20) (JUST (YMD 2025 7 16)) TRUE
+-- par. 3a also bars a premature ponaglenie for protraction: before the term has ended.
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg A` (YMD 2025 6 3) NOTHING TRUE)
+-- S36.5 INTERP G4: filed Fri 2025-11-28, term ends Mon 2026-03-02: Sat 02-28, Sun 03-01, Mon 03-02 are premature, Tue 2026-03-03 admissible.
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 11 28)) (YMD 2026 2 28) NOTHING FALSE)
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 11 28)) (YMD 2026 3 1) NOTHING FALSE)
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 11 28)) (YMD 2026 3 2) NOTHING FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 11 28)) (YMD 2026 3 3) NOTHING FALSE
+-- S36.6 INTERP G4: filed Sat 2025-03-15, term ends Mon 2025-06-16; Tue 2025-06-17 is the first admissible day.
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 3 15)) (YMD 2025 6 16) NOTHING FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` (`bieg od` (YMD 2025 3 15)) (YMD 2025 6 17) NOTHING FALSE
+-- S36.7 INTERP G4: seven days. T7 rows.
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (YMD 2025 9 1) `moje święta` EQUALS YMD 2025 9 8
+#ASSERT `ostatni dzień na rozpatrzenie ponaglenia` (YMD 2025 9 8) `moje święta` EQUALS YMD 2025 9 15
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (YMD 2025 12 17) `moje święta` EQUALS YMD 2025 12 29
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (YMD 2025 9 6) `moje święta` EQUALS YMD 2025 9 15
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (YMD 2025 4 24) `moje święta` EQUALS YMD 2025 5 2
+-- S36.8 FIRM under K1: with no higher organ, par. 5 still gives the organ seven days from receipt (par. 8 excludes only 4, 6 and 7).
+#ASSERT `ostatni dzień na rozpatrzenie ponaglenia` (YMD 2025 9 1) `moje święta` EQUALS YMD 2025 9 8
+
+-- =====================================================================================================
+-- TRACES. Each carries a comment line "EXPECT:" with the standing I expect, from notes-expected.md.
+-- Dated traces: the start is the filing day; every event is dated.
+-- =====================================================================================================
+
+`wd bez KPA` MEANS `dalsza` FALSE                    -- art. 15 does not carry arts. 36-37 over (K0); the warning matters (R5-d, R7-b)
+`wd K1` MEANS `dalsza` TRUE                          -- art. 36-37 applied (K1)
+`wd K1 z organem wyższym` MEANS (`dalsza` TRUE) BUT WITH `adresat ma organ wyższego stopnia` IS TRUE
+
+§ `Art. 5 ust. 3 — ślady`
+
+-- TR5.1  S5.1/S5.11/S5.12/R5-c. Third-party petition filed Mon 2025-03-03; doubt arose. The request, WITH the warning, is delivered
+--        on the last day, Wed 2025-04-02. The third party confirms in writing on the last day of the 14 days, Wed 2025-04-16.
+-- EXPECT: no breach by anyone. The petition is still to be considered; the 3 months are NOT restarted: last day Tue 2025-06-03.
+-- Standing: INTERP R5-b (14 days from delivery), FIRM that nothing restarts art. 10.
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 2) TRUE AT (YMD 2025 4 2)
+    PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (YMD 2025 4 16) `pisemna` AT (YMD 2025 4 16)
+
+-- TR5.2  S5.2/R5-c. Same request (warning given), delivered Wed 2025-04-02; no confirmation; time passes to Thu 2025-04-17.
+-- EXPECT: FULFILLED: the petition "nie będzie rozpatrzona", no breach by anyone. (FIRM that the warning says so; INTERP R5-c that it operates.)
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 2) TRUE AT (YMD 2025 4 2)
+    WAITUNTIL (YMD 2025 4 17)
+
+-- TR5.3  S5.2 INTERP R5-f: the confirmation is posted on Thu 2025-04-17, one day after the last day (Wed 2025-04-16).
+-- EXPECT: FULFILLED: counts as "brak potwierdzenia": the petition is not considered.
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 2) TRUE AT (YMD 2025 4 2)
+    PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (YMD 2025 4 17) `pisemna` AT (YMD 2025 4 17)
+
+-- TR5.4  S5.11/R5-d (switch for the warning is TRUE in `wd bez KPA`): the request has NO warning ("z pouczeniem": FALSE); no reply by 2025-04-17.
+-- EXPECT: NOT fulfilled and NOT a breach by anyone: the consideration duty is still alive (last day Tue 2025-06-03, art. 10 ust. 1).
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 2) FALSE AT (YMD 2025 4 2)
+    WAITUNTIL (YMD 2025 4 17)
+
+-- TR5.5  S5.1/R5-e: the request goes out on day 31, Thu 2025-04-03, outside the 30-day power (last day Wed 2025-04-02).
+-- EXPECT: the power is gone; the petition is NOT barred: the consideration duty stays alive (last day Tue 2025-06-03). No "FULFILLED, not considered".
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 3) TRUE AT (YMD 2025 4 3)
+    WAITUNTIL (YMD 2025 4 20)
+
+-- TR5.6  S5.3: filed Thu 2025-03-13, last day to ask is Mon 2025-04-14 (Saturday close). Asked on Mon 2025-04-14 with the warning, delivered that day.
+-- EXPECT: in time: the 14 days run from 2025-04-14 to Mon 2025-04-28; no confirmation by 2025-04-29 -> FULFILLED (not considered).
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` (`bieg od` (YMD 2025 3 13)) TRUE `wd bez KPA` AT (YMD 2025 3 13) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 14) TRUE AT (YMD 2025 4 14)
+    WAITUNTIL (YMD 2025 4 29)
+
+-- TR5.7  S5.6: filed Mon 2025-11-24; the request is delivered Mon 2025-12-29 (the last day, Christmas Eve having moved it); no confirmation until 2026-01-13.
+-- EXPECT: in time. The 14 days end Mon 2026-01-12; no confirmation -> FULFILLED (not considered).
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` (`bieg od` (YMD 2025 11 24)) TRUE `wd bez KPA` AT (YMD 2025 11 24) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 12 29) TRUE AT (YMD 2025 12 29)
+    WAITUNTIL (YMD 2026 1 13)
+
+-- TR5.8  FIRM (form): an oral confirmation is not a confirmation. Request delivered Wed 2025-04-02; oral confirmation on 2025-04-10; time passes to 2025-04-17.
+-- EXPECT: FULFILLED (not considered): the oral act does not count as "potwierdzenie ... w formie, o której mowa w ust. 2".
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg A` TRUE `wd bez KPA` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (YMD 2025 4 2) TRUE AT (YMD 2025 4 2)
+    PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (YMD 2025 4 10) `ustna lub inna` AT (YMD 2025 4 10)
+    WAITUNTIL (YMD 2025 4 17)
+
+`bieg B` MEANS `bieg od` (YMD 2025 6 3)
+`bieg C` MEANS `bieg od` (YMD 2025 7 2)
+`bieg D` MEANS `bieg od` (YMD 2025 11 10)
+`bieg E` MEANS `bieg od` (YMD 2026 2 20)
+
+§ `Art. 6 ust. 2 — ślady`
+
+-- TR6.1  S6.1. Filed Mon 2025-03-03 to a body competent for one of three matters. It forwards to the other bodies AND tells the petitioner
+--        on the last day, Wed 2025-04-02, the same day.
+-- EXPECT: forwarding and notice in time, no breach; the addressee's own share is still owed, last day Tue 2025-06-03 (R6-a).
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 4 2)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 2)
+
+-- TR6.2  S6.1. Forwarded (and the petitioner told) on day 31, Thu 2025-04-03.
+-- EXPECT: the forwarding is late: BREACH by `adresat petycji` of the 30-day outer limit; the Act states no consequence ("USTAWA O PETYCJACH MILCZY").
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 4 3)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 3)
+
+-- TR6.3  S6.2 INTERP R6-c primary ("równocześnie" = the same day). Forwarded Mon 2025-03-10; the petitioner told Thu 2025-03-13.
+-- EXPECT: forwarding in time; the notice is NOT simultaneous: BREACH by `adresat petycji` (Act silent on consequence).
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 3 10)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 3 13)
+
+-- TR6.4  S6.3 INTERP G4. Filed Thu 2025-03-13: last day is Mon 2025-04-14. Forwarded and notified Mon 2025-04-14.
+-- EXPECT: in time, no breach for the forwarding.
+#TRACE `przekazanie petycji dotyczącej kilku spraw` (`bieg od` (YMD 2025 3 13)) AT (YMD 2025 3 13) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 4 14)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 14)
+
+-- TR6.5  S6.3. The same, one day later, Tue 2025-04-15.
+-- EXPECT: late: BREACH by `adresat petycji` (Act silent).
+#TRACE `przekazanie petycji dotyczącej kilku spraw` (`bieg od` (YMD 2025 3 13)) AT (YMD 2025 3 13) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 4 15)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 15)
+
+-- TR6.6  S6.6 INTERP G4. Filed Mon 2025-11-24: last day is Mon 2025-12-29 (Christmas Eve moved it). Forwarded and notified 2025-12-29.
+-- EXPECT: in time, no breach for the forwarding.
+#TRACE `przekazanie petycji dotyczącej kilku spraw` (`bieg od` (YMD 2025 11 24)) AT (YMD 2025 11 24) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 12 29)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 12 29)
+
+-- TR6.7  S6.6. The same on Tue 2025-12-30.
+-- EXPECT: late: BREACH by `adresat petycji` (Act silent).
+#TRACE `przekazanie petycji dotyczącej kilku spraw` (`bieg od` (YMD 2025 11 24)) AT (YMD 2025 11 24) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 12 30)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 12 30)
+
+-- TR6.8  S6.9. Forwarded on day 29, Tue 2025-04-01, when nothing prevented an earlier dispatch; the petitioner told the same day.
+-- EXPECT: no breach: the outer limit is met; "niezwłocznie" has no number of days.
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (YMD 2025 4 1)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 1)
+
+-- TR6.9  S6.1. Nothing is done; time passes to Thu 2025-04-03.
+-- EXPECT: BREACH by `adresat petycji` (the petition was not forwarded within 30 days); the Act states no consequence.
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg A` AT (YMD 2025 3 3) WITH
+    WAITUNTIL (YMD 2025 4 3)
+
+-- TR6.10  Art. 6 ust. 1 (context): an incompetent addressee forwards and notifies on the last day, Wed 2025-04-02.
+-- EXPECT: FULFILLED.
+#TRACE `przekazanie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `adresat petycji` DOES `przesłać petycję do podmiotu właściwego` AT (YMD 2025 4 2)
+    PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (YMD 2025 4 2)
+
+§ `Art. 7 ust. 2 — ślady`
+
+-- TR7.1  S7.1 FIRM/G7/G6. Filed Tue 2025-06-03. The summons, WITH the warning, goes out on the last day, Thu 2025-07-03 (delivered Fri 2025-07-04).
+--        The petitioner supplements on Fri 2025-07-18, the last day of the 14 days.
+-- EXPECT: in time on both counts, no breach. Consideration is then owed, last day Mon 2025-10-20 (art. 10 ust. 2; T3M.18).
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 7 4) TRUE AT (YMD 2025 7 3)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 7 18) AT (YMD 2025 7 18)
+
+-- TR7.2  S7.1 FIRM. The supplement is a day late: Sat 2025-07-19.
+-- EXPECT: FULFILLED: the petition "nie będzie rozpatrzona"; no breach by the petitioner.
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 7 4) TRUE AT (YMD 2025 7 3)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 7 19) AT (YMD 2025 7 19)
+
+-- TR7.3  S7.8 / R7-c. The summons goes out on day 31, Fri 2025-07-04.
+-- EXPECT: the summons is late: BREACH by `podmiot właściwy` (the Act states no consequence).
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 7 4) TRUE AT (YMD 2025 7 4)
+
+-- TR7.4  S7.7 INTERP R7-b primary (switch TRUE in `wd bez KPA`). The summons carries NO warning; the petitioner does nothing; time passes to Sat 2025-07-19.
+-- EXPECT: NOT fulfilled, and no breach by the petitioner: the petition is still to be considered; consideration last day Wed 2025-09-03 (art. 10 ust. 1 from filing).
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 7 4) FALSE AT (YMD 2025 7 3)
+    WAITUNTIL (YMD 2025 7 19)
+
+-- TR7.5  S7.2. Filed Wed 2025-07-02. Summons sent Thu 2025-07-31, delivered Fri 2025-08-01. The 14 days end Mon 2025-08-18 (Assumption on Fri 08-15).
+--        Supplement posted Mon 2025-08-18.
+-- EXPECT: in time, no breach. Consideration then owed, last day Tue 2025-11-18 (EXT.3).
+#TRACE `wezwanie i uzupełnienie` `bieg C` `moja wykładnia` `wd bez KPA` AT (YMD 2025 7 2) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 8 1) TRUE AT (YMD 2025 7 31)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 8 18) AT (YMD 2025 8 18)
+
+-- TR7.6  S7.2. The same, supplement on Tue 2025-08-19.
+-- EXPECT: FULFILLED (late; not considered).
+#TRACE `wezwanie i uzupełnienie` `bieg C` `moja wykładnia` `wd bez KPA` AT (YMD 2025 7 2) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 8 1) TRUE AT (YMD 2025 7 31)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 8 19) AT (YMD 2025 8 19)
+
+-- TR7.7  S7.3. Filed Mon 2025-11-10. Summons delivered Wed 2025-12-10 (the last day of its window). The 14 days end Mon 2025-12-29. Supplement Mon 2025-12-29.
+-- EXPECT: in time, no breach.
+#TRACE `wezwanie i uzupełnienie` `bieg D` `moja wykładnia` `wd bez KPA` AT (YMD 2025 11 10) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 12 10) TRUE AT (YMD 2025 12 10)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 12 29) AT (YMD 2025 12 29)
+
+-- TR7.8  S7.3. The same, supplement Tue 2025-12-30.
+-- EXPECT: FULFILLED (late; not considered).
+#TRACE `wezwanie i uzupełnienie` `bieg D` `moja wykładnia` `wd bez KPA` AT (YMD 2025 11 10) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 12 10) TRUE AT (YMD 2025 12 10)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 12 30) AT (YMD 2025 12 30)
+
+-- TR7.9  S7.4. Filed Fri 2026-02-20: its window ends Sun 2026-03-22, so Mon 2026-03-23. Summons delivered Mon 2026-03-23. 14 days: raw Mon 2026-04-06
+--        (Easter Monday), last day Tue 2026-04-07. Supplement Tue 2026-04-07.
+-- EXPECT: in time, no breach.
+#TRACE `wezwanie i uzupełnienie` `bieg E` `moja wykładnia` `wd bez KPA` AT (YMD 2026 2 20) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2026 3 23) TRUE AT (YMD 2026 3 23)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2026 4 7) AT (YMD 2026 4 7)
+
+-- TR7.10  S7.4. The same, supplement Wed 2026-04-08.
+-- EXPECT: FULFILLED (late; not considered).
+#TRACE `wezwanie i uzupełnienie` `bieg E` `moja wykładnia` `wd bez KPA` AT (YMD 2026 2 20) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2026 3 23) TRUE AT (YMD 2026 3 23)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2026 4 8) AT (YMD 2026 4 8)
+
+-- TR7.11  S7.1. Nothing is done; time passes to Fri 2025-07-04.
+-- EXPECT: BREACH by `podmiot właściwy` (no summons within 30 days); the Act states no consequence.
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    WAITUNTIL (YMD 2025 7 4)
+
+§ `Art. 8 — ślady`
+
+-- TR8.1  S8.1 FIRM. Consent under art. 4 ust. 3 was given. The page goes up on Tue 2025-03-04 with scan, filing date and name.
+-- EXPECT: FULFILLED.
+#TRACE `zamieszczenie informacji o petycji` `petycja ze zgodą na ujawnienie` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja z imieniem` AT (YMD 2025 3 4)
+
+-- TR8.2  S8.6 FIRM ("niezwłocznie" has no number). The same page goes up three months later, Tue 2025-06-03.
+-- EXPECT: FULFILLED, no breach: no day count can be breached.
+#TRACE `zamieszczenie informacji o petycji` `petycja ze zgodą na ujawnienie` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja z imieniem` AT (YMD 2025 6 3)
+
+-- TR8.3  S8.2 FIRM. No consent. A page that carries the name does not comply (the name is published only with consent).
+-- EXPECT: NOT fulfilled: the duty to publish a compliant page remains owed; no breach.
+#TRACE `zamieszczenie informacji o petycji` `petycja bez braków` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja z imieniem` AT (YMD 2025 3 4)
+
+-- TR8.4  S8.2 FIRM. No consent; a page with scan and date and no name.
+-- EXPECT: FULFILLED.
+#TRACE `zamieszczenie informacji o petycji` `petycja bez braków` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja bez imienia` AT (YMD 2025 3 4)
+
+-- TR8.5  S8.6. Nothing is published for a year: time passes to Tue 2026-03-03.
+-- EXPECT: the duty to publish is still owed; no breach (the Act gives no number of days; there is no deadline to lapse).
+#TRACE `zamieszczenie informacji o petycji` `petycja ze zgodą na ujawnienie` AT (YMD 2025 3 3) WITH
+    WAITUNTIL (YMD 2026 3 3)
+
+-- TR8.6  S8.4 FIRM. An opinion is sought (Thu 2025-03-20): the page is updated with the opinions sought.
+-- EXPECT: FULFILLED.
+#TRACE `aktualizacja informacji o petycji` `zasięgane opinie` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `zasięgane opinie` AT (YMD 2025 3 20)
+
+-- TR8.7  S8.4 FIRM. The outcome (Fri 2025-05-30): the manner of settling is published on the page, in addition to the art. 13 notice.
+-- EXPECT: FULFILLED.
+#TRACE `aktualizacja informacji o petycji` `sposób załatwienia petycji` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `sposób załatwienia petycji` AT (YMD 2025 5 30)
+
+-- TR8.8  S8.5 FIRM. An extension under art. 10 ust. 3 changes the anticipated date: the page is updated with it.
+-- EXPECT: FULFILLED.
+#TRACE `aktualizacja informacji o petycji` `przewidywany termin` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `przewidywany termin` AT (YMD 2025 6 4)
+
+-- TR8.9  S8.4. Updating the page with the opinions sought does NOT discharge the duty to publish the manner of settling.
+-- EXPECT: NOT fulfilled: the duty to publish the manner of settling remains owed; no breach.
+#TRACE `aktualizacja informacji o petycji` `sposób załatwienia petycji` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `zasięgane opinie` AT (YMD 2025 5 30)
+
+§ `Art. 11 ust. 3 i 4 — ślady`
+
+-- The waiting period of these multiple petitions ended on Sat 2025-05-10, so the 3 months for consideration end Mon 2025-08-11 (S11.8, T3M.14).
+
+-- TR11.1  S11.1 INTERP R11-a. The summons is announced Mon 2025-04-07; the 14 days end Tue 2025-04-22 (Easter Monday 04-21). Supplement Tue 2025-04-22.
+-- EXPECT: in time, no breach. The multiple petition goes on: consideration owed, last day Mon 2025-08-11.
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 4 7) AT (YMD 2025 4 7)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 4 22) AT (YMD 2025 4 22)
+
+-- TR11.2  S11.1 FIRM (text of ust. 3). The supplement comes Wed 2025-04-23, one day late.
+-- EXPECT: FULFILLED: that component petition is left unconsidered; no breach by the petitioner.
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 4 7) AT (YMD 2025 4 7)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 4 23) AT (YMD 2025 4 23)
+
+-- TR11.3  S11.1. Announced Mon 2025-04-07; the petitioner does nothing; time passes to Wed 2025-04-23.
+-- EXPECT: FULFILLED (left unconsidered).
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 4 7) AT (YMD 2025 4 7)
+    WAITUNTIL (YMD 2025 4 23)
+
+-- TR11.4  S11.2. Announced Thu 2025-06-05; the 14 days end Fri 2025-06-20 (Corpus Christi on 06-19). Supplement Fri 2025-06-20.
+-- EXPECT: in time: the multiple petition goes on (consideration owed).
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 6 5) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 6 5) AT (YMD 2025 6 5)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 6 20) AT (YMD 2025 6 20)
+
+-- TR11.5  S11.2. Supplement Sat 2025-06-21.
+-- EXPECT: FULFILLED (late).
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 6 5) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 6 5) AT (YMD 2025 6 5)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 6 21) AT (YMD 2025 6 21)
+
+-- TR11.6  S11.4. Announced Wed 2025-12-10; the 14 days end Mon 2025-12-29. Supplement Mon 2025-12-29.
+-- EXPECT: in time.
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 12 10) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 12 10) AT (YMD 2025 12 10)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 12 29) AT (YMD 2025 12 29)
+
+-- TR11.7  S11.4. Supplement Tue 2025-12-30.
+-- EXPECT: FULFILLED (late).
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 12 10) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 12 10) AT (YMD 2025 12 10)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 12 30) AT (YMD 2025 12 30)
+
+-- TR11.8  S11.6 INTERP R11-b primary (no 30-day limit carried over). The component petition was filed Mon 2025-03-03; the announcement comes on day 31,
+--         Thu 2025-04-03; supplement Thu 2025-04-17 (the last of 14 days; 04-17 is a Thursday).
+-- EXPECT: no breach for the late announcement. In time.
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (YMD 2025 4 3) AT (YMD 2025 4 3)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 4 17) AT (YMD 2025 4 17)
+
+-- TR11.9  S11.8/S11.9 FIRM. Consideration by Mon 2025-08-11 and the manner of settling announced on the same day.
+-- EXPECT: FULFILLED. No individual art. 13 notice is needed (S11.10).
+#TRACE `rozpatrzenie petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 5 10) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję wielokrotną` AT (YMD 2025 8 11)
+    PARTY `podmiot właściwy` DOES `ogłosić sposób załatwienia petycji wielokrotnej` AT (YMD 2025 8 11)
+
+-- TR11.10  S11.8. Consideration on Tue 2025-08-12, one day after the last day.
+-- EXPECT: BREACH by `podmiot właściwy` (late; the Act states no consequence).
+#TRACE `rozpatrzenie petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 5 10) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję wielokrotną` AT (YMD 2025 8 12)
+    PARTY `podmiot właściwy` DOES `ogłosić sposób załatwienia petycji wielokrotnej` AT (YMD 2025 8 12)
+
+-- TR11.11  S11.9 INTERP R11-e primary. Consideration on Tue 2025-08-05, but the manner of settling is announced only on Tue 2025-08-12,
+--          after the last day, Mon 2025-08-11.
+-- EXPECT: the announcement is LATE: a breach (R11-e: a petition is "rozpatrzona" only once its manner of settling is announced; the Act states no consequence).
+#TRACE `rozpatrzenie petycji wielokrotnej` (YMD 2025 5 10) `moje święta` AT (YMD 2025 5 10) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję wielokrotną` AT (YMD 2025 8 5)
+    PARTY `podmiot właściwy` DOES `ogłosić sposób załatwienia petycji wielokrotnej` AT (YMD 2025 8 12)
+
+§ `Art. 12 ust. 2 — ślady`
+
+-- TR12.1  S12.1 FIRM. The conditions of ust. 1 hold. The body leaves the repeat petition unconsidered (Tue 2025-04-08) and informs the petitioner,
+--         with both items, on Wed 2025-04-09.
+-- EXPECT: FULFILLED.
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (YMD 2025 4 8)
+    PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` `informacja o powtórnej petycji pełna` AT (YMD 2025 4 9)
+
+-- TR12.2  S12.7 FIRM ("niezwłocznie" has no number). The information is given nine months later, Wed 2026-01-07.
+-- EXPECT: FULFILLED, no breach.
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (YMD 2025 4 8)
+    PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` `informacja o powtórnej petycji pełna` AT (YMD 2026 1 7)
+
+-- TR12.3  S12.1 FIRM (content). The information omits the previous manner of settling.
+-- EXPECT: NOT fulfilled: the duty to inform properly remains owed.
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (YMD 2025 4 8)
+    PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` (`informacja o powtórnej petycji pełna` BUT WITH `wskazuje poprzedni sposób załatwienia petycji` IS FALSE) AT (YMD 2025 4 9)
+
+-- TR12.4  S12.1 INTERP R12-a primary. The conditions hold but the body does nothing (uses its power not at all).
+-- EXPECT: no duty to inform arises; no breach. The body may leave the petition unconsidered (a MAY).
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    WAITUNTIL (YMD 2025 12 31)
+
+-- TR12.5  S12.2 FIRM. The repeat petition cites a new fact unknown to the body.
+-- EXPECT: no art. 12 duty or power arises (FULFILLED); the body must consider the petition instead.
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE TRUE FALSE AT (YMD 2025 4 7) WITH
+    WAITUNTIL (YMD 2025 12 31)
+
+-- TR12.6  S12.7. The body left the petition unconsidered on 2025-04-08 and never informs; a year passes.
+-- EXPECT: the duty to inform is still owed; no breach (no number of days).
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (YMD 2025 4 8)
+    WAITUNTIL (YMD 2026 4 8)
+
+§ `Art. 10 i 13 — ślady`
+
+-- TR13.1  S13.1 FIRM (G1-G3). Filed Mon 2025-03-03. Considered and notified in writing, with reasons, on the last day, Tue 2025-06-03.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 6 3)
+
+-- TR13.2  S13.9 FIRM. The notice goes by electronic communication.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `za pomocą środków komunikacji elektronicznej` AT (YMD 2025 6 3)
+
+-- TR13.3  S13.9 FIRM. The notice is given by telephone (oral).
+-- EXPECT: NOT fulfilled: an oral notice does not comply with art. 13 ust. 1; the duty to notify remains owed.
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `ustna lub inna` AT (YMD 2025 6 3)
+
+-- TR13.4  S13.1 INTERP R13-a primary (the 3 months cover the notice). Considered on Tue 2025-06-03; the written notice goes on Wed 2025-06-04.
+-- EXPECT: the notice is LATE: a breach by `podmiot właściwy` (the Act states no consequence). (Under R13-a' there would be no breach by days.)
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 6 4)
+
+-- TR13.5  S13.1 / K0. Nothing is done; time passes to Wed 2025-06-04.
+-- EXPECT: BREACH by `podmiot właściwy`, reason: the Act states no consequence. No notice of delay and no ponaglenie are owed (K0).
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    WAITUNTIL (YMD 2025 6 4)
+
+-- TR13.6  S13.1. Considered a day late, Wed 2025-06-04.
+-- EXPECT: BREACH by `podmiot właściwy` (late; Act silent).
+#TRACE `rozpatrzenie petycji` `bieg A` AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 4)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 6 4)
+
+-- TR13.7  S13.2 INTERP G4. Filed Sat 2025-03-15: last day Mon 2025-06-16. Done on Mon 2025-06-16.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 3 15)) AT (YMD 2025 3 15) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 16)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 6 16)
+
+-- TR13.8  S13.2. The same on Tue 2025-06-17.
+-- EXPECT: BREACH by `podmiot właściwy` (late).
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 3 15)) AT (YMD 2025 3 15) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 6 17)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 6 17)
+
+-- TR13.9  S13.3 INTERP G4. Filed Thu 2025-05-15: last day Mon 2025-08-18 (Assumption on Fri 08-15). Done Mon 2025-08-18.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 5 15)) AT (YMD 2025 5 15) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 8 18)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 8 18)
+
+-- TR13.10  S13.3. The same on Tue 2025-08-19.
+-- EXPECT: BREACH by `podmiot właściwy` (late).
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 5 15)) AT (YMD 2025 5 15) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 8 19)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 8 19)
+
+-- TR13.11  S13.4 INTERP G3, G4. Filed Fri 2025-11-28: 3 months end Sat 2026-02-28, so Mon 2026-03-02. Done Mon 2026-03-02.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 11 28)) AT (YMD 2025 11 28) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2026 3 2)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2026 3 2)
+
+-- TR13.12  S13.4. The same on Tue 2026-03-03.
+-- EXPECT: BREACH by `podmiot właściwy` (late).
+#TRACE `rozpatrzenie petycji` (`bieg od` (YMD 2025 11 28)) AT (YMD 2025 11 28) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2026 3 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2026 3 3)
+
+-- TR13.13  S13.8 art. 10 ust. 3 (independent circumstances). Filed Mon 2025-03-03: the term may run to Wed 2025-09-03. Done on Wed 2025-09-03.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie petycji` (`bieg od z okolicznościami` (YMD 2025 3 3)) AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 9 3)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 9 3)
+
+-- TR13.14  S13.8. The same on Thu 2025-09-04.
+-- EXPECT: BREACH by `podmiot właściwy` (late).
+#TRACE `rozpatrzenie petycji` (`bieg od z okolicznościami` (YMD 2025 3 3)) AT (YMD 2025 3 3) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (YMD 2025 9 4)
+    PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (YMD 2025 9 4)
+
+§ `Art. 14 — ślady`
+
+-- TR14.1  S14.1 FIRM. The summary for 2025, with number, subject and manner of settling, goes up on Tue 2026-06-30.
+-- EXPECT: FULFILLED.
+#TRACE `coroczna informacja o petycjach` 2025 `moje święta` AT (YMD 2026 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` `pełna informacja zbiorcza` AT (YMD 2026 6 30)
+
+-- TR14.2  S14.1. The same on Wed 2026-07-01.
+-- EXPECT: BREACH by `podmiot właściwy` (late; the Act states no consequence).
+#TRACE `coroczna informacja o petycjach` 2025 `moje święta` AT (YMD 2026 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` `pełna informacja zbiorcza` AT (YMD 2026 7 1)
+
+-- TR14.3  S14.3 FIRM. The page on 2026-06-30 lacks the manner of settling.
+-- EXPECT: the page does not comply; BREACH by `podmiot właściwy` once 2026-06-30 has passed (time passes to 2026-07-01).
+#TRACE `coroczna informacja o petycjach` 2025 `moje święta` AT (YMD 2026 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` (`pełna informacja zbiorcza` BUT WITH `zawiera dane dotyczące sposobu załatwienia petycji` IS FALSE) AT (YMD 2026 6 30)
+    WAITUNTIL (YMD 2026 7 1)
+
+-- TR14.4  S14.2 FIRM. The summary for 2024 is due Mon 2025-06-30. Posted on 2025-06-30.
+-- EXPECT: FULFILLED.
+#TRACE `coroczna informacja o petycjach` 2024 `moje święta` AT (YMD 2025 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` `pełna informacja zbiorcza` AT (YMD 2025 6 30)
+
+-- TR14.5  S14.2. Posted Tue 2025-07-01.
+-- EXPECT: BREACH by `podmiot właściwy` (late).
+#TRACE `coroczna informacja o petycjach` 2024 `moje święta` AT (YMD 2025 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` `pełna informacja zbiorcza` AT (YMD 2025 7 1)
+
+-- TR14.6  S14.8 INTERP G4 (optional: other years). The summary for 2023 is due "do 30 czerwca 2024", a Sunday: last day Mon 2024-07-01. Posted Mon 2024-07-01.
+-- EXPECT: FULFILLED.
+#TRACE `coroczna informacja o petycjach` 2023 `moje święta` AT (YMD 2024 1 1) WITH
+    PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` `pełna informacja zbiorcza` AT (YMD 2024 7 1)
+
+-- TR14.7  R14-c INTERP primary (a nil summary is still owed: "corocznie" is unconditional). Nothing is posted for 2025; time passes to Wed 2026-07-01.
+-- EXPECT: BREACH by `podmiot właściwy` (late; the Act states no consequence).
+#TRACE `coroczna informacja o petycjach` 2025 `moje święta` AT (YMD 2026 1 1) WITH
+    WAITUNTIL (YMD 2026 7 1)
+
+§ `Art. 36 i 37 KPA — ślady`
+
+`zawiadomienie z terminem 16 lipca` MEANS `pełne zawiadomienie o zwłoce` BUT WITH
+    `wskazuje nowy termin załatwienia sprawy` IS JUST (YMD 2025 7 16)
+
+-- TRK0.1  S36.1/S36.2, K0 (art. 15 does not carry arts. 36-37 over). The 3 months (last day Tue 2025-06-03) pass with nothing done; time passes to Wed 2025-06-04.
+-- EXPECT: BREACH by `podmiot właściwy`, reason: the Act states no consequence. No notice of delay, no ponaglenie.
+#TRACE `rozpatrzenie petycji według wykładni` `bieg A` `wd bez KPA` AT (YMD 2025 3 3) WITH
+    WAITUNTIL (YMD 2025 6 4)
+
+-- TRK1.1  S36.2, K1 (arts. 36-37 applied; own-fault delay). The same facts as TRK0.1.
+-- EXPECT: no "silent" breach. Owed: the notice of delay (reasons, a new term, the ponaglenie instruction), the consideration that is still due, and the
+--         petitioner MAY lodge a ponaglenie from Wed 2025-06-04.
+#TRACE `rozpatrzenie petycji według wykładni` `bieg A` `wd K1` AT (YMD 2025 3 3) WITH
+    WAITUNTIL (YMD 2025 6 4)
+
+-- TRK1.2  S36.1, K1. The notice of delay is given on Thu 2025-06-05, complete (reasons, new term, instruction).
+-- EXPECT: the notice duty is discharged; consideration still owed (no new breach); the ponaglenie remains open to the petitioner.
+#TRACE `zwłoka w rozpatrzeniu petycji` `bieg A` `wd K1` AT (YMD 2025 6 4) WITH
+    PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` `pełne zawiadomienie o zwłoce` AT (YMD 2025 6 5)
+
+-- TRK1.3  S36.3, K1, no higher organ. A ponaglenie on the last day of the term, Tue 2025-06-03.
+-- EXPECT: premature (art. 37 par. 3a): it is left unconsidered; no duty to consider it arises.
+#TRACE `ponaglenie` `bieg A` `wd K1` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (YMD 2025 6 3) AT (YMD 2025 6 3)
+
+-- TRK1.4  S36.3/S36.8, K1, no higher organ. A ponaglenie on Wed 2025-06-04.
+-- EXPECT: admissible. The organ itself must consider it within 7 days of receipt: BEFORE Wed 2025-06-11 (par. 5; par. 8 does not exclude par. 5).
+#TRACE `ponaglenie` `bieg A` `wd K1` AT (YMD 2025 6 4) WITH
+    PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (YMD 2025 6 4) AT (YMD 2025 6 4)
+
+-- TRK1.5  S36.7, K1, with a higher organ. A ponaglenie on Wed 2025-06-04.
+-- EXPECT: admissible. The body must pass it on within 7 days of receipt: BEFORE Wed 2025-06-11 (par. 4); the higher organ then has 7 days (par. 5).
+#TRACE `ponaglenie` `bieg A` `wd K1 z organem wyższym` AT (YMD 2025 6 4) WITH
+    PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (YMD 2025 6 4) AT (YMD 2025 6 4)
+
+-- TRK1.6  S36.7. A ponaglenie received Mon 2025-09-01; passed on Mon 2025-09-08; the higher organ receives it that day and decides on Mon 2025-09-15.
+-- EXPECT: FULFILLED.
+#TRACE `rozpatrzenie ponaglenia przez organ wyższego stopnia` (YMD 2025 9 1) `moje święta` AT (YMD 2025 9 1) WITH
+    PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (YMD 2025 9 8) AT (YMD 2025 9 8)
+    PARTY `organ wyższego stopnia` DOES `rozpatrzyć ponaglenie` AT (YMD 2025 9 15)
+
+-- TRK1.7  S36.7. Passed on Tue 2025-09-09, one day late.
+-- EXPECT: BREACH by `podmiot właściwy` (the excerpt states no consequence).
+#TRACE `rozpatrzenie ponaglenia przez organ wyższego stopnia` (YMD 2025 9 1) `moje święta` AT (YMD 2025 9 1) WITH
+    PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (YMD 2025 9 9) AT (YMD 2025 9 9)
+
+-- TRK1.8  S36.7. Passed on time (09-08); the higher organ decides on Tue 2025-09-16, one day late.
+-- EXPECT: BREACH by `organ wyższego stopnia`.
+#TRACE `rozpatrzenie ponaglenia przez organ wyższego stopnia` (YMD 2025 9 1) `moje święta` AT (YMD 2025 9 1) WITH
+    PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (YMD 2025 9 8) AT (YMD 2025 9 8)
+    PARTY `organ wyższego stopnia` DOES `rozpatrzyć ponaglenie` AT (YMD 2025 9 16)
+
+-- TRK1.9  S36.7 INTERP G4. Received Wed 2025-12-17: the 7 days end Mon 2025-12-29 (Christmas Eve). Passed on Mon 2025-12-29, decided Mon 2026-01-05.
+-- EXPECT: passing on is in time. (The higher organ's 7 days from 2025-12-29 end Mon 2026-01-05: in time.) FULFILLED.
+#TRACE `rozpatrzenie ponaglenia przez organ wyższego stopnia` (YMD 2025 12 17) `moje święta` AT (YMD 2025 12 17) WITH
+    PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (YMD 2025 12 29) AT (YMD 2025 12 29)
+    PARTY `organ wyższego stopnia` DOES `rozpatrzyć ponaglenie` AT (YMD 2026 1 5)
+
+-- TRK1.10  S36.8 FIRM under K1. No higher organ; the ponaglenie reaches the organ itself on Mon 2025-09-01; it considers it on Mon 2025-09-08.
+-- EXPECT: FULFILLED (par. 5 still gives 7 days).
+#TRACE `rozpatrzenie ponaglenia przez organ prowadzący postępowanie` (YMD 2025 9 1) `moje święta` AT (YMD 2025 9 1) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć ponaglenie` AT (YMD 2025 9 8)
+
+-- TRK1.11  S36.8. The same, considered on Tue 2025-09-09.
+-- EXPECT: BREACH by `podmiot właściwy` (late; the excerpt states no consequence).
+#TRACE `rozpatrzenie ponaglenia przez organ prowadzący postępowanie` (YMD 2025 9 1) `moje święta` AT (YMD 2025 9 1) WITH
+    PARTY `podmiot właściwy` DOES `rozpatrzyć ponaglenie` AT (YMD 2025 9 9)
+
+-- TRK1.12  S36.4 INTERP R37-a, K1. The notice of delay (Thu 2025-06-05) names a new term, Wed 2025-07-16. The petitioner lodges a ponaglenie for inaction on Fri 2025-06-20,
+--          before that new term has run.
+-- EXPECT: the ponaglenie is premature as a ponaglenie for inaction (art. 37 par. 1 pt 1, "ani w terminie wskazanym"): it is not admitted; no duty to consider it arises.
+#TRACE `zwłoka w rozpatrzeniu petycji` `bieg A` `wd K1` AT (YMD 2025 6 4) WITH
+    PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` `zawiadomienie z terminem 16 lipca` AT (YMD 2025 6 5)
+    PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (YMD 2025 6 20) AT (YMD 2025 6 20)
+
+-- TRK1.13  S36.4. A ponaglenie for inaction on Thu 2025-07-17, the day after the new term.
+-- EXPECT: admitted: the organ itself must consider it within 7 days: BEFORE Thu 2025-07-24.
+#TRACE `zwłoka w rozpatrzeniu petycji` `bieg A` `wd K1` AT (YMD 2025 6 4) WITH
+    PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` `zawiadomienie z terminem 16 lipca` AT (YMD 2025 6 5)
+    PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (YMD 2025 7 17) AT (YMD 2025 7 17)
+
+§ `Art. 13 ust. 1 dla petycji pozostawionej bez rozpatrzenia — ślady (R13-b)`
+
+-- My notes (7.1, "Left-unconsidered petitions") take, as primary reading R13-b, that "pozostawienie bez rozpatrzenia" is a "sposób załatwienia", so the art. 13 ust. 1
+-- notice (written or electronic, WITH reasons) is owed in addition to the route's own information duty. The two traces below test that reading.
+-- Every "FULFILLED (not considered)" EXPECT above (TR5.2, TR5.3, TR5.6-5.8, TR7.2, TR7.6, TR7.8, TR7.10, TR11.2, TR11.3, TR11.5, TR11.7) speaks of the
+-- consideration and supplement duties only; under R13-b the art. 13 notice is a separate duty that those rules do not carry.
+
+-- TR12.7  S12.1 + INTERP R13-b primary. The body leaves the repeat petition unconsidered on Tue 2025-04-08 and gives the art. 12 ust. 2 information on Wed 2025-04-09.
+-- EXPECT: NOT fulfilled: the art. 13 ust. 1 notice of the manner of settling (with reasons, written or electronic) is still owed.
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (YMD 2025 4 7) WITH
+    PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (YMD 2025 4 8)
+    PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` `informacja o powtórnej petycji pełna` AT (YMD 2025 4 9)
+
+-- TR7.12  S7.1 + INTERP R13-b primary. The supplement comes late (Sat 2025-07-19), so the petition is not considered (FIRM), which is itself a manner of settling.
+-- EXPECT: NOT fulfilled: the art. 13 ust. 1 notice with reasons is still owed (to the petitioner).
+#TRACE `wezwanie i uzupełnienie` `bieg B` `moja wykładnia` `wd bez KPA` AT (YMD 2025 6 3) WITH
+    PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (YMD 2025 7 4) TRUE AT (YMD 2025 7 3)
+    PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (YMD 2025 7 19) AT (YMD 2025 7 19)
+
+-- =====================================================================================================
+-- NOT TESTABLE: what my notes assert, for which the encoding has no rule, field or actor. Nothing was invented.
+-- =====================================================================================================
+-- Art. 5 ust. 3
+--   * S5.13 / R5-i: a body that received the petition by transfer using art. 5 ust. 3. Only `adresat petycji` is an actor; "transferee" is not represented.
+--   * G5 (posting on the last day counts, par. 5): an event carries one date. Whether it is the day of posting or of arrival is not represented, here
+--     (confirmation) and in art. 7 ust. 2 (supplement; also R7-d: the day of supplement for art. 10 ust. 2).
+-- Art. 6 ust. 2
+--   * S6.1, second bullet: forwarding to B in time and to C late. One act, `przesłać petycję pozostałym podmiotom właściwym`, covers all the other bodies.
+--   * R6-b: reasons in the notice of forwarding (KPA art. 65 par. 1 through art. 15). The act has no reasons field.
+-- Art. 7 ust. 2
+--   * R7-c follow-on: after a late summons the petition must still be considered as filed. `wezwanie i uzupełnienie` ends in the breach; the consideration
+--     duty is in `rozpatrzenie petycji`, and no rule joins the two.
+--   * S7.10: a summons sent to the third party instead of the petitioner. The act `wezwać do uzupełnienia lub wyjaśnienia` has no addressee field.
+--   * R7-f and the warning's wording: that the summons names the defect, and that the warning states both trigger and consequence. The only field is a BOOLEAN,
+--     `z pouczeniem z art. 7 ust. 2`.
+-- Art. 8
+--   * R8-a / R8-e / S8.7: which body publishes (an incompetent addressee that forwards; the addressee's own share under art. 6 ust. 2). One actor only.
+--   * "Where": the website of the considering body or of its office, and not another site. The party name is the only trace.
+--   * R8-b: the scan must be redacted when there is no consent. The record has one BOOLEAN for the scan.
+--   * R8-c / R8-d: whose consent covers the third party's name, and which name when both exist. The record has one BOOLEAN for "the name".
+-- Art. 11 ust. 3 and 4
+--   * R11-f: reasons in the art. 11 ust. 4 announcement. The act has no reasons field.
+--   * R11-g: art. 8 ust. 2 still applies after the announcement. `aktualizacja informacji o petycji` is a separate rule; no rule joins them.
+-- Art. 12 ust. 2
+--   * S12.3 (a different petitioner), S12.5 / R12-b (the earlier petition was itself left unconsidered), S12.6 (a fact new to the petitioner but known to the body):
+--     `wolno pozostawić powtórną petycję bez rozpatrzenia` takes three pre-computed BOOLEANs, so these are decisions made by the caller, not by the rule.
+--   * R12-c (which earlier settlement when there are several), R12-d (reasons and form of the information): no field.
+-- Art. 13 ust. 1
+--   * S13.10 (a notice without reasons), S13.11 (a notice only to the third party), R13-c (the group's representative): the act
+--     `zawiadomić o sposobie załatwienia z uzasadnieniem` has a form field and no reasons or addressee field.
+--   * R13-e: a website posting as the notice of an ordinary petition. There is no such act.
+-- Art. 14
+--   * R14-a (decided or notified), R14-b (left-unconsidered petitions counted), R14-d (multiple petitions counted), S14.4, S14.5, S14.6: no rule assigns a petition to
+--     the year it was "rozpatrzona" or counts it. `rok rozpatrzenia` is an input.
+--   * S14.7: who owes the summary where art. 9 applies (the Sejm, the Senate or the organ itself, not an internal organ). The only party is `podmiot właściwy`.
+--   * R14-c is testable only as "owed whatever the count" (TR14.7): there is no input for the number of petitions.
+-- KPA arts. 36 and 37
+--   * K3 (applied to administrative organs only): no field says what kind of body it is.
+--   * S36.1 / R36-b: a new term not later than the art. 10 ust. 3 cap. `zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` accepts any new date.
+--   * art. 37 pars. 6 and 7 (content of the postanowienie, change by the organ): out of the encoding's stated scope.
+-- Counting
+--   * The days off are an input (`święta`); the encoding has no calendar. So 0.3 of my notes (24 Dec from 2025, bridge days) is tested only against my own list above,
+--     and the encoding cannot be wrong about it.
+--   * My alternatives (R5-b', G6 from dispatch, G7 R-deliv, G4-) are not asserted; the switch `termin na wezwanie liczony od otrzymania przez podmiot właściwy` TRUE is not my reading.

@@ -1,0 +1,584 @@
+-- Testy dalsze / further tests: art. 5 ust. 3, 6 ust. 2, 7 ust. 2 (pouczenie), 8, 11 ust. 3-4, 12 ust. 2,
+-- 13 ust. 1 (formy), 14 (treść) i art. 36-37 KPA.
+-- Oczekiwane daty policzono z tekstu i kalendarza (python, kalendarz 2025), nie z kodu.
+-- Expected dates are worked from the text and a calendar, not from the code.
+-- Każdy #TRACE ma nad sobą wiersz «oczekiwane»: wynik, jaki wynika z TEKSTU. `check.sh` nie liczy
+-- #TRACE-ów; czyta się je poleceniem `l4 lts pet-testy-2.l4` i porównuje z tymi wierszami.
+-- Every #TRACE has an "expected" line above it, from the text. check.sh does not count #TRACE outcomes;
+-- read them with `l4 lts pet-testy-2.l4` and compare.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-pojecia`
+IMPORT `pet-terminy`
+IMPORT `pet-wymogi`
+IMPORT `pet-biegi`
+IMPORT `pet-tresc`
+IMPORT `pet-kpa`
+IMPORT `pet-postepowanie`
+IMPORT `pet-informacje`
+
+§ `Dane` AKA `Fixtures`
+
+-- Polskie dni ustawowo wolne od pracy poza niedzielami, 2025 (Poniedziałek Wielkanocny 21.04.2025;
+-- Boże Ciało 19.06.2025; Wigilia od 2025).
+`święta 2025` MEANS LIST (Date 1 1 2025), (Date 6 1 2025), (Date 21 4 2025), (Date 1 5 2025), (Date 3 5 2025), (Date 19 6 2025), (Date 15 8 2025), (Date 1 11 2025), (Date 11 11 2025), (Date 24 12 2025), (Date 25 12 2025), (Date 26 12 2025)
+
+-- Petycja bez braków: osoba fizyczna, pisemnie, podpisana, we własnym interesie, bez zgody na publikację.
+`petycja bez braków` MEANS Petycja WITH
+    `wnoszący`                                        IS `osoba fizyczna`
+    `adresat`                                         IS `organ władzy publicznej`
+    `w związku z zadaniami zleconymi adresata`        IS TRUE
+    `w interesie`                                     IS `podmiotu wnoszącego petycję`
+    `forma`                                           IS `pisemna`
+    `zawiera żądanie`                                 IS TRUE
+    `oznaczenie podmiotu wnoszącego petycję`          IS TRUE
+    `oznaczenie każdego z podmiotów grupy`            IS FALSE
+    `osoba reprezentująca podmiot wnoszący petycję`   IS FALSE
+    `miejsce zamieszkania albo siedziba`              IS TRUE
+    `adres do korespondencji`                         IS TRUE
+    `miejsce zamieszkania lub siedziba każdego z podmiotów grupy`  IS FALSE
+    `oznaczenie adresata petycji`                     IS TRUE
+    `wskazanie przedmiotu petycji`                    IS TRUE
+    `zgoda na ujawnienie danych osobowych`            IS FALSE
+    `podpisana przez właściwą osobę`                  IS TRUE
+    `adres poczty elektronicznej`                     IS FALSE
+    `dane podmiotu trzeciego`                         IS FALSE
+    `zgoda podmiotu trzeciego dołączona`              IS FALSE
+
+`petycja w interesie podmiotu trzeciego` MEANS `petycja bez braków` BUT WITH
+    `w interesie`                                     IS `podmiotu trzeciego`
+    `dane podmiotu trzeciego`                         IS TRUE
+    `zgoda podmiotu trzeciego dołączona`              IS TRUE
+
+`petycja ze zgodą na publikację danych` MEANS `petycja bez braków` BUT WITH
+    `zgoda na ujawnienie danych osobowych`            IS TRUE
+
+`w literalna` MEANS `Wykładnia` WITH
+    `termin na wezwanie liczony od otrzymania przez podmiot właściwy`  IS FALSE
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA`                      IS TRUE
+
+`w bez KPA` MEANS `Wykładnia` WITH
+    `termin na wezwanie liczony od otrzymania przez podmiot właściwy`  IS FALSE
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA`                      IS FALSE
+
+`w celowościowa` MEANS `Wykładnia` WITH
+    `termin na wezwanie liczony od otrzymania przez podmiot właściwy`  IS TRUE
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA`                      IS TRUE
+
+-- Dalsze rozgałęzienia: domyślnie wyłączone; każdy przełącznik osobno.
+`wd pouczenie` MEANS `wykładnia dalsza domyślna` BUT WITH
+    `skutek braku uzupełnienia lub potwierdzenia zależy od pouczenia`  IS TRUE
+
+`wd KPA bez organu wyższego` MEANS `wykładnia dalsza domyślna` BUT WITH
+    `do zwłoki w rozpatrzeniu stosuje się art. 36 i 37 KPA`           IS TRUE
+
+`wd KPA z organem wyższym` MEANS `wd KPA bez organu wyższego` BUT WITH
+    `adresat ma organ wyższego stopnia`                               IS TRUE
+
+-- Petycja złożona w poniedziałek 3 marca 2025 r.: 30 dni = środa 2 kwietnia, 3 miesiące = wtorek 3 czerwca.
+`bieg 3` MEANS `Bieg petycji` WITH
+    `dzień złożenia petycji`                               IS Date 3 3 2025
+    `dzień otrzymania przez podmiot właściwy`              IS NOTHING
+    `dzień doręczenia wezwania`                            IS NOTHING
+    `dzień uzupełnienia lub wyjaśnienia`                   IS NOTHING
+    `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie`   IS FALSE
+    `dni ustawowo wolne od pracy poza niedzielami`         IS `święta 2025`
+
+`bieg 3 z przeszkodami` MEANS `bieg 3` BUT WITH
+    `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie` IS TRUE
+
+-- Przesłana i doręczona 4 kwietnia: 3 miesiące od otrzymania = piątek 4 lipca.
+`bieg 3 przesłany` MEANS `bieg 3` BUT WITH
+    `dzień otrzymania przez podmiot właściwy`              IS JUST (Date 4 4 2025)
+    `dzień doręczenia wezwania`                            IS JUST (Date 4 4 2025)
+
+`informacja ze skanem, datą i nazwiskiem` MEANS `Informacja o petycji` OF TRUE, TRUE, TRUE
+`informacja ze skanem i datą` MEANS `Informacja o petycji` OF TRUE, TRUE, FALSE
+
+§§ `Formy (art. 4 ust. 1, art. 5 ust. 2 i 3, art. 13 ust. 1)` AKA `Forms`
+
+#ASSERT `forma pisemna lub elektroniczna` `pisemna`
+#ASSERT `forma pisemna lub elektroniczna` `za pomocą środków komunikacji elektronicznej`
+#ASSERT NOT (`forma pisemna lub elektroniczna` `ustna lub inna`)
+#ASSERT `written or electronic form` `pisemna`
+
+§§ `Art. 5 ust. 3 — potwierdzenie zgody` AKA `Confirming consent`
+
+-- Uprawnienie: tylko petycja w interesie podmiotu trzeciego i tylko gdy powstała wątpliwość.
+#ASSERT `adresat może zwrócić się o potwierdzenie zgody` `petycja w interesie podmiotu trzeciego` TRUE
+#ASSERT NOT (`adresat może zwrócić się o potwierdzenie zgody` `petycja w interesie podmiotu trzeciego` FALSE)
+#ASSERT NOT (`adresat może zwrócić się o potwierdzenie zgody` `petycja bez braków` TRUE)
+#ASSERT NOT (`adresat może zwrócić się o potwierdzenie zgody` (`petycja bez braków` BUT WITH `w interesie` IS `publicznym`) TRUE)
+-- 30 dni od złożenia (3.03.2025): środa 2.04; liczony jak w art. 6 ust. 1
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` `bieg 3` EQUALS Date 2 4 2025
+-- 14 dni od doręczenia prośby, bez dnia doręczenia (art. 57 § 1 KPA)
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 5 3 2025) `święta 2025` EQUALS Date 19 3 2025
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 10 3 2025) `święta 2025` EQUALS Date 24 3 2025
+#ASSERT `last day to confirm consent` (Date 10 3 2025) `święta 2025` EQUALS Date 24 3 2025
+-- koniec w sobotę 15.03 -> poniedziałek 17.03 (art. 57 § 4 KPA)
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 1 3 2025) `święta 2025` EQUALS Date 17 3 2025
+-- koniec w Poniedziałek Wielkanocny 21.04 (doręczenie 7.04) -> wtorek 22.04; w niedzielę 20.04 (6.04) i w sobotę 19.04 (5.04) też 22.04
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 7 4 2025) `święta 2025` EQUALS Date 22 4 2025
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 6 4 2025) `święta 2025` EQUALS Date 22 4 2025
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 5 4 2025) `święta 2025` EQUALS Date 22 4 2025
+-- bez listy świąt 21.04 jest poniedziałkiem
+#ASSERT `ostatni dzień na potwierdzenie zgody` (Date 7 4 2025) EMPTY EQUALS Date 21 4 2025
+-- skuteczność: forma z ust. 2 i ostatni dzień po obu stronach
+#ASSERT `potwierdzenie zgody jest skuteczne` (Date 5 3 2025) (Date 19 3 2025) `pisemna` `święta 2025`
+#ASSERT `potwierdzenie zgody jest skuteczne` (Date 5 3 2025) (Date 19 3 2025) `za pomocą środków komunikacji elektronicznej` `święta 2025`
+#ASSERT `the confirmation of consent counts` (Date 5 3 2025) (Date 5 3 2025) `pisemna` `święta 2025`
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (Date 5 3 2025) (Date 20 3 2025) `pisemna` `święta 2025`)
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (Date 5 3 2025) (Date 19 3 2025) `ustna lub inna` `święta 2025`)
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (Date 5 3 2025) (Date 4 3 2025) `pisemna` `święta 2025`)
+#ASSERT `potwierdzenie zgody jest skuteczne` (Date 7 4 2025) (Date 22 4 2025) `pisemna` `święta 2025`
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (Date 7 4 2025) (Date 23 4 2025) `pisemna` `święta 2025`)
+#ASSERT NOT (`potwierdzenie zgody jest skuteczne` (Date 7 4 2025) (Date 22 4 2025) `pisemna` EMPTY)
+-- art. 10 ust. 2 wymienia tylko art. 6 i 7 ust. 2: termin z art. 10 ust. 1 biegnie od złożenia (fork 13)
+#ASSERT `ostatni dzień na rozpatrzenie` `bieg 3` EQUALS Date 3 6 2025
+
+-- oczekiwane: adresat się nie zwraca (uprawnienie niewykorzystane); po 2.04 petycję rozpatruje się
+-- jak zwykle, a nierozpatrzenie do 3.06 jest naruszeniem (z «USTAWA O PETYCJACH MILCZY», art. 10)
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: rozpatrzona w terminie (3.06); pozostaje zawiadomienie bez terminu (art. 13 ust. 1)
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 3 6 2025)
+
+-- oczekiwane: prośba w ostatnim dniu (2.04) jest w terminie; potwierdzenie w ostatnim dniu (16.04: 2.04 + 14)
+-- jest w terminie; potwierdzenie NIE przesuwa terminu z art. 10 (fork 13): nierozpatrzenie do 3.06 to naruszenie
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 2 4 2025) TRUE AT (Date 2 4 2025)
+  PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (Date 16 4 2025) `pisemna` AT (Date 16 4 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: to samo, lecz rozpatrzenie 3.06 -> w toku, zostaje zawiadomienie
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (Date 24 3 2025) `za pomocą środków komunikacji elektronicznej` AT (Date 24 3 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 3 6 2025)
+
+-- oczekiwane: prośba, brak potwierdzenia w 14 dni (do 24.03): «petycja nie będzie rozpatrzona»;
+-- FULFILLED: żaden obowiązek rozpatrzenia nie powstaje, nikt nie narusza prawa, także 4.06 i później
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: potwierdzenie w złej formie (ustnie) nie liczy się; po 24.03 to samo co wyżej: FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (Date 20 3 2025) `ustna lub inna` AT (Date 20 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: potwierdzenie dzień po terminie (25.03) nie przywraca obowiązku rozpatrzenia: FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  PARTY `podmiot trzeci` DOES `potwierdzić zgodę` (Date 25 3 2025) `pisemna` AT (Date 25 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: prośba dzień po terminie (3.04) nie jest prośbą z art. 5 ust. 3; petycję rozpatruje się
+-- jak zwykle: nierozpatrzenie do 3.06 to naruszenie, NIE FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 3 4 2025) TRUE AT (Date 3 4 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- fork 11, brak pouczenia w prośbie, brak potwierdzenia.
+-- wykładnia domyślna (skutek od tekstu, bez względu na pouczenie): FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) FALSE AT (Date 10 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- ta sama prośba bez pouczenia, skutek zależy od pouczenia: lapse odnawia obowiązek rozpatrzenia (do 3.06);
+-- 4.06: naruszenie
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wd pouczenie` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) FALSE AT (Date 10 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- z pouczeniem, brak potwierdzenia, ten sam przełącznik włączony: FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wd pouczenie` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: bez wątpliwości albo petycja we własnym interesie: uprawnienia nie ma, zwykłe rozpatrzenie;
+-- nierozpatrzenie do 3.06 to naruszenie
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` FALSE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 4 6 2025)
+
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja bez braków` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 4 6 2025)
+
+-- Obowiązek rozpatrzenia trwa od złożenia także w oknie, w którym adresat może się zwracać (nic w art. 5 ust. 3
+-- go nie zawiesza): rozpatrzenie przed prośbą, przed upływem 30 dni, jest rozpatrzeniem.
+-- oczekiwane: wątpliwość, brak prośby, rozpatrzono 20.03 i zawiadomiono 21.03: FULFILLED, bez naruszenia
+-- (droga z art. 5 ust. 3 nie zamienia rozpatrzenia w naruszenie, gdy okno prośby jeszcze trwa)
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 20 3 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 21 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: prośba 10.03, rozpatrzono 20.03 i zawiadomiono 21.03, brak potwierdzenia: FULFILLED
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 20 3 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 21 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane, ZNANE OGRANICZENIE (NOTES, fork 11): rozpatrzono 20.03 i zawiadomienia jeszcze nie dano, a brak
+-- potwierdzenia kończy sprawę (FULFILLED) 25.03: zawiadomienie z art. 13 ust. 1 przestaje być należne w modelu
+#TRACE `potwierdzenie zgody podmiotu trzeciego` `petycja w interesie podmiotu trzeciego` `bieg 3` TRUE `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `zwrócić się o potwierdzenie zgody` (Date 10 3 2025) TRUE AT (Date 10 3 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 20 3 2025)
+  WAITUNTIL (Date 25 3 2025)
+
+§§ `Art. 6 ust. 2 — petycja w kilku sprawach` AKA `A petition on several matters`
+
+-- oczekiwane: przekazanie 31.03 z zawiadomieniem tego samego dnia, własna część rozpatrzona 2.06, zawiadomienie
+-- pisemne 3.06 przez adresata (jemu należy się część własna): FULFILLED
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `rozpatrzyć petycję w zakresie własnej właściwości` AT (Date 2 6 2025)
+  PARTY `adresat petycji` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 3 6 2025)
+
+-- oczekiwane: ostatni dzień (2.04) na przekazanie i zawiadomienie jest w terminie; własna część rozpatrzona
+-- w ostatnim dniu (3.06): w toku, zostaje zawiadomienie bez terminu
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (Date 2 4 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 2 4 2025)
+  PARTY `adresat petycji` DOES `rozpatrzyć petycję w zakresie własnej właściwości` AT (Date 3 6 2025)
+
+-- oczekiwane: nieprzesłanie do 2.04: naruszenie przez adresata (art. 6 ust. 1 w zw. z ust. 2)
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 3 4 2025)
+
+-- oczekiwane: przekazanie 2.04, zawiadomienie dopiero 3.04 (nie «równocześnie»): naruszenie
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (Date 2 4 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 3 4 2025)
+
+-- oczekiwane: przekazano i zawiadomiono w terminie, ale własna część nierozpatrzona do 3.06: naruszenie
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 31 3 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: zawiadomienie o sposobie załatwienia własnej części musi dać adresat; zawiadomienie przez
+-- podmiot właściwy go nie wypełnia: w toku, zostaje zawiadomienie przez adresata
+#TRACE `przekazanie petycji dotyczącej kilku spraw` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przekazać petycję pozostałym podmiotom właściwym` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `rozpatrzyć petycję w zakresie własnej właściwości` AT (Date 2 6 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 3 6 2025)
+
+-- art. 6 ust. 1 bez zmiany: to samo przekazanie całości
+#TRACE `przekazanie petycji` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `adresat petycji` DOES `przesłać petycję do podmiotu właściwego` AT (Date 31 3 2025)
+  PARTY `adresat petycji` DOES `zawiadomić wnoszącego o przesłaniu` AT (Date 31 3 2025)
+
+§§ `Art. 7 ust. 2 — pouczenie` AKA `The warning in the summons`
+
+-- Wezwanie 4.04 (petycja przesłana 4.04): 14 dni = 18.04. Brak uzupełnienia do 18.04.
+-- oczekiwane, wykładnia domyślna: wezwanie bez pouczenia nadal jest wezwaniem; brak uzupełnienia = «nie będzie rozpatrzona»: FULFILLED
+#TRACE `wezwanie i uzupełnienie` `bieg 3 przesłany` `w celowościowa` `wykładnia dalsza domyślna` AT (Date 4 4 2025) WITH
+  PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (Date 4 4 2025) FALSE AT (Date 4 4 2025)
+  WAITUNTIL (Date 5 7 2025)
+
+-- oczekiwane, skutek zależy od pouczenia, wezwanie BEZ pouczenia: obowiązek rozpatrzenia trwa, od otrzymania
+-- (4.04) do 4.07; 5.07: naruszenie
+#TRACE `wezwanie i uzupełnienie` `bieg 3 przesłany` `w celowościowa` `wd pouczenie` AT (Date 4 4 2025) WITH
+  PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (Date 4 4 2025) FALSE AT (Date 4 4 2025)
+  WAITUNTIL (Date 5 7 2025)
+
+-- oczekiwane, ten sam przełącznik, wezwanie Z pouczeniem: FULFILLED
+#TRACE `wezwanie i uzupełnienie` `bieg 3 przesłany` `w celowościowa` `wd pouczenie` AT (Date 4 4 2025) WITH
+  PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (Date 4 4 2025) TRUE AT (Date 4 4 2025)
+  WAITUNTIL (Date 5 7 2025)
+
+-- oczekiwane: uzupełnienie w ostatnim dniu (18.04) jest w terminie; 3 miesiące od uzupełnienia = 18.07
+#TRACE `wezwanie i uzupełnienie` `bieg 3 przesłany` `w celowościowa` `wykładnia dalsza domyślna` AT (Date 4 4 2025) WITH
+  PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (Date 4 4 2025) FALSE AT (Date 4 4 2025)
+  PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (Date 18 4 2025) AT (Date 18 4 2025)
+  WAITUNTIL (Date 10 7 2025)
+
+-- oczekiwane: uzupełnienie dzień po terminie (19.04) nie liczy się: FULFILLED (nie będzie rozpatrzona)
+#TRACE `wezwanie i uzupełnienie` `bieg 3 przesłany` `w celowościowa` `wykładnia dalsza domyślna` AT (Date 4 4 2025) WITH
+  PARTY `podmiot właściwy` DOES `wezwać do uzupełnienia lub wyjaśnienia` (Date 4 4 2025) TRUE AT (Date 4 4 2025)
+  PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (Date 19 4 2025) AT (Date 19 4 2025)
+  WAITUNTIL (Date 10 7 2025)
+
+§§ `Art. 8 — strona internetowa` AKA `The website`
+
+-- imię i nazwisko: tylko przy zgodzie z art. 4 ust. 3 (fork 16); skan i data zawsze
+#ASSERT `informacja spełnia art. 8 ust. 1` `petycja bez braków` `informacja ze skanem i datą`
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja bez braków` `informacja ze skanem, datą i nazwiskiem`)
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja bez braków` (`Informacja o petycji` OF FALSE, TRUE, FALSE))
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja bez braków` (`Informacja o petycji` OF TRUE, FALSE, FALSE))
+#ASSERT `informacja spełnia art. 8 ust. 1` `petycja ze zgodą na publikację danych` `informacja ze skanem, datą i nazwiskiem`
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na publikację danych` `informacja ze skanem i datą`)
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na publikację danych` (`Informacja o petycji` OF FALSE, TRUE, TRUE))
+#ASSERT NOT (`informacja spełnia art. 8 ust. 1` `petycja ze zgodą na publikację danych` (`Informacja o petycji` OF TRUE, FALSE, TRUE))
+#ASSERT `the information meets art. 8(1)` `petycja bez braków` `informacja ze skanem i datą`
+
+-- oczekiwane: zamieszczono informację zgodną z ust. 1 (zgoda: z nazwiskiem): FULFILLED
+#TRACE `zamieszczenie informacji o petycji` `petycja ze zgodą na publikację danych` AT (Date 3 3 2025) WITH
+  PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja ze skanem, datą i nazwiskiem` AT (Date 5 3 2025)
+
+-- oczekiwane: informacja z nazwiskiem bez zgody nie wypełnia obowiązku: dalej w toku, bez terminu («niezwłocznie»)
+-- nie ma LEST, więc także po latach: w toku
+#TRACE `zamieszczenie informacji o petycji` `petycja bez braków` AT (Date 3 3 2025) WITH
+  PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zamieścić informację o petycji` `informacja ze skanem, datą i nazwiskiem` AT (Date 5 3 2025)
+  WAITUNTIL (Date 1 1 2030)
+
+-- oczekiwane: aktualizacja o zasięgane opinie: FULFILLED; aktualizacja o inne dane nie wypełnia obowiązku
+#TRACE `aktualizacja informacji o petycji` `zasięgane opinie` AT (Date 3 3 2025) WITH
+  PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `zasięgane opinie` AT (Date 10 3 2025)
+
+#TRACE `aktualizacja informacji o petycji` `zasięgane opinie` AT (Date 3 3 2025) WITH
+  PARTY `podmiot rozpatrujący petycję lub urząd go obsługujący` DOES `zaktualizować informację o petycji` `przewidywany termin` AT (Date 10 3 2025)
+
+-- oczekiwane: aktualizację musi wykonać podmiot rozpatrujący lub urząd go obsługujący, nie podmiot wnoszący
+#TRACE `aktualizacja informacji o petycji` `sposób załatwienia petycji` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `zaktualizować informację o petycji` `sposób załatwienia petycji` AT (Date 10 3 2025)
+
+§§ `Art. 11 ust. 3 i 4 — petycja wielokrotna` AKA `The multiple petition`
+
+-- 14 dni od dnia ogłoszenia
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (Date 5 3 2025) `święta 2025` EQUALS Date 19 3 2025
+#ASSERT `last day to supplement after the announcement` (Date 5 3 2025) `święta 2025` EQUALS Date 19 3 2025
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (Date 12 3 2025) `święta 2025` EQUALS Date 26 3 2025
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (Date 8 5 2025) `święta 2025` EQUALS Date 22 5 2025
+-- koniec w Poniedziałek Wielkanocny -> wtorek 22.04; bez listy świąt 21.04
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (Date 7 4 2025) `święta 2025` EQUALS Date 22 4 2025
+#ASSERT `ostatni dzień na uzupełnienie po ogłoszeniu` (Date 7 4 2025) EMPTY EQUALS Date 21 4 2025
+-- okres oczekiwania ogłoszony 10.03 najpóźniej kończy się 10.05 (sobota; bez przesunięcia, fork 6);
+-- 3 miesiące od 10.05 = 10.08 (niedziela) -> poniedziałek 11.08
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (Date 10 3 2025) EQUALS Date 10 5 2025
+#ASSERT `podstawowy termin rozpatrzenia petycji wielokrotnej` (Date 10 5 2025) `święta 2025` EQUALS Date 11 8 2025
+
+-- skutek braków petycji składającej się na petycję wielokrotną: ogłoszenie zamiast wezwania
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` `petycja bez braków` `w literalna` EQUALS `petycja nie ma braków`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `oznaczenie adresata petycji` IS FALSE) `w literalna` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `wskazanie przedmiotu petycji` IS FALSE) `w literalna` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `forma` IS `ustna lub inna`) `w literalna` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `w interesie` IS `podmiotu trzeciego`) `w literalna` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+#ASSERT `what the defects of a component of a multiple petition lead to` (`petycja bez braków` BUT WITH `oznaczenie adresata petycji` IS FALSE) `w literalna` EQUALS `ogłoszenie na stronie internetowej w miejsce wezwania`
+-- art. 7 ust. 1 nadal pozostawia bez rozpatrzenia, także gdy jest też brak z art. 7 ust. 2
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `adres do korespondencji` IS FALSE) `w literalna` EQUALS `pozostawia się bez rozpatrzenia`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `adres do korespondencji` IS FALSE, `oznaczenie adresata petycji` IS FALSE) `w literalna` EQUALS `pozostawia się bez rozpatrzenia`
+-- braki podpisu i e-maila: ust. 3 ich nie wymienia, więc bez zmian
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `w literalna` EQUALS `wezwanie na podstawie art. 64 § 2 KPA`
+#ASSERT `skutek braków formalnych petycji składającej się na petycję wielokrotną` (`petycja bez braków` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `w bez KPA` EQUALS `ustawa o petycjach nie określa skutku`
+
+-- Okres oczekiwania kończy się 10.05.2025; termin rozpatrzenia petycji wielokrotnej: 11.08.2025.
+-- oczekiwane: ogłoszenie 12.03; uzupełnienie w ostatnim dniu (26.03): w toku, rozpatrzyć do 11.08
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (Date 12 3 2025) AT (Date 12 3 2025)
+  PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (Date 26 3 2025) AT (Date 26 3 2025)
+
+-- oczekiwane: nie uzupełniono do 26.03: «pozostawia się bez rozpatrzenia»: FULFILLED, i tak do 2030 (nie ma naruszenia)
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (Date 12 3 2025) AT (Date 12 3 2025)
+  WAITUNTIL (Date 1 1 2030)
+
+-- oczekiwane: uzupełnienie dzień po terminie (27.03) nie liczy się: FULFILLED
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (Date 12 3 2025) AT (Date 12 3 2025)
+  PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (Date 27 3 2025) AT (Date 27 3 2025)
+  WAITUNTIL (Date 1 1 2030)
+
+-- oczekiwane (fork 18): ogłoszenie 8.05, uzupełnienie 22.05, już po okresie oczekiwania (10.05): termin NIE biegnie
+-- na nowo od uzupełnienia (22.08), lecz od okresu oczekiwania: 12.08 to naruszenie
+#TRACE `wezwanie ogłoszone w petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `ogłosić wezwanie do uzupełnienia petycji wielokrotnej` (Date 8 5 2025) AT (Date 8 5 2025)
+  PARTY `podmiot wnoszący petycję` DOES `uzupełnić lub wyjaśnić petycję` (Date 22 5 2025) AT (Date 22 5 2025)
+  WAITUNTIL (Date 12 8 2025)
+
+-- oczekiwane: rozpatrzono 11.08 (ostatni dzień); ust. 4: zawiadomienie z art. 13 ust. 1 NIE wypełnia obowiązku,
+-- zastępuje je ogłoszenie na stronie internetowej: w toku, zostaje ogłoszenie; potem FULFILLED
+#TRACE `rozpatrzenie petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 10 5 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję wielokrotną` AT (Date 11 8 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 12 8 2025)
+
+#TRACE `rozpatrzenie petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 10 5 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję wielokrotną` AT (Date 11 8 2025)
+  PARTY `podmiot właściwy` DOES `ogłosić sposób załatwienia petycji wielokrotnej` AT (Date 12 8 2025)
+
+-- oczekiwane: nierozpatrzenie do 11.08: naruszenie z «USTAWA O PETYCJACH MILCZY: art. 11 ust. 2»
+#TRACE `rozpatrzenie petycji wielokrotnej` (Date 10 5 2025) `święta 2025` AT (Date 10 5 2025) WITH
+  WAITUNTIL (Date 12 8 2025)
+
+§§ `Art. 12 ust. 2 — informacja o pozostawieniu bez rozpatrzenia` AKA `Informing the petitioner`
+
+#ASSERT `informacja spełnia art. 12 ust. 2` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF TRUE, TRUE)
+#ASSERT `the information meets art. 12(2)` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF TRUE, TRUE)
+#ASSERT NOT (`informacja spełnia art. 12 ust. 2` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF TRUE, FALSE))
+#ASSERT NOT (`informacja spełnia art. 12 ust. 2` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF FALSE, TRUE))
+#ASSERT NOT (`informacja spełnia art. 12 ust. 2` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF FALSE, FALSE))
+
+-- oczekiwane: uprawnienie zostało wykonane, informacja pełna: FULFILLED
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (Date 4 3 2025)
+  PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF TRUE, TRUE) AT (Date 4 3 2025)
+
+-- oczekiwane: informacja bez poprzedniego sposobu załatwienia nie wypełnia obowiązku; w toku, bez terminu
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `pozostawić petycję bez rozpatrzenia` AT (Date 4 3 2025)
+  PARTY `podmiot właściwy` DOES `poinformować o pozostawieniu petycji bez rozpatrzenia` (`Informacja o pozostawieniu petycji bez rozpatrzenia` OF TRUE, FALSE) AT (Date 4 3 2025)
+  WAITUNTIL (Date 1 1 2030)
+
+-- oczekiwane: uprawnienie niewykorzystane (MAY bez terminu): w toku; obowiązku informowania nie ma
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE FALSE FALSE AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 1 1 2030)
+
+-- oczekiwane: nowe fakty, więc uprawnienia nie ma: reguła nic nie nakłada (FULFILLED)
+#TRACE `pozostawienie powtórnej petycji bez rozpatrzenia` TRUE TRUE FALSE AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 1 1 2030)
+
+§§ `Art. 13 ust. 1 — forma zawiadomienia` AKA `The form of the notice`
+
+-- oczekiwane: rozpatrzono 3.06; zawiadomienie ustne nie wypełnia obowiązku (w toku); elektroniczne wypełnia (FULFILLED)
+#TRACE `rozpatrzenie petycji` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 3 6 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `ustna lub inna` AT (Date 4 6 2025)
+
+#TRACE `rozpatrzenie petycji` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 3 6 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `za pomocą środków komunikacji elektronicznej` AT (Date 4 6 2025)
+
+-- oczekiwane: zawiadomienie przez kogo innego niż rozpatrujący go nie wypełnia: w toku
+#TRACE `rozpatrzenie petycji` `bieg 3` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 3 6 2025)
+  PARTY `adresat petycji` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 4 6 2025)
+
+§§ `Art. 14 — treść informacji zbiorczej` AKA `Contents of the annual summary`
+
+#ASSERT `zbiorcza informacja spełnia art. 14` (`Zbiorcza informacja o petycjach` OF TRUE, TRUE, TRUE)
+#ASSERT `the summary meets art. 14` (`Zbiorcza informacja o petycjach` OF TRUE, TRUE, TRUE)
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`Zbiorcza informacja o petycjach` OF FALSE, TRUE, TRUE))
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`Zbiorcza informacja o petycjach` OF TRUE, FALSE, TRUE))
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`Zbiorcza informacja o petycjach` OF TRUE, TRUE, FALSE))
+#ASSERT NOT (`zbiorcza informacja spełnia art. 14` (`Zbiorcza informacja o petycjach` OF FALSE, FALSE, FALSE))
+
+-- oczekiwane: informacja pełna w ostatnim dniu (30.06.2026): FULFILLED
+#TRACE `coroczna informacja o petycjach` 2025 `święta 2025` AT (Date 1 1 2026) WITH
+  PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` (`Zbiorcza informacja o petycjach` OF TRUE, TRUE, TRUE) AT (Date 30 6 2026)
+
+-- oczekiwane: informacja bez danych o sposobie załatwienia nie liczy się: po 30.06 naruszenie
+#TRACE `coroczna informacja o petycjach` 2025 `święta 2025` AT (Date 1 1 2026) WITH
+  PARTY `podmiot właściwy` DOES `zamieścić zbiorczą informację` (`Zbiorcza informacja o petycjach` OF TRUE, TRUE, FALSE) AT (Date 15 6 2026)
+  WAITUNTIL (Date 1 7 2026)
+
+§§ `Art. 36 i 37 KPA przez art. 15` AKA `Arts. 36 and 37 KPA through art. 15`
+
+-- art. 36 § 1: wszystkie trzy elementy
+#ASSERT `zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 30 6 2025), TRUE)
+#ASSERT `the notice of delay meets art. 36 § 1 KPA` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 30 6 2025), TRUE)
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`Zawiadomienie o zwłoce` OF FALSE, JUST (Date 30 6 2025), TRUE))
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`Zawiadomienie o zwłoce` OF TRUE, NOTHING, TRUE))
+#ASSERT NOT (`zawiadomienie o zwłoce spełnia art. 36 § 1 KPA` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 30 6 2025), FALSE))
+
+-- art. 37 § 1 i § 3a: termin z art. 10 minął 3.06.2025 (wtorek)
+-- w ostatnim dniu terminu (3.06): przed jego upływem: bez rozpoznania; dzień później: bezczynność
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3` (Date 3 6 2025) NOTHING FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg 3` (Date 4 6 2025) NOTHING FALSE
+#ASSERT `the ponaglenie will be considered` `bieg 3` (Date 4 6 2025) NOTHING FALSE
+-- art. 37 § 1 pkt 1 «ani w terminie wskazanym zgodnie z art. 36 § 1»: nowy termin 30.06
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3` (Date 4 6 2025) (JUST (Date 30 6 2025)) FALSE)
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3` (Date 30 6 2025) (JUST (Date 30 6 2025)) FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg 3` (Date 1 7 2025) (JUST (Date 30 6 2025)) FALSE
+-- pkt 2, przewlekłość: wystarcza po upływie terminu z art. 10, nawet przed nowym terminem
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg 3` (Date 4 6 2025) (JUST (Date 30 6 2025)) TRUE
+-- § 3a przeważa nad przewlekłością: przed upływem terminu z art. 10 ponaglenie bez rozpoznania
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3` (Date 3 6 2025) NOTHING TRUE)
+-- termin z art. 10 ust. 3 (przedłużony do 3.09.2025)
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3 z przeszkodami` (Date 4 6 2025) NOTHING FALSE)
+#ASSERT NOT (`ponaglenie zostanie rozpoznane` `bieg 3 z przeszkodami` (Date 3 9 2025) NOTHING FALSE)
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg 3 z przeszkodami` (Date 4 9 2025) NOTHING FALSE
+
+-- nowy termin 5.06 (wskazany zawiadomieniem), ponaglenie 6.06: po nowym terminie, więc rozpoznane
+#ASSERT `ponaglenie zostanie rozpoznane` `bieg 3` (Date 6 6 2025) (JUST (Date 5 6 2025)) FALSE
+
+-- art. 37 § 4 i § 5: 7 dni od otrzymania; koniec w święto (Boże Ciało 19.06) -> piątek 20.06; w sobotę 19.07 -> poniedziałek 21.07
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (Date 2 6 2025) `święta 2025` EQUALS Date 9 6 2025
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (Date 12 6 2025) `święta 2025` EQUALS Date 20 6 2025
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (Date 12 6 2025) EMPTY EQUALS Date 19 6 2025
+#ASSERT `ostatni dzień na przekazanie ponaglenia` (Date 12 7 2025) `święta 2025` EQUALS Date 21 7 2025
+#ASSERT `last day to pass the ponaglenie on` (Date 2 6 2025) `święta 2025` EQUALS Date 9 6 2025
+#ASSERT `ostatni dzień na rozpatrzenie ponaglenia` (Date 5 6 2025) `święta 2025` EQUALS Date 12 6 2025
+#ASSERT `ostatni dzień na rozpatrzenie ponaglenia` (Date 13 6 2025) `święta 2025` EQUALS Date 20 6 2025
+#ASSERT `ostatni dzień na rozpatrzenie ponaglenia` (Date 6 6 2025) `święta 2025` EQUALS Date 13 6 2025
+#ASSERT `last day to consider the ponaglenie` (Date 5 6 2025) `święta 2025` EQUALS Date 12 6 2025
+
+-- K-1: te same zdarzenia pod dwiema wykładniami. Termin z art. 10 minął 3.06; do 4.06 nikt nic nie zrobił.
+-- oczekiwane, art. 36 i 37 KPA nie stosuje się (domyślnie): naruszenie, «USTAWA O PETYCJACH MILCZY»
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wykładnia dalsza domyślna` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane, art. 36 i 37 KPA się stosują: nie naruszenie, lecz w toku; należne: zawiadomienie o zwłoce (bez
+-- terminu), dalsze rozpatrzenie petycji (bez terminu, art. 36 § 1 i art. 37 § 8) i prawo do ponaglenia
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane: zawiadomienie o zwłoce zgodne z art. 36 § 1 (10.06) wypełnia obowiązek zawiadomienia; zostaje
+-- rozpatrzenie petycji i prawo do ponaglenia
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 30 6 2025), TRUE) AT (Date 10 6 2025)
+
+-- oczekiwane: zawiadomienie bez pouczenia o ponagleniu nie wypełnia obowiązku; w toku, wszystkie trzy należne
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 30 6 2025), FALSE) AT (Date 10 6 2025)
+
+-- oczekiwane: spóźnione rozpatrzenie można zapisać (5.06, po terminie) i zawiadomić (6.06); z zawiadomieniem o
+-- zwłoce (5.06) zostaje tylko prawo do ponaglenia: w toku, a to prawo nie ma końca w wycinku
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 5 6 2025), TRUE) AT (Date 5 6 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 5 6 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 6 6 2025)
+
+-- oczekiwane, brak organu wyższego stopnia: zawiadomienie o zwłoce (4.06) z nowym terminem 5.06; ponaglenie 6.06,
+-- po nowym terminie; organ rozpatruje je w ostatnim dniu (13.06): ponaglenie załatwione, ale petycja jeszcze
+-- nie rozpatrzona (art. 37 § 8: organ «niezwłocznie załatwia sprawę»): w toku, należne rozpatrzenie petycji
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 5 6 2025), TRUE) AT (Date 4 6 2025)
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 6 6 2025) AT (Date 6 6 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć ponaglenie` AT (Date 13 6 2025)
+
+-- oczekiwane: to samo, a potem petycja rozpatrzona i zawiadomienie pisemne 16.06: FULFILLED
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot właściwy` DOES `zawiadomić o zwłoce` (`Zawiadomienie o zwłoce` OF TRUE, JUST (Date 5 6 2025), TRUE) AT (Date 4 6 2025)
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 6 6 2025) AT (Date 6 6 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć ponaglenie` AT (Date 13 6 2025)
+  PARTY `podmiot właściwy` DOES `rozpatrzyć petycję` AT (Date 16 6 2025)
+  PARTY `podmiot właściwy` DOES `zawiadomić o sposobie załatwienia z uzasadnieniem` `pisemna` AT (Date 16 6 2025)
+
+-- oczekiwane: ponaglenie 5.06 (po upływie terminu z art. 10) nierozpatrzone do 12.06 (7 dni): naruszenie
+-- z «KPA MILCZY», art. 37 § 5
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 5 6 2025) AT (Date 5 6 2025)
+  WAITUNTIL (Date 13 6 2025)
+
+-- oczekiwane: ponaglenie w ostatnim dniu terminu (3.06) jest przedwczesne (§ 3a): zdarzenie nie liczy się;
+-- 4.06 w toku, wszystkie trzy należne
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA bez organu wyższego` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 3 6 2025) AT (Date 3 6 2025)
+  WAITUNTIL (Date 4 6 2025)
+
+-- oczekiwane, jest organ wyższego stopnia: ponaglenie 5.06; organ prowadzący przekazuje je w 7 dni (do 12.06),
+-- organ wyższego stopnia rozpatruje w 7 dni od otrzymania (12.06 + 7 = 19.06 święto -> 20.06): ponaglenie
+-- załatwione; w toku, należne: zawiadomienie o zwłoce i rozpatrzenie petycji
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA z organem wyższym` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 5 6 2025) AT (Date 5 6 2025)
+  PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (Date 12 6 2025) AT (Date 12 6 2025)
+  PARTY `organ wyższego stopnia` DOES `rozpatrzyć ponaglenie` AT (Date 20 6 2025)
+
+-- oczekiwane: organ wyższego stopnia nie rozpatrzył do 20.06: naruszenie przez niego (art. 37 § 5)
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA z organem wyższym` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 5 6 2025) AT (Date 5 6 2025)
+  PARTY `podmiot właściwy` DOES `przekazać ponaglenie organowi wyższego stopnia` (Date 12 6 2025) AT (Date 12 6 2025)
+  WAITUNTIL (Date 21 6 2025)
+
+-- oczekiwane: organ prowadzący nie przekazał do 12.06: naruszenie przez niego (art. 37 § 4)
+#TRACE `rozpatrzenie petycji według wykładni` `bieg 3` `wd KPA z organem wyższym` AT (Date 3 3 2025) WITH
+  PARTY `podmiot wnoszący petycję` DOES `wnieść ponaglenie` (Date 5 6 2025) AT (Date 5 6 2025)
+  WAITUNTIL (Date 13 6 2025)
