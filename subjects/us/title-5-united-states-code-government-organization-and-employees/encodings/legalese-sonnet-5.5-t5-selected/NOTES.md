@@ -6,6 +6,7 @@ Encoding `legalese-sonnet-5.5-t5-selected`: a single Sonnet 5.5 agent working al
 No domain expert has read it against the text, and no independent test author has written tests from the text without seeing the encoding.
 How each claim below was checked: statements about what the text says are quotations, checked mechanically by `srcrefs.py check --refs` and `--strict` (0 problems at each at the last run, the output is below);
 every count of assertions is printed by `check.sh`, not typed by hand (the last runs are below);
+every expected value in the tests is worked by hand from the text, except the twelve refusal messages in `t5-tests-s8415a.l4`, which a script generated from the module's own text, so they check that the refusal fires and says that text, not that the text is right (a second script checked that each message names the subsection of its own constructor, for all twelve);
 statements about what `l4 prove` says are copied from its output (below).
 A claim about a published example or about the history of an office is marked as taken from the brief where this encoding cannot check it.
 
@@ -13,6 +14,8 @@ A claim about a published example or about the history of an office is marked as
 
 - **Target: `main`, build 109 or later** (the brief's choice: build 109 is the first `main` build that reads `REFUSE`).
   `check.sh` was run with `L4_MAIN_BUILD=109` and with the newest main build its fetch script found (`1.7.116 (main, e6f53e1, 2026-12-14)`); both are below.
+- **The target departs from the commons encoding guide's section 5**, which says to write no `REFUSE` (it was written for the stable build then).
+  The brief's choice stands: build 109 is the first `main` build that reads `REFUSE`, and the refusals are the point of several of these functions.
 - **Written with** `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)`, sha256 `20f3d0301ba35dc6d21f2c28d34e3a3056cd8598a3edbe44909b2c16c462c606`, with `JL4_LIBRARY_PATH` unset.
 - **Proofs target `unstable`.**
   `l4 prove` reads a section `GIVEN` and `main` does not, so `proofs/t5-proofs.l4` is not a module for `main` and sits in `proofs/`, where `check.sh` does not run it.
@@ -137,7 +140,7 @@ A row marked `assumed` is a choice made by this encoding, not ruled.
 | 63 | 8415(m) | days of unused sick leave are part of total service | 16528 to 16534 | out-of-scope: brief; named by an input (finding 9) | `8415(m) days of unused sick leave` |
 | 64 | 8415(n) | credit under 8411(d) while receiving benefits under chapter 81: 1 percentage point more | 16535 | out-of-scope: brief; named by an input | `8415(n) credit under section 8411(d) …` |
 | 65 | 8415, source credit | | 16536 | inert | |
-| 66 | the sections 8415(b) to (n) cite (8412, 8413, 8425, 2109, 8411(b)(6), 8411(d), 8422(g), 8331(3)(H), chapter 81) | | various | out-of-scope: only 8412(d)(1), (e), (g) and 8413(b) and the section numbers appear in the names of the inputs | |
+| 66 | the sections 8415(b) to (n) cite (8412, 8413, 8425, 2109, 8411(b)(6), 8411(d), 8422(g), 8331(3)(H), chapter 81) | | various | out-of-scope: the section numbers that (b) to (n) cite appear in the names of the inputs and nowhere else | |
 | 67 | 8401(3), "average pay" | the largest annual rate resulting from averaging an employee's or Member's rates of basic pay over any 3 consecutive years of service | 16044 | out-of-scope: an input | `average pay in dollars a year` |
 | 68 | 8411(a)(1), total service | the full years and twelfth parts thereof, excluding the fractional part of a month | 16197 | encoded | `Total service`, `8411(a)(1) total service in years` |
 | 69 | 8331, heading | "Definitions" | 14622 | inert | |
@@ -148,8 +151,8 @@ A row marked `assumed` is a choice made by this encoding, not ruled.
 | 74 | 8331(1)(D) | a temporary Congressional employee appointed at an annual rate of pay, who gives notice | 14628 | out-of-scope: brief | |
 | 75 | 8331(1)(E), "a United States Commissioner" | the person | 14629 | out-of-scope: the seat is a Commissioner, so no input asks | |
 | 76 | 8331(1)(E), "whose total pay for services performed as Commissioner is not less than $3,000" | the pay test | 14629 | encoded | `8331(1)(E) the total pay is not less than $3,000` |
-| 77 | 8331(1)(E), "in each of the last 3 consecutive calendar years" | the three years | 14629 | encoded | the record `Commissioner's pay in the last 3 calendar years`; fork F21 |
-| 78 | 8331(1)(E), "ending after December 31, 1954" | the cut-off | 14629 | encoded | `8331(1)(E) the last 3 consecutive calendar years end after December 31, 1954`; fork F22 |
+| 77 | 8331(1)(E), "in each of the last 3 consecutive calendar years" | the three years | 14629 | encoded | the record `Commissioner's pay in the last 3 calendar years`; forks F19 and F21 |
+| 78 | 8331(1)(E), "ending after December 31, 1954" | the cut-off | 14629 | encoded | `8331(1)(E) the last 3 consecutive calendar years end after December 31, 1954`; fork F20 |
 | 79 | 8331(1)(F) | an individual employed by a county committee under section 590h(b) of title 16 | 14630 | out-of-scope: brief | |
 | 80 | 8331(1)(G) | an individual first employed by the government of the District of Columbia before October 1, 1987 | 14631 | out-of-scope: brief | |
 | 81 | 8331(1)(H) | an individual employed by Gallaudet College | 14632 | out-of-scope: brief | |
@@ -180,10 +183,10 @@ Where the reading is an input, the column "Input" names it, and every test file 
 | F4 | 5303(a) | The percentage is taken from the index levels as given, unrounded | The text names the ECI for two base quarters, so the percentage is worked out from the two levels. It says nothing about rounding the levels or a published percentage change; this encoding does neither | line 7433 | not an input | the tests' use of 207.5 over 200 and of 100.15 over 100 |
 | F5 | 5303(a) | Which two years | For January of Y, "the preceding calendar year" is Y-1, so "the year before the preceding calendar year" is Y-2 (the later quarter) and "the second year before" it is Y-3 (the earlier). The base quarter of a year ends on September 30 of that year (5302(3)). The function refuses readings for other years | lines 7433 and 7423 | the record field `calendar year of the base quarter` | tests, for 2030 and 2031, and three wrong-year cases and three cases of a level that is not an index level |
 | F6 | 5303(a) | A plan under 5303(b) | Whether one is in effect is a fact the person states; where it is, the function refuses: the plan, not (a), sets the rate | line 7437 | `a plan under subsection (b) is in effect for the year` | tests, both values |
-| F7 | 6303(a) | A leave year of 27 full biweekly pay periods | The text gives a rate for each pay period and no annual figure, so the year is the sum: 13.5, 20.75 and 27 days. It is not capped at the 26-period totals of 13, 20 and 26 | lines 11416 to 11418 | `the number of full biweekly pay periods in the leave year` | tests, 25, 26, 27 periods |
+| F7 | 6303(a) | A leave year of 27 full biweekly pay periods | The text gives a rate for each pay period and no annual figure, so the year is the sum: 13.5, 20.75 and 27 days. It is not capped at the 26-period totals of 13, 20 and 26 | lines 11416 to 11418 | fixed reading (the count of periods is the input, the reading is not) | tests, 25, 26, 27 periods |
 | F8 | 6303(a) | A pay period that is not full | The text speaks only of "each full biweekly pay period", so a pay period that is not full accrues nothing under (a); the input is a count of full periods, and 6302(b) says when a period is full (finding 5) | lines 11416 to 11418, 11406 | the count | not tested: it is a reading of the input |
 | F9 | 6303(a) | Whole or fractional years of service | Years may be fractions. Every threshold in the text (3 and 15) is a whole number, so the choice cannot change which paragraph applies | lines 11416 to 11418 | `years of service credited` | tests at 2.99, 35/12, 3, 14.99, 179/12, 15 |
-| F10 | 6303(a)(B) | "that service": all the active military service, or only the part in a war or campaign | Only the part that meets (B) counts under (B) alone; (A) and (C) open all of it. The other reading (any qualifying service opens all of it) is not encoded: it would make the "years of that service" input a yes or no | line 11419 and 11423 | `years of that service performed in the armed forces during a war, or …` | tests |
+| F10 | 6303(a)(B) | "that service": all the active military service, or only the part in a war or campaign | Only the part that meets (B) counts under (B) alone; (A) and (C) open all of it. The other reading (any qualifying service opens all of it) is not encoded: it would make the "years of that service" input a yes or no | line 11419 and 11423 | fixed reading (the years are the input, the reading is not) | tests |
 | F11 | 6303(a)(B) | "in a war, or in a campaign or expedition for which a campaign badge has been authorized": one number or two | One number: the two alternatives overlap in time, and two counts would invite counting a year twice. The name keeps the text's " or " for that reason | line 11423 | the same | not tested |
 | F12 | 6303(a)(C) | "on November 30, 1964, he was employed … and thereafter … without a break in service of more than 30 days" | Whether he was employed that day is a yes or no, and the longest break since is a number of days: a break of 30 days is not "more than 30 days", and one of 31 is. No `DATE` is used | line 11424 | two fields of `Service history for annual leave` | tests at 29, 30, 31 days |
 | F13 | 6303(a) | A change of band during the leave year | The years of service are one number for the whole year. 6303(c) says when a change takes effect and is not encoded | lines 11416 to 11418, 11427 | not an input | not tested |
@@ -194,9 +197,17 @@ Where the reading is an input, the column "Input" names it, and every test file 
 | F18 | 8415(a) | Which other provision applies, and what it does to the answer | The person names one provision, and the function refuses, naming it. It refuses even for provisions that change what total service or average pay means ((g), (k), (m)) and not the percentage, because the brief says to. (d) is not a choice: it sends a Member or Congressional employee who is a revised annuity employee back to (a), so such a person names none | lines 16480 to 16535 | `Provision of section 8415 other than subsection (a)` | tests, every provision |
 | F19 | 8331(1)(E) | What "the last 3 consecutive calendar years" are last before | The text does not say. An input, `the last of the 3 calendar years` (for example the year the Commissioner's service ended, or the latest completed year when the question is asked) | line 14629 | the record field | tests, anchors 1953 to 1960 |
 | F20 | 8331(1)(E) | "ending after December 31, 1954": of each of the 3 years, or of the period | An input. TRUE (the brief's expected answers): each year must end after that day, so the first of the three must be 1955 or later. FALSE: the period must end after it, which only the last year decides, so 1954 to 1956 would qualify | line 14629 | `ending after December 31, 1954 is tested on each of the 3 calendar years` | tests, both values at anchors 1953 to 1957 |
-| F21 | 8331(1)(E) | A calendar year as a number, not a date | A calendar year ends on December 31 of its number, so it ends after December 31, 1954 when the number is above 1954. `l4 prove` does not read dates, so a number lets the proofs run. This is not a date rewritten to get a proof: `t5-tests-s8331e.l4` checks it against `DATE_FROM_DMY 31 12 N` for 1953 to 1958 | line 14629 | not an input | tests |
+| F21 | 8331(1)(E) | A calendar year as a number, not a date | The text's unit is the calendar year, and the brief asks for that year as an input: a whole number such as 1957. A calendar year ends on December 31 of its number, so it ends after December 31, 1954 when the number is above 1954. The common brief says not to rewrite a date as a number to get a proof; this is a year, not a date, and a side effect is that obligation 4 is in the fragment `l4 prove` reads (it does not read dates). `t5-tests-s8331e.l4` checks the number against `DATE_FROM_DMY 31 12 N` for 1953 to 1958 | line 14629 | fixed reading, not an input | tests |
 | F22 | 8331(1)(E) | "total pay for services performed as Commissioner" | Pay for services as Commissioner only, in dollars and cents; pay for another capacity is not counted. $3,000 exactly is "not less than $3,000" | line 14629 | three fields | tests at 2,999.99, 3,000, 3,000.01 in each year |
 | F23 | 8331(1) | The exclusions "but does not include" (i) to (xii) | One input says whether any clause applies; when one does, the person is not an employee. The seat's question is "under (E)", and a person who is an employee under another paragraph is not asked | lines 14637 to 14649 | `one of the clauses (i) to (xii) of paragraph (1) applies to me` | tests |
+
+Which forks are inputs, and which are fixed readings:
+
+- **Reading inputs, both values tested:** F1 (the tie), F2 (`(if at all)`), F20 (`ending after December 31, 1954`).
+- **Other inputs that answer the fork, tested at several values:** F19 (the last of the 3 years, 1953 to 1960), F6 (a plan under (b): both values), F18 (every provision, and none), F23 (a clause of (i) to (xii) applies: both values).
+- **Fixed readings, not inputs:** F3, F4, F5, F7, F8, F9, F10, F11, F13, F14, F15, F16, F17, F21, F22.
+  F12 is a fixed reading whose facts are two inputs, tested at 29, 30 and 31 days.
+  Where the reading matters, a test shows what the other reading would have given (F3), or the register names it and nothing tests it (F7, F10).
 
 ## Answer tables
 
@@ -253,14 +264,16 @@ Where the reading is an input, the column "Input" names it, and every test file 
    The brief limits the unit to 6303(a), so they are not encoded here, and the leave functions do not refuse for them.
 7. **A leave year with a 27th pay period gives more than the 26-period totals** (F7): 20.75 days from 3 to under 15 years, not 20.
 8. **The text of 8415(a) does not say whether the annuity is a yearly amount** (F16); the unit comes from 8401(3).
-9. **The brief's headline annuity holds only where no other provision applies, and one that applies to most retirees may.**
+9. **The brief's headline annuity holds only where no other provision applies, and some of them are not limited to special categories of retirees.**
    The example of $20,500 on average pay of $100,000 and 20.5 years is 1 percent times average pay times service.
    If the retiree is at least 62 and has at least 20 years of service and retires entitled to an annuity under 8412, 8415(i) (lines 16503 to 16507) makes it 1.1 percent, which would give $22,550; this encoding refuses in that case.
+   (i) is not drawn by category: it lists the categories it does not apply to (a Congressional employee, a military technician (dual status), a law enforcement officer, a member of the Supreme Court Police, a firefighter, a nuclear materials courier, an air traffic controller, a customs and border protection officer), and applies to an employee who retires entitled to an annuity under 8412 at 62 with 20 years and is in none of them.
    8415(m) (lines 16529 to 16534) adds to total service the days of unused sick leave, at 100 percent where the separation is after December 31, 2013 (line 16534); this encoding refuses for it too, though it changes what "total service" means and not the formula.
    (d) (line 16483) sends a revised annuity employee who is a Member or a Congressional employee back to (a), so (b) and (c) do not apply to such a person.
 10. **The text has a defect at 8415(i)(2):** the source marks it "[Footnote: 1 So in original. Probably should be followed by a period.]" (line 16507).
     The list of employees to whom (i) does not apply ends there without a period, so where it ends is marked by the converter and not by the text.
 11. **`BUT WITH` and a section `GIVEN` are not read by `main` (builds 109 and 116),** so the tests build every record field by field, and the proofs sit in a file `main` is never asked to read.
+    Measured 2026-12-17 on both builds: `BUT WITH` stops at "unexpected WITH", and a section `GIVEN` followed by two rules stops at "unexpected GIVEN" (the same as `dialects.md`, probe 08).
 12. **`l4 prove` does not read `REFUSE`.**
     A rule with a refusal anywhere in it is "unknown (out of fragment: this kind of expression)" even for inputs that do not reach the refusal (further check B below), so each unit has a pure core that is proved and a wrapper that refuses; the wrapper is tested with `#ASSERT REFUSED`.
     The same page says it does not read `STRING`, `DATE`, `LIST` or `MAYBE`, and that is why a calendar year is a number (F21).
@@ -341,17 +354,17 @@ checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac
 Exit status 0.
 In both runs every module has the same four counts on the main build as on the unstable build.
 `check.sh` does not see a different `#TRACE` outcome; no module here has a `#TRACE`, because no regulative rule is encoded.
-No module's output has a `DiagnosticSeverity_Error` or `_Warning`, and none has an "Unknown annotation", "is at the end of the file" or "follows code on its line" message (scanned by hand with `l4 run` on each).
-`encoding.json` holds the `checked_with` rows that `check.sh` wrote: the writer build, and main 109 and main 116.
+No module's output has a `DiagnosticSeverity_Error` or `_Warning`, and none has an "Unknown annotation", "is at the end of the file" or "follows code on its line" message (scanned with `l4 run` on each, after the last edit).
+`encoding.json` holds the `checked_with` rows that `check.sh` wrote: the writer build, and main 109 and main 116, each with the `modules_sha256` of the modules as they were at the last run.
 No assertion is expected to fail, and none is.
 
-**`srcrefs.py`:**
+**`srcrefs.py`** (the seat's `@ref`s carry locators and quote their lines, as every other `@ref` does):
 
 ```
 $ python3 -I srcrefs.py check --refs ../../registers/source-bundle/usc05.txt *.l4
-srcrefs check: 90 src: lines, 31 runs, 39 locators, 0 problems
+srcrefs check: 105 src: lines, 37 runs, 45 locators, 0 problems
 $ python3 -I srcrefs.py check --strict ../../registers/source-bundle/usc05.txt *.l4
-srcrefs check: 90 src: lines, 31 runs, 39 locators, 0 problems
+srcrefs check: 105 src: lines, 37 runs, 45 locators, 0 problems
 ```
 
 **`l4 prove`** (`L4=<unstable build> proofs/prove.sh`; the exit status is 2 because of obligation 5):
