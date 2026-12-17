@@ -104,7 +104,9 @@ In practice:
 
 ## 5. Writing L4 that the stable binary accepts
 
-- **No `REFUSE`, `#ASSERT REFUSED` or `BECAUSE`** (except `LEST BREACH … BECAUSE`, which is accepted). For a case outside the encoding, return an explicit "not covered" value, either a constructor or `NOTHING`, and assert it.
+- **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
+  An encoding that uses them runs `check.sh` with `L4_MAIN_BUILD=109` (and no `L4_MAIN`) as well as with the newest `main`, and says in `NOTES.md` that its target is build 109 or later.
+  An encoding that must run on an earlier build returns an explicit "not covered" value instead, either a constructor or `NOTHING`, and asserts it.
 - **Parenthesise every `NOT`.** `NOT a AND b` parses as `NOT (a AND b)`.
 - **Keep each `#ASSERT` on one line.** A continuation line is rejected.
 - **Bracket arithmetic that crosses a line break.** `x DIVIDED BY w` at the end of a line, followed by `TIMES 100` on the next, divides by `w × 100`. Chained `MINUS` is left-associative.
