@@ -37,6 +37,7 @@ Deposited 2026-12-17 as source text only (no encoding yet), from the OLRC USLM X
 **Statute text deposited**:
 
 - `registers/source-bundle/usc05.txt` -- the whole of Title 5 (Government Organization and Employees): 1,163 sections (34 of them repealed, transferred or renumbered and shown in brackets), 3,444,006 characters; sha256 of the download `75bc9334ea0d1723398e4ca5568d45ebc1bb7b14726714db1ac6be1fd7885b64`; sha256 of the text `79da69409fa6f42aabdfc0e8d0d275e07868f7065006979a8cd5037cf626936e`.
+- `registers/source-bundle/usc05-notes.txt` -- ten editorial and statutory notes of Title 5, each whole, copied from the same XML (under 5 U.S.C. 3307, 5301, 5303 and 8331); `usc05.txt` omits every note; 93,304 characters; sha256 of the text `f9841fcc70605d3715db64b952da073f8deef8d8ed6f1e12b0389bbcbbcf959e`.
 
 The OLRC publishes the Appendix to Title 5 as a separate file (`xml_usc05a`); it is not part of this deposit.
 

@@ -22,7 +22,7 @@ English is the only authoritative language. Congress enacts statutes only in Eng
 Requests identified themselves as `legalese-commons-source-fetcher/1.0 (+https://github.com/legalese/commons)`, at least 2 seconds apart.
 
 - **https://uscode.house.gov/robots.txt** (read 2026-12-17): two lines, `User-agent: Slurp` / `Disallow: /`. Nothing restricts any other client.
-- **https://uscode.house.gov/download.html** (read 2026-12-17): "Current Release Point / Public Law 119-154" ("All files are current through Public Law 119-154 (December 2, 2026)"). It offers each title as USLM XML, XHTML, PCC and PDF. The title's XML metadata says `is-positive-law: yes`. The release point deposited here, Public Law 119-142, is an earlier one, listed on https://uscode.house.gov/priorreleasepoints.html as "Public Law 119-142 (November 10, 2026), affecting titles 11, 26, 42", and its zip was downloaded from the URL below.
+- **https://uscode.house.gov/download.html** (read 2026-12-17): "Current Release Point / Public Law 119-154" ("All files are current through Public Law 119-154 (December 2, 2026)"). It offers each title as USLM XML, XHTML, PCC and PDF. The title's XML metadata says `is-positive-law: yes`. The release point deposited here, Public Law 119-142, is an earlier one, listed on https://uscode.house.gov/priorreleasepoints.html as "Public Law 119-142 (November 10, 2026), affecting titles 11, 26, 42", and its zip was downloaded from the URL below. Titles 4 and 5 did not change after it, on the OLRC's own lists: download.html marks only Titles 16 and 34 as changed in Public Law 119-154 ("Titles in bold have been changed since the last release point"), and priorreleasepoints.html lists Public Law 119-149 (November 23, 2026) as affecting titles 16, 19, 28, 31, 38 and 42. That is read from those two lists, not from a comparison of the files.
 - **https://uscode.house.gov/about_code.html** (read 2026-12-17): "Under 1 U.S.C. 204, the matter set forth in a main edition of the Code (together with its current supplement) establishes the law prima facie, except that the text of titles enacted into positive law is legal evidence of the law."
 - **https://www.govinfo.gov/about/policies** (read 2026-12-17), "Public Domain & Copyright Notice", quoted in part (the notice goes on, to advise consulting the originating agency before reprinting a publication and to ask for customary credit where permission is granted), verbatim:
 
@@ -36,7 +36,8 @@ Deposited 2026-12-17 as source text only (no encoding yet), from the OLRC USLM X
 
 **Statute text deposited**:
 
-- `registers/source-bundle/usc05.txt` -- the whole of Title 5 (Government Organization and Employees): 1,163 sections (34 of them repealed, transferred or renumbered and shown in brackets), 3,444,025 characters; sha256 of the download `75bc9334ea0d1723398e4ca5568d45ebc1bb7b14726714db1ac6be1fd7885b64`; sha256 of the text `1987c14543e6cc4c6eb2d089f720a7f57e43709fc5406f413ad44ecf363fa979`.
+- `registers/source-bundle/usc05.txt` -- the whole of Title 5 (Government Organization and Employees): 1,163 sections (34 of them repealed, transferred or renumbered and shown in brackets), 3,444,006 characters; sha256 of the download `75bc9334ea0d1723398e4ca5568d45ebc1bb7b14726714db1ac6be1fd7885b64`; sha256 of the text `79da69409fa6f42aabdfc0e8d0d275e07868f7065006979a8cd5037cf626936e`.
+- `registers/source-bundle/usc05-notes.txt` -- ten editorial and statutory notes of Title 5, each whole, copied from the same XML (under 5 U.S.C. 3307, 5301, 5303 and 8331); `usc05.txt` omits every note; 93,304 characters; sha256 of the text `f9841fcc70605d3715db64b952da073f8deef8d8ed6f1e12b0389bbcbbcf959e`.
 
 The OLRC publishes the Appendix to Title 5 as a separate file (`xml_usc05a`); it is not part of this deposit.
 

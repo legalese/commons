@@ -2,7 +2,7 @@
 
 Encoding `legalese-sonnet-5.5-t5-selected`: a single Sonnet 5.5 agent working alone from the brief, 2026-12-17.
 
-**Status: draft, written 2026-12-17 and revised the same day after an independent test pass and an adversarial review.**
+**Status: draft, written 2026-12-17, revised the same day after an independent test pass and an adversarial review, and revised again to read the statutory notes for application dates, elections and overrides (findings 18 to 21).**
 No domain expert has read it against the text.
 An independent test author wrote `t5-test-independent.l4` (206 assertions) from the text before opening the encoding; all 206 pass, and the three gaps it found are closed (section "Independent tests" and the findings below).
 A reviewer found seven things, none a wrong number for an input in the domain; each is dealt with (findings 13 to 17 and the changed forks).
@@ -10,21 +10,29 @@ A choice of reading that this revision made is marked "decided by Claude 2026-12
 How each claim below was checked: statements about what the text says are quotations, checked mechanically by `srcrefs.py check --refs` and `--strict` (0 problems at each at the last run, the output is below);
 every count of assertions is printed by `check.sh`, not typed by hand (the last runs are below);
 every expected value in the tests is worked by hand from the text, except the twelve refusal messages in `t5-tests-s8415a.l4`, which a script generated from the module's own text, so they check that the refusal fires and says that text, not that the text is right (a second script checked that each message names the subsection of its own constructor, for all twelve);
+likewise the messages of the refusals that rest on the notes (findings 18 and 19) were generated from one table that also wrote the rules, so those tests check that the refusal fires for its year or facts and says that text, not that the reading of the note is right;
 statements about what `l4 prove` says are copied from its output (below).
 A claim about a published example or about the history of an office is marked as taken from the brief where this encoding cannot check it.
 
 ## Target and tools
 
 - **Target: `main`, build 109 or later** (the brief's choice: build 109 is the first `main` build that reads `REFUSE`).
-  `check.sh` was run with `L4_MAIN_BUILD=109` and with the newest main build its fetch script found (`1.7.116 (main, e6f53e1, 2026-12-14)`); both are below.
+  `check.sh` was run with `L4_MAIN_BUILD=109` and with the newest main build its fetch script found (`1.7.117 (main, d5d1d05, 2026-12-17)`); both are below.
+  The revision that read the notes was written and run with the `l4` on `PATH`, a `dev` build.
 - **The target departs from the commons encoding guide's section 5**, which says to write no `REFUSE` (it was written for the stable build then).
   The brief's choice stands: build 109 is the first `main` build that reads `REFUSE`, and the refusals are the point of several of these functions.
 - **Written with** `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)`, sha256 `20f3d0301ba35dc6d21f2c28d34e3a3056cd8598a3edbe44909b2c16c462c606`, with `JL4_LIBRARY_PATH` unset.
 - **Proofs target `unstable`.**
   `l4 prove` reads a section `GIVEN` and `main` does not, so `proofs/t5-proofs.l4` is not a module for `main` and sits in `proofs/`, where `check.sh` does not run it.
-- **Edition encoded:** 5 U.S.C. as in force at the OLRC release point Public Law 119-142 (current through 2026-11-10), the deposited file `registers/source-bundle/usc05.txt` (sha256 `1987c14543e6cc4c6eb2d089f720a7f57e43709fc5406f413ad44ecf363fa979`).
+- **Edition encoded:** 5 U.S.C. as in force at the OLRC release point Public Law 119-142 (current through 2026-11-10), the deposited file `registers/source-bundle/usc05.txt` (sha256 `79da69409fa6f42aabdfc0e8d0d275e07868f7065006979a8cd5037cf626936e`).
   Title 5 is enacted into positive law, so its text is legal evidence of the law (1 U.S.C. 204, as the deposit's header says).
   No earlier or later version is encoded.
+- **The section-text deposit omits notes.**
+  `usc05.txt` keeps section text and source credits only: no editorial or statutory note, and application dates, elections and transition rules live in the notes.
+  The notes this encoding relies on are copied, each whole, from the same XML into `registers/source-bundle/usc05-notes.txt` (`usc05-notes.meta.json` says which), and the rules quote them as `src:usc05-notes:N`.
+  **Read** (2026-12-17, from release point 119-142): the statutory notes under 5303 and its amendments note; the effective-date note under 5301; the effective-date notes under 5302, 6303 and 8415, and the other two statutory notes under 8415; the 2007 effective-date and transition note under 3307; under 8331 the chapter 84 election note, the 1997 open enrollment note, the definition of covered service in the temporary contribution adjustment note, and the police retirement notes searched for annuity rules.
+  **Not read:** the other notes under 8331 (so whether any bears on 8331(1)(E) is not checked), and the notes under 8401 and 8411; 8463 has none.
+  A law that the notes do not set out is not caught.
 - **Quotations:** every `-- src:N | …` line is a slice of line N of that file, and `@ref` locators name the lines they rest on.
   The file renders `[Table]` blocks and loose text in its own way (its header says how); none of the four provisions encoded has a table, and the one in 8415(k)(3) (lines 16513 to 16520) is not encoded.
 
@@ -61,12 +69,13 @@ The last function of each module (the last two, in the 8415 module) adds the ref
 This split is forced by the solver: `l4 prove` reads neither `REFUSE` nor `STRING`, `LIST`, `MAYBE` or `DATE` (finding 12), so a rule that is to be proved cannot contain a refusal.
 
 - **5303(a):** the percentage by which the rates of basic pay rise in January of year Y.
+  It refuses for the Januaries the notes take out of the formula (finding 18): every January before 1992, 1992 to 1997, 1999 to 2006, 2008 to 2013, 2019 and 2020.
   Inputs: the two ECI index levels (a record carrying the calendar year of each base quarter), whether a plan under 5303(b) is in effect, and the two readings of the text, each with three values (F1, F2).
   Not encoded: the effective date of the increase, 5303(b) as machinery, 5303(c) to (g).
 - **6303(a):** the days of annual leave for one full biweekly pay period, and for N such periods (a whole leave year, or a count that stops short of the year's last period: F24), and the years of service that count.
   Not encoded: 6303(b) to (f), and what makes service creditable under 8332 (an input).
 - **8415(a):** 1 percent of average pay times total service, in dollars a year.
-  The person states the facts that the subsections (b) to (n) turn on (26 inputs: years of Member or Congressional service, age at separation, months of credit, and so on).
+  The person states the facts that the subsections (b) to (n) turn on (26 inputs: years of Member or Congressional service, age at separation, months of credit, and so on), and five more that rest on the notes: an election out of the Civil Service Retirement System (three inputs), and the customs and border protection officer's election and effective-date status (two).
   The function says which of them, if any, takes the annuity away from (a), and refuses, naming it and what it provides; where one sends the annuity back to (a) (a Member with 4 years of Member service, under (b)), it answers.
   Not encoded: what any of (b) to (n) provides.
 - **8331(1)(E):** whether a Commissioner whose pay in each of three consecutive calendar years is given is an employee under (E).
@@ -174,6 +183,10 @@ Rows 52 to 64 are `encoded` for the condition that brings a subsection in and th
 | 90 | 8401(11)(A), chapter 84 "employee" | refers to subparagraph (E) of 8331(1) | 16056 | out-of-scope: it refers to (E); (E) does not refer to it | |
 | 91 | 8461, "Authority of the Office of Personnel Management" | the whole section: (a) to (n) | 17723 to 17769 | out-of-scope: it does not bear on 8331(1)(E) (finding 1) | |
 | 92 | 8463, "Rate of benefits" | each annuity is stated as an annual amount, one-twelfth of which, rounded to the next lower dollar, is the monthly rate | 17813 to 17814 | encoded | `8463 the monthly rate in dollars`; settles F16 and part of F17 |
+| 93 | 5303, statutory notes (omitted from the section text): the 1990 Act's effective date; the appropriations Acts' percentages; Pub. L. 101-509, § 633(a)(1); Pub. L. 111-242, § 147(b) | the Januaries for which subsection (a) as it stands does not give the adjustment | usc05-notes 14 to 118, 475 | encoded | the year refusals of `5303(a) the percentage by which my rates of basic pay rise`; forks F26 |
+| 94 | 8331 note: Pub. L. 99-335, § 302(a), elections under § 301 | the annuity of an elector: a sum of a CSRS and a FERS benefit | usc05-notes 271 to 324 | encoded | `302(a) the annuity of an electing person is the sum of two benefits`, `302(a)(12) the electing person was a reemployed annuitant whose annuity continued` |
+| 95 | 8331 note: Pub. L. 105-61, § 642, the 1997 open enrollment | a later election out of the Civil Service Retirement System | usc05-notes 373 | encoded | a refusal; fork F27 |
+| 96 | 3307 note: Pub. L. 110-161, § 535(e)(2)(C) and (3) | the incumbent customs and border protection officer's minimum annuity, and the election to be treated as before | usc05-notes 196 to 212 | encoded | `535(e)(2)(C) the minimum annuity of an incumbent customs and border protection officer applies`, the exclusion in `8415(i) takes the annuity away from subsection (a)`; fork F28 |
 
 **Row counts by disposition (counted by script on this table):** see "What the checks print", below.
 
@@ -202,20 +215,24 @@ Where the reading is an input, the column "Input" names it, and every test file 
 | F15 | 8415(a) | How total service is counted in years and months | As 8411(a)(1) says: the full years and twelfth parts of a year, with the fractional part of a month left out. The input is a whole number of full years and a number of further months, from 0 up to but not including 12, and a fraction of a month in that number is dropped | line 16197 | `Total service` | tests at 20 y 6 m, 20 y 6.9 m, 20 y 11 m, 20 y 11.99 m |
 | F16 | 8415(a) | The unit of the annuity | Dollars a year. Settled by the text: 8463 says "Each annuity payable from the Fund is stated as an annual amount, one-twelfth of which, rounded to the next lower dollar, constitutes the monthly rate" (line 17814), and average pay is "the largest annual rate" (8401(3), line 16044). The monthly rate on $20,500 is $1,708 (`8463 the monthly rate in dollars`) | lines 17813 to 17814, 16044 | not an input | tests |
 | F17 | 8415(a) | Rounding of dollars | None in the annual amount, which agrees with 8463: the next lower dollar is taken only of the monthly rate. Whether another provision rounds the annuity further was not read | lines 16480, 17814 | not an input | tests at 100,000 times 251/12 years, and the monthly rate at 11.99, 12, 20,507.99, 20,508 |
-| F18 | 8415(a) | Which other provision applies, and what it does to the answer | The person states the facts, and the function decides (decided by Claude 2026-12-17, pending Meng's review; an earlier version asked the person to name the subsection, and refused where the subsection sent the annuity back to (a)). (b) and (c) take over at 5 years of service as a Member or Congressional employee, for one who is not a revised annuity employee ((d) sends such a person back to (a)). (f) at 5 years of service as an air traffic controller or supervisor, for one retiring under 8412(a). (h) when the annuity begins at least one full month before the 62nd anniversary and (h)(2)(A) does not exempt. (i) at 62 years of age and 20 years of total service, retiring entitled under 8412, in none of the eight categories it excludes. (n) at 2 months of credit. (e), (g), (j), (k), (l) on the fact alone, and (m) on an immediate annuity with some unused sick leave. Where one takes over the function refuses, naming it and saying what it provides, though for (g), (k) and (m), which change what average pay or total service means, and for (g)(1)(B), which also scales the benefit, nothing is computed; where more than one does, the first in the order of the section | lines 16480 to 16535 | the 26 fields of `Facts bearing on section 8415 other than subsection (a)` | tests, every subsection at, below and above its threshold, and each of the eight exclusions of (i) alone |
+| F18 | 8415(a) | Which other provision applies, and what it does to the answer | The person states the facts, and the function decides (decided by Claude 2026-12-17, pending Meng's review; an earlier version asked the person to name the subsection, and refused where the subsection sent the annuity back to (a)). (b) and (c) take over at 5 years of service as a Member or Congressional employee, for one who is not a revised annuity employee ((d) sends such a person back to (a)). (f) at 5 years of service as an air traffic controller or supervisor, for one retiring under 8412(a). (h) when the annuity begins at least one full month before the 62nd anniversary and (h)(2)(A) does not exempt. (i) at 62 years of age and 20 years of total service, retiring entitled under 8412, in none of the eight categories it excludes. (n) at 2 months of credit. (e), (g), (j), (k), (l) on the fact alone, and (m) on an immediate annuity with some unused sick leave. Where one takes over the function refuses, naming it and saying what it provides, though for (g), (k) and (m), which change what average pay or total service means, and for (g)(1)(B), which also scales the benefit, nothing is computed; where more than one does, the first in the order of the section | lines 16480 to 16535 | the 26 fields, of the record `Facts bearing on section 8415 other than subsection (a)`, that bear on (b) to (n) | tests, every subsection at, below and above its threshold, and each of the eight exclusions of (i) alone |
 | F19 | 8331(1)(E) | What "the last 3 consecutive calendar years" are last before | The text does not say. An input, `the last of the 3 calendar years` (for example the year the Commissioner's service ended, or the latest completed year when the question is asked) | line 14629 | the record field | tests, anchors 1953 to 1960 |
 | F20 | 8331(1)(E) | "ending after December 31, 1954": of each of the 3 years, or of the period | An input. TRUE (the brief's expected answers): each year must end after that day, so the first of the three must be 1955 or later. FALSE: the period must end after it, which only the last year decides, so 1954 to 1956 would qualify | line 14629 | `ending after December 31, 1954 is tested on each of the 3 calendar years` | tests, both values at anchors 1953 to 1957 |
 | F21 | 8331(1)(E) | A calendar year as a number, not a date | The text's unit is the calendar year, and the brief asks for that year as an input: a whole number such as 1957. A calendar year ends on December 31 of its number, so it ends after December 31, 1954 when the number is above 1954. The common brief says not to rewrite a date as a number to get a proof; this is a year, not a date, and a side effect is that obligation 4 is in the fragment `l4 prove` reads (it does not read dates). `t5-tests-s8331e.l4` checks the number against `DATE_FROM_DMY 31 12 N` for 1953 to 1958 | line 14629 | fixed reading, not an input | tests |
 | F22 | 8331(1)(E) | "total pay for services performed as Commissioner" | Pay for services as Commissioner only, in dollars and cents; pay for another capacity is not counted. $3,000 exactly is "not less than $3,000" | line 14629 | three fields | tests at 2,999.99, 3,000, 3,000.01 in each year |
 | F24 | 6303(a)(2) | Which period gets the one and one-fourth days | The text gives it to "the last full biweekly pay period in the year", not to whichever period is the employee's last. So the N periods counted include it or not, and the person says which (`the pay periods counted include the last full biweekly pay period in the year`): TRUE for a whole year, or for a count that ends with the year's last (the N-th gets 1.25 days at 3 but less than 15 years); FALSE for periods that stop short of it (10 periods at 3 but less than 15 years give 7.5, not 8). An earlier version always gave the N-th period the 1.25 days, so a count of 10 periods gave 8 (a review finding) | line 11417 | `the pay periods counted include the last full biweekly pay period in the year` | tests, both values, at N of 0, 1, 10, 26 and 27 |
 | F25 | 6303(a) | How many full biweekly pay periods | The text states no number of pay periods in a year. The individual's function takes a whole number from 0 to 27 and refuses another, taking a leave year to have at most 27 (the brief names 26 and 27) | lines 11416 to 11418 | `the number of full biweekly pay periods counted` | tests at 0, 27, 28, 40, -1, 26.5 |
+| F26 | 5303(a), notes | What "made no adjustment" means for fiscal years 1994, 1996 and 1997 | The note records that the Act "made no adjustment" and does not say what rate applied, so those Januaries are refused (decided by Claude 2026-12-17, pending Meng's review). The other reading is that the formula applied as it stands | usc05-notes lines 108, 109 and 111 | fixed reading | tests |
+| F27 | 8415(a), notes | How the annuity of a person who elected FERS in the 1997 open enrollment is computed | The note says only that an election could be made; it does not say whether section 302 of Pub. L. 99-335 applies, so the function refuses for every such person (decided by Claude 2026-12-17, pending Meng's review). The other reading is that section 302 applies, with the same condition as for an election under section 301 | usc05-notes line 373 | `how I came under chapter 84 from the Civil Service Retirement System` | tests |
+| F28 | 8415(a), notes | Whether the minimum annuity of 535(e)(2)(C) reaches an incumbent who elected to be treated as if the amendments had not been enacted | It does not (decided by Claude 2026-12-17, pending Meng's review): the election is "for all purposes", and the rule speaks of service rendered as a customs and border protection officer, a term those amendments brought in. The other reading gives the minimum to every officer serving on the effective date | usc05-notes lines 202 and 212 | `I am an incumbent customs and border protection officer who elected under section 535(e)(3) ...` | tests |
 | F23 | 8331(1) | The exclusions "but does not include" (i) to (xii) | One input says whether any clause applies; when one does, the person is not an employee. The seat's question is "under (E)", and a person who is an employee under another paragraph is not asked | lines 14637 to 14649 | `one of the clauses (i) to (xii) of paragraph (1) applies to me` | tests |
 
 Which forks are inputs, and which are fixed readings (three values for F1, F2 and F25's range are marked above as decided by Claude 2026-12-17, pending Meng's review, as are F18 and F24):
 
 - **Reading inputs, every value tested:** F1 (the tie, three values), F2 (`(if at all)`, three values), F20 (`ending after December 31, 1954`, two values).
 - **Other inputs that answer the fork, tested at several values:** F19 (the last of the 3 years, 1953 to 1960), F6 (a plan under (b): both values), F18 (the 26 facts: every subsection at, below and above its threshold), F23 (a clause of (i) to (xii) applies: both values), F24 (the last period: both values), F25 (the number of periods, 0 to 27).
-- **Fixed readings, not inputs:** F3, F4, F5, F7 (the count of periods is the input, the reading is not), F8, F9, F10, F11, F13, F14, F15, F16, F17, F21, F22.
+- **Fixed readings, not inputs:** F3, F4, F5, F7 (the count of periods is the input, the reading is not), F8, F9, F10, F11, F13, F14, F15, F16, F17, F21, F22, F26, F28.
+  F27 is a fixed refusal behind an input.
   F12 is a fixed reading whose facts are two inputs, tested at 29, 30 and 31 days.
   Where the reading matters, a test shows what the other reading would have given (F3), or the register names it and nothing tests it (F10).
 
@@ -248,7 +265,7 @@ The 26 and 27 periods are whole leave years, which include the last full biweekl
 Ten periods that stop short of the year's last (F24): 5, 7.5 and 10 days for the three bands (2.99, 3 and 15 years); ten that end with it: 5, 8 and 10.
 The last period alone gives 1.25 days at 14.99 years and 1 day at 15 (finding 15).
 
-**8415(a):** average pay $100,000 and 20 years 6 months (20.5 years), none of the subsections (b) to (n) taking over: $1,000 times 20.5, which is **$20,500** a year, and by 8463 the monthly rate is one-twelfth of that rounded to the next lower dollar, **$1,708** (`8463 the monthly rate in dollars`, tested).
+**8415(a):** average pay $100,000 and 20 years 6 months (20.5 years), none of the subsections (b) to (n) taking over and none of the facts of the notes displacing (a) (findings 18 and 19): $1,000 times 20.5, which is **$20,500** a year, and by 8463 the monthly rate is one-twelfth of that rounded to the next lower dollar, **$1,708** (`8463 the monthly rate in dollars`, tested).
 A Member with 4 years of Member service on $100,000 and 4 years: (b) computes the annuity under (a), so **$4,000**.
 At 62 with 20 years of service, retiring entitled under 8412 and in none of the categories (i) excludes: (i) takes over, so the function refuses (1.1 percent would give $22,550).
 
@@ -288,6 +305,7 @@ At 62 with 20 years of service, retiring entitled under 8412 and in none of the 
 9. **The brief's headline annuity holds only where no other provision takes over, and some subsections are not limited to special categories of retirees.**
    The example of $20,500 on average pay of $100,000 and 20.5 years is 1 percent times average pay times service.
    If the retiree retires entitled to an annuity under 8412, is at least 62 and has at least 20 years of service, and is in none of the categories (i) excludes, 8415(i) (lines 16503 to 16507) makes it 1.1 percent, which would give $22,550; the function refuses in that case, naming (i), and does not compute 1.1 percent.
+   An officer who elected under Pub. L. 110-161, section 535(e)(3), to be treated as if the amendments had not been enacted is not excluded (finding 19).
    (i) is not drawn by category: it lists the categories it does not apply to (a Congressional employee, a military technician (dual status), a law enforcement officer, a member of the Supreme Court Police, a firefighter, a nuclear materials courier, an air traffic controller, a customs and border protection officer), and applies to an employee who retires entitled to an annuity under 8412 at 62 with 20 years and is in none of them.
    8415(m) (lines 16529 to 16534) adds to total service the days of unused sick leave, at 100 percent where the separation is after December 31, 2013 (line 16534); the function refuses for it too, saying that the total service it would multiply is not the total service given.
    (d) (line 16483) sends a revised annuity employee who is a Member or a Congressional employee back to (a), so (b) and (c) do not take over from such a person.
@@ -317,6 +335,21 @@ At 62 with 20 years of service, retiring entitled under 8412 and in none of the 
 17. **The number of pay periods in a leave year is not in the text.**
     The text states rates per full biweekly pay period; the brief names 26 and 27 periods.
     The individual's function takes a whole number from 0 to 27 (F25).
+
+18. **The section-text deposit omits notes, and the notes change answers.**
+    Before this revision the encoding gave a figure for each of the cases below, with nothing to say it was wrong.
+    - **5303(a).** The formula as it stands does not give the adjustment of: every January before 1992 (the section as substituted took effect between 90 and 180 days after November 5, 1990, usc05-notes lines 14 and 19; for 1991 Congress set 4.1 percent); 1992 and 1993 (no half-point deduction, line 118); 1995, 1999 to 2006, 2008 to 2010, 2019 and 2020 (Congress set the percentage, lines 92 to 112); 1994, 1996 and 1997 (the Acts "made no adjustment", F26); 2011 to 2013 (no statutory pay adjustment, line 80).
+      A year the notes do not name is answered by the formula unless the person states that a plan under 5303(b) is in effect.
+    - **The figures in the notes are not all alike.** Those for 2010, 2019 and 2020 separate 5303 from the comparability payments of 5304 and 5304a; those for the other years "increased rates by" one figure and do not say what part was locality pay.
+      The refusals name the figure as the note gives it and compute nothing.
+19. **Elections and a minimum in the notes displace 8415(a).**
+    - **An election out of the Civil Service Retirement System** (note under 8331, Pub. L. 99-335, § 302(a)): a person who elected under § 301 and had 5 years or more of civilian service before the election that is not covered service gets a CSRS benefit plus a FERS benefit (lines 283 to 301); under 5 years the CSRS part is empty and 1 percent of average pay times the total creditable service gives it.
+      For a person who was a reemployed annuitant when they elected, the annuity is not one computation either (§ 302(a)(12), lines 322 to 324).
+      The function refuses for both, and for an election under the 1997 open enrollment (F27).
+    - **The customs and border protection officer** (note under 3307, Pub. L. 110-161, § 535(e)): (3) lets an incumbent elect to be treated as if the amendments had not been enacted, so (i) reaches such a person (line 212); (2)(C) gives an officer serving on the effective date under an earlier appointment a minimum annuity computed as under 8415(e) for service from that date (line 202), which 8415(a) alone does not give.
+20. **Which Januaries are refused is the reading of one set of notes.**
+    It rests on the notes at release point 119-142 and on reading each entry as the note words it; a later Act, or an Act the notes do not set out, is not caught.
+21. **What the elections and the minimum change besides the annuity is not encoded:** survivor benefits, cost-of-living adjustments, sick leave and the computations of (b) to (n) for an elector (§ 302(a)(2) to (11)).
 
 ## Proofs
 
@@ -360,23 +393,24 @@ The seat's inputs changed in this revision, so only the shape of its calls chang
 3. Helpers `days for a year of N periods at years of service` and `days over 26 periods for` (the leave-year question): a last input was added, `the pay periods counted include the last full biweekly pay period in the year`, and the helpers pass `TRUE`, which is what each of its assertions means (a whole leave year, or a count that ends with the year's last: its L3 section counts 1, 2 and 25 periods and gives the last of them one and one-fourth days).
 4. Twenty-two calls of the annuity question (`What is my basic annuity`): the enumeration value that named a subsection is replaced by the 26 facts, with none of them set for the "no other provision" calls and, for each refusal, the facts that make the subsection take over (B1 a Member with 20 years of Member service, B2 a Congressional employee with 20, B3 retiring under 8412(d)(1) or (e), B4 an air traffic controller retiring under 8412(a) with 25 years, B5 part-time service, B6 retiring under 8412(g) with 12 months before 62, B7 retiring entitled under 8412 at 62 with 20 years 6 months of service, B8 (j), B9 (k), B10 (l), B11 retiring on an immediate annuity with 10 days of unused sick leave, B12 2 months of credit).
 5. One comment line in its header says that the call shapes were edited.
+6. The second revision added five inputs from the notes to the annuity question: the same 22 calls gained them, all set to none, and the header says so. A script checked that the 206 expectations are the same before and after.
 
 A script compared the file before and after this edit, assertion by assertion: 206 assertions both times, no expected value changed (the text after the last `EQUALS` is the same in all 206, and the `REFUSED` ones stay `REFUSED`), and 29 assertion lines changed shape (22 of the annuity question and 7 of the pay-adjustment question).
-All 206 pass, on the unstable build and on main 109 and 116.
+All 206 pass, after the notes revision on main 109 and 117 and the `dev` build used for it (and before it on the unstable build and on main 109 and 116).
 The author's own expectations for the readings the first encoding did not offer agree with this revision: a fall of 1.0 percent gives -0.5 where a fall counts as a rise of zero, and a raw figure of -0.15 gives -0.1 to the greater tenth and -0.2 to the even tenth and away from zero.
 The three gaps it found were the third meaning of "(if at all)" (a fall counts as a rise of zero), the third way a tie goes (away from zero, which differs on a negative tie), and the case of 8415(i) (at 62 with 20 years of service, which the seat could not say without the person naming (i)); all three are now inputs or facts (F1, F2, F18), with tests of their own in `t5-tests-s5303a.l4` and `t5-tests-s8415a.l4`.
 
 ## What the checks print
 
-Row counts of the coverage table by disposition, counted by script on the table above: 92 rows, of which 42 `encoded`, 10 `inert`, 40 `out-of-scope` and 0 `deferred`.
+Row counts of the coverage table by disposition, counted by script on the table above: 96 rows, of which 46 `encoded`, 10 `inert`, 40 `out-of-scope` and 0 `deferred`.
 
-**`check.sh`, target `main`, with `L4_MAIN_BUILD=109`** (written with the unstable build above; the right-hand columns are the main build's):
+**`check.sh`, target `main`, with `L4_MAIN_BUILD=109`** (the first writing was with the unstable build above; the run below, after the notes revision, used the `l4` on `PATH`, a `dev` build; the right-hand columns are the main build's):
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
 main build: 1.6.109 (main, 4c887e0, 2026-11-04)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-t5-cases-seat.l4                               0        56       0        0         0 |      0        56       0        0  same
+t5-cases-seat.l4                               0        66       0        0         0 |      0        66       0        0  same
 t5-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t5-s5303a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 t5-s6303a.l4                                   0         0       0        0         0 |      0         0       0        0  same
@@ -384,14 +418,15 @@ t5-s8331e.l4                                   0         0       0        0     
 t5-s8415a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 t5-seat.l4                                     0         0       0        0         0 |      0         0       0        0  same
 t5-test-independent.l4                         0       206       0        0         0 |      0       206       0        0  same
-t5-tests-s5303a.l4                             0       144       0        0         0 |      0       144       0        0  same
+t5-tests-s5303a.l4                             0       184       0        0         0 |      0       184       0        0  same
 t5-tests-s6303a.l4                             0        94       0        0         0 |      0        94       0        0  same
 t5-tests-s8331e.l4                             0        60       0        0         0 |      0        60       0        0  same
-t5-tests-s8415a.l4                             0       108       0        0         0 |      0       108       0        0  same
-TOTAL (12 modules)                             0       668       0        0           |      0       668       0        0
+t5-tests-s8415a.l4                             0       133       0        0         0 |      0       133       0        0  same
+TOTAL (12 modules)                             0       743       0        0           |      0       743       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
+checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
 ```
 
 Exit status 0.
@@ -400,9 +435,9 @@ Exit status 0.
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.7.116 (main, e6f53e1, 2026-12-14)
+main build: 1.7.117 (main, d5d1d05, 2026-12-17)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-t5-cases-seat.l4                               0        56       0        0         0 |      0        56       0        0  same
+t5-cases-seat.l4                               0        66       0        0         0 |      0        66       0        0  same
 t5-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t5-s5303a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 t5-s6303a.l4                                   0         0       0        0         0 |      0         0       0        0  same
@@ -410,30 +445,31 @@ t5-s8331e.l4                                   0         0       0        0     
 t5-s8415a.l4                                   0         0       0        0         0 |      0         0       0        0  same
 t5-seat.l4                                     0         0       0        0         0 |      0         0       0        0  same
 t5-test-independent.l4                         0       206       0        0         0 |      0       206       0        0  same
-t5-tests-s5303a.l4                             0       144       0        0         0 |      0       144       0        0  same
+t5-tests-s5303a.l4                             0       184       0        0         0 |      0       184       0        0  same
 t5-tests-s6303a.l4                             0        94       0        0         0 |      0        94       0        0  same
 t5-tests-s8331e.l4                             0        60       0        0         0 |      0        60       0        0  same
-t5-tests-s8415a.l4                             0       108       0        0         0 |      0       108       0        0  same
-TOTAL (12 modules)                             0       668       0        0           |      0       668       0        0
+t5-tests-s8415a.l4                             0       133       0        0         0 |      0       133       0        0  same
+TOTAL (12 modules)                             0       743       0        0           |      0       743       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
+checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
 ```
 
 Exit status 0.
-In both runs every module has the same four counts on the main build as on the unstable build.
+In both runs every module has the same four counts on the main build as on the writer build.
 `check.sh` does not see a different `#TRACE` outcome; no module here has a `#TRACE`, because no regulative rule is encoded.
 No module's output has a `DiagnosticSeverity_Error` or `_Warning`, and none has an "Unknown annotation", "is at the end of the file" or "follows code on its line" message (scanned with `l4 run` on each, after the last edit).
-`encoding.json` holds the `checked_with` rows that `check.sh` wrote: the writer build, and main 109 and main 116, each with the `modules_sha256` of the modules as they were at the last run.
+`encoding.json` holds the `checked_with` rows that `check.sh` wrote, each with the `modules_sha256` of the modules it ran over: the rows for the unstable writer and for main 116 are of the modules before the notes revision, and the rows for main 109 and main 117 are of the modules now. A `dev` build gets no row.
 No assertion is expected to fail, and none is.
 
 **`srcrefs.py`** (the seat's `@ref`s carry locators and quote their lines, as every other `@ref` does):
 
 ```
 $ python3 -I srcrefs.py check --refs ../../registers/source-bundle/usc05.txt *.l4
-srcrefs check: 132 src: lines, 54 runs, 65 locators, 0 problems
+srcrefs check: 183 src: lines, 59 runs, 74 locators, 0 problems
 $ python3 -I srcrefs.py check --strict ../../registers/source-bundle/usc05.txt *.l4
-srcrefs check: 132 src: lines, 54 runs, 65 locators, 0 problems
+srcrefs check: 183 src: lines, 59 runs, 74 locators, 0 problems
 ```
 
 **`l4 prove`** (`L4=<unstable build> proofs/prove.sh`; the exit status is 2 because of the three refuted assertions):
@@ -441,29 +477,29 @@ srcrefs check: 132 src: lines, 54 runs, 65 locators, 0 problems
 ```
 unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)
 l4 prove: t5-proofs.l4
-  proved   t5-proofs.l4:89:1-186  #ASSERT (earlier GREATER THAN 0 AND later AT LEAST earlier) IMPLIES ((`the increase from the two levels` OF later, earlier, tie, reading) AT MOST (`the rise from the two levels` OF later, earlier))  (the evaluator agreed at 64 sample points, 40 of them where the premises hold)
-  proved   t5-proofs.l4:94:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 26, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 26, TRUE))  (the evaluator agreed at 64 sample points, 45 of them where the premises hold)
-  proved   t5-proofs.l4:99:1-242  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2 AND n AT LEAST 2 AND (FLOOR OF n) EQUALS n) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, n, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, n, TRUE))  (the evaluator agreed at 64 sample points, 13 of them where the premises hold)
-  refuted  t5-proofs.l4:104:1-204  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 1, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 1, TRUE))
+  proved   t5-proofs.l4:94:1-186  #ASSERT (earlier GREATER THAN 0 AND later AT LEAST earlier) IMPLIES ((`the increase from the two levels` OF later, earlier, tie, reading) AT MOST (`the rise from the two levels` OF later, earlier))  (the evaluator agreed at 64 sample points, 40 of them where the premises hold)
+  proved   t5-proofs.l4:99:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 26, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 26, TRUE))  (the evaluator agreed at 64 sample points, 45 of them where the premises hold)
+  proved   t5-proofs.l4:104:1-242  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2 AND n AT LEAST 2 AND (FLOOR OF n) EQUALS n) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, n, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, n, TRUE))  (the evaluator agreed at 64 sample points, 13 of them where the premises hold)
+  refuted  t5-proofs.l4:109:1-204  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 1, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 1, TRUE))
       counterexample: y1 = 3, y2 = 15
       the evaluator agrees: the assertion is FALSE there
-  proved   t5-proofs.l4:109:1-223  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2 AND n AT LEAST 0) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, n, FALSE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, n, FALSE))  (the evaluator agreed at 64 sample points, 32 of them where the premises hold)
-  refuted  t5-proofs.l4:114:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for one full biweekly pay period` OF y1, TRUE) AT MOST (`6303(a) days of annual leave for one full biweekly pay period` OF y2, TRUE))
+  proved   t5-proofs.l4:114:1-223  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2 AND n AT LEAST 0) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, n, FALSE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, n, FALSE))  (the evaluator agreed at 64 sample points, 32 of them where the premises hold)
+  refuted  t5-proofs.l4:119:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for one full biweekly pay period` OF y1, TRUE) AT MOST (`6303(a) days of annual leave for one full biweekly pay period` OF y2, TRUE))
       counterexample: y1 = 14.875, y2 = 15
       the evaluator agrees: the assertion is FALSE there
-  proved   t5-proofs.l4:119:1-172  #ASSERT ((FLOOR OF mos) EQUALS mos) IMPLIES ((`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, mos)) EQUALS ((pay TIMES (yrs PLUS (mos DIVIDED BY 12))) DIVIDED BY 100))  (the evaluator agreed at 64 sample points, 31 of them where the premises hold)
-  proved   t5-proofs.l4:124:1-165  #ASSERT (`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, mos)) EQUALS (`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, (FLOOR OF mos)))  (the evaluator agreed at 64 sample points)
-  proved   t5-proofs.l4:129:1-372  #ASSERT ((`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF TRUE, FALSE, mcy, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `8415(b) a Member with at least 5 years of service as a Member or Congressional employee`) EQUALS (mcy AT LEAST 5)  (the evaluator agreed at 64 sample points)
-  decided  t5-proofs.l4:134:1-322  #ASSERT (`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF TRUE, TRUE, mcy, TRUE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `no other provision of section 8415 takes over from subsection (a)`
+  proved   t5-proofs.l4:124:1-172  #ASSERT ((FLOOR OF mos) EQUALS mos) IMPLIES ((`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, mos)) EQUALS ((pay TIMES (yrs PLUS (mos DIVIDED BY 12))) DIVIDED BY 100))  (the evaluator agreed at 64 sample points, 31 of them where the premises hold)
+  proved   t5-proofs.l4:129:1-165  #ASSERT (`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, mos)) EQUALS (`8415(a) annuity in dollars a year` OF pay, (`Total service` OF yrs, (FLOOR OF mos)))  (the evaluator agreed at 64 sample points)
+  proved   t5-proofs.l4:134:1-372  #ASSERT ((`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF TRUE, FALSE, mcy, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `8415(b) a Member with at least 5 years of service as a Member or Congressional employee`) EQUALS (mcy AT LEAST 5)  (the evaluator agreed at 64 sample points)
+  decided  t5-proofs.l4:139:1-322  #ASSERT (`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF TRUE, TRUE, mcy, TRUE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `no other provision of section 8415 takes over from subsection (a)`
       by evaluation: assertion satisfied
-  proved   t5-proofs.l4:139:1-528  #ASSERT ((`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF FALSE, FALSE, 0, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, TRUE, age, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `8415(i) retiring entitled to an annuity under section 8412, at least 62 years of age with at least 20 years of service, in none of the categories (i) excludes`) EQUALS (age AT LEAST 62 AND (`8411(a)(1) total service in years` OF (`Total service` OF yrs, mos)) AT LEAST 20)  (the evaluator agreed at 64 sample points)
-  proved   t5-proofs.l4:144:1-382  #ASSERT (p1 AT LEAST 3000 AND p2 AT LEAST 3000 AND p3 AT LEAST 3000) IMPLIES ((`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, p1, p2, p3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, 3000, 3000, 3000), each))  (the evaluator agreed at 64 sample points, 3 of them where the premises hold)
-  refuted  t5-proofs.l4:150:1-288  #ASSERT (`8331(1)(E) with the pay in cents and the comparison left at 3000` OF lastyear, (100 TIMES d1), (100 TIMES d2), (100 TIMES d3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, d1, d2, d3), each)
+  proved   t5-proofs.l4:144:1-528  #ASSERT ((`8415 the provision other than subsection (a) that takes over` OF (`facts of` OF FALSE, FALSE, 0, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, TRUE, age, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), (`Total service` OF yrs, mos)) EQUALS `8415(i) retiring entitled to an annuity under section 8412, at least 62 years of age with at least 20 years of service, in none of the categories (i) excludes`) EQUALS (age AT LEAST 62 AND (`8411(a)(1) total service in years` OF (`Total service` OF yrs, mos)) AT LEAST 20)  (the evaluator agreed at 64 sample points)
+  proved   t5-proofs.l4:149:1-382  #ASSERT (p1 AT LEAST 3000 AND p2 AT LEAST 3000 AND p3 AT LEAST 3000) IMPLIES ((`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, p1, p2, p3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, 3000, 3000, 3000), each))  (the evaluator agreed at 64 sample points, 3 of them where the premises hold)
+  refuted  t5-proofs.l4:155:1-288  #ASSERT (`8331(1)(E) with the pay in cents and the comparison left at 3000` OF lastyear, (100 TIMES d1), (100 TIMES d2), (100 TIMES d3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, d1, d2, d3), each)
       counterexample: lastyear = 1957, d1 = 30, d2 = 30, d3 = 30, each = FALSE
       the evaluator agrees: the assertion is FALSE there
-  proved   t5-proofs.l4:153:1-295  #ASSERT (`8331(1)(E) with the pay in cents and the comparison corrected to 300000` OF lastyear, (100 TIMES d1), (100 TIMES d2), (100 TIMES d3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, d1, d2, d3), each)  (the evaluator agreed at 64 sample points)
-  proved   t5-proofs.l4:158:1-397  #ASSERT (earlier GREATER THAN 0 AND (`the rise from the two levels` OF later, earlier) AT LEAST 0.5) IMPLIES (((`the increase from the two levels` OF later, earlier, tie, reading) MINUS ((`the rise from the two levels` OF later, earlier) MINUS 0.5)) AT MOST 0.05 AND (((`the rise from the two levels` OF later, earlier) MINUS 0.5) MINUS (`the increase from the two levels` OF later, earlier, tie, reading)) AT MOST 0.05)  (the evaluator agreed at 64 sample points, 8 of them where the premises hold)
-  unknown  t5-proofs.l4:163:1-406  #ASSERT (pay AT LEAST 0 AND yrs AT LEAST 0 AND (FLOOR OF yrs) EQUALS yrs AND mos AT LEAST 0 AND mos LESS THAN 12) IMPLIES ((`8415(a) my basic annuity in dollars a year` OF (`facts of` OF FALSE, FALSE, 0, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), pay, (`Total service` OF yrs, mos)) EQUALS ((pay TIMES (yrs PLUS (mos DIVIDED BY 12))) DIVIDED BY 100))
+  proved   t5-proofs.l4:158:1-295  #ASSERT (`8331(1)(E) with the pay in cents and the comparison corrected to 300000` OF lastyear, (100 TIMES d1), (100 TIMES d2), (100 TIMES d3), each) EQUALS (`8331(1)(E) a Commissioner whose pay and years meet the text` OF (`Commissioner's pay in the last 3 calendar years` OF lastyear, d1, d2, d3), each)  (the evaluator agreed at 64 sample points)
+  proved   t5-proofs.l4:163:1-397  #ASSERT (earlier GREATER THAN 0 AND (`the rise from the two levels` OF later, earlier) AT LEAST 0.5) IMPLIES (((`the increase from the two levels` OF later, earlier, tie, reading) MINUS ((`the rise from the two levels` OF later, earlier) MINUS 0.5)) AT MOST 0.05 AND (((`the rise from the two levels` OF later, earlier) MINUS 0.5) MINUS (`the increase from the two levels` OF later, earlier, tie, reading)) AT MOST 0.05)  (the evaluator agreed at 64 sample points, 8 of them where the premises hold)
+  unknown  t5-proofs.l4:168:1-406  #ASSERT (pay AT LEAST 0 AND yrs AT LEAST 0 AND (FLOOR OF yrs) EQUALS yrs AND mos AT LEAST 0 AND mos LESS THAN 12) IMPLIES ((`8415(a) my basic annuity in dollars a year` OF (`facts of` OF FALSE, FALSE, 0, FALSE, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, 0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, 0, 0), pay, (`Total service` OF yrs, mos)) EQUALS ((pay TIMES (yrs PLUS (mos DIVIDED BY 12))) DIVIDED BY 100))
       out of fragment: this kind of expression
 coverage: 16 #ASSERT: 1 decided by evaluation, not re-proved; 15 obligations: 11 proved, 3 refuted, 1 unknown
 not attempted: (the line lists the imported rules `l4 prove` followed without its safety check; omitted here)
@@ -483,6 +519,8 @@ The silent ones deserve the attention:
 | an index level of zero or less, a negative pay, years or break in days or any number in the 8415 facts, a year that is not whole (the year of the adjustment, the last of the 3 years), a number of pay periods that is not a whole number from 0 to 27, months of service outside 0 to 11 | loud: refused |
 | ECI readings for the wrong years: loud in the module's function (which a caller who builds the records reaches), but the seat builds the years from the year of the adjustment, so a person who types the levels for the wrong quarters is told a number (finding 14) | silent at the seat |
 | a plan under 5303(b) in effect, or a subsection of 8415 that takes over | loud: refused, naming it and what it provides |
+| a January that a note sets, freezes or displaces; an election out of the Civil Service Retirement System that stops (a) giving the annuity; the officer's minimum | loud: refused, naming the law |
+| a note fact stated wrongly or left as none (an election not ticked, too few years of non-covered service), or a later Act the notes do not set out | silent |
 | the year written on an ECI reading is a label the caller types: the function checks the label against the year of the adjustment, and cannot check that the number is the Bureau's figure for that quarter | silent |
 | a reading chosen for F1, F2, F20 (an input): each value gives an answer, and nothing says the other readings would differ | silent |
 | `the last of the 3 calendar years` (F19) is a choice: another year gives another answer | silent |
