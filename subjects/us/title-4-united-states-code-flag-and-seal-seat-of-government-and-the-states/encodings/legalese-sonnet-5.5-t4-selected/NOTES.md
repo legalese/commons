@@ -1,10 +1,12 @@
 # NOTES: selected sections of Title 4 of the United States Code, row `legalese-sonnet-5.5-t4-selected`
 
-STATUS: draft. No domain expert has read this encoding against the statute, and no independent test pass was run.
+STATUS: draft. No domain expert has read this encoding against the statute.
+Two checks by other hands have run against it, and section 13 says what each changed: an independent test pass (`t4-test-independent.l4`, written by another session before it read the encoding) and an adversarial review of the encoding (13 findings).
+This text describes the encoding after the changes of 2026-12-17 that answered both; every reading taken in them is decided by Claude 2026-12-17, pending Meng's review.
 Written 2026-12-17 by one Sonnet 5.5 agent working alone from a brief (two files, `brief-e2-title4.md` and `brief-common.md`, that are not part of this deposit), against release point Public Law 119-142 of the United States Code.
 
 **Target compiler: `main`, build 109 or later** (decided by Claude 2026-12-16, pending Meng's review: build 109 is the first `main` build that reads `REFUSE`).
-Every module was run with the `unstable` prerelease `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)` and with two `main` builds, `1.6.109 (main, 4c887e0, 2026-11-04)` and `1.7.116 (main, e6f53e1, 2026-12-14)`; section 8 has the output.
+Every module was run with the `unstable` prerelease `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)` and with two `main` builds, `1.6.109 (main, 4c887e0, 2026-11-04)` and `1.7.117 (main, d5d1d05, 2026-12-17)`; section 8 has the output.
 It is not written for build 98 and does not run there (no `REFUSE`).
 `JL4_LIBRARY_PATH` was unset throughout.
 The proofs in `proofs/` target `unstable`, because `l4 prove` is not in `main` and the proofs read section `GIVEN`s, which `main` rejects; `check.sh` does not run that folder.
@@ -24,7 +26,7 @@ One seat for each unit, each the individual to whom the law is applied (`encodin
 | --- | --- | --- | --- |
 | ss 1-2, the stars of the flag | `t4-flag-stars.l4` | a person making or displaying the flag | "How many stars does the flag have on date D?" "On what date does the star for a State admitted on date A take effect?" |
 | s 3, the flag in the District of Columbia | `t4-flag-in-dc.l4` | the person who did the act | "Is what I did a misdemeanor under section 3, and what is the most it can be punished by?" |
-| ss 105-107, 109, 110, State taxes in Federal areas | `t4-federal-areas.l4` | a taxpayer | "May the State levy its sales or use tax, or its income tax, on this sale, use or income of mine, although it was in a Federal area?" The exported questions ask what the text answers: whether sections 105 to 110 *give the State the power* (TRUE: they do; FALSE: these sections do not give it, which is not a bar), and whether the Federal area is *no ground for relief* from a tax the State levied (fork F40). |
+| ss 105-107, 109, 110, State taxes in Federal areas | `t4-federal-areas.l4` | a taxpayer | "May the State levy its sales or use tax, or its income tax, on this sale, use or income of mine, although it was in a Federal area?" The exported questions ask what the text answers: whether sections 105 to 110 *give the State the power* (TRUE: they do; FALSE: these sections do not give it, which is not a bar), and whether section 105(a) or 106(a) *says* the Federal area is no ground for relief from a tax the State levied (TRUE: it says so; FALSE: it does not say so, which is not a statement that the Federal area is a ground for relief; a refusal where the subsection does not speak at all: fork F40). |
 | s 114, retirement income | `t4-retirement-income.l4` | a retiree | "May State S tax this retirement income of mine?" |
 | ss 119(a), 120, 121, 124, the safe harbor | `t4-mobile-sourcing.l4` | a home service provider | "Am I held harmless in State S on date D?" |
 
@@ -33,7 +35,7 @@ Here each unit's module holds both the rules and the exported questions, in a cl
 No official gets a seat: the Secretary of a department (s 107(b)), the President (s 10), a taxing jurisdiction (s 121) and the court (s 3) appear only as what they mean for the person in the seat, and as inputs.
 
 The guide also asks for plain inputs, one for each fact the person can state.
-These questions take records of facts, one `BOOLEAN` field for each alternative the text lists (the shared types are all in `t4-nouns.l4`), with an `@desc` on each record that says what the person is asked, because section 3 alone has 62 `BOOLEAN` leaves.
+These questions take records of facts, one `BOOLEAN` field for each alternative the text lists (the shared types are all in `t4-nouns.l4`), with an `@desc` on each record that says what the person is asked, because section 3 alone has 64 `BOOLEAN` leaves about the act (besides its three readings and the two facts the fine takes).
 That is the house form 1 of the `writing-l4-rules` skill and the resolution the skill asks for, and a departure from the guide's form (section 9 below).
 
 ## What is encoded
@@ -46,23 +48,26 @@ Modules, in the order to read them:
 
 | file | what it holds |
 | --- | --- |
-| `t4-nouns.l4` | `DECLARE` only: 23 records and 2 enumerations, 196 fields (184 `BOOLEAN`, 5 `NUMBER`, 7 records), grouped by unit. |
+| `t4-nouns.l4` | `DECLARE` only: 28 records and 3 enumerations, 215 fields (201 `BOOLEAN`, 6 `NUMBER`, 1 `MAYBE DATE`, 7 records or enumerations), grouped by unit. Four of the records hold the readings (`Readings of section 3`, `... of sections 105 to 110`, `... of section 114`, `... of section 120`): one `BOOLEAN` for each question the text leaves open, named for the question. |
 | `t4-flag-stars.l4` | ss 1-2. Five exported questions. |
 | `t4-flag-in-dc.l4` | s 3. Two exported questions. |
 | `t4-federal-areas.l4` | ss 105-107, 109, 110. Four exported questions. |
 | `t4-retirement-income.l4` | s 114. Two exported questions. Imports `t4-federal-areas.l4` for `the tax is an income tax` (s 114(b)(2) points at s 110(c)). |
 | `t4-mobile-sourcing.l4` | ss 119(a), 120, 121, 124. Two exported questions. |
-| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 78, 165, 183, 134 and 174, 734 in all. |
-| `proofs/t4-proofs.l4`, `proofs/prove.sh` | the four proof obligations of the brief (section 8). |
+| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 80, 205, 218, 172 and 238, 913 in all. |
+| `t4-test-independent.l4` | the independent test pass: 1818 assertions written by another session from the brief and the source before it read this encoding. I changed only its call shapes (section 13 lists each kind of edit) and no expected value. |
+| `proofs/t4-proofs.l4`, `proofs/prove.sh` | the proof obligations of the brief, obligation 4 in ten parts (section 8). |
 
 How the tests were made: for each definition made of lists, the expected values come from the structure of the text, and the leaf cases were generated from that structure by a throwaway script that is not kept here (for a list joined by "or", each member alone gives `TRUE` and none gives `FALSE`; for a list joined by "and", each member missing on its own gives `FALSE`; under a "not" or "except", the leaf true gives `FALSE`; leaves the rule does not read are true together and change nothing).
 The composite cases (the brief's scenarios) were written by hand from the text.
 No expected value is copied from the encoding's output.
+Each reading of the text that the encoding takes as an input is tested with both values, in a section of its own at the end of the test file of its unit (`tests-flag-in-dc.l4` for F5, F6, F8 and the fine's person facts; `tests-federal-areas.l4` for F14 and F15; `tests-retirement-income.l4` for F22, F24, F26 and F43; `tests-mobile-sourcing.l4` for F28, F44, F45 and F46).
 Each test file except `tests-flag-stars.l4` opens with builder functions of the form ``A record true only for (LIST "word")``, written by the same script, so that a case names the fields that are true and a reader never counts positions; the fields are looked up by name, so reordering a `DECLARE` cannot change a case.
 
 I mutated the rules by hand, in a scratch copy, to see that the tests can fail: the 1940 edge, the section 109 exclusion and the authorized-purchaser test (federal areas); the 10-year edge, the annual frequency, "resident or domiciliary" and the adjustment safe harbour (section 114); 18 and 6 months, "later of", "until", the 9-digit edge, the rebuttal and the designation duty (section 120); the fine and day edges, the $100 figure, a dropped alternative, the District of Columbia gate, the First Amendment refusal and one leaf of the definition (section 3).
 Every mutation made at least one assertion fail.
-Those mutations are not kept as files.
+After the changes of 2026-12-17 I ran eighteen more, one at a time on a scratch copy, over the new code: the section 121 deeming without the provider and enhanced zip code conditions; the date guard of the exported question; a database not yet provided read as never; the binding notice ignored; each of the readings F5, F6, F8, F14, F15, F22, F24, F26, F28 and F43 ignored in turn; the individual or organization, and the death, ignored in the 3571 figure; one refusal of the 105(a) relief question; and the 1947 message merged with the earlier years'.
+Every one made at least one assertion fail. Those mutations are not kept as files.
 
 ## 2. How the text is encoded
 
@@ -70,12 +75,13 @@ Those mutations are not kept as files.
 - **Dates are `DATE`**, built with `DATE_FROM_DMY day month year`; compared with `AT MOST`, `LESS THAN`, `GREATER THAN`, `EQUALS`; month arithmetic only with `add months` and `add years`. No module calls `DATE_SERIAL` or `Day`, none subtracts dates or adds days to a date (checked by `grep` over the modules); `YMD` and `Date` are not used.
   The only periods stated in days are in section 3 (thirty days of imprisonment), which is a `NUMBER` of days compared with a `NUMBER`, not a date calculation.
 - **Money** is a `NUMBER` named in dollars (`fine in dollars`, section 3). Each threshold has a test one cent below ($99.99), at ($100) and one cent above ($100.01), and, under the input F42 TRUE, at $4,999.99, $5,000 and $5,000.01; days are tested at 29, 30 and 31, and the Class C edges at 5, 5.01, 30 and 30.01.
+- **A reading the text leaves open is an input, never a constant, wherever it changes an answer.** The readings are fields of four records (`Readings of section 3`, `... of sections 105 to 110`, `... of section 114`, `... of section 120`) that every exported question of the unit takes as a parameter, with an `@desc` that says what TRUE and FALSE mean; F1, F31, F32, F39, F42 and the new inputs of section 6 are single parameters. Section 6 lists every reading; for each one kept as a constant, section 6.1 says why it changes no answer, or what it does change.
 - **What the law leaves to a court, a jury or an official is an input or a refusal, never a guess.** Findings the text hands to the finder are named inputs: "evidently purporting" and "the average person ... may believe" (s 3); "having jurisdiction to levy" (s 105); "permitted ... under regulations promulgated by the departmental Secretary" (s 107(b)); "otherwise taxed" (s 109); "substantially equal" (s 114); "due diligence" and whether the presumption was rebutted (s 120(a)); and every "described in section ... of the Internal Revenue Code".
 - **What a rule prescribes is kept apart from whether it was complied with.** Section 3's maximum is one function and a check that a punishment imposed is within it is another; section 120(a)'s duty to designate one jurisdiction is one function and whether the provider did it is another; section 2's effective date is one function and "has the star taken effect by D" is another.
 - **What the law permits is kept apart from what was done.** `section 105 gives the State the power to levy ...` takes no fact about whether a State levied a tax; `the State levied the tax` is an input only to the two questions about relief from a liability.
 - **One event, one call.** One State's admission, one act (`What the person did` is a sum type), one sale, one stream of retirement income, one assignment. The list form of the star count only adds up single-State answers.
 - **No `ASSUME`, no `TYPICALLY`, no `SUBJECT TO`, no section `GIVEN`, no `BUT WITH`** in any module of the encoding (the proofs use section `GIVEN`s and are for `unstable`).
-- **Refusals.** Thirteen `REFUSE` sites, each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission up to 1947, for the earliest and the latest possible date (s 2); a tax to which section 104 applies (s 105, s 105 relief); a punishment the First Amendment may bar (s 3, twice); a fine for an offence that is not a Class C misdemeanor (18 U.S.C. 3571(b), not encoded); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date (s 120(b)).
+- **Refusals.** 31 `REFUSE` sites (counted by `grep` over the six rule modules; several are the same message repeated in the functions that need it), each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission before 1947 (the year alone says the State is among the 48) and the year 1947 (it depends on which side of 30 July), each for the earliest date, the latest date and the year function, with a message that names the missing fact (s 2); a tax to which section 104 applies (s 105, s 105 relief); no levy, a body that is not a State or its authority with jurisdiction, a tax that is not of the kind the subsection names, and no connection with a Federal area, each for 105(a) and 106(a) (the two relief questions: finding 7.12); a punishment the First Amendment may bar (s 3, twice); a fine for an offence that is not a Class C misdemeanor (18 U.S.C. 3571(b), not encoded); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date, with an end date that cannot yet be given, or with no end date yet known, and a date before section 120 was added (s 120(b), and F44).
 
 ## 3. Coverage table
 
@@ -95,9 +101,9 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | s 3, the punishment | a fine not exceeding $100 or thirty days, or both | encoded | the maximum, the check, the text-level answer |
 | s 3, the heading "mutilation of flag" | a heading with no operative words of mutilation | inert | finding 7.2 |
 | s 3, the First Amendment | not in the statute | encoded | the two exported questions refuse, naming the cases |
-| 18 U.S.C. 3571(b)(1), (6), (e) | the fine an individual may be given: the greatest of the offence's own amount and $5,000 for a Class B or C misdemeanor; a lower fine kept only by specific reference | encoded | `t4-flag-in-dc.l4`, as the input F42 and the function it selects; the text is in `usc18.txt` (another subject's deposit) |
+| 18 U.S.C. 3571(b)(1), (4), (6), (c)(1), (4), (6), (e) | the fine an individual or an organization may be given: the greatest of the offence's own amount and $5,000 or $10,000 for a Class B or C misdemeanor that does not result in death, and $250,000 or $500,000 for a misdemeanor resulting in death; a lower fine kept only by specific reference | encoded | `t4-flag-in-dc.l4`, as the input F42, the inputs `an individual` and `the offense resulted in death`, and the function they select; the text is in `usc18.txt` (another subject's deposit) |
 | 18 U.S.C. 3559(a)(8) | a Class C misdemeanor: thirty days or less but more than five days | encoded | `18 U.S.C. 3559(a)(8) classes ...` |
-| 18 U.S.C. 3571(c), (d) | the fine for an organization; twice the gross gain or loss | out-of-scope | not encoded: (c) is another seat, (d) needs facts about gain and loss, and both can raise the figure |
+| 18 U.S.C. 3571(d) | twice the gross gain or loss | out-of-scope | not encoded: it needs facts about gain and loss and can raise the figure |
 | s 4 | the pledge of allegiance, how rendered | out-of-scope | not named by the brief, and no encoded provision refers to it |
 | s 5 | codification of rules and customs of display; the flag "defined according to sections 1 and 2 ... and Executive Order 10834" | out-of-scope | read for section 4 below; its definition of the flag points at ss 1-2 (encoded) and at an Executive Order that is not deposited |
 | ss 6-9 | time and occasions, position and manner, respect, conduct | out-of-scope | rules and customs of display, "should" not "shall"; not named by the brief |
@@ -135,8 +141,9 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | s 119(a) | the electronic database, by the State or a designated database provider, in a prescribed format | encoded | an input only: whether, and when, a database was provided (`a MAYBE DATE`) |
 | s 119(b), (c) | notice of updates; a user is held harmless for errors in a database | out-of-scope | section 120 does not use them; (c) is the harbor for a provider that uses a database, not for one that does not |
 | s 120(a) | the safe harbor, its conditions, the overlap duty, the deeming, the presumption | encoded | `t4-mobile-sourcing.l4` |
-| s 120(b) | termination: the later of 18 months after the code's approval and 6 months after the database | encoded | `t4-mobile-sourcing.l4` |
-| s 121(a) | binding notice to change an assignment, prospectively, with consent and a hearing | out-of-scope | read for "subject to section 121"; what it adds is in section 5 below; only the deeming is encoded, as an input |
+| s 120(b) | termination: the later of 18 months after the code's approval and 6 months after the database | encoded | `t4-mobile-sourcing.l4`; a limb that has not happened yet is told apart from one that never will (F45) |
+| s 120, source credit | added by Pub. L. 106-252, section 2(a), 28 July 2000 | encoded | `the date section 120 was enacted`, quoted from line 285; a date before it is refused (F44) |
+| s 121(a) | binding notice to change an assignment, prospectively, with consent and a hearing | encoded | in part: read for "subject to section 121"; what it adds is in section 5 below; encoded are the deeming (an input, and only for a home service provider that uses an enhanced zip code: finding 1 of the review) and the date of a binding notice the provider has not complied with (F46); the procedure for giving the notice is not |
 | s 122, 123 | place of primary use; scope and special rules | out-of-scope | not referred to by section 120 |
 | s 124(4), (5) | "enhanced zip code", "home service provider" | encoded | `t4-mobile-sourcing.l4` |
 | s 124(3) | "designated database provider" | out-of-scope | the date of provision is one input, whoever provided it |
@@ -145,7 +152,7 @@ Rows are the sections named by the brief and the sections that they refer to; 26
 | ss 125, 126 | nonseverability; no inference | out-of-scope | not named by the brief |
 | 26 U.S.C. 401 etc., ERISA s 514, 10 U.S.C. ch. 71 | the sections s 114 cites | out-of-scope | not deposited; each is an input |
 
-**Row counts by disposition: 37 encoded, 4 inert, 19 out-of-scope, 0 deferred; 60 rows.**
+**Row counts by disposition: 39 encoded, 4 inert, 18 out-of-scope, 0 deferred; 61 rows.**
 
 ## 4. Sections 10 and 5: does the President's power reach the stars?
 
@@ -171,15 +178,19 @@ The footnote reads "So in original. No subsecs. (c) and (d) have been enacted.",
 
 **Section 121** adds, to section 120(a)'s "subject to section 121", a power of a taxing jurisdiction (or a State on behalf of its jurisdictions) to give the provider **binding notice to change an assignment under section 120 prospectively, from the date of the notice**, if the jurisdiction decides the assignment does not reflect the correct jurisdiction, provided that a jurisdiction that is not a State has the consent of all affected jurisdictions in the State and that the provider has had an opportunity to show that the assignment is right (121(a)(2)(A) and (B)).
 The same section gives the same power over the address used as a customer's place of primary use (121(a)(1)), which section 120 does not use.
-Its effect on the harbor, as far as the text goes, is the deeming.
-A provider that is told to change an assignment, and does, is protected by the sentence in section 120(a) that "Any enhanced zip code assignment changed in accordance with section 121 is deemed to be in compliance with this section"; that is the one limb encoded, as the input `assignment changed in accordance with section 121`.
-The text does not say what follows if a provider does not change an assignment after a valid notice, and whether it then loses the harbor for that assignment is not encoded.
+Its effect on the harbor, as far as the text goes, is the deeming and the notice.
+A provider that is told to change an assignment, and does, is protected by the sentence in section 120(a) that "Any enhanced zip code assignment changed in accordance with section 121 is deemed to be in compliance with this section"; that is encoded as the input `assignment changed in accordance with section 121`, and it works only for what the sentence is about, an enhanced zip code assignment made by a home service provider: a body that is not one, or one whose zip code is not an enhanced zip code, is not made compliant by it.
+A provider that is told to change an assignment and does not is another matter, which the text does not state in terms.
+Section 120(a) opens "Subject to section 121", and 121(a)(2) lets a taxing jurisdiction give binding notice to change the assignment "on a prospective basis from the date of notice"; I took it that an assignment that stands after a binding notice is not covered by the harbor from the date of the notice (F46, decided by Claude 2026-12-17, pending Meng's review).
+The text says nothing on how long the provider has to comply, and the encoding takes the notice date itself.
 Section 121 has a footnote: "So in original. No subsec. (b) was enacted."
 
 ## 6. The fork register
 
 Each row is a question the text leaves open, the reading taken, the other reading, and where it matters.
-An **input** means the choice is a named input of the function and both values are tested; a **fork** means the reading is fixed in the rule and the other reading is described here.
+An **input** means the choice is a named input of the function (a field of a record of readings, or a parameter), and both values are tested; a **constant** means the reading is fixed in the rule and the other reading is described here, and section 6.1 says why it is not an input.
+Where the first deposit took a reading as a constant and this one makes it an input, the row names the value the constant had.
+Every reading decided here is decided by Claude 2026-12-17, pending Meng's review.
 Nothing here has been ruled by a court or an agency.
 
 | id | provision | the question | reading taken | the other reading |
@@ -188,44 +199,80 @@ Nothing here has been ruled by a court or an agency.
 | F2 | ss 1-2 | an admission on or before 30 July 1947 | refuse: it is one of the forty-eight stars of s 1, so a second star would count it twice | none known; a list entry before the enactment is an input error |
 | F3 | ss 1-2 | the stars on a date before the enactment | refuse: the text was enacted that day and says nothing about earlier flags | the 48 apply to earlier dates too (the flag had 48 stars from before 1947) |
 | F4 | s 2 | an admission date known only to a range or a year | the range function answers if both ends give the same date, else refuses; a year never settles it (finding 7.1) | a rule of thumb that treats the year as mid-year (rejected: it would guess) |
-| F5 | s 3, defined term | do "made of any substance ... of any size evidently purporting ... upon which shall be shown ..." qualify every item of the list, including an actual flag, or only a picture or representation? | all of them (reading A): an actual flag must also purport, show the colors, stars and stripes, and be believed by the average person | only the images (reading B); the two readings differ only for an actual flag so worn or small that the average person would not take it for one |
-| F6 | s 3 | "the colors, the stars and the stripes, in any number of either thereof, or of any part or parts of either": all three, or any one? | all three, because the list is joined by "and"; "in any number" and "any part" mean one is enough of each | any one of them (a striped cloth); the finding that the average person may believe it a flag then does the work |
-| F7 | s 3 | "evidently purporting to be" and "by which the average person ... may believe": one finding or two? | two findings, so each can be tested alone; the brief treats them as one finding | one |
-| F8 | s 3, second limb | does "within the District of Columbia" and "for exhibition or display" reach "expose ... to public view"? | the District of Columbia does (the limb continues the opening "Any person who, within the District of Columbia"); "for exhibition or display" does not (it qualifies "place or cause to be placed" in the first limb, and "expose to public view" is itself a display) | both reach it; then a flag exposed to public view but not "for exhibition or display" would be outside, which is hard to imagine |
+| F5 | s 3, defined term | do the qualifiers ("of the United States of America", "evidently purporting", "upon which shall be shown the colors, the stars and the stripes", "by which the average person ... may believe") reach an actual flag, or only a picture or representation of one? | **input** `the qualifiers of the definition reach an actual flag, standard, colors or ensign`, a field of `Readings of section 3`; both values tested; TRUE (every thing needs all of them) is the value the first deposit took as a constant. With FALSE the `itself` record is the caller's statement that the thing is a flag of the United States, and the findings are asked only of a picture or representation | the other value; the two differ only for an actual flag that lacks a finding. The independent assertions M7 (a genuine flag, no finding made, expected to count) pass under FALSE and M10 (a flag that is not of the United States, the other findings made, expected not to count) under TRUE, and no one value passes both, because M10's thing has every fact M7's has and more: section 13 |
+| F6 | s 3 | "the colors, the stars and the stripes, in any number of either thereof, or of any part or parts of either": all three, or any one? | **input** `all three of the colors, the stars and the stripes must be shown`, a field of `Readings of section 3`; both values tested; TRUE (all three, because the list is joined by "and"; "in any number" and "any part" mean one is enough of each) is the first deposit's constant | FALSE: any one of them is enough, so a picture of the blue union with its stars and no stripes, which the definition lists as a "picture ... of any part or parts of either", is a flag; the individual's question then refuses where it answered FALSE |
+| F7 | s 3 | "evidently purporting to be" and "by which the average person ... may believe": one finding or two? | two findings, each a field the caller states, both required; the brief treats them as one finding | one: a caller who reads them as one gives both fields the same value and gets the answer of the one-finding reading, so no answer changes (section 6.1) |
+| F8 | s 3, second limb | do "within the District of Columbia" and "for exhibition or display" both reach "expose ... to public view"? | **input** `for exhibition or display also qualifies the second limb`, a field of `Readings of section 3`; both values tested; FALSE is the first deposit's constant (the District of Columbia reaches the limb, because the limb continues the opening "Any person who, within the District of Columbia"; "for exhibition or display" does not, because it qualifies "place or cause to be placed" in the first limb and "expose to public view" is itself a display); `Exposing a flag that bears matter` gained the two fields `for exhibition` and `for display` | TRUE: both reach it, as the two phrases stand in the same position before "shall place ...; or shall expose"; a flag exposed to public view but neither for exhibition nor for display is then outside |
 | F9 | s 3, third limb | does "to advertise, call attention to, decorate, mark, or distinguish" qualify the placing of the representation, or the manufacture or sale? | the placing of the representation on the article ("upon which ... placed a representation ..., to advertise ...") | the dealing |
 | F10 | s 3, third limb | "article or thing for carrying or transporting merchandise": two lists crossing | four leaves (article or thing, for carrying or transporting) | one leaf; no case separates them |
 | F11 | s 3, second and third limbs | "any such flag": the defined term? | yes, the term as defined | an actual flag only |
 | F12 | s 3, punishment | "a fine not exceeding $100 or ... imprisonment for not more than thirty days, or both" | the most is the fine and thirty days together (the fine is F42); "in the discretion of the court" adds nothing to encode | the most is one or the other |
 | F13 | s 3 | the First Amendment | not encoded as law: the two individual's questions refuse wherever the text would punish, naming the cases; where the text does not reach the act the answer is FALSE and the punishment is nothing | none (the brief fixes this) |
-| F14 | s 110(b) | does "of tangible personal property" qualify all five of "sales, receipts from sales, purchases, storage, or use"? | all five | only "use" |
-| F15 | s 107(a), second limb | does "any tax with respect to" cover a tax "levied on" or "measured by" those things as well as one "with respect to" them? | yes, all three relations | only "with respect to"; then a tax levied on sales would escape the exception |
+| F14 | s 110(b) | does "of tangible personal property" qualify all five of "sales, receipts from sales, purchases, storage, or use"? | **input** `of tangible personal property qualifies every kind of tax in section 110(b)`, a field of `Readings of sections 105 to 110`; both values tested; TRUE (all five) is the first deposit's constant | FALSE: only "use", the word it follows; a tax on sales of services is then a sales or use tax |
+| F15 | s 107(a), second limb | does "any tax with respect to" cover a tax "levied on" or "measured by" those things as well as one "with respect to" them? | **input** `with respect to in section 107(a) reaches a tax levied on or measured by the sale`, a field of `Readings of sections 105 to 110`; both values tested; TRUE (all three relations) is the first deposit's constant | FALSE: only "with respect to"; then a tax levied on a sale by the United States escapes the exception, and the fourth proof obligation is refuted (section 8) |
 | F16 | s 107(a), second limb | is a voluntary unincorporated organization of personnel (s 107(b)) an "instrumentality" of the United States, so that goods it sells are "sold by ... any instrumentality thereof"? | an input: `sold by an instrumentality of the United States` is a separate finding from where the purchase was made | always yes, or always no |
 | F17 | ss 105, 106 | the authorisation and the levy | the grant takes no fact about a levy; only the two relief questions take `the State levied the tax` | one function |
-| F18 | s 105(b) | an event that is none of the five listed (a lease, a transfer) | FALSE: the subsection says "only with respect to" | outside the list, the text is silent |
+| F18 | s 105(b) | an event that is none of the five listed (a lease, a transfer) | FALSE for the grant (105(a) does not apply to it), and FALSE for "does section 105(a) say the Federal area is no ground for relief": the subsection says it applies "only with respect to" the five | outside the list, the text is silent (a refusal); see section 6.1 |
 | F19 | s 109 | "any Indian not otherwise taxed" | two leaves, `an Indian` and `otherwise taxed`, the second an input; Title 4 does not define either | a term of art with one meaning |
 | F20 | s 105(a) | "No person shall be relieved": which "person"? | the input `a person as section 3797 of title 26 gives the word` | any taxpayer |
 | F21 | s 104 | a tax to which section 104 applies | the questions refuse: s 110(b) excludes it from "sales or use tax" and s 104 has its own rule, not encoded | answer FALSE |
-| F22 | s 114(b)(3) | for a political subdivision as the "State", is "a resident or domiciliary of such State" tested against the subdivision or the State around it? | the taxing body itself, as the input `a resident of the taxing State, as determined under its laws` is worded | the State around it; then a city's tax on a resident of the State who lives outside the city would be forbidden |
+| F22 | s 114(b)(3) | for a political subdivision as the "State", is "a resident or domiciliary of such State" tested against the subdivision or the State around it? | **input** `residence is tested against the taxing body itself, not the State around it`, a field of `Readings of section 114`; both values tested; TRUE (the subdivision itself) is the first deposit's constant: a person who lives in the State but outside the city is then a nonresident of the city, and the city's tax on that person's retirement income is forbidden | FALSE: the State around the subdivision; that person is then a resident of "such State", and the city's tax is not forbidden (it takes the new facts `a resident of the State around the taxing body` and `a domiciliary of the State around the taxing body`; for a taxing body that is not a subdivision the two readings are the same). The first deposit described this other reading the wrong way round (finding 6 of the review) |
 | F23 | s 114 | "may State S tax it?" | FALSE where s 114(a) forbids; a refusal where it does not, because s 114 only limits a State | TRUE where it does not forbid |
-| F24 | s 114(b)(1)(I)(i) | "not less frequently than annually": a rate or a longest gap? | at least one payment a year (`payments made per year` AT LEAST 1) | a longest gap of twelve months, or at least one payment in each calendar year (a gap of nearly two years) |
+| F24 | s 114(b)(1)(I)(i) | "not less frequently than annually": a rate or a longest gap? | **input** `not less frequently than annually is tested on the longest gap between payments`, a field of `Readings of section 114`; both values tested; FALSE (at least one payment a year, `payments made per year` AT LEAST 1) is the first deposit's constant | TRUE: no more than twelve months between two payments (the new field `longest gap between two payments, in months`) and at least one payment a year; a series paid in bursts, or every second year, shows the difference |
 | F25 | s 114(b)(1)(I)(i) | "a period of not less than 10 years" | `years the series is made for` AT LEAST 10, so 10 qualifies and 9.99 does not | none |
-| F26 | s 114(b)(1)(I)(i) | adjustments of a kind the sentence does not list | outside the safe harbour: only "substantially equal as paid" can meet the test | the sentence is an example and other adjustments are treated alike |
+| F26 | s 114(b)(1)(I)(i) | adjustments of a kind the sentence does not list | **input** `the adjustment sentence reaches adjustments of kinds it does not list`, a field of `Readings of section 114`; both values tested; FALSE (outside the safe harbour: only "substantially equal as paid" can meet the test) is the first deposit's constant | TRUE: the sentence is an example and other adjustments are treated alike |
 | F27 | s 114(b)(1)(I)(i) | "which may include income described in subparagraphs (A) through (H)" | permissive, no leaf: it says the series may include such income | a condition that the series include some |
-| F28 | s 120(a) | the duty to designate where an enhanced zip code overlaps: a condition of the harbor? | yes: s 120(b) applies the harbor to a provider "in compliance with the requirements of subsection (a)", and the sentence says "must" | an independent duty that does not affect the harbor |
-| F29 | ss 120(a), 121 | "Any enhanced zip code assignment changed in accordance with section 121 is deemed to be in compliance" | the assignment is deemed compliant, whatever the provider's other conditions | the provider as a whole |
+| F28 | s 120(a) | the duty to designate where an enhanced zip code overlaps: a condition of the harbor? | **input** `the duty to designate one jurisdiction is a condition of the harbor`, a field of `Readings of section 120`; both values tested; TRUE (s 120(b) applies the harbor to a provider "in compliance with the requirements of subsection (a)", and the sentence says "must") is the first deposit's constant | FALSE: an independent duty that does not affect the harbor |
+| F29 | ss 120(a), 121 | "Any enhanced zip code assignment changed in accordance with section 121 is deemed to be in compliance" | the assignment is deemed compliant, whatever the provider's other conditions of due diligence and designation; **and only an enhanced zip code assignment made by a home service provider** (finding 1 of the review: the first deposit deemed compliant any body with the flag set) | the provider as a whole, or any assignment (see section 6.1: the text's subject is "assignment") |
 | F30 | s 120(a) | the rebuttable presumption, once rebutted | the finding on the evidence as a whole decides, as where no presumption arises | rebutted means due diligence is lacking |
 | F31 | s 120(a), (b) | "(a) applies ... until ...": does it still apply on the termination date itself? | **input** `the harbor still applies on the termination date itself`; both values tested | n/a |
-| F32 | s 120(b) | "the later of (1) and (2)" when a limb never happens (no database ever provided, or the code never approved) | **input** `with a limb that never happens, the later of (1) and (2) waits for it`; TRUE: no end date, the harbor does not end; FALSE: the later of the limbs that did happen; both tested, for either limb missing | n/a |
-| F33 | s 120(a), (b) | the opening "If neither a State nor designated database provider provides an electronic database" against (b)(2), which keeps the harbor six months after one is provided | (b) controls: the opening condition is read as "no database has yet been provided, or one was provided within (b)'s period" (finding 7.4) | the harbor ends the day a database is provided |
+| F32 | s 120(b) | "the later of (1) and (2)" when a limb **never** happens (no database ever provided, or the code never approved) | **input** `with a limb that never happens, the later of (1) and (2) waits for it`; TRUE: no end date, the harbor does not end; FALSE: the later of the limbs that did happen; both tested, for either limb missing. It decides only what "never" means (F45) | n/a |
+| F33 | s 120(a), (b) | the opening "If neither a State nor designated database provider provides an electronic database" against (b)(2), which keeps the harbor six months after one is provided | (b) controls: the opening condition is read as "no database has yet been provided, or one was provided within (b)'s period" (finding 7.4) | the harbor ends the day a database is provided; (b)(2) would then have no work to do (section 6.1) |
 | F34 | s 120(b) | "18 months after" a 31 August | `add months` clamps to the last day of a shorter month: 31 August 2027 plus 18 months is 28 February 2029, and 31 August 2027 plus 6 months is 29 February 2028 (a leap year) | roll-over: 31 February 2029 is 3 March 2029, three days later; the clamp is the usual convention (a corresponding date, else the last day of the month); no provision of Title 4 says how months are counted (the bundle's other uses of the word are in s 104(b), "the fifteenth day of each month", and in line 383), and Title 1's encoding found that 1 U.S.C. has no such rule either |
 | F35 | s 120(b)(1) | approval "by the Federation of Tax Administrators and the Multistate Tax Commission": two bodies, two dates? | one input, the date on which both had approved | the date of the first approval |
 | F36 | s 119(a), 120(b)(2) | the State or the designated database provider provides the database | one date, whoever provided it (s 119(a)(1) makes the provider an alternative to the State) | two dates, the earlier or the later |
 | F37 | s 120(a) | "each level of taxing jurisdiction" | one `BOOLEAN` for each condition, meaning "at every level" | a finding for each level |
 | F38 | s 124(4) | "a United States postal zip code of 9 or more digits" | `digits in the zip code it employs` AT LEAST 9 | none |
 | F39 | s 107(a), second limb, and s 110(b) | is a tax on "receipts from sales" (which s 110(b) lists) a tax "with respect to sale, purchase, storage, or use" (which is all s 107(a)'s second limb lists)? | **input** `a tax on receipts from sales counts as a tax with respect to the sale`; both values tested and proved over (finding 7.3). FALSE keeps to the section's own list, TRUE counts such a tax | n/a |
-| F40 | ss 105, 106 against s 114 | an exported question about a grant answers FALSE where the grant does not apply, but s 114's question about a limit refuses where the limit does not apply | the two sections do different things: ss 105 and 106 are grants, so "do these sections give the State the power?" is answered FALSE (not given) with no refusal, and the question and its `@export` say that FALSE is not a bar; s 114 only limits, so "may the State tax it?" has no answer from the text where the limit does not apply and refuses | refuse in both, or answer FALSE in both |
-| F42 | s 3 and 18 U.S.C. 3571, 3559 | does 3571(b) replace section 3's "$100"? | **input** `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3`, both values tested. TRUE takes the greatest of $100 and 3571(b)(6)'s $5,000 (section 3's thirty days make it a Class C misdemeanor under 3559(a)(8)); FALSE takes the $100 that section 3 states. Section 3 makes no reference to 3571 or any other section (searched), so 3571(e)'s condition for keeping a lower fine, "by specific reference, exempts the offense", is not met on the face of section 3, and section 3 (last amended in 1968) predates 3571 (added in 1984) and could not have made one | n/a; 3571(d) (twice the gross gain or loss) and (c) (an organization) are not encoded and would raise the figure further |
+| F40 | ss 105, 106 against s 114 | what a FALSE means in an exported question about a grant or about relief, against s 114's question about a limit | ss 105 and 106 are grants, so "do these sections give the State the power?" is answered FALSE (not given) with no refusal, and the question's `@export` says that FALSE is not a bar. The two relief questions are about what the subsection **says**: `does section 105(a) say the Federal area is no ground for relief from this sales or use tax` and `does section 106(a) say ... income tax`; TRUE means it says so, FALSE means it does not (not applicable on this date or to this event, section 107 or 109 takes the tax out, or the liability is none of the three), and FALSE is never a statement that the Federal area is a ground for relief, which sections 105 to 110 do not say either way; they refuse where the subsection does not speak at all (no levy, a body that is not a State or its authority with jurisdiction, a tax that is not of the kind the subsection names, no connection with a Federal area). s 114 only limits, so "may the State tax it?" refuses where the limit does not apply (finding 3 of the review; the first deposit returned FALSE for the relief questions there, which read as "the Federal area is a ground for relief") | refuse in the grant questions too, or answer FALSE in both |
+| F42 | s 3 and 18 U.S.C. 3571, 3559 | does 3571(b) replace section 3's "$100"? | **input** `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3`, both values tested. TRUE takes the greatest of $100 and the figure of 3571(b) or (c) for the person: $5,000 for an individual and $10,000 for an organization, where the offense did not result in death (section 3's thirty days make it a Class C misdemeanor under 3559(a)(8), and 3571(b)(6), (c)(6) apply), and $250,000 or $500,000 where it did ((b)(4), (c)(4)); the two inputs `an individual` and `the offense resulted in death` (a record `Person fined and what the offense did`) say which; FALSE takes the $100 that section 3 states and reads neither. Section 3 makes no reference to 3571 or any other section (searched), so 3571(e)'s condition for keeping a lower fine, "by specific reference, exempts the offense", is not met on the face of section 3, and section 3 (last amended in 1968) predates 3571 (added in 1984) and could not have made one | n/a; 3571(d) (twice the gross gain or loss) and (c) (an organization) are not encoded and would raise the figure further |
 | F41 | s 2, years up to 1947 | the earliest and the latest date a star can take effect for a State admitted "during" a year | for 1948 and later, 4 July of that year and of the next; for 1947 and earlier, refuse: a State admitted on or before 30 July 1947 is one of the 48 and gets no star, and the year alone does not say which | give 4 July 1948 for 1947 on the assumption that the State is a new State |
+| F43 | s 114(b)(1)(I) | a written arrangement "to be made to a retired partner": does it count when the person taxed is not that partner (a surviving spouse paid under it)? | **input** `a written partner arrangement counts whoever receives the income`, a field of `Readings of section 114`; both values tested; FALSE (the recipient must be the retired partner) is the first deposit's constant. TRUE reads the arrangement, through the new field `providing for the payments to be made to a retired partner`, or a recipient who is a retired partner | the other value (finding 7 of the review) |
+| F44 | s 120, source credit | the date before which section 120 gives no answer | refuse for a date before 28 July 2000, the date the source credit gives ("Added Pub. L. 106-252, section 2(a), July 28, 2000"); `the date section 120 was enacted`. **Confidence:** high that the section did not exist before 28 July 2000 (it is the source credit); low to moderate that the section applied from that day, because the Act may apply it only to customer bills issued after a later day: a web search I ran on 2026-12-17 returned a codification note that the provisions apply only to customer bills issued after the first day of the first month beginning more than two years after the enactment, which is 1 August 2002 by arithmetic, and I did not read section 3 of the Act and the note is not in the bundle, so that later date is not applied. For a date from 28 July 2000 to the end of July 2002 the encoding answers as if the section applied | refuse until 1 August 2002, or until a date the Act gives |
+| F45 | s 120(b) | a limb of "the later of (1) and (2)" that has not happened **yet**, against one that **never** will | the dates are `MAYBE DATE`s, NOTHING when a limb has not happened, and two inputs `the code will never be approved` and `no database will ever be provided` say whether such a limb never will. One limb has happened and the other has not yet: the harbor ends no earlier than the date of the one that has, and no end date is stated (a question about a date at or before it is answered, one after it refuses); neither limb has happened yet: no end date can be given; a limb that never will: F32 decides. The first deposit read NOTHING as "never" and stated a definite end date that a later database would have moved (finding 4 of the review) | state the date the limb that has happened gives |
+| F46 | ss 120(a), 121(a)(2) | "subject to section 121": what follows if a provider does not comply with a binding notice to change an assignment? | a fact in the provider's record, `date of a binding notice under section 121(a)(2) to change this assignment, not complied with` (a `MAYBE DATE`); from that date the harbor does not cover the assignment, whatever else holds; no notice, or a notice complied with, is NOTHING. The text says "on a prospective basis from the date of notice" and nothing on how long a provider has to comply, so the date taken is the notice's own | the harbor continues until the provider is found not to comply with a notice, or for a period the text does not give (finding 8 of the review) |
+
+### 6.1 The readings kept as constants, and why none is an input
+
+Every row above that is not marked **input** is a constant.
+For each, this says whether an answer would change if the other reading were taken, and why it is not an input (every one is decided by Claude 2026-12-17, pending Meng's review).
+
+| id | does the other reading change an answer, and why it is not an input |
+| --- | --- |
+| F2 | No: an admission on or before 30 July 1947 is among the 48 stars, and a second star would count it twice; the other reading is an error of input, not a reading of the text. |
+| F3 | The other reading answers where the encoding refuses (a date before 30 July 1947). It is a claim about the history of the flag that the text, enacted on that day, does not make; the refusal says what the text does not answer. |
+| F4 | A rule of thumb that treats a year as mid-year would answer where the encoding refuses. It would guess; it is not a reading of any word. |
+| F7 | No: the two findings are fields the caller states; a caller who reads them as one gives both the same value, and every answer of the one-finding reading is reproduced. |
+| F9 | No answer on any facts the text contemplates: the clause "to advertise, call attention to, decorate, mark, or distinguish the article or thing on which so placed" has as its object the article on which the representation is placed, so the purpose attaches to the placing, and the other reading (the dealing) does not parse. |
+| F10 | No: the four leaves are joined by "or", so any one true gives the answer that one leaf would. |
+| F11 | The other reading (an actual flag only) would change the answer for a picture of a flag exposed or put on merchandise. It is not open: the definition says the words "as used herein" include the pictures, and "any such flag" in the second and third limbs uses the same words. |
+| F12 | Not open: the text says "or both". |
+| F13 | Fixed by the brief. |
+| F16, F19, F20 | Inputs or leaves the caller states (`sold by an instrumentality of the United States`, `otherwise taxed`, `a person as section 3797 of title 26 gives the word`), so no reading is fixed in a rule. |
+| F17 | A design choice, not a reading: the grant takes no fact about a levy, the two relief questions do. |
+| F18 | The other reading (silent: refuse) would change the answer for an event that is none of the five. It is not open: 105(b) says 105(a) "applies only with respect to" the five, so for another event the subsection does not apply, and FALSE (it does not say so) is the text's answer. |
+| F21 | Both answers are refusals or FALSE; the encoding refuses because section 104 has its own rule and the questions cannot say FALSE for a tax that rule may govern. |
+| F23 | A design choice, not a reading: "may the State tax it" is TRUE only if the text gives the State power, and section 114 only limits; the other answer (TRUE where 114 does not forbid) would assert a power the text does not give. |
+| F25 | No other reading: "not less than 10 years" is 10 or more. |
+| F27 | The other reading (a condition that the series include income of (A) to (H)) would change the answer for a series that includes none. It is not open: "which may include" is permissive. |
+| F29 | The other reading (the provider as a whole, or any assignment) would change the answer. It is not open: the sentence's subject is "any enhanced zip code assignment changed in accordance with section 121"; since finding 1 the encoding limits it to a home service provider and an enhanced zip code, which the definition of the assignment in 121(a)(2) names ("the assignment of a taxing jurisdiction by a home service provider under section 120"). |
+| F30 | The other reading (a rebutted presumption means due diligence is lacking) would change the answer for a rebutted presumption with a finding of due diligence on the whole evidence. A rebuttable presumption that has been rebutted falls away and the question is decided on the evidence, which is the ordinary meaning and the one taken. |
+| F33 | The other reading (the harbor ends the day a database is provided) would change the date. It would leave (b)(2), "6 months after such State or a designated database provider ... provides such database", with nothing to say, so (b) controls. |
+| F34 | **Yes, at month ends:** roll-over adds up to three days to a date that falls on the 29th to 31st of a month whose later month is shorter (31 August 2027 plus 18 months is 28 February 2029 clamped, 3 March 2029 rolled over). It is the one constant kept that changes an answer. It is not an input because no text of Title 4 or 1 U.S.C. says how months are counted and clamping is the usual convention (`add months`), but I did not make it an input, and a lawyer should rule on it. |
+| F35, F36 | No: the input is a date the caller states (the date both bodies had approved; the date a database was provided, by whoever provided it), so the caller's reading is the date given. |
+| F37 | No: each condition is a finding the caller states, "at every level" being the finding. |
+| F38 | No other reading: "9 or more digits". |
+| F41 | The other reading (4 July 1948 for 1947) would answer where the encoding refuses; a State admitted in 1947 on or before 30 July is one of the 48, so the year alone does not say, and the message now says so. |
 
 ## 7. What the text turns out to say (findings)
 
@@ -237,16 +284,21 @@ The brief asks for a function that "answers when the year alone settles the date
 The acts the text lists are placing matter on a flag, exposing a flag that bears matter, and making or dealing in merchandise that bears a picture of one; the nearest to mutilation is placing a word, mark or design upon a flag.
 The brief's phrase "advertising on or mutilating the flag" is therefore taken from the heading, not the text.
 
-7.3. **The brief's fourth proof obligation is proved or refuted according to one reading, which is now an input (F39).**
+7.3. **The brief's fourth proof obligation is proved or refuted according to readings the text leaves open, and according to a fact about who a tax falls on that the data model does not carry.**
 Section 110(b) makes a tax "levied on, with respect to, or measured by, sales, receipts from sales, purchases, storage, or use" a sales or use tax.
 Section 107(a)'s second limb excludes "any tax with respect to sale, purchase, storage, or use of tangible personal property sold by the United States ... to any authorized purchaser", with no "receipts from sales" in its list.
-Whether a tax on receipts from a sale is a tax "with respect to" the sale is a question about the words "with respect to" that the text does not answer, so it is the input `a tax on receipts from sales counts as a tax with respect to the sale`, and the obligation was proved under each value.
-Under TRUE, "sections 105 to 107 never authorize a sales or use tax on a sale by the United States to an authorized purchaser" is **proved** (the brief expected it proved).
-Under FALSE (the section's own list), it is **refuted**, at this witness: property sold by the United States at a commissary under the Secretary's regulations, a tax levied with respect to receipts from sales only (no sale, purchase, storage or use), a State with jurisdiction, a Federal area within it, after 1940, and **nobody taxed**: no field of `Who is taxed` is true, so the first limb ("any tax on or from the United States or any instrumentality") does not apply either.
-That witness is a tax on the receipts of a sale by the United States that falls on no one the section names; the encoding takes who is taxed and who sold as separate facts, and the text does not tie them.
-Where the tax is, besides, one on or with respect to the sale, purchase, storage or use, the obligation is proved under either value.
-I first reported the refutation as a gap in the statute, and that was too strong: it is a gap in the list under one reading of "with respect to".
-It is a question for a lawyer whether the list was meant to be closed.
+Two readings decide it: whether a tax on receipts from a sale is a tax "with respect to" the sale (F39), and whether "with respect to" reaches a tax levied on or measured by the sale (F15).
+"Sections 105 to 107 never authorize a sales or use tax on a sale by the United States to an authorized purchaser" is checked through both grants, sections 105 and 106, since a tax can be both a sales or use tax and an income tax (7.6).
+The verdicts are in section 8.
+With F15 TRUE and F39 TRUE it is **proved**.
+With F15 TRUE and F39 FALSE (the section's own list) it is **refuted** where nothing is said of who the tax falls on; the witness is a tax on receipts from sales only that is levied on, and collected from, nobody.
+That witness is a model of nothing: receipts from a sale by the United States are received by the United States, and a tax on them is a tax "on or from the United States", which the first limb of 107(a) excludes.
+The encoding takes the tax, the seller and who is taxed as separate facts and does not tie them (a user states each), so the tie is a premise of the obligation and not a rule of the encoding (finding 10 of the review; I registered the shape rather than changing it, decided by Claude 2026-12-17, pending Meng's review).
+With the tie added as a premise ("a tax on receipts from sales alone falls on the seller that received them"), F39 FALSE is **proved**.
+With F15 FALSE a tax levied on the sale, and not "with respect to" it, on someone who is not the United States escapes both limbs, so the obligation is **refuted** even with the tie: that is a consequence of the reading, not a defect of the encoding.
+Where the tax is, besides, one on the sale, purchase, storage or use, the obligation is proved under either value of F39, with F15 TRUE.
+It is a question for a lawyer whether the list of 107(a) was meant to be closed and what "with respect to" reaches.
+The first deposit reported the refutation as turning on the words "with respect to" alone and checked only section 105; that was too much weight on an untied witness.
 
 7.4. **Section 120(a) and (b)(2) point in opposite directions.** Subsection (a) opens "If neither a State nor designated database provider provides an electronic database under section 119", a condition that stops being true the day a database is provided.
 Subsection (b) says (a) applies to a provider in compliance "with respect to a State for which an electronic database is not provided under section 119 until the later of ... (2) 6 months after such State or a designated database provider ... provides such database", which keeps (a) alive for six months after the State has one.
@@ -262,7 +314,7 @@ The tests assert this (`tests-federal-areas.l4`).
 
 7.7. **Section 3's "$100" is probably not the whole of the law, and whether it stands is an input (F42).**
 Section 3 says "a fine not exceeding $100".
-18 U.S.C. 3571(b) (text in the Title 18 deposit, `usc18.txt`, which is at release point Public Law 119-121, where Title 4 is at 119-142) lets an individual who has been found guilty of an offense be fined "not more than the greatest of" the amount the offence's own law specifies and several others, among them "(6) for a Class B or C misdemeanor that does not result in death, not more than $5,000":
+18 U.S.C. 3571(b) and (c) (text in the Title 18 deposit, `usc18.txt`, which is at release point Public Law 119-121, where Title 4 is at 119-142) let an individual, or an organization, who has been found guilty of an offense be fined "not more than the greatest of" the amount the offence's own law specifies and several others. For an individual, among them "(6) for a Class B or C misdemeanor that does not result in death, not more than $5,000" and "(4) for a misdemeanor resulting in death, not more than $250,000"; for an organization the figures are $10,000 and $500,000:
 
 > Except as provided in subsection (e) of this section, an individual who has been found guilty of an offense may be fined not more than the greatest of— (`usc18.txt` line 14949)
 > (1) the amount specified in the law setting forth the offense; (`usc18.txt` line 14950)
@@ -275,8 +327,10 @@ Section 3 says "a fine not exceeding $100".
 Section 3's text has no reference to any section, title or Code, and no "exempt", "notwithstanding" or "specific" (line 26 was searched for each; its only mention of a fine is "$100"), so on the face of section 3 that condition is not met.
 Section 3's last amendment is 1968 and 3571 was added in 1984, so section 3 could not have referred to it; whether 3571(e) then leaves a pre-1984 fine in place, or 3571(b) replaces it, is a question of law, and the encoding does not answer it.
 18 U.S.C. 3559(a)(8) classes an offense not otherwise graded by letter "if the maximum term of imprisonment authorized is ... (8) thirty days or less but more than five days, as a Class C misdemeanor", and section 3's thirty days fit.
-The input `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3` takes the fine from 3571(b): TRUE gives $5,000, FALSE keeps section 3's $100, and the two exported punishment questions take it.
-Not encoded, and each could raise the figure: 3571(d) (a fine of "twice the gross gain or twice the gross loss" where the person gained or another lost money), 3571(c) (an organization: $10,000 for a Class B or C misdemeanor), and every class of misdemeanor but the one section 3 falls in.
+The input `18 U.S.C. 3571 sets the maximum fine for a misdemeanor under section 3` takes the fine from 3571: TRUE takes the figure for the person (the inputs `an individual` and `the offense resulted in death`), FALSE keeps section 3's $100, and the punishment questions take it.
+Section 3 punishes "any person", so the figure depends on the person; what an "organization" is (18 U.S.C. 18) was not read, and `an individual` FALSE means one.
+Not encoded, and each could raise the figure: 3571(d) (a fine of "twice the gross gain or twice the gross loss" where the person gained or another lost money), and every class of misdemeanor but the one section 3 falls in.
+The first deposit took only the individual's $5,000 and dropped the "individual" and "does not result in death" conditions (finding 9 of the review).
 The lead's relay of a web-fetch report gave the same 3571(b)(6) figure, the (e) condition and the 3559(a)(8) class; I checked all three against the deposit rather than the report, and the deposit adds the "greatest of" wording and (d).
 
 7.8. **Source quirks, quoted as data.** The heading of section 107 carries a footnote ("Probably should be 'purchasers'") and the heading of section 104 another ("Probably should be followed by a semicolon"); section 114 has no subsections (c) and (d); section 121 has no subsection (b).
@@ -289,13 +343,19 @@ A reader who asks "how many stars does the flag have today" must supply the admi
 `dialects.md` does not list it.
 The tests build every record in full for that reason.
 
+7.11. **What a section 120 limb "not yet" and "never" are.** "Until the later of (1) ... or (2) ..." states an end date only when both limbs have dates, or when one has a date and the other never will (F32 on the reading chosen).
+A provider asking on a given date with one limb dated and the other pending has an answer for every date up to the earliest possible end, and none after it; the encoding answers the first and refuses the second.
+
+7.12. **The relief questions and the grant questions mean different FALSEs.** "Do sections 105 to 110 give the State the power" is FALSE where they do not give it; "does section 105(a) say the Federal area is no ground for relief" is FALSE where the subsection is not applicable or an exception takes the tax out, and refuses where the subsection does not speak at all.
+Neither FALSE says the State may not tax, or that the Federal area is a ground for relief.
+
 ## 8. What the checks print
 
-**`check.sh` with the newest cached `main` build (build 116), verbatim:**
+**`check.sh` with the newest cached `main` build (build 117), verbatim:**
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.7.116 (main, e6f53e1, 2026-12-14)
+main build: 1.7.117 (main, d5d1d05, 2026-12-17)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 t4-federal-areas.l4                            0         0       0        0         0 |      0         0       0        0  same
 t4-flag-in-dc.l4                               0         0       0        0         0 |      0         0       0        0  same
@@ -303,15 +363,16 @@ t4-flag-stars.l4                               0         0       0        0     
 t4-mobile-sourcing.l4                          0         0       0        0         0 |      0         0       0        0  same
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
-tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
-tests-flag-in-dc.l4                            0       165       0        0         0 |      0       165       0        0  same
-tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
-tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
-tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       734       0        0           |      0       734       0        0
+t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
+tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
+tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
+tests-flag-stars.l4                            0        80       0        0         0 |      0        80       0        0  same
+tests-mobile-sourcing.l4                       0       238       0        0         0 |      0       238       0        0  same
+tests-retirement-income.l4                     0       172       0        0         0 |      0       172       0        0  same
+TOTAL (12 modules)                             0      2731       0        0           |      0      2731       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
 ```
 
 **`check.sh` with `L4_MAIN_BUILD=109`, verbatim:**
@@ -326,12 +387,13 @@ t4-flag-stars.l4                               0         0       0        0     
 t4-mobile-sourcing.l4                          0         0       0        0         0 |      0         0       0        0  same
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
-tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
-tests-flag-in-dc.l4                            0       165       0        0         0 |      0       165       0        0  same
-tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
-tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
-tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       734       0        0           |      0       734       0        0
+t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
+tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
+tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
+tests-flag-stars.l4                            0        80       0        0         0 |      0        80       0        0  same
+tests-mobile-sourcing.l4                       0       238       0        0         0 |      0       238       0        0  same
+tests-retirement-income.l4                     0       172       0        0         0 |      0       172       0        0  same
+TOTAL (12 modules)                             0      2731       0        0           |      0      2731       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -341,14 +403,14 @@ Every module reads the same on both `main` builds.
 Neither run can see a different `#TRACE` outcome, and this encoding has no regulative rule and no `#TRACE`, so there is nothing for the check to miss on that count.
 The `checked_with` list in `encoding.json` has the rows `check.sh` wrote: one for `unstable-20261216-c9fac6b`, role `writer`, and one for each `main` build, role `main-check`.
 
-**`srcrefs.py check --refs` and `--strict`**, over the six modules and the five test files:
+**`srcrefs.py check --refs` and `--strict`**, over the six modules and the five test files (the independent file has no source locators and is not checked):
 
 ```
 $ python3 -I srcrefs.py check --refs usc04.txt <the six modules and five test files>
-srcrefs check: 111 src: lines, 70 runs, 99 locators, 0 problems
+srcrefs check: 118 src: lines, 75 runs, 103 locators, 0 problems
 exit status 0
 $ python3 -I srcrefs.py check --strict usc04.txt <the six modules and five test files>
-srcrefs check: 111 src: lines, 70 runs, 99 locators, 0 problems
+srcrefs check: 118 src: lines, 75 runs, 103 locators, 0 problems
 exit status 0
 ```
 
@@ -366,15 +428,29 @@ l4 prove: t4-proofs.l4
       out of fragment: DATE
   unknown  t4-proofs.l4:31:1-244  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`) AT LEAST (`the date 6 months after the database was provided` OF
       out of fragment: DATE
-  proved   t4-proofs.l4:41:1-227  #ASSERT (taxing's `a resident of the taxing State, as determined under its laws`) IMPLIES (NOT (`section 114(a) forbids the State to impose its income tax on this retirement income` OF taxing, tax, source, recipient,
-  proved   t4-proofs.l4:42:1-230  #ASSERT (taxing's `a domiciliary of the taxing State, as determined under its laws`) IMPLIES (NOT (`section 114(a) forbids the State to impose its income tax on this retirement income` OF taxing, tax, source, recipie
-  proved   t4-proofs.l4:77:1-284  #ASSERT (broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4)) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal ar
-  refuted  t4-proofs.l4:80:1-290  #ASSERT ((NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4)) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Fede
-      counterexample: broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its own words` OF FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE,
+  proved   t4-proofs.l4:45:1-409  #ASSERT (readings's `residence is tested against the taxing body itself, not the State around it` AND (taxing's `a resident of the taxing State, as determined under its laws` OR taxing's `a domiciliary of the taxing 
+  proved   t4-proofs.l4:46:1-471  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND (NOT taxing's `a political subdivision of a State`) AND (taxing's `a resident of the taxing State, as determ
+  proved   t4-proofs.l4:47:1-497  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND taxing's `a political subdivision of a State` AND (taxing's `a resident of the State around the taxing body,
+  proved   t4-proofs.l4:100:1-403  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4, r
+  proved   t4-proofs.l4:101:1-392  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4, r
+  refuted  t4-proofs.l4:104:1-409  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
       the evaluator agrees: the assertion is FALSE there
-  proved   t4-proofs.l4:83:1-269  #ASSERT (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal area` OF body, tax4
-coverage: 9 #ASSERT: 0 decided by evaluation, not re-proved; 9 obligations: 4 proved, 1 refuted, 4 unknown
-not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a retired partner`, `the tax is an income tax`, `the pay
+  refuted  t4-proofs.l4:105:1-398  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
+      the evaluator agrees: the assertion is FALSE there
+  proved   t4-proofs.l4:108:1-490  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+  proved   t4-proofs.l4:109:1-479  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+  proved   t4-proofs.l4:112:1-388  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4, readings)) IMPLI
+  proved   t4-proofs.l4:113:1-377  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4, readings)) IMPLI
+  refuted  t4-proofs.l4:117:1-488  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its 
+      the evaluator agrees: the assertion is FALSE there
+  refuted  t4-proofs.l4:118:1-477  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
+      the evaluator agrees: the assertion is FALSE there
+coverage: 17 #ASSERT: 0 decided by evaluation, not re-proved; 17 obligations: 9 proved, 4 refuted, 4 unknown
+not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a retired partner`, `the payments meet the test of subst
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove exit status: 2 (0 all proved; 1 did not check or no solver; 2 a refutation; 3 an unknown; 4 an encoding defect)
 ```
@@ -384,13 +460,18 @@ What each verdict says:
 | obligation | verdict | what it means |
 | --- | --- | --- |
 | 1. s 2: the effective date is never before the admission and at most one year after it | `unknown (out of fragment: DATE)`, both halves | `l4 prove` does not handle dates; recorded as the binary gives it, and not rewritten as a number |
-| 2. s 120(b): the termination date is never earlier than either date it is the later of | `unknown (out of fragment: DATE)`, both halves | the same |
-| 3. s 114: for a resident or a domiciliary of the State, s 114(a) never forbids its tax | `proved`, both halves, with 35 and 29 sample points on which the premise held | expected: proved; the premise is a field of the taxpayer's record and the claim holds over every income, tax, source, recipient, series and payment |
-| 4a. ss 105-107: no sales or use tax on a sale by the United States to an authorized purchaser is authorized, with F39 TRUE (a tax on receipts from sales counts as "with respect to the sale") | `proved` | the brief expected `proved`; finding 7.3 |
-| 4a. the same, with F39 FALSE (the section's own list) | `refuted` | the witness is in finding 7.3: a tax on receipts from sales only, with nobody taxed |
-| 4b. the same, where the tax is on or with respect to the sale, purchase, storage or use | `proved`, under either value of F39 | non-vacuous: z3 found an input that meets the premises and the evaluator agreed there |
+| 2. s 120(b): the termination date is never earlier than either date it is the later of | `unknown (out of fragment: DATE)`, both halves | the same; the property is also true by construction, being the definition of `the later of two dates`, and it covers only the case where both limbs have occurred |
+| 3. s 114: for a resident or a domiciliary of the State, s 114(a) never forbids its tax | `proved`, three assertions (the taxing body itself under F22 TRUE; a body that is not a subdivision, and a subdivision's surrounding State, under F22 FALSE) | **true by construction**: the rule has the conjunct "not a resident or domiciliary" in it, so a proof shows the conjunct is there; the tests check that facts reach it |
+| 4a, F15 TRUE and F39 TRUE, through s 105 and s 106 | `proved`, both | the brief expected `proved`; finding 7.3 |
+| 4a, F15 TRUE and F39 FALSE, nothing said of who is taxed, through s 105 and s 106 | `refuted`, both | the witness is a tax on receipts from sales falling on nobody: a model of nothing (finding 7.3) |
+| 4c, F15 TRUE and F39 FALSE, the incidence tied, through s 105 and s 106 | `proved`, both | the premise the data model does not carry: a tax on receipts alone falls on the seller |
+| 4b, F15 TRUE, the tax on one of the four things s 107(a) lists, through s 105 and s 106 | `proved`, both | under either value of F39 |
+| 4a, F15 FALSE, F39 TRUE and the incidence tied, through s 105 and s 106 | `refuted`, both | a tax levied on the sale, not "with respect to" it, on someone else: the consequence of the F15 FALSE reading |
 
-Exit status 2 (a refutation) hides the `unknown`s in the status alone; the verdict lines are the record.
+Seventeen assertions: nine proved, four refuted, four unknown; exit status 2 (a refutation) hides the `unknown`s in the status alone, so the verdict lines are the record.
+No proved verdict is vacuous: I ran each premise of obligations 3 and 4 as `premise IMPLIES FALSE`, and `l4 prove` refuted all of them, so each premise has a witness (the probe is not kept).
+Obligations 3 and 2 hold by construction as said above; obligation 4 does not.
+No obligation covers the end date where a limb has not happened or never will (dates and `MAYBE` are out of fragment); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
 The two date obligations will need a version of `l4 prove` that reads dates; until then the same properties are tested, not proved, in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
 
 ## 9. Defaults of the guide departed from
@@ -405,11 +486,12 @@ The two date obligations will need a version of `l4 prove` that reads dates; unt
 ## 10. Open questions for a domain expert
 
 1. Section 2: should a State admitted on 4 July get its star that day? (F1)
-2. Section 3: do the qualifiers of the definition reach an actual flag; must the colors, the stars and the stripes all be shown; and does 18 U.S.C. 3571(b) replace the $100, given that section 3 makes no reference to it and predates it? (F5, F6, F42, 7.7)
-3. Section 107(a): is a tax on receipts from a sale a tax "with respect to" the sale, so that the omission of "receipts from sales" from its list changes nothing? (F39, 7.3)
-4. Section 114: is a political subdivision tested for residence against itself or against its State (F22), and what does "not less frequently than annually" ask (F24)?
-5. Section 120: does the harbor still apply on the termination date (F31), and what does "the later of" mean when a limb never happens (F32)?
-6. Do the five questions, with their `@desc`s, read as a person would ask them? The inputs are records, not plain facts.
+2. Section 3: do the qualifiers of the definition reach an actual flag (and must an actual flag be shown to be of the United States); must the colors, the stars and the stripes all be shown; does "for exhibition or display" reach the second limb; and does 18 U.S.C. 3571 replace the $100, given that section 3 makes no reference to it and predates it? (F5, F6, F8, F42, 7.7)
+3. Section 107(a): is a tax on receipts from a sale a tax "with respect to" the sale (F39), does "with respect to" reach a tax levied on or measured by the sale (F15), and was the list meant to be closed? (7.3)
+4. Section 114: is a political subdivision tested for residence against itself or against the State around it (F22; a resident of the State who lives outside the city is forbidden the city's tax on the first reading and not on the second); what does "not less frequently than annually" ask (F24); does the partner arrangement count for a surviving spouse (F43)?
+5. Section 120: does the harbor apply on the termination date (F31); what does "the later of" mean when a limb never happens (F32); from what day does the section apply (F44: I refuse only before 28 July 2000 and did not read the Act's own application clause); when does a binding notice not complied with cost the harbor (F46)?
+6. The month-end clamp of F34: is it the right way to count "18 months after"?
+7. Do the questions, with their `@desc`s, read as a person would ask them? The inputs are records, not plain facts, and the readings are inputs a person may not know how to set.
 
 ## 11. Copied modules
 
@@ -419,10 +501,68 @@ None. No module was copied from another encoding.
 ## 12. What would need doing before this is worth relying on
 
 - A lawyer reads each module section by section against the statute (the brief's step 11, "HG1") and rules on the forks of section 6.
-- An independent test pass: a fresh session given the brief and the source decides the answers first, then writes `tests-independent.l4`. It was not run here.
+- The independent test pass was run (`t4-test-independent.l4`); a second one against the changed encoding was not.
 - Whether 18 U.S.C. 3571 reaches section 3 (F42, 7.7) is settled by a lawyer, who also reads 3571(c) and (d), which are not encoded. *Spence v. Washington*, 418 U.S. 405 (1974) (per curiam) is cited as the brief gives it (the brief's author checked it against govinfo's U.S. Reports listing on 2026-12-17; I did not check it again).
 *Texas v. Johnson*, 491 U.S. 397 (1989): a web search I ran on 2026-12-17 returned the page addresses `/491/397` at Cornell LII and Justia and a summary (decided 1989, 5-4, Brennan writing, the burning of a flag in political protest held to be protected expression); a web-fetch report of the Cornell page, relayed to me by the lead, gives the decision date as 21 June 1989 and "We hold that it is not" as the answer to whether a conviction under Tex. Penal Code 42.09(a)(3) is consistent with the First Amendment.
 I did not read that report or the opinion myself.
 The encoding names both cases and applies neither.
 - Executive Order 10834, section 5's incorporation, is read.
 - The Internal Revenue Code, ERISA and 26 U.S.C. 3797 findings (every "described in" input) are made by someone who has the sections.
+
+## 13. Changes after the independent tests and the adversarial review (2026-12-17)
+
+Every choice below is decided by Claude 2026-12-17, pending Meng's review.
+The review (13 findings) was run against the first deposit; each finding's number is used here.
+
+| finding | what was wrong | what changed |
+| --- | --- | --- |
+| 1 | the section 121 deeming held harmless a body that is not a home service provider and uses no enhanced zip code | the deeming now needs both (F29); tests changed to match |
+| 2 | no lower date bound for section 120 | a date before 28 July 2000 is refused (F44, with the confidence stated there) |
+| 3 | the two "no ground for relief" exports returned FALSE where sections 105-110 say nothing, which read as "the Federal area is a ground for relief" | renamed to `does section 10x(a) say ...`, FALSE and refusals defined as in F40 |
+| 4 | F32 FALSE treated "no database yet" as "never" and stated an end date a later database would move | not yet and never are told apart (F45) |
+| 5 | readings the text leaves open were constants | F5, F6, F8, F14, F15, F22, F24, F26, F28 and F43 are inputs, tested both ways; section 6.1 says why each remaining constant is one |
+| 6 | F22's other reading was described the wrong way round | corrected, and open question 4 |
+| 7 | the partner arrangement counting for a non-partner was an unregistered fork | F43 |
+| 8 | "subject to section 121" was encoded only in the provider's favour | the date of a binding notice not complied with (F46) |
+| 9 | the 3571 TRUE figure dropped "individual" and "does not result in death" | both are inputs, and (b)(4), (c)(4), (c)(6) are encoded; the `@desc` says so |
+| 10 | obligation 4's "refuted" rested on a tax falling on nobody, and only section 105 was checked | the incidence is a premise, the obligation runs through 105 and 106, and the untied form is kept to show the dependence |
+| 11 | obligations 2 and 3 hold by construction; nothing covered the end where a limb is NOTHING | said in section 8; tests cover the combinations |
+| 12 | refusal messages that stated something false or did not name the missing fact | a year before 1947 and 1947 have different messages; the straddle message no longer asks for F1, which is an input |
+| 13 | section 8 said of 4b something the tool did not print | section 8 reworded, and the non-vacuity of the proved verdicts was checked and is described there |
+
+**The independent test file.** It was written by another session from the brief and the source, and run first against the first deposit (1,818 assertions, 2 failing: M7, an actual flag with no finding made).
+I changed only its call shapes, no expected value, and it now passes: 1,818 assertions, 0 failing.
+The edits, all mechanical:
+
+- builder: `T4I Exposing a flag that bears matter` gains the fields `for exhibition` and `for display`
+- builder: `T4I Source of the income` gains the field `providing for the payments to be made to a retired partner`
+- builder: `T4I Taxing body and taxpayer` gains the fields about the State around the taxing body
+- builder: `T4I Series of payments` gains the field `longest gap between two payments, in months`, 0 (read only under F24 TRUE, which no call of this file takes)
+- builder: `T4I Home service provider` gains the field for the date of a binding notice, NOTHING (no notice)
+- constants: one value for each of the four records of readings and one for the person fined, placed before the first test section
+- call shape: 2 assertion(s) marked M7 take the readings with F5 FALSE (`T4I readings of section 3, an actual flag needing no qualifier`) in place of `T4I readings of section 3`
+- call shape: 19 call(s) of `am I guilty of a misdemeanor under section 3` now take `T4I readings of section 3`
+- call shape: 301 call(s) of `am I held harmless on this date` now take TRUE TRUE `T4I readings of section 120`
+- call shape: 69 call(s) of `do sections 105 to 110 give the State the power to levy its sales or use tax in the Federal area` now take `T4I readings of sections 105 to 110`
+- call shape: 54 call(s) of `do sections 106 to 110 give the State the power to levy its income tax in the Federal area` now take `T4I readings of sections 105 to 110`
+- call shape: 8 call(s) of `does section 105(a) say the Federal area is no ground for relief from this sales or use tax` now take `T4I readings of sections 105 to 110`
+- call shape: 3 call(s) of `does section 106(a) say the Federal area is no ground for relief from this income tax` now take `T4I readings of sections 105 to 110`
+- call shape: 101 call(s) of `does section 114 forbid the State to tax this retirement income` now take `T4I readings of section 114`
+- call shape: 27 call(s) of `may the State tax this retirement income` now take `T4I readings of section 114`
+- name: 3 call(s) of `is the Federal area no ground for relief from the income tax` now call `does section 106(a) say the Federal area is no ground for relief from this income tax` (finding 3)
+- name: 8 call(s) of `is the Federal area no ground for relief from the sales or use tax` now call `does section 105(a) say the Federal area is no ground for relief from this sales or use tax` (finding 3)
+- call shape: 17 call(s) of `section 105 gives the State the power to levy this sales or use tax in the Federal area` now take `T4I readings of sections 105 to 110`
+- call shape: 2 call(s) of `section 120(a) holds the provider harmless from this liability` now take `T4I readings of section 120`
+- call shape: 104 call(s) of `section 3 deems the person guilty of a misdemeanor` now take `T4I readings of section 3`
+- call shape: 23 call(s) of `the date my safe harbor ends` now take TRUE TRUE
+- call shape: 10 call(s) of `the most I can be punished by under section 3` now take `T4I person fined` `T4I readings of section 3`
+- call shape: 3 call(s) of `the most section 3 allows a court to impose for a misdemeanor under it` now take `T4I person fined`
+- call shape: 25 call(s) of `the most section 3 punishes this act by` now take `T4I person fined` `T4I readings of section 3`
+- call shape: 10 call(s) of `the punishment imposed is within what section 3 allows` now take `T4I person fined`
+
+**Where its two sets of expectations could not both hold.** M7 expects a genuine flag with no finding made to count; M10 expects a flag that is not of the United States, with the other findings made, not to count.
+In the facts the model carries, M10's thing has every fact M7's has and more, and the rule is monotone in them: if M7's flag counts, M10's counts.
+So no one value of F5 passes both.
+The two M7 assertions are given F5 FALSE and every other assertion F5 TRUE (the value the first deposit took as a constant).
+Under FALSE the `itself` record is the caller's statement that the thing is a flag of the United States; the other findings (of the United States, evidently purporting, colors, stars, stripes, the average person) are asked only of a picture or representation.
+A lawyer who holds F5 FALSE and wants nationality asked of an actual flag would need a separate fact, which the model does not have.
