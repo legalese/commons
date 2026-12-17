@@ -32,7 +32,7 @@ The last sentence quoted is about third-party material inside a government publi
 
 ## Status of this deposit
 
-Deposited 2026-12-17 as source text only (no encoding yet), from the OLRC USLM XML at release point Public Law 119-142 (current through 10 November 2026). The file is plain text converted from the XML: title, part, chapter, subchapter and section numbers and headings, the section text at every level, and each section's source credit are kept; tables of contents and the editorial and statutory notes (including the title's enactment note and the cross-reference notes after sections) are omitted. Footnotes inside section text are kept as `[Footnote: ...]`. The `.meta.json` beside the file gives the download URL, the sha256 of the downloaded zip and of the text, the converter's checks and a section count.
+Deposited 2026-12-17 as source text, with an encoding of selected sections added the same day (`encodings/legalese-sonnet-5.5-t4-selected/`), from the OLRC USLM XML at release point Public Law 119-142 (current through 10 November 2026). The file is plain text converted from the XML: title, part, chapter, subchapter and section numbers and headings, the section text at every level, and each section's source credit are kept; tables of contents and the editorial and statutory notes (including the title's enactment note and the cross-reference notes after sections) are omitted. Footnotes inside section text are kept as `[Footnote: ...]`. The `.meta.json` beside the file gives the download URL, the sha256 of the downloaded zip and of the text, the converter's checks and a section count.
 
 **Statute text deposited**:
 
