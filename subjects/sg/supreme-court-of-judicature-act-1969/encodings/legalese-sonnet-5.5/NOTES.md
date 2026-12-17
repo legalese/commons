@@ -68,6 +68,8 @@ No unstable-dialect encoding of this instrument is held in this folder.
 
 ## What check.sh prints
 
+One assertion was added to `scja3-tests-s75-s79.l4` on 2026-12-17 (s 76, consent of the parties), after the run described next, so that file now has 91 and the folder 3594.
+
 `check.sh` on the merged folder, with `l4` 1.6.109 (main, 4c887e0) as the encoding's build and 1.6.108 (main, 2ae7c9b, 2026-11-02) as the second main build: 71 modules, 0 errors, 3593 assertions satisfied, 0 failed, 0 refused, and every module has the same four counts on both ("same").
 `srcrefs.py check --refs` against the converted text in `registers/source-bundle/`: every module checked clean, 3,639 `src:` lines in all (23 in the keel's `scja-core.l4`, and 979, 1,326 and 1,311 in the three parts', the parts' own gate counts, which the merged folder reproduces); the one copied Interpretation Act module (`sgia-interpretation-time.l4`) is checked separately against the Interpretation Act's text, with 131 `src:` lines and 0 problems.
 

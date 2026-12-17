@@ -9,7 +9,7 @@ IMPORT fixtures
 
 -- ===========================================================================
 -- DOCUMENT. dbs-womans-card-tnc: "Terms and Conditions Governing the DBS
--- Woman's Card Promotions and Programmes", "Updated 27 Jul 2026" on every
+-- Woman's Card Promotions and Programmes", "Updated 5 Nov 2026" on every
 -- page, cl.1-23 (DBS Bank Ltd). It governs two cards: the DBS Woman's World
 -- Card (cl.15-19) and the DBS Woman's Card (cl.20-23). It is made under the DBS
 -- Rewards Terms (dbs-rewards.l4), which it applies at cl.6 and incorporates at
@@ -39,15 +39,25 @@ IMPORT fixtures
 --   cl.14      The transaction date is the merchant settlement date.
 --   cl.16-19   Woman's World: Base 1X per S$5 on all spend (next working day);
 --              Bonus Overseas additional 2X per S$5; Bonus Online additional 9X
---              (local) or 7X (overseas) per S$5, "capped at the first S$1,000 of
---              online spend per calendar month", "accumulated for the month and
---              awarded ... in the following calendar month", computed on "the
---              total transaction amount after accumulation for the calendar month
---              divided by S$5 and multiplied by 7 ... or 9 ..., rounded down".
---              Base and Overseas points: "the total transaction amount divided by
---              S$5 and multiplied by [1 or 2] ..., rounded down".
---   cl.21-23   Woman's Card: Base 1X per S$5; Bonus Online additional 4X, same cap
---              and accumulation.
+--              (local) or 7X (overseas) per S$5, "credited by the end of the
+--              following calendar month" (cl.19(a)). Each of the three is
+--              "calculated for each transaction based on the transaction amount
+--              divided by S$5 and multiplied by" its figure, "rounded down to the
+--              nearest whole number" (cl.17(b), cl.18(b), cl.19(b)). "Bonus DBS
+--              Points are accumulated for the calendar month, subject to a cap on
+--              the first S$1,000 of online spend per calendar month" (cl.19(c)).
+--              Online spend "must be charged to your card within the calendar
+--              month, based on transaction date and successfully posted to the
+--              Card Account at the time of points computation" (cl.19(d)).
+--   cl.20-23   Woman's Card: Base 1X per S$5; Bonus Online additional 4X, with the
+--              same per-transaction rounding, cap and dating (cl.22(b), cl.23).
+--
+-- THE EARLIER EDITION. The edition "Updated 27 Jul 2026" rounded the Online
+-- bonus once, on the month's accumulated total (its cl.19(d), cl.23(d)), and
+-- this module did the same until 5 December 2026. The 5 November edition
+-- rounds each transaction. It states no day from which that applies, and this
+-- row has no rule-version axis: the module answers every date under the 5
+-- November text. ASSUMED, NOT RULED.
 -- DBS POINTS = 2 MILES (DBS Rewards T&C cl.10: 5,000 points = 10,000 miles).
 -- Local online on the World card: 1X + 9X = 10 per S$5 = 4 miles per S$1.
 -- Overseas online: 1X + 2X + 7X = 10 per S$5 = 4 miles per S$1.
@@ -64,6 +74,15 @@ IMPORT fixtures
 --   F-womans-table-2: the Woman's Table 2 names about ninety counterparties,
 --     chiefly cryptocurrency and foreign-exchange brokers; the module folds the
 --     brokers into one constructor of the ontology.
+--   F-womans-cap-straddle: the bonus is calculated for each transaction on its
+--     amount (cl.19(b)) and capped on "the first S$1,000 of online spend"
+--     (cl.19(c)). The text does not say how a transaction that crosses S$1,000
+--     is calculated. Two readings: cl.19(b)'s formula on the dollars inside the
+--     first S$1,000; or the formula on the whole amount, and the share of that
+--     figure which the inside dollars bear to the amount, rounded down. The
+--     second never pays more. The module returns the second as the floor and the
+--     first as the ceiling, and names the open reading when they differ.
+--     ASSUMED, NOT RULED.
 -- ===========================================================================
 
 
@@ -191,15 +210,29 @@ GIVETH A NUMBER
 `the online dollars of a purchase of` amount `inside the cap after` accumulated MEANS
     min amount (`at least nothing` (`the Woman's online spend cap per calendar month in S$` MINUS accumulated))
 
--- cl.19(d): rounded down on the month's accumulated total; a purchase's share
--- is the rise in the rounded total.
+-- cl.19(b)-(c), cl.23(b)-(c): rounded down on each transaction, and only the
+-- first S$1,000 of the month's online spend earns. A transaction that crosses
+-- S$1,000 has two readings (fork F-womans-cap-straddle). This is the one that
+-- pays more: the formula on the dollars inside the cap.
 GIVEN amount IS A NUMBER
       accumulated IS A NUMBER
       multiple IS A NUMBER
 GIVETH A NUMBER
 `the Woman's Online bonus DBS Points on` amount `after` accumulated `at` multiple MEANS
-    (FLOOR (((min accumulated (`the Woman's online spend cap per calendar month in S$`)) PLUS (`the online dollars of a purchase of` amount `inside the cap after` accumulated)) DIVIDED BY 5 TIMES multiple))
-    MINUS (FLOOR ((min accumulated (`the Woman's online spend cap per calendar month in S$`)) DIVIDED BY 5 TIMES multiple))
+    FLOOR (((`the online dollars of a purchase of` amount `inside the cap after` accumulated) DIVIDED BY 5) TIMES multiple)
+
+-- The other: the formula on the whole amount, then the share of that figure which
+-- the dollars inside the cap bear to the amount, rounded down. It equals the one
+-- above on a transaction wholly inside or wholly outside the cap, and is never
+-- above it.
+GIVEN amount IS A NUMBER
+      accumulated IS A NUMBER
+      multiple IS A NUMBER
+GIVETH A NUMBER
+`the Woman's Online bonus DBS Points shared from the whole of` amount `after` accumulated `at` multiple MEANS
+    IF (`the online dollars of a purchase of` amount `inside the cap after` accumulated) EQUALS amount
+    THEN FLOOR ((amount DIVIDED BY 5) TIMES multiple)
+    ELSE FLOOR (((FLOOR ((amount DIVIDED BY 5) TIMES multiple)) TIMES (`the online dollars of a purchase of` amount `inside the cap after` accumulated)) DIVIDED BY amount)
 
 GIVEN amount IS A NUMBER
       accumulated IS A NUMBER
@@ -225,7 +258,7 @@ GIVEN c IS A Card
       m IS A `Woman's month`
 GIVETH AN `Earn answer`
 `Woman's answer on a purchase DBS Rewards allows` c p m MEANS
-    `an answer for` c `in` `DBS Points` `of` (`the Woman's DBS Points on` c p m) `to` (`the Woman's DBS Points on` c p m) `wanting` (`the Woman's bonus DBS Points wanted on` c p m) `at` (JUST `miles per DBS Point`) `excluded` FALSE `drawing on` (`the Woman's pot of` c p) `depending on` EMPTY `per` "DBS Woman's Card T&C cl.16-19, cl.21-23; DBS Rewards T&C cl.10"
+    `an answer for` c `in` `DBS Points` `of` (`the Woman's certain DBS Points on` c p m) `to` (`the Woman's best DBS Points on` c p m) `wanting` (`the Woman's bonus DBS Points wanted on` c p m) `at` (JUST `miles per DBS Point`) `excluded` FALSE `drawing on` (`the Woman's pot of` c p) `depending on` (`the Woman's conditions for` c p m) `per` "DBS Woman's Card T&C cl.16-19, cl.21-23; DBS Rewards T&C cl.10"
 
 -- Online spend by the terms' own test: the indicator flags it and no exclusion applies.
 GIVEN p IS A Purchase
@@ -240,18 +273,46 @@ GIVETH A Pot
 `the Woman's pot of` c p MEANS
     IF `the purchase is Online spend` p THEN `Woman's online` ELSE `No pot`
 
+-- The Base and Overseas bonus DBS Points, which the cap does not touch.
 GIVEN c IS A Card
       p IS A Purchase
-      m IS A `Woman's month`
 GIVETH A NUMBER
-`the Woman's DBS Points on` c p m MEANS
+`the Woman's DBS Points outside the cap on` c p MEANS
     (`the Base DBS Points on a purchase of` (p's `amount in SGD`))
     PLUS (IF `the purchase is overseas spend` p
           THEN FLOOR (((p's `amount in SGD`) DIVIDED BY 5) TIMES (`the Woman's Overseas bonus DBS Points per S$5 on` c))
           ELSE 0)
+
+-- The floor: F-womans-cap-straddle on the reading that pays less.
+GIVEN c IS A Card
+      p IS A Purchase
+      m IS A `Woman's month`
+GIVETH A NUMBER
+`the Woman's certain DBS Points on` c p m MEANS
+    (`the Woman's DBS Points outside the cap on` c p)
+    PLUS (IF `the purchase is Online spend` p
+          THEN `the Woman's Online bonus DBS Points shared from the whole of` (p's `amount in SGD`) `after` (m's `online spend accumulated`) `at` (`the Woman's Online bonus DBS Points per S$5 on` c `when overseas is` (`the purchase is overseas spend` p))
+          ELSE 0)
+
+-- The ceiling: the reading that pays more.
+GIVEN c IS A Card
+      p IS A Purchase
+      m IS A `Woman's month`
+GIVETH A NUMBER
+`the Woman's best DBS Points on` c p m MEANS
+    (`the Woman's DBS Points outside the cap on` c p)
     PLUS (IF `the purchase is Online spend` p
           THEN `the Woman's Online bonus DBS Points on` (p's `amount in SGD`) `after` (m's `online spend accumulated`) `at` (`the Woman's Online bonus DBS Points per S$5 on` c `when overseas is` (`the purchase is overseas spend` p))
           ELSE 0)
+
+GIVEN c IS A Card
+      p IS A Purchase
+      m IS A `Woman's month`
+GIVETH A LIST OF Condition
+`the Woman's conditions for` c p m MEANS
+    IF (`the Woman's certain DBS Points on` c p m) EQUALS (`the Woman's best DBS Points on` c p m)
+    THEN EMPTY
+    ELSE LIST `A reading of the text is open (see the fork register)`
 
 GIVEN c IS A Card
       p IS A Purchase
@@ -304,7 +365,7 @@ GIVETH AN `Earn answer`
 
 §§ `The clock the Woman's online pot runs on`
 
--- cl.19(b)-(c) and cl.14.
+-- cl.19(c)-(d) and cl.14.
 GIVETH A `Period basis`
 `the Woman's online pot's period` MEANS `Calendar month`
 
@@ -357,8 +418,8 @@ GIVETH A `Woman's month`
 -- ... and no overseas bonus on the Woman's Card: overseas in person earns the Base only, 20.
 #ASSERT (`DBS Woman's card earns on` `the Woman's Card` `S$100 overseas in person in US dollars` `a fresh Woman's month`)'s `units certain` EQUALS 20
 
--- cl.19(b): the first S$1,000 of online spend per calendar month. With S$950 accumulated, S$100 has S$50 inside the cap:
--- Base 20 + online bonus: floor(1000/5 x 9) - floor(950/5 x 9) = 1800 - 1710 = 90 -> 110.
+-- cl.19(c): the first S$1,000 of online spend per calendar month. With S$950 accumulated, S$100 has S$50 inside the cap:
+-- Base 20 + online bonus on the part inside: floor(50/5 x 9) = 90 -> 110.
 #ASSERT (`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` (`a Woman's month with online spend of` 950))'s `units certain` EQUALS 110
 -- ... with S$1,000 accumulated, the Base only: 20.
 #ASSERT (`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` (`a Woman's month with online spend of` 1000))'s `units certain` EQUALS 20
@@ -366,12 +427,41 @@ GIVETH A `Woman's month`
 #ASSERT (`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` (`a Woman's month with online spend of` 1000))'s `bonus units before cap` EQUALS 180
 #ASSERT (`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` `a fresh Woman's month`)'s pot EQUALS `Woman's online`
 
--- cl.17(b), cl.19(d): arithmetic, rounded down. S$4.99 online earns floor(0.998) = 0 Base and floor(8.982) = 8 Bonus = 8;
+-- cl.17(b), cl.19(b): arithmetic, rounded down. S$4.99 online earns floor(0.998) = 0 Base and floor(8.982) = 8 Bonus = 8;
 -- S$9.99 earns floor(1.998)=1 Base and floor(17.982)=17 Bonus = 18.
 #ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 4.99) `a fresh Woman's month`)'s `units certain` EQUALS 8
 #ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 9.99) `a fresh Woman's month`)'s `units certain` EQUALS 18
 -- ... the Base below S$5 is 0.
 #ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 in store in Singapore dollars` 4.99) `a fresh Woman's month`)'s `units certain` EQUALS 0
+
+-- cl.19(b), cl.23(b): "calculated for each transaction": what the month already holds does not change the rounding.
+-- S$1 online after S$4: floor(0.2) = 0 Base, floor(1/5 x 9) = floor(1.8) = 1 Bonus. (Rounding the month's total would give 2.)
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 1) (`a Woman's month with online spend of` 4))'s `units certain` EQUALS 1
+-- ... a second S$4.99 after a first: 8 again, so the two earn 16. (Rounding the month's total would give 9 and 17.)
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 4.99) (`a Woman's month with online spend of` 4.99))'s `units certain` EQUALS 8
+-- ... the Woman's Card, S$1 after S$4: floor(1/5 x 4) = floor(0.8) = 0. (Rounding the month's total would give 1.)
+#ASSERT (`DBS Woman's card earns on` `the Woman's Card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 1) (`a Woman's month with online spend of` 4))'s `units certain` EQUALS 0
+-- ... overseas online, S$3 after S$2: floor(0.6) = 0 Base, floor(3/5 x 2) = 1 Overseas, floor(3/5 x 7) = floor(4.2) = 4 Online: 5.
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in US dollars, flagged online` 3) (`a Woman's month with online spend of` 2))'s `units certain` EQUALS 5
+-- F-womans-cap-straddle: S$7 after S$995.50 has S$4.50 inside the cap; the Base is floor(1.4) = 1.
+-- Floor: the bonus on the whole is floor(7/5 x 9) = floor(12.6) = 12, shared floor(12 x 4.5/7) = floor(7.71) = 7: 8.
+-- Ceiling: floor(4.5/5 x 9) = floor(8.1) = 8: 9. The bonus wanted before the cap is 12.
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 7) (`a Woman's month with online spend of` 995.5))'s `units certain` EQUALS 8
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 7) (`a Woman's month with online spend of` 995.5))'s `units at best` EQUALS 9
+#ASSERT elem `A reading of the text is open (see the fork register)` ((`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 7) (`a Woman's month with online spend of` 995.5))'s `depends on`)
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 7) (`a Woman's month with online spend of` 995.5))'s `bonus units before cap` EQUALS 12
+-- ... S$100 after S$950: both readings give 90 of bonus (180 shared at one half), so nothing is open.
+#ASSERT (`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` (`a Woman's month with online spend of` 950))'s `units at best` EQUALS 110
+#ASSERT NOT (elem `A reading of the text is open (see the fork register)` ((`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` (`a Woman's month with online spend of` 950))'s `depends on`))
+-- ... nor is anything open on a purchase wholly inside the cap.
+#ASSERT NOT (elem `A reading of the text is open (see the fork register)` ((`DBS Woman's card earns on` `the World card` `S$100 online in Singapore dollars, flagged online` `a fresh Woman's month`)'s `depends on`))
+-- ... the Woman's Card, S$6 after S$997.50 (S$2.50 inside), Base 1. Floor: floor(6/5 x 4) = 4, shared floor(4 x 2.5/6) = 1: 2. Ceiling: floor(2.5/5 x 4) = 2: 3.
+#ASSERT (`DBS Woman's card earns on` `the Woman's Card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 6) (`a Woman's month with online spend of` 997.5))'s `units certain` EQUALS 2
+#ASSERT (`DBS Woman's card earns on` `the Woman's Card` (`purchase for` `S$100 online in Singapore dollars, flagged online` 6) (`a Woman's month with online spend of` 997.5))'s `units at best` EQUALS 3
+-- ... with the indicator not known as well, the floor is the Base alone, the ceiling 9, and both conditions are named.
+#ASSERT (`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, indicator not known` 7) (`a Woman's month with online spend of` 995.5))'s `units certain` EQUALS 1
+#ASSERT elem `A reading of the text is open (see the fork register)` ((`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, indicator not known` 7) (`a Woman's month with online spend of` 995.5))'s `depends on`)
+#ASSERT elem `The merchant's indicator is not known` ((`DBS Woman's card earns on` `the World card` (`purchase for` `S$100 online in Singapore dollars, indicator not known` 7) (`a Woman's month with online spend of` 995.5))'s `depends on`)
 
 -- cl.11 Table 1: online at MCC 7399 (Business Services) is not Online spend; the Base DBS Point still applies (not on the Rewards Table 1).
 #ASSERT (`DBS Woman's card earns on` `the World card` (`recoded purchase` `S$100 online in Singapore dollars, flagged online` 7399) `a fresh Woman's month`)'s `units certain` EQUALS 20

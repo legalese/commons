@@ -1,0 +1,1108 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vf-nouns`
+IMPORT `vf-seat-offeree`
+
+-- Independent tests for BGB sections 145 to 157 (contract formation), written by a second author who had not seen the encoding.
+-- The expected values of the numbered rows (A1, B1, F1 and so on) were worked out by hand from the German text and from the day-counting conventions CA1 to CA6
+-- BEFORE any module of this row was opened, and were frozen by a hash (152 scenario rows, sha256 26b1cec84ca53317c9db5696fa0cc0571609aa3707fd589319495a87da04c1ae).
+-- The day-by-day sweep (the rows with labels such as L1-0304-acc and P-0302-bnd, 129 rows, sha256 3fc5f0fad21cd5860b648363a23dea54cd9ecc12a06be63f2ae4e31ff27e706a)
+-- was worked out from the same conventions AFTER the names in vf-nouns.l4, vf-builders.l4 and the seat's question descriptions had been read, and BEFORE any run.
+-- The two frozen files are not committed; they sit in the test author's scratch directory and the hashes above identify them.
+-- An assertion that FAILS is a disagreement between two readings of the text and is left failing on purpose. No expected value was changed after a run.
+-- Target compiler: main (build 98 or later). Dates are `Date day month year`.
+--
+-- The encoding is called only through its exported questions (vf-seat-offeree.l4), by thin pass-through wrappers named `ti ...`.
+-- The wrappers state no rule: they only pack the 23 plain facts of the exchange into one record and hand them over in the seat's order.
+--
+-- INPUTS THAT THE TEXT LEAVES OPEN, fixed once for every row and never retuned after a run:
+--   "unverzueglich" (section 149): the days after receipt that count as prompt = 2.
+--   how long a new offer made by a late or changed answer stays open (section 147(2) for the new offer): 5 days.
+--   the days within which the offeror may expect an answer (section 147(2)) = consideration days + carriage days, counted from the day the offer reaches the offeree
+--     (the seat counts section 147(2) from the offer's arrival; the carriage time is NOT a separate input there, it is read only by section 149, so the carriage arithmetic is done here).
+--     Base case: offer sent Mon 2 Mar 2026, letter carriage 2 days, consideration 3 days: the offer reaches the offeree Wed 4 Mar, the answer is expected Mon 9 Mar.
+--   the days an answer takes on regular carriage (section 149) = the same carriage figure.
+-- Where a frozen row counts a Frist from an event day, that day is the day the offer is taken to reach the offeree (the seat counts a number of days from it).
+-- Mapping of expectations to answers: "yes" is JUST TRUE, "no" is JUST FALSE, "no answer in the text" is NOTHING; "offer lapsed" is the answer to 'can I still accept' being no.
+-- Unwritable rows (no input for them) and rows written as a surrogate are named in a comment where they would stand.
+
+
+DECLARE `Test scenario` HAS
+    `ti offer how` IS A `How a statement was made`
+    `ti offer reached` IS A DATE
+    `ti offer not bound` IS A BOOLEAN
+    `ti last day set` IS A MAYBE DATE
+    `ti days set` IS A MAYBE NUMBER
+    `ti days to expect` IS A NUMBER
+    `ti carriage` IS A NUMBER
+    `ti holidays` IS A LIST OF DATE
+    `ti kind` IS A MAYBE `Kind of answer`
+    `ti answer how` IS A `How a statement was made`
+    `ti sent` IS A MAYBE DATE
+    `ti answer reached` IS A MAYBE DATE
+    `ti during` IS A BOOLEAN
+    `ti recognised` IS A BOOLEAN
+    `ti notice day` IS A MAYBE DATE
+    `ti prompt days` IS A NUMBER
+    `ti days to expect new` IS A NUMBER
+    `ti kind new` IS A MAYBE `Kind of answer`
+    `ti new reached` IS A MAYBE DATE
+    `ti during new` IS A BOOLEAN
+    `ti withdrew` IS A MAYBE DATE
+    `ti died` IS A MAYBE DATE
+    `ti died lapses` IS A BOOLEAN
+
+-- An offer by letter: reaches the offeree on `offerDay`; the offeror may expect the answer `expectDays` days after that; a letter takes `carriageDays` days on regular carriage.
+-- No answer, no notice, no withdrawal, no death yet.
+GIVEN offerDay IS A DATE
+      expectDays IS A NUMBER
+      carriageDays IS A NUMBER
+      lastDaySet IS A MAYBE DATE
+      daysSet IS A MAYBE NUMBER
+      holidayList IS A LIST OF DATE
+GIVETH A `Test scenario`
+`ti letter` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS `to a person absent`
+        `ti offer reached` IS offerDay
+        `ti offer not bound` IS FALSE
+        `ti last day set` IS lastDaySet
+        `ti days set` IS daysSet
+        `ti days to expect` IS expectDays
+        `ti carriage` IS carriageDays
+        `ti holidays` IS holidayList
+        `ti kind` IS NOTHING
+        `ti answer how` IS `to a person absent`
+        `ti sent` IS NOTHING
+        `ti answer reached` IS NOTHING
+        `ti during` IS FALSE
+        `ti recognised` IS FALSE
+        `ti notice day` IS NOTHING
+        `ti prompt days` IS 2
+        `ti days to expect new` IS 5
+        `ti kind new` IS NOTHING
+        `ti new reached` IS NOTHING
+        `ti during new` IS FALSE
+        `ti withdrew` IS NOTHING
+        `ti died` IS NOTHING
+        `ti died lapses` IS FALSE
+
+-- An offer made face to face or by telephone on `offerDay`.
+GIVEN offerDay IS A DATE
+      lastDaySet IS A MAYBE DATE
+GIVETH A `Test scenario`
+`ti spoken` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS `to a person present`
+        `ti offer reached` IS offerDay
+        `ti offer not bound` IS FALSE
+        `ti last day set` IS lastDaySet
+        `ti days set` IS NOTHING
+        `ti days to expect` IS 5
+        `ti carriage` IS 2
+        `ti holidays` IS EMPTY
+        `ti kind` IS NOTHING
+        `ti answer how` IS `to a person absent`
+        `ti sent` IS NOTHING
+        `ti answer reached` IS NOTHING
+        `ti during` IS FALSE
+        `ti recognised` IS FALSE
+        `ti notice day` IS NOTHING
+        `ti prompt days` IS 2
+        `ti days to expect new` IS 5
+        `ti kind new` IS NOTHING
+        `ti new reached` IS NOTHING
+        `ti during new` IS FALSE
+        `ti withdrew` IS NOTHING
+        `ti died` IS NOTHING
+        `ti died lapses` IS FALSE
+
+-- The offeror excluded being bound (section 145).
+GIVEN s IS A `Test scenario`
+GIVETH A `Test scenario`
+`ti unbound` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS s's `ti offer how`
+        `ti offer reached` IS s's `ti offer reached`
+        `ti offer not bound` IS TRUE
+        `ti last day set` IS s's `ti last day set`
+        `ti days set` IS s's `ti days set`
+        `ti days to expect` IS s's `ti days to expect`
+        `ti carriage` IS s's `ti carriage`
+        `ti holidays` IS s's `ti holidays`
+        `ti kind` IS s's `ti kind`
+        `ti answer how` IS s's `ti answer how`
+        `ti sent` IS s's `ti sent`
+        `ti answer reached` IS s's `ti answer reached`
+        `ti during` IS s's `ti during`
+        `ti recognised` IS s's `ti recognised`
+        `ti notice day` IS s's `ti notice day`
+        `ti prompt days` IS s's `ti prompt days`
+        `ti days to expect new` IS s's `ti days to expect new`
+        `ti kind new` IS s's `ti kind new`
+        `ti new reached` IS s's `ti new reached`
+        `ti during new` IS s's `ti during new`
+        `ti withdrew` IS s's `ti withdrew`
+        `ti died` IS s's `ti died`
+        `ti died lapses` IS s's `ti died lapses`
+
+-- The offeree's answer: its kind, how it was given, the day it was sent, the day it reached the offeror, and whether it came while the exchange of the offer was going on.
+GIVEN s IS A `Test scenario`
+      kindOf IS A `Kind of answer`
+      how IS A `How a statement was made`
+      sentOn IS A DATE
+      arrivedOn IS A DATE
+      whileOn IS A BOOLEAN
+GIVETH A `Test scenario`
+`ti answer` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS s's `ti offer how`
+        `ti offer reached` IS s's `ti offer reached`
+        `ti offer not bound` IS s's `ti offer not bound`
+        `ti last day set` IS s's `ti last day set`
+        `ti days set` IS s's `ti days set`
+        `ti days to expect` IS s's `ti days to expect`
+        `ti carriage` IS s's `ti carriage`
+        `ti holidays` IS s's `ti holidays`
+        `ti kind` IS JUST kindOf
+        `ti answer how` IS how
+        `ti sent` IS JUST sentOn
+        `ti answer reached` IS JUST arrivedOn
+        `ti during` IS whileOn
+        `ti recognised` IS s's `ti recognised`
+        `ti notice day` IS s's `ti notice day`
+        `ti prompt days` IS s's `ti prompt days`
+        `ti days to expect new` IS s's `ti days to expect new`
+        `ti kind new` IS s's `ti kind new`
+        `ti new reached` IS s's `ti new reached`
+        `ti during new` IS s's `ti during new`
+        `ti withdrew` IS s's `ti withdrew`
+        `ti died` IS s's `ti died`
+        `ti died lapses` IS s's `ti died lapses`
+
+-- Section 149: whether the offeror had to recognise that the answer was sent in time, and the day the offeror dispatched notice of the lateness.
+GIVEN s IS A `Test scenario`
+      recognisedIn IS A BOOLEAN
+      noticeOn IS A MAYBE DATE
+GIVETH A `Test scenario`
+`ti notice` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS s's `ti offer how`
+        `ti offer reached` IS s's `ti offer reached`
+        `ti offer not bound` IS s's `ti offer not bound`
+        `ti last day set` IS s's `ti last day set`
+        `ti days set` IS s's `ti days set`
+        `ti days to expect` IS s's `ti days to expect`
+        `ti carriage` IS s's `ti carriage`
+        `ti holidays` IS s's `ti holidays`
+        `ti kind` IS s's `ti kind`
+        `ti answer how` IS s's `ti answer how`
+        `ti sent` IS s's `ti sent`
+        `ti answer reached` IS s's `ti answer reached`
+        `ti during` IS s's `ti during`
+        `ti recognised` IS recognisedIn
+        `ti notice day` IS noticeOn
+        `ti prompt days` IS s's `ti prompt days`
+        `ti days to expect new` IS s's `ti days to expect new`
+        `ti kind new` IS s's `ti kind new`
+        `ti new reached` IS s's `ti new reached`
+        `ti during new` IS s's `ti during new`
+        `ti withdrew` IS s's `ti withdrew`
+        `ti died` IS s's `ti died`
+        `ti died lapses` IS s's `ti died lapses`
+
+-- The first offeror's answer to the new offer that a late or changed answer made (section 150).
+GIVEN s IS A `Test scenario`
+      kindOf IS A `Kind of answer`
+      arrivedOn IS A DATE
+      whileOn IS A BOOLEAN
+GIVETH A `Test scenario`
+`ti reply` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS s's `ti offer how`
+        `ti offer reached` IS s's `ti offer reached`
+        `ti offer not bound` IS s's `ti offer not bound`
+        `ti last day set` IS s's `ti last day set`
+        `ti days set` IS s's `ti days set`
+        `ti days to expect` IS s's `ti days to expect`
+        `ti carriage` IS s's `ti carriage`
+        `ti holidays` IS s's `ti holidays`
+        `ti kind` IS s's `ti kind`
+        `ti answer how` IS s's `ti answer how`
+        `ti sent` IS s's `ti sent`
+        `ti answer reached` IS s's `ti answer reached`
+        `ti during` IS s's `ti during`
+        `ti recognised` IS s's `ti recognised`
+        `ti notice day` IS s's `ti notice day`
+        `ti prompt days` IS s's `ti prompt days`
+        `ti days to expect new` IS s's `ti days to expect new`
+        `ti kind new` IS JUST kindOf
+        `ti new reached` IS JUST arrivedOn
+        `ti during new` IS whileOn
+        `ti withdrew` IS s's `ti withdrew`
+        `ti died` IS s's `ti died`
+        `ti died lapses` IS s's `ti died lapses`
+
+-- Withdrawal of an offer that did not bind (section 145); the offeror's death or incapacity and whether a different will is to be assumed (section 153).
+GIVEN s IS A `Test scenario`
+      withdrewOn IS A MAYBE DATE
+      diedOn IS A MAYBE DATE
+      lapsesIn IS A BOOLEAN
+GIVETH A `Test scenario`
+`ti events` MEANS
+    `Test scenario` WITH
+        `ti offer how` IS s's `ti offer how`
+        `ti offer reached` IS s's `ti offer reached`
+        `ti offer not bound` IS s's `ti offer not bound`
+        `ti last day set` IS s's `ti last day set`
+        `ti days set` IS s's `ti days set`
+        `ti days to expect` IS s's `ti days to expect`
+        `ti carriage` IS s's `ti carriage`
+        `ti holidays` IS s's `ti holidays`
+        `ti kind` IS s's `ti kind`
+        `ti answer how` IS s's `ti answer how`
+        `ti sent` IS s's `ti sent`
+        `ti answer reached` IS s's `ti answer reached`
+        `ti during` IS s's `ti during`
+        `ti recognised` IS s's `ti recognised`
+        `ti notice day` IS s's `ti notice day`
+        `ti prompt days` IS s's `ti prompt days`
+        `ti days to expect new` IS s's `ti days to expect new`
+        `ti kind new` IS s's `ti kind new`
+        `ti new reached` IS s's `ti new reached`
+        `ti during new` IS s's `ti during new`
+        `ti withdrew` IS withdrewOn
+        `ti died` IS diedOn
+        `ti died lapses` IS lapsesIn
+
+GIVEN s IS A `Test scenario`
+      askDay IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ti contract` MEANS
+    `is there a contract on a day` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`) askDay
+
+GIVEN s IS A `Test scenario`
+      askDay IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ti open` MEANS
+    `can I still accept the offer on a day` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`) askDay
+
+GIVEN s IS A `Test scenario`
+      askDay IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ti bound` MEANS
+    `is the offeror still bound to me by the offer on a day` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`) askDay
+
+GIVEN s IS A `Test scenario`
+      askDay IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ti bound new` MEANS
+    `am I bound by my new offer on a day` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`) askDay
+
+GIVEN s IS A `Test scenario`
+      askDay IS A DATE
+GIVETH A MAYBE BOOLEAN
+`ti open new` MEANS
+    `can the offeror still accept my new offer on a day` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`) askDay
+
+GIVEN s IS A `Test scenario`
+GIVETH A MAYBE DATE
+`ti since` MEANS
+    `from which day is there a contract` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`)
+
+GIVEN s IS A `Test scenario`
+GIVETH A MAYBE BOOLEAN
+`ti new offer` MEANS
+    `does my answer count as a new offer` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti offer not bound`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti carriage`) (s's `ti holidays`) (s's `ti kind`) (s's `ti answer how`) (s's `ti sent`) (s's `ti answer reached`) (s's `ti during`) (s's `ti recognised`) (s's `ti notice day`) (s's `ti prompt days`) (s's `ti days to expect new`) (s's `ti kind new`) (s's `ti new reached`) (s's `ti during new`) (s's `ti withdrew`) (s's `ti died`) (s's `ti died lapses`)
+
+GIVEN s IS A `Test scenario`
+GIVETH A DATE
+`ti last day` MEANS
+    `what is the last day I can accept the offer` (s's `ti offer how`) (s's `ti offer reached`) (s's `ti last day set`) (s's `ti days set`) (s's `ti days to expect`) (s's `ti holidays`)
+
+-- === Group I: binding force, section 145 ===
+-- I1: binding not excluded, Thu 5 Mar, offer open
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- I2: binding excluded, Thu 5 Mar
+#ASSERT `ti bound` (`ti unbound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY)) (Date 5 3 2026) EQUALS JUST FALSE
+-- I3: binding excluded and a timely acceptance arrives Fri 6 Mar: the text says only that the offeror is not bound (expected NOTHING)
+#ASSERT `ti contract` (`ti unbound` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE)) (Date 6 3 2026) EQUALS NOTHING
+-- I4: rejection arrived Thu 5 Mar; day Fri 6 Mar
+#ASSERT `ti bound` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `a rejection` `to a person absent` (Date 4 3 2026) (Date 5 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+
+-- === Group A: offer to an absent person, no time fixed (S = Mon 2 Mar, C = 3; carriage L: offer reaches S + L, expected-answer days C + L) ===
+-- A1: acceptance arrives Fri 6 Mar (E = Mon 9 Mar)
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST TRUE
+-- A1b: from which day: 2026-03-06
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) EQUALS (JUST (Date 6 3 2026))
+-- A2: acceptance arrives Sat 7 Mar
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 7 3 2026) FALSE) (Date 7 3 2026) EQUALS JUST TRUE
+-- A2b: from which day: 2026-03-07
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 7 3 2026) FALSE) EQUALS (JUST (Date 7 3 2026))
+-- A3: acceptance arrives Mon 9 Mar (= E)
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- A3b: from which day: 2026-03-09
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) EQUALS (JUST (Date 9 3 2026))
+-- A4: acceptance arrives Tue 10 Mar (E + 1): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) (Date 10 3 2026) EQUALS JUST FALSE
+-- A4b: the offer is lapsed on Tue 10 Mar
+#ASSERT `ti open` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) (Date 10 3 2026) EQUALS JUST FALSE
+-- A4c: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- A5: acceptance arrives Mon 16 Mar: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) (Date 16 3 2026) EQUALS JUST FALSE
+-- A5b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- A6: L = 1 (offer reaches Tue 3 Mar, 4 days: E = Sat 7 Mar); acceptance arrives Sat 7 Mar
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 7 3 2026) FALSE) (Date 7 3 2026) EQUALS JUST TRUE
+-- A6b: from which day: 2026-03-07
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 7 3 2026) FALSE) EQUALS (JUST (Date 7 3 2026))
+-- A7: L = 1: acceptance arrives Sun 8 Mar (E + 1): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 8 3 2026) FALSE) TRUE NOTHING) (Date 8 3 2026) EQUALS JUST FALSE
+-- A7b: L = 1: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 8 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- A8: L = 3 (offer reaches Thu 5 Mar, 6 days: E = Wed 11 Mar); acceptance arrives Wed 11 Mar
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) (Date 11 3 2026) EQUALS JUST TRUE
+-- A8b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) EQUALS (JUST (Date 11 3 2026))
+-- A9: L = 3: acceptance arrives Thu 12 Mar (E + 1): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) (Date 12 3 2026) EQUALS JUST FALSE
+-- A9b: L = 3: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- A10: no reply; Wed 4 Mar (the offer's arrival): can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- A11: no reply; Mon 9 Mar (= E): can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- A12: no reply; Tue 10 Mar: lapsed
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- A13: no reply; Mon 30 Mar: lapsed
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 30 3 2026) EQUALS JUST FALSE
+-- A14: no reply; Wed 4 Mar: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- A15: no reply; Mon 9 Mar: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- A16: no reply; Tue 10 Mar: not bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- A17a: Mon 2 Mar, letter still in the post: no answer in sections 145 to 157 (offer arrives Wed 4 Mar)
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- A17b: Tue 3 Mar, letter still in the post: no answer
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS NOTHING
+-- A18: rejection reaches the offeror Thu 5 Mar; day Thu 5 Mar: offer no longer open
+#ASSERT `ti open` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `a rejection` `to a person absent` (Date 4 3 2026) (Date 5 3 2026) FALSE) (Date 5 3 2026) EQUALS JUST FALSE
+
+-- === Group R: rejection and acceptance toward whom, section 146 ===
+-- R1 (a rejection, then an acceptance), R2 (a rejection said to a third party), R3 (an acceptance said only to a third party), R4 (an acceptance, then a rejection): UNWRITABLE.
+-- The seat takes ONE answer of the offeree and has no input for to whom it was said.
+
+-- === Group P: offer to a person present, section 147(1) (offer made face to face or by telephone on Mon 2 Mar) ===
+-- P1: face to face, acceptance in the same conversation
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 2 3 2026) EQUALS JUST TRUE
+-- P1b: from which day: 2026-03-02
+#ASSERT `ti since` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) EQUALS (JUST (Date 2 3 2026))
+-- P3: telephone call, acceptance during the call (same inputs as P1: the seat folds the medium into present)
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 2 3 2026) EQUALS JUST TRUE
+-- P3b: from which day: 2026-03-02
+#ASSERT `ti since` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) EQUALS (JUST (Date 2 3 2026))
+-- P5: video call, acceptance during the call (same inputs as P1)
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 2 3 2026) EQUALS JUST TRUE
+-- P5b: from which day: 2026-03-02
+#ASSERT `ti since` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) EQUALS (JUST (Date 2 3 2026))
+-- P2: face to face, acceptance by letter dated Tue 3 Mar arrives Thu 5 Mar: no contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 5 3 2026) FALSE) (Date 5 3 2026) EQUALS JUST FALSE
+-- P2b: the offer is lapsed on Thu 5 Mar
+#ASSERT `ti open` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 5 3 2026) FALSE) (Date 5 3 2026) EQUALS JUST FALSE
+-- P2c: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 5 3 2026) FALSE) EQUALS JUST TRUE
+-- P4: telephone: call back on Tue 3 Mar after the call ended: no contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 3 3 2026) EQUALS JUST FALSE
+-- P4b: the call back is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 3 3 2026) (Date 3 3 2026) FALSE) EQUALS JUST TRUE
+-- P6: video call, acceptance by e-mail on Tue 3 Mar: no contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 3 3 2026) EQUALS JUST FALSE
+-- P6b: the e-mail is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) EQUALS JUST TRUE
+-- P7: face to face, the meeting ends, same evening the offeree telephones to accept (not during the exchange): no contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) FALSE) (Date 2 3 2026) EQUALS JUST FALSE
+-- P7b: the evening telephone acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) FALSE) EQUALS JUST TRUE
+-- P8 (a 10-minute break inside the meeting): UNWRITABLE. 'sofort' is an open standard and the seat takes it as the input 'I answered while the exchange of the offer was going on' (true or false), so any choice decides the answer.
+-- P9: face to face, the offeror allows an answer until Wed 4 Mar; acceptance arrives Tue 3 Mar
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 3 3 2026) EQUALS JUST TRUE
+-- P9b: from which day: 2026-03-03
+#ASSERT `ti since` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) EQUALS (JUST (Date 3 3 2026))
+-- P10: as P9; acceptance arrives Wed 4 Mar
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 4 3 2026) FALSE) (Date 4 3 2026) EQUALS JUST TRUE
+-- P10b: from which day: 2026-03-04
+#ASSERT `ti since` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 4 3 2026) FALSE) EQUALS (JUST (Date 4 3 2026))
+-- P11: as P9; acceptance arrives Thu 5 Mar: no contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 5 3 2026) FALSE) (Date 5 3 2026) EQUALS JUST FALSE
+-- P11b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti spoken` (Date 2 3 2026) (JUST (Date 4 3 2026))) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 5 3 2026) FALSE) EQUALS JUST TRUE
+-- P12: face to face, binding excluded, Mon 2 Mar
+#ASSERT `ti bound` (`ti unbound` (`ti spoken` (Date 2 3 2026) NOTHING)) (Date 2 3 2026) EQUALS JUST FALSE
+-- P13 (a rejection, then 'all right, accepted' in the same conversation): UNWRITABLE, one answer only.
+-- P14: the offeree answers with an Erweiterung, the offeror says 'agreed' in the same conversation
+#ASSERT `ti contract` (`ti reply` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance with changes` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) `an acceptance` (Date 2 3 2026) TRUE) (Date 2 3 2026) EQUALS JUST TRUE
+-- P14b: from which day: 2026-03-02
+#ASSERT `ti since` (`ti reply` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance with changes` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) `an acceptance` (Date 2 3 2026) TRUE) EQUALS (JUST (Date 2 3 2026))
+-- P15: as P14 but the offeror says 'agreed' the next day, Tue 3 Mar
+#ASSERT `ti contract` (`ti reply` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance with changes` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) `an acceptance` (Date 3 3 2026) FALSE) (Date 3 3 2026) EQUALS JUST FALSE
+-- P16a: face to face, Mon 2 Mar during the conversation: can accept
+#ASSERT `ti open` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 2 3 2026) EQUALS JUST TRUE
+-- P16b: face to face, Mon 2 Mar: bound
+#ASSERT `ti bound` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 2 3 2026) EQUALS JUST TRUE
+-- P17a: Tue 3 Mar, no acceptance: lapsed
+#ASSERT `ti open` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+-- P17b: Tue 3 Mar: not bound
+#ASSERT `ti bound` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+
+-- === Group B: late acceptance and the prompt-notice duty, section 149 (prompt days fixed at 2 for every row; offer reaches Wed 4 Mar, E = Mon 9 Mar, regular carriage 2) ===
+-- B1: dispatched Fri 6 Mar, arrives Wed 11 Mar, recognisable, notice dispatched Wed 11 Mar (same day; B9, a notice lost in the post, has the same input): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 11 3 2026))) (Date 30 3 2026) EQUALS JUST FALSE
+-- B1b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 11 3 2026))) EQUALS JUST TRUE
+-- B2: as B1, no notice ever; day Mon 30 Mar: contract from Wed 11 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST TRUE
+-- B2b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 11 3 2026))
+-- B3: as B1, notice dispatched Wed 25 Mar (14 days later); day Mon 30 Mar: contract from Wed 11 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 25 3 2026))) (Date 30 3 2026) EQUALS JUST TRUE
+-- B3b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 25 3 2026))) EQUALS (JUST (Date 11 3 2026))
+-- B4: as B1, the offeror had already given notice on Tue 10 Mar (before receipt): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 10 3 2026))) (Date 30 3 2026) EQUALS JUST FALSE
+-- B4b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) TRUE (JUST (Date 10 3 2026))) EQUALS JUST TRUE
+-- B5: as B1, lateness not recognisable, no notice: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) FALSE NOTHING) (Date 30 3 2026) EQUALS JUST FALSE
+-- B5b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 11 3 2026) FALSE) FALSE NOTHING) EQUALS JUST TRUE
+-- B6: dispatched Sat 7 Mar (regular arrival Mon 9 Mar = E), arrives Wed 11 Mar, recognisable, no notice: contract from Wed 11 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST TRUE
+-- B6b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 11 3 2026))
+-- B7: dispatched Sun 8 Mar (regular arrival Tue 10 Mar = E + 1), arrives Wed 11 Mar, recognisable, no notice: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST FALSE
+-- B7b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- B8 (notice dispatched the day after receipt): UNWRITABLE. 'unverzüglich' is an open standard and the seat takes it as the input 'days after receipt that count as prompt'.
+-- B10: acceptance arrives Mon 9 Mar (in time): section 149 is not engaged
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) TRUE NOTHING) (Date 9 3 2026) EQUALS JUST TRUE
+-- B10b: from which day: 2026-03-09
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 9 3 2026))
+
+-- === Group F: a time fixed by the offeror, sections 148, 187, 188, 193 ===
+-- The offer is taken to reach the offeree on the row's EVENT day (the seat counts a number of days from that day); where the frozen row's header says Wed 4 Mar but the row counts from another day, the other day is used.
+-- Every late answer is dispatched on its arrival day with the lateness recognisable and no notice, so section 149 is not what is being tested.
+-- F1: Termin Mon 16 Mar; arrives Mon 16 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) (Date 16 3 2026) EQUALS JUST TRUE
+-- F1b: from which day: 2026-03-16
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 16 3 2026))
+-- F1L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) EQUALS (Date 16 3 2026)
+-- F2: Termin Mon 16 Mar; arrives Tue 17 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 17 3 2026) EQUALS JUST FALSE
+-- F2n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F3: Termin Thu 12 Mar; arrives Thu 12 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 12 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) (Date 12 3 2026) EQUALS JUST TRUE
+-- F3b: from which day: 2026-03-12
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 12 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 12 3 2026))
+-- F3L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 12 3 2026)) NOTHING EMPTY) EQUALS (Date 12 3 2026)
+-- F4: Termin Thu 12 Mar; arrives Fri 13 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 12 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 13 3 2026) (Date 13 3 2026) FALSE) TRUE NOTHING) (Date 13 3 2026) EQUALS JUST FALSE
+-- F4n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 12 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 13 3 2026) (Date 13 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F5: 7 days from Wed 4 Mar; arrives Wed 11 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 7) EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 11 3 2026) EQUALS JUST TRUE
+-- F5b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 7) EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 11 3 2026))
+-- F5L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 7) EMPTY) EQUALS (Date 11 3 2026)
+-- F6: 7 days from Wed 4 Mar; arrives Thu 12 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 7) EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) (Date 12 3 2026) EQUALS JUST FALSE
+-- F6n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 7) EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F7/F8 (2 weeks): written as 14 days from the event, hand-computed; section 188(2) is NOT exercised.
+-- F7: 14 days from Wed 4 Mar (2 weeks); arrives Wed 18 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 14) EMPTY) `an acceptance` `to a person absent` (Date 18 3 2026) (Date 18 3 2026) FALSE) TRUE NOTHING) (Date 18 3 2026) EQUALS JUST TRUE
+-- F7b: from which day: 2026-03-18
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 14) EMPTY) `an acceptance` `to a person absent` (Date 18 3 2026) (Date 18 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 18 3 2026))
+-- F7L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 14) EMPTY) EQUALS (Date 18 3 2026)
+-- F8: 14 days from Wed 4 Mar; arrives Thu 19 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 14) EMPTY) `an acceptance` `to a person absent` (Date 19 3 2026) (Date 19 3 2026) FALSE) TRUE NOTHING) (Date 19 3 2026) EQUALS JUST FALSE
+-- F8n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 14) EMPTY) `an acceptance` `to a person absent` (Date 19 3 2026) (Date 19 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F9 to F11 (1 month from Fri 30 Jan 2026): the seat has days and a last day, no months, so the end of the Frist (Sat 28 Feb, by section 188(3)) is written as the last day; sections 188(3) and 187 are NOT exercised, only section 193 on the Saturday.
+-- F9: last day Sat 28 Feb 2026; arrives Sat 28 Feb
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 28 2 2026) (Date 28 2 2026) FALSE) TRUE NOTHING) (Date 28 2 2026) EQUALS JUST TRUE
+-- F9b: from which day: 2026-02-28
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 28 2 2026) (Date 28 2 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 28 2 2026))
+-- F10: last day Sat 28 Feb 2026 moved by section 193; arrives Mon 2 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 2 3 2026) (Date 2 3 2026) FALSE) TRUE NOTHING) (Date 2 3 2026) EQUALS JUST TRUE
+-- F10b: from which day: 2026-03-02
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 2 3 2026) (Date 2 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 2 3 2026))
+-- F10L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) EQUALS (Date 2 3 2026)
+-- F11: last day Sat 28 Feb 2026; arrives Tue 3 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) TRUE NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+-- F11n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2026) 5 2 (JUST (Date 28 2 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 3 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F12/F13 (1 month from Sun 30 Jan 2028, leap year): written as the last day Tue 29 Feb 2028; section 188(3) is NOT exercised.
+-- F12: last day Tue 29 Feb 2028; arrives Tue 29 Feb 2028
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2028) 5 2 (JUST (Date 29 2 2028)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 29 2 2028) (Date 29 2 2028) FALSE) TRUE NOTHING) (Date 29 2 2028) EQUALS JUST TRUE
+-- F12b: from which day: 2028-02-29
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2028) 5 2 (JUST (Date 29 2 2028)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 29 2 2028) (Date 29 2 2028) FALSE) TRUE NOTHING) EQUALS (JUST (Date 29 2 2028))
+-- F12L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 30 1 2028) 5 2 (JUST (Date 29 2 2028)) NOTHING EMPTY) EQUALS (Date 29 2 2028)
+-- F13: last day Tue 29 Feb 2028; arrives Wed 1 Mar 2028
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2028) 5 2 (JUST (Date 29 2 2028)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 1 3 2028) (Date 1 3 2028) FALSE) TRUE NOTHING) (Date 1 3 2028) EQUALS JUST FALSE
+-- F13n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 30 1 2028) 5 2 (JUST (Date 29 2 2028)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 1 3 2028) (Date 1 3 2028) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F14: 10 days from Thu 5 Mar, ends Sun 15 Mar, moved to Mon 16 Mar; arrives Mon 16 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) (Date 16 3 2026) EQUALS JUST TRUE
+-- F14b: from which day: 2026-03-16
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 16 3 2026))
+-- F14L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) EQUALS (Date 16 3 2026)
+-- F15: as F14; arrives Tue 17 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 17 3 2026) EQUALS JUST FALSE
+-- F15n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F16: as F14; arrives Sun 15 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 15 3 2026) (Date 15 3 2026) FALSE) TRUE NOTHING) (Date 15 3 2026) EQUALS JUST TRUE
+-- F16b: from which day: 2026-03-15
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 15 3 2026) (Date 15 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 15 3 2026))
+-- F17: 12 days from Mon 2 Mar, ends Sat 14 Mar, moved to Mon 16 Mar; arrives Mon 16 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 2 3 2026) 5 2 NOTHING (JUST 12) EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) (Date 16 3 2026) EQUALS JUST TRUE
+-- F17b: from which day: 2026-03-16
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 2 3 2026) 5 2 NOTHING (JUST 12) EMPTY) `an acceptance` `to a person absent` (Date 16 3 2026) (Date 16 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 16 3 2026))
+-- F17L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 2 3 2026) 5 2 NOTHING (JUST 12) EMPTY) EQUALS (Date 16 3 2026)
+-- F18: as F17; arrives Tue 17 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 2 3 2026) 5 2 NOTHING (JUST 12) EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 17 3 2026) EQUALS JUST FALSE
+-- F18n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 2 3 2026) 5 2 NOTHING (JUST 12) EMPTY) `an acceptance` `to a person absent` (Date 17 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F19: Termin Fri 1 May 2026, holiday {1 May}; arrives Mon 4 May
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING (LIST (Date 1 5 2026))) `an acceptance` `to a person absent` (Date 4 5 2026) (Date 4 5 2026) FALSE) TRUE NOTHING) (Date 4 5 2026) EQUALS JUST TRUE
+-- F19b: from which day: 2026-05-04
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING (LIST (Date 1 5 2026))) `an acceptance` `to a person absent` (Date 4 5 2026) (Date 4 5 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 4 5 2026))
+-- F19L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING (LIST (Date 1 5 2026))) EQUALS (Date 4 5 2026)
+-- F20: as F19; arrives Tue 5 May
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING (LIST (Date 1 5 2026))) `an acceptance` `to a person absent` (Date 5 5 2026) (Date 5 5 2026) FALSE) TRUE NOTHING) (Date 5 5 2026) EQUALS JUST FALSE
+-- F20n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING (LIST (Date 1 5 2026))) `an acceptance` `to a person absent` (Date 5 5 2026) (Date 5 5 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F21: Termin Fri 1 May 2026, no holidays given; arrives Fri 1 May
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 1 5 2026) (Date 1 5 2026) FALSE) TRUE NOTHING) (Date 1 5 2026) EQUALS JUST TRUE
+-- F21b: from which day: 2026-05-01
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 1 5 2026) (Date 1 5 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 1 5 2026))
+-- F21L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING EMPTY) EQUALS (Date 1 5 2026)
+-- F22: as F21; arrives Sat 2 May
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 2 5 2026) (Date 2 5 2026) FALSE) TRUE NOTHING) (Date 2 5 2026) EQUALS JUST FALSE
+-- F22n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 1 5 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 2 5 2026) (Date 2 5 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F23: Termin Fri 3 Apr 2026, holidays {3 Apr, 6 Apr}; arrives Tue 7 Apr
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026), (Date 6 4 2026))) `an acceptance` `to a person absent` (Date 7 4 2026) (Date 7 4 2026) FALSE) TRUE NOTHING) (Date 7 4 2026) EQUALS JUST TRUE
+-- F23b: from which day: 2026-04-07
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026), (Date 6 4 2026))) `an acceptance` `to a person absent` (Date 7 4 2026) (Date 7 4 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 7 4 2026))
+-- F23L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026), (Date 6 4 2026))) EQUALS (Date 7 4 2026)
+-- F24: as F23; arrives Wed 8 Apr
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026), (Date 6 4 2026))) `an acceptance` `to a person absent` (Date 8 4 2026) (Date 8 4 2026) FALSE) TRUE NOTHING) (Date 8 4 2026) EQUALS JUST FALSE
+-- F24n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026), (Date 6 4 2026))) `an acceptance` `to a person absent` (Date 8 4 2026) (Date 8 4 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F25: Termin Fri 3 Apr 2026, holidays {3 Apr} only; arrives Mon 6 Apr
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026))) `an acceptance` `to a person absent` (Date 6 4 2026) (Date 6 4 2026) FALSE) TRUE NOTHING) (Date 6 4 2026) EQUALS JUST TRUE
+-- F25b: from which day: 2026-04-06
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026))) `an acceptance` `to a person absent` (Date 6 4 2026) (Date 6 4 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 6 4 2026))
+-- F25L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 3 4 2026)) NOTHING (LIST (Date 3 4 2026))) EQUALS (Date 6 4 2026)
+-- F26: Termin Fri 25 Dec 2026, holidays {25 Dec, 26 Dec}; arrives Mon 28 Dec
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 25 12 2026)) NOTHING (LIST (Date 25 12 2026), (Date 26 12 2026))) `an acceptance` `to a person absent` (Date 28 12 2026) (Date 28 12 2026) FALSE) TRUE NOTHING) (Date 28 12 2026) EQUALS JUST TRUE
+-- F26b: from which day: 2026-12-28
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 25 12 2026)) NOTHING (LIST (Date 25 12 2026), (Date 26 12 2026))) `an acceptance` `to a person absent` (Date 28 12 2026) (Date 28 12 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 28 12 2026))
+-- F26L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 25 12 2026)) NOTHING (LIST (Date 25 12 2026), (Date 26 12 2026))) EQUALS (Date 28 12 2026)
+-- F27: as F26; arrives Tue 29 Dec
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 25 12 2026)) NOTHING (LIST (Date 25 12 2026), (Date 26 12 2026))) `an acceptance` `to a person absent` (Date 29 12 2026) (Date 29 12 2026) FALSE) TRUE NOTHING) (Date 29 12 2026) EQUALS JUST FALSE
+-- F27n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 25 12 2026)) NOTHING (LIST (Date 25 12 2026), (Date 26 12 2026))) `an acceptance` `to a person absent` (Date 29 12 2026) (Date 29 12 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F28: 20 days from Wed 4 Mar (default E would be Mon 9 Mar); arrives Tue 24 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 20) EMPTY) `an acceptance` `to a person absent` (Date 24 3 2026) (Date 24 3 2026) FALSE) TRUE NOTHING) (Date 24 3 2026) EQUALS JUST TRUE
+-- F28b: from which day: 2026-03-24
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 20) EMPTY) `an acceptance` `to a person absent` (Date 24 3 2026) (Date 24 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 24 3 2026))
+-- F28L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 20) EMPTY) EQUALS (Date 24 3 2026)
+-- F29: as F28; arrives Wed 25 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 20) EMPTY) `an acceptance` `to a person absent` (Date 25 3 2026) (Date 25 3 2026) FALSE) TRUE NOTHING) (Date 25 3 2026) EQUALS JUST FALSE
+-- F29n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 20) EMPTY) `an acceptance` `to a person absent` (Date 25 3 2026) (Date 25 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F30: 2 days from Wed 4 Mar (default E would be Mon 9 Mar); arrives Sat 7 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 2) EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 7 3 2026) FALSE) TRUE NOTHING) (Date 7 3 2026) EQUALS JUST FALSE
+-- F30n: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 2) EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 7 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- F31: as F30; arrives Fri 6 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 2) EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 6 3 2026) FALSE) TRUE NOTHING) (Date 6 3 2026) EQUALS JUST TRUE
+-- F31b: from which day: 2026-03-06
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 2) EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 6 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 6 3 2026))
+-- F31L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 4 3 2026) 5 2 NOTHING (JUST 2) EMPTY) EQUALS (Date 6 3 2026)
+-- F32/F33 (10 days beginning with the start of Sun 1 Mar 2026, section 187(2)): UNWRITABLE, the seat has no input for a Frist that starts at the beginning of a day.
+-- F34: 10 days from an event during Sun 1 Mar 2026; arrives Wed 11 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 1 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 11 3 2026) EQUALS JUST TRUE
+-- F34b: from which day: 2026-03-11
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 1 3 2026) 5 2 NOTHING (JUST 10) EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 11 3 2026))
+-- F34L: last day on which an answer can reach the offeror
+#ASSERT `ti last day` (`ti letter` (Date 1 3 2026) 5 2 NOTHING (JUST 10) EMPTY) EQUALS (Date 11 3 2026)
+-- F35: Termin Mon 16 Mar; dispatched Thu 12 Mar (regular arrival Sat 14 Mar), arrives Tue 17 Mar, recognisable, notice dispatched Tue 17 Mar: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 17 3 2026) FALSE) TRUE (JUST (Date 17 3 2026))) (Date 30 3 2026) EQUALS JUST FALSE
+-- F35b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 17 3 2026) FALSE) TRUE (JUST (Date 17 3 2026))) EQUALS JUST TRUE
+-- F36: as F35, no notice: contract from Tue 17 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST TRUE
+-- F36b: from which day: 2026-03-17
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 16 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 17 3 2026))
+-- F37: Termin Sat 14 Mar moved to Mon 16 Mar; dispatched Sat 14 Mar (regular arrival Mon 16 Mar), arrives Tue 17 Mar, recognisable, no notice: contract from Tue 17 Mar
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 14 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 14 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST TRUE
+-- F37b: from which day: 2026-03-17
+#ASSERT `ti since` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 14 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 14 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS (JUST (Date 17 3 2026))
+-- F38: as F37 but dispatched Sun 15 Mar (regular arrival Tue 17 Mar): no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 14 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 15 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) (Date 30 3 2026) EQUALS JUST FALSE
+-- F38b: the late acceptance is a new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 (JUST (Date 14 3 2026)) NOTHING EMPTY) `an acceptance` `to a person absent` (Date 15 3 2026) (Date 17 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+
+-- === Group N: late and changed acceptance as a new offer, section 150 (the answer window for a new offer is fixed at 5 days for every row) ===
+-- N1: late acceptance (dispatched Sun 8 Mar, arrives Wed 11 Mar); the offeror's acceptance of the new offer arrives Thu 12 Mar
+#ASSERT `ti contract` (`ti reply` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) `an acceptance` (Date 12 3 2026) FALSE) (Date 12 3 2026) EQUALS JUST TRUE
+-- N1b: from which day: 2026-03-12
+#ASSERT `ti since` (`ti reply` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) `an acceptance` (Date 12 3 2026) FALSE) EQUALS (JUST (Date 12 3 2026))
+-- N2: as N1; the offeror's reply arrives Wed 25 Mar: no contract
+#ASSERT `ti contract` (`ti reply` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) `an acceptance` (Date 25 3 2026) FALSE) (Date 25 3 2026) EQUALS JUST FALSE
+-- N3 (the offeror's reply on Mon 16 Mar): UNWRITABLE. How long a new offer stays open is the input 'days within which an answer to my new offer may be expected'.
+-- N4: as N1, the offeror never replies; Wed 25 Mar: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 25 3 2026) EQUALS JUST FALSE
+-- N5: the acceptor is bound by his own new offer on Thu 12 Mar
+#ASSERT `ti bound new` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 12 3 2026) EQUALS JUST TRUE
+-- N6: acceptance with an Erweiterung arrives Fri 6 Mar (the three kinds are one input): no contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N6b: the original offer is no longer open on Fri 6 Mar
+#ASSERT `ti open` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N6c: the changed acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) EQUALS JUST TRUE
+-- N7: acceptance with an Einschraenkung arrives Fri 6 Mar (the three kinds are one input): no contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N7b: the original offer is no longer open on Fri 6 Mar
+#ASSERT `ti open` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N7c: the changed acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) EQUALS JUST TRUE
+-- N8: acceptance with a sonstige Aenderung arrives Fri 6 Mar (the three kinds are one input): no contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N8b: the original offer is no longer open on Fri 6 Mar
+#ASSERT `ti open` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST FALSE
+-- N8c: the changed acceptance is a new offer
+#ASSERT `ti new offer` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) EQUALS JUST TRUE
+-- N9 (a changed acceptance, then an unmodified acceptance): UNWRITABLE, one answer only.
+-- N10: after N6 the offeror accepts the new offer; reply arrives Sat 7 Mar
+#ASSERT `ti contract` (`ti reply` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) `an acceptance` (Date 7 3 2026) FALSE) (Date 7 3 2026) EQUALS JUST TRUE
+-- N10b: from which day: 2026-03-07
+#ASSERT `ti since` (`ti reply` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) `an acceptance` (Date 7 3 2026) FALSE) EQUALS (JUST (Date 7 3 2026))
+-- N11: changed acceptance arrives late, Wed 11 Mar: no contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 11 3 2026) EQUALS JUST FALSE
+-- N11b: one new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- N12: after N6 the offeror stays silent; Mon 30 Mar: no contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 30 3 2026) EQUALS JUST FALSE
+-- N13: after N6, Mon 9 Mar (still within E): the original offer is not open
+#ASSERT `ti open` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance with changes` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 9 3 2026) EQUALS JUST FALSE
+
+-- === Group K: acceptance without a declaration to the offeror, section 151 (the offeror's will: open to Fri 13 Mar) ===
+-- K1: custom: no declaration expected; the act on Wed 11 Mar
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 11 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 11 3 2026) EQUALS JUST TRUE
+-- K2: the act on Fri 13 Mar (last day)
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 13 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 13 3 2026) EQUALS JUST TRUE
+-- K3: the act on Sat 14 Mar: too late
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 14 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 14 3 2026) EQUALS JUST FALSE
+-- K4: a declaration was to be expected and not waived; the act on Wed 11 Mar
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 11 3 2026) FALSE (JUST (Date 13 3 2026)) (Date 11 3 2026) EQUALS JUST FALSE
+-- K5: the offeror waived (same input as K1: custom or waiver is one input)
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 11 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 11 3 2026) EQUALS JUST TRUE
+-- K6: waived, the act on Mon 16 Mar: too late
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 16 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 16 3 2026) EQUALS JUST FALSE
+-- K7: the offeror learns of the act only on Mon 16 Mar; day Thu 12 Mar: contract since the act
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 11 3 2026) TRUE (JUST (Date 13 3 2026)) (Date 12 3 2026) EQUALS JUST TRUE
+-- K8: the offeror's will on the time cannot be drawn from the offer: no answer
+#ASSERT `did I make a contract by acting without a declaration on a day` (Date 11 3 2026) TRUE NOTHING (Date 11 3 2026) EQUALS NOTHING
+-- K9: a declaration was to be expected; the offeree posts one that arrives Fri 6 Mar: the ordinary route
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST TRUE
+-- K9b: from which day: 2026-03-06
+#ASSERT `ti since` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) EQUALS (JUST (Date 6 3 2026))
+
+-- === Group Z: notarised contract, section 152 (offer notarised Mon 2 Mar; the offeror's will: open to Tue 31 Mar) ===
+-- Z1: acceptance notarised Fri 20 Mar; day Fri 20 Mar
+#ASSERT `is a notarised contract made on a day` TRUE FALSE FALSE (JUST (Date 20 3 2026)) (JUST (Date 31 3 2026)) (Date 20 3 2026) EQUALS JUST TRUE
+-- Z2: as Z1; day Thu 19 Mar
+#ASSERT `is a notarised contract made on a day` TRUE FALSE FALSE (JUST (Date 20 3 2026)) (JUST (Date 31 3 2026)) (Date 19 3 2026) EQUALS JUST FALSE
+-- Z3: acceptance notarised Tue 31 Mar (last day); day Tue 31 Mar
+#ASSERT `is a notarised contract made on a day` TRUE FALSE FALSE (JUST (Date 31 3 2026)) (JUST (Date 31 3 2026)) (Date 31 3 2026) EQUALS JUST TRUE
+-- Z4: acceptance notarised Wed 1 Apr; day Wed 1 Apr
+#ASSERT `is a notarised contract made on a day` TRUE FALSE FALSE (JUST (Date 1 4 2026)) (JUST (Date 31 3 2026)) (Date 1 4 2026) EQUALS JUST FALSE
+-- Z5/Z6 (the parties provided that the contract arises only on Wed 25 Mar): UNWRITABLE. The seat's input 'a different time is provided' is a yes or no with no date.
+
+-- === Group D: death or incapacity of the offeror, section 153 (acceptance arrives Mon 9 Mar unless stated) ===
+-- D1: the offeror dies Thu 5 Mar; acceptance arrives Mon 9 Mar
+#ASSERT `ti contract` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 5 3 2026)) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- D1b: from which day: 2026-03-09
+#ASSERT `ti since` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 5 3 2026)) FALSE) EQUALS (JUST (Date 9 3 2026))
+-- D1b: section 153 alone: death before the acceptance, no different will
+#ASSERT `does the offeror's death or incapacity leave the contract open` TRUE FALSE EQUALS JUST TRUE
+-- D2: as D1 but a contrary will of the offeror: no contract
+#ASSERT `ti contract` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 5 3 2026)) TRUE) (Date 9 3 2026) EQUALS JUST FALSE
+-- D2b: section 153 alone, contrary will
+#ASSERT `does the offeror's death or incapacity leave the contract open` TRUE TRUE EQUALS JUST FALSE
+-- D3: the offeror becomes geschaeftsunfaehig Thu 5 Mar (same input as D1)
+#ASSERT `ti contract` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 5 3 2026)) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- D3b: from which day: 2026-03-09
+#ASSERT `ti since` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 5 3 2026)) FALSE) EQUALS (JUST (Date 9 3 2026))
+-- D4: the offeror dies Tue 3 Mar, before the offer arrives Wed 4 Mar; acceptance arrives Mon 9 Mar
+#ASSERT `ti contract` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 3 3 2026)) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- D4b: from which day: 2026-03-09
+#ASSERT `ti since` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) NOTHING (JUST (Date 3 3 2026)) FALSE) EQUALS (JUST (Date 9 3 2026))
+-- D5: the offeror dies Thu 5 Mar; acceptance arrives late, Tue 10 Mar: no contract
+#ASSERT `ti contract` (`ti events` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) NOTHING (JUST (Date 5 3 2026)) FALSE) (Date 10 3 2026) EQUALS JUST FALSE
+-- D6: acceptance arrived Fri 6 Mar; the offeror dies Sat 7 Mar; day Mon 9 Mar: the contract stays
+#ASSERT `ti contract` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) NOTHING (JUST (Date 7 3 2026)) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- D6b: from which day: 2026-03-06
+#ASSERT `ti since` (`ti events` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) NOTHING (JUST (Date 7 3 2026)) FALSE) EQUALS (JUST (Date 6 3 2026))
+-- D7 (the offeree dies, the heir accepts): UNWRITABLE, no input for it.
+
+-- === Group O: open points and an agreed notarisation, section 154 ===
+-- O1: every point either side said must be agreed is agreed: no presumption of no contract
+#ASSERT `is the contract presumed not made because a point is open` TRUE FALSE EQUALS FALSE
+-- O1b: no notarisation agreed: no presumption
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` FALSE FALSE FALSE EQUALS FALSE
+-- O2: one side said the delivery date must be agreed, it is not: in doubt no contract
+#ASSERT `is the contract presumed not made because a point is open` FALSE FALSE EQUALS TRUE
+-- O3: only the other side said so (same input as O2: 'either of us')
+#ASSERT `is the contract presumed not made because a point is open` FALSE FALSE EQUALS TRUE
+-- O4: a point is unagreed but neither side said it must be agreed (so every declared point is agreed): no presumption
+#ASSERT `is the contract presumed not made because a point is open` TRUE FALSE EQUALS FALSE
+-- O5: partial agreement recorded in writing, a declared point open: the recorded points bind: no
+#ASSERT `does an understanding on a single point bind me` FALSE FALSE EQUALS JUST FALSE
+-- O5b: as O5: in doubt no contract
+#ASSERT `is the contract presumed not made because a point is open` FALSE FALSE EQUALS TRUE
+-- O6: point open but the parties were evidently content to be bound: no presumption
+#ASSERT `is the contract presumed not made because a point is open` FALSE TRUE EQUALS FALSE
+-- O7: notarisation agreed, not yet done: in doubt no contract
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` TRUE FALSE FALSE EQUALS TRUE
+-- O8: notarisation agreed and done Fri 20 Mar: no obstacle
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` TRUE TRUE FALSE EQUALS FALSE
+-- O9: notarisation agreed, not done, evidence of intent to be bound earlier: no presumption
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` TRUE FALSE TRUE EQUALS FALSE
+-- O10: no notarisation agreed (even if some other rule demands one): no obstacle
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` FALSE FALSE FALSE EQUALS FALSE
+-- O11a: declared point still open on Thu 19 Mar: in doubt no contract
+#ASSERT `is the contract presumed not made because a point is open` FALSE FALSE EQUALS TRUE
+-- O11b: all agreed on Fri 20 Mar: no obstacle
+#ASSERT `is the contract presumed not made because a point is open` TRUE FALSE EQUALS FALSE
+-- O12a: both obstacles stand: point open
+#ASSERT `is the contract presumed not made because a point is open` FALSE FALSE EQUALS TRUE
+-- O12b: both obstacles stand: notarisation outstanding
+#ASSERT `is the contract presumed not made until the Beurkundung has taken place` TRUE FALSE FALSE EQUALS TRUE
+
+-- === Group H: hidden dissent, section 155 ===
+-- Mapping: the frozen rows H4 and H5 say 'section 155 applies = no'. The seat's question is 'do the agreed terms apply despite a hidden disagreement', which has no way to say 'the section is not engaged' except NOTHING, so that is what is written for H4 and H5.
+-- H1: regarded as concluded, a point never agreed, the contract would have been made without it: the agreed terms apply
+#ASSERT `do the agreed terms apply despite a hidden disagreement` TRUE TRUE TRUE EQUALS JUST TRUE
+-- H2: as H1 but it is not to be assumed: the agreed terms do not apply
+#ASSERT `do the agreed terms apply despite a hidden disagreement` TRUE TRUE FALSE EQUALS JUST FALSE
+-- H3 (whether a contract exists at all when H2 holds): UNWRITABLE, the seat has no such question.
+-- H4: the parties know the point is open (they do not regard the contract as made): section 155 not engaged
+#ASSERT `do the agreed terms apply despite a hidden disagreement` FALSE TRUE TRUE EQUALS NOTHING
+-- H5: no point is unagreed: section 155 not engaged
+#ASSERT `do the agreed terms apply despite a hidden disagreement` TRUE FALSE TRUE EQUALS NOTHING
+
+-- === Group V: auction, section 156 (bid on Fri 3 Apr; the days below are April 2026) ===
+-- V1: a bid, the auction running, no knock-down: no contract (the bid is open)
+#ASSERT `what is the state of my bid on a day` NOTHING NOTHING NOTHING (Date 6 4 2026) EQUALS JUST `the bid is open`
+-- V2: knock-down to my bid on Fri 10 Apr: the contract is made by the knock-down
+#ASSERT `what is the state of my bid on a day` NOTHING NOTHING (JUST (Date 10 4 2026)) (Date 10 4 2026) EQUALS JUST `the contract is made by the knock-down`
+-- V3: a higher bid is made Mon 6 Apr: my bid has lapsed that day
+#ASSERT `what is the state of my bid on a day` (JUST (Date 6 4 2026)) NOTHING NOTHING (Date 6 4 2026) EQUALS JUST `the bid has lapsed`
+-- V4: bidder 2: knock-down to the higher bid on Fri 10 Apr
+#ASSERT `what is the state of my bid on a day` NOTHING NOTHING (JUST (Date 10 4 2026)) (Date 10 4 2026) EQUALS JUST `the contract is made by the knock-down`
+-- V4b: bidder 1 (outbid on Mon 6 Apr); the knock-down goes to the other bid: no contract for bidder 1
+#ASSERT `what is the state of my bid on a day` (JUST (Date 6 4 2026)) NOTHING NOTHING (Date 10 4 2026) EQUALS JUST `the bid has lapsed`
+-- V5: outbid on Mon 6 Apr, then the auctioneer knocks down to the lapsed bid on Fri 10 Apr: no contract
+#ASSERT `what is the state of my bid on a day` (JUST (Date 6 4 2026)) NOTHING (JUST (Date 10 4 2026)) (Date 10 4 2026) EQUALS JUST `the bid has lapsed`
+-- V6: the auction is closed without a knock-down on Fri 10 Apr, a 'knock-down' follows on Sat 11 Apr: no contract
+#ASSERT `what is the state of my bid on a day` NOTHING (JUST (Date 10 4 2026)) (JUST (Date 11 4 2026)) (Date 11 4 2026) EQUALS JUST `the bid has lapsed`
+-- V7: an equal bid is not a higher bid (the same input as V1: no higher bid): the first bid stays open
+#ASSERT `what is the state of my bid on a day` NOTHING NOTHING NOTHING (Date 6 4 2026) EQUALS JUST `the bid is open`
+-- V8: five days with no higher bid and no closing: the bid is still open
+#ASSERT `what is the state of my bid on a day` NOTHING NOTHING NOTHING (Date 8 4 2026) EQUALS JUST `the bid is open`
+
+-- === T1: section 157 (interpretation in good faith): UNWRITABLE by design. The row keeps it as no rule; there is no question to ask. ===
+
+-- === The day-by-day sweep (expectations-addendum-days.md, frozen before any run). Every row is a label of that file ===
+-- L1-0302-acc: L=1, 2026-03-02: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L1-0302-bnd: L=1, 2026-03-02: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L1-0302-con: L=1, 2026-03-02: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS JUST FALSE
+-- L1-0303-acc: L=1, 2026-03-03: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS JUST TRUE
+-- L1-0303-bnd: L=1, 2026-03-03: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS JUST TRUE
+-- L1-0303-con: L=1, 2026-03-03: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS JUST FALSE
+-- L1-0304-acc: L=1, 2026-03-04: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- L1-0304-bnd: L=1, 2026-03-04: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- L1-0304-con: L=1, 2026-03-04: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST FALSE
+-- L1-0305-acc: L=1, 2026-03-05: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L1-0305-bnd: L=1, 2026-03-05: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L1-0305-con: L=1, 2026-03-05: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST FALSE
+-- L1-0306-acc: L=1, 2026-03-06: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L1-0306-bnd: L=1, 2026-03-06: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L1-0306-con: L=1, 2026-03-06: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST FALSE
+-- L1-0307-acc: L=1, 2026-03-07: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L1-0307-bnd: L=1, 2026-03-07: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L1-0307-con: L=1, 2026-03-07: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST FALSE
+-- L1-0308-acc: L=1, 2026-03-08: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST FALSE
+-- L1-0308-bnd: L=1, 2026-03-08: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST FALSE
+-- L1-0308-con: L=1, 2026-03-08: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST FALSE
+-- L1-0309-acc: L=1, 2026-03-09: can accept
+#ASSERT `ti open` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST FALSE
+-- L1-0309-bnd: L=1, 2026-03-09: bound
+#ASSERT `ti bound` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST FALSE
+-- L1-0309-con: L=1, 2026-03-09: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST FALSE
+-- L1-0304-arr: L=1, acceptance arrives 2026-03-04: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 3 3 2026) (Date 4 3 2026) FALSE) (Date 4 3 2026) EQUALS JUST TRUE
+-- L1-0305-arr: L=1, acceptance arrives 2026-03-05: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 5 3 2026) FALSE) (Date 5 3 2026) EQUALS JUST TRUE
+-- L1-0306-arr: L=1, acceptance arrives 2026-03-06: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST TRUE
+-- L1-0307-arr: L=1, acceptance arrives 2026-03-07: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 7 3 2026) FALSE) (Date 7 3 2026) EQUALS JUST TRUE
+-- L1-0308-arr: L=1, acceptance arrives 2026-03-08: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 8 3 2026) FALSE) TRUE NOTHING) (Date 8 3 2026) EQUALS JUST FALSE
+-- L1-0308-new: L=1, late acceptance arriving 2026-03-08: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 8 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- L1-0309-arr: L=1, acceptance arrives 2026-03-09: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 9 3 2026) (Date 9 3 2026) FALSE) TRUE NOTHING) (Date 9 3 2026) EQUALS JUST FALSE
+-- L1-0309-new: L=1, late acceptance arriving 2026-03-09: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 3 3 2026) 4 1 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 9 3 2026) (Date 9 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- L2-0302-acc: L=2, 2026-03-02: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L2-0302-bnd: L=2, 2026-03-02: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L2-0302-con: L=2, 2026-03-02: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS JUST FALSE
+-- L2-0303-acc: L=2, 2026-03-03: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS NOTHING
+-- L2-0303-bnd: L=2, 2026-03-03: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS NOTHING
+-- L2-0303-con: L=2, 2026-03-03: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS JUST FALSE
+-- L2-0304-acc: L=2, 2026-03-04: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- L2-0304-bnd: L=2, 2026-03-04: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST TRUE
+-- L2-0304-con: L=2, 2026-03-04: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST FALSE
+-- L2-0305-acc: L=2, 2026-03-05: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L2-0305-bnd: L=2, 2026-03-05: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L2-0305-con: L=2, 2026-03-05: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST FALSE
+-- L2-0306-acc: L=2, 2026-03-06: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L2-0306-bnd: L=2, 2026-03-06: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L2-0306-con: L=2, 2026-03-06: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST FALSE
+-- L2-0307-acc: L=2, 2026-03-07: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L2-0307-bnd: L=2, 2026-03-07: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L2-0307-con: L=2, 2026-03-07: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST FALSE
+-- L2-0308-acc: L=2, 2026-03-08: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST TRUE
+-- L2-0308-bnd: L=2, 2026-03-08: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST TRUE
+-- L2-0308-con: L=2, 2026-03-08: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST FALSE
+-- L2-0309-acc: L=2, 2026-03-09: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- L2-0309-bnd: L=2, 2026-03-09: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- L2-0309-con: L=2, 2026-03-09: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST FALSE
+-- L2-0310-acc: L=2, 2026-03-10: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- L2-0310-bnd: L=2, 2026-03-10: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- L2-0310-con: L=2, 2026-03-10: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- L2-0311-acc: L=2, 2026-03-11: can accept
+#ASSERT `ti open` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST FALSE
+-- L2-0311-bnd: L=2, 2026-03-11: bound
+#ASSERT `ti bound` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST FALSE
+-- L2-0311-con: L=2, 2026-03-11: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST FALSE
+-- L2-0306-arr: L=2, acceptance arrives 2026-03-06: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 4 3 2026) (Date 6 3 2026) FALSE) (Date 6 3 2026) EQUALS JUST TRUE
+-- L2-0307-arr: L=2, acceptance arrives 2026-03-07: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 7 3 2026) FALSE) (Date 7 3 2026) EQUALS JUST TRUE
+-- L2-0308-arr: L=2, acceptance arrives 2026-03-08: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 8 3 2026) FALSE) (Date 8 3 2026) EQUALS JUST TRUE
+-- L2-0309-arr: L=2, acceptance arrives 2026-03-09: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 9 3 2026) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- L2-0310-arr: L=2, acceptance arrives 2026-03-10: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) (Date 10 3 2026) EQUALS JUST FALSE
+-- L2-0310-new: L=2, late acceptance arriving 2026-03-10: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 10 3 2026) (Date 10 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- L2-0311-arr: L=2, acceptance arrives 2026-03-11: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) (Date 11 3 2026) EQUALS JUST FALSE
+-- L2-0311-new: L=2, late acceptance arriving 2026-03-11: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 4 3 2026) 5 2 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 11 3 2026) (Date 11 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- L3-0302-acc: L=3, 2026-03-02: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L3-0302-bnd: L=3, 2026-03-02: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS NOTHING
+-- L3-0302-con: L=3, 2026-03-02: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 2 3 2026) EQUALS JUST FALSE
+-- L3-0303-acc: L=3, 2026-03-03: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS NOTHING
+-- L3-0303-bnd: L=3, 2026-03-03: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS NOTHING
+-- L3-0303-con: L=3, 2026-03-03: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 3 3 2026) EQUALS JUST FALSE
+-- L3-0304-acc: L=3, 2026-03-04: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS NOTHING
+-- L3-0304-bnd: L=3, 2026-03-04: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS NOTHING
+-- L3-0304-con: L=3, 2026-03-04: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 4 3 2026) EQUALS JUST FALSE
+-- L3-0305-acc: L=3, 2026-03-05: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L3-0305-bnd: L=3, 2026-03-05: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST TRUE
+-- L3-0305-con: L=3, 2026-03-05: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 5 3 2026) EQUALS JUST FALSE
+-- L3-0306-acc: L=3, 2026-03-06: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L3-0306-bnd: L=3, 2026-03-06: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST TRUE
+-- L3-0306-con: L=3, 2026-03-06: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 6 3 2026) EQUALS JUST FALSE
+-- L3-0307-acc: L=3, 2026-03-07: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L3-0307-bnd: L=3, 2026-03-07: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST TRUE
+-- L3-0307-con: L=3, 2026-03-07: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 7 3 2026) EQUALS JUST FALSE
+-- L3-0308-acc: L=3, 2026-03-08: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST TRUE
+-- L3-0308-bnd: L=3, 2026-03-08: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST TRUE
+-- L3-0308-con: L=3, 2026-03-08: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 8 3 2026) EQUALS JUST FALSE
+-- L3-0309-acc: L=3, 2026-03-09: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- L3-0309-bnd: L=3, 2026-03-09: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST TRUE
+-- L3-0309-con: L=3, 2026-03-09: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 9 3 2026) EQUALS JUST FALSE
+-- L3-0310-acc: L=3, 2026-03-10: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST TRUE
+-- L3-0310-bnd: L=3, 2026-03-10: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST TRUE
+-- L3-0310-con: L=3, 2026-03-10: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 10 3 2026) EQUALS JUST FALSE
+-- L3-0311-acc: L=3, 2026-03-11: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST TRUE
+-- L3-0311-bnd: L=3, 2026-03-11: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST TRUE
+-- L3-0311-con: L=3, 2026-03-11: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 11 3 2026) EQUALS JUST FALSE
+-- L3-0312-acc: L=3, 2026-03-12: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 12 3 2026) EQUALS JUST FALSE
+-- L3-0312-bnd: L=3, 2026-03-12: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 12 3 2026) EQUALS JUST FALSE
+-- L3-0312-con: L=3, 2026-03-12: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 12 3 2026) EQUALS JUST FALSE
+-- L3-0313-acc: L=3, 2026-03-13: can accept
+#ASSERT `ti open` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 13 3 2026) EQUALS JUST FALSE
+-- L3-0313-bnd: L=3, 2026-03-13: bound
+#ASSERT `ti bound` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 13 3 2026) EQUALS JUST FALSE
+-- L3-0313-con: L=3, 2026-03-13: contract without any answer
+#ASSERT `ti contract` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) (Date 13 3 2026) EQUALS JUST FALSE
+-- L3-0308-arr: L=3, acceptance arrives 2026-03-08: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 5 3 2026) (Date 8 3 2026) FALSE) (Date 8 3 2026) EQUALS JUST TRUE
+-- L3-0309-arr: L=3, acceptance arrives 2026-03-09: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 6 3 2026) (Date 9 3 2026) FALSE) (Date 9 3 2026) EQUALS JUST TRUE
+-- L3-0310-arr: L=3, acceptance arrives 2026-03-10: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 7 3 2026) (Date 10 3 2026) FALSE) (Date 10 3 2026) EQUALS JUST TRUE
+-- L3-0311-arr: L=3, acceptance arrives 2026-03-11: contract
+#ASSERT `ti contract` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 8 3 2026) (Date 11 3 2026) FALSE) (Date 11 3 2026) EQUALS JUST TRUE
+-- L3-0312-arr: L=3, acceptance arrives 2026-03-12: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) (Date 12 3 2026) EQUALS JUST FALSE
+-- L3-0312-new: L=3, late acceptance arriving 2026-03-12: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 12 3 2026) (Date 12 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- L3-0313-arr: L=3, acceptance arrives 2026-03-13: contract
+#ASSERT `ti contract` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 13 3 2026) (Date 13 3 2026) FALSE) TRUE NOTHING) (Date 13 3 2026) EQUALS JUST FALSE
+-- L3-0313-new: L=3, late acceptance arriving 2026-03-13: new offer
+#ASSERT `ti new offer` (`ti notice` (`ti answer` (`ti letter` (Date 5 3 2026) 6 3 NOTHING NOTHING EMPTY) `an acceptance` `to a person absent` (Date 13 3 2026) (Date 13 3 2026) FALSE) TRUE NOTHING) EQUALS JUST TRUE
+-- P-0302-acc: present, 2026-03-02: can accept
+#ASSERT `ti open` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 2 3 2026) EQUALS JUST TRUE
+-- P-0302-bnd: present, 2026-03-02: bound
+#ASSERT `ti bound` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 2 3 2026) EQUALS JUST TRUE
+-- P-0302-con: present, 2026-03-02: contract without any answer
+#ASSERT `ti contract` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 2 3 2026) EQUALS JUST FALSE
+-- P-0302-in: present, accepted in the conversation on Mon 2 Mar; day 2026-03-02: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 2 3 2026) EQUALS JUST TRUE
+-- P-0302-out: present, accepted on Tue 3 Mar after the conversation ended; day 2026-03-02: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 2 3 2026) EQUALS JUST FALSE
+-- P-0303-acc: present, 2026-03-03: can accept
+#ASSERT `ti open` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+-- P-0303-bnd: present, 2026-03-03: bound
+#ASSERT `ti bound` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+-- P-0303-con: present, 2026-03-03: contract without any answer
+#ASSERT `ti contract` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 3 3 2026) EQUALS JUST FALSE
+-- P-0303-in: present, accepted in the conversation on Mon 2 Mar; day 2026-03-03: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 3 3 2026) EQUALS JUST TRUE
+-- P-0303-out: present, accepted on Tue 3 Mar after the conversation ended; day 2026-03-03: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 3 3 2026) EQUALS JUST FALSE
+-- P-0304-acc: present, 2026-03-04: can accept
+#ASSERT `ti open` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 4 3 2026) EQUALS JUST FALSE
+-- P-0304-bnd: present, 2026-03-04: bound
+#ASSERT `ti bound` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 4 3 2026) EQUALS JUST FALSE
+-- P-0304-con: present, 2026-03-04: contract without any answer
+#ASSERT `ti contract` (`ti spoken` (Date 2 3 2026) NOTHING) (Date 4 3 2026) EQUALS JUST FALSE
+-- P-0304-in: present, accepted in the conversation on Mon 2 Mar; day 2026-03-04: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 2 3 2026) (Date 2 3 2026) TRUE) (Date 4 3 2026) EQUALS JUST TRUE
+-- P-0304-out: present, accepted on Tue 3 Mar after the conversation ended; day 2026-03-04: contract
+#ASSERT `ti contract` (`ti answer` (`ti spoken` (Date 2 3 2026) NOTHING) `an acceptance` `to a person present` (Date 3 3 2026) (Date 3 3 2026) FALSE) (Date 4 3 2026) EQUALS JUST FALSE

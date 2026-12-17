@@ -1,0 +1,434 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `bis-nouns`
+IMPORT `bis-periods`
+IMPORT `bis-reading`
+
+-- Law layer, part 3: the periods of the other authorities and of the public.
+-- BImSchG section 10(3), (5), (6), (8), with 9. BImSchV sections 9(2), 11, 12, 14(2), 18(5) and 20(1) and (1a). Target compiler: main.
+-- Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- Holidays are an input (a list of dates). Where the text does not answer, a function returns NOTHING in a MAYBE and the tests assert it.
+-- In the simplified procedure the functions below on the public notice, the display, the objection period, the hearing and the display of the decision do not apply: BImSchG section 19(2) switches off section 10(2), (3), (3a), (4), (6), (7) sentences 2 and 3, (8) and (9),
+-- and 9. BImSchV section 24 sentence 1 switches off sections 8 to 10a, 12 and 14 to 19.
+-- The functions on the consultation of other authorities do apply there: 19(2) does not name 10(5), and 9. BImSchV section 24 sentence 3 says "§ 11 gilt sinngemäß". The cut-off of 9. BImSchV section 20(1) sentence 2 has no objection period or hearing to count from in that procedure (NOTES.md, what is not modelled).
+-- On the applicant's request the decision is made public in the simplified procedure and its display exists (19(3) sentences 2 and 3), but not the deemed service (fork F28).
+-- The function on electronic service of the decision on the applicant (10(7) sentence 2) ignores the procedure on purpose: the cross-reference of 19(2) to 10(7) sentences 2 and 3 looks stale (fork F28).
+
+§ `The consultation of other authorities (BImSchG section 10(5); 9. BImSchV section 11)`
+
+-- A month from the request, counted as a period that starts with an event (the day the request reaches the other authority is not counted: BGB 187(1); VwVfG 31(2) says the same of a period the authority sets).
+-- src:bimschv9-11:2 | Spätestens gleichzeitig mit der öffentlichen Bekanntmachung des Vorhabens fordert die Genehmigungsbehörde die Behörden, deren Aufgabenbereich durch das Vorhaben berührt wird, auf, für ihren Zuständigkeitsbereich eine Stellungnahme innerhalb einer Frist von einem Monat abzugeben.
+-- src:bimschg-10:15 | Hat eine zu beteiligende Behörde bei einem Verfahren zur Genehmigung einer Anlage innerhalb einer Frist von einem Monat keine Stellungnahme abgegeben, so ist davon auszugehen, dass die zu beteiligende Behörde sich nicht äußern will.
+@ref 9. BImSchV § 11 sentence 1; BImSchG § 10(5) sentence 3 (src:bimschv9-11:2) (src:bimschg-10:15)
+GIVEN `the request reached the other authorities on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the consultation period ends on` MEANS
+    `the end of a period of months` (`an event during a day` `the request reached the other authorities on`) 1 `the public holidays`
+
+-- The duty to send the request no later than the public notice. A Boolean fact about the authority that the applicant can read off the dates.
+@ref 9. BImSchV § 11 sentence 1 (src:bimschv9-11:2)
+GIVEN `the request reached the other authorities on` IS A DATE
+      `the public notice was made on` IS A DATE
+GIVETH A BOOLEAN
+`the request went out no later than the public notice` MEANS
+    `the request reached the other authorities on` AT MOST `the public notice was made on`
+
+-- BImSchG section 10(5) sentence 4: where an authority has not commented within the month, the decision is made, on the applicant's application, on the law and facts at the end of the consultation period.
+-- Species and habitat protection is left out of that, unless the plant uses renewable energy or makes hydrogen from it.
+-- src:bimschg-10:15 | Die zuständige Behörde hat die Entscheidung im Fall des Satzes 3 auf Antrag auf der Grundlage der geltenden Sach- und Rechtslage zum Zeitpunkt des Fristablaufs der Behördenbeteiligung zu treffen; dieser Zeitpunkt gilt nicht für die Prüfung des Arten- und Habitatschutzes, es sei denn, es handelt sich um ein Verfahren zur Genehmigung einer Anlage zur Nutzung erneuerbarer Energien oder einer Anlage zur Herstellung von Wasserstoff aus erneuerbaren Energien.
+@ref BImSchG § 10(5) sentence 4 (src:bimschg-10:15)
+GIVEN `the request reached the other authorities on` IS A DATE
+      `a consulted authority gave no statement within the month` IS A BOOLEAN
+      `the applicant applied for the decision on that basis` IS A BOOLEAN
+      `the public holidays` IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the law and facts of this date decide the application` MEANS
+    IF `a consulted authority gave no statement within the month` AND `the applicant applied for the decision on that basis`
+    THEN JUST (`the consultation period ends on` `the request reached the other authorities on` `the public holidays`)
+    ELSE NOTHING
+
+@ref BImSchG § 10(5) sentences 4 and 6 (src:bimschg-10:15)
+GIVEN `a consulted authority gave no statement within the month` IS A BOOLEAN
+      `the applicant applied for the decision on that basis` IS A BOOLEAN
+      `the interest` IS A `Interest at stake`
+      `the plant uses renewable energy or makes hydrogen from it` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`that date also governs the interest` MEANS
+    IF NOT (`a consulted authority gave no statement within the month` AND `the applicant applied for the decision on that basis`)
+    THEN NOTHING
+    ELSE CONSIDER `the interest`
+        WHEN `species and habitat protection` THEN JUST `the plant uses renewable energy or makes hydrogen from it`
+        WHEN `military interests` THEN NOTHING
+        WHEN `any other interest` THEN JUST TRUE
+
+-- BImSchG section 12(2a) sentence 2: a permit may be granted with a reservation of later conditions, with the applicant's consent, where a consulted authority does not respond in time.
+-- src:bimschg-12:6 | (2a) Die Genehmigung kann mit Einverständnis des Antragstellers mit dem Vorbehalt nachträglicher Auflagen erteilt werden, soweit hierdurch hinreichend bestimmte, in der Genehmigung bereits allgemein festgelegte Anforderungen an die Errichtung oder den Betrieb der Anlage in einem Zeitpunkt nach Erteilung der Genehmigung näher festgelegt werden sollen.
+-- src:bimschg-12:6 | Dies gilt unter den Voraussetzungen des Satzes 1 auch für den Fall, dass eine beteiligte Behörde sich nicht rechtzeitig äußert
+@ref BImSchG § 12(2a) (src:bimschg-12:6)
+GIVEN `a consulted authority did not respond in time` IS A BOOLEAN
+      `the applicant consents` IS A BOOLEAN
+GIVETH A BOOLEAN
+`the permit may be granted with a reservation of later conditions because of a late response` MEANS
+    `a consulted authority did not respond in time` AND `the applicant consents`
+
+-- A statement that comes in after the end of the objection period, or after the hearing where there was one, is not to be taken into account (soll), with three exceptions.
+-- 10(5) sentence 9 and 10: where a consulted authority means to withhold a consent the law requires, the applicant gets a period to comment and the sentence does not apply.
+-- src:bimschv9-20:2 | Nach dem Ablauf der Einwendungsfrist oder, soweit ein Erörterungstermin nach § 10 Absatz 6 des Bundes-Immissionsschutzgesetzes durchgeführt worden ist, nach dem Erörterungstermin eingehende Stellungnahmen von nach § 11 beteiligten Behörden sollen dabei nicht mehr berücksichtigt werden, es sei denn, die vorgebrachten öffentlichen Belange sind der Genehmigungsbehörde bereits bekannt oder hätten ihr bekannt sein müssen oder sind für die Beurteilung der Genehmigungsvoraussetzungen von Bedeutung.
+-- src:bimschg-10:15 | Beabsichtigt eine beteiligte Behörde eine gesetzlich erforderliche Zustimmung nicht zu erteilen, hat die beteiligte Behörde vor Abgabe ihrer Entscheidung dem Antragsteller innerhalb einer von der Behörde festzusetzenden Frist die Möglichkeit zur Stellungnahme zu geben. In diesem Fall findet § 20 Absatz 1 Satz 2 der Neunten Verordnung zur Durchführung des Bundes-Immissionsschutzgesetzes keine Anwendung.
+@ref 9. BImSchV § 20(1) sentence 2; BImSchG § 10(5) sentences 9 and 10 (src:bimschv9-20:2) (src:bimschg-10:15)
+GIVEN `the statement arrived on` IS A DATE
+      `the last day of the objection period` IS A DATE
+      `a hearing was held` IS A BOOLEAN
+      `the hearing was held on` IS A DATE
+      `the authority means to withhold a consent the law requires` IS A BOOLEAN
+      `the public interests were already known or should have been` IS A BOOLEAN
+      `the public interests matter for the permit requirements` IS A BOOLEAN
+GIVETH A BOOLEAN
+`the statement of a consulted authority is left out of account` MEANS
+        (`the statement arrived on` GREATER THAN (IF `a hearing was held` THEN `the hearing was held on` ELSE `the last day of the objection period`))
+    AND (NOT (`the authority means to withhold a consent the law requires`))
+    AND (NOT (`the public interests were already known or should have been`))
+    AND (NOT (`the public interests matter for the permit requirements`))
+
+§ `The notice, the display and the objection period (BImSchG section 10(3), (4); 9. BImSchV sections 9, 12(1), 14(2))`
+
+-- Between the public notice and the first day of display one week should lie (9. BImSchV section 9(2): "soll"), counted from the day of publication.
+-- src:bimschv9-9:10 | (2) Zwischen der Bekanntmachung des Vorhabens und dem Beginn der Auslegungsfrist soll eine Woche liegen; maßgebend ist dabei der Tag der Veröffentlichung nach § 10 Absatz 3 Satz 1 des Bundes-Immissionsschutzgesetzes.
+@ref 9. BImSchV § 9(2) (src:bimschv9-9:10)
+GIVEN `the public notice was made on` IS A DATE
+GIVETH A DATE
+`the first day of display the ordinance expects` MEANS
+    `the public notice was made on` PLUS 7
+
+@ref 9. BImSchV § 9(2) (src:bimschv9-9:10)
+GIVEN `the public notice was made on` IS A DATE
+      `the first day of display stated in the notice` IS A DATE
+GIVETH A BOOLEAN
+`the notice keeps the gap of one week` MEANS
+    `the first day of display stated in the notice` EQUALS (`the first day of display the ordinance expects` `the public notice was made on`)
+
+-- The documents lie open "einen Monat" from the first day stated in the notice (9. BImSchV section 9(1) no. 2 requires the first and the last day to be stated).
+-- The first day counts: the period starts with the beginning of a day (BGB 187(2)).
+-- Whether the last day moves to the next working day when it falls on a weekend or holiday (VwVfG 31(3)) or stays (VwVfG 31(4)) is fork F11, and this function FOLLOWS THE SWITCH in bis-reading.l4: with reading (a), which the encoder took and no one has ruled, it is the function just below; with reading (c), the twin further down.
+-- src:bimschg-10:8 | Der Antrag und die vom Antragsteller vorgelegten Unterlagen, mit Ausnahme der Unterlagen nach Absatz 2 Satz 1, sowie die entscheidungserheblichen Berichte und Empfehlungen, die der Behörde im Zeitpunkt der Bekanntmachung vorliegen, sind nach der Bekanntmachung einen Monat zur Einsicht auszulegen.
+-- src:bimschv9-9:4 | 2. den Hinweis auf die Auslegungs- und die Einwendungsfrist unter Angabe des jeweils ersten und letzten Tages und
+@ref BImSchG § 10(3) sentence 2; 9. BImSchV § 9(1) no. 2 (src:bimschg-10:8) (src:bimschv9-9:4)
+GIVEN `the first day of display stated in the notice` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the last day of display` MEANS
+    IF `the taken reading of fork F11` EQUALS `a display ends on the next working day`
+    THEN `the last day of display, rolling to the next working day` `the first day of display stated in the notice` `the public holidays`
+    ELSE `the last day of display, ending on its last day even on a weekend or holiday` `the first day of display stated in the notice`
+
+-- Reading (a) of fork F11, pinned: the display is a Frist and its last day moves to the next working day if it falls on a weekend or holiday (VwVfG 31(3)). This is the body `the last day of display` had before the switch; it is reading (a) whatever the switch says.
+-- src:bimschg-10:8 | Der Antrag und die vom Antragsteller vorgelegten Unterlagen, mit Ausnahme der Unterlagen nach Absatz 2 Satz 1, sowie die entscheidungserheblichen Berichte und Empfehlungen, die der Behörde im Zeitpunkt der Bekanntmachung vorliegen, sind nach der Bekanntmachung einen Monat zur Einsicht auszulegen.
+-- src:vwvfg-31:4 | (3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.
+@ref BImSchG § 10(3) sentence 2; VwVfG § 31(3) (src:bimschg-10:8) (src:vwvfg-31:4)
+GIVEN `the first day of display stated in the notice` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the last day of display, rolling to the next working day` MEANS
+    `the end of a period of months` (`the start of a day` `the first day of display stated in the notice`) 1 `the public holidays`
+
+-- Objections may be made "bis zwei Wochen nach Ablauf der Auslegungsfrist"; for a plant under the Industrial Emissions Directive the period is a month.
+-- It starts with the beginning of the day after the display ends (BGB 187(2)); the last day of the objection period itself moves to the next working day.
+-- The day the display ends is `the last day of display`, which follows the switch of fork F11 (bis-reading.l4); this body calls it and is unchanged, so this function follows the switch with no edit.
+-- src:bimschg-10:8 | Bis zwei Wochen nach Ablauf der Auslegungsfrist kann die von dem Vorhaben betroffene Öffentlichkeit gegenüber der zuständigen Behörde schriftlich oder elektronisch Einwendungen erheben; bei Anlagen nach der Industrieemissions-Richtlinie gilt eine Frist von einem Monat.
+@ref BImSchG § 10(3) sentence 8 (src:bimschg-10:8)
+GIVEN `the first day of display stated in the notice` IS A DATE
+      `the plant is under the Industrial Emissions Directive` IS A BOOLEAN
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the objection period ends on` MEANS
+    IF `the plant is under the Industrial Emissions Directive`
+    THEN `the end of a period of months`
+            (`the start of a day` (`the last day of display` `the first day of display stated in the notice` `the public holidays` PLUS 1)) 1 `the public holidays`
+    ELSE `the end of a period of weeks`
+            (`the start of a day` (`the last day of display` `the first day of display stated in the notice` `the public holidays` PLUS 1)) 2 `the public holidays`
+
+-- Reading (a) of fork F11, pinned: the objection period counted from the display's last day moved to the next working day. It is the oracle that the plain function is held against under reading (a); it is reading (a) whatever the switch says.
+-- src:bimschg-10:8 | Bis zwei Wochen nach Ablauf der Auslegungsfrist kann die von dem Vorhaben betroffene Öffentlichkeit gegenüber der zuständigen Behörde schriftlich oder elektronisch Einwendungen erheben; bei Anlagen nach der Industrieemissions-Richtlinie gilt eine Frist von einem Monat.
+@ref BImSchG § 10(3) sentence 8 (src:bimschg-10:8)
+GIVEN `the first day of display stated in the notice` IS A DATE
+      `the plant is under the Industrial Emissions Directive` IS A BOOLEAN
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the objection period ends on, the display rolling to the next working day` MEANS
+    IF `the plant is under the Industrial Emissions Directive`
+    THEN `the end of a period of months`
+            (`the start of a day` (`the last day of display, rolling to the next working day` `the first day of display stated in the notice` `the public holidays` PLUS 1)) 1 `the public holidays`
+    ELSE `the end of a period of weeks`
+            (`the start of a day` (`the last day of display, rolling to the next working day` `the first day of display stated in the notice` `the public holidays` PLUS 1)) 2 `the public holidays`
+
+-- Timely objections are those that reach the authority within the period (9. BImSchV section 14(2)); a late one is excluded unless it rests on a special private-law title, and one that does is sent to the ordinary courts either way
+-- (BImSchG section 10(3) sentences 9 and 10; 9. BImSchV section 15).
+-- src:bimschv9-14:3 | (2) Rechtzeitig erhoben sind Einwendungen, die innerhalb der Einwendungsfrist bei den in § 12 Absatz 1 genannten Behörden eingegangen sind.
+-- src:bimschg-10:8 | Mit Ablauf der Einwendungsfrist sind für das Genehmigungsverfahren alle Einwendungen ausgeschlossen, die nicht auf besonderen privatrechtlichen Titeln beruhen.
+-- src:bimschg-10:8 | Einwendungen, die auf besonderen privatrechtlichen Titeln beruhen, sind auf den Rechtsweg vor den ordentlichen Gerichten zu verweisen.
+@ref 9. BImSchV § 14(2); BImSchG § 10(3) sentences 9 and 10 (src:bimschv9-14:3) (src:bimschg-10:8)
+GIVEN `the objection reached the authority on` IS A DATE
+      `the last day of the objection period` IS A DATE
+      `the objection rests on a special private-law title` IS A BOOLEAN
+GIVETH A `Fate of an objection`
+`what becomes of the objection` MEANS
+    BRANCH
+        IF `the objection rests on a special private-law title` THEN `referred to the ordinary courts`
+        IF `the objection reached the authority on` AT MOST `the last day of the objection period` THEN `heard in the procedure`
+        OTHERWISE `excluded from the procedure`
+
+§ `The hearing (BImSchG section 10(6); 9. BImSchV sections 12(1) and 18(5))`
+
+-- A hearing can be held only after the objection period has ended, and only on the applicant's application.
+-- src:bimschg-10:16 | (6) Nach Ablauf der Einwendungsfrist kann die Genehmigungsbehörde auf Antrag des Antragstellers die rechtzeitig gegen das Vorhaben erhobenen Einwendungen mit dem Antragsteller und denjenigen, die Einwendungen erhoben haben, erörtern.
+@ref BImSchG § 10(6) sentence 1 (src:bimschg-10:16)
+GIVEN `the last day of the objection period` IS A DATE
+GIVETH A DATE
+`the earliest day of a hearing` MEANS
+    `the last day of the objection period` PLUS 1
+
+-- Whoever's objections were not yet discussed when the hearing was called off may explain them in writing within a month (9. BImSchV section 18(5) sentence 3).
+-- src:bimschv9-18:6 | Personen, deren Einwendungen noch nicht oder noch nicht abschließend erörtert wurden, können innerhalb eines Monats nach Aufhebung des Termins ihre Einwendungen gegenüber der Genehmigungsbehörde schriftlich oder elektronisch erläutern;
+@ref 9. BImSchV § 18(5) sentence 3 (src:bimschv9-18:6)
+GIVEN `the hearing was called off on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the written explanation after a hearing is called off may be made until` MEANS
+    `the end of a period of months` (`an event during a day` `the hearing was called off on`) 1 `the public holidays`
+
+-- An online consultation: the period "soll mindestens eine Woche betragen" (10(6) sentences 3 and 4). A period that runs from a first day to a last day, both counted, is a week or more if it spans seven days.
+-- src:bimschg-10:16 | Bei einer Onlinekonsultation ist dem Antragsteller und denjenigen, die Einwendungen erhoben haben, innerhalb einer vorher bekannt zu machenden Frist Gelegenheit zu geben, sich schriftlich oder elektronisch zu äußern. Die Frist soll mindestens eine Woche betragen.
+@ref BImSchG § 10(6) sentences 3 and 4 (src:bimschg-10:16)
+GIVEN `the first day` IS A DATE
+      `the last day` IS A DATE
+GIVETH A BOOLEAN
+`the online consultation period is at least a week` MEANS
+    ((`the last day` MINUS `the first day`) PLUS 1) AT LEAST 7
+
+§ `After the decision (BImSchG section 10(7), (8); 9. BImSchV section 20(1a))`
+
+-- The summary presentation of the effects on the protected goods, for a plant that needs an environmental impact assessment, is to be drawn up "möglichst" within a month of the end of the objection period,
+-- or of the hearing where there was one. The text states a target, not a duty: the function gives the day by which the target is met.
+-- src:bimschv9-20:3 | (1a) Die Genehmigungsbehörde erarbeitet bei UVP-pflichtigen Anlagen eine zusammenfassende Darstellung
+-- src:bimschv9-20:8 | Die Darstellung ist möglichst innerhalb eines Monats nach Ablauf der Einwendungsfrist oder, soweit ein Erörterungstermin nach § 10 Absatz 6 des Bundes-Immissionsschutzgesetzes durchgeführt worden ist, des Erörterungstermins zu erarbeiten.
+@ref 9. BImSchV § 20(1a) sentence 3 (src:bimschv9-20:3) (src:bimschv9-20:8)
+GIVEN `the last day of the objection period` IS A DATE
+      `a hearing was held` IS A BOOLEAN
+      `the hearing was held on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the summary presentation is to be drawn up if possible by` MEANS
+    `the end of a period of months`
+        (`an event during a day` (IF `a hearing was held` THEN `the hearing was held on` ELSE `the last day of the objection period`)) 1 `the public holidays`
+
+-- Where the decision is made known by public notice instead of service, the whole decision lies open for two weeks from the day after the notice, and at the end of that display it is taken as served
+-- on third parties who made no objection (10(8) sentences 3 and 10).
+-- It is taken as served "mit dem Ende der Auslegungsfrist", so on the day `the display of the decision made public ends on` gives, and that function follows the switch of fork F11 (bis-reading.l4): with reading (a), which the encoder took and no one has ruled, the display period is a period like the others and its last day moves to the next working day; with reading (c) it ends on its last day.
+-- This body used to count the two weeks itself and so did not follow the switch; it now calls the display function, and the day it gives is the day the display ends under either reading.
+-- src:bimschg-10:19 | In diesem Fall ist eine Ausfertigung des gesamten Bescheides mit Ausnahme in Bezug genommener Antragsunterlagen und des Berichts über den Ausgangszustand vom Tag nach der Bekanntmachung an zwei Wochen zur Einsicht auszulegen.
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+@ref BImSchG § 10(8) sentences 3 and 10 (src:bimschg-10:19)
+GIVEN `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the decision counts as served on third parties who made no objection on` MEANS
+    `the display of the decision made public ends on` `the public notice of the decision was made on` `the public holidays`
+
+-- Reading (a) of fork F11, pinned: the deemed service falls on the display's last day moved to the next working day. It is reading (a) whatever the switch says.
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+@ref BImSchG § 10(8) sentence 10 (src:bimschg-10:19)
+GIVEN `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the decision counts as served on third parties who made no objection on, the display rolling to the next working day` MEANS
+    `the display of the decision made public ends on, rolling to the next working day` `the public notice of the decision was made on` `the public holidays`
+
+-- From 1 January 2028 the decision is served on the applicant electronically (10(7) sentence 2).
+-- This function takes no procedure and answers the same for every one: 19(2) disapplies "§ 10 Absatz ... 7 Satz 2 und 3" in the simplified procedure, but as printed those are the sentence on electronic service and the first of the two on public notice, and the reference looks stale; the reading taken is that the duty applies in every procedure, the other is fork F28.
+-- src:bimschg-10:18 | Ab dem 1. Januar 2028 ist der Genehmigungsbescheid an den Antragsteller elektronisch zuzustellen.
+@ref BImSchG § 10(7) sentence 2 (src:bimschg-10:18)
+GIVEN `the day the decision is served` IS A DATE
+GIVETH A BOOLEAN
+`the decision must be served on the applicant electronically` MEANS
+    `the day the decision is served` AT LEAST (Date 1 1 2028)
+
+-- The other reading of 19(2) (fork F28): the cross-reference is read as printed, so in the simplified procedure there is no duty of electronic service.
+-- src:bimschg-10:18 | Ab dem 1. Januar 2028 ist der Genehmigungsbescheid an den Antragsteller elektronisch zuzustellen.
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+@ref BImSchG § 10(7) sentence 2; § 19(2) (src:bimschg-10:18) (src:bimschg-19:3)
+GIVEN application IS A `The application`
+      `the day the decision is served` IS A DATE
+GIVETH A BOOLEAN
+`the decision must be served on the applicant electronically, the cross-reference of section 19(2) read as printed` MEANS
+        application's `kind of procedure` EQUALS `formal procedure`
+    AND `the decision must be served on the applicant electronically` `the day the decision is served`
+
+
+§ `The other reading of the display period: it ends on its last day (VwVfG section 31(4))`
+
+-- VwVfG 31(4): where an authority has to provide services only for a determinate period, the period ends with its last day even if that is a Sunday, a holiday or a Saturday. The display is such a service, and an independent reader took it so (fork F11).
+-- Reading (a), taken by the encoder and not ruled: the display is an "Auslegungsfrist", a Frist, and 31(3) moves its last day to the next working day. On reading (c), the one below, the last day stays, and the objection period is counted from it; the last day of that period still moves (it is a period for the public). The plain functions above give (a) or (c) as the switch of fork F11 says; the functions below give (c) whatever it says.
+-- src:bimschg-10:8 | Der Antrag und die vom Antragsteller vorgelegten Unterlagen, mit Ausnahme der Unterlagen nach Absatz 2 Satz 1, sowie die entscheidungserheblichen Berichte und Empfehlungen, die der Behörde im Zeitpunkt der Bekanntmachung vorliegen, sind nach der Bekanntmachung einen Monat zur Einsicht auszulegen.
+-- src:vwvfg-31:5 | (4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.
+@ref BImSchG § 10(3) sentence 2; VwVfG § 31(4) (src:bimschg-10:8) (src:vwvfg-31:5)
+GIVEN `the first day of display stated in the notice` IS A DATE
+GIVETH A DATE
+`the last day of display, ending on its last day even on a weekend or holiday` MEANS
+    `the last day of a period of months` (`the start of a day` `the first day of display stated in the notice`) 1
+
+-- src:bimschg-10:8 | Bis zwei Wochen nach Ablauf der Auslegungsfrist kann die von dem Vorhaben betroffene Öffentlichkeit gegenüber der zuständigen Behörde schriftlich oder elektronisch Einwendungen erheben; bei Anlagen nach der Industrieemissions-Richtlinie gilt eine Frist von einem Monat.
+@ref BImSchG § 10(3) sentence 8 (src:bimschg-10:8)
+GIVEN `the first day of display stated in the notice` IS A DATE
+      `the plant is under the Industrial Emissions Directive` IS A BOOLEAN
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the objection period ends on, the display ending on its last day` MEANS
+    IF `the plant is under the Industrial Emissions Directive`
+    THEN `the end of a period of months`
+            (`the start of a day` (`the last day of display, ending on its last day even on a weekend or holiday` `the first day of display stated in the notice` PLUS 1)) 1 `the public holidays`
+    ELSE `the end of a period of weeks`
+            (`the start of a day` (`the last day of display, ending on its last day even on a weekend or holiday` `the first day of display stated in the notice` PLUS 1)) 2 `the public holidays`
+
+§ `Whether a summary presentation is owed (9. BImSchV section 20(1a))`
+
+-- Only for a plant that needs an environmental impact assessment ("bei UVP-pflichtigen Anlagen"); for any other plant there is no such duty, so no date: NOTHING.
+-- src:bimschv9-20:3 | (1a) Die Genehmigungsbehörde erarbeitet bei UVP-pflichtigen Anlagen eine zusammenfassende Darstellung
+@ref 9. BImSchV § 20(1a) sentence 1 (src:bimschv9-20:3)
+GIVEN `the plant needs an environmental impact assessment` IS A BOOLEAN
+      `the last day of the objection period` IS A DATE
+      `a hearing was held` IS A BOOLEAN
+      `the hearing was held on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the summary presentation is owed, and its target day is` MEANS
+    IF `the plant needs an environmental impact assessment`
+    THEN JUST (`the summary presentation is to be drawn up if possible by` `the last day of the objection period` `a hearing was held` `the hearing was held on` `the public holidays`)
+    ELSE NOTHING
+
+§ `Electronic conduct of the procedure (BImSchG section 10a(5))`
+
+-- From 21 November 2025 the procedure is to be conducted electronically; this does not apply to persons who make objections.
+-- src:bimschg-10a:12 | (5) Ab dem 21. November 2025 ist das Genehmigungsverfahren elektronisch durchzuführen.
+-- src:bimschg-10a:12 | Satz 1 gilt nicht für Personen, die Einwendungen erheben.
+@ref BImSchG § 10a(5) sentences 1 and 2 (src:bimschg-10a:12)
+GIVEN `the day` IS A DATE
+      `the person makes objections` IS A BOOLEAN
+GIVETH A BOOLEAN
+`the procedure must be conducted electronically towards the person on` MEANS
+        `the day` AT LEAST (Date 21 11 2025)
+    AND (NOT (`the person makes objections`))
+
+§ `The display of the decision made public (BImSchG section 10(8) sentences 3 and 10; section 19(2) and (3) sentences 2 and 3)`
+
+-- In the formal procedure the decision made public lies open for two weeks from the day after the notice (10(8) sentence 3) and "mit dem Ende der Auslegungsfrist" counts as served on third parties who made no objection (sentence 10).
+-- In the simplified procedure 19(2) does not apply 10(8) and (9); on the applicant's request the decision is made public and 19(3) sentence 3 applies "§ 10 Absatz 8 Satz 2 bis 9", which leaves out sentence 10: so the display exists and the deemed service does not (fork F28).
+-- src:bimschg-10:19 | In diesem Fall ist eine Ausfertigung des gesamten Bescheides mit Ausnahme in Bezug genommener Antragsunterlagen und des Berichts über den Ausgangszustand vom Tag nach der Bekanntmachung an zwei Wochen zur Einsicht auszulegen.
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+-- src:bimschg-19:4 | In diesem Fall gilt § 10 Absatz 8 Satz 2 bis 9 entsprechend.
+-- Whether the last day moves to the next working day (VwVfG 31(3)) or stays (VwVfG 31(4)) is fork F11, and this function FOLLOWS THE SWITCH in bis-reading.l4: with reading (a), which the encoder took and no one has ruled, it is the pinned function just below; with reading (c), the twin further down.
+@ref BImSchG § 10(8) sentence 3; § 19(2); § 19(3) sentence 3 (src:bimschg-10:19) (src:bimschg-19:3) (src:bimschg-19:4)
+GIVEN `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the display of the decision made public ends on` MEANS
+    IF `the taken reading of fork F11` EQUALS `a display ends on the next working day`
+    THEN `the display of the decision made public ends on, rolling to the next working day` `the public notice of the decision was made on` `the public holidays`
+    ELSE `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` `the public notice of the decision was made on`
+
+-- Reading (a) of fork F11, pinned: the two weeks of display end on the next working day if the last day falls on a weekend or holiday (VwVfG 31(3)). This is the body `the display of the decision made public ends on` had before the switch; it is reading (a) whatever the switch says.
+-- src:bimschg-10:19 | In diesem Fall ist eine Ausfertigung des gesamten Bescheides mit Ausnahme in Bezug genommener Antragsunterlagen und des Berichts über den Ausgangszustand vom Tag nach der Bekanntmachung an zwei Wochen zur Einsicht auszulegen.
+-- src:vwvfg-31:4 | (3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.
+@ref BImSchG § 10(8) sentence 3; VwVfG § 31(3) (src:bimschg-10:19) (src:vwvfg-31:4)
+GIVEN `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A DATE
+`the display of the decision made public ends on, rolling to the next working day` MEANS
+    `the end of a period of weeks` (`the start of a day` (`the public notice of the decision was made on` PLUS 1)) 2 `the public holidays`
+
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+@ref BImSchG § 10(8) sentence 10; § 19(2) (src:bimschg-10:19) (src:bimschg-19:3)
+GIVEN application IS A `The application`
+      `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the decision counts as served on third parties who made no objection on, for the application` MEANS
+    IF application's `kind of procedure` EQUALS `simplified procedure`
+    THEN NOTHING
+    ELSE JUST (`the display of the decision made public ends on` `the public notice of the decision was made on` `the public holidays`)
+
+-- Reading (a) of fork F11, pinned: the same wrapper over the pinned deemed service. It is reading (a) whatever the switch says.
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+@ref BImSchG § 10(8) sentence 10; § 19(2) (src:bimschg-10:19) (src:bimschg-19:3)
+GIVEN application IS A `The application`
+      `the public notice of the decision was made on` IS A DATE
+      `the public holidays` IS A LIST OF DATE
+GIVETH A MAYBE DATE
+`the decision counts as served on third parties who made no objection on, for the application, the display rolling to the next working day` MEANS
+    IF application's `kind of procedure` EQUALS `simplified procedure`
+    THEN NOTHING
+    ELSE JUST (`the decision counts as served on third parties who made no objection on, the display rolling to the next working day` `the public notice of the decision was made on` `the public holidays`)
+
+-- The other reading of the display (VwVfG 31(4), fork F11): a display the authority keeps up for a determinate period ends on its last day even on a weekend or holiday.
+-- src:bimschg-10:19 | In diesem Fall ist eine Ausfertigung des gesamten Bescheides mit Ausnahme in Bezug genommener Antragsunterlagen und des Berichts über den Ausgangszustand vom Tag nach der Bekanntmachung an zwei Wochen zur Einsicht auszulegen.
+-- src:vwvfg-31:5 | (4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.
+@ref BImSchG § 10(8) sentence 3; VwVfG § 31(4) (src:bimschg-10:19) (src:vwvfg-31:5)
+GIVEN `the public notice of the decision was made on` IS A DATE
+GIVETH A DATE
+`the display of the decision made public ends on, ending on its last day even on a weekend or holiday` MEANS
+    `the last day of a period of weeks` (`the start of a day` (`the public notice of the decision was made on` PLUS 1)) 2
+
+§ `The first day of the display of the decision, and the other reading of its deemed service (BImSchG section 10(8) sentences 3 and 10)`
+
+-- Sentence 3: the display runs "vom Tag nach der Bekanntmachung an zwei Wochen". The first day is the day after the notice, whatever weekday that is (scenario C15 of the second independent pass).
+-- src:bimschg-10:19 | vom Tag nach der Bekanntmachung an zwei Wochen zur Einsicht auszulegen.
+@ref BImSchG § 10(8) sentence 3 (src:bimschg-10:19)
+GIVEN `the public notice of the decision was made on` IS A DATE
+GIVETH A DATE
+`the first day of display of the decision made public` MEANS
+    `the public notice of the decision was made on` PLUS 1
+
+-- The deemed service of sentence 10 on the other reading of the display (VwVfG 31(4), fork F11): it falls on the unmoved last day of the display (scenario C16).
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+-- src:vwvfg-31:5 | (4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.
+@ref BImSchG § 10(8) sentence 10; VwVfG § 31(4) (src:bimschg-10:19) (src:vwvfg-31:5)
+GIVEN `the public notice of the decision was made on` IS A DATE
+GIVETH A DATE
+`the decision counts as served on third parties who made no objection on, the display ending on its last day even on a weekend or holiday` MEANS
+    `the display of the decision made public ends on, ending on its last day even on a weekend or holiday` `the public notice of the decision was made on`
+
+-- src:bimschg-10:19 | Mit dem Ende der Auslegungsfrist gilt der Bescheid auch gegenüber Dritten, die keine Einwendung erhoben haben, als zugestellt;
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+-- src:vwvfg-31:5 | (4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.
+@ref BImSchG § 10(8) sentence 10; § 19(2); VwVfG § 31(4) (src:bimschg-10:19) (src:bimschg-19:3) (src:vwvfg-31:5)
+GIVEN application IS A `The application`
+      `the public notice of the decision was made on` IS A DATE
+GIVETH A MAYBE DATE
+`the decision counts as served on third parties who made no objection on, for the application, the display ending on its last day even on a weekend or holiday` MEANS
+    IF application's `kind of procedure` EQUALS `simplified procedure`
+    THEN NOTHING
+    ELSE JUST (`the decision counts as served on third parties who made no objection on, the display ending on its last day even on a weekend or holiday` `the public notice of the decision was made on`)
+
+§ `The request for the decision by a person who made an objection (BImSchG section 10(8) sentence 11)`
+
+-- "Nach der öffentlichen Bekanntmachung können der Bescheid und seine Begründung bis zum Ablauf der Widerspruchsfrist von den Personen, die Einwendungen erhoben haben, schriftlich oder elektronisch angefordert werden."
+-- The deposited texts give neither the length nor the start of the Widerspruchsfrist (a period of the law on remedies), so its last day is an input; the entitlement is computed from it (scenarios E01 to E05 and E07 of the second independent pass).
+-- Taken: a request on the day of the notice itself counts as after it, because the notice is made during that day; the text does not say.
+-- Sentence 10 and sentence 11 are not among those 19(3) sentence 3 applies in the simplified procedure ("Satz 2 bis 9"), and 19(2) disapplies § 10(8) there, so the answer is false in the simplified procedure (fork F28).
+-- src:bimschg-10:19 | Nach der öffentlichen Bekanntmachung können der Bescheid und seine Begründung bis zum Ablauf der Widerspruchsfrist von den Personen, die Einwendungen erhoben haben, schriftlich oder elektronisch angefordert werden.
+-- src:bimschg-19:3 | (2) In dem vereinfachten Verfahren sind § 10 Absatz 2, 3, 3a, 4, 6, 7 Satz 2 und 3, Absatz 8 und 9 sowie die §§ 11 und 14 nicht anzuwenden.
+-- src:bimschg-19:4 | In diesem Fall gilt § 10 Absatz 8 Satz 2 bis 9 entsprechend.
+@ref BImSchG § 10(8) sentence 11; § 19(2) and (3) (src:bimschg-10:19) (src:bimschg-19:3) (src:bimschg-19:4)
+GIVEN application IS A `The application`
+      `the person made an objection` IS A BOOLEAN
+      `the public notice of the decision was made on` IS A DATE
+      `the day of the request` IS A DATE
+      `the last day of the Widerspruchsfrist` IS A DATE
+GIVETH A BOOLEAN
+`the decision and its reasons may be asked for on` MEANS
+        application's `kind of procedure` EQUALS `formal procedure`
+    AND `the person made an objection`
+    AND `the day of the request` AT LEAST `the public notice of the decision was made on`
+    AND (NOT (`the day is after the end` `the day of the request` `the last day of the Widerspruchsfrist`))

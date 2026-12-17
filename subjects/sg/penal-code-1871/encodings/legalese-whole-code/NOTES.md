@@ -9,7 +9,7 @@ It was made to measure how compatible a whole-Code encoding would be with that c
 It sits beside two other rows of the same Code: `legalese` (twelve modules, hand-built, with a bench of reported charges) and `legalese-aswathy` (the whole Code, 45 modules, eight verification passes).
 Rows are equal; none is primary.
 
-**Status: draft, not reviewed by a lawyer.** Revised once, on 30 September 2026 (filed here on 8 October): defects found by comparing the encoding with the ladder diagrams in Alex Woon's *Essential Criminal Law* were fixed, each checked against the Code's text. See "Revised 2026-09-30" below.
+**Status: draft, not reviewed by a lawyer.** Revised once, on 30 September 2026 (filed here on 8 October): defects were fixed, each verified against the Code's text; each change stands on the Code's text, or for P-24 on a case. See "Revised 2026-09-30" below.
 Completed on 4 November 2026 (version 0.2.0): see "Completion pass 2026-11-04".
 **No lawyer or other domain expert has read any of it against the text, the 0.2.0 additions included.**
 
@@ -23,7 +23,7 @@ Completed on 4 November 2026 (version 0.2.0): see "Completion pass 2026-11-04".
 - **`notes/<group>-coverage.md` are the 0.1.0 record and are now stale for 42 + 28 sections and 19 sub-provisions**: they still say `deferred` or `inert` where this file's "Coverage" says `encoded`. They were not edited; this file supersedes them.
 - **Stale statements in the modules of 0.1.0, not edited** (the brief allows an edit to an existing module only to fix a defect shown against the text, and a stale comment is not one): `pc-body-a-life.l4` says deferred at lines 8, 26, 310, 595, 993, 1062 and 1201; `pc-body-b-sexual.l4` at line 34; `pc-body-a-hurt.l4` at lines 6 and 1064; `pc-body-b-kidnapping.l4` at line 754; `pc-general.l4` says "Inert" for ss 6A, 7, 8, 9, 12, 17, 22A, 33, 36, 38 and 44A to 51 in comments at lines 40-66, 212, 640, 683, 710, 767 and 775; `pc-general-part.l4` says s 108B has "no leaf" asking its condition (line 1108). All of these are now encoded in `pc-general-moved.l4` or the deferred modules.
 - `generators/deferred/` — the scripts and sources of 0.2.0, run from this folder with relative paths. `build_b1.sh` builds `pc-body-b-deferred.l4`, `build_images.sh` builds `pc-body-b-deferred-images.l4`, and `build_tests.sh` builds `pc-general-moved.l4` (from `moved.in`, through `autoq.py` and `expand.py`) and the four generated tests modules (through `gen_struct_tests.py` and `gen_tests.py`). `pc-body-a-deferred.l4` was written by hand; `expand.py` filled in its quotations. Re-running a script overwrites hand edits to its output. Checked 2026-11-04: `build_b1.sh` and `build_images.sh` reproduce their modules byte for byte (the first only after finding 3 below was repaired). `audit.py` is the script behind the audit.
-- `generators/` (the rest) — several groups generated their modules or tests with scripts, kept here. Paths inside them are absolute to the machine they ran on (`/Users/mengwong/...`); a hand edit to a generated `.l4` is lost if its generator is re-run.
+- `generators/` (the rest) — several groups generated their modules or tests with scripts, kept here. Paths inside them are absolute to the machine they ran on (`~/...`); a hand edit to a generated `.l4` is lost if its generator is re-run.
 - The source text is the subject's `registers/source-bundle/PC1871.txt` (SSO, "Current version as at 09 Sep 2026"); this row read that file byte for byte (sha256 `066301837e6413cf…`).
 
 Run: workflow `sg-penal-code-encode`, run `wf_16958398-5ba`, session `pipeline` (6c6da87c), 2026-09-26.
@@ -204,7 +204,9 @@ The last three had been written to a session scratchpad; the copies in `generato
 ## Revised 2026-09-30
 
 Eight modules changed (`pc-body-a-hurt`, `pc-body-a-life`, `pc-body-a-tests`, `pc-exceptions-private-defence`, `pc-exceptions-tests`, `pc-property-cheating`, `pc-property-tests`, `pc-property-trust`), with their generators and the body-a, exceptions and property notes.
-Each change was found by that comparison and checked against the Code's text, and each has tests; forks F-20, E-17 and P-22 to P-24 record the reasoning.
+P-23 was found in a review of charge texts on 2026-09-29, and P-24 rests on a Court of Appeal decision.
+Each change was verified against the Code's text and stands on that text (or, for P-24, on the case), and each has tests; forks F-20, E-17 and P-22 to P-24 record the reasoning.
+No domain expert has read this encoding (see the status line).
 
 - **s 300 Exception 7.** The abnormality of mind and its listed cause are leaves of their own, required before limbs (a)(i), (a)(ii) and (b). An intoxicated accused with no abnormality of mind no longer comes within the Exception on (a)(ii) alone.
 - **s 300 Exception 2 reads Chapter 4A.** `Homicide Facts` carries a `Private Defence Facts`, and the flat "exceeds the power" leaf is replaced by `the right of private defence was exceeded`, so the Exception and the private-defence rules can no longer disagree.

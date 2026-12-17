@@ -8,10 +8,13 @@
 # Writes raw/<id>.pdf and its `pdftotext -layout` rendering raw/<id>.txt.
 # raw/ is ignored by git.
 #
-# Five documents are web pages, not PDFs: sc-smart-promo-tnc and
+# Six documents are web pages, not PDFs: sc-smart-promo-tnc and
 # sc-cc-retail-exclusions (the Standard Chartered Singapore site),
-# trust-miles-redemption-tnc and trust-freedom-miles-page (trustbank.sg), and
-# heymax-trust-welcome-bonus-tnc (help.heymax.ai). A page's
+# trust-miles-redemption-tnc and trust-freedom-miles-page (trustbank.sg),
+# heymax-trust-welcome-bonus-tnc (help.heymax.ai), and
+# trust-freedom-miles-page-2026-10-21, an earlier Trust page that trustbank.sg
+# no longer serves, fetched from the web archive (retrieval_method 'archive';
+# the bundle's archive_url is used in place of url). A page's
 # bytes change on every request (session tokens, navigation), so the digest in
 # the bundle is of the CLAUSE TEXT that html2text.py extracts between two
 # marker lines, and raw/<id>.html keeps the whole page for reference.
@@ -36,6 +39,9 @@ page_markers() {
       START='Eligibility'
       END='Last updated on: 21 September 2026, Version: 1' ;;
     trust-freedom-miles-page)
+      START='Zero FX Fee &'
+      END='Earn 1.3 miles per S$1 with no cap, plus enjoy zero FX fees on your overseas spend. T&Cs apply.' ;;
+    trust-freedom-miles-page-2026-10-21)
       START='Stack Miles. Not fees.'
       END='T&Cs apply.' ;;
     heymax-trust-welcome-bonus-tnc)
@@ -47,7 +53,9 @@ page_markers() {
 
 while IFS=$'\t' read -r id url sha; do
   if page_markers "$id"; then
-    curl -sSL --max-time 60 -A "$UA" -o "raw/$id.html" "$url" || { echo "FETCH FAILED  $id  $url"; bad=1; continue; }
+    # --compressed: the web archive replays a capture in the encoding the
+    # publisher sent it in (gzip), whether or not it was asked for.
+    curl -sSL --compressed --max-time 90 -A "$UA" -o "raw/$id.html" "$url" || { echo "FETCH FAILED  $id  $url"; bad=1; continue; }
     python3 html2text.py "$START" "$END" < "raw/$id.html" > "raw/$id.txt" || { echo "EXTRACT FAILED $id — the page no longer carries the marker lines"; bad=1; continue; }
     got=$(shasum -a 256 "raw/$id.txt" | cut -c1-64)
     kind="clause text"
@@ -66,5 +74,5 @@ while IFS=$'\t' read -r id url sha; do
 done < <(python3 -c '
 import json
 for d in json.load(open("../registers/source-bundle.json"))["documents"]:
-    print(d["id"], d["url"], d["integrity"]["sha256"], sep="\t")')
+    print(d["id"], d.get("archive_url", d["url"]), d["integrity"]["sha256"], sep="\t")')
 exit $bad

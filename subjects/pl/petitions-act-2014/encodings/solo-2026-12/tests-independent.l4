@@ -1,0 +1,184 @@
+-- Testy niezależne / independent tests.
+-- Oczekiwane wartości ustalono z ustawy i art. 57 KPA, zanim otwarto kod; nie dopasowywano ich do wyników.
+-- Expected values were fixed from the Act and art. 57 KPA before the code was opened, and were not adjusted to its output.
+-- FIRM: tekst to przesądza / the text dictates it. INTERP: wybór czytelnika, gdzie tekst zostawia miejsce / a reading where the text leaves room.
+-- Dni tygodnia sprawdzono w kalendarzu (python datetime). Weekdays checked against a calendar.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-pojecia`
+IMPORT `pet-terminy`
+IMPORT `pet-wymogi`
+IMPORT `pet-biegi`
+IMPORT `pet-postepowanie`
+
+§ `Dane` AKA `Fixtures`
+
+-- Polskie dni ustawowo wolne od pracy poza niedzielami, 2027 i 2028 (Wielkanoc 28.03.2027 i 16.04.2028; Wigilia od 2025).
+`święta 2027` MEANS LIST (Date 1 1 2027), (Date 6 1 2027), (Date 29 3 2027), (Date 1 5 2027), (Date 3 5 2027), (Date 27 5 2027), (Date 15 8 2027), (Date 1 11 2027), (Date 11 11 2027), (Date 24 12 2027), (Date 25 12 2027), (Date 26 12 2027)
+`święta 2028` MEANS LIST (Date 1 1 2028), (Date 6 1 2028), (Date 17 4 2028), (Date 1 5 2028), (Date 3 5 2028), (Date 15 6 2028), (Date 15 8 2028), (Date 1 11 2028), (Date 11 11 2028), (Date 24 12 2028), (Date 25 12 2028), (Date 26 12 2028)
+
+-- Petycja bez braków: osoba fizyczna, pisemnie, podpisana, we własnym interesie.
+`p0` MEANS Petycja WITH
+    `wnoszący`                                        IS `osoba fizyczna`
+    `adresat`                                         IS `organ władzy publicznej`
+    `w związku z zadaniami zleconymi adresata`        IS TRUE
+    `w interesie`                                     IS `podmiotu wnoszącego petycję`
+    `forma`                                           IS `pisemna`
+    `zawiera żądanie`                                 IS TRUE
+    `oznaczenie podmiotu wnoszącego petycję`          IS TRUE
+    `oznaczenie każdego z podmiotów grupy`            IS FALSE
+    `osoba reprezentująca podmiot wnoszący petycję`   IS FALSE
+    `miejsce zamieszkania albo siedziba`              IS TRUE
+    `adres do korespondencji`                         IS TRUE
+    `miejsce zamieszkania lub siedziba każdego z podmiotów grupy`  IS FALSE
+    `oznaczenie adresata petycji`                     IS TRUE
+    `wskazanie przedmiotu petycji`                    IS TRUE
+    `zgoda na ujawnienie danych osobowych`            IS FALSE
+    `podpisana przez właściwą osobę`                  IS TRUE
+    `adres poczty elektronicznej`                     IS FALSE
+    `dane podmiotu trzeciego`                         IS FALSE
+    `zgoda podmiotu trzeciego dołączona`              IS FALSE
+
+-- Grupa bez braków: każdy członek oznaczony, przedstawiciel wskazany, siedziby wszystkich podane.
+`p grupa` MEANS `p0` BUT WITH `wnoszący` IS `grupa podmiotów`, `oznaczenie każdego z podmiotów grupy` IS TRUE, `osoba reprezentująca podmiot wnoszący petycję` IS TRUE, `miejsce zamieszkania lub siedziba każdego z podmiotów grupy` IS TRUE
+
+`w z KPA` MEANS `Wykładnia` WITH
+    `termin na wezwanie liczony od otrzymania przez podmiot właściwy`  IS FALSE
+    `do braków, o których art. 7 milczy, stosuje się art. 64 § 2 KPA`                      IS TRUE
+
+-- Sprawa podstawowa: złożona w poniedziałek 1 marca 2027 r.
+`s0` MEANS `Bieg petycji` WITH
+    `dzień złożenia petycji`                               IS Date 1 3 2027
+    `dzień otrzymania przez podmiot właściwy`              IS NOTHING
+    `dzień doręczenia wezwania`                            IS NOTHING
+    `dzień uzupełnienia lub wyjaśnienia`                   IS NOTHING
+    `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie`   IS FALSE
+    `dni ustawowo wolne od pracy poza niedzielami`         IS `święta 2027`
+
+`s ext` MEANS `s0` BUT WITH `okoliczności niezależne od podmiotu rozpatrującego uniemożliwiające rozpatrzenie w terminie` IS TRUE
+
+§ `Art. 2, 3, 9 — kto, do kogo, kto rozpatruje` AKA `Who, to whom, who considers`
+
+-- W1 art. 2 ust. 1 (FIRM)
+#ASSERT `adresat może otrzymać petycję` `p0`
+#ASSERT `adresat może otrzymać petycję` (`p0` BUT WITH `adresat` IS `organizacja lub instytucja społeczna z zadaniami zleconymi`)
+#ASSERT NOT (`adresat może otrzymać petycję` (`p0` BUT WITH `adresat` IS `inny adresat`))
+-- W4 art. 3: treść, nie forma, decyduje; pismo ustne z żądaniem jest petycją (FIRM)
+#ASSERT `pismo jest petycją` (`p0` BUT WITH `forma` IS `ustna lub inna`)
+#ASSERT NOT (`pismo jest petycją` (`p0` BUT WITH `zawiera żądanie` IS FALSE))
+-- W5 art. 9 (FIRM)
+#ASSERT `organ rozpatrujący petycję` `Sejm` FALSE EQUALS `ten organ`
+#ASSERT `organ rozpatrujący petycję` `Sejm` TRUE EQUALS `organ wewnętrzny wskazany w regulaminie`
+#ASSERT `organ rozpatrujący petycję` `Senat` FALSE EQUALS `ten organ`
+#ASSERT `organ rozpatrujący petycję` `organ stanowiący jednostki samorządu terytorialnego` FALSE EQUALS `ten organ`
+#ASSERT `organ rozpatrujący petycję` `organ stanowiący jednostki samorządu terytorialnego` TRUE EQUALS `ten organ`
+
+§ `Art. 4, 5, 7 — braki` AKA `Defects`
+
+-- R0, R14: bez braków; zgoda na publikację danych (art. 4 ust. 3) jest fakultatywna (FIRM)
+#ASSERT `skutek braków formalnych` `p0` `w z KPA` EQUALS `petycja nie ma braków`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `w interesie` IS `publicznym`) `w z KPA` EQUALS `petycja nie ma braków`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `wnoszący` IS `osoba prawna`) `w z KPA` EQUALS `petycja nie ma braków`
+#ASSERT `skutek braków formalnych` `p grupa` `w z KPA` EQUALS `petycja nie ma braków`
+-- R1, R2: art. 4 ust. 2 pkt 1 i 2 -> art. 7 ust. 1 (FIRM)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `oznaczenie podmiotu wnoszącego petycję` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `miejsce zamieszkania albo siedziba` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `adres do korespondencji` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+-- R2b grupa bez przedstawiciela; R2c grupa bez siedziby jednego członka; grupa bez oznaczenia członków (FIRM)
+#ASSERT `skutek braków formalnych` (`p grupa` BUT WITH `osoba reprezentująca podmiot wnoszący petycję` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+#ASSERT `skutek braków formalnych` (`p grupa` BUT WITH `miejsce zamieszkania lub siedziba każdego z podmiotów grupy` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+#ASSERT `skutek braków formalnych` (`p grupa` BUT WITH `oznaczenie każdego z podmiotów grupy` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+-- R2e (INTERP): grupa podaje siedzibę każdego członka i adres do korespondencji; drugi człon pkt 2 zastępuje pierwszy, więc brak „wspólnej” siedziby grupy nie jest brakiem
+#ASSERT `skutek braków formalnych` (`p grupa` BUT WITH `miejsce zamieszkania albo siedziba` IS FALSE) `w z KPA` EQUALS `petycja nie ma braków`
+-- R3, R4, R5: art. 4 ust. 2 pkt 3, pkt 4, art. 4 ust. 1 -> art. 7 ust. 2 (FIRM)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `oznaczenie adresata petycji` IS FALSE) `w z KPA` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `wskazanie przedmiotu petycji` IS FALSE) `w z KPA` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `forma` IS `ustna lub inna`) `w z KPA` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+-- R6, R7: art. 5 ust. 1 i 2 -> art. 7 ust. 2 (FIRM)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `w interesie` IS `podmiotu trzeciego`, `dane podmiotu trzeciego` IS FALSE, `zgoda podmiotu trzeciego dołączona` IS TRUE) `w z KPA` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `w interesie` IS `podmiotu trzeciego`, `dane podmiotu trzeciego` IS TRUE, `zgoda podmiotu trzeciego dołączona` IS FALSE) `w z KPA` EQUALS `wezwanie do uzupełnienia lub wyjaśnienia`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `w interesie` IS `podmiotu trzeciego`, `dane podmiotu trzeciego` IS TRUE, `zgoda podmiotu trzeciego dołączona` IS TRUE) `w z KPA` EQUALS `petycja nie ma braków`
+-- R8: brak z art. 7 ust. 1 i brak z art. 7 ust. 2 naraz -> art. 7 ust. 1 (FIRM)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `miejsce zamieszkania albo siedziba` IS FALSE, `forma` IS `ustna lub inna`) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`
+-- R9, R10: art. 4 ust. 4 i 5 nie są wymienione w art. 7: nigdy art. 7 ust. 1 (FIRM); przez art. 15 -> art. 64 § 2 KPA (INTERP)
+#ASSERT NOT (`skutek braków formalnych` (`p0` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `w z KPA` EQUALS `pozostawia się bez rozpatrzenia`)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `podpisana przez właściwą osobę` IS FALSE) `w z KPA` EQUALS `wezwanie na podstawie art. 64 § 2 KPA`
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `forma` IS `za pomocą środków komunikacji elektronicznej`, `adres poczty elektronicznej` IS FALSE) `w z KPA` EQUALS `wezwanie na podstawie art. 64 § 2 KPA`
+-- R10b: petycja elektroniczna z adresem e-mail, bez podpisu: podpis jest fakultatywny („może być opatrzona”) (FIRM)
+#ASSERT `skutek braków formalnych` (`p0` BUT WITH `forma` IS `za pomocą środków komunikacji elektronicznej`, `adres poczty elektronicznej` IS TRUE, `podpisana przez właściwą osobę` IS FALSE) `w z KPA` EQUALS `petycja nie ma braków`
+
+§ `Art. 12 i 13` AKA `Repeat petitions and complaints`
+
+-- X1, X2, X4/X5 (FIRM). X3 (nowe fakty znane podmiotowi) nie da się wyrazić: patrz HANDBACK.
+#ASSERT `wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE FALSE FALSE
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE TRUE FALSE)
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` TRUE FALSE TRUE)
+#ASSERT NOT (`wolno pozostawić powtórną petycję bez rozpatrzenia` FALSE FALSE FALSE)
+-- C1 art. 13 ust. 2 (FIRM)
+#ASSERT NOT `sposób załatwienia petycji może być przedmiotem skargi`
+
+§ `Terminy w dniach` AKA `Periods in days`
+
+-- P1, P2 art. 6 ust. 1: 30 dni od złożenia (FIRM)
+#ASSERT `ostatni dzień na przesłanie petycji` (`s0` BUT WITH `dzień złożenia petycji` IS Date 1 2 2027) EQUALS Date 3 3 2027
+#ASSERT `ostatni dzień na przesłanie petycji` `s0` EQUALS Date 31 3 2027
+-- P3: 1.05.2027 sobota i święto, 2.05 niedziela, 3.05 święto -> wtorek 4.05
+#ASSERT `ostatni dzień na przesłanie petycji` (`s0` BUT WITH `dzień złożenia petycji` IS Date 1 4 2027) EQUALS Date 4 5 2027
+-- P4: 27.03.2027 sobota, 28.03 Wielkanoc (niedziela), 29.03 Poniedziałek Wielkanocny -> 30.03; bez listy świąt -> 29.03
+#ASSERT `ostatni dzień na przesłanie petycji` (`s0` BUT WITH `dzień złożenia petycji` IS Date 25 2 2027) EQUALS Date 30 3 2027
+#ASSERT `ostatni dzień na przesłanie petycji` (`s0` BUT WITH `dzień złożenia petycji` IS Date 25 2 2027, `dni ustawowo wolne od pracy poza niedzielami` IS EMPTY) EQUALS Date 29 3 2027
+-- P5: koniec w niedzielę, pusta lista: niedziela jest ustawowo wolna -> poniedziałek 11.01.2027
+#ASSERT `ostatni dzień na przesłanie petycji` (`s0` BUT WITH `dzień złożenia petycji` IS Date 11 12 2026, `dni ustawowo wolne od pracy poza niedzielami` IS EMPTY) EQUALS Date 11 1 2027
+-- P6 art. 7 ust. 2: wezwanie w 30 dni od złożenia (FIRM)
+#ASSERT `ostatni dzień na wezwanie` `s0` `w z KPA` EQUALS Date 31 3 2027
+-- P7 art. 7 ust. 2: 14 dni od doręczenia wezwania (INTERP co do początku)
+#ASSERT `ostatni dzień na uzupełnienie` (`s0` BUT WITH `dzień doręczenia wezwania` IS JUST (Date 5 4 2027)) EQUALS JUST (Date 19 4 2027)
+-- P8: 24.12.2027 Wigilia (piątek), 25 sobota, 26 niedziela -> poniedziałek 27.12.2027
+#ASSERT `ostatni dzień na uzupełnienie` (`s0` BUT WITH `dzień doręczenia wezwania` IS JUST (Date 10 12 2027)) EQUALS JUST (Date 27 12 2027)
+-- P9 art. 5 ust. 3: 30 dni od złożenia na zwrócenie się o potwierdzenie zgody (FIRM)
+#ASSERT `ostatni dzień na zwrócenie się o potwierdzenie zgody` `s0` EQUALS Date 31 3 2027
+
+§ `Art. 10 — rozpatrzenie` AKA `Time for consideration`
+
+-- P10 art. 10 ust. 1 (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 15 1 2027) EQUALS Date 15 4 2027
+-- P20: potwierdzenie zgody (art. 5 ust. 3) nie przesuwa początku; art. 10 ust. 2 wymienia tylko art. 6 i 7 ust. 2 (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` `s0` EQUALS Date 1 6 2027
+-- P11, P12 art. 57 § 3 KPA: koniec miesiąca, rok przestępny (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 31 8 2027) EQUALS Date 30 11 2027
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 30 11 2027, `dni ustawowo wolne od pracy poza niedzielami` IS `święta 2028`) EQUALS Date 29 2 2028
+-- P13: 28.02.2027 niedziela -> 1.03.2027
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 30 11 2026) EQUALS Date 1 3 2027
+-- P14: 31.01.2028 + 3 mies. = 30.04.2028 niedziela, 1.05 święto -> 2.05.2028
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 31 1 2028, `dni ustawowo wolne od pracy poza niedzielami` IS `święta 2028`) EQUALS Date 2 5 2028
+-- P15 art. 10 ust. 3: najpóźniej 3 miesiące od upływu terminu z ust. 1 (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s ext` BUT WITH `dzień złożenia petycji` IS Date 15 1 2027) EQUALS Date 15 7 2027
+-- P16: liczone od upływu terminu z ust. 1 (29.02.2028), nie 6 miesięcy od złożenia (30.05.2028) (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s ext` BUT WITH `dzień złożenia petycji` IS Date 30 11 2027, `dni ustawowo wolne od pracy poza niedzielami` IS `święta 2028`) EQUALS Date 29 5 2028
+-- P17 (INTERP): termin z ust. 1 upływa 1.03.2027 po przesunięciu (art. 57 § 4: „termin upływa następnego dnia”) -> 1.06.2027
+#ASSERT `ostatni dzień na rozpatrzenie` (`s ext` BUT WITH `dzień złożenia petycji` IS Date 30 11 2026) EQUALS Date 1 6 2027
+-- P18 art. 10 ust. 2 + art. 6: od otrzymania przez podmiot właściwy (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień złożenia petycji` IS Date 1 2 2027, `dzień otrzymania przez podmiot właściwy` IS JUST (Date 10 2 2027)) EQUALS Date 10 5 2027
+-- P19 art. 10 ust. 2 + art. 7 ust. 2: od uzupełnienia (FIRM)
+#ASSERT `ostatni dzień na rozpatrzenie` (`s0` BUT WITH `dzień doręczenia wezwania` IS JUST (Date 5 4 2027), `dzień uzupełnienia lub wyjaśnienia` IS JUST (Date 20 4 2027)) EQUALS Date 20 7 2027
+
+§ `Art. 11 i 14` AKA `Multiple petitions and annual summary`
+
+-- P21 art. 11 ust. 1: miesiąc od otrzymania 15.03.2027 -> do 15.04.2027 włącznie (FIRM)
+#ASSERT `można zarządzić łączne rozpatrywanie` (Date 15 3 2027) (Date 15 4 2027) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (Date 15 3 2027) (Date 16 4 2027) TRUE)
+#ASSERT `można zarządzić łączne rozpatrywanie` (Date 15 3 2027) (Date 15 3 2027) TRUE
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (Date 15 3 2027) (Date 1 4 2027) FALSE)
+-- P21b: petycja złożona rok przed otrzymaniem pierwszej nie jest „dalszą” petycją złożoną „w ciągu miesiąca od otrzymania” (FIRM)
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (Date 15 3 2027) (Date 1 1 2026) TRUE)
+-- P22 (INTERP): miesiąc od 31.01.2027 kończy się 28.02.2027 (niedziela); to nie termin do wykonania czynności, więc bez przesunięcia
+#ASSERT NOT (`można zarządzić łączne rozpatrywanie` (Date 31 1 2027) (Date 1 3 2027) TRUE)
+-- P23 art. 11 ust. 2: okres oczekiwania najwyżej 2 miesiące; termin rozpatrzenia od jego upływu (FIRM)
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (Date 10 3 2027) EQUALS Date 10 5 2027
+#ASSERT `podstawowy termin rozpatrzenia petycji wielokrotnej` (Date 10 5 2027) `święta 2027` EQUALS Date 10 8 2027
+-- P23b (INTERP): okres oczekiwania „nie dłuższy niż 2 miesiące”; przesunięcie na 4.05 wydłużyłoby go ponad 2 miesiące
+#ASSERT `najpóźniejszy koniec okresu oczekiwania` (Date 1 3 2027) EQUALS Date 1 5 2027
+-- P24 art. 14: do 30 czerwca następnego roku (FIRM); 30.06.2029 sobota -> 2.07.2029 (INTERP)
+#ASSERT `ostatni dzień na zbiorczą informację` 2026 `święta 2027` EQUALS Date 30 6 2027
+#ASSERT `ostatni dzień na zbiorczą informację` 2028 EMPTY EQUALS Date 2 7 2029

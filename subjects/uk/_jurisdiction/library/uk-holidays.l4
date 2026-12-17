@@ -1,0 +1,279 @@
+IMPORT prelude
+IMPORT daydate
+
+§ `UK bank holidays: England and Wales, Scotland, Northern Ireland`
+
+-- ===========================================================================
+-- STATUS. Draft, decided by Claude 2026-12-02, pending Meng's review. Not read
+-- by a lawyer.
+--
+-- NEEDS main build 109 or newer, or the unstable shelf: it uses REFUSE and YMD, which main builds
+-- 98 to 108 do not read. Checked with unstable-20261126-1be4053 and main 1.6.112. On an older
+-- main build the first error you see will not say this.
+--
+-- The rules below were written from the pattern of the official list and checked against it for
+-- every year in the window; they have NOT been read against the text of the Banking and
+-- Financial Dealings Act 1971.
+--
+-- WHAT THIS IS. The UK's bank holidays as a predicate over DATE and as a LIST
+-- OF DATE, one answer per division, for a deadline rule that counts business
+-- days. Jurisdiction holiday tables live in commons, with a check that fails
+-- when a copy drifts (decided 2026-12-02): an encoding imports this by copy.
+--
+-- OFFICIAL SOURCE. GOV.UK, "UK bank holidays",
+--   https://www.gov.uk/bank-holidays.json (the page https://www.gov.uk/bank-holidays).
+-- LICENCE. Open Government Licence v3.0 (the page footer):
+--   https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+-- ATTRIBUTION. Contains public sector information licensed under the Open Government Licence v3.0.
+--   Source: https://www.gov.uk/bank-holidays.json, retrieved 2026-12-02.
+-- RETRIEVED. 2026-12-02. sha256 of the file retrieved:
+--   d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c
+--   (recorded in uk-holidays.PROVENANCE.json; the file itself is not copied here).
+-- THE WINDOW. From 2021-01-01 to 2029-12-31. The source lists days from
+--   2021-01-01 to 2029-12-26.
+--
+-- COMPUTED, NOT TABULATED. The statutory days are computed for each year of
+-- the window: fixed dates, Easter and the Mondays of May and August, with the
+-- move to the next weekday that is not already a holiday. Only the days a
+-- proclamation added or took away are tabulated (below). The compute rules
+-- reproduce 240 of the 253 listed dates; the other 13 are the proclaimed days.
+--
+-- OUTSIDE THE WINDOW THE MODULE REFUSES, naming this table and its last day:
+-- the predicate, the business-day calendar, and the two lists of one year
+-- (`the UK bank holidays` and `the statutory UK bank holidays`).
+-- A refusal inside a deadline is a Warning with exit 0, so a gate reads the
+-- diagnostics, not the exit code. `is provisionally a UK business day` counts
+-- weekends only beyond the table, for planning, and says so in its name.
+--
+-- THE TYPES. `is a UK bank holiday` is a predicate over DATE; TRUE means a bank
+-- holiday. `is a UK business day` is a calendar over DATE; TRUE means a
+-- business day. `the UK bank holidays over the whole table` is a LIST OF DATE.
+-- A LIST CANNOT REFUSE A DAY: that one takes no year and simply holds no day
+-- outside the window, so a calendar built from it treats a weekday outside the
+-- window as a business day. Ask `the UK bank-holiday table covers` first.
+-- Handing the list to a calendar library is proposed, not landed: the draft
+-- legalese/l4-ide#744 (head 38b3f3e, read 2026-12-04) has `weekdays except the
+-- dates` for a LIST OF DATE, and no released library defines it.
+-- ===========================================================================
+
+§§ `The divisions`
+
+-- The three divisions have different bank holidays, and a proclamation can
+-- name one of them alone. The place argument is the division of the UK where
+-- the day falls due.
+DECLARE Division IS ONE OF
+    `England and Wales`
+    `Scotland`
+    `Northern Ireland`
+
+§§ `The window`
+
+GIVETH A DATE
+`the UK bank-holiday table starts on` MEANS YMD 2021 1 1
+
+GIVETH A DATE
+`the UK bank-holiday table ends on` MEANS YMD 2029 12 31
+
+GIVEN d IS A DATE
+GIVETH A BOOLEAN
+`the UK bank-holiday table covers` d MEANS
+        d AT LEAST `the UK bank-holiday table starts on`
+    AND d AT MOST  `the UK bank-holiday table ends on`
+
+-- The window is whole years, so a year is inside it or outside it.
+GIVEN y IS A NUMBER
+GIVETH A BOOLEAN
+`the UK bank-holiday table covers the year` y MEANS
+        y AT LEAST (DATE_YEAR `the UK bank-holiday table starts on`)
+    AND y AT MOST  (DATE_YEAR `the UK bank-holiday table ends on`)
+
+§§ `Dates computed from the calendar`
+
+-- Easter Sunday: the anonymous Gregorian algorithm (Meeus/Butcher), as in
+-- jl4/examples/ok/closing-the-loop/feiertage.l4 of legalese/l4-ide (branch
+-- unstable). Every intermediate quantity is non-negative, because MODULO is
+-- Haskell's mod.
+GIVEN y IS A NUMBER
+GIVETH A DATE
+`Easter Sunday in the year` y MEANS
+    YMD y easterMonth easterDay
+    WHERE
+        a MEANS y MODULO 19
+        b MEANS FLOOR (y DIVIDED BY 100)
+        c MEANS y MODULO 100
+        d MEANS FLOOR (b DIVIDED BY 4)
+        e MEANS b MODULO 4
+        f MEANS FLOOR ((b PLUS 8) DIVIDED BY 25)
+        g MEANS FLOOR (((b MINUS f) PLUS 1) DIVIDED BY 3)
+        h MEANS ((((19 TIMES a) PLUS b) MINUS d MINUS g) PLUS 15) MODULO 30
+        i MEANS FLOOR (c DIVIDED BY 4)
+        k MEANS c MODULO 4
+        l MEANS ((((32 PLUS (2 TIMES e)) PLUS (2 TIMES i)) MINUS h) MINUS k) MODULO 7
+        m MEANS FLOOR (((a PLUS (11 TIMES h)) PLUS (22 TIMES l)) DIVIDED BY 451)
+        n MEANS ((h PLUS l) MINUS (7 TIMES m)) PLUS 114
+        easterMonth MEANS FLOOR (n DIVIDED BY 31)
+        easterDay   MEANS (n MODULO 31) PLUS 1
+
+-- A Monday is on or after the first of the month by 0 to 6 days.
+GIVEN y IS A NUMBER
+      m IS A NUMBER
+GIVETH A DATE
+`the first Monday in the month` y m MEANS
+    first PLUS ((Monday MINUS (`Weekday of` first)) MODULO 7)
+    WHERE
+        first MEANS YMD y m 1
+
+-- The last Monday of a month is the Monday a week before the first Monday of
+-- the next month.
+GIVEN y IS A NUMBER
+      m IS A NUMBER
+GIVETH A DATE
+`the last Monday in the month` y m MEANS
+    IF m EQUALS 12
+    THEN (`the first Monday in the month` (y PLUS 1) 1) MINUS 7
+    ELSE (`the first Monday in the month` y (m PLUS 1)) MINUS 7
+
+-- A day that falls on a Saturday or a Sunday is kept on the following Monday.
+-- Every bank holiday in the list below that is a fixed date moves this way.
+GIVEN d IS A DATE
+GIVETH A DATE
+`the first weekday on or after` d MEANS
+    BRANCH IF `Weekday of` d EQUALS Saturday THEN d PLUS 2
+           IF `Weekday of` d EQUALS Sunday   THEN d PLUS 1
+           OTHERWISE d
+
+-- The second of a pair of fixed dates on consecutive days (Christmas Day and
+-- Boxing Day, 1 and 2 January in Scotland) takes the next weekday after the
+-- first, when the first has already taken the weekday it would have moved to.
+GIVEN first IS A DATE
+      second IS A DATE
+GIVETH A DATE
+`the weekday for the second of two days` first second MEANS
+    IF (`the first weekday on or after` second) EQUALS first
+    THEN (`the first weekday on or after` second) PLUS 1
+    ELSE `the first weekday on or after` second
+
+§§ `Days a proclamation changed`
+
+-- Only these are tabulated. Source: the GOV.UK list above, 2026-12-02.
+--   2022-05-30 spring bank holiday, moved by proclamation to 2022-06-02
+--   2022-06-02 the spring bank holiday, moved here
+--   2022-06-03 Platinum Jubilee
+--   2022-09-19 the day of the State funeral
+--   2023-05-08 coronation
+--   2026-06-15 World Cup, Scotland only
+-- No proclamation is cited yet; the GOV.UK list is the only source for these
+-- six days.
+@ref GOV.UK bank-holidays.json, retrieved 2026-12-02: the six days that the statutory rules do not produce
+GIVEN division IS A Division
+GIVETH A LIST OF DATE
+`the days a proclamation added in` division MEANS
+    append
+        (LIST (YMD 2022 6 2), (YMD 2022 6 3), (YMD 2022 9 19), (YMD 2023 5 8))
+        (IF division EQUALS `Scotland` THEN LIST (YMD 2026 6 15) ELSE EMPTY)
+
+@ref GOV.UK bank-holidays.json, retrieved 2026-12-02: the one statutory day that a proclamation moved
+GIVETH A LIST OF DATE
+`the days a proclamation took away` MEANS
+    LIST (YMD 2022 5 30)
+
+§§ `The bank holidays of a year`
+
+GIVETH A LIST OF DATE
+`the UK bank-holiday table refused a year outside its window` MEANS
+    REFUSE "the UK bank-holiday table (uk-holidays, GOV.UK list retrieved 2026-12-02) covers 2021-01-01 to 2029-12-31; it has no list of bank holidays for a year outside that window"
+
+-- The days the statutes give, before any proclamation. Written from the
+-- pattern of the official list for 2021 to 2029 and not yet read against the
+-- Banking and Financial Dealings Act 1971. Refuses a year outside the window,
+-- although the rules could compute one (decided by Claude 2026-12-04, pending
+-- Meng's review).
+GIVEN division IS A Division
+      y IS A NUMBER
+GIVETH A LIST OF DATE
+`the statutory UK bank holidays` division y MEANS
+    IF NOT (`the UK bank-holiday table covers the year` y)
+    THEN `the UK bank-holiday table refused a year outside its window`
+    ELSE CONSIDER division
+         WHEN `England and Wales` THEN
+             LIST newYear, goodFriday, easterMonday, earlyMay, spring, lastMondayInAugust, christmas, boxingDay
+         WHEN `Scotland` THEN
+             LIST newYear, secondOfJanuary, goodFriday, earlyMay, spring, firstMondayInAugust, saintAndrews, christmas, boxingDay
+         WHEN `Northern Ireland` THEN
+             LIST newYear, saintPatricks, goodFriday, easterMonday, earlyMay, spring, boyne, lastMondayInAugust, christmas, boxingDay
+    WHERE
+        easter MEANS `Easter Sunday in the year` y
+        goodFriday   MEANS easter MINUS 2
+        easterMonday MEANS easter PLUS 1
+        earlyMay MEANS `the first Monday in the month` y 5
+        spring   MEANS `the last Monday in the month` y 5
+        firstMondayInAugust MEANS `the first Monday in the month` y 8
+        lastMondayInAugust  MEANS `the last Monday in the month` y 8
+        newYear         MEANS `the first weekday on or after` (YMD y 1 1)
+        secondOfJanuary MEANS `the weekday for the second of two days` newYear (YMD y 1 2)
+        saintAndrews    MEANS `the first weekday on or after` (YMD y 11 30)
+        saintPatricks   MEANS `the first weekday on or after` (YMD y 3 17)
+        boyne           MEANS `the first weekday on or after` (YMD y 7 12)
+        christmas       MEANS `the first weekday on or after` (YMD y 12 25)
+        boxingDay       MEANS `the weekday for the second of two days` christmas (YMD y 12 26)
+
+-- The bank holidays of a year: the statutory days, without the one a
+-- proclamation took away, with the days a proclamation added in that year.
+-- Refuses a year outside the window, through the statutory list.
+GIVEN division IS A Division
+      y IS A NUMBER
+GIVETH A LIST OF DATE
+`the UK bank holidays` division y MEANS
+    append
+        (filter (GIVEN d IS A DATE YIELD NOT (elem d `the days a proclamation took away`)) (`the statutory UK bank holidays` division y))
+        (filter (GIVEN d IS A DATE YIELD (DATE_YEAR d) EQUALS y) (`the days a proclamation added in` division))
+
+-- Every bank holiday in the window, as one list. It cannot refuse (see THE
+-- TYPES above).
+GIVEN division IS A Division
+GIVETH A LIST OF DATE
+`the UK bank holidays over the whole table` division MEANS
+    concat (map (GIVEN y IS A NUMBER YIELD `the UK bank holidays` division y)
+                (LIST 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029))
+
+§§ `The predicate and the calendars`
+
+GIVETH A BOOLEAN
+`the UK bank-holiday table refused a day outside its window` MEANS
+    REFUSE "the UK bank-holiday table (uk-holidays, GOV.UK list retrieved 2026-12-02) covers 2021-01-01 to 2029-12-31; it has no answer for a day outside that window"
+
+-- TRUE means this day is a bank holiday in the division. Refuses outside the
+-- window.
+@desc TRUE when the day is a bank holiday in the division of the UK. Refuses a day outside 2021-01-01 to 2029-12-31.
+GIVEN division IS A Division
+      d IS A DATE
+GIVETH A BOOLEAN
+`is a UK bank holiday` division d MEANS
+    BRANCH IF NOT (`the UK bank-holiday table covers` d) THEN `the UK bank-holiday table refused a day outside its window`
+           OTHERWISE elem d (`the UK bank holidays` division (DATE_YEAR d))
+
+-- TRUE means this day is a business day: not a Saturday or a Sunday, and not a
+-- bank holiday in the division. Refuses outside the window.
+@desc TRUE when the day is a business day in the division of the UK: not a Saturday or Sunday and not a bank holiday. Refuses a day outside 2021-01-01 to 2029-12-31.
+GIVEN division IS A Division
+      d IS A DATE
+GIVETH A BOOLEAN
+`is a UK business day` division d MEANS
+    BRANCH IF NOT (`the UK bank-holiday table covers` d) THEN `the UK bank-holiday table refused a day outside its window`
+           OTHERWISE (NOT (`is a weekend day` d)) AND NOT (`is a UK bank holiday` division d)
+
+-- The provisional calendar: the strict calendar inside the window, weekends
+-- only beyond it. For planning, never for a deadline that must be exact.
+@desc TRUE when the day is a business day in the division of the UK inside 2021-01-01 to 2029-12-31; beyond that window, TRUE on any day that is not a Saturday or Sunday (provisional, for planning).
+GIVEN division IS A Division
+      d IS A DATE
+GIVETH A BOOLEAN
+`is provisionally a UK business day` division d MEANS
+    IF `the UK bank-holiday table covers` d
+    THEN `is a UK business day` division d
+    ELSE NOT (`is a weekend day` d)
+
+GIVEN d IS A DATE
+GIVETH A BOOLEAN
+`is a weekend day` d MEANS
+    (`Weekday of` d EQUALS Saturday) OR (`Weekday of` d EQUALS Sunday)

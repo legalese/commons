@@ -261,6 +261,9 @@ TOTAL (9 modules)                              0       221       0        0     
 Bartenura, whose lines are whole paragraphs, is cited by file and line in prose, not quoted.
 `prove/` is not run by `check.sh`: plain `l4 run` reports its `ASSUME` assertions as errors on both compilers.
 Run `prove/prove.sh` with an `l4` that has `prove`.
+`prove/` writes its symbolic variables as `ASSUME` and not as a section `GIVEN`, because `main` has no section `GIVEN` (it reads a `GIVEN` under a heading as the next definition's parameters).
+The three files pass `l4 check` on `main` only when copied beside the `kn-` modules, as `prove.sh` does, because inside `prove/` their `IMPORT`s of those modules do not resolve; so copied, they pass on main 1.6.98 and 1.6.113, and their section-`GIVEN` respelling gets parse errors (neither build has an `l4 prove`).
+An unstable `l4 prove` gives the same verdicts for both spellings, and the same SMT-LIB scripts below their first line, but takes at least five times as long on `kn-fixed-arity.l4` with section `GIVEN`s: 111 to 239 s against 4 to 22 s, in seven runs of each on a loaded machine (measured 2026-12-03/04 on unstable builds; z3 run alone on those seven scripts takes a small fraction of the section-`GIVEN` time).
 
 ## Findings
 

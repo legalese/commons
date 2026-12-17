@@ -1,0 +1,169 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `vj-nouns`
+
+-- How periods and dates are counted: BGB §§ 187 to 193 (Buch 1, Abschnitt 4, Fristen, Termine).
+-- Support for the limitation sections: no period can be counted without these. Target compiler: main (build 98 or later).
+-- Every quotation is a verbatim slice of a deposited source in ../../registers/source-bundle/, checked with srcrefs.py.
+-- A "last day" is the day at the end of which the period expires (§ 188(1) for a period of days: "mit dem Ablauf des letzten Tages"; § 188(2) for weeks, months and years: "mit dem Ablauf desjenigen Tages ...").
+
+§ `§ 187 Fristbeginn: where the counting starts`
+
+-- src:bgb-187:2 | (1) Ist für den Anfang einer Frist ein Ereignis oder ein in den Lauf eines Tages fallender Zeitpunkt maßgebend, so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt.
+-- src:bgb-187:3 | (2) Ist der Beginn eines Tages der für den Anfang einer Frist maßgebende Zeitpunkt, so wird dieser Tag bei der Berechnung der Frist mitgerechnet. Das Gleiche gilt von dem Tage der Geburt bei der Berechnung des Lebensalters.
+@ref § 187 (src:bgb-187:2-3)
+GIVEN start IS A `Start of a period`
+GIVETH A DATE
+`the first day counted` MEANS
+    CONSIDER start
+    WHEN `after an event on` e THEN Date (Day e PLUS 1)
+    WHEN `from the beginning of the day` d THEN d
+
+-- "Das Gleiche gilt von dem Tage der Geburt bei der Berechnung des Lebensalters": the day of birth counts, so a year of life
+-- begins at the beginning of the birth day. See `the day on which a year of life is completed` below.
+
+§ `§ 188 Fristende: where the period ends`
+
+-- § 188(1): a period of days ends with the expiry of the last day.
+-- src:bgb-188:2 | (1) Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.
+@ref § 188(1) (src:bgb-188:2)
+GIVEN start IS A `Start of a period`
+      days IS A NUMBER
+GIVETH A DATE
+`the last day of a period of days` MEANS
+    Date ((Day (`the first day counted` start) PLUS days) MINUS 1)
+
+-- § 188(2), weeks: the day of the last week that has the same name as the day of the event (§ 187(1)),
+-- or the day before the day that has the same name as the first day (§ 187(2)).
+-- src:bgb-188:3 | (2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.
+@ref § 188(2) (src:bgb-188:3)
+GIVEN start IS A `Start of a period`
+      weeks IS A NUMBER
+GIVETH A DATE
+`the last day of a period of weeks` MEANS
+    CONSIDER start
+    WHEN `after an event on` e THEN Date (Day e PLUS (7 TIMES weeks))
+    WHEN `from the beginning of the day` d THEN Date ((Day d PLUS (7 TIMES weeks)) MINUS 1)
+
+-- § 188(2), months (a year is twelve months, a half year six, a quarter three: the Code names "Jahr, halbes Jahr, Vierteljahr" as periods of several months),
+-- with § 188(3): where the month of expiry lacks the day, the last day of that month.
+-- `add months` clamps to the last day of the target month, which is § 188(3).
+-- src:bgb-188:3 | (2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.
+-- src:bgb-188:4 | (3) Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats.
+@ref § 188(2) and (3) (src:bgb-188:3-4)
+GIVEN start IS A `Start of a period`
+      months IS A NUMBER
+GIVETH A DATE
+`the last day of a period of months` MEANS
+    CONSIDER start
+    WHEN `after an event on` e THEN `add months` e months
+    WHEN `from the beginning of the day` d THEN
+        IF DATE_DAY (`add months` d months) EQUALS DATE_DAY d
+        THEN Date ((Day (`add months` d months)) MINUS 1)
+        ELSE `add months` d months
+
+§ `§ 189 Berechnung einzelner Fristen: half years, quarters, half months`
+
+-- src:bgb-189:2 | (1) Unter einem halben Jahr wird eine Frist von sechs Monaten, unter einem Vierteljahr eine Frist von drei Monaten, unter einem halben Monat eine Frist von 15 Tagen verstanden.
+@ref § 189(1) (src:bgb-189:2)
+GIVETH A NUMBER
+`the number of months in a half year` MEANS 6
+
+@ref § 189(1) (src:bgb-189:2)
+GIVETH A NUMBER
+`the number of months in a quarter of a year` MEANS 3
+
+@ref § 189(1) (src:bgb-189:2)
+GIVETH A NUMBER
+`the number of days in a half month` MEANS 15
+
+-- § 189(2): where a period is set at whole months and a half month, the 15 days are counted last.
+-- src:bgb-189:3 | (2) Ist eine Frist auf einen oder mehrere ganze Monate und einen halben Monat gestellt, so sind die 15 Tage zuletzt zu zählen.
+@ref § 189(2) (src:bgb-189:3)
+GIVEN start IS A `Start of a period`
+      months IS A NUMBER
+GIVETH A DATE
+`the last day of a period of whole months and a half month` MEANS
+    Date (Day (`the last day of a period of months` start months) PLUS `the number of days in a half month`)
+
+§ `§ 190 Fristverlängerung: extending a period`
+
+-- "von dem Ablauf der vorigen Frist an": the expiry of the old period is the beginning of the next day, so the extension starts there (§ 187(2)).
+-- src:bgb-190:2 | Im Falle der Verlängerung einer Frist wird die neue Frist von dem Ablauf der vorigen Frist an berechnet.
+@ref § 190 (src:bgb-190:2)
+GIVEN `the last day of the old period` IS A DATE
+GIVETH A `Start of a period`
+`the start of an extension` MEANS
+    `from the beginning of the day` (Date (Day `the last day of the old period` PLUS 1))
+
+§ `§ 191 Berechnung von Zeiträumen: months and years that need not run on end`
+
+-- src:bgb-191:2 | Ist ein Zeitraum nach Monaten oder nach Jahren in dem Sinne bestimmt, dass er nicht zusammenhängend zu verlaufen braucht, so wird der Monat zu 30, das Jahr zu 365 Tagen gerechnet.
+@ref § 191 (src:bgb-191:2)
+GIVEN months IS A NUMBER
+GIVETH A NUMBER
+`the days in months that need not run on end` MEANS 30 TIMES months
+
+@ref § 191 (src:bgb-191:2)
+GIVEN years IS A NUMBER
+GIVETH A NUMBER
+`the days in years that need not run on end` MEANS 365 TIMES years
+
+§ `§ 192 Anfang, Mitte, Ende des Monats`
+
+-- src:bgb-192:2 | Unter Anfang des Monats wird der erste, unter Mitte des Monats der 15., unter Ende des Monats der letzte Tag des Monats verstanden.
+@ref § 192 (src:bgb-192:2)
+GIVEN part IS A `Part of a month`
+      month IS A NUMBER
+      year IS A NUMBER
+GIVETH A DATE
+`the day meant by` MEANS
+    CONSIDER part
+    WHEN `the beginning of the month` THEN Date 1 month year
+    WHEN `the middle of the month` THEN Date 15 month year
+    WHEN `the end of the month` THEN Date (`Days in month` month year) month year
+
+§ `§ 193 Sonn- und Feiertag; Sonnabend: a day on which something is due falls on a rest day`
+
+-- A rest day is a Sunday, a Saturday, or a generally recognised public holiday at the place of declaration or performance.
+-- The holidays are a fact about the place and the year: the person lists them.
+-- src:bgb-193:2 | Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag.
+@ref § 193 (src:bgb-193:2)
+GIVEN day IS A DATE
+      `public holidays at the place` IS A LIST OF DATE
+GIVETH A BOOLEAN
+`is a working day` MEANS
+        NOT (`is weekend` day)
+    AND NOT (elem day `public holidays at the place`)
+
+-- "Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken": the rule is for a declaration or a performance that is due.
+@ref § 193 (src:bgb-193:2)
+GIVEN day IS A DATE
+      `a declaration is to be made or a performance rendered on that day` IS A BOOLEAN
+      `public holidays at the place` IS A LIST OF DATE
+GIVETH A DATE
+`the day that counts under section 193` MEANS
+    IF (NOT `a declaration is to be made or a performance rendered on that day`)
+    THEN day
+    ELSE `the next working day on or after` day `public holidays at the place`
+
+GIVEN day IS A DATE
+      `public holidays at the place` IS A LIST OF DATE
+GIVETH A DATE
+`the next working day on or after` MEANS
+    IF `is a working day` day `public holidays at the place`
+    THEN day
+    ELSE `the next working day on or after` (Date (Day day PLUS 1)) `public holidays at the place`
+
+§ `§ 187(2) sentence 2 with § 188(2): the age of a person`
+
+-- A year of life is completed with the expiry of the day before the birthday: the day of birth counts (§ 187(2) sentence 2)
+-- and the period ends with the expiry of the day before the day that has the same number (§ 188(2)).
+-- src:bgb-187:3 | (2) Ist der Beginn eines Tages der für den Anfang einer Frist maßgebende Zeitpunkt, so wird dieser Tag bei der Berechnung der Frist mitgerechnet. Das Gleiche gilt von dem Tage der Geburt bei der Berechnung des Lebensalters.
+-- src:bgb-188:3 | (2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.
+@ref § 187(2) sentence 2 (src:bgb-187:3); § 188(2) (src:bgb-188:3)
+GIVEN `date of birth` IS A DATE
+      years IS A NUMBER
+GIVETH A DATE
+`the day on which a year of life is completed` MEANS
+    `the last day of a period of months` (`from the beginning of the day` `date of birth`) (12 TIMES years)
