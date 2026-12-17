@@ -1,0 +1,419 @@
+-- Testy: wysokość dopłaty, okres, wstrzymanie wypłaty, weryfikacja roczna, art. 24.
+-- Tests: the amount, the period, suspension of payment, the annual verification, art. 24.
+-- Oczekiwane wartości policzono z tekstu ustawy i z kalendarza (python3 -I), nie z kodu.
+-- Kwoty i wskaźniki są wymyślonymi wejściami testowymi, nie liczbami ogłoszonymi.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-terminy`
+IMPORT `dop-pojecia`
+IMPORT `dop-liczenie`
+IMPORT `dop-wysokosc`
+IMPORT `dop-okres`
+IMPORT `dop-wstrzymanie`
+IMPORT `dop-weryfikacja`
+IMPORT `dop-wyplata`
+IMPORT `dop-przyklady`
+
+§ `Art. 10 i art. 2 pkt 14 — wysokość` AKA `The amount`
+
+-- art. 10 ust. 2: powierzchnia normatywna: 20 m2 + 15 m2 na każdą dodatkową osobę, nie więcej niż powierzchnia użytkowa
+#ASSERT `powierzchnia normatywna` 1 50 EQUALS 20
+#ASSERT `powierzchnia normatywna` 2 50 EQUALS 35
+#ASSERT `powierzchnia normatywna` 3 50 EQUALS 50
+#ASSERT `powierzchnia normatywna` 3 45 EQUALS 45
+#ASSERT `powierzchnia normatywna` 1 18 EQUALS 18
+#ASSERT `normative area` 4 90 EQUALS 65
+
+-- art. 10 ust. 1: 1/12 x wskaźnik x powierzchnia normatywna x 1,8 %: 6000 x 20 x 0,018 / 12 = 180; 6000 x 50 x 0,018 / 12 = 450
+#ASSERT `miesięczna wysokość dopłaty` 6000 20 0.018 EQUALS 180
+#ASSERT `miesięczna wysokość dopłaty` 6000 50 0.018 EQUALS 450
+#ASSERT `monthly dopłata` 6000 20 0.018 EQUALS 180
+-- ust. 3: współczynnik z rozporządzenia, wyższy od 1,8 %: 2,5 % daje 250
+#ASSERT `miesięczna wysokość dopłaty` 6000 20 0.025 EQUALS 250
+-- niższy od 1,8 % niczego nie daje (ust. 3 pozwala tylko podwyższyć): ustawa nie odpowiada
+#ASSERT REFUSED `miesięczna wysokość dopłaty` 6000 20 0.017
+
+-- art. 10 ust. 4: obniżenie o nadwyżkę
+#ASSERT `dopłata po pomniejszeniu o nadwyżkę` 300 100 EQUALS 200
+
+-- art. 2 pkt 14: średnia z dwóch ostatnich okresów; lit. a, b, c
+`ogłoszone wskaźniki` MEANS `Ogłoszone wskaźniki kosztu odtworzenia` WITH
+    `dla siedziby wojewody lub sejmiku w przedostatnim okresie`   IS 5000
+    `dla siedziby wojewody lub sejmiku w ostatnim okresie`        IS 5400
+    `dla pozostałych gmin w przedostatnim okresie`                IS 4000
+    `dla pozostałych gmin w ostatnim okresie`                     IS 4200
+
+#ASSERT `średni wskaźnik przeliczeniowy` `miasto będące siedzibą wojewody lub sejmiku województwa` `ogłoszone wskaźniki` EQUALS 5200
+#ASSERT `średni wskaźnik przeliczeniowy` `pozostała gmina niesąsiadująca z takim miastem` `ogłoszone wskaźniki` EQUALS 4100
+-- lit. c: średnia wszystkich czterech wartości (4650), jeśli nie więcej niż 120 % wartości z lit. b (4920)
+#ASSERT `średni wskaźnik przeliczeniowy` `gmina sąsiadująca z takim miastem` `ogłoszone wskaźniki` EQUALS 4650
+-- lit. c, pułap 120 %: siedziba 8000 i 8000, pozostałe 4000 i 4000: średnia 6000, pułap 4800
+`ogłoszone wskaźniki z pułapem` MEANS `ogłoszone wskaźniki` BUT WITH
+    `dla siedziby wojewody lub sejmiku w przedostatnim okresie`   IS 8000
+    `dla siedziby wojewody lub sejmiku w ostatnim okresie`        IS 8000
+    `dla pozostałych gmin w przedostatnim okresie`                IS 4000
+    `dla pozostałych gmin w ostatnim okresie`                     IS 4000
+
+#ASSERT `średni wskaźnik przeliczeniowy` `gmina sąsiadująca z takim miastem` `ogłoszone wskaźniki z pułapem` EQUALS 4800
+#ASSERT `average conversion index` `miasto będące siedzibą wojewody lub sejmiku województwa` `ogłoszone wskaźniki` EQUALS 5200
+
+-- art. 12 ust. 2: 65 m2, nie więcej niż przewidywana powierzchnia użytkowa
+#ASSERT `powierzchnia normatywna na potrzeby wniosku do Banku` 60 EQUALS 60
+#ASSERT `powierzchnia normatywna na potrzeby wniosku do Banku` 65 EQUALS 65
+#ASSERT `powierzchnia normatywna na potrzeby wniosku do Banku` 70 EQUALS 65
+-- art. 12 ust. 2 pkt 2 lit. a: początek kwartału z umowy: III kwartał 2025 r. to 1 lipca
+#ASSERT `początek okresu dopłatowego według umowy z art. 7 ust. 1` 2025 3 EQUALS Date 1 7 2025
+#ASSERT `początek okresu dopłatowego według umowy z art. 7 ust. 1` 2025 1 EQUALS Date 1 1 2025
+#ASSERT `początek okresu dopłatowego według umowy z art. 7 ust. 1` 2025 4 EQUALS Date 1 10 2025
+-- art. 12 ust. 2a pkt 2 lit. b: początek kwartału następującego po kwartale wniosku
+#ASSERT `początek okresu dopłatowego dla mieszkań z art. 12 ust. 2a` (Date 20 11 2025) EQUALS Date 1 1 2026
+#ASSERT `początek okresu dopłatowego dla mieszkań z art. 12 ust. 2a` (Date 31 12 2025) EQUALS Date 1 1 2026
+#ASSERT `początek okresu dopłatowego dla mieszkań z art. 12 ust. 2a` (Date 1 1 2025) EQUALS Date 1 4 2025
+#ASSERT `początek okresu dopłatowego dla mieszkań z art. 12 ust. 2a` (Date 31 3 2025) EQUALS Date 1 4 2025
+
+-- art. 16 ust. 9a: podwyżka czynszu z 20 na 22 zł/m2 (10 %), wskaźnik cen 103,6 do 100 (3,6 %): dopłata rośnie o 3,6 %: 180 x 1,036 = 186,48
+#ASSERT `dopłata po podwyżce czynszu` 180 20 22 103.6 100 EQUALS 186.48
+-- czynsz rośnie o 2 % (poniżej wskaźnika): dopłata o 2 %: 183,6
+#ASSERT `dopłata po podwyżce czynszu` 180 20 20.4 103.6 100 EQUALS 183.6
+-- czynsz nie rośnie: bez zmiany
+#ASSERT `dopłata po podwyżce czynszu` 180 20 20 103.6 100 EQUALS 180
+#ASSERT `dopłata po podwyżce czynszu` 180 20 19 103.6 100 EQUALS 180
+-- oba wskaźniki równe (z jednego ogłoszenia): tekst nie mówi, jaki jest wtedy pułap (F14): funkcja odmawia, a nie odpowiada «bez podwyżki» (REFUTE #7)
+-- (poprzedni test twierdził 180 dla tych samych wejść; zmieniony z tego powodu, nie żeby pasował do kodu: NOTES.md, Adversarial review, #7)
+#ASSERT REFUSED `dopłata po podwyżce czynszu` 180 20 22 103.6 103.6
+-- ... ale gdy czynsz nie rośnie, wskaźników nie trzeba: 180, także przy równych
+#ASSERT `dopłata po podwyżce czynszu` 180 20 20 103.6 103.6 EQUALS 180
+-- wskaźnik malejący (ostatni mniejszy od poprzedniego): pułap «nie więcej niż o wzrost» jest ujemny, więc bez podwyżki: wynika z tekstu «nie więcej niż», nie z domyślnej
+#ASSERT `dopłata po podwyżce czynszu` 180 20 22 100 103.6 EQUALS 180
+
+-- art. 32 ust. 4 pkt 2 (REFUTE #4): gdy mechanizm korygujący działa, podwyżka z art. 16 ust. 9a nie zwiększa dopłaty
+#ASSERT `dopłata po podwyżce czynszu przy mechanizmie` 180 20 22 103.6 100 TRUE EQUALS 180
+#ASSERT `dopłata po podwyżce czynszu przy mechanizmie` 180 20 22 103.6 100 FALSE EQUALS 186.48
+-- przy działającym mechanizmie wskaźników nie trzeba: równe też dają 180, bez odmowy
+#ASSERT `dopłata po podwyżce czynszu przy mechanizmie` 180 20 22 103.6 103.6 TRUE EQUALS 180
+#ASSERT `dopłata after a rent increase, with the corrective mechanism` 180 20 22 103.6 100 TRUE EQUALS 180
+-- stara nazwa zakłada, że mechanizm nie działa: te same wejścia co z FALSE
+#ASSERT `dopłata po podwyżce czynszu` 180 20 22 103.6 100 EQUALS `dopłata po podwyżce czynszu przy mechanizmie` 180 20 22 103.6 100 FALSE
+#ASSERT `dopłata after a rent increase` 180 20 22 103.6 100 EQUALS 186.48
+
+§ `Art. 9, 18 i art. 4 ust. 7 — okres` AKA `The period`
+
+-- art. 9 ust. 2-4, art. 18 ust. 2: 15 lat = 180 miesięcy minus wykorzystane
+#ASSERT `liczba miesięcy do wykorzystania` 0 EMPTY 0 EQUALS 180
+#ASSERT `liczba miesięcy do wykorzystania` 60 EMPTY 0 EQUALS 120
+#ASSERT `liczba miesięcy do wykorzystania` 0 (LIST 24) 0 EQUALS 156
+#ASSERT `liczba miesięcy do wykorzystania` 0 (LIST 24, 12) 0 EQUALS 144
+#ASSERT `liczba miesięcy do wykorzystania` 0 EMPTY 36 EQUALS 144
+#ASSERT `liczba miesięcy do wykorzystania` 60 (LIST 24) 36 EQUALS 60
+-- nie schodzi poniżej zera
+#ASSERT `liczba miesięcy do wykorzystania` 170 (LIST 24) 0 EQUALS 0
+#ASSERT `months of dopłaty remaining` 60 EMPTY 0 EQUALS 120
+
+-- art. 9 ust. 2: 180 miesięcy od marca 2025 r. włącznie: ostatni miesiąc to luty 2040 r.; z przełącznikiem F15 (bez miesiąca wyjściowego): marzec 2040 r.
+`mieszkanie z inwestycją z czerwca 2010` MEANS `mieszkanie wzorcowe` BUT WITH
+    `tryb zakończenia inwestycji` IS `protokół odbioru końcowego robót (art. 3 pkt 13 Prawa budowlanego)`
+    `dzień zakończenia robót w protokole odbioru końcowego` IS Date 20 6 2010
+
+#ASSERT `ostatni miesiąc okresu` (Date 1 3 2025) 180 `wykładnia przyjęta` EQUALS Date 1 2 2040
+#ASSERT `ostatni miesiąc okresu` (Date 17 3 2025) 180 `wykładnia przyjęta` EQUALS Date 1 2 2040
+#ASSERT `ostatni miesiąc okresu` (Date 1 3 2025) 180 (`wykładnia przyjęta` BUT WITH `okresy z art. 9 ust. 1 i 2 obejmują miesiąc, od którego się je liczy` IS FALSE) EQUALS Date 1 3 2040
+#ASSERT `ostatni miesiąc okresu` (Date 1 6 2010) 240 `wykładnia przyjęta` EQUALS Date 1 5 2030
+
+-- art. 9 ust. 1: 20 lat od miesiąca zakończenia inwestycji (czerwiec 2010 -> maj 2030); pierwsza wpłata w styczniu 2020: 15 lat kończą się w grudniu 2034, więc ogranicza dwudziestolecie
+#ASSERT `dzień, od którego liczy się 20 lat` `mieszkanie z inwestycją z czerwca 2010` EQUALS JUST (Date 20 6 2010)
+#ASSERT `ostatni miesiąc stosowania dopłat` `mieszkanie z inwestycją z czerwca 2010` (Date 1 1 2020) 180 `wykładnia przyjęta` EQUALS JUST (Date 1 5 2030)
+#ASSERT `last month of dopłaty` `mieszkanie z inwestycją z czerwca 2010` (Date 1 1 2020) 180 `wykładnia przyjęta` EQUALS JUST (Date 1 5 2030)
+-- pierwsza wpłata w styczniu 2012: 15 lat kończą się w grudniu 2026, przed końcem dwudziestolecia
+#ASSERT `ostatni miesiąc stosowania dopłat` `mieszkanie z inwestycją z czerwca 2010` (Date 1 1 2012) 180 `wykładnia przyjęta` EQUALS JUST (Date 1 12 2026)
+-- pozostało 120 miesięcy z wcześniejszych okresów: od stycznia 2012 r. 120 miesięcy kończą się w grudniu 2021 r.
+#ASSERT `ostatni miesiąc stosowania dopłat` `mieszkanie z inwestycją z czerwca 2010` (Date 1 1 2012) 120 `wykładnia przyjęta` EQUALS JUST (Date 1 12 2021)
+-- nic nie zostało: NOTHING
+#ASSERT `ostatni miesiąc stosowania dopłat` `mieszkanie z inwestycją z czerwca 2010` (Date 1 1 2012) 0 `wykładnia przyjęta` EQUALS NOTHING
+
+-- art. 9 ust. 1a i 1b: 20 lat od innych dat
+#ASSERT `dzień, od którego liczy się 20 lat` (`mieszkanie wzorcowe` BUT WITH `wniesione jako wkład niepieniężny do spółki („lokal za grunt”)` IS TRUE, `dzień zawarcia umowy z art. 12 ust. 3 ustawy „lokal za grunt”` IS JUST (Date 20 2 2021)) EQUALS JUST (Date 20 2 2021)
+#ASSERT `ostatni miesiąc stosowania dopłat` (`mieszkanie wzorcowe` BUT WITH `wniesione jako wkład niepieniężny do spółki („lokal za grunt”)` IS TRUE, `dzień zawarcia umowy z art. 12 ust. 3 ustawy „lokal za grunt”` IS JUST (Date 20 2 2021)) (Date 1 1 2040) 180 `wykładnia przyjęta` EQUALS JUST (Date 1 1 2041)
+#ASSERT `dzień, od którego liczy się 20 lat` (`mieszkanie wzorcowe` BUT WITH `wynajmowane przez społeczną agencję najmu (SAN)` IS TRUE, `dzień zawarcia pierwszej umowy dzierżawy między właścicielem a SAN` IS JUST (Date 5 3 2022), `dzień zawarcia pierwszej umowy najmu lokalu będącego własnością SAN` IS JUST (Date 1 9 2022)) EQUALS JUST (Date 5 3 2022)
+#ASSERT `dzień, od którego liczy się 20 lat` (`mieszkanie wzorcowe` BUT WITH `wynajmowane przez społeczną agencję najmu (SAN)` IS TRUE, `dzień zawarcia pierwszej umowy najmu lokalu będącego własnością SAN` IS JUST (Date 1 9 2022)) EQUALS JUST (Date 1 9 2022)
+-- brak daty umowy: ustawa nie pozwala policzyć
+#ASSERT `dzień, od którego liczy się 20 lat` (`mieszkanie wzorcowe` BUT WITH `wynajmowane przez społeczną agencję najmu (SAN)` IS TRUE) EQUALS NOTHING
+
+-- art. 4 ust. 7: miesiące wstrzymania wlicza się do okresu: dopłaty są «stosowane» w miesiącu, w którym wypłata jest wstrzymana
+#ASSERT `dopłaty są stosowane w miesiącu` (Date 15 4 2025) (Date 1 1 2025) (Date 1 12 2039)
+#ASSERT `dopłaty są stosowane w miesiącu` (Date 1 12 2039) (Date 1 1 2025) (Date 1 12 2039)
+#ASSERT NOT (`dopłaty są stosowane w miesiącu` (Date 1 1 2040) (Date 1 1 2025) (Date 1 12 2039))
+#ASSERT NOT (`dopłaty są stosowane w miesiącu` (Date 31 12 2024) (Date 1 1 2025) (Date 1 12 2039))
+
+-- art. 18: następca zmarłego najemcy (Z4): z art. 691 KC albo przez nową umowę
+-- Z4(a): najem wygasł z powodu śmierci: dalszy domownik, następny najemca: 180 minus 60 = 120 miesięcy
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE TRUE FALSE 60 `wykładnia przyjęta` EQUALS JUST 120
+-- Z4(b): następca wstąpił w najem z mocy art. 691 KC, najem nie wygasł: tekst art. 18 go nie obejmuje: NOTHING
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE FALSE TRUE 60 `wykładnia przyjęta` EQUALS NOTHING
+-- Z4(b) z przełącznikiem F23: art. 18 obejmuje także następców z art. 691 KC: 120
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE FALSE TRUE 60 (`wykładnia przyjęta` BUT WITH `art. 18 obejmuje także następców z art. 691 Kodeksu cywilnego` IS TRUE) EQUALS JUST 120
+-- Osoba spoza gospodarstwa albo niebędąca następnym najemcą: nie (obie wykładnie)
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` FALSE TRUE TRUE FALSE 60 `wykładnia przyjęta` EQUALS NOTHING
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE FALSE TRUE FALSE 60 `wykładnia przyjęta` EQUALS NOTHING
+#ASSERT `months of dopłaty for the deceased tenant's successor` TRUE TRUE TRUE FALSE 60 `wykładnia przyjęta` EQUALS JUST 120
+
+§ `Wstrzymanie wypłaty` AKA `Suspension of payment`
+
+-- art. 4 ust. 3: pierwszy miesiąc uzyskiwania dopłat styczeń 2025 r.: koniec trzeciego miesiąca to 31 marca 2025 r.
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 1 2025) EQUALS Date 31 3 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 2 2025) EQUALS Date 30 4 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 11 2024) EQUALS Date 31 1 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 12 2024) EQUALS Date 28 2 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 12 2023) EQUALS Date 29 2 2024
+#ASSERT `last day to tell the organ (art. 4(3)), with days off` (Date 1 1 2025) EMPTY EQUALS Date 31 3 2025
+
+-- REFUTE #2 (BLIND A): termin najemcy z art. 4 ust. 3 jest terminem do wykonania czynności wobec organu, więc przechodzi z dnia wolnego od pracy na następny dzień roboczy (art. 57 § 4 KPA)
+-- pierwszy miesiąc marzec 2025 r.: trzeci to maj, koniec 31 maja 2025 r. to sobota -> poniedziałek 2 czerwca
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3 ze świętami` (Date 1 3 2025) EMPTY EQUALS Date 2 6 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 3 2025) EQUALS Date 2 6 2025
+-- czerwiec 2025 -> 31 sierpnia (niedziela) -> poniedziałek 1 września; wrzesień 2025 -> 30 listopada (niedziela) -> 1 grudnia
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 6 2025) EQUALS Date 1 9 2025
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 9 2025) EQUALS Date 1 12 2025
+-- koniec w piątek (kwiecień 2025 -> 30 czerwca, poniedziałek; luty 2025 -> 30 kwietnia, środa): bez przesunięcia
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 4 2025) EQUALS Date 30 6 2025
+-- DZIEŃ WOLNY W TYGODNIU NA KOŃCU MIESIĄCA: Boże Ciało 31 maja 2018 r. (czwartek). Ze świętami: piątek 1 czerwca; sama postać bez listy go nie widzi i podaje 31 maja (cicho błędnie)
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3 ze świętami` (Date 1 3 2018) `święta 2018 i 2024` EQUALS Date 1 6 2018
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 3 2018) EQUALS Date 31 5 2018
+-- niedziela 31 marca 2024 r., a poniedziałek 1 kwietnia 2024 r. to Poniedziałek Wielkanocny: ze świętami wtorek 2 kwietnia, bez listy poniedziałek 1 kwietnia
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3 ze świętami` (Date 1 1 2024) `święta 2018 i 2024` EQUALS Date 2 4 2024
+#ASSERT `ostatni dzień na poinformowanie z art. 4 ust. 3` (Date 1 1 2024) EQUALS Date 1 4 2024
+
+-- Wstrzymanie (ust. 4) zależy od spóźnienia najemcy względem terminu PRZESUNIĘTEGO, nie od tego, który miesiąc zaczyna się po nim.
+-- Pierwszy miesiąc marzec 2025 r.; zobowiązanie wymagane; termin z soboty 31 maja przesunięty na poniedziałek 2 czerwca.
+`przebieg marzec 2025` MEANS `przebieg wypłaty wzorcowy` BUT WITH `pierwszy miesiąc uzyskiwania dopłat na podstawie wniosku` IS Date 1 3 2025
+-- poinformował w poniedziałek 2 czerwca (w terminie): żaden miesiąc nie jest wstrzymany
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 2 6 2025)) (Date 1 6 2025))
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 2 6 2025)) (Date 1 7 2025))
+-- poinformował we wtorek 3 czerwca (dzień po terminie): czerwiec wstrzymany, od lipca wypłata
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 3 6 2025)) (Date 1 6 2025)
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 3 6 2025)) (Date 1 7 2025))
+-- nie poinformował wcale: od czerwca (miesiąca po trzecim) wstrzymana; maj jeszcze nie
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` `przebieg marzec 2025` (Date 1 6 2025)
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` `przebieg marzec 2025` (Date 1 5 2025))
+-- poinformował 10 lipca: czerwiec i lipiec wstrzymane, od sierpnia wypłata
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 10 7 2025)) (Date 1 7 2025)
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 10 7 2025)) (Date 1 8 2025))
+-- ze świętami i bez: ta sama odpowiedź tam, gdzie święta nie grają
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu ze świętami` `przebieg marzec 2025` (Date 1 6 2025) `święta 2025`
+-- Boże Ciało 2018: poinformował w piątek 1 czerwca 2018 r. (w terminie ze świętami): nie wstrzymana; bez listy świąt (termin 31 maja) byłby spóźniony
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu ze świętami` (`przebieg marzec 2025` BUT WITH `pierwszy miesiąc uzyskiwania dopłat na podstawie wniosku` IS Date 1 3 2018, `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 1 6 2018)) (Date 1 6 2018) `święta 2018 i 2024`)
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg marzec 2025` BUT WITH `pierwszy miesiąc uzyskiwania dopłat na podstawie wniosku` IS Date 1 3 2018, `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 1 6 2018)) (Date 1 6 2018)
+-- jak w pozostałych testach: najpierw całość (stan wypłaty ze świętami)
+#ASSERT `wypłata jest wstrzymana w miesiącu ze świętami` `przebieg marzec 2025` (Date 1 6 2025) `święta 2025` `wykładnia przyjęta` EQUALS JUST TRUE
+
+-- art. 4 ust. 4 i 6: zobowiązanie było wymagane, nie poinformowano: od kwietnia (4. miesiąc) wypłata wstrzymana; styczeń-marzec nie
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` `przebieg wypłaty wzorcowy` (Date 1 3 2025))
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` `przebieg wypłaty wzorcowy` (Date 1 4 2025)
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` `przebieg wypłaty wzorcowy` (Date 1 9 2025)
+-- poinformowano w terminie (31 marca): nigdy nie wstrzymana
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 31 3 2025)) (Date 1 4 2025))
+-- poinformowano 1 kwietnia (po terminie, w kwietniu): kwiecień wstrzymany, od maja wypłata wraca (ust. 6)
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 1 4 2025)) (Date 1 4 2025)
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 1 4 2025)) (Date 1 5 2025))
+-- poinformowano 15 czerwca: kwiecień, maj, czerwiec wstrzymane, od lipca wypłata
+#ASSERT `wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 15 6 2025)) (Date 1 6 2025)
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 15 6 2025)) (Date 1 7 2025))
+-- zobowiązanie nie było wymagane: nigdy
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `zobowiązanie z art. 4 ust. 3 było wymagane` IS FALSE) (Date 1 9 2025))
+
+-- art. 16 ust. 5 (Z2): termin z wezwania upłynął 7 marca 2025 r. (piątek)
+`przebieg po wezwaniu` MEANS `przebieg wypłaty wzorcowy` BUT WITH
+    `zobowiązanie z art. 4 ust. 3 było wymagane` IS FALSE
+    `ostatni dzień terminu wyznaczonego w wezwaniu z art. 16 ust. 4` IS JUST (Date 7 3 2025)
+
+-- bez złożenia: marzec jeszcze nie (miesiąc zaczął się przed upływem terminu), od kwietnia wstrzymana
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg po wezwaniu` (Date 1 3 2025) `wykładnia przyjęta` EQUALS JUST FALSE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg po wezwaniu` (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg po wezwaniu` (Date 1 12 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+-- złożono w terminie (5 marca, a także w ostatnim dniu 7 marca): nie wstrzymana
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 5 3 2025)) (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST FALSE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 7 3 2025)) (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST FALSE
+-- złożono o jeden dzień za późno (8 marca): od kwietnia, po miesiącu złożenia, ustawa nie mówi, czy wypłata wraca: NOTHING
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 8 3 2025)) (Date 1 4 2025) `wykładnia przyjęta` EQUALS NOTHING
+-- złożono 20 maja: kwiecień i maj wstrzymane; od czerwca ustawa milczy (Z2): NOTHING; z przełącznikiem F19 (jak art. 4 ust. 6): wypłata wraca
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 5 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 6 2025) `wykładnia przyjęta` EQUALS NOTHING
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 6 2025) (`wykładnia przyjęta` BUT WITH `po niezłożeniu oświadczeń wypłata wraca na zasadzie art. 4 ust. 6` IS TRUE) EQUALS JUST FALSE
+-- porównanie z art. 4 ust. 6, który odpowiedź zna: informacja 20 maja (po terminie) wznawia wypłatę od czerwca
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 20 5 2025)) (Date 1 6 2025))
+#ASSERT `payment suspended under art. 16(5) in the month` `przebieg po wezwaniu` (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+
+-- art. 15 ust. 8-9: po wznowieniu postępowania; stwierdzono 10 stycznia 2026 r., wyegzekwowano 20 kwietnia 2026 r.
+`przebieg po wznowieniu` MEANS `przebieg wypłaty wzorcowy` BUT WITH
+    `zobowiązanie z art. 4 ust. 3 było wymagane` IS FALSE
+    `dzień stwierdzenia fałszywych oświadczeń w wyniku wznowienia postępowania` IS JUST (Date 10 1 2026)
+
+#ASSERT NOT (`wypłata wstrzymana z art. 15 ust. 8 w miesiącu` `przebieg po wznowieniu` (Date 1 1 2026))
+#ASSERT `wypłata wstrzymana z art. 15 ust. 8 w miesiącu` `przebieg po wznowieniu` (Date 1 2 2026)
+#ASSERT `wypłata wstrzymana z art. 15 ust. 8 w miesiącu` `przebieg po wznowieniu` (Date 1 12 2026)
+#ASSERT `wypłata wstrzymana z art. 15 ust. 8 w miesiącu` (`przebieg po wznowieniu` BUT WITH `dzień wyegzekwowania nienależnie pobranych kwot` IS JUST (Date 20 4 2026)) (Date 1 4 2026)
+#ASSERT NOT (`wypłata wstrzymana z art. 15 ust. 8 w miesiącu` (`przebieg po wznowieniu` BUT WITH `dzień wyegzekwowania nienależnie pobranych kwot` IS JUST (Date 20 4 2026)) (Date 1 5 2026))
+
+-- razem: wypłata jest wstrzymana, gdy zachodzi którakolwiek podstawa
+#ASSERT `wypłata jest wstrzymana w miesiącu` `przebieg wypłaty wzorcowy` (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata jest wstrzymana w miesiącu` `przebieg wypłaty wzorcowy` (Date 1 3 2025) `wykładnia przyjęta` EQUALS JUST FALSE
+#ASSERT `wypłata jest wstrzymana w miesiącu` `przebieg po wezwaniu` (Date 1 6 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata jest wstrzymana w miesiącu` (`przebieg po wezwaniu` BUT WITH `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 6 2025) `wykładnia przyjęta` EQUALS NOTHING
+-- Z2: art. 4 ust. 4 wstrzymuje, więc NOTHING z art. 16 ust. 5 nie przeważa
+#ASSERT `wypłata jest wstrzymana w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `ostatni dzień terminu wyznaczonego w wezwaniu z art. 16 ust. 4` IS JUST (Date 7 3 2025), `dzień złożenia oświadczeń rocznych` IS JUST (Date 20 5 2025)) (Date 1 6 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `payment is suspended in the month` `przebieg wypłaty wzorcowy` (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+
+§ `Utrata prawa i zwrot` AKA `Loss of the right and repayment`
+
+-- art. 15 ust. 11 (Z3): rozwiązanie umowy powoduje wygaśnięcie decyzji; wygaśnięcie umowy (np. upływ czasu) nie, chyba że przełącznik F24
+#ASSERT `decyzja przyznająca dopłaty obowiązuje` FALSE FALSE FALSE `wykładnia przyjęta`
+#ASSERT NOT (`decyzja przyznająca dopłaty obowiązuje` FALSE TRUE FALSE `wykładnia przyjęta`)
+#ASSERT `decyzja przyznająca dopłaty obowiązuje` FALSE FALSE TRUE `wykładnia przyjęta`
+#ASSERT NOT (`decyzja przyznająca dopłaty obowiązuje` FALSE FALSE TRUE (`wykładnia przyjęta` BUT WITH `art. 15 ust. 11 obejmuje także wygaśnięcie umowy` IS TRUE))
+#ASSERT NOT (`decyzja przyznająca dopłaty obowiązuje` TRUE FALSE FALSE `wykładnia przyjęta`)
+#ASSERT `the granting decision remains in force` FALSE FALSE FALSE `wykładnia przyjęta`
+
+-- art. 15 ust. 6a i art. 17 ust. 3a: kwota do zwrotu nie niższa od wypłaconych dopłat
+#ASSERT `kwota do zwrotu` 3000 250 EQUALS 3250
+#ASSERT `kwota do zwrotu` 3000 0 EQUALS 3000
+#ASSERT `kwota do zwrotu` 3000 (0 MINUS 50) EQUALS 3000
+#ASSERT `amount to repay` 3000 250 EQUALS 3250
+
+-- art. 15 ust. 5, art. 16 ust. 12 i art. 17 ust. 5: odwołanie nie wstrzymuje wykonania; decyzji z art. 16 ust. 9a ustawa nie wymienia
+#ASSERT `odwołanie wstrzymuje wykonanie decyzji` `decyzja w sprawie dopłat` EQUALS JUST FALSE
+#ASSERT `odwołanie wstrzymuje wykonanie decyzji` `decyzja o pozbawieniu prawa do dopłat lub o zmianie wysokości po weryfikacji` EQUALS JUST FALSE
+#ASSERT `odwołanie wstrzymuje wykonanie decyzji` `decyzja o pozbawieniu prawa do dopłat z art. 17 ust. 2` EQUALS JUST FALSE
+#ASSERT `odwołanie wstrzymuje wykonanie decyzji` `decyzja zmieniająca po podwyżce czynszu` EQUALS NOTHING
+
+-- REFUTE #8: funkcja art. 18 stosuje tylko ust. 2; gdy następca miał wcześniej własne dopłaty (100 miesięcy gdzie indziej) i po zmarłym zostało 60 miesięcy, o całości mówi
+-- `liczba miesięcy do wykorzystania` (wszystkie trzy pomniejszenia): 180 - 100 - 60 = 20. Sama funkcja art. 18 daje 120, bo nie zna miesięcy następcy.
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE TRUE FALSE 60 `wykładnia przyjęta` EQUALS JUST 120
+#ASSERT `liczba miesięcy do wykorzystania` 100 EMPTY 60 EQUALS 20
+
+-- art. 16 ust. 9 pkt 3 i art. 32 ust. 4 pkt 1 (REFUTE #4): gdy mechanizm korygujący działa, nowego wniosku o dopłaty się nie przyjmuje
+#ASSERT `nowy wniosek o dopłaty może zostać przyjęty` FALSE
+#ASSERT NOT (`nowy wniosek o dopłaty może zostać przyjęty` TRUE)
+#ASSERT `a new application may be accepted` FALSE
+
+§ `Art. 24 — kto jest inwestorem (Z5)` AKA `Who is the investor (Z5)`
+
+-- inwestor realizujący inwestycję: w każdym przepisie, także w art. 15a
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `inwestor realizujący inwestycję` "art. 15a" `wykładnia przyjęta`
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `inwestor realizujący inwestycję` "art. 19 ust. 5" `wykładnia przyjęta`
+-- nabywca od inwestora i podmiot z umowy o wynajem: w przepisach z ust. 1 (np. art. 13 ust. 2, art. 7 ust. 1 pkt 7), nie w art. 15a
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `nabywca mieszkania od inwestora z przeznaczeniem na wynajem` "art. 13 ust. 2" `wykładnia przyjęta`
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `nabywca mieszkania od inwestora z przeznaczeniem na wynajem` "art. 7 ust. 1 pkt 7" `wykładnia przyjęta`
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `podmiot wynajmujący mieszkanie na podstawie umowy w sprawie wynajmu mieszkań zawartej z inwestorem` "art. 15 ust. 4" `wykładnia przyjęta`
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `nabywca mieszkania od inwestora z przeznaczeniem na wynajem` "art. 15a" `wykładnia przyjęta`)
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `podmiot wynajmujący mieszkanie na podstawie umowy w sprawie wynajmu mieszkań zawartej z inwestorem` "art. 15a" `wykładnia przyjęta`)
+-- lokal za grunt i SAN: tylko w przepisach z ust. 2; nie w art. 13 ust. 2 (ust. 1) ani w art. 7 ust. 1 pkt 7, ani w art. 15a
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15 ust. 4" `wykładnia przyjęta`
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 19 ust. 5" `wykładnia przyjęta`
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `wynajmujący lokal wniesiony jako wkład niepieniężny do spółki („lokal za grunt”)` "art. 16 ust. 11" `wykładnia przyjęta`
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 13 ust. 2" `wykładnia przyjęta`)
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 7 ust. 1 pkt 7" `wykładnia przyjęta`)
+-- Z5: art. 15a: SAN i lokal za grunt nie są «inwestorem» (literalnie), z przełącznikiem F25 są
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15a" `wykładnia przyjęta`)
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `wynajmujący lokal wniesiony jako wkład niepieniężny do spółki („lokal za grunt”)` "art. 15a" `wykładnia przyjęta`)
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15a" (`wykładnia przyjęta` BUT WITH `art. 15a wiąże także podmioty z art. 24` IS TRUE)
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `nabywca mieszkania od inwestora z przeznaczeniem na wynajem` "art. 15a" (`wykładnia przyjęta` BUT WITH `art. 15a wiąże także podmioty z art. 24` IS TRUE)
+#ASSERT `the lessor is the investor under the provision` `społeczna agencja najmu (SAN)` "art. 19 ust. 5" `wykładnia przyjęta`
+
+§ `Art. 16 ust. 9 — weryfikacja roczna` AKA `The annual verification`
+
+-- dopłata według art. 10 ust. 1 dla obecnego gospodarstwa: 300 zł; progi: nadwyżka 300 (różnica 0), 275 (25), 275,01 (24,99), 301
+-- mieści się w limicie, liczba osób bez zmian: pkt 3 (informacja o dalszym stosowaniu)
+#ASSERT `wynik weryfikacji` TRUE 0 300 FALSE FALSE `wykładnia przyjęta` EQUALS `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości`
+-- mieści się w limicie, zmiana liczby osób: pkt 2 lit. a
+#ASSERT `wynik weryfikacji` TRUE 0 300 TRUE FALSE `wykładnia przyjęta` EQUALS `zmiana wysokości dopłaty z powodu zmiany liczby osób`
+-- poza limitem, nadwyżka 301 > 300: pkt 1 lit. a
+#ASSERT `wynik weryfikacji` FALSE 301 300 FALSE FALSE `wykładnia przyjęta` EQUALS `pozbawienie prawa do dopłat`
+-- nadwyżka = 300: nie przekracza, różnica 0 < 25: pkt 1 lit. b
+#ASSERT `wynik weryfikacji` FALSE 300 300 FALSE FALSE `wykładnia przyjęta` EQUALS `pozbawienie prawa do dopłat`
+-- nadwyżka 275,01: różnica 24,99 < 25: pkt 1 lit. b
+#ASSERT `wynik weryfikacji` FALSE 275.01 300 FALSE FALSE `wykładnia przyjęta` EQUALS `pozbawienie prawa do dopłat`
+-- nadwyżka 275: różnica dokładnie 25: pkt 2 lit. b (obniżenie)
+#ASSERT `wynik weryfikacji` FALSE 275 300 FALSE FALSE `wykładnia przyjęta` EQUALS `obniżenie dopłaty o nadwyżkę`
+-- nadwyżka 100: obniżenie
+#ASSERT `wynik weryfikacji` FALSE 100 300 FALSE FALSE `wykładnia przyjęta` EQUALS `obniżenie dopłaty o nadwyżkę`
+-- zmiana liczby osób i poza limitem: decyduje nadwyżka (pkt 1 lub pkt 2 lit. b), nie lit. a
+#ASSERT `wynik weryfikacji` FALSE 100 300 TRUE FALSE `wykładnia przyjęta` EQUALS `obniżenie dopłaty o nadwyżkę`
+#ASSERT `outcome of the verification` TRUE 0 300 FALSE FALSE `wykładnia przyjęta` EQUALS `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości`
+
+-- kwoty po weryfikacji (bez mechanizmu korygującego)
+#ASSERT `wysokość dopłaty po weryfikacji` `pozbawienie prawa do dopłat` 250 300 301 FALSE EQUALS 0
+#ASSERT `wysokość dopłaty po weryfikacji` `zmiana wysokości dopłaty z powodu zmiany liczby osób` 250 300 0 FALSE EQUALS 300
+#ASSERT `wysokość dopłaty po weryfikacji` `obniżenie dopłaty o nadwyżkę` 300 300 100 FALSE EQUALS 200
+#ASSERT `wysokość dopłaty po weryfikacji` `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości` 250 300 0 FALSE EQUALS 250
+-- art. 32 ust. 4 pkt 2: gdy działa mechanizm korygujący, dopłata nie rośnie; obniżenie zostaje
+#ASSERT `wysokość dopłaty po weryfikacji` `zmiana wysokości dopłaty z powodu zmiany liczby osób` 250 300 0 TRUE EQUALS 250
+#ASSERT `wysokość dopłaty po weryfikacji` `obniżenie dopłaty o nadwyżkę` 300 300 100 TRUE EQUALS 200
+#ASSERT `wysokość dopłaty po weryfikacji` `zmiana wysokości dopłaty z powodu zmiany liczby osób` 350 300 0 TRUE EQUALS 300
+#ASSERT `dopłata after verification` `pozbawienie prawa do dopłat` 250 300 301 TRUE EQUALS 0
+
+-- Z1: rok N: nadwyżka 100, dopłata obniżona do 200. Rok N+1: dochód mieści się w limicie, liczba osób bez zmian, dopłata z art. 10 ust. 1 nadal 300.
+-- Dosłownie: pkt 3, dopłata zostaje obniżona do 200 (nie ma przepisu, który ją przywraca)
+#ASSERT `wynik weryfikacji` TRUE 0 300 FALSE TRUE `wykładnia przyjęta` EQUALS `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości`
+#ASSERT `wysokość dopłaty po weryfikacji` `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości` 200 300 0 FALSE EQUALS 200
+-- z przełącznikiem F21 (Nomystria proponuje taką zmianę ustawy): przywrócenie do 300
+#ASSERT `wynik weryfikacji` TRUE 0 300 FALSE TRUE (`wykładnia przyjęta` BUT WITH `po obniżeniu z art. 10 ust. 4 dopłata wraca do pełnej wysokości, gdy dochód znów mieści się w limicie` IS TRUE) EQUALS `przywrócenie pełnej dopłaty po ustaniu nadwyżki`
+#ASSERT `wysokość dopłaty po weryfikacji` `przywrócenie pełnej dopłaty po ustaniu nadwyżki` 200 300 0 FALSE EQUALS 300
+-- z przełącznikiem, ale przy działającym mechanizmie korygującym dopłata nie rośnie
+#ASSERT `wysokość dopłaty po weryfikacji` `przywrócenie pełnej dopłaty po ustaniu nadwyżki` 200 300 0 TRUE EQUALS 200
+-- gospodarstwo, które przekroczyło limit mocniej (nadwyżka 301): traci prawo, a art. 9 ust. 3 pkt 1 pozwala mu ubiegać się ponownie o pełną dopłatę
+#ASSERT `wynik weryfikacji` FALSE 301 300 FALSE FALSE `wykładnia przyjęta` EQUALS `pozbawienie prawa do dopłat`
+
+§ `Art. 32 ust. 4 — mechanizm korygujący` AKA `The corrective mechanism`
+
+-- 90 % z planowanych wydatków 1200 mln = 1080; 1/12 = 90: wypłaty w ostatnim pełnym miesiącu równe 90 uruchamiają, 89,99 nie
+#ASSERT `mechanizm korygujący jest uruchomiony` 90 1200
+#ASSERT NOT (`mechanizm korygujący jest uruchomiony` 89.99 1200)
+#ASSERT `mechanizm korygujący jest uruchomiony` 120 1200
+#ASSERT `the corrective mechanism is triggered` 90 1200
+
+§ `Art. 30 i art. 32 ust. 1 — limity` AKA `The limits`
+
+#ASSERT `limit kwalifikacji w roku` 2019 EQUALS JUST 200
+#ASSERT `limit kwalifikacji w roku` 2020 EQUALS JUST 400
+#ASSERT `limit kwalifikacji w roku` 2021 EQUALS JUST 600
+#ASSERT `limit kwalifikacji w roku` 2022 EQUALS JUST 800
+#ASSERT `limit kwalifikacji w roku` 2023 EQUALS JUST 1000
+#ASSERT `limit kwalifikacji w roku` 2024 EQUALS JUST 350
+#ASSERT `limit kwalifikacji w roku` 2030 EQUALS JUST 350
+#ASSERT `limit kwalifikacji w roku` 2018 EQUALS NOTHING
+#ASSERT `qualification limit for the year` 2023 EQUALS JUST 1000
+
+-- art. 30 ust. 1: wstępna kwota ≤ limit minus już zawarte umowy; równość mieści się
+`zapotrzebowanie 2024` MEANS `Zapotrzebowanie na rok` WITH
+    `rok`                                                          IS 2024
+    `wstępna kwota zapotrzebowania z wniosku gminy w mln zł`        IS 50
+    `suma wstępnych kwot z już zawartych umów na ten rok w mln zł`  IS 300
+
+#ASSERT `zapotrzebowanie roku mieści się w limicie` `zapotrzebowanie 2024`
+#ASSERT NOT (`zapotrzebowanie roku mieści się w limicie` (`zapotrzebowanie 2024` BUT WITH `wstępna kwota zapotrzebowania z wniosku gminy w mln zł` IS 50.01))
+#ASSERT NOT (`zapotrzebowanie roku mieści się w limicie` (`zapotrzebowanie 2024` BUT WITH `rok` IS 2018))
+#ASSERT `Bank może zawrzeć umowę w sprawie stosowania dopłat` (LIST `zapotrzebowanie 2024`, (`zapotrzebowanie 2024` BUT WITH `rok` IS 2025))
+#ASSERT NOT (`Bank może zawrzeć umowę w sprawie stosowania dopłat` (LIST `zapotrzebowanie 2024`, (`zapotrzebowanie 2024` BUT WITH `rok` IS 2025, `suma wstępnych kwot z już zawartych umów na ten rok w mln zł` IS 301)))
+#ASSERT `the Bank may conclude the contract` (LIST `zapotrzebowanie 2024`)
+
+-- art. 32 ust. 1: limity wydatków budżetu państwa
+#ASSERT `limit wydatków budżetu państwa w roku` 2019 EQUALS JUST 400
+#ASSERT `limit wydatków budżetu państwa w roku` 2020 EQUALS JUST 800
+#ASSERT `limit wydatków budżetu państwa w roku` 2021 EQUALS JUST 1200
+#ASSERT `limit wydatków budżetu państwa w roku` 2022 EQUALS JUST 1600
+#ASSERT `limit wydatków budżetu państwa w roku` 2023 EQUALS JUST 2000
+#ASSERT `limit wydatków budżetu państwa w roku` 2024 EQUALS JUST 500
+#ASSERT `limit wydatków budżetu państwa w roku` 2028 EQUALS JUST 500
+#ASSERT `limit wydatków budżetu państwa w roku` 2029 EQUALS NOTHING
+#ASSERT `limit wydatków budżetu państwa w roku` 2018 EQUALS NOTHING
+#ASSERT `state budget spending ceiling for the year` 2021 EQUALS JUST 1200
+
+§ `Art. 13 ust. 6 — rozwiązanie umowy z art. 7` AKA `Ending the art. 7 contract`
+
+-- najemca z umową z ust. 2-4 zachowuje prawo (JUST FALSE: rozwiązanie nic nie odbiera); o innych ustawa milczy (NOTHING)
+#ASSERT `rozwiązanie umowy z art. 7 odbiera prawo do dopłat` TRUE TRUE EQUALS JUST FALSE
+#ASSERT `rozwiązanie umowy z art. 7 odbiera prawo do dopłat` FALSE TRUE EQUALS NOTHING
+#ASSERT `rozwiązanie umowy z art. 7 odbiera prawo do dopłat` FALSE FALSE EQUALS JUST FALSE
+#ASSERT `rozwiązanie umowy z art. 7 odbiera prawo do dopłat` TRUE FALSE EQUALS JUST FALSE
+#ASSERT `ending the art. 7 contract takes the right away` FALSE TRUE EQUALS NOTHING

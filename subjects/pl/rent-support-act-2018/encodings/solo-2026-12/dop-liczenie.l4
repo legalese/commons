@@ -1,0 +1,107 @@
+-- Liczenie terminów w ustawie o dopłatach / counting periods in the rent-support Act.
+--
+-- Ustawa nie ma przepisu odsyłającego do art. 57 KPA (inaczej niż art. 15 ustawy o petycjach).
+-- Decyzje organu właściwego zapadają w postępowaniu, do którego stosuje się KPA z mocy art. 1 pkt 1 KPA;
+-- inne terminy (Bank, gmina, organy podatkowe) liczy się tu tak samo: rozgałęzienia F1 i F2 w NOTES.md.
+-- The Act has no clause applying the Code; the organ's decisions fall under it by art. 1 pkt 1 KPA, and
+-- the other periods are counted the same way here (forks F1 and F2 in NOTES.md).
+--
+-- Moduły `pet-pojecia` i `pet-terminy` są skopiowane bajt w bajt z kodowania ustawy o petycjach
+-- (patrz NOTES.md, "Copied modules"). Tu są tylko dodatki: liczenie wstecz, miesiące, kwartały, dni robocze.
+-- `pet-terminy` and `pet-pojecia` are copies of the Petitions Act encoding; this module adds
+-- backward counting, months, quarters and working days, which art. 57 KPA does not cover.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-terminy`
+
+§ `Miesiące i kwartały` AKA `Months and quarters`
+
+-- Pierwszy i ostatni dzień miesiąca / first and last day of a month
+GIVEN `dzień` IS A DATE
+GIVETH A DATE
+`pierwszy dzień miesiąca` MEANS Date 1 (DATE_MONTH `dzień`) (DATE_YEAR `dzień`)
+
+GIVEN `dzień` IS A DATE
+GIVETH A DATE
+`ostatni dzień miesiąca` MEANS
+    Date 1 ((DATE_MONTH `dzień`) PLUS 1) (DATE_YEAR `dzień`) MINUS 1
+
+-- Pierwszy dzień miesiąca przesuniętego o n miesięcy (n może być ujemne)
+-- First day of the month n months on (n may be negative).
+GIVEN `dzień` IS A DATE
+      `liczba miesięcy` IS A NUMBER
+GIVETH A DATE
+`pierwszy dzień miesiąca przesuniętego o` MEANS
+    `add months` (`pierwszy dzień miesiąca` `dzień`) `liczba miesięcy`
+
+-- Liczba miesięcy kalendarzowych od miesiąca `od` do miesiąca `do` (0, gdy ten sam miesiąc)
+GIVEN `od` IS A DATE
+      `do` IS A DATE
+GIVETH A NUMBER
+`liczba miesięcy między` MEANS
+    ((DATE_YEAR `do`) MINUS (DATE_YEAR `od`)) TIMES 12 PLUS ((DATE_MONTH `do`) MINUS (DATE_MONTH `od`))
+
+-- Pierwszy dzień kwartału, w którym przypada dzień / first day of the calendar quarter
+GIVEN `dzień` IS A DATE
+GIVETH A DATE
+`początek kwartału` MEANS
+    Date 1 ((FLOOR (((DATE_MONTH `dzień`) MINUS 1) DIVIDED BY 3)) TIMES 3 PLUS 1) (DATE_YEAR `dzień`)
+
+-- Pierwszy dzień kwartału następującego po kwartale, w którym przypada dzień
+GIVEN `dzień` IS A DATE
+GIVETH A DATE
+`początek następnego kwartału` MEANS
+    `add months` (`początek kwartału` `dzień`) 3
+
+§ `Liczenie wstecz` AKA `Counting backwards`
+
+-- art. 16 ust. 1: «Nie wcześniej niż w terminie 2 miesięcy, jednak nie później niż w terminie
+-- miesiąca przed rozpoczęciem każdych kolejnych 12 miesięcy»
+-- Art. 57 KPA liczy terminy od zdarzenia naprzód; liczenia wstecz nie reguluje.
+-- Art. 57 KPA counts forward from an event; it does not say how to count backward.
+-- Czytamy: dzień o tyle miesięcy wcześniej, o tej samej dacie (a gdy brak takiego dnia, ostatni dzień miesiąca).
+-- Read: the day that many months earlier with the same date (else the month's last day).
+GIVEN `dzień` IS A DATE
+      `liczba miesięcy` IS A NUMBER
+GIVETH A DATE
+`dzień o tyle miesięcy wcześniej` MEANS
+    `add months` `dzień` (0 MINUS `liczba miesięcy`)
+
+-- art. 19 ust. 2: «nie później niż w terminie 10 dni kalendarzowych przed upływem miesiąca»
+-- Dni kalendarzowe wstecz od ostatniego dnia miesiąca: najpóźniejszy dzień to ostatni dzień minus 10.
+-- Calendar days back from the last day of the month: the latest day is the last day minus 10.
+GIVEN `miesiąc` IS A DATE
+      `liczba dni` IS A NUMBER
+GIVETH A DATE
+`dzień o tyle dni przed upływem miesiąca` MEANS
+    (`ostatni dzień miesiąca` `miesiąc`) MINUS `liczba dni`
+
+§ `Dni robocze` AKA `Working days`
+
+-- «dni roboczych» (art. 19 ust. 5): ustawa nie definiuje. Domyślnie poniedziałek-piątek bez świąt;
+-- przełącznik: sobota też jest dniem roboczym (rozgałęzienie F12).
+-- The Act does not define "working day": by default Monday to Friday except holidays; a switch counts Saturdays.
+GIVEN `dzień` IS A DATE
+      `święta` IS A LIST OF DATE
+      `soboty są dniami roboczymi` IS A BOOLEAN
+GIVETH A BOOLEAN
+`jest dniem roboczym` MEANS
+        NOT ((`Weekday of` `dzień`) EQUALS 0)
+    AND NOT (elem `dzień` `święta`)
+    AND (    NOT ((`Weekday of` `dzień`) EQUALS 6)
+          OR `soboty są dniami roboczymi`)
+
+-- n-ty dzień roboczy po dniu `od`; dnia `od` nie liczy się (jak w art. 57 § 1 KPA).
+-- The n-th working day after `od`; the day itself is not counted (as in art. 57 § 1 KPA).
+GIVEN `od` IS A DATE
+      `liczba dni roboczych` IS A NUMBER
+      `święta` IS A LIST OF DATE
+      `soboty są dniami roboczymi` IS A BOOLEAN
+GIVETH A DATE
+`koniec terminu w dniach roboczych` MEANS
+    IF `liczba dni roboczych` AT MOST 0
+    THEN `od`
+    ELSE IF `jest dniem roboczym` (`od` PLUS 1) `święta` `soboty są dniami roboczymi`
+         THEN `koniec terminu w dniach roboczych` (`od` PLUS 1) (`liczba dni roboczych` MINUS 1) `święta` `soboty są dniami roboczymi`
+         ELSE `koniec terminu w dniach roboczych` (`od` PLUS 1) `liczba dni roboczych` `święta` `soboty są dniami roboczymi`

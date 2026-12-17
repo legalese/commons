@@ -1,0 +1,387 @@
+-- Pojęcia: ustawa z dnia 20 lipca 2018 r. o pomocy państwa w ponoszeniu wydatków
+-- mieszkaniowych w pierwszych latach najmu mieszkania (Dz.U. 2018 poz. 1540; t.j. Dz.U. 2024 poz. 506).
+-- Nouns of the rent-support Act. Tylko DECLARE, bez reguł. Only DECLARE, no rules.
+--
+-- Nazwy są po polsku, słowami ustawy. Names are Polish, in the Act's words.
+-- The English after each `--` is the encoder's translation and has no legal standing.
+-- Pola oznaczone "wejście" są faktami podawanymi przez wywołującego: nic tu nie jest wymyślone.
+-- Fields marked "input" are facts the caller supplies: no figure here is invented.
+
+IMPORT prelude
+IMPORT daydate
+
+-- art. 2 pkt 14: trzy rodzaje gmin dla średniego wskaźnika przeliczeniowego
+DECLARE `Położenie gminy` IS ONE OF
+    `miasto będące siedzibą wojewody lub sejmiku województwa`       -- art. 2 pkt 14 lit. a
+    `pozostała gmina niesąsiadująca z takim miastem`                -- lit. b
+    `gmina sąsiadująca z takim miastem`                             -- lit. c
+
+-- art. 4 ust. 1 pkt 1 i ust. 2: status najemcy lub innej osoby z gospodarstwa
+-- Each alternative of the Act's lists is its own field (one leaf for each alternative).
+DECLARE `Status pobytowy` HAS
+    -- pierwszy człon: obywatel polski zamieszkujący w kraju / first limb: a Polish citizen resident in Poland
+    `obywatel polski`                                                              IS A BOOLEAN
+    `zamieszkuje na terytorium Rzeczypospolitej`                                   IS A BOOLEAN
+    -- lit. a: prawo pobytu lub prawo stałego pobytu, i jedno z czterech obywatelstw lub pokrewieństw
+    `ma prawo pobytu`                                                              IS A BOOLEAN
+    `ma prawo stałego pobytu`                                                      IS A BOOLEAN
+    `obywatel innego państwa członkowskiego Unii Europejskiej`                     IS A BOOLEAN
+    `obywatel państwa członkowskiego EFTA, strony umowy o EOG`                     IS A BOOLEAN
+    `obywatel Konfederacji Szwajcarskiej`                                          IS A BOOLEAN
+    `członek rodziny obywatela jednego z trzech powyższych rodzajów`               IS A BOOLEAN
+    -- lit. b
+    `przebywa na podstawie zezwolenia na pobyt czasowy z art. 127 ustawy o cudzoziemcach`   IS A BOOLEAN
+    -- lit. c: karta pobytu z adnotacją „dostęp do rynku pracy”, z trzema wyłączeniami
+    `ma kartę pobytu z adnotacją „dostęp do rynku pracy”`                          IS A BOOLEAN
+    `obywatel państwa trzeciego z zezwoleniem na pracę do 6 miesięcy`              IS A BOOLEAN
+    `obywatel państwa trzeciego przyjęty w celu studiów lub pracy sezonowej`       IS A BOOLEAN
+    `obywatel państwa trzeciego uprawniony do pracy na podstawie wizy`             IS A BOOLEAN
+    -- lit. d: dwa zezwolenia albo dokument ICT z trzema celami i limitem 90/180
+    `przebywa na podstawie zezwolenia z art. 139a ust. 1 ustawy o cudzoziemcach`   IS A BOOLEAN
+    `przebywa na podstawie zezwolenia z art. 139o ust. 1 ustawy o cudzoziemcach`   IS A BOOLEAN
+    `ma dokument pobytowy z adnotacją „ICT” wydany przez inne państwo członkowskie` IS A BOOLEAN
+    `celem pobytu jest praca jako pracownik kadry kierowniczej`                    IS A BOOLEAN
+    `celem pobytu jest praca jako specjalista`                                     IS A BOOLEAN
+    `celem pobytu jest praca jako pracownik odbywający staż w ramach przeniesienia wewnątrz przedsiębiorstwa`   IS A BOOLEAN
+    `pobyt trwa nie dłużej niż 90 dni w okresie 180 dni`                           IS A BOOLEAN
+    -- art. 4 ust. 2
+    `zezwolono na pobyt i pracę na okres nieprzekraczający 9 miesięcy`             IS A BOOLEAN
+    `przepisy o koordynacji systemów zabezpieczenia społecznego stanowią inaczej`  IS A BOOLEAN
+    `dwustronna umowa o zabezpieczeniu społecznym stanowi inaczej`                 IS A BOOLEAN
+
+-- art. 4 ust. 1 pkt 2 i 3 oraz ust. 10: co osoba ma w danej chwili
+-- A snapshot: the caller applies it on the day of the application (pkt 3) or at any day of the period (pkt 2).
+DECLARE `Sytuacja mieszkaniowa` HAS
+    `właściciel lub współwłaściciel budynku mieszkalnego jednorodzinnego`          IS A BOOLEAN   -- lit. a
+    `właściciel lub współwłaściciel lokalu mieszkalnego`                           IS A BOOLEAN   -- lit. a
+    `przysługuje w całości spółdzielcze własnościowe prawo do lokalu mieszkalnego lub domu jednorodzinnego`   IS A BOOLEAN   -- lit. b
+    `przysługuje w części spółdzielcze własnościowe prawo do lokalu mieszkalnego lub domu jednorodzinnego`    IS A BOOLEAN   -- lit. b
+    `właściciel lub współwłaściciel budynku, w którym jego udział po zniesieniu współwłasności obejmowałby lokal mieszkalny`   IS A BOOLEAN   -- lit. c
+    `najemca lokalu mieszkalnego z mieszkaniowego zasobu gminy`                    IS A BOOLEAN   -- lit. d
+    `ten lokal to mieszkanie utworzone z finansowaniem zwrotnym, w związku z najmem którego stosuje się dopłaty`   IS A BOOLEAN   -- wyjątek w lit. d i e
+    `najemca innego lokalu utworzonego z finansowaniem zwrotnym lub kredytem BGK z wniosku do 30 września 2009 r.` IS A BOOLEAN   -- lit. e
+    `przysługuje spółdzielcze lokatorskie prawo do lokalu mieszkalnego lub domu jednorodzinnego`   IS A BOOLEAN   -- lit. f
+    -- ust. 10: ułamkowa część nabyta w okresie stosowania dopłat w drodze spadku
+    `współwłasność w częściach ułamkowych nabyta w okresie stosowania dopłat w drodze spadku`      IS A BOOLEAN
+    `ułamkowa część spółdzielczego własnościowego prawa uzyskana w okresie stosowania dopłat w drodze spadku`   IS A BOOLEAN
+    -- Wyjątki z ust. 10 i z lit. d i e dotyczą jednego tytułu: odziedziczonej ułamkowej części albo mieszkania, w związku z którego najmem stosuje się dopłaty.
+    -- Czterech poniższych pól nie ma w pierwotnej wersji. Każde mówi, czy osoba ma DRUGI tytuł tego samego rodzaju, którego wyjątek nie obejmuje (NOTES.md, F39);
+    -- nie mają wartości domyślnych, więc każdy fakt podaje je jawnie (FALSE: nie ma drugiego tytułu). TRUE ma sens tylko tam, gdzie pole wyjątku powyżej jest też TRUE.
+    -- The exceptions of ust. 10 and of lit. d and e concern ONE holding: the inherited fractional share, or the flat the dopłaty are for.
+    -- A second holding of the same kind is not excepted. These four fields say whether there is one. They carry no default: every fact states them
+    -- (FALSE: there is no second holding). TRUE only makes sense where the matching exception field above is also TRUE (NOTES.md, fork F39).
+    `ma też własność lub współwłasność inną niż odziedziczona ułamkowa część (lit. a)`                 IS A BOOLEAN
+    `ma też spółdzielcze własnościowe prawo inne niż odziedziczona ułamkowa część (lit. b)`            IS A BOOLEAN
+    `jest też najemcą innego lokalu z zasobu gminy niż ten, w związku z którego najmem stosuje się dopłaty (lit. d)`   IS A BOOLEAN
+    `jest też najemcą innego lokalu z lit. e niż ten, w związku z którego najmem stosuje się dopłaty (lit. e)`         IS A BOOLEAN
+
+-- art. 5 ust. 2-6 oraz art. 2 pkt 15 i 16: jedno źródło dochodu jednej osoby
+-- One source of income of one person (kwoty w złotych).
+DECLARE `Źródło dochodu` HAS
+    `dochód z tego źródła w roku odniesienia`                  IS A NUMBER    -- input: "dochód" as in the Family Benefits Act
+    `uzyskany po raz pierwszy w roku odniesienia`              IS A BOOLEAN   -- art. 5 ust. 4
+    `liczba miesięcy uzyskiwania w roku odniesienia`           IS A NUMBER    -- art. 5 ust. 4
+    `utracony przed dniem złożenia wniosku`                    IS A BOOLEAN   -- art. 5 ust. 3
+    `uzyskany po roku odniesienia`                             IS A BOOLEAN   -- art. 5 ust. 5
+    `dochód za miesiąc następujący po miesiącu uzyskania`      IS A NUMBER    -- art. 5 ust. 5
+    `uzyskiwany w miesiącu złożenia wniosku`                   IS A BOOLEAN   -- art. 5 ust. 4 i 5
+    `z działalności opodatkowanej zryczałtowanym podatkiem`    IS A BOOLEAN   -- art. 5 ust. 6
+    `dochód roczny z obwieszczenia ministra do spraw rodziny`  IS A NUMBER    -- art. 5 ust. 6; input
+    `są to udzielone dopłaty`                                  IS A BOOLEAN   -- art. 16 ust. 8: dopłat nie wlicza się do dochodu
+
+DECLARE Osoba AKA Person HAS
+    `status pobytowy`                                          IS A `Status pobytowy`
+    `sytuacja mieszkaniowa w okresie uzyskiwania dopłat`       IS A `Sytuacja mieszkaniowa`
+    `sytuacja mieszkaniowa w dniu złożenia wniosku`            IS A `Sytuacja mieszkaniowa`
+    `źródła dochodu`                                           IS A LIST OF `Źródło dochodu`
+    `złożono zobowiązanie z art. 4 ust. 3`                     IS A BOOLEAN   -- do rozwiązania umowy lub zrzeczenia się prawa i opróżnienia lokalu
+
+-- art. 2 pkt 5: gospodarstwo domowe = najemca, ewentualnie z osobami stale z nim zamieszkującymi
+DECLARE `Gospodarstwo domowe` AKA Household HAS
+    `najemca`                                                  IS A Osoba
+    `pozostałe osoby stale zamieszkujące z najemcą`            IS A LIST OF Osoba
+
+-- art. 6 ust. 2: dwa sposoby ustalenia dnia zakończenia inwestycji
+DECLARE `Tryb zakończenia inwestycji` IS ONE OF
+    `zawiadomienie lub pozwolenie na użytkowanie (art. 54 ust. 1 lub art. 55 Prawa budowlanego)`   -- pkt 1
+    `protokół odbioru końcowego robót (art. 3 pkt 13 Prawa budowlanego)`                           -- pkt 2
+
+-- art. 6: mieszkanie i inwestycja
+DECLARE Mieszkanie AKA Flat HAS
+    `służy zaspokojeniu własnych potrzeb mieszkaniowych najemcy i osób z gospodarstwa`   IS A BOOLEAN   -- art. 6 ust. 1 pkt 1
+    `dzień pierwszego zasiedlenia`                             IS A DATE      -- art. 2 pkt 11
+    `tryb zakończenia inwestycji`                              IS A `Tryb zakończenia inwestycji`
+    `dzień, w którym można przystąpić do użytkowania budynku`  IS A DATE      -- art. 6 ust. 2 pkt 1
+    `dzień zakończenia robót w protokole odbioru końcowego`    IS A DATE      -- art. 6 ust. 2 pkt 2
+    `położone na terytorium Rzeczypospolitej`                  IS A BOOLEAN   -- art. 6 ust. 1 pkt 3
+    `wchodzi w skład mieszkaniowego zasobu gminy`              IS A BOOLEAN   -- art. 6 ust. 1 pkt 4
+    `utworzone z finansowaniem zwrotnym z ustawy o społecznych formach rozwoju mieszkalnictwa`   IS A BOOLEAN   -- art. 6 ust. 1 pkt 4
+    `wniesione jako wkład niepieniężny do spółki („lokal za grunt”)`   IS A BOOLEAN   -- art. 7b pkt 1
+    `wynajmowane przez społeczną agencję najmu (SAN)`          IS A BOOLEAN   -- art. 7b pkt 2
+    `dzień zawarcia umowy z art. 12 ust. 3 ustawy „lokal za grunt”`            IS A MAYBE DATE   -- art. 9 ust. 1a
+    `dzień zawarcia pierwszej umowy dzierżawy między właścicielem a SAN`       IS A MAYBE DATE   -- art. 9 ust. 1b pkt 1
+    `dzień zawarcia pierwszej umowy najmu lokalu będącego własnością SAN`      IS A MAYBE DATE   -- art. 9 ust. 1b pkt 2
+    `nabór wniosków przeprowadzono na warunkach określonych przez gminę lub spółkę gminną`   IS A BOOLEAN   -- art. 31 ust. 2
+    `powierzchnia użytkowa w m2`                               IS A NUMBER    -- art. 2 pkt 12; input
+    `położenie gminy`                                          IS A `Położenie gminy`
+
+-- art. 7 ust. 1: co musi określać umowa inwestora z gminą (pkt 6 uchylony)
+DECLARE `Umowa inwestora z gminą` HAS
+    `określa strukturę mieszkań`                               IS A BOOLEAN   -- pkt 1
+    `określa wykończenie mieszkań`                             IS A BOOLEAN
+    `określa dostępność mieszkań i budynku dla osób niepełnosprawnych`   IS A BOOLEAN
+    `określa sposób zagospodarowania powierzchni wspólnych`    IS A BOOLEAN
+    `określa minimalny miesięczny dochód gospodarstwa jako warunek zdolności czynszowej`   IS A BOOLEAN   -- pkt 2 lit. a
+    `określa minimalną obowiązkową kaucję jako warunek zdolności czynszowej`               IS A BOOLEAN   -- pkt 2 lit. b
+    `określa planowaną liczbę mieszkań`                        IS A BOOLEAN   -- pkt 3
+    `określa przewidywaną powierzchnię użytkową mieszkań`      IS A BOOLEAN
+    `inwestycja rozpoczęta lub zakończona przed zawarciem umowy`           IS A BOOLEAN
+    `określa liczbę i powierzchnię użytkową mieszkań (inwestycja rozpoczęta lub zakończona)`   IS A BOOLEAN
+    `nabór przeprowadzono przed zawarciem umowy`               IS A BOOLEAN   -- pkt 4
+    `określa planowany początek naboru (rok i kwartał)`        IS A BOOLEAN
+    `określa planowany koniec naboru (rok i kwartał)`          IS A BOOLEAN
+    `określa planowany termin pierwszego zasiedlenia (rok i kwartał)`      IS A BOOLEAN   -- pkt 5
+    `określa zasady wyboru kolejnego najemcy`                  IS A BOOLEAN   -- pkt 7
+    `wszystkie planowane mieszkania wskazano jako przewidziane do wynajęcia przez gminę`   IS A BOOLEAN   -- ust. 2
+
+-- art. 12 ust. 5: co określa umowa w sprawie stosowania dopłat (Bank i gmina)
+DECLARE `Umowa w sprawie stosowania dopłat` HAS
+    `określa planowany okres dopłatowy zgodnie z wnioskiem`                       IS A BOOLEAN   -- pkt 1
+    `zobowiązuje Bank do wypłaty gminie środków według wniosków o wypłatę`        IS A BOOLEAN   -- pkt 2
+    `określa tryb i terminy wniosków o wypłatę, przekazania środków i ich zwrotu`  IS A BOOLEAN   -- pkt 3
+    `określa uprawnienia Banku do kontroli wydatkowania środków`                  IS A BOOLEAN   -- pkt 4
+    `określa obowiązki informacyjne Banku i gminy`                                IS A BOOLEAN   -- pkt 5
+    `określa zakres danych w ewidencji z art. 20`                                 IS A BOOLEAN   -- pkt 6
+
+-- art. 14 ust. 1-3 i 5: wniosek najemcy i załączniki
+DECLARE `Wniosek najemcy o dopłaty` HAS
+    `jest pisemny`                                                                IS A BOOLEAN   -- ust. 1
+    `złożono w urzędzie gminy lub miasta właściwym ze względu na położenie mieszkania`   IS A BOOLEAN   -- ust. 1
+    `najemcą są małżonkowie`                                                      IS A BOOLEAN   -- ust. 2
+    `wniosek złożył jeden z małżonków`                                            IS A BOOLEAN   -- ust. 2
+    `dołączono kopię umowy najmu, podnajmu albo umowy zobowiązującej do zawarcia umowy najmu`   IS A BOOLEAN   -- ust. 3 pkt 1
+    `dołączono oświadczenie o liczbie osób w gospodarstwie`                       IS A BOOLEAN   -- pkt 2
+    `dołączono oświadczenie o dochodach z wyodrębnieniem osób, utraconych i uzyskanych`   IS A BOOLEAN   -- pkt 3
+    `dołączono oświadczenie o spełnieniu warunku z art. 4 ust. 1 pkt 3`            IS A BOOLEAN   -- pkt 4
+    `zachodzi przypadek z art. 4 ust. 3`                                          IS A BOOLEAN
+    `dołączono zobowiązanie z art. 4 ust. 3`                                      IS A BOOLEAN   -- pkt 5
+    `zachodzi przypadek z art. 9 ust. 3`                                          IS A BOOLEAN
+    `dołączono oświadczenie o wcześniejszym stosowaniu dopłat wobec najemcy`      IS A BOOLEAN   -- pkt 6
+    `zachodzi przypadek z art. 9 ust. 4`                                          IS A BOOLEAN
+    `dołączono oświadczenie o wcześniejszym stosowaniu dopłat wobec osoby z gospodarstwa`   IS A BOOLEAN   -- pkt 7
+    `zachodzi przypadek z art. 18 ust. 1`                                         IS A BOOLEAN
+    `dołączono oświadczenie o stosowaniu dopłat wobec zmarłego najemcy`           IS A BOOLEAN   -- pkt 8
+    `oświadczenia zawierają klauzulę o odpowiedzialności karnej`                  IS A BOOLEAN   -- ust. 5
+
+-- art. 8 ust. 2: trzynaście kryteriów pierwszeństwa do wyboru przez radę gminy
+DECLARE `Kryterium pierwszeństwa` IS ONE OF
+    `względnie niski dochód w grupie ubiegających się`         -- pkt 1
+    `co najmniej jedno dziecko w gospodarstwie`                -- pkt 2
+    `żadna osoba nie była i nie jest właścicielem ani nie miała prawa spółdzielczego`   -- pkt 3
+    `zmiana miejsca zamieszkania w celu pracy lub nauki`       -- pkt 4
+    `wcześniejszy wniosek w tej miejscowości bez zawarcia umowy z braku mieszkań`   -- pkt 5
+    `najemca lokalu komunalnego zobowiązuje się rozwiązać umowę w miesiąc`          -- pkt 6
+    `status repatrianta`                                       -- pkt 7
+    `najemca ukończył 65 lat`                                  -- pkt 8
+    `osoba do 16. roku życia z orzeczeniem o niepełnosprawności`    -- pkt 9
+    `osoba powyżej 16. roku życia z orzeczeniem o znacznym lub umiarkowanym stopniu niepełnosprawności`   -- pkt 10
+    `Karta Polaka`                                             -- pkt 11
+    `utrata budynku lub lokalu wskutek działania żywiołu lub katastrofy budowlanej`   -- pkt 12
+    `nieruchomość podlegająca wywłaszczeniu`                   -- pkt 13
+    `książeczka mieszkaniowa wystawiona do 23 października 1990 r.`                   -- art. 7a
+
+-- Fakty o gospodarstwie, od których zależy ocena punktowa: jedno pole na kryterium (art. 8 ust. 2 i art. 7a)
+-- Facts for scoring: one field for each criterion. The Act names no day at which they are assessed (fork F11).
+DECLARE `Cechy gospodarstwa do oceny punktowej` HAS
+    `dochód względnie niski w grupie ubiegających się`         IS A BOOLEAN
+    `co najmniej jedno dziecko w gospodarstwie`                IS A BOOLEAN
+    `żadna osoba nie była i nie jest właścicielem ani nie miała prawa spółdzielczego`   IS A BOOLEAN
+    `zmiana miejsca zamieszkania w celu pracy lub nauki`       IS A BOOLEAN
+    `wcześniejszy wniosek w tej miejscowości bez umowy z braku mieszkań`   IS A BOOLEAN
+    `najemca lokalu komunalnego zobowiązuje się rozwiązać umowę w miesiąc` IS A BOOLEAN
+    `osoba ze statusem repatrianta`                            IS A BOOLEAN
+    `najemca ukończył 65 lat`                                  IS A BOOLEAN
+    `osoba do 16. roku życia z orzeczeniem o niepełnosprawności`    IS A BOOLEAN
+    `osoba powyżej 16. roku życia z orzeczeniem o znacznym lub umiarkowanym stopniu niepełnosprawności`   IS A BOOLEAN
+    `osoba posiada Kartę Polaka`                               IS A BOOLEAN
+    `najemca utracił budynek lub lokal wskutek żywiołu lub katastrofy budowlanej`   IS A BOOLEAN
+    `osoba jest właścicielem nieruchomości podlegającej wywłaszczeniu`              IS A BOOLEAN
+    `książeczka mieszkaniowa wystawiona do 23 października 1990 r.`                 IS A BOOLEAN
+
+-- Uchwała rady gminy (art. 8 ust. 1 i 3) jako dane wejściowe: nic tu nie jest narzucone przez ustawę
+DECLARE `Uchwała rady gminy` HAS
+    `wybrane kryteria pierwszeństwa`                           IS A LIST OF `Kryterium pierwszeństwa`
+    `kryteria bezwzględnie obowiązujące`                       IS A LIST OF `Kryterium pierwszeństwa`
+    `maksymalny miesięczny dochód gospodarstwa z art. 7 ust. 1 pkt 2`   IS A MAYBE NUMBER
+    `maksymalna obowiązkowa kaucja z art. 7 ust. 1 pkt 2`      IS A MAYBE NUMBER
+
+-- art. 2 pkt 14: wskaźnik ogłaszany w dwóch ostatnich okresach, osobno dla siedziby wojewody lub sejmiku i dla pozostałych gmin
+-- (wartości ogłasza organ wskazany w ustawie o ochronie praw lokatorów; tu są wejściem)
+DECLARE `Ogłoszone wskaźniki kosztu odtworzenia` HAS
+    `dla siedziby wojewody lub sejmiku w przedostatnim okresie`   IS A NUMBER
+    `dla siedziby wojewody lub sejmiku w ostatnim okresie`        IS A NUMBER
+    `dla pozostałych gmin w przedostatnim okresie`                IS A NUMBER
+    `dla pozostałych gmin w ostatnim okresie`                     IS A NUMBER
+
+-- Dochody, kwoty, liczby ogłaszane: wejścia / published figures are inputs
+DECLARE `Wskaźniki ogłoszone` HAS
+    `przeciętne wynagrodzenie w gospodarce narodowej ostatnio ogłoszone przez Prezesa GUS`   IS A NUMBER   -- art. 5 ust. 1
+    `współczynnik dopłaty obowiązujący na obszarze`            IS A NUMBER   -- art. 10 ust. 1 i 3: 1,8 % albo wyższy z rozporządzenia
+    `średni wskaźnik przeliczeniowy w dniu złożenia wniosku`   IS A NUMBER   -- art. 10 ust. 1; art. 2 pkt 14
+
+-- Oświadczenie o gospodarstwie: wejście do art. 16 ust. 9
+DECLARE `Decyzja w sprawie dopłat` HAS
+    `miesięczna wysokość dopłaty`                              IS A NUMBER
+    `obniżona na podstawie art. 10 ust. 4`                     IS A BOOLEAN
+    `liczba osób w gospodarstwie, od której liczono dopłatę`   IS A NUMBER
+    `stawka czynszu za 1 m2 powierzchni użytkowej przy ostatniej weryfikacji`   IS A NUMBER
+
+-- Skutek corocznej weryfikacji (art. 16 ust. 9)
+DECLARE `Wynik weryfikacji` IS ONE OF
+    `pozbawienie prawa do dopłat`                                          -- ust. 9 pkt 1
+    `zmiana wysokości dopłaty z powodu zmiany liczby osób`                 -- ust. 9 pkt 2 lit. a
+    `obniżenie dopłaty o nadwyżkę`                                         -- ust. 9 pkt 2 lit. b
+    `przywrócenie pełnej dopłaty po ustaniu nadwyżki`                      -- wykładnia: art. 16 ust. 9 pkt 2 lit. a rozszerzony (Z1)
+    `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości`    -- ust. 9 pkt 3
+
+-- art. 24: kto jest "inwestorem" w przepisach, do których odsyła art. 24
+DECLARE `Rola wynajmującego` IS ONE OF
+    `inwestor realizujący inwestycję`                                                         -- art. 7 ust. 1
+    `nabywca mieszkania od inwestora z przeznaczeniem na wynajem`                              -- art. 24 ust. 1
+    `podmiot wynajmujący mieszkanie na podstawie umowy w sprawie wynajmu mieszkań zawartej z inwestorem`   -- art. 24 ust. 1
+    `wynajmujący lokal wniesiony jako wkład niepieniężny do spółki („lokal za grunt”)`          -- art. 24 ust. 2 pkt 1
+    `społeczna agencja najmu (SAN)`                                                            -- art. 24 ust. 2 pkt 2
+
+-- art. 23: kto dokonuje czynności gminy z art. 7 ust. 1, art. 11 i art. 13 ust. 1
+DECLARE `Kto dokonuje czynności gminy` IS ONE OF
+    `gmina`
+    `spółka gminna`
+
+-- Co się stało z wypłatą: fakty do rozstrzygnięcia, czy wypłata jest wstrzymana (art. 4 ust. 4-7, art. 15 ust. 6-9, art. 16 ust. 5)
+DECLARE `Przebieg wypłaty` HAS
+    -- art. 4 ust. 3 i 4
+    `zobowiązanie z art. 4 ust. 3 było wymagane`                             IS A BOOLEAN
+    `pierwszy miesiąc uzyskiwania dopłat na podstawie wniosku`               IS A DATE
+    `dzień poinformowania organu o opróżnieniu lokalu`                        IS A MAYBE DATE
+    -- art. 16 ust. 4 i 5
+    `ostatni dzień terminu wyznaczonego w wezwaniu z art. 16 ust. 4`          IS A MAYBE DATE
+    `dzień złożenia oświadczeń rocznych`                                       IS A MAYBE DATE
+    -- art. 15 ust. 6, 8 i 9
+    `dzień stwierdzenia fałszywych oświadczeń w wyniku wznowienia postępowania`   IS A MAYBE DATE
+    `dzień wyegzekwowania nienależnie pobranych kwot`                          IS A MAYBE DATE
+
+-- Sprawa najemcy w dniu wniosku: wejście do odpowiedzi „czy dopłaty mogą zostać udzielone”
+DECLARE `Sprawa o dopłaty` AKA `Application for dopłaty` HAS
+    `gospodarstwo domowe`                                       IS A `Gospodarstwo domowe`
+    `mieszkanie`                                                IS A Mieszkanie
+    `umowa inwestora z gminą`                                   IS A `Umowa inwestora z gminą`
+    `zawarto umowę z art. 7 ust. 1 w związku z inwestycją`      IS A BOOLEAN
+    `przeciętne wynagrodzenie ostatnio ogłoszone przez Prezesa GUS`   IS A NUMBER
+    `najemca jest stroną umowy najmu mieszkania`                IS A BOOLEAN
+    `najemca jest stroną umowy podnajmu mieszkania`             IS A BOOLEAN
+    `najemca podnajmuje mieszkanie lub jego część`              IS A BOOLEAN
+
+-- art. 30 ust. 1: wstępne kwoty zapotrzebowania z wniosku gminy, rok po roku (mln zł)
+DECLARE `Zapotrzebowanie na rok` HAS
+    `rok`                                                          IS A NUMBER
+    `wstępna kwota zapotrzebowania z wniosku gminy w mln zł`        IS A NUMBER
+    `suma wstępnych kwot z już zawartych umów na ten rok w mln zł`  IS A NUMBER
+
+-- art. 19 ust. 3: co zawiera wniosek gminy o wypłatę dopłat
+DECLARE `Wniosek o wypłatę dopłat` HAS
+    `wskazuje najemców oraz pozostałe osoby z ich gospodarstw domowych`         IS A BOOLEAN   -- pkt 1
+    `podaje powierzchnię użytkową poszczególnych mieszkań`                       IS A BOOLEAN   -- pkt 2
+    `podaje wysokość dopłaty należnej poszczególnym najemcom`                    IS A BOOLEAN   -- pkt 3
+    `podaje prognozowaną wysokość dopłat do końca okresu wypłaty`               IS A BOOLEAN   -- pkt 4
+
+-- art. 15 ust. 5, art. 16 ust. 12, art. 17 ust. 5: o których decyzjach ustawa mówi, że odwołanie nie wstrzymuje wykonania
+DECLARE `Rodzaj decyzji` IS ONE OF
+    `decyzja w sprawie dopłat`                                   -- art. 15 ust. 1
+    `decyzja o pozbawieniu prawa do dopłat lub o zmianie wysokości po weryfikacji`   -- art. 16 ust. 9 pkt 1 i 2
+    `decyzja zmieniająca po podwyżce czynszu`                     -- art. 16 ust. 9a
+    `decyzja o pozbawieniu prawa do dopłat z art. 17 ust. 2`      -- art. 17 ust. 2
+
+-- Podmioty i czynności dla reguł regulatywnych / actors and acts
+-- Nazwy inne niż w ustawie o petycjach, której moduły są tu skopiowane / names differ from the copied Petitions Act modules
+DECLARE Uczestnik AKA Participant IS ONE OF
+    `najemca`                                                   -- the tenant
+    `organ właściwy`                                            -- wójt, burmistrz, prezydent miasta (art. 2 pkt 10)
+    `gmina`                                                     -- the gmina, as party to contracts and payer
+    `Bank Gospodarstwa Krajowego`                               -- the Bank (art. 4 ust. 1 pkt 2 lit. e)
+    `inwestor`                                                  -- the investor (and, by art. 24, later lessors)
+    `organy podatkowe, emerytalno-rentowe i rejestry publiczne` -- art. 14 ust. 8
+    `minister właściwy do spraw budownictwa`                    -- art. 34
+
+DECLARE `Działanie w sprawie dopłat` AKA `Action under the Act` IS ONE OF
+    -- gmina, inwestor, Bank: nabór, lista, umowy (art. 11-13)
+    `przeprowadzić nabór wniosków`
+    `sporządzić listę najemców`
+    `przekazać inwestorowi listę najemców`
+    `wystąpić do Banku o umowę w sprawie stosowania dopłat`
+    `rozpatrzyć wniosek gminy w kolejności wpływu`
+    `zawrzeć umowę w sprawie stosowania dopłat`
+    `zawrzeć umowy najmu według listy najemców`
+    `zawrzeć umowy podnajmu według listy najemców`
+    `zawrzeć umowy najmu z najemcami spoza listy`
+    `zawrzeć umowę najmu z kolejnym najemcą według zasad z umowy z gminą`
+    `uzupełnić wniosek do Banku`
+    `poinformować gminę o pozostawieniu wniosku bez rozpatrzenia`
+    -- organ właściwy i najemca: wniosek, decyzja (art. 14-15)
+    `wydać decyzję w sprawie dopłat`
+    `przesłać decyzję inwestorowi`
+    `wezwać najemcę do przedstawienia zaświadczeń`
+    `przekazać informacje organowi właściwemu`
+    `skorygować miesięczne należności z umowy najmu`
+    `skorygować miesięczne należności z umowy podnajmu`
+    `poinformować gminę o zmianie stawki czynszu`
+    -- art. 4 ust. 3-6
+    `poinformować organ o opróżnieniu lokalu i rozwiązaniu umowy lub zrzeczeniu się prawa`
+    `poinformować inwestora o wstrzymaniu wypłaty dopłat`
+    -- art. 16: coroczna weryfikacja
+    `złożyć roczne oświadczenia`                         HAS `dzień złożenia` IS A DATE
+    `wezwać najemcę do złożenia oświadczeń`              HAS `dzień doręczenia` IS A DATE, `liczba dni wyznaczona na złożenie` IS A NUMBER
+    `złożyć oświadczenia po wezwaniu`                    HAS `dzień złożenia` IS A DATE
+    `zweryfikować spełnianie warunku z art. 5 ust. 1`
+    `wydać decyzję zmieniającą po podwyżce czynszu`
+    `doręczyć najemcy informację o dalszym stosowaniu dopłat`
+    -- art. 17: czynność prawna najemcy; zwrot
+    `poinformować organ o czynności z art. 17 ust. 1`
+    `wydać decyzję o pozbawieniu prawa do dopłat`
+    `wydać decyzję o pozbawieniu prawa do dopłat ze zobowiązaniem do zwrotu`
+    `zwrócić środki wraz z odsetkami`
+    `podnająć mieszkanie lub jego część`
+    `wpłacić środki na rachunek Funduszu Dopłat`
+    -- art. 19-22: wypłata
+    `złożyć wniosek o wypłatę dopłat`
+    `wypłacić gminie środki`                              HAS `dzień otrzymania przez gminę` IS A DATE
+    `wpłacić dopłaty na rachunek inwestora`
+    `prowadzić ewidencję najemców`
+    `ogłosić wskaźniki i listę gmin w Biuletynie Informacji Publicznej`
+    `ogłosić w Biuletynie Informacji Publicznej aktualne limity kwalifikacji i wznowienie przyjmowania wniosków`
+    `poinformować ministrów o wsparciu`
+    `przedstawić Radzie Ministrów informację`
+    -- art. 30 i 32
+    `ogłosić wstrzymanie zawierania nowych umów`
+    `ogłosić uruchomienie mechanizmu korygującego`
+    `przekazać informację o wstrzymaniu ministrowi i gminom`
+
+-- Rozgałęzienia wykładni / forks of interpretation.
+-- Każde pole to miejsce, gdzie tekst można czytać dwojako; patrz NOTES.md, rejestr rozgałęzień.
+-- TRUE oznacza wykładnię opisaną w nazwie pola. Rejestr rozgałęzień w NOTES.md mówi, która wartość jest czytaniem przyjętym.
+-- TRUE means the reading the field's name describes; the fork register in NOTES.md says which value is the reading taken.
+DECLARE `Wykładnia dopłat` AKA `Reading of the Act` HAS
+    `art. 4 ust. 9 rozciąga na pozostałe osoby także ust. 1 pkt 1`                          IS A BOOLEAN
+    `dla wniosków od stycznia do lipca rokiem odniesienia jest ostatni pełny rok kalendarzowy`  IS A BOOLEAN
+    `ostatni dzień okna z art. 16 ust. 1 przypada na dzień poprzedzający odpowiadający dzień`  IS A BOOLEAN
+    `okresy z art. 9 ust. 1 i 2 obejmują miesiąc, od którego się je liczy`                   IS A BOOLEAN
+    `soboty są dniami roboczymi w art. 19 ust. 5`                                           IS A BOOLEAN
+    `po obniżeniu z art. 10 ust. 4 dopłata wraca do pełnej wysokości, gdy dochód znów mieści się w limicie`   IS A BOOLEAN
+    `po niezłożeniu oświadczeń wypłata wraca na zasadzie art. 4 ust. 6`                    IS A BOOLEAN
+    `art. 15 ust. 11 obejmuje także wygaśnięcie umowy`                                     IS A BOOLEAN
+    `art. 18 obejmuje także następców z art. 691 Kodeksu cywilnego`                        IS A BOOLEAN
+    `art. 15a wiąże także podmioty z art. 24`                                              IS A BOOLEAN
+    `dniem wejścia w życie ustawy w art. 31 jest 25 sierpnia 2018 r.`                      IS A BOOLEAN
+    `do pierwszego zasiedlenia przed wejściem ustawy w życie stosuje się także art. 6 ust. 1 pkt 2`   IS A BOOLEAN
+    -- F37 (dodane po recenzji): TRUE = dawne czytanie, FALSE (domyślne) = czytanie przyjęte; patrz NOTES.md.
+    -- F37 (added after review): TRUE = the earlier reading; FALSE, the default, = the reading taken. See NOTES.md.
+    `art. 31 ust. 3 wyłącza z dopłat mieszkanie z finansowaniem zwrotnym zasiedlone przed wejściem ustawy w życie`   IS A BOOLEAN

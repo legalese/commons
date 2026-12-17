@@ -1,0 +1,111 @@
+-- Znaleziska Z1-Z5 analizy Nomystria ustawy o dopłatach (DU/2018/1540) jako scenariusze.
+-- Findings Z1-Z5 of Nomystria's analysis of this Act, as runnable scenarios.
+-- Źródło znalezisk: analiza z 2026-12-08, Nomystria (github.com/michalasobczak/nomystria-polskie-prawo-lean), CC BY 4.0.
+-- Znaleziska nie są nasze. Tu sprawdzamy, co z tekstu ustawy wynika w scenariuszu, który opisują; werdykty (zgoda, niezgoda, nie wiadomo)
+-- są w NOTES.md. Kwoty to wymyślone wejścia testowe.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pet-terminy`
+IMPORT `dop-pojecia`
+IMPORT `dop-liczenie`
+IMPORT `dop-dochod`
+IMPORT `dop-wysokosc`
+IMPORT `dop-okres`
+IMPORT `dop-wstrzymanie`
+IMPORT `dop-weryfikacja`
+IMPORT `dop-przyklady`
+
+§ `Z1 — obniżona dopłata nie wraca` AKA `Z1: a reduced dopłata does not return`
+
+-- Dwuosobowe gospodarstwo; przeciętne wynagrodzenie (wejście) 8000, limit 11 200 zł miesięcznie. Dopłata z art. 10 ust. 1: 6000 x 35 x 1,8 % / 12 = 315.
+`gospodarstwo Z1, rok N` MEANS `Gospodarstwo domowe` WITH
+    `najemca`                                          IS `osoba wzorcowa`
+    `pozostałe osoby stale zamieszkujące z najemcą`    IS LIST (`osoba wzorcowa` BUT WITH `źródła dochodu` IS LIST (`źródło zwykłe` BUT WITH `dochód z tego źródła w roku odniesienia` IS 39600))
+
+-- W roku N+1 drugi dochód spada do 24 000 zł rocznie (2000 miesięcznie): dochód 10 000 zł miesięcznie, poniżej limitu; liczba osób ta sama
+`gospodarstwo Z1, rok N+1` MEANS `Gospodarstwo domowe` WITH
+    `najemca`                                          IS `osoba wzorcowa`
+    `pozostałe osoby stale zamieszkujące z najemcą`    IS LIST (`osoba wzorcowa` BUT WITH `źródła dochodu` IS LIST (`źródło zwykłe` BUT WITH `dochód z tego źródła w roku odniesienia` IS 24000))
+
+`dopłata z art. 10 ust. 1 dla dwóch osób` MEANS `miesięczna wysokość dopłaty` 6000 (`powierzchnia normatywna` 2 50) 0.018
+
+#ASSERT `dopłata z art. 10 ust. 1 dla dwóch osób` EQUALS 315
+-- rok N: dochód 11 300, nadwyżka 100 (mniej niż dopłata, różnica 215 ≥ 25): obniżenie według art. 10 ust. 4 do 215
+#ASSERT `średni miesięczny dochód gospodarstwa domowego` `gospodarstwo Z1, rok N` EQUALS 11300
+#ASSERT NOT (`dochód mieści się w limicie` `gospodarstwo Z1, rok N` 8000)
+#ASSERT `nadwyżka dochodu ponad limit` `gospodarstwo Z1, rok N` 8000 EQUALS 100
+#ASSERT `wynik weryfikacji` FALSE 100 315 FALSE FALSE `wykładnia przyjęta` EQUALS `obniżenie dopłaty o nadwyżkę`
+#ASSERT `wysokość dopłaty po weryfikacji` `obniżenie dopłaty o nadwyżkę` 315 315 100 FALSE EQUALS 215
+-- rok N+1: dochód 10 000, w limicie, bez zmiany liczby osób
+#ASSERT `średni miesięczny dochód gospodarstwa domowego` `gospodarstwo Z1, rok N+1` EQUALS 10000
+#ASSERT `dochód mieści się w limicie` `gospodarstwo Z1, rok N+1` 8000
+-- dosłownie: pkt 3: «informuje najemcę o stosowaniu dopłat […] w miesięcznej wysokości wynikającej z dotychczasowej decyzji»: zostaje 215
+#ASSERT `wynik weryfikacji` TRUE 0 315 FALSE TRUE `wykładnia przyjęta` EQUALS `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości`
+#ASSERT `wysokość dopłaty po weryfikacji` `informacja o dalszym stosowaniu dopłat w dotychczasowej wysokości` 215 315 0 FALSE EQUALS 215
+-- z przełącznikiem F21 (czytanie pkt 2 lit. a szeroko; Nomystria proponuje zmianę tekstu): wraca 315
+#ASSERT `wysokość dopłaty po weryfikacji` (`wynik weryfikacji` TRUE 0 315 FALSE TRUE (`wykładnia przyjęta` BUT WITH `po obniżeniu z art. 10 ust. 4 dopłata wraca do pełnej wysokości, gdy dochód znów mieści się w limicie` IS TRUE)) 215 315 0 FALSE EQUALS 315
+-- porównanie z gospodarstwem, które w roku N przekroczyło limit mocniej (nadwyżka 400 > 315): traci prawo (pkt 1 lit. a)
+#ASSERT `wynik weryfikacji` FALSE 400 315 FALSE FALSE `wykładnia przyjęta` EQUALS `pozbawienie prawa do dopłat`
+-- art. 9 ust. 3: prawo ponownego ubiegania się daje deprywacja z art. 16 ust. 9 pkt 1 (po 60 miesiącach), a nie obniżenie z art. 10 ust. 4
+#ASSERT `przysługuje prawo ponownego ubiegania się` 60 TRUE FALSE FALSE
+-- (to samo dla gospodarstwa z samym obniżeniem i dla pozbawienia prawa z art. 17 ust. 2: flaga pkt 1 dotyczy tylko art. 16 ust. 9 pkt 1)
+#ASSERT NOT (`przysługuje prawo ponownego ubiegania się` 60 FALSE FALSE FALSE)
+-- rozwiązanie albo wygaśnięcie umowy, i krótszy okres z art. 9 ust. 1-1b, otwierają tę drogę; 15 lat już wykorzystanych: nie
+#ASSERT `przysługuje prawo ponownego ubiegania się` 60 FALSE TRUE FALSE
+#ASSERT `przysługuje prawo ponownego ubiegania się` 60 FALSE FALSE TRUE
+#ASSERT NOT (`przysługuje prawo ponownego ubiegania się` 180 TRUE TRUE TRUE)
+#ASSERT `the right to apply again` 179 TRUE FALSE FALSE
+
+§ `Z2 — brak zasad wznowienia po niezłożeniu oświadczeń` AKA `Z2: no rule for resuming after missed declarations`
+
+-- Najemca nie składa oświadczeń w terminie z art. 16 ust. 1 ani w terminie z wezwania (do 7 marca 2025 r.); składa je 20 maja 2025 r.
+`przebieg Z2` MEANS `przebieg wypłaty wzorcowy` BUT WITH
+    `zobowiązanie z art. 4 ust. 3 było wymagane`                       IS FALSE
+    `ostatni dzień terminu wyznaczonego w wezwaniu z art. 16 ust. 4`    IS JUST (Date 7 3 2025)
+    `dzień złożenia oświadczeń rocznych`                                IS JUST (Date 20 5 2025)
+
+-- kwiecień i maj: wstrzymane (po upływie terminu, przed złożeniem); czerwiec: ustawa milczy
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg Z2` (Date 1 4 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg Z2` (Date 1 5 2025) `wykładnia przyjęta` EQUALS JUST TRUE
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg Z2` (Date 1 6 2025) `wykładnia przyjęta` EQUALS NOTHING
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg Z2` (Date 1 12 2025) `wykładnia przyjęta` EQUALS NOTHING
+-- art. 16 ust. 5 odsyła do art. 4 ust. 5 i 7, nie do ust. 6: przy art. 4 ust. 4 ten sam układ (informacja 20 maja) daje od czerwca wznowienie
+#ASSERT NOT (`wypłata wstrzymana z art. 4 ust. 4 w miesiącu` (`przebieg wypłaty wzorcowy` BUT WITH `dzień poinformowania organu o opróżnieniu lokalu` IS JUST (Date 20 5 2025)) (Date 1 6 2025))
+-- z przełącznikiem F19 (jak art. 4 ust. 6) wypłata wraca od czerwca
+#ASSERT `wypłata wstrzymana z art. 16 ust. 5 w miesiącu` `przebieg Z2` (Date 1 6 2025) (`wykładnia przyjęta` BUT WITH `po niezłożeniu oświadczeń wypłata wraca na zasadzie art. 4 ust. 6` IS TRUE) EQUALS JUST FALSE
+-- art. 4 ust. 7: miesiące wstrzymania wliczają się do 15 lat, tak jak w art. 4 ust. 4
+#ASSERT `dopłaty są stosowane w miesiącu` (Date 1 4 2025) (Date 1 1 2025) (Date 1 12 2039)
+
+§ `Z3 — wygaśnięcie umowy nie kończy decyzji` AKA `Z3: expiry of the lease does not end the decision`
+
+-- Umowa na czas oznaczony kończy się z upływem terminu; nie została «rozwiązana»
+#ASSERT `decyzja przyznająca dopłaty obowiązuje` FALSE FALSE TRUE `wykładnia przyjęta`
+-- po rozwiązaniu umowy decyzja wygasa
+#ASSERT NOT (`decyzja przyznająca dopłaty obowiązuje` FALSE TRUE FALSE `wykładnia przyjęta`)
+-- z przełącznikiem F24 (art. 15 ust. 11 obejmuje wygaśnięcie)
+#ASSERT NOT (`decyzja przyznająca dopłaty obowiązuje` FALSE FALSE TRUE (`wykładnia przyjęta` BUT WITH `art. 15 ust. 11 obejmuje także wygaśnięcie umowy` IS TRUE))
+-- art. 9 ust. 3 pkt 2 mówi o «rozwiązaniu lub wygaśnięciu»: ten sam przypadek daje prawo ponownego ubiegania się, a nie koniec decyzji (por. NOTES.md)
+
+§ `Z4 — następca z art. 691 KC` AKA `Z4: the successor under art. 691 of the Civil Code`
+
+-- Najemca korzystał z dopłat 60 miesięcy i umiera. Wariant A: córka wstępuje w najem z mocy art. 691 KC, najem nie wygasa.
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE FALSE TRUE 60 `wykładnia przyjęta` EQUALS NOTHING
+-- Wariant B: brat (poza kręgiem art. 691 KC) mieszkał z najemcą; najem wygasa, zawiera nową umowę: dostaje resztę okresu, 120 miesięcy
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE TRUE FALSE 60 `wykładnia przyjęta` EQUALS JUST 120
+-- z przełącznikiem F23 córka też dostaje 120
+#ASSERT `miesiące dopłat dla następcy zmarłego najemcy` TRUE TRUE FALSE TRUE 60 (`wykładnia przyjęta` BUT WITH `art. 18 obejmuje także następców z art. 691 Kodeksu cywilnego` IS TRUE) EQUALS JUST 120
+-- gdyby córka wnosiła «na zasadach ogólnych» (czytanie, którego tekst nie wyklucza), art. 18 ust. 2 jej nie pomniejsza, a art. 9 ust. 4 dotyczy osób, które były najemcami innego mieszkania:
+#ASSERT `liczba miesięcy do wykorzystania` 0 EMPTY 0 EQUALS 180
+
+§ `Z5 — art. 15a i art. 24` AKA `Z5: art. 15a and art. 24`
+
+-- SAN podwyższa czynsz; kto ma obowiązek poinformować gminę (art. 15a: «inwestor»)?
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `inwestor realizujący inwestycję` "art. 15a" `wykładnia przyjęta`
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15a" `wykładnia przyjęta`)
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `nabywca mieszkania od inwestora z przeznaczeniem na wynajem` "art. 15a" `wykładnia przyjęta`)
+#ASSERT NOT (`podmiot jest inwestorem w rozumieniu przepisu` `wynajmujący lokal wniesiony jako wkład niepieniężny do spółki („lokal za grunt”)` "art. 15a" `wykładnia przyjęta`)
+-- art. 15 ust. 4, sąsiedni przepis, który art. 24 wymienia: SAN jest «inwestorem»
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15 ust. 4" `wykładnia przyjęta`
+-- z przełącznikiem F25
+#ASSERT `podmiot jest inwestorem w rozumieniu przepisu` `społeczna agencja najmu (SAN)` "art. 15a" (`wykładnia przyjęta` BUT WITH `art. 15a wiąże także podmioty z art. 24` IS TRUE)
