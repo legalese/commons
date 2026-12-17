@@ -80,7 +80,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
    A purposive reading counts from receipt by the competent body.
    Art. 10(2) cuts both ways: for a forwarded petition it moves the consideration term to "od dnia otrzymania petycji przez właściwy podmiot", which by analogy supports counting the summons term from receipt too, and a contrario supports the text, since the legislator moved the one term and not the other; it also shows that the Act treats filing and receipt as different days.
    Switch: `termin na wezwanie liczony od otrzymania przez podmiot właściwy`.
-   In the encoding the competent body can summon before receipt (`przekazanie i wezwanie`); see [Z1 found by search](#z1-found-by-search).
+   A summons made before receipt does not count (fork 25).
 2. **Missing signature or email (art. 4(4) and (5)).**
    Art. 7 names no consequence.
    KPA art. 64 § 2, applied through art. 15, would require a summons of at least seven days.
@@ -204,13 +204,25 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
     Where the petition is not considered (art. 5(3) not confirmed, art. 7(2) not supplemented, art. 11(3) not supplemented), the procedures end `FULFILLED` with no notice owed; art. 7(2) and 5(3) put the consequence in the warning already given, and for a repeat petition art. 12(2) sets its own duty to inform.
     The other reading: leaving a petition unconsidered is itself a way of disposing of it, so the art. 13(1) notice with reasons is owed on every route.
     Raised by the second independent test author (traces TR12.7 and TR7.12 in `tests-independent-2.l4` differ from the encoding for that reason); not registered before that pass, and there is no switch for it.
+25. **Can the competent body summon about a forwarded petition before it has received it?**
+    Taken: no; a summons made before `dzień otrzymania przez podmiot właściwy` is not an art. 7(2) summons: the summons in `wezwanie i uzupełnienie` has `AFTER` that day (for a petition filed with the competent body directly, the day of filing, so nothing changes).
+    Art. 7(2) makes the summons the competent body's act about the petition's defects, which it cannot see before it has the petition; what counts is the day of the act, not the day the summons is served.
+    A summons made earlier counts for nothing: `l4 run` notes that it "does not count as performance", the deadline is untouched, and the body may summon again.
+    The other reading: the Act names no earliest day, and a body may know a petition's content before formal receipt (from a copy the petitioner sent it, or an electronic forwarding ahead of the paper); under it any summons before the deadline counts, and the Z1 trap disappears from the encoding, because the body can always summon in time.
+    It is for art. 7(2) only: the art. 11(3) announcement, which replaces the summons for a multiple petition, takes no `Bieg petycji` and is not changed.
+    Raised by the adversarial review of [Z1 found by search](#z1-found-by-search) on 2026-12-17: until then `przekazanie i wezwanie` ran the forwarding and the summons side by side, a summons on 10 March for a petition received on 4 April ended `FULFILLED`, and so the encoding, unlike the Z1 model, never left the competent body without a way to comply.
+    A first fix tested the day of service, and a second review showed that it still accepted a summons sent before receipt and served after it; the `AFTER` tests the act's own day.
+    Under the literal reading `l4 run` now states Z1 for the Z1 run in its own words: "This window closes at 2025-04-02, Wednesday, before it opens at 2025-04-04, Friday: the BEFORE date is earlier than the instant the AFTER opens the window, so no act can be performed in time" (`z1-trace-lit` in `pet-pokaz.l4`, which gains that note and no other change).
+    `l4 explore` cannot read an `AFTER` that names a date; that matters only if the encoding itself is explored, and the search above explores the Z1 model.
+    Decided by Claude 2026-12-17, pending review by a Polish lawyer; there is no switch for it.
+    Three traces in `pet-testy.l4` (after the Z1 traces) hold it; no earlier trace's standing and no assertion changed.
 
 ## What the Act turns out to say
 
 1. **A summons period can end before the competent body has the petition.**
    Art. 6(1) allows 30 days to forward, and art. 7(2) allows the competent body 30 days from the same day to summon.
    This is finding Z1 of Nomystria's analysis of this Act (`analizy/DU_2014_1195.md`), not ours.
-   What is added here is a run: forwarded on day 29, received and summoned on day 32, the literal reading reports a breach and the purposive reading does not.
+   What is added here is a run: forwarded on day 29, received and summoned on day 32, the literal reading reports a breach and the purposive reading does not; `l4 run` also notes that, under the literal reading, the summons window closes on 2 April before it opens on 4 April (fork 25).
    And a search, with no event date chosen by hand ([Z1 found by search](#z1-found-by-search)): under the model's literal reading the petition reaches the competent body too late on every day from 31 to the end of the search, the first after forwarding on day 30, the last of the 30 days art. 6(1) allows at most, and a one-day delivery.
 2. **Art. 13(1) has no deadline.** See fork 7.
 3. **Several timed duties have no consequence stated in the Petitions Act** (art. 6, 10, 11(2), 14; art. 7(2) for the body's own duty to summon).
@@ -229,7 +241,8 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
 Receipt is an act of `doręczyciel` (the post, a courier or an electronic system, no party to the Act), with no deadline, because the Act sets none.
 Days are counted from filing (day 0, because every trace and search starts `AT 0`); the model leaves out art. 57 § 4 KPA, the art. 6(1) notice and art. 6(2), assumes a petition with a defect art. 7(2) covers, and ends with the addressee's breach if the forwarding is late, so it says nothing about the competent body after a late forwarding.
 It imports nothing: it is a separate abstraction that shares its names with the encoding, not the modules the 383 assertions test.
-It differs from the encoding on the one point that produces the finding: in the model the competent body can summon only after receipt, while `przekazanie i wezwanie` in `pet-postepowanie.l4` runs the forwarding and the summons side by side (`RAND`), so there the competent body can summon before it has the petition (an adversarial review's probe: summons on 10 March, forwarded 1 April, received 4 April, `FULFILLED`).
+In the model the competent body can summon only after receipt; the adversarial review of this section found that the encoding then let it summon before (`przekazanie i wezwanie` runs the forwarding and the summons side by side, and a summons on 10 March for a petition received on 4 April ended `FULFILLED`), so that the encoding never left it without a way to comply.
+The encoding now agrees with the model on that point, and on the calendar `l4 run` reports the empty window for `z1-trace-lit` itself (fork 25).
 Its two `#TRACE`s replay the Z1 run of `pet-pokaz.l4` in day numbers (forwarded on day 29, received and summoned on day 32): the literal reading ends `BREACHED` at 32, on the day the summons duty is entered, and the purposive one `FULFILLED`.
 On the calendar `z1-trace-lit` is a breach too, stamped 2 April 2025 (day 30), because there the duty runs from filing; `z1-trace-cel` discharges the competent body's duty and leaves the petitioner's 14 days running.
 
@@ -320,7 +333,7 @@ Read the traces with `l4 lts pet-testy.l4`, `l4 lts pet-testy-2.l4` and `l4 lts 
 `pet-pokaz.l4` holds no assertions: it is the source of every example on the explainer page, each under a `-- key:` line.
 `pet-z1-model.l4` holds none either; its result is the search above ([Z1 found by search](#z1-found-by-search)), which `check.sh` does not run.
 Each of the 61 traces in `pet-testy-2.l4` has an "oczekiwane" line above it, written from the text; for the 5(3) and KPA traces the line was rewritten after an adversarial review found two defects (forks 22 and 23), and all 61 standings and "Owed now" lists were then read against their lines and agree.
-Faults inside the regulative rules, each in a scratch copy, counted as the number of traces whose standing changed (no assertion moves): art. 5(3) unused permission ending `FULFILLED` 3; the art. 5(3) consideration side replaced by `FULFILLED` 6; the earlier art. 5(3) structure without the `ROR` 1 (the trace of a consideration inside the window); art. 6(2) notice `WITHIN 1` 1; art. 7(2) warning ignored under the switch 1; the KPA switch inverted 19; the continued consideration dropped from the KPA delay state 6; art. 11(3) lapse a breach 2; art. 11(4) notice discharging the announcement 2; art. 8(1) guard removed 1; art. 12(2) duty without the power 1; art. 13(1) form guard removed 1; art. 14 content guard removed 1.
+Faults inside the regulative rules, each in a scratch copy, counted as the number of traces whose standing changed (no assertion moves): art. 5(3) unused permission ending `FULFILLED` 3; the art. 5(3) consideration side replaced by `FULFILLED` 6; the earlier art. 5(3) structure without the `ROR` 1 (the trace of a consideration inside the window); art. 6(2) notice `WITHIN 1` 1; art. 7(2) warning ignored under the switch 1; the KPA switch inverted 19; the continued consideration dropped from the KPA delay state 6; art. 11(3) lapse a breach 2; art. 11(4) notice discharging the announcement 2; art. 8(1) guard removed 1; art. 12(2) duty without the power 1; art. 13(1) form guard removed 1; art. 14 content guard removed 1; the art. 7(2) `AFTER` the day of receipt removed (fork 25) 3.
 Five of the seven old traces in `pet-testy.l4` had their events or arguments extended (the four that run a summons carry the new summons field and take `wykładnia dalsza domyślna`; the annual summary carries its contents); the standings of all seven (breach, in progress, fulfilled), their "Owed now" lines and their deadlines were compared before and after with `l4 lts` and did not change.
 Two things about what L4 prints, neither a property of the Act:
 
@@ -371,3 +384,5 @@ It also notes that `l4 lts` prints the closed art. 5(3) branch as "the contract 
 - Traces are read, not counted: a fault inside a regulative rule changes a trace's standing and no assertion; see Checks.
 - Art. 11(2): the multiple petition's term has no art. 10(3) extension (existing; the Act's ust. 3 speaks of the ust. 1 term).
 - Art. 4(3): one consent flag for the petitioner's and the third party's data.
+- The day a summons is served is not checked against the day it was made: an input can serve it before it was sent.
+- `Bieg petycji` has one receipt day; a rule combining art. 6(2) with the summons would need one for each competent body.
