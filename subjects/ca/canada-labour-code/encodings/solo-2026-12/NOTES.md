@@ -145,8 +145,10 @@ The traces remain the way to see an employer's duties in order (section 231, the
   The tests use real dates, `Date day month year` with `IMPORT daydate`.
 - **The vintage is an input**, `Case`'s `vintage`.
   Where the amended s 229.1(a) needs a fact the case does not give, the answer is NOTHING, and the consolidated vintage never reads that fact.
-- **A missing fact, a silent text and a case the sources do not cover come back as different answers** (decided by Claude 2026-12-17, pending Meng's review).
+- **A missing fact, a silent text and a case the sources do not cover come back as different answers** (decided by Claude 2026-12-17; the refusal where the text is silent was kept on 2026-12-18, as below; the rest, including F-FOUR-WEEKS and F-NO-FIGURE, is pending Meng's review).
   This departs from ENCODING-GUIDE section 4, which answers NOTHING where the text is silent or a case falls outside a scope limit (ruling (c) of 2026-11-05 among its rulings).
+  On 2026-12-18 Meng approved an update to a public page describing this encoding, offered as valid only if silent texts keep refusing; Meng did not use the word "keep".
+  So the refusal on a silent text is kept as this encoding's own departure: making it the rule for every encoding was a separate option that was not taken, and ENCODING-GUIDE section 4 and ruling (c) are unchanged.
   A NOTHING that a question answers with means a fact the case does not give: the regular rate of wages per hour (F-RATE), whether the employee is a redundant employee to whom subsection 212.1(1) applies (F-229-1-A), the day the position becomes redundant (F-230-2-DAY), the route taken under s 230(1) (F-230-2-2-ROUTE), and whatever is computed from one of them.
   Inside the encoding a `MAYBE` helper or record field also holds NOTHING for "there is none": the notice day of a route that gives no notice, the recall date or period that was not fixed, and the days-of-wages case of the seats' severance-pay helper, which no question can reach.
   A refusal (`REFUSE`, with its reason in plain words) means that the text read here says nothing about the case: under three months of service (F-UNDER-3-MONTHS), an absence that Regulations s 29 does not deem (F-29-OTHER; the Code's own leave provisions are not encoded), work that became federal in another way than a change in its activities (F-1-3), and, at the seats, severance under twelve months of service (F-SEAT-UNDER-12).
@@ -638,7 +640,7 @@ The duty functions answer the same cases with FULFILLED, and the outcome types w
 Section 235(1) pays "an employee who has completed twelve consecutive months of continuous employment" and is silent about one who has not.
 Readings: FALSE (no severance pay); no answer (the section does not say).
 Taken: no answer, for "Am I owed severance pay?" and "How much severance pay am I owed?", under ruling (c) of 2026-11-05 (a scope limit with no "only": outside the scope the answer is NOTHING).
-That no answer is now a refusal that says why, since NOTHING is kept for a fact not given (decided by Claude 2026-12-17, pending Meng's review).
+That no answer is now a refusal that says why, since NOTHING is kept for a fact not given (decided by Claude 2026-12-17; kept for this encoding on 2026-12-18, as section 4 records).
 The module's own answer is the constructor `less than twelve consecutive months of continuous employment`, which the seat maps.
 FALSE is what a person would expect; a reviewer who agrees changes one line in each layer.
 The duty function reads the same case the other way about: `the duty under subsection 235(1)` is FULFILLED for under twelve months, so the encoding holds that no duty arises while the seat question refuses to say whether pay is owed.
@@ -1109,7 +1111,7 @@ A re-check of 0.7.0 confirmed B1, M1, M3 and M4 and left two points.
 
 ### 15.17 The target raised to `main` build 109: refusals (version 0.8.0)
 
-The design was decided by Claude 2026-12-17, pending Meng's review (section 4).
+The design was decided by Claude 2026-12-17; section 4 says which part Meng has since kept and which is still pending review.
 
 1. **NOTHING now means one thing: a fact the case does not give** (section 4 says where the encoding still holds it inside, for "there is none").
    Where the text is silent, or the sources or the encoding do not cover the case, the rule refuses with a named definition that says why: F-UNDER-3-MONTHS, F-FOUR-WEEKS, F-29-OTHER, F-1-3, F-189-GATE, F-522 and, at the seats, F-SEAT-UNDER-12.
