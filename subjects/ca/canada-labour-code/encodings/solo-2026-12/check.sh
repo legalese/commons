@@ -82,8 +82,9 @@
 #                    that has to read it. Your own l4 is never timed.
 #
 # Exit status: 0 only when no module has an error other than its expected failed
-# assertions, no assertion refused, each module fails exactly as often as
-# expected_failed says, and (target main) every module reads the same on main.
+# assertions, each module fails exactly as often as expected_failed says and
+# refuses exactly as often as expected_refused says (none, unless listed), and
+# (target main) every module reads the same on main.
 # 2 when a step could not be run: no l4, a bad L4_TARGET, or target main and no main binary.
 # A run with a step missing is not a full check, so it does not return 0 or 1.
 set -u
@@ -148,8 +149,19 @@ produced_output() {
 expected_failed() {
   case "$1" in
     # tests-red.l4) echo 3 ;;
-    clc-tests-red.l4) echo 8 ;;
-    tests-independent.l4) echo 6 ;;
+    clc-tests-red.l4) echo 6 ;;
+    tests-independent.l4) echo 5 ;;
+    *) echo 0 ;;
+  esac
+}
+
+# A module whose assertions are MEANT to be refused (an independent test file, which is not edited,
+# that expects NOTHING where the encoding declines; a red test whose wrong reading is now declined)
+# is listed here with its exact count.  Each is listed by line in NOTES.md, section 15.
+expected_refused() {
+  case "$1" in
+    clc-tests-red.l4) echo 2 ;;
+    tests-independent.l4) echo 11 ;;
     *) echo 0 ;;
   esac
 }
@@ -411,9 +423,9 @@ w_clean=1 m_clean=1   # for the checked_with rows: your l4's own counts, and the
 if [ "$TARGET" = main ]; then
   echo "target: main. Each module is run with your l4 and with the main build below; the main columns must match."
   echo "main build: ${MAIN_VERSION:-unversioned}"
-  printf '%-40s %7s %9s %7s %8s %9s | %6s %9s %7s %8s  %s\n' module errors satisfied failed refused expected "errors" satisfied failed refused "main"
+  printf '%-40s %7s %9s %7s %8s %9s %9s | %6s %9s %7s %8s  %s\n' module errors satisfied failed refused "exp.fail" "exp.ref" "errors" satisfied failed refused "main"
 else
-  printf '%-40s %7s %9s %7s %8s %9s\n' module errors satisfied failed refused expected
+  printf '%-40s %7s %9s %7s %8s %9s %9s\n' module errors satisfied failed refused "exp.fail" "exp.ref"
 fi
 for f in "$DIR"/*.l4; do
   [ -e "$f" ] || { echo "check.sh: no .l4 files in $DIR" >&2; exit 2; }
@@ -425,11 +437,12 @@ for f in "$DIR"/*.l4; do
   bad=$(printf '%s\n' "$msgs" | grep -cE 'assertion failed|assertion could not be evaluated')
   ref=$(printf '%s\n' "$msgs" | grep -cE 'assertion refused')
   exp=$(expected_failed "$m")
+  expref=$(expected_refused "$m")
   if [ "$TARGET" = main ] && ! produced_output "$out"; then
     echo "check.sh: your l4 ('$L4') printed nothing it recognises for $m, so the target check cannot compare anything. A run with this step missing is not a full check." >&2
     exit 2
   fi
-  [ $((err - bad)) -eq 0 ] && [ "$ref" -eq 0 ] && [ "$bad" -eq "$exp" ] || { status=1; w_clean=0; }
+  [ $((err - bad)) -eq 0 ] && [ "$ref" -eq "$expref" ] && [ "$bad" -eq "$exp" ] || { status=1; w_clean=0; }
   produced_output "$out" || w_clean=0   # a crash or empty output counts zero everywhere; that is not a clean module
   total_err=$((total_err + err)) total_ok=$((total_ok + ok)) total_bad=$((total_bad + bad)) total_ref=$((total_ref + ref)) n=$((n + 1))
   if [ "$TARGET" = main ]; then
@@ -468,22 +481,22 @@ for f in "$DIR"/*.l4; do
       verdict="reads differently on main (it exited $mrc and printed no error)"
     fi
     [ "$verdict" = same ] || { status=1; differ=$((differ + 1)); m_clean=0; }
-    [ $((merr - mbad)) -eq 0 ] && [ "$mref" -eq 0 ] && [ "$mbad" -eq "$exp" ] || m_clean=0
-    printf '%-40s %7d %9d %7d %8d %9d | %6d %9d %7d %8d  %s\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp" "$merr" "$mok" "$mbad" "$mref" "$verdict"
+    [ $((merr - mbad)) -eq 0 ] && [ "$mref" -eq "$expref" ] && [ "$mbad" -eq "$exp" ] || m_clean=0
+    printf '%-40s %7d %9d %7d %8d %9d %9d | %6d %9d %7d %8d  %s\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp" "$expref" "$merr" "$mok" "$mbad" "$mref" "$verdict"
     if [ "$verdict" != same ] && [ "$merr" -gt 0 ]; then
       printf '    main says: %s\n' "$(printf '%s\n' "$mout" | first_error)"
     fi
     m_err=$((m_err + merr)) m_ok=$((m_ok + mok)) m_bad=$((m_bad + mbad)) m_ref=$((m_ref + mref))
   else
-    printf '%-40s %7d %9d %7d %8d %9d\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp"
+    printf '%-40s %7d %9d %7d %8d %9d %9d\n' "$m" "$err" "$ok" "$bad" "$ref" "$exp" "$expref"
   fi
 done
 if [ "$TARGET" = main ]; then
-  printf '%-40s %7d %9d %7d %8d %9s | %6d %9d %7d %8d\n' "TOTAL ($n modules)" "$total_err" "$total_ok" "$total_bad" "$total_ref" "" "$m_err" "$m_ok" "$m_bad" "$m_ref"
+  printf '%-40s %7d %9d %7d %8d %9s %9s | %6d %9d %7d %8d\n' "TOTAL ($n modules)" "$total_err" "$total_ok" "$total_bad" "$total_ref" "" "" "$m_err" "$m_ok" "$m_bad" "$m_ref"
 else
   printf '%-40s %7d %9d %7d %8d\n' "TOTAL ($n modules)" "$total_err" "$total_ok" "$total_bad" "$total_ref"
 fi
-echo "(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)"
+echo "(a failed assertion is also an error; any other error, or a failed or refused count that differs from the expected one, makes the run red)"
 if [ "$TARGET" = main ]; then
   if [ "$differ" -eq 0 ]; then
     echo "(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)"

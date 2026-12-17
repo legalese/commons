@@ -3,13 +3,14 @@
 Row `solo-2026-12`: one Claude Sonnet 5.5 agent working alone, with no subagent and no advisor, from `BRIEF.md` in this folder.
 It read the two deposited texts, the `encoding-a-subject` and `writing-l4-rules` skills, the commons `ENCODING-GUIDE.md`, and, as the brief allows, the Interpretation Act encoding's time module and its `NOTES.md` (to decide whether to copy it: it was not copied, F-IA-TIME).
 It read no other formalisation of the Canada Labour Code, and used no web access.
-Version 0.7.1 (0.1.0 was the first draft; section 15 says what changed after two refuters and the independent test pass, after two verifiers re-ran the refuters' probes, and, in 15.7, what the third round added: a decision on a lay-off fact that is not stated, the two seat layers, and the house rules of ENCODING-GUIDE section 9, which sections 16 to 18 answer item by item; and, in 15.9, what a review of the seat layers changed: the route inputs, the descriptions, the pins; in 15.11, what the follow-up on s 231(b) and the commencement days changed; and, in 15.13, what the re-check of 0.6.0 changed: the payment acts and the s 189 gate).
+Version 0.8.0 (0.1.0 was the first draft; section 15 says what changed after two refuters and the independent test pass, after two verifiers re-ran the refuters' probes, and, in 15.7, what the third round added: a decision on a lay-off fact that is not stated, the two seat layers, and the house rules of ENCODING-GUIDE section 9, which sections 16 to 18 answer item by item; and, in 15.9, what a review of the seat layers changed: the route inputs, the descriptions, the pins; in 15.11, what the follow-up on s 231(b) and the commencement days changed; and, in 15.13, what the re-check of 0.6.0 changed: the payment acts and the s 189 gate; and, in 15.17, what raising the target to `main` build 109 changed: refusals with their reasons).
 Status: `draft`.
 No domain expert or lawyer has read it against the Code or the Regulations.
 An independent test author (`tests-independent.l4`, written before the encoding was opened) and two refuters have read it: section 15.
 
-**Target compiler: `main`, build 98 or later.**
-The modules were written with `unstable-20261216-53bcd91 (unstable, 53bcd91, 2026-12-16)` and checked with `main` `1.7.116 (main, e6f53e1, 2026-12-14)`, the newest `main` build at the time, and with `main` build `1.6.98 (main, 7689b0d, 2026-10-19)`: section 10 prints both runs.
+**Target compiler: `main`, build 109 or later.**
+ENCODING-GUIDE section 5 (commons commit 1bfd02773) lets an encoding that targets `main` build 109 or later use `REFUSE`, `#ASSERT REFUSED` and `BECAUSE`, and this one does.
+The modules were written with `unstable-20261217-8ef5061 (unstable, 8ef5061, 2026-12-17)` and checked with `main` build `1.6.109 (main, 4c887e0, 2026-11-04)`, the first build of the target, and with `1.7.117 (main, d5d1d05, 2026-12-17)`, the newest `main` build at the time: section 10 prints both runs.
 `JL4_LIBRARY_PATH` was unset.
 `XDG_DATA_HOME` pointed at an empty folder so that a copy of a library in the user's data folder could not be read in place of the one compiled into the binary.
 
@@ -52,7 +53,7 @@ Neither seat is an official's: the Minister and the Board appear nowhere.
 
 1. **The employee** whose employment ends or who is laid off: `clc-seat-employee.l4`, 9 questions with 59 plain inputs, and its cases `clc-cases-seat-employee.l4` (92 assertions).
    "Am I owed notice, pay in lieu, a statement, severance, and by when?"
-2. **The employer** that terminates or lays off: `clc-seat-employer.l4`, 10 questions with 62 plain inputs, and its cases `clc-cases-seat-employer.l4` (170 assertions, 74 of them mirror cases that put the same facts to both seats and assert that the two answers are equal).
+2. **The employer** that terminates or lays off: `clc-seat-employer.l4`, 10 questions with 62 plain inputs, and its cases `clc-cases-seat-employer.l4` (198 assertions, 74 mirror cases among them, each putting the same facts to both seats: the two answers are equal, or, in 28 of the cases, both refuse for the same reason and each seat is asserted on its own line).
    "What must I give this employee, and by when?"
 
 Each question carries `@export` and `@desc`, takes plain inputs (yes or no, a number, a date, or a choice from a short list, each worded as that person would be asked), builds the records of the rule modules in its `WHERE` or in a helper at the end of the file, and calls the rule: no rule is restated.
@@ -60,7 +61,7 @@ A field that no rule called reads gets a fixed placeholder, and a comment says s
 The employee's names are first-person ("Am I", "my", "How many ... am I owed"); every employer function name begins "As the employer, ", and the question text the form shows does not (the worked example of ENCODING-GUIDE section 3 puts the prefix in the name, so that names do not clash).
 The guide's pattern for the individual's module is `<prefix>-seat.l4`; this one is `clc-seat-employee.l4`, named for its party as the employer's is, so the two read as a pair: a departure from the pattern, recorded here (renaming is one `git mv` and the three `IMPORT` lines of the case files).
 `clc-cases-seat-employer.l4` imports both layers, which shows that no name is defined twice.
-Both layers read on `main` builds 98 and 116 and on `unstable` with no diagnostic; one question of each layer was also put through `l4 batch` on both `main` builds (a date in, a number or a date out), as a form would.
+Both layers read on `main` builds 109 and 117 and on `unstable` with no diagnostic; three questions of each layer were also put through `l4 batch` on all three, a refused row and an answered row for each, as a form would (F-SEAT-NOTHING).
 
 The questions, under `§` headings in the order a person would ask them (not the Code's order, which would put the lay-off after the redundancy notice); a group that arises only in a situation the person may not be in says so in its heading's comment, so that the form can ask "Has this happened to you?" first (the lay-off, written notice and redundancy groups):
 
@@ -73,8 +74,8 @@ The questions, under `§` headings in the order a person would ask them (not the
 | notice that a position has become redundant (s 230(2); arises only in a unionised workplace) | "By what day must I be told that my position has become redundant?" | "Do the three conditions of s 230(2) hold, so that I must give notice that a position has become redundant (this does not say by when)?"; "By what day must I give notice that a position has become redundant?" |
 | severance pay (s 235) | "Am I owed severance pay?"; "How much severance pay am I owed, in dollars?" | "Must I pay this employee severance pay?"; "How much severance pay must I pay this employee, in dollars?" |
 
-The questions about coverage, weeks and wages take the two route inputs that the statement question takes (how the employment is being ended, and the day written notice was given): the rule modules decide which text of Division X governs by the day the employer first acted, which is the day written notice was given where that is earlier than the date of termination (section 522 of 2018, c. 27, F-522), and a seat that left the route out answered where the rule modules answer NOTHING (a review's finding, 15.9).
-Each seat answer is a number, a date or a Boolean, and is NOTHING (no answer) where the rule module's is.
+The questions about coverage, weeks and wages take the two route inputs that the statement question takes (how the employment is being ended, and the day written notice was given): the rule modules decide which text of Division X governs by the day the employer first acted, which is the day written notice was given where that is earlier than the date of termination (section 522 of 2018, c. 27, F-522), and a seat that left the route out answered where the rule modules refuse (a review's finding, 15.9).
+Each seat answer is a number, a date or a Boolean, or a refusal with its reason; it is NOTHING only for a fact the person did not give (F-SEAT-NOTHING).
 The wages question gives the least (paragraph (b) says "at least the applicable number of weeks") and assumes none of the notice is worked.
 The severance questions assume the employment has ended and do not read a lay-off; an employee or employer that only laid off should ask the lay-off question first.
 
@@ -85,11 +86,11 @@ The traces remain the way to see an employer's duties in order (section 231, the
 
 **What the layers fix, and what would change if the fact were different.**
 - The Code as consolidated is the law asked about (F-SEAT-VINTAGE).
-- The days on which sections 457 and 485 of 2018, c. 27 came into force are fixed in the rule modules (1 September 2019 and 1 February 2024, F-COMMENCEMENT-DATES) and are not asked, so a Division X question gets NOTHING where the day the employer first acted (the day written notice was given if that is earlier than the date of termination, else the date of termination) is before 1 February 2024, the earlier text governing (F-SEAT-COMMENCEMENT).
+- The days on which sections 457 and 485 of 2018, c. 27 came into force are fixed in the rule modules (1 September 2019 and 1 February 2024, F-COMMENCEMENT-DATES) and are not asked, so a question that depends on which text of Division X governs is refused where the day the employer first acted (the day written notice was given if that is earlier than the date of termination, else the date of termination) is before 1 February 2024, the earlier text governing (F-SEAT-COMMENCEMENT).
 - The first day of continuous employment is a plain input; a transfer of the business (s 189) and the absences of Regulations s 29 are not asked (F-SEAT-FIRSTDAY).
 - The hours of the four most recent complete weeks are four numbers (F-SEAT-HOURS).
 - A recall in writing fixes a date or a period, one choice (F-SEAT-RECALL); one re-employment during a lay-off at most (F-SEAT-REEMPLOYMENT).
-- A fact not stated is read as absent (F-LAYOFF-UNKNOWN); under twelve months of service severance pay is NOTHING (F-SEAT-UNDER-12); NOTHING covers several reasons (F-SEAT-NOTHING).
+- A fact not stated is read as absent (F-LAYOFF-UNKNOWN); under twelve months of service the severance questions refuse (F-SEAT-UNDER-12).
 - Whether the termination is a dismissal for just cause is a fact the person states, and the answers are conditional on it (ENCODING-GUIDE section 4: a judgment left to someone else is answered conditionally).
 - The figures the Regulations set (three, six and twelve months and two weeks in s 30; 40 hours a week and eight a day in s 32; four complete weeks in s 31) are used as they stand, and are the rule modules', not the person's: the Governor in Council may amend them (s 233), and an amendment would change these answers.
 
@@ -104,8 +105,8 @@ The traces remain the way to see an employer's duties in order (section 231, the
 - *The operative sections in scope, the machinery out:* followed: the power of s 233 is inert (quoted), complaints and remedies are out; departed from in that ss 519 and 522 of 2018, c. 27 are in scope, because they decide which text of Division X governs (F-519, F-522).
 
 **ENCODING-GUIDE section 5, read once against the modules** (the checks that could be run, and run on all 18 modules):
-no `REFUSE`, `#ASSERT REFUSED` or `BECAUSE` except `LEST BREACH ... BECAUSE` (followed); every `NOT` over a conjunction is bracketed (a search for `NOT` followed by `AND` or `OR` outside brackets finds none in any module); each `#ASSERT` is on one line (a search for a continuation line finds none); `IMPORT` only within this folder; dates are `Date day month year` and no module defines `YMD` (the word appears in two comments); `@export` and `@desc` on every seat question; every expected value is written by hand from the text; every file other than `clc-tests-red.l4` and `tests-independent.l4` has assertions written equal to assertions satisfied, and those two are the by-design and recorded failures of section 15.
-`TYPICALLY`, `REFUSE`, `YMD`, `@lang`, `AFTER`, `BEFORE` and a section `GIVEN` are not used (section 11).
+`REFUSE`, `#ASSERT REFUSED` and `BECAUSE` are used, as section 5 allows for a target of `main` build 109 or later, and each refusal is one named definition with its `@ref` (followed); every `NOT` over a conjunction is bracketed (a search for `NOT` followed by `AND` or `OR` outside brackets finds none in any module); each `#ASSERT` is on one line (a search for a continuation line finds none); `IMPORT` only within this folder; dates are `Date day month year` and no module defines `YMD`; `@export` and `@desc` on every seat question; every expected value is written by hand from the text; every file other than `clc-tests-red.l4` and `tests-independent.l4` has assertions written equal to assertions satisfied, and those two are the by-design and recorded failures of section 15.
+`TYPICALLY`, `YMD`, `@lang`, `AFTER`, `BEFORE` and a section `GIVEN` are not used (section 11).
 
 ## 3. The modules
 
@@ -128,24 +129,34 @@ no `REFUSE`, `#ASSERT REFUSED` or `BECAUSE` except `LEST BREACH ... BECAUSE` (fo
 | `clc-seat-employee.l4` | the employee's seat layer: 9 questions with `@export` and `@desc` (section 2) | nouns, dates, division X, division XI |
 | `clc-seat-employer.l4` | the employer's seat layer: 10 questions (section 2) | nouns, dates, division X, division XI |
 | `clc-cases-seat-employee.l4` | 92 assertions on the employee's questions | the employee's layer |
-| `clc-cases-seat-employer.l4` | 170 assertions on the employer's questions, 74 of them mirror cases | both layers |
+| `clc-cases-seat-employer.l4` | 198 assertions on the employer's questions, 74 mirror cases among them | both layers |
 
 `traces.py` and `srcrefs.py` sit beside `check.sh`; the functions of `clc-dates.l4` are conventions (F-WEEK, F-MONTH, F-COMPLETED) and not provisions, and carry no `@ref`; `tests-independent.l4` was written by another author and is listed with the other test files in `encoding.json`'s `cases`.
 `SOURCE-LICENSE.md` is a copy of the subject's, byte for byte (ENCODING-GUIDE section 9).
 `srcrefs.py` is the copy from the skill's `assets/`.
 `traces.py` was written for this encoding: it runs a module of `#TRACE` directives with the `l4` named in `L4`, and compares the printed result of each with the `-- expect:` lines under it.
-`check.sh` is the skill's `assets/check.sh` with two lines added to its `expected_failed` table (`clc-tests-red.l4) echo 8 ;;` and `tests-independent.l4) echo 6 ;;`); `fetch-main-l4.sh` is the skill's, unchanged.
+`check.sh` is the skill's `assets/check.sh` with an `expected_refused` table beside its `expected_failed` table: a module passes when it fails and refuses exactly as often as the two tables say (`clc-tests-red.l4` 6 and 2, `tests-independent.l4` 5 and 11, every other module 0 and 0), and the run prints both expected counts.
+`fetch-main-l4.sh` is the skill's, unchanged.
 
 ## 4. Conventions the modules share
 
 - **The unit of time is the day.**
   Every number a `WITHIN` takes is a number of days, counted from the day the rule is armed, and every `#TRACE` starts at `AT (Day (Date d m y))` and stamps each event with `Day` of a real date, so that a trace reads in calendar dates.
-  The tests use real dates, `Date day month year` with `IMPORT daydate` (`YMD` is not on `main` build 98).
+  The tests use real dates, `Date day month year` with `IMPORT daydate`.
 - **The vintage is an input**, `Case`'s `vintage`.
-  A vintage that is silent answers with silence: where the amended s 229.1(a) needs a fact the case does not give, the answer is NOTHING, and the consolidated vintage never reads that fact.
-- **A gap is NOTHING in a `MAYBE`**, never FALSE, never 0, never a plausible default.
-  The gaps: under three months of service (F-UNDER-3-MONTHS); an absence the Regulations do not speak of (F-29-OTHER); fewer than four complete weeks (F-FOUR-WEEKS); no regular rate of wages (F-RATE); the amended s 229.1(a) fact (F-229-1-A); a pre-federal period (F-1-3).
-  A day before 1 February 2024 is not a gap but a case where an earlier text of Division X governs and the sources do not give it: the answer is NOTHING, or `an earlier text of Division X governs the case` (F-522, F-COMMENCEMENT-DATES).
+  Where the amended s 229.1(a) needs a fact the case does not give, the answer is NOTHING, and the consolidated vintage never reads that fact.
+- **A missing fact, a silent text and a case the sources do not cover come back as different answers** (decided by Claude 2026-12-17, pending Meng's review).
+  This departs from ENCODING-GUIDE section 4, which answers NOTHING where the text is silent or a case falls outside a scope limit (ruling (c) of 2026-11-05 among its rulings).
+  A NOTHING that a question answers with means a fact the case does not give: the regular rate of wages per hour (F-RATE), whether the employee is a redundant employee to whom subsection 212.1(1) applies (F-229-1-A), the day the position becomes redundant (F-230-2-DAY), the route taken under s 230(1) (F-230-2-2-ROUTE), and whatever is computed from one of them.
+  Inside the encoding a `MAYBE` helper or record field also holds NOTHING for "there is none": the notice day of a route that gives no notice, the recall date or period that was not fixed, and the days-of-wages case of the seats' severance-pay helper, which no question can reach.
+  A refusal (`REFUSE`, with its reason in plain words) means that the text read here says nothing about the case: under three months of service (F-UNDER-3-MONTHS), an absence that Regulations s 29 does not deem (F-29-OTHER; the Code's own leave provisions are not encoded), work that became federal in another way than a change in its activities (F-1-3), and, at the seats, severance under twelve months of service (F-SEAT-UNDER-12).
+  Fewer than four complete weeks on record is refused too (F-FOUR-WEEKS), whether the employee has not had four such weeks, of whom s 31 says nothing, or the case does not record them.
+  A refusal also means that the deposited sources or this encoding do not cover the case: a day before 1 February 2024, for which the encoding applies the earlier text of Division X (F-522, F-COMMENCEMENT-DATES); and a termination before 1 September 2019 with a transfer, when the earlier s 189 governs (F-189-GATE).
+  A third kind of refusal is neither of these: a number or a date asked of a case that the provision takes out, where the law's answer is that there is none and the type cannot say so (F-NO-FIGURE).
+  A definite answer stays a value: FULFILLED, FALSE, and the constructors of `Notice outcome` and `Severance outcome`, among them `an earlier text of Division X governs the case`, from which the functions that need a figure or a rule then refuse.
+  A refusal cannot be caught, so a rule that must still answer tests the condition before it calls: the severance outcome gives the days of wages where a day's wages cannot be worked out.
+  Evaluation reads left to right, so where a case both lacks a fact and falls in a gap, the one met first comes back: for the weekly wages a missing rate is met before too few weeks.
+  A refusal that serves more than one result type is declared `GIVEN a IS A TYPE`, and each is one named definition with its `@ref` and its quotation.
   **Section 231's `WITHIN`s count from the day notice was given**, so a #TRACE of section 231 starts there, `AT (Day <notice day>)`, and not on the day the employer set about terminating where the traces of ss 230(1) and 230(2.2) start (F-231-START).
   The two outcome types (`Notice outcome`, `Severance outcome`) say why a duty does not arise, as a definite answer, so that "no duty" is never confused with "no answer".
 - **A regulative rule has a `WITHIN` only where the source gives a time.**
@@ -229,7 +240,7 @@ The counts are the output of the script that built the table, not a reader's cou
 | s 236(b) | [Repealed, R.S., 1985, c. 9 (1st Supp.), s. 12] | inert | repealed |
 | s 236(c) | methods for determining whether severance benefits under an employer's plan are equivalent to those required | inert | a power; no regulation made under it is in the deposited Regulations ss 29 to 32 or in scope |
 | s 236(d) | absences deemed not to interrupt continuity; `regular hours of work` | inert | exercised by Regulations ss 29, 31, 32 (encoded) |
-| s 237 | section 189 applies for the purposes of this Division | encoded | `first day of the period of continuous employment, Division XI`: with a transfer and a date of termination before 2019-09-01, when s 189(1) to (1.6) came into force, the answer is NOTHING (F-189-GATE) |
+| s 237 | section 189 applies for the purposes of this Division | encoded | `first day of the period of continuous employment, Division XI`: with a transfer and a date of termination before 2019-09-01, when s 189(1) to (1.6) came into force, the encoding refuses (F-189-GATE) |
 | Regulations s 29 lead-in | for Divisions IV, VII, VIII, X, XI, XIII, XIV and XV.2, an absence is deemed not to have interrupted continuity if (a) or (b) | encoded | clc-regulations `an absence is deemed not to have interrupted continuity of employment`, `continuity of employment was not interrupted` (Divisions X and XI only; F-29-OTHER) |
 | Regulations s 29(a) | absent as a result of a lay-off that is not a termination under the Regulations | encoded | `Regulations s 29(a)` |
 | Regulations s 29(b) | the employer permits or condones the absence | encoded | `Regulations s 29(b)` (two leaves: permits; condones) |
@@ -284,8 +295,8 @@ A reading not taken is one a reviewer may choose; each says what it would change
 
 **F-IA-TIME. Copy the Interpretation Act encoding's time module, or write what is needed?**
 Not copied.
-The module `ca-interpretation-time.l4` opens with `@lang en` and uses `REFUSE` and `YMD`, which `main` build 98 does not read (`dialects.md`, rows 01, 02 and 05); and its `NOTES.md` says it refuses to count weeks ("the Act does not define a week"), which the notice rules need.
-Either reason is enough under the brief.
+The module `ca-interpretation-time.l4`'s `NOTES.md` says it refuses to count weeks ("the Act does not define a week"), which the notice rules need.
+It is not a matter of the compiler: `main` build 109 reads its `@lang`, `REFUSE` and `YMD`.
 `clc-dates.l4` is written here: the day arithmetic, weeks as seven days, and months counted as `add months` counts them.
 Nothing is copied, so no module, commit or sha256 is recorded in section 13.
 
@@ -328,11 +339,11 @@ Under the other reading an employee who passes a tier during the notice period l
 The sources do not say.
 
 **F-UNDER-3-MONTHS. An employee with less than three months of continuous employment.**
-Readings: the table of s 230(1.1) sets out no number of weeks, so there is none (NOTHING); or it means no notice is owed (0 weeks).
-Taken: NOTHING.
+Readings: the table of s 230(1.1) sets out no number of weeks, so there is none; or it means no notice is owed (0 weeks).
+Taken: there is none, and the encoding refuses with that reason.
 The words: "The applicable number of weeks ... is (a) two weeks, if the employee has completed at least three consecutive months" and nothing below it.
 The brief forbids 0 as a default.
-The duty under s 230(1) is then NOTHING as well; the statement of s 230(2.2) is still owed (F-230-2-2-ROUTE).
+The duty under s 230(1) is then refused as well; the statement of s 230(2.2) is still owed (F-230-2-2-ROUTE).
 
 **F-230-1-TIME. When must wages in lieu be paid, and the severance pay?**
 Readings: no time is set (the text has none for (b), and none in Division XI); by the date of termination; with the next regular pay day (not in the sources).
@@ -353,9 +364,9 @@ Readings: back from the day the position becomes redundant; back from the day th
 Taken: back from "the day the position becomes redundant", a field of the case that may be NOTHING, in which case the duty is NOTHING.
 The duty is to give "at least the applicable number of weeks' notice ... in writing to the trade union ... and to the employee that the employee's position has become redundant"; the weeks are those of s 230(1.1).
 Two recipients, each its own leaf (`to the trade union`, `to the employee`), joined by `RAND`: both must be told in time.
-Which text of the Division governs is asked of the redundancy day (F-522), not of the day the notice is due, so the notice's own last day can fall before 1 February 2024 while the redundancy day does not: a redundancy on 1 February 2024 of an employee with four weeks has a last day of 4 January 2024 (the seat cases pin it, with a redundancy on 31 January 2024 giving NOTHING).
-Two readings of a notice due before 1 February 2024: (A) taken: the consolidated text governs because the redundancy day is on or after the day s 485 came into force, so a notice due on 4 January 2024 is late under it; (B) section 522 keeps "Division X ... as it read immediately before" for a notice "given ... before the day on which section 485 ... comes into force", which supports that nothing under the consolidated s 230(2) can fall due before 1 February 2024, so the question is asked of the last day for the notice and the answer is NOTHING (the earlier text) when that day is before 1 February 2024.
-(B) changes the answer for a redundancy from 1 February to 27 March 2024 (eight weeks is 56 days: a redundancy on 27 March 2024 has the last day 31 January 2024, and one on 28 March 2024 has 1 February 2024, which is not before 1 February; with fewer weeks the range is shorter) whose last day falls before 1 February: a duty with a deadline already past (A) becomes NOTHING (B); a redundancy later than that is the same under both.
+Which text of the Division governs is asked of the redundancy day (F-522), not of the day the notice is due, so the notice's own last day can fall before 1 February 2024 while the redundancy day does not: a redundancy on 1 February 2024 of an employee with four weeks has a last day of 4 January 2024 (the seat cases pin it, with a redundancy on 31 January 2024 being refused).
+Two readings of a notice due before 1 February 2024: (A) taken: the consolidated text governs because the redundancy day is on or after the day s 485 came into force, so a notice due on 4 January 2024 is late under it; (B) section 522 keeps "Division X ... as it read immediately before" for a notice "given ... before the day on which section 485 ... comes into force", which supports that nothing under the consolidated s 230(2) can fall due before 1 February 2024, so the question is asked of the last day for the notice and the answer is refused (the earlier text) when that day is before 1 February 2024.
+(B) changes the answer for a redundancy from 1 February to 27 March 2024 (eight weeks is 56 days: a redundancy on 27 March 2024 has the last day 31 January 2024, and one on 28 March 2024 has 1 February 2024, which is not before 1 February; with fewer weeks the range is shorter) whose last day falls before 1 February: a duty with a deadline already past (A) is refused (B); a redundancy later than that is the same under both.
 Section 522 speaks of a notice under paragraph 230(1)(a) and not of s 230(2), which is a further reason the encoding takes (A).
 
 **F-230-2-NOTERM. Does s 230(2) need a termination?**
@@ -368,7 +379,7 @@ Left over: a `Case` still has a mandatory `Termination` record, so an employee w
 **F-230-2-2-ROUTE. The statement of s 230(2.2) when the route taken under s 230(1) is not known.**
 "An employer must give any employee whose employment is terminated a statement in writing ..." is owed whatever the weeks; only the latest day depends on the route, (a) to (c).
 Readings: no answer (NOTHING) because the latest day cannot be computed; the statement is owed, with no day (a rule with no `WITHIN`, which a trace leaves owed and never breached).
-Taken: the second; the same for an employee of under three months, whose weeks are NOTHING, because the statement does not depend on the weeks.
+Taken: the second; the same for an employee of under three months, whose weeks are refused, because the statement does not depend on the weeks.
 The independent test author asserts NOTHING for a case with no route and no notice or wages (their S16, OR-9); that assertion fails here and is kept failing (section 15, class c).
 Without a route the rule does not require "as soon as possible": it is a limb of (a) and (c) only and the route is unknown.
 
@@ -420,7 +431,7 @@ A notice that bears an earlier date than the day it was really given is taken at
 An instalment likewise: the window for what is left is the days from the instalment's own day to the date specified, counted from the moment the act occurs, so an instalment made after the date specified but dated before it is accepted (a verifier's probe: $1,000 made on 25 January and dated 16 January, then $1,000 made on 5 February and dated 30 January, with the date specified 30 January 2027, was FULFILLED, where the honest dates are BREACHED).
 The day an instalment carries is the day it counts: the encoding cannot check it against the clock of a trace.
 `traces.py` checks that every instalment in a test is dated the day of its `AT`, so that a test cannot disagree with itself.
-The first draft took one payment only and showed five weekly payments of an employee's ordinary pay as a breach of s 231(b); the second draft let a part payment with the one-payment act count (a verifier's finding), which made the shortfall undatable; version 0.6.0 counted a part payment only with the instalment act and let a part payment with the one-payment act vanish until the lapse (a verifier's finding: the same payments got opposite answers by act); version 0.7.0 made that loud and labelled it a recording convention; this version (0.7.1) rewords the lapse reason so that its main clause is true in both cases.
+The first draft took one payment only and showed five weekly payments of an employee's ordinary pay as a breach of s 231(b); the second draft let a part payment with the one-payment act count (a verifier's finding), which made the shortfall undatable; version 0.6.0 counted a part payment only with the instalment act and let a part payment with the one-payment act vanish until the lapse (a verifier's finding: the same payments got opposite answers by act); version 0.7.0 made that loud and labelled it a recording convention; version 0.7.1 reworded the lapse reason so that its main clause is true in both cases.
 
 **F-FRACTIONS. Fractions of a week in route (c).**
 "the total of the number of weeks of notice in writing and the number of weeks for which wages are paid in lieu of notice is equivalent to at least the applicable number of weeks".
@@ -447,7 +458,7 @@ The consolidated vintage reads only "complied with that section" (s 230).
 **F-1-3. Subsection 189(1.3).**
 "if an employer's work ... becomes a federal work ... due to a change in its activities, ... an employee's period of continuous employment by the employer includes any period in which the work ... was not a federal work."
 The text says what happens when it became federal by a change in its activities.
-Taken: then the time before counts; if it became federal in another way, and the employment began before that day, the sources do not say, and the first day is NOTHING.
+Taken: then the time before counts; if it became federal in another way, and the employment began before that day, the sources do not say, and the encoding refuses.
 
 **F-GAP. Subsection 189(1.4): "any period between their employment by the first employer and their employment by the second employer is not included".**
 Taken: the first employment's length in days (first day to last day, both counted) is subtracted from the second employer's first day, and years and months are counted from the day that gives.
@@ -473,13 +484,14 @@ The sources say nothing of a payment that is neither remuneration for work perfo
 
 **F-29-OTHER. Regulations s 29: "the absence ... is deemed not to have interrupted continuity of employment if (a) ... or (b) ...".**
 Readings: any other absence interrupts continuity; any other absence does not; the sources do not say.
-Taken: they do not say, so `continuity of employment was not interrupted` is `JUST TRUE` when every absence is within (a) or (b), and NOTHING when one is not; never FALSE.
-The service start, the weeks and the severance are then NOTHING.
+Taken: they do not say, so `continuity of employment was not interrupted` is `JUST TRUE` when every absence is within (a) or (b), and is refused when one is not; never FALSE.
+The service start, the weeks and the severance are then refused too.
+The Code's own leave provisions speak of continuity of employment for the purposes of calculating benefits (ss 209.2(4), 210.3(5), 239(12), 239.1(9) and 247.91(1)); they are not encoded, and whether notice and severance are such benefits is for a lawyer.
 
 **F-FOUR-WEEKS. Regulations s 31: "the four complete weeks prior to termination of employment".**
 Readings: the four weeks immediately before the termination, which gives no answer if any is incomplete; the four most recent complete weeks.
-Taken: the four most recent complete weeks (a week with a general holiday, a vacation or another absence is skipped); fewer than four on record gives NOTHING.
-Under the first reading the same case gives NOTHING.
+Taken: the four most recent complete weeks (a week with a general holiday, a vacation or another absence is skipped); fewer than four on record is refused, whether the employee has not had four such weeks or the case does not record them, except that the severance outcome still says the number of days of wages, which needs no hours.
+Under the first reading the same case is refused too.
 
 **F-TWO-WEEKS. Regulations s 30(2): "any period of re-employment of less than two weeks duration".**
 Two weeks are 14 days; less than two weeks is fewer than 14 days counted first day to last day, both included.
@@ -523,7 +535,7 @@ Taken: nothing else in the Divisions turns on a right to redress or on displacem
 Sections 230(1)(b), 231(b) and 235(1) use "regular rate of wages" and the Code does not define it for these Divisions.
 The Regulations make rules for it in ss 17, 18, 18.1 and 20, and none of ss 17, 18 and 18.1 names these Divisions.
 Section 20(1) gives a method for a time-paid employee who is not paid by the hour and is outside the sections the brief pins.
-Taken: the rate per hour is an input, a MAYBE NUMBER, NOTHING when the case has none; an employee paid by the hour has it; any other basis is NOTHING here.
+Taken: the rate per hour is an input, a MAYBE NUMBER, NOTHING when the case has none, which is a fact not given and so stays NOTHING and is not a refusal; an employee paid by the hour has it; no other basis is worked out here.
 What NOTHING takes away is only what needs dollars: routes (b) and (c) of s 230(1), paragraph 231(b) and the sum of s 235(1) (the rule of paragraph 230(1)(a) and paragraph 231(a) do not read the rate, and `the duty under paragraph 230(1)(a) in the case` and `the duty under paragraph 231(a) in the case` are answered without it); and the severance outcome says the number of days of wages (`severance pay is payable for this many days of wages`), which the text fixes without a rate.
 The independent test author asserts NOTHING for the whole severance outcome when there are fewer than four complete weeks on record (their K06); here the outcome is the days, and that assertion fails and is kept failing (section 15, class c).
 Section 264(1)(d) and (e) of the Code empower regulations for it; 2018, c. 27, s. 505(3) (not in force) widens one of those powers.
@@ -544,10 +556,9 @@ It is outside the sections the brief pins and is not encoded.
 The deposited text does not give that day; the consolidation's metadata does (F-COMMENCEMENT-DATES): s 457 came into force on 2019-09-01.
 Taken: (1.1) applies where the first day the second employer carries out the work is on or after 2019-09-01 (`the day section 457 of 2018, c. 27 came into force`); the tests put the first day well before it (1 July 2010), the day before (31 August 2019), the day itself and a later day (1 July 2021).
 Two readings of "the day on which section 457 ... comes into force": (A) taken: 2019-09-01, the day the provisions s 457 amended came into force; (B) literal: the AMENDMENTS NOT IN FORCE block prints s 457(2) (a new s 189(1.5)) as not in force, so section 457 as a whole has not come into force and (1.1) would apply to no retendering at all, which would make a subsection that the body of the Code already carries a dead letter; the encoding takes (A).
-The first draft applied (1.1) with no date condition (a refuter's finding); the second and third drafts took the day from the case or answered NOTHING for a day from 2018 to the date the consolidation is current to (retired).
 
 **F-522. 2018, c. 27, s. 522: a notice under paragraph 230(1)(a) given before s 485 came into force is governed by "Division X ... as it read immediately before that coming into force".**
-Taken: s 485 came into force on 2024-02-01 (F-COMMENCEMENT-DATES); the day looked at is the day the employer first acted under s 230(1) (the earlier of the day notice was given, where a notice route was taken, and the date of termination); before 2024-02-01 an earlier text governs, which the weeks say (`an earlier text of Division X governs the case`) and every duty of the Division answers NOTHING, including s 230(2) (asked of the day the position becomes redundant); on or after it the consolidated text governs.
+Taken: s 485 came into force on 2024-02-01 (F-COMMENCEMENT-DATES); the day looked at is the day the employer first acted under s 230(1) (the earlier of the day notice was given, where a notice route was taken, and the date of termination); before 2024-02-01 an earlier text governs, which the weeks say (`an earlier text of Division X governs the case`) and every function that needs a rule or a figure of the Division refuses, s 230(2) among them (asked of the day the position becomes redundant); on or after it the consolidated text governs.
 Section 522 names a notice "under paragraph 230(1)(a)"; the encoding asks the question of every route (a wages-in-lieu termination, a combination, and s 230(2)), because the Division it speaks of is one Division: that is a reading.
 The earlier text of Division X is not in the deposit and is not encoded.
 The tests put the pair 31 January and 1 February 2024 to the weeks, the duties and both seat layers.
@@ -567,10 +578,10 @@ The not-in-force s 457(2) and s 484 stay as they are (the second vintage).
 **F-189-GATE. s 189 as section 237 applies it, before 1 September 2019.**
 Section 237 brings s 189 into Division XI, and s 189(1) to (1.6) are in force from 2019-09-01 (F-COMMENCEMENT-DATES); Division XI has no commencement day of its own.
 Readings: apply s 189 as worded whatever the day of termination (the behaviour of 0.6.0, where a sale in 2015 carried the first employment over for a termination in 2018, on s 189(1.4) and (1.6) as worded from 2019); or gate it as Division X is gated by s 522.
-Taken: gate it: where there is a transfer and the date of termination is before 2019-09-01 the first day of the period of continuous employment for Division XI, and so the severance outcome, is NOTHING, because the earlier s 189 is not deposited.
-The earlier s 189(1) may well have given a similar carry-over, so NOTHING is silence and not a finding that none arose; the sources give no reason not to gate.
-With no transfer nothing is carried over and the day does not matter; Division X needs no gate of its own, because its terminations before 2024-02-01 are NOTHING by s 522.
-Tested: a lease on 1 March 2015 with a termination on 1 June 2018 and on 31 August 2019 (NOTHING), on 1 September 2019 (nine completed years, 18 days, $3,600), on 1 June 2020 (ten years, $4,000; $2,000 where the first employer paid severance pay), and a termination on 1 June 2018 with no transfer ($3,200).
+Taken: gate it: where there is a transfer and the date of termination is before 2019-09-01 the first day of the period of continuous employment for Division XI, and so the severance outcome, is refused, because the earlier s 189 is not deposited.
+The earlier s 189(1) may well have given a similar carry-over, so the refusal says that the source is missing and not that no carry-over arose; the sources give no reason not to gate.
+With no transfer nothing is carried over and the day does not matter; Division X needs no gate of its own, because its terminations before 2024-02-01 are refused by s 522.
+Tested: a lease on 1 March 2015 with a termination on 1 June 2018 and on 31 August 2019 (refused), on 1 September 2019 (nine completed years, 18 days, $3,600), on 1 June 2020 (ten years, $4,000; $2,000 where the first employer paid severance pay), and a termination on 1 June 2018 with no transfer ($3,200).
 
 **F-521. 2018, c. 27, s. 521 (in the AMENDMENTS NOT IN FORCE block): a group notice under s 212(1) given before s 479 came into force keeps Divisions IX and X "as they read on the day on which that notice was given".**
 The `Vintage` input is the caller's to choose: for an employee affected by such a notice the text of Division X is the text on the day the notice was given, and which s 229.1 that was depends on whether s 484 had commenced by then, which the deposit does not say (so the encoding does not say which vintage).
@@ -602,23 +613,35 @@ The two vintages stay in the rule modules and the tests.
 **F-SEAT-COMMENCEMENT. The commencement days in the seat layers.**
 Readings: ask the person for the days; fix them in the rule modules (F-COMMENCEMENT-DATES).
 Taken: fixed: the person cannot state them, and they are no longer a case input.
-So a Division X question gets NOTHING where the day the employer first acted is before 1 February 2024, the earlier text governing: that is the date of termination, or the day written notice was given where that is earlier, so a notice given before 1 February 2024 for a termination on or after it gets NOTHING too, which is why the questions about coverage, weeks and wages ask for the route.
-A day on or after 1 February 2024 gets an answer.
+So a question that depends on which text of Division X governs is refused where the day the employer first acted is before 1 February 2024, the earlier text governing: that is the date of termination, or the day written notice was given where that is earlier, so a notice given before 1 February 2024 for a termination on or after it is refused too, which is why the questions about coverage, weeks and wages ask for the route.
+A day on or after 1 February 2024 is not refused for the governing text.
 The severance questions (Division XI) do not read the commencement days.
 
-**F-SEAT-NOTHING. NOTHING in a seat answer stands for several reasons.**
-"How many weeks ... am I owed?" is NOTHING when the Division does not cover the termination, when the employee has under three months of service (F-UNDER-3-MONTHS), and when the sources do not say which text governs (F-522); the severance and wages questions likewise.
-Readings: return the rule modules' own outcome types (`Notice outcome`, `Severance outcome`), which say which; return a number, a date or a Boolean and let the coverage question tell the reasons apart.
+**F-SEAT-NOTHING (retired). NOTHING in a seat answer no longer stands for several reasons.**
+A seat answer is NOTHING only for a fact the person did not give, and every question takes all its facts, so a seat question answers or refuses.
+Every other case with no value is a refusal carrying its reason: under three months of service (F-UNDER-3-MONTHS), the earlier text (F-522), severance under twelve months (F-SEAT-UNDER-12), and a figure for a case that the provision takes out (F-NO-FIGURE).
+The first question of each layer ("Does Division X cover my termination?") returns TRUE or FALSE, or refuses where the earlier text governs.
+Readings for the type of an answer: return the rule modules' own outcome types (`Notice outcome`, `Severance outcome`), which say why; or return a number, a date or a Boolean.
 Taken: the second.
-Measured with `l4 batch` in the third round: a MAYBE of a choice type with a field prints `{"some":[740355]}` on `main` build 98 and `{"some":{"n":740355}}` on build 116, so an enum answer would not read the same on both builds; a number, a date or a Boolean prints the same on both.
-The first question of each layer ("Does Division X cover my termination?") returns TRUE, FALSE or NOTHING, and is the one to ask first.
+An enum answer with a field printed differently on two `main` builds when this was measured (`{"some":[740355]}` on build 98 and `{"some":{"n":740355}}` on build 116, in the third round); a number, a date or a Boolean printed the same.
+Measured with `l4 batch` on `main` builds 109 and 117: a refused row has `"status":"refused"`, its result is `{"refused":{"reason":"..."}}`, its `diagnostics` are `The model refuses to answer:` and the reason, the batch goes on to the next row, and it exits 0.
+`unstable` prints the same and adds an empty `presumed` list to each row.
+
+**F-NO-FIGURE. A figure asked of a case that the provision takes out.**
+`the wages in lieu of notice for the applicable weeks`, the last day for the notice of redundancy, the latest day for the statement, and at the seats the weeks and the severance pay in dollars, return a number or a date, and have none for a dismissal for just cause, a lay-off that is not a termination, or a case where s 230(2) does not apply.
+The answer to those cases is definite, and the result type cannot carry it.
+Readings: NOTHING, which would be read as a missing fact; 0, which the brief forbids as a default and which a day does not have; a refusal that says what takes the case out.
+Taken: the refusal (decided by Claude 2026-12-17, pending Meng's review).
+The duty functions answer the same cases with FULFILLED, and the outcome types with their constructors.
 
 **F-SEAT-UNDER-12. Severance pay for an employee with under twelve months of continuous employment.**
 Section 235(1) pays "an employee who has completed twelve consecutive months of continuous employment" and is silent about one who has not.
-Readings: FALSE (no severance pay); NOTHING (the section does not say).
-Taken: NOTHING, under ruling (c) of 2026-11-05 (a scope limit with no "only": outside the scope the answer is NOTHING), for "Am I owed severance pay?" and "How much severance pay am I owed?".
+Readings: FALSE (no severance pay); no answer (the section does not say).
+Taken: no answer, for "Am I owed severance pay?" and "How much severance pay am I owed?", under ruling (c) of 2026-11-05 (a scope limit with no "only": outside the scope the answer is NOTHING).
+That no answer is now a refusal that says why, since NOTHING is kept for a fact not given (decided by Claude 2026-12-17, pending Meng's review).
 The module's own answer is the constructor `less than twelve consecutive months of continuous employment`, which the seat maps.
 FALSE is what a person would expect; a reviewer who agrees changes one line in each layer.
+The duty function reads the same case the other way about: `the duty under subsection 235(1)` is FULFILLED for under twelve months, so the encoding holds that no duty arises while the seat question refuses to say whether pay is owed.
 
 **F-SEAT-RECALL. A recall fixed in writing: a date or a period.**
 Regulations s 30(1)(d)(i) lets the notice fix a date, or a period, and the rule has a leaf for each.
@@ -671,7 +694,7 @@ The applicable number of weeks under s 230(1.1), by completed continuous employm
 
 | completed continuous employment | weeks | provision |
 | --- | --- | --- |
-| less than three months | NOTHING (the table sets none) | s 230(1.1), F-UNDER-3-MONTHS |
+| less than three months | refused (the table sets none) | s 230(1.1), F-UNDER-3-MONTHS |
 | three months, less than three years | 2 | s 230(1.1)(a) |
 | three years, less than four | 3 | s 230(1.1)(b) |
 | four years, less than five | 4 | s 230(1.1)(c) |
@@ -695,7 +718,7 @@ The severance pay under s 235(1), by completed years of continuous employment, i
 | 10 years | 20 days | 5 days | 20 days | 4,000 |
 
 The rows for 6 and 7 years are 12 and 14 days (2,400 and 2,800 dollars).
-Not payable at all: a dismissal for just cause (s 235(1)); a lay-off that is not a termination (Regulations s 30(1)); and a case with no regular rate of wages or no four complete weeks, which is NOTHING and not 0.
+Not payable at all: a dismissal for just cause (s 235(1)); a lay-off that is not a termination (Regulations s 30(1)); and, in dollars, a case with no regular rate of wages (NOTHING) or with fewer than four complete weeks (a refusal), neither of which is 0.
 
 ## 9. The tests
 
@@ -704,120 +727,121 @@ In the first draft no expected value was changed to match what the code computed
 In the fix round three expectations of my own tests were changed, each because a refuter's finding was checked against the source and held, and each is listed in section 15 (the statement duty with no route, and two severance outcomes with no rate of wages); the independent test author's file was not edited.
 Both sides of every threshold: each tier of s 230(1.1) one day either side with real dates (hired 1 January 2026, so that every termination is on or after 1 February 2024); the pair 31 January and 1 February 2024 for the text that governs; the pair 31 August and 1 September 2019 for s 519; each period of Regulations s 30 at its edge (three months, six months, twelve months, 13 and 14 days of re-employment); the 91st and 92nd day of s 189(1.2); the statement's latest day for each route and at 13, 14 and 15 days of notice; the first day s 232 protects.
 Each limb alone: each paragraph of s 229.1 (both vintages), s 30(1)(a) to (f) (the six leaves of (e) one by one), s 29(a) and (b), s 189(1)(a) and (b), (1.1), (1.5) and (1.6) in both vintages; each route of s 230(1) and of s 230(2.2).
-`clc-tests-red.l4` holds eight expectations that fail by design.
+`clc-tests-red.l4` holds eight expectations that are not met by design: six fail, and two are refused.
+An assertion that expects no answer for a silence or a gap is written `#ASSERT REFUSED ... BECAUSE "..."`, with the reason written by hand from what the text leaves open; NOTHING is expected only where a fact is missing.
 The traces that record a part payment with the one-payment act where a day matters are labelled RECORDING CONVENTION in `clc-tests-traces.l4`: they assert the convention of F-INSTALMENTS, with the money paid in time, and not what the Code requires.
-The seat layers' cases (0.4.0) are written the same way, by hand from the text, with the arithmetic in the comment beside each answer: the terminations are on or after 1 February 2024 so that the consolidated text governs, and the cases that are not say so and give NOTHING; every limb of Regulations s 30(1) and the two sides of s 30(2) are put to the lay-off question; each tier of s 230(1.1) the table gives is asked, and the three-month gap; the four routes of s 230(2.2); and the mirror cases put the same facts to both seats.
-The day the employer first acted is put to each question that reads it: written notice given before 1 February 2024 for a termination after it (NOTHING), the pair of days 31 January and 1 February 2024, a wages-in-lieu route and a combination; and a pair of cases a day either side of each anniversary (three months, twelve months, three years) pins F-COMPLETED reading (A) at the seat.
-`tests-independent.l4` has six failing assertions and 22 unmet trace expectations that are recorded as forks and kept failing (section 15).
+The seat layers' cases (0.4.0) are written the same way, by hand from the text, with the arithmetic in the comment beside each answer: the terminations are on or after 1 February 2024 so that the consolidated text governs, and the cases that are not say so and are refused; every limb of Regulations s 30(1) and the two sides of s 30(2) are put to the lay-off question; each tier of s 230(1.1) the table gives is asked, and the three-month gap; the four routes of s 230(2.2); and the mirror cases put the same facts to both seats.
+The day the employer first acted is put to each question that reads it: written notice given before 1 February 2024 for a termination after it (refused), the pair of days 31 January and 1 February 2024, a wages-in-lieu route and a combination; and a pair of cases a day either side of each anniversary (three months, twelve months, three years) pins F-COMPLETED reading (A) at the seat.
+`tests-independent.l4` has five failing and eleven refused assertions and 22 unmet trace expectations, all recorded as forks and kept (15.2, 15.17).
 The traces' expected results are the `-- expect:` lines, checked by `traces.py`.
 **What `check.sh` and `traces.py` do not see:** a `#TRACE` prints no assertion line, so `check.sh` counts nothing for the traces; on the one difference that matters between the compilers here (after the notice route of s 230(1) is lost, `main` prints that route's breach and then the routes still open, `unstable` prints only the routes still open) the expectation is written to hold for both.
 
 ## 10. What `check.sh` prints
 
-Both runs were made in this folder, with `L4` set to the `unstable` binary named above (in the first run `L4_MAIN` was the cached `main` 1.7.116, so that no download was needed), `L4_TARGET` unset (target `main`), `JL4_LIBRARY_PATH` unset.
-No assertion is refused.
-The 14 failed assertions in each run are the eight of `clc-tests-red.l4` and the six of `tests-independent.l4` that are recorded as forks (section 15); `expected_failed` lists both counts, 8 and 6.
-The second run is with `L4_MAIN_BUILD=98` and no `L4_MAIN`, as the brief asks.
+Both runs were made in this folder, with `L4` set to the `unstable` binary named above, `L4_TARGET` unset (target `main`), and `JL4_LIBRARY_PATH` and `L4_MAIN` unset.
+The first run is with `L4_MAIN_BUILD=109`, the first build of the target, and the second with `L4_MAIN_BUILD=117`, the newest `main` build at the time.
+The 11 failed assertions in each run are the six of `clc-tests-red.l4` and the five of `tests-independent.l4`; the 13 refused are the two of `clc-tests-red.l4` and the eleven of `tests-independent.l4`; `expected_failed` and `expected_refused` list those counts.
+
+**`main` build 109:**
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.109 (main, 4c887e0, 2026-11-04)
+module                                    errors satisfied  failed  refused  exp.fail   exp.ref | errors satisfied  failed  refused  main
+clc-cases-seat-employee.l4                     0        92       0        0         0         0 |      0        92       0        0  same
+clc-cases-seat-employer.l4                     0       198       0        0         0         0 |      0       198       0        0  same
+clc-code-ss-166-189.l4                         0         0       0        0         0         0 |      0         0       0        0  same
+clc-dates.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+clc-division-x.l4                              0         0       0        0         0         0 |      0         0       0        0  same
+clc-division-xi.l4                             0         0       0        0         0         0 |      0         0       0        0  same
+clc-nouns.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+clc-regulations.l4                             0         0       0        0         0         0 |      0         0       0        0  same
+clc-seat-employee.l4                           0         0       0        0         0         0 |      0         0       0        0  same
+clc-seat-employer.l4                           0         0       0        0         0         0 |      0         0       0        0  same
+clc-test-cases.l4                              0         0       0        0         0         0 |      0         0       0        0  same
+clc-tests-division-x.l4                        0       160       0        0         0         0 |      0       160       0        0  same
+clc-tests-division-xi.l4                       0        49       0        0         0         0 |      0        49       0        0  same
+clc-tests-red.l4                               6         0       6        2         6         2 |      6         0       6        2  same
+clc-tests-regulations.l4                       0       100       0        0         0         0 |      0       100       0        0  same
+clc-tests-s166-s189.l4                         0        90       0        0         0         0 |      0        90       0        0  same
+clc-tests-traces.l4                            0         0       0        0         0         0 |      0         0       0        0  same
+tests-independent.l4                           5       194       5       11         5        11 |      5       194       5       11  same
+TOTAL (18 modules)                            11       883      11       13                     |     11       883      11       13
+(a failed assertion is also an error; any other error, or a failed or refused count that differs from the expected one, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261217-8ef5061 (unstable, 8ef5061, 2026-12-17), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
+```
 
 **Newest `main` build:**
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.7.116 (main, e6f53e1, 2026-12-14)
-module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-clc-cases-seat-employee.l4                     0        92       0        0         0 |      0        92       0        0  same
-clc-cases-seat-employer.l4                     0       170       0        0         0 |      0       170       0        0  same
-clc-code-ss-166-189.l4                         0         0       0        0         0 |      0         0       0        0  same
-clc-dates.l4                                   0         0       0        0         0 |      0         0       0        0  same
-clc-division-x.l4                              0         0       0        0         0 |      0         0       0        0  same
-clc-division-xi.l4                             0         0       0        0         0 |      0         0       0        0  same
-clc-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
-clc-regulations.l4                             0         0       0        0         0 |      0         0       0        0  same
-clc-seat-employee.l4                           0         0       0        0         0 |      0         0       0        0  same
-clc-seat-employer.l4                           0         0       0        0         0 |      0         0       0        0  same
-clc-test-cases.l4                              0         0       0        0         0 |      0         0       0        0  same
-clc-tests-division-x.l4                        0       160       0        0         0 |      0       160       0        0  same
-clc-tests-division-xi.l4                       0        49       0        0         0 |      0        49       0        0  same
-clc-tests-red.l4                               8         0       8        0         8 |      8         0       8        0  same
-clc-tests-regulations.l4                       0       100       0        0         0 |      0       100       0        0  same
-clc-tests-s166-s189.l4                         0        90       0        0         0 |      0        90       0        0  same
-clc-tests-traces.l4                            0         0       0        0         0 |      0         0       0        0  same
-tests-independent.l4                           6       204       6        0         6 |      6       204       6        0  same
-TOTAL (18 modules)                            14       865      14        0           |     14       865      14        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+main build: 1.7.117 (main, d5d1d05, 2026-12-17)
+module                                    errors satisfied  failed  refused  exp.fail   exp.ref | errors satisfied  failed  refused  main
+clc-cases-seat-employee.l4                     0        92       0        0         0         0 |      0        92       0        0  same
+clc-cases-seat-employer.l4                     0       198       0        0         0         0 |      0       198       0        0  same
+clc-code-ss-166-189.l4                         0         0       0        0         0         0 |      0         0       0        0  same
+clc-dates.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+clc-division-x.l4                              0         0       0        0         0         0 |      0         0       0        0  same
+clc-division-xi.l4                             0         0       0        0         0         0 |      0         0       0        0  same
+clc-nouns.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+clc-regulations.l4                             0         0       0        0         0         0 |      0         0       0        0  same
+clc-seat-employee.l4                           0         0       0        0         0         0 |      0         0       0        0  same
+clc-seat-employer.l4                           0         0       0        0         0         0 |      0         0       0        0  same
+clc-test-cases.l4                              0         0       0        0         0         0 |      0         0       0        0  same
+clc-tests-division-x.l4                        0       160       0        0         0         0 |      0       160       0        0  same
+clc-tests-division-xi.l4                       0        49       0        0         0         0 |      0        49       0        0  same
+clc-tests-red.l4                               6         0       6        2         6         2 |      6         0       6        2  same
+clc-tests-regulations.l4                       0       100       0        0         0         0 |      0       100       0        0  same
+clc-tests-s166-s189.l4                         0        90       0        0         0         0 |      0        90       0        0  same
+clc-tests-traces.l4                            0         0       0        0         0         0 |      0         0       0        0  same
+tests-independent.l4                           5       194       5       11         5        11 |      5       194       5       11  same
+TOTAL (18 modules)                            11       883      11       13                     |     11       883      11       13
+(a failed assertion is also an error; any other error, or a failed or refused count that differs from the expected one, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-53bcd91 (unstable, 53bcd91, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
-```
-
-**`main` build 98:**
-
-```
-target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.98 (main, 7689b0d, 2026-10-19)
-module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-clc-cases-seat-employee.l4                     0        92       0        0         0 |      0        92       0        0  same
-clc-cases-seat-employer.l4                     0       170       0        0         0 |      0       170       0        0  same
-clc-code-ss-166-189.l4                         0         0       0        0         0 |      0         0       0        0  same
-clc-dates.l4                                   0         0       0        0         0 |      0         0       0        0  same
-clc-division-x.l4                              0         0       0        0         0 |      0         0       0        0  same
-clc-division-xi.l4                             0         0       0        0         0 |      0         0       0        0  same
-clc-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
-clc-regulations.l4                             0         0       0        0         0 |      0         0       0        0  same
-clc-seat-employee.l4                           0         0       0        0         0 |      0         0       0        0  same
-clc-seat-employer.l4                           0         0       0        0         0 |      0         0       0        0  same
-clc-test-cases.l4                              0         0       0        0         0 |      0         0       0        0  same
-clc-tests-division-x.l4                        0       160       0        0         0 |      0       160       0        0  same
-clc-tests-division-xi.l4                       0        49       0        0         0 |      0        49       0        0  same
-clc-tests-red.l4                               8         0       8        0         8 |      8         0       8        0  same
-clc-tests-regulations.l4                       0       100       0        0         0 |      0       100       0        0  same
-clc-tests-s166-s189.l4                         0        90       0        0         0 |      0        90       0        0  same
-clc-tests-traces.l4                            0         0       0        0         0 |      0         0       0        0  same
-tests-independent.l4                           6       204       6        0         6 |      6       204       6        0  same
-TOTAL (18 modules)                            14       865      14        0           |     14       865      14        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
-(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-53bcd91 (unstable, 53bcd91, 2026-12-16), clean=true; main-check 1.6.98 (main, 7689b0d, 2026-10-19), clean=true
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261217-8ef5061 (unstable, 8ef5061, 2026-12-17), clean=true; main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
 ```
 
 The rows `check.sh` recorded in `encoding.json` (`checked_with`):
 
-- `main-check`: `1.7.116 (main, e6f53e1, 2026-12-14)`, commit `e6f53e1`, target `main`, checked 2026-12-16, clean true, modules_sha256 `0761cb3f5c0cbbc7b40c2a39ed2e98d6cd2a4f6a5d4adc5a1c7c87f6b936673e`
-- `main-check`: `1.6.98 (main, 7689b0d, 2026-10-19)`, commit `7689b0d`, target `main`, checked 2026-12-16, clean true, modules_sha256 `0761cb3f5c0cbbc7b40c2a39ed2e98d6cd2a4f6a5d4adc5a1c7c87f6b936673e`
-- `writer`: `unstable-20261216-53bcd91 (unstable, 53bcd91, 2026-12-16)`, commit `53bcd91`, target `main`, checked 2026-12-16, clean true, modules_sha256 `0761cb3f5c0cbbc7b40c2a39ed2e98d6cd2a4f6a5d4adc5a1c7c87f6b936673e`
+- `writer`: `unstable-20261217-8ef5061 (unstable, 8ef5061, 2026-12-17)`, commit `8ef5061`, target `main`, checked 2026-12-17, clean true, modules_sha256 `77179a41df06c6eb702e41692bf9174e1878077a0ea5dc346d076a15d3fd9a57`
+- `main-check`: `1.6.109 (main, 4c887e0, 2026-11-04)`, commit `4c887e0`, target `main`, checked 2026-12-17, clean true, modules_sha256 `77179a41df06c6eb702e41692bf9174e1878077a0ea5dc346d076a15d3fd9a57`
+- `main-check`: `1.7.117 (main, d5d1d05, 2026-12-17)`, commit `d5d1d05`, target `main`, checked 2026-12-17, clean true, modules_sha256 `77179a41df06c6eb702e41692bf9174e1878077a0ea5dc346d076a15d3fd9a57`
 
-**`srcrefs.py check --strict`** over the Code's quotations (the Regulations' quotations are `src:C.R.C.-c.-986:N`, read from the file beside it):
+**`srcrefs.py check --strict --refs`** over the Code's quotations (the Regulations' quotations are `src:C.R.C.-c.-986:N`, read from the file beside it):
 
 ```
-srcrefs check: 234 src: lines, 117 runs, 115 locators, 0 problems
+srcrefs check: 263 src: lines, 131 runs, 129 locators, 0 problems
 ```
 
 **`traces.py clc-tests-traces.l4`** and **`traces.py tests-independent.l4 22`** (22 expectations expected unmet: section 15), with each of the three builds:
 
 ```
-# unstable-20261216-53bcd91 (unstable, 53bcd91, 2026-12-16)
+# unstable-20261217-8ef5061 (unstable, 8ef5061, 2026-12-17)
 traces: 98 #TRACE directives, 142 expectations, 0 not met (l4)
 traces: 104 #TRACE directives, 135 expectations, 22 not met, 22 expected unmet (l4)
-# 1.7.116 (main, e6f53e1, 2026-12-14)
+# 1.6.109 (main, 4c887e0, 2026-11-04)
 traces: 98 #TRACE directives, 142 expectations, 0 not met (l4)
 traces: 104 #TRACE directives, 135 expectations, 22 not met, 22 expected unmet (l4)
-# 1.6.98 (main, 7689b0d, 2026-10-19)
+# 1.7.117 (main, d5d1d05, 2026-12-17)
 traces: 98 #TRACE directives, 142 expectations, 0 not met (l4)
 traces: 104 #TRACE directives, 135 expectations, 22 not met, 22 expected unmet (l4)
 ```
 
 ## 11. What could not be done on `main`, and what is written instead
 
-- **A dated `#TRACE`** (`AT (YMD ...)`, events stamped with dates) is `unstable` only: `main` builds 98 and 116 refuse a `DATE` timestamp ("expected to be of type NUMBER").
+- **A dated `#TRACE`** (`AT (YMD ...)`, events stamped with dates) is `unstable` only: `main` builds 98 and 116 refused a `DATE` timestamp when this was written ("expected to be of type NUMBER").
   Written instead: `AT (Day (Date d m y))`, and every `WITHIN` a number of days from the arming day.
 - **`AFTER`, `BEFORE`, `WITHIN ... OF`** are not on `main`.
   Section 232 starts on a day (the 15th after the date specified): the rule is a `SHANT` with no `WITHIN` and its trace is started on that day.
-- **`REFUSE`, `#ASSERT REFUSED`, `YMD`, `@lang`**: not used; `MAYBE` and `NOTHING`, `Date d m y`, no language line.
+- **`REFUSE` and `#ASSERT REFUSED ... BECAUSE`** are used, from `main` build 109 (section 4).
+- **`YMD` and `@lang`**: not used; `Date d m y`, no language line.
 - **A section `GIVEN`**: every function has its own `GIVEN`.
-- **`BUT WITH`** is not on `main` (builds 98 and 116 both stop at `WITH`): the test cases are made by builders in `clc-test-cases.l4`.
+- **`BUT WITH`** was not on `main` when this was written (builds 98 and 116 both stopped at `WITH`): the test cases are made by builders in `clc-test-cases.l4`.
 - **A `MUST` that names an input**: not used; the actions bind wildcards and a `PROVIDED` guard compares them, as `dialects.md` says.
 - **`LEST BREACH` alone**: every breach is `LEST BREACH BY ... BECAUSE "..."`.
 - **A field of the `Party` type inside an act**: `unstable` read the recipient of a notice as the one performing it ("An actor may only perform its own actions") and `main` did not; the recipient is a `Recipient`, not a `Party`.
-- **Prelude names**: `max`, `min`, `sum`, `map`, `filter`, `take`, `count`, `all`, `fromMaybe`, `isJust` and `isNothing` are on every build run; `add months` and `Day` are in `daydate` on build 98.
+- **Prelude names**: `max`, `min`, `sum`, `map`, `filter`, `take`, `count`, `all`, `fromMaybe`, `isJust` and `isNothing` are on every build run; `add months` and `Day` are in `daydate`.
 - **The instalment acts carry their own day** (`pay an instalment of ...`): `main` has no way to read the time of an event in a guard or to anchor a `WITHIN` to the deadline, so the rule counts the days left from the day the act says (F-INSTALMENTS).
 - **A trace after a lost `ROR` side** prints differently on the two compilers (section 9); the `-- expect:` lines hold for both.
 
@@ -835,13 +859,14 @@ traces: 104 #TRACE directives, 135 expectations, 22 not met, 22 expected unmet (
 9. Does employment on the date of termination count, so that a period is completed the day before its anniversary (F-COMPLETED, reading Q)?
 10. Is the statement of s 230(2.2) owed with no day when the route is not known (F-230-2-2-ROUTE)?
 11. Should a lay-off fact that is not stated give NOTHING, and not "deemed to have terminated" (F-LAYOFF-UNKNOWN)?
-12. Should severance pay for an employee under twelve months of service be FALSE and not NOTHING (F-SEAT-UNDER-12)?
+12. Should severance pay for an employee under twelve months of service be FALSE and not a refusal (F-SEAT-UNDER-12)?
 13. Should the seat layers let a person state a transfer of the business, which they cannot, as the layers stand (F-SEAT-FIRSTDAY)?
+14. Should a figure asked of a case that the provision takes out be a refusal, as here, or 0 (F-NO-FIGURE)?
 
 ## 13. Copied modules
 
 None.
-The Interpretation Act encoding's `ca-interpretation-time.l4` was read and not copied: it does not read on `main` build 98 and it refuses to count weeks (F-IA-TIME).
+The Interpretation Act encoding's `ca-interpretation-time.l4` was read and not copied: it refuses to count weeks (F-IA-TIME).
 No other encoding's module is copied.
 
 ## 14. What the brief got wrong or left unclear
@@ -891,12 +916,12 @@ Refusals, defaults and scope:
 
 210 assertions and 104 `#TRACE`s with 135 `-- expect:` lines.
 Before the fixes: 6 assertions failed and 22 trace expectations were unmet.
-After: 204 assertions satisfied, 6 failed, 0 refused; 22 trace expectations unmet, on all three builds, on the same lines.
+Now: 194 assertions satisfied, 5 failed, 11 refused (15.17); 22 trace expectations unmet, on all three builds, on the same lines.
 Each check, by class (a: encoding error, fixed; b: test-author error; c: genuine ambiguity, kept failing):
 
 | check | class | what changed or which fork |
 | --- | --- | --- |
-| line 289, CB01: hired 2026-04-01, terminated 2026-06-30, weeks | c | F-COMPLETED reading (Q): kept failing; this encoding gives NOTHING |
+| line 289, CB01: hired 2026-04-01, terminated 2026-06-30, weeks | c | F-COMPLETED reading (Q): kept; under reading (A) the employee is short of three months, and this encoding refuses |
 | line 291, CB02: the day before the 12-month anniversary, severance | c | F-COMPLETED (Q) |
 | line 293, CB03: the day before the 3-year anniversary, weeks | c | F-COMPLETED (Q) |
 | line 294, CB03: the same, severance | c | F-COMPLETED (Q) |
@@ -908,7 +933,7 @@ Each check, by class (a: encoding error, fixed; b: test-author error; c: genuine
 | line 1153, K06: only three complete weeks, the severance outcome | c | F-RATE: the first draft answered NOTHING and passed; the severance outcome is now the number of days of wages, and the author's NOTHING fails |
 
 No assertion was deleted, and none was edited; no check is class (b).
-`check.sh`'s `expected_failed` for `tests-independent.l4` is 6 (lines 289, 291, 293, 294, 847, 1153).
+`check.sh`'s `expected_failed` for `tests-independent.l4` is 5 (lines 291, 293, 294, 847, 1153) and its `expected_refused` is 11 (lines 197, 198, 201, 202, 289, 626, 947, 948, 1150, 1151, 1152).
 `traces.py tests-independent.l4 22` exits 0 when exactly the 22 unmet expectations of the list above are unmet: the 21 of OR-7 (lines 332, 351, 370, 433, 442, 459, 468, 483, 499, 516, 526, 543, 559, 574, 589, 604, 619, 633, 641, 729, 749) and the one of CB04 (line 298).
 
 ### 15.3 Expectations of my own tests that the fixes changed
@@ -1082,6 +1107,33 @@ A re-check of 0.7.0 confirmed B1, M1, M3 and M4 and left two points.
 - Assertions: `clc-tests-regulations.l4` 100, `clc-tests-s166-s189.l4` 90, `clc-tests-division-x.l4` 160 (0.7.0: 158; the two assertions that fix the last day for 27 and 28 March 2024), `clc-tests-division-xi.l4` 49, `clc-tests-red.l4` 8, `tests-independent.l4` 210 (not edited, sha256 `b6b20cee3e59f38cb3823c33b34b978e9d63fae7173332efadfa55f1a7eb3a25`), `clc-cases-seat-employee.l4` 92, `clc-cases-seat-employer.l4` 170 (74 mirror cases); `clc-tests-traces.l4` 98 `#TRACE`s with 142 expectations (unchanged in number: the expectations that asserted the old clause now assert the new one); `tests-independent.l4` 104 `#TRACE`s with 135 expectations.
 - `check.sh`: 18 modules, 865 assertions satisfied (0.7.0: 863), 14 failed (the 8 of `clc-tests-red.l4` and the 6 of section 15.2, all expected), 0 refused, in both runs, every module `same` on the `main` build; the writer was the unstable prerelease named above, the main build 1.7.116 in the first run and 1.6.98 in the second; `srcrefs.py check --strict`: 234 quoted lines, 117 runs, 115 locators, 0 problems (unchanged); `traces.py`: 98 traces, 142 expectations, 0 unmet, on the prerelease, main 1.7.116 and main 1.6.98; the independent file's 22 unmet expectations are the 22 expected, on each, and none of them is H06 (an undated $200 short payment, which still prints "was not paid") or H04 and H05.
 
+### 15.17 The target raised to `main` build 109: refusals (version 0.8.0)
+
+The design was decided by Claude 2026-12-17, pending Meng's review (section 4).
+
+1. **NOTHING now means one thing: a fact the case does not give** (section 4 says where the encoding still holds it inside, for "there is none").
+   Where the text is silent, or the sources or the encoding do not cover the case, the rule refuses with a named definition that says why: F-UNDER-3-MONTHS, F-FOUR-WEEKS, F-29-OTHER, F-1-3, F-189-GATE, F-522 and, at the seats, F-SEAT-UNDER-12.
+2. **A figure asked of a case that the provision takes out refuses too** (F-NO-FIGURE, new): a dismissal for just cause, no termination, s 230(2) not applying.
+3. **Uncatchable refusals.**
+   The one rule that turned such a NOTHING into a value, the severance outcome (days of wages where a day's wages cannot be worked out), now tests `the regular hours of work can be worked out` before it calls.
+   The duty of s 235(1) tells a missing rate (NOTHING) from too few weeks (a refusal).
+   Every assertion that expected a value other than NOTHING and was met keeps that value.
+4. **Tests.**
+   42 assertions of the rule modules' tests that expected no answer are `#ASSERT REFUSED ... BECAUSE`.
+   In the seat case files a refusing mirror case is two assertions, one for each seat, because two refusals cannot be compared with EQUALS.
+5. **The independent file** is not edited, and eleven of its assertions are now refused.
+   Lines 197, 198, 201, 202, 626, 947, 948, 1150, 1151 and 1152 expect NOTHING where the encoding declines.
+   Line 289 expects two weeks of an employee who, under F-COMPLETED reading (A), has under three months.
+6. **Red tests.** The first and fourth expectations of `clc-tests-red.l4` are refused and no longer fail.
+7. **F-SEAT-NOTHING is retired**, and F-IA-TIME has one reason, not two.
+
+### 15.18 Counts after raising the target
+
+- Coverage table: 113 rows: 70 encoded, 18 inert, 25 out-of-scope, 0 deferred (unchanged).
+- Fork register: 56 entries (headings), one new: F-NO-FIGURE; F-SEAT-NOTHING retired; F-IA-TIME, F-UNDER-3-MONTHS, F-230-2-DAY, F-1-3, F-29-OTHER, F-FOUR-WEEKS, F-RATE, F-519, F-522, F-189-GATE, F-SEAT-COMMENCEMENT, F-SEAT-UNDER-12, F-230-2-2-ROUTE and F-INSTALMENTS rewritten in part.
+- Assertions: `clc-tests-regulations.l4` 100, `clc-tests-s166-s189.l4` 90, `clc-tests-division-x.l4` 160, `clc-tests-division-xi.l4` 49, `clc-tests-red.l4` 8, `tests-independent.l4` 210 (not edited, sha256 `b6b20cee3e59f38cb3823c33b34b978e9d63fae7173332efadfa55f1a7eb3a25`), `clc-cases-seat-employee.l4` 92, `clc-cases-seat-employer.l4` 198 (0.7.1: 170; the 74 mirror cases, 28 of them now two assertions each); `clc-tests-traces.l4` 98 `#TRACE`s with 142 expectations (unchanged); `tests-independent.l4` 104 `#TRACE`s with 135 expectations.
+- `check.sh`: 18 modules, 883 assertions satisfied (0.7.1: 865), 11 failed (6 of `clc-tests-red.l4`, 5 of `tests-independent.l4`), 13 refused (2 and 11), all as expected, in both runs, every module `same` on the `main` build; the writer was the unstable prerelease named above, the main build 1.6.109 in the first run and 1.7.117 in the second; `srcrefs.py check --strict --refs`: 263 quoted lines, 131 runs, 129 locators, 0 problems; `traces.py`: 98 traces, 142 expectations, 0 unmet, on the prerelease, main 1.6.109 and main 1.7.117; the independent file's 22 unmet expectations are the same 22 as before, on each.
+
 ## 16. The items ENCODING-GUIDE section 9 asks NOTES.md for
 
 - **The method.**
@@ -1094,8 +1146,8 @@ A re-check of 0.7.0 confirmed B1, M1, M3 and M4 and left two points.
 - **The edition encoded.**
   The Canada Labour Code (R.S.C., 1985, c. L-2) and the Canada Labour Standards Regulations (C.R.C., c. 986), English version, the Justice Canada consolidations current to 2026-10-29 (last amended 2026-10-20), as deposited in `registers/source-bundle` with the hashes of section 0; two vintages chosen by an input (section 1).
 - **The checks run.**
-  `check.sh` on 18 modules with `unstable-20261216-53bcd91` and, as the target is `main`, with `main` 1.7.116 and with `main` 1.6.98; `srcrefs.py check --strict`; `traces.py` on each of the two trace files, with each of the three builds; a search for `NOT`, `YMD`, multi-line `#ASSERT` and local paths; and `l4 batch` on a question of each seat layer, on both `main` builds.
-  The output is in section 10 and the counts in section 15.8.
+  `check.sh` on 18 modules with `unstable-20261217-8ef5061` and, as the target is `main`, with `main` 1.6.109 and with `main` 1.7.117; `srcrefs.py check --strict --refs`; `traces.py` on each of the two trace files, with each of the three builds; a search of the modules for local paths; and `l4 batch` on three questions of each seat layer, on all three builds.
+  The output is in section 10 and the counts in section 15.18.
 - **The seats, and each default followed or departed from:** section 2.
 - **What is in and out of scope:** sections 1 and 5 (the coverage table).
 - **Numbered findings, "What the Act turns out to say":** section 17.
