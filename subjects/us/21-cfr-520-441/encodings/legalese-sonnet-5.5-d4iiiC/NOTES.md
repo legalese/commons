@@ -19,7 +19,7 @@ The proofs target `unstable` (they use a section `GIVEN`, which `main` does not 
 A producer whose animals were treated with chlortetracycline powder, asking whether an animal may be slaughtered for food now, given its treatment and the sponsor whose product was used.
 Why this seat: paragraph (C) says "Do not slaughter animals for food within 5 days of treatment", so the person the rule is applied to is the one who holds the animal.
 There is no seat for the Food and Drug Administration.
-The seat layer is `c520441-seat.l4`: three exported questions (may I slaughter now; how many hours must pass; did my use follow the conditions of use), each with `@export` and a `@desc` on every input, and the cases in `c520441-cases-seat.l4`.
+The seat layer is `c520441-seat.l4`: three exported questions (may I slaughter now; how long is the withdrawal period in hours; did my use follow the conditions of use), each with `@export` and a `@desc` on every input, and the cases in `c520441-cases-seat.l4`.
 The answer to the first question is what paragraph (C) says: `true` means the withdrawal period in (C) has run, not that the animal is fit to eat for any other reason (paragraph (c) sends the reader to § 556.150 for tolerances, which is not in the sources).
 
 ## What is encoded and what is not
@@ -31,8 +31,8 @@ Not encoded: the rest of the section, each other paragraph of (d)(4) with a row 
 One edition only: the annual edition revised as of 1 April 2025, the authoritative text deposited as `cfr21-520.441.txt`.
 The 2023 rule (88 FR 16543) is read as evidence for fork F1 and is not a vintage of its own: its text of (b)(1), (b)(3) and (C) is the same as the 2025 text.
 
-Modules, in reading order: `c520441-nouns.l4` (the types), `c520441-b-sponsors.l4` (paragraph (b)), `c520441-d4iiiC.l4` (the rules of (C)), `c520441-seat.l4` (the seat layer, which carries the only `REFUSE`s), then `c520441-tests.l4` and `c520441-cases-seat.l4`, and `proofs/` (not run by `check.sh`).
-The slaughter bars in `c520441-d4iiiC.l4` are plain BOOLEANs and NUMBERs over enumerations with no `REFUSE`, so that `l4 prove` can reach them; a `REFUSE` makes a rule `out of fragment`, which was measured on a ten-line file before the modules were written.
+Modules, in reading order: `c520441-nouns.l4` (the types), `c520441-b-sponsors.l4` (paragraph (b)), `c520441-d4iiiC.l4` (the rules of (C)), `c520441-seat.l4` (the seat layer, which carries the `REFUSE`s a person meets), then `c520441-tests.l4` and `c520441-cases-seat.l4`, and `proofs/` (not run by `check.sh`).
+The slaughter bars in `c520441-d4iiiC.l4` are plain BOOLEANs and NUMBERs over enumerations with no `REFUSE`, so that `l4 prove` can reach them; a `REFUSE` makes a rule `out of fragment`, which was measured on a ten-line file before the modules were written; the one `REFUSE` in that module is in `the withdrawal period in hours that paragraph (C) prescribes for the sponsor`, for a sponsor (C) does not name, and the proofs do not call it.
 What (C) prescribes is kept apart from whether anyone complied with it: `the conditions of use that paragraph (C) prescribes` returns the values (a fresh solution each day, the sole source, at most 5 days, a veterinarian), and `the use followed the conditions of use` compares an observed use with them.
 What the text permits is kept apart from what was done: the bars say what (C) forbids at a given time; nothing in them reads whether the producer complied with the conditions on use.
 Time is a NUMBER of hours; the rules do no date arithmetic.
@@ -84,6 +84,7 @@ Where it is an input, it is tested at both values (`c520441-tests.l4`, `c520441-
 - `the specific sentence displaces the general one, so 24 hours governs`. Text supporting it: the second sentence is addressed to No. 069254 alone and states a different period for it, and two periods stated for one sponsor in successive sentences are naturally read as the narrower, later sentence giving that sponsor's own period; within the same section, No. 069254 is the only sponsor (b) lists for use as in (d)(5) (it is listed for all of (d), `src:6`, and the other three only for (d)(4), `src:7-8`), and the swine entry of (d)(5), (d)(5)(iii)(C), says "do not administer to swine within 24 hours of slaughter" (`src:63`), so a 24-hour limit for swine is what the section gives that sponsor elsewhere. That specific governs general is a rule for reading, not a word of the text.
 - The 2023 rule's wording does not settle it: it says nothing of what No. 069254's periods are, and I could not tell from the deposited text which of the two sentences it added or kept.
   The wording of (C) before 2023 (the annual edition revised as of April 1, 2022) is not deposited and would show which sentence about No. 069254 is the older.
+- Under "both sentences apply" the 24-hour sentence changes no answer at any hour, because every hour it bars is already barred by the 5-day sentence (the grid below, and obligation 2 of the proofs): the sentence is then a dead letter, which is the strongest point for the displacement reading, and the strongest against it is that nothing in the text says it displaces.
 - Taken: no default; the seat asks. It matters only for No. 069254: the other three sponsors are barred for 5 days under both values.
 
 **F2. Which treatment the elapsed time counts from.** Not an in-code switch; stated in the name of the input, `the hours since the last treatment`.
@@ -134,7 +135,7 @@ The withdrawal period that (C) prescribes for each sponsor, in hours (`the withd
 | No. 069043 | 120 | 120 |
 | No. 069254 | 120 | 24 |
 | No. 076475 | 120 | 120 |
-| a sponsor not named in (C) | no period prescribed (the seat refuses) | no period prescribed (the seat refuses) |
+| a sponsor not named in (C) | refuses: no period prescribed | refuses: no period prescribed |
 
 Whether a slaughter this many hours after the last treatment is allowed by (C) (`paragraph (C) bars slaughter` is false), for a sponsor whose governing period is 120 hours, and for one whose governing period is 24 hours, under each reading of F3.
 "no" means (C) bars slaughter; "yes" means it does not.
@@ -181,8 +182,8 @@ c520441-cases-seat.l4                          0        42       0        0     
 c520441-d4iiiC.l4                              0         0       0        0         0 |      0         0       0        0  same
 c520441-nouns.l4                               0         0       0        0         0 |      0         0       0        0  same
 c520441-seat.l4                                0         0       0        0         0 |      0         0       0        0  same
-c520441-tests.l4                               0       213       0        0         0 |      0       213       0        0  same
-TOTAL (6 modules)                              0       255       0        0           |      0       255       0        0
+c520441-tests.l4                               0       214       0        0         0 |      0       214       0        0  same
+TOTAL (6 modules)                              0       256       0        0           |      0       256       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
@@ -199,8 +200,8 @@ c520441-cases-seat.l4                          0        42       0        0     
 c520441-d4iiiC.l4                              0         0       0        0         0 |      0         0       0        0  same
 c520441-nouns.l4                               0         0       0        0         0 |      0         0       0        0  same
 c520441-seat.l4                                0         0       0        0         0 |      0         0       0        0  same
-c520441-tests.l4                               0       213       0        0         0 |      0       213       0        0  same
-TOTAL (6 modules)                              0       255       0        0           |      0       255       0        0
+c520441-tests.l4                               0       214       0        0         0 |      0       214       0        0  same
+TOTAL (6 modules)                              0       256       0        0           |      0       256       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
