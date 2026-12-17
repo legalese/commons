@@ -67,13 +67,13 @@ The procedure and tests use date-stamped `#TRACE`, `BEFORE` deadlines and `BUT W
 | 16      | omitted (pominięty)                 | out of scope: not in the consolidated text                                                                                                                      |
 | 17      | commencement                        | encoded as a date                                                                                                                                               |
 | KPA 36  | notice of delay                     | encoded as a switchable reading, off by default: § 1 and § 2 as one duty with no deadline (the excerpt has no art. 35); fork 22                                 |
-| KPA 37  | ponaglenie                          | encoded as a switchable reading, off by default: § 1, § 3, § 3a, § 4 and § 5; § 2 and §§ 6 to 8 are not modelled; fork 22                                       |
+| KPA 37  | ponaglenie                          | encoded as a switchable reading, off by default: § 1, § 3, § 3a, § 4 and § 5; § 2, §§ 6 and 7 and the second sentence of § 8 are not modelled; fork 22          |
 
 ## Forks
 
 Two (forks 1 and 2) are switches in the `Wykładnia` record, two more (forks 11 and 22) are switches in a second record, `Wykładnia dalsza`; the rest are fixed readings.
 `Wykładnia dalsza` is a separate record because `tests-independent.l4` builds `Wykładnia`, `Petycja` and `Bieg petycji` field by field and may not be edited, and the language rejects a record built with a field left out.
-Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): the Act's text read by itself.
+Both switches of `Wykładnia dalsza` are FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`), the Act's text read by itself; the rule modules define no default `Wykładnia`, so each caller sets forks 1 and 2.
 
 1. **Start of the 30 days to summon (art. 7(2)).**
    The text counts from filing.
@@ -112,7 +112,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
     Taken: (a), by default, because it needs nothing the text does not say.
     Switch: `skutek braku uzupełnienia lub potwierdzenia zależy od pouczenia` (`Wykładnia dalsza`) takes (b), for 5(3) and 7(2) together: a lapse without the warning then leaves the duty to consider in place.
     (c) is not a switch: it would be a `PROVIDED` guard on the flag in the act, one line, and it would make the summons event disappear from the trace.
-    (b) is the reading more favourable to the petitioner; the seat of this encoding is the petitioner, and that is not why (a) is the default.
+    (b) is the reading more favourable to the petitioner; the seat of this encoding is the petitioner, and the seat did not decide the default.
     Art. 11(3) asks for no warning at all (fork 17).
 12. **Start of the 14 days of art. 5(3).**
     Counted from the day the request is delivered to the third party, as art. 7(2)'s 14 days are counted from the day the summons is delivered (art. 57 § 1 KPA: that day is not counted; art. 57 § 4: a closing day rolls on).
@@ -124,7 +124,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
     The purposive reading is that a petition which cannot be considered until consent is confirmed should not run its term meanwhile.
     There is no switch: `początek terminu na rozpatrzenie` is called with one argument by `tests-independent.l4`, which may not be edited, so a reading argument cannot be added to it.
     A caller who wants the other answer can supply the confirmation day as `dzień uzupełnienia lub wyjaśnienia` of the `Bieg petycji`, which is the field art. 10(2) counts from.
-    Tested by a `#TRACE` (confirmed on 16 April, three months from filing on 3 June still binds); the assertion that `ostatni dzień na rozpatrzenie` is 3 June cannot fail by itself, since `Bieg petycji` has no confirmation field.
+    Tested by a `#TRACE` (filed on 3 March and confirmed on 16 April: the three months from filing, which end on 3 June, still bind); the assertion that `ostatni dzień na rozpatrzenie` is 3 June cannot fail by itself, since `Bieg petycji` has no confirmation field.
 14. **Art. 6(2): who considers the addressee's own part, and by when.**
     The Act's subject is "adresat petycji", so `adresat petycji` considers its own part and gives the art. 13(1) notice for it; `podmiot właściwy` stays the body that receives the forwarded rest.
     The term for the own part is art. 10(1), from filing: art. 10(2) moves the start for the body that receives a forwarded petition, and the addressee receives nothing.
@@ -179,7 +179,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
     On: the state is `zwłoka w rozpatrzeniu petycji` (`pet-kpa.l4`), three duties in parallel.
     One is the body's notice of delay (art. 36 § 1, no deadline).
     One is the petitioner's power to file a ponaglenie (art. 37), then the 7 days of § 4 (forward, if there is a higher organ) and § 5 (consider).
-    One is the body's duty to go on and consider the petition, with no deadline: art. 36 § 1 has the notice name a new term, and art. 37 § 6 pkt 2 lit. a and § 8 take the duty to dispose of the matter to survive a finding of inaction; the excerpt gives it no time, so it is untimed like art. 13(1).
+    One is the body's duty to go on and consider the petition, with no deadline: art. 36 § 1 has the notice name a new term, and art. 37 § 6 pkt 2 lit. a and § 8 take the duty to dispose of the matter to survive a finding of inaction; the excerpt sets it no time of its own (under art. 37 § 6 pkt 2 lit. a a higher organ names one in a decision on a ponaglenie that finds inaction; where there is no higher organ, § 8 excludes § 6 and the body "niezwłocznie załatwia sprawę"; the encoding models neither), so it is untimed like art. 13(1).
     Without that third duty the delay state would end `FULFILLED` with the petition never considered.
     The lapse of the 7 days has no consequence in the excerpt, so those breaches carry "KPA MILCZY (w wycinku art. 36, 37, 57, 64, 65 i 227)", the counterpart of the Act's candidate wording.
     Same events, two readings, two traces in `pet-testy-2.l4` ("K-1: te same zdarzenia pod dwiema wykładniami"): breach on one, a state that is still open on the other.
@@ -189,7 +189,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
     Art. 37 § 3a (a ponaglenie filed before the term lapses is left unconsidered) and the new-term limb of § 1(1) (inaction also means missing a term named under art. 36 § 1) are in the question rule `ponaglenie zostanie rozpoznane`.
     The procedure rule `ponaglenie` passes `NOTHING` for the new term and `FALSE` for undue length: it starts after the art. 10 lapse, and the parallel notice is not visible to it.
     So the rule accepts a ponaglenie filed before a new term that the notice named, where the question rule says it would not be considered; the traces avoid that combination.
-    The new term does not bind the body: no deadline is put on the continued consideration.
+    In the encoding the new term does not bind the body: no deadline is put on the continued consideration.
 23. **Art. 5(3): is the duty to consider suspended while the addressee asks and waits?**
     Taken: no.
     Art. 10(1) runs from filing, art. 10(2) does not name art. 5(3) (fork 13), and nothing in art. 5(3) suspends the duty; a body that considers on 20 March, inside the 30 days, has considered.
