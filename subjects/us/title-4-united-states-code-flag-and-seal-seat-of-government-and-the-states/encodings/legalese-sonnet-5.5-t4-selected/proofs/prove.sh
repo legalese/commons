@@ -2,7 +2,8 @@
 # proofs/prove.sh : run `l4 prove` over t4-proofs.l4 in a fresh directory, and print every verdict line.
 #
 # The proofs file imports the encoding's modules by name, and `l4 prove` finds an import only beside the importing file, so this script copies
-# the encoding's rule modules (t4-*.l4, not the tests) and the proofs file into a new temporary directory and runs there. The directory is removed on exit.
+# the encoding's t4-*.l4 files (the rule modules, and the independent test file, whose name starts the same way and which nothing imports) and the
+# proofs file into a new temporary directory and runs there. The directory is removed on exit.
 #
 # Target: `unstable`. `l4 prove` is not in a main build, and the proofs read section GIVENs, which main rejects; check.sh never runs this folder.
 #
