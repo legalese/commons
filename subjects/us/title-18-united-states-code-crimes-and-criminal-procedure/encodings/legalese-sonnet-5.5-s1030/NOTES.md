@@ -1,0 +1,523 @@
+# 18 U.S.C. § 1030 (computer fraud and abuse): punishment under (b) and (c), and the civil action under (g)
+
+Status: draft, 2026-12-17.
+No domain expert has read this encoding against the source.
+It was written by Claude Sonnet 5.5 from the deposited text alone, as an independent reading: no other formalisation of the section was consulted.
+
+## What is encoded, and what is not
+
+Section 1030 makes certain conduct involving computers a federal crime in (a), punishes attempts and conspiracies the same way in (b), sets the maximum punishment for each offence in (c), defines its terms in (e), and lets a person who suffers damage or loss sue the violator in (g).
+This encoding answers two questions.
+The first is the accused's: if I am convicted of this offence, what is the most I can be imprisoned for, and which paragraph of (c) sets it?
+The second is the claimant's: may I bring a civil action under (g), for which damages, and by when?
+
+Encoded: (b); every subparagraph of (c), (1) to (4), including (c)(4)(A) to (G) and the six harm factors (I) to (VI) of (c)(4)(A)(i); the definitions of (e)(8) damage, (e)(10) conviction, (e)(11) loss and (e)(12) person; all five sentences of (g); and the one rule of (a) that has a comparator, the carve-out of (a)(4) for a use of the computer worth not more than $5,000 in any 1-year period.
+Not encoded, each with its reason in the coverage table: the elements of every offence in (a); (d) investigative authority; (e)(1), (2), (4) to (7), (9), (13) and (14); (f) lawfully authorized activity; (h) reporting to Congress; (i) and (j) forfeiture, which is a separate penalty regime.
+Source: `registers/source-bundle/usc18.txt`, OLRC release point Public Law 119-121 (as at 2026-10-09), lines 5196 to 5303, deposited text, authoritative.
+
+The fine is "a fine under this title" in every paragraph of (c).
+Its amount is set by another section, 18 U.S.C. § 3571, which is not encoded: the answer says so and does not compute it.
+
+## Seats
+
+Two seats, from the brief.
+1. The accused, the individual the law is applied to first (commons rule of 2026-10-18): `s1030-seat.l4`, one export, `what is the most I can be imprisoned for`.
+2. The person who suffered damage or loss: `s1030-seat-victim.l4`, three exports, `may I bring a civil action under (g)`, `which relief may I get under (g)` and `by when must I begin my action under (g)`.
+
+Neither seat is an official's: the court, the prosecutor and the investigating agencies of (d) appear only as what they mean for these two people.
+
+## The Level 4 boundary
+
+Bommarito's five levels are: Level 0 the official text and its provenance, Level 1 outline and cross-references, Level 2 typed quantities, dates and definitions, Level 3 executable rules and solver checks, Level 4 facts, judgment and legal weight, which no compiler settles.
+("L4" in this file always means the language.)
+This encoding reaches Level 3 for the punishment and the civil action, and stops at Level 4 where the text hands a question to a court.
+- **Level 0**: the deposited text, quoted mechanically on `-- src:N | text` lines, each `@ref` carrying a locator, checked by `srcrefs.py` (output below).
+- **Level 1**: the `§` headings follow (a) to (g); each rule cites its lines; the coverage table lists every numbered provision of § 1030 with a disposition.
+- **Level 2**: dollars are `NUMBER`s named in dollars; dates are `DATE`; the offences, paragraphs of (c) and kinds of claimant are enumerations; (e)(8), (e)(10), (e)(11) and (e)(12) are functions.
+- **Level 3**: 840 assertions in seven test files that `l4 run` evaluates, and 23 assertions in `proofs/s1030-proofs.l4` that `l4 prove` takes to a solver.
+- **Level 4**, the boundary: whether access was "without authorization" or "exceeds authorized access" (the question the Supreme Court decided in *Van Buren v. United States*, 2021), whether a state of mind was met ("intentionally", "recklessly", "knowingly"), whether a cost was "reasonable", whether damage or loss was "by reason of a violation", whether there was a violation at all, which act is "the act complained of", when damage was discovered, and whether a computer is "protected".
+  Each is a field the caller fills in as a fact as found, never a thing the encoding decides.
+  The identity of the offence, which paragraph of (a) was violated, is the same kind of input: the elements of each offence are not modelled.
+
+## Target and toolchain
+
+- Target compiler: `main`, build 109 or later (decided by Claude 2026-12-16, pending Meng's review, as the common brief says).
+  The rule modules use nothing `references/dialects.md` marks as rejected on `main`: no section `GIVEN`, every `NOT` bracketed, one `#ASSERT` to a line.
+  They also use no `BUT WITH`: it is not in `dialects.md`, but `main` builds 98, 109 and 116 all stopped at it with `unexpected WITH` when I tried it on 2026-12-17, so the fixtures restate a record with `OF` instead.
+  `REFUSE` and `#ASSERT REFUSED ... BECAUSE` are used (the seat module and its test), which build 109 is the first `main` build to read.
+- Proofs target `unstable`: they use a section `GIVEN` for their free inputs, which `main` does not read.
+  `l4 prove` was run with `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)` and z3 `4.16.0`.
+- `JL4_LIBRARY_PATH` unset throughout, and an empty `XDG_DATA_HOME` for the proofs.
+- Dates are `DATE`, built with `DATE_FROM_DMY day month year` where a literal is written; month and year arithmetic is `add years` from `daydate`.
+- Money is dollars as a `NUMBER`, each field named in dollars; each of the three $5,000 comparators is tested at $4,999.99, $5,000 and $5,000.01.
+- Copied modules: none.
+  `daydate` and `prelude` ship with `l4`.
+
+## The modules
+
+| module | what it holds |
+| --- | --- |
+| `s1030-nouns.l4` | `DECLARE` and nothing else: the offence, the form of the charge, the paragraphs of (c), the maximum term, the facts of each harm, the charge, the civil claim, the readings |
+| `s1030-e-definitions.l4` | (e)(8) damage, (e)(10) conviction, (e)(11) loss, (e)(12) person |
+| `s1030-harm-factors.l4` | the six harm factors of (c)(4)(A)(i), and the two gates that use them: (c)(4)(A) and (B), and (g) |
+| `s1030-a-offences.l4` | the carve-out of (a)(4) |
+| `s1030-c-penalties.l4` | (b) and (c): one Boolean for each subparagraph, then one resolver |
+| `s1030-g-civil-action.l4` | (g), with the dates kept apart from everything that can be proved |
+| `s1030-seat.l4`, `s1030-seat-victim.l4` | the two seats, with `@export` and `@desc` |
+| `s1030-fixtures.l4` | named facts and builders for the tests; no directives |
+| `s1030-test-*.l4` | seven test files (see below) |
+| `proofs/` | `s1030-proofs.l4` and `prove.sh` |
+
+Every function in the rule modules is total and refuses nothing, except the two seat modules' `REFUSE`s: a charge for which (c) gives no maximum answers `no penalty is set`, with the reason, so that `l4 prove` can reason about it (`l4 prove` cannot see through a `REFUSE`), and the accused's seat turns that answer into a `REFUSE` with the reason in words.
+
+## Coverage table
+
+83 rows, one for each numbered provision of § 1030 as the source numbers it (the five sentences of (g) are five rows): 46 encoded, 2 inert, 35 out-of-scope, 0 deferred.
+No row is deferred.
+
+| provision | lines | what it says | disposition | where, or why not |
+| --- | --- | --- | --- | --- |
+| (a) lead-in and closing words | 5197, 5216 | Whoever ... shall be punished as provided in subsection (c) | encoded | `Offence under (a)` and `penalty for the charge` (nouns, c-penalties) |
+| (a)(1) | 5198 | national-defence information | out-of-scope | Elements of the offence are for a court (the Level 4 boundary). The paragraph's identity is the input constructor `(a)(1)`, which (c)(1) keys on. |
+| (a)(2) | 5199 | intentionally accesses ... and thereby obtains | out-of-scope | Elements for a court. Identity is the input `(a)(2)`, which (c)(2) keys on. |
+| (a)(2)(A) | 5200 | financial record, card issuer, consumer reporting agency | out-of-scope | An element of (a)(2). (c) does not tell (A), (B) and (C) apart, so they are not separate inputs. |
+| (a)(2)(B) | 5201 | information from a department or agency of the United States | out-of-scope | As (a)(2)(A). |
+| (a)(2)(C) | 5202 | information from any protected computer | out-of-scope | As (a)(2)(A). |
+| (a)(3) | 5203 | nonpublic computer of a department or agency | out-of-scope | Elements for a court. Identity is the input `(a)(3)`. |
+| (a)(4), the offence | 5204 | knowingly and with intent to defraud, accesses a protected computer | out-of-scope | Elements for a court. Identity is the input `(a)(4)`. |
+| (a)(4), the carve-out | 5204 | unless the object of the fraud and the thing obtained consists only of the use of the computer and the value of such use is not more than $5,000 in any 1-year period | encoded | `the use-of-computer carve-out of (a)(4) applies` (s1030-a-offences). Comparator: AT MOST 5000. |
+| (a)(5)(A) | 5206 | knowingly causes the transmission of a program ... intentionally causes damage | out-of-scope | Elements for a court. Identity is the input `(a)(5)(A)`, which (c)(4) tells apart. |
+| (a)(5)(B) | 5207 | intentionally accesses ... recklessly causes damage | out-of-scope | Elements for a court. Identity is the input `(a)(5)(B)`. |
+| (a)(5)(C) | 5208 | intentionally accesses ... causes damage and loss | out-of-scope | Elements for a court. Identity is the input `(a)(5)(C)`. |
+| (a)(6) | 5209 | traffics in any password | out-of-scope | Elements for a court. Identity is the input `(a)(6)`. |
+| (a)(6)(A) | 5210 | trafficking affects interstate or foreign commerce | out-of-scope | An element of (a)(6). |
+| (a)(6)(B) | 5211 | computer used by or for the Government | out-of-scope | An element of (a)(6). |
+| (a)(7) | 5212 | intent to extort | out-of-scope | Elements for a court. Identity is the input `(a)(7)`. |
+| (a)(7)(A) | 5213 | threat to cause damage to a protected computer | out-of-scope | An element of (a)(7). |
+| (a)(7)(B) | 5214 | threat to obtain information from a protected computer | out-of-scope | An element of (a)(7). |
+| (a)(7)(C) | 5215 | demand or request for money in relation to damage | out-of-scope | An element of (a)(7). |
+| (b) | 5217 | attempts and conspiracies | encoded | `Form of the charge`, `the charge reaches (c)` (c-penalties). A conspiracy reaches (c) only on a reading (fork F2). |
+| (c) lead-in | 5218 | The punishment for an offense under subsection (a) or (b) | encoded | `the penalty for the charge` |
+| (c)(1)(A) | 5220 | (a)(1), not after a conviction: 10 years | encoded | `(c)(1)(A) applies` |
+| (c)(1)(B) | 5221 | (a)(1), after a conviction: 20 years | encoded | `(c)(1)(B) applies` |
+| (c)(2)(A) | 5223 | (a)(2), (a)(3), (a)(6), not after a conviction: 1 year, except as provided in (B) | encoded | `(c)(2)(A) applies` |
+| (c)(2)(B) | 5224 | (a)(2): 5 years, if (i), (ii) or (iii) | encoded | `(c)(2)(B) applies` |
+| (c)(2)(B)(i) | 5225 | commercial advantage or private financial gain | encoded | `(c)(2)(B)(i): ...` |
+| (c)(2)(B)(ii) | 5226 | in furtherance of a criminal or tortious act in violation of the Constitution or laws | encoded | `(c)(2)(B)(ii): ...` |
+| (c)(2)(B)(iii) | 5227 | the value of the information obtained exceeds $5,000 | encoded | `(c)(2)(B)(iii): ...`. Comparator: GREATER THAN 5000. |
+| (c)(2)(C) | 5228 | (a)(2), (a)(3), (a)(6), after a conviction: 10 years | encoded | `(c)(2)(C) applies` |
+| (c)(3)(A) | 5230 | (a)(4), (a)(7), not after a conviction: 5 years | encoded | `(c)(3)(A) applies` |
+| (c)(3)(B) | 5231 | (a)(4), (a)(7), after a conviction: 10 years | encoded | `(c)(3)(B) applies` |
+| (c)(4)(A) | 5233 | (a)(5)(B) with a harm: 5 years, except as provided in (E) and (F) | encoded | `(c)(4)(A) applies` |
+| (c)(4)(A)(i) | 5234 | an offence under (a)(5)(B), not after a conviction, if it caused (or would have caused) a harm | encoded | `(c)(4)(A) applies`; `the offence caused a harm provided in subclauses (I) through (VI)` |
+| (c)(4)(A)(i)(I) | 5235 | loss aggregating at least $5,000 | encoded | `factor (I): ...`. Comparator: AT LEAST 5000; related-course loss counts for a proceeding brought by the United States only. |
+| (c)(4)(A)(i)(II) | 5236 | modification or impairment of medical examination, diagnosis, treatment or care | encoded | `factor (II): ...` |
+| (c)(4)(A)(i)(III) | 5237 | physical injury to any person | encoded | `factor (III): ...` |
+| (c)(4)(A)(i)(IV) | 5238 | a threat to public health or safety | encoded | `factor (IV): ...` |
+| (c)(4)(A)(i)(V) | 5239 | damage affecting a computer used by or for a Government entity | encoded | `factor (V): ...` |
+| (c)(4)(A)(i)(VI) | 5240 | damage affecting 10 or more protected computers | encoded | `factor (VI): ...`. Comparator: AT LEAST 10. |
+| (c)(4)(A)(ii) | 5241 | an attempt to commit an offence punishable under (A) | encoded | the same predicate; the harm is read as if completed |
+| (c)(4)(B) | 5242 | (a)(5)(A) with a harm: 10 years, except as provided in (E) and (F) | encoded | `(c)(4)(B) applies` |
+| (c)(4)(B)(i) | 5243 | an offence under (a)(5)(A), not after a conviction, if it caused a harm in (I) to (VI) | encoded | `(c)(4)(B) applies` |
+| (c)(4)(B)(ii) | 5244 | an attempt to commit an offence punishable under (B) | encoded | the same predicate |
+| (c)(4)(C) | 5245 | (a)(5)(A) or (B), after a conviction: 20 years, except as provided in (E) and (F) | encoded | `(c)(4)(C) applies` |
+| (c)(4)(C)(i) | 5246 | an offence or an attempt under (a)(5)(A) or (B) after a conviction | encoded | `(c)(4)(C) applies` |
+| (c)(4)(C)(ii) | 5247 | an attempt to commit an offence punishable under (C) | encoded | the same predicate (finding S6: redundant after (C)(i)) |
+| (c)(4)(D) | 5248 | (a)(5)(C), after a conviction: 10 years | encoded | `(c)(4)(D) applies` |
+| (c)(4)(D)(i) | 5249 | an offence or an attempt under (a)(5)(C) after a conviction | encoded | `(c)(4)(D) applies` |
+| (c)(4)(D)(ii) | 5250 | an attempt to commit an offence punishable under (D) | encoded | the same predicate (finding S6) |
+| (c)(4)(E) | 5251 | serious bodily injury from (a)(5)(A) conduct: 20 years | encoded | `(c)(4)(E) applies` |
+| (c)(4)(F) | 5252 | death from (a)(5)(A) conduct: any term of years or life | encoded | `(c)(4)(F) applies` |
+| (c)(4)(G) | 5253 | any other offence under (a)(5): 1 year | encoded | `(c)(4)(G) applies` |
+| (c)(4)(G)(i) | 5254 | any other offence under subsection (a)(5) | encoded | `(c)(4)(G) applies` |
+| (c)(4)(G)(ii) | 5255 | an attempt to commit an offence punishable under (G) | encoded | the same predicate |
+| (d)(1) | 5257 | the United States Secret Service may investigate | out-of-scope | Machinery: investigative authority. |
+| (d)(2) | 5258 | the FBI has primary authority for (a)(1) cases | out-of-scope | Machinery: investigative authority. |
+| (d)(3) | 5259 | authority exercised under an agreement of the Treasury and the Attorney General | out-of-scope | Machinery: investigative authority. |
+| (e) lead-in | 5260 | As used in this section | inert | Introduces the definitions. |
+| (e)(1) | 5261 | computer | out-of-scope | An element of (a); no rule in scope uses the word as such. |
+| (e)(2) | 5262-5269 | protected computer | out-of-scope | Whether a computer is protected is a fact as found. (c)(4)(A)(i)(VI) takes the count of protected computers as an input (judgment call: open question O1). |
+| (e)(3) | 5270 | State | inert | An open list ("includes"). The fact that meets it is an input: `a violation of a law of a State`. |
+| (e)(4) | 5271-5280 | financial institution | out-of-scope | Used by (a)(2)(A), (e)(2)(A), (e)(5) and (e)(12), none a rule in scope; (e)(12) lists "financial institution" as a kind of claimant, an input value. |
+| (e)(5) | 5281 | financial record | out-of-scope | An element of (a)(2)(A). |
+| (e)(6) | 5282 | exceeds authorized access | out-of-scope | The Level 4 boundary: for a court (Van Buren v. United States, 2021). |
+| (e)(7) | 5283 | department of the United States | out-of-scope | An element of (a)(3). |
+| (e)(8) | 5284 | damage | encoded | `the impairment is damage within (e)(8)` (s1030-e-definitions) |
+| (e)(9) | 5285 | government entity | out-of-scope | Used by no rule in scope. It differs in spelling from (e)(12)'s "governmental entity" (finding S5). |
+| (e)(10) | 5286 | conviction | encoded | `the earlier conviction is a conviction for the purposes of (c)` |
+| (e)(11) | 5287 | loss | encoded | `the loss within (e)(11), in dollars` |
+| (e)(12) | 5288 | person | encoded | `the claimant is a person within (e)(12)` |
+| (e)(13) | 5289 | Federal election | out-of-scope | An element of (e)(2)(C). |
+| (e)(14) | 5290 | voting system | out-of-scope | An element of (e)(2)(C). |
+| (f) | 5291 | lawfully authorized investigative, protective or intelligence activity | out-of-scope | It negates a violation, so it enters through two inputs that already exist: the offence charged (the accused) and `the claimant suffered it by reason of a violation of this section` ((g)). No rule in scope needs a separate input. |
+| (g), first sentence | 5292 | any person who suffers damage or loss by reason of a violation may maintain a civil action | encoded | `the claimant is a person who suffers damage or loss by reason of a violation of this section` |
+| (g), second sentence | 5292 | only if the conduct involves 1 of the factors (I) to (V) | encoded | `the conduct involves 1 of the factors for a civil action` |
+| (g), third sentence | 5292 | damages for a violation involving only (I) are limited to economic damages | encoded | `damages are limited to economic damages` |
+| (g), fourth sentence | 5292 | begun within 2 years of the act or of the discovery of the damage | encoded | `the last day on which an action can be begun`, `the action is begun in time` |
+| (g), fifth sentence | 5292 | no action for the negligent design or manufacture of hardware, software or firmware | encoded | `the action is for the negligent design or manufacture of computer hardware, software or firmware` |
+| (h) | 5293 | the Attorney General and the Secretary of the Treasury shall report to Congress | out-of-scope | Reporting to Congress: machinery. |
+| (i)(1) | 5295-5297 | forfeiture of property used in, or derived from, the violation | out-of-scope | Criminal forfeiture is a separate penalty regime, not the maximum term of imprisonment this encoding answers. |
+| (i)(2) | 5298 | forfeiture governed by 21 U.S.C. 853 | out-of-scope | Forfeiture, as (i)(1). |
+| (j)(1) | 5300 | personal property used in a violation is subject to forfeiture | out-of-scope | Forfeiture, as (i). |
+| (j)(2) | 5301 | property derived from proceeds is subject to forfeiture | out-of-scope | Forfeiture, as (i). |
+
+## Answer table: the most imprisonment each paragraph of (c) allows
+
+Each cell is read from the text at the line given; none is computed from the encoding.
+Every paragraph also gives "a fine under this title".
+
+| paragraph | offence | condition | most imprisonment | text |
+| --- | --- | --- | --- | --- |
+| (c)(1)(A) | (a)(1) | not after a conviction | 10 years | 5220 |
+| (c)(1)(B) | (a)(1) | after a conviction | 20 years | 5221 |
+| (c)(2)(A) | (a)(2), (a)(3), (a)(6) | not after a conviction, except as provided in (B) | 1 year | 5223 |
+| (c)(2)(B) | (a)(2) | (i) commercial advantage or private financial gain, (ii) in furtherance of a criminal or tortious act, or (iii) value of the information exceeds $5,000 | 5 years | 5224 to 5227 |
+| (c)(2)(C) | (a)(2), (a)(3), (a)(6) | after a conviction | 10 years | 5228 |
+| (c)(3)(A) | (a)(4), (a)(7) | not after a conviction | 5 years | 5230 |
+| (c)(3)(B) | (a)(4), (a)(7) | after a conviction | 10 years | 5231 |
+| (c)(4)(A) | (a)(5)(B) | not after a conviction, and a harm (I) to (VI); except as provided in (E) and (F) | 5 years | 5233 to 5241 |
+| (c)(4)(B) | (a)(5)(A) | not after a conviction, and a harm (I) to (VI); except as provided in (E) and (F) | 10 years | 5242 to 5244 |
+| (c)(4)(C) | (a)(5)(A) or (B) | after a conviction; except as provided in (E) and (F) | 20 years | 5245 to 5247 |
+| (c)(4)(D) | (a)(5)(C) | after a conviction | 10 years | 5248 to 5250 |
+| (c)(4)(E) | (a)(5)(A) | the offender attempts to cause, or knowingly or recklessly causes, serious bodily injury | 20 years | 5251 |
+| (c)(4)(F) | (a)(5)(A) | the offender attempts to cause, or knowingly or recklessly causes, death | any term of years or life | 5252 |
+| (c)(4)(G) | any other offence under (a)(5) | none | 1 year | 5253 to 5255 |
+
+Attempts are in every row except (E) and (F), in the text of the row.
+
+## Fork register
+
+A fork is a place where the text supports more than one reading.
+Every reading taken by default is decided by Claude 2026-12-17, pending Meng's review.
+The first five are inputs, because the text leaves them open and each changes an answer: they are the fields of `Readings of (c)` and `Readings of (g)`, the seat exports take them as inputs, and each value is tested.
+The rest are resolved in the code, with the other reading named.
+
+**F1. Where two paragraphs of (c) both apply, which maximum governs?**
+Input `where two paragraphs of (c) both apply, the greater maximum term governs`.
+The text orders some pairs, with "except as provided in" ((c)(2)(A) by (B); (c)(4)(A), (B) and (C) by (E) and (F)), and orders no others.
+Two pairs are unordered: (c)(2)(B) with (c)(2)(C) (5 and 10 years: an (a)(2) offence after a conviction that is also committed for gain), and (c)(4)(E) with (c)(4)(F) (20 years and life: serious bodily injury and death together).
+TRUE: the greater maximum governs, because each paragraph authorises imprisonment up to its own maximum.
+FALSE: the lesser governs, the reading a rule that resolves doubt in the accused's favour would give.
+No authority was consulted for either.
+Where the two set the same term, the one met first in the order of the text governs; the proofs show this does not arise between paragraphs of different offences.
+Tested at both values in `s1030-test-c4`, `s1030-test-seat` and the proofs.
+
+**F2. Is a conspiracy punished as the offence it was a conspiracy to commit?**
+Input `a conspiracy is punished as the offence it was a conspiracy to commit`.
+(b) says a conspiracy "shall be punished as provided in subsection (c)".
+No subparagraph of (c) names a conspiracy (lines 5218 to 5255, by grep); twelve of them name an attempt.
+TRUE: a conspiracy takes the paragraph its offence takes.
+FALSE: no paragraph reaches it, the core answers `no penalty is set` and the accused's seat `REFUSE`s with that reason.
+Tested at both values.
+
+**F3. Is an attempt or a conspiracy "conduct in violation of subsection (a)(5)(A)" for (c)(4)(E) and (F)?**
+Input `an attempt or conspiracy under (b) is conduct in violation of (a)(5)(A) for (c)(4)(E) and (F)`.
+(E) and (F) say "from conduct in violation of subsection (a)(5)(A)" and, unlike (C)(i) and (D)(i), do not say "or an attempt".
+An attempt is an offence under (b), not under (a)(5)(A).
+TRUE: it is, so (E) and (F) reach attempts and, on F2's reading, conspiracies.
+FALSE: only the offence itself is.
+Tested at both values.
+
+**F4. Is the second anniversary "within 2 years" of the act or the discovery?**
+Input `the second anniversary of the date is still within 2 years of it`.
+The text says "within 2 years of" and does not say whether the anniversary itself counts.
+TRUE: an action begun on the second anniversary is in time.
+FALSE: it is not, and the last day is the day before.
+The brief names the day before, the day of and the day after as the three test points; both values are tested at all three, from the act and from the discovery.
+`add years` takes a 29 February to 28 February two years later (daydate's clamp, chosen by the library and the brief); the other reading, 1 March, is not offered.
+
+**F5. Is damage described in (VI) as well as (I) "only conduct described in (I)"?**
+Input `conduct described in (VI) as well as (I) is not only conduct described in (I)`.
+(g) limits damages to economic damages for "a violation involving only conduct described in subsection (c)(4)(A)(i)(I)".
+TRUE (the literal reading): conduct that is also described by (VI) is other conduct, so the limit does not apply.
+FALSE (the purposive reading): (g)'s gate stops at (V), so (VI) is not a factor for (g) at all and does not lift the limit.
+Tested at both values.
+
+**F6. "within 2 years of the date of the act complained of or the date of the discovery of the damage": either, or the earlier?**
+Taken: either, so the last day is the later of the two last days.
+The other reading, the earlier of the two, would make the discovery limb idle, because the damage cannot be discovered before the act that caused it.
+Where there is no date of discovery (loss without damage, or damage not yet discovered) only the act counts; the input is a `MAYBE DATE`.
+The date of the act, and what discovery is, are for a court.
+
+**F7. Does the related-course loss of (c)(4)(A)(i)(I) count?**
+Taken: it counts when the proceeding is "brought by the United States", and only then.
+For the accused's seat, which is a prosecution, it always counts.
+For (g), it counts only when the claimant is `the United States`, which the claimant's kind says: the United States is a "governmental entity", and so a "person", under (e)(12), and can sue under (g).
+Other readings: it never counts in a civil action (a civil action is not a "proceeding brought by the United States" in the sense of (I)); or it counts for any plaintiff.
+Tested: a loss of $0 with a related-course loss of $5,000 meets (I) for the United States and not for an individual or for another governmental entity; $4,999.99 with $0.01 meets it for the United States and not for an individual.
+
+**F8. Lists accept every combination.**
+"criminal or tortious act in violation of the Constitution or laws of the United States or of any State" is two lists, two kinds of act and three sources of law, so any act with any source meets (c)(2)(B)(ii), and neither list alone does.
+The same for (II) (four effects, four things, and at least one individual), (V) (two ways the computer is used, three purposes), (e)(8) (two attributes, four objects) and (g)'s exclusion (two acts, three things).
+The other reading is pairing (a particular act with a particular source); the text does not suggest it.
+
+**F9. "after a conviction for another offense under this section".**
+An input: `the offence occurs after that conviction`, with the kind of conviction taken through (e)(10).
+Whether the conviction is final, and whether it precedes the offence, are for the court.
+(e)(10) says "conviction shall include" a State conviction for a crime punishable by more than 1 year, an element of which is unauthorized access, or exceeding authorized access, to a computer; a State conviction counts when it meets those words, and a life term counts as more than 1 year.
+A conviction under another federal statute is not "for another offense under this section" and does not count.
+"Another" is read as a fact about the earlier conviction, which the caller supplies: the encoding does not compare it with the offence charged.
+
+**F10. "the value of such use is not more than $5,000 in any 1-year period" in (a)(4).**
+Taken: the greatest value of the use in any 1-year period, so the carve-out holds only if no 1-year period exceeds $5,000.
+The other reading is the total over the whole scheme.
+An (a)(4) offence inside the carve-out has no maximum: the core says `no penalty is set` and the seat `REFUSE`s.
+
+**F11. "loss to 1 or more persons during any 1-year period" in (I).**
+Taken: one aggregate, in dollars, over all persons, for the 1-year period with the most loss, with the related-course loss taken to fall in the same period.
+The aggregate is the caller's, in the `harm caused` record's loss field: for the accused's seat it is the figure the accused states; for the claimant it is the aggregate to everyone, the claimant's own loss included.
+The claimant's own costs (seven components, which (e)(11) adds up) are not added to it: they only show that the claimant suffered loss, for the first sentence of (g).
+So a claimant with $1,000,000 of own costs and an aggregate field left at 0 has suffered loss and has no civil action, silently; `s1030-test-g` pins that behaviour, and the `@desc` of the victim's seat says it.
+The other reading is that the claimant's own loss is added to what others suffered.
+The 1-year period of the aggregate and the span over which the claimant's own costs accrued are not tied together by the text, which is why they are two inputs.
+
+**F12. Harm is read as if completed.**
+(c)(4)(A)(i) and (B)(i) say "(or, in the case of an attempted offense, would, if completed, have caused)".
+The harm fields describe the harm the offence caused or would have caused, so an attempt and the offence itself use the same predicate.
+
+**F13. "any other offense under subsection (a)(5)" in (c)(4)(G).**
+Taken: an offence under (a)(5)(A), (B) or (C) that none of (A) to (F) reaches.
+So an (a)(5)(C) offence not after a conviction is a (c)(4)(G) offence of 1 year whatever harm it caused: (a)(5)(C) is in none of the harm-factor paragraphs.
+
+**F14. The defendant of (g) and the meaning of "economic damages".**
+"against the violator" and "economic damages" are not defined in the section; neither is modelled.
+The relief answer says "economic damages only", and does not say what they are.
+
+## What the Act turns out to say (findings)
+
+Each of these was found by reading the text, and where a check could show it, by a test or a proof.
+
+**S1. Six footnotes in the deposited text.**
+The text carries footnotes the Office of the Law Revision Counsel added: after "section 1602(n)" in (a)(2)(A), "See References in Text note below" (line 5200); in (a)(5)(C), "So in original. The period probably should be a semicolon." (5208); in (a)(6)(B), "So in original. Probably should be followed by 'or'." (5211); in (c)(3)(B), "So in original. The comma probably should not appear." (5231); in (g), "So in original. Probably should be 'subclause'." (5292); in (j)(2), "So in original. Probably should be followed by a period." (5301).
+Line 5280 also carries a stray "25(a) 1" in (e)(4)(I), a footnote marker with no footnote text.
+None changes an answer here.
+Five of the six say "So in original", which the Office's note uses for a glitch in the enacted wording; the sixth points to a References in Text note.
+This encoding corrected none of them.
+
+**S2. (c)(2)(B) and (c)(2)(C) overlap, and the text does not say which governs (proof obligation 4, refuted).**
+(B) has no "does not occur after a conviction"; (C) has no "except as provided in".
+An (a)(2) offence after a conviction that is also committed for gain is in both, at 5 and 10 years.
+See fork F1.
+
+**S3. (c)(4)(E) and (c)(4)(F) overlap (refuted).**
+Serious bodily injury and death together are in both, at 20 years and life.
+Neither says "except as provided in" the other.
+See F1.
+
+**S4. The exception in (c)(4)(A) can never bite (proved).**
+(A) says "except as provided in subparagraphs (E) and (F)", and (E) and (F) are about conduct in violation of (a)(5)(A), while (A) is about (a)(5)(B) offences.
+The proof shows (A) applies in exactly the same cases with the exception written and with it left out.
+It is written in the code anyway, because the text says it.
+The exceptions in (B) and (C), which are about (a)(5)(A) offences, do bite.
+
+**S5. (e)(9) says "government entity" and (e)(12) says "governmental entity".**
+(e)(9) defines "government entity"; (e)(12), in listing what a "person" is, says "governmental entity", which no paragraph defines.
+No rule in scope uses (e)(9).
+This encoding reads (e)(12)'s word as ordinary English, so that the United States and a State are both within it.
+
+**S6. (c)(4)(C)(ii) and (D)(ii) are redundant.**
+(C)(i) and (D)(i) already say "an offense or an attempt to commit an offense", so "an attempt to commit an offense punishable under this subparagraph" in (ii) adds nothing.
+Both are encoded as the same predicate.
+
+**S7. No paragraph of (c) names a conspiracy (F2).**
+(b) sends a conspiracy to (c), and (c) lists attempts twelve times and conspiracy never.
+
+**S8. A (c)(4)(B) offence with no civil action (proof obligation 2).**
+(g)'s gate lists (I) to (V) and stops: factor (VI), damage affecting 10 or more protected computers, makes an (a)(5)(A) offence a 10-year offence under (c)(4)(B) and does not let the victim sue.
+The proof of "every (c)(4)(B) case gives a civil action" is refuted, and the pinned case (only (VI)) is proved.
+The mutation below shows what catches someone adding (VI) to the gate.
+
+**S9. Factor (I) is not the same factor in (c) and in (g).**
+Its parenthesis adds the related-course loss "for purposes of an investigation, prosecution, or other proceeding brought by the United States only", so the aggregate for a prosecution can reach $5,000 where the aggregate for a private plaintiff does not.
+(g) borrows the factor by name, and its claimant can be the United States ((e)(12)), so the factor takes a flag.
+
+**S10. (a)(5)(C), whatever the harm, is a 1-year offence unless after a conviction.**
+No harm-factor paragraph reaches (a)(5)(C): not (c)(4)(A), which is (a)(5)(B), nor (B), which is (a)(5)(A).
+An (a)(5)(C) offence causing $1,000,000 of loss, with no earlier conviction, is a (c)(4)(G) offence.
+(g) does not care which paragraph of (a) was violated, so the same victim can sue.
+
+**S11. (a)(3) and (a)(6) never reach 5 years without a conviction.**
+(c)(2)(B) is for (a)(2) alone, so an (a)(3) or (a)(6) offence that is committed for gain is still a 1-year offence unless after a conviction, when it is 10.
+
+**S12. A flat table has no way to say "no offence".**
+The vendor's table of the proofs returns 0 years where (c) sets nothing, which it cannot tell from a 0-year maximum.
+The statute-faithful function answers `no penalty is set`, with the reason.
+
+## Tests
+
+The test files are generated: `generator/gentests.py` writes `s1030-test-*.l4`, and running it again reproduces them byte for byte (checked 2026-12-17).
+The expected values are the tables in that file, typed by hand from the text, with the source lines quoted above each group of assertions; none was copied from the encoding's output, and no assertion was edited to agree with the code.
+Two things in the c4 file are rules written in Python, not tables: which harm factors are met for a prosecution and for a private claimant, and which paragraph follows.
+They are the same reading of the text as the encoding's, typed a second time by the same reader, so they are not an independent check.
+Seven files, 840 assertions, none expected to fail:
+
+| file | assertions | what it covers |
+| --- | --- | --- |
+| `s1030-test-comparators.l4` | 34 | the three $5,000 comparators of § 1030, each at $4,999.99, $5,000 and $5,000.01: (a)(4), (c)(2)(B)(iii), (c)(4)(A)(i)(I) (the last also through (c)(4)(B) and (g)) |
+| `s1030-test-a2.l4` | 39 | an (a)(2) first offence at $5,000 and $5,000.01 with no purpose; (c)(2)(B)(i), (ii) and (iii) alone, each leaf of each list alone; (a)(3) and (a)(6) never reach (B) |
+| `s1030-test-prior.l4` | 57 | the prior-conviction branch of (c)(1), (c)(2)(C), (c)(3)(B), (c)(4)(C) and (D); a State conviction at 0.5, 1, 1.5 and 2 years and life, with and without an element, and a conviction that does not precede the offence; (b) attempts and conspiracies at both values of F2 |
+| `s1030-test-c4.l4` | 549 | each harm factor alone, for (c)(4)(A), (c)(4)(B), (c)(4)(G) and (g)'s gate; each leaf of (II) and (V); (VI) at 9, 10 and 11; none of the factors; (E) and (F) with each state of mind alone; F1 and F3 at both values |
+| `s1030-test-g.l4` | 112 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act; the aggregate loss is the caller's (F11) |
+| `s1030-test-definitions.l4` | 31 | (e)(8) each pair; (e)(11) each component and their sum; (e)(10) at 0.5, 1, 1.01 and 2 years and life |
+| `s1030-test-seat.l4` | 18 | the two seats' exports, including the two `REFUSE`s with their messages |
+
+The scenario list of the brief is covered as follows.
+- The three $5,000 comparators at the three values: `s1030-test-comparators`.
+- An (a)(2) first offence at $5,000 and $5,000.01, then (i), (ii), (iii) alone: `s1030-test-a2`.
+- An (a)(5)(A) offence with only factor (VI): the criminal maximum 10 years under (c)(4)(B), and no civil action under (g): `s1030-test-c4` and `s1030-test-g`.
+- Each harm factor alone for (c)(4)(A), (c)(4)(B) and (g), and none: `s1030-test-c4`.
+- The prior-conviction branches: `s1030-test-prior`.
+- (c)(4)(E) and (F): `s1030-test-c4`.
+- (g)'s 2-year limit and economic-damages limit: `s1030-test-g`.
+
+The independent test pass of the encoding-a-subject skill (a fresh session writing expectations from the source before reading the encoding) was not run, so every expectation comes from the same reader as the code.
+It is for the lead to commission.
+
+## Checks
+
+`srcrefs.py check --refs`, and `--strict`, against `../../registers/source-bundle/usc18.txt`, over every module:
+
+```
+$ python3 -I srcrefs.py check --refs ../../registers/source-bundle/usc18.txt s1030-*.l4
+$ python3 -I srcrefs.py check --strict ../../registers/source-bundle/usc18.txt s1030-*.l4
+srcrefs check: 251 src: lines, 153 runs, 78 locators, 0 problems
+srcrefs check: 251 src: lines, 153 runs, 78 locators, 0 problems
+```
+
+`check.sh`, with `L4_MAIN_BUILD=109`:
+
+```
+$ L4_MAIN_BUILD=109 ./check.sh
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.6.109 (main, 4c887e0, 2026-11-04)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+s1030-a-offences.l4                            0         0       0        0         0 |      0         0       0        0  same
+s1030-c-penalties.l4                           0         0       0        0         0 |      0         0       0        0  same
+s1030-e-definitions.l4                         0         0       0        0         0 |      0         0       0        0  same
+s1030-fixtures.l4                              0         0       0        0         0 |      0         0       0        0  same
+s1030-g-civil-action.l4                        0         0       0        0         0 |      0         0       0        0  same
+s1030-harm-factors.l4                          0         0       0        0         0 |      0         0       0        0  same
+s1030-nouns.l4                                 0         0       0        0         0 |      0         0       0        0  same
+s1030-seat-victim.l4                           0         0       0        0         0 |      0         0       0        0  same
+s1030-seat.l4                                  0         0       0        0         0 |      0         0       0        0  same
+s1030-test-a2.l4                               0        39       0        0         0 |      0        39       0        0  same
+s1030-test-c4.l4                               0       549       0        0         0 |      0       549       0        0  same
+s1030-test-comparators.l4                      0        34       0        0         0 |      0        34       0        0  same
+s1030-test-definitions.l4                      0        31       0        0         0 |      0        31       0        0  same
+s1030-test-g.l4                                0       112       0        0         0 |      0       112       0        0  same
+s1030-test-prior.l4                            0        57       0        0         0 |      0        57       0        0  same
+s1030-test-seat.l4                             0        18       0        0         0 |      0        18       0        0  same
+TOTAL (16 modules)                             0       840       0        0           |      0       840       0        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
+```
+
+`check.sh`, with the default newest main build:
+
+```
+$ ./check.sh
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.7.116 (main, e6f53e1, 2026-12-14)
+module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
+s1030-a-offences.l4                            0         0       0        0         0 |      0         0       0        0  same
+s1030-c-penalties.l4                           0         0       0        0         0 |      0         0       0        0  same
+s1030-e-definitions.l4                         0         0       0        0         0 |      0         0       0        0  same
+s1030-fixtures.l4                              0         0       0        0         0 |      0         0       0        0  same
+s1030-g-civil-action.l4                        0         0       0        0         0 |      0         0       0        0  same
+s1030-harm-factors.l4                          0         0       0        0         0 |      0         0       0        0  same
+s1030-nouns.l4                                 0         0       0        0         0 |      0         0       0        0  same
+s1030-seat-victim.l4                           0         0       0        0         0 |      0         0       0        0  same
+s1030-seat.l4                                  0         0       0        0         0 |      0         0       0        0  same
+s1030-test-a2.l4                               0        39       0        0         0 |      0        39       0        0  same
+s1030-test-c4.l4                               0       549       0        0         0 |      0       549       0        0  same
+s1030-test-comparators.l4                      0        34       0        0         0 |      0        34       0        0  same
+s1030-test-definitions.l4                      0        31       0        0         0 |      0        31       0        0  same
+s1030-test-g.l4                                0       112       0        0         0 |      0       112       0        0  same
+s1030-test-prior.l4                            0        57       0        0         0 |      0        57       0        0  same
+s1030-test-seat.l4                             0        18       0        0         0 |      0        18       0        0  same
+TOTAL (16 modules)                             0       840       0        0           |      0       840       0        0
+(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
+```
+
+All 840 assertions are satisfied; none fails, none refuses; every module reads the same on both `main` builds.
+There is no regulative rule and no `#TRACE` in this encoding, so the check's blind spot for traces does not apply.
+
+## Proofs
+
+`proofs/prove.sh`, which copies the modules and `proofs/s1030-proofs.l4` into a fresh temporary directory and runs `l4 prove` there.
+Run with `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)`.
+Free inputs are a section `GIVEN` of the proofs file: z3 chooses a charge, readings and claim.
+The solver may choose a negative dollar amount; where it matters (obligation 2's first assertion) the counterexample says so.
+
+| obligation | line | what it says | verdict | `l4 prove` adds |
+| --- | --- | --- | --- | --- |
+| 1 | 218 | (a)(2), not after a conviction, neither (i) nor (ii), the charge reaches (c), value exactly $5,000: `a penalty under (c)(2)(A)`, 1 year | **proved** | the spot check reached no point where the premises hold (none of the 64 sample points met them); z3 found an input that does, and the evaluator agreed there, so the claim was checked at one point where the premises hold |
+| 1 | 219 | the same at any value AT MOST $5,000: 1 year | **proved** | the evaluator agreed at 64 sample points, 4 of them where the premises hold |
+| 1 | 220 | the same at any value GREATER THAN $5,000: `a penalty under (c)(2)(B)`, 5 years | **proved** | the spot check reached no point where the premises hold (none of the 64 sample points met them); z3 found an input that does, and the evaluator agreed there, so the claim was checked at one point where the premises hold |
+| 2 | 225 | "every (c)(4)(B) 10-year case gives a civil action under (g)": the counterexample is an (a)(5)(A) charge whose only harm is 20,262 protected computers, factor (VI); the solver chose a loss of -14,493 and a related-course loss of 19,492, which for the United States aggregate to 4,999, under $5,000 | **refuted** |  |
+| 2 | 227 | the same case pinned: an (a)(5)(A) offence, not after a conviction, no serious bodily injury or death, harm only by factor (VI), and (g)'s gate closed, is a (c)(4)(B) case | **proved** | the spot check reached no point where the premises hold (none of the 64 sample points met them); z3 found an input that does, and the evaluator agreed there, so the claim was checked at one point where the premises hold |
+| 3 | 232 | the date-free conditions of (g) imply at least one of the factors (I) to (VI) | **proved** | the evaluator agreed at 64 sample points, 5 of them where the premises hold |
+| 3 | 234 | the stronger form: they imply at least one of (I) to (V) | **proved** | the evaluator agreed at 64 sample points, 5 of them where the premises hold |
+| 3 | 236 | the whole of (g), with the time limit: it reads dates, which `l4 prove` does not handle yet | **unknown** | out of fragment: DATE |
+| 4 | 241 | no charge falls under two paragraphs of (c) with different maximum terms: the counterexample is an (a)(5)(A) charge with serious bodily injury (knowingly) and death (attempted) together, (E) with (F) | **refuted** |  |
+| 4 | 243 | the only overlaps with different terms are (c)(2)(B) with (c)(2)(C), and (c)(4)(E) with (c)(4)(F) | **proved** | the evaluator agreed at 64 sample points, 2 of them where the premises hold |
+| 4 | 245 | (c)(2)(B) and (c)(2)(C) never both apply: refuted; the counterexample is an (a)(2) offence after a conviction (a State conviction for life, with unauthorized access an element) committed in furtherance of a criminal act in violation of a law of the United States, which is (c)(2)(B)(ii) | **refuted** |  |
+| 4 | 246 | (c)(4)(E) and (c)(4)(F) never both apply: refuted, with serious bodily injury and death together | **refuted** |  |
+| 4 | 248 | (c)(2)(A) and (c)(2)(B) never both apply (the text's "except as provided in (B)") | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 249 | (c)(4)(A) never applies with (E) or (F) ("except as provided in (E) and (F)") | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 250 | the same for (c)(4)(B) | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 251 | the same for (c)(4)(C) | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 252 | (c)(4)(G), "any other offense", never applies with (A) to (F) | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 254 | (c)(4)(A) applies in exactly the same cases with its "except as provided in (E) and (F)" and without it (finding S4) | **proved** | the evaluator agreed at 64 sample points |
+| 4 | 256 | every charge that reaches (c), other than an (a)(4) charge inside the carve-out, falls under at least one paragraph | **proved** | the evaluator agreed at 64 sample points, 52 of them where the premises hold |
+| 5 | 261 | the flat table equals the statute-faithful function on every input (a penalty of none read as 0 years) | **proved** | the evaluator agreed at 64 sample points |
+| 5 | 263 | the table with `AT LEAST 5000` for "exceeds $5,000" is not equal: refuted; the counterexample is an (a)(2) offence after a conviction, information worth exactly $5000, no purpose, under the reading that the lesser maximum governs: the faithful function gives 10 years under (c)(2)(C), the wrong table calls it aggravated and gives 5 | **refuted** |  |
+| 5 | 265 | the same, restricted to an (a)(2) offence not after a conviction with neither (i) nor (ii): refuted; the counterexample has information worth exactly $5000, no purpose, not after a conviction: the faithful function gives 1 year under (c)(2)(A), the wrong table gives 5 | **refuted** |  |
+| 2 | 271 | the first refuted assertion again, restricted to the offence itself (not a conspiracy) and to losses that are not negative: refuted, with factor (VI) as the only harm; the counterexample is an (a)(5)(A) offence with a loss of $4,999.50, a related-course loss of 0 and 19,630 protected computers | **refuted** |  |
+
+The last lines `l4 prove` printed:
+```
+coverage: 23 #ASSERT: 0 decided by evaluation, not re-proved; 23 obligations: 15 proved, 7 refuted, 1 unknown
+solver: Z3 version 4.16.0 - 64 bit
+```
+
+### Obligation 5: the flat table, and the comparator bug
+
+`a vendor's table of maximum terms` is a table of the kind a compliance vendor might write: one row for each offence, the maximum term in the cell, the harm factors reduced to one Boolean.
+`l4 prove` proves it equal, on every input, to `the penalty for the charge`, with a penalty of none read as nought years (which is itself the flaw S12).
+The copy `a vendor's table of maximum terms, with one comparator wrong` has `AT LEAST 5000` where (c)(2)(B)(iii) says "exceeds $5,000".
+`l4 prove` refutes the equality, and prints a counterexample whose information is worth exactly $5000; the assertion restricted to an (a)(2) first offence with neither (i) nor (ii) is refuted too, at exactly $5000 (rows 263 and 265 of the table above say what each counterexample is).
+
+### Obligation 6: the mutation
+
+Done in a scratch copy outside the deposit: factor (VI) added to `the conduct involves 1 of the factors in subclauses (I) to (V)`, the gate of (g).
+- **`check.sh` (unstable): 7 of 840 assertions fail**, in three files: `s1030-test-c4` (2: the (g) gate with (VI) alone at 10 and 11 protected computers), `s1030-test-g` (4: the gate and the relief, at 10 and 11), `s1030-test-seat` (1: `may I bring a civil action under (g)` with 10 protected computers).
+  At 9 protected computers nothing fails.
+- **`l4 prove`: the assertion "the conditions of (g) other than the time limit are met IMPLIES the harm is one of (I) to (V)" is refuted**, with a counterexample whose only factor is (VI): a loss of 0, a related-course loss of 2 and 10 protected computers.
+  The assertion with (I) to (VI), which obligation 3 states literally, stays proved, so by itself it cannot catch the mutation; the (I) to (V) form is the one that does.
+  The pinned obligation-2 assertion (a (VI)-only (c)(4)(B) case with no civil action) is no longer a proof of anything: `l4 prove` reports it `proved (vacuous: no input satisfies the premises ...)`, because no input meets its premises any more.
+  The last lines `l4 prove` printed for the mutant: `coverage: 23 #ASSERT: 0 decided by evaluation, not re-proved; 23 obligations: 14 proved (1 vacuous), 8 refuted, 1 unknown`, against 15 proved, 7 refuted and 1 unknown for the deposit.
+- The mutation was made in a scratch copy and kept out of the deposit; the check was run on the tree as committed (840 assertions).
+
+## Departures from the commons guide
+
+- **`REFUSE`.** The guide's section 5 says to write for the stable binary and not to use `REFUSE`; the common brief for this encoding sets the target at `main` build 109 or later, the first build that reads it, and asks for honest abstention.
+  The two `REFUSE`s are in the accused's seat only, each with its reason in words.
+- **Records on the seats.** Section 3 of the guide asks for plain inputs, one for each fact the person can state; the seats take records (see O2).
+- **Tests beside the modules.** See O3.
+
+## Open questions
+
+- **O1. (e)(2) "protected computer" is not encoded.** (c)(4)(A)(i)(VI) takes the count of protected computers as a number; whether each computer is protected is a fact as found.
+  The definition has three limbs, about twenty leaves, and no rule in scope branches on them.
+  A reviewer who wants it can add a function over the count's inputs.
+- **O2. The seat layers take records, not plain inputs.** The commons guide asks for one plain input for each fact the person can state; the accused's facts run to some fifty (the charge, with its nested harms), so the seat takes the charge as one record and the readings as another.
+  Whether the website's Interact form can take them is not known.
+- **O3. Tests sit beside the modules, not in `tests/`**, because `IMPORT` finds only modules in the importing file's own folder.
+- **O4. Which value of each reading should the seat present?** The seat exports take all five readings as inputs and present none; the fixtures use the readings I take (F1 TRUE, F2 TRUE, F3 TRUE, F4 TRUE, F5 TRUE).
+- **O5. The independent test pass was not run.**
+- **O6. The fine is not computed (18 U.S.C. § 3571).**
+- **O7. No expert has reviewed this encoding.**
