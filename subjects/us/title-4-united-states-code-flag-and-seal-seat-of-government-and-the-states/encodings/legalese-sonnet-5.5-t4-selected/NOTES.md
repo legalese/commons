@@ -49,12 +49,12 @@ Modules, in the order to read them:
 | file | what it holds |
 | --- | --- |
 | `t4-nouns.l4` | `DECLARE` only: 28 records and 3 enumerations, 215 fields (201 `BOOLEAN`, 6 `NUMBER`, 1 `MAYBE DATE`, 7 records or enumerations), grouped by unit. Four of the records hold the readings (`Readings of section 3`, `... of sections 105 to 110`, `... of section 114`, `... of section 120`): one `BOOLEAN` for each question the text leaves open, named for the question. |
-| `t4-flag-stars.l4` | ss 1-2. Five exported questions. |
+| `t4-flag-stars.l4` | ss 1-2. Five exported questions. The date section 2 gives is computed by a function with no refusal, `the fourth day of July next succeeding the admission`, which the exported question calls after refusing; obligation 1 is stated over it. |
 | `t4-flag-in-dc.l4` | s 3. Two exported questions. |
 | `t4-federal-areas.l4` | ss 105-107, 109, 110. Four exported questions. |
 | `t4-retirement-income.l4` | s 114. Two exported questions. Imports `t4-federal-areas.l4` for `the tax is an income tax` (s 114(b)(2) points at s 110(c)). |
 | `t4-mobile-sourcing.l4` | ss 119(a), 120, 121, 124. Two exported questions. |
-| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 80, 205, 218, 172 and 238, 913 in all. |
+| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 87, 205, 218, 172 and 238, 920 in all. |
 | `t4-test-independent.l4` | the independent test pass: 1818 assertions written by another session from the brief and the source before it read this encoding. I changed only its call shapes (section 13 lists each kind of edit) and no expected value. |
 | `proofs/t4-proofs.l4`, `proofs/prove.sh` | the proof obligations of the brief, obligation 4 in ten parts (section 8). |
 
@@ -366,10 +366,10 @@ t4-retirement-income.l4                        0         0       0        0     
 t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
 tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
 tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
-tests-flag-stars.l4                            0        80       0        0         0 |      0        80       0        0  same
+tests-flag-stars.l4                            0        87       0        0         0 |      0        87       0        0  same
 tests-mobile-sourcing.l4                       0       238       0        0         0 |      0       238       0        0  same
 tests-retirement-income.l4                     0       172       0        0         0 |      0       172       0        0  same
-TOTAL (12 modules)                             0      2731       0        0           |      0      2731       0        0
+TOTAL (12 modules)                             0      2738       0        0           |      0      2738       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
@@ -390,10 +390,10 @@ t4-retirement-income.l4                        0         0       0        0     
 t4-test-independent.l4                         0      1818       0        0         0 |      0      1818       0        0  same
 tests-federal-areas.l4                         0       218       0        0         0 |      0       218       0        0  same
 tests-flag-in-dc.l4                            0       205       0        0         0 |      0       205       0        0  same
-tests-flag-stars.l4                            0        80       0        0         0 |      0        80       0        0  same
+tests-flag-stars.l4                            0        87       0        0         0 |      0        87       0        0  same
 tests-mobile-sourcing.l4                       0       238       0        0         0 |      0       238       0        0  same
 tests-retirement-income.l4                     0       172       0        0         0 |      0       172       0        0  same
-TOTAL (12 modules)                             0      2731       0        0           |      0      2731       0        0
+TOTAL (12 modules)                             0      2738       0        0           |      0      2738       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -407,59 +407,60 @@ The `checked_with` list in `encoding.json` has the rows `check.sh` wrote: one fo
 
 ```
 $ python3 -I srcrefs.py check --refs usc04.txt <the six modules and five test files>
-srcrefs check: 118 src: lines, 75 runs, 103 locators, 0 problems
+srcrefs check: 119 src: lines, 76 runs, 104 locators, 0 problems
 exit status 0
 $ python3 -I srcrefs.py check --strict usc04.txt <the six modules and five test files>
-srcrefs check: 118 src: lines, 75 runs, 103 locators, 0 problems
+srcrefs check: 119 src: lines, 76 runs, 104 locators, 0 problems
 exit status 0
 ```
 
-**`proofs/prove.sh`** (`unstable-20261216-c9fac6b`, z3 4.16.0), verbatim except that each long line is cut at 250 characters:
+**`proofs/prove.sh`** (`unstable-20261216-c9fac6b`, z3 4.16.0), verbatim except that each long line is cut at 200 characters, keeping at the end of a proved line the tool's count of the points where the premises held:
 
 ```
 l4: unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove: t4-proofs.l4
-  unknown  t4-proofs.l4:23:1-276  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the date the star for a State admitted on this date takes effect` OF `a date of admission`, `the admission day itself c
+  unknown  t4-proofs.l4:25:1-264  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ...
       out of fragment: DATE
-  unknown  t4-proofs.l4:24:1-289  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the date the star for a State admitted on this date takes effect` OF `a date of admission`, `the admission day itself c
+  unknown  t4-proofs.l4:26:1-277  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ...
       out of fragment: DATE
-  unknown  t4-proofs.l4:30:1-237  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`) AT LEAST (`the date 18 months after the code was approved` OF `t
+  unknown  t4-proofs.l4:32:1-237  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`) AT LEAST (`the ...
       out of fragment: DATE
-  unknown  t4-proofs.l4:31:1-244  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`) AT LEAST (`the date 6 months after the database was provided` OF
+  unknown  t4-proofs.l4:33:1-244  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`) AT LEAST (`the ...
       out of fragment: DATE
-  proved   t4-proofs.l4:45:1-409  #ASSERT (readings's `residence is tested against the taxing body itself, not the State around it` AND (taxing's `a resident of the taxing State, as determined under its laws` OR taxing's `a domiciliary of the taxing 
-  proved   t4-proofs.l4:46:1-471  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND (NOT taxing's `a political subdivision of a State`) AND (taxing's `a resident of the taxing State, as determ
-  proved   t4-proofs.l4:47:1-497  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND taxing's `a political subdivision of a State` AND (taxing's `a resident of the State around the taxing body,
-  proved   t4-proofs.l4:100:1-403  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4, r
-  proved   t4-proofs.l4:101:1-392  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4, r
-  refuted  t4-proofs.l4:104:1-409  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
+  proved   t4-proofs.l4:47:1-409  #ASSERT (readings's `residence is tested against the taxing body itself, not the State around it` AND (taxing's `a resident of the taxing State, as determined under i ... (the evaluator agreed at 64 sample points, 34 of them where the premises hold)
+  proved   t4-proofs.l4:48:1-471  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND (NOT taxing's `a political subdivision of a State`) AND (t ... (the evaluator agreed at 64 sample points, 3 of them where the premises hold)
+  proved   t4-proofs.l4:49:1-497  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND taxing's `a political subdivision of a State` AND (taxing' ... (the evaluator agreed at 64 sample points, 7 of them where the premises hold)
+  proved   t4-proofs.l4:102:1-403  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United St ... (so the claim was checked at one point where the premises hold)
+  proved   t4-proofs.l4:103:1-392  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND broad AND (`a sales or use tax on a sale by the United St ... (so the claim was checked at one point where the premises hold)
+  refuted  t4-proofs.l4:106:1-409  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the Uni ...
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALS ...
       the evaluator agrees: the assertion is FALSE there
-  refuted  t4-proofs.l4:105:1-398  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
+  refuted  t4-proofs.l4:107:1-398  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the Uni ...
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, TRUE, broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALS ...
       the evaluator agrees: the assertion is FALSE there
-  proved   t4-proofs.l4:108:1-490  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-  proved   t4-proofs.l4:109:1-479  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-  proved   t4-proofs.l4:112:1-388  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4, readings)) IMPLI
-  proved   t4-proofs.l4:113:1-377  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4, readings)) IMPLI
-  refuted  t4-proofs.l4:117:1-488  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its 
+  proved   t4-proofs.l4:110:1-490  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the Uni ... (so the claim was checked at one point where the premises hold)
+  proved   t4-proofs.l4:111:1-479  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (NOT broad) AND (`a sales or use tax on a sale by the Uni ... (so the claim was checked at one point where the premises hold)
+  proved   t4-proofs.l4:114:1-388  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things sect ... (so the claim was checked at one point where the premises hold)
+  proved   t4-proofs.l4:115:1-377  #ASSERT (readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale` AND (`the same, and the tax is on one of the four things sect ... (so the claim was checked at one point where the premises hold)
+  refuted  t4-proofs.l4:119:1-488  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the Uni ...
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, TRUE, TRUE, TRUE, FALSE ...
       the evaluator agrees: the assertion is FALSE there
-  refuted  t4-proofs.l4:118:1-477  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, t
-      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its
+  refuted  t4-proofs.l4:120:1-477  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the Uni ...
+      counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALS ...
       the evaluator agrees: the assertion is FALSE there
 coverage: 17 #ASSERT: 0 decided by evaluation, not re-proved; 17 obligations: 9 proved, 4 refuted, 4 unknown
-not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a retired partner`, `the payments meet the test of subst
+not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a reti ...
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove exit status: 2 (0 all proved; 1 did not check or no solver; 2 a refutation; 3 an unknown; 4 an encoding defect)
+prove.sh: the run can be relied on; read the verdict lines above (NOTES.md section 8 records them)
 ```
 
 What each verdict says:
 
 | obligation | verdict | what it means |
 | --- | --- | --- |
-| 1. s 2: the effective date is never before the admission and at most one year after it | `unknown (out of fragment: DATE)`, both halves | `l4 prove` does not handle dates; recorded as the binary gives it, and not rewritten as a number |
+| 1. s 2: the effective date is never before the admission and at most one year after it, stated over `the fourth day of July next succeeding the admission` | `unknown (out of fragment: DATE)`, both halves | this `l4 prove` does not read dates; recorded as the binary gives it, and not rewritten as a number |
 | 2. s 120(b): the termination date is never earlier than either date it is the later of | `unknown (out of fragment: DATE)`, both halves | the same; the property is also true by construction, being the definition of `the later of two dates`, and it covers only the case where both limbs have occurred |
 | 3. s 114: for a resident or a domiciliary of the State, s 114(a) never forbids its tax | `proved`, three assertions (the taxing body itself under F22 TRUE; a body that is not a subdivision, and a subdivision's surrounding State, under F22 FALSE) | **true by construction**: the rule has the conjunct "not a resident or domiciliary" in it, so a proof shows the conjunct is there; the tests check that facts reach it |
 | 4a, F15 TRUE and F39 TRUE, through s 105 and s 106 | `proved`, both | the brief expected `proved`; finding 7.3 |
@@ -468,11 +469,14 @@ What each verdict says:
 | 4b, F15 TRUE, the tax on one of the four things s 107(a) lists, through s 105 and s 106 | `proved`, both | under either value of F39 |
 | 4a, F15 FALSE, F39 TRUE and the incidence tied, through s 105 and s 106 | `refuted`, both | a tax levied on the sale, not "with respect to" it, on someone else: the consequence of the F15 FALSE reading |
 
-Seventeen assertions: nine proved, four refuted, four unknown; exit status 2 (a refutation) hides the `unknown`s in the status alone, so the verdict lines are the record.
-No proved verdict is vacuous: I ran each premise of obligations 3 and 4 as `premise IMPLIES FALSE`, and `l4 prove` refuted all of them, so each premise has a witness (the probe is not kept).
+Seventeen assertions: nine proved, four refuted, four unknown.
+`l4 prove` exits 2 (a refutation), which hides the `unknown`s in its status alone, so the verdict lines are the record.
+`proofs/prove.sh` does not pass that status on: it exits 0 whatever the verdicts are, and 1 only where the run cannot be relied on (the file does not check or no solver answers, an `ENCODING DEFECT`, a report with no `coverage:` line, or an `#ASSERT` the evaluator ran itself that failed or raised).
+So a proof that stops proving does not fail the script, and a prover that reads more needs no change to it; compare the lines with this table.
+No proved verdict is vacuous: on each proved line the tool says at how many points the premises held (34, 3 and 7 of 64 sample points for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and I also ran each premise of obligations 3 and 4 as `premise IMPLIES FALSE`, which it refuted.
 Obligations 3 and 2 hold by construction as said above; obligation 4 does not.
 No obligation covers the end date where a limb has not happened or never will (dates and `MAYBE` are out of fragment); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
-The two date obligations will need a version of `l4 prove` that reads dates; until then the same properties are tested, not proved, in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
+Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, so what keeps them `unknown` is the prover used here, which reads no dates; until one that does is released, the same properties are tested, not proved, in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
 
 ## 9. Defaults of the guide departed from
 
