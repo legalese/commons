@@ -2,7 +2,7 @@
 
 **What this is.** An encoding in L4 of the Federal-State Extended Unemployment Compensation Act of 1970 (Pub. L. 91-373, title II, 84 Stat. 708; sections 201 to 208), as the Office of the Law Revision Counsel (OLRC) sets it out in the note under 26 U.S.C. 3304.
 Layer 1 is the law, objectively: `euca-nouns.l4` (types), `euca-shared.l4` (dates the Act states, small arithmetic), and the section modules `euca-s202-work-test.l4`, `euca-s202-conditions.l4`, `euca-s202-account.l4`, `euca-s202-payable.l4`, `euca-s203-period.l4`, `euca-s203-indicators.l4`, `euca-s204-payments.l4`, `euca-s205-definitions.l4`, `euca-s207-dates.l4`, `euca-s208-sea.l4`.
-Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (111 asserted cases).
+Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (115 asserted cases).
 Layer-1 tests: `euca-tests-period.l4`, `euca-tests-indicators.l4`, `euca-tests-eligibility.l4`, `euca-tests-account.l4`, `euca-tests-payments.l4`.
 Written by one session (Claude Sonnet 5.5) from `euca-1970-note-26usc3304.txt` alone, with the stable `l4` 1.6.98 (sha256 `82ea44ad...263e`).
 Every layer-1 rule has a quoted source line (`-- src:N | text`, taken mechanically from the text) and an `@ref` naming the section and lines.
@@ -13,11 +13,14 @@ It is not the official text and it is not marked up.
 The Act is not classified to any Code section; the Statutes at Large text, as amended, is the law, and the OLRC note is an editorial reproduction of it.
 Nothing here has been checked against the official text.
 
-**Square brackets are OLRC editorial matter, not law.**
-Catch-lines such as `[Payment of Extended Compensation]`, `[formerly I.R.C. 1954]`, `[probably means subpar. (C)]`, `[see Short Title of 1970 Amendment note ...]`, the dates in square brackets after "the date of enactment" (`[Aug. 10, 1970]`, `[Dec. 17, 2010]`, `[Feb. 22, 2012]`), and the whole of lines 164 to 215 (the OLRC's notes on the effective dates of the amending laws) are neither encoded as provisions nor treated as law.
+**Square brackets mark OLRC editorial matter, but the notes at the end also set out enacted law.**
+Catch-lines such as `[Payment of Extended Compensation]`, `[formerly I.R.C. 1954]`, `[probably means subpar. (C)]`, `[see Short Title of 1970 Amendment note ...]` and the dates in square brackets after "the date of enactment" (`[Aug. 10, 1970]`, `[Dec. 17, 2010]`, `[Feb. 22, 2012]`) are editorial, and are neither encoded as provisions nor treated as law.
+Lines 164 to 215 are the notes on the effective dates of the amending laws, and they are not all editorial.
+Lines 164 to 166, 193 and 194 are the OLRC's own summaries, and line 205 is its report of what one provision "provided in part".
+From line 167 the other notes set out provisions of the amending Acts ("provided that"): lines 167 to 169, 174 to 176, 195 to 197 and 202 to 204 quote them, and in lines 170 to 173, 177 to 192, 198 to 201 and 206 to 215 the converter dropped the quoted words and kept only fragments.
+Those provisions are law of the amending Acts, and they are not encoded or applied here (fork register F-35).
 Where the Act's own words say "the date of enactment" and the figure lives only in a bracket, the figure is carried as a value with the bracket cited (fork register F-9, F-26, F-33).
 Two of the bracketed "[probably means ...]" corrections are followed in the encoding (F-15, F-17), and so are "[now 233(c)]" and "state [State]" (F-38); each is a fork-register row.
-The converter also dropped the text of several of the bracketed notes (lines 170 to 173, 177 to 192, 198 to 201, 206 to 215 print only fragments).
 
 **Target and binary.** The target dialect is `main`, build 1.6.98 (the stable binary).
 Weeks are carried as the `DATE` on which the week begins; rates of unemployment are plain percentage points (5.5 means 5.5 per cent); money is in dollars.
@@ -325,11 +328,12 @@ Decimal arithmetic gave no rounding trouble at the boundaries tested: with the r
 ## What check.sh prints
 
 Run as `L4=<the stable l4> L4_TARGET=unstable ./check.sh` from the encoding folder (the deposit has no `fetch-main-l4.sh`, so the main check was skipped; the binary used is the stable `main` build 1.6.98).
+The output below is from a re-run on 2026-12-17, after four cases were added (see "Checked after the run").
 
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-euca-cases-seat.l4                             0       111       0        0         0
+euca-cases-seat.l4                             0       115       0        0         0
 euca-nouns.l4                                  0         0       0        0         0
 euca-s202-account.l4                           0         0       0        0         0
 euca-s202-conditions.l4                        0         0       0        0         0
@@ -348,11 +352,11 @@ euca-tests-eligibility.l4                      0       113       0        0     
 euca-tests-indicators.l4                       0        46       0        0         0
 euca-tests-payments.l4                         0        99       0        0         0
 euca-tests-period.l4                           0        50       0        0         0
-TOTAL (19 modules)                             0       456       0        0
+TOTAL (19 modules)                             0       460       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
-Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 111, 37, 113, 46, 99, 50; total 456).
+Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 115, 37, 113, 46, 99, 50; total 460).
 `python3 -I srcrefs.py check --refs <the text> euca-*.l4` reports 0 problems (208 quoted lines, 141 runs, 159 locators), and so does `--strict`.
 A mutation check was run and undone: changing one figure in each of six modules (the one-half in section 204, the 120 per cent, the 4-week count, the 50 per cent, the 14-week gap, the exhaustion comparison) made the corresponding tests and cases fail, then the originals were restored byte for byte.
 
@@ -361,24 +365,38 @@ A mutation check was run and undone: changing one figure in each of six modules 
 - The source is a converter's plain-text rendering of the OLRC note, not the official text; read the rules against the Statutes at Large (or the OLRC's own page) before relying on them. Nothing here has been checked against an official text.
 - Three dates (10 August 1970, 17 December 2010, 22 February 2012) exist in the text only in OLRC square brackets; they are carried as values with the bracket cited (F-9, F-26, F-33).
 - The OLRC's effective-date notes (lines 164 to 215) are not applied and the converter dropped much of their text; the encoded text is applied to every week. Weeks before the dates in those notes (for example the rounding exclusion before 1 October 1983, or the 1981 trade-act reference) may have been governed by earlier wording.
+- Other notes under 26 U.S.C. 3304 were not deposited, and temporary laws set out in them are not applied.
+  Two examples: Pub. L. 111-5 s 2005 and Pub. L. 116-127 s 4105(a) substituted "100 percent of" for "one-half of" in s 204(a)(1) for certain weeks in 2009 onwards and in 2020, so the federal-share answers here (the section 204 rules) give one-half for weeks where the law gave the whole.
+  These were not encoded, and later extensions were not checked.
+  Only s 4105 was read in the public law itself.
+- Under s 207(c) (src:143-145), the requirement that a State law provide extended compensation does not apply to weeks beginning before 1 January 1972, or, in a State whose legislature held no regular session closing in 1971, before 1 July 1972.
+  It has its own question (`Is a State law required to provide extended compensation for the week I am claiming for`).
+  The main "payable" rule (`extended compensation is payable for the week`, asked as `Is extended compensation payable to me for this week`) does not consult it.
+- Section 202(a)(7) suspends paragraphs (3) and (4) for weeks beginning after 6 March 1993 and before 1 January 1995, but six exported questions on paragraph (3) take no date and so cannot apply the suspension: `Will I be denied extended compensation if I turn down this job`, `Is this job suitable work for me`, `Am I treated as actively seeking work this week`, `Will I be denied extended compensation this week for not seeking work`, `How many more weeks of work do I need to end my ineligibility` and `How much more must I earn to end my ineligibility`.
+  Their inputs are left as they are (decided by Claude 2026-12-17, pending Meng's review).
 - "Payable" means what the Act requires a State law to provide; every State's own law, which may give more, is an input, and no State's law is encoded.
 - Everything about an individual's own record comes from a State law that is not in the text (benefit year, base period, weekly benefit amount, disqualifications, the measure of employment, the choices of option); the answers are conditional on those inputs.
 - Weeks are dates and seven-day steps (F-1); a State whose weeks are defined otherwise would differ.
 - The Secretary of Labor's regulations (s 203(e)(2)) and definitions (jury duty, emergency, life-threatening condition) and the interstate benefit payment plan are not in the text.
 - Fork register entries F-2, F-3, F-4, F-6, F-16, F-19, F-23, F-24 and F-30 change answers: each deserves a second reading by someone who knows the Act. F-23 (the high unemployment period) and F-30 (the garbled sentence in s 204(c)(2)) most.
-- The expected values in every test were written by hand by the same agent that wrote the rules, after reading the text but not independently; there was no separate test pass by another reader. A mutation check shows the tests can fail; it does not show that the hand calculation matches the intended law.
+- The expected values in every test were written by hand by the same agent that wrote the rules (the four cases added on 2026-12-17 by the agent that made that fix), after reading the text but not independently; there was no separate test pass by another reader. A mutation check shows the tests can fail; it does not show that the hand calculation matches the intended law.
 - Section 204 is encoded as written, week by week; the Federal share depends on State practice (rounding, first-week rules, the unresolved "first week" flag) that the caller must supply truthfully.
 - The seat layer asks 38 questions and the master question takes 58 inputs; a deployment may want to split it.
 - No lawyer has reviewed this encoding.
 
 ## Checked after the run
 
-This section was added by the session that ran the agent, after the run; the sections above are the agent's.
+This section was added by the session that ran the agent, after the run; the sections above are the agent's, apart from the later changes of 2026-12-17 listed at the end of this one.
 
 - `L4=<L4_BIN> L4_MAIN=<L4_BIN> ./check.sh` in this folder, with `JL4_LIBRARY_PATH` unset, on the stable `l4` 1.6.98 (main, 7689b0d, 2026-10-19): `TOTAL (19 modules) 0 456 0 0 | 0 456 0 0`; exit status 0; every main column reads `same`.
+  (This was before the four cases added on 2026-12-17.)
   The build written with and the main build compared with are the same build, so the main columns are a second run of one compiler, not a comparison between two.
-  The agent ran `check.sh` with `L4_TARGET=unstable`, as its brief said, so the output printed above under "What check.sh prints" is from that run.
+  The agent ran `check.sh` with `L4_TARGET=unstable`, as its brief said; the output printed above under "What check.sh prints" was re-run the same way on 2026-12-17.
 - `srcrefs.py check --refs` against `../../registers/source-bundle/euca-1970-note-26usc3304.txt`: `srcrefs check: 208 src: lines, 141 runs, 159 locators, 0 problems`.
 - `srcrefs.py check --strict`: `srcrefs check: 208 src: lines, 141 runs, 159 locators, 0 problems`. These findings are counted here and have not been reviewed one by one.
 - 38 `@export` seat questions; 99 coverage rows (54 encoded, 30 fork, 15 inert, 0 repealed or blank).
 - Paths in the agent's files that named its run folder (`inputs/...`) were rewritten on copying to name the deposited text in `../../registers/source-bundle/`; the agent's brief is kept verbatim as `BRIEF.md`, and the paths in it are the run's own.
+- 2026-12-17: `Am I still ineligible this week because of an earlier failure` could answer "yes" for a week beginning after 6 March 1993 and before 1 January 1995, and now answers "no" for every such week (section 202(a)(7)).
+  It asks the encoding's existing suspension rule, and four cases in `euca-cases-seat.l4` cover both edges (decided by Claude 2026-12-17, pending Meng's review).
+- 2026-12-17, after that change: `check.sh`, writing with 1.6.98, gives `TOTAL (19 modules) 0 460 0 0 | 0 460 0 0` and exit status 0, both against the main build 1.6.98 and against 1.7.116 (main, e6f53e1, 2026-12-14); `srcrefs.py check`, with and without `--strict`, reports 0 problems.
+- 2026-12-17, in the sections above: the statement that lines 164 to 215 are not law was corrected; three limits were added under "Before this is worth relying on" (other notes under 26 U.S.C. 3304, section 207(c), and the questions that take no date); and the assertion counts and the printed `check.sh` output were updated.
