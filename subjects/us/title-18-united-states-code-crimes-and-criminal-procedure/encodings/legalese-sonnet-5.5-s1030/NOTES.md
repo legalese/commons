@@ -156,7 +156,7 @@ No row is deferred.
 | (g), first sentence | 5292 | any person who suffers damage or loss by reason of a violation may maintain a civil action | encoded | `the claimant is a person who suffers damage or loss by reason of a violation of this section` |
 | (g), second sentence | 5292 | only if the conduct involves 1 of the factors (I) to (V) | encoded | `the conduct involves 1 of the factors for a civil action` |
 | (g), third sentence | 5292 | damages for a violation involving only (I) are limited to economic damages | encoded | `damages are limited to economic damages` |
-| (g), fourth sentence | 5292 | begun within 2 years of the act or of the discovery of the damage | encoded | `the last day on which an action can be begun`, `the action is begun in time` |
+| (g), fourth sentence | 5292 | begun within 2 years of the act or of the discovery of the damage | encoded | `the date on which the 2 years end`, `the action is begun in time` |
 | (g), fifth sentence | 5292 | no action for the negligent design or manufacture of hardware, software or firmware | encoded | `the action is for the negligent design or manufacture of computer hardware, software or firmware` |
 | (h) | 5293 | the Attorney General and the Secretary of the Treasury shall report to Congress | out-of-scope | Reporting to Congress: machinery. |
 | (i)(1) | 5295-5297 | forfeiture of property used in, or derived from, the violation | out-of-scope | Criminal forfeiture is a separate penalty regime, not the maximum term of imprisonment this encoding answers. |
