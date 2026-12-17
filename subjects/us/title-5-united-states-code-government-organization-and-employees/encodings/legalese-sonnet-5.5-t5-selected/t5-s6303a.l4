@@ -1,0 +1,175 @@
+-- t5-s6303a.l4: 5 U.S.C. 6303(a), annual leave: how it accrues.
+-- Seat: an employee.
+-- Questions: "How much annual leave do I accrue for this pay period?" and "for a leave year of N full biweekly pay periods?"
+-- The unit is the day, as the text says; nothing here converts to hours.
+-- The functions down to the credit of years of service are pure calculations on NUMBER, BOOLEAN and records, so that
+-- `l4 prove` can reason about them (proofs/t5-proofs.l4); the three functions at the end add the refusals, which `l4 prove` does not read.
+-- Target: main (build 109 or later).
+
+IMPORT `t5-nouns`
+
+§ `6303(a) Annual leave: the rate of accrual`
+
+-- Years of service is a number of years, and may be a fraction. Every threshold in the text (3 and 15) is a whole number,
+-- so counting whole years or years and fractions cannot change which paragraph applies.
+-- src:11416 | (1) one-half day for each full biweekly pay period for an employee with less than 3 years of service;
+@ref 5 U.S.C. 6303(a)(1) (src:11416)
+GIVEN `years of service credited` IS A NUMBER
+GIVETH A BOOLEAN
+`6303(a)(1) an employee with less than 3 years of service` MEANS
+    `years of service credited` LESS THAN 3
+
+-- src:11417 | (2) three-fourths day for each full biweekly pay period, except that the accrual for the last full biweekly pay period in the year is one and one-fourth days, for an employee with 3 but less than 15 years of service; and
+@ref 5 U.S.C. 6303(a)(2) (src:11417)
+GIVEN `years of service credited` IS A NUMBER
+GIVETH A BOOLEAN
+`6303(a)(2) an employee with 3 but less than 15 years of service` MEANS
+        `years of service credited` AT LEAST 3
+    AND `years of service credited` LESS THAN 15
+
+-- src:11418 | (3) one day for each full biweekly pay period for an employee with 15 or more years of service.
+@ref 5 U.S.C. 6303(a)(3) (src:11418)
+GIVEN `years of service credited` IS A NUMBER
+GIVETH A BOOLEAN
+`6303(a)(3) an employee with 15 or more years of service` MEANS
+    `years of service credited` AT LEAST 15
+
+-- The days accrued for ONE full biweekly pay period. A pay period that is not full accrues nothing under (a):
+-- the text speaks only of "each full biweekly pay period", and 6302(b) says when a pay period is full (the count is an input).
+-- src:11416 | (1) one-half day for each full biweekly pay period for an employee with less than 3 years of service;
+-- src:11417 | (2) three-fourths day for each full biweekly pay period, except that the accrual for the last full biweekly pay period in the year is one and one-fourth days, for an employee with 3 but less than 15 years of service; and
+-- src:11418 | (3) one day for each full biweekly pay period for an employee with 15 or more years of service.
+@ref 5 U.S.C. 6303(a)(1) to (3), the days accrued for each full biweekly pay period (src:11416-11418)
+GIVEN `years of service credited` IS A NUMBER
+      `this is the last full biweekly pay period in the year` IS A BOOLEAN
+GIVETH A NUMBER
+`6303(a) days of annual leave for one full biweekly pay period` MEANS
+    BRANCH
+        IF `6303(a)(1) an employee with less than 3 years of service` `years of service credited`
+        THEN 1 DIVIDED BY 2
+        IF `6303(a)(2) an employee with 3 but less than 15 years of service` `years of service credited`
+        THEN IF `this is the last full biweekly pay period in the year`
+             THEN 1 PLUS (1 DIVIDED BY 4)
+             ELSE 3 DIVIDED BY 4
+        -- (a)(3): 15 or more years of service
+        OTHERWISE 1
+
+-- A leave year of N full biweekly pay periods: the first N - 1 accrue the ordinary rate and the last accrues the rate for "the last full
+-- biweekly pay period in the year". The text states a rate for each pay period and no total for a year, so the total is their sum;
+-- for 26 periods that is 13 days (under 3 years), 20 days (3 but less than 15) and 26 days (15 or more), and for 27 periods it is
+-- 13.5, 20.75 and 27: the text does not cap the year at its 26-period total.
+-- A year with no full pay period accrues nothing.
+-- src:11416 | (1) one-half day for each full biweekly pay period for an employee with less than 3 years of service;
+-- src:11417 | (2) three-fourths day for each full biweekly pay period, except that the accrual for the last full biweekly pay period in the year is one and one-fourth days, for an employee with 3 but less than 15 years of service; and
+-- src:11418 | (3) one day for each full biweekly pay period for an employee with 15 or more years of service.
+@ref 5 U.S.C. 6303(a)(1) to (3), the days accrued over a leave year (src:11416-11418)
+GIVEN `years of service credited` IS A NUMBER
+      `the number of full biweekly pay periods in the leave year` IS A NUMBER
+GIVETH A NUMBER
+`6303(a) days of annual leave for a leave year` MEANS
+    IF `the number of full biweekly pay periods in the leave year` EQUALS 0
+    THEN 0
+    ELSE (`the number of full biweekly pay periods in the leave year` MINUS 1)
+             TIMES `6303(a) days of annual leave for one full biweekly pay period` `years of service credited` FALSE
+         PLUS `6303(a) days of annual leave for one full biweekly pay period` `years of service credited` TRUE
+
+§ `6303(a) Annual leave: the years of service that count`
+
+-- "all service of a type that would be creditable under section 8332 ... and ... all service which is creditable by virtue of subsection (e)":
+-- both are inputs (8332 and 6303(e) are not encoded). The one rule of (a) is the limit on active military service.
+-- (A) "his retirement was based on disability (i) ... or (ii) ...": the two clauses are two inputs.
+-- src:11420 | (A) his retirement was based on disability—
+-- src:11421 | (i) resulting from injury or disease received in line of duty as a direct result of armed conflict; or
+-- src:11422 | (ii) caused by an instrumentality of war and incurred in line of duty during a period of war as defined by sections 101 and 1101 of title 38;
+@ref 5 U.S.C. 6303(a)(A) (src:11420-11422)
+GIVEN history IS A `Service history for annual leave`
+GIVETH A BOOLEAN
+`6303(a)(A) the retirement was based on disability` MEANS
+        history's `retirement was based on disability resulting from injury or disease received in line of duty as a direct result of armed conflict`
+     OR history's `retirement was based on disability caused by an instrumentality of war and incurred in line of duty during a period of war as defined by sections 101 and 1101 of title 38`
+
+-- (C) "on November 30, 1964, he was employed in a position to which this subchapter applies and thereafter he continued to be so
+-- employed without a break in service of more than 30 days": a break of exactly 30 days is not "more than 30 days".
+-- That he was employed on that day is a fact; the longest break since then is the other input (0 where there was none).
+-- src:11424 | (C) on November 30, 1964, he was employed in a position to which this subchapter applies and thereafter he continued to be so employed without a break in service of more than 30 days.
+@ref 5 U.S.C. 6303(a)(C) (src:11424)
+GIVEN history IS A `Service history for annual leave`
+GIVETH A BOOLEAN
+`6303(a)(C) employed on November 30, 1964 and continuously since` MEANS
+        history's `on November 30, 1964 employed in a position to which this subchapter applies`
+    AND history's `longest break in service since November 30, 1964, in days` AT MOST 30
+
+-- "an employee who is a retired member of a uniformed service ... is entitled to credit for active military service only if (A) ... (B) that service
+-- was performed in the armed forces during a war, or in a campaign or expedition for which a campaign badge has been authorized; or (C) ...":
+-- (A) and (C) are about the person and open all of the active military service; (B) is about "that service", so under (B) alone
+-- only the years that meet it count. Anyone who is not such a retired member has all of it, as service creditable under 8332.
+-- src:11419 | In determining years of service, an employee is entitled to credit for all service of a type that would be creditable under section 8332, regardless of whether or not the employee is covered by subchapter III of chapter 83, and for all service which is creditable by virtue of subsection (e). However, an employee who is a retired member of a uniformed service as defined by section 3501 of this title is entitled to credit for active military service only if—
+-- src:11423 | (B) that service was performed in the armed forces during a war, or in a campaign or expedition for which a campaign badge has been authorized; or
+@ref 5 U.S.C. 6303(a), the limit on credit for active military service (src:11419) (src:11423)
+GIVEN history IS A `Service history for annual leave`
+GIVETH A NUMBER
+`6303(a) years of active military service credited` MEANS
+    IF NOT history's `a retired member of a uniformed service as defined by section 3501`
+       OR `6303(a)(A) the retirement was based on disability` history
+       OR `6303(a)(C) employed on November 30, 1964 and continuously since` history
+    THEN history's `years of active military service`
+    ELSE history's `years of that service performed in the armed forces during a war, or in a campaign or expedition for which a campaign badge has been authorized`
+
+-- src:11419 | In determining years of service, an employee is entitled to credit for all service of a type that would be creditable under section 8332, regardless of whether or not the employee is covered by subchapter III of chapter 83, and for all service which is creditable by virtue of subsection (e). However, an employee who is a retired member of a uniformed service as defined by section 3501 of this title is entitled to credit for active military service only if—
+@ref 5 U.S.C. 6303(a), "In determining years of service" (src:11419)
+GIVEN history IS A `Service history for annual leave`
+GIVETH A NUMBER
+`6303(a) years of service credited` MEANS
+        history's `years of service creditable under section 8332 other than active military service`
+    PLUS history's `years of service credited by virtue of subsection (e)`
+    PLUS `6303(a) years of active military service credited` history
+
+§ `6303(a) The individual's functions`
+
+-- The inputs are numbers of years, days and pay periods, so none is negative; and the years of service that meet (B) are
+-- years of the active military service, so they cannot exceed it. A leave year has a whole number of full biweekly pay periods.
+-- src:11415 | (a) An employee is entitled to annual leave with pay which accrues as follows—
+@ref 5 U.S.C. 6303(a), "An employee is entitled to annual leave with pay which accrues as follows" (src:11415)
+GIVEN history IS A `Service history for annual leave`
+GIVETH A NUMBER
+`6303(a) the years of service credited to me` MEANS
+    BRANCH
+        IF history's `years of service creditable under section 8332 other than active military service` LESS THAN 0
+           OR history's `years of service credited by virtue of subsection (e)` LESS THAN 0
+           OR history's `years of active military service` LESS THAN 0
+           OR history's `longest break in service since November 30, 1964, in days` LESS THAN 0
+        THEN REFUSE "years of service, and days of break in service, cannot be less than zero"
+        IF history's `years of that service performed in the armed forces during a war, or in a campaign or expedition for which a campaign badge has been authorized`
+               GREATER THAN history's `years of active military service`
+           OR history's `years of that service performed in the armed forces during a war, or in a campaign or expedition for which a campaign badge has been authorized` LESS THAN 0
+        THEN REFUSE "the years of active military service that were in a war, or in a campaign or expedition for which a campaign badge has been authorized, are some of the years of active military service, so they cannot be more than those years or less than zero"
+        OTHERWISE `6303(a) years of service credited` history
+
+-- src:11415 | (a) An employee is entitled to annual leave with pay which accrues as follows—
+-- src:11416 | (1) one-half day for each full biweekly pay period for an employee with less than 3 years of service;
+-- src:11417 | (2) three-fourths day for each full biweekly pay period, except that the accrual for the last full biweekly pay period in the year is one and one-fourth days, for an employee with 3 but less than 15 years of service; and
+-- src:11418 | (3) one day for each full biweekly pay period for an employee with 15 or more years of service.
+@ref 5 U.S.C. 6303(a), the days accrued for a full biweekly pay period (src:11415-11418)
+GIVEN history IS A `Service history for annual leave`
+      `this is the last full biweekly pay period in the year` IS A BOOLEAN
+GIVETH A NUMBER
+`6303(a) the days of annual leave I accrue for this pay period` MEANS
+    `6303(a) days of annual leave for one full biweekly pay period`
+        (`6303(a) the years of service credited to me` history)
+        `this is the last full biweekly pay period in the year`
+
+-- src:11415 | (a) An employee is entitled to annual leave with pay which accrues as follows—
+-- src:11416 | (1) one-half day for each full biweekly pay period for an employee with less than 3 years of service;
+-- src:11417 | (2) three-fourths day for each full biweekly pay period, except that the accrual for the last full biweekly pay period in the year is one and one-fourth days, for an employee with 3 but less than 15 years of service; and
+-- src:11418 | (3) one day for each full biweekly pay period for an employee with 15 or more years of service.
+@ref 5 U.S.C. 6303(a), the days accrued over a leave year (src:11415-11418)
+GIVEN history IS A `Service history for annual leave`
+      `the number of full biweekly pay periods in the leave year` IS A NUMBER
+GIVETH A NUMBER
+`6303(a) the days of annual leave I accrue in a leave year` MEANS
+    IF `the number of full biweekly pay periods in the leave year` LESS THAN 0
+       OR NOT (FLOOR `the number of full biweekly pay periods in the leave year` EQUALS `the number of full biweekly pay periods in the leave year`)
+    THEN REFUSE "a leave year has a whole number of full biweekly pay periods, none or more"
+    ELSE `6303(a) days of annual leave for a leave year`
+             (`6303(a) the years of service credited to me` history)
+             `the number of full biweekly pay periods in the leave year`

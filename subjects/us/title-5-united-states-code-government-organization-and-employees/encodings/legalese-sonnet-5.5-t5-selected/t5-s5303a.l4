@@ -1,0 +1,110 @@
+-- t5-s5303a.l4: 5 U.S.C. 5303(a), the annual adjustment to the rates of basic pay.
+-- Seat: an employee under a statutory pay system.
+-- Question: "By what percentage must my rate of basic pay rise in January of year Y?"
+-- Percentages are numbers of percent: 3.5 means 3.5 percent, and "one-half of 1 percentage point" is 0.5.
+-- Every function above the last one is a pure calculation on NUMBER, BOOLEAN and records, so that `l4 prove`
+-- can reason about it (proofs/t5-proofs.l4); the last one adds the refusals, which `l4 prove` does not read.
+-- Target: main (build 109 or later).
+
+IMPORT `t5-nouns`
+
+§ `5303(a) The annual adjustment`
+
+-- Which two base quarters the text names, for the adjustment that takes effect in January of year Y.
+-- "the preceding calendar year" is Y - 1, so "the year before the preceding calendar year" is Y - 2
+-- and "the second year before the preceding calendar year" is Y - 3.
+-- The "base quarter" of a year is "the 3-month period ending on September 30 of such year" (5302(3)).
+-- src:7433 | (a) Effective as of the first day of the first applicable pay period beginning on or after January 1 of each calendar year, the rates of basic pay for each statutory pay system shall be increased by the percentage (rounded to the nearest one-tenth of 1 percent) equal to one-half of 1 percentage point less than the percentage by which the ECI for the base quarter of the year before the preceding calendar year exceeds the ECI for the base quarter of the second year before the preceding calendar year (if at all).
+-- src:7423 | (3) the “base quarter” for any year is the 3-month period ending on September 30 of such year;
+@ref 5 U.S.C. 5303(a), the year of the base quarter of the year before the preceding calendar year (src:7433) (src:7423)
+GIVEN `the year of the adjustment` IS A NUMBER
+GIVETH A NUMBER
+`5303(a) calendar year of the base quarter of the year before the preceding calendar year` MEANS
+    `the year of the adjustment` MINUS 2
+
+@ref 5 U.S.C. 5303(a), the year of the base quarter of the second year before the preceding calendar year (src:7433) (src:7423)
+GIVEN `the year of the adjustment` IS A NUMBER
+GIVETH A NUMBER
+`5303(a) calendar year of the base quarter of the second year before the preceding calendar year` MEANS
+    `the year of the adjustment` MINUS 3
+
+-- "the percentage by which the ECI for [the later base quarter] exceeds the ECI for [the earlier base quarter]":
+-- the later level less the earlier, over the earlier, as a percentage.
+-- The text rounds nothing here: the only rounding in 5303(a) is the one on the result.
+-- Callers guarantee that the earlier level is more than zero (the individual's function below refuses otherwise).
+-- src:7433 | (a) Effective as of the first day of the first applicable pay period beginning on or after January 1 of each calendar year, the rates of basic pay for each statutory pay system shall be increased by the percentage (rounded to the nearest one-tenth of 1 percent) equal to one-half of 1 percentage point less than the percentage by which the ECI for the base quarter of the year before the preceding calendar year exceeds the ECI for the base quarter of the second year before the preceding calendar year (if at all).
+@ref 5 U.S.C. 5303(a), "the percentage by which the ECI ... exceeds the ECI" (src:7433)
+GIVEN `the later base quarter` IS AN `ECI base quarter reading`
+      `the earlier base quarter` IS AN `ECI base quarter reading`
+GIVETH A NUMBER
+`5303(a) percentage by which the later ECI exceeds the earlier` MEANS
+    100 TIMES (`the later base quarter`'s `ECI index level` MINUS `the earlier base quarter`'s `ECI index level`)
+        DIVIDED BY `the earlier base quarter`'s `ECI index level`
+
+-- "rounded to the nearest one-tenth of 1 percent": the percentage in tenths, to a whole number of tenths.
+-- The text does not say how a tie (exactly 5 hundredths of a percent) rounds, so that is an input.
+--   a tie rounds up:  FLOOR (x TIMES 10 PLUS 0.5): the tie goes to the greater tenth, so for a negative tie it goes toward zero
+--   otherwise:        ROUND (x TIMES 10): L4's ROUND rounds a tie to the even whole number
+-- Half away from zero, which differs from the first only on a negative tie, is not encoded.
+-- src:7433 | (a) Effective as of the first day of the first applicable pay period beginning on or after January 1 of each calendar year, the rates of basic pay for each statutory pay system shall be increased by the percentage (rounded to the nearest one-tenth of 1 percent) equal to one-half of 1 percentage point less than the percentage by which the ECI for the base quarter of the year before the preceding calendar year exceeds the ECI for the base quarter of the second year before the preceding calendar year (if at all).
+@ref 5 U.S.C. 5303(a), "rounded to the nearest one-tenth of 1 percent" (src:7433)
+GIVEN percentage IS A NUMBER
+      `a tie at the rounding step rounds up` IS A BOOLEAN
+GIVETH A NUMBER
+`5303(a) rounded to the nearest one-tenth of 1 percent` MEANS
+    IF `a tie at the rounding step rounds up`
+    THEN FLOOR (percentage TIMES 10 PLUS 0.5) DIVIDED BY 10
+    ELSE ROUND (percentage TIMES 10) DIVIDED BY 10
+
+-- "the percentage (rounded ...) equal to one-half of 1 percentage point less than the percentage by which the ECI ... exceeds ... (if at all)".
+-- The order of the steps is the text's: take the percentage by which the ECI rose, subtract 0.5, then round that.
+-- "(if at all)" is an input: either it means that where the ECI rose by less than half a point, or fell,
+-- the rates are not increased (no negative adjustment), or it does not, and the adjustment is then negative (the rise less 0.5, rounded).
+-- src:7433 | (a) Effective as of the first day of the first applicable pay period beginning on or after January 1 of each calendar year, the rates of basic pay for each statutory pay system shall be increased by the percentage (rounded to the nearest one-tenth of 1 percent) equal to one-half of 1 percentage point less than the percentage by which the ECI for the base quarter of the year before the preceding calendar year exceeds the ECI for the base quarter of the second year before the preceding calendar year (if at all).
+@ref 5 U.S.C. 5303(a), "one-half of 1 percentage point less than ... (if at all)" (src:7433)
+GIVEN `the percentage by which the ECI rose` IS A NUMBER
+      `a tie at the rounding step rounds up` IS A BOOLEAN
+      `"(if at all)" means there is no negative adjustment` IS A BOOLEAN
+GIVETH A NUMBER
+`5303(a) increase in the rates of basic pay, in percent` MEANS
+    IF `"(if at all)" means there is no negative adjustment`
+       AND (`the percentage by which the ECI rose` MINUS 0.5) LESS THAN 0
+    THEN 0
+    ELSE `5303(a) rounded to the nearest one-tenth of 1 percent`
+             (`the percentage by which the ECI rose` MINUS 0.5)
+             `a tie at the rounding step rounds up`
+
+-- The individual's function: it answers for one year and refuses where 5303(a) does not give the answer.
+--   (b): "the President ... shall ... adjust the rates of pay of each statutory pay system, in accordance with such plan,
+--   effective on the same day as the increase under subsection (a) would otherwise take effect". Whether a plan is in
+--   effect for the year is a fact the person states; when it is, the plan and not (a) sets the rate, so this refuses.
+--   The readings must be for the two base quarters the text names, and an ECI index level is more than zero.
+-- src:7433 | (a) Effective as of the first day of the first applicable pay period beginning on or after January 1 of each calendar year, the rates of basic pay for each statutory pay system shall be increased by the percentage (rounded to the nearest one-tenth of 1 percent) equal to one-half of 1 percentage point less than the percentage by which the ECI for the base quarter of the year before the preceding calendar year exceeds the ECI for the base quarter of the second year before the preceding calendar year (if at all).
+-- src:7435 | (1) If, because of national emergency or serious economic conditions affecting the general welfare, the President should consider the pay adjustment which would otherwise be required by subsection (a) in any year to be inappropriate, the President shall—
+-- src:7436 | (A) prepare and transmit to Congress before September 1 of the preceding calendar year a plan for such alternative pay adjustments as he considers appropriate, together with the reasons therefor; and
+-- src:7437 | (B) adjust the rates of pay of each statutory pay system, in accordance with such plan, effective on the same day as the increase under subsection (a) would otherwise take effect.
+@ref 5 U.S.C. 5303(a), with the alternative plan of 5303(b)(1) (src:7433) (src:7435-7437)
+GIVEN `the year of the adjustment` IS A NUMBER
+      `the later base quarter` IS AN `ECI base quarter reading`
+      `the earlier base quarter` IS AN `ECI base quarter reading`
+      `a plan under subsection (b) is in effect for the year` IS A BOOLEAN
+      `a tie at the rounding step rounds up` IS A BOOLEAN
+      `"(if at all)" means there is no negative adjustment` IS A BOOLEAN
+GIVETH A NUMBER
+`5303(a) the percentage by which my rates of basic pay rise` MEANS
+    BRANCH
+        IF `a plan under subsection (b) is in effect for the year`
+        THEN REFUSE "5 U.S.C. 5303(b): a plan for alternative pay adjustments is in effect for the year, so that plan, and not subsection (a), sets the adjustment"
+        IF NOT (`the later base quarter`'s `calendar year of the base quarter`
+                    EQUALS `5303(a) calendar year of the base quarter of the year before the preceding calendar year` `the year of the adjustment`)
+           OR NOT (`the earlier base quarter`'s `calendar year of the base quarter`
+                    EQUALS `5303(a) calendar year of the base quarter of the second year before the preceding calendar year` `the year of the adjustment`)
+        THEN REFUSE "the ECI readings are not for the base quarters that 5303(a) names for this year: the later is for the base quarter of the year before the preceding calendar year, the earlier for that of the second year before it"
+        IF `the later base quarter`'s `ECI index level` AT MOST 0
+           OR `the earlier base quarter`'s `ECI index level` AT MOST 0
+        THEN REFUSE "an ECI index level is more than zero"
+        OTHERWISE
+            `5303(a) increase in the rates of basic pay, in percent`
+                (`5303(a) percentage by which the later ECI exceeds the earlier` `the later base quarter` `the earlier base quarter`)
+                `a tie at the rounding step rounds up`
+                `"(if at all)" means there is no negative adjustment`
