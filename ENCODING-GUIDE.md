@@ -206,6 +206,11 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
 ## 8. Sources
 
 - **Encode only from a deposited source:** `subjects/<jurisdiction>/<slug>/registers/source-bundle/*.txt`, with its `.meta.json` and the subject's `SOURCE-LICENSE.md`.
+- **US Code: read the statutory notes, which a deposit of section text leaves out.**
+  The dates a provision applies from, and later laws that override it for some years or some people, are often in the notes and not in the section: the freeze on pay adjustments for 2011 to 2013 is in the notes under 5 U.S.C. § 5303, and §§ 116–126 of Title 4 reach only customer bills issued after 1 August 2002.
+  For each section you encode, read all its notes in the release point XML (`https://uscode.house.gov/download/releasepoints/us/pl/<congress>/<law>/xml_uscNN@<congress>-<law>.zip`), not only the ones marked as effective dates; the pay freeze is filed as a miscellaneous note.
+  A note that changes one section's answer can sit under another (an election that changes 5 U.S.C. § 8415(i) is in a note under § 3307), so follow the amending laws' numbers.
+  Deposit the notes you rely on as a separate file beside the section text, and say in `NOTES.md` which sections' notes you read.
 - **Never alter a deposited text.** A correction or a newer version goes beside it as a new file. A formula that was lost in conversion is transcribed into a `<source-id>.formulas.md` sidecar, citing the authorised rendering it came from.
 - **When fetching:**
   - use the User-Agent `legalese-commons-source-fetcher/1.0 (+https://github.com/legalese/commons)`, and never put an email address in it;
