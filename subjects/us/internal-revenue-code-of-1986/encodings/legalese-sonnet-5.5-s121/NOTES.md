@@ -2,7 +2,7 @@
 
 Encoding `legalese-sonnet-5.5-s121`: a single Sonnet 5.5 agent working alone from the brief (a copy is in `BRIEF.md`).
 
-**Status: draft, written 2026-11-17 and revised 2026-11-18 after an independent reader's findings (what changed is in `PROGRESS.md`).**
+**Status: draft, written 2026-11-17, revised 2026-11-18 after an independent reader's findings and on 2026-12-17 for a home got from a person who died in 2010 (fork F31); what changed is in `PROGRESS.md`.**
 No domain expert has read it against the text.
 How each claim below was checked: statements about what the text says are quotations, checked mechanically by `srcrefs.py check --refs` and `srcrefs.py check --strict` (0 problems at each, at the last run);
 statements that a rule exists, and which tests cover it, are checked by `coverage.py` (0 problems at the last run);
@@ -10,7 +10,8 @@ every count is printed by `check.sh` or by `coverage.py`, not typed by hand; the
 
 **Target: `main`.**
 Written with `l4` 1.6.110 (main, e51181d, 2026-11-11), path `<scratchpad>/bin/l4-main-110`, sha256 `9c7656f74151383da2c7344ad53269a8754bd874af8eb513180d61dc145016c7`.
-Compared with the second stable build `l4` 1.6.109 (main, 4c887e0, 2026-11-04) by `check.sh`; the output is in the section "What check.sh prints".
+Compared with the second stable build `l4` 1.6.109 (main, 4c887e0, 2026-11-04) by `check.sh`.
+The revision of 2026-12-17 was run with `l4` 1.7.115 (main) against 1.7.116 (main); that output is in the section "What check.sh prints".
 
 **The text is a plain-text rendering, not the official text.**
 `usc26-s121.txt` was made by a converter script (`uslm_section_to_text.py`) from the OLRC's USLM XML at release point Public Law 119-142 (current through 2026-11-10).
@@ -43,6 +44,10 @@ The question on the 5-year period asks whose the service is, the taxpayer's own 
 Not asked by the amount questions: any service abroad (use the question on the 5-year period or the layer-1 module that takes the whole record), the spouse's own stay in a care facility or incapacity on a joint return, the late spouse's service, and more than one stay in a care facility.
 
 The two-year tests, the reduced exclusion, the limit on a joint return, depreciation and nonqualified use keep the narrower assumption, so each of them answers as for a taxpayer with none of these facts; the amount questions are the ones to ask when any of them is true.
+
+Twelve of the questions also ask, as their last input, whether the home was acquired from a person who died in 2010 whose executor made the election of section 301(c) of Pub. L. 111-312 (former s 121(d)(11), fork F31).
+They are the two-year tests, the surviving spouse's limit, the limit on a joint return, the reduced exclusion, the most that can be left out filing alone, nonqualified use, the amounts left out and still taxed filing alone and on a joint return, what stops or reduces the exclusion, and the days a former spouse had the use.
+Where the person answers yes and the person's own periods could change the answer, the answer is not covered (decided by Claude 2026-12-17, pending Meng's review).
 
 The layer-1 module `s121-whole.l4` takes every such fact, as the two records `Individual facts` and `Sale facts`, and the seat builds those records from plain inputs with the constructors there.
 
@@ -105,7 +110,7 @@ Each relation is stated once, between the two parties, and named neutrally; a pr
 | (d)(9)(D)(i) | US | T | immunity of US from a second election while one is in effect / disability of T | s121-d9-service: s 121(d)(9)(A) the running of the 5-year period |
 | (d)(9)(D)(ii) | T | US | power of T to revoke the election / liability of US to the revocation | s121-d9-service: s 121(d)(9)(A) the running of the 5-year period |
 | (d)(10) | US | T | immunity of US from the claim of (a) for like-kind property sold within 5 years of acquisition / disability of T | s121-d9-service: s 121(d)(10) |
-| (d)(11) | none | none | none (repealed) | none |
+| (d)(11) | none | none | none (repealed; not encoded, see fork F31) | none |
 | (e) | US | T | immunity of US from the claim of (a) where section 877(a)(1) applies / disability of T | s121-efg: s 121(e) |
 | (f) | T | US | power of T to elect that the section not apply / liability of US to that election | s121-efg: s 121(f) |
 | (g) | none | none | none (a counting rule) | s121-efg: s 121(g) |
@@ -220,7 +225,7 @@ Audit: problems 0
 | (d)(9)(D)(i) | 137-138 | Election limited to 1 property at a time | encoded | s121-d9-service: s 121(d)(9)(A) the running | s121-tests-d9, s121-tests-whole, s121-cases-seat |  |
 | (d)(9)(D)(ii) | 139-140 | Revocation of election | fork | s121-d9-service: s 121(d)(9)(A) the running | s121-tests-d9, s121-tests-whole | F19 |
 | (d)(10) | 141-142 | Property acquired in like-kind exchange | encoded | s121-d9-service: s 121(d)(10); s121-whole: s 121 whether the section reaches | s121-tests-d9, s121-tests-whole, s121-cases-seat |  |
-| (d)(11) | 143 | Repealed. Pub. L. 111–312, title III, § 301(a), Dec. 17, 201... | repealed or blank in this text | none | none | the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else |
+| (d)(11) | 143 | Repealed. Pub. L. 111–312, title III, § 301(a), Dec. 17, 201... | repealed or blank in this text | s121-d9-service: former s 121(d)(11) | s121-cases-seat | the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else; the paragraph is not encoded, and the rule named only answers not covered (F31) |
 | (d)(12) | 144 | Peace Corps | inert | none | none | 1: not operative (heading: Peace Corps) |
 | (d)(12)(A) | 145-146 | In general | fork | s121-d9-service: s 121(d)(12)(A) | s121-tests-d9, s121-tests-whole, s121-cases-seat | F30 |
 | (d)(12)(A)(i) | 147 | on qualified official extended duty (as defined in paragraph... | encoded | s121-d9-service: s 121(d)(12)(A) the service is serving | s121-tests-d9 |  |
@@ -246,6 +251,7 @@ Audit: problems 0
 The table has no `out-of-scope` row and no `deferred` row.
 
 Every `inert` row is reason 1 (a heading, the title, the converter's header, the source credit, the footnote); none is reason 2 or 3, and the one repealed paragraph, (d)(11), is a `repealed or blank in this text` row.
+That row names a rule that encodes nothing of the paragraph: it answers not covered where the paragraph, kept for some property from a person who died in 2010, could change an answer (fork F31).
 
 The brief's earlier passes moved no row: this is the first encoding of this section, so no row was moved out of `inert`.
 
@@ -255,7 +261,7 @@ A fork is a place where the text can be read two or more ways with different out
 
 Each entry names the provision, the readings, the one taken, the text that licenses each, and the rule that encodes the one taken.
 
-The numbers F1 to F30 are cited by the comments in the `.l4` files.
+The numbers F1 to F31 are cited by the comments in the `.l4` files.
 
 ### F1: (a) and (c)(1)(B)(i)(I): "owned and used"
 
@@ -469,6 +475,34 @@ The difference is whether 3,287 days of the spouse's service come out of the non
 Text: line 108: "during any period that such individual or such individual's spouse is serving on qualified official extended duty"; line 146 says the same for the Peace Corps ("serving outside the United States"); line 45: "the taxpayer or the taxpayer's spouse is serving on qualified official extended duty". None of them says "on a joint return".
 Rule: s121-whole: s 121(a), (d)(9) and (d)(12) the period for the individual, as extended by an election that holds (its `partner` is the individual's spouse; the days of service of both are passed to (d)(9)(B)), and `dutyDays` in s 121 the treatment of the gain from the sale or exchange. A former spouse's service is not asked: the person states service during the marriage only.
 
+### F31: former (d)(11), kept for some property from a person who died in 2010
+
+Decided by Claude 2026-12-17, pending Meng's review.
+
+The source text (line 143) shows only that the paragraph is repealed by Pub. L. 111-312 s 301(a).
+The rest is outside the sources.
+s 301(c) of that Act lets the executor of a decedent who died in 2010 elect to apply the Code as though s 301(a) had not been enacted, including "with respect to property acquired or passing from a decedent"; these words are as given to this revision and were not checked against the public law.
+The OLRC's amendment note (context only, `usc26-s121-notes.txt`) quotes the struck paragraph: the exclusion applies to property sold by the decedent's estate, by an individual who acquired the property from the decedent (within the meaning of section 1022), and by a qualified revocable trust of the decedent, "determined by taking into account the ownership and use by the decedent".
+
+Readings: (i) where the person says the election was made, answer not covered wherever the answer on the person's own periods differs from the answer had the person owned and lived in the home all along; (ii) encode the counting of the decedent's periods from the note's quotation; (iii) answer on the person's own periods; (iv) as (i), but only where the 5-year period, as extended, begins on or before December 31, 2010.
+Taken: (i).
+(ii) is not taken because neither s 301(c) nor the struck paragraph is a source.
+(iii) is not taken because it can give a "no", or a smaller amount, that is wrong.
+(iv) is not taken because it rests on how the struck paragraph places the decedent's periods, which the sources do not say; the cost of (i) is that a late sale, for instance in 2026 with a short stay, is answered not covered although the decedent's years may well not count in it.
+
+So an answer that longer periods would not change is given as before: a "yes" to the two-year tests, an amount where the person's own periods are enough or the dollar limit binds either way, and a "no" that rests on something else (an election under (f), a sale more than 2 years after a spouse's death, no reason for a reduced exclusion).
+Three answers are not covered for a less obvious reason: a "yes" to whether the reduced exclusion applies that rests on short periods, because with longer periods the full exclusion would apply instead; the share taxed for nonqualified use, because the decedent's ownership would lengthen the period owned and shrink that share; and the days a former spouse had the use, where the use began before the person became an owner.
+On a joint return the question is whether the person or the spouse acquired the home so, and the comparison gives both of them the longer periods.
+Of the eight questions that do not ask it, seven read no period of ownership or use, and the eighth is the stay in a care facility, below.
+
+Not determined, and not guarded:
+- the decedent's periods are taken only to lengthen ownership and use: whether the decedent's non-use after 2008 could add nonqualified use under (b)(5), and so make an answer smaller, is not determined;
+- the days a stay in a care facility counts ((d)(7)) are not guarded: with less than 1 year of the person's own use that question already answers not covered;
+- the estate and the trust of the struck paragraph are not the seat, which is an individual;
+- layer 1 does not take the election: a caller of `s121-whole.l4` is answered on the periods it gives.
+
+Rule: s121-d9-service: former s 121(d)(11): not covered where the decedent's periods could change the answer, and the same for the list of reasons; s121-seat: the same person, had they owned and lived in the home all along (asserted in `s121-cases-seat.l4`, the section on a person who died in 2010).
+
 ### The rulings the `NOTHING`-kind tags follow, recorded word for word
 
 These are copied by script from the brief (`BRIEF.md`, lines 115 to 124); each row that carries `NOTHING-kind` tags records them here.
@@ -594,7 +628,8 @@ A person who wants the honest "no" has none to be given under this convention; t
 13. (e) and (f) are flat negatives ("shall not apply"): the answer is `JUST 0` excluded, not `NOTHING`. Asserted.
 14. A remainder interest sold without the election of (d)(8)(A), or to a related person (when (d)(8)(B) takes the election away), is not said to fall outside the section: the answer is not covered. Asserted.
 15. The section speaks only of "gain": a loss is not addressed, and the answer is not covered. Asserted.
-16. Paragraph (d)(11) is repealed; the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else. It has a `repealed or blank in this text` row and no rule.
+16. Paragraph (d)(11) is repealed; the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else. It has a `repealed or blank in this text` row and is not encoded.
+It still reaches some property from a person who died in 2010 (s 301(c), outside the sources), and the seat answers not covered where it could change an answer (fork F31). Asserted (`s121-cases-seat.l4`).
 17. Subsection (g) refers to section 1034, which is repealed and not among the sources: it is encoded as a number of days the person states (fork F15). Asserted.
 18. "Unforeseen circumstances" appears in (b)(5)(C)(ii)(III) (as the Secretary specifies) and in (c)(2)(B) (to the extent provided in regulations): both are inputs, and the seat's `@desc` says so. Asserted (the reduced exclusion on the unforeseen-circumstances input).
 19. A depreciation adjustment attributable to a period that straddles May 6, 1997 has no rule in the text for how to divide it (fork F20): not covered. Asserted.
@@ -619,16 +654,17 @@ Nothing in the stable binary prevented an encoding of the whole section; the deo
 
 ## What check.sh prints
 
-`L4=<l4-main-110> L4_MAIN=<l4-main-109> ./check.sh`, target `main`, run in this folder; there is no earlier baseline, this being the first encoding of the section.
+`L4=<l4-main-115> L4_MAIN=<l4-main-116> ./check.sh`, target `main`, run in this folder on 2026-12-17.
+The same command before that day's revision printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds.
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.109 (main, 4c887e0, 2026-11-04)
+main build: 1.7.116 (main, e6f53e1, 2026-12-14)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 s121-a-exclusion.l4                            0         0       0        0         0 |      0         0       0        0  same
 s121-b-limitations.l4                          0         0       0        0         0 |      0         0       0        0  same
 s121-c-reduced.l4                              0         0       0        0         0 |      0         0       0        0  same
-s121-cases-seat.l4                             0       146       0        0         0 |      0       146       0        0  same
+s121-cases-seat.l4                             0       194       0        0         0 |      0       194       0        0  same
 s121-d1-special.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-d9-service.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-efg.l4                                    0         0       0        0         0 |      0         0       0        0  same
@@ -640,9 +676,10 @@ s121-tests-b.l4                                0        86       0        0     
 s121-tests-c.l4                                0        41       0        0         0 |      0        41       0        0  same
 s121-tests-d1.l4                               0        62       0        0         0 |      0        62       0        0  same
 s121-tests-d9.l4                               0        62       0        0         0 |      0        62       0        0  same
+s121-tests-independent.l4                      0       130       0        0         0 |      0       130       0        0  same
 s121-tests-whole.l4                            0        98       0        0         0 |      0        98       0        0  same
 s121-whole.l4                                  0         0       0        0         0 |      0         0       0        0  same
-TOTAL (17 modules)                             0       552       0        0           |      0       552       0        0
+TOTAL (18 modules)                             0       730       0        0           |      0       730       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -651,13 +688,14 @@ TOTAL (17 modules)                             0       552       0        0     
 
 `l4 run` was also read for warnings: `DiagnosticSeverity_Warning` appears in no module's output (the last run is in the progress note).
 
-The case file ends with assertions written equal to assertions satisfied (146 and 146).
+The case file ends with assertions written equal to assertions satisfied (194 and 194).
 
 ## What would need doing before the encoding is worth relying on
 
 - A US tax practitioner reads every rule against the official text of section 121, not this rendering, and rules on the forks, above all F1, F4, F6, F7, F11, F16, F17 and the marginal readings.
 - The borrowed provisions are obtained and either encoded or confirmed as inputs: sections 216, 267(b), 707(b), 877(a)(1), 1031, 1033, 1041(a), 1250(b)(3); title 10 section 101(a)(5); title 5 section 2105; the Foreign Service Act section 103; the Peace Corps Act sections 5 and 6; the regulations under (c)(2)(B) and the Secretary's specification under (b)(5)(C)(ii)(III).
 - The reduced exclusion on a joint return (F17) and an expatriate spouse (F18) are decided, not left not covered.
+- Pub. L. 111-312 s 301(c) and the struck paragraph (d)(11) are obtained as sources, and the counting of a decedent's periods is encoded or ruled out of scope (fork F31).
 - A person from the seat answers the questions on real facts and reads each `@desc`; the wording has not been tested on anyone.
 - The effect of the effective-date notes in `usc26-s121-notes.txt` on sales before the amendments is not encoded: the section is encoded as in force (the brief's rule), with no earlier version.
 - Cases a domain expert writes independently of this author: every expected value here is the author's own reading, worked by hand from the text and the calendar.

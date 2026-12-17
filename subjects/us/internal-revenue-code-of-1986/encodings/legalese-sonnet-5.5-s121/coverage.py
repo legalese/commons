@@ -122,7 +122,7 @@ MAP = {
  "(d)(9)(D)(i)": (ENC, [(D9, "s 121(d)(9)(A) the running")], [TD9, TW, CS], []),
  "(d)(9)(D)(ii)": (FORK, [(D9, "s 121(d)(9)(A) the running")], [TD9, TW], ["F19"]),
  "(d)(10)": (ENC, [(D9, "s 121(d)(10)"), (W, "s 121 whether the section reaches")], [TD9, TW, CS], []),
- "(d)(11)": (REP, [], [], ["the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else"]),
+ "(d)(11)": (REP, [(D9, "former s 121(d)(11)")], [CS], ["the text shows `[(11) Repealed. Pub. L. 111-312, title III, s 301(a), Dec. 17, 2010, 124 Stat. 3300]` and nothing else; the paragraph is not encoded, and the rule named only answers not covered (F31)"]),
  "(d)(12)": (INERT, [], [], ["1: not operative (heading: Peace Corps)"]),
  "(d)(12)(A)": (FORK, [(D9, "s 121(d)(12)(A)")], [TD9, TW, CS], ["F30"]),
  "(d)(12)(A)(i)": (ENC, [(D9, "s 121(d)(12)(A) the service is serving")], [TD9], []),
