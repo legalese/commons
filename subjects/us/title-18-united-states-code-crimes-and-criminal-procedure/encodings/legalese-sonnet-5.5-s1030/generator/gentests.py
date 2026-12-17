@@ -561,6 +561,17 @@ b.append(f"#ASSERT `the relief available under (g) for an action begun on` {CL} 
 b.append(f"#ASSERT `the relief available under (g) for an action begun on` {CL} {GF} {dt(15,3,2026)} {ACT} NOTHING EQUALS {NOCIVIL}")
 b.append(f"#ASSERT `the relief available under (g) for an action begun on` {claim(hh(med_=med(mod=1, exam=1)))} {GT} {dt(15,3,2026)} {ACT} NOTHING EQUALS {FULL}")
 b.append(f"#ASSERT `the relief available under (g) for an action begun on` {claim('`no harm`')} {GT} {dt(15,3,2026)} {ACT} NOTHING EQUALS {NOCIVIL}")
+b.append("\n§§ `(g) was added on 13 September 1994: an act done before that day is refused, not answered`\n")
+b.append("-- Subsection (g) was added by Pub. L. 103-322, section 290001(d), enacted on 13 September 1994 (usc18-notes.txt). Before this change each of these")
+b.append("-- asks was answered: an act in 1990, discovered in 2025, was actionable. The day before, the day of and the day after are tested.")
+ADDED = "18 U.S.C. 1030(g) was added by Pub. L. 103-322, section 290001(d), enacted on 13 September 1994, so this encoding does not say whether there is an action under it for an act done before that date"
+b.append(f"#ASSERT `the act was done before subsection (g) was added` {dt(12,9,1994)} EQUALS TRUE")
+b.append(f"#ASSERT `the act was done before subsection (g) was added` {dt(13,9,1994)} EQUALS FALSE")
+b.append(f"#ASSERT `the act was done before subsection (g) was added` {dt(14,9,1994)} EQUALS FALSE")
+for d, m, y in [(1,6,1990), (12,9,1994)]:
+    b.append(f'#ASSERT REFUSED `the relief available under (g) for an action begun on` {CL} {GT} {dt(1,6,2025)} {dt(d,m,y)} (JUST {dt(1,3,2025)}) BECAUSE "{ADDED}"')
+for d in (13, 14):
+    b.append(f"#ASSERT `the relief available under (g) for an action begun on` {CL} {GT} {dt(1,6,2025)} {dt(d,9,1994)} (JUST {dt(1,3,2025)}) EQUALS {ECON}")
 write("s1030-test-g", ["s1030-e-definitions", "s1030-harm-factors", "s1030-g-civil-action"], "\n".join(b))
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -653,5 +664,15 @@ b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {
 b.append(f"#ASSERT `by when must I begin my action under (g)` {GL} {ACT} (JUST {DISC}) {LOSSONLY} EQUALS (`By when` OF {dt(15,3,2026)}, TRUE)")
 b.append(f"#ASSERT `by when must I begin my action under (g)` {GL} {ACT} (JUST {DISC}) {CLD} EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
 b.append(f"#ASSERT `by when must I begin my action under (g)` `the (g) readings with the anniversary not within` {ACT} NOTHING {CLD} EQUALS (`By when` OF {dt(15,3,2026)}, FALSE)")
+b.append("-- (g) was added on 13 September 1994: the three claimant's questions refuse an act done before that day.")
+ADDED_S = ADDED
+ACT90 = dt(1,6,1990)
+for act_ in (ACT90, dt(12,9,1994)):
+    b.append(f'#ASSERT REFUSED {may(H1, dt(1,6,2025), act_, "(JUST " + dt(1,3,2025) + ")")} BECAUSE "{ADDED_S}"')
+    b.append(f'#ASSERT REFUSED {which(H1, dt(1,6,2025), act_, "(JUST " + dt(1,3,2025) + ")")} BECAUSE "{ADDED_S}"')
+    b.append(f'#ASSERT REFUSED `by when must I begin my action under (g)` {VG} {act_} NOTHING {CLD} BECAUSE "{ADDED_S}"')
+b.append(f'#ASSERT {may(H1, dt(1,6,2025), dt(13,9,1994), "(JUST " + dt(1,3,2025) + ")")} EQUALS TRUE')
+b.append(f'#ASSERT {which(H1, dt(1,6,2025), dt(13,9,1994), "(JUST " + dt(1,3,2025) + ")")} EQUALS {ECON}')
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {dt(13,9,1994)} NOTHING {CLD} EQUALS (`By when` OF {dt(13,9,1996)}, TRUE)")
 write("s1030-test-seat", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties", "s1030-g-civil-action", "s1030-seat", "s1030-seat-victim"], "\n".join(b))
 print("ok")

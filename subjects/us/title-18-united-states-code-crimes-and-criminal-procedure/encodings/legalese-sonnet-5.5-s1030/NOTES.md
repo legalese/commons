@@ -5,6 +5,7 @@ No domain expert has read this encoding against the source.
 It was written by Claude Sonnet 5.5 from the deposited text alone, as an independent reading: no other formalisation of the section was consulted.
 A second session, which had not seen this encoding, wrote `s1030-test-independent.l4` from the text before opening it (commit "independent tests for the 18 U.S.C. 1030 encoding"); a third, an adversarial reviewer, read the encoding against the text (findings R1 to R10, all answered below).
 The independent file found one defect (S13), and the review found a second class of them (F15, S15); both are fixed.
+A later reading of the section's notes added a refusal in the claimant's seat for acts before (g) was added (F16, S17).
 
 ## What is encoded, and what is not
 
@@ -16,6 +17,10 @@ The second is the claimant's: may I bring a civil action under (g), for which da
 Encoded: (b); every subparagraph of (c), (1) to (4), including (c)(4)(A) to (G) and the six harm factors (I) to (VI) of (c)(4)(A)(i); the definitions of (e)(8) damage, (e)(10) conviction, (e)(11) loss and (e)(12) person; all five sentences of (g); and the one rule of (a) that has a comparator, the carve-out of (a)(4) for a use of the computer worth not more than $5,000 in any 1-year period.
 Not encoded, each with its reason in the coverage table: the elements of every offence in (a); (d) investigative authority; (e)(1), (2), (4) to (7), (9), (13) and (14); (f) lawfully authorized activity; (h) reporting to Congress; (i) and (j) forfeiture, which is a separate penalty regime.
 Source: `registers/source-bundle/usc18.txt`, OLRC release point Public Law 119-121 (as at 2026-10-09), lines 5196 to 5303, deposited text, authoritative.
+**That section-text deposit omits notes**, editorial and statutory, which are where application dates live.
+The notes under § 1030 that this encoding relies on are copied from the USLM XML at release point Public Law 119-142 into `registers/source-bundle/usc18-notes.txt`; § 1030's text is the same at both release points (compared character by character, blanks and the text file's own markers apart).
+**Read** (2026-12-17): all the notes under § 1030 at that release point (references in text, amendments, the 2002 effective date, transfer of functions, reports to Congress).
+No note of any other section was read for this encoding.
 
 The fine is "a fine under this title" in every paragraph of (c).
 Its amount is set by another section, 18 U.S.C. § 3571, which is not encoded: the answer says so and does not compute it.
@@ -39,11 +44,11 @@ The identity of the offence, which paragraph of (a) was violated, is the same ki
 - Target compiler: `main`, build 109 or later (decided by Claude 2026-12-16, pending Meng's review, as the common brief says).
   The rule modules use nothing `references/dialects.md` marks as rejected on `main`: no section `GIVEN`, every `NOT` bracketed, one `#ASSERT` to a line.
   They also use no `BUT WITH`: it is not in `dialects.md`, but `main` builds 98, 109 and 116 all stopped at it with `unexpected WITH` when I tried it on 2026-12-17, so the fixtures restate a record with `OF` instead.
-  `REFUSE` and `#ASSERT REFUSED ... BECAUSE` are used (the seat module and its test), which build 109 is the first `main` build to read.
+  `REFUSE` and `#ASSERT REFUSED ... BECAUSE` are used (the two seat modules, the (g) module and their tests), which build 109 is the first `main` build to read.
 - Proofs target `unstable`: they use a section `GIVEN` for their free inputs, which `main` does not read.
   `l4 prove` was run with `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)` and z3 `4.16.0`.
 - `JL4_LIBRARY_PATH` unset throughout, and an empty `XDG_DATA_HOME` for the proofs.
-- Dates are `DATE`, built with `DATE_FROM_DMY day month year` where a literal is written (in the tests only).
+- Dates are `DATE`, built with `DATE_FROM_DMY day month year` where a literal is written (in the tests, and the one date of F16 in the (g) module).
   Dates are compared with `AT MOST`, `LESS THAN` and `AT LEAST` and moved only by `add years` from `daydate`: no day numbers, no subtracting dates, no adding days (the lead's instruction of 2026-12-17).
   The date the 2 years end is therefore the second anniversary, and whether the anniversary itself is in time is the reading F4, so the "by when" answer is the date and that Boolean.
 - Money is dollars as a `NUMBER`, each field named in dollars; each of the three $5,000 comparators is tested at $4,999.99, $5,000 and $5,000.01.
@@ -312,6 +317,12 @@ An offender who only "attempts to cause" it has caused no injury, and (III) does
 The first draft did not join them, so an (a)(5)(B) offence that knowingly caused a death, with the (III) field left FALSE, was a 1-year offence; an adversarial review found it, and three of the independent test author's expectations, which kept the two apart, are now expected failures (S15).
 The other reading keeps the two records apart and asks the caller to set both.
 
+**F16. May an action be brought under (g) for an act done before (g) was added?**
+(g) was added by Pub. L. 103-322, § 290001(d), enacted on 13 September 1994, and no note states an application date of its own (usc18-notes lines 21 and 101; the source credit at line 5302).
+Taken: the claimant's three questions refuse an act done before that day, saying that this encoding does not say whether (g) reaches it (decided by Claude 2026-12-17, pending Meng's review).
+The other readings answer: that (g) reaches it (which would make an act in 1990 actionable, as the encoding answered before this revision), or that it does not (ordinary non-retroactivity, which would be a "no").
+An act on 13 September 1994 or later is answered.
+
 ## What the Act turns out to say (findings)
 
 Each of these was found by reading the text, and where a check could show it, by a test or a proof.
@@ -394,13 +405,19 @@ If the reading F15 is wrong, those three pass and the tests of mine that say the
 Nothing in it was changed except the shape of calls, since the encoding's inputs changed: every `Use of the computer` has a fourth field (the value written again, so both readings of F10 give the answer the author expected); the three `Readings of (c)` and the four `Readings of (g)` it builds are written in the new shapes with the answers of the old ones (greater governs for both pairs, State convictions count, the busiest 1-year period, a civil action by the United States counts the related loss, a loss-only claimant may count from the discovery); and the four `by when must I begin my action under (g)` calls take a claim as a fourth input.
 No expected value was changed.
 
+**S17. The section-text deposit omits notes, and an act before 1994 was answered.**
+Before this revision `may I bring a civil action under (g)` answered TRUE for an act on 1 June 1990 discovered and sued in 2025 (F16).
+The claimant's three questions now refuse it.
+**Not covered:** (g) was also changed by Pub. L. 104-294 (1996), Pub. L. 107-56 (2001, which brought in the factor gate and the design and manufacture exclusion) and Pub. L. 110-326 (2008); an act done between 13 September 1994 and one of those changes is answered under the present text, with nothing to say so.
+The accused's seat takes no date at all.
+
 ## Tests
 
 The test files are generated: `generator/gentests.py` writes `s1030-test-*.l4`, and running it again reproduces them byte for byte (checked 2026-12-17).
 The expected values are the tables in that file, typed by hand from the text, with the source lines quoted above each group of assertions; none was copied from the encoding's output, and no assertion was edited to agree with the code.
 Two things in the c4 file are rules written in Python, not tables: which harm factors are met for a prosecution and for a private claimant, and which paragraph follows.
 They are the same reading of the text as the encoding's, typed a second time by the same reader, so they are not an independent check.
-Seven files of mine, 942 assertions, none expected to fail:
+Seven files of mine, 958 assertions, none expected to fail:
 
 | file | assertions | what it covers |
 | --- | --- | --- |
@@ -408,9 +425,9 @@ Seven files of mine, 942 assertions, none expected to fail:
 | `s1030-test-a2.l4` | 39 | an (a)(2) first offence at $5,000 and $5,000.01 with no purpose; (c)(2)(B)(i), (ii) and (iii) alone, each leaf of each list alone; (a)(3) and (a)(6) never reach (B) |
 | `s1030-test-prior.l4` | 64 | the prior-conviction branch of (c)(1), (c)(2)(C), (c)(3)(B), (c)(4)(C) and (D); a State conviction at 0.5, 1, 1.5 and 2 years and life, with and without an element, and a conviction that does not precede the offence; a State conviction at both values of F9; (b) attempts and conspiracies at both values of F2 |
 | `s1030-test-c4.l4` | 577 | each harm factor alone, for (c)(4)(A), (c)(4)(B), (c)(4)(G) and (g)'s gate; each leaf of (II) and (V); (VI) at 9, 10 and 11; none of the factors; (E) and (F) with each state of mind alone; serious bodily injury and death caused or attempted, as factor (III) (F15); every value of F1a and F1b, and each of their combinations; F3 at both values |
-| `s1030-test-g.l4` | 156 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act and a 28 February act, at both values of F4 (S14); the claimant's own loss is counted with the aggregate (F11); both values of F6a with the reviewer's probe case; both values of F7 |
+| `s1030-test-g.l4` | 163 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act and a 28 February act, at both values of F4 (S14); the claimant's own loss is counted with the aggregate (F11); both values of F6a with the reviewer's probe case; both values of F7; an act the day before, the day of and the day after (g) was added, and one in 1990 (F16) |
 | `s1030-test-definitions.l4` | 35 | (e)(8) each pair; (e)(11) each component and their sum; (e)(10) at 0.5, 1, 1.01 and 2 years and life, and at both values of F9 |
-| `s1030-test-seat.l4` | 24 | the two seats' exports, including the `REFUSE`s with their messages (the third, a charge no paragraph reaches, cannot arise: the last proof of obligation 4) |
+| `s1030-test-seat.l4` | 33 | the two seats' exports, including the `REFUSE`s with their messages (the third of the accused's, a charge no paragraph reaches, cannot arise: the last proof of obligation 4), and the claimant's three questions on each side of the date of F16 |
 | `s1030-test-independent.l4` | 613 | not mine: written by a second session from the text, before it opened the encoding, and self-contained (it imports none of my fixtures); 610 pass and 3 are expected failures (S15); the call-shape edits are S16 |
 
 The scenario list of the brief is covered as follows.
@@ -423,7 +440,7 @@ The scenario list of the brief is covered as follows.
 - (g)'s 2-year limit and economic-damages limit: `s1030-test-g`.
 
 The independent test pass of the encoding-a-subject skill was run by a second session, which wrote `s1030-test-independent.l4` (613 assertions) from the text before reading the encoding; I read only its header, its commit message and the rows around the failing assertion.
-My own 942 assertions, and the proofs, come from the same reader as the code.
+My own 958 assertions, and the proofs, come from the same reader as the code.
 
 ## Checks
 
@@ -432,8 +449,8 @@ My own 942 assertions, and the proofs, come from the same reader as the code.
 ```
 $ python3 -I srcrefs.py check --refs ../../registers/source-bundle/usc18.txt s1030-*.l4
 $ python3 -I srcrefs.py check --strict ../../registers/source-bundle/usc18.txt s1030-*.l4
-srcrefs check: 265 src: lines, 160 runs, 82 locators, 0 problems
-srcrefs check: 265 src: lines, 160 runs, 82 locators, 0 problems
+srcrefs check: 268 src: lines, 161 runs, 84 locators, 0 problems
+srcrefs check: 268 src: lines, 161 runs, 84 locators, 0 problems
 ```
 
 `check.sh`, with `L4_MAIN_BUILD=109`:
@@ -456,14 +473,15 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       577       0        0         0 |      0       577       0        0  same
 s1030-test-comparators.l4                      0        47       0        0         0 |      0        47       0        0  same
 s1030-test-definitions.l4                      0        35       0        0         0 |      0        35       0        0  same
-s1030-test-g.l4                                0       156       0        0         0 |      0       156       0        0  same
+s1030-test-g.l4                                0       163       0        0         0 |      0       163       0        0  same
 s1030-test-independent.l4                      3       610       3        0         3 |      3       610       3        0  same
 s1030-test-prior.l4                            0        64       0        0         0 |      0        64       0        0  same
-s1030-test-seat.l4                             0        24       0        0         0 |      0        24       0        0  same
-TOTAL (17 modules)                             3      1552       3        0           |      3      1552       3        0
+s1030-test-seat.l4                             0        33       0        0         0 |      0        33       0        0  same
+TOTAL (17 modules)                             3      1568       3        0           |      3      1568       3        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
+checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
 ```
 
 `check.sh`, with the default newest main build:
@@ -471,7 +489,7 @@ checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac
 ```
 $ ./check.sh
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.7.116 (main, e6f53e1, 2026-12-14)
+main build: 1.7.117 (main, d5d1d05, 2026-12-17)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 s1030-a-offences.l4                            0         0       0        0         0 |      0         0       0        0  same
 s1030-c-penalties.l4                           0         0       0        0         0 |      0         0       0        0  same
@@ -486,17 +504,18 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       577       0        0         0 |      0       577       0        0  same
 s1030-test-comparators.l4                      0        47       0        0         0 |      0        47       0        0  same
 s1030-test-definitions.l4                      0        35       0        0         0 |      0        35       0        0  same
-s1030-test-g.l4                                0       156       0        0         0 |      0       156       0        0  same
+s1030-test-g.l4                                0       163       0        0         0 |      0       163       0        0  same
 s1030-test-independent.l4                      3       610       3        0         3 |      3       610       3        0  same
 s1030-test-prior.l4                            0        64       0        0         0 |      0        64       0        0  same
-s1030-test-seat.l4                             0        24       0        0         0 |      0        24       0        0  same
-TOTAL (17 modules)                             3      1552       3        0           |      3      1552       3        0
+s1030-test-seat.l4                             0        33       0        0         0 |      0        33       0        0  same
+TOTAL (17 modules)                             3      1568       3        0           |      3      1568       3        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
-checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
+checked_with: no row written for writer: l4 --version says dev; point L4 at a prerelease or main build to record one
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.117 (main, d5d1d05, 2026-12-17), clean=true
 ```
 
-1,552 of 1,555 assertions are satisfied; the 3 that fail are the independent file's expected failures (S15), which `check.sh` expects, so the run is clean; none refuses; every module reads the same on both `main` builds.
+1,568 of 1,571 assertions are satisfied; the 3 that fail are the independent file's expected failures (S15), which `check.sh` expects, so the run is clean; none refuses; every module reads the same on both `main` builds.
 There is no regulative rule and no `#TRACE` in this encoding, so the check's blind spot for traces does not apply.
 
 ## Proofs
@@ -574,12 +593,13 @@ Done in a scratch copy outside the deposit: factor (VI) added to `the conduct in
   The assertion with (I) to (VI), which obligation 3 states literally, stays proved, so by itself it cannot catch the mutation; the (I) to (V) form is the one that does.
   The pinned obligation-2 assertion (a (VI)-only (c)(4)(B) case with no civil action) is no longer a proof of anything: `l4 prove` reports it `proved (vacuous: no input satisfies the premises ...)`, because no input meets its premises any more.
   The last lines `l4 prove` printed for the mutant: `coverage: 24 #ASSERT: 0 decided by evaluation, not re-proved; 24 obligations: 15 proved (1 vacuous), 8 refuted, 1 unknown`, against `24 obligations: 16 proved, 7 refuted, 1 unknown` for the deposit.
-- The mutation was made in a scratch copy and kept out of the deposit; the check was run on the tree as committed (1,555 assertions).
+- The mutation was made in a scratch copy and kept out of the deposit; the check was run on the tree as then committed (1,555 assertions).
 
 ## Departures from the commons guide
 
 - **`REFUSE`.** The guide's section 5 says to write for the stable binary and not to use `REFUSE`; the common brief for this encoding sets the target at `main` build 109 or later, the first build that reads it, and asks for honest abstention.
-  The three `REFUSE`s are in the accused's seat only, each with its reason in words (a conspiracy no paragraph names, an (a)(4) charge inside the carve-out, and a charge no paragraph reaches, which the proofs show cannot arise).
+  Three `REFUSE`s are in the accused's seat, each with its reason in words (a conspiracy no paragraph names, an (a)(4) charge inside the carve-out, and a charge no paragraph reaches, which the proofs show cannot arise).
+  The claimant's seat refuses in one case, an act done before (g) was added (F16).
 - **Records on the seats.** Section 3 of the guide asks for plain inputs, one for each fact the person can state; the seats take records (see O2).
 - **Tests beside the modules.** See O3.
 
