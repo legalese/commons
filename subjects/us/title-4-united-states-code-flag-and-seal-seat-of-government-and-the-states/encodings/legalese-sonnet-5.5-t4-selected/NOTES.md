@@ -12,7 +12,7 @@ The proofs in `proofs/` target `unstable`, because `l4 prove` is not in `main` a
 **The source** is `../../registers/source-bundle/usc04.txt`, a plain-text rendering of the OLRC's USLM XML made by a converter script (`usc04.meta.json` records it, sha256 `073e0c0aadbd724ad63049a5e1e4bab34acf9ee7aed7649ecb1f973b0780c106`).
 Title 4 is enacted into positive law, so the text is legal evidence of the law (1 U.S.C. 204); this row has not been checked against the official XML.
 Every `-- src:N | ...` line in the modules is a slice of line N of that file, copied by a script (not typed), and `srcrefs.py` checks it (section 8).
-Section 3 is a single line (line 26) of 2,089 characters, so its quotations are word-boundary slices of that one line.
+Section 3 is a single line (line 26) of 2,088 characters, so its quotations are word-boundary slices of that one line.
 
 ## 1. Seats, and what is encoded
 
@@ -24,7 +24,7 @@ One seat for each unit, each the individual to whom the law is applied (`encodin
 | --- | --- | --- | --- |
 | ss 1-2, the stars of the flag | `t4-flag-stars.l4` | a person making or displaying the flag | "How many stars does the flag have on date D?" "On what date does the star for a State admitted on date A take effect?" |
 | s 3, the flag in the District of Columbia | `t4-flag-in-dc.l4` | the person who did the act | "Is what I did a misdemeanor under section 3, and what is the most it can be punished by?" |
-| ss 105-107, 109, 110, State taxes in Federal areas | `t4-federal-areas.l4` | a taxpayer | "May the State levy its sales or use tax, or its income tax, on this sale, use or income of mine, although it was in a Federal area?" |
+| ss 105-107, 109, 110, State taxes in Federal areas | `t4-federal-areas.l4` | a taxpayer | "May the State levy its sales or use tax, or its income tax, on this sale, use or income of mine, although it was in a Federal area?" The exported questions ask what the text answers: whether sections 105 to 110 *give the State the power* (TRUE: they do; FALSE: these sections do not give it, which is not a bar), and whether the Federal area is *no ground for relief* from a tax the State levied (fork F40). |
 | s 114, retirement income | `t4-retirement-income.l4` | a retiree | "May State S tax this retirement income of mine?" |
 | ss 119(a), 120, 121, 124, the safe harbor | `t4-mobile-sourcing.l4` | a home service provider | "Am I held harmless in State S on date D?" |
 
@@ -52,7 +52,7 @@ Modules, in the order to read them:
 | `t4-federal-areas.l4` | ss 105-107, 109, 110. Four exported questions. |
 | `t4-retirement-income.l4` | s 114. Two exported questions. Imports `t4-federal-areas.l4` for `the tax is an income tax` (s 114(b)(2) points at s 110(c)). |
 | `t4-mobile-sourcing.l4` | ss 119(a), 120, 121, 124. Two exported questions. |
-| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 69, 137, 174, 134 and 164, 678 in all. |
+| `tests-flag-stars.l4`, `tests-flag-in-dc.l4`, `tests-federal-areas.l4`, `tests-retirement-income.l4`, `tests-mobile-sourcing.l4` | the assertions: 78, 137, 183, 134 and 174, 706 in all. |
 | `proofs/t4-proofs.l4`, `proofs/prove.sh` | the four proof obligations of the brief (section 8). |
 
 How the tests were made: for each definition made of lists, the expected values come from the structure of the text, and the leaf cases were generated from that structure by a throwaway script that is not kept here (for a list joined by "or", each member alone gives `TRUE` and none gives `FALSE`; for a list joined by "and", each member missing on its own gives `FALSE`; under a "not" or "except", the leaf true gives `FALSE`; leaves the rule does not read are true together and change nothing).
@@ -75,7 +75,7 @@ Those mutations are not kept as files.
 - **What the law permits is kept apart from what was done.** `section 105 gives the State the power to levy ...` takes no fact about whether a State levied a tax; `the State levied the tax` is an input only to the two questions about relief from a liability.
 - **One event, one call.** One State's admission, one act (`What the person did` is a sum type), one sale, one stream of retirement income, one assignment. The list form of the star count only adds up single-State answers.
 - **No `ASSUME`, no `TYPICALLY`, no `SUBJECT TO`, no section `GIVEN`, no `BUT WITH`** in any module of the encoding (the proofs use section `GIVEN`s and are for `unstable`).
-- **Refusals.** Ten `REFUSE` sites, each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a tax to which section 104 applies (s 105, s 105 relief); a punishment the First Amendment may bar (s 3, twice); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date (s 120(b)).
+- **Refusals.** Twelve `REFUSE` sites, each naming what is missing, each tested with `#ASSERT REFUSED ... BECAUSE "<the exact message>"`, the long ones with the exact message and the others with the refusal alone: a State admitted on or before the enactment (s 2); a date before the enactment (s 1-2); a range of admission dates that is the wrong way round, or that straddles 4 July (s 2); a year of admission up to 1947, for the earliest and the latest possible date (s 2); a tax to which section 104 applies (s 105, s 105 relief); a punishment the First Amendment may bar (s 3, twice); a tax section 114(a) does not forbid but section 114 gives no power over (s 114); a safe harbor with no end date (s 120(b)).
 
 ## 3. Coverage table
 
@@ -219,24 +219,30 @@ Nothing here has been ruled by a court or an agency.
 | F36 | s 119(a), 120(b)(2) | the State or the designated database provider provides the database | one date, whoever provided it (s 119(a)(1) makes the provider an alternative to the State) | two dates, the earlier or the later |
 | F37 | s 120(a) | "each level of taxing jurisdiction" | one `BOOLEAN` for each condition, meaning "at every level" | a finding for each level |
 | F38 | s 124(4) | "a United States postal zip code of 9 or more digits" | `digits in the zip code it employs` AT LEAST 9 | none |
+| F39 | s 107(a), second limb, and s 110(b) | is a tax on "receipts from sales" (which s 110(b) lists) a tax "with respect to sale, purchase, storage, or use" (which is all s 107(a)'s second limb lists)? | **input** `a tax on receipts from sales counts as a tax with respect to the sale`; both values tested and proved over (finding 7.3). FALSE keeps to the section's own list, TRUE counts such a tax | n/a |
+| F40 | ss 105, 106 against s 114 | an exported question about a grant answers FALSE where the grant does not apply, but s 114's question about a limit refuses where the limit does not apply | the two sections do different things: ss 105 and 106 are grants, so "do these sections give the State the power?" is answered FALSE (not given) with no refusal, and the question and its `@export` say that FALSE is not a bar; s 114 only limits, so "may the State tax it?" has no answer from the text where the limit does not apply and refuses | refuse in both, or answer FALSE in both |
+| F41 | s 2, years up to 1947 | the earliest and the latest date a star can take effect for a State admitted "during" a year | for 1948 and later, 4 July of that year and of the next; for 1947 and earlier, refuse: a State admitted on or before 30 July 1947 is one of the 48 and gets no star, and the year alone does not say which | give 4 July 1948 for 1947 on the assumption that the State is a new State |
 
 ## 7. What the text turns out to say (findings)
 
-7.1. **No year alone settles the date a star takes effect.** Every calendar year contains 1 January (whose next 4 July is that year's) and 31 December (whose next 4 July is the next year's), on either reading of F1, so "admitted during 2027" gives two possible dates, 4 July 2027 and 4 July 2028; the year function refuses, and a range settles it only if it lies on one side of 4 July.
-The brief asks for a function that "answers when the year alone settles the date"; there is no such year, and the function that exists answers only where the range does.
+7.1. **No year after 1947 alone settles the date a star takes effect.** Every calendar year from 1948 on contains 1 January (whose next 4 July is that year's) and 31 December (whose next 4 July is the next year's), on either reading of F1, so "admitted during 2027" gives two possible dates, 4 July 2027 and 4 July 2028; the year function refuses, and a range settles it only if it lies on one side of 4 July.
+For 1947 and earlier the year function refuses for a different reason: a State admitted on or before 30 July 1947 is among the 48 of section 1 and gets no star (F2, F41), so the year does not even say whether there is a date.
+The brief asks for a function that "answers when the year alone settles the date"; no year does, and the function that exists answers only where a range does.
 
 7.2. **The heading of section 3 says "mutilation of flag", and no word of the text is of that kind.** A search of line 26 for `mutilat`, `burn`, `destroy`, `deface`, `cut`, `tear`, `trample` and `desecrat` finds none.
 The acts the text lists are placing matter on a flag, exposing a flag that bears matter, and making or dealing in merchandise that bears a picture of one; the nearest to mutilation is placing a word, mark or design upon a flag.
 The brief's phrase "advertising on or mutilating the flag" is therefore taken from the heading, not the text.
 
-7.3. **Section 107(a)'s second limb omits "receipts from sales", which section 110(b) lists, and the brief's fourth proof obligation, as worded, is refuted.**
+7.3. **The brief's fourth proof obligation is proved or refuted according to one reading, which is now an input (F39).**
 Section 110(b) makes a tax "levied on, with respect to, or measured by, sales, receipts from sales, purchases, storage, or use" a sales or use tax.
-Section 107(a)'s second limb excludes "any tax with respect to sale, purchase, storage, or use of tangible personal property sold by the United States ... to any authorized purchaser", with no "receipts from sales".
-`l4 prove` finds a counterexample to "sections 105 to 107 never authorize a sales or use tax on a sale by the United States to an authorized purchaser": property sold by the United States at a commissary under the Secretary's regulations, and a tax levied with respect to receipts from sales only, with the person taxed neither the United States nor an instrumentality.
-The first limb ("any tax on or from the United States or any instrumentality thereof") would reach such a tax in practice, because the receipts are the United States', but the encoding takes who is taxed and who sold as separate facts, and the text does not tie them.
-Where the tax is, besides, one on or with respect to the sale, purchase, storage or use (the four things the second limb lists), the obligation is proved.
-Both verdicts are in section 8.
-I did not widen the premise until the first one proved.
+Section 107(a)'s second limb excludes "any tax with respect to sale, purchase, storage, or use of tangible personal property sold by the United States ... to any authorized purchaser", with no "receipts from sales" in its list.
+Whether a tax on receipts from a sale is a tax "with respect to" the sale is a question about the words "with respect to" that the text does not answer, so it is the input `a tax on receipts from sales counts as a tax with respect to the sale`, and the obligation was proved under each value.
+Under TRUE, "sections 105 to 107 never authorize a sales or use tax on a sale by the United States to an authorized purchaser" is **proved** (the brief expected it proved).
+Under FALSE (the section's own list), it is **refuted**, at this witness: property sold by the United States at a commissary under the Secretary's regulations, a tax levied with respect to receipts from sales only (no sale, purchase, storage or use), a State with jurisdiction, a Federal area within it, after 1940, and **nobody taxed**: no field of `Who is taxed` is true, so the first limb ("any tax on or from the United States or any instrumentality") does not apply either.
+That witness is a tax on the receipts of a sale by the United States that falls on no one the section names; the encoding takes who is taxed and who sold as separate facts, and the text does not tie them.
+Where the tax is, besides, one on or with respect to the sale, purchase, storage or use, the obligation is proved under either value.
+I first reported the refutation as a gap in the statute, and that was too strong: it is a gap in the list under one reading of "with respect to".
+It is a question for a lawyer whether the list was meant to be closed.
 
 7.4. **Section 120(a) and (b)(2) point in opposite directions.** Subsection (a) opens "If neither a State nor designated database provider provides an electronic database under section 119", a condition that stops being true the day a database is provided.
 Subsection (b) says (a) applies to a provider in compliance "with respect to a State for which an electronic database is not provided under section 119 until the later of ... (2) 6 months after such State or a designated database provider ... provides such database", which keeps (a) alive for six months after the State has one.
@@ -250,11 +256,8 @@ Each section keeps its own definition and nothing carries one over to the other.
 7.6. **A gross receipts tax on sales is both a "sales or use tax" (s 110(b), "receipts from sales") and an "income tax" (s 110(c), "gross receipts").** Sections 105 and 106 can both speak to it, with commencement dates on events and on receipts respectively; both are 31 December 1940.
 The tests assert this (`tests-federal-areas.l4`).
 
-7.7. **Section 3's punishment may not be the whole of the law.** Section 3 says "a fine not exceeding $100".
-The encoding returns what the text says and nothing else.
-I recall, and have not checked, that 18 U.S.C. 3571 (not in the bundle, not read) sets the maximum fine for an individual convicted of a misdemeanor of this class by the class and not by the offence section unless the offence section says otherwise by specific reference, which would make the $100 a figure that a later statute may have superseded.
-A web fetch to check this was not delivered in this session.
-This is flagged for the lead and for a lawyer; nothing in the encoding depends on it.
+7.7. **Section 3's punishment may not be the whole of the law.** Section 3 says "a fine not exceeding $100", and the encoding returns what the text says and nothing else.
+A later or general statute on the sentence of a fine, which is not in the bundle and was not read, may bear on the maximum fine; this is flagged for a lawyer (section 10), and nothing in the encoding depends on it.
 
 7.8. **Source quirks, quoted as data.** The heading of section 107 carries a footnote ("Probably should be 'purchasers'") and the heading of section 104 another ("Probably should be followed by a semicolon"); section 114 has no subsections (c) and (d); section 121 has no subsection (b).
 The bundle's text keeps them as the OLRC prints them.
@@ -280,12 +283,12 @@ t4-flag-stars.l4                               0         0       0        0     
 t4-mobile-sourcing.l4                          0         0       0        0         0 |      0         0       0        0  same
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
-tests-federal-areas.l4                         0       174       0        0         0 |      0       174       0        0  same
+tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
 tests-flag-in-dc.l4                            0       137       0        0         0 |      0       137       0        0  same
-tests-flag-stars.l4                            0        69       0        0         0 |      0        69       0        0  same
-tests-mobile-sourcing.l4                       0       164       0        0         0 |      0       164       0        0  same
+tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
+tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
 tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       678       0        0           |      0       678       0        0
+TOTAL (11 modules)                             0       706       0        0           |      0       706       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
@@ -303,12 +306,12 @@ t4-flag-stars.l4                               0         0       0        0     
 t4-mobile-sourcing.l4                          0         0       0        0         0 |      0         0       0        0  same
 t4-nouns.l4                                    0         0       0        0         0 |      0         0       0        0  same
 t4-retirement-income.l4                        0         0       0        0         0 |      0         0       0        0  same
-tests-federal-areas.l4                         0       174       0        0         0 |      0       174       0        0  same
+tests-federal-areas.l4                         0       183       0        0         0 |      0       183       0        0  same
 tests-flag-in-dc.l4                            0       137       0        0         0 |      0       137       0        0  same
-tests-flag-stars.l4                            0        69       0        0         0 |      0        69       0        0  same
-tests-mobile-sourcing.l4                       0       164       0        0         0 |      0       164       0        0  same
+tests-flag-stars.l4                            0        78       0        0         0 |      0        78       0        0  same
+tests-mobile-sourcing.l4                       0       174       0        0         0 |      0       174       0        0  same
 tests-retirement-income.l4                     0       134       0        0         0 |      0       134       0        0  same
-TOTAL (11 modules)                             0       678       0        0           |      0       678       0        0
+TOTAL (11 modules)                             0       706       0        0           |      0       706       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -345,11 +348,12 @@ l4 prove: t4-proofs.l4
       out of fragment: DATE
   proved   t4-proofs.l4:41:1-227  #ASSERT (taxing's `a resident of the taxing State, as determined under its laws`) IMPLIES (NOT (`section 114(a) forbids the State to impose its income tax on this retirement income` OF taxing, tax, source, recipient,
   proved   t4-proofs.l4:42:1-230  #ASSERT (taxing's `a domiciliary of the taxing State, as determined under its laws`) IMPLIES (NOT (`section 114(a) forbids the State to impose its income tax on this retirement income` OF taxing, tax, source, recipie
-  refuted  t4-proofs.l4:74:1-268  #ASSERT (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal area` OF body,
-      counterexample: sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its own words` OF FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, F
+  proved   t4-proofs.l4:77:1-284  #ASSERT (broad AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4)) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal ar
+  refuted  t4-proofs.l4:80:1-290  #ASSERT ((NOT broad) AND (`a sales or use tax on a sale by the United States to an authorized purchaser` OF sale4, tax4)) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Fede
+      counterexample: broad = FALSE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, tax4 = `Tax described in its own words` OF FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE,
       the evaluator agrees: the assertion is FALSE there
-  proved   t4-proofs.l4:75:1-263  #ASSERT (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal area` OF body, tax4
-coverage: 8 #ASSERT: 0 decided by evaluation, not re-proved; 8 obligations: 3 proved, 1 refuted, 4 unknown
+  proved   t4-proofs.l4:83:1-269  #ASSERT (`the same, and the tax is on one of the four things section 107(a) lists` OF sale4, tax4) IMPLIES (NOT (`section 105 gives the State the power to levy this sales or use tax in the Federal area` OF body, tax4
+coverage: 9 #ASSERT: 0 decided by evaluation, not re-proved; 9 obligations: 4 proved, 1 refuted, 4 unknown
 not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a retired partner`, `the tax is an income tax`, `the pay
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove exit status: 2 (0 all proved; 1 did not check or no solver; 2 a refutation; 3 an unknown; 4 an encoding defect)
@@ -362,8 +366,9 @@ What each verdict says:
 | 1. s 2: the effective date is never before the admission and at most one year after it | `unknown (out of fragment: DATE)`, both halves | `l4 prove` does not handle dates; recorded as the binary gives it, and not rewritten as a number |
 | 2. s 120(b): the termination date is never earlier than either date it is the later of | `unknown (out of fragment: DATE)`, both halves | the same |
 | 3. s 114: for a resident or a domiciliary of the State, s 114(a) never forbids its tax | `proved`, both halves, with 35 and 29 sample points on which the premise held | expected: proved; the premise is a field of the taxpayer's record and the claim holds over every income, tax, source, recipient, series and payment |
-| 4a. ss 105-107: no sales or use tax on a sale by the United States to an authorized purchaser is authorized | `refuted` | the brief expected `proved`; finding 7.3 |
-| 4b. the same, where the tax is on or with respect to the sale, purchase, storage or use | `proved` | non-vacuous: z3 found an input that meets the premises and the evaluator agreed there |
+| 4a. ss 105-107: no sales or use tax on a sale by the United States to an authorized purchaser is authorized, with F39 TRUE (a tax on receipts from sales counts as "with respect to the sale") | `proved` | the brief expected `proved`; finding 7.3 |
+| 4a. the same, with F39 FALSE (the section's own list) | `refuted` | the witness is in finding 7.3: a tax on receipts from sales only, with nobody taxed |
+| 4b. the same, where the tax is on or with respect to the sale, purchase, storage or use | `proved`, under either value of F39 | non-vacuous: z3 found an input that meets the premises and the evaluator agreed there |
 
 Exit status 2 (a refutation) hides the `unknown`s in the status alone; the verdict lines are the record.
 The two date obligations will need a version of `l4 prove` that reads dates; until then the same properties are tested, not proved, in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
@@ -380,8 +385,8 @@ The two date obligations will need a version of `l4 prove` that reads dates; unt
 ## 10. Open questions for a domain expert
 
 1. Section 2: should a State admitted on 4 July get its star that day? (F1)
-2. Section 3: do the qualifiers of the definition reach an actual flag; must the colors, the stars and the stripes all be shown; and does a later statute raise the $100? (F5, F6, 7.7)
-3. Section 107(a): was the omission of "receipts from sales" meant? (7.3)
+2. Section 3: do the qualifiers of the definition reach an actual flag; must the colors, the stars and the stripes all be shown; and does a general statute on the sentence of a fine, which is not deposited and was not read, change the $100? (F5, F6, 7.7)
+3. Section 107(a): is a tax on receipts from a sale a tax "with respect to" the sale, so that the omission of "receipts from sales" from its list changes nothing? (F39, 7.3)
 4. Section 114: is a political subdivision tested for residence against itself or against its State (F22), and what does "not less frequently than annually" ask (F24)?
 5. Section 120: does the harbor still apply on the termination date (F31), and what does "the later of" mean when a limb never happens (F32)?
 6. Do the five questions, with their `@desc`s, read as a person would ask them? The inputs are records, not plain facts.
@@ -395,6 +400,6 @@ None. No module was copied from another encoding.
 
 - A lawyer reads each module section by section against the statute (the brief's step 11, "HG1") and rules on the forks of section 6.
 - An independent test pass: a fresh session given the brief and the source decides the answers first, then writes `tests-independent.l4`. It was not run here.
-- 18 U.S.C. 3571 and Texas v. Johnson are read against their primary sources. *Spence v. Washington*, 418 U.S. 405 (1974) (per curiam) is cited as the brief gives it (the brief's author checked it against govinfo's U.S. Reports listing on 2026-12-17; I did not check it again). *Texas v. Johnson*, 491 U.S. 397 (1989), was checked here only against the page addresses (`/491/397`) that Cornell LII and Justia returned in a web search on 2026-12-17 and the search's summary (decided 1989, 5-4, Brennan writing, the burning of a flag in political protest held to be protected expression); the opinion itself was not read, and a fetch agent's report was not delivered. The encoding names both cases and applies neither.
+- A general statute on the sentence of a fine (7.7) and Texas v. Johnson are read against their primary sources. *Spence v. Washington*, 418 U.S. 405 (1974) (per curiam) is cited as the brief gives it (the brief's author checked it against govinfo's U.S. Reports listing on 2026-12-17; I did not check it again). *Texas v. Johnson*, 491 U.S. 397 (1989), was checked here only against the page addresses (`/491/397`) that Cornell LII and Justia returned in a web search on 2026-12-17 and the search's summary (decided 1989, 5-4, Brennan writing, the burning of a flag in political protest held to be protected expression); the opinion itself was not read, and a fetch agent's report was not delivered. The encoding names both cases and applies neither.
 - Executive Order 10834, section 5's incorporation, is read.
 - The Internal Revenue Code, ERISA and 26 U.S.C. 3797 findings (every "described in" input) are made by someone who has the sections.
