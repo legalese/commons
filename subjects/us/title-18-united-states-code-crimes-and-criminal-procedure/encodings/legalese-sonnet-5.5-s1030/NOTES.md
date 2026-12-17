@@ -28,18 +28,11 @@ Two seats, from the brief.
 
 Neither seat is an official's: the court, the prosecutor and the investigating agencies of (d) appear only as what they mean for these two people.
 
-## The Level 4 boundary
+## What is left to a court
 
-Bommarito's five levels are: Level 0 the official text and its provenance, Level 1 outline and cross-references, Level 2 typed quantities, dates and definitions, Level 3 executable rules and solver checks, Level 4 facts, judgment and legal weight, which no compiler settles.
-("L4" in this file always means the language.)
-This encoding reaches Level 3 for the punishment and the civil action, and stops at Level 4 where the text hands a question to a court.
-- **Level 0**: the deposited text, quoted mechanically on `-- src:N | text` lines, each `@ref` carrying a locator, checked by `srcrefs.py` (output below).
-- **Level 1**: the `§` headings follow (a) to (g); each rule cites its lines; the coverage table lists every numbered provision of § 1030 with a disposition.
-- **Level 2**: dollars are `NUMBER`s named in dollars; dates are `DATE`; the offences, paragraphs of (c) and kinds of claimant are enumerations; (e)(8), (e)(10), (e)(11) and (e)(12) are functions.
-- **Level 3**: 1,555 assertions in eight test files that `l4 run` evaluates (942 of mine, 613 independent; 3 of the independent ones are expected failures, S15), and 24 assertions in `proofs/s1030-proofs.l4` that `l4 prove` takes to a solver.
-- **Level 4**, the boundary: whether access was "without authorization" or "exceeds authorized access" (the question the Supreme Court decided in *Van Buren v. United States*, 2021), whether a state of mind was met ("intentionally", "recklessly", "knowingly"), whether a cost was "reasonable", whether damage or loss was "by reason of a violation", whether there was a violation at all, which act is "the act complained of", when damage was discovered, and whether a computer is "protected".
-  Each is a field the caller fills in as a fact as found, never a thing the encoding decides.
-  The identity of the offence, which paragraph of (a) was violated, is the same kind of input: the elements of each offence are not modelled.
+This encoding answers the punishment and the civil action, and stops where the text hands a question to a court: whether access was "without authorization" or "exceeds authorized access" (the question the Supreme Court decided in *Van Buren v. United States*, 2021), whether a state of mind was met ("intentionally", "recklessly", "knowingly"), whether a cost was "reasonable", whether damage or loss was "by reason of a violation", whether there was a violation at all, which act is "the act complained of", when damage was discovered, and whether a computer is "protected".
+Each is a field the caller fills in as a fact as found, never a thing the encoding decides.
+The identity of the offence, which paragraph of (a) was violated, is the same kind of input: the elements of each offence are not modelled.
 
 ## Target and toolchain
 
@@ -82,7 +75,7 @@ No row is deferred.
 | provision | lines | what it says | disposition | where, or why not |
 | --- | --- | --- | --- | --- |
 | (a) lead-in and closing words | 5197, 5216 | Whoever ... shall be punished as provided in subsection (c) | encoded | `Offence under (a)` and `penalty for the charge` (nouns, c-penalties) |
-| (a)(1) | 5198 | national-defence information | out-of-scope | Elements of the offence are for a court (the Level 4 boundary). The paragraph's identity is the input constructor `(a)(1)`, which (c)(1) keys on. |
+| (a)(1) | 5198 | national-defence information | out-of-scope | Elements of the offence are for a court (left to a court). The paragraph's identity is the input constructor `(a)(1)`, which (c)(1) keys on. |
 | (a)(2) | 5199 | intentionally accesses ... and thereby obtains | out-of-scope | Elements for a court. Identity is the input `(a)(2)`, which (c)(2) keys on. |
 | (a)(2)(A) | 5200 | financial record, card issuer, consumer reporting agency | out-of-scope | An element of (a)(2). (c) does not tell (A), (B) and (C) apart, so they are not separate inputs. |
 | (a)(2)(B) | 5201 | information from a department or agency of the United States | out-of-scope | As (a)(2)(A). |
@@ -144,7 +137,7 @@ No row is deferred.
 | (e)(3) | 5270 | State | inert | An open list ("includes"). The fact that meets it is an input: `a violation of a law of a State`. |
 | (e)(4) | 5271-5280 | financial institution | out-of-scope | Used by (a)(2)(A), (e)(2)(A), (e)(5) and (e)(12), none a rule in scope; (e)(12) lists "financial institution" as a kind of claimant, an input value. |
 | (e)(5) | 5281 | financial record | out-of-scope | An element of (a)(2)(A). |
-| (e)(6) | 5282 | exceeds authorized access | out-of-scope | The Level 4 boundary: for a court (Van Buren v. United States, 2021). |
+| (e)(6) | 5282 | exceeds authorized access | out-of-scope | Left to a court (Van Buren v. United States, 2021). |
 | (e)(7) | 5283 | department of the United States | out-of-scope | An element of (a)(3). |
 | (e)(8) | 5284 | damage | encoded | `the impairment is damage within (e)(8)` (s1030-e-definitions) |
 | (e)(9) | 5285 | government entity | out-of-scope | Used by no rule in scope. It differs in spelling from (e)(12)'s "governmental entity" (finding S5). |
