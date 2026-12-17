@@ -20,13 +20,16 @@ A producer whose animals were treated with chlortetracycline powder, asking whet
 Why this seat: paragraph (C) says "Do not slaughter animals for food within 5 days of treatment", so the person the rule is applied to is the one who holds the animal.
 There is no seat for the Food and Drug Administration.
 The seat layer is `c520441-seat.l4`: three exported questions (may I slaughter now; how long is the withdrawal period in hours; did my use follow the conditions of use), each with `@export` and a `@desc` on every input, and the cases in `c520441-cases-seat.l4`.
-The answer to the first question is what paragraph (C) says: `true` means the withdrawal period in (C) has run, not that the animal is fit to eat for any other reason (paragraph (c) sends the reader to § 556.150 for tolerances, which is not in the sources).
+The first question reads, as exported, "May this treated animal be slaughtered for food now, so far as (C) goes?", and `true` answers yes: the withdrawal period in (C) has run and (C) does not bar slaughter now; `false` means (C) bars it.
+`true` is not a clearance on any other ground (paragraph (c) sends the reader to § 556.150 for tolerances, which is not in the sources).
+The wording of that export was corrected on 2026-12-17: it had asked "Does (C) bar slaughtering ... now?", the opposite of what `true` means, and a caller who took it at its word would have read every answer backwards.
+The first question takes twelve inputs, because the three forks that the review made inputs (F1's third value, F2, F8) need facts the earlier version did not ask for: the hours since the first treatment, which treatment the clock counts from, how to read a use that broke the conditions, and the four facts of the use.
 
 ## What is encoded and what is not
 
 Encoded: every sentence of paragraph (d)(4)(iii)(C), with paragraph (b) so far as it says which sponsor's product may be used as in paragraph (d)(4)(iii).
 The sponsor is an input: an enumeration of the four numbers (C) names (066104, 069043, 069254, 076475) plus one constructor for any other sponsor, so that a producer whose product is some other sponsor's can ask and be refused (fork F5).
-Elapsed time is an input in hours, counted from the last treatment (fork F2).
+Elapsed time is an input in hours, in two counts, since the first treatment and since the last, with an input saying which one "within 5 days of treatment" counts from (fork F2).
 Not encoded: the rest of the section, each other paragraph of (d)(4) with a row of its own (rows 7, 8, 9, 10 and 16 of the coverage table) and the rest of the section in one row (row 17).
 One edition only: the annual edition revised as of 1 April 2025, the authoritative text deposited as `cfr21-520.441.txt`.
 The 2023 rule (88 FR 16543) is read as evidence for fork F1 and is not a vintage of its own: its text of (b)(1), (b)(3) and (C) is the same as the 2025 text.
@@ -77,22 +80,26 @@ Row counts by disposition: encoded 8 (rows 3, 4, 5, 11, 12, 13, 14 and 15), iner
 Each fork is an input of the seat layer unless it says otherwise: a person chooses a value, and the encoding does not take one for them.
 Where it is an input, it is tested at both values (`c520441-tests.l4`, `c520441-cases-seat.l4`).
 
-**F1. The two sentences of (C) that name No. 069254.** Input `how to read the two sentences that name No. 069254`, two values.
+**F1. The two sentences of (C) that name No. 069254.** Input `how to read the two sentences that name No. 069254`, three values (the third added after the adversarial review of 2026-12-17).
 "For Nos. 066104, 069043, 069254, and 076475: Do not slaughter animals for food within 5 days of treatment. For No. 069254: Do not slaughter animals for food within 24 hours of treatment." (`src:41`)
 
 - `both sentences apply, so 5 days governs`. Text supporting it: No. 069254 is in the first sentence's list, which names it with the others and has no exception for it; the second sentence is a further prohibition ("Do not slaughter ... within 24 hours"), and nothing in it says "instead", "except" or "rather than"; a producer can obey both at once by waiting 5 days. The 2023 rule reprints the whole of (C), both sentences together, as item 9 (`src:fr88-16543:1206-1216`), and describes the change to (b) and (C) only as revising "the sponsor listings for uses of chlortetracycline in drinking water of various food-producing animals" (`src:fr88-16543:771-774`); if the first sentence's naming of No. 069254 did nothing, the 2023 rule revised a listing in which a name did nothing. That last step is an inference: the deposited text does not say which names the 2023 rule added.
 - `the specific sentence displaces the general one, so 24 hours governs`. Text supporting it: the second sentence is addressed to No. 069254 alone and states a different period for it, and two periods stated for one sponsor in successive sentences are naturally read as the narrower, later sentence giving that sponsor's own period; within the same section, No. 069254 is the only sponsor (b) lists for use as in (d)(5) (it is listed for all of (d), `src:6`, and the other three only for (d)(4), `src:7-8`), and the swine entry of (d)(5), (d)(5)(iii)(C), says "do not administer to swine within 24 hours of slaughter" (`src:63`), so a 24-hour limit for swine is what the section gives that sponsor elsewhere. That specific governs general is a rule for reading, not a word of the text.
 - The 2023 rule's wording does not settle it: it says nothing of what No. 069254's periods are, and I could not tell from the deposited text which of the two sentences it added or kept.
   The wording of (C) before 2023 (the annual edition revised as of April 1, 2022) is not deposited and would show which sentence about No. 069254 is the older.
+- `the two sentences govern different products of No. 069254, so the sponsor number alone does not fix the period`. Raised by the adversarial review (lower confidence), adopted as an input value by the Bommarito session's lead. Text that leaves it open: paragraph (a) specifies more than one product ("not less than 15 milligrams per gram chlortetracycline hydrochloride, or chlortetracycline bisulfate equivalent to 25.6, 64 or 102.4 grams per pound", `src:4`); the (d)(4) lead-in covers "chlortetracycline hydrochloride or chlortetracycline bisulfate in drinking water or drench" (`src:23`); and No. 069254 is the sponsor (b) lists for all of (d) (`src:6`), so it is the one with several approved uses in the section. On this reading each sentence governs some of No. 069254's products, and the sponsor number alone does not fix the period. Nothing in (d)(4)(iii) mentions a product or a strength, so the text gives no hook linking either sentence to a product: this is a reading the text permits and does not support. The seat refuses for No. 069254 under it, for both the slaughter question and the period question; for the other three sponsors it changes nothing. The rule layer, called for No. 069254 under it, answers as if both sentences may apply and nothing relies on that (`the sponsor number fixes the withdrawal period` is what the seat asks).
 - Under "both sentences apply" the 24-hour sentence changes no answer at any hour, because every hour it bars is already barred by the 5-day sentence (the grid below, and obligation 2 of the proofs): the sentence is then a dead letter, which is the strongest point for the displacement reading, and the strongest against it is that nothing in the text says it displaces.
 - Taken: no default; the seat asks. It matters only for No. 069254: the other three sponsors are barred for 5 days under both values.
 
-**F2. Which treatment the elapsed time counts from.** Not an in-code switch; stated in the name of the input, `the hours since the last treatment`.
-The text says "within 5 days of treatment" (`src:41`) and does not say the first or the last.
-Taken: the last treatment.
-Why: the same paragraph lets a course run up to 5 days ("Do not use for more than 5 days"), so counting 5 days from the first dose would end the bar about the time the last dose of the longest permitted course is given, and the bar would do nothing for that course; counting from the last dose is the reading under which the bar keeps an animal from slaughter after the drug was last given. This is reasoning about purpose, not text.
-The other reading takes the same arithmetic with a different number: a caller who reads "of treatment" as the first treatment supplies the hours since the first.
-The encoding has no second input for it, so for a course of more than one day the two readings give different answers only through what the caller types.
+**F2. Which treatment the elapsed time counts from.** Input `which treatment the clock counts from`, two values (`from the last treatment`, `from the first treatment`), with two hour counts, `the hours since the last treatment` and `the hours since the first treatment`.
+Made an input after the adversarial review of 2026-12-17: before it, the encoding took the last treatment by an instruction in a `@desc`, so the same animal, asked at hour 130 after the first dose of a 5-day course, got `true` or `false` by what the caller typed.
+The text says "within 5 days of treatment" (`src:41`) and does not say the first or the last; the same paragraph lets a course run "not more than 5 days", so a treatment can be a course of several days.
+- `from the last treatment`. Supporting reasoning (purpose, not text): counting 5 days from the first dose of a 5-day course would end the bar about the time the last dose is given, so the bar would do nothing for the longest permitted course; counting from the last dose keeps the animal from slaughter for 5 days after the drug was last given.
+- `from the first treatment`. Supporting text: "of treatment", read as the start of the treatment; the paragraph also says "Do not use for more than 5 days", which bounds the course and so, on this reading, bounds how late the bar ends.
+- The review's case, tested both ways: a course of doses at hours 0 to 96, asked at hour 130 after the first dose, is 34 hours after the last. For No. 066104 the 5-day bar is still running counted from the last treatment (`false`) and has run counted from the first (`true`) (`c520441-cases-seat.l4`, section "Which treatment the clock counts from").
+- For a single dose the two counts are equal and the reading does not matter. The seat refuses where the first treatment is less far back than the last, and where the last is negative.
+- F3, below, acts on the count the reading names.
+- Taken: no default; the seat asks.
 
 **F3. Whether exactly 120 hours (or exactly 24 hours) is still "within".** Input `how to read a slaughter exactly at the end of a period`, two values.
 "within 5 days of treatment" is a bar that has run out at some instant; the text does not say whether at the instant itself the animal is still within it (the bar is closed, `exactly at the end is still within`) or no longer within it (open, `exactly at the end is no longer within`).
@@ -118,9 +125,17 @@ The seat refuses for an animal other than swine, and the animal check comes befo
 "Federal law restricts this drug to use by or on the order of a licensed veterinarian" (`src:41`) states a restriction that other law makes; whether this section itself prescribes it is not clear.
 It is encoded as a fourth leaf of the conditions on use so that every sentence of (C) has a place; a reviewer who reads it as a recital would delete one leaf and one input.
 
-**F8. Conditions on use and the withdrawal period are separate questions.**
-The text does not say that a use which broke the conditions (for example, used for 7 days) changes when the animal may be slaughtered, and the encoding does not make the slaughter answer read the compliance answer.
-What happens to the withdrawal clock after an over-long course is not answered by the text I have.
+**F8. What a use that broke the conditions of use does to the withdrawal clock.** Input `how to read a use that broke the conditions of use`, two values; the four facts of the use are inputs of the slaughter question.
+The text sets withdrawal periods in the same paragraph as "Prepare fresh solution daily as the sole source of chlortetracycline. Do not use for more than 5 days." (`src:41`) and does not say what a use that broke them does to the clock. Made an input after the adversarial review of 2026-12-17; before it the encoding answered "yes, you may slaughter" for a producer whose 9-day course it said the text did not cover.
+- `paragraph (C) still governs a use that broke the conditions of use`. Supporting: (C) states the withdrawal periods in sentences of their own ("Do not slaughter animals for food within 5 days of treatment"), with no condition that the use followed the other sentences, and a rule that kept residue out of food would not lapse because a use was wrong; the slaughter answer is then the bar's answer whatever the use facts are.
+- `the withdrawal period assumes labelled use, so this section does not answer for a use that broke the conditions of use`. Supporting: the periods are given for use as the paragraph labels it (a fresh solution, the sole source, not more than 5 days, by or on the order of a veterinarian); a longer or different use is not the use the period was set for, and the text does not say what period fits it. The seat then refuses, with a reason saying so, whenever any of the four conditions failed; a use that followed all of them is answered as before.
+- The slaughter question and the conditions-of-use question stay separate functions: `did my use follow the conditions of use` compares an observed use with what (C) prescribes and does not read the clock; the slaughter question calls it only to decide whether to refuse under the second value.
+- The independent tests assume the first value and pass under it.
+- Taken: no default; the seat asks.
+
+**F9. Impossible numbers.** Not an input.
+A negative number of hours since the last treatment, a first treatment less far back than the last, and a negative number of days of use are refused, each with its own reason.
+The days check is in `did my use follow the conditions of use` and in the slaughter question.
 
 No other ambiguity in the text of (b) or (C) was found. "(d)(4)(ii) through (d)(4)(iv)" in (b)(2) is read as the range (ii), (iii), (iv), so it includes (iii) (`src:7`); that is the ordinary reading of "through" and is tested.
 "Do not use for more than 5 days" is read so that exactly 5 days is allowed (not more than 5), and 5.5 days is not; tested.
@@ -162,7 +177,7 @@ Every cell of the first table and every cell of the second, for every sponsor na
    The four sets coincide, which is why `paragraph (b) lists the sponsor ...` and `the 5-day sentence names the sponsor` agree on every sponsor (tested).
 3. **No. 069254 alone is listed for (d)(5), whose swine entry has a 24-hour limit (`src:63`)**, while (d)(4)(iii)(C) gives it both a 5-day and a 24-hour bar. This is the main evidence for each side of F1, and it settles neither.
 4. **Counted from "treatment", a 5-day course and a 5-day bar are different things (F2).**
-   "Do not use for more than 5 days" and "within 5 days of treatment" are both in (C); on the first-dose reading they would together let an animal on the longest course be slaughtered at about the time its last dose is given.
+   "Do not use for more than 5 days" and "within 5 days of treatment" are both in (C); on the first-dose reading they would together let an animal on the longest course be slaughtered at about the time its last dose is given. Both readings are inputs and are tested.
 5. **The seat's first answer is not a clearance.** `true` says only that the (C) bar has run.
 
 ## What `check.sh` prints
@@ -178,12 +193,13 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.7.116 (main, e6f53e1, 2026-12-14)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 c520441-b-sponsors.l4                          0         0       0        0         0 |      0         0       0        0  same
-c520441-cases-seat.l4                          0        42       0        0         0 |      0        42       0        0  same
+c520441-cases-seat.l4                          0        94       0        0         0 |      0        94       0        0  same
 c520441-d4iiiC.l4                              0         0       0        0         0 |      0         0       0        0  same
 c520441-nouns.l4                               0         0       0        0         0 |      0         0       0        0  same
 c520441-seat.l4                                0         0       0        0         0 |      0         0       0        0  same
-c520441-tests.l4                               0       214       0        0         0 |      0       214       0        0  same
-TOTAL (6 modules)                              0       256       0        0           |      0       256       0        0
+c520441-test-independent.l4                    0       336       0        0         0 |      0       336       0        0  same
+c520441-tests.l4                               0       229       0        0         0 |      0       229       0        0  same
+TOTAL (7 modules)                              0       659       0        0           |      0       659       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.7.116 (main, e6f53e1, 2026-12-14), clean=true
@@ -196,12 +212,13 @@ target: main. Each module is run with your l4 and with the main build below; the
 main build: 1.6.109 (main, 4c887e0, 2026-11-04)
 module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
 c520441-b-sponsors.l4                          0         0       0        0         0 |      0         0       0        0  same
-c520441-cases-seat.l4                          0        42       0        0         0 |      0        42       0        0  same
+c520441-cases-seat.l4                          0        94       0        0         0 |      0        94       0        0  same
 c520441-d4iiiC.l4                              0         0       0        0         0 |      0         0       0        0  same
 c520441-nouns.l4                               0         0       0        0         0 |      0         0       0        0  same
 c520441-seat.l4                                0         0       0        0         0 |      0         0       0        0  same
-c520441-tests.l4                               0       214       0        0         0 |      0       214       0        0  same
-TOTAL (6 modules)                              0       256       0        0           |      0       256       0        0
+c520441-test-independent.l4                    0       336       0        0         0 |      0       336       0        0  same
+c520441-tests.l4                               0       229       0        0         0 |      0       229       0        0  same
+TOTAL (7 modules)                              0       659       0        0           |      0       659       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16), clean=true; main-check 1.6.109 (main, 4c887e0, 2026-11-04), clean=true
@@ -215,11 +232,11 @@ A first run on `main` found `BUT WITH` unread (`unexpected WITH`), and the test 
 The quotations and `@ref` locators, `srcrefs.py check --refs` then `--strict`, run in this folder with `../../registers/source-bundle/cfr21-520.441.txt` as the raw file:
 
 ```
-srcrefs check: 9 src: lines, 5 runs, 21 locators, 0 problems
-srcrefs check: 9 src: lines, 5 runs, 21 locators, 0 problems
+srcrefs check: 9 src: lines, 5 runs, 23 locators, 0 problems
+srcrefs check: 9 src: lines, 5 runs, 23 locators, 0 problems
 ```
 
-Mutations: the tests were run against a copy of the rules with one deliberate change at a time (5 days to 4, the "still within" comparison made strict, 24 hours to 25, the displacement removed, the sole-source prescription turned off, the days limit made strict, No. 076475 dropped from (b)(3)); each change made at least two assertions fail (27, 10, 4, 8, 3, 6 and 2 assertions failed respectively), so the tests are not restating the code.
+Mutations: the tests, the cases and the independent tests were run against a copy of the rules with one deliberate change at a time, ten changes in all; each made at least two assertions fail or refuse across the three files: 5 days made 4 (84); the "within" comparison made strict (22); 24 hours made 25 (16); No. 076475 dropped from (b)(3) (73); the days limit made strict (19); the first-treatment clock made to read the last (5); the product reading ignored (5); the labelled-use refusal removed (12); the first-before-last check removed (2); the negative-days check of the conditions question removed (2). So the tests are not restating the code.
 
 ## Proofs
 
@@ -271,10 +288,18 @@ The generated grid of `c520441-tests.l4` was laid out by a script from the table
 ## Open questions for a domain expert
 
 1. Which of the two sentences about No. 069254 governs (F1)? What did (C) read before 2023, and what does the approved labelling of the products of Nos. 066104, 069043, 069254 and 076475 say about the swine slaughter withdrawal?
-2. Does "of treatment" count from the first or the last treatment (F2)?
+2. Does "of treatment" count from the first or the last treatment (F2)? Does a use that broke the conditions still leave the withdrawal period in force, or does it fall outside what the period was set for (F8)? Do the two sentences about No. 069254 govern different products (F1, third value)?
 3. Is a slaughter exactly at 24 or 120 hours within the period (F3), and is a day 24 hours or a calendar day (F4)?
 4. Is the veterinarian sentence a condition on the use (F7) or a recital of another law?
 5. What does a producer do for a sponsor that (b) does not list (F5)? § 510.600(c) and § 556.150 are not in the sources.
+
+## Independent tests: call-shape edits
+
+`c520441-test-independent.l4` was written by a separate test author before the encoding was opened, and is committed in d04a006b5 with 336 assertions.
+After the review, the encoder changed its call shape and no expected value: every call of `may I slaughter this animal for food now` (359 calls on 308 lines) now ends with the seven inputs the question gained, in this order: the hours since the first treatment (the same number as the hours since the last, copied from the call's third argument), `from the last treatment`, `paragraph (C) still governs a use that broke the conditions of use`, and a use that followed every condition (`TRUE TRUE 5 TRUE`).
+Under those values the answers are the original ones, and all 336 assertions pass.
+The calls of `how long is the withdrawal period in hours` (10) and of `did my use follow the conditions of use` (26) are unchanged.
+Three comment lines were added under the file's argument-order line to say this.
 
 ## Copied modules
 
