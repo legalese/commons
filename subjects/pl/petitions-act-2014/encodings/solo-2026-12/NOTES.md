@@ -21,7 +21,8 @@ The body's duties are encoded as obligations; there is no separate seat layer fo
 
 `unstable`, not the Commons default `main`.
 The procedure and tests use date-stamped `#TRACE`, `BEFORE` deadlines and `BUT WITH`, which `main` `1.7.116 (main, e6f53e1, 2026-12-14)` does not read.
-`pet-pojecia.l4`, `pet-terminy.l4`, `pet-wymogi.l4`, `pet-biegi.l4` and `pet-tresc.l4` pass `l4 check` on that build (run on 2026-12-17 on the final files, with the cached build `~/.cache/l4-main/116/l4`); `pet-kpa.l4`, `pet-postepowanie.l4`, `pet-informacje.l4`, `pet-testy.l4`, `pet-testy-2.l4` and `tests-independent.l4` do not.
+`pet-pojecia.l4`, `pet-terminy.l4`, `pet-wymogi.l4`, `pet-biegi.l4` and `pet-tresc.l4` pass `l4 check` on that build (run on 2026-12-17 on the final files, with the cached build `~/.cache/l4-main/116/l4`); `pet-kpa.l4`, `pet-postepowanie.l4`, `pet-informacje.l4`, `pet-testy.l4`, `pet-testy-2.l4`, `tests-independent.l4`, `tests-independent-2.l4` and `pet-pokaz.l4` do not (the last two added after an adversarial review measured them on 1.7.116 and 1.7.117, which agree for every file).
+`pet-z1-model.l4`, added later the same day, does not pass on `main` 1.7.117 (`parse/unexpected-OF` at `WITHIN 30 OF 0`).
 
 ## Two languages
 
@@ -77,7 +78,9 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
 1. **Start of the 30 days to summon (art. 7(2)).**
    The text counts from filing.
    A purposive reading counts from receipt by the competent body.
+   Art. 10(2) cuts both ways: for a forwarded petition it moves the consideration term to "od dnia otrzymania petycji przez właściwy podmiot", which by analogy supports counting the summons term from receipt too, and a contrario supports the text, since the legislator moved the one term and not the other; it also shows that the Act treats filing and receipt as different days.
    Switch: `termin na wezwanie liczony od otrzymania przez podmiot właściwy`.
+   In the encoding the competent body can summon before receipt (`przekazanie i wezwanie`); see [Z1 found by search](#z1-found-by-search).
 2. **Missing signature or email (art. 4(4) and (5)).**
    Art. 7 names no consequence.
    KPA art. 64 § 2, applied through art. 15, would require a summons of at least seven days.
@@ -208,6 +211,7 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
    Art. 6(1) allows 30 days to forward, and art. 7(2) allows the competent body 30 days from the same day to summon.
    This is finding Z1 of Nomystria's analysis of this Act (`analizy/DU_2014_1195.md`), not ours.
    What is added here is a run: forwarded on day 29, received and summoned on day 32, the literal reading reports a breach and the purposive reading does not.
+   And a search, with no event date chosen by hand ([Z1 found by search](#z1-found-by-search)): under the model's literal reading the petition reaches the competent body too late on every day from 31 to the end of the search, the first after forwarding on day 30, the last of the 30 days art. 6(1) allows at most, and a one-day delivery.
 2. **Art. 13(1) has no deadline.** See fork 7.
 3. **Several timed duties have no consequence stated in the Petitions Act** (art. 6, 10, 11(2), 14; art. 7(2) for the body's own duty to summon).
    These are candidates for Nomystria's K-1 test, not failures of it: K-1 also counts general law, and this encoding does not decide what KPA supplies.
@@ -218,6 +222,69 @@ Every switch is FALSE in `wykładnia dalsza domyślna` (`pet-postepowanie.l4`): 
    A confirmation under art. 5(3) and an announcement under art. 11(3) therefore restart nothing in this encoding; forks 13 and 18.
 6. **Art. 6(2) sets no term for considering the addressee's own part.**
    Art. 10(1) is what gives one; fork 14.
+
+## Z1 found by search
+
+`pet-z1-model.l4` puts art. 6(1) and art. 7(2) into a contract small enough for `l4 explore` to search every day of it, in the two readings of art. 7(2) (fork 1): literal (`Z1 literalnie`: the summons period ends on day 30 from filing) and purposive (`Z1 celowościowo`: 30 days from the day the competent body received the petition).
+Receipt is an act of `doręczyciel` (the post, a courier or an electronic system, no party to the Act), with no deadline, because the Act sets none.
+Days are counted from filing (day 0, because every trace and search starts `AT 0`); the model leaves out art. 57 § 4 KPA, the art. 6(1) notice and art. 6(2), assumes a petition with a defect art. 7(2) covers, and ends with the addressee's breach if the forwarding is late, so it says nothing about the competent body after a late forwarding.
+It imports nothing: it is a separate abstraction that shares its names with the encoding, not the modules the 383 assertions test.
+It differs from the encoding on the one point that produces the finding: in the model the competent body can summon only after receipt, while `przekazanie i wezwanie` in `pet-postepowanie.l4` runs the forwarding and the summons side by side (`RAND`), so there the competent body can summon before it has the petition (an adversarial review's probe: summons on 10 March, forwarded 1 April, received 4 April, `FULFILLED`).
+Its two `#TRACE`s replay the Z1 run of `pet-pokaz.l4` in day numbers (forwarded on day 29, received and summoned on day 32): the literal reading ends `BREACHED` at 32, on the day the summons duty is entered, and the purposive one `FULFILLED`.
+On the calendar `z1-trace-lit` is a breach too, stamped 2 April 2025 (day 30), because there the duty runs from filing; `z1-trace-cel` discharges the competent body's duty and leaves the petitioner's 14 days running.
+
+No event date is chosen by hand; the search horizon is:
+
+```
+l4 explore pet-z1-model.l4 --grid 1 --until 75 --json > z1-graph.json
+python3 -I check-z1-model.py z1-graph.json
+```
+
+`l4 explore` builds the graph by running the rules: from every position it tries every act the rules offer, on every day up to day 75 (`--grid 1`: the clock is part of a position), and the passing of every deadline.
+On unstable-20261217-57c6410 (2026-12-17) it built 185 states and 3607 transitions for the literal reading and 230 and 3981 for the purposive one.
+The explorer's own property flags (`--always`, `--reachable`) take ledger cells as inputs, and this model keeps no ledger; the property below is also about the moves out of a position, not about one position, so the explorer could carry it only through a recorded fact such as "the summons duty was entered after its deadline".
+So the question is put to the graph `--json` prints, by `check-z1-model.py`.
+A **trap** there is a position that is not breached, in which the competent body owes the summons, and from which every move, the summons itself included, ends in a breach that names the competent body.
+What the script printed:
+
+```
+Z1 literalnie, from 0: 185 states, 3607 transitions; time on a grid of 1 (the clock is in the state), clock bounded at 75
+  traps: 45
+  the petition reaches the competent body on day 31..75 in them
+  deliveries lead into them from forwarding on every day of 0..30: 31 days, 1395 moves
+  the shortest delay is 1 day(s): forwarded on day 30, received on day 31
+  (trap s64 is the position on day 31; the explorer's text output shows its first path, forwarded on day 0)
+  as a trace that `l4 run` replays:
+    #TRACE `Z1 literalnie` AT 0 WITH
+        PARTY `adresat petycji` DOES `przesłać petycję do podmiotu właściwego` AT 30
+        PARTY doręczyciel DOES `doręczyć petycję podmiotowi właściwemu` AT 31
+Z1 celowościowo, from 0: 230 states, 3981 transitions; time on a grid of 1 (the clock is in the state), clock bounded at 75
+  traps: 0
+finding Z1: under the literal reading a delivery of 1 day(s), after a forwarding within the 30 days of art. 6(1), leads into a trap; the purposive reading has none
+```
+
+The 45 traps are one position at 45 clocks: the number is the number of days from 31 to the horizon, so it moves with `--until`, and nothing else does; the review measured horizons from 30 (no trap) to 300, and from 31 on the forwarding days (0 to 30) and the shortest delay (1 day) never changed.
+`l4 run` on that trace, with a summons on day 31 added, ends `BREACHED` at 31 and notes that the summons duty "was entered at 31, after its own deadline of 30, so it could never be met in time"; forwarded and received on day 30, with a summons that day, it ends `FULFILLED`.
+The review replayed all 1891 (forwarding day, delivery day) pairs of the graph with `l4 run`, with a summons on the delivery day, and every one ended as the graph says.
+So under the literal reading a delivery of one day (by post, for example), after a forwarding on the last of the 30 days art. 6(1) allows at most, leaves the competent body no way to summon within the art. 7(2) term; what follows from a late summons is the Act's silence (What the Act turns out to say, item 3), not something this model decides.
+An electronic forwarding received the same day leaves the competent body that day.
+Art. 6(1) also says "niezwłocznie", which this encoding does not compute (Not done), so whether a forwarding on day 30 was lawful in a given case is not decided here; a trap is reached from every forwarding day, the later the forwarding the shorter the delivery it takes.
+The script exits 0 only when the literal reading has a trap that a delivery of at most one day reaches (an assumption, `MAX_DELAY` in the script) and the purposive reading has none; with art. 6(1) cut to 0 days the shortest delay is 31 days and it exits 1.
+
+What the result depends on, loud first:
+
+- **One move is untried in both readings (exit 2).** The coverage line says `UNTRIED 1: time runs out on `doręczyć petycję podmiotowi właściwemu` (no WITHIN: the obligation has no deadline to tick past)`.
+  Delivery has no deadline, so there is no lapse to try; delivery itself was tried on every day up to 75.
+  Because `l4 explore` ranks its exit status 2 above 3, this entry would also hide a search cut off by `--max-states`; the script therefore reads the coverage itself and exits 3 when the frontier was not exhausted, an act was refused or anything else was left untried (with `--max-states 70` it exits 3).
+- **Without a horizon the search finds nothing, and says nothing more (silent).** `l4 explore pet-z1-model.l4`, with no `--until` and no `--grid`, builds 6 states for each reading, no trap, and exits 2 only for the delivery entry above.
+  Delivery has no deadline of its own, and with no clock bound the default time scheme tries it only at the first instants its window is open and at the tie with the summons deadline it would start (`explore.md`, "What the explorer tries": "With no live deadline and no `--until`, the instants are the first one the act's window is open and the one after it"), so it is never tried after day 30, and no line says so.
+  With `--until 75` and no `--grid` the default scheme does find the trap (7 states: forwarded on day 0, received on day 31); `--grid 1` is needed to read the forwarding days and the shortest delay, because without it positions at different clocks are merged.
+  This is not one of the silent cases `explore.md` lists under "Where the region scheme stops being exact" (an earlier draft of this section said it was gap (2) there; the review showed that gap needs a fresh countdown beside the anchor, which this model does not have).
+- **The exported models do not carry the property.** `--emit` writes `.aut` (mCRL2), `.pnml` (TAPAAL), `.smv`, `.tla` with `.cfg`, and `.dot` files for both readings; their labels are the acts, the passing of deadlines and `terminal`, no state is marked as breached, and the `.smv` and `.tla` headers say `INCOMPLETE` because of the delivery entry, so a model checker given those files could not state the trap property as they stand.
+  Neither mCRL2 nor TAPAAL was run.
+- **Fault controls.** With the literal reading's summons period counted from receipt the script finds no trap in either reading; with the purposive reading's counted from filing it finds 45 in each; with art. 6(1) cut to 0 days the shortest delay is 31 days; it exits 1 all three times.
+- **Not run on `main`.** `main` 1.7.117 rejects the model at `WITHIN 30 OF 0` (`parse/unexpected-OF`); `l4 explore` and the encoding's target are `unstable`.
+- **Not in the gate.** `check.sh` runs the model's two traces but not the search; run the two commands above by hand.
 
 ## Checks
 
@@ -235,10 +302,11 @@ pet-testy-2.l4                                 0        91       0        0     
 pet-testy.l4                                   0        61       0        0         0
 pet-tresc.l4                                   0         0       0        0         0
 pet-wymogi.l4                                  0         0       0        0         0
+pet-z1-model.l4                                0         0       0        0         0
 tests-independent-2.l4                         0       162       0        0         0
 tests-independent.l4                           0        69       0        0         0
-TOTAL (13 modules)                             0       383       0        0
-13 modules; 0 errors; 383 assertions satisfied (pet-testy.l4 61, pet-testy-2.l4 91, tests-independent.l4 69, tests-independent-2.l4 162), 0 failed, 0 refused
+TOTAL (14 modules)                             0       383       0        0
+14 modules; 0 errors; 383 assertions satisfied (pet-testy.l4 61, pet-testy-2.l4 91, tests-independent.l4 69, tests-independent-2.l4 162), 0 failed, 0 refused
 ```
 
 Negative controls, each a deliberate fault in a scratch copy, failures in `pet-testy.l4` and `tests-independent.l4` (first pass):
@@ -250,12 +318,13 @@ art. 5(3) 14 days made 15 (6), art. 5(3) holidays ignored (4), art. 5(3) form of
 `#TRACE` outcomes are not assertions and `check.sh` does not count them, so a fault inside a regulative rule fails no assertion.
 Read the traces with `l4 lts pet-testy.l4`, `l4 lts pet-testy-2.l4` and `l4 lts tests-independent-2.l4`.
 `pet-pokaz.l4` holds no assertions: it is the source of every example on the explainer page, each under a `-- key:` line.
+`pet-z1-model.l4` holds none either; its result is the search above ([Z1 found by search](#z1-found-by-search)), which `check.sh` does not run.
 Each of the 61 traces in `pet-testy-2.l4` has an "oczekiwane" line above it, written from the text; for the 5(3) and KPA traces the line was rewritten after an adversarial review found two defects (forks 22 and 23), and all 61 standings and "Owed now" lists were then read against their lines and agree.
 Faults inside the regulative rules, each in a scratch copy, counted as the number of traces whose standing changed (no assertion moves): art. 5(3) unused permission ending `FULFILLED` 3; the art. 5(3) consideration side replaced by `FULFILLED` 6; the earlier art. 5(3) structure without the `ROR` 1 (the trace of a consideration inside the window); art. 6(2) notice `WITHIN 1` 1; art. 7(2) warning ignored under the switch 1; the KPA switch inverted 19; the continued consideration dropped from the KPA delay state 6; art. 11(3) lapse a breach 2; art. 11(4) notice discharging the announcement 2; art. 8(1) guard removed 1; art. 12(2) duty without the power 1; art. 13(1) form guard removed 1; art. 14 content guard removed 1.
 Five of the seven old traces in `pet-testy.l4` had their events or arguments extended (the four that run a summons carry the new summons field and take `wykładnia dalsza domyślna`; the annual summary carries its contents); the standings of all seven (breach, in progress, fulfilled), their "Owed now" lines and their deadlines were compared before and after with `l4 lts` and did not change.
 Two things about what L4 prints, neither a property of the Act:
 
-- a breach is stamped with the last day of the period, so "AT 2025-09-03" means that day passed without the act;
+- a breach is stamped with the last day of the period, so "AT 2025-09-03" means that day passed without the act (in `pet-z1-model.l4`, where a duty can be entered after its deadline, the breach is stamped on the day it is entered);
 - `l4 lts` sometimes prints a deadline's formula where a date is expected (for example the purposive Z1 trace), and says it could not try some cases; `l4 run` prints the date.
 
 ## Independent pass
@@ -290,7 +359,7 @@ It also notes that `l4 lts` prints the closed art. 5(3) branch as "the contract 
 
 - No human review.
 - No `@export` questions beyond those marked; no deployment.
-- The rent-support Act (DU/2018/1540), Nomystria's test statute for its classifier, is not encoded.
+- The rent-support Act (DU/2018/1540), Nomystria's test statute for its classifier, is encoded separately, in `subjects/pl/rent-support-act-2018/`.
 - The five traces of the second independent round that differ (Independent pass) are registered readings or a known limit, not fixed.
 - "Niezwłocznie" is not computed anywhere (arts. 6, 8, 12(2)): the Act gives no number, and the duties with only that word have no deadline.
 - Contents of the Act's information are presence flags (scan, date, name; the two elements of art. 12(2); number, subject and outcome): the encoding does not read what they say.
