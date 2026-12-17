@@ -48,7 +48,9 @@ This encoding reaches Level 3 for the punishment and the civil action, and stops
 - Proofs target `unstable`: they use a section `GIVEN` for their free inputs, which `main` does not read.
   `l4 prove` was run with `unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)` and z3 `4.16.0`.
 - `JL4_LIBRARY_PATH` unset throughout, and an empty `XDG_DATA_HOME` for the proofs.
-- Dates are `DATE`, built with `DATE_FROM_DMY day month year` where a literal is written; month and year arithmetic is `add years` from `daydate`.
+- Dates are `DATE`, built with `DATE_FROM_DMY day month year` where a literal is written (in the tests only).
+  Dates are compared with `AT MOST`, `LESS THAN` and `AT LEAST` and moved only by `add years` from `daydate`: no day numbers, no subtracting dates, no adding days (the lead's instruction of 2026-12-17).
+  The date the 2 years end is therefore the second anniversary, and whether the anniversary itself is in time is the reading F4, so the "by when" answer is the date and that Boolean.
 - Money is dollars as a `NUMBER`, each field named in dollars; each of the three $5,000 comparators is tested at $4,999.99, $5,000 and $5,000.01.
 - Copied modules: none.
   `daydate` and `prelude` ship with `l4`.
@@ -222,7 +224,7 @@ Tested at both values.
 Input `the second anniversary of the date is still within 2 years of it`.
 The text says "within 2 years of" and does not say whether the anniversary itself counts.
 TRUE: an action begun on the second anniversary is in time.
-FALSE: it is not, and the last day is the day before.
+FALSE: it is not, so the action must be begun before it.
 The brief names the day before, the day of and the day after as the three test points; both values are tested at all three, from the act and from the discovery.
 `add years` takes a 29 February to 28 February two years later (daydate's clamp, chosen by the library and the brief); the other reading, 1 March, is not offered.
 
@@ -234,7 +236,7 @@ FALSE (the purposive reading): (g)'s gate stops at (V), so (VI) is not a factor 
 Tested at both values.
 
 **F6. "within 2 years of the date of the act complained of or the date of the discovery of the damage": either, or the earlier?**
-Taken: either, so the last day is the later of the two last days.
+Taken: either, so the 2 years end on the later of the two second anniversaries.
 The other reading, the earlier of the two, would make the discovery limb idle, because the damage cannot be discovered before the act that caused it.
 Where there is no date of discovery (loss without damage, or damage not yet discovered) only the act counts; the input is a `MAYBE DATE`.
 The date of the act, and what discovery is, are for a court.
@@ -357,9 +359,9 @@ Seven files, 840 assertions, none expected to fail:
 | `s1030-test-a2.l4` | 39 | an (a)(2) first offence at $5,000 and $5,000.01 with no purpose; (c)(2)(B)(i), (ii) and (iii) alone, each leaf of each list alone; (a)(3) and (a)(6) never reach (B) |
 | `s1030-test-prior.l4` | 57 | the prior-conviction branch of (c)(1), (c)(2)(C), (c)(3)(B), (c)(4)(C) and (D); a State conviction at 0.5, 1, 1.5 and 2 years and life, with and without an element, and a conviction that does not precede the offence; (b) attempts and conspiracies at both values of F2 |
 | `s1030-test-c4.l4` | 549 | each harm factor alone, for (c)(4)(A), (c)(4)(B), (c)(4)(G) and (g)'s gate; each leaf of (II) and (V); (VI) at 9, 10 and 11; none of the factors; (E) and (F) with each state of mind alone; F1 and F3 at both values |
-| `s1030-test-g.l4` | 112 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act; the aggregate loss is the caller's (F11) |
+| `s1030-test-g.l4` | 111 | who may sue; the gate, with (VI) alone; the economic-damages limit at both values of F5; the exclusion for negligent design; the 2-year limit from the act and from the discovery, the day before, the day of and the day after, at both values of F4; a 29 February act; the aggregate loss is the caller's (F11) |
 | `s1030-test-definitions.l4` | 31 | (e)(8) each pair; (e)(11) each component and their sum; (e)(10) at 0.5, 1, 1.01 and 2 years and life |
-| `s1030-test-seat.l4` | 18 | the two seats' exports, including the two `REFUSE`s with their messages |
+| `s1030-test-seat.l4` | 19 | the two seats' exports, including the two `REFUSE`s with their messages |
 
 The scenario list of the brief is covered as follows.
 - The three $5,000 comparators at the three values: `s1030-test-comparators`.
@@ -380,8 +382,8 @@ It is for the lead to commission.
 ```
 $ python3 -I srcrefs.py check --refs ../../registers/source-bundle/usc18.txt s1030-*.l4
 $ python3 -I srcrefs.py check --strict ../../registers/source-bundle/usc18.txt s1030-*.l4
-srcrefs check: 251 src: lines, 153 runs, 78 locators, 0 problems
-srcrefs check: 251 src: lines, 153 runs, 78 locators, 0 problems
+srcrefs check: 250 src: lines, 152 runs, 77 locators, 0 problems
+srcrefs check: 250 src: lines, 152 runs, 77 locators, 0 problems
 ```
 
 `check.sh`, with `L4_MAIN_BUILD=109`:
@@ -404,9 +406,9 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       549       0        0         0 |      0       549       0        0  same
 s1030-test-comparators.l4                      0        34       0        0         0 |      0        34       0        0  same
 s1030-test-definitions.l4                      0        31       0        0         0 |      0        31       0        0  same
-s1030-test-g.l4                                0       112       0        0         0 |      0       112       0        0  same
+s1030-test-g.l4                                0       111       0        0         0 |      0       111       0        0  same
 s1030-test-prior.l4                            0        57       0        0         0 |      0        57       0        0  same
-s1030-test-seat.l4                             0        18       0        0         0 |      0        18       0        0  same
+s1030-test-seat.l4                             0        19       0        0         0 |      0        19       0        0  same
 TOTAL (16 modules)                             0       840       0        0           |      0       840       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
@@ -433,9 +435,9 @@ s1030-test-a2.l4                               0        39       0        0     
 s1030-test-c4.l4                               0       549       0        0         0 |      0       549       0        0  same
 s1030-test-comparators.l4                      0        34       0        0         0 |      0        34       0        0  same
 s1030-test-definitions.l4                      0        31       0        0         0 |      0        31       0        0  same
-s1030-test-g.l4                                0       112       0        0         0 |      0       112       0        0  same
+s1030-test-g.l4                                0       111       0        0         0 |      0       111       0        0  same
 s1030-test-prior.l4                            0        57       0        0         0 |      0        57       0        0  same
-s1030-test-seat.l4                             0        18       0        0         0 |      0        18       0        0  same
+s1030-test-seat.l4                             0        19       0        0         0 |      0        19       0        0  same
 TOTAL (16 modules)                             0       840       0        0           |      0       840       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)

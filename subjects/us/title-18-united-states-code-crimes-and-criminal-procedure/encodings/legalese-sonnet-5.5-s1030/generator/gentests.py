@@ -417,8 +417,8 @@ b.append("\n§§ `The 2-year limit, from the act: the day before, the day of and
 b.append("@@Q 5292 5292@@")
 ACT = dt(15, 3, 2024)
 GT, GF = "`the (g) readings I take`", "`the (g) readings with the anniversary not within`"
-b.append(f"#ASSERT `the last day on which an action can be begun` {ACT} NOTHING {GT} EQUALS {dt(15,3,2026)}")
-b.append(f"#ASSERT `the last day on which an action can be begun` {ACT} NOTHING {GF} EQUALS {dt(14,3,2026)}")
+b.append("-- The date on which the 2 years end is the same on both readings; the readings differ on whether that date itself is in time.")
+b.append(f"#ASSERT `the date on which the 2 years end` {ACT} NOTHING EQUALS {dt(15,3,2026)}")
 for d, tt, ff in [(14, "TRUE", "TRUE"), (15, "TRUE", "FALSE"), (16, "FALSE", "FALSE")]:
     b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} NOTHING {GT} EQUALS {tt}")
     b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} NOTHING {GF} EQUALS {ff}")
@@ -428,15 +428,16 @@ for d, tt, ff in [(14, "TRUE", "TRUE"), (15, "TRUE", "FALSE"), (16, "FALSE", "FA
     b.append(f"#ASSERT `the action is begun in time` {dt(d,3,2026)} {ACT} (JUST {ACT}) {GF} EQUALS {ff}")
 b.append("-- A 29 February act: daydate takes the second anniversary to 28 February 2026.")
 LEAP = dt(29, 2, 2024)
-b.append(f"#ASSERT `the last day on which an action can be begun` {LEAP} NOTHING {GT} EQUALS {dt(28,2,2026)}")
+b.append(f"#ASSERT `the date on which the 2 years end` {LEAP} NOTHING EQUALS {dt(28,2,2026)}")
 for d, m, tt in [(27, 2, "TRUE"), (28, 2, "TRUE"), (1, 3, "FALSE")]:
     b.append(f"#ASSERT `the action is begun in time` {dt(d,m,2026)} {LEAP} NOTHING {GT} EQUALS {tt}")
 
 b.append("\n§§ `The 2-year limit, from the discovery of the damage`\n")
 b.append("@@Q 5292 5292@@")
 DISC = dt(1, 8, 2025)
-b.append(f"#ASSERT `the last day on which an action can be begun` {ACT} (JUST {DISC}) {GT} EQUALS {dt(1,8,2027)}")
-b.append(f"#ASSERT `the last day on which an action can be begun` {ACT} (JUST {DISC}) {GF} EQUALS {dt(31,7,2027)}")
+b.append(f"#ASSERT `the date on which the 2 years end` {ACT} (JUST {DISC}) EQUALS {dt(1,8,2027)}")
+b.append("-- Either date will do, so the later of the two second anniversaries ends the 2 years; a discovery date before the act cannot make it earlier.")
+b.append(f"#ASSERT `the date on which the 2 years end` {ACT} (JUST {dt(1,1,2024)}) EQUALS {dt(15,3,2026)}")
 for d, m, y, tt, ff in [(31, 7, 2027, "TRUE", "TRUE"), (1, 8, 2027, "TRUE", "FALSE"), (2, 8, 2027, "FALSE", "FALSE")]:
     b.append(f"#ASSERT `the action is begun in time` {dt(d,m,y)} {ACT} (JUST {DISC}) {GT} EQUALS {tt}")
     b.append(f"#ASSERT `the action is begun in time` {dt(d,m,y)} {ACT} (JUST {DISC}) {GF} EQUALS {ff}")
@@ -444,7 +445,7 @@ b.append("-- Either date will do: after the second anniversary of the act, and b
 b.append(f"#ASSERT `the action is begun in time` {dt(1,6,2026)} {ACT} (JUST {DISC}) {GT} EQUALS TRUE")
 b.append(f"#ASSERT `the action is begun in time` {dt(1,6,2026)} {ACT} NOTHING {GT} EQUALS FALSE")
 b.append("-- A discovery on 29 February 2024 and an act long before: the discovery limb alone, clamped to 28 February 2026.")
-b.append(f"#ASSERT `the last day on which an action can be begun` {dt(1,1,2020)} (JUST {LEAP}) {GT} EQUALS {dt(28,2,2026)}")
+b.append(f"#ASSERT `the date on which the 2 years end` {dt(1,1,2020)} (JUST {LEAP}) EQUALS {dt(28,2,2026)}")
 b.append(f"#ASSERT `the action is begun in time` {dt(1,3,2026)} {dt(1,1,2020)} (JUST {LEAP}) {GT} EQUALS FALSE")
 
 b.append("\n§§ `All of (g): relief for an action begun on a given day`\n")
@@ -533,7 +534,8 @@ b.append(f"#ASSERT {may('(`harm of protected computers` 10)', dt(15,3,2026), ACT
 b.append(f"#ASSERT {which(H1, dt(15,3,2026), ACT, 'NOTHING')} EQUALS {ECON}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(15,3,2026), ACT, 'NOTHING')} EQUALS {FULL}")
 b.append(f"#ASSERT {which('`harm of physical injury`', dt(16,3,2026), ACT, 'NOTHING')} EQUALS {NOCIVIL}")
-b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} NOTHING EQUALS {dt(15,3,2026)}")
-b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {DISC}) EQUALS {dt(1,8,2027)}")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} NOTHING EQUALS (`By when` OF {dt(15,3,2026)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` {VG} {ACT} (JUST {DISC}) EQUALS (`By when` OF {dt(1,8,2027)}, TRUE)")
+b.append(f"#ASSERT `by when must I begin my action under (g)` `the (g) readings with the anniversary not within` {ACT} NOTHING EQUALS (`By when` OF {dt(15,3,2026)}, FALSE)")
 write("s1030-test-seat", ["s1030-e-definitions", "s1030-harm-factors", "s1030-a-offences", "s1030-c-penalties", "s1030-g-civil-action", "s1030-seat", "s1030-seat-victim"], "\n".join(b))
 print("ok")
