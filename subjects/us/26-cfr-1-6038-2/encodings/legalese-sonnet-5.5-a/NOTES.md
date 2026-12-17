@@ -1,6 +1,6 @@
 # NOTES: 26 CFR 1.6038-2(a), which form a United States person files for a foreign corporation it controls
 
-Encoding `legalese-sonnet-5.5-a`: a single Sonnet 5.5 agent working alone from the brief of the Bommarito session, 2026-12-17.
+Encoding `legalese-sonnet-5.5-a`: a single Sonnet 5.5 agent working alone from the lead session's brief, 2026-12-17.
 
 **Status: draft, written 2026-12-17.**
 No domain expert has read it against the text.
@@ -38,14 +38,6 @@ Modules, in reading order: `c6038-nouns.l4` (the types), `c6038-a.l4` (the rules
 Every predicate in `c6038-a.l4` is separately callable, because the proof obligations are about them.
 The one `REFUSE` in `c6038-a.l4` is in `the form that paragraphs (a)(1) to (a)(3) prescribe`, which the proofs do not call.
 Dates are `DATE`, built with `DATE_FROM_DMY day month year` and compared with `AT LEAST` and `LESS THAN`; no day arithmetic anywhere, so no `#EVAL` here uses `Day` or `DATE_SERIAL`.
-
-## Levels (Bommarito's rungs; "L4" below always means the language)
-
-Level 0, source text and provenance: every rule is under quoted `-- src:N |` lines of the deposited text, with `@ref` locators, checked by `srcrefs.py`.
-Level 1, outline and cross-references: the coverage table below, one row for each paragraph of the section.
-Level 2, typed quantities, dates and definitions: the dates are `DATE`s, the three forms and the two readings are enumerations, the cut-off dates are written once each.
-Level 3, executable rules and solver checks: the rules run, and the three date obligations are written for `l4 prove`; today's binary answers `unknown (out of fragment: DATE)` to each, so the solver has not yet checked them.
-Level 4, facts, judgment and legal weight: what the year in (a)(3) is meant to be (F1), whose year's end "such taxable year" is (F2), and whether a person (a) does not oblige files nothing (F5) are left as inputs or refusals, not decided.
 
 ## Coverage table
 
@@ -104,7 +96,7 @@ Taken: the 2025 text as it reads (the brief's test of a period ending in 1960 ex
 Whether the omission is deliberate, and whether a year beginning before 1963 is within the section, I did not establish.
 
 **F4. Whether the form question refuses where paragraph (m)(1) disapplies the section.** Not an input.
-Decided by Claude 2026-12-17, pending Meng's review (the Bommarito session's lead decided it on my hand-back): `which form must I file` refuses whenever (m)(1) says the 2025 section does not govern the year, and the reason says which revision does: 26 CFR 1.6038-2 (revised as of April 1, 2018), which is not in the sources.
+Decided by Claude 2026-12-17, pending Meng's review (the lead session decided it on my hand-back): `which form must I file` refuses whenever (m)(1) says the 2025 section does not govern the year, and the reason says which revision does: 26 CFR 1.6038-2 (revised as of April 1, 2018), which is not in the sources.
 The brief's rule "never return a form the text does not prescribe" decides it: for a year beginning before 3 October 2018 the 2025 text prescribes no form; it points elsewhere.
 My first reading (assumed, not ruled) was the other one: answer on the terms of (a)(1) to (a)(3) alone, as the brief scopes the question, and leave (m)(1) to a separate question; that was replaced.
 Paragraphs (a)(1) to (a)(3) stay callable as the rule as written, over the date a taxable year ends (`what paragraphs (a)(1) to (a)(3) prescribe for a taxable year ending on this date`): that is what the F1 tests and the three proof obligations use, and it is not an answer to anyone's question.
@@ -115,7 +107,7 @@ Where the person is not a United States person, or does not control the foreign 
 The text of (a) says who must file and is silent on what anyone else files, so the answer is a refusal and not "no return is required" (the guide's rule for a duty whose condition is unmet is case by case; this is the case-by-case choice).
 
 **F6. Whether the dates the person gives fit together.** Not an input.
-Decided by Claude 2026-12-17, pending Meng's review (the Bommarito session's lead ruled that the seat check this, on the adversarial review's finding that a year beginning 1 January 2019 with a person's year ending 30 December 1982 was answered Form 2952).
+Decided by Claude 2026-12-17, pending Meng's review (the lead session ruled that the seat check this, on the adversarial review's finding that a year beginning 1 January 2019 with a person's year ending 30 December 1982 was answered Form 2952).
 After the (m)(1) check, `which form must I file` refuses when (i) the foreign corporation's taxable year ends before it begins, (ii) its annual accounting period ends before that year begins, or (iii) its annual accounting period ends after the end of the person's taxable year, which paragraph (e) rules out because the information is furnished for the period "ending with or within the United States person's taxable year" (`src:20`).
 They are checked in that order, each with its own reason, and together they put every end date the form rule can read (the person's year, the period, the corporation's year) on or after the day the corporation's year begins.
 A one-day period is allowed: an end date equal to the begin date is not refused (the first and the last day of a year both count; the lead's wording was "on or before", and I took the strict comparison, which refuses only an end that is before the beginning).
