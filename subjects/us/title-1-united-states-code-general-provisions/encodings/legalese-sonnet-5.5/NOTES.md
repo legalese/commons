@@ -413,13 +413,20 @@ Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "c
 ## 6. Open questions for a domain expert
 
 - **O-rules-elsewhere.** If a rule that counts periods, moves a last day off a day of rest, fixes the moment of commencement or deems service exists outside Title 1, it is not in this row; every one of those answers here is a refusal because the text deposited has none.
-- **O-h. CLOSED 2026-12-18.** s 112b(h) counts from "the date of the enactment of this section", which the deposited text does not date, and the first deposit took the date as an input because the source credit prints one date for the section's addition and later dates for its amendments. The note under s 112b, "References in Text" (Pub. L. 117-263; not in the deposited text; read from the OLRC release point Public Law 119-121), says the date of the enactment of this section is "the date of enactment of Pub. L. 117–263, which was approved Dec. 23, 2022". The encoding now uses 2022-12-23 as a constant (F-112b-date).
-- **O-inhofe. CLOSED 2026-12-18.** s 112b(l)(2) names "the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023" and gives no date. The same note says that Act's date of enactment is the date of enactment of Pub. L. 117-263, Dec. 23, 2022. The caller still supplies the fact whether the material "was required to be provided" before that day, which is a fact about earlier law that Title 1 does not hold; the input now names the day (F-112b-date).
+- **O-h. CLOSED 2026-12-18.** s 112b(h) counts from "the date of the enactment of this section", which the deposited text does not date.
+  The first deposit took the date as an input, because the source credit prints one date for the section's addition and later dates for its amendments.
+  The note under s 112b, "References in Text" (Pub. L. 117-263; not in the deposited text; read from the OLRC release point Public Law 119-121), says the date of the enactment of this section is "the date of enactment of Pub. L. 117–263, which was approved Dec. 23, 2022".
+  The encoding now uses 2022-12-23 as a constant (F-112b-date).
+- **O-inhofe. CLOSED 2026-12-18.** s 112b(l)(2) names "the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023" and gives no date.
+  The same note says that Act's date of enactment is the date of enactment of Pub. L. 117-263, Dec. 23, 2022.
+  The caller still supplies the fact whether the material "was required to be provided" before that day, which is a fact about earlier law that Title 1 does not hold.
+  The input now names the day (F-112b-date).
 - **O-session.** Title 1 uses "session" (ss 106, 112, 202, 204, 212) and never says when one commences or ends; the dates are inputs.
 - **O-forthwith.** ss 106a and 106b say "forthwith" and give no period.
 - **O-F-readings.** The reading forks above that most need an expert: F-3-4, F-6, F-7a, F-112-laws, F-113-case, F-204a, F-201b, F-202c and F-nine.
-- **O-positive-law.** The subject's licence note says Title 1 is enacted into positive law, so under s 204(a) its text is legal evidence of the law. That is stated in the source metadata (`"is_positive_law": true`) and in two notes that are not in the deposited text, "Positive Law; Citation" under the title and "United States Code Titles as Positive Law" under s 204, and not in the text of the sections.
-The encoding does not use it: s 204(a) takes whether the title is positive law as an input.
+- **O-positive-law.** The subject's licence note says Title 1 is enacted into positive law, so under s 204(a) its text is legal evidence of the law.
+  That is stated in the source metadata (`"is_positive_law": true`) and in two notes that are not in the deposited text, "Positive Law; Citation" under the title and "United States Code Titles as Positive Law" under s 204, and not in the text of the sections.
+  The encoding does not use it: s 204(a) takes whether the title is positive law as an input.
 - **O-roman.** Whether the supplement numbers of s 204(d) are ever above a few dozen, so that the 3999 limit is moot.
 
 ## 7. The notes the first deposit left out
@@ -485,10 +492,14 @@ The notes are those that follow the title and its sections in the OLRC release p
 That is the value of `download_sha256` in `../../registers/source-bundle/usc01.meta.json`, and I computed it from the file read.
 The first deposit left these notes out: the `omitted` line of that file says "editorial notes, statutory notes, amendment notes and other notes that follow sections or titles".
 An extraction of them has 153 headings, of which 35 are the cross-headings "Editorial Notes" and "Statutory Notes and Related Subsidiaries", so it holds 118 notes.
-By kind they are: 75 miscellaneous, 13 amendments, 9 effective dates of amendments, 5 changes of name, 4 short titles of amendments, 3 cross references, 2 references in text, and one each of short title, severability, repeals, executive memorandum, effective date, disposition of sections and positive law.
+By kind (the kind in the OLRC XML, and the heading where it differs) they are: 75 miscellaneous, 13 amendments, 9 effectiveDateOfAmendment, 5 changeOfName, 4 shortTitleOfAmendment, 3 crossReferences, 2 referencesInText, and one each of shortTitle, separability (heading "Severability"), repeals, executiveMemo, effectiveDate, dispositionOfSections and codification (heading "Positive Law; Citation").
 A reader classified each of the 118 against the encoding: 6 touch what it decides, 71 concern law that it does not decide (mostly what "this Act" means inside a named Act, and duties it marks inert), and 41 have no effect.
 That classification is the reader's, and its report was not deposited.
-I read the 6, the notes under ss 7 and 112a, the notes to the title and the note under s 204 on positive law, and searched the others for "effective", "take effect", "not later than", "days after", "years after", "copies", "substituted" and "applicable"; that search found nothing beyond the 6, and I did not re-read the other notes in full.
+I read the 6, the notes under ss 7 and 112a, the notes to the title and the note under s 204 on positive law, and searched the others for "effective", "take effect", "not later than", "days after", "years after", "copies", "substituted" and "applicable".
+That search found nothing else that changes an answer.
+It did find other dated notes: five notes "Effective Date of 1984 Amendment" under ss 106a, 106b, 112, 113 and 201 (Pub. L. 98-497, effective Apr. 1, 1985, the substitution of "Archivist of the United States" for "Administrator of General Services"), and the note "Effective Date of 2004 Amendment" under s 112a (Pub. L. 108-458, subtitle A, effective Dec. 17, 2004).
+None changes an answer: the functions of ss 106a and 106b are named refusals, the functions of ss 112, 113 and 201 take no date, and the 2004 amendments of ss 112a and 112b were replaced by the amendment of 2022.
+I did not re-read the other notes in full.
 Four of the 6 changed an answer: the note under s 112b, "References in Text" (B1), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
 Two were decided not to change an answer and are disclosed: the two notes under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1) and "Written Requests for Documents" (A2).
 The other 112 do not touch what the encoding decides, on the reader's classification and the search above.
