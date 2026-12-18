@@ -3,11 +3,15 @@
 STATUS: draft. No domain expert has read this encoding against the statute.
 The row is the work of one Sonnet 5.5 agent working alone from the brief in `BRIEF.md`.
 Written 2026-10-21 against release point Public Law 119-121.
+Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and two answers changed; see section 7.
 
 **Target compiler: `unstable`.**
 The brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD` and `@lang en`, which `main` rejects; so `check.sh` was run with `L4_TARGET=unstable`, and the main step was skipped (the script says so).
 The `l4` binary has no `--version` flag; it is `~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4`, sha256 `2d912dd2a61ba36b3fb8c1e02dcbd445ba1143c3b8ecb931462c01050cd607d7`.
 `JL4_LIBRARY_PATH` was left unset throughout.
+Re-run 2026-12-18: main build 1.7.117 (d5d1d05, 2026-12-17), from the cache of main builds, reads all 13 modules with the same four counts as the unstable build.
+The sentence above about `main` was written on 2026-10-21 and was not re-tested against the main of that day; it does not describe build 1.7.117.
+The target is not changed here.
 
 **The source text is a plain-text rendering, not the official text.**
 `../../registers/source-bundle/usc01.txt` was made from the Office of the Law Revision Counsel's USLM XML (release point Public Law 119-121) by a converter script and is not marked up; sha256 `e7ba0ac7ff7aef5b7b5bf866205950f32762a37f0fc904b550473bedb9f6f085`, as `../../registers/source-bundle/usc01.meta.json` records.
@@ -343,15 +347,15 @@ Other computed answers in the tests, each with its section: the last six days of
 
 ## 5. What check.sh prints
 
-Command: `L4=~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4 L4_TARGET=unstable ./check.sh`, run 2026-10-21, exit status 0.
+Command: `L4=~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4 L4_TARGET=unstable ./check.sh`, run 2026-12-18 after the changes of section 7, exit status 0.
 
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-tests-112b.l4                                  0        73       0        0         0
+tests-112b.l4                                  0        75       0        0         0
 tests-ch1.l4                                   0        85       0        0         0
 tests-ch2.l4                                   0       158       0        0         0
-tests-ch3.l4                                   0        53       0        0         0
+tests-ch3.l4                                   0        60       0        0         0
 tests-time.l4                                  0        93       0        0         0
 us-ch1-construction.l4                         0         0       0        0         0
 us-ch2-forms-of-acts.l4                        0         0       0        0         0
@@ -361,7 +365,7 @@ us-ch3-codes.l4                                0         0       0        0     
 us-evidence-of-law.l4                          0         0       0        0         0
 us-interpretation-time.l4                      0         0       0        0         0
 us-nouns.l4                                    0         0       0        0         0
-TOTAL (13 modules)                             0       462       0        0
+TOTAL (13 modules)                             0       471       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
@@ -370,10 +374,15 @@ A failed assertion is also an error, and a refused plain `#ASSERT` is red.
 `l4 run` prints every assertion result twice, so a grep over the raw output gives double these numbers.
 There are no expectations meant to fail: the `expected` column is 0 everywhere, and no file holds a deliberately red assertion.
 
-Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 127 locators, 0 problems`.
+Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 128 locators, 0 problems`.
 
-Positive control: on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
+Positive control (2026-10-21): on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
 So the harness does detect a failing equality, a failing truth value and a wrong refusal message. The copy was deleted.
+
+The 462 satisfied assertions of 2026-10-21 became 471: `tests-112b.l4` 73 to 75 (section 7.1, B1) and `tests-ch3.l4` 53 to 60 (section 7.1, A2).
+The 128th locator is the one on the refusal function added for A2.
+The same 13 files give the same 471 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
+Mutation checks (2026-12-18), each on a throwaway copy with one rule reverted: with the date of enactment set back to 2023-06-15, 4 of the 75 assertions in `tests-112b.l4` fail; with the request ignored for the District of Columbia Code, 2 of the 60 in `tests-ch3.l4` fail; with the request applied to every publication, 4 fail; with the refusal for more requests than Members removed, 1 fails.
 
 ## 6. Open questions for a domain expert
 
@@ -383,7 +392,8 @@ So the harness does detect a failing equality, a failing truth value and a wrong
 - **O-session.** Title 1 uses "session" (ss 106, 112, 202, 204, 212) and never says when one commences or ends; the dates are inputs.
 - **O-forthwith.** ss 106a and 106b say "forthwith" and give no period.
 - **O-F-readings.** The reading forks above that most need an expert: F-3-4, F-6, F-7a, F-112-laws, F-113-case, F-204a, F-201b, F-202c and F-nine.
-- **O-positive-law.** The subject's licence note says Title 1 is enacted into positive law, so under s 204(a) its text is legal evidence of the law. That is stated in the source metadata and not in the text, and the encoding does not use it.
+- **O-positive-law.** The subject's licence note says Title 1 is enacted into positive law, so under s 204(a) its text is legal evidence of the law. That is stated in the source metadata (`"is_positive_law": true`) and in two notes that are not in the deposited text, "Positive Law; Citation" under the title and "United States Code Titles as Positive Law" under s 204, and not in the text of the sections.
+The encoding does not use it: s 204(a) takes whether the title is positive law as an input.
 - **O-roman.** Whether the supplement numbers of s 204(d) are ever above a few dozen, so that the 3999 limit is moot.
 
 ## 7. The notes the first deposit left out
@@ -444,3 +454,17 @@ The substitution of "September 30" for "June 30" in s 105 was effective for Acts
 `the title is the title section 105 prescribes for an appropriation Act` checks the current form for any year, including a year before 1977, for which the form said "June 30".
 The former form is not encoded, and no year is refused (F-105-fy).
 No expected value changed.
+
+### 7.3 What was read
+
+The notes are those that follow the title and its sections in the OLRC release point Public Law 119-121, file `xml_usc01@119-121.zip` (42,240 bytes), sha256 `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`.
+That is the value of `download_sha256` in `../../registers/source-bundle/usc01.meta.json`, and I computed it from the file read.
+The first deposit left these notes out: the `omitted` line of that file says "editorial notes, statutory notes, amendment notes and other notes that follow sections or titles".
+An extraction of them has 153 headings, of which 35 are the cross-headings "Editorial Notes" and "Statutory Notes and Related Subsidiaries", so it holds 118 notes.
+By kind they are: 75 miscellaneous, 13 amendments, 9 effective dates of amendments, 5 changes of name, 4 short titles of amendments, 3 cross references, 2 references in text, and one each of short title, severability, repeals, executive memorandum, effective date, disposition of sections and positive law.
+A reader classified each of the 118 against the encoding: 6 touch what it decides, 71 concern law that it does not decide (mostly what "this Act" means inside a named Act, and duties it marks inert), and 41 have no effect.
+That classification is the reader's, and its report was not deposited.
+I read the 6, the notes under ss 7 and 112a, the notes to the title and the note under s 204 on positive law, and searched the others for "effective", "take effect", "not later than", "days after", "years after", "copies", "substituted" and "applicable"; that search found nothing beyond the 6, and I did not re-read the other notes in full.
+Two of the 6 changed an answer: the note under s 112b, "References in Text" (B1), and the note under s 211, "Written Requests for Documents" (A2).
+Four are decided or disclosed and changed no answer: the note under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
+The other 112 do not touch what the encoding decides, on the reader's classification and the search above.
