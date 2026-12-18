@@ -374,7 +374,7 @@ I also did not use `YMD` (dates are `Date day month year`), `WAIT UNTIL`, or `TY
 1. F-1 to F-5: which reading is right. Each is "assumed, not ruled".
 2. MA-4 (`s 2012(f)` contact): is a "shall" duty with a numeric floor "the text says no" when the count is zero, or `NOTHING`?
 3. MB-1 to MB-8 and MB-9 to MB-11: reading (b) is applied two ways in this file (qualifier failures are `JUST FALSE` under "means", three self-limiting grants are `NOTHING`). A lawyer may want one rule for both.
-4. Does the s 2012a reference to "subsections (f) and (i)" mean today's (h)? Not answerable from this text.
+4. Does the s 2012a reference to "subsections (f) and (i)" mean today's (h)? Not answerable from this text. (Answered 2026-12-18 by a note the deposited text leaves out, section 2012a's "References in Text": (f) is today's (h) and (i) is today's (m); see fork F-N2 in notes/snap1-NOTES.md.)
 
 ## What check.sh printed (run, 2026-11-04, after the last edit to any `.l4` file, following the independent review)
 
