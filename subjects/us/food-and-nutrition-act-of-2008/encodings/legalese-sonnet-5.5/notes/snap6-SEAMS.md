@@ -288,7 +288,7 @@ Cross-references from outside snap6's ranges to snap6's sections, read in the te
 | `s 2031(e) the Secretary's duty to waive compliance` | - | regulative rule | s 2031 |
 | `s 2031(e) the Secretary shall waive compliance with the requirement` | BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2031 |
 | `s 2031(f)(1) the Comptroller General has conducted the audits the text requires` | BOOLEAN | MAYBE BOOLEAN | s 2031 |
-| `s 2031(f)(2) the Comptroller General has submitted the report of the audit to all four recipients` | BOOLEAN, BOOLEAN, BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2031 |
+| `s 2031(f)(2) the Comptroller General has submitted the report of the audit to the recipients that are still required` | BOOLEAN, BOOLEAN, BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2031 |
 | `s 2031(g)(1)(A) the cash assistance is treated in the same manner as benefit allotments under the supplemental nutrition assistance program` | BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2031 |
 | `s 2031(g)(1)(B) the family is treated in the same manner as a participant in the supplemental nutrition assistance program` | BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2031 |
 | `s 2031(g)(2)(A) this section allows the payments made to the State` | NUMBER, NUMBER | MAYBE BOOLEAN | s 2031 |
