@@ -86,7 +86,7 @@ This one holds the conventions only.
 - Every rule and question has a Polish and an English sentence (`@nlg:pl`, `@nlg:en`), one wording per question in each language; the seat questions have `@export` and a `@desc` on each input.
 - The quotation of the Polish wording sits in a comment beside each rule, with the authentic English text beside it, marked `[EN, authentic]`.
 - Art. 53(1) of the Covenant makes the Chinese, English, French, Russian and Spanish texts equally authentic (checked by eye on s. 18/18 of the PDF), so the Polish is a translation.
-  The Chinese, French, Russian and Spanish texts were not read, so "the authentic texts agree with the English" is not claimed, and at each departure below the English text is compared with the Polish only.
+  The Chinese, French, Russian and Spanish texts were read at art. 4 ust. 3 only, for D21 and D22 (2026-12-18, Sources); elsewhere they were not read, so "the authentic texts agree with the English" is not claimed, and at every other departure below the English text is compared with the Polish only.
 - Departures from the Polish-only rule, each because of a file that may not be edited:
   `tests-independent.l4` builds the first version's `Środek` record field by field (six fields, one discrimination, `ma na celu zawieszenie stosowania zobowiązań`, `narusza normę nieuchylną spoza art. 4 ust. 2`) and calls `państwo może podjąć środek zawieszający` and `państwo spełniło warunki zawieszenia`.
   `pakt-pojecia.l4` therefore keeps `Środek`, in a section of its own, and `pakt-pytania.l4` keeps `krok ze środka` (the adapter to `Krok`) and the two legacy functions, each calling the function on `Krok`.
@@ -270,6 +270,9 @@ Scenario: the first notice was given on 1 March; the derogation ends on 30 June;
 Polish («zawiadomi … o terminie», read as what is said): the duty is to report the end date, the window opens at the first notice and does not close, and a report that states the date, made a week after it, is performance (`FULFILLED`); one that states no date is not performance (the duty stands).
 English ("on the date", read as when): the duty is to communicate on 30 June, and the same report a week later is a breach (`BREACHED`, due 30 June); a communication on 30 June that states no date is performance.
 The date a communication states, when it states one, must be a true one: the day the derogation ceases, or (under the English text, where the date is not content) the day of the State's act that ends it; the Polish text names the day it ceases and no other.
+The other four authentic texts split two and two (UNTS vol. 999, read by eye, Sources).
+The French «Une nouvelle communication sera faite par la même entremise, à la date à laquelle ils ont mis fin à ces dérogations» (p. 189) and the Spanish «Se hará una nueva comunicación por el mismo conducto en la fecha en que haya dado por terminada tal suspensión» (p. 242) read like the English: the communication is made on the date.
+The Russian «Также должно быть сделано сообщение через того же посредника о той дате, когда оно прекращает такое отступление» (p. 226; "a communication must also be made through the same intermediary about that date when it terminates such derogation") and the Chinese 「其終止減免履行之日期，亦應另行移文秘書長轉知」 (p. 204; "the date of its ending the derogation shall also be separately communicated through the Secretary-General") read like the Polish: the date is what the communication says, in the construction each uses in the sentence before for the provisions and the reasons («о положениях … и о причинах»; 「將其減免履行之條款，及減免履行之理由…轉知」), and neither says when it is made.
 Field `brzmienie: o terminie`, which picks the timing (after the first notice with no end, against the one day) and whether the end date must be stated; the legacy `czas zawiadomienia o zakończeniu` of `Wykładnia` (fixed by the independent test file) keeps its other two values; forks 2 and 28 (the boolean `musi wskazywać dzień` was converted).
 
 **D22. «w którym zawieszenie przestaje obowiązywać» against "on which it terminates such derogation": the day it ceases against the State's act.**
@@ -278,14 +281,16 @@ Scenario: the State decides on 15 June to end the derogation from 30 June, and s
 English: the end is the day of the State's act, 15 June, so the window of the one-day timing is 15 June and a communication on 30 June is late (`BREACHED`, due 15 June).
 Polish: the end is the day it ceases to have effect, 30 June, so the window is keyed to 30 June (`FULFILLED`).
 D22 moves the window of the one-day timing and of the legacy timing (G) only; it does not move the content a communication may state (both days are true, D21), and under the Polish value of D21 the window is open-ended, so a seat question that moves both fields together does not show it; the paired cases move D22 alone.
+All four other authentic texts make the end the State's act, as the English does: the French «ils ont mis fin à ces dérogations» ("they have put an end to these derogations"), the Spanish «haya dado por terminada tal suspensión» ("[it] has brought that suspension to an end"), the Russian «когда оно прекращает такое отступление» ("when it [the State] terminates such derogation") and the Chinese 「其終止減免履行」 ("its ending the derogation"), so the Polish is the only one of the six texts in which the derogation ceases of itself.
 Field `brzmienie: przestaje obowiązywać`; fork 30 (the enumeration `Dzień zakończenia zawieszenia` was converted).
 
 ### Which preset the default equals, and the one rule
 
 `wykładnia dalsza domyślna` equals `wykładnia dalsza według tekstu angielskiego` on all five `brzmienie:` fields (asserted in `pakt-testy.l4`), and differs from the Polish preset on all five.
 The default is not a mixture, and its rule is one and is stated here and in `pakt-pojecia.l4` the same way: wherever the two texts depart, the default is the authentic English text and the Polish text is a switch, because art. 53 ust. 1 makes the English authentic and the Polish a translation.
-It is not "the reading the Polish text needs nothing added to carry", which would pick the Polish value on every field, and it does not rest on the Polish being "the odd one out", which cannot be established from two of the five texts.
-That the English agrees with the other four authentic texts was not checked: the Chinese, French, Russian and Spanish texts were not read.
+It is not "the reading the Polish text needs nothing added to carry", which would pick the Polish value on every field, and it does not rest on the Polish being "the odd one out".
+The other four authentic texts were read at D21 and D22 only: on D22 all five authentic texts read like the English and the Polish stands alone; on D21 the French and the Spanish read like the English and the Russian and the Chinese like the Polish; at D6, D9 and D11 they were not read, and the default was not changed.
+The Russian and Chinese texts thus take the Polish value of `brzmienie: o terminie` and the English value of `brzmienie: przestaje obowiązywać`, which neither preset gives; a reader who wants it writes `` wykładnia dalsza domyślna BUT WITH `brzmienie: o terminie` IS `według tekstu polskiego` `` (checked with `l4 run` on a dev build: the two fields read Polish and English), and no preset for it was added.
 Where the two texts do not differ but a reader could still read one way or the other (forks 5, 6, 13, 16, 19, 29, 33 and the others), the default is the reading the text needs nothing added to carry, and the other reading is a switch outside the `brzmienie:` fields and outside the presets.
 Both presets leave `Wykładnia` at `wykładnia domyślna`, because no departure needs one of its eight fields (the Polish «o terminie» forces the Polish timing in `czas zawiadomienia o zakończeniu według brzmienia`, `pakt-ust3.l4`).
 
@@ -304,6 +309,7 @@ The host's clock is UTC+8; the fetches were made on 2026-12-17 between 22:00 and
 | extra | ELI records of DU/1977/167 and DU/1977/168 | `https://api.sejm.gov.pl/eli/acts/DU/1977/167` and `/168` | read, not deposited (the fields are in the `.meta.json` files) |
 | extra | Act of 4 February 1994 on copyright, art. 4, for `SOURCE-LICENSE.md` | `https://api.sejm.gov.pl/eli/acts/DU/1994/83/text.html`, sha256 `ebfe7e25…9237a` | read, not deposited |
 | aid (authentic language) | the English text of the Covenant | UN Treaty Series vol. 999, I-14668, `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-English.pdf`, sha256 `65294d97…07ab5`; art. 4 is on p. 174 (checked by eye) | aid, not deposited; quoted: art. 4 only |
+| aid (authentic languages) | the Chinese, French, Russian and Spanish texts of art. 4 ust. 3, fetched 2026-12-18 at 08:47 UTC | UN Treaty Series vol. 999, I-14668: `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-French.pdf`, sha256 `fc1ccd23…54e9e`, art. 4 ust. 3 on p. 189; `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-Other.pdf` (Chinese, Russian, Spanish), sha256 `23998228…b0e5e`, on pp. 204, 226 and 242; and the depositary's certified true copy, `https://treaties.un.org/doc/Treaties/1976/03/19760323%2006-17%20AM/Ch_IV_04.pdf`, sha256 `086b88e8…3d519`, 172 pages, at PDF pages 33–34 (French), 63 (Chinese), 89 (Russian) and 111 (Spanish). In each language the paragraph was read by eye on the page images of both, which agree word for word, by a model (Claude Opus 5.5, not the one that wrote the encoding) and separately by a second instance of the same model that was given the images and the two questions but not the first reading's answers, and agreed with it on all eight; no native reader of any of the four languages has checked either reading | aid, not deposited; quoted: the second sentence of art. 4 ust. 3, and phrases of the first |
 | aid (interpretation) | General Comment No. 29, CCPR/C/21/Rev.1/Add.11, 31 August 2001 | `https://digitallibrary.un.org/record/451555/files/CCPR_C_21_Rev.1_Add.11-EN.pdf`, sha256 `2d6805d6…b7578`, 8 pages (the record number was guessed; the document's own first page names the General Comment) | aid, not deposited; short passages quoted with paragraph numbers |
 | tool | `pol.traineddata` | `https://github.com/tesseract-ocr/tessdata_fast` | downloaded to the scratch folder, not deposited |
 
@@ -316,7 +322,7 @@ Refused or empty, recorded as the brief asks:
 - `https://hrlibrary.umn.edu/gencomm/hrcom29.html`: HTTP 200, but the body is a PHP error stub with no text. Taken as a no.
 - `https://tbinternet.ohchr.org/Treaties/CCPR/Shared%20Documents/1_Global/INT_CCPR_GEC_6911_E.pdf`: HTTP 404 (a guessed address).
 - The English text therefore comes from the UN Treaty Series on `treaties.un.org`, not from the OHCHR page the brief names.
-  `https://treaties.un.org/doc/Treaties/1976/03/19760323%2006-17%20AM/Ch_IV_04.pdf` (the depositary's certified copy, 172 pages) was also fetched and not used.
+  `https://treaties.un.org/doc/Treaties/1976/03/19760323%2006-17%20AM/Ch_IV_04.pdf` (the depositary's certified copy, 172 pages) was also fetched and not used; it was fetched again on 2026-12-18 and used for the four other authentic texts of art. 4 ust. 3 (the row above).
 - No other formalisation of the ICCPR was looked for, read or cited.
 
 **The PDF's text layer is garbled** (a broken font encoding).
@@ -847,7 +853,7 @@ The language round's controls for D7 and D19 (a field ignored) are gone with the
 The pairs of the language round are written so that each fails if its field is ignored: with the field ignored, one text's answer replaces the other's, and the assertion or trace written for the other text moves.
 The first version's controls for faults inside the regulative rules (a guard removed, `AFTER` removed, `BEFORE` one day later, the (G) limit one day longer, the extension day not moved) were measured against the first version's rules and not repeated against the rewritten ones; the traces that move above (the start day, the limit, the window, the D19, D21 and D22 fields) are the regulative rules' coverage now.
 
-Things that are not checked by any of this: the OCR outside the passages checked by eye; the English text beyond art. 4; the Chinese, French, Russian and Spanish texts; the first-version controls named above.
+Things that are not checked by any of this: the OCR outside the passages checked by eye; the English text beyond art. 4; the Chinese, French, Russian and Spanish texts beyond art. 4 ust. 3; the first-version controls named above.
 
 ## Independent pass
 
@@ -897,7 +903,7 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
    Who judges whether a given notice was immediate, and does 148 days, or a year, need any judgement at all?
 2. What does the further communication carry, and when is it made: the English "on the date on which it terminates" or the Polish "o terminie"?
    Which date ends the derogation: the State's act or the day it ceases?
-   Which of the five authentic texts governs when they differ, and do the French, Chinese, Russian and Spanish texts read like the English here?
+   Which of the five authentic texts governs when they differ, now that they differ here: on «o terminie» (D21) the French and the Spanish read like the English and the Russian and the Chinese like the Polish, while on the day that ends a derogation (D22) all five read like the English (register)?
 3. Does a notification have to precede or follow the steps, and does a notice given with an instrument of ratification (the United Kingdom, 20 May 1976, if that was the day) count?
 4. Is a notification a condition of a derogation's lawfulness, or an independent duty?
 5. Does a State "avail itself of the right" by invoking art. 4 or by taking steps that derogate?
@@ -908,13 +914,13 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
    Does «zawieszenie stosowania zobowiązań» cover a step that only narrows an obligation, as art. 5 ust. 2 and poz. 168 suggest (fork 33)?
 9. Does a step that discriminates on a listed ground and on another ground at once escape the proviso, and is "solely" about the grounds drawn or about the burden?
 10. Is a derogation from a provision art. 4(2) names void, or only unlawful?
-11. At each of the five departures that change a computed answer (D6, D9, D11, D21, D22), do the Chinese, French, Russian and Spanish texts side with the English or with the Polish, and does State practice settle any of them?
+11. At D6, D9 and D11, do the Chinese, French, Russian and Spanish texts side with the English or with the Polish (at D21 and D22 they were read: register), and does State practice settle any of the five departures that change a computed answer?
     Is "life of the nation" against «istnieniu narodu» (D3) a real difference?
 
 ## Not done
 
 - No human review; neither of the two earlier model passes nor the final review has read this version.
-- The Chinese, French, Russian and Spanish authentic texts were not read.
+- The Chinese, French, Russian and Spanish authentic texts were read at art. 4 ust. 3 only, by two models; no native reader of any of them has checked the reading.
 - The OCR outside the passages named under Sources was not checked.
 - Whether an emergency exists, whether a step is strictly required and whether it is consistent with other obligations are never decided.
 - Partial termination (fork 20) and the person's jurisdiction (fork 26) are not modelled; neither are forks 31, 34, 35 and 37, which are registered with the answer each would change (fork 36, D11, is modelled now).
@@ -922,7 +928,7 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
 - Art. 25 "ustęp b)" (Chile) is the whole of art. 25 in the fixture; the lettered point cannot be written in `Postanowienie Paktu`.
 - The Secretary-General's own duties (to circulate) are not encoded; the text puts none on him and no seat is written for him.
 - `tests-independent.l4` was not regenerated; its remaining disagreements (2 failed, 12 refused, 7 traces) are registered one by one (Independent pass).
-- The register of departures compares the Polish with the English only; whether the other four authentic texts depart from either was not examined.
+- The register of departures compares the Polish with the English; the other four authentic texts were compared at D21 and D22 only.
   One departure that changes an answer is registered and not modelled in this version (D4, fork 31: `Sytuacja` cannot gain a field, and the proclamation and revocation days were not carried in `Wykładnia dalsza`), and three change only what the person supplying an input fact must judge (D2, D3, D18).
   The five forked departures were chosen by whether a function of the encoding can return different values for the same facts under the two texts; a different test would give a different count.
 - The seat layers' identifiers for the State are masculine singular («moje», «podjąłem») where the State is feminine in Polish and the text speaks of it impersonally («Państwo»); the review's N5 suggested impersonal wording, which was not done for the identifiers because renaming them touches every module, the case files and NOTES for a stylistic gain, and the `@desc` and `@nlg` texts are the part a reader sees.

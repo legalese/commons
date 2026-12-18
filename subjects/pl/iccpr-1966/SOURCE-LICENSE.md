@@ -20,5 +20,6 @@ It is not the licence of the encoding, which is Apache-2.0 like the rest of this
 - **The authentic texts are not Polish.**
   Art. 53(1) of the Covenant makes the Chinese, English, French, Russian and Spanish texts equally authentic, so the Polish text is an official translation.
   The English text and the Human Rights Committee's General Comment No. 29 were read as aids and are **not deposited**: the UN's own terms are not an open licence.
+  The Chinese, French, Russian and Spanish texts of art. 4 ust. 3 (UN Treaty Series vol. 999 and the depositary's certified true copy) were read as aids on 2026-12-18 and are not deposited either; their second sentence is quoted in `encodings/solo-2026-12/NOTES.md`.
   Short passages of both are quoted in `encodings/solo-2026-12/NOTES.md` with their URLs; the full English text of art. 4 (three paragraphs) is also quoted, marked `[EN, authentic]`, in the comments of `pakt-pojecia.l4`, `pakt-ust1.l4`, `pakt-ust2.l4` and `pakt-ust3.l4`, and General Comment No. 29 para. 17 in the comments of `pakt-ust3.l4`.
 - The English glosses in the encoding are the encoder's own translation, with no legal standing.
