@@ -2,7 +2,7 @@
 
 Encoding `legalese-sonnet-5.5-s121`: a single Sonnet 5.5 agent working alone from the brief (a copy is in `BRIEF.md`).
 
-**Status: draft, written 2026-11-17, revised 2026-11-18 after an independent reader's findings and on 2026-12-17 for a home got from a person who died in 2010 (fork F31); what changed is in `PROGRESS.md`.**
+**Status: draft, written 2026-11-17, revised 2026-11-18 after an independent reader's findings, on 2026-12-17 for a home got from a person who died in 2010 (fork F31), and on 2026-12-18 after a review of that revision; what changed is in `PROGRESS.md`.**
 No domain expert has read it against the text.
 How each claim below was checked: statements about what the text says are quotations, checked mechanically by `srcrefs.py check --refs` and `srcrefs.py check --strict` (0 problems at each, at the last run);
 statements that a rule exists, and which tests cover it, are checked by `coverage.py` (0 problems at the last run);
@@ -11,7 +11,7 @@ every count is printed by `check.sh` or by `coverage.py`, not typed by hand; the
 **Target: `main`.**
 Written with `l4` 1.6.110 (main, e51181d, 2026-11-11), path `<scratchpad>/bin/l4-main-110`, sha256 `9c7656f74151383da2c7344ad53269a8754bd874af8eb513180d61dc145016c7`.
 Compared with the second stable build `l4` 1.6.109 (main, 4c887e0, 2026-11-04) by `check.sh`.
-The revision of 2026-12-17 was run with `l4` 1.7.115 (main) against 1.7.116 (main); that output is in the section "What check.sh prints".
+The revisions of 2026-12-17 and 2026-12-18 were run with `l4` 1.7.115 (main) against 1.7.116 (main); the output of the later one is in the section "What check.sh prints".
 
 **The text is a plain-text rendering, not the official text.**
 `usc26-s121.txt` was made by a converter script (`uslm_section_to_text.py`) from the OLRC's USLM XML at release point Public Law 119-142 (current through 2026-11-10).
@@ -48,6 +48,8 @@ The two-year tests, the reduced exclusion, the limit on a joint return, deprecia
 Twelve of the questions also ask, as their last input, whether the home was acquired from a person who died in 2010 whose executor made the election of section 301(c) of Pub. L. 111-312 (former s 121(d)(11), fork F31).
 They are the two-year tests, the surviving spouse's limit, the limit on a joint return, the reduced exclusion, the most that can be left out filing alone, nonqualified use, the amounts left out and still taxed filing alone and on a joint return, what stops or reduces the exclusion, and the days a former spouse had the use.
 Where the person answers yes and days up to December 31, 2010, the latest the decedent can have owned or used the home, could change the answer on the person's own periods, the answer is not covered (decided by Claude 2026-12-17, pending Meng's review).
+The six that read the share of nonqualified use under (b)(5) compare a third answer, the one had the person also owned the home, and not lived in it, from January 1, 2009 to December 31, 2010, because days owned and not lived in raise the share (decided by Claude 2026-12-18, pending Meng's review).
+The surviving-spouse questions give the late spouse the added days too, for the late spouse may have got the home from the same person.
 
 The layer-1 module `s121-whole.l4` takes every such fact, as the two records `Individual facts` and `Sale facts`, and the seat builds those records from plain inputs with the constructors there.
 
@@ -477,7 +479,7 @@ Rule: s121-whole: s 121(a), (d)(9) and (d)(12) the period for the individual, as
 
 ### F31: former (d)(11), kept for some property from a person who died in 2010
 
-Decided by Claude 2026-12-17, pending Meng's review.
+Decided by Claude 2026-12-17, pending Meng's review; revised by Claude 2026-12-18 after a review, pending Meng's review.
 
 The source text (line 143) shows only that the paragraph is repealed by Pub. L. 111-312 s 301(a).
 The rest is outside the sources.
@@ -485,34 +487,42 @@ s 301(c) of that Act provides that the executor of a decedent who died after Dec
 These words were read on govinfo (PLAW-111publ312) on 2026-12-17; the provision is not deposited among the sources.
 The OLRC's amendment note (context only, `usc26-s121-notes.txt`) quotes the struck paragraph: the exclusion applies to property sold by the decedent's estate, by an individual who acquired the property from the decedent (within the meaning of section 1022), and by a qualified revocable trust of the decedent, "determined by taking into account the ownership and use by the decedent".
 
-Readings: (i) where the person says the election was made, answer not covered wherever the answer on the person's own periods differs from the answer had the person also owned and lived in the home on every day up to December 31, 2010; (ii) encode the counting of the decedent's periods from the note's quotation; (iii) answer on the person's own periods; (iv) as (i), but compare with the person having owned and lived in the home on every day up to the sale.
+Readings: (i) where the person says the election was made, answer not covered wherever the answer on the person's own periods differs from the answer had the person also owned and lived in the home on every day up to December 31, 2010 or, for a question that reads the share of nonqualified use, from the answer had the person also owned the home, and not lived in it, from January 1, 2009 to December 31, 2010; (ii) encode the counting of the decedent's periods from the note's quotation; (iii) answer on the person's own periods; (iv) as (i), but compare with the person having owned and lived in the home on every day up to the sale.
 Taken: (i).
 (ii) is not taken because neither s 301(c) nor the struck paragraph is a source.
 (iii) is not taken because it can give a "no", or a smaller amount, that is wrong.
 (iv) is not taken because it refuses answers that no day of the decedent's could change.
 
-(i) rests on one thing the sources do not say: that the decedent's ownership and use are counted on the days they happened, so that none is later than December 31, 2010.
-The note's words "the ownership and use by the decedent" give no ground for moving them.
+(i) rests on three things the sources do not say.
+First, that the decedent's ownership and use are counted on the days they happened, so that none is later than December 31, 2010; the note's words "the ownership and use by the decedent" give no ground for moving them.
+Second, that days owned and lived in can only keep or raise what the person may leave out; layer 1's tests are built that way, but it is not proved for every rule, and the one place found where it fails is the share of nonqualified use ((b)(5)(B)), which the questions that read it compare separately (the third thing).
+Third, for that share, that two sets of days bound it: the decedent's owning and living in the home up to December 31, 2010 gives the least, and the decedent's owning it and not living in it from January 1, 2009 to December 31, 2010 gives the greatest, since (b)(5)(C)(i) counts nonqualified use only from January 1, 2009 (line 41); that holds where nothing the person states about service or absence overlaps those days, and is not shown where it does.
 
 What (i) does:
 - a test that counts only days inside a look-back period is not covered only where that period, as a suspension under (d)(9) or (d)(12) extends it, begins on or before December 31, 2010 and the days up to then could make the difference: (a) (and so (b)(2) and (d)(1)), (c)(1)(B)(i)(I), and (b)(4), whose period ends the day before the spouse's death and not at the sale;
 - where such a period begins before 2011 but even every day up to December 31, 2010 cannot close the shortfall, the answer is given as before;
 - a count of every day owned can change at any sale date: the share taxed for nonqualified use, which is measured against "the period such property was owned by the taxpayer" ((b)(5)(B)(ii), line 37), and with it the amounts that take that share off;
+- days the decedent owned and lived in lower that share and days the decedent owned and did not live in, from January 1, 2009, raise it, so a question that reads the share is given only where the answer on the person's own periods, the answer with every day up to December 31, 2010 added, and the answer with those two years added as owned and not lived in, are the same; it is not covered otherwise, at any sale date;
 - the days a former spouse had the use count "during any period of ownership" ((d)(3)(B), line 76), with no look-back period, so they are not covered where a grant takes in a day on or before December 31, 2010 on which the person did not own the home;
 - a "yes" to whether the reduced exclusion applies that rests on short periods is not covered where the added days would meet the tests, because the full exclusion would then apply instead;
-- an answer that the added days would not change is given as before: a "yes" to the two-year tests, an amount the dollar limit fixes either way, and a "no" that rests on something else (an election under (f), a sale more than 2 years after a spouse's death, no reason for a reduced exclusion).
+- an answer that the added days would not change is given as before: a "yes" to the two-year tests, an amount the dollar limit fixes in each of the answers compared, and a "no" that rests on something else (an election under (f), a sale more than 2 years after a spouse's death, no reason for a reduced exclusion).
 
 The seat questions that ask about the election ask about no service, so their period is the plain 5 years; that the comparison follows a period extended by a suspension is asserted by calling the guard on the records of layer 1.
 On a joint return the question is whether the person or the spouse acquired the home so, and the comparison gives both of them the added days.
+Where the person is a surviving spouse the added days go to the late spouse's holding too, as they go to the spouse's on a joint return, for both may have got the home from the same person; they are read only for (b)(4) and (d)(2).
 Of the eight questions that do not ask it, seven read no period of ownership or use, and the eighth is the stay in a care facility, below.
 
 Not determined, and not guarded:
-- the decedent's periods are taken only to lengthen ownership and use: whether the decedent's non-use after 2008 could add nonqualified use under (b)(5), and so make an answer smaller, is not determined;
-- the days a stay in a care facility counts ((d)(7)) are not guarded: with less than 1 year of the person's own use that question already answers not covered;
+- whether the decedent's non-use from January 1, 2009 counts as nonqualified use of the person under (b)(5)(C)(i) is not determined; the questions that read the share are not covered where it could change the answer, whichever way it is read;
+- the greatest share, and so the third answer compared, may not be that of the two years January 1, 2009 to December 31, 2010 owned and not lived in where the person states service or a temporary absence that overlaps them, which (b)(5)(C)(ii)(II) and (III) take out of the nonqualified days; that case is not examined;
+- the days a stay in a care facility counts ((d)(7)) are not guarded, and that question asks no election: with less than 1 year of the person's own use it already answers not covered, but with 1 year or more a stay before the person owned the home counts only if the decedent's ownership counts, so the answer can change; a stay from July 1, 2008 to December 31, 2009, with the person's own ownership and use from January 1, 2010 to June 30, 2011 and a sale on December 31, 2012, counts 0 days, and 549 days had the decedent owned the home from January 1, 2000 (found by a review and run on 1.7.116; no question is added here);
+- a surviving spouse who answers no to whether the person acquired the home from the decedent, where only the late spouse did, is answered on the late spouse's own periods; no question asks it of the late spouse, so a new question would be needed;
+- the election also changes the heir's basis: it brings back carryover basis, under section 1022 (not among our sources), and (d)(10) reads a basis "determined, in whole or in part, by reference to the basis in the hands of such taxpayer" (line 141), so "Does section 121 reach my sale at all" can answer yes where the election would make (d)(10) bite; that question asks no election, its wording about a like-kind exchange predates this change, and it is not changed here;
+- a joint return gives both spouses the added days, whichever of them acquired the home, and the bound of December 31, 2010 takes no account of the date the person says they became an owner; the review found that both only add refusals;
 - the estate and the trust of the struck paragraph are not the seat, which is an individual;
 - layer 1 does not take the election: a caller of `s121-whole.l4` is answered on the periods it gives.
 
-Rule: s121-d9-service: former s 121(d)(11): not covered where the decedent's periods could change the answer, and the same for the list of reasons; s121-seat: the same person, had they also owned and lived in the home on every day up to 31 December 2010 (asserted in `s121-cases-seat.l4`, the sections on a person who died in 2010 and on the date edge).
+Rule: s121-d9-service: former s 121(d)(11): not covered where the decedent's periods could change the answer, and the same for the list of reasons, each also in a form that adds the share of nonqualified use ("... or the share of nonqualified use"); s121-seat: the same person, had they also owned and lived in the home on every day up to 31 December 2010, the same person, had they also owned the home, and not lived in it, from 1 January 2009 to 31 December 2010, and a holding with the days a decedent of 2010 may add (asserted in `s121-cases-seat.l4`, the sections on a person who died in 2010, on a surviving spouse, on the share of nonqualified use and on the date edge).
 
 ### The rulings the `NOTHING`-kind tags follow, recorded word for word
 
@@ -665,8 +675,8 @@ Nothing in the stable binary prevented an encoding of the whole section; the deo
 
 ## What check.sh prints
 
-`L4=<l4-main-115> L4_MAIN=<l4-main-116> ./check.sh`, target `main`, run in this folder on 2026-12-17.
-The same command before that day's revision printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds.
+`L4=<l4-main-115> L4_MAIN=<l4-main-116> ./check.sh`, target `main`, run in this folder on 2026-12-18.
+The same command before the revision of 2026-12-17 printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds, and before the revision of 2026-12-18, 761.
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
@@ -675,7 +685,7 @@ module                                    errors satisfied  failed  refused  exp
 s121-a-exclusion.l4                            0         0       0        0         0 |      0         0       0        0  same
 s121-b-limitations.l4                          0         0       0        0         0 |      0         0       0        0  same
 s121-c-reduced.l4                              0         0       0        0         0 |      0         0       0        0  same
-s121-cases-seat.l4                             0       225       0        0         0 |      0       225       0        0  same
+s121-cases-seat.l4                             0       242       0        0         0 |      0       242       0        0  same
 s121-d1-special.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-d9-service.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-efg.l4                                    0         0       0        0         0 |      0         0       0        0  same
@@ -690,7 +700,7 @@ s121-tests-d9.l4                               0        62       0        0     
 s121-tests-independent.l4                      0       130       0        0         0 |      0       130       0        0  same
 s121-tests-whole.l4                            0        98       0        0         0 |      0        98       0        0  same
 s121-whole.l4                                  0         0       0        0         0 |      0         0       0        0  same
-TOTAL (18 modules)                             0       761       0        0           |      0       761       0        0
+TOTAL (18 modules)                             0       778       0        0           |      0       778       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -699,7 +709,7 @@ TOTAL (18 modules)                             0       761       0        0     
 
 `l4 run` was also read for warnings: `DiagnosticSeverity_Warning` appears in no module's output (the last run is in the progress note).
 
-The case file ends with assertions written equal to assertions satisfied (225 and 225).
+The case file ends with assertions written equal to assertions satisfied (242 and 242).
 
 ## What would need doing before the encoding is worth relying on
 
