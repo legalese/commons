@@ -231,9 +231,22 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 
 **F-k7** — "contemporaneously and in conjunction with" is "construed liberally" and "may not be interpreted to require any action to have occurred simultaneously or on the same day". No date is an input; the input is the judgment, made liberally, that the document was entered into in conjunction with the instrument.
 
-**F-nine** — s 112b(h)(1): a period of nine years "beginning on" a day includes that day and ends the day before the ninth anniversary. With an audit on the sixth anniversary the next falls due on the ninth, which is the first day after the period, so no further audit is required; a reader who counts three audits (the third on the ninth anniversary) reaches the opposite answer for that one boundary. The date "of the enactment of this section" is an input (O-h).
+**F-nine** — s 112b(h)(1): a period of nine years "beginning on" a day includes that day and ends the day before the ninth anniversary. With an audit on the sixth anniversary the next falls due on the ninth, which is the first day after the period, so no further audit is required; a reader who counts three audits (the third on the ninth anniversary) reaches the opposite answer for that one boundary. The date "of the enactment of this section" is the constant 2022-12-23, from the note under s 112b (F-112b-date).
 
 **F-month-112b** — "once each month" and "the prior month" in s 112b(a)(1) are a named refusal (F-month-year).
+
+**F-112b-date** — (Decided by Claude 2026-12-18, pending Meng's review.) What day are "the date of the enactment of this section" (s 112b(h)(1)) and "the date of the enactment of the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023" (s 112b(l)(2))?
+- Settled by: the note under s 112b, "References in Text" (Pub. L. 117-263; not in the deposited text; read from the OLRC release point Public Law 119-121).
+  It says both "are the date of enactment of Pub. L. 117–263, which was approved Dec. 23, 2022", so 2022-12-23.
+- Taken: for (h)(1), the date is a constant, `the date of the enactment of Pub. L. 117-263`, and is no longer an input of the three audit functions.
+  For (l)(2), the input stays a BOOLEAN, the fact whether the material was required to be provided before that day, and its name now carries the date.
+- Not taken (i): the date stays an input for (h)(1), as in the first deposit.
+  That reading lets a caller pick another day, for example 1972-08-22, which the source credit under s 112b prints for the section's addition (`usc01.txt` line 198); the note rules that day out.
+- Not taken (ii): (l)(2) takes the day from which the material was required to be provided, as a MAYBE DATE, and compares it with the constant.
+  It would make the date do work inside the function.
+  It changes the type of the input and treats a requirement as having one start day, which Title 1 does not say.
+- Not taken (iii): the period of (h)(1) starts on the day the amendment took effect, 2023-09-19, and not on the day of enactment.
+  The note says "date of enactment", and the note on the effective date says only when the amendment takes effect (F-effective-2022).
 
 ### Chapter 3
 
@@ -308,10 +321,38 @@ So the harness does detect a failing equality, a failing truth value and a wrong
 ## 6. Open questions for a domain expert
 
 - **O-rules-elsewhere.** If a rule that counts periods, moves a last day off a day of rest, fixes the moment of commencement or deems service exists outside Title 1, it is not in this row; every one of those answers here is a refusal because the text deposited has none.
-- **O-h.** s 112b(h) counts from "the date of the enactment of this section". The source credit prints a date for the section's addition and later dates for its amendments, and the text does not say which the words mean. The date is an input.
-- **O-inhofe.** s 112b(l)(2) names "the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023" and gives no date; the caller supplies the fact whether the material "was required to be provided" before it.
+- **O-h. CLOSED 2026-12-18.** s 112b(h) counts from "the date of the enactment of this section", which the deposited text does not date, and the first deposit took the date as an input because the source credit prints one date for the section's addition and later dates for its amendments. The note under s 112b, "References in Text" (Pub. L. 117-263; not in the deposited text; read from the OLRC release point Public Law 119-121), says the date of the enactment of this section is "the date of enactment of Pub. L. 117–263, which was approved Dec. 23, 2022". The encoding now uses 2022-12-23 as a constant (F-112b-date).
+- **O-inhofe. CLOSED 2026-12-18.** s 112b(l)(2) names "the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023" and gives no date. The same note says that Act's date of enactment is the date of enactment of Pub. L. 117-263, Dec. 23, 2022. The caller still supplies the fact whether the material "was required to be provided" before that day, which is a fact about earlier law that Title 1 does not hold; the input now names the day (F-112b-date).
 - **O-session.** Title 1 uses "session" (ss 106, 112, 202, 204, 212) and never says when one commences or ends; the dates are inputs.
 - **O-forthwith.** ss 106a and 106b say "forthwith" and give no period.
 - **O-F-readings.** The reading forks above that most need an expert: F-3-4, F-6, F-7a, F-112-laws, F-113-case, F-204a, F-201b, F-202c and F-nine.
 - **O-positive-law.** The subject's licence note says Title 1 is enacted into positive law, so under s 204(a) its text is legal evidence of the law. That is stated in the source metadata and not in the text, and the encoding does not use it.
 - **O-roman.** Whether the supplement numbers of s 204(d) are ever above a few dozen, so that the 3999 limit is moot.
+
+## 7. The notes the first deposit left out
+
+The first deposit (2026-10-21) left every note after a section out of the source text: the amendment notes, the statutory notes, the cross references and the notes on effective dates (the source bundle's `omitted` line says so).
+A reading of those notes on 2026-12-18 found notes that change what the encoding says; this section records what was done about each.
+The notes are quoted here only by their operative words, and each is "the note under <section>, <public law>; not in the deposited text; read from the OLRC release point Public Law 119-121".
+Every choice taken is a fork in section 3, marked "Decided by Claude 2026-12-18, pending Meng's review".
+
+### 7.1 Notes that changed an answer
+
+**The note under s 112b, "References in Text" (B1).**
+It says "The date of the enactment of this section, and the date of the enactment of the James M. Inhofe National Defense Authorization Act for Fiscal Year 2023, referred to in subsecs. (h)(1) and (l)(2), are the date of enactment of Pub. L. 117–263, which was approved Dec. 23, 2022."
+The date of enactment is therefore the constant 2022-12-23 and not an input (F-112b-date, O-h and O-inhofe closed).
+Signatures changed: `the latest day for the first audit under section 112b(h)(1)` no longer takes a date; `the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit` no longer take the date of enactment as a second input.
+Each expected value in `tests-112b.l4` that changed, the old test having taken 2023-06-15 as the date of enactment:
+
+| old assertion | old value | new assertion | new value | why |
+| --- | --- | --- | --- | --- |
+| first audit, enactment 2023-06-15 | 2026-06-15 | first audit | 2025-12-23 | 3 years after 2022-12-23 |
+| next audit, previous 2026-06-15, enactment 2023-06-15 | 2029-06-15 | next audit, previous 2025-12-23 | 2028-12-23 | 3 years after the previous audit |
+| further audit after 2026-06-15, enactment 2023-06-15 | TRUE | further audit after 2025-12-23 | TRUE | 2028-12-23 is inside the period 2022-12-23 to 2031-12-22 |
+| further audit after 2029-06-15, enactment 2023-06-15 | FALSE | further audit after 2028-12-23 | FALSE | 2031-12-23 is the first day after the period |
+| further audit after 2028-12-31, enactment 2023-06-15 | TRUE | further audit after 2028-06-30 and after 2028-12-22 | TRUE, TRUE | an earlier audit moves the next earlier; 2031-12-22 is the last day of the period |
+| further audit after 2029-06-16, enactment 2023-06-15 | FALSE | further audit after 2028-12-24 | FALSE | one day after the deadline, as before |
+| first audit, enactment 2024-02-29 | refusal "the same calendar date does not exist that many years after the date, and Title 1 does not say what then" | none | none | removed: the date of enactment is no longer an input, so no 29 February enactment can be asked about; the helper's own refusal is still tested in `tests-time.l4` |
+| further audit after 2027-03-01, enactment 2024-02-29 | the same refusal | further audit after 2028-02-29, and next audit after 2028-02-29 | the same refusal, both | a previous audit on 29 February reaches the same refusal by a path that still exists |
+
+The assertions on `section 112b does not require the provision of the implementing material` keep their arguments and their values; only the name of the second input changed.

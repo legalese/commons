@@ -37,7 +37,7 @@ Title 1 does state a few periods in its own operative sections (s 106 last six d
 - "unless the context indicates otherwise" (s 1) is an input that switches the limb off.
 - s 112, 112a, 113, 204 weights of evidence are four separate functions: Title 1 does not rank them.
 - Part B helpers read "N days after" and "N years after" in the ordinary sense; a start on 29 February with a year count is a refusal, because the same calendar date does not exist.
-- Deadlines under s 112b are computed through those helpers; the date "of the enactment of this section" (s 112b(h)) is an input.
+- Deadlines under s 112b are computed through those helpers; the date "of the enactment of this section" (s 112b(h)) was an input until 2026-12-18, when the note under s 112b settled it as 2022-12-23 and it became a constant (NOTES.md section 7).
 
 ## Files written
 
