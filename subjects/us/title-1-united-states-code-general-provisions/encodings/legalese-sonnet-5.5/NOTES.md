@@ -260,6 +260,21 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 
 **F-212** — "no Senator or Representative during his term of service shall receive under this section more than one copy each of the volumes enumerated herein": taken per volume, the input being the number of copies of that volume already received.
 
+**F-211-money** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the note under s 211, "Limitation on Copies of New Editions for House of Representatives", change how many copies s 211 requires?
+- Source: the note under s 211 (Pub. L. 92-342, section 101, July 10, 1972; not in the deposited text; read from the OLRC release point Public Law 119-121).
+  It says "appropriations for authorized printing and binding for the Congress shall not be available under the authority of the Act of July 30, 1947 (1 U.S.C. 211)" for "more than two copies of new editions of the Code of Laws of the United States and of the Code of the District of Columbia for each Member of the House of Representatives".
+- Taken: it does not change what s 211 requires, so the figure stays ten for each Member.
+  The words are about what the printing appropriations are "available" for, and say nothing about what s 211 requires; s 211 as printed still says "ten copies of each for each Member".
+  The note reaches only new editions, only Members of the House, and only the money available under the authority of s 211.
+  Of the publications s 211 lists, the new edition that can be meant is the District of Columbia Code, because the Code of Laws of the United States is not listed there except through its supplements.
+  The function's comment says so, and a caller who asks what the appropriations pay for, for a new edition and a Member of the House, is asking a question the function does not answer: the note's figure is two.
+- Not taken: the note caps the copies at two for each Member of the House for a new edition.
+  That reading would add two inputs (the number of Representatives, and whether the publication is a new edition) and cap the Members' term at 2 for those copies, so 435 Representatives would drop from 4350 copies to 870.
+  It reads a limit on appropriations as an amendment of the section that authorizes the printing.
+  The word "Hereafter" makes the limit last beyond one year; it does not say that s 211 is amended.
+  It is the reading to adopt if a later law shows the cap was meant to bind the number printed, and the note does not say that.
+- Not checked: whether a later law changed Pub. L. 92-342, section 101.
+
 **F-211-request** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the written request that the note under s 211 mentions condition the ten copies for each Member?
 - Source: the note under s 211, "Written Requests for Documents" (not in the deposited text; read from the OLRC release point Public Law 119-121).
   It says copies of the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801, set out under section 1317 of Title 44.
@@ -381,3 +396,10 @@ It is now `the number of copies of a publication that section 211 requires, in a
 It refuses when more Members requested than there are Members, and reads the number of requests only for those publications.
 Expected values in `tests-ch3.l4`: the three old assertions keep their values (1215, 143 and 0) and now say that the publication is not the District of Columbia Code; for the District of Columbia Code with every Member requesting, the figure is the old one.
 No existing expected value changed.
+
+### 7.2 Notes decided not to change an answer, and notes disclosed only
+
+**The note under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1).**
+The note limits what the printing appropriations are available for: "more than two copies of new editions" of the two codes "for each Member of the House of Representatives".
+It was read as a limit on money and not as a change of what s 211 requires, so the figure of ten copies for each Member is unchanged and no expected value moved.
+The decision and the reading not taken are in F-211-money, and the function's comment says so.
