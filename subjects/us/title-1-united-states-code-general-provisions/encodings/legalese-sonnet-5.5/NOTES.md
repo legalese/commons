@@ -3,7 +3,9 @@
 STATUS: draft. No domain expert has read this encoding against the statute.
 The row is the work of one Sonnet 5.5 agent working alone from the brief in `BRIEF.md`.
 Written 2026-10-21 against release point Public Law 119-121.
-Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and one answer changed; see section 7.
+Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and answers changed; see section 7.
+ss 105, 112a and 112b are current text only: before 1977 (s 105) and before 2023-09-19 (ss 112a(b) and 112b) the encoding answers "not covered" for a title, a deadline or an audit, and the dateless functions of s 112b state the section as amended in 2022.
+The notes under s 211 are disclosed and not applied (F-211-money, F-211-request).
 
 **Target compiler: `unstable`.**
 The brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD` and `@lang en`, which `main` rejects; so `check.sh` was run with `L4_TARGET=unstable`, and the main step was skipped (the script says so).
@@ -81,7 +83,7 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 102 | Resolving clause | src:69 | encoded | us-ch2-forms-of-acts.l4: the resolving clause as a string check; fork F-101. |
 | s 103 | Enacting or resolving words after first section | src:73 | encoded | us-ch2-forms-of-acts.l4: no enacting or resolving words after the first section, over a list of sections. |
 | s 104 | Numbering of sections; single proposition | src:77 | encoded | us-ch2-forms-of-acts.l4: each section numbered. "a single proposition of enactment, as nearly as may be" is a standard of judgment and is INERT. |
-| s 105 | Title of appropriation Acts | src:81 | encoded | us-ch2-forms-of-acts.l4: the style and title of an appropriation Act; fork F-101 (the stop) and F-105. Current text only: for a year before 1977 the form said "June 30" (F-105-fy, section 7.2). |
+| s 105 | Title of appropriation Acts | src:81 | encoded | us-ch2-forms-of-acts.l4: the style and title of an appropriation Act; fork F-101 (the stop) and F-105. Current text only: for a year before 1977 the form said "June 30", and the function refuses such a year (F-105-fy, section 7.1). |
 | s 106 | Printing bills and joint resolutions | src:85 | encoded | us-ch2-forms-of-acts.l4: the last sentence (the last six days of a session, by concurrent resolution), through the time module, B.1. The procedure of engrossing and enrolling is INERT. |
 | s 106a | Promulgation of laws | src:89 | encoded | us-ch2-forms-of-acts.l4: a named refusal: "forthwith" is never defined, so the day the Archivist must receive a law cannot be computed. |
 | s 106b | Amendments to Constitution | src:93 | encoded | us-ch2-forms-of-acts.l4: a named refusal for the same reason ("forthwith"). |
@@ -91,8 +93,8 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 110 | Saving clause of Revised Statutes | src:109 | encoded | us-ch2-repeals.l4: both limbs of the saving clause; fork F-110. |
 | s 111 | Repeals as evidence of prior effectiveness | src:113 | encoded | us-ch2-repeals.l4: no inference of prior effectiveness, and the proviso that rights and liabilities are unaffected. |
 | s 112 | Statutes at Large; contents; admissibility in evidence | src:117 | encoded | us-evidence-of-law.l4: the third sentence (legal evidence). The first and second sentences (the Archivist compiles and publishes; extra sessions consolidated) are INERT duties of compilation. |
-| s 112a | United States Treaties and Other International Agreements; contents; admissibility in evidence | src:121 | encoded | (a) second sentence in us-evidence-of-law.l4; (b) in us-ch2-international-agreements.l4. (a) first sentence (the Secretary of State compiles) is INERT. s 112a(b) was added by Pub. L. 117-263, effective 2023-09-19; current text only (F-effective-2022, section 7.2). |
-| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. Current text only for dates before 2023-09-19 (F-effective-2022, section 7.2); the date of enactment is the constant 2022-12-23 (F-112b-date). |
+| s 112a | United States Treaties and Other International Agreements; contents; admissibility in evidence | src:121 | encoded | (a) second sentence in us-evidence-of-law.l4; (b) in us-ch2-international-agreements.l4. (a) first sentence (the Secretary of State compiles) is INERT. s 112a(b) was added by Pub. L. 117-263, effective 2023-09-19; current text only (F-effective-2022, section 7.1). |
+| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. Current text only: a deadline before 2023-09-19 is refused, and the dateless functions state the section as amended in 2022 (F-effective-2022, section 7.1); the date of enactment is the constant 2022-12-23 (F-112b-date). |
 | s 113 | “Little and Brown’s” edition of laws and treaties; slip laws; Treaties and Other International Acts Series; admissibility in evidence | src:200 | encoded | us-evidence-of-law.l4: competent evidence without further proof or authentication; forks F-113-case and F-forum. |
 | s 114 | Sealing of instruments | src:204 | encoded | us-ch2-forms-of-acts.l4: a seal made by impression on the paper is as valid as one on wax. |
 | s 201 | Publication and distribution of Code of Laws of United States and Supplements and District of Columbia Code and Supplements | src:210 | encoded | us-ch3-codes.l4: (a) dispensing with slip publication, (b) the number once the exception is applied (fork F-201b), (c) at least one supplement per Congress. The lead-in "in order to avoid duplication and waste" is INERT. |
@@ -264,30 +266,42 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 
 **F-212** — "no Senator or Representative during his term of service shall receive under this section more than one copy each of the volumes enumerated herein": taken per volume, the input being the number of copies of that volume already received.
 
-**F-effective-2022** — (Decided by Claude 2026-12-18, pending Meng's review.) What does the encoding say about a date before 2023-09-19, when the 2022 amendment of ss 112a and 112b was not yet in effect?
+**F-effective-2022** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does the encoding say about a date before 2023-09-19, when the 2022 amendment of ss 112a and 112b was not yet in effect?
 - Source: the notes under s 112a and s 112b, both "Effective Date of 2022 Amendment" (Pub. L. 117-263, division E, title LIX, section 5947(c), Dec. 23, 2022; not in the deposited text; read from the OLRC release point Public Law 119-121).
   The note under s 112a quotes the Act: the amendments "shall take effect on the date that is 270 days after the date of the enactment of this Act [Dec. 23, 2022]".
   The note under s 112b says "Amendment by Pub. L. 117–263 effective 270 days after Dec. 23, 2022".
   270 days after 2022-12-23 is 2023-09-19: Python's date arithmetic and `the day that is a number of days after a date` 270 on this binary give the same day.
   The amendment note under s 112b says that before the amendment the section "related to requirements for transmitting the text of United States international agreements and various reports to Congress", and the amendment note under s 112a says it replaced former subsections (b) to (d); neither former text is in the deposited text.
-- Taken: current text only, disclosed by name here, in the header of `us-ch2-international-agreements.l4` and in the comment of each function that takes or gives a date: the latest day to post under (b)(1), the next posting and the coverage of the posting under (b)(2), the latest day under (c), the latest days under (d)(1), (d)(2) and (d)(3), and the three functions of (h)(1) (the first audit, the next audit and whether a further audit is required), and the function of s 112a(b), which takes no date.
-  These apply the section as it now reads to any date, including one before 2023-09-19, and no function refuses a date for that reason.
-- Not taken (i): refuse a date before 2023-09-19.
-  The notes do not say how the amendment treats an agreement concluded before that day and brought into force after it, so a date alone does not show that the former text governs, and a refusal on the date would be wrong for that agreement.
-- Not taken (ii): encode the former s 112b and the former subsections of s 112a for the window.
+- Taken: the encoding states the text as amended and answers "not covered" where the note shows the amended section was not yet in effect.
+  The day the amendment took effect is the constant `the day the 2022 amendment of sections 112a and 112b took effect`, 270 days after the date of the enactment, 2023-09-19.
+  A deadline of s 112b that falls before that day is refused: the latest day to post under (b)(1), the next posting under (b)(2), the latest day under (c) and the latest days under (d)(1), (d)(2) and (d)(3).
+  The coverage of a posting under (b)(2) is refused when the posting was made before that day.
+  A deadline on or after that day is given, even when the event that starts it fell before it: the notes do not say how the amendment treats an agreement concluded before 2023-09-19 and in force after it, so the current text is applied to it and disclosed here.
+  A deadline exactly on 2023-09-19 is given.
+  The dateless functions of (b)(3), (f), (g), (k) and (l), and the function of s 112a(b), state the section as amended and take no date to refuse.
+  The module header and the comment of each of these functions say so.
+- Not taken (i): refuse by the date of the event, so that an agreement concluded before 2023-09-19 is "not covered" whatever its deadline.
+  It would be wrong for an agreement concluded before that day and in force after it, if the amendment reaches it, and the notes do not say.
+- Not taken (ii): apply the current text to every date and say so, as in the first version of this fork.
+  It gives a confident deadline, for example 2022-05-10 for an agreement in force on 2022-01-10, from a section that did not yet impose it.
+- Not taken (iii): encode the former s 112b and the former subsections of s 112a for the window.
   Their text is not in the deposited text.
 
-**F-105-fy** — (Decided by Claude 2026-12-18, pending Meng's review.) What does the encoding say about the title of an appropriation Act for a year before 1977?
+**F-audit-before-enactment** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does s 112b(h)(1) say about a previous audit made before the date of the enactment?
+- Source: the note under s 112b, "References in Text" (F-112b-date): the date of the enactment is 2022-12-23.
+- Taken: an audit before 2022-12-23 is not an audit under (h)(1), so `the latest day for the next audit after an audit under section 112b(h)(1)` refuses it, and `section 112b(h)(1) requires a further audit after an audit` refuses it through that function.
+  An audit from 2022-12-23 to 2023-09-18 is not refused: its next audit falls after 2023-09-19, and the notes do not say whether such an audit counts (F-effective-2022, the case of an event before and a deadline after).
+- Not taken: leave the function answering for any date, which gave FALSE for a previous audit on 2019-01-01, read as "no further audit is required" while the first audit is still due by 2025-12-23.
+
+**F-105-fy** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does the encoding say about the title of an appropriation Act for a year before 1977?
 - Source: two notes under s 105 (not in the deposited text; read from the OLRC release point Public Law 119-121).
   The amendment note says "1974—Pub. L. 93–344 substituted “September 30” for “June 30”".
   The note "Effective Date of 1974 Amendment" (Pub. L. 93-344, title V, section 506(b)) says the amendment "was effective with respect to Acts making appropriations for the support of the Government for any fiscal year commencing on or after Oct. 1, 1976", and that this provision was omitted from title V of Pub. L. 93-344 in 1990 by Pub. L. 101-508.
   A fiscal year that commences on or after Oct. 1, 1976 ends on or after September 30, 1977, so a year before 1977 in the title is a year for which the form said "June 30".
-- Taken: current text only.
-  The function for s 105 checks a title against the words "for the year ending September 30" for any year number, including one before 1977, and says so in the module header and in the function's comment.
-  The former form is not encoded and no year is refused.
-- Not taken (i): refuse a year below 1977, so that the answer is "not covered".
-  It is the more cautious reading and is a one-line change.
-  The instruction under which this note was read was to disclose a note that concerns only a past period and to leave the encoded rule as it is.
+- Taken: the function for s 105 refuses a year before 1977 ("not covered"), whether the title says "June 30" or "September 30".
+  For 1977 and after it checks the title as before.
+- Not taken (i): apply the current words to every year and say so, as in the first version of this fork.
+  It gave FALSE for "June 30 1970", which is the form that year's section said.
 - Not taken (ii): accept the "June 30" form for a year before 1977.
   That would state the former s 105, of which the deposited text and the notes give only the one substitution, and the note does not say what else the former section said.
 
@@ -358,9 +372,9 @@ Command: `L4=~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4 L4_TARGET=un
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-tests-112b.l4                                  0        75       0        0         0
+tests-112b.l4                                  0       106       0        0         0
 tests-ch1.l4                                   0        85       0        0         0
-tests-ch2.l4                                   0       158       0        0         0
+tests-ch2.l4                                   0       163       0        0         0
 tests-ch3.l4                                   0        53       0        0         0
 tests-time.l4                                  0        93       0        0         0
 us-ch1-construction.l4                         0         0       0        0         0
@@ -371,7 +385,7 @@ us-ch3-codes.l4                                0         0       0        0     
 us-evidence-of-law.l4                          0         0       0        0         0
 us-interpretation-time.l4                      0         0       0        0         0
 us-nouns.l4                                    0         0       0        0         0
-TOTAL (13 modules)                             0       464       0        0
+TOTAL (13 modules)                             0       500       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
@@ -380,14 +394,21 @@ A failed assertion is also an error, and a refused plain `#ASSERT` is red.
 `l4 run` prints every assertion result twice, so a grep over the raw output gives double these numbers.
 There are no expectations meant to fail: the `expected` column is 0 everywhere, and no file holds a deliberately red assertion.
 
-Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 127 locators, 0 problems`.
+Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 130 locators, 0 problems`.
 
 Positive control (2026-10-21): on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
 So the harness does detect a failing equality, a failing truth value and a wrong refusal message. The copy was deleted.
 
-The 462 satisfied assertions of 2026-10-21 became 464: `tests-112b.l4` 73 to 75 (section 7.1, B1); `tests-ch3.l4` is unchanged at 53.
-The same 13 files give the same 464 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
-Mutation check (2026-12-18), on a throwaway copy with the rule reverted: with the date of enactment set back to 2023-06-15, 4 of the 75 assertions in `tests-112b.l4` fail.
+The 462 satisfied assertions of 2026-10-21 became 500: `tests-112b.l4` 73 to 106 (section 7.1, B1 and A3), `tests-ch2.l4` 158 to 163 (section 7.1, A4), and `tests-ch3.l4` is unchanged at 53.
+The 130 locators are the 127 of 2026-10-21 and the three on the refusal functions added for A3, A4 and the audits.
+The same 13 files give the same 500 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
+Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "caught" counts the assertions that failed or were refused:
+- the date of the enactment set back to 2023-06-15: 17 of the 106 assertions in `tests-112b.l4` are caught (5 fail and 12 are refused, because the day the amendment took effect moves with it).
+- the day the 2022 amendment took effect moved a day later (271 days): 9 caught; a day earlier (269 days): 8 caught.
+- the cut-off `LESS THAN` changed to `AT MOST`: 6 caught; the cut-off removed: 12 caught.
+- the guard on the posting of (b)(2) removed: 2 caught.
+- the guard on a previous audit removed: 4 caught; changed to `AT MOST`: 2 caught.
+- the s 105 year cut-off moved to 1976: 1 of the 163 assertions in `tests-ch2.l4` caught; moved to 1978: 2 caught; removed: 3 caught.
 
 ## 6. Open questions for a domain expert
 
@@ -429,7 +450,23 @@ Each expected value in `tests-112b.l4` that changed, the old test having taken 2
 
 The assertions on `section 112b does not require the provision of the implementing material` keep their arguments and their values; only the name of the second input changed.
 
-### 7.2 Notes decided not to change an answer, and notes disclosed only
+**The notes "Effective Date of 2022 Amendment" under s 112a and s 112b (A3).**
+The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
+The encoding states the sections as amended and now answers "not covered" where the amended section was not yet in effect (F-effective-2022).
+`the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)` and `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)` refuse a deadline before 2023-09-19, and give the day itself and later days.
+`section 112b(b)(2) covers the instrument in the posting` refuses a posting made before 2023-09-19.
+`the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit` refuse a previous audit before 2022-12-23 (F-audit-before-enactment).
+`the latest day for the first audit under section 112b(h)(1)` is 2025-12-23 and is not affected; `section 112a(b) requires the Department of State to make the copy available` takes no date and states s 112a(b) as amended.
+The dateless functions of (b)(3), (f), (g), (k) and (l) state s 112b as amended in 2022, and the module header says so.
+No existing expected value changed: every date in `tests-112b.l4` before this change was 2024 or later, apart from the constant 2022-12-23.
+`tests-112b.l4` gained 31 assertions: the constant 2023-09-19, a refusal for an event in 2022 and for a deadline on 2023-09-18, the given answer for a deadline on 2023-09-19 and for later deadlines, and the straddling case (an event on 2023-09-18 with a deadline on 2024-01-16, which is given), for each of the six deadline functions, the posting before and on 2023-09-19, and the previous audit on 2019-01-01, on 2022-12-22 and on 2022-12-23.
+
+**The note "Effective Date of 1974 Amendment" under s 105 (A4).**
+The substitution of "September 30" for "June 30" in s 105 was effective for Acts making appropriations for a fiscal year commencing on or after Oct. 1, 1976.
+`the title is the title section 105 prescribes for an appropriation Act` now refuses a year before 1977 ("not covered") whether the title says "June 30" or "September 30", and checks the current form for 1977 and after (F-105-fy).
+No existing expected value changed; `tests-ch2.l4` gained five assertions (a refusal for 1970 with each form and for 1976, the current form accepted for 1977, and "June 30 1977" rejected).
+
+### 7.2 Notes decided not to change an answer
 
 **The note under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1).**
 The note limits what the printing appropriations are available for: "more than two copies of new editions" of the two codes "for each Member of the House of Representatives".
@@ -442,20 +479,6 @@ It is the editors' one-line summary, and section 801 itself was not read.
 It was read as the cap was, as a note that does not say what s 211 requires, so the figure of ten copies for each Member is unchanged and no expected value moved.
 The decision and the readings not taken are in F-211-request, and the function's comment says so.
 
-**The notes "Effective Date of 2022 Amendment" under s 112a and s 112b (A3).**
-The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
-The functions that take or give a date in `us-ch2-international-agreements.l4` apply the current text to earlier dates too.
-They are: `the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `section 112b(b)(2) covers the instrument in the posting`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)`, `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)`, `the latest day for the first audit under section 112b(h)(1)`, `the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit`.
-`section 112a(b) requires the Department of State to make the copy available` takes no date; s 112a(b) was added by the same amendment.
-The former text is not encoded, and no function refuses an earlier date (F-effective-2022).
-No expected value changed.
-
-**The note "Effective Date of 1974 Amendment" under s 105 (A4).**
-The substitution of "September 30" for "June 30" in s 105 was effective for Acts making appropriations for a fiscal year commencing on or after Oct. 1, 1976.
-`the title is the title section 105 prescribes for an appropriation Act` checks the current form for any year, including a year before 1977, for which the form said "June 30".
-The former form is not encoded, and no year is refused (F-105-fy).
-No expected value changed.
-
 ### 7.3 What was read
 
 The notes are those that follow the title and its sections in the OLRC release point Public Law 119-121, file `xml_usc01@119-121.zip` (42,240 bytes), sha256 `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`.
@@ -466,6 +489,6 @@ By kind they are: 75 miscellaneous, 13 amendments, 9 effective dates of amendmen
 A reader classified each of the 118 against the encoding: 6 touch what it decides, 71 concern law that it does not decide (mostly what "this Act" means inside a named Act, and duties it marks inert), and 41 have no effect.
 That classification is the reader's, and its report was not deposited.
 I read the 6, the notes under ss 7 and 112a, the notes to the title and the note under s 204 on positive law, and searched the others for "effective", "take effect", "not later than", "days after", "years after", "copies", "substituted" and "applicable"; that search found nothing beyond the 6, and I did not re-read the other notes in full.
-One of the 6 changed an answer: the note under s 112b, "References in Text" (B1).
-Five are decided or disclosed and changed no answer: the two notes under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1) and "Written Requests for Documents" (A2), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
+Four of the 6 changed an answer: the note under s 112b, "References in Text" (B1), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
+Two were decided not to change an answer and are disclosed: the two notes under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1) and "Written Requests for Documents" (A2).
 The other 112 do not touch what the encoding decides, on the reader's classification and the search above.
