@@ -8,16 +8,19 @@ The rules that take a year or a date apply the current text to earlier years.
 The earlier-year windows that the readers found are named in "Notes that change earlier years", and the old rule is not encoded there.
 The amendment histories were skimmed and not checked line by line, so other earlier years may differ too.
 
-## An exception to the repo guide: rules that rest on notes that are not deposited
+## An exception to the repo guide: rules that rest on notes that are not in the section text `usc07-ch51.txt`, which are deposited beside it
 
 `ENCODING-GUIDE.md` says to encode only from a deposited source and to deposit the notes an encoding relies on, beside the section text.
-That rule is not yet met here.
-Some rules and disclosures in this folder rest on notes under 7 U.S.C. 2012, 2012a, 2014, 2015, 2019, 2020, 2025, 2026 and 2031, and those notes are not in the deposited text; no file under `registers/` holds them.
+When this encoding was written, and when the notes were read, that rule was not met; it has been met since 2026-12-18.
+Some rules and disclosures in this folder rest on notes under 7 U.S.C. 2012, 2012a, 2014, 2015, 2019, 2020, 2025, 2026 and 2031, and those notes are not in the deposited text `usc07-ch51.txt` (in the comments of the modules, in this file and in the part notes under `notes/`, "not in the deposited text" and "the deposited text leaves out" mean not in that file).
+The sixteen notes they rest on or cite are deposited, on Meng's word FOOTLOOSE (2026-12-18), in `registers/source-bundle/usc07-ch51-notes-relied-on.txt`, with its metadata in `usc07-ch51-notes-relied-on.meta.json`.
+Two of the sixteen, the notes "Publicly Operated Community Health Centers" under ss 2012 and 2019 (Pub. L. 98-107 s 101(b)), are cited in fork F-N2 as the earlier version and are not relied on.
+The choice of those sixteen was Claude's, 2026-12-18, pending Meng's review; the other notes under the chapter were read and are not deposited.
 They were read from the OLRC release point Public Law 119-121 (`xml_usc07@119-121.zip`, sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`) and are quoted only in plain comments, in the forks and in this file.
-The sha256 is the `download_sha256` in `registers/source-bundle/usc07-ch51.meta.json`; this work did not recompute it.
-`srcrefs.py` checks a quotation against the deposited text only, so it cannot check them, and its "0 problems" says nothing about them.
-A reader who wants to check one has to look the note up in the release point.
-Depositing the notes is a deposit of third-party text, which is for Meng to decide; it was not decided here (Claude, 2026-12-18, held for Meng's review).
+The sha256 is the `download_sha256` in `registers/source-bundle/usc07-ch51.meta.json`; the archive was hashed again for the deposit of the notes (2026-12-18) and matched.
+`srcrefs.py` does not check them, because they are plain comments and no `-- src:` line quotes the notes file yet (a `-- src:usc07-ch51-notes-relied-on:N` line would be checked against it), so its "0 problems" says nothing about them.
+A reader who wants to check one finds it in the notes file, or in the release point.
+Each of the sixteen was checked against a fresh run of the repo's converter on the release point: every one is a verbatim run of its output.
 The rules and disclosures concerned, and the parts of rules that have no quoted source line, are listed in "Rules and disclosures with no quoted source line" below.
 This section is the full statement.
 `encoding.json` (`scope.intent`) states it again in full, and seven module headers and two seat banners in `snap-seat.l4` repeat it in a line each, with a pointer here.
@@ -70,10 +73,11 @@ That is true of the quotations of the deposited text only: the notes quoted in p
 
 The first deposit left the notes out.
 `usc07-ch51.txt` is a plain-text rendering that omits the editorial and statutory notes that follow each section, so the encoding was written without them; the notes can change who a rule applies to, when, or what figure it gives.
-On 2026-12-18 the notes under 7 U.S.C. 2011 to 2036c were read from the official US Code release point Public Law 119-121, in the file `xml_usc07@119-121.zip` (sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`, the `download_sha256` recorded in `registers/source-bundle/usc07-ch51.meta.json`; the readers worked from text taken from that file and this change did not hash it again).
+On 2026-12-18 the notes under 7 U.S.C. 2011 to 2036c were read from the official US Code release point Public Law 119-121, in the file `xml_usc07@119-121.zip` (sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`, the `download_sha256` recorded in `registers/source-bundle/usc07-ch51.meta.json`; the readers worked from text taken from that file, and the archive was hashed again for the deposit of the notes on 2026-12-18 and matched).
 There are 359 notes in 33 files: 92 under sections 2011 to 2014a, 147 under 2015 to 2024 and 120 under 2025 to 2036c (cross-headings that only divide the notes are not counted).
 Three readers went through them against the encoding, and the amendment-history notes were skimmed for effects on earlier or later periods and not checked line by line.
 Their reports are claims; each note behind a change below was checked against the note text and against the code before anything was changed.
+The sixteen notes that the changes and the past-window disclosures below rest on or cite are deposited, since 2026-12-18, in `registers/source-bundle/usc07-ch51-notes-relied-on.txt`; the others are not.
 
 **Five answers changed, on seven notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"; F-N2 also cites two notes that are not relied on, so the table names nine):
 
@@ -113,7 +117,7 @@ The note text is quoted in a plain comment of the module named, in its fork, and
   PW-4 rests on no note; it is a gap in the deposited text.
 - The assertions whose expected values changed or were added for the items above (`snap2-tests-2015p-s.l4`, `snap-cases-seat.l4`, `tests-independent.l4`, `snap4-tests-s2020-e-1.l4`, `snap6-tests-s2026.l4`, `snap6-tests-s2031.l4`, `snap1-tests-s2012a.l4`, `snap1-tests-s2019.l4`, `snap-definitions-tests.l4`).
 
-This list is of what rests on a note that is not deposited.
+This list is of what rests on a note that is not in `usc07-ch51.txt`.
 It does not say whether other rules lack a `-- src:` line for reasons that have nothing to do with notes, and that was not checked.
 
 ### Notes that change earlier years

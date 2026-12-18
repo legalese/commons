@@ -39,7 +39,11 @@ Deposited 2026-10-19 from the OLRC USLM XML at release point Public Law 119-121 
 
 - `registers/source-bundle/usc07-ch51.txt` -- 7 U.S.C. chapter 51 (ss 2011-2036d) = Food and Nutrition Act of 2008, entire chapter: SNAP definitions, eligible households, income and deductions, allotments (s 2017), work requirements (s 2015), certification, State administration. 34 sections, 540,642 characters.
 
-**Deliberately out**: nothing in 7 U.S.C. chapter 51 is omitted. Out of scope are the SNAP regulations (7 CFR parts 271-285), which fix many working details the Act leaves to the Secretary, and the State options each State elects.
+**Notes added 2026-12-18, on Meng's word FOOTLOOSE**: `registers/source-bundle/usc07-ch51-notes-relied-on.txt`, sixteen of the editorial and statutory notes that follow sections 2012, 2012a, 2014, 2015, 2019, 2020, 2025, 2026 and 2031, the ones the encoding in `encodings/legalese-sonnet-5.5/` rests on or cites (the other notes, which `usc07-ch51.txt` leaves out, are not deposited).
+They come from the same download (`xml_usc07@119-121.zip`, sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`, 4,469,550 bytes, downloaded again on 2026-12-17 and hashed), with the same terms as the text: no copyright, 17 U.S.C. 105; the terms were not re-read for this addition.
+Each note is printed as `../internal-revenue-code-of-1986/registers/source-bundle/uslm_section_to_text.py` prints it with its notes option; the deposit's metadata, with the checksums, is in `usc07-ch51-notes-relied-on.meta.json`.
+
+**Deliberately out**: nothing in the text of the sections of 7 U.S.C. chapter 51 is omitted (the notes after the sections are, except the sixteen above). Out of scope are the SNAP regulations (7 CFR parts 271-285), which fix many working details the Act leaves to the Secretary, and the State options each State elects.
 
 **Annually set figures** (official publications, not statute; key values recorded as sourced facts in `registers/annual-figures.json`):
 
