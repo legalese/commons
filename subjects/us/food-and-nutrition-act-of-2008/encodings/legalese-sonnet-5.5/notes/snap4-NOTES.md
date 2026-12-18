@@ -463,6 +463,20 @@ The words are: "Not later than 1 year after the date specified by the Secretary 
 R1 is `s 2036c(a) the date specified falls within the 180-day period beginning on February 7, 2014`.
 The period is spent; the fork matters only for a reader asking what the Secretary could lawfully specify.
 
+### F-N3. s 2020(e)(8), a note the deposited text leaves out: may the safeguards stop use by, or disclosure to, the Secretary of Defense to count households with members of the Armed Forces?
+
+The note is under 7 U.S.C. 2020, Pub. L. 114-92, div. A, title VI, s 605 (Nov. 25, 2015), not in the deposited text, read from the OLRC release point Public Law 119-121.
+Its operative words: the Secretary of Agriculture "shall ensure that any safeguards that prevent the use or disclosure of information obtained from applicant households shall not prevent the use of that information by, or the disclosure of that information to, the Secretary of Defense", for purposes of determining the number of applicant households that contain one or more members of a regular or reserve component of the Armed Forces.
+
+| reading | licensed by | outcome that differs |
+| --- | --- | --- |
+| R1 (taken): the paragraph (8) safeguards are among "any safeguards that prevent the use or disclosure of information obtained from applicant households", so the safeguards must not prohibit this use or disclosure | the note says "any safeguards", and paragraph (8) is the Act's own safeguard for that information | `s 2020(e)(8) the safeguards must prohibit the use or disclosure` answers `JUST FALSE` for this use (before the note was read it fell under "any other use or disclosure" and answered `JUST TRUE`) |
+| R2: the note reaches only safeguards other than paragraph (8), so this use is "any other use or disclosure" | the note is free-standing, not an amendment of section 2020 | the same use answers `JUST TRUE` |
+| R3: the note also requires the disclosure | "shall ensure" | not taken: the note says the safeguards "shall not prevent", it does not require anyone to disclose; the function says nothing about a duty to disclose |
+
+R1 is the new choice of `s 2020(e)(8) use by or disclosure to the Secretary of Defense to count applicant households with members of the Armed Forces`, tested in `snap4-tests-s2020-e-1.l4` and in `snap-cases-seat.l4`.
+Decided by Claude 2026-12-18, pending Meng's review.
+
 ## Jural relations (snap4)
 
 Hohfeld's correlatives: the holder's claim is the bearer's duty; the holder's privilege is the bearer's no-right; the holder's power is the bearer's liability; the holder's immunity is the bearer's disability.
