@@ -18,7 +18,9 @@ The sha256 is the `download_sha256` in `registers/source-bundle/usc07-ch51.meta.
 `srcrefs.py` checks a quotation against the deposited text only, so it cannot check them, and its "0 problems" says nothing about them.
 A reader who wants to check one has to look the note up in the release point.
 Depositing the notes is a deposit of third-party text, which is for Meng to decide; it was not decided here (Claude, 2026-12-18, held for Meng's review).
-The rules and disclosures concerned, and the parts of rules that have no quoted source line, are listed in "Rules and disclosures with no quoted source line" below; this is the one place the exception is stated, and the rest of this folder does not repeat it.
+The rules and disclosures concerned, and the parts of rules that have no quoted source line, are listed in "Rules and disclosures with no quoted source line" below.
+This section is the full statement.
+`encoding.json` (`scope.intent`) states it again in full, and seven module headers and two seat banners in `snap-seat.l4` repeat it in a line each, with a pointer here.
 
 ## How this folder was made
 
@@ -73,7 +75,7 @@ There are 359 notes in 33 files: 92 under sections 2011 to 2014a, 147 under 2015
 Three readers went through them against the encoding, and the amendment-history notes were skimmed for effects on earlier or later periods and not checked line by line.
 Their reports are claims; each note behind a change below was checked against the note text and against the code before anything was changed.
 
-**Five answers changed, on nine notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"):
+**Five answers changed, on seven notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"; F-N2 also cites two notes that are not relied on, so the table names nine):
 
 | fork | what changed | the notes (not in the deposited text; read from Public Law 119-121) |
 | --- | --- | --- |
@@ -101,6 +103,9 @@ The note text is quoted in a plain comment of the module named, in its fork, and
   Section 2012a's own text is deposited and quoted.
   The letters (h) and (m) rest on its "References in Text" note.
   The widening from a community health center to any publicly operated health center rests on the note under it for Pub. L. 104-299 s 4(c), read from the note text only.
+  The same widening applies to the input `the center is a publicly operated community health center` of `s 2012a the provision is also applicable to the center` (`snap1-s2012a.l4`), which has no quoted source line for it.
+  That input's name still says "community" although it now means any publicly operated health center; renaming an input is a code change and was not made.
+  The seat input `my center is a publicly operated community health center` and its `@desc` (`snap-seat.l4`) have the same widening and the same name.
 - `s 2020(e)(8)`, the choice that names use by or disclosure to the Secretary of Defense (`snap4-s2020-e-1.l4`) (F-N3).
 - `s 2026(c)`, the due-date branch and the shell for the Secretary's former duty (`snap6-s2026.l4`) (F-N4).
 - `s 2031(f)(2)`, the rule that answers `JUST TRUE` once the two Secretaries have been sent the report (`snap6-s2031.l4`) (F-N5).
@@ -128,6 +133,7 @@ The readers found PW-1 to PW-4 and the independent review found PW-5; the amendm
 - **PW-5, `s 2025(a) the share of administrative costs the Secretary is authorized to pay`** (`snap5-s2025-ab.l4`, and the amount function that uses it): one share for every fiscal year, the current text.
   The amendment history says that Pub. L. 103-66 s 13961(1) "struck out" the words "authorized to pay each State agency an amount not less than 75 per centum of the costs of State food stamp program investigations and prosecutions", and the note for s 13971(b)(2)(A) makes the amendments of s 13961 effective "with respect to calendar quarters beginning on or after April 1, 1994" (subject to subparagraph (B)).
   Before that, for such costs, subsection (a) said "not less than 75 per centum"; for fiscal year 1992 the encoding gives the share 0.50, so 500 for 1000 of such costs.
+  The notes do not say when the 75 per centum words were added, so how far back this window reaches is not known.
   Added after an independent review; whether the 75 per centum applied to costs that the 50 percent share also covers is not worked out here.
 
 **A current gap, not an earlier year (PW-4):** `s 2036a(d)(1) the Secretary's duty to reserve the funds for allocation to State agencies` (`snap6-s2036a.l4`) takes no fiscal year and holds for every year, while the amounts in the same paragraph are named only for fiscal years 2011 to 2025, and the encoding's date (9 October 2026) is in fiscal year 2027.
