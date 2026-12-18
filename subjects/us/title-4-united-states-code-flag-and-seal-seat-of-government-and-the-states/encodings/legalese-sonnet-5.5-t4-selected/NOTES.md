@@ -513,7 +513,7 @@ Seventeen assertions: thirteen proved, four refuted, none unknown.
 So a proof that stops proving does not fail the script, and a prover that reads more needs no change to it; compare the lines with this table.
 No proved verdict is vacuous: each proved implication says at how many points the premises held (22 of 44 sample points for both halves of obligation 1; 22, 12 and 9 of 64 for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and each premise of obligations 1, 3 and 4, run as `premise IMPLIES FALSE`, is refuted.
 Obligations 2 and 3 hold by construction as said above; obligations 1 and 4 do not.
-No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s, and `l4 prove` does not read `MAYBE`); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
+No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s, which `l4 prove` does not read, and the function that gives the end date also has `REFUSE` arms); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
 Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, which keeps them inside what `l4 prove` reads (it refuses day numbers, and so `Date` and `YMD`); the same properties are also tested in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
 
 ## 9. Defaults of the guide departed from

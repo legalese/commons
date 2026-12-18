@@ -257,7 +257,7 @@ What each line is:
 - The two ground witnesses (lines 28 and 29) are decided by the evaluator and say the same things at 31 December 1982: covered by none as written, by exactly one if 1983.
   They are evidence for one date, not a proof for all dates.
 
-The two proofs hold over every date of the Gregorian calendar, of the comparisons as `c6038-a.l4` writes them.
+The two proofs are z3's, relative to the fragment `l4 prove` reads: they hold over every date of the Gregorian calendar, of the comparisons as `c6038-a.l4` writes them.
 They say nothing about which year the text of (a)(3) means: that is fork F1.
 No date has been rewritten as a number to get a proof.
 
