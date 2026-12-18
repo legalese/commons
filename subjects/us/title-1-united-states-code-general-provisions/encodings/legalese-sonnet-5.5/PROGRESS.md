@@ -7,7 +7,7 @@ After a compaction: re-read this file, NOTES.md and `../../registers/source-bund
 
 - Started 2026-10-21. Target compiler: `unstable` (the brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD`, `@lang en`; on 2026-10-21 `main` was recorded as rejecting all four; on 2026-12-18 main build 1.7.117 (d5d1d05) reads all 13 modules with the same counts as the unstable build, and the target is not changed). Run `check.sh` with `L4_TARGET=unstable`.
 - L4_BIN = ~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4, sha256 2d912dd2a61ba36b3fb8c1e02dcbd445ba1143c3b8ecb931462c01050cd607d7 (matches the brief).
-- Source: ../../registers/source-bundle/usc01.txt, 39 sections, no schedules, no tables, no repealed or blank sections.
+- Source: ../../registers/source-bundle/usc01.txt, 39 sections, no schedules, no tables, no repealed or blank sections. The notes the rules of ss 105, 112a(b) and 112b rest on are not in it (NOTES.md, top).
 - Finished 2026-10-21; re-run 2026-12-18 after the notes fix (NOTES.md section 7). Eight rule modules, five test files, check.sh (target unstable: 13 modules, 0 errors, 518 satisfied, 0 failed, 0 refused; 462 satisfied on 2026-10-21) and the strict source-locator gate (102 quotation lines, 130 locators, 0 problems) are green. NOTES.md, encoding.json and SOURCE-LICENSE.md are written and `_probe/` is deleted.
 
 ## Finding that shapes everything

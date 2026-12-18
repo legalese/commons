@@ -11,6 +11,15 @@ They give the current text only for a period that starts on 2023-09-19 or later.
 The s 112a(b) function takes no date and never refuses, and the dateless functions of s 112b state the section as amended in 2022.
 The notes under s 211 are disclosed and not applied (F-211-money, F-211-request).
 
+**Some rules and disclosures rest on notes that are not in the deposited text.**
+The rules and disclosures for 1 U.S.C. 105, 112a(b), 112b and 211 rest on notes that are not in the deposited text `usc01.txt`.
+They were read from the OLRC release point Public Law 119-121, file `xml_usc01@119-121.zip`, sha256 `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`.
+They are quoted by their operative words in the comments of the modules and in this file, and `srcrefs.py` cannot check them.
+The cut-offs they give (the year 1977 in s 105, and the days 2022-12-23 and 2023-09-19 in s 112b) have no `-- src:N` quotation line, because their source is not in the deposited text.
+`ENCODING-GUIDE.md` says to encode from a deposited source and to deposit the notes relied on as a separate file beside the section text; that rule is not yet met.
+No file was added under `registers/`, because a deposit of third-party text needs Meng's word.
+Section 7 says which notes were read.
+
 **Target compiler: `unstable`.**
 The brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD` and `@lang en`, which `main` rejects; so `check.sh` was run with `L4_TARGET=unstable`, and the main step was skipped (the script says so).
 The `l4` binary has no `--version` flag; it is `~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4`, sha256 `2d912dd2a61ba36b3fb8c1e02dcbd445ba1143c3b8ecb931462c01050cd607d7`.
@@ -28,7 +37,7 @@ Every `-- src:N | ...` line in the modules is a verbatim slice of line N of that
 
 ### The finding that shapes the row
 
-Title 1 has no rule on any of the following, and the six must-encode time items are therefore named refusals rather than computations:
+The deposited text of Title 1 has no rule on any of the following, and the six must-encode time items are therefore named refusals rather than computations:
 
 - how a period of days, weeks, months or years is counted from a day or after an event;
 - what happens when the last day of a period is a day of rest, recess or holiday;
@@ -36,10 +45,11 @@ Title 1 has no rule on any of the following, and the six must-encode time items 
 - when a document is treated as served or a notice as given;
 - what "day", "week", "month", "year", "calendar year", "session" or "forthwith" mean.
 
-How this was established: the text was searched for `holiday`, `Sunday`, `Saturday`, `recess`, `hour` (no line at all), and for `deemed`, `commence`, `effective`, `in force`, `takes effect`, `serve`, `notice`, `forthwith`, `calendar year`, `session`, `repeal`, `revive`, `reenact` (every hit was read).
+How this was established: the deposited text was searched for `holiday`, `Sunday`, `Saturday`, `recess`, `hour` (no line at all), and for `deemed`, `commence`, `effective`, `in force`, `takes effect`, `serve`, `notice`, `forthwith`, `calendar year`, `session`, `repeal`, `revive`, `reenact` (every hit was read).
 `deemed` is s 5 (successors and assigns), not service; `notice` is s 106b (official notice of an amendment), not a notice to a party; `commence` is s 110 ("may be commenced") and s 204 (the commencement of a session); `in force` is ss 109, 111 and 204 and none of them says when anything comes into force; `reenact` is s 203 (bills to codify and reenact the District of Columbia laws), not a rule on repeal and re-enactment; `serve` is "preserve", "serve concurrently" and "who serves at the Department of State".
 Title 1 does state a few periods in its own operative sections: s 106 (the last six days of a session), s 204 (the day preceding the commencement of a session), s 112b and s 202(c) ("N days after", "N years after").
 Those are read in the ordinary sense, in Part B of `us-interpretation-time.l4`, and every one of them is a labelled fork (F-after).
+The notes that were not in that text were read afterwards for dates and figures that change an answer, and not searched for these rules (section 7.3).
 
 ### The modules
 
