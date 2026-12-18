@@ -264,7 +264,7 @@ No date has been rewritten as a number to get a proof.
 ## Departures from the commons guide, ordered by the brief
 
 The commons guide (section 5) says to write `Date day month year`, and to use no `REFUSE`, `#ASSERT REFUSED` or `BECAUSE`, so that the stable binary reads the file.
-The brief for this encoding sets both aside: dates are built with `DATE_FROM_DMY` (`l4 prove` cannot reason about `Date` or `YMD`), and `REFUSE` and `#ASSERT REFUSED ... BECAUSE` are used (build 109 reads them, build 98 does not).
+The brief for this encoding sets both aside: dates are built with `DATE_FROM_DMY` (when the brief was written, `l4 prove` could not reason about `Date` or `YMD`; the `l4` of prerelease `unstable-20261218-cd9a20f` (l4-ide commit `cd9a20f80`, which added day-number support in legalese/l4-ide#1110) can), and `REFUSE` and `#ASSERT REFUSED ... BECAUSE` are used (build 109 reads them, build 98 does not).
 The `BECAUSE` of an `#ASSERT REFUSED` is on the line after it, indented, which is the one continuation `l4` allows.
 Nothing in this encoding uses `ASSUME`, `TYPICALLY`, `SUBJECT TO` or `BUT WITH` (the last is not read by `main`).
 

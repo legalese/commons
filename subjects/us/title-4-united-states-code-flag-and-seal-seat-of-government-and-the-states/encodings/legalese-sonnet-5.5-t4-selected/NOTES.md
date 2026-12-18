@@ -514,12 +514,14 @@ So a proof that stops proving does not fail the script, and a prover that reads 
 No proved verdict is vacuous: each proved implication says at how many points the premises held (22 of 44 sample points for both halves of obligation 1; 22, 12 and 9 of 64 for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and each premise of obligations 1, 3 and 4, run as `premise IMPLIES FALSE`, is refuted.
 Obligations 2 and 3 hold by construction as said above; obligations 1 and 4 do not.
 No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s, which `l4 prove` does not read, and the function that gives the end date also has `REFUSE` arms); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
-Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, which keeps them inside what `l4 prove` reads (it refuses day numbers, and so `Date` and `YMD`); the same properties are also tested in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
+Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, which needs no day number.
+The same properties are also tested in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
+The `l4` of prerelease `unstable-20261218-cd9a20f` (l4-ide commit `cd9a20f80`, which added day-number support in legalese/l4-ide#1110) reads day numbers, `Date` and `YMD` too; an `l4` built from the source of that commit gives the verdicts and reasons recorded in this section, with z3 4.16.0.
 
 ## 9. Defaults of the guide departed from
 
 - **`REFUSE`, `#ASSERT REFUSED`, `BECAUSE`** (guide, section 5, which says to avoid them for the stable binary): used, because the brief's target is `main` build 109 or later, which reads them, and the brief asks for refusals.
-- **Dates**: `DATE_FROM_DMY`, not `Date day month year` (guide section 5), because the brief says so (`YMD` and `Date` cannot be reasoned about by `l4 prove`).
+- **Dates**: `DATE_FROM_DMY`, not `Date day month year` (guide section 5), because the brief says so: when it was written, `l4 prove` could not reason about `YMD` or `Date`; the `l4` of prerelease `unstable-20261218-cd9a20f` (l4-ide commit `cd9a20f80`, which added day-number support in legalese/l4-ide#1110) can.
 - **A seat layer as a separate module of plain inputs**: not done; see section 1. The questions take records.
 - **`NOT`**: every `NOT` is bracketed.
 - **Each `#ASSERT` on one line**: yes, except that `#ASSERT REFUSED ... BECAUSE` puts the message on the next line, which the language allows. The proofs file puts each premise in a helper rule so that each directive is one line.
