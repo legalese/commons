@@ -3,7 +3,7 @@
 STATUS: draft. No domain expert has read this encoding against the statute.
 The row is the work of one Sonnet 5.5 agent working alone from the brief in `BRIEF.md`.
 Written 2026-10-21 against release point Public Law 119-121.
-Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and two answers changed; see section 7.
+Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and one answer changed; see section 7.
 
 **Target compiler: `unstable`.**
 The brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD` and `@lang en`, which `main` rejects; so `check.sh` was run with `L4_TARGET=unstable`, and the main step was skipped (the script says so).
@@ -105,7 +105,7 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 208 | Delegation of function of Committee on the Judiciary to other agencies; printing, and so forth, under direction of Joint Committee on Printing | src:260 | encoded | us-ch3-codes.l4: which functions may be vested in another agency by concurrent resolution (201, 202, 204 to 207), and the proviso on the Joint Committee on Printing; fork F-208. |
 | s 209 | Copies of Supplements to Code of Laws of United States and of District of Columbia Code and Supplements; conclusive evidence of original | src:264 | encoded | us-evidence-of-law.l4: a printed copy bearing the imprint is conclusive evidence of the original. |
 | s 210 | Distribution of Supplements to Code of Laws of United States and of District of Columbia Code and Supplements; slip and pamphlet copies | src:268 | encoded | us-ch3-codes.l4: the proviso (slip and pamphlet copies need not be printed). The first limb (distribution by the Superintendent of Documents in the manner of the Statutes at Large) is INERT. |
-| s 211 | Copies to Members of Congress | src:272 | encoded | us-ch3-codes.l4: the number of copies of a publication (ten per Member, ten times the Judiciary Committee members, one per committee); for the District of Columbia Code and its supplements the Member's ten go only to a Member who requested them in writing, from the note under s 211 (F-211-request, section 7.1). |
+| s 211 | Copies to Members of Congress | src:272 | encoded | us-ch3-codes.l4: the number of copies of each publication (ten per Member, ten times the Judiciary Committee members, one per committee). Two notes under s 211, one limiting what the printing appropriations pay for and one on a written request, are disclosed and not applied (F-211-money, F-211-request, section 7.2). |
 | s 212 | Additional distribution at each new Congress | src:276 | encoded | us-ch3-codes.l4: entitlement of a Senator or Representative to one copy, on written application and certification; fork F-212. |
 | s 213 | Appropriation for preparing and editing supplements | src:280 | encoded | us-ch3-codes.l4: $6,500 annually authorised for the purposes of ss 202 and 203; for any other purpose, a named refusal. |
 
@@ -291,35 +291,41 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 - Not taken (ii): accept the "June 30" form for a year before 1977.
   That would state the former s 105, of which the deposited text and the notes give only the one substitution, and the note does not say what else the former section said.
 
-**F-211-money** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the note under s 211, "Limitation on Copies of New Editions for House of Representatives", change how many copies s 211 requires?
+**F-211-money** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) Does the note under s 211, "Limitation on Copies of New Editions for House of Representatives", change how many copies s 211 requires?
 - Source: the note under s 211 (Pub. L. 92-342, section 101, July 10, 1972; not in the deposited text; read from the OLRC release point Public Law 119-121).
   It says "appropriations for authorized printing and binding for the Congress shall not be available under the authority of the Act of July 30, 1947 (1 U.S.C. 211)" for "more than two copies of new editions of the Code of Laws of the United States and of the Code of the District of Columbia for each Member of the House of Representatives".
 - Taken: it does not change what s 211 requires, so the figure stays ten for each Member.
-  The words are about what the printing appropriations are "available" for, and say nothing about what s 211 requires; s 211 as printed still says "ten copies of each for each Member".
+  The reason is that a note which limits appropriations does not say what s 211 requires.
+  Title 1 is positive law (the title note "Positive Law; Citation"), so a later Act that does not reword s 211 can only appear as a note, and the section's source credit shows no amendment since 1947 (`usc01.txt` line 274: "(July 30, 1947, ch. 388, 61 Stat. 640.)").
+  So the printed text of s 211 is no evidence either way, and the decision does not rest on it.
   The note reaches only new editions, only Members of the House, and only the money available under the authority of s 211.
   Of the publications s 211 lists, the new edition that can be meant is the District of Columbia Code, because the Code of Laws of the United States is not listed there except through its supplements.
   The function's comment says so, and a caller who asks what the appropriations pay for, for a new edition and a Member of the House, is asking a question the function does not answer: the note's figure is two.
-- Not taken: the note caps the copies at two for each Member of the House for a new edition.
+- Not taken (i): the note caps the copies at two for each Member of the House for a new edition.
   That reading would add two inputs (the number of Representatives, and whether the publication is a new edition) and cap the Members' term at 2 for those copies, so 435 Representatives would drop from 4350 copies to 870.
   It reads a limit on appropriations as an amendment of the section that authorizes the printing.
   The word "Hereafter" makes the limit last beyond one year; it does not say that s 211 is amended.
   It is the reading to adopt if a later law shows the cap was meant to bind the number printed, and the note does not say that.
+- Not taken (ii): apply both notes under s 211, the cap of two for new editions as well as the written request (F-211-request).
+  That answers what is furnished to a Member, and not what s 211 requires; it is a ruling on what the function answers, and it is Meng's.
 - Not checked: whether a later law changed Pub. L. 92-342, section 101.
 
-**F-211-request** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the written request that the note under s 211 mentions condition the ten copies for each Member?
+**F-211-request** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) Does the note under s 211, "Written Requests for Documents", change how many copies s 211 requires?
 - Source: the note under s 211, "Written Requests for Documents" (not in the deposited text; read from the OLRC release point Public Law 119-121).
   It says copies of the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801, set out under section 1317 of Title 44.
   It is the editors' one-line summary, and section 801 itself was not read; Title 44 is not in this encoding's batch.
-- Taken: a condition on the copies for each Member of the District of Columbia Code and its supplements.
-  The Member's ten copies go only to a Member who has so requested, and the caller gives the number of such Members.
-  The copies for the Judiciary Committees and for each committee are not conditioned, because they are not copies for "Senators or Representatives".
+- Taken: disclosed, not applied, for the same reason as F-211-money.
+  A note that limits what is available does not say what s 211 requires, and this one is a one-line summary of a provision that was not read.
+  The function keeps ten copies for each Member, and its comment says what the note says.
   s 212 already requires a written application (`the person has applied in writing`) and is unchanged.
-- Not taken (i): the note limits money and not the copies, as the note on new editions does (F-211-money), so s 211 stays at ten per Member.
-  Section 801 is unread, so this reading cannot be ruled out; adopting it removes the condition from one line of the function.
-- Not taken (ii): "Supplements" includes the supplements to the Code of Laws of the United States, so the condition applies to every publication s 211 lists.
-  The note's words are "District of Columbia Code and Supplements", which the encoding reads as the supplements to that Code.
-- Not taken (iii): the request is a fact about each Member, a list of Members, and not a count.
-  The function takes counts for every other group of Members and committees, so it takes a count here.
+- Not taken (i): apply the note, so that the ten copies of the District of Columbia Code and its supplements go only to a Member who has asked in writing.
+  Read beside F-211-money it gives answers that fit neither question: a Member who has not asked gets none, a Member who has asked gets ten although the cap of F-211-money would give two for a new edition, and how many copies a request brings is a question for section 801.
+- Not taken (ii): apply both notes under s 211, the cap of two for new editions as well as the written request.
+  That answers what is furnished to a Member and not what s 211 requires, so it is a ruling on what the function answers, and it is Meng's.
+  It would need the number of Representatives, whether the publication is a new edition and the number of Members who asked, and where section 801 would decide, namely what a request brings and whether "Supplements" includes the supplements to the Code of Laws of the United States, the answer would be NOTHING until section 801 is read.
+- Not checked: section 801.
+  A reviewer's web search, which returned summaries and not the page text, and which I did not repeat, reports that the sibling provision of the next year's Legislative Branch Appropriation Act, Pub. L. 94-440, section 801, is worded as a limit on the appropriations for the automatic distribution of copies to Senators and Representatives.
+  So section 801 may be a limit on appropriations like the cap; that is PLAUSIBLE only.
 
 ## 4. Answer table, worked cases
 
@@ -355,7 +361,7 @@ module                                    errors satisfied  failed  refused  exp
 tests-112b.l4                                  0        75       0        0         0
 tests-ch1.l4                                   0        85       0        0         0
 tests-ch2.l4                                   0       158       0        0         0
-tests-ch3.l4                                   0        60       0        0         0
+tests-ch3.l4                                   0        53       0        0         0
 tests-time.l4                                  0        93       0        0         0
 us-ch1-construction.l4                         0         0       0        0         0
 us-ch2-forms-of-acts.l4                        0         0       0        0         0
@@ -365,7 +371,7 @@ us-ch3-codes.l4                                0         0       0        0     
 us-evidence-of-law.l4                          0         0       0        0         0
 us-interpretation-time.l4                      0         0       0        0         0
 us-nouns.l4                                    0         0       0        0         0
-TOTAL (13 modules)                             0       471       0        0
+TOTAL (13 modules)                             0       464       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
@@ -374,15 +380,14 @@ A failed assertion is also an error, and a refused plain `#ASSERT` is red.
 `l4 run` prints every assertion result twice, so a grep over the raw output gives double these numbers.
 There are no expectations meant to fail: the `expected` column is 0 everywhere, and no file holds a deliberately red assertion.
 
-Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 128 locators, 0 problems`.
+Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 127 locators, 0 problems`.
 
 Positive control (2026-10-21): on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
 So the harness does detect a failing equality, a failing truth value and a wrong refusal message. The copy was deleted.
 
-The 462 satisfied assertions of 2026-10-21 became 471: `tests-112b.l4` 73 to 75 (section 7.1, B1) and `tests-ch3.l4` 53 to 60 (section 7.1, A2).
-The 128th locator is the one on the refusal function added for A2.
-The same 13 files give the same 471 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
-Mutation checks (2026-12-18), each on a throwaway copy with one rule reverted: with the date of enactment set back to 2023-06-15, 4 of the 75 assertions in `tests-112b.l4` fail; with the request ignored for the District of Columbia Code, 2 of the 60 in `tests-ch3.l4` fail; with the request applied to every publication, 4 fail; with the refusal for more requests than Members removed, 1 fails.
+The 462 satisfied assertions of 2026-10-21 became 464: `tests-112b.l4` 73 to 75 (section 7.1, B1); `tests-ch3.l4` is unchanged at 53.
+The same 13 files give the same 464 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
+Mutation check (2026-12-18), on a throwaway copy with the rule reverted: with the date of enactment set back to 2023-06-15, 4 of the 75 assertions in `tests-112b.l4` fail.
 
 ## 6. Open questions for a domain expert
 
@@ -424,22 +429,18 @@ Each expected value in `tests-112b.l4` that changed, the old test having taken 2
 
 The assertions on `section 112b does not require the provision of the implementing material` keep their arguments and their values; only the name of the second input changed.
 
-**The note under s 211, "Written Requests for Documents" (A2).**
-It says the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801.
-The note is the editors' one-line summary, and section 801 itself was not read.
-For the District of Columbia Code and its supplements, the ten copies for each Member now go only to a Member who requested them in writing (F-211-request).
-The function was `the number of copies of each publication that section 211 requires, in addition to the quotas of section 210`.
-It is now `the number of copies of a publication that section 211 requires, in addition to the quotas of section 210`, because the figure now depends on the publication, and it takes two more inputs: whether the publication is the District of Columbia Code or a supplement to it, and the number of Members who requested it in writing.
-It refuses when more Members requested than there are Members, and reads the number of requests only for those publications.
-Expected values in `tests-ch3.l4`: the three old assertions keep their values (1215, 143 and 0) and now say that the publication is not the District of Columbia Code; for the District of Columbia Code with every Member requesting, the figure is the old one.
-No existing expected value changed.
-
 ### 7.2 Notes decided not to change an answer, and notes disclosed only
 
 **The note under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1).**
 The note limits what the printing appropriations are available for: "more than two copies of new editions" of the two codes "for each Member of the House of Representatives".
 It was read as a limit on money and not as a change of what s 211 requires, so the figure of ten copies for each Member is unchanged and no expected value moved.
 The decision and the reading not taken are in F-211-money, and the function's comment says so.
+
+**The note under s 211, "Written Requests for Documents" (A2).**
+The note says copies of the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801.
+It is the editors' one-line summary, and section 801 itself was not read.
+It was read as the cap was, as a note that does not say what s 211 requires, so the figure of ten copies for each Member is unchanged and no expected value moved.
+The decision and the readings not taken are in F-211-request, and the function's comment says so.
 
 **The notes "Effective Date of 2022 Amendment" under s 112a and s 112b (A3).**
 The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
@@ -465,6 +466,6 @@ By kind they are: 75 miscellaneous, 13 amendments, 9 effective dates of amendmen
 A reader classified each of the 118 against the encoding: 6 touch what it decides, 71 concern law that it does not decide (mostly what "this Act" means inside a named Act, and duties it marks inert), and 41 have no effect.
 That classification is the reader's, and its report was not deposited.
 I read the 6, the notes under ss 7 and 112a, the notes to the title and the note under s 204 on positive law, and searched the others for "effective", "take effect", "not later than", "days after", "years after", "copies", "substituted" and "applicable"; that search found nothing beyond the 6, and I did not re-read the other notes in full.
-Two of the 6 changed an answer: the note under s 112b, "References in Text" (B1), and the note under s 211, "Written Requests for Documents" (A2).
-Four are decided or disclosed and changed no answer: the note under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
+One of the 6 changed an answer: the note under s 112b, "References in Text" (B1).
+Five are decided or disclosed and changed no answer: the two notes under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1) and "Written Requests for Documents" (A2), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
 The other 112 do not touch what the encoding decides, on the reader's classification and the search above.

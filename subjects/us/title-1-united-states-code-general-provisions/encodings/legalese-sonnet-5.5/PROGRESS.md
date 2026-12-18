@@ -8,7 +8,7 @@ After a compaction: re-read this file, NOTES.md and `../../registers/source-bund
 - Started 2026-10-21. Target compiler: `unstable` (the brief requires `REFUSE`, `#ASSERT REFUSED`, `YMD`, `@lang en`; `main` rejects all four). Run `check.sh` with `L4_TARGET=unstable`.
 - L4_BIN = ~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4, sha256 2d912dd2a61ba36b3fb8c1e02dcbd445ba1143c3b8ecb931462c01050cd607d7 (matches the brief).
 - Source: ../../registers/source-bundle/usc01.txt, 39 sections, no schedules, no tables, no repealed or blank sections.
-- Finished 2026-10-21. Eight rule modules, five test files, check.sh (target unstable: 13 modules, 0 errors, 462 satisfied, 0 failed, 0 refused) and the strict source-locator gate (102 quotation lines, 127 locators, 0 problems) are green. NOTES.md, encoding.json and SOURCE-LICENSE.md are written and `_probe/` is deleted.
+- Finished 2026-10-21; re-run 2026-12-18 after the notes fix (NOTES.md section 7). Eight rule modules, five test files, check.sh (target unstable: 13 modules, 0 errors, 464 satisfied, 0 failed, 0 refused; 462 satisfied on 2026-10-21) and the strict source-locator gate (102 quotation lines, 127 locators, 0 problems) are green. NOTES.md, encoding.json and SOURCE-LICENSE.md are written and `_probe/` is deleted.
 
 ## Finding that shapes everything
 
