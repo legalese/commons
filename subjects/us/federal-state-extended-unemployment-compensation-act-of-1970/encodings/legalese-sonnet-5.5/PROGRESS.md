@@ -2,6 +2,8 @@
 
 Re-read this file, NOTES.md and the text after any compaction, not a summary.
 
+This file is the agent's own run log, as of the deposit of 2026-10-24: the counts below (19 modules; 111, 113 and 99 assertions in three files; 456 in all) are those of that run and are not kept up to date. The current counts are in NOTES.md.
+
 ## Status (all written, all run)
 
 1. `euca-nouns.l4` types only (DECLARE and nothing else). Written, `l4 run` clean.
