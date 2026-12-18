@@ -11,7 +11,7 @@ Nothing here is verified against the official text, and no lawyer has read it.
 It is not the official text.
 Its own header says it keeps the section text, tables and source credits and omits the editorial and statutory notes.
 Title 7 is not positive law, so the Statutes at Large remain the legal evidence (the same header says so).
-Because the notes are omitted, a cross-reference that says "See References in Text note below" points at nothing in this file (line 137, s 2012a, in snap1's range).
+Because the notes are omitted, a cross-reference that says "See References in Text note below" points at nothing in this file (line 137, s 2012a, in snap1's range). (The note was read on 2026-12-18: see NOTES.md, "The notes the first deposit left out".)
 `fna-snap-cola-fy2027.txt` (the USDA's fiscal-year 2027 cost-of-living page) is input data, not statute.
 No quotation in the `.l4` files was typed: every `-- src:` line was copied from the raw file by `tools/expand-quotes.py`, and `srcrefs.py check --refs` compares each one back to the file.
 
@@ -361,7 +361,7 @@ I also did not use `YMD` (dates are `Date day month year`), `WAIT UNTIL`, or `TY
 
 ## Limits of this encoding
 
-- The text is a converter's rendering; no editorial or statutory note was available. The footnote in s 2012a ("See References in Text note below") cannot be followed, and its letters "(f) and (i)" of section 2012 do not match today's (f) (certification period) and (i) (EBT card). This is snap1's to record.
+- The text is a converter's rendering; no editorial or statutory note was available. The footnote in s 2012a ("See References in Text note below") cannot be followed, and its letters "(f) and (i)" of section 2012 do not match today's (f) (certification period) and (i) (EBT card). This is snap1's to record. (Read on 2026-12-18: the letters are today's (h) and (m); fork F-N2 in notes/snap1-NOTES.md.)
 - Borrowed terms are facts the caller states: title 38 ratings, title XIX assistance, section 221(i) of the Social Security Act, the Railroad Retirement Act, 25 U.S.C. 5304, the Public Health Service Act part B. Nothing here defines them.
 - `s 2012(o)(1)` ends with "as determined by visual inspection, sales records, purchase records, counting of stockkeeping units, or other inventory or accounting recordkeeping methods that are customary or reasonable in the retail food industry". That names how the sales share is found, and is not modelled: the caller states the share as a number (a fraction, 0.5 is 50 percent).
 - `s 2012(c)` (2): the parenthetical about a person who was a household member before entering a hospital or nursing home is an example of whose care counts, so it adds no field.

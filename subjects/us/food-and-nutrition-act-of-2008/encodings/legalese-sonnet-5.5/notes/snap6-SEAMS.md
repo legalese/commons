@@ -110,7 +110,7 @@ Cross-references from outside snap6's ranges to snap6's sections, read in the te
 | `s 2026(c) the measures shall cover the impact` | `s 2026 impact the measures cover` | MAYBE BOOLEAN | s 2026 |
 | `s 2026(c) the Secretary's duty to implement pilot programs to measure nutritional status` | - | regulative rule | s 2026 |
 | `s 2026(c) the locations of the pilot programs are selected as the text requires` | BOOLEAN, BOOLEAN | MAYBE BOOLEAN | s 2026 |
-| `s 2026(c) the Secretary's duty to report on the progress of the pilot programs` | - | regulative rule | s 2026 |
+| `s 2026(c) the Secretary's former duty to report on the progress of the pilot programs (ended 15 May 2000)` | - | ended duty, `FULFILLED` from the start (fork F-N4) | s 2026 |
 | `s 2026(c) the date by which the progress report for the year is due` | NUMBER | MAYBE DATE | s 2026 |
 | `s 2026(c) the Secretary submitted the progress report for the year in time` | NUMBER, MAYBE DATE, DATE | MAYBE BOOLEAN | s 2026 |
 | `s 2026(d)(1)(B) the State is eligible to carry out an employment initiatives program` | NUMBER, NUMBER | MAYBE BOOLEAN | s 2026 |

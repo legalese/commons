@@ -4,7 +4,9 @@ Status: draft. No lawyer or other domain expert has read this encoding against t
 Written 2026-11-04 by Sonnet 5.5 agents (`claude-sonnet-5-5`) working in parallel on the stable `l4` 1.6.98, and merged by the lead agent of the session that ran them.
 Target dialect: `main`; every module also runs on the main build 1.6.108 with the same four counts.
 The notes that follow each section were left out of the first deposit and were read on 2026-12-18; see "The notes the first deposit left out" below, which lists the five answers they changed.
-The rules that take a year or a date apply the current text to earlier years; where a note shows that an earlier year differed, the window is named in "Notes that change earlier years" and the old rule is not encoded.
+The rules that take a year or a date apply the current text to earlier years.
+The earlier-year windows that the readers found are named in "Notes that change earlier years", and the old rule is not encoded there.
+The amendment histories were skimmed and not checked line by line, so other earlier years may differ too.
 
 ## How this folder was made
 
@@ -58,12 +60,12 @@ There are 359 notes in 33 files: 92 under sections 2011 to 2014a, 147 under 2015
 Three readers went through them against the encoding, and the amendment-history notes were skimmed for effects on earlier or later periods and not checked line by line.
 Their reports are claims; each note behind a change below was checked against the note text and against the code before anything was changed.
 
-**Five answers changed, on eight notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"):
+**Five answers changed, on nine notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"):
 
 | fork | what changed | the notes (not in the deposited text; read from Public Law 119-121) |
 | --- | --- | --- |
-| F-N1 (`notes/snap2-NOTES.md`) | `s 2015(r)(1)` answers `JUST FALSE` for a conviction for conduct on or before 7 February 2014; a new input on the rule and on the exported seat question; subsection (k) is untouched | "Effective Date of 2014 Amendment" under s 2014 and "Effective Date of 2014 Amendments" under s 2015 (Pub. L. 113-79, title IV, s 4008(c)) |
-| F-N2 (`notes/snap1-NOTES.md`) | a publicly operated community health center is within `s 2012(h)`, `s 2012(m)(5)(E)` and `s 2019`; `s 2012a` answers `JUST TRUE` for (h) and (m); fork F-A1 is closed | "Publicly Operated Community Health Centers" under s 2012 (Pub. L. 98-107, s 101(b)) and under s 2019, and "References in Text" under s 2012a |
+| F-N1 (`notes/snap2-NOTES.md`) | `s 2015(r)(1)` answers `JUST FALSE` for a conviction for conduct on or before 7 February 2014; a new input on the rule and on the exported seat question, which now takes ten inputs, so a client that calls it with nine breaks; subsection (k) is untouched | "Effective Date of 2014 Amendment" under s 2014 and "Effective Date of 2014 Amendments" under s 2015 (Pub. L. 113-79, title IV, s 4008(c)) |
+| F-N2 (`notes/snap1-NOTES.md`) | a publicly operated health center is within `s 2012(h)`, `s 2012(m)(5)(E)` and `s 2019`; `s 2012a` answers `JUST TRUE` for (h) and (m); fork F-A1 is closed | s 2012a is in the deposited text; its "References in Text" note settles the letters, and "Reference to Community, Migrant, Public Housing, or Homeless Health Center Considered Reference to Health Center" (Pub. L. 104-299, s 4(c), read from the note text only) widens the class; "Publicly Operated Community Health Centers" under s 2012 and under s 2019 (Pub. L. 98-107, s 101(b), the 1983 rider) is the earlier, possibly fiscal-year-1984-only version and is not relied on |
 | F-N3 (`notes/snap4-NOTES.md`) | `s 2020(e)(8)`: the safeguards must not prevent use by, or disclosure to, the Secretary of Defense to count applicant households with members of the Armed Forces | "Availability of Information Under the Food and Nutrition Act of 2008" under s 2020 (Pub. L. 114-92, div. A, title VI, s 605) |
 | F-N4 (`notes/snap6-NOTES.md`) | `s 2026(c)`: the annual progress reports ended on 15 May 2000; the due date answers `NOTHING` from 2000 and the duty is `FULFILLED` from the start | "Termination of Reporting Requirements" under s 2026 (Pub. L. 104-66, s 3003) |
 | F-N5 (`notes/snap6-NOTES.md`) | `s 2031(f)(2)`: the committee limb of the audit report ended on 15 May 2000; what is still owed has been sent once the two Secretaries have it | "Termination of Reporting Requirements" under s 2031 (Pub. L. 104-66, s 3003) |
@@ -80,15 +82,23 @@ Only the 359 notes under the sections of this chapter were read; the notes under
 
 These are windows in the past: the encoding applies the current text to a date or year inside the window, the old rule is not encoded, and the function comment says so.
 They are disclosed, not fixed.
+The readers found PW-1 to PW-4 and the independent review found PW-5; the amendment histories were not checked line by line, so the list is not complete.
 
 - **PW-1, `s 2025(h)(1)(A) the last day the funds remain available`** (`snap5-s2025-gh.l4`): it adds 24 months to any date.
   The notes show a shorter or different period before 7 February 2014: "until expended" before Pub. L. 110-246 s 4122 (effective 1 October 2008), "15 months" from then until Pub. L. 113-79 s 4022(a)(1)(A) substituted "24 months" (applicable beginning 7 February 2014); and funds for a fiscal year before 2002 were "rescinded on the date of enactment" (13 May 2002) "unless obligated by a State agency before that date" (Pub. L. 107-171 s 4121(b)).
 - **PW-2, `s 2025(c)(8)(B) the first May 31 after the end of the fiscal year` and `s 2025(c)(8)(C) the first June 30 after the end of the fiscal year`** (`snap5-s2025-c2.l4`, and the timeliness functions that use them): these state the 2002 words.
   Before Pub. L. 107-171 s 4119 took effect on 13 May 2002 the words were "180 days after the end of the fiscal year" and "30 days thereafter".
 - **PW-3, `s 2025(g)(1) the amount the Secretary is authorized to pay for the costs`** (`snap5-s2025-gh.l4`): it applies the share of subsection (a) to every fiscal year.
-  The notes show that before calendar quarters beginning on or after 1 April 1994 (Pub. L. 103-66 s 13971(b)(2)(A), subject to subparagraph (B)) subsection (g) gave its own percentage ("63 percent effective on October 1, 1991", earlier "75 per centum"), and that Pub. L. 101-624 s 1752(b) kept the 1990 amendment from applying to proposals approved before 28 November 1990.
+  The notes show that before calendar quarters beginning on or after 1 April 1994 (Pub. L. 103-66 s 13971(b)(2)(A), subject to subparagraph (B)) subsection (g) gave its own percentage ("63 percent effective on October 1, 1991", earlier "75 per centum").
+  The note for Pub. L. 101-624 s 1752(b) says "The amendment made by subsection (a)(2) [amending this section] shall not apply to proposals for automatic data processing and information retrieval systems under section 16(g) ... that were approved by the Secretary of Agriculture prior to the date of enactment of this Act [Nov. 28, 1990]"; nothing more is claimed here about what that amendment did.
   No figure for an earlier year is worked out here.
-- **PW-4, not caused by a note and not changed, `s 2036a(d)(1) the Secretary's duty to reserve the funds for allocation to State agencies`** (`snap6-s2036a.l4`): the rule takes no fiscal year and holds for every year, while the amounts in the same paragraph are named only for fiscal years 2011 to 2025.
+- **PW-5, `s 2025(a) the share of administrative costs the Secretary is authorized to pay`** (`snap5-s2025-ab.l4`, and the amount function that uses it): one share for every fiscal year, the current text.
+  The amendment history says that Pub. L. 103-66 s 13961(1) "struck out" the words "authorized to pay each State agency an amount not less than 75 per centum of the costs of State food stamp program investigations and prosecutions", and the note for s 13971(b)(2)(A) makes the amendments of s 13961 effective "with respect to calendar quarters beginning on or after April 1, 1994" (subject to subparagraph (B)).
+  Before that, for such costs, subsection (a) said "not less than 75 per centum"; for fiscal year 1992 the encoding gives the share 0.50, so 500 for 1000 of such costs.
+  Added after an independent review; whether the 75 per centum applied to costs that the 50 percent share also covers is not worked out here.
+
+**A current gap, not an earlier year (PW-4):** `s 2036a(d)(1) the Secretary's duty to reserve the funds for allocation to State agencies` (`snap6-s2036a.l4`) takes no fiscal year and holds for every year, while the amounts in the same paragraph are named only for fiscal years 2011 to 2025, and the encoding's date (9 October 2026) is in fiscal year 2027.
+It is not caused by a note and not changed.
 
 The two functions changed above for a termination date keep the old rule for the years before it where they take a year (`s 2026(c)`, 1982 to 1999) and state current law where they take no date (the duty in `s 2026(c)` and `s 2031(f)(2)`); an earlier report under the four-recipient rule of `s 2031(f)(2)` is not encoded.
 The tables of `check.sh` output in `notes/<part>-NOTES.md` are the parts' own record at the time and were not updated; the gate numbers for this change are below.
@@ -98,13 +108,13 @@ Gate, before and after this change, `check.sh` with the encoding's own `l4` (its
 | check | before (`8ffcfed2f`) | after |
 | --- | --- | --- |
 | `check.sh`, modules | 116 | 116 |
-| `check.sh`, assertions satisfied | 9,305 | 9,338 |
+| `check.sh`, assertions satisfied | 9,305 | 9,339 |
 | `check.sh`, errors, failed, refused | 0, 0, 0 | 0, 0, 0 |
 | `check.sh`, main build 1.7.117 | the same four counts in every module, exit 0 | the same four counts in every module, exit 0 |
 | `srcrefs.py check --refs`, `--strict` | 3,795 `src:` lines, 1,726 runs, 1,553 locators, 0 problems | 3,795, 1,726, 1,553, 0 problems |
 | `coverage.py` | this encoding has none | this encoding has none |
 
-No module lost an assertion: the eight modules whose counts moved all went up (33 in all), and every other module has the count it had.
+No module lost an assertion: the eight modules whose counts moved all went up (34 in all: the 33 of the first change and one more in `snap-definitions-tests.l4`, added after the independent review of 2026-12-18), and every other module has the count it had.
 Each change was shown to be tested: with its rule put back as it was, on a copy of the module, at least one of its new or changed assertions fails (the mutation check).
 `#TRACE` outcomes are not counted by `check.sh`; the non-assertion results of every test module of a changed rule, the traces included, print the same before and after, on the encoding's `l4` (the one trace test on a changed rule, the duty to report in `s 2026(c)`, prints `FULFILLED` on both builds).
 
@@ -419,6 +429,7 @@ The 127:
 - **Seven are the opposite: the encoding answers `JUST FALSE` or 0 on a failed "if" or "except" and the author expected `NOTHING` (S3.41, S3.74, S3.76, S3.80, S4.14, S4.45 and S4.48).**
   This is the first reading, (a), and the author's own report calls five of these its slips.
 - **Eight are forks, reconciled to the encoding's answer (57, 202, 394a, 421b, 446b, 498d, 537a and S3.27).**
+  Since 2026-12-18 item 57 is no longer a reconciliation: fork F-A1 was closed by section 2012a's References in Text note, and the encoding now answers `JUST TRUE`, as the independent author expected; the counts in this section are as of 2026-11-04.
   Each is in the register of its part (F-A1, F-mo, F-2024-3 and the like), with the other reading and what it would change; 394a and 421b are "may not ... unless" read as lifting a bar against read as "may if", and 202 and 537a are how a month is counted.
 - **Twelve are percentages (271, 272a to d, 496a to c, S3.39, S3.40, S4.23 and S4.24):** the encoding takes a fraction (15 percent is 0.15) and the author passed the printed number; the unit is stated in the module headers, the input names and the notes, and the assertions are restated to the fraction.
 - **Four were the author's errors (6, 276, 356 and S2.69):** the end of a transitional period that is not an input (6); a determination passed as "none supplied" where a caller who knows there is none passes `JUST FALSE` (276); the cost of the thrifty food plan confused with the published maximum allotment (356: the formula gives 24 for 306 and 25 for any cost from 306.25 to just under 307, and the published 25 is carried as data); and a branch the author's own scenario 405 answers the same way (S2.69).
