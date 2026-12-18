@@ -13,13 +13,15 @@ It answers only when the instrument became operative on 2023-09-19 or later and 
 The s 112a(b) function takes no date and never refuses, and the dateless functions of s 112b state the section as amended in 2022.
 The notes under s 211 are disclosed and not applied (F-211-money, F-211-request).
 
-**Some rules and disclosures rest on notes that are not in the deposited text.**
-The rules and disclosures for 1 U.S.C. 105, 112a(b), 112b and 211 rest on notes that are not in the deposited text `usc01.txt`.
+**Some rules and disclosures rest on notes that are not in the section text `usc01.txt`; the notes they rest on are deposited in a second file beside it.**
+The rules and disclosures for 1 U.S.C. 105, 112a(b), 112b and 211 rest on notes that `usc01.txt` leaves out.
 They were read from the OLRC release point Public Law 119-121, file `xml_usc01@119-121.zip`, sha256 `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`.
-They are quoted by their operative words in the comments of the modules and in this file, and `srcrefs.py` cannot check them.
-The cut-offs they give (the year 1977 in s 105, and the days 2022-12-23 and 2023-09-19 in s 112b) have no `-- src:N` quotation line, because their source is not in the deposited text.
-`ENCODING-GUIDE.md` says to encode from a deposited source and to deposit the notes relied on as a separate file beside the section text; that rule is not yet met.
-No file was added under `registers/`, because a deposit of third-party text needs Meng's word.
+Nine notes are deposited, on Meng's word FOOTLOOSE (2026-12-18), in `registers/source-bundle/usc01-notes-relied-on.txt`, with its metadata in `usc01-notes-relied-on.meta.json`; the other notes were read and are not deposited.
+The nine are the six of section 7 and the three "Amendments" notes under ss 105, 112a and 112b that forks F-105-fy and F-effective-2022 quote as the other half of their source; the choice of them was Claude's, 2026-12-18, pending Meng's review.
+In the comments of the modules and in this file, "not in the deposited text" means not in `usc01.txt`.
+The notes are quoted by their operative words in the comments of the modules and in this file, and `srcrefs.py` does not check those quotations: they are plain comments, and no `-- src:` line quotes the notes file yet (a `-- src:usc01-notes-relied-on:N` line would be checked against it).
+The cut-offs they give (the year 1977 in s 105, and the days 2022-12-23 and 2023-09-19 in s 112b) have no `-- src:N` quotation line, because their source is not in `usc01.txt`.
+`ENCODING-GUIDE.md` says to encode from a deposited source and to deposit the notes relied on as a separate file beside the section text; that rule has been met since 2026-12-18.
 Section 7 says which notes were read.
 
 **Target compiler: `unstable`.**
@@ -537,3 +539,6 @@ I did not re-read the other notes in full.
 Four of the 6 changed an answer: the note under s 112b, "References in Text" (B1), the two notes "Effective Date of 2022 Amendment" under ss 112a and 112b (A3), and the note "Effective Date of 1974 Amendment" under s 105 (A4).
 Two were decided not to change an answer and are disclosed: the two notes under s 211, "Limitation on Copies of New Editions for House of Representatives" (A1) and "Written Requests for Documents" (A2).
 The other 112 do not touch what the encoding decides, on the reader's classification and the search above.
+The 6 are deposited, with the three "Amendments" notes under ss 105, 112a and 112b that forks F-105-fy and F-effective-2022 quote (nine notes), on Meng's word FOOTLOOSE (2026-12-18), in `../../registers/source-bundle/usc01-notes-relied-on.txt` (metadata `usc01-notes-relied-on.meta.json`).
+The other 109, including the dated notes named above that change no answer, are not deposited.
+Each of the nine was checked against a fresh run of the converter on the release point: every one is a verbatim run of its output.

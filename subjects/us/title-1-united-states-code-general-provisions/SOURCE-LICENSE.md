@@ -34,4 +34,8 @@ The first encoding of it is in `encodings/legalese-sonnet-5.5/`.
 
 - `registers/source-bundle/usc01.txt` -- the whole of Title 1 (General Provisions): 39 sections (0 of them repealed, transferred or renumbered and shown in brackets), 45,655 characters; sha256 of the download `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`; sha256 of the text `e7ba0ac7ff7aef5b7b5bf866205950f32762a37f0fc904b550473bedb9f6f085`.
 
+**Notes added 2026-12-18, on Meng's word FOOTLOOSE**: `registers/source-bundle/usc01-notes-relied-on.txt`, nine of the editorial and statutory notes that follow sections 105, 112a, 112b and 211 of Title 1, the ones the encoding in `encodings/legalese-sonnet-5.5/` rests on or quotes (the other notes, which `usc01.txt` leaves out, are not deposited).
+They come from the same download (`xml_usc01@119-121.zip`, sha256 `8fddb1a187fb36ece41c3077b6d070c4a1090a6ee282cef078a4a75303963e1e`, 42,240 bytes, downloaded again on 2026-12-17 and hashed), with the same terms as the text: no copyright, 17 U.S.C. 105; the terms were not re-read for this addition, and are those read on 2026-10-21.
+Each note is printed as `registers/source-bundle/uslm_section_to_text.py` of the Internal Revenue Code subject prints it with its notes option; the deposit's metadata, with the checksums, is in `usc01-notes-relied-on.meta.json`.
+
 `subject.json` records this OLRC source.
