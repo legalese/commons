@@ -2,7 +2,7 @@
 
 **What this is.** An encoding in L4 of the Federal-State Extended Unemployment Compensation Act of 1970 (Pub. L. 91-373, title II, 84 Stat. 708; sections 201 to 208), as the Office of the Law Revision Counsel (OLRC) sets it out in the note under 26 U.S.C. 3304.
 Layer 1 is the law, objectively: `euca-nouns.l4` (types), `euca-shared.l4` (dates the Act states, small arithmetic), and the section modules `euca-s202-work-test.l4`, `euca-s202-conditions.l4`, `euca-s202-account.l4`, `euca-s202-payable.l4`, `euca-s203-period.l4`, `euca-s203-indicators.l4`, `euca-s204-payments.l4`, `euca-s205-definitions.l4`, `euca-s207-dates.l4`, `euca-s208-sea.l4`, and `euca-note-pl119-21-s73001.l4` (one note under 26 U.S.C. 3304 that is not in the deposited text; see "Before this is worth relying on").
-Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (122 asserted cases).
+Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (125 asserted cases).
 Layer-1 tests: `euca-tests-period.l4`, `euca-tests-indicators.l4`, `euca-tests-eligibility.l4`, `euca-tests-account.l4`, `euca-tests-payments.l4`.
 Written by one session (Claude Sonnet 5.5) from `euca-1970-note-26usc3304.txt` alone, with the stable `l4` 1.6.98 (sha256 `82ea44ad...263e`).
 Every layer-1 rule has a quoted source line (`-- src:N | text`, taken mechanically from the text) and an `@ref` naming the section and lines.
@@ -244,6 +244,7 @@ Each entry gives the readings I saw, the one taken, and the text that licenses i
 | F-39 | Pub. L. 119-21 s 73001 (the note under 26 U.S.C. 3304; not in the deposited text) | which payments the prohibition reaches: the whole payment to the State under section 204(a)(1), both the sharable extended compensation and the sharable regular compensation; or only the extended compensation | Decided by Claude 2026-12-18, pending Meng's review. The State's payment is 0 for both parts, because the note names "extended benefits under" this Act as the programme, and the payment of section 204(a)(1) is made under this Act for both. The reading not taken: only the sharable extended compensation is 0, and the sharable regular compensation stays at one-half. The note's ban on Federal funds for administrative costs (subsection (a)(1)(B)) is not encoded, because section 204 has none | the note, subsections (a)(1)(A), (a)(1)(B), (b)(3) |
 | F-40 | Pub. L. 119-21 s 73001 | "in a year"; "wages during the individual's base period"; "equal to or exceed"; the day the date is tested | Decided by Claude 2026-12-18, pending Meng's review. "In a year" adds no limit; the wages are one figure in dollars, the field `total base period wages` (the figure section 204(a)(3) divides by) and, in the seat, the person's total wages during the base period; "equal to or exceed $1,000,000" is at least 1,000,000; the week is tested at the date it begins (F-25), on or after 4 July 2025. The readings not taken: a year-by-year test of the wages; the State's insured wages in place of all wages; the week's last day in place of its first | the note, subsections (a)(1)(A), (a)(4) |
 | F-41 | Pub. L. 119-21 s 73001; ss 202(a), (b), (c) | whether the State may still pay extended compensation to such an individual from its own money, which the note does not say | Decided by Claude 2026-12-18, pending Meng's review. `Is extended compensation payable to me for this week` answers NOTHING (not covered) for a week on or after 4 July 2025 where the wages are $1,000,000 or more and section 202 would otherwise allow payment, and FALSE where section 202 does not allow it. The readings not taken: FALSE (no payment because Federal funds are barred), and TRUE (the State's duty under section 202 is unchanged and only its Federal share goes) | the note, subsection (a)(1) |
+| F-42 | s 208(a)(3)(B), with Pub. L. 110-252 ss 4001(j), 4007 (a note under 26 U.S.C. 3304; not in the deposited text) | whether the 2008 Act's program ends with weeks that end on or before 1 January 2014, or weeks that begin on or before it; whether to state the end only in the question's description or to ask for the week | Decided by Claude 2026-12-18, pending Meng's review. The question asks for the week, and answers FALSE for a week whose last day (its first day plus 6, F-1) is after 1 January 2014, because section 4007(a)(2) says weeks "ending on or before January 1, 2014", section 4007(b) says no compensation under the title is payable for a later week, and section 4001(j) pays "emergency unemployment compensation as self-employment assistance allowances". The readings not taken: weeks that begin on or before 1 January 2014; and no date input, with the end stated only in the description and here, so that the person would have to answer the "otherwise satisfies title IV" input FALSE for themselves. The start of the program, the date a State entered its agreement (section 4007(a)(1)), is not in the note and is not encoded | the note, sections 4001(j)(1)(A), 4007(a), (b) |
 
 ## Dependencies on instruments outside the text
 
@@ -277,7 +278,7 @@ Each dependency is a plain input in the layer-1 records declared in `euca-nouns.
 | s 205(2), (3) | 5 U.S.C. chapter 85 (unemployment compensation for Federal employees) | `payable pursuant to 5 U.S.C. chapter 85` |
 | s 205(10) | IRC 3304 (the Secretary's approval of a State law) | the BOOLEAN parameter of `the law is the State law` |
 | s 207(c) | the State legislature's regular sessions in 1971 | `the legislature of the State does not meet in a regular session which closes during the calendar year 1971` |
-| s 208(a)(3), (b) | Supplemental Appropriations Act, 2008 (Pub. L. 110-252) s 4001(j) and title IV; IRC 3306(t) | the weeks already received; the eligibility flag; the modifications are data |
+| s 208(a)(3), (b) | Supplemental Appropriations Act, 2008 (Pub. L. 110-252) s 4001(j) and title IV; IRC 3306(t) | the weeks already received; the eligibility flag; the modifications are data; the end of the program (s 4007: weeks ending on or before 1 January 2014) is encoded, and the start is not (F-42) |
 | s 204(a)(1), Pub. L. 119-21 s 73001 (a note under 26 U.S.C. 3304; not in the deposited text) | the individual's wages during the base period, which the note has State agencies verify by "available systems" (subsection (a)(2)(B)) | `the individual's wages during the base period` (NUMBER; the field `total base period wages` in the payment record; `my total wages during my base period` in the seat) |
 | s 208(c) | "emergency unemployment compensation" (not defined in the text) | `the amount of extended compensation and emergency unemployment compensation the State agency has a reasonable expectation the individual will be entitled to` |
 
@@ -338,7 +339,7 @@ The output below is from a re-run on 2026-12-18, after cases and a module were a
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-euca-cases-seat.l4                             0       122       0        0         0
+euca-cases-seat.l4                             0       125       0        0         0
 euca-note-pl119-21-s73001.l4                   0         0       0        0         0
 euca-nouns.l4                                  0         0       0        0         0
 euca-s202-account.l4                           0         0       0        0         0
@@ -356,13 +357,13 @@ euca-shared.l4                                 0         0       0        0     
 euca-tests-account.l4                          0        37       0        0         0
 euca-tests-eligibility.l4                      0       119       0        0         0
 euca-tests-indicators.l4                       0        46       0        0         0
-euca-tests-payments.l4                         0       111       0        0         0
+euca-tests-payments.l4                         0       116       0        0         0
 euca-tests-period.l4                           0        50       0        0         0
-TOTAL (20 modules)                             0       485       0        0
+TOTAL (20 modules)                             0       493       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
-Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 122, 37, 119, 46, 111, 50; total 485).
+Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 125, 37, 119, 46, 116, 50; total 493).
 `python3 -I srcrefs.py check --refs <the text> euca-*.l4` reports 0 problems (208 quoted lines, 141 runs, 159 locators), and so does `--strict`.
 A mutation check was run and undone: changing one figure in each of six modules (the one-half in section 204, the 120 per cent, the 4-week count, the 50 per cent, the 14-week gap, the exhaustion comparison) made the corresponding tests and cases fail, then the originals were restored byte for byte.
 
@@ -385,6 +386,9 @@ A mutation check was run and undone: changing one figure in each of six modules 
   The note does not say whether a State may pay such an individual from its own money, and the encoding does not decide it.
   The note's other duties are not encoded: the applicant's certification that base period wages are below $1,000,000 (subsection (a)(2)(A)), the State agencies' verification "to the degree possible" by "available systems" (subsection (a)(2)(B)), and the repayment of amounts "to which they were not entitled" (subsection (a)(3), which reaches every programme of the United States and not only this one).
   Each needs a reading of words the note leaves open, and none is a question the person can ask.
+- The program under title IV of the Supplemental Appropriations Act, 2008 (Pub. L. 110-252) ended with weeks ending on or before 1 January 2014 (section 4007; a note under 26 U.S.C. 3304, not in the deposited text).
+  The question on carrying on under that program (s 208(a)(3)(B)) therefore asks for the week and answers FALSE for a later week (F-42).
+  The date each State entered its agreement, which starts the program in that State, is not in the note and is not encoded.
 - "Payable" means what the Act requires a State law to provide; every State's own law, which may give more, is an input, and no State's law is encoded.
 - Everything about an individual's own record comes from a State law that is not in the text (benefit year, base period, weekly benefit amount, disqualifications, the measure of employment, the choices of option); the answers are conditional on those inputs.
 - Weeks are dates and seven-day steps (F-1); a State whose weeks are defined otherwise would differ.
@@ -417,3 +421,8 @@ This section was added by the session that ran the agent, after the run; the sec
   Seven cases in `euca-cases-seat.l4`, six in `euca-tests-eligibility.l4` and twelve in `euca-tests-payments.l4` are new.
   A mutation check was run on copies and undone: removing the gate in section 204, changing "equal to or exceed" to "exceed", moving the date by a day, answering `JUST TRUE` where the note leaves the answer open, and answering `NOTHING` where section 202 denies payment each made new cases fail: 3 in `euca-tests-payments.l4`; 1 there and 1 in `euca-tests-eligibility.l4`; 2 there, 1 in `euca-tests-eligibility.l4` and 1 in `euca-cases-seat.l4`; 3 in each of `euca-tests-eligibility.l4` and `euca-cases-seat.l4`; and 1 in each of those two.
 - 2026-12-18, `check.sh`, writing with 1.6.98, after that change: `TOTAL (20 modules) 0 485 0 0 | 0 485 0 0` and exit status 0, against the main build 1.6.98 and against 1.7.116; `srcrefs.py check`, with and without `--strict`, still reports 0 problems (208 quoted lines, 141 runs, 159 locators).
+- 2026-12-18, the end of the 2008 Act's program (Pub. L. 110-252 s 4007; F-42): a new constant `1 January 2014` in `euca-shared.l4`, a rule `title IV of the Supplemental Appropriations Act, 2008 still applies to the week` in `euca-s208-sea.l4`, and a first input, the week, on the seat question `Can I carry on with self-employment assistance under the 2008 Act when my extended compensation runs out`.
+  The two existing cases of that question keep their expected values; each gained the date argument `(Date 3 3 2013)`, a call shape only.
+  Three cases in `euca-cases-seat.l4` and five in `euca-tests-payments.l4` are new.
+  A mutation check on copies, undone, made new cases fail: dropping the gate from the seat question (2 cases), testing the week's first day in place of its last (1 and 1), moving the constant by a day (2 and 1), and using "before" in place of "on or before" (1 and 1).
+- 2026-12-18, `check.sh`, writing with 1.6.98, after the end of the 2008 Act's program was added: `TOTAL (20 modules) 0 493 0 0 | 0 493 0 0` and exit status 0, against the main build 1.6.98 and against 1.7.116, and the same count with `L4_TARGET=unstable`; `srcrefs.py check`, with and without `--strict`, still reports 0 problems.
