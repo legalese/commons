@@ -1,8 +1,8 @@
 # Federal-State Extended Unemployment Compensation Act of 1970: an L4 encoding (legalese-sonnet-5.5)
 
 **What this is.** An encoding in L4 of the Federal-State Extended Unemployment Compensation Act of 1970 (Pub. L. 91-373, title II, 84 Stat. 708; sections 201 to 208), as the Office of the Law Revision Counsel (OLRC) sets it out in the note under 26 U.S.C. 3304.
-Layer 1 is the law, objectively: `euca-nouns.l4` (types), `euca-shared.l4` (dates the Act states, small arithmetic), and the section modules `euca-s202-work-test.l4`, `euca-s202-conditions.l4`, `euca-s202-account.l4`, `euca-s202-payable.l4`, `euca-s203-period.l4`, `euca-s203-indicators.l4`, `euca-s204-payments.l4`, `euca-s205-definitions.l4`, `euca-s207-dates.l4`, `euca-s208-sea.l4`.
-Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (115 asserted cases).
+Layer 1 is the law, objectively: `euca-nouns.l4` (types), `euca-shared.l4` (dates the Act states, small arithmetic), and the section modules `euca-s202-work-test.l4`, `euca-s202-conditions.l4`, `euca-s202-account.l4`, `euca-s202-payable.l4`, `euca-s203-period.l4`, `euca-s203-indicators.l4`, `euca-s204-payments.l4`, `euca-s205-definitions.l4`, `euca-s207-dates.l4`, `euca-s208-sea.l4`, and `euca-note-pl119-21-s73001.l4` (one note under 26 U.S.C. 3304 that is not in the deposited text; see "Before this is worth relying on").
+Layer 2 is one thin seat layer: `euca-seat.l4` (38 questions) and `euca-cases-seat.l4` (122 asserted cases).
 Layer-1 tests: `euca-tests-period.l4`, `euca-tests-indicators.l4`, `euca-tests-eligibility.l4`, `euca-tests-account.l4`, `euca-tests-payments.l4`.
 Written by one session (Claude Sonnet 5.5) from `euca-1970-note-26usc3304.txt` alone, with the stable `l4` 1.6.98 (sha256 `82ea44ad...263e`).
 Every layer-1 rule has a quoted source line (`-- src:N | text`, taken mechanically from the text) and an `@ref` naming the section and lines.
@@ -80,6 +80,7 @@ Hohfeld's terms: right/duty, privilege/no-right, power/liability, immunity/disab
 | s 208(c) | the State agency: privilege to withhold allowances unless it reasonably expects at least 13 times the weekly benefit amount | the individual: no-right | privilege / no-right | `the individual may receive self-employment assistance allowances under section 208(c)` |
 | s 208(d)(1) | the individual: power to discontinue at any time | the State: liability | power / liability | `the individual may elect to discontinue participation at any time` |
 | s 208(d)(2) | the individual: right to extended compensation for later weeks to the extent amounts remain | the State: duty | right / duty | `the individual receives extended compensation payments for subsequent weeks`; `the most extended compensation that may be paid for subsequent weeks` |
+| Pub. L. 119-21 s 73001 (a note under 26 U.S.C. 3304, not in the deposited text) | the United States: privilege not to use Federal funds for extended benefits for an individual whose base period wages are $1,000,000 or more, for weeks beginning on or after 4 July 2025 | the State: no-right to the Federal payment of section 204(a)(1) for that individual | privilege / no-right | `no Federal funds may be used for extended benefits for the week under section 73001 of Pub. L. 119-21` |
 | s 208(b) | none (what a self-employment assistance program is: modifications to section 3306(t) as data) | | none | `the program is a self-employment assistance program for this section` and the constants beside it |
 
 ## Coverage table
@@ -240,6 +241,9 @@ Each entry gives the readings I saw, the one taken, and the text that licenses i
 | F-36 | the seat | judgments handed to others: whether the State agency is satisfied that prospects are good; whether the State law treats work as suitable or would deny; whether a State rule is inconsistent; whether the State chose an exemption; the State agency's expectation | plain inputs the person can state or has been told; the answer is conditional on them | src:27, 38, 44, 34, 160 |
 | F-37 | s 202(a)(1) and others | "an individual" has no defined term | the seat's person; one individual, one benefit year, one week at a time | src:26 |
 | F-38 | s 204(a)(2)(C), s 203(d), (f)(2) | "section 233(d) [now 233(c)]"; "a state [State]" | followed: both are OLRC corrections of the same reference; no rule turns on them | src:109, 89, 100 |
+| F-39 | Pub. L. 119-21 s 73001 (the note under 26 U.S.C. 3304; not in the deposited text) | which payments the prohibition reaches: the whole payment to the State under section 204(a)(1), both the sharable extended compensation and the sharable regular compensation; or only the extended compensation | Decided by Claude 2026-12-18, pending Meng's review. The State's payment is 0 for both parts, because the note names "extended benefits under" this Act as the programme, and the payment of section 204(a)(1) is made under this Act for both. The reading not taken: only the sharable extended compensation is 0, and the sharable regular compensation stays at one-half. The note's ban on Federal funds for administrative costs (subsection (a)(1)(B)) is not encoded, because section 204 has none | the note, subsections (a)(1)(A), (a)(1)(B), (b)(3) |
+| F-40 | Pub. L. 119-21 s 73001 | "in a year"; "wages during the individual's base period"; "equal to or exceed"; the day the date is tested | Decided by Claude 2026-12-18, pending Meng's review. "In a year" adds no limit; the wages are one figure in dollars, the field `total base period wages` (the figure section 204(a)(3) divides by) and, in the seat, the person's total wages during the base period; "equal to or exceed $1,000,000" is at least 1,000,000; the week is tested at the date it begins (F-25), on or after 4 July 2025. The readings not taken: a year-by-year test of the wages; the State's insured wages in place of all wages; the week's last day in place of its first | the note, subsections (a)(1)(A), (a)(4) |
+| F-41 | Pub. L. 119-21 s 73001; ss 202(a), (b), (c) | whether the State may still pay extended compensation to such an individual from its own money, which the note does not say | Decided by Claude 2026-12-18, pending Meng's review. `Is extended compensation payable to me for this week` answers NOTHING (not covered) for a week on or after 4 July 2025 where the wages are $1,000,000 or more and section 202 would otherwise allow payment, and FALSE where section 202 does not allow it. The readings not taken: FALSE (no payment because Federal funds are barred), and TRUE (the State's duty under section 202 is unchanged and only its Federal share goes) | the note, subsection (a)(1) |
 
 ## Dependencies on instruments outside the text
 
@@ -274,9 +278,10 @@ Each dependency is a plain input in the layer-1 records declared in `euca-nouns.
 | s 205(10) | IRC 3304 (the Secretary's approval of a State law) | the BOOLEAN parameter of `the law is the State law` |
 | s 207(c) | the State legislature's regular sessions in 1971 | `the legislature of the State does not meet in a regular session which closes during the calendar year 1971` |
 | s 208(a)(3), (b) | Supplemental Appropriations Act, 2008 (Pub. L. 110-252) s 4001(j) and title IV; IRC 3306(t) | the weeks already received; the eligibility flag; the modifications are data |
+| s 204(a)(1), Pub. L. 119-21 s 73001 (a note under 26 U.S.C. 3304; not in the deposited text) | the individual's wages during the base period, which the note has State agencies verify by "available systems" (subsection (a)(2)(B)) | `the individual's wages during the base period` (NUMBER; the field `total base period wages` in the payment record; `my total wages during my base period` in the seat) |
 | s 208(c) | "emergency unemployment compensation" (not defined in the text) | `the amount of extended compensation and emergency unemployment compensation the State agency has a reasonable expectation the individual will be entitled to` |
 
-That is 28 rows.
+That is 29 rows.
 The ones that matter most: the State law (everything about the individual's own record: benefit year, base period, weekly benefit amount, method of measuring employment, disqualifications, choices of option), the Secretary's published unemployment figures (the indicators), IRC 3304(a)(11) and (a)(9)(A), and section 3306(t) of the Internal Revenue Code with the 2008 Act for section 208.
 
 ## What the text turns out to say
@@ -328,12 +333,13 @@ Decimal arithmetic gave no rounding trouble at the boundaries tested: with the r
 ## What check.sh prints
 
 Run as `L4=<the stable l4> L4_TARGET=unstable ./check.sh` from the encoding folder (the deposit has no `fetch-main-l4.sh`, so the main check was skipped; the binary used is the stable `main` build 1.6.98).
-The output below is from a re-run on 2026-12-17, after four cases were added (see "Checked after the run").
+The output below is from a re-run on 2026-12-18, after cases and a module were added (see "Checked after the run").
 
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-euca-cases-seat.l4                             0       115       0        0         0
+euca-cases-seat.l4                             0       122       0        0         0
+euca-note-pl119-21-s73001.l4                   0         0       0        0         0
 euca-nouns.l4                                  0         0       0        0         0
 euca-s202-account.l4                           0         0       0        0         0
 euca-s202-conditions.l4                        0         0       0        0         0
@@ -348,15 +354,15 @@ euca-s208-sea.l4                               0         0       0        0     
 euca-seat.l4                                   0         0       0        0         0
 euca-shared.l4                                 0         0       0        0         0
 euca-tests-account.l4                          0        37       0        0         0
-euca-tests-eligibility.l4                      0       113       0        0         0
+euca-tests-eligibility.l4                      0       119       0        0         0
 euca-tests-indicators.l4                       0        46       0        0         0
-euca-tests-payments.l4                         0        99       0        0         0
+euca-tests-payments.l4                         0       111       0        0         0
 euca-tests-period.l4                           0        50       0        0         0
-TOTAL (19 modules)                             0       460       0        0
+TOTAL (20 modules)                             0       485       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
-Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 115, 37, 113, 46, 99, 50; total 460).
+Assertions written equal assertions satisfied in every file that has any (`grep -c '^#ASSERT'`: 122, 37, 119, 46, 111, 50; total 485).
 `python3 -I srcrefs.py check --refs <the text> euca-*.l4` reports 0 problems (208 quoted lines, 141 runs, 159 locators), and so does `--strict`.
 A mutation check was run and undone: changing one figure in each of six modules (the one-half in section 204, the 120 per cent, the 4-week count, the 50 per cent, the 14-week gap, the exhaustion comparison) made the corresponding tests and cases fail, then the originals were restored byte for byte.
 
@@ -374,14 +380,19 @@ A mutation check was run and undone: changing one figure in each of six modules 
   The main "payable" rule (`extended compensation is payable for the week`, asked as `Is extended compensation payable to me for this week`) does not consult it.
 - Section 202(a)(7) suspends paragraphs (3) and (4) for weeks beginning after 6 March 1993 and before 1 January 1995, but six exported questions on paragraph (3) take no date and so cannot apply the suspension: `Will I be denied extended compensation if I turn down this job`, `Is this job suitable work for me`, `Am I treated as actively seeking work this week`, `Will I be denied extended compensation this week for not seeking work`, `How many more weeks of work do I need to end my ineligibility` and `How much more must I earn to end my ineligibility`.
   Their inputs are left as they are (decided by Claude 2026-12-17, pending Meng's review).
+- Pub. L. 119-21 s 73001 (a note under 26 U.S.C. 3304, not in the deposited text; read from the OLRC release point Public Law 119-121) is encoded: no payment to the State under section 204(a)(1) for an individual whose base period wages are $1,000,000 or more, for a week beginning on or after 4 July 2025 (F-39, F-40).
+  The master question asks for the person's total wages during the base period, and answers NOTHING (not covered) where the note applies and section 202 would otherwise allow payment (F-41).
+  The note does not say whether a State may pay such an individual from its own money, and the encoding does not decide it.
+  The note's other duties are not encoded: the applicant's certification that base period wages are below $1,000,000 (subsection (a)(2)(A)), the State agencies' verification "to the degree possible" by "available systems" (subsection (a)(2)(B)), and the repayment of amounts "to which they were not entitled" (subsection (a)(3), which reaches every programme of the United States and not only this one).
+  Each needs a reading of words the note leaves open, and none is a question the person can ask.
 - "Payable" means what the Act requires a State law to provide; every State's own law, which may give more, is an input, and no State's law is encoded.
 - Everything about an individual's own record comes from a State law that is not in the text (benefit year, base period, weekly benefit amount, disqualifications, the measure of employment, the choices of option); the answers are conditional on those inputs.
 - Weeks are dates and seven-day steps (F-1); a State whose weeks are defined otherwise would differ.
 - The Secretary of Labor's regulations (s 203(e)(2)) and definitions (jury duty, emergency, life-threatening condition) and the interstate benefit payment plan are not in the text.
 - Fork register entries F-2, F-3, F-4, F-6, F-16, F-19, F-23, F-24 and F-30 change answers: each deserves a second reading by someone who knows the Act. F-23 (the high unemployment period) and F-30 (the garbled sentence in s 204(c)(2)) most.
-- The expected values in every test were written by hand by the same agent that wrote the rules (the four cases added on 2026-12-17 by the agent that made that fix), after reading the text but not independently; there was no separate test pass by another reader. A mutation check shows the tests can fail; it does not show that the hand calculation matches the intended law.
+- The expected values in every test were written by hand by the same agent that wrote the rules (the cases added on 2026-12-17 and 2026-12-18 by the agent that made those fixes), after reading the text but not independently; there was no separate test pass by another reader. A mutation check shows the tests can fail; it does not show that the hand calculation matches the intended law.
 - Section 204 is encoded as written, week by week; the Federal share depends on State practice (rounding, first-week rules, the unresolved "first week" flag) that the caller must supply truthfully.
-- The seat layer asks 38 questions and the master question takes 58 inputs; a deployment may want to split it.
+- The seat layer asks 38 questions and the master question takes 59 inputs; a deployment may want to split it.
 - No lawyer has reviewed this encoding.
 
 ## Checked after the run
@@ -389,9 +400,9 @@ A mutation check was run and undone: changing one figure in each of six modules 
 This section was added by the session that ran the agent, after the run; the sections above are the agent's, apart from the later changes of 2026-12-17 listed at the end of this one.
 
 - `L4=<L4_BIN> L4_MAIN=<L4_BIN> ./check.sh` in this folder, with `JL4_LIBRARY_PATH` unset, on the stable `l4` 1.6.98 (main, 7689b0d, 2026-10-19): `TOTAL (19 modules) 0 456 0 0 | 0 456 0 0`; exit status 0; every main column reads `same`.
-  (This was before the four cases added on 2026-12-17.)
+  (This was before the cases added on 2026-12-17 and 2026-12-18.)
   The build written with and the main build compared with are the same build, so the main columns are a second run of one compiler, not a comparison between two.
-  The agent ran `check.sh` with `L4_TARGET=unstable`, as its brief said; the output printed above under "What check.sh prints" was re-run the same way on 2026-12-17.
+  The agent ran `check.sh` with `L4_TARGET=unstable`, as its brief said; the output printed above under "What check.sh prints" was re-run the same way on 2026-12-18.
 - `srcrefs.py check --refs` against `../../registers/source-bundle/euca-1970-note-26usc3304.txt`: `srcrefs check: 208 src: lines, 141 runs, 159 locators, 0 problems`.
 - `srcrefs.py check --strict`: `srcrefs check: 208 src: lines, 141 runs, 159 locators, 0 problems`. These findings are counted here and have not been reviewed one by one.
 - 38 `@export` seat questions; 99 coverage rows (54 encoded, 30 fork, 15 inert, 0 repealed or blank).
@@ -400,3 +411,9 @@ This section was added by the session that ran the agent, after the run; the sec
   It asks the encoding's existing suspension rule, and four cases in `euca-cases-seat.l4` cover both edges (decided by Claude 2026-12-17, pending Meng's review).
 - 2026-12-17, after that change: `check.sh`, writing with 1.6.98, gives `TOTAL (19 modules) 0 460 0 0 | 0 460 0 0` and exit status 0, both against the main build 1.6.98 and against 1.7.116 (main, e6f53e1, 2026-12-14); `srcrefs.py check`, with and without `--strict`, reports 0 problems.
 - 2026-12-17, in the sections above: the statement that lines 164 to 215 are not law was corrected; three limits were added under "Before this is worth relying on" (other notes under 26 U.S.C. 3304, section 207(c), and the questions that take no date); and the assertion counts and the printed `check.sh` output were updated.
+- 2026-12-18, Pub. L. 119-21 s 73001 (a note under 26 U.S.C. 3304 that the first deposit left out): a new module, `euca-note-pl119-21-s73001.l4`, the State's payment in `euca-s204-payments.l4`, a rule in `euca-s202-payable.l4`, and the master seat question, which now asks for the person's total wages during the base period and answers a `MAYBE BOOLEAN` (F-39 to F-41).
+  The master question takes one more input, and its seven existing cases, which call it through the `in these cases, extended compensation is payable for the person with` wrapper, are unchanged, because the wrapper still returns a BOOLEAN (`EQUALS JUST TRUE` on the new answer, with wages 0); no existing expected value changed.
+  A case that expects "not payable" would also pass on NOTHING, but none of the seven has wages, so none can reach NOTHING.
+  Seven cases in `euca-cases-seat.l4`, six in `euca-tests-eligibility.l4` and twelve in `euca-tests-payments.l4` are new.
+  A mutation check was run on copies and undone: removing the gate in section 204, changing "equal to or exceed" to "exceed", moving the date by a day, answering `JUST TRUE` where the note leaves the answer open, and answering `NOTHING` where section 202 denies payment each made new cases fail: 3 in `euca-tests-payments.l4`; 1 there and 1 in `euca-tests-eligibility.l4`; 2 there, 1 in `euca-tests-eligibility.l4` and 1 in `euca-cases-seat.l4`; 3 in each of `euca-tests-eligibility.l4` and `euca-cases-seat.l4`; and 1 in each of those two.
+- 2026-12-18, `check.sh`, writing with 1.6.98, after that change: `TOTAL (20 modules) 0 485 0 0 | 0 485 0 0` and exit status 0, against the main build 1.6.98 and against 1.7.116; `srcrefs.py check`, with and without `--strict`, still reports 0 problems (208 quoted lines, 141 runs, 159 locators).
