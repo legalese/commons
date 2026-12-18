@@ -7,8 +7,9 @@
 # the verdict lines and does not go by the exit status. The proofs target `unstable`: they use a section GIVEN, which `main` does not read.
 # An IMPORT reaches only the importing file's own folder, so the modules and the proofs file are copied into a fresh directory.
 #
-# Expected today (2026-12-17, unstable-20261216-c9fac6b): the three date obligations are `unknown` (out of fragment: DATE);
-# the two ground witnesses are `decided` (by evaluation: assertion satisfied). Exit 0 only when exactly that is printed.
+# Expected (2026-12-18, unstable-20261218-06ddf83, z3 4.16.0), in file order: obligation 1 `proved`; obligation 2 `refuted`, with a date as
+# the counterexample; obligation 3 `proved`; the two ground witnesses `decided`, satisfied. Exit 0 only when exactly that is printed.
+# An `l4` whose `prove` does not read DATE prints `unknown` for the first three, and this script then fails.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENC="$(cd "$HERE/.." && pwd)"
@@ -21,14 +22,12 @@ out="$(cd "$WORK" && XDG_DATA_HOME="$EMPTY_XDG" "$L4" prove c6038-proofs.l4 2>&1
 rc=$?
 printf '%s\n' "$out"
 echo "(l4 prove exit status $rc)"
-n_unknown_date=$(printf '%s\n' "$out" | grep -c -E '^      out of fragment: DATE')
-n_unknown=$(printf '%s\n' "$out" | grep -c -E '^  unknown ')
+got="$(printf '%s\n' "$out" | grep -E '^  (proved|refuted|unknown|decided|ENCODING DEFECT) ' | awk '{print $1}' | tr '\n' ' ')"
+want="proved refuted proved decided decided "
 n_decided_ok=$(printf '%s\n' "$out" | grep -c -E 'by evaluation: assertion satisfied')
-n_decided=$(printf '%s\n' "$out" | grep -c -E '^  decided ')
-n_other=$(printf '%s\n' "$out" | grep -c -E '^  (proved|refuted|ENCODING DEFECT)')
-if [ "$n_unknown" -eq 3 ] && [ "$n_unknown_date" -eq 3 ] && [ "$n_decided" -eq 2 ] && [ "$n_decided_ok" -eq 2 ] && [ "$n_other" -eq 0 ]; then
-  echo "prove.sh: PASS (3 unknown, out of fragment: DATE; 2 decided, satisfied)"
+if [ "$got" = "$want" ] && [ "$n_decided_ok" -eq 2 ]; then
+  echo "prove.sh: PASS (verdicts in file order: $got; both ground witnesses satisfied)"
 else
-  echo "prove.sh: FAIL (unknown=$n_unknown of which DATE=$n_unknown_date; decided=$n_decided satisfied=$n_decided_ok; other=$n_other)"
+  echo "prove.sh: FAIL (verdicts in file order: $got; wanted: $want; ground witnesses satisfied: $n_decided_ok of 2)"
   exit 1
 fi

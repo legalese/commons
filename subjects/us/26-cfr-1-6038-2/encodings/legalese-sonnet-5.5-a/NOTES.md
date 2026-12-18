@@ -228,38 +228,37 @@ srcrefs check: 12 src: lines, 7 runs, 9 locators, 0 problems
 ## Proofs
 
 `proofs/prove.sh` copies the modules and `proofs/c6038-proofs.l4` into a fresh directory and runs `l4 prove` there.
-The proofs target `unstable`; the binary was `unstable-20261216-c9fac6b`.
+The proofs target `unstable`; the verdicts below are from `unstable-20261218-06ddf83` with z3 4.16.0.
 Output:
 
 ```
 l4 prove: c6038-proofs.l4
-  unknown  c6038-proofs.l4:17:1-62  #ASSERT NOT (`paragraph (a)(3) applies` OF d, `as written: 1963`)
-      out of fragment: DATE
-  unknown  c6038-proofs.l4:22:1-88  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF d, `as written: 1963`) AT LEAST 1
-      out of fragment: DATE
-  unknown  c6038-proofs.l4:25:1-89  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF d, `a misprint for 1983`) EQUALS 1
-      out of fragment: DATE
+  proved   c6038-proofs.l4:17:1-62  #ASSERT NOT (`paragraph (a)(3) applies` OF d, `as written: 1963`)  (the evaluator agreed at 28 sample points)
+  refuted  c6038-proofs.l4:22:1-88  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF d, `as written: 1963`) AT LEAST 1
+      counterexample: d = DATE_FROM_DMY OF 31, 12, 1982
+      the evaluator agrees: the assertion is FALSE there
+  proved   c6038-proofs.l4:25:1-89  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF d, `a misprint for 1983`) EQUALS 1  (the evaluator agreed at 28 sample points)
   decided  c6038-proofs.l4:28:1-111  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF (DATE_FROM_DMY OF 31, 12, 1982), `as written: 1963`) EQUALS 0
       by evaluation: assertion satisfied
   decided  c6038-proofs.l4:29:1-114  #ASSERT (`how many of paragraphs (a)(1) to (a)(3) apply` OF (DATE_FROM_DMY OF 31, 12, 1982), `a misprint for 1983`) EQUALS 1
       by evaluation: assertion satisfied
-coverage: 5 #ASSERT: 2 decided by evaluation, not re-proved; 3 obligations: 0 proved, 0 refuted, 3 unknown
-not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files
-(l4 prove exit status 3)
-prove.sh: PASS (3 unknown, out of fragment: DATE; 2 decided, satisfied)
+coverage: 5 #ASSERT: 2 decided by evaluation, not re-proved; 3 obligations: 2 proved, 1 refuted, 0 unknown
+not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the 31 December that paragraph (a)(3) says the taxable year ends before`, `paragraph (a)(3) applies`, `__GEQ__`, `__LT__`, `paragraph (a)(1) applies`, `paragraph (a)(2) applies`, `how many of paragraphs (a)(1) to (a)(3) apply`)
+solver: Z3 version 4.16.0 - 64 bit
+(l4 prove exit status 2)
+prove.sh: PASS (verdicts in file order: proved refuted proved decided decided ; both ground witnesses satisfied)
 ```
 
 What each line is:
 
-- Obligation 1 (line 17 of the proofs file): as written, no date satisfies (a)(3)'s condition. Verdict: `unknown`, `out of fragment: DATE`.
-- Obligation 2 (line 22): as written, some date is covered by none of (a)(1) to (a)(3). `l4 prove` proves universal claims, so the obligation is written as its denial, "every date is covered by at least one", whose wanted verdict is `refuted` with a date as the counterexample. Verdict: `unknown`, `out of fragment: DATE`.
-- Obligation 3 (line 25): if 1963 is a misprint for 1983, every date is covered by exactly one of (a)(1) to (a)(3). Verdict: `unknown`, `out of fragment: DATE`.
+- Obligation 1 (line 17 of the proofs file): as written, no date satisfies (a)(3)'s condition. Verdict: `proved`.
+- Obligation 2 (line 22): as written, some date is covered by none of (a)(1) to (a)(3). `l4 prove` proves universal claims, so the obligation is written as its denial, "every date is covered by at least one", whose wanted verdict is `refuted` with a date as the counterexample. Verdict: `refuted`, at 31 December 1982, and the evaluator agrees that the assertion is false there.
+- Obligation 3 (line 25): if 1963 is a misprint for 1983, every date is covered by exactly one of (a)(1) to (a)(3). Verdict: `proved`.
 - The two ground witnesses (lines 28 and 29) are decided by the evaluator and say the same things at 31 December 1982: covered by none as written, by exactly one if 1983.
-  They are evidence for one date, not a proof for all dates.
 
+The two proofs hold over every date of the Gregorian calendar, of the comparisons as `c6038-a.l4` writes them.
+They say nothing about which year the text of (a)(3) means: that is fork F1.
 No date has been rewritten as a number to get a proof.
-When `l4 prove` reads `DATE`, the same file should be run again; the verdicts wanted are: obligation 1 `proved`, obligation 2 `refuted` (counterexample 31 December 1982 or any date up to 30 December 1983), obligation 3 `proved`.
-By hand, those three claims follow from the three comparisons in the code and from the edges tested in `c6038-tests.l4`, but nothing but the evaluator has checked them.
 
 ## Departures from the commons guide, ordered by the brief
 
