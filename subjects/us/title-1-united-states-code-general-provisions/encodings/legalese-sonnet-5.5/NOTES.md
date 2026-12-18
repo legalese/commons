@@ -345,7 +345,7 @@ Each entry: the question, the readings seen, the one taken, and the text that li
   The function keeps ten copies for each Member, and its comment says what the note says.
   s 212 already requires a written application (`the person has applied in writing`) and is unchanged.
 - Not taken (i): apply the note, so that the ten copies of the District of Columbia Code and its supplements go only to a Member who has asked in writing.
-  Read beside F-211-money it gives answers that fit neither question: a Member who has not asked gets none, a Member who has asked gets ten although the cap of F-211-money would give two for a new edition, and how many copies a request brings is a question for section 801.
+  Read beside F-211-money it gives answers that fit neither question: a Member who has not asked gets none, a Representative who has asked gets ten although the cap of F-211-money would give two for a new edition, and how many copies a request brings is a question for section 801.
 - Not taken (ii): apply both notes under s 211, the cap of two for new editions as well as the written request.
   That answers what is furnished to a Member and not what s 211 requires, so it is a ruling on what the function answers, and it is Meng's.
   It would need the number of Representatives, whether the publication is a new edition and the number of Members who asked, and where section 801 would decide, namely what a request brings and whether "Supplements" includes the supplements to the Code of Laws of the United States, the answer would be NOTHING until section 801 is read.
