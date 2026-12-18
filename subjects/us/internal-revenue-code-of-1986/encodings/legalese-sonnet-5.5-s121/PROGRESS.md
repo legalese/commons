@@ -88,6 +88,7 @@ ALL DONE. Nothing is in progress.
   Three mutants of the counting days survive: ignoring the exception after the last use, ignoring the days already owned, and on a joint return counting only my holding.
   For the share they change nothing, because the arrangement with the later last day gives the greater share whenever they would matter, and the sweep of the share alone found no input where they differ; they may still differ in a list of reasons, and no assertion tests that.
   Dropping the 9 arrangements with every day of 2009 and 2010 owned fails no assertion either, nor does dropping the 18 whose holder is the person alone or the late spouse alone (21 arrangements in all, 6 of them in both groups); they are kept as a margin and are not pinned.
+  Corrected on 2026-12-18 after a third review: the first group does matter once (an input of the review, now asserted; see the revision after the next), so only the second group pins nothing.
 - As before, the deposit files were edited directly; the templates under `<run>/work/src/` and `notes_gen.py` were not updated.
 
 ## Revision 2026-12-18, third (fork F31, added days end at the sale)
@@ -107,3 +108,13 @@ ALL DONE. Nothing is in progress.
   The sweep of the share alone, 5 seeds of 300 inputs with 42 other arrangements each: none above the greatest or below the least share of the grid; the seat's refusals agreed with an independent Python replica of the grid on every input.
 - Mutation check on the 285 assertions of `s121-cases-seat.l4`: the cap dropped (always 31 December 2010) or one day after the sale fails 1; the cap always at the sale fails 7; each of the four places a stretch ended on 31 December 2010 fails 1, except the use on the last day, which survives (the days after the sale lie outside every window); the cap ending on 30 December 2010 fails 4; the stretch starting a day late or a day early fails 2 and 1, a year late 11; the fourth kind of days lived in dropped or treated as every day owned fails 2, the 5-year period starting a day late or a day early fails 1 each.
   Surviving: the cap one day before the sale (a decedent's use on the day of the sale itself changes nothing in any input I could build, because the arrangements that live in every day owned add days before the window as well), the use on the last day left at 31 December 2010, and the three mutants of the counting days named in the previous section.
+
+## Revision 2026-12-18, fourth (fork F31, a third review: one input pins the arrangements that own every day of 2009 and 2010)
+
+- Decided by Claude 2026-12-18, pending Meng's review.
+- The third review found that dropping the arrangements with every day of 2009 and 2010 owned turned a justified refusal into an answer on the question "what stops or reduces" (owner since 3 January 2008, sale 21 May 2014, gain 349,900, 20,000 of depreciation, sold for employment and health, one day lived in); the earlier statement that the 21 unpinned arrangements changed no answer was wrong.
+  That input is asserted (election no: the four reasons; hand-lengthened with the use of 22 May 2009 to 31 December 2010: the three reasons without the excess; election yes: not covered).
+- Why only that group shows it: a decedent who owned the home with the person adds use and no days owned, so the share falls from 1,966/2,331 to 1,377/2,331 and the reduced limit rises from 342.47 to 202,054.79; a decedent who owned every day from 1900 adds some 39,000 days owned and buries the effect.
+- Dropping all arrangements with every day owned from 1 January 2009 fails 1 assertion (it was 0); dropping any single arrangement fails none; dropping all those whose holder is one holding alone (keeping the 12 whose holder is both) still fails none.
+- No code changed; 3 assertions added to `s121-cases-seat.l4`, none removed, no expected value changed.
+- `check.sh` (target main, 1.7.115 against 1.7.116): 18 modules, 824 satisfied (821 before), 0 failed, 0 refused on both builds, and the same with the `dev` build against 1.7.116; `srcrefs.py check --refs` and `--strict`: 240, 80, 98, 0 problems each; `coverage.py --audit`: 0 problems.

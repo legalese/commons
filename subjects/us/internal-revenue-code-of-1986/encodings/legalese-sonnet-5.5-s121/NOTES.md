@@ -504,6 +504,7 @@ The share is the days of nonqualified use over the days owned ((b)(5)(B)): days 
 The least share is reached by the decedent's owning and living in the home on every day up to the end of the stretch.
 The greatest is reached by the decedent's owning only the days that would count (so that no day adds to the days owned alone), either with the last day of use unchanged or with a last day at the end of the stretch, which puts back every unowned day of 2009 and 2010 that nobody lived in; of the two, the later last day gives the greater share whenever it puts back any day.
 A first guess of two arrangements, every day owned and lived in and every day of 2009 and 2010 owned and not lived in, missed the greatest share in two ways, and a review and a sweep of random facts found them: a decedent who lived in the home on December 31, 2010 makes that day the last day of use (the review), and owning every day of 2009 and 2010 dilutes the share with days that cannot count (the sweep).
+What the assertions pin is the kinds of arrangement and not each arrangement: dropping any one of the 36 fails no assertion, because another arrangement gives the same answer in each assertion; dropping all those with every day owned from 1 January 2009 fails one (a person who owns since 2008 and lives in the home one day: a decedent who owned the home with the person and lived in it in 2009 and 2010 adds use and no days owned, which owning every day from 1900 would bury), dropping those with the last day only fails 8, those with every day owned inside the 5-year period 2, and dropping all those whose holder is one holding alone fails none.
 The sweep also found that the answers to the list of reasons and to whether a limit binds are not monotone in the share: an arrangement that owns every day up to 2010 and never lives in the home gives a reason the other two do not, and giving the days to the person's holding alone gives a reason that giving them to the late spouse's too takes away.
 A later sweep, with sales from 2009 to 2019, found one more: the reduced limit of (c) counts only use inside the 5-year period ending at the sale while days of non-use before it count in the share, so a decedent who owned from January 1, 2009 and lived in the home only inside that period raises the limit and the share together, and gives a reason none of the other arrangements gave (it is the fourth kind of days lived in).
 The same review found that every stretch ran to December 31, 2010 whatever the date of the sale, which made the answer not covered for a sale in 2010 where no decedent could change it; the stretches now end at the earlier of December 31, 2010 and the date of the sale.
@@ -690,7 +691,7 @@ Nothing in the stable binary prevented an encoding of the whole section; the deo
 ## What check.sh prints
 
 `L4=<l4-main-115> L4_MAIN=<l4-main-116> ./check.sh`, target `main`, run in this folder on 2026-12-18.
-The same command before the revision of 2026-12-17 printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds, before the revision of 2026-12-18, 761, before its second review, 778, and before the stretches were ended at the sale, 811.
+The same command before the revision of 2026-12-17 printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds, before the revision of 2026-12-18, 761, before its second review, 778, before the stretches were ended at the sale, 811, and before the third review's input was added, 821.
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
@@ -699,7 +700,7 @@ module                                    errors satisfied  failed  refused  exp
 s121-a-exclusion.l4                            0         0       0        0         0 |      0         0       0        0  same
 s121-b-limitations.l4                          0         0       0        0         0 |      0         0       0        0  same
 s121-c-reduced.l4                              0         0       0        0         0 |      0         0       0        0  same
-s121-cases-seat.l4                             0       285       0        0         0 |      0       285       0        0  same
+s121-cases-seat.l4                             0       288       0        0         0 |      0       288       0        0  same
 s121-d1-special.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-d9-service.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-efg.l4                                    0         0       0        0         0 |      0         0       0        0  same
@@ -714,7 +715,7 @@ s121-tests-d9.l4                               0        62       0        0     
 s121-tests-independent.l4                      0       130       0        0         0 |      0       130       0        0  same
 s121-tests-whole.l4                            0        98       0        0         0 |      0        98       0        0  same
 s121-whole.l4                                  0         0       0        0         0 |      0         0       0        0  same
-TOTAL (18 modules)                             0       821       0        0           |      0       821       0        0
+TOTAL (18 modules)                             0       824       0        0           |      0       824       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -723,7 +724,7 @@ TOTAL (18 modules)                             0       821       0        0     
 
 `l4 run` was also read for warnings: `DiagnosticSeverity_Warning` appears in no module's output (the last run is in the progress note).
 
-The case file ends with assertions written equal to assertions satisfied (285 and 285).
+The case file ends with assertions written equal to assertions satisfied (288 and 288).
 
 ## What would need doing before the encoding is worth relying on
 
