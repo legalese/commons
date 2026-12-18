@@ -6,8 +6,10 @@ Written 2026-10-21 against release point Public Law 119-121.
 Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and answers changed; see section 7.
 ss 105, 112a(b) and 112b are current text only.
 The s 105 title function refuses ("not covered") a year before 1977.
-The s 112b functions that take a date refuse a period that starts before 2023-09-19 (the entry into force, the last posting, the day the text is received, signed or concluded, or the previous audit), a deadline that would fall before it, and a posting before it.
+The s 112b functions that take a date refuse a period that starts before 2023-09-19 (the entry into force, the last posting, the day the Secretary receives the written communication, the day the text is signed or concluded, or the previous audit), a deadline that would fall before it, and a posting before it.
 They give the current text only for a period that starts on 2023-09-19 or later.
+The coverage function of (b)(2) refuses an instrument that became operative before 2023-09-19, which is where the 120 days it covers start, as well as a posting before it.
+It answers only when the instrument became operative on 2023-09-19 or later and the posting was made on or after that day.
 The s 112a(b) function takes no date and never refuses, and the dateless functions of s 112b state the section as amended in 2022.
 The notes under s 211 are disclosed and not applied (F-211-money, F-211-request).
 
@@ -289,7 +291,9 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 - Taken: the encoding states the text as amended and answers "not covered" where the amended section was not in effect, or where the notes do not say how it applies.
   The day the amendment took effect is the constant `the day the 2022 amendment of sections 112a and 112b took effect`, 270 days after the date of the enactment, 2023-09-19.
   A deadline of s 112b that falls before that day is refused, and so is a period that starts before it, whatever its deadline: the latest day to post under (b)(1), the next posting under (b)(2) (the start is the last posting), the latest day under (c) and the latest days under (d)(1), (d)(2) and (d)(3).
-  The coverage of a posting under (b)(2) is refused when the posting was made before that day.
+  The coverage function of (b)(2), `section 112b(b)(2) covers the instrument in the posting`, is refused when the posting was made before that day, and when the instrument became operative before it.
+  The second key is the start of the 120 days the instrument is checked against: a posting made on or after 2023-09-19 can look back over instruments that became operative before it, and the notes do not say whether the amended (b)(2) reaches them, so a TRUE for one would be a guess like the straddling deadlines.
+  The posting is tested first, so a posting before 2023-09-19 gets the posting refusal whatever the operative day.
   A period that starts on 2023-09-19 or later is worked out as the current text says.
   The reason for refusing a period that starts before 2023-09-19 and ends on or after it is that the notes do not say how the amendment treats an agreement concluded before that day and in force after it, and a straddling answer would be a guess.
   The notes under s 112b show that the former text differs: the amendment note for 1977 says the amendment "inserted requirement that any department or agency of the United States Government which enters into any international agreement on behalf of the United States transmit to the Department of State the text of such agreement not later than twenty days after the agreement has been signed".
@@ -305,6 +309,8 @@ Each entry: the question, the readings seen, the one taken, and the text that li
   It gives a confident deadline, for example 2022-05-10 for an agreement in force on 2022-01-10, from a section that did not yet impose it.
 - Not taken (iv): encode the former s 112b and the former subsections of s 112a for the window.
   Their text is not in the deposited text.
+- Not taken (v): key the coverage function of (b)(2) on the posting alone, as an earlier version of this fork did, so that an instrument that became operative on 2023-09-01 and was posted on 2023-09-19 is covered.
+  The posting is after the day and (b)(2) measures back from it, but the instrument is one of the events the notes do not place, and the six deadlines refuse the same straddle.
 
 **F-audit-before-effect** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does s 112b(h)(1) say about a previous audit made before the amendment that makes (h)(1) took effect?
 - Source: the notes "Effective Date of 2022 Amendment" (F-effective-2022): the amendment took effect on 2023-09-19; and the note under s 112b, "References in Text" (F-112b-date): the date of the enactment is 2022-12-23.
@@ -394,7 +400,7 @@ Command: `L4=~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4 L4_TARGET=un
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-tests-112b.l4                                  0       124       0        0         0
+tests-112b.l4                                  0       128       0        0         0
 tests-ch1.l4                                   0        85       0        0         0
 tests-ch2.l4                                   0       163       0        0         0
 tests-ch3.l4                                   0        53       0        0         0
@@ -407,7 +413,7 @@ us-ch3-codes.l4                                0         0       0        0     
 us-evidence-of-law.l4                          0         0       0        0         0
 us-interpretation-time.l4                      0         0       0        0         0
 us-nouns.l4                                    0         0       0        0         0
-TOTAL (13 modules)                             0       518       0        0
+TOTAL (13 modules)                             0       522       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
@@ -416,24 +422,25 @@ A failed assertion is also an error, and a refused plain `#ASSERT` is red.
 `l4 run` prints every assertion result twice, so a grep over the raw output gives double these numbers.
 There are no expectations meant to fail: the `expected` column is 0 everywhere, and no file holds a deliberately red assertion.
 
-Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 130 locators, 0 problems`.
+Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us-*.l4` printed `srcrefs check: 102 src: lines, 77 runs, 131 locators, 0 problems`.
 
 Positive control (2026-10-21): on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
 So the harness does detect a failing equality, a failing truth value and a wrong refusal message. The copy was deleted.
 
-The 462 satisfied assertions of 2026-10-21 became 518: `tests-112b.l4` 73 to 124 (section 7.1, B1 and A3), `tests-ch2.l4` 158 to 163 (section 7.1, A4), and `tests-ch3.l4` is unchanged at 53.
-The 130 locators are the 127 of 2026-10-21 and the three on the refusal functions added for the posting of (b)(2), the audits and s 105; the refusals added for the deadlines and the starts carry no locator.
-The same 13 files give the same 518 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
-Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "caught" counts the assertions that failed or were refused, of the 124 in `tests-112b.l4` or the 163 in `tests-ch2.l4`:
-- the date of the enactment set back to 2023-06-15: 32 caught.
-- the day the 2022 amendment took effect moved a day later (271 days): 17 caught; a day earlier (269 days): 15 caught.
+The 462 satisfied assertions of 2026-10-21 became 522: `tests-112b.l4` 73 to 128 (section 7.1, B1 and A3), `tests-ch2.l4` 158 to 163 (section 7.1, A4), and `tests-ch3.l4` is unchanged at 53.
+The 131 locators are the 127 of 2026-10-21 and the four on the refusal functions added for the posting and the operative day of (b)(2), the audits and s 105; the refusals added for the deadlines and the starts carry no locator.
+The same 13 files give the same 522 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
+Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "caught" counts the assertions that failed or were refused, of the 128 in `tests-112b.l4` or the 163 in `tests-ch2.l4`:
+- the date of the enactment set back to 2023-06-15: 36 caught.
+- the day the 2022 amendment took effect moved a day later (271 days): 20 caught; a day earlier (269 days): 16 caught.
 - the deadline cut-off changed from `LESS THAN` to `AT MOST`: 6 caught; removed: 12 caught.
 - the cut-off on the day a period starts changed to `AT MOST`: 6 caught; removed: 14 caught.
-- the guard on the posting of (b)(2) changed to `AT MOST`: 2 caught; removed: 2 caught.
+- the guard on the posting of (b)(2) changed to `AT MOST`: 3 caught; removed: 2 caught.
+- the guard on the day the instrument became operative, in the same function, changed to `AT MOST`: 3 caught; removed: 3 caught; moved to the date of the enactment, 2022-12-23: 3 caught.
 - the guard on a previous audit changed to `AT MOST`: 2 caught; removed: 9 caught; put back at the date of the enactment, 2022-12-23: 5 caught.
 - the step of the next audit set to 4 years: 6 caught; the nine-year period set to 6 years: 3 caught.
 - the s 105 year cut-off moved to 1976: 1 caught; moved to 1978: 2 caught; removed: 3 caught.
-Each of the 59 assertions of `tests-112b.l4` that are not in origin/main is caught by at least one of these mutations; I checked by listing the line numbers that fail.
+Each of the 63 assertions of `tests-112b.l4` that are not in origin/main is caught by at least one of these mutations; I checked by listing the line numbers that fail.
 
 ## 6. Open questions for a domain expert
 
@@ -486,12 +493,14 @@ The assertions on `section 112b does not require the provision of the implementi
 The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
 The encoding states the sections as amended and now answers "not covered" where the amended section was not yet in effect (F-effective-2022).
 `the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)` and `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)` refuse a period that starts before 2023-09-19 and a deadline before it, and give the current text only for a period that starts on 2023-09-19 or later.
-`section 112b(b)(2) covers the instrument in the posting` refuses a posting made before 2023-09-19.
+`section 112b(b)(2) covers the instrument in the posting` refuses a posting made before 2023-09-19 and an instrument that became operative before it.
 `the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit` refuse a previous audit before 2023-09-19 (F-audit-before-effect).
 `the latest day for the first audit under section 112b(h)(1)` is 2025-12-23 and is not affected; `section 112a(b) requires the Department of State to make the copy available` takes no date, never refuses, and states s 112a(b) as amended.
 The dateless functions of (b)(3), (f), (g), (k) and (l) state s 112b as amended in 2022, and the module header says so.
 No expected value that is in origin/main changed: every date in `tests-112b.l4` there was 2024 or later.
-`tests-112b.l4` gained 49 assertions in all: the constant 2023-09-19; for each of the six deadline functions a refusal for a deadline before 2023-09-19, a refusal for a period that starts before it (the day the deadline would reach 2023-09-19, and 2023-09-18), and the given answer for a period that starts on 2023-09-19; later starts for (b)(1); a signature on 2023-09-10 for (d)(1); the posting before and on 2023-09-19; and the previous audit on 2019-01-01, 2022-12-22, 2022-12-23, 2023-06-01, 2023-09-18 and 2023-09-19.
+Two assertions of this branch changed in the last round: an instrument that became operative on 2023-09-01 and a posting on 2023-09-19 had given TRUE, and an instrument that became operative on 2023-05-01 with the same posting had given FALSE, and both are now refused (F-effective-2022).
+Both were new on this branch and neither is in origin/main.
+`tests-112b.l4` gained 53 assertions in all: the constant 2023-09-19; for each of the six deadline functions a refusal for a deadline before 2023-09-19, a refusal for a period that starts before it (the day the deadline would reach 2023-09-19, and 2023-09-18), and the given answer for a period that starts on 2023-09-19; later starts for (b)(1); a signature on 2023-09-10 for (d)(1); the posting before 2023-09-19; an instrument that became operative before it (2023-09-01 and 2023-05-01 with a posting on 2023-09-19, and 2023-09-18 with a later one) and one that became operative on it (with a posting on the same day, which is not refused, and with later ones); and the previous audit on 2019-01-01, 2022-12-22, 2022-12-23, 2023-06-01, 2023-09-18 and 2023-09-19.
 
 **The note "Effective Date of 1974 Amendment" under s 105 (A4).**
 The substitution of "September 30" for "June 30" in s 105 was effective for Acts making appropriations for a fiscal year commencing on or after Oct. 1, 1976.
