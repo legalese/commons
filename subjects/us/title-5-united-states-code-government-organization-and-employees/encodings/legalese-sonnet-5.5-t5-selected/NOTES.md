@@ -73,7 +73,7 @@ Four units, each its own module after the shared nouns module `t5-nouns.l4`, wit
 Each module has two kinds of function.
 The first kind is a pure calculation on `NUMBER`, `BOOLEAN`, records and enumerations.
 The last function of each module (the last two, in the 8415 module) adds the refusals and calls the first kind.
-This split is forced by the solver: `l4 prove` reads neither `REFUSE` nor `STRING`, `LIST`, `MAYBE` or `DATE` (finding 12), so a rule that is to be proved cannot contain a refusal.
+This split is forced by the solver: `l4 prove` reads neither `REFUSE` nor `STRING`, `LIST` or `MAYBE` (finding 12), so a rule that is to be proved cannot contain a refusal.
 
 - **5303(a):** the percentage by which the rates of basic pay rise in January of year Y.
   It refuses for the Januaries the notes take out of the formula (finding 18): every January before 1992, 1992 to 1995, 1999 to 2006, 2008 to 2013, 2019 and 2020.
@@ -225,7 +225,7 @@ Where the reading is an input, the column "Input" names it, and every test file 
 | F18 | 8415(a) | Which other provision applies, and what it does to the answer | The person states the facts, and the function decides (decided by Claude 2026-12-17, pending Meng's review; an earlier version asked the person to name the subsection, and refused where the subsection sent the annuity back to (a)). (b) and (c) take over at 5 years of service as a Member or Congressional employee, for one who is not a revised annuity employee ((d) sends such a person back to (a)). (f) at 5 years of service as an air traffic controller or supervisor, for one retiring under 8412(a). (h) when the annuity begins at least one full month before the 62nd anniversary and (h)(2)(A) does not exempt. (i) at 62 years of age and 20 years of total service, retiring entitled under 8412, in none of the eight categories it excludes. (n) at 2 months of credit. (e), (g), (j), (k), (l) on the fact alone, and (m) on an immediate annuity with some unused sick leave. Where one takes over the function refuses, naming it and saying what it provides, though for (g), (k) and (m), which change what average pay or total service means, and for (g)(1)(B), which also scales the benefit, nothing is computed; where more than one does, the first in the order of the section | lines 16480 to 16535 | the 27 fields, of the record `Facts bearing on section 8415 other than subsection (a)`, that bear on (b) to (n): 26 about the subsections and the officer's election under § 535(e)(3), which bears on (i) | tests, every subsection at, below and above its threshold, and each of the eight exclusions of (i) alone |
 | F19 | 8331(1)(E) | What "the last 3 consecutive calendar years" are last before | The text does not say. An input, `the last of the 3 calendar years` (for example the year the Commissioner's service ended, or the latest completed year when the question is asked) | line 14629 | the record field | tests, anchors 1953 to 1960 |
 | F20 | 8331(1)(E) | "ending after December 31, 1954": of each of the 3 years, or of the period | An input. TRUE (the brief's expected answers): each year must end after that day, so the first of the three must be 1955 or later. FALSE: the period must end after it, which only the last year decides, so 1954 to 1956 would qualify | line 14629 | `ending after December 31, 1954 is tested on each of the 3 calendar years` | tests, both values at anchors 1953 to 1957 |
-| F21 | 8331(1)(E) | A calendar year as a number, not a date | The text's unit is the calendar year, and the brief asks for that year as an input: a whole number such as 1957. A calendar year ends on December 31 of its number, so it ends after December 31, 1954 when the number is above 1954. The common brief says not to rewrite a date as a number to get a proof; this is a year, not a date, and a side effect is that obligation 4 is in the fragment `l4 prove` reads (it does not read dates). `t5-tests-s8331e.l4` checks the number against `DATE_FROM_DMY 31 12 N` for 1953 to 1958 | line 14629 | fixed reading, not an input | tests |
+| F21 | 8331(1)(E) | A calendar year as a number, not a date | The text's unit is the calendar year, and the brief asks for that year as an input: a whole number such as 1957. A calendar year ends on December 31 of its number, so it ends after December 31, 1954 when the number is above 1954. The common brief says not to rewrite a date as a number to get a proof; this is a year, not a date, and obligation 4 is stated over that number. `t5-tests-s8331e.l4` checks the number against `DATE_FROM_DMY 31 12 N` for 1953 to 1958 | line 14629 | fixed reading, not an input | tests |
 | F22 | 8331(1)(E) | "total pay for services performed as Commissioner" | Pay for services as Commissioner only, in dollars and cents; pay for another capacity is not counted. $3,000 exactly is "not less than $3,000" | line 14629 | three fields | tests at 2,999.99, 3,000, 3,000.01 in each year |
 | F24 | 6303(a)(2) | Which period gets the one and one-fourth days | The text gives it to "the last full biweekly pay period in the year", not to whichever period is the employee's last. So the N periods counted include it or not, and the person says which (`the pay periods counted include the last full biweekly pay period in the year`): TRUE for a whole year, or for a count that ends with the year's last (the N-th gets 1.25 days at 3 but less than 15 years); FALSE for periods that stop short of it (10 periods at 3 but less than 15 years give 7.5, not 8). An earlier version always gave the N-th period the 1.25 days, so a count of 10 periods gave 8 (a review finding) | line 11417 | `the pay periods counted include the last full biweekly pay period in the year` | tests, both values, at N of 0, 1, 10, 26 and 27 |
 | F25 | 6303(a) | How many full biweekly pay periods | The text states no number of pay periods in a year. The individual's function takes a whole number from 0 to 27 and refuses another, taking a leave year to have at most 27 (the brief names 26 and 27) | lines 11416 to 11418 | `the number of full biweekly pay periods counted` | tests at 0, 27, 28, 40, -1, 26.5 |
@@ -322,7 +322,7 @@ At 62 with 20 years of service, retiring entitled under 8412 and in none of the 
     Measured 2026-12-17 on both builds: `BUT WITH` stops at "unexpected WITH", and a section `GIVEN` followed by two rules stops at "unexpected GIVEN" (the same as `dialects.md`, probe 08).
 12. **`l4 prove` does not read `REFUSE`.**
     A rule with a refusal anywhere in it is "unknown (out of fragment: this kind of expression)" even for inputs that do not reach the refusal (further check B below), so each unit has a pure core that is proved and a wrapper that refuses; the wrapper is tested with `#ASSERT REFUSED`.
-    The same page says it does not read `STRING`, `DATE`, `LIST` or `MAYBE`, and that is why a calendar year is a number (F21).
+    `l4 prove --help` on `unstable-20261218-06ddf83` says it also refuses `STRING`, `LIST` and `MAYBE` by name, and that it reads `DATE`; a calendar year is a number here because the text's unit is the calendar year (F21).
 13. **A subsection named for a class of person can send the annuity back to (a)** (found by the reviewer).
     8415(b) (line 16481) says the annuity of a Member "is computed under subsection (a), except that if the individual has had at least 5 years of service as a Member or Congressional employee" the 1.7 percent part applies; (c) (line 16482) is the same for a Congressional employee, (f) (line 16487) for an air traffic controller with at least 5 years, (h)(2)(A) (line 16500) exempts an employee or Member retiring under 8412(g) or 8413(b) who would meet the age and service requirements, (i)(2) (line 16507) does not apply to eight categories, and (n) (line 16535) is for "at least 2 months of credit".
     A Member with 4 years of Member service is "a Member … retiring under this subchapter" and has an annuity "computed under subsection (a)": $4,000 on $100,000 and 4 years.
@@ -361,7 +361,7 @@ At 62 with 20 years of service, retiring entitled under 8412 and in none of the 
 
 ## Proofs
 
-`proofs/t5-proofs.l4` and `proofs/prove.sh`, with the unstable build above.
+`proofs/t5-proofs.l4` and `proofs/prove.sh`, with `unstable-20261218-06ddf83` and z3 4.16.0.
 `prove.sh` exits non-zero (2) because three assertions are refuted, one of them (obligation 5) on purpose; read the verdict lines.
 The verdict lines are printed under "What the checks print", below.
 
@@ -388,7 +388,7 @@ The brief's premise "where no other subsection applies" is carried by the struct
 Apart from the one marked "decided by evaluation", every verdict above was sent to the solver (z3).
 An assertion that restated the rule in the same shape would have been "decided by evaluation, not re-proved" and was written in a different shape.
 A control, kept out of the deposit, asserted the opposite of obligation 1 (the increase is never less than the rise) and `l4 prove` refuted it with a counterexample, so the proofs are not vacuous.
-The dates are not an obstacle here, because no proof reads a date.
+No proof reads a date.
 
 ## Independent tests
 
@@ -483,7 +483,7 @@ srcrefs check: 191 src: lines, 59 runs, 76 locators, 0 problems
 **`l4 prove`** (`L4=<unstable build> proofs/prove.sh`; the exit status is 2 because of the three refuted assertions):
 
 ```
-unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)
+unstable-20261218-06ddf83 (unstable, 06ddf83, 2026-12-18)
 l4 prove: t5-proofs.l4
   proved   t5-proofs.l4:94:1-186  #ASSERT (earlier GREATER THAN 0 AND later AT LEAST earlier) IMPLIES ((`the increase from the two levels` OF later, earlier, tie, reading) AT MOST (`the rise from the two levels` OF later, earlier))  (the evaluator agreed at 64 sample points, 40 of them where the premises hold)
   proved   t5-proofs.l4:99:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 26, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 26, TRUE))  (the evaluator agreed at 64 sample points, 45 of them where the premises hold)
