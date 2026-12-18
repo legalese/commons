@@ -456,20 +456,16 @@ srcrefs check: 152 src: lines, 85 runs, 122 locators, 0 problems
 exit status 0
 ```
 
-**`proofs/prove.sh`** (`unstable-20261216-c9fac6b`, z3 4.16.0), verbatim except that each long line is cut at 200 characters, keeping at the end of a proved line the tool's count of the points where the premises held:
+**`proofs/prove.sh`** (`unstable-20261218-06ddf83`, z3 4.16.0), verbatim except that each long line is cut at 200 characters, keeping at the end of a proved line the tool's count of the points where the premises held:
 
 ```
-l4: unstable-20261216-c9fac6b (unstable, c9fac6b, 2026-12-16)
+l4: unstable-20261218-06ddf83 (unstable, 06ddf83, 2026-12-18)
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove: t4-proofs.l4
-  unknown  t4-proofs.l4:25:1-264  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ...
-      out of fragment: DATE
-  unknown  t4-proofs.l4:26:1-277  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ...
-      out of fragment: DATE
-  unknown  t4-proofs.l4:33:1-255  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`, readings) AT L ...
-      out of fragment: DATE
-  unknown  t4-proofs.l4:34:1-262  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`, readings) AT L ...
-      out of fragment: DATE
+  proved   t4-proofs.l4:25:1-264  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ... (the evaluator agreed at 44 sample points, 22 of them where the premises hold)
+  proved   t4-proofs.l4:26:1-277  #ASSERT (`a date of admission` GREATER THAN `the date sections 1 and 2 were enacted`) IMPLIES ((`the fourth day of July next succeeding the admission` OF `a date of a ... (the evaluator agreed at 44 sample points, 22 of them where the premises hold)
+  proved   t4-proofs.l4:33:1-255  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`, readings) AT L ... (the evaluator agreed at 64 sample points)
+  proved   t4-proofs.l4:34:1-262  #ASSERT (`the date the safe harbor terminates when both limbs have occurred` OF `the date the code was approved`, `the date the database was provided`, readings) AT L ... (the evaluator agreed at 64 sample points)
   proved   t4-proofs.l4:49:1-443  #ASSERT (readings's `residence is tested against the taxing body itself, not the State around it` AND (taxing's `a resident of the taxing State, as determined under i ... (the evaluator agreed at 64 sample points, 22 of them where the premises hold)
   proved   t4-proofs.l4:50:1-505  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND (NOT taxing's `a political subdivision of a State`) AND (t ... (the evaluator agreed at 64 sample points, 12 of them where the premises hold)
   proved   t4-proofs.l4:51:1-531  #ASSERT ((NOT readings's `residence is tested against the taxing body itself, not the State around it`) AND taxing's `a political subdivision of a State` AND (taxing' ... (the evaluator agreed at 64 sample points, 9 of them where the premises hold)
@@ -491,8 +487,8 @@ l4 prove: t4-proofs.l4
   refuted  t4-proofs.l4:122:1-477  #ASSERT ((NOT readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`) AND broad AND (`a sales or use tax on a sale by the Uni ...
       counterexample: readings = `Readings of sections 105 to 110` OF FALSE, FALSE, broad = TRUE, sale4 = `Sale of property by the United States or an instrumentality` OF TRUE, FALSE, TRUE, TRUE, FALS ...
       the evaluator agrees: the assertion is FALSE there
-coverage: 17 #ASSERT: 0 decided by evaluation, not re-proved; 17 obligations: 9 proved, 4 refuted, 4 unknown
-not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the recipient is a reti ...
+coverage: 17 #ASSERT: 0 decided by evaluation, not re-proved; 17 obligations: 13 proved, 4 refuted, 0 unknown
+not attempted: well-definedness obligations that no #ASSERT asks for; #ASSERTs in imported files; imported rules followed without the safety check, which reads only this file (`the date sections 1 and ...
 solver: Z3 version 4.16.0 - 64 bit
 l4 prove exit status: 2 (0 all proved; 1 did not check or no solver; 2 a refutation; 3 an unknown; 4 an encoding defect)
 prove.sh: the run can be relied on; read the verdict lines above (NOTES.md section 8 records them)
@@ -502,8 +498,8 @@ What each verdict says:
 
 | obligation | verdict | what it means |
 | --- | --- | --- |
-| 1. s 2: the effective date is never before the admission and at most one year after it, stated over `the fourth day of July next succeeding the admission` | `unknown (out of fragment: DATE)`, both halves | this `l4 prove` does not read dates; recorded as the binary gives it, and not rewritten as a number |
-| 2. s 120(b): the termination date is never earlier than either date it is the later of | `unknown (out of fragment: DATE)`, both halves | the same; the property is also true by construction, being the definition of `the later of two dates`, and it covers only the case where both limbs have occurred |
+| 1. s 2: the effective date is never before the admission and at most one year after it, stated over `the fourth day of July next succeeding the admission` | `proved`, both halves | for every date of admission after sections 1 and 2 were enacted, whether or not the admission day itself counts as "then next succeeding"; the premise held at 22 of 44 sample points |
+| 2. s 120(b): the termination date is never earlier than either date it is the later of | `proved`, both halves | **true by construction**, being the definition of `the later of two dates`, and it covers only the case where both limbs have occurred |
 | 3. s 114: for a resident or a domiciliary of the State, s 114(a) never forbids its tax | `proved`, three assertions (the taxing body itself under F22 TRUE; a body that is not a subdivision, and a subdivision's surrounding State, under F22 FALSE) | **true by construction**: the rule has the conjunct "not a resident or domiciliary" in it, so a proof shows the conjunct is there; the tests check that facts reach it |
 | 4a, F15 TRUE and F39 TRUE, through s 105 and s 106 | `proved`, both | the brief expected `proved`; finding 7.3 |
 | 4a, F15 TRUE and F39 FALSE, nothing said of who is taxed, through s 105 and s 106 | `refuted`, both | the witness is a tax on receipts from sales falling on nobody: a model of nothing (finding 7.3) |
@@ -511,14 +507,14 @@ What each verdict says:
 | 4b, F15 TRUE, the tax on one of the four things s 107(a) lists, through s 105 and s 106 | `proved`, both | under either value of F39 |
 | 4a, F15 FALSE, F39 TRUE and the incidence tied, through s 105 and s 106 | `refuted`, both | a tax levied on the sale, not "with respect to" it, on someone else: the consequence of the F15 FALSE reading |
 
-Seventeen assertions: nine proved, four refuted, four unknown.
-`l4 prove` exits 2 (a refutation), which hides the `unknown`s in its status alone, so the verdict lines are the record.
+Seventeen assertions: thirteen proved, four refuted, none unknown.
+`l4 prove` exits 2 because of the refutations, so the verdict lines are the record.
 `proofs/prove.sh` does not pass that status on: it exits 0 whatever the verdicts are, and 1 only where the run cannot be relied on (the file does not check or no solver answers, an `ENCODING DEFECT`, a report with no `coverage:` line, or an `#ASSERT` the evaluator ran itself that failed or raised).
 So a proof that stops proving does not fail the script, and a prover that reads more needs no change to it; compare the lines with this table.
-No proved verdict is vacuous: on each proved line the tool says at how many points the premises held (22, 12 and 9 of 64 sample points for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and I also ran each premise of obligations 3 and 4 as `premise IMPLIES FALSE`, which it refuted.
-Obligations 3 and 2 hold by construction as said above; obligation 4 does not.
-No obligation covers the end date where a limb has not happened or never will (dates and `MAYBE` are out of fragment); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
-Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, so what keeps them `unknown` is the prover used here, which reads no dates; until one that does is released, the same properties are tested, not proved, in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
+No proved verdict is vacuous: each proved implication says at how many points the premises held (22 of 44 sample points for both halves of obligation 1; 22, 12 and 9 of 64 for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and each premise of obligations 1, 3 and 4, run as `premise IMPLIES FALSE`, is refuted.
+Obligations 2 and 3 hold by construction as said above; obligations 1 and 4 do not.
+No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s, and `l4 prove` does not read `MAYBE`); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
+Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, which keeps them inside what `l4 prove` reads (it refuses day numbers, and so `Date` and `YMD`); the same properties are also tested in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
 
 ## 9. Defaults of the guide departed from
 
