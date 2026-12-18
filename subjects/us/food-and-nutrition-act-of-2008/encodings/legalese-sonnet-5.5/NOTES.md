@@ -3,6 +3,8 @@
 Status: draft. No lawyer or other domain expert has read this encoding against the text, and it has not been checked against the official text.
 Written 2026-11-04 by Sonnet 5.5 agents (`claude-sonnet-5-5`) working in parallel on the stable `l4` 1.6.98, and merged by the lead agent of the session that ran them.
 Target dialect: `main`; every module also runs on the main build 1.6.108 with the same four counts.
+The notes that follow each section were left out of the first deposit and were read on 2026-12-18; see "The notes the first deposit left out" below, which lists the five answers they changed.
+The rules that take a year or a date apply the current text to earlier years; where a note shows that an earlier year differed, the window is named in "Notes that change earlier years" and the old rule is not encoded.
 
 ## How this folder was made
 
@@ -46,6 +48,65 @@ Title 7 is not positive law, so the Statutes at Large remain the legal evidence 
 Because the notes are omitted, a cross-reference that says "See References in Text note below" points at nothing in this file (line 137, s 2012a, in snap1's range). The note it points at was read on 2026-12-18 and fork F-A1 is closed (fork F-N2 in `notes/snap1-NOTES.md`).
 `fna-snap-cola-fy2027.txt` (the USDA's fiscal-year 2027 cost-of-living page) is input data, not statute.
 No quotation in the `.l4` files was typed: every `-- src:` line was copied from the raw file by a helper script of the keel agent's (not part of this folder), and `srcrefs.py check --refs` compares each one back to the file.
+
+## The notes the first deposit left out
+
+The first deposit left the notes out.
+`usc07-ch51.txt` is a plain-text rendering that omits the editorial and statutory notes that follow each section, so the encoding was written without them; the notes can change who a rule applies to, when, or what figure it gives.
+On 2026-12-18 the notes under 7 U.S.C. 2011 to 2036c were read from the official US Code release point Public Law 119-121, in the file `xml_usc07@119-121.zip` (sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`, the `download_sha256` recorded in `registers/source-bundle/usc07-ch51.meta.json`; the readers worked from text taken from that file and this change did not hash it again).
+There are 359 notes in 33 files: 92 under sections 2011 to 2014a, 147 under 2015 to 2024 and 120 under 2025 to 2036c (cross-headings that only divide the notes are not counted).
+Three readers went through them against the encoding, and the amendment-history notes were skimmed for effects on earlier or later periods and not checked line by line.
+Their reports are claims; each note behind a change below was checked against the note text and against the code before anything was changed.
+
+**Five answers changed, on eight notes** (each in the fork register of its part, "Decided by Claude 2026-12-18, pending Meng's review"):
+
+| fork | what changed | the notes (not in the deposited text; read from Public Law 119-121) |
+| --- | --- | --- |
+| F-N1 (`notes/snap2-NOTES.md`) | `s 2015(r)(1)` answers `JUST FALSE` for a conviction for conduct on or before 7 February 2014; a new input on the rule and on the exported seat question; subsection (k) is untouched | "Effective Date of 2014 Amendment" under s 2014 and "Effective Date of 2014 Amendments" under s 2015 (Pub. L. 113-79, title IV, s 4008(c)) |
+| F-N2 (`notes/snap1-NOTES.md`) | a publicly operated community health center is within `s 2012(h)`, `s 2012(m)(5)(E)` and `s 2019`; `s 2012a` answers `JUST TRUE` for (h) and (m); fork F-A1 is closed | "Publicly Operated Community Health Centers" under s 2012 (Pub. L. 98-107, s 101(b)) and under s 2019, and "References in Text" under s 2012a |
+| F-N3 (`notes/snap4-NOTES.md`) | `s 2020(e)(8)`: the safeguards must not prevent use by, or disclosure to, the Secretary of Defense to count applicant households with members of the Armed Forces | "Availability of Information Under the Food and Nutrition Act of 2008" under s 2020 (Pub. L. 114-92, div. A, title VI, s 605) |
+| F-N4 (`notes/snap6-NOTES.md`) | `s 2026(c)`: the annual progress reports ended on 15 May 2000; the due date answers `NOTHING` from 2000 and the duty is `FULFILLED` from the start | "Termination of Reporting Requirements" under s 2026 (Pub. L. 104-66, s 3003) |
+| F-N5 (`notes/snap6-NOTES.md`) | `s 2031(f)(2)`: the committee limb of the audit report ended on 15 May 2000; what is still owed has been sent once the two Secretaries have it | "Termination of Reporting Requirements" under s 2031 (Pub. L. 104-66, s 3003) |
+
+Existing expected values changed, each with its quoted note in the test file: the 2000 due date in `snap6-tests-s2026.l4` (`JUST (Date 1 7 2000)` to `NOTHING`); two assertions in `snap6-tests-s2031.l4` that named a committee (`NOTHING` to `JUST TRUE`); two in `snap1-tests-s2012a.l4` and assertion 57 in `tests-independent.l4` (`NOTHING` to `JUST TRUE`).
+Where a changed function gained an input, each existing call gained one trailing argument and kept its expected value.
+
+The rest of the 359 notes do not touch what the encoding decides, on the readers' reports: codification and short-title notes, amendment histories, commencement dates long past, one-off studies and reports, and rules for periods already over.
+A few concern earlier periods that the encoding still answers with the current text; they are listed next.
+The readers also reported notes that matter in law and touch nothing the encoding decides (35 of them); they are in the readers' reports and are not repeated here.
+Only the 359 notes under the sections of this chapter were read; the notes under other titles that these notes point at (for example the notes set out under 31 U.S.C. 1113 and 42 U.S.C. 254b) were not.
+
+### Notes that change earlier years
+
+These are windows in the past: the encoding applies the current text to a date or year inside the window, the old rule is not encoded, and the function comment says so.
+They are disclosed, not fixed.
+
+- **PW-1, `s 2025(h)(1)(A) the last day the funds remain available`** (`snap5-s2025-gh.l4`): it adds 24 months to any date.
+  The notes show a shorter or different period before 7 February 2014: "until expended" before Pub. L. 110-246 s 4122 (effective 1 October 2008), "15 months" from then until Pub. L. 113-79 s 4022(a)(1)(A) substituted "24 months" (applicable beginning 7 February 2014); and funds for a fiscal year before 2002 were "rescinded on the date of enactment" (13 May 2002) "unless obligated by a State agency before that date" (Pub. L. 107-171 s 4121(b)).
+- **PW-2, `s 2025(c)(8)(B) the first May 31 after the end of the fiscal year` and `s 2025(c)(8)(C) the first June 30 after the end of the fiscal year`** (`snap5-s2025-c2.l4`, and the timeliness functions that use them): these state the 2002 words.
+  Before Pub. L. 107-171 s 4119 took effect on 13 May 2002 the words were "180 days after the end of the fiscal year" and "30 days thereafter".
+- **PW-3, `s 2025(g)(1) the amount the Secretary is authorized to pay for the costs`** (`snap5-s2025-gh.l4`): it applies the share of subsection (a) to every fiscal year.
+  The notes show that before calendar quarters beginning on or after 1 April 1994 (Pub. L. 103-66 s 13971(b)(2)(A), subject to subparagraph (B)) subsection (g) gave its own percentage ("63 percent effective on October 1, 1991", earlier "75 per centum"), and that Pub. L. 101-624 s 1752(b) kept the 1990 amendment from applying to proposals approved before 28 November 1990.
+  No figure for an earlier year is worked out here.
+- **PW-4, not caused by a note and not changed, `s 2036a(d)(1) the Secretary's duty to reserve the funds for allocation to State agencies`** (`snap6-s2036a.l4`): the rule takes no fiscal year and holds for every year, while the amounts in the same paragraph are named only for fiscal years 2011 to 2025.
+
+The two functions changed above for a termination date keep the old rule for the years before it where they take a year (`s 2026(c)`, 1982 to 1999) and state current law where they take no date (the duty in `s 2026(c)` and `s 2031(f)(2)`); an earlier report under the four-recipient rule of `s 2031(f)(2)` is not encoded.
+The tables of `check.sh` output in `notes/<part>-NOTES.md` are the parts' own record at the time and were not updated; the gate numbers for this change are below.
+
+Gate, before and after this change, `check.sh` with the encoding's own `l4` (its `--version` prints `dev`) and the cached main build 1.7.117 (`d5d1d05`, 2026-12-17), `srcrefs.py check --refs` and `--strict` over every `.l4` file:
+
+| check | before (`8ffcfed2f`) | after |
+| --- | --- | --- |
+| `check.sh`, modules | 116 | 116 |
+| `check.sh`, assertions satisfied | 9,305 | 9,338 |
+| `check.sh`, errors, failed, refused | 0, 0, 0 | 0, 0, 0 |
+| `check.sh`, main build 1.7.117 | the same four counts in every module, exit 0 | the same four counts in every module, exit 0 |
+| `srcrefs.py check --refs`, `--strict` | 3,795 `src:` lines, 1,726 runs, 1,553 locators, 0 problems | 3,795, 1,726, 1,553, 0 problems |
+| `coverage.py` | this encoding has none | this encoding has none |
+
+No module lost an assertion: the eight modules whose counts moved all went up (33 in all), and every other module has the count it had.
+Each change was shown to be tested: with its rule put back as it was, on a copy of the module, at least one of its new or changed assertions fails (the mutation check).
+`#TRACE` outcomes are not counted by `check.sh`; the non-assertion results of every test module of a changed rule, the traces included, print the same before and after, on the encoding's `l4` (the one trace test on a changed rule, the duty to report in `s 2026(c)`, prints `FULFILLED` on both builds).
 
 ## The seat
 
