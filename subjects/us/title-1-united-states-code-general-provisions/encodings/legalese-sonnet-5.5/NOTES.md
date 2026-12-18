@@ -4,7 +4,11 @@ STATUS: draft. No domain expert has read this encoding against the statute.
 The row is the work of one Sonnet 5.5 agent working alone from the brief in `BRIEF.md`.
 Written 2026-10-21 against release point Public Law 119-121.
 Amended 2026-12-18: the notes that follow the sections, which the first deposit left out, were read, and answers changed; see section 7.
-ss 105, 112a and 112b are current text only: before 1977 (s 105) and before 2023-09-19 (ss 112a(b) and 112b) the encoding answers "not covered" for a title, a deadline or an audit, and the dateless functions of s 112b state the section as amended in 2022.
+ss 105, 112a(b) and 112b are current text only.
+The s 105 title function refuses ("not covered") a year before 1977.
+The s 112b functions that take a date refuse a period that starts before 2023-09-19 (the entry into force, the last posting, the day the text is received, signed or concluded, or the previous audit), a deadline that would fall before it, and a posting before it.
+They give the current text only for a period that starts on 2023-09-19 or later.
+The s 112a(b) function takes no date and never refuses, and the dateless functions of s 112b state the section as amended in 2022.
 The notes under s 211 are disclosed and not applied (F-211-money, F-211-request).
 
 **Target compiler: `unstable`.**
@@ -94,7 +98,7 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 111 | Repeals as evidence of prior effectiveness | src:113 | encoded | us-ch2-repeals.l4: no inference of prior effectiveness, and the proviso that rights and liabilities are unaffected. |
 | s 112 | Statutes at Large; contents; admissibility in evidence | src:117 | encoded | us-evidence-of-law.l4: the third sentence (legal evidence). The first and second sentences (the Archivist compiles and publishes; extra sessions consolidated) are INERT duties of compilation. |
 | s 112a | United States Treaties and Other International Agreements; contents; admissibility in evidence | src:121 | encoded | (a) second sentence in us-evidence-of-law.l4; (b) in us-ch2-international-agreements.l4. (a) first sentence (the Secretary of State compiles) is INERT. s 112a(b) was added by Pub. L. 117-263, effective 2023-09-19; current text only (F-effective-2022, section 7.1). |
-| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. Current text only: a deadline before 2023-09-19 is refused, and the dateless functions state the section as amended in 2022 (F-effective-2022, section 7.1); the date of enactment is the constant 2022-12-23 (F-112b-date). |
+| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. Current text only: a period that starts before 2023-09-19, or a deadline before it, is refused, and the dateless functions state the section as amended in 2022 (F-effective-2022, section 7.1); the date of enactment is the constant 2022-12-23 (F-112b-date). |
 | s 113 | “Little and Brown’s” edition of laws and treaties; slip laws; Treaties and Other International Acts Series; admissibility in evidence | src:200 | encoded | us-evidence-of-law.l4: competent evidence without further proof or authentication; forks F-113-case and F-forum. |
 | s 114 | Sealing of instruments | src:204 | encoded | us-ch2-forms-of-acts.l4: a seal made by impression on the paper is as valid as one on wax. |
 | s 201 | Publication and distribution of Code of Laws of United States and Supplements and District of Columbia Code and Supplements | src:210 | encoded | us-ch3-codes.l4: (a) dispensing with slip publication, (b) the number once the exception is applied (fork F-201b), (c) at least one supplement per Congress. The lead-in "in order to avoid duplication and waste" is INERT. |
@@ -272,26 +276,34 @@ Each entry: the question, the readings seen, the one taken, and the text that li
   The note under s 112b says "Amendment by Pub. L. 117–263 effective 270 days after Dec. 23, 2022".
   270 days after 2022-12-23 is 2023-09-19: Python's date arithmetic and `the day that is a number of days after a date` 270 on this binary give the same day.
   The amendment note under s 112b says that before the amendment the section "related to requirements for transmitting the text of United States international agreements and various reports to Congress", and the amendment note under s 112a says it replaced former subsections (b) to (d); neither former text is in the deposited text.
-- Taken: the encoding states the text as amended and answers "not covered" where the note shows the amended section was not yet in effect.
+- Taken: the encoding states the text as amended and answers "not covered" where the amended section was not in effect, or where the notes do not say how it applies.
   The day the amendment took effect is the constant `the day the 2022 amendment of sections 112a and 112b took effect`, 270 days after the date of the enactment, 2023-09-19.
-  A deadline of s 112b that falls before that day is refused: the latest day to post under (b)(1), the next posting under (b)(2), the latest day under (c) and the latest days under (d)(1), (d)(2) and (d)(3).
+  A deadline of s 112b that falls before that day is refused, and so is a period that starts before it, whatever its deadline: the latest day to post under (b)(1), the next posting under (b)(2) (the start is the last posting), the latest day under (c) and the latest days under (d)(1), (d)(2) and (d)(3).
   The coverage of a posting under (b)(2) is refused when the posting was made before that day.
-  A deadline on or after that day is given, even when the event that starts it fell before it: the notes do not say how the amendment treats an agreement concluded before 2023-09-19 and in force after it, so the current text is applied to it and disclosed here.
-  A deadline exactly on 2023-09-19 is given.
+  A period that starts on 2023-09-19 or later is worked out as the current text says.
+  The reason for refusing a period that starts before 2023-09-19 and ends on or after it is that the notes do not say how the amendment treats an agreement concluded before that day and in force after it, and a straddling answer would be a guess.
+  The notes under s 112b show that the former text differs: the amendment note for 1977 says the amendment "inserted requirement that any department or agency of the United States Government which enters into any international agreement on behalf of the United States transmit to the Department of State the text of such agreement not later than twenty days after the agreement has been signed".
+  The notes show no later amendment that removed it before the general amendment of 2022, so that twenty-day rule probably still ran in 2023; that is PLAUSIBLE and not checked.
+  For an agreement signed on 2023-09-10, (d)(1) as now worded gives 2023-09-25 (15 days), and the former twenty days give 2023-09-30.
   The dateless functions of (b)(3), (f), (g), (k) and (l), and the function of s 112a(b), state the section as amended and take no date to refuse.
   The module header and the comment of each of these functions say so.
-- Not taken (i): refuse by the date of the event, so that an agreement concluded before 2023-09-19 is "not covered" whatever its deadline.
-  It would be wrong for an agreement concluded before that day and in force after it, if the amendment reaches it, and the notes do not say.
-- Not taken (ii): apply the current text to every date and say so, as in the first version of this fork.
+- Not taken (i): give the current-text answer for a period that starts before 2023-09-19 and ends on or after it, as an earlier version of this fork did, because the amendment "shall take effect" on 2023-09-19 and so governs performance due on or after it.
+  That reading has a competitor that the notes themselves show (the twenty-day rule above), and the notes do not choose between them.
+- Not taken (ii): refuse only a deadline before 2023-09-19.
+  It gives a confident answer where the encoding has no ground for one, for the reason in "Taken".
+- Not taken (iii): apply the current text to every date and say so, as in the first version of this fork.
   It gives a confident deadline, for example 2022-05-10 for an agreement in force on 2022-01-10, from a section that did not yet impose it.
-- Not taken (iii): encode the former s 112b and the former subsections of s 112a for the window.
+- Not taken (iv): encode the former s 112b and the former subsections of s 112a for the window.
   Their text is not in the deposited text.
 
-**F-audit-before-enactment** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does s 112b(h)(1) say about a previous audit made before the date of the enactment?
-- Source: the note under s 112b, "References in Text" (F-112b-date): the date of the enactment is 2022-12-23.
-- Taken: an audit before 2022-12-23 is not an audit under (h)(1), so `the latest day for the next audit after an audit under section 112b(h)(1)` refuses it, and `section 112b(h)(1) requires a further audit after an audit` refuses it through that function.
-  An audit from 2022-12-23 to 2023-09-18 is not refused: its next audit falls after 2023-09-19, and the notes do not say whether such an audit counts (F-effective-2022, the case of an event before and a deadline after).
-- Not taken: leave the function answering for any date, which gave FALSE for a previous audit on 2019-01-01, read as "no further audit is required" while the first audit is still due by 2025-12-23.
+**F-audit-before-effect** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does s 112b(h)(1) say about a previous audit made before the amendment that makes (h)(1) took effect?
+- Source: the notes "Effective Date of 2022 Amendment" (F-effective-2022): the amendment took effect on 2023-09-19; and the note under s 112b, "References in Text" (F-112b-date): the date of the enactment is 2022-12-23.
+- Taken: an audit before 2023-09-19 is not an audit under (h)(1), so `the latest day for the next audit after an audit under section 112b(h)(1)` refuses it, and `section 112b(h)(1) requires a further audit after an audit` refuses it through that function.
+  It is the same cut-off as the posting of (b)(2).
+  Without it a previous audit on 2023-06-01 gives a next audit on 2026-06-01, later than the first audit's 2025-12-23 that the same module states.
+- Not taken (i): refuse only a previous audit before 2022-12-23, the date of the enactment, as an earlier version of this fork did.
+  It answers for an audit made while (h)(1) was not yet in effect.
+- Not taken (ii): leave the function answering for any date, which gave FALSE for a previous audit on 2019-01-01, read as "no further audit is required" while the first audit is still due by 2025-12-23.
 
 **F-105-fy** — (Decided by Claude 2026-12-18, assumed and not ruled, pending Meng's review.) What does the encoding say about the title of an appropriation Act for a year before 1977?
 - Source: two notes under s 105 (not in the deposited text; read from the OLRC release point Public Law 119-121).
@@ -372,7 +384,7 @@ Command: `L4=~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-9afd0288/bin/l4 L4_TARGET=un
 ```
 check.sh: the target is unstable, so the main check was skipped.
 module                                    errors satisfied  failed  refused  expected
-tests-112b.l4                                  0       106       0        0         0
+tests-112b.l4                                  0       124       0        0         0
 tests-ch1.l4                                   0        85       0        0         0
 tests-ch2.l4                                   0       163       0        0         0
 tests-ch3.l4                                   0        53       0        0         0
@@ -385,7 +397,7 @@ us-ch3-codes.l4                                0         0       0        0     
 us-evidence-of-law.l4                          0         0       0        0         0
 us-interpretation-time.l4                      0         0       0        0         0
 us-nouns.l4                                    0         0       0        0         0
-TOTAL (13 modules)                             0       500       0        0
+TOTAL (13 modules)                             0       518       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 ```
 
@@ -399,16 +411,19 @@ Source-locator gate: `python3 -I srcrefs.py check --strict <inputs>/usc01.txt us
 Positive control (2026-10-21): on a throwaway copy of `tests-ch2.l4`, six expectations were flipped from `#ASSERT` to `#ASSERT NOT`, one expected string was changed (`MCMXCIV` to `MCMXCV`) and one refusal message was changed, and `l4 run` reported 8 failed assertions (and 150 satisfied of 158).
 So the harness does detect a failing equality, a failing truth value and a wrong refusal message. The copy was deleted.
 
-The 462 satisfied assertions of 2026-10-21 became 500: `tests-112b.l4` 73 to 106 (section 7.1, B1 and A3), `tests-ch2.l4` 158 to 163 (section 7.1, A4), and `tests-ch3.l4` is unchanged at 53.
-The 130 locators are the 127 of 2026-10-21 and the three on the refusal functions added for A3, A4 and the audits.
-The same 13 files give the same 500 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
-Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "caught" counts the assertions that failed or were refused:
-- the date of the enactment set back to 2023-06-15: 17 of the 106 assertions in `tests-112b.l4` are caught (5 fail and 12 are refused, because the day the amendment took effect moves with it).
-- the day the 2022 amendment took effect moved a day later (271 days): 9 caught; a day earlier (269 days): 8 caught.
-- the cut-off `LESS THAN` changed to `AT MOST`: 6 caught; the cut-off removed: 12 caught.
-- the guard on the posting of (b)(2) removed: 2 caught.
-- the guard on a previous audit removed: 4 caught; changed to `AT MOST`: 2 caught.
-- the s 105 year cut-off moved to 1976: 1 of the 163 assertions in `tests-ch2.l4` caught; moved to 1978: 2 caught; removed: 3 caught.
+The 462 satisfied assertions of 2026-10-21 became 518: `tests-112b.l4` 73 to 124 (section 7.1, B1 and A3), `tests-ch2.l4` 158 to 163 (section 7.1, A4), and `tests-ch3.l4` is unchanged at 53.
+The 130 locators are the 127 of 2026-10-21 and the three on the refusal functions added for the posting of (b)(2), the audits and s 105; the refusals added for the deadlines and the starts carry no locator.
+The same 13 files give the same 518 on main build 1.7.117 and on the `dev` build of `l4` (sha256 `bfbcf4e6...`).
+Mutation checks (2026-12-18), each on a throwaway copy with one rule changed; "caught" counts the assertions that failed or were refused, of the 124 in `tests-112b.l4` or the 163 in `tests-ch2.l4`:
+- the date of the enactment set back to 2023-06-15: 32 caught.
+- the day the 2022 amendment took effect moved a day later (271 days): 17 caught; a day earlier (269 days): 15 caught.
+- the deadline cut-off changed from `LESS THAN` to `AT MOST`: 6 caught; removed: 12 caught.
+- the cut-off on the day a period starts changed to `AT MOST`: 6 caught; removed: 14 caught.
+- the guard on the posting of (b)(2) changed to `AT MOST`: 2 caught; removed: 2 caught.
+- the guard on a previous audit changed to `AT MOST`: 2 caught; removed: 9 caught; put back at the date of the enactment, 2022-12-23: 5 caught.
+- the step of the next audit set to 4 years: 6 caught; the nine-year period set to 6 years: 3 caught.
+- the s 105 year cut-off moved to 1976: 1 caught; moved to 1978: 2 caught; removed: 3 caught.
+Each of the 59 assertions of `tests-112b.l4` that are not in origin/main is caught by at least one of these mutations; I checked by listing the line numbers that fail.
 
 ## 6. Open questions for a domain expert
 
@@ -460,13 +475,13 @@ The assertions on `section 112b does not require the provision of the implementi
 **The notes "Effective Date of 2022 Amendment" under s 112a and s 112b (A3).**
 The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
 The encoding states the sections as amended and now answers "not covered" where the amended section was not yet in effect (F-effective-2022).
-`the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)` and `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)` refuse a deadline before 2023-09-19, and give the day itself and later days.
+`the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)` and `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)` refuse a period that starts before 2023-09-19 and a deadline before it, and give the current text only for a period that starts on 2023-09-19 or later.
 `section 112b(b)(2) covers the instrument in the posting` refuses a posting made before 2023-09-19.
-`the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit` refuse a previous audit before 2022-12-23 (F-audit-before-enactment).
-`the latest day for the first audit under section 112b(h)(1)` is 2025-12-23 and is not affected; `section 112a(b) requires the Department of State to make the copy available` takes no date and states s 112a(b) as amended.
+`the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit` refuse a previous audit before 2023-09-19 (F-audit-before-effect).
+`the latest day for the first audit under section 112b(h)(1)` is 2025-12-23 and is not affected; `section 112a(b) requires the Department of State to make the copy available` takes no date, never refuses, and states s 112a(b) as amended.
 The dateless functions of (b)(3), (f), (g), (k) and (l) state s 112b as amended in 2022, and the module header says so.
-No existing expected value changed: every date in `tests-112b.l4` before this change was 2024 or later, apart from the constant 2022-12-23.
-`tests-112b.l4` gained 31 assertions: the constant 2023-09-19, a refusal for an event in 2022 and for a deadline on 2023-09-18, the given answer for a deadline on 2023-09-19 and for later deadlines, and the straddling case (an event on 2023-09-18 with a deadline on 2024-01-16, which is given), for each of the six deadline functions, the posting before and on 2023-09-19, and the previous audit on 2019-01-01, on 2022-12-22 and on 2022-12-23.
+No expected value that is in origin/main changed: every date in `tests-112b.l4` there was 2024 or later.
+`tests-112b.l4` gained 49 assertions in all: the constant 2023-09-19; for each of the six deadline functions a refusal for a deadline before 2023-09-19, a refusal for a period that starts before it (the day the deadline would reach 2023-09-19, and 2023-09-18), and the given answer for a period that starts on 2023-09-19; later starts for (b)(1); a signature on 2023-09-10 for (d)(1); the posting before and on 2023-09-19; and the previous audit on 2019-01-01, 2022-12-22, 2022-12-23, 2023-06-01, 2023-09-18 and 2023-09-19.
 
 **The note "Effective Date of 1974 Amendment" under s 105 (A4).**
 The substitution of "September 30" for "June 30" in s 105 was effective for Acts making appropriations for a fiscal year commencing on or after Oct. 1, 1976.
