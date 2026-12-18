@@ -77,7 +77,7 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 102 | Resolving clause | src:69 | encoded | us-ch2-forms-of-acts.l4: the resolving clause as a string check; fork F-101. |
 | s 103 | Enacting or resolving words after first section | src:73 | encoded | us-ch2-forms-of-acts.l4: no enacting or resolving words after the first section, over a list of sections. |
 | s 104 | Numbering of sections; single proposition | src:77 | encoded | us-ch2-forms-of-acts.l4: each section numbered. "a single proposition of enactment, as nearly as may be" is a standard of judgment and is INERT. |
-| s 105 | Title of appropriation Acts | src:81 | encoded | us-ch2-forms-of-acts.l4: the style and title of an appropriation Act; fork F-101 (the stop) and F-105. |
+| s 105 | Title of appropriation Acts | src:81 | encoded | us-ch2-forms-of-acts.l4: the style and title of an appropriation Act; fork F-101 (the stop) and F-105. Current text only: for a year before 1977 the form said "June 30" (F-105-fy, section 7.2). |
 | s 106 | Printing bills and joint resolutions | src:85 | encoded | us-ch2-forms-of-acts.l4: the last sentence (the last six days of a session, by concurrent resolution), through the time module, B.1. The procedure of engrossing and enrolling is INERT. |
 | s 106a | Promulgation of laws | src:89 | encoded | us-ch2-forms-of-acts.l4: a named refusal: "forthwith" is never defined, so the day the Archivist must receive a law cannot be computed. |
 | s 106b | Amendments to Constitution | src:93 | encoded | us-ch2-forms-of-acts.l4: a named refusal for the same reason ("forthwith"). |
@@ -87,8 +87,8 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 110 | Saving clause of Revised Statutes | src:109 | encoded | us-ch2-repeals.l4: both limbs of the saving clause; fork F-110. |
 | s 111 | Repeals as evidence of prior effectiveness | src:113 | encoded | us-ch2-repeals.l4: no inference of prior effectiveness, and the proviso that rights and liabilities are unaffected. |
 | s 112 | Statutes at Large; contents; admissibility in evidence | src:117 | encoded | us-evidence-of-law.l4: the third sentence (legal evidence). The first and second sentences (the Archivist compiles and publishes; extra sessions consolidated) are INERT duties of compilation. |
-| s 112a | United States Treaties and Other International Agreements; contents; admissibility in evidence | src:121 | encoded | (a) second sentence in us-evidence-of-law.l4; (b) in us-ch2-international-agreements.l4. (a) first sentence (the Secretary of State compiles) is INERT. |
-| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. |
+| s 112a | United States Treaties and Other International Agreements; contents; admissibility in evidence | src:121 | encoded | (a) second sentence in us-evidence-of-law.l4; (b) in us-ch2-international-agreements.l4. (a) first sentence (the Secretary of State compiles) is INERT. s 112a(b) was added by Pub. L. 117-263, effective 2023-09-19; current text only (F-effective-2022, section 7.2). |
+| s 112b | United States international agreements and non-binding instruments; transparency provisions | src:126 | encoded | us-ch2-international-agreements.l4: exemptions (b)(3), deadlines (b)(1), (b)(2), (c), (d)(1)-(3), (f), (g), audits (h)(1), definitions (k)(4), (k)(5), (k)(7), savings (l). "Month" in (a)(1) is a named refusal. Limb table lists the inert limbs. Current text only for dates before 2023-09-19 (F-effective-2022, section 7.2); the date of enactment is the constant 2022-12-23 (F-112b-date). |
 | s 113 | “Little and Brown’s” edition of laws and treaties; slip laws; Treaties and Other International Acts Series; admissibility in evidence | src:200 | encoded | us-evidence-of-law.l4: competent evidence without further proof or authentication; forks F-113-case and F-forum. |
 | s 114 | Sealing of instruments | src:204 | encoded | us-ch2-forms-of-acts.l4: a seal made by impression on the paper is as valid as one on wax. |
 | s 201 | Publication and distribution of Code of Laws of United States and Supplements and District of Columbia Code and Supplements | src:210 | encoded | us-ch3-codes.l4: (a) dispensing with slip publication, (b) the number once the exception is applied (fork F-201b), (c) at least one supplement per Congress. The lead-in "in order to avoid duplication and waste" is INERT. |
@@ -260,6 +260,33 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 
 **F-212** — "no Senator or Representative during his term of service shall receive under this section more than one copy each of the volumes enumerated herein": taken per volume, the input being the number of copies of that volume already received.
 
+**F-effective-2022** — (Decided by Claude 2026-12-18, pending Meng's review.) What does the encoding say about a date before 2023-09-19, when the 2022 amendment of ss 112a and 112b was not yet in effect?
+- Source: the notes under s 112a and s 112b, both "Effective Date of 2022 Amendment" (Pub. L. 117-263, division E, title LIX, section 5947(c), Dec. 23, 2022; not in the deposited text; read from the OLRC release point Public Law 119-121).
+  The note under s 112a quotes the Act: the amendments "shall take effect on the date that is 270 days after the date of the enactment of this Act [Dec. 23, 2022]".
+  The note under s 112b says "Amendment by Pub. L. 117–263 effective 270 days after Dec. 23, 2022".
+  270 days after 2022-12-23 is 2023-09-19: Python's date arithmetic and `the day that is a number of days after a date` 270 on this binary give the same day.
+  The amendment note under s 112b says that before the amendment the section "related to requirements for transmitting the text of United States international agreements and various reports to Congress", and the amendment note under s 112a says it replaced former subsections (b) to (d); neither former text is in the deposited text.
+- Taken: current text only, disclosed by name here, in the header of `us-ch2-international-agreements.l4` and in the comment of each function that takes or gives a date: the latest day to post under (b)(1), the next posting and the coverage of the posting under (b)(2), the latest day under (c), the latest days under (d)(1), (d)(2) and (d)(3), and the three functions of (h)(1) (the first audit, the next audit and whether a further audit is required), and the function of s 112a(b), which takes no date.
+  These apply the section as it now reads to any date, including one before 2023-09-19, and no function refuses a date for that reason.
+- Not taken (i): refuse a date before 2023-09-19.
+  The notes do not say how the amendment treats an agreement concluded before that day and brought into force after it, so a date alone does not show that the former text governs, and a refusal on the date would be wrong for that agreement.
+- Not taken (ii): encode the former s 112b and the former subsections of s 112a for the window.
+  Their text is not in the deposited text.
+
+**F-105-fy** — (Decided by Claude 2026-12-18, pending Meng's review.) What does the encoding say about the title of an appropriation Act for a year before 1977?
+- Source: two notes under s 105 (not in the deposited text; read from the OLRC release point Public Law 119-121).
+  The amendment note says "1974—Pub. L. 93–344 substituted “September 30” for “June 30”".
+  The note "Effective Date of 1974 Amendment" (Pub. L. 93-344, title V, section 506(b)) says the amendment "was effective with respect to Acts making appropriations for the support of the Government for any fiscal year commencing on or after Oct. 1, 1976", and that this provision was omitted from title V of Pub. L. 93-344 in 1990 by Pub. L. 101-508.
+  A fiscal year that commences on or after Oct. 1, 1976 ends on or after September 30, 1977, so a year before 1977 in the title is a year for which the form said "June 30".
+- Taken: current text only.
+  The function for s 105 checks a title against the words "for the year ending September 30" for any year number, including one before 1977, and says so in the module header and in the function's comment.
+  The former form is not encoded and no year is refused.
+- Not taken (i): refuse a year below 1977, so that the answer is "not covered".
+  It is the more cautious reading and is a one-line change.
+  The instruction under which this note was read was to disclose a note that concerns only a past period and to leave the encoded rule as it is.
+- Not taken (ii): accept the "June 30" form for a year before 1977.
+  That would state the former s 105, of which the deposited text and the notes give only the one substitution, and the note does not say what else the former section said.
+
 **F-211-money** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the note under s 211, "Limitation on Copies of New Editions for House of Representatives", change how many copies s 211 requires?
 - Source: the note under s 211 (Pub. L. 92-342, section 101, July 10, 1972; not in the deposited text; read from the OLRC release point Public Law 119-121).
   It says "appropriations for authorized printing and binding for the Congress shall not be available under the authority of the Act of July 30, 1947 (1 U.S.C. 211)" for "more than two copies of new editions of the Code of Laws of the United States and of the Code of the District of Columbia for each Member of the House of Representatives".
@@ -403,3 +430,17 @@ No existing expected value changed.
 The note limits what the printing appropriations are available for: "more than two copies of new editions" of the two codes "for each Member of the House of Representatives".
 It was read as a limit on money and not as a change of what s 211 requires, so the figure of ten copies for each Member is unchanged and no expected value moved.
 The decision and the reading not taken are in F-211-money, and the function's comment says so.
+
+**The notes "Effective Date of 2022 Amendment" under s 112a and s 112b (A3).**
+The amendment of ss 112a and 112b by Pub. L. 117-263 took effect 270 days after Dec. 23, 2022, which is 2023-09-19.
+The functions that take or give a date in `us-ch2-international-agreements.l4` apply the current text to earlier dates too.
+They are: `the latest day to post the text of an international agreement under section 112b(b)(1)`, `the latest day for the next posting of qualifying non-binding instruments under section 112b(b)(2)`, `section 112b(b)(2) covers the instrument in the posting`, `the latest day to submit the implementing agreements or arrangements under section 112b(c)`, `the latest day for an agency to provide the text of an international agreement to the Secretary under section 112b(d)(1)`, `the latest day for an agency to provide the text of a qualifying non-binding instrument to the Secretary under section 112b(d)(2)`, `the latest day for an agency to provide the description of legal authority to the Secretary under section 112b(d)(3)`, `the latest day for the first audit under section 112b(h)(1)`, `the latest day for the next audit after an audit under section 112b(h)(1)` and `section 112b(h)(1) requires a further audit after an audit`.
+`section 112a(b) requires the Department of State to make the copy available` takes no date; s 112a(b) was added by the same amendment.
+The former text is not encoded, and no function refuses an earlier date (F-effective-2022).
+No expected value changed.
+
+**The note "Effective Date of 1974 Amendment" under s 105 (A4).**
+The substitution of "September 30" for "June 30" in s 105 was effective for Acts making appropriations for a fiscal year commencing on or after Oct. 1, 1976.
+`the title is the title section 105 prescribes for an appropriation Act` checks the current form for any year, including a year before 1977, for which the form said "June 30".
+The former form is not encoded, and no year is refused (F-105-fy).
+No expected value changed.
