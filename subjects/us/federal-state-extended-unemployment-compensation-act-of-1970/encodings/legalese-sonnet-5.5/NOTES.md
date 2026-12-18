@@ -7,14 +7,17 @@ Layer-1 tests: `euca-tests-period.l4`, `euca-tests-indicators.l4`, `euca-tests-e
 Written by one session (Claude Sonnet 5.5) from `euca-1970-note-26usc3304.txt`, with the stable `l4` 1.6.98 (sha256 `82ea44ad...263e`); the exception below adds rules on notes that are not in that text.
 Every layer-1 rule except the seven named in the exception below has a quoted source line (`-- src:N | text`, taken mechanically from the text) and an `@ref` naming the section and lines.
 
-**The exception: rules on notes that are not in the deposited text.**
-The repo's guide (`ENCODING-GUIDE.md`, section 8) says to encode only from a deposited source and to deposit the notes a rule relies on; that rule is not yet met here.
-Seven layer-1 rules or constants rest on two notes under 26 U.S.C. 3304 that are in no file under `registers/`: Pub. L. 119-21 s 73001, and section 4007 of Pub. L. 110-252.
+**The exception: rules on notes that are not in the text file `euca-1970-note-26usc3304.txt`; they are deposited in a second file beside it.**
+The repo's guide (`ENCODING-GUIDE.md`, section 8) says to encode only from a deposited source and to deposit the notes a rule relies on.
+That rule was not met when this encoding was written, and has been met since 2026-12-18: eight of the other notes under 26 U.S.C. 3304, the ones this encoding's rules and disclosures rest on, are deposited on Meng's word FOOTLOOSE in `registers/source-bundle/euca-1970-other-notes-relied-on.txt`, with its metadata in `euca-1970-other-notes-relied-on.meta.json`.
+The choice of those eight (the two below and the six of fork F-44) was Claude's, 2026-12-18, pending Meng's review; the other notes under the section were read and are not deposited.
+In the comments of the modules and in this file, "the deposited text" and "not in the deposited text" mean `euca-1970-note-26usc3304.txt`.
+Seven layer-1 rules or constants rest on two of the notes under 26 U.S.C. 3304 that `euca-1970-note-26usc3304.txt` leaves out: Pub. L. 119-21 s 73001, and section 4007 of Pub. L. 110-252.
 They are `4 July 2025`, `the base period wages at which no Federal funds may be used` and `no Federal funds may be used for extended benefits for the week under section 73001 of Pub. L. 119-21` in `euca-note-pl119-21-s73001.l4`; `extended compensation is payable for the week, once section 73001 of Pub. L. 119-21 is taken into account` in `euca-s202-payable.l4`; `extended compensation may be paid as a self-employment assistance allowance for the week, once section 73001 of Pub. L. 119-21 is taken into account` in `euca-s208-sea.l4`; `title IV of the Supplemental Appropriations Act, 2008 still applies to the week` in `euca-s208-sea.l4`; and `1 January 2014` in `euca-shared.l4`.
-They, and the disclosures about the other notes, quote the notes' operative words in comments, read from the OLRC release point Public Law 119-121 (`xml_usc26@119-121.zip`, sha256 `5d3633536e1d289992d676cb9520b6816529e15e837d09af2e5c8d9100ca9d3a`, as recorded in the deposit's `.meta.json`).
-`srcrefs.py` cannot check those quotations, so they carry an `@ref` and no quoted source line.
+They, and the disclosures about the other notes, quote the notes' operative words in comments, read from the OLRC release point Public Law 119-121 (`xml_usc26@119-121.zip`, sha256 `5d3633536e1d289992d676cb9520b6816529e15e837d09af2e5c8d9100ca9d3a`, as recorded in `euca-1970-note-26usc3304.meta.json`).
+`srcrefs.py` does not check those quotations: they are plain comments, and no `-- src:` line quotes the notes file yet (a `-- src:euca-1970-other-notes-relied-on:N` line would be checked against it), so they carry an `@ref` and no quoted source line.
 The rule `the amount payable to the State for the week of unemployment` in `euca-s204-payments.l4` also takes s 73001 into account, and keeps its quoted source line for the rest.
-Depositing the notes would be a first deposit of third-party text, which is not done here and needs a decision of the repo's owner.
+Each of the eight deposited notes was checked against a fresh run of the repo's converter on that release point: every one is a verbatim run of its output.
 
 **The source is a plain-text rendering, not the official text.**
 `euca-1970-note-26usc3304.txt` is a plain-text rendering made by a converter script from the OLRC's USLM XML (release point Public Law 119-121, current through 2026-10-09).
@@ -381,7 +384,9 @@ A mutation check was run and undone: changing one figure in each of six modules 
 ## Notes under 26 U.S.C. 3304 that the first deposit left out
 
 The deposited text holds the Act and the OLRC's notes to its own provisions, and the first deposit left out the other notes printed under 26 U.S.C. 3304.
-They were read on 2026-12-18 from the OLRC release point Public Law 119-121, in `xml_usc26@119-121.zip`, whose sha256 is `5d3633536e1d289992d676cb9520b6816529e15e837d09af2e5c8d9100ca9d3a` (the value recorded in the deposit's `.meta.json`; this work was given the notes as extracted text and did not re-hash the archive).
+They were read on 2026-12-18 from the OLRC release point Public Law 119-121, in `xml_usc26@119-121.zip`, whose sha256 is `5d3633536e1d289992d676cb9520b6816529e15e837d09af2e5c8d9100ca9d3a` (the value recorded in `euca-1970-note-26usc3304.meta.json`; this work was given the notes as extracted text and did not re-hash the archive; the archive was hashed again for the deposit of the eight notes below, on 2026-12-18, and matched).
+Eight of the 58 are deposited since 2026-12-18, on Meng's word FOOTLOOSE, in `../../registers/source-bundle/euca-1970-other-notes-relied-on.txt`: the two that changed an answer and the six named in the second bullet below.
+The other 50 were read and are not deposited.
 There are 58 notes in 60 headed blocks, two of the blocks being bare cross-headings.
 The notes are read as the OLRC prints them: no public law was consulted, and nothing was checked against State practice or Labor Department guidance.
 Sorted by what they do to this encoding:
@@ -406,6 +411,7 @@ Pub. L. 100-203 s 9152 and Pub. L. 111-5 s 2002 are named above, and not left ou
 - The OLRC's effective-date notes (lines 164 to 215) are not applied and the converter dropped much of their text; the encoded text is applied to every week. Weeks before the dates in those notes (for example the rounding exclusion before 1 October 1983, or the 1981 trade-act reference) may have been governed by earlier wording.
 - The first deposit left out the other notes printed under 26 U.S.C. 3304.
   They are listed in "Notes under 26 U.S.C. 3304 that the first deposit left out"; two changed an answer (F-39 to F-42), and the temporary laws set out in the rest are named in the bullets below, with their windows, and are not applied (F-44).
+  The notes named in the bullets below are deposited, with the two that changed an answer, in `registers/source-bundle/euca-1970-other-notes-relied-on.txt` (eight notes, since 2026-12-18).
   The encoding applies the permanent text to every week, so for a week inside one of those windows its answer can differ from the law's.
 - 100 percent share (Pub. L. 111-5 div. B title II s 2005(a), (c); Pub. L. 116-127 div. D s 4105(a)).
   The notes say that s 204(a)(1) "shall be applied by substituting '100 percent of' for 'one-half of'" for sharable extended compensation and sharable regular compensation paid for weeks of unemployment that begin after 17 February 2009 and before 31 December 2013, and, at a State's option under s 2005(c), for weeks ending before 30 June 2014 for an individual who receives extended compensation for one or more weeks beginning in that time.
