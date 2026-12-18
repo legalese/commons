@@ -255,6 +255,7 @@ What each line is:
 - Obligation 2 (line 22): as written, some date is covered by none of (a)(1) to (a)(3). `l4 prove` proves universal claims, so the obligation is written as its denial, "every date is covered by at least one", whose wanted verdict is `refuted` with a date as the counterexample. Verdict: `refuted`, at 31 December 1982, and the evaluator agrees that the assertion is false there.
 - Obligation 3 (line 25): if 1963 is a misprint for 1983, every date is covered by exactly one of (a)(1) to (a)(3). Verdict: `proved`.
 - The two ground witnesses (lines 28 and 29) are decided by the evaluator and say the same things at 31 December 1982: covered by none as written, by exactly one if 1983.
+  They are evidence for one date, not a proof for all dates.
 
 The two proofs hold over every date of the Gregorian calendar, of the comparisons as `c6038-a.l4` writes them.
 They say nothing about which year the text of (a)(3) means: that is fork F1.
