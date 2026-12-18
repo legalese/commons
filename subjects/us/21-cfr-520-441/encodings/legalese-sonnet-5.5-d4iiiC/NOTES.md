@@ -233,7 +233,7 @@ Mutations: the tests, the cases and the independent tests were run against a cop
 ## Proofs
 
 `proofs/prove.sh` copies the modules and `proofs/c520441-proofs.l4` into a fresh directory and runs `l4 prove` there.
-The proofs target `unstable`; the binary was `unstable-20261216-c9fac6b`.
+The proofs target `unstable`; the verdicts below are from `unstable-20261218-06ddf83` with z3 4.16.0.
 Output:
 
 ```

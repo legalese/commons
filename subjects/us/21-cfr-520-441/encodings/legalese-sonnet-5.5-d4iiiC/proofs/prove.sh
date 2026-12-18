@@ -7,7 +7,7 @@
 # the verdict lines and does not go by the exit status. The proofs target `unstable`: they use a section GIVEN, which `main` does not read.
 # An IMPORT reaches only the importing file's own folder, so the modules and the proofs file are copied into a fresh directory.
 #
-# Expected today (2026-12-17, unstable-20261216-c9fac6b), in file order: obligation 1 twice `proved`; obligation 2 `proved`;
+# Expected (2026-12-18, unstable-20261218-06ddf83, z3 4.16.0), in file order: obligation 1 twice `proved`; obligation 2 `proved`;
 # obligation 3 `refuted` (three lines: F3 free, then fixed at each value); two ground witnesses `decided`, satisfied. Exit 0 only when exactly that is printed.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
