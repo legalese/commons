@@ -48,9 +48,10 @@ The two-year tests, the reduced exclusion, the limit on a joint return, deprecia
 Twelve of the questions also ask, as their last input, whether the home was acquired from a person who died in 2010 whose executor made the election of section 301(c) of Pub. L. 111-312 (former s 121(d)(11), fork F31).
 They are the two-year tests, the surviving spouse's limit, the limit on a joint return, the reduced exclusion, the most that can be left out filing alone, nonqualified use, the amounts left out and still taxed filing alone and on a joint return, what stops or reduces the exclusion, and the days a former spouse had the use.
 Where the person answers yes and days up to December 31, 2010, the latest the decedent can have owned or used the home, could change the answer on the person's own periods, the answer is not covered (decided by Claude 2026-12-17, pending Meng's review).
-The six that read the share of nonqualified use under (b)(5) compare the answer under 27 arrangements of the decedent's days, because days owned and not lived in raise the share, days owned and lived in lower it, and the last day of use moves the exception of (b)(5)(C)(ii)(I) (decided by Claude 2026-12-18, pending Meng's review).
-An arrangement is a kind of days owned (only the days of 2009 and 2010 that would count as nonqualified use, every day of those two years, or every day up to December 31, 2010), a kind of days lived in (none, December 31, 2010 only, or every day owned) and a holder (the person's holding, the late spouse's or the spouse's, or both).
-The guard is given the answer only where all 27 and the answer on the person's own periods are the same; it is a test and not a proof, and fork F31 says what it does not cover.
+The six that read the share of nonqualified use under (b)(5) compare the answer under 36 arrangements of the decedent's days, because days owned and not lived in raise the share, days owned and lived in lower it, and the last day of use moves the exception of (b)(5)(C)(ii)(I) (decided by Claude 2026-12-18, pending Meng's review).
+An arrangement is a kind of days owned (only the days of 2009 and 2010 that would count as nonqualified use, every day from January 1, 2009, or every day), a kind of days lived in (none, the last day only, every day owned, or every day owned inside the 5-year period ending at the sale) and a holder (the person's holding, the late spouse's or the spouse's, or both).
+Every stretch of days ends on December 31, 2010 or on the date of the sale, whichever is earlier, for no one owns a home after it is sold (decided by Claude 2026-12-18, pending Meng's review); a reviewer found that stretches ending on December 31, 2010 whatever the sale made the answer not covered for a sale in 2010 where no decedent could change it.
+The guard is given the answer only where all 36 and the answer on the person's own periods are the same; it is a test and not a proof, and fork F31 says what it does not cover.
 The surviving-spouse questions give the late spouse the added days too, for the late spouse may have got the home from the same person.
 
 The layer-1 module `s121-whole.l4` takes every such fact, as the two records `Individual facts` and `Sale facts`, and the seat builds those records from plain inputs with the constructors there.
@@ -497,13 +498,15 @@ Taken: (i).
 
 (i) rests on three things the sources do not say.
 First, that the decedent's ownership and use are counted on the days they happened, so that none is later than December 31, 2010; the note's words "the ownership and use by the decedent" give no ground for moving them.
-Second, that days owned and lived in can only keep or raise what the person may leave out; layer 1's tests are built that way, but it is not proved for every rule, and the one place found where it fails is the share of nonqualified use ((b)(5)(B)), which the questions that read it compare under 27 arrangements (the third thing).
-Third, for that share, that the 27 arrangements include the ones that give its greatest and least values and the ones that move the limits of (b)(4) and (c) the other way; that is argued and tried, not proved.
+Second, that days owned and lived in can only keep or raise what the person may leave out; layer 1's tests are built that way, but it is not proved for every rule, and the one place found where it fails is the share of nonqualified use ((b)(5)(B)), which the questions that read it compare under 36 arrangements (the third thing).
+Third, for that share, that the 36 arrangements include the ones that give its greatest and least values and the ones that move the limits of (b)(4) and (c) the other way; that is argued and tried, not proved.
 The share is the days of nonqualified use over the days owned ((b)(5)(B)): days the decedent owned and did not live in, from January 1, 2009 (line 41), add to both and raise it when it is below 1; days owned and lived in add to the days owned only and lower it; and the last day of use moves the exception of (b)(5)(C)(ii)(I), which takes out the days after it, so a later last day puts back the days of non-use before it.
-The least share is reached by the decedent's owning and living in the home on every day up to December 31, 2010.
-The greatest is reached by the decedent's owning only the days that would count (so that no day adds to the days owned alone), either with the last day of use unchanged or with a last day of December 31, 2010, which puts back every unowned day of 2009 and 2010 that nobody lived in; of the two, the later last day gives the greater share whenever it puts back any day.
+The least share is reached by the decedent's owning and living in the home on every day up to the end of the stretch.
+The greatest is reached by the decedent's owning only the days that would count (so that no day adds to the days owned alone), either with the last day of use unchanged or with a last day at the end of the stretch, which puts back every unowned day of 2009 and 2010 that nobody lived in; of the two, the later last day gives the greater share whenever it puts back any day.
 A first guess of two arrangements, every day owned and lived in and every day of 2009 and 2010 owned and not lived in, missed the greatest share in two ways, and a review and a sweep of random facts found them: a decedent who lived in the home on December 31, 2010 makes that day the last day of use (the review), and owning every day of 2009 and 2010 dilutes the share with days that cannot count (the sweep).
 The sweep also found that the answers to the list of reasons and to whether a limit binds are not monotone in the share: an arrangement that owns every day up to 2010 and never lives in the home gives a reason the other two do not, and giving the days to the person's holding alone gives a reason that giving them to the late spouse's too takes away.
+A later sweep, with sales from 2009 to 2019, found one more: the reduced limit of (c) counts only use inside the 5-year period ending at the sale while days of non-use before it count in the share, so a decedent who owned from January 1, 2009 and lived in the home only inside that period raises the limit and the share together, and gives a reason none of the other arrangements gave (it is the fourth kind of days lived in).
+The same review found that every stretch ran to December 31, 2010 whatever the date of the sale, which made the answer not covered for a sale in 2010 where no decedent could change it; the stretches now end at the earlier of December 31, 2010 and the date of the sale.
 The arrangements were chosen by that reasoning and then compared, with the election yes, on 300 random inputs for each of the six questions on each of 5 seeds (9,000 inputs, 26 other arrangements of the decedent's days for each), and, for the share alone, on 300 random inputs on each of 5 seeds with 42 other arrangements for each at a gain of 1,000,000 (recorded in `PROGRESS.md`); in both the guard, in its final form, answered no input for which another arrangement gave another answer or another share.
 An earlier guard with fewer comparisons failed the first of those sweeps on four inputs, and the first sweep, which varies the gain at random, did not find the last miss (a decedent living in the home on December 31, 2010 and so making it the last day of use puts back every unowned day of 2009 and 2010 that nobody lived in, not only those before the person's own last day of use); the sweep of the share alone, which does not depend on where the gain falls, finds it on 10 of 300 inputs when that arrangement is left out.
 
@@ -523,10 +526,12 @@ Of the eight questions that do not ask it, seven read no period of ownership or 
 
 Not determined, and not guarded:
 - whether the decedent's non-use from January 1, 2009 counts as nonqualified use of the person under (b)(5)(C)(i) is not determined; the questions that read the share are not covered where it could change the answer, whichever way it is read;
-- what the 27 arrangements cover is the arrangements tried: the share is argued above, and the answers that are not monotone in it (the list of reasons, whether a limit binds, the limits of (b)(4) and (c)) were compared on sweeps of random facts only; I cannot name a fourth arrangement that changes an answer, but the places where one would most likely be are an arrangement between the ones compared that moves a limit (the sweep tried a last day of use at a random date and ownership and use at random dates, and found none) and the days that (b)(5)(C)(ii)(II) and (III) take out of the nonqualified days, which the seat does not ask about for service and the sweep tried only for a temporary absence;
+- what the 36 arrangements cover is the arrangements tried: the share is argued above, and the answers that are not monotone in it (the list of reasons, whether a limit binds, the limits of (b)(4) and (c)) were compared on sweeps of random facts only; I cannot name a fourth arrangement that changes an answer, but the places where one would most likely be are an arrangement between the ones compared that moves a limit (the sweep tried a last day of use at a random date and ownership and use at random dates, and found none) and the days that (b)(5)(C)(ii)(II) and (III) take out of the nonqualified days, which the seat does not ask about for service and the sweep tried only for a temporary absence;
 - the days a stay in a care facility counts ((d)(7)) are not guarded, and that question asks no election: with less than 1 year of the person's own use it already answers not covered, but with 1 year or more a stay before the person owned the home counts only if the decedent's ownership counts, so the answer can change; a stay from July 1, 2008 to December 31, 2009, with the person's own ownership and use from January 1, 2010 to June 30, 2011 and a sale on December 31, 2012, counts 0 days, and 549 days had the decedent owned the home from January 1, 2000 (found by a review and run on 1.7.116; no question is added here);
 - a surviving spouse who answers no to whether the person acquired the home from the decedent, where only the late spouse did, is answered on the late spouse's own periods; no question asks it of the late spouse, so a new question would be needed;
 - the election also changes the heir's basis: it brings back carryover basis, under section 1022 (not among our sources), and (d)(10) reads a basis "determined, in whole or in part, by reference to the basis in the hands of such taxpayer" (line 141), so "Does section 121 reach my sale at all" can answer yes where the election would make (d)(10) bite; that question asks no election, its wording about a like-kind exchange predates this change, and it is not changed here;
+- the first comparison, every day up to December 31, 2010 owned and lived in, which the questions that do not read the share still make, is not ended at the date of the sale; for a sale before the end of 2010 it can add refusals that no decedent could justify (for example for the days a former spouse had the use), and that is not examined;
+- a sale before 2010 with the election yes is not a real case, for the home cannot come from a person who died in 2010 and be sold before; the share questions still compare days up to the sale there, and that only adds refusals;
 - a joint return gives both spouses the added days, whichever of them acquired the home, and the bound of December 31, 2010 takes no account of the date the person says they became an owner; the review found that both only add refusals;
 - the estate and the trust of the struck paragraph are not the seat, which is an individual;
 - layer 1 does not take the election: a caller of `s121-whole.l4` is answered on the periods it gives.
@@ -685,7 +690,7 @@ Nothing in the stable binary prevented an encoding of the whole section; the deo
 ## What check.sh prints
 
 `L4=<l4-main-115> L4_MAIN=<l4-main-116> ./check.sh`, target `main`, run in this folder on 2026-12-18.
-The same command before the revision of 2026-12-17 printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds, before the revision of 2026-12-18, 761, and before its second review, 778.
+The same command before the revision of 2026-12-17 printed 18 modules, 682 satisfied, 0 failed and 0 refused on both builds, before the revision of 2026-12-18, 761, before its second review, 778, and before the stretches were ended at the sale, 811.
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
@@ -694,7 +699,7 @@ module                                    errors satisfied  failed  refused  exp
 s121-a-exclusion.l4                            0         0       0        0         0 |      0         0       0        0  same
 s121-b-limitations.l4                          0         0       0        0         0 |      0         0       0        0  same
 s121-c-reduced.l4                              0         0       0        0         0 |      0         0       0        0  same
-s121-cases-seat.l4                             0       275       0        0         0 |      0       275       0        0  same
+s121-cases-seat.l4                             0       285       0        0         0 |      0       285       0        0  same
 s121-d1-special.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-d9-service.l4                             0         0       0        0         0 |      0         0       0        0  same
 s121-efg.l4                                    0         0       0        0         0 |      0         0       0        0  same
@@ -709,7 +714,7 @@ s121-tests-d9.l4                               0        62       0        0     
 s121-tests-independent.l4                      0       130       0        0         0 |      0       130       0        0  same
 s121-tests-whole.l4                            0        98       0        0         0 |      0        98       0        0  same
 s121-whole.l4                                  0         0       0        0         0 |      0         0       0        0  same
-TOTAL (18 modules)                             0       811       0        0           |      0       811       0        0
+TOTAL (18 modules)                             0       821       0        0           |      0       821       0        0
 (a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
 (target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
 ```
@@ -718,7 +723,7 @@ TOTAL (18 modules)                             0       811       0        0     
 
 `l4 run` was also read for warnings: `DiagnosticSeverity_Warning` appears in no module's output (the last run is in the progress note).
 
-The case file ends with assertions written equal to assertions satisfied (275 and 275).
+The case file ends with assertions written equal to assertions satisfied (285 and 285).
 
 ## What would need doing before the encoding is worth relying on
 
