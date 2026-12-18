@@ -1,0 +1,227 @@
+-- Pytania na rekordach: reguły decyzyjne, które odpowiadają osobie i państwu, złożone z reguł pakt-ust1.l4, pakt-ust2.l4 i pakt-ust3.l4.
+-- Questions on records: the decision rules that answer the questions of the two seats, built from the rule modules.
+--
+-- Są dwie perspektywy (NOTES.md, "Seats"): osoba podlegająca jurysdykcji państwa, której prawo krok ogranicza, i państwo, które zawiesza
+-- stosowanie zobowiązań i wykonuje obowiązki z ust. 3. Obowiązki państwa zostają regułami w pakt-ust3.l4; tu pojawiają się jako to, co
+-- znaczą dla osoby i dla państwa.
+-- Ten moduł bierze rekordy i przełączniki wykładni; warstwy z prostymi danymi i wykładnią domyślną, pakt-seat-osoba.l4 i
+-- pakt-seat-panstwo.l4, tylko stąd woła, niczego nie powtarzają (ENCODING-GUIDE, "Longer encodings and seat layers").
+-- Two seats: the person within a State's jurisdiction whose right a step limits, and the State that derogates and owes the duties
+-- of ust. 3. This module takes records and the reading's switches; the two seat layers, with plain inputs and the default
+-- reading, only call from here.
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `pakt-pojecia`
+IMPORT `pakt-ust1`
+IMPORT `pakt-ust2`
+IMPORT `pakt-ust3`
+
+§ `Czy państwo może podjąć krok` AKA `May the State take the step`
+
+-- Ust. 1 i ust. 2 razem; przełączniki dodają Komentarz ogólny nr 29 pkt 11-16 (fork 8) i cel zawieszenia (fork 12).
+-- Krok, którego art. 4 nie dotyczy (nie jest krokiem zawieszającym w wybranym czytaniu), daje REFUSE, nie FALSE (fork 12).
+-- Art. 4 ust. 1 and ust. 2 together.
+@ref art. 4 ust. 1 i 2
+GIVEN s IS A `Sytuacja`
+      k IS A `Krok`
+      w IS A `Wykładnia`
+      wd IS A `Wykładnia dalsza`
+GIVETH A BOOLEAN
+DECIDE `państwo może podjąć krok zawieszający` AKA `the State may take the derogating step`
+    @nlg:pl państwo może podjąć ten krok, bo art. 4 ust. 1 go dopuszcza, a ust. 2 go nie wyklucza
+    @nlg:en the State may take the step, because art. 4(1) allows it and art. 4(2) does not exclude it
+  IF     `art. 4 ust. 1 zezwala na krok` s k w wd
+     AND (NOT `krok zawiesza postanowienie z art. 4 ust. 2` k)
+     AND (    (NOT w's `normy nieuchylne spoza ust. 2 wyłączają dopuszczalność`)
+          OR  (NOT k's `narusza postanowienie, którego stosowania nie można zawiesić, a którego art. 4 ust. 2 nie wymienia`) )
+
+§ `Pytania osoby` AKA `The person's questions`
+
+-- «Czy to prawo może zostać zawieszone?» Ust. 2 mówi «nie» dla wymienionych (zdanie przeczące: JUST FALSE); dla pozostałych
+-- ust. 2 milczy i rozstrzyga ust. 1 na faktach: NOTHING, a nie TRUE. Odpowiedź NOTHING nie znaczy «tak».
+-- "Can this right be derogated from?" JUST FALSE where art. 4(2) says no; NOTHING elsewhere, where art. 4(1) decides on the
+-- facts. NOTHING is not "yes".
+@ref art. 4 ust. 2
+GIVEN p IS A `Postanowienie Paktu`
+GIVETH A MAYBE BOOLEAN
+DECIDE `czy to prawo może zostać zawieszone` AKA `whether this right can be suspended`
+    @nlg:pl czy prawo z tego postanowienia może zostać zawieszone
+    @nlg:en whether the right in this provision can be suspended
+  IS IF `postanowienie jest wymienione w art. 4 ust. 2` p
+     THEN JUST FALSE
+     ELSE NOTHING
+
+-- Zgodność z pierwszym szkicem: pytanie o nieważność odpowiadało BOOLEAN. Teraz odpowiedź ma dwie możliwe wartości
+-- (JUST TRUE dla ośmiu wymienionych, NOTHING dla reszty: `zawieszenie tego postanowienia jest nieważne`), a ta funkcja daje
+-- BOOLEAN tylko tam, gdzie tekst odpowiada, i REFUSE tam, gdzie milczy. Zob. fork 11.
+-- Compatibility with the first draft, whose void question answered a BOOLEAN. The answer is now a MAYBE; this
+-- gives a BOOLEAN where the text answers and REFUSE where it is silent.
+@ref art. 4 ust. 2
+GIVEN p IS A `Postanowienie Paktu`
+GIVETH A BOOLEAN
+DECIDE `czy zawieszenie jest nieważne` AKA `whether the derogation is void`
+    @nlg:pl czy zawieszenie stosowania tego postanowienia jest nieważne, o ile art. 4 ust. 2 na to odpowiada
+    @nlg:en whether a derogation from this provision is void, where art. 4(2) answers
+  IF `wartość pytania o nieważność` p
+
+GIVEN p IS A `Postanowienie Paktu`
+GIVETH A BOOLEAN
+`wartość pytania o nieważność` MEANS
+    CONSIDER `zawieszenie tego postanowienia jest nieważne` p
+    WHEN NOTHING THEN REFUSE "art. 4 ust. 2 nie wymienia tego postanowienia; czy ust. 1 obejmuje jego zawieszenie, zależy od faktów kroku (fork 11)"
+    WHEN JUST b THEN b
+
+-- Pomocnik: czy rekord zawieszenia obejmuje postanowienie, którego stosowanie krok zawiesza.
+-- Helper: whether the derogation record covers the provision the step suspends.
+@ref art. 4 ust. 3
+GIVEN k IS A `Krok`
+      z IS A `Zawieszenie`
+GIVETH A BOOLEAN
+DECIDE `zawieszenie obejmuje postanowienie kroku` AKA `the derogation covers the step's provision`
+    @nlg:pl rekord zawieszenia obejmuje postanowienie, którego stosowanie krok zawiesza
+    @nlg:en the derogation record covers the provision the step suspends
+  IF any (GIVEN q YIELD `nazwane postanowienie obejmuje zawieszone` q (k's `postanowienie, którego stosowanie zawiesza`)) (z's `postanowienia`)
+
+-- «Czy państwo dotrzymało warunków zawieszenia, których art. 4 od niego wymaga?» Warunki z ust. 1 i 2 zawsze; zawiadomienie
+-- z ust. 3 tylko wtedy, gdy wykładnia czyni je warunkiem dopuszczalności (fork 13, domyślnie nie). Czyta to samo okno,
+-- co reguła obowiązku (`zawiadomienie zostało przekazane należycie według wykładni`).
+-- Krok spoza rekordu zawieszenia nie jest krokiem tego zawieszenia: REFUSE (pytanie dotyczy innego zawieszenia).
+-- "Has the State met the conditions art. 4 requires of it?" Paras 1 and 2 always; para 3's notice only under the fork 13
+-- switch (off by default). A step outside the derogation record is not a step of that derogation: REFUSE.
+@ref art. 4 ust. 1, 2 i 3
+GIVEN s IS A `Sytuacja`
+      k IS A `Krok`
+      z IS A `Zawieszenie`
+      w IS A `Wykładnia`
+      wd IS A `Wykładnia dalsza`
+      zawiadomienie IS A MAYBE `Zawiadomienie`
+      `dzień zawiadomienia` IS A MAYBE DATE
+      `dzień oceny` IS A DATE
+GIVETH A BOOLEAN
+`państwo spełniło warunki zawieszenia według wykładni` AKA `the State has met the conditions for derogating, under the chosen reading`
+    @nlg:pl państwo dotrzymało warunków zawieszenia, których art. 4 od niego wymaga
+    @nlg:en the State has met the conditions art. 4 requires of it
+MEANS
+    IF `zawieszenie obejmuje postanowienie kroku` k z
+    THEN IF `państwo może podjąć krok zawieszający` s k w wd
+         THEN (NOT w's `należyte zawiadomienie jest warunkiem dopuszczalności zawieszenia`)
+              OR `zawiadomienie zostało przekazane należycie według wykładni` z w wd zawiadomienie `dzień zawiadomienia` `dzień oceny`
+         ELSE FALSE
+    ELSE REFUSE "krok dotyczy postanowienia, którego rekord zawieszenia nie obejmuje: to pytanie o inne zawieszenie"
+
+§ `Terminy obowiązków` AKA `The days of the duties`
+
+-- Do kiedy zawiadomienie o zawieszeniu jest w terminie przy każdym rozumieniu «natychmiast»: początek obowiązku plus k, a bez
+-- liczby sam dzień początku (okno obowiązku, pakt-ust3.l4). REFUSE, gdy obowiązek jeszcze nie powstał (fork 29).
+-- Until when a notice of the derogation is timely under every reading of "immediately".
+@ref art. 4 ust. 3
+GIVEN z IS A `Zawieszenie`
+      w IS A `Wykładnia`
+      wd IS A `Wykładnia dalsza`
+GIVETH A DATE
+`ostatni dzień w terminie przy każdym odczytaniu według wykładni` AKA `the last day timely under every reading, under the chosen reading`
+    @nlg:pl ostatni dzień, w którym zawiadomienie o zawieszeniu jest w terminie przy każdym rozumieniu «natychmiast»
+    @nlg:en the last day on which a notice of the derogation is timely under every reading of "immediately"
+MEANS
+    CONSIDER `okno obowiązku zawiadomienia` z w wd
+    WHEN NOTHING THEN REFUSE "obowiązek zawiadomienia jeszcze nie powstał w tym czytaniu «korzystania z prawa» (fork 29)"
+    WHEN JUST o THEN o's `ostatni dzień w terminie przy każdym odczytaniu`
+
+-- Do kiedy trzeba zawiadomić o zakończeniu: według tekstu angielskiego (w dniu zakończenia) dzień zakończenia, według polskiego
+-- («o terminie», po pierwszym zawiadomieniu) żadnego dnia (NOTHING: okno się nie zamyka), a niezwłocznie po zakończeniu (Komentarz
+-- ogólny nr 29) dzień zakończenia plus liczba dni z `Wykładnia`, o ile jest. REFUSE, gdy zawieszenie skończyło się przed początkiem
+-- obowiązku (fork 3). Until when the further communication is due: the English text, the end day; the Polish, no day.
+@ref art. 4 ust. 3
+GIVEN z IS A `Zawieszenie`
+      `dzień czynności państwa` IS A DATE
+      `dzień ustania skutków` IS A DATE
+      w IS A `Wykładnia`
+      wd IS A `Wykładnia dalsza`
+GIVETH A MAYBE DATE
+`ostatni dzień na zawiadomienie o zakończeniu według wykładni` AKA `the last day for the notification of termination, under the chosen reading`
+    @nlg:pl ostatni dzień, w którym dalsze zawiadomienie jest jeszcze w terminie, jeśli tekst takie wskazuje
+    @nlg:en the last day on which the further communication is still in time, if the text gives one
+MEANS
+    IF NOT `zakończenie nie wypada przed początkiem obowiązku` z `dzień czynności państwa` `dzień ustania skutków` wd
+    THEN REFUSE "zawieszenie skończyło się przed dniem, w którym zaczął się obowiązek zawiadomienia (fork 3): drugi obowiązek nie ma od czego się liczyć"
+    ELSE CONSIDER `czas zawiadomienia o zakończeniu według brzmienia` w wd
+         WHEN `w dniu zakończenia` THEN JUST (`dzień zakończenia według wykładni` `dzień czynności państwa` `dzień ustania skutków` wd)
+         WHEN `po pierwszym zawiadomieniu, bez terminu` THEN NOTHING
+         WHEN `niezwłocznie po zakończeniu` THEN
+             CONSIDER w's `granica w dniach na zawiadomienie`
+             WHEN NOTHING THEN NOTHING
+             WHEN JUST k THEN JUST ((`dzień zakończenia według wykładni` `dzień czynności państwa` `dzień ustania skutków` wd) PLUS k)
+
+-- Czy drugi obowiązek (zawiadomienie o zakończeniu) jest należny: przez tę samą funkcję, którą czyta reguła obowiązku, z tymi samymi
+-- dniami. REFUSE, gdy zawieszenie skończyło się przed początkiem obowiązku (fork 3); FALSE, gdy obowiązek jeszcze nie powstał (fork 29)
+-- albo gdy drugi obowiązek zależy od pierwszego zawiadomienia (fork 19), a go nie było.
+-- Whether the second duty is due, through the same guard and function the duty rule uses, on the same days.
+@ref art. 4 ust. 3
+GIVEN z IS A `Zawieszenie`
+      `dzień czynności państwa` IS A DATE
+      `dzień ustania skutków` IS A DATE
+      `dzień pierwszego zawiadomienia` IS A MAYBE DATE
+      w IS A `Wykładnia`
+      wd IS A `Wykładnia dalsza`
+GIVETH A BOOLEAN
+`drugi obowiązek jest należny według wykładni` AKA `the second duty is due, under the chosen reading`
+    @nlg:pl czy dalsze zawiadomienie, o zakończeniu zawieszenia, jest należne
+    @nlg:en whether the further communication, of the end of the derogation, is due
+MEANS
+    CONSIDER `początek obowiązku według wykładni` z wd
+    WHEN NOTHING THEN FALSE
+    WHEN JUST st THEN
+        IF NOT `zakończenie nie wypada przed początkiem obowiązku` z `dzień czynności państwa` `dzień ustania skutków` wd
+        THEN REFUSE "zawieszenie skończyło się przed dniem, w którym zaczął się obowiązek zawiadomienia (fork 3): drugi obowiązek nie ma od czego się liczyć"
+        ELSE `drugi obowiązek jest należny` w wd `dzień pierwszego zawiadomienia`
+
+§ `Zgodność z tests-independent.l4` AKA `Compatibility with the independent test file`
+
+-- Pierwszy szkic nazywał krok «środkiem» i miał jedną dyskryminację; niezależny autor testów buduje ten kształt pole
+-- po polu i jego pliku nie wolno zmieniać (zob. pakt-pojecia.l4, `Środek`). `krok ze środka` zamienia go na `Krok`, a dwie
+-- funkcje niżej zachowują pierwotne nazwy i sygnatury, wołając funkcje na `Krok`.
+-- The first draft called a step "środek" and had one discrimination; the independent test author builds that shape
+-- field by field and the file may not be edited. `krok ze środka` turns it into a `Krok`; the functions below keep the
+-- old names and signatures and call the functions on `Krok`.
+-- Takie środki w skutku i w całości zawieszają stosowanie (nie mają pól «w skutku» ani «w całości»), więc w czytaniu angielskim
+-- (domyślnym) są krokami zawieszającymi, a w polskim o tym decyduje ich cel; jedyną ocenę zakresu, jaką mają, biorą oba pola
+-- zakresu (D9): odpowiedniość i konieczność.
+GIVEN m IS A `Środek`
+GIVETH A `Krok`
+`krok ze środka` MEANS
+    `Krok` WITH
+        `postanowienie, którego stosowanie zawiesza`                                       IS m's `postanowienie, którego stosowanie zawiesza`
+        `jest krokiem mającym na celu zawieszenie stosowania zobowiązań`                    IS m's `ma na celu zawieszenie stosowania zobowiązań`
+        `w skutku zawiesza stosowanie zobowiązań`                                           IS TRUE
+        `zawiesza stosowanie zobowiązań w całości, a nie tylko je ogranicza`                IS TRUE
+        `jest w zakresie ściśle odpowiadającym wymogom sytuacji`                            IS m's `jest w zakresie ściśle odpowiadającym wymogom sytuacji`
+        `jest ściśle wymagany przez wymogi sytuacji`                                        IS m's `jest w zakresie ściśle odpowiadającym wymogom sytuacji`
+        `skutkiem obciąża głównie grupę wyróżnioną z powodu podstawy z ust. 1`              IS FALSE
+        `jest sprzeczny z innymi ich zobowiązaniami wynikającymi z prawa międzynarodowego`  IS m's `jest sprzeczny z innymi zobowiązaniami z prawa międzynarodowego`
+        `dyskryminacje`                                                                     IS LIST m's `dyskryminacja`
+        `narusza postanowienie, którego stosowania nie można zawiesić, a którego art. 4 ust. 2 nie wymienia`  IS m's `narusza normę nieuchylną spoza art. 4 ust. 2`
+
+@ref art. 4 ust. 1 i 2
+GIVEN s IS A `Sytuacja`
+      m IS A `Środek`
+      w IS A `Wykładnia`
+GIVETH A BOOLEAN
+DECIDE `państwo może podjąć środek zawieszający` AKA `the State may take the derogating measure`
+    @nlg:pl państwo może podjąć ten krok, bo art. 4 ust. 1 go dopuszcza, a ust. 2 go nie wyklucza
+    @nlg:en the State may take the step, because art. 4(1) allows it and art. 4(2) does not exclude it
+  IF `państwo może podjąć krok zawieszający` s (`krok ze środka` m) w `wykładnia dalsza domyślna`
+
+@ref art. 4 ust. 1, 2 i 3
+GIVEN s IS A `Sytuacja`
+      m IS A `Środek`
+      z IS A `Zawieszenie`
+      w IS A `Wykładnia`
+      zawiadomienie IS A MAYBE `Zawiadomienie`
+      `dzień zawiadomienia` IS A MAYBE DATE
+      `dzień oceny` IS A DATE
+GIVETH A BOOLEAN
+DECIDE `państwo spełniło warunki zawieszenia` AKA `the State has met the conditions for derogating`
+    @nlg:pl państwo dotrzymało warunków zawieszenia, których art. 4 od niego wymaga
+    @nlg:en the State has met the conditions art. 4 requires of it
+  IF `państwo spełniło warunki zawieszenia według wykładni` s (`krok ze środka` m) z w `wykładnia dalsza domyślna` zawiadomienie `dzień zawiadomienia` `dzień oceny`
