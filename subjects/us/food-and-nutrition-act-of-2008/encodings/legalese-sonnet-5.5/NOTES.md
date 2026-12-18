@@ -8,6 +8,18 @@ The rules that take a year or a date apply the current text to earlier years.
 The earlier-year windows that the readers found are named in "Notes that change earlier years", and the old rule is not encoded there.
 The amendment histories were skimmed and not checked line by line, so other earlier years may differ too.
 
+## An exception to the repo guide: rules that rest on notes that are not deposited
+
+`ENCODING-GUIDE.md` says to encode only from a deposited source and to deposit the notes an encoding relies on, beside the section text.
+That rule is not yet met here.
+Some rules and disclosures in this folder rest on notes under 7 U.S.C. 2012, 2012a, 2014, 2015, 2019, 2020, 2025, 2026 and 2031, and those notes are not in the deposited text; no file under `registers/` holds them.
+They were read from the OLRC release point Public Law 119-121 (`xml_usc07@119-121.zip`, sha256 `cd478589e752c36361632aa718cfcdf25b04ca59776117d8823a617a414f1c32`) and are quoted only in plain comments, in the forks and in this file.
+The sha256 is the `download_sha256` in `registers/source-bundle/usc07-ch51.meta.json`; this work did not recompute it.
+`srcrefs.py` checks a quotation against the deposited text only, so it cannot check them, and its "0 problems" says nothing about them.
+A reader who wants to check one has to look the note up in the release point.
+Depositing the notes is a deposit of third-party text, which is for Meng to decide; it was not decided here (Claude, 2026-12-18, held for Meng's review).
+The rules and disclosures concerned, and the parts of rules that have no quoted source line, are listed in "Rules and disclosures with no quoted source line" below; this is the one place the exception is stated, and the rest of this folder does not repeat it.
+
 ## How this folder was made
 
 One **keel** agent first wrote the shared vocabulary (`snap-core.l4`, `snap-definitions.l4` and their tests) and a plan (`notes/keel-PLAN.md`) that gives each part a range of the text and says what it must take from the others.
@@ -50,6 +62,7 @@ Title 7 is not positive law, so the Statutes at Large remain the legal evidence 
 Because the notes are omitted, a cross-reference that says "See References in Text note below" points at nothing in this file (line 137, s 2012a, in snap1's range). The note it points at was read on 2026-12-18 and fork F-A1 is closed (fork F-N2 in `notes/snap1-NOTES.md`).
 `fna-snap-cola-fy2027.txt` (the USDA's fiscal-year 2027 cost-of-living page) is input data, not statute.
 No quotation in the `.l4` files was typed: every `-- src:` line was copied from the raw file by a helper script of the keel agent's (not part of this folder), and `srcrefs.py check --refs` compares each one back to the file.
+That is true of the quotations of the deposited text only: the notes quoted in plain comments are not `-- src:` lines and are not checked by it (see the exception at the top).
 
 ## The notes the first deposit left out
 
@@ -77,6 +90,26 @@ The rest of the 359 notes do not touch what the encoding decides, on the readers
 A few concern earlier periods that the encoding still answers with the current text; they are listed next.
 The readers also reported notes that matter in law and touch nothing the encoding decides (35 of them); they are in the readers' reports and are not repeated here.
 Only the 359 notes under the sections of this chapter were read; the notes under other titles that these notes point at (for example the notes set out under 31 U.S.C. 1113 and 42 U.S.C. 254b) were not.
+
+### Rules and disclosures with no quoted source line
+
+For each item below, what a note decides has no `-- src:` line that `srcrefs.py` can check; the deposited text beside it, where there is any, is quoted and checked as before.
+The note text is quoted in a plain comment of the module named, in its fork, and in the test file where an expected value changed.
+
+- `s 2015(r)(1) the individual is ineligible for benefits` (`snap2-2015p-s.l4`): the last input and the `JUST FALSE` for conduct on or before 7 February 2014 (F-N1); also the seat question's `@desc` and its tenth input (`snap-seat.l4`), and the pointer comment at the (r) exception in `snap1-s2014-abc.l4`.
+- `s 2012(h) program`, its fifth field `conducted by a publicly operated health center`, and `s 2012(m)(5) person`, its seventh field about a person under the supervision of a publicly operated health center (`snap-definitions.l4`); `s 2019`, its seventh input about a publicly operated health center (`snap1-s2019.l4`); and the two letter choices of `s 2012a` (`snap1-s2012a.l4`) (F-N2).
+  Section 2012a's own text is deposited and quoted.
+  The letters (h) and (m) rest on its "References in Text" note.
+  The widening from a community health center to any publicly operated health center rests on the note under it for Pub. L. 104-299 s 4(c), read from the note text only.
+- `s 2020(e)(8)`, the choice that names use by or disclosure to the Secretary of Defense (`snap4-s2020-e-1.l4`) (F-N3).
+- `s 2026(c)`, the due-date branch and the shell for the Secretary's former duty (`snap6-s2026.l4`) (F-N4).
+- `s 2031(f)(2)`, the rule that answers `JUST TRUE` once the two Secretaries have been sent the report (`snap6-s2031.l4`) (F-N5).
+- The past-window disclosures PW-1 and PW-3 (`snap5-s2025-gh.l4`), PW-2 (`snap5-s2025-c2.l4`) and PW-5 (`snap5-s2025-ab.l4`): comments only, and no rule encodes the old words.
+  PW-4 rests on no note; it is a gap in the deposited text.
+- The assertions whose expected values changed or were added for the items above (`snap2-tests-2015p-s.l4`, `snap-cases-seat.l4`, `tests-independent.l4`, `snap4-tests-s2020-e-1.l4`, `snap6-tests-s2026.l4`, `snap6-tests-s2031.l4`, `snap1-tests-s2012a.l4`, `snap1-tests-s2019.l4`, `snap-definitions-tests.l4`).
+
+This list is of what rests on a note that is not deposited.
+It does not say whether other rules lack a `-- src:` line for reasons that have nothing to do with notes, and that was not checked.
 
 ### Notes that change earlier years
 
@@ -111,7 +144,7 @@ Gate, before and after this change, `check.sh` with the encoding's own `l4` (its
 | `check.sh`, assertions satisfied | 9,305 | 9,339 |
 | `check.sh`, errors, failed, refused | 0, 0, 0 | 0, 0, 0 |
 | `check.sh`, main build 1.7.117 | the same four counts in every module, exit 0 | the same four counts in every module, exit 0 |
-| `srcrefs.py check --refs`, `--strict` | 3,795 `src:` lines, 1,726 runs, 1,553 locators, 0 problems | 3,795, 1,726, 1,553, 0 problems |
+| `srcrefs.py check --refs`, `--strict` (deposited text only; it cannot see the notes) | 3,795 `src:` lines, 1,726 runs, 1,553 locators, 0 problems | 3,795, 1,726, 1,553, 0 problems |
 | `coverage.py` | this encoding has none | this encoding has none |
 
 No module lost an assertion: the eight modules whose counts moved all went up (34 in all: the 33 of the first change and one more in `snap-definitions-tests.l4`, added after the independent review of 2026-12-18), and every other module has the count it had.
@@ -371,6 +404,7 @@ The total is 7,330 assertions satisfied over 115 modules, with 0 errors, 0 faile
 ## Source not official
 
 The quoted text is a plain-text rendering of the Act as deposited in `../../registers/source-bundle/`; it is not the official text. See 'The source' above and `SOURCE-LICENSE.md`.
+The notes quoted in comments are not part of that deposit; they are read from the official release point, and the exception at the top says what follows from that.
 
 ## Bench rulings on negatives and legal effects
 
