@@ -101,7 +101,7 @@ A named refusal counts as encoded (ss 106a, 106b): the function exists, is cited
 | s 208 | Delegation of function of Committee on the Judiciary to other agencies; printing, and so forth, under direction of Joint Committee on Printing | src:260 | encoded | us-ch3-codes.l4: which functions may be vested in another agency by concurrent resolution (201, 202, 204 to 207), and the proviso on the Joint Committee on Printing; fork F-208. |
 | s 209 | Copies of Supplements to Code of Laws of United States and of District of Columbia Code and Supplements; conclusive evidence of original | src:264 | encoded | us-evidence-of-law.l4: a printed copy bearing the imprint is conclusive evidence of the original. |
 | s 210 | Distribution of Supplements to Code of Laws of United States and of District of Columbia Code and Supplements; slip and pamphlet copies | src:268 | encoded | us-ch3-codes.l4: the proviso (slip and pamphlet copies need not be printed). The first limb (distribution by the Superintendent of Documents in the manner of the Statutes at Large) is INERT. |
-| s 211 | Copies to Members of Congress | src:272 | encoded | us-ch3-codes.l4: the number of copies of each publication (ten per Member, ten times the Judiciary Committee members, one per committee). |
+| s 211 | Copies to Members of Congress | src:272 | encoded | us-ch3-codes.l4: the number of copies of a publication (ten per Member, ten times the Judiciary Committee members, one per committee); for the District of Columbia Code and its supplements the Member's ten go only to a Member who requested them in writing, from the note under s 211 (F-211-request, section 7.1). |
 | s 212 | Additional distribution at each new Congress | src:276 | encoded | us-ch3-codes.l4: entitlement of a Senator or Representative to one copy, on written application and certification; fork F-212. |
 | s 213 | Appropriation for preparing and editing supplements | src:280 | encoded | us-ch3-codes.l4: $6,500 annually authorised for the purposes of ss 202 and 203; for any other purpose, a named refusal. |
 
@@ -260,6 +260,21 @@ Each entry: the question, the readings seen, the one taken, and the text that li
 
 **F-212** — "no Senator or Representative during his term of service shall receive under this section more than one copy each of the volumes enumerated herein": taken per volume, the input being the number of copies of that volume already received.
 
+**F-211-request** — (Decided by Claude 2026-12-18, pending Meng's review.) Does the written request that the note under s 211 mentions condition the ten copies for each Member?
+- Source: the note under s 211, "Written Requests for Documents" (not in the deposited text; read from the OLRC release point Public Law 119-121).
+  It says copies of the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801, set out under section 1317 of Title 44.
+  It is the editors' one-line summary, and section 801 itself was not read; Title 44 is not in this encoding's batch.
+- Taken: a condition on the copies for each Member of the District of Columbia Code and its supplements.
+  The Member's ten copies go only to a Member who has so requested, and the caller gives the number of such Members.
+  The copies for the Judiciary Committees and for each committee are not conditioned, because they are not copies for "Senators or Representatives".
+  s 212 already requires a written application (`the person has applied in writing`) and is unchanged.
+- Not taken (i): the note limits money and not the copies, as the note on new editions does (F-211-money), so s 211 stays at ten per Member.
+  Section 801 is unread, so this reading cannot be ruled out; adopting it removes the condition from one line of the function.
+- Not taken (ii): "Supplements" includes the supplements to the Code of Laws of the United States, so the condition applies to every publication s 211 lists.
+  The note's words are "District of Columbia Code and Supplements", which the encoding reads as the supplements to that Code.
+- Not taken (iii): the request is a fact about each Member, a list of Members, and not a count.
+  The function takes counts for every other group of Members and committees, so it takes a count here.
+
 ## 4. Answer table, worked cases
 
 Every Part A answer is a refusal: Title 1 is silent.
@@ -356,3 +371,13 @@ Each expected value in `tests-112b.l4` that changed, the old test having taken 2
 | further audit after 2027-03-01, enactment 2024-02-29 | the same refusal | further audit after 2028-02-29, and next audit after 2028-02-29 | the same refusal, both | a previous audit on 29 February reaches the same refusal by a path that still exists |
 
 The assertions on `section 112b does not require the provision of the implementing material` keep their arguments and their values; only the name of the second input changed.
+
+**The note under s 211, "Written Requests for Documents" (A2).**
+It says the District of Columbia Code and Supplements are "not available to Senators or Representatives unless specifically requested by them, in writing", and points to Pub. L. 94-59, title VIII, section 801.
+The note is the editors' one-line summary, and section 801 itself was not read.
+For the District of Columbia Code and its supplements, the ten copies for each Member now go only to a Member who requested them in writing (F-211-request).
+The function was `the number of copies of each publication that section 211 requires, in addition to the quotas of section 210`.
+It is now `the number of copies of a publication that section 211 requires, in addition to the quotas of section 210`, because the figure now depends on the publication, and it takes two more inputs: whether the publication is the District of Columbia Code or a supplement to it, and the number of Members who requested it in writing.
+It refuses when more Members requested than there are Members, and reads the number of requests only for those publications.
+Expected values in `tests-ch3.l4`: the three old assertions keep their values (1215, 143 and 0) and now say that the publication is not the District of Columbia Code; for the District of Columbia Code with every Member requesting, the figure is the old one.
+No existing expected value changed.
