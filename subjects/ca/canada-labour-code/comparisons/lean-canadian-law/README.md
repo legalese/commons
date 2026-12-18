@@ -117,12 +117,49 @@ None of the differences found is one where, on our reading of the words, either 
 **Lean Canadian Law's pilot** (`semantic/labour.md:46-48`) leaves out evidence, calendar dates, fractions of a week, the procedure for a trade union and for displacement, and remedies.
 It takes as supplied findings whether a lay-off falls within the exceptions (`Labour.lean:5-6`) and how many weeks of regular pay were given (`:60-64`), and it does not model s 229.1, the Regulations, or Division XI.
 It records the French text of s 230 beside the English, with hashes, and says it checks its readings against both (`semantic/labour.md:3-4`, `semantic/interpretations/clc-230.json`); we did not check that, and this folder does not use the French text.
-What it has that the L4 encoding lacks is proof: each evaluator is proved equal to its stated reading for every input.
+What it has that the L4 encoding lacks is proof of its evaluators: each is proved equal to its stated reading for every input.
 
 **The L4 encoding** leaves out the French text, Division IX (group termination) except where the provisions in scope refer to it, Regulations s 19(6) and s 20, whether Part III applies to the employer at all, complaints and remedies, 2018, c. 27, s. 521, and the earlier text of Division X that s 522 keeps alive (its `NOTES.md`, scope and fork F-521).
 The readings registered as forks in its `NOTES.md` have not been ruled on.
-It has no formal proof: what it offers is assertions and traces run on three compiler builds, not theorems.
+It has no proof of any evaluator against a stated reading.
+It has one property proved, its month count, by four assertions (next section); otherwise what it offers is assertions and traces run on three compiler builds, not theorems.
 No lawyer has read it against the Code.
+
+## One property proved
+
+Their evaluators take the number of completed months as supplied.
+The encoding computes it from two dates (`months completed`, in `clc-dates.l4`), and `l4 prove` checks that computation for every pair of dates.
+Save this beside `clc-dates.l4` under a new name, such as `months-proof.l4`, and run `l4 prove` on it:
+
+```l4
+IMPORT prelude
+IMPORT daydate
+IMPORT `clc-dates`
+
+§ `the count of completed months`
+    GIVEN start IS A DATE
+          day   IS A DATE
+
+#ASSERT (start AT MOST day) IMPLIES (day AT LEAST `add months` start (`months completed` start day))
+#ASSERT (start AT MOST day) IMPLIES (day LESS THAN `add months` start ((`months completed` start day) PLUS 1))
+#ASSERT (day LESS THAN start) IMPLIES (`months completed` start day EQUALS 0)
+
+§ `add months rises with its count`
+    GIVEN first IS A DATE
+          n     IS A NUMBER
+
+#ASSERT (n AT LEAST 0 AND n EQUALS FLOOR n) IMPLIES (`add months` first n LESS THAN `add months` first (n PLUS 1))
+```
+
+For a first day on or before the day, the first two assertions say that the count is a number m with the day on or after `add months` start m and before `add months` start (m PLUS 1), and the fourth says that `add months` rises with its count, so no other whole number does.
+For a day before the first day, the third says that the count is 0.
+With the `unstable-20261218-06ddf83` prerelease and z3 4.16.0, on 2026-12-18, it reports 4 proved, 0 refuted, 0 unknown, and lists the imported rules it followed without its own safety check, `add months` among them.
+What is proved is that the count agrees with `add months` and with reading (A) of fork F-COMPLETED, that a period is complete on the day N months after the first day.
+It is not proved that the Code counts so: reading (Q), which the independent tests of the encoding take, completes it a day earlier, and `add months` itself is fork F-MONTH.
+Delete the file before running `check.sh`, which runs every `.l4` file in this folder.
+
+Their `tier_iff` still has no counterpart here.
+The rule that sets the weeks of s 230(1.1) returns `MAYBE NUMBER`, and in the 0.8.0 encoding its arm for under three months is a `REFUSE`; `l4 prove` reads neither, so an assertion about that rule for every number of months comes back `unknown`, on this folder's copy of the modules and on the 0.8.0 encoding's alike.
 
 ## Running it
 
