@@ -105,6 +105,7 @@ In practice:
   An encoding that uses them runs `check.sh` with `L4_MAIN_BUILD=109` (and no `L4_MAIN`) as well as with the newest `main`, and says in `NOTES.md` that its target is build 109 or later.
   An encoding that must run on an earlier build returns an explicit "not covered" value instead, either a constructor or `NOTHING`, and asserts it.
 - **Parenthesise every `NOT`.** `NOT a AND b` parses as `NOT (a AND b)`.
+- **A label after `NOT` goes in one bracket with what it labels:** `` NOT ("(3)" ... x's `…`) ``, never `NOT "(3)" ... x`. On `unstable` since legalese/l4-ide's SET-OPERATORS-SPEC §18.4.2 (ruled 2026-12-20), `NOT` binds tightly, so without the bracket it negates the label alone, and the checker refuses the spelling (`check/not-label-needs-bracket`). The bracketed form means the same on every build. Every labelled `NOT` in this repository was bracketed on 2026-12-20 (aae615a8d).
 - **Keep each `#ASSERT` on one line.** A continuation line is rejected.
 - **Bracket arithmetic that crosses a line break.** `x DIVIDED BY w` at the end of a line, followed by `TIMES 100` on the next, divides by `w × 100`. Chained `MINUS` is left-associative.
 - **`IMPORT` finds only modules in the importing file's own folder** (and the libraries). One encoding cannot import another from a different subject, and a file in a `cases/` subfolder cannot reach the modules above it. A name defined in two imported modules cannot be used at all. Cross-encoding links go in `docs/au-baseline-links.md` style registers, not code, until the language allows them.
