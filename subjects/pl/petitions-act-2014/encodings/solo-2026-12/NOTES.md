@@ -19,10 +19,22 @@ The body's duties are encoded as obligations; there is no separate seat layer fo
 
 ## Target
 
-`unstable`, not the Commons default `main`.
-The procedure and tests use date-stamped `#TRACE`, `BEFORE` deadlines and `BUT WITH`, which `main` `1.7.116 (main, e6f53e1, 2026-12-14)` does not read.
-`pet-pojecia.l4`, `pet-terminy.l4`, `pet-wymogi.l4`, `pet-biegi.l4` and `pet-tresc.l4` pass `l4 check` on that build (run on 2026-12-17 on the final files, with the cached build `~/.cache/l4-main/116/l4`); `pet-kpa.l4`, `pet-postepowanie.l4`, `pet-informacje.l4`, `pet-testy.l4`, `pet-testy-2.l4`, `tests-independent.l4`, `tests-independent-2.l4` and `pet-pokaz.l4` do not (the last two added after an adversarial review measured them on 1.7.116 and 1.7.117, which agree for every file).
-`pet-z1-model.l4`, added later the same day, does not pass on `main` 1.7.117 (`parse/unexpected-OF` at `WITHIN 30 OF 0`).
+`unstable`, the compiler the encoding was written and checked with.
+Since 2026-12-20 it also reads on `main` build 119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), except `pet-z1-model.l4`: that model is for `l4 explore`, which only `unstable` has, and it keeps `WITHIN 30 OF 0`.
+
+What changed so that `main` reads it (no rule, test or expected outcome changed):
+
+- Record copies (`r BUT WITH f IS v`) are written out in full: the changed fields, then `-- reszta jak w r`, then every other field copied from `r`.
+- A fixed last day (`BEFORE d`) is counted as `WITHIN (d MINUS start)`. When the duty begins a rule, `start` is the rule's new last input `dzień powstania obowiązku`, the day the duty arises, and each trace passes its own start day. When the duty follows an act, `start` is that act's day; after a missed deadline (`LEST`), it is the missed day.
+- The summons window (`AFTER`, fork 25) is a guard on the day the summons is made. The summons now carries that day, `wezwano`, beside the day it is served.
+- Asking the third party to confirm consent (art. 5(3)) is `DO`, not `MAY`: `main` ignores a `LEST` after `MAY`, so a request not made in time would have closed the whole procedure.
+- The art. 8(2) update compares its data in a `PROVIDED` guard: on `main` an input named in an action matches any data.
+- Trace times are day numbers: `AT (DATE_SERIAL (Date 3 3 2025))`.
+
+**Measured on 2026-12-20.**
+On `unstable`, all 560 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day.
+On `main` build 119, `check.sh` gives the same counts as `unstable` for every module but `pet-z1-model.l4`, and 9 traces in `pet-testy-2.l4` end differently: 8 of `rozpatrzenie petycji według wykładni` under the KPA reading, and 1 of `wezwanie i uzupełnienie`.
+All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
 
 ## Two languages
 
@@ -205,15 +217,14 @@ Both switches of `Wykładnia dalsza` are FALSE in `wykładnia dalsza domyślna` 
     The other reading: leaving a petition unconsidered is itself a way of disposing of it, so the art. 13(1) notice with reasons is owed on every route.
     Raised by the second independent test author (traces TR12.7 and TR7.12 in `tests-independent-2.l4` differ from the encoding for that reason); not registered before that pass, and there is no switch for it.
 25. **Can the competent body summon about a forwarded petition before it has received it?**
-    Taken: no; a summons made before `dzień otrzymania przez podmiot właściwy` is not an art. 7(2) summons: the summons in `wezwanie i uzupełnienie` has `AFTER` that day (for a petition filed with the competent body directly, the day of filing, so nothing changes).
+    Taken: no; a summons made before `dzień otrzymania przez podmiot właściwy` is not an art. 7(2) summons: the summons in `wezwanie i uzupełnienie` counts only if made on that day or later (for a petition filed with the competent body directly, the day of filing, so nothing changes).
     Art. 7(2) makes the summons the competent body's act about the petition's defects, which it cannot see before it has the petition; what counts is the day of the act, not the day the summons is served.
-    A summons made earlier counts for nothing: `l4 run` notes that it "does not count as performance", the deadline is untouched, and the body may summon again.
+    A summons made earlier counts for nothing: the duty stays owed, the deadline is untouched, and the body may summon again.
     The other reading: the Act names no earliest day, and a body may know a petition's content before formal receipt (from a copy the petitioner sent it, or an electronic forwarding ahead of the paper); under it any summons before the deadline counts, and the Z1 trap disappears from the encoding, because the body can always summon in time.
     It is for art. 7(2) only: the art. 11(3) announcement, which replaces the summons for a multiple petition, takes no `Bieg petycji` and is not changed.
     Raised by the adversarial review of [Z1 found by search](#z1-found-by-search) on 2026-12-17: until then `przekazanie i wezwanie` ran the forwarding and the summons side by side, a summons on 10 March for a petition received on 4 April ended `FULFILLED`, and so the encoding, unlike the Z1 model, never left the competent body without a way to comply.
-    A first fix tested the day of service, and a second review showed that it still accepted a summons sent before receipt and served after it; the `AFTER` tests the act's own day.
-    Under the literal reading `l4 run` now states Z1 for the Z1 run in its own words: "This window closes at 2025-04-02, Wednesday, before it opens at 2025-04-04, Friday: the BEFORE date is earlier than the instant the AFTER opens the window, so no act can be performed in time" (`z1-trace-lit` in `pet-pokaz.l4`, which gains that note and no other change).
-    `l4 explore` cannot read an `AFTER` that names a date; that matters only if the encoding itself is explored, and the search above explores the Z1 model.
+    A first fix tested the day of service, and a second review showed that it still accepted a summons sent before receipt and served after it; the guard now tests the act's own day, `wezwano`, which the summons carries beside the day it is served.
+    Under the literal reading the time to summon ends on 2 April, before the petition reaches the competent body on 4 April, so no summons can be in time (`z1-trace-lit` in `pet-pokaz.l4`).
     Decided by Claude 2026-12-17, pending review by a Polish lawyer; there is no switch for it.
     Three traces in `pet-testy.l4` (after the Z1 traces) hold it; no earlier trace's standing and no assertion changed.
 
@@ -361,6 +372,18 @@ Two things about what L4 prints, neither a property of the Act:
 
 - a breach is stamped with the last day of the period, so "AT 2025-09-03" means that day passed without the act (in `pet-z1-model.l4`, where a duty can be entered after its deadline, the breach is stamped on the day it is entered);
 - `l4 lts` sometimes prints a deadline's formula where a date is expected (for example the purposive Z1 trace), and says it could not try some cases; `l4 run` prints the date.
+
+### On `main` build 119, 2026-12-20
+
+`L4=<unstable dev build> L4_TARGET=main L4_MAIN=<main build 119> ./check.sh`, after the port to `main` (see "Target"):
+
+```
+main build: 1.7.119 (main, 48f25ea, 2026-12-20)
+pet-z1-model.l4                                0         0       0        0         0 |      1         0       0        0  reads differently on main
+    main says: parse 56:23-56:23: unexpected OF
+TOTAL (14 modules)                             0       383       0        0           |      1       383       0        0
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.119 (main, 48f25ea, 2026-12-20), clean=false
+```
 
 ## Independent pass
 
