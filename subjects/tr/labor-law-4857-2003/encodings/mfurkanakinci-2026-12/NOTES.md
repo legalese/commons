@@ -1,0 +1,68 @@
+# NOTES — Turkish Labor Law (Law No. 4857 / 4857 sayılı İş Kanunu)
+
+## Scope
+
+This encoding covers the core individual-employment protections of **Law No. 4857** (*İş Kanunu*, enacted 2003-05-22, Official Gazette No. 25134 of 2003-06-10) from the deposited Mevzuat Bilgi Sistemi extract (`../../registers/source-bundle/tr-4857-tr.txt`): probation limits (Art. 15), statutory notice periods and bad-faith indemnity (Art. 17), job security eligibility (Art. 18), reemployment challenge procedure and financial consequences (Arts. 20–21), weekly overtime / extra hours / underground mining overtime (Arts. 41–43), minimum annual paid leave (Art. 53), and child/young worker age and hour limits (Art. 71).
+
+Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surviving Article 14 of Law No. 1475 via Article 120), summary dismissal grounds (Arts. 24–25), collective redundancy (Art. 29), subcontracting (Art. 2), and ministerial secondary regulations.
+
+## Seats
+
+1. **Employee (*işçi*) — primary required seat (`tr-4857-seat.l4`):** answers probation validity, statutory notice weeks, job security eligibility, reemployment challenge deadlines, annual paid leave minimums, overtime/extra-hours breakdown, and child/young worker hour limits.
+2. **Employer (*işveren*) — secondary seat (`tr-4857-seat-employer.l4`):** answers bad-faith termination indemnity exposure under Art. 17(6) and statutory financial obligations upon invalid dismissal under Art. 21, sharing `tr-4857-rules.l4` so the two seats cannot diverge.
+
+## Provision Coverage Table
+
+| Provision | Turkish Heading | Disposition | Notes |
+|---|---|---|---|
+| Art. 15 | Deneme süreli iş sözleşmesi | encoded | 2-month cap (4 months by collective agreement); notice-free termination during probation |
+| Art. 17 | Süreli fesih | encoded | 2/4/6/8-week notice brackets; contractual increase; 3× bad-faith indemnity (Art. 17(6)) |
+| Art. 18 | Feshin geçerli sebebe dayandırılması | encoded | 30+ workers, 6-month tenure, indefinite contract, senior representative exclusion, post-2014-09-11 underground waiver |
+| Art. 20(1) | Fesih bildirimine itiraz ve usulü | encoded | Vintage split: pre-2018 direct court filing vs post-2018-01-01 (Law No. 7036) mandatory 1-month mediation + 2-week suit |
+| Art. 21(1),(3),(6) | Geçersiz sebeple yapılan feshin sonuçları | encoded | 10-business-day employee application; 1-month reinstatement or 4–8 months indemnity + up to 4 months idle-time wages |
+| Art. 41 | Fazla çalışma ücreti | encoded | 45h threshold (+50% / 90 min), contracted<45h extra hours (+25% / 75 min), consent, 270h/year cap, post-2014-09-11 underground mining ban & 37.5h / +100% rule |
+| Art. 42 | Zorunlu nedenlerle fazla çalışma | encoded | Permissible overtime reason including underground mining |
+| Art. 43 | Olağanüstü hallerde fazla çalışma | encoded | Permissible overtime reason including underground mining |
+| Art. 53 | Yıllık ücretli izin hakkı ve izin süreleri | encoded | 14/20/26-day brackets, seasonal exclusion, age <=18 / >=50 floor of 20 days, post-2014-09-11 underground +4 days, Fork F2 explicit |
+| Art. 71 | Çalıştırma yaşı ve çocukları çalıştırma yasağı | encoded | <14 art/culture/advertising permit, age 14 primary-school light work (7h/35h), age 15–17 (8h/40h), school-term cap (2h/10h) |
+
+## Fork Register
+
+### Fork F1 — Article 53(5) age 18 → 19 downward cliff
+- **Text:** *"Ancak onsekiz ve daha küçük yaştaki işçilerle elli ve daha yukarı yaştaki işçilere verilecek yıllık ücretli izin süresi yirmi günden az olamaz."* (Art. 53(5), `src:188-189`).
+- **Issue:** An employee with 1–5 years of tenure gets 20 days at age 18 (`<= 18`), then drops to 14 days upon turning 19 (`-6` days), before rising back to 20 days at year 6 or age 50.
+- **Encoding:** Follows the literal statutory text (`age <= 18 OR age >= 50`), tested explicitly in `tr-4857-tests.l4`.
+
+### Fork F2 — Combining Article 53(4) underground +4 days with Article 53(5) 20-day age floor
+- **Text:** Art. 53(4) adds 4 days for underground workers (`src:186-187`); Art. 53(5) sets a minimum floor of 20 days for workers aged `<= 18` or `>= 50` (`src:188-189`).
+- **Reading A (`floor applied after underground addition`):** Compute `base + 4` first, then apply `max(..., 20)`. For a 50-year-old underground worker with 2 years tenure: `max(14 + 4, 20) = 20` days.
+- **Reading B (`underground addition applied after age floor`):** Apply the age floor first (`max(14, 20) = 20`), then add 4 underground days (`20 + 4 = 24` days), preserving the protective incentive of the 2014 underground amendment.
+- **Discriminating test:** `tr-4857-tests.l4` asserts both `20` (Reading A) and `24` (Reading B) on the identical 50-year-old underground worker fixture.
+
+### Fork F3 — Contractual notice period modifications (Article 17(3))
+- **Text:** *"Bu süreler asgari olup sözleşmeler ile artırılabilir."* (`src:23`).
+- **Reading taken:** Contractual extensions above the statutory minimum apply; contractual reductions below the statutory floor are overridden by the statutory floor. Whether an asymmetric extension solely binding the employee is valid under Turkish Court of Cassation (*Yargıtay*) case law is left open for human review.
+
+## Checks
+
+- `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
+- `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`: 105 `src:` lines, 9 runs, 9 locators, 0 problems.
+
+## Seat
+
+Primary seat: `tr-4857-seat.l4` (employee). Secondary seat: `tr-4857-seat-employer.l4` (employer bad-faith indemnity and Article 21 reinstatement obligations). Paired same-fact tests verify both seats against shared rules.
+
+## Historical source texts
+
+Companion historical amendment provisions deposited in `../../registers/source-bundle/tr-4857-historical-tr.txt` (Laws No. 6552 Arts. 2/4/5/145, 6645 Arts. 34/38/88, and 7036 Art. 11/Temp. Art. 1/Art. 38).
+
+## Checks
+
+- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **5 modules; 0 errors; 76 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
+- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4: 105 src: lines, 9 runs, 9 locators, 0 problems`.
+
+## Before trusting this encoding
+
+- **Article 17 18-month boundary:** Because clauses (b) (*altı aydan birbuçuk yıla kadar*) and (c) (*birbuçuk yıldan üç yıla kadar*) meet at 18 months, this encoding treats exact 18 months as `<= 18` (4 weeks) and > 18 to `<= 36` as 6 weeks; an alternative reading assigning exact 18 months to 6 weeks would shift that boundary point.
+- **Underground mining overtime 3-phase vintage:** Law No. 6552 Art. 145 put the 36-hour threshold into force on `2015-01-01` (not `2014-09-11`), and Law No. 6645 Arts. 34 & 88 raised it to 37.5 hours effective `2015-04-23`.
+- **Before trusting this encoding:** Independent Turkish labour-law practitioner review (HG1), severance pay (repealed Law No. 1475 Art. 14), just-cause dismissal deadlines (Arts. 24–26), and equalization schedules (Art. 63) are needed before operational use.
