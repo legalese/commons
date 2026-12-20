@@ -34,23 +34,23 @@ The council of the gmina (art. 8) chooses criteria and ceilings: those are input
 ## Target
 
 `unstable`, as the sibling subject (the Petitions Act).
-`check.sh` was run with `L4_TARGET=unstable`.
-The procedure modules and the tests use dated `#TRACE`, `BEFORE`, `AFTER` and `BUT WITH`, which `main` does not read; that was always so.
+Since 2026-12-20 every module and test also reads on `main` build 119 (`1.7.119 (main, 48f25ea, 2026-12-20)`).
 
-**What `main` reads (measured 2026-12-17, after the repair).**
-`l4 check` on `main` 1.7.116 and 1.7.117 passes all 12 nouns and decision modules and both copied modules, as before the repair; on `main` build 98 it passes 11 of the 12 (`dop-wysokosc` uses `REFUSE`, which build 98 lacks) and both copies, also as before.
-A first version of the repair declared new record fields `TYPICALLY FALSE`, so that the independent test author's file, which builds `Wykładnia dopłat` and `Sytuacja mieszkaniowa` field by field, would still compile; `main` reads that as a type applied to arguments (`check/wrong-type-argument-count`) and 11 of the 12 modules stopped passing there (on build 98 their importers exited 0, printed "Check succeeded." and printed 15 to 150 error diagnostics from the import: a silent failure).
-It was dropped, on the lead's ruling: no `TYPICALLY` appears anywhere in the encoding or in the independent file, and the five new fields of the two records that the author's file builds (the F37 switch in `Wykładnia dopłat` and the four F39 fields in `Sytuacja mieszkaniowa`) are given their values by five lines added to that file (see "Independent pass").
+What changed so that `main` reads it (no rule, test or expected outcome changed):
 
-| module                                                                                                                                                                                                   | `l4 check` on main 1.7.116 and 1.7.117 | on main build 98 | why not                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------- | ------------------------------------------- |
-| `dop-pojecia`, `dop-liczenie`, `dop-warunki`, `dop-dochod`, `dop-mieszkanie`, `dop-prawo`, `dop-okres`, `dop-wniosek`, `dop-wstrzymanie`, `dop-weryfikacja`, `dop-wyplata`, `pet-pojecia`, `pet-terminy` | passes                                 | passes           |                                             |
-| `dop-wysokosc`                                                                                                                                                                                           | passes                                 | rejected         | `REFUSE`                                    |
-| `dop-wniosek-obowiazki`, `dop-wstrzymanie-obowiazki`, `dop-weryfikacja-obowiazki`, `dop-wyplata-obowiazki`                                                                                               | rejected                               | rejected         | `BEFORE`, `AFTER`                           |
-| `dop-przyklady`, the four `dop-testy-*` and `tests-independent`                                                                                                                                          | rejected                               | rejected         | `BUT WITH`, `BEFORE`, `AFTER` in the traces |
+- Record copies (`r BUT WITH f IS v`) are written out in full: the changed fields, then `-- reszta jak w r`, then every other field copied from `r`.
+- A fixed last day (`BEFORE d`) is counted as `WITHIN (d MINUS start)`. When the duty begins a rule, `start` is the rule's new last input `dzień powstania obowiązku`, the day the duty arises, and each trace passes its own start day. When the duty follows an act, `start` is that act's day; after a missed deadline (`LEST`), it is the missed day.
+- The annual declarations' window (`AFTER`) is a guard on the day they are filed, `złożono`.
+- The gmina's payment application now carries the day it is filed, `złożono wniosek`, so that the Bank's deadline after it can be counted.
+- Trace times are day numbers: `AT (DATE_SERIAL (Date 3 3 2025))`.
+- `check-traces.py` accepts a `[NULLITY]` key when the duty the early act was meant to perform is still owed: a guard does not print `unstable`'s "does not count as performance" note.
 
-`check` passing is not the same as the same answers.
-The first draft also ran 266 of its assertions as a scratch module with `main` 1.7.116 and with the unstable build, 266 satisfied on each; that run was not repeated after the repair.
+No `TYPICALLY` appears in the encoding or in the independent file: `main` reads `TYPICALLY FALSE` on a record field as a type applied to arguments. The five new fields that the author's file builds get their values from five lines added to it (see "Independent pass").
+
+**Measured on 2026-12-20.**
+On `unstable`, all 1185 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day. `check-traces.py` gives the same answers as before: 151 match and 10 differ (registered) in `tests-independent.l4`, 27 of 27 match in `dop-testy-terminy.l4`.
+On `main` build 119, `check.sh` gives the same counts as `unstable` for every module, and 29 traces end differently: 18 of `coroczne oświadczenia najemcy` (the summons after missed declarations) and 11 of `poinformowanie organu o czynności prawnej` (informing after the 30 days).
+All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
 
 ## Two languages
 
@@ -492,6 +492,16 @@ Two silent traps of the repair, in the order a reader is likely to meet them (lo
    When the end of the third month is a weekday day off (31 May 2018 was Corpus Christi; 1 April 2024 Easter Monday) they are wrong and say nothing.
    They are kept because `tests-independent.l4` calls them without a list of days off; the `ze świętami` forms take the list, are the ones exported, and are tested on both dates.
 2. `dopłata po podwyżce czynszu` (the old name) assumes the corrective mechanism of art. 32 ust. 4 is not running; the answer with the mechanism is `dopłata po podwyżce czynszu przy mechanizmie`.
+
+### On `main` build 119, 2026-12-20
+
+`L4=<unstable dev build> L4_TARGET=main L4_MAIN=<main build 119> ./check.sh`, after the port to `main` (see "Target"):
+
+```
+main build: 1.7.119 (main, 48f25ea, 2026-12-20)
+TOTAL (24 modules)                             7       960       7        0           |      7       960       7        0
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.119 (main, 48f25ea, 2026-12-20), clean=true
+```
 
 ## Copied modules
 
