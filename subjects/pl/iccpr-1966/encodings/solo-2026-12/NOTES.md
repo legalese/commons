@@ -62,16 +62,20 @@ Fields no rule reads under the default reading have a fixed placeholder inside t
 ## Target
 
 `unstable`, run with unstable-20261217-dc89348 (`l4 --version`: `unstable-20261217-dc89348 (unstable, dc89348, 2026-12-17)`), `JL4_LIBRARY_PATH` unset.
-`L4_TARGET=unstable ./check.sh` skips the main check, as the brief says.
-By hand, with the cached main build `~/.cache/l4-main/117/l4` (`1.7.117 (main, d5d1d05, 2026-12-17)`, `JL4_LIBRARY_PATH` unset), `l4 check`:
+Since 2026-12-20 every module and test also reads on `main` build 119 (`1.7.119 (main, 48f25ea, 2026-12-20)`).
 
-- `pakt-pojecia.l4`, `pakt-ust1.l4` and `pakt-ust2.l4` succeed.
-  The presets are in `pakt-brzmienie.l4` for that reason: they use `BUT WITH`, which `main` does not read (`pakt-brzmienie.l4` stops at `parse/unexpected-WITH`, line 16, column 85, and `pakt-fakty.l4` imports it).
-- `pakt-ust3.l4` stops at `parse/unexpected-identifier` on `BEFORE` (line 345, column 18), and `pakt-pytania.l4` imports it and fails there.
-- `pakt-seat-osoba.l4` stops at `parse/unexpected-open-paren` (line 133, column 10) and `pakt-seat-panstwo.l4` at the same (line 166, column 10): a parenthesised `BUT WITH` argument that starts a continuation line of a multi-line call; each case file imports its seat layer and fails there.
-- `pakt-testy.l4` stops at `parse/unexpected-WITH` (line 76, column 56), the `BUT WITH` of the first reading variant.
+What changed so that `main` reads it (no rule, test or expected outcome changed):
 
-The duties use `AFTER` and `BEFORE` with dates, the tests use dated `#TRACE` and `BUT WITH`, and the questions use `REFUSE`.
+- Record copies (`r BUT WITH f IS v`) are written out in full: the changed fields, then `-- reszta jak w r`, then every other field copied from `r`. The two presets in `pakt-brzmienie.l4` are the default with their `brzmienie:` fields changed.
+- A fixed last day (`BEFORE d`) is counted as `WITHIN (d MINUS start)`. When the duty begins a rule, `start` is the rule's new last input `dzień powstania obowiązku`, the day the duty arises, and each trace passes its own start day. When the duty follows an act, `start` is that act's day; after a missed deadline (`LEST`), it is the missed day.
+- A window that opens on a day (`AFTER`) is a guard on the day of the notice. Both notices now carry the day they are made: `dzień poinformowania` and `dzień zawiadomienia o zakończeniu`.
+- Trace times are day numbers: `AT (DATE_SERIAL (Date 3 3 2025))`.
+
+**Measured on 2026-12-20.**
+On `unstable`, all 810 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day.
+On `main` build 119, `check.sh` gives the same counts as `unstable` for every module, and 11 traces end differently, 7 in `pakt-testy.l4` and 4 in `tests-independent.l4`: each is a notice given after the timely window, where `unstable` refuses (fork 1) or, with an assessment, is fulfilled, and `main` leaves the duty open.
+All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
+
 The host's `~/.local/share/jl4/libraries` holds older copies of `prelude` and `daydate`, so every run prints an "Import Resolution" warning; the embedded library is the one chosen.
 
 ## Two languages
@@ -290,7 +294,7 @@ Field `brzmienie: przestaje obowiązywać`; fork 30 (the enumeration `Dzień zak
 The default is not a mixture, and its rule is one and is stated here and in `pakt-pojecia.l4` the same way: wherever the two texts depart, the default is the authentic English text and the Polish text is a switch, because art. 53 ust. 1 makes the English authentic and the Polish a translation.
 It is not "the reading the Polish text needs nothing added to carry", which would pick the Polish value on every field, and it does not rest on the Polish being "the odd one out".
 The other four authentic texts were read at D21 and D22 only: on D22 all five authentic texts read like the English and the Polish stands alone; on D21 the French and the Spanish read like the English and the Russian and the Chinese like the Polish; at D6, D9 and D11 they were not read, and the default was not changed.
-The Russian and Chinese texts thus take the Polish value of `brzmienie: o terminie` and the English value of `brzmienie: przestaje obowiązywać`, which neither preset gives; a reader who wants it writes `` wykładnia dalsza domyślna BUT WITH `brzmienie: o terminie` IS `według tekstu polskiego` `` (checked with `l4 run` on a dev build: the two fields read Polish and English), and no preset for it was added.
+The Russian and Chinese texts thus take the Polish value of `brzmienie: o terminie` and the English value of `brzmienie: przestaje obowiązywać`, which neither preset gives; a reader who wants it copies `wykładnia dalsza domyślna` with `brzmienie: o terminie` set to `według tekstu polskiego`, as the presets in `pakt-brzmienie.l4` are made (checked with `l4 run` on a dev build: the two fields read Polish and English), and no preset for it was added.
 Where the two texts do not differ but a reader could still read one way or the other (forks 5, 6, 13, 16, 19, 29, 33 and the others), the default is the reading the text needs nothing added to carry, and the other reading is a switch outside the `brzmienie:` fields and outside the presets.
 Both presets leave `Wykładnia` at `wykładnia domyślna`, because no departure needs one of its eight fields (the Polish «o terminie» forces the Polish timing in `czas zawiadomienia o zakończeniu według brzmienia`, `pakt-ust3.l4`).
 
@@ -854,6 +858,16 @@ The pairs of the language round are written so that each fails if its field is i
 The first version's controls for faults inside the regulative rules (a guard removed, `AFTER` removed, `BEFORE` one day later, the (G) limit one day longer, the extension day not moved) were measured against the first version's rules and not repeated against the rewritten ones; the traces that move above (the start day, the limit, the window, the D19, D21 and D22 fields) are the regulative rules' coverage now.
 
 Things that are not checked by any of this: the OCR outside the passages checked by eye; the English text beyond art. 4; the Chinese, French, Russian and Spanish texts beyond art. 4 ust. 3; the first-version controls named above.
+
+### On `main` build 119, 2026-12-20
+
+`L4=<unstable dev build> L4_TARGET=main L4_MAIN=<main build 119> ./check.sh`, after the port to `main` (see "Target"):
+
+```
+main build: 1.7.119 (main, 48f25ea, 2026-12-20)
+TOTAL (13 modules)                             2       652       2       12                     |      2       652       2       12
+checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.119 (main, 48f25ea, 2026-12-20), clean=true
+```
 
 ## Independent pass
 

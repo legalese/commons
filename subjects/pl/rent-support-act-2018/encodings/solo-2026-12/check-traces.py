@@ -11,7 +11,8 @@ Keys, written in square brackets at the end of the EXPECT line:
   [NOT-OWED: `party` MUST `action`]        it does not
   [BREACH: `party`]                        the trace ends in a breach by that party
   [NOT-BREACHED]                           the trace does not end in a breach
-  [NULLITY]                                an event before the window opens is reported as not counting
+  [NULLITY]                                an event before the window opens does not count: l4 reports it, or the duty it
+                                           was meant to perform is still owed by the same party
 Exit status 1 when some trace differs. (Written from the independent test author's `summ_traces.py`, generalised to any file name.)
 """
 import re, sys, os
@@ -47,7 +48,18 @@ for ln, l in enumerate(src, 1):
     if kk.startswith("FULFILLED"):
         verdict = flat.strip() == "FULFILLED"
     elif kk.startswith("NULLITY"):
+        # l4 says so (unstable reports an act before an AFTER window), or the duty the act was meant to
+        # perform is still owed by the same party (a PROVIDED guard on the act's day says nothing)
         verdict = "does not count as performance" in notes
+        if not verdict:
+            for l2 in src[ln:ln + 40]:
+                ev = re.match(r"\s+PARTY (`[^`]+`|\S+) DOES (`[^`]+`|\S+)", l2)
+                if ev:
+                    p2 = ev.group(1).strip("`")
+                    verdict = bool(re.search(r"^PARTY (?:`%s`|%s) MUST %s" % (re.escape(p2), re.escape(p2), re.escape(ev.group(2))), flat))
+                    break
+                if l2.startswith("#") or (l2.strip() and not l2.startswith((" ", "\t"))):
+                    break
     elif kk.startswith("NOT-BREACHED"):
         verdict = "DEONTIC BREACHED" not in flat
     elif kk.startswith("NOT-OWED") or kk.startswith("OWED"):
