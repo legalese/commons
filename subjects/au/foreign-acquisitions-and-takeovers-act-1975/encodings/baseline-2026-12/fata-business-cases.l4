@@ -1,0 +1,94 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `fata-business`
+
+-- Worked cases for fata-business.l4. Expected values written by hand from the Act and the Regulation before the file
+-- was run. All facts hypothetical. Thresholds are the values as made, not the indexed values for any year.
+
+§ `Short names`
+
+`m` MEANS 1000000
+`NOT FOREIGN` MEANS `no: you are not a foreign person`
+`NOTIFIABLE` MEANS `yes: a notifiable action (Act s 47), and a significant action; notify before you act (s 81), and do not complete until the Treasurer clears it or the period ends (s 82)`
+`FGI` MEANS `yes: a foreign government investor acquiring a direct interest (Regulation s 56); notify before you act (s 81)`
+`NATSEC` MEANS `yes: a notifiable national security action (Act s 55B); notify before you act (s 81)`
+`VOLUNTARY` MEANS `not compulsory, but it is a significant action: you may notify voluntarily, and the Treasurer may make orders if you do not (s 40)`
+`NEITHER` MEANS `no: neither a notifiable action nor a significant action on these facts`
+`CORP` MEANS `a corporation or trustee`
+`AGREEMENT` MEANS `an agreement country or region investor (not a foreign government investor)`
+`OTHER` MEANS `any other foreign person`
+`INDIA` MEANS `an Indian enterprise or national meeting Regulation s 51(2)`
+
+GIVEN one IS A NUMBER, total IS A NUMBER, gov IS A NUMBER, govs IS A NUMBER
+GIVETH A `My holders`
+`holders` one total gov govs MEANS
+    `My holders` WITH
+        `largest holding of any one foreign individual, foreign corporation or foreign government, in percent` IS one
+        `total of all such holdings, in percent` IS total
+        `largest holding of any one foreign government or government entity, in percent` IS gov
+        `total of holdings of foreign governments of more than one country, in percent` IS govs
+
+`nobody` MEANS `holders` 0 0 0 0
+
+§ `Foreign person and foreign government investor`
+
+#ASSERT (NOT (`am I a foreign person` `an individual ordinarily resident in Australia` `nobody`))
+#ASSERT `am I a foreign person` `an individual not ordinarily resident in Australia` `nobody`
+#ASSERT `am I a foreign person` `a foreign government or separate government entity` `nobody`
+#ASSERT `am I a foreign person` `CORP` (`holders` 20 20 0 0)
+#ASSERT (NOT (`am I a foreign person` `CORP` (`holders` 19 39 0 0)))
+#ASSERT `am I a foreign person` `CORP` (`holders` 15 45 0 0)
+#ASSERT `am I a foreign government investor` `CORP` (`holders` 20 20 20 20)
+#ASSERT `am I a foreign government investor` `CORP` (`holders` 19 40 19 40)
+#ASSERT (NOT (`am I a foreign government investor` `CORP` (`holders` 30 30 0 0)))
+#ASSERT (NOT (`am I a foreign government investor` `an individual not ordinarily resident in Australia` `nobody`))
+
+§ `Threshold`
+
+#ASSERT (NOT (`is the threshold met` `AGREEMENT` FALSE (1192 TIMES m) (1000 TIMES m) `the thresholds as made`))
+#ASSERT `is the threshold met` `AGREEMENT` FALSE (1193 TIMES m) (1000 TIMES m) `the thresholds as made`
+#ASSERT `is the threshold met` `OTHER` FALSE (276 TIMES m) 0 `the thresholds as made`
+#ASSERT (NOT (`is the threshold met` `OTHER` FALSE (275 TIMES m) 0 `the thresholds as made`))
+-- A sensitive business: the agreement country investor drops to the general threshold.
+#ASSERT `is the threshold met` `AGREEMENT` TRUE (300 TIMES m) 0 `the thresholds as made`
+#ASSERT `is the threshold met` `INDIA` FALSE (501 TIMES m) 0 `the thresholds as made`
+#ASSERT (NOT (`is the threshold met` `INDIA` FALSE (500 TIMES m) 0 `the thresholds as made`))
+-- The higher of total asset value and total issued securities value.
+#ASSERT `is the threshold met` `OTHER` FALSE (100 TIMES m) (300 TIMES m) `the thresholds as made`
+
+§ `Must I notify`
+
+GIVEN entity IS A BOOLEAN, before IS A NUMBER, after IS A NUMBER, arrangement IS A BOOLEAN, influence IS A BOOLEAN, natsec IS A BOOLEAN, exception IS A BOOLEAN
+GIVETH A `The acquisition`
+`buying` entity before after arrangement influence natsec exception MEANS
+    `The acquisition` WITH
+        `the target is an Australian corporation carrying on an Australian business, an Australian unit trust, or the holding entity of one` IS entity
+        `my interest before, in percent` IS before
+        `my interest after, in percent` IS after
+        `I have a legal arrangement relating to our businesses` IS arrangement
+        `I will be in a position to influence management or policy` IS influence
+        `another foreign person already controls the target` IS FALSE
+        `the target carries on a national security business` IS natsec
+        `a foreign government investor exception in Regulation s 56(3)-(6) applies` IS exception
+
+#ASSERT `must I notify the Treasurer` `an individual ordinarily resident in Australia` `nobody` (`buying` TRUE 0 25 FALSE FALSE FALSE FALSE) `OTHER` FALSE (500 TIMES m) 0 `the thresholds as made` EQUALS `NOT FOREIGN`
+-- A US company (agreement country investor) taking 25% of a $1.5bn target.
+#ASSERT `must I notify the Treasurer` `CORP` (`holders` 100 100 0 0) (`buying` TRUE 0 25 FALSE FALSE FALSE FALSE) `AGREEMENT` FALSE (1500 TIMES m) 0 `the thresholds as made` EQUALS `NOTIFIABLE`
+#ASSERT `must I notify the Treasurer` `CORP` (`holders` 100 100 0 0) (`buying` TRUE 0 25 FALSE FALSE FALSE FALSE) `AGREEMENT` FALSE (1000 TIMES m) 0 `the thresholds as made` EQUALS `NEITHER`
+-- 15%, no influence, no national security business: not substantial, no control.
+#ASSERT `must I notify the Treasurer` `CORP` (`holders` 100 100 0 0) (`buying` TRUE 0 15 FALSE FALSE FALSE FALSE) `OTHER` FALSE (500 TIMES m) 0 `the thresholds as made` EQUALS `NEITHER`
+-- Already at 25%, going to 30%: a significant action (s 40(7)(a)), not notifiable under s 47 on the reading in fork F1.
+#ASSERT `must I notify the Treasurer` `CORP` (`holders` 100 100 0 0) (`buying` TRUE 25 30 FALSE FALSE FALSE FALSE) `OTHER` FALSE (500 TIMES m) 0 `the thresholds as made` EQUALS `VOLUNTARY`
+-- A sovereign wealth fund taking 12% of a small company.
+#ASSERT `must I notify the Treasurer` `a foreign government or separate government entity` `nobody` (`buying` TRUE 0 12 FALSE FALSE FALSE FALSE) `OTHER` FALSE (10 TIMES m) 0 `the thresholds as made` EQUALS `FGI`
+#ASSERT `must I notify the Treasurer` `a foreign government or separate government entity` `nobody` (`buying` TRUE 0 12 FALSE FALSE FALSE TRUE) `OTHER` FALSE (10 TIMES m) 0 `the thresholds as made` EQUALS `NEITHER`
+-- A foreign individual taking 6% with a business arrangement in a national security business.
+#ASSERT `must I notify the Treasurer` `an individual not ordinarily resident in Australia` `nobody` (`buying` TRUE 0 6 TRUE FALSE TRUE FALSE) `OTHER` FALSE (10 TIMES m) 0 `the thresholds as made` EQUALS `NATSEC`
+#ASSERT `must I notify the Treasurer` `an individual not ordinarily resident in Australia` `nobody` (`buying` TRUE 0 6 FALSE FALSE TRUE FALSE) `OTHER` FALSE (10 TIMES m) 0 `the thresholds as made` EQUALS `NEITHER`
+-- The target is not an Australian entity of the kind in ss 40(4) and 47(4).
+#ASSERT `must I notify the Treasurer` `CORP` (`holders` 100 100 0 0) (`buying` FALSE 0 20 FALSE FALSE FALSE FALSE) `OTHER` FALSE (500 TIMES m) 0 `the thresholds as made` EQUALS `NEITHER`
+
+§ `When may I complete`
+
+#ASSERT `the earliest day I may complete` (Date 1 7 2026) 0 EQUALS Date 10 8 2026
+#ASSERT `the earliest day I may complete` (Date 1 7 2026) 90 EQUALS Date 8 11 2026
