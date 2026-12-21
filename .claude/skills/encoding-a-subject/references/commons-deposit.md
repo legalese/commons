@@ -23,7 +23,7 @@ For a `NOTES.md` and an `encoding.json` laid out as the guide asks, read `subjec
 ## Recording the check
 
 `NOTES.md` carries the output of `check.sh`, main columns included, and the `l4 --version` line of the main release it compared with.
-Put the same result in the `checks` field of `encoding.json`.
+Put the same result in the `checks` field of `encoding.json`, and the release name `check.sh` printed, such as `l4-ide-build-119`, in its `target` field.
 If you copy `check.sh` into the encoding's folder, copy `fetch-main-l4.sh` beside it.
 Nothing in Commons re-runs your tests after you push, so those numbers are a record of one run: say which `l4` produced them.
 

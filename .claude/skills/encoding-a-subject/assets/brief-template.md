@@ -70,6 +70,7 @@ Name anything deliberately left out, and why.⟩
 
 The binary is `L4_BIN`: the newest main release of `l4` (an `l4-ide-build-*` release of `legalese/l4-ide`, or the `l4` in the current L4 VS Code extension).
 Write only what it reads; `check.sh` runs every module with that release and marks a module that reads differently on it red.
+Its release name, such as `l4-ide-build-119`, goes in `encoding.json` as `target`; `check.sh` prints it.
 Leave `JL4_LIBRARY_PATH` unset: the standard library is compiled into the binary and always matches it.
 `L4_BIN check FILE` typechecks; `L4_BIN run FILE` also evaluates every `#EVAL` and `#ASSERT`.
 The L4 authoring skill `writing-l4-rules` is yours to read and use; look up any construct you are unsure of in the L4 documentation it points to.

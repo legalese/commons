@@ -17,7 +17,7 @@ Older briefs and notes cite these rules as `CLAUDE.md` (now `AGENTS.md`) or `doc
      /plugin marketplace add legalese/l4-ide
      /plugin install l4-computational-law@legalese
      ```
-2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, whose **L4: Install L4 CLI** command puts it on your `PATH`. The skill's `check.sh` runs every module with it. `l4 --version` names the build, with `main` in the brackets; a build that does not say `main` is a pre-release. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Leave `JL4_LIBRARY_PATH` unset.
+2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, whose **L4: Install L4 CLI** command puts it on your `PATH`. The skill's `check.sh` runs every module with it. `l4 --version` names the build, with `main` in the brackets; a build that does not say `main` is a pre-release. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Write the release's name in `encoding.json` as `target`, such as `"target": "l4-ide-build-119"` for `1.7.119 (main, …)`; `check.sh` prints it. Leave `JL4_LIBRARY_PATH` unset.
 3. **Find out what already exists.** Before you write anything for an Act, look in `subjects/<jurisdiction>/<slug>/encodings/`. A second encoding of a law sits beside the others as an equal; it never replaces one.
 4. **Take your work from the priorities and the ledger** (sections 6 and 7), not from whatever looks interesting.
 
@@ -102,7 +102,7 @@ In practice:
 ## 5. Writing L4 that the stable binary accepts
 
 - **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
-  An encoding that uses them runs `check.sh` with `L4_MAIN_BUILD=109` (and no `L4_MAIN`) as well as with the newest `main`, and says in `NOTES.md` that its target is build 109 or later.
+  An encoding that uses them runs `check.sh` with `L4_MAIN_BUILD=109` (and no `L4_MAIN`) as well as with the newest `main`, and says in `NOTES.md` that it needs build 109 or later. Its `target` still names the release it was checked with, such as `l4-ide-build-119`.
   An encoding that must run on an earlier build returns an explicit "not covered" value instead, either a constructor or `NOTHING`, and asserts it.
 - **Parenthesise every `NOT`.** `NOT a AND b` parses as `NOT (a AND b)`.
 - **A label after `NOT` goes in one bracket with what it labels:** `` NOT ("(3)" ... x's `…`) ``, never `NOT "(3)" ... x`. On `unstable` since legalese/l4-ide's SET-OPERATORS-SPEC §18.4.2 (ruled 2026-12-20), `NOT` binds tightly, so without the bracket it negates the label alone, and the checker refuses the spelling (`check/not-label-needs-bracket`). The bracketed form means the same on every build. Every labelled `NOT` in this repository was bracketed on 2026-12-20 (aae615a8d).
@@ -342,6 +342,7 @@ Every new encoding has one.
 | `edition_encoded` | which version of the legal text you encoded (some files call this `edition`) |
 | `seat` or `seats` | whose seat the encoding is written from (section 2) |
 | `checks` | what you ran to check it, and what came out |
+| `target` | the main release it was checked with, by its release name, such as `l4-ide-build-119` (`check.sh` prints it); `unstable` marks an encoding that only pre-release builds read |
 | `not_reviewed` | who has, and has not, read the encoding against the legal text |
 | `expected_red` | only if some tests are meant to fail: which file, and how many |
 

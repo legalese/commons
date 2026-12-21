@@ -39,6 +39,7 @@ Which seats a law needs, how their questions are put and where to record them ar
 - **Check with the newest main release of `l4`.** Commons wants encodings that the newest `l4-ide-build-*` release of [`legalese/l4-ide`](https://github.com/legalese/l4-ide/releases) reads.
   That is the `l4` in the current L4 VS Code extension; choose **Install L4 CLI** from its L4 menu to put it on your `PATH`.
   [`assets/fetch-main-l4.sh`](assets/fetch-main-l4.sh) fetches the same binary, and `check.sh` (step 7) runs every module with it.
+  Its release name, such as `l4-ide-build-119`, is the encoding's `target` in `encoding.json`; `check.sh` prints it.
 - **Look things up rather than guess.** Read the L4 documentation for any construct you are unsure of before you write it.
   An `l4` older than the newest release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
 - **Leave `JL4_LIBRARY_PATH` unset.** The standard library is compiled into the binary and always matches it; pointing the variable elsewhere produces a cascade of `could not find a definition` errors.
@@ -172,7 +173,7 @@ A reviewer reads this first. It carries:
    A fork resolved by a court or the regulator says who settled it. "No ambiguities found" is a claim a reviewer will not believe; if you found none, say where you looked.
    Splitting a list opens forks that a long name hides: whether a list used twice must match (the harm caused being one of those intended), whether separate lists may be satisfied by different acts, and whether a noun is implied by its qualities. Register each.
 4. **An answer table** where the subject has one — the fee for each service in each vintage, the threshold for each grade — with the provision cited per cell.
-5. **What `check.sh` prints**, main columns included, the `l4 --version` line of the main release it compared with, and which failing assertions are expected, and why.
+5. **What `check.sh` prints**, main columns included, the `l4 --version` line and the release name of the main release it compared with, and which failing assertions are expected, and why.
 6. **Open questions** for a domain expert.
 7. **Copied modules**, if any (step 5): for each module copied from another encoding, the folder it came from, the commit it was copied at, and its `sha256`.
 
@@ -184,7 +185,7 @@ Members of the Legalese GitHub organisation commit to `main`; anyone else is wel
 
 ### 11. Hand it over
 
-Mark the encoding `draft` in `encoding.json` and say, in its `not_reviewed` note, that no domain expert has read it against the source yet.
+Mark the encoding `draft` in `encoding.json`, set its `target` to the release name `check.sh` printed (such as `l4-ide-build-119`), and say, in its `not_reviewed` note, that no domain expert has read it against the source yet.
 The review that turns `draft` into `reviewed` is a human who knows the law reading the modules section by section against the source — the guide calls it HG1 — and nothing automated substitutes for it.
 
 ## The failures seen most often
