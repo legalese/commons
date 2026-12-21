@@ -37,6 +37,12 @@
  *               comment text under it (usually the quoted statutory text)
  *   law_state   per law: the hash of its rows, the commit they were built from,
  *               and what writing them costs
+ * Encodings, decisions and provisions carry a `target`: the L4 build the work
+ * is written for, as encoding.json declares it (a main release such as
+ * "l4-ide-build-119", or "unstable"), or NULL.
+ * A decision or provision takes its file's target: "unstable" for a file the
+ * encoding lists in `unstable_only`, else the nearest encoding.json between the
+ * file and its encoding that names one, else the encoding's.
  * Laws, decisions and provisions each have an FTS5 table (porter stemming).
  * File contents are not stored: the worker reads them from GitHub at the
  * law's commit.
@@ -208,6 +214,23 @@ const provisions = []
 
 const isTestFile = (f) => /(^|[-_.])(tests?|cases?|checks?)([-_.]|$)/i.test(basename(f, '.l4'))
 
+/** The `target` an encoding.json declares. */
+function declaredTarget(ej) {
+  const t = ej?.target
+  return typeof t === 'string' && t.trim() ? t.trim().toLowerCase() : null
+}
+
+/** The target of one file of `enc` (see the header). */
+function fileTarget(file, enc) {
+  const rel = relative(enc.absDir, file).split(sep).join('/')
+  if (enc.unstableOnly.has(rel)) return 'unstable'
+  for (let d = dirname(file); d.startsWith(enc.absDir + sep); d = dirname(d)) {
+    const t = fileSet.has(join(d, 'encoding.json')) && declaredTarget(readJson(join(d, 'encoding.json')))
+    if (t) return t
+  }
+  return enc.target
+}
+
 function encodingFor(encDir, law, subjectDir) {
   const id = relative(SUBJECTS, encDir).split(sep).join('/')
   if (encodings.has(id)) return encodings.get(id)
@@ -229,6 +252,9 @@ function encodingFor(encDir, law, subjectDir) {
     cases: JSON.stringify(ej.cases ?? []),
     notes: clip(notes, NOTES_MAX),
     decisions: 0,
+    target: declaredTarget(ej),
+    absDir: encDir, // not stored
+    unstableOnly: new Set(Array.isArray(ej.unstable_only) ? ej.unstable_only : []), // not stored
   }
   encodings.set(id, row)
   law.encodings++
@@ -248,6 +274,7 @@ function indexL4(file, law, enc) {
   const lines = text.split(/\r?\n/)
   const path = repoPath(file)
   const test = isTestFile(file)
+  const target = fileTarget(file, enc)
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
@@ -278,6 +305,7 @@ function indexL4(file, law, enc) {
           level: sec[1].length,
           heading,
           text: clip(buf.join(' ').replace(/\s+/g, ' ').trim(), PROVISION_MAX) || null,
+          target,
         })
       }
     }
@@ -387,6 +415,7 @@ function indexL4(file, law, enc) {
       is_default: isDefault,
       is_test: test ? 1 : 0,
       context: clip(ctx.join(' ').replace(/\s+/g, ' ').trim(), CONTEXT_MAX) || null,
+      target,
     })
     enc.decisions++
     law.decisions++
@@ -414,10 +443,15 @@ for (const f of files) {
 
 const COLS = {
   laws: ['id', 'jurisdiction', 'jurisdiction_label', 'name', 'citation', 'source_url', 'status', 'encodings', 'decisions', 'files', 'summary', 'notes'],
-  encodings: ['id', 'law_id', 'row', 'dir', 'seat', 'scope', 'status', 'version', 'edition', 'method', 'modules', 'cases', 'notes', 'decisions'],
-  decisions: ['law_id', 'encoding_id', 'file', 'line', 'start_line', 'end_line', 'name', 'question', 'ref', 'params', 'param_text', 'returns', 'is_default', 'is_test', 'context'],
-  provisions: ['law_id', 'encoding_id', 'file', 'line', 'end_line', 'level', 'heading', 'text'],
+  encodings: ['id', 'law_id', 'row', 'dir', 'seat', 'scope', 'status', 'version', 'edition', 'method', 'modules', 'cases', 'notes', 'decisions', 'target'],
+  decisions: ['law_id', 'encoding_id', 'file', 'line', 'start_line', 'end_line', 'name', 'question', 'ref', 'params', 'param_text', 'returns', 'is_default', 'is_test', 'context', 'target'],
+  provisions: ['law_id', 'encoding_id', 'file', 'line', 'end_line', 'level', 'heading', 'text', 'target'],
 }
+
+// Schema version, kept in meta. 2 added the `target` columns; a sync migrates
+// an older database first.
+const SCHEMA = 2
+const MIGRATE_TO_2 = ['encodings', 'decisions', 'provisions'].map((t) => `ALTER TABLE ${t} ADD COLUMN target TEXT;`)
 
 const byLaw = new Map()
 for (const l of laws.values()) byLaw.set(l.id, { law: l, encodings: [], decisions: [], provisions: [] })
@@ -440,17 +474,24 @@ for (const g of byLaw.values()) {
     notes: clip(g.encodings.map((e) => e.notes).filter(Boolean).join('\n\n'), 8000),
   }
   const pick = (cols, r) => cols.map((c) => r[c] ?? null)
-  g.hash = createHash('sha256')
-    .update(
-      JSON.stringify([
-        pick(COLS.laws, g.law),
-        g.encodings.map((r) => pick(COLS.encodings, r)),
-        g.decisions.map((r) => pick(COLS.decisions, r)),
-        g.provisions.map((r) => pick(COLS.provisions, r)),
-      ])
-    )
-    .digest('hex')
-    .slice(0, 32)
+  const withoutTarget = (cols, r) => pick(cols.filter((c) => c !== 'target'), r)
+  const hashOf = (p) =>
+    createHash('sha256')
+      .update(
+        JSON.stringify([
+          pick(COLS.laws, g.law),
+          g.encodings.map((r) => p(COLS.encodings, r)),
+          g.decisions.map((r) => p(COLS.decisions, r)),
+          g.provisions.map((r) => p(COLS.provisions, r)),
+        ])
+      )
+      .digest('hex')
+      .slice(0, 32)
+  // An unset target stays out of the hash, so the laws that name none kept the
+  // hash they had before the column existed and were not written again.
+  g.hash = hashOf((cols, r) => (r.target == null ? withoutTarget(cols, r) : pick(cols, r)))
+  g.legacyHash = hashOf(withoutTarget) // the hash before targets were indexed
+  g.unstable = [...g.encodings, ...g.decisions, ...g.provisions].some((r) => r.target === 'unstable')
   g.writes = COST.law + COST.encoding * g.encodings.length + COST.decision * g.decisions.length + COST.provision * g.provisions.length
 }
 
@@ -517,8 +558,8 @@ function emitLawRows(groups) {
   emitRows('law_state', ['id', 'hash', 'commit_sha', 'writes'], groups.map((g) => ({ id: g.law.id, hash: g.hash, commit_sha: commit, writes: g.writes })))
 }
 
-function emitMeta(writes, pending) {
-  const rows = { commit, committed_at: committed, indexed_at: new Date().toISOString(), pending: String(pending) }
+function emitMeta(writes, pending, extra = {}) {
+  const rows = { commit, committed_at: committed, indexed_at: new Date().toISOString(), pending: String(pending), ...extra }
   sql.push(
     `INSERT INTO meta (key, value) VALUES ${Object.entries(rows)
       .map(([k, v]) => `(${q(k)}, ${q(v)})`)
@@ -579,7 +620,8 @@ CREATE TABLE encodings (
   dir TEXT NOT NULL,
   seat TEXT, scope TEXT, status TEXT, version TEXT, edition TEXT, method TEXT,
   modules TEXT, cases TEXT, notes TEXT,
-  decisions INTEGER NOT NULL
+  decisions INTEGER NOT NULL,
+  target TEXT
 );
 CREATE INDEX encodings_law ON encodings (law_id);
 
@@ -599,7 +641,8 @@ CREATE TABLE decisions (
   returns TEXT,
   is_default INTEGER NOT NULL,
   is_test INTEGER NOT NULL,
-  context TEXT
+  context TEXT,
+  target TEXT
 );
 CREATE INDEX decisions_law ON decisions (law_id);
 
@@ -612,7 +655,8 @@ CREATE TABLE provisions (
   end_line INTEGER NOT NULL,
   level INTEGER NOT NULL,
   heading TEXT NOT NULL,
-  text TEXT
+  text TEXT,
+  target TEXT
 );
 CREATE INDEX provisions_law ON provisions (law_id);
 `)
@@ -630,7 +674,7 @@ CREATE INDEX provisions_law ON provisions (law_id);
     (n, g) => n + 4 + 3 * g.encodings.length + 2 * g.decisions.length + 2 * g.provisions.length,
     100
   )
-  emitMeta(writes, 0)
+  emitMeta(writes, 0, { schema: String(SCHEMA) })
   summary = `full index: ${fmt(groups.length)} laws, about ${fmt(writes)} rows written`
 } else if (MODE_ADOPT) {
   sql.push(`-- adopt legalese/commons ${commit}: the database already holds these rows`)
@@ -668,6 +712,10 @@ CREATE INDEX provisions_law ON provisions (law_id);
   for (const [id, g] of now) {
     const o = old.get(id)
     if (!o) changes.push({ id, kind: 'added', cost: g.writes, g })
+    // Rows written before targets were indexed and otherwise the same are written
+    // again only if they hold unstable work, which search leaves out; the rest
+    // take the new hash and get their targets with their next change.
+    else if (o.hash !== g.hash && o.hash === g.legacyHash && !g.unstable) changes.push({ id, kind: 'rehashed', cost: 1, g })
     else if (o.hash !== g.hash) changes.push({ id, kind: 'changed', cost: o.writes + g.writes, g })
   }
   // Removals first, then cheapest first, so one huge law cannot hold up the rest.
@@ -685,18 +733,20 @@ CREATE INDEX provisions_law ON provisions (law_id);
     } else deferred.push(c)
   }
 
-  const writes = apply.reduce((n, c) => n + c.cost, 0) + (apply.length ? OVERHEAD : 0)
+  const migrate = Number(meta.schema ?? 1) < SCHEMA
+  const writes = apply.reduce((n, c) => n + c.cost, 0) + (apply.length || migrate ? OVERHEAD : 0)
   const lines = [
     `commons ${commit.slice(0, 12)}: ${fmt(changes.length)} of ${fmt(now.size)} laws differ from the index` +
-      (changes.length ? ` (${['added', 'changed', 'removed'].map((k) => `${changes.filter((c) => c.kind === k).length} ${k}`).join(', ')})` : ''),
+      (changes.length ? ` (${['added', 'changed', 'rehashed', 'removed'].map((k) => `${changes.filter((c) => c.kind === k).length} ${k}`).join(', ')})` : ''),
     `budget ${fmt(BUDGET)} rows written a day; ${fmt(used)} already used today (${TODAY} UTC)`,
     apply.length ? `applying ${fmt(apply.length)}: about ${fmt(writes)} rows written` : 'nothing to write',
   ]
-  for (const c of apply.slice(0, 40)) lines.push(`  ${c.kind.padEnd(7)} ${c.id} (${fmt(c.cost)})`)
+  if (migrate) lines.push(`schema ${meta.schema ?? 1} → ${SCHEMA}: adding the target columns`)
+  for (const c of apply.slice(0, 40)) lines.push(`  ${c.kind.padEnd(8)} ${c.id} (${fmt(c.cost)})`)
   if (apply.length > 40) lines.push(`  … and ${apply.length - 40} more`)
   if (deferred.length) {
     lines.push(`deferred to a later run (over today's budget): ${fmt(deferred.length)}, about ${fmt(deferred.reduce((n, c) => n + c.cost, 0))} rows`)
-    for (const c of deferred.slice(0, 40)) lines.push(`  ${c.kind.padEnd(7)} ${c.id} (${fmt(c.cost)})`)
+    for (const c of deferred.slice(0, 40)) lines.push(`  ${c.kind.padEnd(8)} ${c.id} (${fmt(c.cost)})`)
     const never = deferred.filter((c) => c.cost > BUDGET - OVERHEAD)
     if (never.length) {
       lines.push(
@@ -707,13 +757,15 @@ CREATE INDEX provisions_law ON provisions (law_id);
   }
   summary = lines.join('\n')
 
-  if (!apply.length) {
+  if (!apply.length && !migrate) {
     load = false
   } else {
     sql.push(`-- sync to legalese/commons ${commit}`)
     sql.push(LAW_STATE_DDL)
-    const gone = apply.filter((c) => c.kind !== 'added').map((c) => c.id)
-    const fresh = apply.filter((c) => c.kind !== 'removed')
+    if (migrate) sql.push(...MIGRATE_TO_2)
+    for (const c of apply) if (c.kind === 'rehashed') sql.push(`UPDATE law_state SET hash = ${q(c.g.hash)} WHERE id = ${q(c.id)};`)
+    const gone = apply.filter((c) => c.kind === 'changed' || c.kind === 'removed').map((c) => c.id)
+    const fresh = apply.filter((c) => c.kind === 'added' || c.kind === 'changed')
     // FTS entries go first, while the rows they index still exist.
     for (const [t, f] of Object.entries(FTS)) {
       emitForLaws(gone, (ids) => `INSERT INTO ${t}_fts (${t}_fts, rowid, ${f.cols}) SELECT 'delete', ${f.key}, ${f.cols} FROM ${t} WHERE ${f.where} IN ${ids};`)
@@ -726,7 +778,7 @@ CREATE INDEX provisions_law ON provisions (law_id);
     for (const [t, f] of Object.entries(FTS)) {
       emitForLaws(freshIds, (ids) => `INSERT INTO ${t}_fts (rowid, ${f.cols}) SELECT ${f.key}, ${f.cols} FROM ${t} WHERE ${f.where} IN ${ids};`)
     }
-    emitMeta(writes, deferred.length)
+    emitMeta(writes, deferred.length, migrate ? { schema: String(SCHEMA) } : {})
   }
 }
 
