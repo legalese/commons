@@ -159,6 +159,13 @@ status=0 total_err=0 total_ok=0 total_bad=0 total_ref=0 n=0
 m_err=0 m_ok=0 m_bad=0 m_ref=0 differ=0
 echo "Each module is run with your l4 and with the main release below; the main columns must match."
 echo "main release: $MAIN_VERSION"
+# A main release N is `l4 --version` x.y.N and the legalese/l4-ide release l4-ide-build-N; that name is the
+# encoding's `target` in encoding.json.
+MAIN_BUILD="${MAIN_VERSION%% *}"; MAIN_BUILD="${MAIN_BUILD##*.}"
+case "$MAIN_BUILD" in
+  ""|*[!0-9]*) ;;
+  *) echo "target: l4-ide-build-$MAIN_BUILD (write it in encoding.json as \"target\")" ;;
+esac
 printf '%-40s %7s %9s %7s %8s %9s | %6s %9s %7s %8s  %s\n' module errors satisfied failed refused expected "errors" satisfied failed refused "main"
 for f in "$DIR"/*.l4; do
   [ -e "$f" ] || { echo "check.sh: no .l4 files in $DIR" >&2; exit 2; }
