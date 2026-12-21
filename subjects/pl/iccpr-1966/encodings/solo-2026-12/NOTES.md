@@ -6,6 +6,7 @@ An adversarial review and an independent test pass were run on the first version
 The names are Polish, in the words of the Dz.U. text; the English glosses are the encoder's own and have no legal standing.
 The Polish text is an official translation of an authentic English text; the forks say where the two differ in a way that could change an answer.
 37 forks.
+On 2026-12-21 (UTC) three real notifications from the UN depositary were added as cases, in a case file of their own, `pakt-testy-onz.l4` ("Cases from the UN depositary"); no rule, preset, default or seat layer changed.
 
 ## Scope
 
@@ -312,10 +313,14 @@ The host's clock is UTC+8; the fetches were made on 2026-12-17 between 22:00 and
 | extra | the Dz.U. page that announces poz. 167: the Council of State's instrument of ratification, 3 March 1977 | `https://api.sejm.gov.pl/eli/acts/DU/1977/167/text/O/D19770167.pdf`, sha256 `b2125c16…83773`, 1 page | deposited, with OCR text, a checked transcription of the two sentences quoted, and meta |
 | extra | ELI records of DU/1977/167 and DU/1977/168 | `https://api.sejm.gov.pl/eli/acts/DU/1977/167` and `/168` | read, not deposited (the fields are in the `.meta.json` files) |
 | extra | Act of 4 February 1994 on copyright, art. 4, for `SOURCE-LICENSE.md` | `https://api.sejm.gov.pl/eli/acts/DU/1994/83/text.html`, sha256 `ebfe7e25…9237a` | read, not deposited |
-| aid (authentic language) | the English text of the Covenant | UN Treaty Series vol. 999, I-14668, `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-English.pdf`, sha256 `65294d97…07ab5`; art. 4 is on p. 174 (checked by eye) | aid, not deposited; quoted: art. 4 only |
+| aid (authentic language) | the English text of the Covenant | UN Treaty Series vol. 999, I-14668, `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-English.pdf`, sha256 `65294d97…07ab5`; art. 4 is on p. 174 (checked by eye) | aid, not deposited; quoted: art. 4, and art. 18 para. 3 (p. 178, from the PDF's text layer, not checked by eye) in "Cases from the UN depositary" |
 | aid (authentic languages) | the Chinese, French, Russian and Spanish texts of art. 4 ust. 3, fetched 2026-12-18 at 08:47 UTC | UN Treaty Series vol. 999, I-14668: `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-French.pdf`, sha256 `fc1ccd23…54e9e`, art. 4 ust. 3 on p. 189; `https://treaties.un.org/doc/Publication/UNTS/Volume%20999/volume-999-I-14668-Other.pdf` (Chinese, Russian, Spanish), sha256 `23998228…b0e5e`, on pp. 204, 226 and 242; and the depositary's certified true copy, `https://treaties.un.org/doc/Treaties/1976/03/19760323%2006-17%20AM/Ch_IV_04.pdf`, sha256 `086b88e8…3d519`, 172 pages, at PDF pages 33–34 (French), 63 (Chinese), 89 (Russian) and 111 (Spanish). In each language the paragraph was read by eye on the page images of both, which agree word for word, by a model (Claude Opus 5.5, not the one that wrote the encoding) and separately by a second instance of the same model that was given the images and the two questions but not the first reading's answers, and agreed with it on all eight; no native reader of any of the four languages has checked either reading | aid, not deposited; quoted: the second sentence of art. 4 ust. 3, and phrases of the first |
 | aid (interpretation) | General Comment No. 29, CCPR/C/21/Rev.1/Add.11, 31 August 2001 | `https://digitallibrary.un.org/record/451555/files/CCPR_C_21_Rev.1_Add.11-EN.pdf`, sha256 `2d6805d6…b7578`, 8 pages (the record number was guessed; the document's own first page names the General Comment) | aid, not deposited; short passages quoted with paragraph numbers |
 | tool | `pol.traineddata` | `https://github.com/tesseract-ocr/tessdata_fast` | downloaded to the scratch folder, not deposited |
+| aid (case) | UN depositary notification C.N.378.2018.TREATIES-IV.4, Türkiye, notification under art. 4(3) (original English), fetched 2026-12-21 at 21:27 UTC | `https://treaties.un.org/doc/Publication/CN/2018/CN.378.2018-Eng.pdf`, sha256 `79e36916…97112`, 2 pages | aid, not deposited; short passages quoted ("Cases from the UN depositary", `pakt-testy-onz.l4`) |
+| aid (case) | UN depositary notification C.N.151.2021.TREATIES-IV.4, Togo, notification under art. 4(3) (original French), fetched 2026-12-21 at 21:35 UTC; the UN's English translation, fetched at 21:27 UTC, was read beside it | `https://treaties.un.org/doc/Publication/CN/2021/CN.151.2021-Frn.pdf`, sha256 `7cde060b…b2f87`, 2 pages; the translation `…/CN.151.2021-Eng.pdf`, sha256 `13749794…c5072` | aid, not deposited; short passages of the French quoted |
+| aid (case) | UN depositary notification C.N.243.2020.TREATIES-IV.4, Ethiopia, notification under art. 4(3) (original English: the letter of 5 May 2020 and the note verbale of 9 June 2020), fetched 2026-12-21 at 21:27 UTC | `https://treaties.un.org/doc/Publication/CN/2020/CN.243.2020-Eng.pdf`, sha256 `46f6154d…58467`, 2 pages | aid, not deposited; short passages quoted |
+| aid (case) | the status of the Covenant in the UN Treaty Collection (MTDSG chapter IV.4): the dates of ratification or accession of Türkiye (23 September 2003), Togo (24 May 1984, accession) and Ethiopia (11 June 1993, accession), and the entries for the three notifications | `https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-4&chapter=4&clang=_en`, fetched 2026-12-21 at 21:30 UTC, sha256 `7a0535ae…7d4b0` (the page changes as the status does) | read, not deposited |
 
 Refused or empty, recorded as the brief asks:
 
@@ -327,7 +332,13 @@ Refused or empty, recorded as the brief asks:
 - `https://tbinternet.ohchr.org/Treaties/CCPR/Shared%20Documents/1_Global/INT_CCPR_GEC_6911_E.pdf`: HTTP 404 (a guessed address).
 - The English text therefore comes from the UN Treaty Series on `treaties.un.org`, not from the OHCHR page the brief names.
   `https://treaties.un.org/doc/Treaties/1976/03/19760323%2006-17%20AM/Ch_IV_04.pdf` (the depositary's certified copy, 172 pages) was also fetched and not used; it was fetched again on 2026-12-18 and used for the four other authentic texts of art. 4 ust. 3 (the row above).
-- No other formalisation of the ICCPR was looked for, read or cited.
+- No other formalisation of the ICCPR was looked for, read or cited while the encoding was written (2026-12-17 to 2026-12-20).
+
+For the cases from the UN depositary (2026-12-21):
+
+- The three notifications were pointed out by Łukasz Szoszkiewicz, who works on a Lean formalisation of the Covenant, in a public reply on X read here on 2026-12-20 (UTC).
+  Before this work, on 2026-12-20, the session that then did it compared his register's copies of the three notifications with what he said of them; this work read only the depositary's originals, and his formalisation was not read.
+- `https://treaties.un.org/robots.txt` said `User-agent: *` and `Crawl-delay: 2`, with no `Disallow` (2026-12-21); the six requests to it (robots.txt, four PDFs, the status page) were at least three seconds apart.
 
 **The PDF's text layer is garbled** (a broken font encoding).
 The text was therefore read by OCR: `pdftoppm -r 300`, then `tesseract 5.5.3 -l pol --psm 4` (poz. 167) or `--psm 3` (poz. 168, two columns), with `pol.traineddata` from `tessdata_fast`.
@@ -361,6 +372,10 @@ A final review (by a model, 2 MUST, 6 SHOULD, 13 NIT) then read this version, an
 The expectation I wrote for the Polish preset in the D19 case (breached) was wrong, because the Polish «o terminie» window of D21 never closes; I corrected it after the run, with a comment.
 Two more changes are not changes of expectation: the art. 7 steps now use a derogation record that names art. 7 (the review's N5, so the answer is about the right record), and the equality of `krok ze środka` with `krok poprawny` compares them without the one empty entry of discriminations that `Środek` carries.
 The expected outcomes of the traces whose default changed (a notice a day late, one before the start, Chile, the United Kingdom, the second communication under the Comment's reading) and of the new cases were written from the brief and the text before running, and the void question's expectations (fork 11) were changed before the first run.
+The cases from the UN depositary (2026-12-21) were written by one session (Claude Opus 5.5) in a case file of their own, with every expected outcome written above its directive, from the register and a calendar, before the first run; on the first run all 76 assertions and all 21 traces matched what was written.
+The edits after that run, before the review, changed comments only (hash abbreviations, the fetch time, apostrophes as the originals print them).
+A blind review by a second model (Claude Opus 5.5, without the advisor) then wrote its own expected answers from the notifications, the register and the rules before it read the case file; none disagreed with a value the file asserts or traces (its agreement on Türkiye's letter and on the day counts was not blind, as it says), and its findings (1 MUST, 9 SHOULD, 13 NIT) were answered: the further Ethiopian cases (the letter of 5 May naming no provision; the visitation rights as a derogated provision), Togo's decree day under the Polish preset, fork 15 on a record of art. 18 alone, the art. 18(3) wording on both readings, the credit, and the wording of the comments.
+The 11 assertions added after the review had their expectations written above them before they were run; all 87 pass.
 
 ## Edition
 
@@ -403,7 +418,7 @@ Every paragraph, sentence and list member of art. 4, in the order of the text; t
 | 4(3) | "tą samą drogą" (the same route) | encoded: the intermediary and addressee check of `zawiadomienie o zakończeniu jest kompletne według wykładni` (fork 17) |
 | 4(3) | "o terminie, w którym zawieszenie przestaje obowiązywać" (the date it ceases) | encoded: the end date, the window of the second duty and its content (D21, D22; forks 2, 20, 28, 30) |
 | 1, 2, 3, 5 | Part I and II: self-determination, the duty to respect and ensure, equal rights of men and women, no destruction of rights | out-of-scope: art. 2(1) is quoted only for the longer list of grounds (fork 7), and art. 5(2) is quoted only beside the consistency fork (fork 25); neither is encoded |
-| 6, 7, 8 (ust. 1, 2), 11, 15, 16, 18 | the content of the rights art. 4(2) names | out-of-scope: identifiers only, as the brief pins |
+| 6, 7, 8 (ust. 1, 2), 11, 15, 16, 18 | the content of the rights art. 4(2) names | out-of-scope: identifiers only, as the brief pins; art. 18 ust. 3 is quoted in English (UNTS vol. 999, p. 178) in "Cases from the UN depositary", to show why naming it may be a limitation and not a derogation, and is not encoded |
 | 8 ust. 3, 9, 10, 12-14, 17, 19-27 | the content of the other substantive rights | out-of-scope: a provision is an article and a paragraph number here; nothing about what it says |
 | 28-45 | Part IV: the Human Rights Committee | out-of-scope: the Committee's powers are not encoded; its General Comment is an aid |
 | 46-53 | Part V and VI: interpretation, ratification, entry into force | out-of-scope except art. 49 (s. 389 of poz. 168: when the Covenant binds a State, used for fork 3) and art. 53 (the authentic texts) |
@@ -749,6 +764,91 @@ Table D: the five departures that change a computed answer (the register above),
 
 Not departures, switches outside the presets, off by default: fork 33 (a step that only narrows an obligation is `REFUSE`d when «zawieszenie» is read literally, a derogating step otherwise); fork 19 (a derogation that ends with no first notice is breached, due 30 June, by default, and fulfilled when the second duty depends on the first).
 
+## Cases from the UN depositary
+
+Three notifications under art. 4(3) that the Secretary-General circulated as depositary, run through the encoding in `pakt-testy-onz.l4` (2026-12-21, UTC).
+Łukasz Szoszkiewicz pointed to them in a public reply on X (`https://x.com/lszoszk/status/2134685772900979168`, read here on 2026-12-20, UTC), in this encoding's own numbering: Türkiye as "a case in the register" for D21 and D22; Ethiopia and Togo, which "name art. 18 in a derogation note", for open question 10; Togo's dates and its extension for open question 7; and the register's dates generally for what "immediately" means in State practice (open question 1).
+Each was read from the depositary's original on `treaties.un.org` (Sources); Togo's original is French, and the English quoted for Türkiye and Ethiopia is their original.
+No default changed, and no rule module, preset or seat layer was edited.
+These facts the notifications leave open are run as separate cases, not chosen: which act of Türkiye's ended its derogation; whether Togo's first step was on 16 March or 8 April 2020, and its extension on 16 June or 3 July 2020; which of Ethiopia's two communications is the notice, whether its letter of 5 May names any provision, and whether the visitation rights it names are a derogated provision.
+The others are assumed, and labelled where the case file uses them: Türkiye's first step on the day the emergency was declared, Ethiopia's on the day its emergency took effect, the addressees and the route through the Secretary-General (fork 17), Togo's list under «notamment» as complete, and Togo's notification of 17 May 2021 rather than its note of 9 October 2020.
+The emergencies and the judgements of each step (forks 10, 24, 25) are assumed for the test, as everywhere in this encoding: nothing here says whether any State's measures were allowed.
+In the first case for each State the derogation record lists the provisions its own notification names, so that the notification "names every provision derogated from" is true by construction and is not reported as a result; the two further Ethiopian cases are the ones where it can fail.
+The day the Covenant bound each State is its ratification or accession (the status page) plus three months (art. 49 ust. 2); each falls years before the first step, so any earlier day gives the same answers.
+
+### Türkiye, C.N.378.2018
+
+The letter of 8 August 2018 recalls the first letter of 21 July 2016 (a state of emergency declared on 20 July 2016; arts. 2/3, 9, 10, 12, 13, 14, 17, 19, 21, 22, 25, 26 and 27) and the extensions that followed, the last for three months from 19 April 2018 by Decision no. 1182, and then says: "I hereby communicate that the State of Emergency in Turkey has ended as of 19 July 2018, at the end of the period set by the Decision no. 1182. Accordingly, the above-mentioned derogation has been terminated."
+The depositary records the action as effected on 8 August 2018, 20 days after 19 July.
+The letter states 19 July 2018, and the cases take that day as the day the derogation ceased, so its content is complete under every wording by construction (D21: the Polish requires that day to be stated); a stated day that is not the right one is a case of `pakt-testy.l4`.
+What the English text needs is the day of the State's act that terminates the derogation (D22), and the letter names no act apart from the end of the period its own decision had set.
+Two cases: (a) the act and the cessation fall on one day, 19 July, because the derogation ended when the period the State had set ran out; (b) the letter of 8 August is itself the act.
+Decision no. 1182 extended the emergency and did not end it, so it is not taken as the act; the letter does not date it.
+The first letter (dated 21 July 2016, a day after the declaration; the status page records the notification as received on 2 August 2016, C.N.580.2016) is not run: C.N.378.2018 gives its provisions and not its reasons.
+
+| wording | (a) the act on 19 July | (b) the act is the letter of 8 August |
+| ------- | ---------------------- | -------------------------------------- |
+| the English text (the default, and the English preset) | breached, due 19 July 2018 | fulfilled |
+| the Polish preset | fulfilled | fulfilled |
+| D21 Polish alone (the Russian and Chinese texts: D21 like the Polish, D22 like the English) | fulfilled | fulfilled |
+| D22 Polish alone | breached, due 19 July 2018 | breached, due 19 July 2018 |
+
+Under the Polish «o terminie» the window opens with the first notice (21 July 2016) and never closes, so neither the act nor D22 matters.
+Under the English "on the date" everything turns on the day D22 selects: the letter is on time only if it is itself the terminating act.
+Under General Comment No. 29's "immediately" for the termination (the (G) timing of fork 2, case (a)), 20 days need a judgement or a number (open question 1): with neither, the answer is a refusal naming fork 1; judged immediate, fulfilled; with a limit of 20 days, fulfilled; with 19, breached, due 7 August 2018.
+
+### Togo, C.N.151.2021
+
+The note of 17 May 2021 (original French) says that the Head of State declared a three-month health emergency «à compter du 16 mars 2020» by decree no. 2020-024/PR of 8 April 2020; that after it expired on 15 June 2020 it was extended for 45 days «à compter du 16 juin 2020» by ordonnance no. 2020-003 of 3 July 2020; that the measures were «susceptibles d’impacter» rights of the Covenant, «notamment la liberté de circulation (article 12), la liberté de culte (article 18), le droit à la liberté de la personne (article 9) et le droit de réunion pacifique (article 21)»; and that the government used exceptional powers «à titre dérogatoire et temporaire».
+It refers to a note verbale of 9 October 2020 that sent the documents on the measures; the depositary registers the notification under art. 4(3) as of 17 May 2021, and the cases take that day (the earlier note was not read).
+
+| question | answer |
+| -------- | ------ |
+| the day the duty starts | 16 March 2020 (or 8 April 2020, the day of the decree) |
+| days from it to 17 May 2021 | 427 (or 404) |
+| was the duty performed "immediately", by default | refused: no number and no judgement (fork 1), under both presets and from either day |
+| the same with a limit of 7 days | no; the trace is breached, due 23 March 2020 |
+| the same, judged not immediate; judged immediate | no; yes (the encoding does not judge 427 days by itself) |
+| is art. 18 on the list of art. 4(2); is a derogation from it void; can the person's right be derogated from | yes; `JUST TRUE`; `JUST FALSE` (art. 12, in the same note: `NOTHING` to both questions) |
+| may the State take a step that suspends art. 18 (the emergency and the judgements assumed) | no, under both presets: art. 4(1) would allow it and art. 4(2) excludes it |
+| may the State take a step that only limits art. 18 within its para. 3 | refused under both presets: not a derogating step, so outside art. 4 |
+| does the duty to notify arise when the derogation includes art. 18 | yes (fork 15) |
+| does the extension need a further notification | refused by default (fork 5); yes under General Comment No. 29 para. 17; no under the opposite switch |
+| under General Comment No. 29, with a limit of 7 days from the extension | breached, due 10 July 2020 (from the ordonnance of 3 July), or due 23 June 2020 (counted from 16 June; that is ten days before the ordonnance); with no limit, refused (fork 1); under the opposite switch, fulfilled |
+
+The void answer assumes that what Togo did about art. 18 was a derogation.
+The note says the measures were liable to affect «la liberté de culte», and art. 18 ust. 3 itself allows limits on manifesting one's religion ("Freedom to manifest one's religion or beliefs may be subject only to such limitations as are prescribed by law and are necessary to protect public safety, order, health, or morals or the fundamental rights and freedoms of others", UNTS vol. 999, p. 178; the content of art. 18 is otherwise out of scope), so the same measure can be read as a limitation art. 18 permits, which art. 4 does not reach; the two steps give both answers, and which one fits Togo's measures the note does not say.
+An extension that runs from a day before the act that makes it (16 June, against the ordonnance of 3 July) means that, under any limit shorter than 17 days counted from 16 June, the further notice was late before the ordonnance that made the extension.
+
+### Ethiopia, C.N.243.2020
+
+Two communications, both recorded by the depositary as notifications under art. 4(3).
+The letter of 5 May 2020: a nationwide state of emergency "effective from 8 April 2020 for a duration of five months"; measures that "may involve a partial derogation" from the Covenant, "in particular the right to freedom of movement, the right to peaceful assembly, the freedom to manifest one’s religion or beliefs, as well as the visitation rights of accused and convicted persons"; the implementation of regulations "does not totally abrogate rights, rather puts certain limitations on the enjoyment of these rights"; the proclamations and the regulation attached.
+The note verbale of 9 June 2020, which the depositary prints as "the following additional required information" on "the specific articles of the Covenant that are being subject to derogation of rights", names "Article 12", "Article 21" and "Article 18 (3)", and still no article for the visitation rights; the depositary records the action as effected on 9 June 2020.
+In the first case the derogation record takes the three provisions of the note of 9 June and leaves out the visitation rights, which have no article in either communication, and the letter of 5 May, which named the rights in words, is written as naming the whole articles 12, 21 and 18.
+Two further cases: the letter of 5 May naming no provision, and a record in which the visitation rights are a derogated provision that neither communication names (art. 10 as a stand-in; any article they do not name gives the same answer).
+
+| question | answer |
+| -------- | ------ |
+| is art. 18 ust. 3 on the list of art. 4(2) | yes: art. 4(2) names art. 18 without a paragraph, which covers all of it |
+| is a derogation from it void; can the right be derogated from | `JUST TRUE`; `JUST FALSE` |
+| may the State take a step that suspends art. 18 ust. 3 | no, under both presets |
+| may the State take a step that limits within art. 18 ust. 3 | refused under both presets: outside art. 4 |
+| a step on art. 12 that derogates in part (the letter's "partial derogation") | a derogating step by default; refused on the literal reading of «zawieszenie stosowania» (fork 33) |
+| the day the duty starts; days from it to 5 May and to 9 June | 8 April 2020; 27; 62 |
+| was the duty performed "immediately", by default | refused for both communications (fork 1) |
+| the same with a limit of 30 days | in the first case, yes for the letter of 5 May and no for the note of 9 June; if the letter names no provision, or if the visitation rights are a derogated provision, no for both |
+
+Art. 18 ust. 3 is the clause that allows limits on manifesting one's religion, so a derogation "from art. 18(3)" can be read as a limitation within it, which art. 4 does not reach, or as a suspension of art. 18, which art. 4(2) excludes; Ethiopia's own words point both ways ("may involve a partial derogation", and "certain limitations on the enjoyment of these rights in the interest of public health and public safety").
+On the literal reading of fork 33, a derogation its own author calls partial would be outside art. 4; that reading stays off by default.
+
+### On `main`
+
+The cases were run with `unstable-20261218-cd9a20f` (`l4 --version`: `unstable-20261218-cd9a20f (unstable, cd9a20f, 2026-12-18)`), `JL4_LIBRARY_PATH` unset.
+On `main` build 119 the 87 assertions of `pakt-testy-onz.l4` give the same results as on `unstable`.
+Of its 21 traces, 4 end differently, each a late notice that passes through a `LEST` that starts a duty (Türkiye under (G) with no number, with and without a judgement; Togo's first duty and its extension with no number): `unstable` refuses (fork 1) or, with the judgement, fulfils, and `main` leaves the duty open, the difference "Target" describes.
+The 8 breached traces name the same party and reason on both; `main` prints them without the day of the breach.
+
 ## Failures of the encoding itself: loud and silent
 
 Loud, and teach: a `REFUSE` (every refusal names its fork); a notice before the window opens (the trace prints "before the window opened"); a type error in any module (no assertion of that module is evaluated).
@@ -869,6 +969,37 @@ TOTAL (13 modules)                             2       652       2       12     
 checked_with: recorded 1 row(s) in encoding.json: main-check 1.7.119 (main, 48f25ea, 2026-12-20), clean=true
 ```
 
+### With the cases from the UN depositary, 2026-12-21
+
+`L4=<unstable-20261218-cd9a20f> L4_TARGET=main L4_MAIN_BUILD=119 ./check.sh`, run after the last edit of any `.l4` file (UTC 2026-12-21), exit status 0:
+
+```
+target: main. Each module is run with your l4 and with the main build below; the main columns must match.
+main build: 1.7.119 (main, 48f25ea, 2026-12-20)
+module                                    errors satisfied  failed  refused  exp.fail   exp.ref | errors satisfied  failed  refused  main
+pakt-brzmienie.l4                              0         0       0        0         0         0 |      0         0       0        0  same
+pakt-fakty.l4                                  0         0       0        0         0         0 |      0         0       0        0  same
+pakt-pojecia.l4                                0         0       0        0         0         0 |      0         0       0        0  same
+pakt-pytania.l4                                0         0       0        0         0         0 |      0         0       0        0  same
+pakt-seat-osoba-testy.l4                       0        87       0        0         0         0 |      0        87       0        0  same
+pakt-seat-osoba.l4                             0         0       0        0         0         0 |      0         0       0        0  same
+pakt-seat-panstwo-testy.l4                     0       102       0        0         0         0 |      0       102       0        0  same
+pakt-seat-panstwo.l4                           0         0       0        0         0         0 |      0         0       0        0  same
+pakt-testy-onz.l4                              0        87       0        0         0         0 |      0        87       0        0  same
+pakt-testy.l4                                  0       306       0        0         0         0 |      0       306       0        0  same
+pakt-ust1.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+pakt-ust2.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+pakt-ust3.l4                                   0         0       0        0         0         0 |      0         0       0        0  same
+tests-independent.l4                           2       157       2       12         2        12 |      2       157       2       12  same
+TOTAL (14 modules)                             2       739       2       12                     |      2       739       2       12
+(a failed assertion is also an error; any other error, or a failed or refused count that differs from the expected one, makes the run red)
+(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+checked_with: recorded 2 row(s) in encoding.json: writer unstable-20261218-cd9a20f (unstable, cd9a20f, 2026-12-18), clean=true; main-check 1.7.119 (main, 48f25ea, 2026-12-20), clean=true
+```
+
+14 modules; the counts of the 13 earlier modules are those of 2026-12-18 and 2026-12-20, and `pakt-testy-onz.l4` adds 87 assertions, all satisfied on both builds.
+`pakt-testy-onz.l4` also holds 21 `#TRACE`s that `check.sh` does not count; each has its expected outcome written above it, and all 21 match it on `unstable` (on `main`, see "Cases from the UN depositary").
+
 ## Independent pass
 
 `tests-independent.l4` (171 assertions, 55 traces; sha256 `62c69374…a7699`) was written by a separate model session that wrote 90 expected answers from the brief and the sources before it opened the encoding, then read the encoding for names.
@@ -915,8 +1046,10 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
 1. Is "immediately" in art. 4(3) a number of days in State practice, or a standard?
    Is a State that never notifies in breach of art. 4(3), and from when?
    Who judges whether a given notice was immediate, and does 148 days, or a year, need any judgement at all?
+   Real cases: Togo's notification, 427 days after the day its emergency ran from; Ethiopia's two communications, 27 and 62 days; Türkiye's further communication, 20 days after the end (Cases from the UN depositary).
 2. What does the further communication carry, and when is it made: the English "on the date on which it terminates" or the Polish "o terminie"?
    Which date ends the derogation: the State's act or the day it ceases?
+   A real case: Türkiye's letter of 8 August 2018 on an emergency that "has ended as of 19 July 2018" is on time under the Polish text, and under the English only if the letter is itself the terminating act (Cases from the UN depositary).
    Which of the five authentic texts governs when they differ, now that they differ here: on «o terminie» (D21) the French and the Spanish read like the English and the Russian and the Chinese like the Polish, while on the day that ends a derogation (D22) all five read like the English (register)?
 3. Does a notification have to precede or follow the steps, and does a notice given with an instrument of ratification (the United Kingdom, 20 May 1976, if that was the day) count?
 4. Is a notification a condition of a derogation's lawfulness, or an independent duty?
@@ -924,10 +1057,12 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
 6. How far does General Comment No. 29 bind in what it says about the notification's contents (para. 17 "should") and about non-derogable elements beyond para. 2 (paras. 11 to 16)?
 7. Does an extension of a state of emergency need a further notification?
    Does a partial end?
+   A real case: Togo's extension, made by an order of 3 July 2020 and running from 16 June, notified on 17 May 2021 (Cases from the UN depositary).
 8. Does the Polish "kroki mające na celu" (steps whose aim is the suspension) narrow art. 4(1) against the English "measures derogating"?
    Does «zawieszenie stosowania zobowiązań» cover a step that only narrows an obligation, as art. 5 ust. 2 and poz. 168 suggest (fork 33)?
 9. Does a step that discriminates on a listed ground and on another ground at once escape the proviso, and is "solely" about the grounds drawn or about the burden?
 10. Is a derogation from a provision art. 4(2) names void, or only unlawful?
+    And when a notification names art. 18, as Togo's does («la liberté de culte (article 18)») and Ethiopia's does ("Article 18 (3)"), is that a derogation from it at all, or a limitation art. 18 ust. 3 itself allows (Cases from the UN depositary)?
 11. At D6, D9 and D11, do the Chinese, French, Russian and Spanish texts side with the English or with the Polish (at D21 and D22 they were read: register), and does State practice settle any of the five departures that change a computed answer?
     Is "life of the nation" against «istnieniu narodu» (D3) a real difference?
 
@@ -942,6 +1077,8 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
 - Art. 25 "ustęp b)" (Chile) is the whole of art. 25 in the fixture; the lettered point cannot be written in `Postanowienie Paktu`.
 - The Secretary-General's own duties (to circulate) are not encoded; the text puts none on him and no seat is written for him.
 - `tests-independent.l4` was not regenerated; its remaining disagreements (2 failed, 12 refused, 7 traces) are registered one by one (Independent pass).
+- The cases from the UN depositary rest on three notifications read by a model, Togo's in French; no human, and no French reader, has checked the readings.
+  The independent test pass and the reviews of the earlier rounds did not see them; one blind review by a model did, and its findings are answered (Method).
 - The register of departures compares the Polish with the English; the other four authentic texts were compared at D21 and D22 only.
   One departure that changes an answer is registered and not modelled in this version (D4, fork 31: `Sytuacja` cannot gain a field, and the proclamation and revocation days were not carried in `Wykładnia dalsza`), and three change only what the person supplying an input fact must judge (D2, D3, D18).
   The five forked departures were chosen by whether a function of the encoding can return different values for the same facts under the two texts; a different test would give a different count.
