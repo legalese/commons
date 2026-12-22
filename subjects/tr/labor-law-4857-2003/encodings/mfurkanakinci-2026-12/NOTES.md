@@ -408,7 +408,7 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
 ## Pointed out by the contributor
 
 The contributor, a faculty member in IT law at Boğaziçi University, by their own account, pointed out the slips below in a comment on pull request #119 on 2026-12-22.
-No Turkish lawyer has read this encoding.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 1. *The one-month reinstatement window of Art. 21(1).*
    The Figures table said "within 1 month of the decision", and the coverage-table row for 21(1) gave a month with no start.
