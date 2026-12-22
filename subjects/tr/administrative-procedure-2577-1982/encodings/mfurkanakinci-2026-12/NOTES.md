@@ -63,6 +63,14 @@ Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, 
   Pointed out by the contributor: yes.
   Comments only: no test and no expected value changed.
 
+- Day 182 in the test of the four-month cap (the contributor's point 6(e)).
+  Said: the test of an application made on 1 March 2026 called day 182 the last day of the suit period and day 183 late, without saying that day 182 is 30 August 2026, a Sunday.
+  Says now: a comment at that test says so, and says that Art. 8 is not deposited and not encoded, so a period the encoding calls out of time may be in time under it.
+  Art. 8 and Art. 61 (the contributor names both, for holidays and the judicial recess) are not in the deposit; the encoding does not count a period that ends on a day off any differently, and this file already said so under "Before trusting this encoding".
+  Written by: Claude (item 1 of "Changes made on review").
+  Pointed out by the contributor: yes.
+  A comment only: no code, no test and no expected value changed.
+
 ## Scope
 
 Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the final reply given within it, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
