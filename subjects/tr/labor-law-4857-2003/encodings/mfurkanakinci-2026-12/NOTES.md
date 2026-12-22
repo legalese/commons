@@ -289,7 +289,8 @@ Each is checked against the deposit lines named.
 - **Other reading:** Art. 17(6) is limited to those outside Articles 18 to 21 *by the first paragraph* of Art. 18 (fewer than 30 workers, or under six months of service), and a representative is outside them by the fifth paragraph, so no Art. 17(6) indemnity is due for them.
   What licenses it: the words *"birinci fıkrası uyarınca"* (by the first paragraph).
 - **What the encoding does:** the employer-seat question takes "covered by job security" as an input, so it has no way to tell a representative from any other worker who is not covered; its `@desc` now states the default and the other reading.
-  The answer cannot name the reading that was applied, because the question lacks the fact it would need: whether the worker is an employer representative whom Art. 18(5) excludes.
+  **The answer does not say which reading it applied, and there is no input yet that would let it.** Of the forks F4 to F10, only this one and F7 have answers that do not name their reading (F7 is a matter of how a number is entered; see there).
+  The question lacks the fact the answer would need: whether the worker is an employer representative whom Art. 18(5) excludes.
   An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question for Meng (see "Open questions for Meng").
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
