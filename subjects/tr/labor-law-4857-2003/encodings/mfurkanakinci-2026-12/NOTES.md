@@ -99,6 +99,18 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
   `tr-4857-tests-review.l4` pins the behaviour at 5.9, 36.33 and 5.5, 14.99 years, and 5.9 months for job security.
 - **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round.
 
+### Fork F8 — Article 17(6): does the 3x indemnity reach an employer representative excluded by Article 18(5)? (added on review, 2026-12-22)
+- **Text:** Art. 17(6): the indemnity of three times the notice pay is owed to *"18 inci maddenin birinci fıkrası uyarınca bu Kanunun 18, 19, 20 ve 21 inci maddelerinin uygulanma alanı dışında kalan işçilerin"* (workers who fall outside Articles 18 to 21 by the first paragraph of Article 18) when the right to dismiss is abused (`src:29-32`).
+  Art. 18(5): *"İşletmenin bütününü sevk ve idare eden işveren vekili ve yardımcıları ile işyerinin bütününü sevk ve idare eden ve işçiyi işe alma ve işten çıkarma yetkisi bulunan işveren vekilleri hakkında bu madde, 19 ve 21 inci maddeler ile 25 inci maddenin son fıkrası uygulanmaz."* (`src:63-66`).
+- **Reading taken (the default; the contributor's):** an employer representative whom Art. 18(5) excludes is "not covered by job security", so the employer-seat question gives the 3x figure for them.
+  What licenses it: Art. 18(5) says that Articles 18, 19 and 21 do not apply to them, so they are outside Articles 18 to 21 in fact.
+- **Other reading:** Art. 17(6) is limited to those outside Articles 18 to 21 *by the first paragraph* of Art. 18 (fewer than 30 workers, under six months, a fixed-term contract), and a representative is outside them by the fifth paragraph, so no Art. 17(6) indemnity is due for them.
+  What licenses it: the words *"birinci fıkrası uyarınca"* (by the first paragraph).
+- **What the encoding does:** the employer-seat question takes "covered by job security" as an input, so it has no way to tell a representative from any other worker who is not covered; its `@desc` now states the default and the other reading.
+  The answer is not changed, because its constructor has no field for wording and adding one would change contributor tests; that is a limit of this fix.
+  `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
+- **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
