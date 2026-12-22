@@ -280,7 +280,7 @@ The old answer is what the contributor's encoding returned, the new is what it r
 - **The third input on a date that is not a Saturday.**
   The description of the third input in `tr-2429-seat.l4` says that TRUE on a date that is not a Saturday is answered as an invalid claim, and decision R2 above says the same.
   The rule in `tr-2429-rules.l4` did not do that for a day that Articles 1-2 name: Sunday 29 October 2023 with the input TRUE was answered with the National Holiday, and Sunday 1 January 2023 with New Year's Day.
-  The contributor, who describes themselves as a faculty member in IT law at Boğaziçi University, pointed this out in a comment on pull request #126 on 2026-12-22.
+  The contributor (a faculty member in IT law at Boğaziçi University, by their own account) pointed this out in a comment on pull request #126 on 2026-12-22.
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay) record it.
   No Turkish lawyer has read this encoding.
 
