@@ -115,7 +115,9 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   The other choice (refuse only the fractions that could decide the answer) needs a number of days in a year, which the deposit does not give.
   Article 51's question takes years as a plain number and is not affected, since it has no day limit.
 - **R2. Offence dates before 8 July 2005 are "not covered", for the whole of the Article 31 question.**
-  The start is the publication date of Law No. 5377, which the deposit gives (`tr-5237-historical-tr.txt` line 3), because Article 31(2) and (3) carry "(Değişik: 29/6/2005 – 5377/5 md.)" (lines 9 and 19), the text before that law is not deposited, and Law No. 5377's own commencement article is not deposited either.
+  The start is the publication date of Law No. 5377, 8 July 2005 (`tr-5237-historical-tr.txt` line 3, "RG: 8/7/2005-25869").
+  The deposit gives an earlier date for the same law, its acceptance, 29 June 2005 (the same line, "Kabul: 29/6/2005", and "(Değişik: 29/6/2005 – 5377/5 md.)" against Article 31(2) and (3), lines 9 and 19 of `tr-5237-tr.txt`).
+  The text before the law is not deposited and Law No. 5377's own commencement article is not deposited either, and nothing in the deposit shows that its text applied before it was published, so an offence on 29 June to 7 July 2005 is also "not covered".
   Article 31(1) carries no amendment note, but its earlier text is not deposited, so the whole question is refused for an earlier date.
   The deposit shows nothing about when the Code itself came into force, and this encoding does not say.
 - **R3. The two readings F1 and F2 are shown in the answer, not asked as inputs.**
