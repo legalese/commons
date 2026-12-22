@@ -197,7 +197,11 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 - **D4. The time limits of Article 571.** The text of Article 571 is not in the deposit, so the answer that a claim is available says that the limits are not applied ("if still in time"), and no period is stated.
 - **D5. Shape of the fork answers.** A constructor in each answer type holds the reading applied, its answer, the other reading and its answer; the plain answer is returned wherever the readings agree.
   The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
-- **D6. Head counts are checked only to be at least 1.** The language's `MODULO` raises an error for a fraction, so a whole-number test would stop with an error rather than answer; a fractional count gives a fractional share.
+- **D6. A head count must be a whole number, at least 1.** A count below 1, or one that is not a whole number (1.5, 2.5), gets "invalid number sharing the claimant's line (must be a whole number, at least 1)"; the test is `n EQUALS FLOOR n`.
+  The first version of this note checked only that the count was at least 1, because, it said, `MODULO` raises an error for a fraction, so that a whole-number test would stop with an error rather than answer; a fractional count then gave a fractional share.
+  `MODULO` does raise an error for a fraction; `FLOOR` does not, and `1.5 EQUALS FLOOR 1.5` is FALSE and `2 EQUALS FLOOR 2` is TRUE on `main` 1.7.119 and on both unstable builds, so the test answers.
+  The count is a number of persons (Articles 495(2) and 496 divide the part among persons); the deposit does not use the words "whole number".
+  Decided by Claude 2026-12-22, pending Meng's review; item 3 of "Corrected after the contributor's second comment" gives the old and new answers.
 - **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
 - **D8. The reduction answer gives two figures.** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
   Article 560(1) lets an heir sue to reduce only the dispositions that exceed ("aşan", line 70) the disposable part, so the answer also gives the dispositions above the disposable part: the dispositions less the disposable part.
@@ -208,10 +212,10 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 ## Checks
 
 - Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
-- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 83 assertions satisfied (21 in `tr-4721-tests.l4`, 62 in `tr-4721-tests-review.l4`).
+- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 98 assertions satisfied (21 in `tr-4721-tests.l4`, 77 in `tr-4721-tests-review.l4`).
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
-- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 83 satisfied, 0 failed, 0 refused; every main column `same`.
-- The answers to every assertion in `tr-4721-tests-review.l4` (62), printed with `#EVAL`, are identical on the three builds.
+- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 98 satisfied, 0 failed, 0 refused; every main column `same`.
+- The answers to every assertion in `tr-4721-tests-review.l4` (77), printed with `#EVAL`, are identical on the three builds.
 - `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 77 `src:` lines, 10 runs, 10 locators, 0 problems.
 
 ## Changes made on review (2026-12-22)
@@ -272,7 +276,7 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-They pointed out the family of cousins only (their point 6) and, in part, the case of a surviving spouse (item 2); nothing here says that they have approved the corrections.
+They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), and that a head count should be a whole number (their point 4a, item 3); nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -294,6 +298,16 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    A family in which a grandparent or a child of a grandparent survives is unchanged, whatever cousins also survive: three quarters to the spouse and the rest to the relatives (individual shares not computed).
    Where the earlier behaviour came from: the three quarters for the third parentela is in commit `11fd3ed68`; it is right for the family that option names (a grandparent or a child of a grandparent), and the option list had no option for a family without them.
    Pointed out by the contributor: in part; the comment says that cousins are excluded where a surviving spouse competes with them (Article 499(3)); the whole estate to the spouse is the deposited words' ("tamamı eşe").
+
+3. **`refuse a head count that is not a whole number (Articles 495 and 496)`.**
+   Old: the reduction question refused a head count below 1 and accepted a count of 1.5 or 2.5, giving a share of it: a child (spouse surviving, dispositions 0.7, received 0.1) with the count 1.5 was told a shortfall of 0.15 and with 2.5 a shortfall of 0.05, where the counts 1, 2 and 3 give 0.275, 0.0875 and 0.025; a brother or sister on 9 May 2007 (no spouse, both parents dead, dispositions 0.9, received nothing) with 1.5 was told 0.08333333333333333, and a brother or sister in 2025 with 1.5 was told that brothers and sisters have no reserved share.
+   New: such a count gets "invalid number sharing the claimant's line (must be a whole number, at least 1)", as a count below 1 does, for a child and for a brother or sister, and for a brother or sister in 2025 as well, because the count is checked first, as a count of 0 is.
+   The counts 1, 2 and 3 give the answers they gave before.
+   The name of that answer ends "(must be a whole number, at least 1)" where it ended "(must be at least 1)": the answer type of the reduction question has the new name, the two assertions that quoted the old name quote the new one, and the inputs of both questions are unchanged.
+   The words that decide it: none states that a count is a whole number; the encoding treats the count as a number of persons, which Articles 495(2) and 496 divide the part among (decision D6).
+   Where the earlier behaviour came from: the check `n LESS THAN 1`, the message and the `@desc` of `claimant` are in commit `e94cfda77`; decision D6 in its first version (commit `5e1242aff`) gave as the reason against a whole-number test that `MODULO` raises an error for a fraction; `FLOOR` does not.
+   The contributor's commit `11fd3ed68` has no head counts: it took the claimant's reserved share as an input.
+   Pointed out by the contributor: yes (their point 4a: head counts should be positive integers, and 1.5 was accepted).
 
 ## Open questions for a Turkish lawyer
 
