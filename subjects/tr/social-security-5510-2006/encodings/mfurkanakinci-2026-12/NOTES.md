@@ -142,12 +142,12 @@ Its opening and its item (b) read:
 > 1) 30/4/2008 tarihi ile 31/12/2008 tarihleri arasında sigortalı sayılanlar için 4600 gün olarak,
 > 2) 1/1/2009 tarihinden itibaren sigortalı sayılanlar için ise her takvim yılı başında 4600 güne 100 gün eklenmek suretiyle 5400 günü geçmemek üzere,
 
-As this review reads it (not a lawyer's translation): for those to be given a pension as insured within Article 4(1)(a), the 5,400-day period of the third paragraph of Article 28 applies as 4,600 days to those counted as insured from 30/4/2008 to 31/12/2008, and, to those counted as insured from 1/1/2009, as 4,600 days with 100 days added at the start of each calendar year, not above 5,400.
+As this review reads it (not a lawyer's translation): for those to be given a pension as insured within Article 4(1)(a), the 5,400-day period of the third paragraph of Article 28 applies as 4,600 days to those counted as insured between 30/4/2008 and 31/12/2008, and, to those counted as insured from 1/1/2009, as 4,600 days with 100 days added at the start of each calendar year, not above 5,400.
 The paragraph goes on with items (c) to (e), which the checker did not quote and which, by its account, do the same for the 3,960-, 4,320- and 4,680-day periods of the fourth and fifth paragraphs of Article 28; the encoding applies none of them.
 
 What the page prints, and what it does not:
 
-- **Printed:** 30/4/2008 as the first day of item (b)(1); 31/12/2008 as its last day; 4,600 days for that cohort; and, from 1/1/2009, 4,600 days plus 100 days at the start of each calendar year, "5400 günü geçmemek üzere" (not above 5,400).
+- **Printed:** the dates 30/4/2008 and 31/12/2008 as the two limits of item (b)(1) ("tarihi ile ... tarihleri arasında", between), without saying whether the two dates themselves are included; 4,600 days for that cohort; and, from 1/1/2009, 4,600 days plus 100 days at the start of each calendar year, "5400 günü geçmemek üzere" (not above 5,400).
 - **Not printed:** 1 May 2008 ("1/5/2008" does not occur in the article); 31/12/2015 (it does not occur in Temporary Article 6); and 5,300 and 5,399 (neither number occurs anywhere on the page).
 - **Arithmetic, not printed:** 100 days added at the start of each calendar year from 2009 reach 5,300 at the start of 2015 and 5,400 at the start of 2016, if the first addition is at 1 January 2009.
   The page does not say whether the first addition is at 1 January 2009.
@@ -157,7 +157,7 @@ What the page prints, and what it does not:
 
 The checker split the page into its 115 temporary articles and searched them for "28 inci" and for age and day-count wording; it read in full only the five below, and took the sentences it quotes from them as the page prints them.
 
-- **Temporary Article 7** (marked 5754/68): "30/4/2008 tarihinden sonra 506, 1479, 5434, 2925 ve 2926 sayılı kanunlara göre ilk defa sigortalı veya iştirakçi olanlar hakkında bu Kanunun 28 inci maddesinin ikinci ve üçüncü fıkrası hükümleri uygulanır": paragraphs 2 and 3 of Article 28 apply to those first insured under the five named laws after 30/4/2008.
+- **Temporary Article 7** (marked 5754/68): "30/4/2008 tarihinden sonra 506, 1479, 5434, 2925 ve 2926 sayılı kanunlara göre ilk defa sigortalı veya iştirakçi olanlar hakkında bu Kanunun 28 inci maddesinin ikinci ve üçüncü fıkrası hükümleri uygulanır": paragraphs 2 and 3 of Article 28 apply to those first insured under the five named laws after 30/4/2008 ("sonra", after: the words do not include 30 April itself).
   The seat tells the caller to answer FALSE for anyone first insured under an earlier regime (the description of the input, R4), and for FALSE an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3): so for a person first insured under one of those laws after 30/4/2008 the encoding does not give the answer on paragraphs 2 and 3 that this provision points to (open question 2).
 - **Temporary Article 10**: for persons within Article 4(1)(a) first insured before the Law came into force who had, before first working, an illness or impairment of the kind that would count as invalidity and cannot get an invalidity pension, an old-age pension "yaşları ne olursa olsun" (whatever their age) on at least fifteen years and "en az 3600 gün" of premiums; and, for persons whose old-age pension was granted while they used the disability tax reduction, "Bunlar hakkında 28 inci maddenin beşinci fıkrası ile 94 üncü madde hükümleri uygulanır" (the paragraph marked 7538/15), with a pension rate not lower than the rate calculated on 5,400 days.
   The encoding has no route of 3,600 days.
@@ -409,6 +409,13 @@ Each entry gives the subject of its commit.
    New: it says what the seat does say (answer FALSE for anyone first insured under an earlier regime, so "not decided" on paragraphs 2, 3 and 6), and open question 2 says that Temporary Article 7 puts such a person under paragraphs 2 and 3.
    Notes only: no answer changed.
 
+30. *The notice and the notes say "between 30 April 2008 and 31 December 2008", as item (b)(1) does, and say what the texts say about 30 April.*
+   Commit subject: `tr/social-security-5510-2006: the Temporary Article 6 notice says between 30 April 2008 and 31 December 2008 as item (b)(1) does, and NOTES says what that item and Temporary Article 7 say about 30 April itself`.
+   Old: the notice, section (b) and open question 4 said "from 30 April 2008 to 31 December 2008", and open question 4 said that a person first insured on 30 April 2008 is within item (b)(1) on the page's words and that the cohort starts one day late.
+   New: "between 30 April 2008 and 31 December 2008" (item (b)(1) does not say whether the two dates are included); Temporary Article 7's "after 30/4/2008" excludes 30 April; the encoding's first day, 2008-05-01, is the first day after 30 April, and item (b)(1) may reach 30 April itself, which is an open question (question 4).
+   The same inputs get the notice as before, and a person first insured on 30 April 2008 is answered as before: the ordinary answer.
+   Two assertions quote the notice (as in entry 26) and one more through a helper; they changed with it and were run first against the old words, which they refused to load.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -443,12 +450,13 @@ For a Turkish social-security lawyer, in rough order of weight.
    For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers with a notice that names Temporary Article 6, seventh paragraph, item (b), says what the official page prints for it and says that the encoding does not decide the person's eligibility (the section "What the official page shows", part (b)).
    The notice, its cohort and its range of days are the contributor's; on review the words of the notice were changed to the page's words, and the dates and the range were not.
    Three points are for the contributor and for a Turkish lawyer.
-   - **The first day.**
-     The page prints 30/4/2008 as the first day of item (b)(1), and the encoding's cohort starts on 2008-05-01, one day later.
-     2008-05-01 is the day after 30/4/2008, the date from which Temporary Article 7 counts ("30/4/2008 tarihinden sonra"); the contributor's notes give the two dates of the cohort and no reason for them.
-     A person first insured on 30 April 2008 itself is, on the page's words, within item (b)(1), and the encoding answers for that person as for anyone first insured earlier, with no notice and with the same answer as before the notice's words were changed (measured 2026-12-22 on main 1.7.119: a woman born 1974-01-01, first insured 2008-04-30, 5,000 days, on a claim date of 2035-06-01, is "not yet eligible under Article 28" with the limits 58, 7200 and 61, and so is a person first insured 2008-04-29).
-     The first day was kept: decided by Claude 2026-12-22, pending Meng's review.
-     The question is why the first day is 2008-05-01 and not 2008-04-30.
+   - **The first day: 30 April 2008.**
+     Temporary Article 7 says "30/4/2008 tarihinden sonra" (after 30/4/2008), which does not include 30 April itself.
+     Item (b)(1) says "30/4/2008 tarihi ile 31/12/2008 tarihleri arasında sigortalı sayılanlar" (counted as insured between 30/4/2008 and 31/12/2008), and its words do not say whether 30/4/2008 and 31/12/2008 are themselves included.
+     The encoding's cohort starts on 2008-05-01, the first day after 30/4/2008: that is the same day as Temporary Article 7's, and it is the same day as item (b)(1)'s only if item (b)(1) leaves 30 April out.
+     For a person first insured on 30 April 2008 itself the encoding gives the ordinary Article 28 answer and no notice, the same answer as for a person first insured on 29 April 2008 and the same as before the words of the notice were changed (measured 2026-12-22 on main 1.7.119: a woman born 1974-01-01, first insured 2008-04-30, 5,000 days, on a claim date of 2035-06-01 is "not yet eligible under Article 28" with the limits 58, 7200 and 61).
+     So item (b)(1) may reach that one day, and then that person should have had the notice; whether it does is an open question for the contributor (who gives the two dates of the cohort and no reason for them) and for a Turkish lawyer.
+     The rule was not changed: decided by Claude 2026-12-22, pending Meng's review.
    - **The last day, the figure 5,300 and the range of days.**
      The page prints neither 2015-12-31 nor 5,300 nor 5,399.
      The end date and 5,300 are the arithmetic of 100 days added at the start of each calendar year, which reaches 5,300 at the start of 2015 and 5,400 at the start of 2016 only if the first addition is at 1 January 2009, and the page does not say that it is.
