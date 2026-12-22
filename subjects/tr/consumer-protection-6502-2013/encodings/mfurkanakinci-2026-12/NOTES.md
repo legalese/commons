@@ -27,7 +27,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (131 assertions added by Commons, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (140 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -223,7 +223,7 @@ Measured 2026-12-22:
 
 | Build | `l4 --version` | Result |
 |---|---|---|
-| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 162 satisfied (31 + 131); 0 failed; 0 refused; 0 warnings |
+| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 171 satisfied (31 + 140); 0 failed; 0 refused; 0 warnings |
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
