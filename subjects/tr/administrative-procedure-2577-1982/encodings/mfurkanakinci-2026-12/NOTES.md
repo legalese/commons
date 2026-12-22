@@ -9,7 +9,7 @@ Where a choice is marked "decided by Claude 2026-12-22, pending Meng's review", 
 
 ## Pointed out by the contributor
 
-The contributor `mfurkanakinci`, who describes themselves as a faculty member in IT law at Boğaziçi University, wrote in a comment on pull request #127 that Law No. 7550 Art. 7 changed Additional Art. 1(2) of Law No. 2577 from 4 June 2025, so that the istinaf and cassation limits are fixed by the date the suit was filed.
+The contributor `mfurkanakinci`, a faculty member in IT law at Boğaziçi University by their own account (in their comment on pull request #119), wrote in a comment on pull request #127 that Law No. 7550 Art. 7 changed Additional Art. 1(2) of Law No. 2577 from 4 June 2025, so that the istinaf and cassation limits are fixed by the date the suit was filed.
 The contributor wrote that an encoding which asks only for the date of the decision is therefore wrong for a suit filed after that day, and gave the example of a suit of 50,000 TRY filed in 2025 and decided in 2026, which is open to istinaf on the limit of the year it was filed and not on the limit of the year it was decided.
 The encoding on main told people that the date of the decision fixes the limit; since Law No. 7550 Art. 7 (in force 4 June 2025) that is wrong for a suit filed on or after that date.
 It now asks for both dates ("Which date fixes the monetary limit").
@@ -37,7 +37,7 @@ Artefacts of the extraction, left as deposited and not edited:
 Law No. 7550, Art. 7 and Art. 21 (Official Gazette of 4 June 2025, No. 32920 (Mükerrer)).
 Art. 7 replaces paragraph 2 of Additional Art. 1 of Law No. 2577: for deciding which cases need a hearing under Art. 17 and which decisions may go to istinaf or cassation under Arts. 45 and 46, the monetary limit as at the date the suit was filed is the basis.
 Art. 21 brings the law into force on its publication, 4 June 2025, and Art. 7 is its only change to Law No. 2577; it has no transitional article.
-These were read on 2026-12-22 from official pages (the Gazette issue, and the consolidated text of Law No. 2577, which marks paragraph 2 of Additional Art. 1 as replaced on 4 June 2025 by Art. 7 of Law No. 7550) and are not deposited; the reading of Art. 7 is the contributor's and was checked against those pages only.
+These were read on 2026-12-22 from the Official Gazette of 4 June 2025 (mükerrer issue, no. 32920) and from the consolidated text of Law No. 2577 on mevzuat.gov.tr, which marks paragraph 2 of Additional Art. 1 as replaced on 4 June 2025 by Art. 7 of Law No. 7550; they are not deposited, and the reading of Art. 7 is the contributor's, checked against those pages only.
 The deposit has no text of Law No. 7550, so no `src:` line cites it, no Turkish text of it is in this repository, and the rules and tests cite it by number and article.
 The change date, 4 June 2025, was taken from Art. 21 of Law No. 7550, and the day of publication is taken to be a day on which the new rule applies (decided by Claude 2026-12-22, pending Meng's review; the tests have a suit filed on 3 June and one on 4 June 2025, and a decision given on 3 June and one on 4 June 2025).
 
@@ -195,8 +195,9 @@ No Turkish lawyer has been asked about any of them.
 - Reading 1: the date the suit was filed fixes the limit, and the limits entered for that date are used.
 - Reading 2: the date of the decision fixes the limit, and the limits entered for that date are used.
 - No default is given: the words that would decide it are not deposited, and the choice decides whether a decision is final (decided by Claude 2026-12-22, pending Meng's review).
-- Where it differs: only for a suit filed before 4 June 2025 and decided on or after it, and only when the two limits give different answers. Example: a dispute of 40,000 TL filed on 1 December 2024 (the base figure of 31,000 TL fits that date) and decided on 4 June 2025, with 44,000 TL entered for the day of the decision, is open to istinaf on reading 1 and final on reading 2.
+- Where it differs: only for a suit filed before 4 June 2025 and decided on or after it, and only when the two readings give different answers; where both give the same answer, it is given once. Example: a dispute of 40,000 TL filed on 1 December 2024 (the base figure of 31,000 TL fits that date) and decided on 4 June 2025, with 44,000 TL entered for the day of the decision, is open to istinaf on reading 1 and final on reading 2.
 - The answer is `answer depends on whether Additional Art. 1(2), as Law No. 7550 Art. 7 wrote it, applies to a suit filed before 4 June 2025 and decided on or after it` (`cassation: answer depends on ...` for cassation), with both answers and both readings in words; the seat asks for the limits of both dates. Where the two answers are the same, it is given plain.
+Where the judgment is final on both readings and the two limits differ, the answer is `first-instance judgment is final on both readings`, which gives the limit of the date the suit was filed and the limit of the date of the decision; this is one answer and does not say that the result depends (decided by Claude 2026-12-22, pending Meng's review: the form of that answer). The cassation answers carry no limit, so equal answers on the two readings are given once.
 
 ## Assumptions that are not forks
 
@@ -219,24 +220,25 @@ Decided by Claude 2026-12-22, pending Meng's review.
 
 ## Which date fixes the monetary limit (Art. 45(1), Art. 46(1), (2); Additional Art. 1(2))
 
-Decided by Claude 2026-12-22, pending Meng's review: that the words settle the question for a decision given before 4 June 2025 and for a suit filed on or after it, so those are not forks, and that a suit filed before 4 June 2025 and decided on or after it is fork F5.
+Decided by Claude 2026-12-22, pending Meng's review: that a suit filed on or after 4 June 2025 takes the limit of the date it was filed, so that is not a fork; that a decision given before 4 June 2025 takes the limit of the date of the decision (assumed, not ruled: Law No. 7550 has no transitional article, so a decision given on 3 June 2025 and appealed after 4 June could be argued to fall under the new paragraph; the deposited Law No. 7524 Art. 54 words are the ground for this regime); and that a suit filed before 4 June 2025 and decided on or after it is fork F5.
 - Words, Law No. 7524 (deposited): Additional Art. 1(1), as deposited in Law No. 7524 Art. 54 (line 27): the limits "her yıl ... takvim yılı başından geçerli olmak üzere" (every year, from the start of the calendar year) rise by the revaluation rate, and parts of a limit not over a thousand lira are ignored. Additional Art. 1(2), same place (line 28): for the hearing of Art. 17 the date the suit was filed ("davanın açıldığı"); for istinaf and cassation "ilk derece mahkemesi veya bölge idare mahkemesince nihai kararın verildiği tarihteki parasal sınır esas alınır" (the limit on the day the first-instance or the regional court gave the final decision); and a later rise is not applied to a case looked at again after the regional court's removal or the Council of State's reversal.
 - Words, Law No. 7550 (not deposited; "Law used but not deposited"): Art. 7 replaced paragraph 2 from 4 June 2025, so that the limit as at the date the suit was filed is the basis for the hearing and for istinaf and cassation. Art. 21 brought it into force on publication, and there is no transitional article.
 - Change date: 4 June 2025, taken from Art. 21 of Law No. 7550.
-- What the encoding does: the seat asks for the date of the decision, the date the suit was filed, and the limits for each date. The date of the decision selects the regime, and the date that fixes the limit follows from it:
+- What the encoding does: the seat asks for the date of the decision, the date the suit was filed, and the limits for each date. The two dates select the regime (a decision given before 4 June 2025 is in the first; otherwise the date the suit was filed decides between the second and the third), and the date that fixes the limit follows from it:
 
 | Case | Date that fixes the limit | Answer |
 |---|---|---|
-| Decision given before 4 June 2025 | The date of the decision (Law No. 7524 Art. 54) | The answer on the limits entered for the date of the decision |
+| Decision given before 4 June 2025 (assumed, not ruled) | The date of the decision (Law No. 7524 Art. 54) | The answer on the limits entered for the date of the decision |
 | Suit filed on or after 4 June 2025 | The date the suit was filed (Law No. 7550 Art. 7) | The answer on the limits entered for the date the suit was filed |
-| Suit filed before 4 June 2025 and decided on or after it | Not settled by the words (F5) | Both answers, each with the limits of its own date, and the answer plain where the two are the same |
+| Suit filed before 4 June 2025 and decided on or after it | Not settled by the words (F5) | Both answers, each with the limits of its own date; plain where the two are the same, and one answer with both limits where the judgment is final on both |
 | Suit filed after the date of the decision | None | `invalid chronology: the suit cannot have been filed after the decision` (`cassation: invalid chronology: ...`) |
 
 - The limits are inputs, and the limits of the other date can be left at 0 where they are not used. A limit that is entered is used for a date from 2 August 2024. A limit of 0 is replaced by the base figure of Law No. 7524 only for a date from 2 August to 31 December 2024; for any later date the answer is `monetary limit needed` (istinaf) or `cassation: monetary limit needed`, carrying the date that fixes the limit; for a date before 2 August 2024 the answer is `not covered` (`cassation: not covered`) whatever figure was entered, because the text then in force is not deposited.
+- A limit in the set that is not used is not read: a negative figure there does not make the answer invalid, where main refused a negative limit for the date of the decision (assumed, not ruled: decided by Claude 2026-12-22, pending Meng's review; one test).
 - No figure for 2025 or 2026 is in a rule. The tests in `tr-2577-tests-limit-date.l4` use the figures that the contributor gives in the comment as the official limits for 2025 and 2026; they have not been checked against an official source. Any other figure in that file, entered for a date it does not belong to or made up (for example 30,000 or 50,000), is an illustrative input of the test, and the other tests label their figures as inputs.
 - A figure is demanded only where the answer rests on a comparison with money: not for the urgent procedure, a subject listed in Art. 46(1), a Council of State chamber decision, a case closed by 46(2)(a)-(d) or (f), or a dispute with no money value (F3).
 - Not encoded: the hearing of Art. 17 (the limit of the date of the suit; Art. 17 is not deposited) and the last sentence of paragraph 2 as Law No. 7524 Art. 54 wrote it (a case looked at again after removal or reversal keeps the limit of the earlier decision; whether Law No. 7550 kept it is not known to this encoding; the caller enters the dates and limits of the decision whose limit applies).
-- Hold: Law No. 7550 is not deposited, and neither is the consolidated text of Law No. 2577 in force today. Whether Additional Art. 1(2) has been changed again since 4 June 2025 is not known to this encoding. A date after 31 December 2024 is answered `monetary limit needed` unless the caller enters the limit.
+- Hold: Law No. 7550 is not deposited, and the deposit does not hold the consolidated text of Additional Art. 1 as Law No. 7550 changed it (the deposit is the consolidated articles in scope, retrieved 2026-12-20, and Additional Art. 1 is not among them). Whether Additional Art. 1(2) has been changed again since 4 June 2025 is not known to this encoding. A date after 31 December 2024 is answered `monetary limit needed` unless the caller enters the limit.
 - Before this change the encoding told people that the date of the decision fixes the limit; since Law No. 7550 Art. 7 (in force 4 June 2025) that is wrong for a suit filed on or after that date ("Changes made on review", items 10 and 18).
 
 ## Open questions
@@ -281,6 +283,8 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
    Old: a limit of 0 meant the base figure for a suit of any year, so a 2026 dispute of 50,000 TL with no limit entered was "open" against 31,000 TL, and a 2019 dispute of 25,000 TL was "final", without warning.
    New: a limit of 0 means the base figure only for the one period of 2 August to 31 December 2024; any other date says that the limit is needed, or that the period is not covered.
    That commit took the date of the suit as the date that fixes the limit; item 10 replaced it with the date of the decision, which is what the deposited words say, and item 18 asks for the date of the suit again, for a suit filed on or after 4 June 2025.
+   The contributor's NOTES (commit `7ffc95a2a`, line 37) had said that callers may supply the filing-year revalued istinaf, former Art. 46(1)(c) and temyiz thresholds, while its seat described them only as "Applicable annually revalued" and its code had no filing date.
+   Recording this is assumed, not ruled: decided by Claude 2026-12-22, pending Meng's review.
    36 new tests: 10 failed, 26 passed.
    Contributor's tests changed: the five `Appeal check facts` records and the two seat assertions got a filing date (removed again in item 10), and the records that relied on 0 for a 2026 date enter the base figure; no expected value changed.
 5. `name both readings for a decision given on 31 July 2026 (Law No. 7589 Temporary Article 1(3), Article 46)`.
@@ -304,6 +308,7 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
    6 new tests: 3 failed, 3 passed.
 10. `take the monetary limit of Articles 45 and 46 from the date of the final decision, as Additional Article 1(2) says`.
     Old: the date of the suit fixed the limit by default, and where the date of the decision fell in another period the answer was a wrapper with both readings.
+    The rule that the date of the decision fixes the limit came from commit `c1aaafad2` of the review.
     New: the date of the decision fixes the limit (since Law No. 7550 Art. 7, wrong for a suit filed on or after 4 June 2025; item 18 corrects it); the filing date is no longer an input; the wrapper and its two answer forms are gone; the answers that name a date name the date of the decision; an entered limit is used only for a decision given from 2 August 2024.
     8 new tests, and the four tests of the former wrapper removed: with the new tests added to the old rules, 8 failed and 143 passed (the whole file).
     Contributor's tests changed: the five records and two seat assertions lose the filing date again, and the comment above them is reworded; no expected value changed.
@@ -328,16 +333,21 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
     Old: the date of the decision alone fixed the monetary limit (item 10), which is wrong since Law No. 7550 Art. 7 (in force 4 June 2025) for a suit filed on or after that date: a suit of 50,000 TRY filed in 2025 and decided in 2026 was answered on the limit entered for the day of the decision.
     New: the seat asks for the date of the decision, the date the suit was filed and the limits for both dates (33 inputs, from 29), and `Appeal check facts` has the same four new fields; the three regimes and `invalid chronology` are in "Which date fixes the monetary limit", and the suit that straddles 4 June 2025 is fork F5; the answers that said that no figure was given "for the date of the decision" say "for the date that fixes the limit"; the four `@desc` sentences of the seat that said the deposit did not show whether the rule had changed since Law No. 7524 say what the module does and that Law No. 7550 Art. 7 (not deposited) is the source of the filing-date rule.
     28 new tests, written first: against the earlier modules the file did not type-check (42 error diagnostics on unstable, 31 on main, because the new inputs and answers did not exist), so none of its assertions ran; against the new modules all 28 are satisfied.
-    With the rule for a suit filed on or after 4 June 2025 changed in a scratch copy to use the limits of the date of the decision, 11 of the 28 failed.
+    With the rule for a suit filed on or after 4 June 2025 changed in a copy outside the folder to use the limits of the date of the decision, 11 of the 28 failed.
     Contributor's tests changed: the five `Appeal check facts` records and the seat assertions take the suit to have been filed on the day of the decision, with the same limits for both days, and the comment above them says so; the helpers of `tr-2577-tests-review.l4` do the same, and the expected answers that name a missing figure say "the date that fixes the limit"; no other expected value changed.
+
+19. `add tests for the edges of the filing-date regimes`, `add tests for a judgment that is final on both readings of Law No. 7550`, and `answer once, with both limits, when a judgment is final on both readings of Law No. 7550`.
+    Old: a suit filed before 4 June 2025 and decided on or after it was answered "depends" even where the judgment is final on both readings, because the two answers were compared whole and each carried its own limit (30,000 TL against limits of 44,000 and 55,000 gave two final answers with different limits).
+    New: `first-instance judgment is final on both readings`, with the limit of the date the suit was filed and the limit of the date of the decision, where both readings are final and the limits differ (F5).
+    20 new tests: 15 of the edges of the regimes (an amount equal to the limit and one above it, for istinaf and for cassation; a negative limit in the unused set; both readings open and both barred; a decision given on 31 July 2026 with a suit filed earlier, including the answer that holds both readings of Law No. 7550 and each of them both readings of Temp. Art. 1(3); a filing date after a decision given before 4 June 2025; the seat's statement about the filing date), all satisfied on the code as it stood; and 5 of the answer final on both readings, which did not type-check before the change (8 error diagnostics on unstable and merged, 4 on main) and are satisfied after it.
 
 ## Checks
 
-- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 6 modules, 0 errors, 223 assertions satisfied (28 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
+- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 6 modules, 0 errors, 243 assertions satisfied (48 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
 - `check.sh` with the unmerged build of the next unstable against main: the same counts; exit 0.
 - The contributor's commit had 22 assertions satisfied and nothing else, on all three builds.
 - The answers of the 173 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
-- Each of the six files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 28, 173 and 22 satisfied in the three files of tests.
+- Each of the six files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 48, 173 and 22 satisfied in the three files of tests.
 - `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 102 src: lines, 21 runs, 7 locators, 0 problems.
 - Not checked: Windows; `l4` builds other than the three above; the behaviour of `add months` on month-end dates; that the deposited text is the text in force today.
 
