@@ -92,7 +92,7 @@ Under 12, security measures "uygulanabilir" (may be applied) and prosecution is 
 From 12 to 14 without the capacity finding, they "hükmolunur" (must be ordered, 31(2), line 12).
 The encoding answers both "no criminal liability: child-specific security measures only", which says neither "may" nor "must", and nothing about prosecution.
 What the answer therefore says: no criminal responsibility, with security measures as the other consequence, without saying whether they may or must be ordered.
-Not changed on review: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 30), and a change of what an answer says is not one this review was asked to make.
+Not changed: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 30), and what an answer says to the person is a choice for the people who rule on the encoding.
 The joined answer `adult criminal regime applies (or Art. 31(4) judicial exception invoked)` (for a person aged 18 or over, and for a 15 to 17-year-old under a finding) likewise joins two situations, one of them the court's choice; also not changed, for the same reason.
 
 **F4. One year is 365 days.**
@@ -143,9 +143,9 @@ Article 51(1): suspension for a sentence of 2 years or less; 3 years for a perso
 
 ## Checks
 
-Run on 2026-12-22, from this folder, through guarded wrappers (a 15 minute and 4 GB cap per run).
+Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
-What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the review brief names it as the unstable prerelease of 2026-12-18) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
+What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
 Both runs: **5 modules; 0 errors; 76 assertions satisfied (34 in `tr-5237-tests.l4`, 42 in `tr-5237-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
