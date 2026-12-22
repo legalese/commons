@@ -273,6 +273,9 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** Art. 177(2) is open only where the reversal or removal was itself given on or after 28 July 2020 (or the suit was filed on or after it).
   The words for it: the paragraph runs from an event with its own date, "bozma kararından ... sonra", the reversal; the encoding does not ask for it.
 - **Where they differ:** a reversal before 28 July 2020, a post-remand step and an amendment after that date: the default says permitted; the other reading says barred.
+- **The contributor's view (their comment on pull request #125, 2026-12-22):** keying on the date of the amendment act (*ıslah*) is correct, and they cite the Unification Decisions (04.02.1948 E. 1944/10 K. 1948/3; 06.05.2016 E. 2015/1 K. 2016/1) and Yargitay 9. HD E. 2021/11252, K. 2021/16429; decisions not read by us.
+  Two decisions of the 3rd Civil Chamber of the Court of Cassation are named on secondary web pages as contrary to that view: Yargıtay 3. HD E. 2020/3512, K. 2020/7931, 17.12.2020, and 3. HD E. 2024/2954, K. 2025/2609, 06.05.2025; decisions not read by us.
+  The default is unchanged (Open question 10).
 
 ### Fork F6 — Article 176(2): once for each party, or once for the parties together (added on review, 2026-12-22)
 
@@ -472,6 +475,10 @@ The decisions they cite were not read by us.
    Pointed out: Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a Saturday or Sunday last day to the next working day, and the other reading is unnecessary.
    Recorded: their view in the entry, and Open question 9.
    No answer, input or description changed.
+4. **Fork F5 (their comment on pull request #125, 2026-12-22).**
+   Pointed out: keying on the date of the amendment act is correct, and they cite two Unification Decisions and a decision of the 9th Civil Chamber.
+   Recorded: their view in the entry, with the two 3rd Civil Chamber decisions named on secondary pages as contrary to it, and Open question 10.
+   No answer, input or description changed.
 
 ## Open work pointed out by the contributor
 
@@ -549,6 +556,9 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 9. **Fork F3: which decisions hold that a last day on a Saturday or a Sunday moves to the next working day?**
    The contributor reads Art. 93 with Law No. 2429 Art. 3 and Law No. 657 Art. 99 and calls the result settled practice, without naming a decision; the default is the same.
    Which decisions do they rely on, for a Saturday and for a Sunday?
+10. **Fork F5: which of two lines of decisions does the contributor hold to be the Court of Cassation's present view?**
+    The contributor holds that the date of the amendment act decides, citing the two Unification Decisions and the 9th Civil Chamber decision named at Fork F5; two decisions of the 3rd Civil Chamber are named on secondary web pages as contrary to that view; none of them was read by us.
+    Which do they hold to state the present view of an amendment made after a reversal, and why?
 
 ## Before trusting this encoding
 
