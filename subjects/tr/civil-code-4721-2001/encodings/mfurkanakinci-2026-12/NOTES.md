@@ -270,7 +270,7 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 ## Corrected after the contributor's second comment
 
 The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
-This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, who wrote the earlier behaviour, and whether the contributor pointed it out.
+This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 They pointed out the family of cousins only (their point 6) and, in part, the case of a surviving spouse (item 2); nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
@@ -281,7 +281,7 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    A family in which only a cousin survives fits neither; with no spouse, the person who chose the second was told "out of scope: State inherits as statutory heir under Article 501".
    New: a third option, `third parentela: only descendants of grandparents beyond their children survive (cousins and below)`; with no spouse the relatives have the whole estate (0, 1, 0, 0, 0, 1), and the State answer is given only where the person says that no relative of any of the three parentelae survives.
    The words that decide it: Article 497, lines 21-24 of the deposit: the grandparents are the heirs, and a dead grandparent's descendants take that grandparent's place "her derecede", at every degree.
-   Who wrote the earlier behaviour: the two options, their labels and the State answer were in the contributor's original commit `11fd3ed68`, which had no option for this family; the commit `5e1242aff` of this review recorded the gap as open question 9 and did not correct it.
+   Where the earlier behaviour came from: the option list of commit `11fd3ed68` had the two options, their labels and the State answer, and no option for a family of cousins only; its notes said that "cousin-only sub-lines require case-level genealogical decomposition"; open question 9, added in commit `5e1242aff`, recorded the gap.
    Pointed out by the contributor: yes (a family with no spouse and only cousins).
    A surviving spouse's share with the new option is the subject of the next item.
    The input `blood relatives` of both questions has one more allowed value; the number of inputs of each question is the same, and an input that was valid before gives the answer it gave before.
@@ -292,7 +292,7 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    The words that decide it: Article 499 item 3, lines 45-46 of the deposit: three quarters with "büyük ana ve büyük babaları ve onların çocukları" (the grandparents and their children), and "bunlar da yoksa mirasın tamamı eşe kalır" (the whole estate is the spouse's where none of them exists).
    Article 497, lines 29-30, which says where a dead grandparent's share goes when a spouse survives (to that grandparent's child, and without one to the grandparent on that side), names no cousin; it is consistent with that, and the answer does not rest on it.
    A family in which a grandparent or a child of a grandparent survives is unchanged, whatever cousins also survive: three quarters to the spouse and the rest to the relatives (individual shares not computed).
-   Who wrote the earlier behaviour: the three quarters for the third parentela was in the contributor's original commit `11fd3ed68`; it is right for the family that option names (a grandparent or a child of a grandparent), and the original had no option for a family without them.
+   Where the earlier behaviour came from: the three quarters for the third parentela is in commit `11fd3ed68`; it is right for the family that option names (a grandparent or a child of a grandparent), and the option list had no option for a family without them.
    Pointed out by the contributor: in part; the comment says that cousins are excluded where a surviving spouse competes with them (Article 499(3)); the whole estate to the spouse is the deposited words' ("tamamı eşe").
 
 ## Open questions for a Turkish lawyer
@@ -306,7 +306,7 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
 7. Half-brothers and half-sisters with different parents (F3).
 8. The encoding names Article 501 (the State inherits) in two answers; its text is not in the deposit, so that the State inherits where nobody else is left rests on the contributor's reading.
 9. The third-parentela option says "grandparents or their children survive".
-   A family in which only cousins survive is an option of its own ("Corrected after the contributor's second comment", items 1 and 2).
+   A family in which only cousins survive is an option of its own ("Corrected after the contributor's second comment", items 1 and 2); the contributor's own note in commit `11fd3ed68` had said that "cousin-only sub-lines require case-level genealogical decomposition".
    One reading is left open, and it changes no figure that an answer gives: where a spouse survives, whether "çocuğu yoksa" in the last paragraph of Article 497 also passes over a child who died leaving descendants when a grandparent survives on that side; it would change only who among the relatives takes the relatives' part, which no answer computes (question 6).
 
 ## Noticed and left
