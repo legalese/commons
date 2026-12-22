@@ -216,22 +216,22 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 3. *Corrections to items 1 and 2.* None of the following changes an answer or an assertion; each is its own commit, and every subject begins `tr/obligations-code-6098-2011: `.
    - Wording of Art. 344(3): the answer text, a domain comment, the test section title and comments and NOTES said the second reading appears "from the fifth year" and spoke of "years six to nine"; the article says "beş yıldan sonra" and the rule fires at 5 years or more since the start or the last court fix, at every larger value.
      Old: "from the fifth year". New: "once five years have passed", and "6 years since the start" for the example.
-     Subject: `Article 344(3) applies once five years have passed, not "from the fifth year" (review finding F1)`.
+     Subject: `Article 344(3) applies once five years have passed, not "from the fifth year"`.
    - The other reading's text said "the 25%"; it is the 25% or the CPI change if that is lower (the ceiling field already said so).
-     Subject: `the other reading's text says "the 25% or the CPI change if that is lower" (review finding F5)`.
+     Subject: `the other reading's text says "the 25% or the CPI change if that is lower"`.
    - Fork F2, "the excess is void" under Art. 344(1) outside the Temporary Articles' windows: a reading, now registered, with a sentence in the `@desc` of `agreed increase percent`; the answer label (the contributor's) is unchanged.
      Old: the label and a test comment gave it as the article's consequence. New: Fork F2, decision R5, open question 6.
-     Subject: `record "the excess is void" under Article 344(1) as a reading, Fork F2, and say so in the input's description (review finding F2)`.
+     Subject: `record "the excess is void" under Article 344(1) as a reading, Fork F2, and say so in the input's description`.
    - The coverage row for Art. 445(1) said "three inputs" cover place, time and kind of work; they cover place, kind of work and economic future, and none asks about the limit in time (now a Limit).
-     Subject: `the coverage row for Article 445(1) says which limits the three inputs cover, and a limit says that time is not asked (review finding F3)`.
+     Subject: `the coverage row for Article 445(1) says which limits the three inputs cover, and a limit says that time is not asked`.
    - The test comment on foreign-currency rent past five years now says that leaving out the readings is decision R2, not a consequence of the law.
-     Subject: `the test comment on foreign-currency rent past five years says that leaving out the readings is decision R2 (review finding F6)`.
+     Subject: `the test comment on foreign-currency rent past five years says that leaving out the readings is decision R2`.
    - The quotation above the rent rule now includes src:43 and src:47-49 (srcrefs: 56 `src:` lines, was 52).
-     Subject: `quote the rest of Article 344(3) and the whole of 344(4) above the rent rule (review finding F7)`.
+     Subject: `quote the rest of Article 344(3) and the whole of 344(4) above the rent rule`.
    - The rows for the amending laws say "encoded (through the rent rule)", because they have no `@ref` of their own.
-     Subject: `the coverage rows for the amending laws say that they are encoded through the rent rule (review finding F8)`.
+     Subject: `the coverage rows for the amending laws say that they are encoded through the rent rule`.
    - Three wordings in NOTES: a lower agreed rent is valid on 344(1)'s words and refusing it is a Limit; "Scope" says that the contributor had named 445(2) as out of scope; "Checks" names the builds as facts.
-     Subjects: `NOTES says that a lower agreed rent is valid on Article 344(1)'s words and that refusing it is a Limit (review note N3)`, `NOTES Scope says that the contributor named the judge's reduction under Article 445(2) as out of scope (review finding F4, notes part)` and `NOTES Checks names the builds as facts, without the remark "described to the review" (review note on the Checks section)`.
+     Subjects: `NOTES says that a lower agreed rent is valid on Article 344(1)'s words and that refusing it is a Limit`, `NOTES Scope says that the contributor named the judge's reduction under Article 445(2) as out of scope` and `NOTES Checks names the builds as facts`.
    - Wording only: the comments in the `.l4` files and the text of this file say what each point is, without naming the step of the review that raised it; the subjects quoted in this section are copied from the commit list.
      Subjects: `comments in the .l4 files no longer name the review that added them`, `NOTES says what each point is and no longer which step raised it` and `NOTES quotes the commit subjects word for word`.
 
