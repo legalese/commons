@@ -1,0 +1,94 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `tr-5510-domain`
+IMPORT `tr-5510-rules`
+
+-- Türkiye: Social Insurance and General Health Insurance Law (Law No. 5510) -- PRIMARY SEAT (Insured Worker).
+-- A DRAFT. Not for use as legal advice.
+
+DECLARE `Pension eligibility summary` HAS
+    `article 28 assessment (incorporating Art. 28(8) credit)` IS AN `Old-age pension answer`
+    `EYT assessment (Temp. Art. 95)` IS AN `EYT answer`
+    `disabled-child credit (Art. 28(8))` IS A `Disabled-child credit answer`
+
+@export default "Check Turkish old-age pension eligibility under Law No. 5510 Article 28 (with 5400-day date, Art. 28(8) credit wired in, and Temp. Art. 6 guard) and Temporary Article 95 (EYT)"
+GIVEN
+    @desc "Insured person's sex (female / male)"
+    `sex` IS AN `Insured sex`
+    @desc "Insurance branch: 4(1)(a) employee (7200d), 4(1)(b) self-employed (9000d), or 4(1)(c) civil servant (9000d)"
+    `branch` IS AN `Insurance branch`
+    @desc "Insured person's current age in completed years"
+    `age years` IS A NUMBER
+    @desc "Total reported old-age/disability/survivors premium days (before adding Art. 28(8) bonus)"
+    `total premium days` IS A NUMBER
+    @desc "Total insurance period in completed years"
+    `insurance period years` IS A NUMBER
+    @desc "Date the insured first entered social security (1999-09-08 or earlier for EYT; 2008-2015 for Temp. Art. 6 guard)"
+    `first insured date` IS A DATE
+    @desc "Date the Article 28(2)(a) 7200/9000-day condition was or will be completed (governs Art. 28(2) age schedule)"
+    `standard premium-day completion date` IS A DATE
+    @desc "Date the Article 28(3) 5400-day condition was or will be completed (governs Art. 28(3) +3 age schedule)"
+    `reduced 5400-day completion date` IS A DATE
+    @desc "Date the written pension claim is filed (2023-03-03 or later for Law No. 7438 EYT)"
+    `pension claim date` IS A DATE
+    @desc "Whether insured had pre-entry severe disability under Article 25(2) (Art. 28(4))"
+    `pre-entry severe disability` IS A BOOLEAN
+    @desc "Certified work-capacity loss percentage (40-59 for Art. 28(5); 0-100)"
+    `work capacity loss percent` IS A NUMBER
+    @desc "Years of continuous or alternating underground mining work (20+ for Art. 28(6) age 50)"
+    `underground mining years` IS A NUMBER
+    @desc "Whether certified as prematurely aged (Art. 28(7): age 55 and 5400 days)"
+    `premature aging certified` IS A BOOLEAN
+    @desc "Whether statutory job exit/declaration and written claim requirements are satisfied (Art. 28(9))"
+    `procedural claim requirements met` IS A BOOLEAN
+    @desc "Whether an Art. 4(1)(b) self-employed insured has unpaid social security or GSS premium debt (Art. 28(10))"
+    `has Art 4(1)(b) premium debt` IS A BOOLEAN
+    @desc "Whether insured is covered by 506 Temp. Art. 81(1)(B), 1479 Temp. Art. 10(2), 2925 Temp. Art. 2(1)(B), or 5434 Temp. Art. 205"
+    `covered by pre-1999 transitional statute` IS A BOOLEAN
+    @desc "Whether non-age insurance period and premium-day requirements of the transitional EYT provision are satisfied"
+    `EYT non-age conditions met` IS A BOOLEAN
+    @desc "Whether female insured has a severely disabled child needing constant care (Art. 28(8))"
+    `has severely disabled child` IS A BOOLEAN
+    @desc "Premium days accrued both after Law No. 5510 entry into force AND while child needed constant care (Art. 28(8) 1/4 credit)"
+    `qualifying post-2008 care-period premium days` IS A NUMBER
+GIVETH A `Pension eligibility summary`
+`check pension eligibility under Law 5510` `sex` `branch` `age years` `total premium days` `insurance period years` `first insured date` `standard premium-day completion date` `reduced 5400-day completion date` `pension claim date` `pre-entry severe disability` `work capacity loss percent` `underground mining years` `premature aging certified` `procedural claim requirements met` `has Art 4(1)(b) premium debt` `covered by pre-1999 transitional statute` `EYT non-age conditions met` `has severely disabled child` `qualifying post-2008 care-period premium days` MEANS
+    LET `care days invalid` BE
+            (`qualifying post-2008 care-period premium days` LESS THAN 0)
+            OR (`qualifying post-2008 care-period premium days` GREATER THAN `total premium days`)
+        `credit ans` BE
+            IF `care days invalid`
+            THEN `invalid negative days`
+            ELSE `Article 28(8): compute disabled-child premium and age credit` `sex` `has severely disabled child` `qualifying post-2008 care-period premium days`
+        `bonus days` BE
+            CONSIDER `credit ans`
+            WHEN `Article 28(8) one-quarter credit applies` d THEN d
+            OTHERWISE 0
+        `effective days` BE `total premium days` PLUS `bonus days`
+        -- Adding bonus days/360 to effective age is algebraically equivalent to deducting bonus days/360 from the statutory age threshold
+        `effective age` BE `age years` PLUS (`bonus days` DIVIDED BY 360)
+    IN `Pension eligibility summary` WITH
+        `article 28 assessment (incorporating Art. 28(8) credit)` IS
+            IF `care days invalid`
+            THEN `invalid input (negative value or work-capacity loss over 100%)`
+            ELSE `Article 28: assess old-age pension eligibility` (`Old-age pension facts` WITH
+                `sex` IS `sex`
+                `branch` IS `branch`
+                `age years` IS `effective age`
+                `total premium days` IS `effective days`
+                `insurance period years` IS `insurance period years`
+                `first insured date` IS `first insured date`
+                `standard premium-day completion date (Art. 28(2))` IS `standard premium-day completion date`
+                `reduced 5400-day completion date (Art. 28(3))` IS `reduced 5400-day completion date`
+                `has pre-entry severe disability (Art. 28(4))` IS `pre-entry severe disability`
+                `work capacity loss percent (Art. 28(5))` IS `work capacity loss percent`
+                `underground mining years (Art. 28(6))` IS `underground mining years`
+                `certified premature aging (Art. 28(7))` IS `premature aging certified`
+                `satisfied procedural exit and written claim (Art. 28(9))` IS `procedural claim requirements met`
+                `has outstanding Art. 4(1)(b) premium debt (Art. 28(10))` IS `has Art 4(1)(b) premium debt`)
+        `EYT assessment (Temp. Art. 95)` IS `Temporary Article 95: assess EYT age waiver` (`EYT facts` WITH
+            `first insured date` IS `first insured date`
+            `pension claim date` IS `pension claim date`
+            `covered by transitional pre-1999 statute (506/1479/2925/5434)` IS `covered by pre-1999 transitional statute`
+            `non-age insurance period and premium day conditions met` IS `EYT non-age conditions met`)
+        `disabled-child credit (Art. 28(8))` IS `credit ans`
