@@ -103,7 +103,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | 41(5) | 140-141 | deferred | The worker uses the free time within six months, in working time, without pay deduction. No rule: the questions take no dates for the free time. |
 | 41(6) | 142-143 | encoded | No overtime in health-limited work (Art. 63) and night work (Art. 69). Fork F4. |
 | 41(7) | 144 | encoded | The worker's consent is required. Fork F5. |
-| 41(8) | 145 | encoded | The 270-hour annual limit (the flag `within 270-hour annual cap`). |
+| 41(8) | 145 | encoded | The 270-hour annual limit (the flag `within 270-hour annual cap`). The flag compares the annual total entered with 270 and does not decide whether the hours between a contract shorter than 45 and 45 count towards it (see Limits). |
 | 41(9) | 146-147 | encoded | No overtime for underground mining outside Arts. 42 and 43, from 2014-09-11 (Law 6552 Art. 4). |
 | 41(10) | 148-151 | encoded | Underground mining under Arts. 42 and 43: at least +100% above the weekly threshold, 36 hours from 2015-01-01 and 37.5 hours from 2015-04-23 (Law 6552 Art. 145(a), Law 6645 Art. 34). |
 | 41(11) | 153-154 | out-of-scope | How overtime and extra hours are applied is shown in a regulation. Not deposited; it may bear on Fork F4. |
@@ -421,6 +421,13 @@ No Turkish lawyer has read this encoding.
 
 ## Limits
 
+- **The annual-cap flag and the hours between a contract shorter than 45 and 45.** The flag `within 270-hour annual cap` only compares the annual total that the user enters with 270, and does not decide whether the hours between a contract shorter than 45 and 45 count towards it.
+  Line 145 says *"Fazla çalışma süresinin toplamı bir yılda ikiyüzyetmiş saatten fazla olamaz"*, a cap on "fazla çalışma", which Art. 41 defines as work above 45 hours a week (lines 125-126), while lines 132-134 call the hours between a shorter contract and 45 "fazla sürelerle çalışma".
+  Read narrowly, line 145 caps only the hours above 45 and the hours between the contract and 45 do not count; read broadly, it caps all of them.
+  The deposited text does not say which.
+  The flag is the same in `overtime computation`, where the contributor's code already computed it for the hours up to 45, and in `overtime partly prohibited ...`, which carries it for the hours that the other reading of Art. 41(6) does not bar; the answer without consent for that reading carries no flag.
+  The answer with consent for the other reading of Art. 41(6) treats those hours as "fazla sürelerle çalışma", which sits with the narrow reading, and its flag does not subtract them: the input `annual overtime hours total` is described as the overtime hours worked during the year, and the flag compares whatever total is entered.
+  Decided by Claude 2026-12-22, pending Meng's review (assumed, not ruled): to compute the flag the same way in every answer that has it, and to leave the question to a Turkish lawyer (see "Before trusting this encoding", question 11).
 - **Article 20 before 2018.** The deposit holds the amending text of Law 7036 and not the paragraph it replaced, so the answer "pre-2018 direct court filing within 1 month" has no source in the deposit.
   It rests on the contributor's reading and on the dates of the amending law.
 - **Article 54.** It is not deposited and has not been read for this review; it may bear on how years of service count for leave (Fork F7).
@@ -466,4 +473,5 @@ The open questions for one:
 8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
 9. What did Art. 20(1) say before Law 7036?
 10. Whether a court would read Art. 17(3) so that an extension that binds only the employee is valid (Fork F3), as the contributor left open.
+11. Do the hours between a contract shorter than 45 and 45 ("fazla sürelerle çalışma", lines 132-134) count towards the 270 hours of Art. 41(8) (line 145, "fazla çalışma süresinin toplamı")? The flag `within 270-hour annual cap` only compares the annual total entered with 270 (see Limits).
 Severance pay (Art. 14 of Law No. 1475), just-cause dismissal (Arts. 24-26) and equalisation (Art. 63) are outside the encoding and would be needed before operational use.
