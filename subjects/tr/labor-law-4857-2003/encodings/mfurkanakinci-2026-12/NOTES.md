@@ -229,7 +229,7 @@ Each is checked against the deposit lines named.
 - **What the encoding does:** `How is my overtime calculated` keeps the default and, wherever the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar (the 5 at 46 hours) and the wording of the other reading.
   `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`).
   On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the free time of those 5 hours (5 x 75 = 375 minutes, Art. 41(4)), the annual-cap flag (Art. 41(8)) and the wording of the default reading, as `overtime computation` does for the hours it computes.
-  Without consent (Art. 41(7), see F5) the answer is `overtime partly prohibited ..., employee consent required (Article 41(7))`, with the hours barred, the hours not barred, the free time of the hours not barred, the annual-cap flag, the flag `consent missing` TRUE, a sentence naming the reading on pay that was applied (F5) and the wording of the default reading; at exactly 45 hours, where no hour is barred, the answer without consent is `employee consent required for Article 41 overtime` OF 5, 0, 375, TRUE, TRUE and the sentence.
+  Without consent (Art. 41(7), see F5) the answer is `overtime partly prohibited ..., employee consent required (Article 41(7))`, with the hours barred, the hours not barred, the free time of the hours not barred, the annual-cap flag, the flag `consent missing` TRUE, a sentence that applies the reading on pay (F5) to the hours not barred and says nothing about pay for the barred hours, and the wording of the default reading; at exactly 45 hours, where no hour is barred, the answer without consent is `employee consent required for Article 41 overtime` OF 5, 0, 375, TRUE, TRUE and the sentence.
   Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
   `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract, the other reading also at 47 hours and with and without consent, and both readings at 46 hours on a 45-hour contract.
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
@@ -249,6 +249,7 @@ Each is checked against the deposit lines named.
   No deposited paragraph supports it and no source for it is known; it is recorded because the text says only that consent must be obtained and is silent on pay.
 - **What the encoding did before this change:** the answer carried the hours and the flag `consent missing` and said nothing about pay.
 - **What the encoding does now:** both answers for overtime worked without consent, `employee consent required for Article 41 overtime` and `overtime partly prohibited ..., employee consent required (Article 41(7))`, carry the hours, their free time (75 minutes for each hour up to 45, 90 for each above), the annual-cap flag as in `overtime computation`, the flag `consent missing` and a sentence in the field `reading on pay` that says that the contributor's reading was applied and that the other was not.
+  In the answer that lists hours barred by Art. 41(6), on its other reading, the sentence speaks of the hours not barred only and says that nothing is said about pay for the barred hours, because the contributor's advice concerned consent and not the ban of Art. 41(6).
   The answer for a 45-hour contract, 50 hours worked and no consent is `employee consent required for Article 41 overtime` OF 0, 5, 450, TRUE, TRUE and the sentence; with consent it is `overtime computation` OF 0, 5, 450, TRUE.
   No money amount is computed.
   Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case without consent carries the same figures for those hours.
@@ -257,6 +258,7 @@ Each is checked against the deposit lines named.
 - **Decided by Claude 2026-12-22, pending Meng's review:** to take the contributor's reading as the default, on the advice and the decision (not read by us) named above, and to keep the other reading in this register.
   Decided by Claude 2026-12-22, pending Meng's review: the annual-cap flag is carried in the answers without consent, so that they differ from the answers with consent only in the flag `consent missing` and the sentence.
   Decided by Claude 2026-12-22, pending Meng's review: for the other reading of Art. 41(6), the answer without consent stays a separate answer, `overtime partly prohibited ..., employee consent required (Article 41(7))`, from the answer with consent, as it was before the contributor's advice.
+  Decided by Claude 2026-12-22, pending Meng's review: in the answer that lists barred hours, the sentence on pay is limited to the hours not barred, and says that nothing is said about pay for the barred hours.
 
 ### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
 - **Text:** Art. 17(2)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
@@ -277,25 +279,26 @@ Each is checked against the deposit lines named.
 - **Text:** Art. 17(2)(a) *"İşi altı aydan az sürmüş"* (less than six months) and (d) *"İşi üç yıldan fazla sürmüş"* (more than three years) (`src:14-21`); Art. 18(1) *"en az altı aylık kıdemi"* (at least six months) (`src:41-42`); Art. 53(4)(a)-(c) *"Bir yıldan beş yıla kadar (beş yıl dahil)"*, *"Beş yıldan fazla onbeş yıldan az"*, *"Onbeş yıl (dahil) ve daha fazla"* (`src:183-185`).
   The deposit says nothing about how a part-month or a part-year of service is counted.
 - **Reading taken for annual leave (the default; the contributor's):** only completed years of service count, on the date the right to the leave is earned, so a worker with 5 years and 6 months has 5 completed years and 14 days, and does not step up to 20 days during the sixth year.
-  The contributor advised this in their comment on pull request #119, 2026-12-22, citing Article 54 of the Law and Article 9 of the Annual Paid Leave Regulation (*Yıllık Ücretli İzin Yönetmeliği*); neither is deposited and we have not read either in the official text.
+  The contributor advised this in their comment on pull request #119, 2026-12-22, citing Article 54 of the Law and Article 9 of the Annual Paid Leave Regulation (*Yıllık Ücretli İzin Yönetmeliği*); neither is deposited.
   The deposited tiers, with "beş yıl dahil" (five years included) in the 14-day tier, are consistent with this reading and do not require it.
-  A check of public sources read the regulation only on a secondary copy, through a summarising tool; it says that the length of leave is determined by the service period on the date the worker earns the right (*"iznini hak ettiği tarihteki hizmet süresi"*).
-  The same check read Article 54 through a summarising tool on the official page; as read, Article 54 does not itself state that rule: it covers combining service across one employer's workplaces, carrying gaps forward, running each year from the date the previous right arose, and using each year's leave in the following year.
-  No source we read states the 5.5-year example; it is a reading of those texts.
+  What we have read: Article 9 of the regulation on a secondary copy, through a summarising tool, which gives the length of leave by the service period on the date the worker earns the right (*"iznini hak ettiği tarihteki hizmet süresi"*), and Article 54 of the Law through a summarising tool on the official page; we have read neither in the official text, and question 4 under "Before trusting this encoding" asks which paragraph settles the point.
 - **Other reading:** a part-year always counts, so that more than 5 and under 6 years is "more than five years" (20 days), and a part-month always counts, so that 36 months and 10 days is "more than three years" (8 weeks).
   What licenses it: the words "fazla" (more than) and "az" (less than) in the text above.
 - **What the encoding does:**
   The leave question takes the tier from the whole years entered (`FLOOR`): 5.5 and 5.99 years give 14 days, 6 gives 20, 14.99 gives 20 and 15 gives 26; a worker with 0.9 years is not yet eligible and one with 1 year is.
   Where counting the part-year would give another number of days, the answer is `minimum annual paid leave days, on the reading that only completed years of service count (Article 53(4))` with the days, the days if a part-year counted, and a sentence that names both readings.
   The two counts differ only for more than 5 and under 6 years, and then only where the age floor of 20 days (age 18 or under, 50 or over) or the underground addition does not hide the difference: at 5.5 years, age 30, the answer is 14 against 20; underground, 18 against 24; at age 50, 20 on either count, so the plain answer stays, and so it does underground at age 50 when the underground addition is applied after the age floor (Fork F2: 24 on either count).
+  The answer names the reading only when the part-year is entered: 5.5 gives the answer above, and 5, entered by a worker with 5 years and 6 months, gives the plain 14, because the answer cannot tell that 5 from the exact 5, for which both counts give 14.
   The description of `tenure years` says that only completed years count, that 5.5 gives 14 days, and that the answer names the reading when the part-year would change the days.
   The notice question's months input and the job-security question's months input are not changed: they compare the number entered exactly with the thresholds, so 36 months and 10 days entered as 36 gives 6 weeks, entered as 36.33 gives 8 ("üç yıldan fazla"); the `@desc` of each says so.
   The contributor's advice is about leave only, and Article 54 and the regulation concern leave.
-- **Before this change:** the description of `tenure years` told the user to enter a part-year as a decimal, so that 5.5 gave 20 days, and the answer did not name a reading.
+- **Before this change:** the contributor's description of `tenure years` said *completed* years of service including probation.
+  Our own review of 2026-12-22 had added to it the sentence "to count a part-year, enter it as a decimal, so 5.5 gives 20", with a test pinning 5.5 as 20 days, and the answer did not name a reading.
 - **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round the months.
-- **Considered and not done: a note in the notice answer at exactly 36 months.** The `@desc` of the input says how a fraction is entered and what each way gives.
+- **Considered and not done: a note in the notice answer at exactly 36 months, and in the leave answer at exactly 5 years.** The `@desc` of the input says how a fraction is entered and what each way gives.
   A note in the answer would fire for every worker who enters exactly 36, including a worker with exactly three years, for whom 6 weeks is right on the words of Art. 17(2)(c) ("üç yıla kadar"), because the answer cannot tell an exact 36 from a truncated 36.33.
   It would also need a new constructor in the notice answer and edits to the contributor's tests at exactly 36 months.
+  The same holds for leave at exactly 5 years: a note would fire for a worker with exactly 5 years, for whom 14 days is right on either count, because the answer cannot tell an exact 5 from the 5 entered by a worker with 5 years and 6 months.
 - **Decided by Claude 2026-12-22, pending Meng's review:** to take the contributor's reading for leave, on the advice named above, whose texts we have not read in the official form; to keep the other reading in this register; and to carry the other reading's figure in the answer and not to make it selectable by an input, because an input would change the exported question's signature.
   `tr-4857-tests-review.l4` pins the behaviour at 5.5, 5.99, 1.5, 14.5, 14.99 and 15.5 years, with the age floor and the underground addition, and the notice and job-security behaviour at 5.9, 36.33 and 5.9 months.
 
@@ -314,7 +317,7 @@ Each is checked against the deposit lines named.
 - **The contributor's advice:** in their comment on pull request #119, 2026-12-22, they advised that the default is supported by a decision of the 9th Civil Chamber of the Court of Cassation (E. 2017/4155, K. 2017/6723) on the bad-faith indemnity for employer representatives outside job security; decision not read by us.
   A search of public sources did not find it.
   Nothing in the encoding changed for this: the default was already this reading, and the answer still does not name its reading.
-- **Not known:** which reading Turkish courts take; neither the deposit nor this review says, and the contributor's decision is unread.
+- **Not known:** which reading Turkish courts take; neither the deposit nor this review says, and we have not read the decision the contributor cites.
 
 ### Fork F9 — Article 71(5): is a pre-school child capped at 2 hours and 10 hours all year, or only in the education period? (added on review, 2026-12-22)
 - **Text:** Art. 71(5), first sentence: *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
@@ -356,7 +359,7 @@ Each is checked against the deposit lines named.
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 147 assertions satisfied (71 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 149 assertions satisfied (73 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
 - `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
@@ -442,7 +445,7 @@ The contributor commented on the points listed here; nobody has reviewed the enc
    With consent the answer now carries the free time of those hours (5 x 75 = 375 minutes, `src:137-139`) and the annual-cap flag (`src:145`), as the 45-hour answer does; without consent it carries the same figures in a separate answer, with the consent flag and a sentence on pay (changed again on the contributor's advice: entry 3 and Fork F5).
    Tests were added first for both cases.
 
-The contributor also advised on three readings in the same comment; entries 3 to 5 say what we changed or recorded for each.
+The contributor also advised on three readings in the same comment; entries 3 to 5 say what we changed or recorded for each, and entries 6 and 7 are open work that is not built.
 
 3. *Overtime worked without consent is still payable (Fork F5).*
    The contributor advised in their comment on pull request #119, 2026-12-22, that lack of prior consent does not leave pay open, citing Article 102(c) and a General Assembly decision of the Court of Cassation (30.10.2013, K. 2013/1502); decision not read by us.
@@ -451,12 +454,16 @@ The contributor also advised on three readings in the same comment; entries 3 to
    Tests were added first.
 4. *Annual leave counts only completed years of service (Fork F7).*
    The contributor advised in their comment on pull request #119, 2026-12-22, that entering 5.5 years to get 20 days can mislead, because the length of leave is fixed by the completed years of service on the date the right is earned, citing Article 54 of the Law and Article 9 of the Annual Paid Leave Regulation; we have not read either in the official text.
-   The description of `tenure years` told the user to enter 5.5 to get 20 days, and a test pinned 5.5 as 20 days.
-   The description no longer says that, 5.5 years gives 14 days, the answer says which reading it applied wherever counting the part-year would give another number of days, and the other reading stays in the register.
+   Our own review of 2026-12-22 had added to the description of `tenure years` the sentence "to count a part-year, enter it as a decimal, so 5.5 gives 20", with a test pinning 5.5 as 20 days; the contributor's own description said *completed* years of service.
+   The description no longer says that, 5.5 years gives 14 days, the answer says which reading it applied where the part-year is entered and would give another number of days, and the other reading stays in the register.
    Tests were added first.
 5. *Article 17(6) and employer representatives excluded by Article 18(5) (Fork F8).*
    The contributor advised in their comment on pull request #119, 2026-12-22, that the default of F8 is supported by a decision of the 9th Civil Chamber of the Court of Cassation (E. 2017/4155, K. 2017/6723); decision not read by us.
    Only the register changed: it records the source, and question 5 under "Before trusting this encoding" asks where the decision can be read; no answer, input or test changed.
+6. *Daily hours of night work (open work, not built).*
+   The contributor pointed out in their comment on pull request #119, 2026-12-22, that both weekly readings of Art. 41(6) leave out a daily limit: under Art. 69(3) and case law of the Court of Cassation, neither deposited and the case law not read by us, night work above 7.5 hours a day is overtime even where the week stays at or under 45 hours, and the encoding takes no daily hours as input.
+7. *Part-time workers (open work, not built).*
+   The contributor pointed out in their comment on pull request #119, 2026-12-22, that Article 8 of the overtime regulation (*Fazla Çalışma Yönetmeliği*, not deposited) separately bars the hours between a contract shorter than 45 and 45 (*fazla sürelerle çalışma*) for part-time workers, and the encoding has no input for part-time work.
 
 ## Limits
 
@@ -469,7 +476,7 @@ The contributor also advised on three readings in the same comment; entries 3 to
   Decided by Claude 2026-12-22, pending Meng's review (assumed, not ruled): to compute the flag the same way in every answer that has it, and to leave the question to a Turkish lawyer (see "Before trusting this encoding", question 11).
 - **Article 20 before 2018.** The deposit holds the amending text of Law 7036 and not the paragraph it replaced, so the answer "pre-2018 direct court filing within 1 month" has no source in the deposit.
   It rests on the contributor's reading and on the dates of the amending law.
-- **Article 54 of the Law and Article 9 of the Annual Paid Leave Regulation.** Neither is deposited, and we have read neither in the official text: the regulation only on a secondary copy and Article 54 through a summarising tool (Fork F7).
+- **Article 102(c) and Article 54 of the Law, and Article 9 of the Annual Paid Leave Regulation.** None is deposited, and we have read none of them in the official text: the regulation on a secondary copy, and Articles 54 and 102(c) through a summarising tool on the official page (Forks F5 and F7).
 - **The Article 20 question** takes a filing date, not a notice date, and returns a label, not a deadline: "What deadline" is asked and no date is computed.
 - **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
 - **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
