@@ -76,8 +76,8 @@ What changed so that `main` reads it (no rule, test or expected outcome changed)
 **Measured on 2026-12-20.**
 On `unstable`, all 810 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day.
 On `main` build 119, `check.sh` gives the same counts as `unstable` for every module, and 11 traces end differently, 7 in `pakt-testy.l4` and 4 in `tests-independent.l4`: each is a notice given after the timely window, where `unstable` refuses (fork 1) or, with an assessment, is fulfilled, and `main` leaves the duty open.
-All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
-From build 121 `main` starts that duty on the missed day too, and these traces end as they do on `unstable`.
+All of them pass through a `LEST` that starts a new duty. Build 119 starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That was a difference in `main`, not in the encoding.
+From build 121 `main` starts that duty on the missed day, as `unstable` does, and these traces end the same on both.
 
 The host's `~/.local/share/jl4/libraries` holds older copies of `prelude` and `daydate`, so every run prints an "Import Resolution" warning; the embedded library is the one chosen.
 

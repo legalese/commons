@@ -212,8 +212,8 @@ and insurer licensing; coal miners; injuries before 21 October 2019 under Regula
   provisional acceptance.
 - s 38(4): the last 52 weeks are 364 days; "at least once every 2 years" is 730 days on the rule's clock and the same
   date 2 years later in the date question.
-- s 261 on the regulative clock: the late-claim rule starts at the first event after the 6 months, so the trace's
-  3-year limit can run a day or so long; the date questions are exact.
+- s 261 on the regulative clock: the late-claim rule counts from the last day of the 6 months, so its 3-year limit
+  falls on the same day as in the date questions.
 - s 59A(1)-(2): where s 59A(2) states no compensation period (a degree assessed at more than 20% for a worker who is not
   one with high needs, which only contradictory facts can give: finding 16), none can expire, so treatment on any day
   is paid for; the period question says so explicitly.
