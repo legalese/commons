@@ -217,7 +217,8 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** the increase is judged by Art. 109(4)'s own conditions, whatever the waiver.
   The words for it: Art. 109(4) states three conditions (only part of the claim sued for, once, up to the end of the investigation) and names no exception for a waiver under Art. 109(3); on those words the increase is open whenever the three hold.
 - **Where they differ:** waiver TRUE, increase requested on or after 31 July 2026, investigation open, no earlier increase: the default gives the waiver answer; the other reading gives the increase answer.
-- **What the answer says:** in exactly that case the answer is `admissible with express waiver of remaining portion (Art. 109(3)); Art. 109(4) increase treated as closed by the waiver` OF "Art. 109(4) is judged by its own conditions whatever the waiver, so the one-time increase would be open (NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
+- **What the answer says:** in exactly that case the answer is `admissible with express waiver of remaining portion (Art. 109(3)); Art. 109(4) increase treated as closed by the waiver` OF "Art. 109(4) is judged by its own conditions whatever the waiver, so the one-time increase would be open (NOTES.md, Fork F2)".
+  In a suit filed before 31 July 2026, where Fork F1 applies as well, the text ends instead "(NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
   Where Art. 109(4) would be closed in any case (a request before 31 July 2026, an increase already used, an investigation that has ended) the readings agree and the answer is the plain `admissible with express waiver of remaining portion (Art. 109(3))`.
   The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
 
@@ -425,6 +426,14 @@ A change that belongs to a choice of ours is labelled as one.
    Written by the contributor's first commit (`d38515601`).
    The contributor pointed it out.
    The answers for a fraction changed (0.5 from permitted, 1.5 and 2.5 from barred); no answer for a whole number changed.
+5. **The sentence about Fork F1 at the end of the other reading in the waiver answer (`tr-6100-rules.l4`).**
+   Said: the text of the other reading ended "in a suit filed before 31 July 2026 Fork F1 applies as well" in every case where the answer names it, including a suit filed on 1 August 2026, where Fork F1 does not apply.
+   Says now: the sentence is added only where the suit was filed before 31 July 2026; for a suit filed on or after that day the text ends "(NOTES.md, Fork F2)".
+   The text has two forms, in two named values, and the rule chooses by the filing date (the same date test as the answer of Fork F1).
+   Two assertions are new, for a suit filed on 30 July 2026 (with the sentence) and on 31 July 2026 (without it); the expected values of three assertions changed in their text, which they now spell out: `tr-6100-tests.l4` line 28 (the contributor's) and `tr-6100-tests-review.l4` lines 36 and 38.
+   Written by a review commit (`657e03598`).
+   The contributor did not point it out.
+   The answer's constructor is the same; only the text of its `other reading` changed, for a suit filed on or after 31 July 2026.
 
 ## Limits
 
