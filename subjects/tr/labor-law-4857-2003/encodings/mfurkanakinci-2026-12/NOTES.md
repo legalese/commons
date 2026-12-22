@@ -298,8 +298,11 @@ Each is checked against the deposit lines named.
 - **Other reading:** "eğitim dönemindeki" (in the education period) qualifies both groups, so the 2 and 10 cap applies to a pre-school child only in the education period, and in the periods when the school is closed the second sentence applies and the hours may not exceed the fourth paragraph's figures (for a child under 14 doing art, culture or advertising work, 5 and 30).
   What licenses it: the sentence has one "eğitim dönemindeki", and the next sentence of the same paragraph gives the school holidays a rule of their own.
   The amendment bears on this too: before Law 6645 the sentence began "Okula devam eden çocukların eğitim dönemindeki" (the consolidated words with the inserted ones taken out), and the law put "Okul öncesi çocuklar ile" in front of them; the deposit does not say whether the legislator meant the qualifier "eğitim dönemindeki" to reach the group that was added.
-- **What the encoding does:** 2 and 10 all year for a pre-school child; the `@desc` of the pre-school input now states the default and the other reading.
-  The answer is not changed, because it has no field for wording.
+- **What the encoding does:** 2 and 10 all year for a pre-school child.
+  The readings differ only for a child under 14 who is pre-school, in art, culture or advertising work with a written contract and permit, when the school is closed; there the answer is `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, the figures of the other reading (5, 30) and a sentence that names it.
+  In the education period, and for a schoolchild in the holidays (5 and 30 on either reading), the answer is the plain `permitted with limits`.
+  The `@desc` of the pre-school input states the default and the other reading.
+  One contributor test is edited, with only its expected answer changed: the 4-year-old pre-school child in art with a permit and school closed, in the Art. 71 section of `tr-4857-tests.l4`, which expected `permitted with limits` 2 10.
   `tr-4857-tests-review.l4` pins the default in term and in the holidays, and the 5 and 30 figure for a schoolchild in the holidays.
 - **Not known:** how the deposited text's "okul öncesi" is applied in practice, and whether a pre-school child is within Art. 71(1) at all.
   The deposit and this review do not say.
@@ -385,6 +388,10 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    Old: `indefinite-term`, 18 months, no contractual notice: `statutory notice weeks` 4.
    New: `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` OF 4, 6 and a sentence naming the other reading; with a contractual notice of 6 weeks or more the plain `statutory notice weeks` stays, because both readings give the same figure.
    Contributor's test edited: the 18-month assertion in `tr-4857-tests.l4`, expected answer only.
+13. *Fork F9: an answer for a pre-school child in the school holidays that names the reading* (second round).
+   Old: a 4-year-old pre-school child in art with a written contract and permit, school closed: `permitted with limits` 2 10, with nothing to show that the figure depends on a reading.
+   New: `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, 5, 30 and a sentence naming the other reading; in term, and for a schoolchild, the plain `permitted with limits` stays.
+   Contributor's test edited: the pre-school assertion in the Art. 71 section of `tr-4857-tests.l4`, expected answer only; one of ours has the same new expectation.
 
 ## Limits
 
