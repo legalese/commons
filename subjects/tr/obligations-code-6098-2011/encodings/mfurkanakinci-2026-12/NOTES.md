@@ -95,7 +95,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 445(1) | TR 62 | encoded | The ban may not contain limits that are unsuitable in place ("yer"), time ("zaman") and kind of work ("işlerin türü") so as to endanger the employee's economic future unfairly, and may not last more than two years unless special circumstances. Three inputs carry the first part: place (`geographic scope reasonable`), kind of work (`business type scope reasonable`) and economic future (`does not unfairly endanger economic future`); none asks whether the limit in time is unsuitable, so time is reached only through the economic-future input and the two-year cap (a duration input and a special-circumstances input). Over two years without special circumstances answers `duration exceeds 2-year cap without special circumstances (Article 445)`. |
-| 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. See Limits for the wording of the labels. |
+| 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. The answer `valid non-compete clause` does not name it, and the `@desc` of `agreed duration years` says so. See Limits for the wording of the labels. |
 
 ### Temporary Arts. 1 and 2 — The 25% cap
 
@@ -255,6 +255,16 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Pointed out by the contributor: yes (their point 5: the guard runs before the foreign-currency branch).
    The exported question has the same inputs; 14 assertions were added to `tr-6098-tests-review.l4`, of which 5 failed before the change; no existing assertion changed.
 
+2. **The answer `valid non-compete clause` did not say that the judge may still limit a ban of two years or less.**
+   Old: the `@desc` of the input `agreed duration years` read "Agreed duration of the non-compete in years."; the Limits named the judge's power as missing from the label of the duration answer only, and the coverage row for Art. 445(2) said that the answers for an excessive limit name it in their label.
+   New: the `@desc` says that `valid non-compete clause` does not say that the judge may limit the ban under Art. 445(2), and that a ban of two years or less is not for that reason out of the judge's reach; the Limits and the coverage row say the same.
+   No answer, assertion or signature changed, and no test was needed.
+   The words that decide it: Art. 445(1), TR 62 ("yer, zaman ve işlerin türü bakımından uygun olmayan sınırlamalar": limits unsuitable in place, time and kind of work) and Art. 445(2), TR 63 ("kapsamı veya süresi bakımından sınırlayabilir": may limit in scope or duration).
+   The choice of route is decided by Claude 2026-12-22, pending Meng's review: the note is in the input's description and in NOTES, not in the answer.
+   A new answer for a short ban, or a note carried by `valid non-compete clause`, would change the answers that the contributor's assertions at `tr-6098-tests.l4` lines 53 and 55 expect (2 years, and 3 years with special circumstances: the plain `valid non-compete clause`), and the judge's power in TR 63 is not tied to the length of the ban.
+   Who wrote it: the answer and the `@desc` were in the contributor's first commit (`303303fd6`); the Limits entry and the coverage row, which named the gap for the other labels only, are Commons' notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 4: a ban shorter than two years can also be excessive in duration, and the judge may limit it under Art. 445(2)).
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
@@ -264,6 +274,8 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
 - **The label of an excessive limit** (`excessive non-compete limitation (subject to judicial reduction or invalidity under Article 445)`) says "invalidity"; Art. 445(2) in the deposit says only that the judge may limit the ban ("sınırlayabilir", TR 63).
   The duration answer (`duration exceeds 2-year cap without special circumstances (Article 445)`) does not name the judge's power, though the other three do.
   Neither label was changed on review.
+  The answer `valid non-compete clause` does not name the judge's power either, and it is given for a ban of two years or less and for a longer ban with special circumstances: Article 445(1) bars limits unsuitable in time as well as a duration over two years (TR 62), and Article 445(2) lets the judge limit an excessive ban in scope or duration (TR 63), so a ban of two years or less can also be limited.
+  The `@desc` of `agreed duration years` in the seat now says this; the answer is unchanged (see "Corrected after the contributor's second comment", item 2).
 - **Arts. 88 and 120 take the statutory rate from the caller** and cannot be asked when no rate is agreed (coverage rows 88(1), 120(1), 120(3)).
 - **Commercial dealings.** The questions say "non-commercial contract" for interest; the Commercial Code is not deposited and the claim was not checked.
 - **Law 1567 and Art. 138** are reserved in the answers and not deposited; the encoding does not say what they allow.
