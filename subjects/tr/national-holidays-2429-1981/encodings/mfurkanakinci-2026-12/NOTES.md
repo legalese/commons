@@ -8,10 +8,10 @@ A reading of Turkish law in this file is a question for a Turkish lawyer, not a 
 ## Scope
 
 This encoding answers two questions of a worker, a citizen or a business, from `../../registers/source-bundle/tr-2429-tr.txt` (Law No. 2429, *Ulusal Bayram ve Genel Tatiller Hakkında Kanun*, accepted 1981-03-17, Official Gazette 1981-03-19) and `../../registers/source-bundle/tr-2429-historical-tr.txt`.
-What a calendar date is under Articles 1 and 2: the National Holiday of 29 October, with its eve from 13:00 on 28 October (Article 1); the official holidays of Article 2(A); the Ramazan and Kurban Bayramı days and eves of Article 2(B), whose dates the caller supplies; the general holidays of Article 2(C), with 1 May from Law No. 5892 (2009-04-27) and 15 July from Law No. 6752 (2016-10-29); the Saturday after a Friday holiday (Article 2(D), second sentence); and Sunday as the weekly rest day (Article 3(A)).
+What a calendar date is under Articles 1 and 2: the National Holiday of 29 October, with its eve from 13:00 on 28 October (Article 1); the official holidays of Article 2(A); the Ramazan and Kurban Bayramı days and eves of Article 2(B), whose dates the caller supplies; the general holidays of Article 2(C), with 1 May from Law No. 5892 (2009-04-27) and 15 July from Law No. 6752 (2016-10-29); the Saturday after a Friday holiday (Article 2(D), second sentence); Sunday as the weekly rest day (Article 3(A)); and an ordinary Saturday, on which the weekly rest begins at 13:00 at the latest (Article 3(A), second sentence).
 The fourth sentence of Article 2(D) ("29 Ekim günü özel işyerlerinin kapanması zorunludur") appears only as the name of the answer for 29 October.
 What the weekly rest rule is on a date: Sunday (Article 3(A)), with Article 3(C) for an essential food or clothing shop given as a note on that answer and Law No. 7033's repeal of Law No. 394 (2017-07-01) as its date.
-Not encoded: the first and third sentences of Article 2(D) (which offices close, the saving of the special laws of bodies that must work continuously); the second sentence of Article 1 (State ceremonies); the check of a given rest period against the 35 hours of Article 3(A); Article 3(B) (the weekly rest provisions of other laws are saved); the dates of Ramazan and Kurban Bayramı, which are inputs.
+Not encoded: the first and third sentences of Article 2(D) (which offices close, the saving of the special laws of bodies that must work continuously); the second sentence of Article 1 (State ceremonies); the check of a given rest period against the 35 hours of Article 3(A); Article 3(B) (the weekly rest provisions of other laws are saved; the Sunday and Saturday answers of the date question name it and do not apply it); the dates of Ramazan and Kurban Bayramı, which are inputs.
 The coverage table has the row for each paragraph.
 The deposit holds only the articles it holds, and nothing outside it has been read for this encoding.
 
@@ -38,6 +38,7 @@ The text of Articles 2 and 3 before these amendments is not deposited, and neith
 - **Republic Day (Article 1; Article 2(D), last sentence):** the sole National Holiday (*Ulusal Bayram*) is 29 October; it starts on 28 October at 13:00, so the answer for 29 October carries 1.5 days and the answer for 28 October the start hour 13. Private workplaces must close on 29 October, which is the name of that answer.
 - **Hijri lunar religious holidays (Article 2(B)):** Ramazan Bayramı (3.5 days from 13:00 on the eve) and Kurban Bayramı (4.5 days from 13:00 on the eve) follow the lunar calendar announced annually by the Presidency of Religious Affairs; the caller gives the status of the date (eve, full day, or none). See fork F3.
 - **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word.
+- **An ordinary Saturday (Article 3(A), second sentence):** a Saturday that no other arm answers is not "a regular working day": Article 3(A) says the weekly rest, of at least 35 hours, "Cumartesi günü en geç saat 13.00'ten itibaren başlar" (lines 34-35). The date question takes a date and no hour, so the answer states the rule for both sides of 13:00: not a public holiday under Articles 1-2, the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier. The words of 3(A) name no class of persons or workplaces to which it is limited. Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39), none of which is deposited, so the answers say that the saving is not applied and the fact cannot be asked for (open question Q5).
 - **Weekly rest (Article 3):** every answer says Sunday, with 35 hours at least starting no later than 13:00 on Saturday. For an essential food or clothing shop the answer adds the Article 3(C) note.
 
 ## Coverage table
@@ -67,8 +68,9 @@ The deposit holds only the articles it holds; the table has a row for each parag
 | Art. 2(D), sentence 2: when a holiday ends on Friday evening, the whole following Saturday is a holiday | 26-27 | encoded | `the date preceding`, `a day named in Articles 1-2 ends on the evening of`, and the two Saturday answers (decisions R2 and R3; forks F1, F2, F3) |
 | Art. 2(D), sentence 3: the special laws of bodies that must work continuously are saved | 28-29 | out-of-scope | A saving clause that names no body and no law; the special laws it saves are not deposited, so the encoding cannot say which bodies are saved or what their laws provide. The question's description says the saving is not applied. |
 | Art. 2(D), sentence 4: private workplaces must close on 29 October | 30 | encoded | Only as the name of the 29 October answer. No input says whether a workplace is private, and nothing says who must close on another day (fork F1). |
-| Art. 3(A), sentence 1: the weekly rest is Sunday | 34 | encoded | `Sunday weekly rest day (Article 3(A)); ...` in the date question and `weekly rest is Sunday (...)` in the weekly rest question |
-| Art. 3(A), sentence 2: at least 35 hours, starting on Saturday at 13:00 at the latest | 34-35 | deferred | The words are in the answer, but no input takes a rest period, so the encoding cannot say that a rest of 34 hours, or one starting at 14:00 on Saturday, falls short. The date question does not answer Saturday afternoon (open question Q5). |
+| Art. 3(A), sentence 1: the weekly rest is Sunday | 34 | encoded | `Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; ...` in the date question and `weekly rest is Sunday (...)` in the weekly rest question |
+| Art. 3(A), sentence 2, start: the weekly rest begins on Saturday at 13:00 at the latest | 34-35 | encoded | the answer for an ordinary Saturday (`Saturday: not a public holiday under Articles 1-2; the weekly rest ... begins at 13:00 at the latest ...`) and the words of the weekly rest answers; no input takes an hour, so both sides of 13:00 get the one answer (open question Q5) |
+| Art. 3(A), sentence 2, length: at least 35 hours | 34-35 | deferred | The words are in the answers, but no input takes a rest period, so the encoding cannot say that a rest of 34 hours, or one starting at 14:00 on Saturday, falls short. |
 | Art. 3(B): the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws are saved | 37-39 | out-of-scope | A saving clause for other laws' rules, none of which is deposited, so the encoding cannot say where they displace Article 3(A). The answer is the rule of this Law only, and the question's description says so. |
 | Art. 3(C): the Saturday provisions of the Weekly Rest Law (No. 394) do not apply to shops where essential needs such as food, drink and clothing are bought | 40-42 | encoded | As a note on the Sunday answer for a shop: `essential food or clothing shop: Article 3(C) lifts only the Saturday provisions of Law No. 394, ...` and, from 2017-07-01, the "obsolete" note (decision R4; open question Q7) |
 
@@ -128,7 +130,7 @@ F4 and F5 are recorded only: naming them in the answers would change the contrib
 Each is decided by Claude 2026-12-22, pending Meng's review.
 
 - **R1. A Sunday that Articles 1-2 name keeps the holiday answer.**
-  The Sunday answer ("Sunday weekly rest day (Article 3(A)); not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
+  The Sunday answer ("Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
   The answer for 1 January 2023, a Sunday, is still New Year's Day; it does not add that Sunday is the weekly rest day.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
@@ -159,8 +161,9 @@ The date question, by the first arm that applies (the order is the code's):
 | a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws | Saturday bridge holiday | Art. 2(D) sentence 2 |
 | a Saturday, with the third input TRUE and no such Friday | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
 | any other date, with the third input TRUE | invalid bridge claim | |
-| a Sunday | Sunday weekly rest day; not a public holiday under Articles 1-2 | Art. 3(A) |
-| any other date | "regular working day (not a statutory holiday under Articles 1-2)" | |
+| a Sunday | Sunday weekly rest day, subject to the laws that Article 3(B) saves; not a public holiday under Articles 1-2 | Art. 3(A), (B) |
+| a Saturday | Saturday: not a public holiday under Articles 1-2; the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier; subject to the laws that Article 3(B) saves | Art. 3(A), (B) |
+| any other date, a weekday from Monday to Friday | "regular working day (not a statutory holiday under Articles 1-2)" | |
 
 The weekly rest question:
 
@@ -187,7 +190,7 @@ The calls of the 29 new assertions were also evaluated with `#EVAL` on all three
 - **Q2.** F2: do the religious holidays belong to the days whose Friday end gives a holiday Saturday?
 - **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
-- **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00). The date question answers an ordinary Saturday "regular working day (not a statutory holiday under Articles 1-2)"; is that right for the afternoon? Not changed.
+- **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
 - **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
 - **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
@@ -230,6 +233,12 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Two of the review's own tests changed their expected constructor; no contributor test is touched; the verdicts of all other answers are unchanged.
 6. `say in two test comments that the Bayram dates are the caller's word, not a checked calendar`, and this item of the list.
    Comments only; no answer and no assertion changes.
+7. `answer an ordinary Saturday with the weekly rest rule, not as a regular working day (Article 3(A))` (round 2).
+   Old: Saturday 7 November 2026, 2 March 2024 and 31 October 2020, third input FALSE: "regular working day (not a statutory holiday under Articles 1-2)".
+   New: "Saturday: not a public holiday under Articles 1-2; the weekly rest of at least 35 hours begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves".
+   The Sunday answer gets the same Article 3(B) clause.
+   No test on either side of 13:00 itself: the question takes no hour, so one answer covers both.
+   This item, the scope sentence, the coverage rows, R1, the answer table and open question Q5 are this commit's `NOTES.md` changes.
 
 ## Before trusting this encoding
 
