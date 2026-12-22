@@ -11,7 +11,8 @@ This encoding answers three questions of the person to whom the law is applied, 
 Which sentence range or cap applies to a person under 18 (and to a deaf-mute person under 21): Articles 31(1)-(4) and 33(1), as Article 33(1) is applied to the ages of Article 31 only.
 Whether a short-term prison sentence must or may be converted: Article 49(2) and Articles 50(1) (only that a short-term sentence may be converted: not the choice among its six alternatives), 50(2), 50(3) and 50(4).
 Whether a prison sentence may be suspended, and the supervision period: Articles 51(1) and 51(3).
-The dates covered are offence dates from 8 July 2005; an earlier offence date is answered "not covered".
+Only the Article 31 question takes an offence date: it covers offence dates from 8 July 2005 and answers an earlier offence date "not covered".
+The Article 50 and Article 51 questions take no offence date and answer on the text of those articles as deposited.
 Not encoded: Articles 49(1), 50(1)(b)-(f), 50(5)-(7) and 51(2), 51(4)-(8) (see the coverage table); special-part offence definitions, cumulative sentencing, and parole and execution (Law No. 5275).
 
 ## Seat
@@ -228,6 +229,17 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
 13. `tell the person that a year is 365 days and that Article 33 is not applied to the age limits of Articles 50 and 51`.
     Descriptions only, and fork F6 in the register; no answer changes.
 14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
+
+## Pointed out by the contributor
+
+The contributor, who describes themselves as a faculty member in IT law at Boğaziçi University, pointed out the slips below in a comment on pull request #124 on 2026-12-22.
+No Turkish lawyer has read this encoding or these notes; the entries below record two slips in our own files and what we changed, and nothing more.
+
+- **Which questions take an offence date.**
+  The Scope paragraph of this file and the `scope` field of `encoding.json` said that the encoding covers offence dates from 8 July 2005, which read as if every question took an offence date.
+  Only the Article 31 question does; the Article 50 and Article 51 questions take none.
+  Both sentences now say so.
+  The `versions_encoded` field of `encoding.json`, which had the same wording, was changed with them.
 
 ## Before trusting this encoding
 
