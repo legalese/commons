@@ -33,6 +33,14 @@ Out of scope: cross-border data transfers (Art. 9), erasure/anonymization regula
 - **Reading B (`textual reading: valid explicit consent suffices alongside statutory basis`):** Literal reading of Art. 5(1)–(2) does not expressly prohibit redundant consent if genuinely free, informed, and specific.
 - **Discriminating test:** `tr-6698-tests.l4` asserts `FALSE` under Reading A and `TRUE` under Reading B when Art. 5(2)(c) contract necessity holds alongside valid consent.
 
+### Fork F3 — Before 1 June 2024, "provided by law" with or without the word "expressly" (added on review)
+- **Texts:** the present Art. 6(3)(b) reads "Kanunlarda açıkça öngörülmesi" (`src:47`); the original Art. 6(3) reads, for data other than health and sexual life, "kanunlarda öngörülen hâllerde" (`tr-6698-historical-tr.txt:4`), without "açıkça". For health and sexual life the original has no "provided by law" ground at all, only the public-health and secrecy purposes (`tr-6698-historical-tr.txt:4`).
+- **Reading A (taken; the contributor's):** one input, `provided by law`, asks the present, "expressly" question for both periods. Both texts speak of what laws provide for ("öngörülmesi", "öngörülen"), and one input treats them as one question. A case that a law provides for without saying so expressly is answered `unlawful: valid legal basis missing` for a date before 2024-06-01.
+- **Reading B (not taken):** the original has no "açıkça", the present text has it, so the two periods ask different questions and the earlier one is the looser. On that reading the same case is lawful before 2024-06-01 and the input is answered TRUE for any case a law provides for.
+- **Where the readings give different answers:** only for non-health special-category data, before 2024-06-01, when a law provides for the processing without saying so expressly.
+- **How the encoding shows it (shape decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** there is no reading selector; adding an input would change the signature of the question. The `@desc` of `provided by law` in `tr-6698-seat.l4` states the default and what to answer on Reading B; the lawful answer for this ground names the reading it applied and the other one. The `unlawful: valid legal basis missing` answer cannot carry such text (the constructor has no field for it), so a user on Reading A who is told "unlawful" is told nothing of Reading B except through the question's `@desc`. Both readings are tested in `tr-6698-tests-review.l4`.
+- **Not decided here:** which reading Turkish law takes. No Turkish lawyer has read this.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 38 assertions satisfied, 0 failed, 0 refused, identical on `main`.
