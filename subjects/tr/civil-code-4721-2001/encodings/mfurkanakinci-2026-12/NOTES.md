@@ -76,11 +76,11 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 497(1) | 21-22 | encoded in part; deferred in part | First sentence (who inherits: with no descendants, parents or their descendants, the grandparents): the option `third parentela (grandparents or their children survive)`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506), and the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` for a family with no grandparent and no child of a grandparent, in which, with no spouse, the relatives have the whole estate. Second sentence ("Bunlar, eşit olarak mirasçıdırlar", line 22: they inherit in equal parts): deferred, for the reason given at 497(2): the questions give the class as a total, so no grandparent's own share is computed. |
+| 497(1) | 21-22 | encoded in part; deferred in part | First sentence (who inherits: with no descendants, parents or their descendants, the grandparents): the option `third parentela (grandparents or their children survive)`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506), and the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` for a family with no grandparent and no child of a grandparent, in which, with no spouse, the relatives have the whole estate and, with a spouse, the spouse has it (Article 499, last words of item 3). Second sentence ("Bunlar, eşit olarak mirasçıdırlar", line 22: they inherit in equal parts): deferred, for the reason given at 497(2): the questions give the class as a total, so no grandparent's own share is computed. |
 | 497(2) | 23-24 | encoded in part; deferred in part | A dead grandparent's place is taken by their descendants at every degree. Encoded as to who inherits: the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` is the family in which only such descendants are left. Their individual shares are deferred: the questions give the third parentela as a total, and a grandparent or a cousin has no reserved share, so no answer needs them. |
 | 497(3) | 25-26 | deferred | A grandparent on one side dies without descendants: the share goes to the same side. Same reason as 497(2). |
 | 497(4) | 27-28 | deferred | Both on one side die without descendants: everything goes to the other side. Same reason as 497(2). |
-| 497(5) | 29-32 | deferred | With a surviving spouse a dead grandparent's share goes to their child, else to the grandparent on that side, else to the other side. Same reason as 497(2); the spouse's total is Article 499(3). |
+| 497(5) | 29-32 | encoded in part; deferred in part | With a surviving spouse a dead grandparent's share goes to their child, else to the grandparent on that side, else to the other side. Encoded in its effect on the spouse's share: a cousin is not named, so a cousin takes nothing where a spouse survives, and where only cousins survive the spouse has everything (the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)`). The individual shares among the relatives are deferred, for the reason given at 497(2); the spouse's total is Article 499(3). |
 
 ### Art. 498 — IV. Evlilik dışı hısımlar (lines 34-37)
 
@@ -92,7 +92,7 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 499 (one paragraph: introduction and items 1-3) | 41-46 | encoded | The spouse's share by class: a quarter with descendants (item 1, line 43), a half with the parents' class (item 2, line 44; fork F2), three quarters with grandparents and their children (item 3, lines 45-46), everything where none of these exist (the last words of item 3). `Articles 495-499: surviving spouse statutory share`. |
+| 499 (one paragraph: introduction and items 1-3) | 41-46 | encoded | The spouse's share by class: a quarter with descendants (item 1, line 43), a half with the parents' class (item 2, line 44; fork F2), three quarters with grandparents and their children (item 3, lines 45-46), everything where none of these exist (the last words of item 3): the families of the options `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` and `no blood relatives in first three parentelae`. `Articles 495-499: surviving spouse statutory share`. |
 
 ### Art. 505 — A. Tasarruf edilebilir kısım (lines 48-53)
 
@@ -208,11 +208,11 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 ## Checks
 
 - Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
-- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 72 assertions satisfied (21 in `tr-4721-tests.l4`, 51 in `tr-4721-tests-review.l4`).
+- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 83 assertions satisfied (21 in `tr-4721-tests.l4`, 62 in `tr-4721-tests-review.l4`).
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
-- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 72 satisfied, 0 failed, 0 refused; every main column `same`.
-- The answers to every assertion in `tr-4721-tests-review.l4` (51), printed with `#EVAL`, are identical on the three builds.
-- `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 64 `src:` lines, 9 runs, 10 locators, 0 problems.
+- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 83 satisfied, 0 failed, 0 refused; every main column `same`.
+- The answers to every assertion in `tr-4721-tests-review.l4` (62), printed with `#EVAL`, are identical on the three builds.
+- `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 77 `src:` lines, 10 runs, 10 locators, 0 problems.
 
 ## Changes made on review (2026-12-22)
 
@@ -285,6 +285,14 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    A surviving spouse's share with the new option is the subject of the next item.
    The input `blood relatives` of both questions has one more allowed value; the number of inputs of each question is the same, and an input that was valid before gives the answer it gave before.
 
+2. **`give the surviving spouse the whole estate where only cousins and more remote descendants of grandparents survive (Articles 499(3) and 497)`.**
+   Old: a spouse with a family of cousins only could choose no option that fitted; the nearest, `third parentela (grandparents or their children survive)`, gave the spouse three quarters and the relatives one quarter (reserved shares 0.5625 and 0, disposable part 0.4375).
+   New: with `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` the spouse has the whole estate and the relatives nothing (1, 0, 0.75, 0, 0.75, 0.25: the spouse's reserved share is three quarters, Article 506 item 4, as for a spouse who is the only heir).
+   The words that decide it: Article 499 item 3, lines 45-46 of the deposit: three quarters with "büyük ana ve büyük babaları ve onların çocukları" (the grandparents and their children), and "bunlar da yoksa mirasın tamamı eşe kalır" (the whole estate is the spouse's where none of them exists); Article 497, lines 29-30: where a spouse survives, a dead grandparent's share goes to that grandparent's child, and without one to the grandparent on that side, so a cousin is not named.
+   A family in which a grandparent or a child of a grandparent survives is unchanged, whatever cousins also survive: three quarters to the spouse and the rest to the relatives (individual shares not computed).
+   Who wrote the earlier behaviour: the three quarters for the third parentela was in the contributor's original commit `11fd3ed68`; it is right for the family that option names (a grandparent or a child of a grandparent), and the original had no option for a family without them.
+   Pointed out by the contributor: in part; the comment says that cousins are excluded where a surviving spouse competes with them (Article 499(3)); the whole estate to the spouse is the deposited words' ("tamamı eşe").
+
 ## Open questions for a Turkish lawyer
 
 1. Fork F1: do the nieces and nephews who take a dead brother's or sister's place carry the old one-eighth?
@@ -296,7 +304,8 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
 7. Half-brothers and half-sisters with different parents (F3).
 8. The encoding names Article 501 (the State inherits) in two answers; its text is not in the deposit, so that the State inherits where nobody else is left rests on the contributor's reading.
 9. The third-parentela option says "grandparents or their children survive".
-   A family in which only cousins survive is an option of its own ("Corrected after the contributor's second comment", item 1); what is left open for it is what any family of the third parentela leaves open: the individual shares are not computed (question 6).
+   A family in which only cousins survive is an option of its own ("Corrected after the contributor's second comment", items 1 and 2).
+   One reading is left open, and it changes no figure that an answer gives: where a spouse survives, whether "çocuğu yoksa" in the last paragraph of Article 497 also passes over a child who died leaving descendants when a grandparent survives on that side; it would change only who among the relatives takes the relatives' part, which no answer computes (question 6).
 
 ## Noticed and left
 
