@@ -1,0 +1,139 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `tr-2577-domain`
+IMPORT `tr-2577-rules`
+IMPORT `tr-2577-seat`
+
+-- Türkiye: Administrative Jurisdiction Procedures Law (Law No. 2577 / İYUK) -- TESTS ADDED ON COMMONS' REVIEW (2026-12-22).
+-- Added by Commons' review, made with the help of Claude; no Turkish lawyer has read it.
+-- Every expected value is taken from the words of the article in ../../registers/source-bundle/tr-2577-tr.txt
+-- (or tr-2577-historical-tr.txt), never from what the rules return.
+
+-- Short names for the two court types, so that a test reads as a scenario.
+GIVETH AN `Administrative court type`
+`an administrative court` MEANS `Council of State or Administrative Court (Danıştay / İdare Mahkemesi)`
+
+GIVETH AN `Administrative court type`
+`a tax court` MEANS `Tax Court (Vergi Mahkemesi)`
+
+-- The Article 10 facts of a request that was left unanswered, with the filing-period inputs of the question:
+-- the court, whether the urgent procedure applies, and a special statutory period (0 if none).
+GIVEN applied IS A DATE
+      court IS AN `Administrative court type`
+      urgent IS A BOOLEAN
+      special IS A NUMBER
+      days IS A NUMBER
+GIVETH AN `Article 10 silence facts`
+`silence only` applied court urgent special days MEANS
+    `Article 10 silence facts` WITH
+        `application date` IS applied
+        `days since application` IS days
+        `non-final administrative reply received` IS FALSE
+        `late reply served after silence window` IS FALSE
+        `prior merits judgment already entered` IS FALSE
+        `days since late reply service` IS 0
+        `court type` IS court
+        `is urgent procedure under Article 20/A` IS urgent
+        `special statutory deadline days` IS special
+
+-- The same, but the authority answered within the thirty days with a reply that is not final.
+GIVEN applied IS A DATE
+      court IS AN `Administrative court type`
+      days IS A NUMBER
+GIVETH AN `Article 10 silence facts`
+`non-final reply` applied court days MEANS
+    `Article 10 silence facts` WITH
+        `application date` IS applied
+        `days since application` IS days
+        `non-final administrative reply received` IS TRUE
+        `late reply served after silence window` IS FALSE
+        `prior merits judgment already entered` IS FALSE
+        `days since late reply service` IS 0
+        `court type` IS court
+        `is urgent procedure under Article 20/A` IS FALSE
+        `special statutory deadline days` IS 0
+
+-- The same, but the authority answered after the thirty days, `since` days ago, and no suit was brought.
+GIVEN applied IS A DATE
+      court IS AN `Administrative court type`
+      days IS A NUMBER
+      since IS A NUMBER
+GIVETH AN `Article 10 silence facts`
+`late reply` applied court days since MEANS
+    `Article 10 silence facts` WITH
+        `application date` IS applied
+        `days since application` IS days
+        `non-final administrative reply received` IS FALSE
+        `late reply served after silence window` IS TRUE
+        `prior merits judgment already entered` IS FALSE
+        `days since late reply service` IS since
+        `court type` IS court
+        `is urgent procedure under Article 20/A` IS FALSE
+        `special statutory deadline days` IS 0
+
+§ `Article 10(2): after the thirty days of silence the suit period counts from their end`
+
+-- src:28 | 2. (Değişik: 10/6/1994-4001/5 md.) Otuz gün içinde bir cevap verilmezse istek
+-- src:29 | reddedilmiş sayılır. İlgililer otuz günün bittiği tarihten itibaren dava açma süresi içinde, konusuna
+-- src:30 | göre Danıştaya, idare ve vergi mahkemelerine dava açabilirler.
+-- src:6 | 1. Dava açma süresi, özel kanunlarında ayrı süre gösterilmeyen hallerde
+-- src:7 | Danıştayda ve idare mahkemelerinde altmış ve vergi mahkemelerinde otuz gündür.
+-- Application on 1 March 2026 to an administrative court (60 days): the thirty days end on day 30, so the sixty days end on day 90.
+-- Day 31 is the first day of the suit period (59 left); day 90 is its last (none left); day 91 is one day late.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 0 31)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`timely filing` 60 59))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 0 90)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`timely filing` 60 0))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 0 91)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`out of time: filing deadline expired` 60 1))
+-- Day 400 of silence: 370 days into the suit period, 310 days late. The old answer was "filing period runs", for ever.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 0 400)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`out of time: filing deadline expired` 60 310))
+-- A tax court: thirty days after the thirty days, so day 60 is the last day and day 61 is late.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `a tax court` FALSE 0 60)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`timely filing` 30 0))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `a tax court` FALSE 0 61)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`out of time: filing deadline expired` 30 1))
+-- A special statute with a 15-day period ("özel kanunlarında ayrı süre", Article 7(1)): day 45 is the last day, day 46 is late.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 15 45)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`timely filing` 15 0))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE 15 46)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`out of time: filing deadline expired` 15 1))
+-- src:65 | a) Dava açma süresi otuz gündür.
+-- The urgent procedure of Article 20/A(2)(a) has a 30-day suit period, in a court that would otherwise have 60.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` TRUE 0 60)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`timely filing` 30 0))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` TRUE 0 61)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 30 (`out of time: filing deadline expired` 30 1))
+-- Before Law No. 7331 (an application of 13 July 2021 or earlier) the silence window is 60 days
+-- (historical file, line 9: the earlier periods continue for applications made before the commencement date).
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2021 7 13) `an administrative court` FALSE 0 61)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 60 (`timely filing` 60 59))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2021 7 13) `an administrative court` FALSE 0 120)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 60 (`timely filing` 60 0))
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2021 7 13) `an administrative court` FALSE 0 121)) EQUALS (`implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` 60 (`out of time: filing deadline expired` 60 1))
+-- A period that is negative is not a period.
+#ASSERT (`Article 10: assess administrative silence` (`silence only` (YMD 2026 3 1) `an administrative court` FALSE (-1) 40)) EQUALS `invalid negative days`
+
+§ `Article 10(2): a non-final reply, the four-month cap, and the suit period after it`
+
+-- src:30 | göre Danıştaya, idare ve vergi mahkemelerine dava açabilirler. Otuz günlük süre içinde idarece
+-- src:31 | verilen cevap kesin değilse ilgili bu cevabı, isteminin reddi sayarak dava açabileceği gibi, kesin
+-- src:32 | cevabı da bekleyebilir. Bu takdirde dava açma süresi işlemez. Ancak, bekleme süresi başvuru
+-- src:33 | tarihinden itibaren dört ayı geçemez.
+-- Application on 1 March 2026: four months from then end on 1 July, which is day 122.
+-- The text says the waiting cannot pass four months and that the suit period does not run while waiting;
+-- it does not say when the period then starts. The encoding counts it from the end of the four months (fork F3 in NOTES).
+-- Day 122: the cap is not passed, so the claimant may still sue now or wait.
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `an administrative court` 122)) EQUALS (`non-final reply received: claimant may sue now or wait up to statutory cap` 4)
+-- Day 123: one day into the suit period (59 left); day 182 is its last day; day 183 is late.
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `an administrative court` 123)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`timely filing` 60 59))
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `an administrative court` 182)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`timely filing` 60 0))
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `an administrative court` 183)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`out of time: filing deadline expired` 60 1))
+-- Day 365: 243 days into the suit period, 183 days late.
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `an administrative court` 365)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`out of time: filing deadline expired` 60 183))
+-- A tax court has 30 days after the cap.
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `a tax court` 152)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`timely filing` 30 0))
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2026 3 1) `a tax court` 153)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 4 (`out of time: filing deadline expired` 30 1))
+-- Before Law No. 7331 the cap is six months: 1 March 2021 plus six months is 1 September 2021, day 184.
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2021 3 1) `an administrative court` 184)) EQUALS (`non-final reply received: claimant may sue now or wait up to statutory cap` 6)
+#ASSERT (`Article 10: assess administrative silence` (`non-final reply` (YMD 2021 3 1) `an administrative court` 185)) EQUALS (`non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` 6 (`timely filing` 60 59))
+
+§ `Article 10(2): a late reply and the sixty days from its service`
+
+-- src:33 | tarihinden itibaren dört ayı geçemez. Dava açılmaması veya davanın süreden reddi hallerinde,
+-- src:34 | otuz günlük sürenin bitmesinden sonra yetkili idari makamlarca cevap verilirse, cevabın
+-- src:35 | tebliğinden itibaren altmış gün içinde dava açabilirler.
+-- A reply served 60 days ago is the last day (the contributor's tests cover 55 days ago, and the merits-judgment bar);
+-- one served 61 days ago is one day late, and 70 days ago ten days late.
+#ASSERT (`Article 10: assess administrative silence` (`late reply` (YMD 2026 3 1) `an administrative court` 120 60)) EQUALS (`late reply reopens 60-day filing window (Art. 10(2))` 0)
+#ASSERT (`Article 10: assess administrative silence` (`late reply` (YMD 2026 3 1) `an administrative court` 150 61)) EQUALS (`late reply: the 60 days from its service have passed (Art. 10(2))` 1)
+#ASSERT (`Article 10: assess administrative silence` (`late reply` (YMD 2026 3 1) `an administrative court` 150 70)) EQUALS (`late reply: the 60 days from its service have passed (Art. 10(2))` 10)
