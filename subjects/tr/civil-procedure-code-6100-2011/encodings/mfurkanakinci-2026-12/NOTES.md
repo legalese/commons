@@ -5,8 +5,8 @@
 The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
-The review changed these notes and `encoding.json`, and also some rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the reason of the pre-2015 bar; and every call of one question by one argument).
-The section "Changes made on review" lists every change, and the section "Corrected after the contributor's second comment" lists the corrections that followed.
+The review changed these notes and `encoding.json`, and also some rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the pre-2015 assertion, whose reason and then whose answer changed (Fork F4); and the calls of one question, by one argument added and later removed).
+The section "Changes made on review" lists every change, the section "Corrected after the contributor's second comment" lists the corrections that followed, and the section "Readings pointed out by the contributor" lists what was changed or recorded for the contributor's comments on the forks.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 
 ## Source text
@@ -27,6 +27,7 @@ The rules quote 29 lines: 25 of `tr-6100-tr.txt` (the contributor's) and 4 of th
    Before 11 April 2015, Article 109(2) barred partial claims (*kısmi dava*) when the amount of the claim was undisputed or clearly determined ("açıkça belirli", H:11).
    Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21; Gazette of 11 April 2015, H:18).
    After the repeal, divisible claims may be brought partially regardless of determinability.
+   The encoding applies the repeal at once to every suit not yet decided, whenever it was filed, and has no rule that tests a filing date against 11 April 2015 (Fork F4).
 2. **Law No. 7251 (`2020-07-28`) — Article 177(2) post-remand *ıslah*.**
    Before 28 July 2020 the encoding reads Article 177(1) alone ("Islah, tahkikatın sona ermesine kadar yapılabilir", T:30): an amendment (*ıslah*) is barred once the first-instance investigation phase has ended.
    The contributor's earlier note added that this was "settled by Court of Cassation Unification of Case-Law decisions"; those decisions are not in the deposit and were not checked.
@@ -40,11 +41,12 @@ The rules quote 29 lines: 25 of `tr-6100-tr.txt` (the contributor's) and 4 of th
 The dates used are the dates of publication in the Official Gazette, not the dates printed in the consolidated notes.
 The notes at T:6 and T:17 print 16/7/2026, at T:31 22/7/2020, and at T:12 1/4/2015, which are the dates of acceptance of Laws No. 7589, 7251 and 6644 (H:29, H:23, H:18).
 Law No. 7251 Art. 63 and Law No. 6644 Art. 5 put those laws into force on publication, and Law No. 7589 Art. 26(1)(c) (H:49-50) does so for every article of it that (a) and (b) do not name, Arts. 19 and 20 among them; the Gazette dates are 28 July 2020, 11 April 2015 and 31 July 2026 (H:23, H:18, H:29).
+No rule tests the date of Law No. 6644 any more (Fork F4): it appears in a comment of the rules and in these notes.
 
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: its words are in the name of two answers, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
+That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) quoted from its original text and not applied, because Law No. 6644 repealed it (Fork F4) (the second sentence of 109(4) is `inert`: its words are in the name of two answers, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
 
 **Not encoded:** every other paragraph of the deposited articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; Article 107(2) in either version; limitation periods; special laws that set other appeal periods; jurisdiction, evidence, monetary appeal thresholds (the contributor's notes place them in Arts. 341 and 362, which are not deposited) and enforcement.
 The deadline answers take no judicial recess into account; this is held (see "Open questions").
@@ -60,7 +62,7 @@ The deposit prints the paragraph numbers; the consolidated Art. 107 is only its 
 The headings are the consolidated file's; the historical file prints none of its own (its four bare lines are discussed under "Deposit artefacts").
 Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
 Dispositions in this table were decided by Claude 2026-12-22, pending Meng's review.
-The rows for Law No. 6644, 7251 and 7589 rest on the three date constants of the rules (the section "Key statutory amendment dates", whose comments name the laws) and on the branches that use them; no `@ref` names those laws' articles.
+The rows for Law No. 7251 and 7589 rest on the two date constants of the rules (the section "Key statutory amendment dates", whose comments name the laws, Law No. 6644 among them) and on the branches that use them; the rows for Law No. 6644 rest on a comment and on the absence of a branch (Fork F4); no `@ref` names those laws' articles.
 The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and cited in the `@ref` of the rule that uses them, by `src:tr-6100-historical-tr:N`.
 
 ### Law No. 6100, consolidated text (`tr-6100-tr.txt`)
@@ -76,7 +78,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 109(1) | T:10-11 | encoded | A partial claim needs a divisible subject matter: input `subject matter is divisible`; otherwise `inadmissible` "Article 109(1) requires a divisible subject matter". |
-| 109(2) | T:12 | encoded | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is encoded from H:11 (row below). |
+| 109(2) | T:12 | inert | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is quoted from H:11 (row below) and not applied (Fork F4). |
 | 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2; where the readings differ, the answer names both. |
 | 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1); for a suit filed before that day the answer names both readings. |
 | 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit (T:20, "dava tarihinden itibaren kesilmiş sayılır"). The words are in the name of the two answers for an allowed increase (`limitation deemed interrupted from the date of the suit`); no limitation period is computed, because none is deposited. |
@@ -136,7 +138,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 109(1) | H:10 | encoded | The same words as T:10-11. |
-| 109(2) | H:11 | encoded | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. Input `amount was undisputed or clearly determined`, a different input from the one for Art. 107(1) (Fork F7); applied to a filing date before 11 April 2015 (Law No. 6644 Arts. 4-5; Fork F4). |
+| 109(2) | H:11 | inert (quoted, not applied) | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. The rule quotes and cites it (`src:tr-6100-historical-tr:11`), but no input stands for it and no branch tests it: Law No. 6644 Art. 4 repealed it (H:19), in force on 11 April 2015 (H:21), and Art. 448(1) applies the Code at once, so a question asked now meets no bar for a suit filed before that day (Fork F4). The input `amount was undisputed or clearly determined` (Fork F7) was removed. |
 | 109(3) | H:12 | encoded | The same words as T:14-16. |
 
 #### Art. 448
@@ -149,8 +151,8 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Art. 4 | H:19 | encoded | Repeals Art. 109(2): constant `Law 6644 effective date`. |
-| Art. 5 | H:21 | encoded | In force on publication, 11 April 2015 (the Gazette date, H:18): the same constant. A filing on 11 April 2015 is after the repeal (tested). |
+| Art. 4 | H:19 | encoded (as a reading) | Repeals Art. 109(2): applied at once to every suit not yet decided, so no rule tests its date (Fork F4). |
+| Art. 5 | H:21 | encoded (as a reading) | In force on publication, 11 April 2015 (the Gazette date, H:18). No rule tests that date; the assertions for a filing on 1 January 2014, on 10 April 2015 and on 11 April 2015 give the same answer (Fork F4). |
 
 ### Law No. 7251 (`tr-6100-historical-tr.txt`, H:23-27)
 
@@ -183,7 +185,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 
 ## Fork register
 
-Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exception is F7, whose default is the deposited words, the contributor's wording being its other reading.
+Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exceptions are F7, whose default is the deposited words, the contributor's wording being its other reading, and F4, whose default became, after the contributor's comment on pull request #125 of 2026-12-22, the reading that the repeal applies at once to suits not yet decided; the former default is its other reading.
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by comparing the input for Art. 109(2) with the deposited words.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
 No case law was checked and no Turkish lawyer has read this register.
@@ -232,19 +234,25 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **The words:** for the default, the period ends on "ilk iş günü", the first working day, and a Saturday or Sunday is not one; for the other reading, the trigger is "resmî tatil gününe rastlaması" and the text does not say that a weekend is an official holiday.
 - **Where they differ:** a last day on a Saturday or Sunday that is no official holiday: on the default the caller types the days up to the next working day; on the other reading the caller types 0.
 
-### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22)
+### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22; default changed after the contributor's comment of 2026-12-22)
 
 - **Text:** the original Art. 109(2) (H:11): "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz."
   Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21).
   Art. 448(1) (H:15), quoted at F1.
   The deposit holds only Arts. 4 and 5 of Law No. 6644, so it does not show whether that law has a transitional article.
-- **Reading taken (the contributor's):** the bar is tested at the filing date: a partial claim filed before 11 April 2015 with an amount that is undisputed or clearly determined is `inadmissible`, whenever the question is asked.
-  Tested: filed 10 April 2015 gives `inadmissible`; filed 11 April 2015 gives the admissible answer.
+- **Reading taken now (on the contributor's advice, citing Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24; decisions not read by us):** the repeal applies at once to every suit not yet decided, so a partial claim filed before 11 April 2015 is not barred by the repealed Art. 109(2), whatever its amount, whenever the question is asked.
+  The question is taken to be asked after 11 April 2015; it has no date of evaluation and no input for the bar (decided by Claude 2026-12-22, pending Meng's review).
+  Tested: filed 1 January 2014, 10 April 2015 and 11 April 2015, with an amount that is undisputed or clearly determined, all give the plain admissible answer; filed 10 April 2015 gave `inadmissible` until this change.
+  The words for it: Art. 448(1) applies the Code's provisions at once, and the repeal is a provision of the Code taking effect on publication; the contributor says the General Assembly of Civil Chambers applies the repeal at once to pending actions.
+- **Other reading (our earlier default):** the bar is tested at the filing date and kept in pending suits: a partial claim filed before 11 April 2015 with an amount that is undisputed or clearly determined is `inadmissible`, whenever the question is asked.
   The words for it: the bar is on opening the suit ("kısmi dava açılamaz").
-- **Other reading:** from 11 April 2015 the bar no longer applies to any suit not yet decided, so a suit filed earlier and still pending on that date is not met by it.
-  The words for it: Art. 448(1) applies the Code's provisions at once, and the repeal is a provision of the Code taking effect on publication.
-- **Where they differ:** a suit filed before 11 April 2015 with an amount that is undisputed or clearly determined and still pending on that date: the encoding says `inadmissible`; on the other reading the suit is not barred.
-  The encoding has no "as of" date, so it cannot tell a question about the day of filing, where both readings agree that the bar applied, from a question about a suit that is pending now.
+  The encoding does not carry it any more: the input for it, `amount was undisputed or clearly determined`, was removed with the bar (decided by Claude 2026-12-22, pending Meng's review).
+  Before this change a filing on 10 April 2015 with that input TRUE gave `inadmissible` OF "pre-2015 Article 109(2) barred partial claims where the claim amount was undisputed or clearly determined (açıkça belirli)".
+- **Where they differ:** a suit filed before 11 April 2015 with an amount that is undisputed or clearly determined and still pending: the encoding says it is not barred; on the other reading it is barred.
+  The answer does not say which reading it applied, because the question no longer takes the fact that tells the readings apart; the description of `filing date` says that the repealed bar is not applied (decided by Claude 2026-12-22, pending Meng's review).
+- **What changed for a caller:** the question has nine inputs and not ten.
+  A caller that passes ten arguments gets the error `check/wrong-argument-count` and no answer.
+  A caller written for the contributor's first commit passes nine, and its fifth argument, which was `amount was undisputed or determinable` there, is now read as `claimant could be expected to fix the exact amount`; both are BOOLEAN, so `l4` raises no error.
 
 ### Fork F5 — Article 177(2): which date counts (added on review, 2026-12-22)
 
@@ -278,14 +286,13 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   The two tests are not the same: Art. 109(2) is about an amount that is undisputed between the parties or clearly determined, Art. 107(1) about what could be expected of the claimant when the suit was filed.
   A caller who followed the input's name could enter TRUE for a partial suit whose amount could merely have been worked out, and be told the suit is barred.
 - **Reading taken now (the words):** "açıkça belirli" is an amount that is clearly determined, not one that could be worked out.
-  The input for Art. 109(2) is `amount was undisputed or clearly determined`, asked only for a partial claim filed before 11 April 2015, and the barred answer says "undisputed or clearly determined (açıkça belirli)".
+  The reading no longer decides an answer: the input for Art. 109(2), `amount was undisputed or clearly determined`, was removed when the repeal came to apply at once (Fork F4).
   Art. 107(1) has its own input, `claimant could be expected to fix the exact amount`, asked only for an indefinite-debt claim; each input is ignored for the other kind of claim.
   This reading was decided by Claude 2026-12-22, pending Meng's review.
 - **Other reading (the contributor's wording):** "açıkça belirli" covers an amount that is clearly determinable: one that can be worked out with certainty, even if it is not yet fixed.
   The words for it: only "açıkça belirli" itself; whether "belirli" reaches an amount that is not yet fixed but can be worked out with certainty is a question of Turkish usage, which was not checked.
-- **Where they differ:** a partial claim filed before 11 April 2015, the amount neither undisputed nor fixed, but one the claimant could have worked out: on the reading taken now the caller enters FALSE and the suit is not barred; on the other reading the caller enters TRUE and it is.
-  The encoding cannot tell the caller which reading is right; the `@desc` of the input says which one it asks about.
-- **What changed in the contributor's tests:** every call of the Art. 107/109 question has one more argument (the value that leaves its answer unchanged), and the reason in the barred answer of the first assertion says "clearly determined (açıkça belirli)" where it said "clearly determinable".
+- **Where they differ:** no answer, since no input asks about Art. 109(2) any more (Fork F4); the entry keeps the reading for a reader who asks what the input of the contributor's first commit meant.
+- **What changed in the contributor's tests:** every call of the Art. 107/109 question had one more argument (the value that leaves its answer unchanged), and the reason in the barred answer of the first assertion said "clearly determined (açıkça belirli)" where it said "clearly determinable"; the argument and the barred answer were removed later (Fork F4).
 
 ## Deposit artefacts
 
@@ -304,10 +311,10 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so nothing was downloaded).
 Three builds of `l4` ran the modules: an unstable build that prints `dev` (the file is dated 2026-12-18), an unmerged build of the next unstable that prints `dev` (dated 2026-12-22), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- The unstable build against main 1.7.119: **5 modules; 0 errors; 43 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 27 in `tr-6100-tests-review.l4`, 16 of them added on review and 11 after the contributor's second comment), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unstable build against main 1.7.119: **5 modules; 0 errors; 43 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 27 in `tr-6100-tests-review.l4`: 16 added on review, less 2 removed with the input for Art. 109(2) (Fork F4), 11 added after the contributor's second comment, and 2 added for the repeal of Art. 109(2)), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The `l4 run` output of all five modules is the same byte for byte on the three builds (`cmp`).
-- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review", and the 11 added after the second comment are listed under "Corrected after the contributor's second comment".
+- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review" (2 of them removed later: Fork F4), the 11 added after the second comment are listed under "Corrected after the contributor's second comment", and the 2 for the repeal of Art. 109(2) are under "Readings pointed out by the contributor".
 - `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (the contributor's commit had 25 lines and 3 locators; four quotations of the historical file and two locators were added).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -349,6 +356,7 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
    New: two inputs, `amount was undisputed or clearly determined` (Art. 109(2), a filing before 11 April 2015) and `claimant could be expected to fix the exact amount` (Art. 107(1), an indefinite-debt claim), each ignored for the other kind of claim.
    Every call of the question in both test modules has one more argument, with the value that leaves its answer unchanged, and the reason in the first contributor assertion says "clearly determined (açıkça belirli)"; a comment above says so.
    Four assertions were added to `tr-6100-tests-review.l4`; 3 failed before the rules changed.
+   The input for Art. 109(2) was removed later, with its argument and two of the four assertions: see Fork F4.
 7. `say in the question that the post-remand answer does not apply the second sentence of Art. 177(2)`.
    Old: the limit was in these notes and the rule's quotation only.
    New: the `@desc` of `post-remand investigation act performed` quotes the sentence and says the answer does not apply it; the answer text is unchanged.
@@ -433,6 +441,22 @@ A change that belongs to a choice of ours is labelled as one.
    The contributor did not point it out.
    The answer's constructor is the same; only the text of its `other reading` changed, for a suit filed on or after 31 July 2026.
 
+## Readings pointed out by the contributor
+
+On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented on pull request #125 on the forks of the register.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+Each entry says what the contributor pointed out, and what was changed or recorded.
+Where their view differs from the default, the default changed (Fork F4); where it agrees with the default, the default is unchanged, their view is recorded in the fork's entry with the source they name, and a question for them is among the open questions.
+The decisions they cite were not read by us.
+
+1. **Fork F4 (their comment on pull request #125, 2026-12-22).**
+   Pointed out: testing the repealed Art. 109(2) by the filing date alone, in a suit still pending, conflicts with the General Assembly of Civil Chambers applying the repeal at once, and they cite Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24; they suggest that the filing date and the date of evaluation be separate, with immediate application the default.
+   Changed: the default.
+   A partial claim filed before 11 April 2015 is no longer `inadmissible` for an amount that is undisputed or clearly determined; the question has nine inputs and not ten; the contributor's assertion in `tr-6100-tests.l4` for a filing on 10 April 2015 now expects the admissible answer.
+   Three assertions in `tr-6100-tests-review.l4` are for the repeal, for a filing on 1 January 2014, on 10 April 2015 and on 11 April 2015: the one for 10 April 2015 existed and expects a new answer, and the other two are new.
+   Not built: a date of evaluation as an input (decided by Claude 2026-12-22, pending Meng's review).
+   Our earlier reading stays in the entry as the other reading.
+
 ## Open work pointed out by the contributor
 
 The contributor's second comment points at four things that this encoding does not do.
@@ -502,7 +526,7 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
    Each of F1 to F7 asks a lawyer which reading is right, with the words for each in the register.
 7. **Should the other answers name the reading they apply?**
    The answers for F1 and F2 do, wherever the readings differ; the answers for F3 to F6 do not, and none of the six readings is an input.
-   F3 is in the `@desc` of its input, and F6 is in the wording of its answer; F4 and F5 would each take a clause in a `@desc`, and the review left them in the notes (decided by Claude 2026-12-22, pending Meng's review).
+   F3 is in the `@desc` of its input, F4 in the `@desc` of `filing date` and F6 in the wording of its answer; F5 would take a clause in a `@desc`, and the review left it in the notes (decided by Claude 2026-12-22, pending Meng's review).
 
 ## Before trusting this encoding
 
