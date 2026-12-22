@@ -155,7 +155,7 @@ No case law or commentary has been read.
 
 Where they differ: one of the two is disproportionate and the other is possible and proportionate.
 A consumer whose repair alone is disproportionate is told on A that replacement is closed too, and on B that it is open.
-Where they agree: neither is disproportionate, or both are.
+Where they agree: neither is disproportionate; both are; or the other remedy is already closed by Art. 11(1)(c) (repair would need excessive expense) or (ç) (no replacement is possible), so that reading B has nothing left to keep open.
 Only reading A is encoded: the one input `disproportionate difficulty` covers "repair or replacement" and does not say which, and reading B needs to know which (decision D6).
 What the answer says: the reason of `remedy unavailable; consumer may switch to rescission or price reduction` ends with the reading applied (the constant `Article 11(3): the reading the answer applies`), and the description of the seat's input says that TRUE closes both.
 Tests: the 8 rows with disproportion in section 1 of `tr-6502-tests-review.l4` and the 4 in its second table are derived on reading A only; one contributor's test changed (see "Changes made on review").
