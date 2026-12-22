@@ -103,6 +103,75 @@ The figures of Article 28, with the lines that state them.
 The age limits of Article 28(2)(b), lines 16-22: from 1/1/2036 to 31/12/2037, 59 (woman) and 61 (man); to 31/12/2039, 60 and 62; to 31/12/2041, 61 and 63; to 31/12/2043, 62 and 64; to 31/12/2045, 63 and 65; to 31/12/2047, 64 and 65; from 1/1/2048, 65 for both.
 Before 1/1/2036 the limits are 58 and 60 (line 11).
 
+## What the official page shows (read by a checker on 2026-12-22, not in the deposit)
+
+The page is the official consolidated text of Law No. 5510 on Mevzuat Bilgi Sistemi: <https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.htm>.
+A checker read it on 2026-12-22, in several runs between 14:50Z and 14:54Z; the page then carried `Last-Modified: Tue, 15 Dec 2026 10:17:26 GMT`, which is earlier than the retrieval date of the deposit (2026-12-20, `tr-5510-tr.meta.json`), so the page cannot have changed between the two.
+The page is not the deposit.
+Nothing from it was added to `../../registers/source-bundle/`, no `src:` locator points to it and the coverage table does not count it; it is cited here by its address and the date it was read.
+The Turkish below is the checker's copy of what the page prints, with the page's line breaks collapsed to single spaces.
+Nobody on this review has compared it with the Official Gazette, and no Turkish lawyer has read this section.
+
+### (a) Article 28 and Temporary Article 95, as deposited
+
+They match the page word for word.
+The checker compared them token by token: deposit lines 6 to 65 against the page text of Article 28 (570 tokens on each side, no insertion, deletion or replacement), and deposit lines 67 to 78 against the page text of Temporary Article 95 (96 tokens against 97).
+The one token the deposit lacks in Temporary Article 95 is the hyphen the page prints after "GEÇİCİ MADDE 95", where the deposit puts the heading and the note "(Ek:1/3/2023-7438/1 md.)" on separate lines; the page has no footnote there, and ends with "(Mülga fıkra: 28/7/2024-7524/30 md.)" as line 78 does.
+The page's footnote marks were taken out of both sides before the comparison, and paragraph breaks and line wraps were not compared: the deposit is hard-wrapped and has no paragraph separators.
+
+The page has five footnote marks on Article 28 that the deposit lacks.
+Each footnote cites an earlier amending law, and the words it records are already in the deposited text (checked 2026-12-22 by reading lines 25-26, 29, 45, 47, 50-51 and 62).
+The deposit has inline notes only for Law 5754, Article 16 (lines 9, 49 and 54), and names neither Law 6462 nor Law 6552.
+
+| Mark | Where it sits on the page | Footnote cites | What the footnote says it changed | Where those words are in the deposit |
+|---|---|---|---|---|
+| [45] | the marginal heading of Article 28 | Law 5754, Article 16 (17/4/2008) | seventh paragraph: "50" became "55"; ninth paragraph: "prim ve her türlü borcunun" became "prim ve prime ilişkin her türlü borcunun" | line 47 ("55 yaşını"); line 62, which is 28(10) here: the footnote counts that paragraph as the ninth, and why is not known |
+| [46] | end of the 5,400-day paragraph | Law 5754, Article 16 | "65 yaşını geçmemek üzere" added after "yaş hadlerine" | lines 25-26 (28(3)) |
+| [47] | end of the 3,960-day paragraph | Law 6462, Article 1 (25/4/2013) | "hastalık veya özürü" became "hastalığı veya engelliliği" | line 29 (28(4)) |
+| [48] | end of the mining paragraph | Law 6552, Article 41 (10/9/2014) | "55" became "50" | line 45 (28(6)) |
+| [49] | end of the paragraph on women insured with a severely disabled child | Law 6552, Article 41 | "malûl" became "ağır engelli" | lines 50-51 (28(8)) |
+
+### (b) Temporary Article 6, seventh paragraph, item (b)
+
+Temporary Article 6 exists on the page ("GEÇİCİ MADDE 6-", under the marginal heading "506 sayılı Kanuna ilişkin geçiş hükümleri"); it has no footnote marks, and every amendment in it is an inline note.
+By the checker's count of the page's paragraphs it has 8, and the paragraph that the notice of this encoding is about is the 7th.
+Its opening and its item (b) read:
+
+> Aylık bağlama şartları bakımından bu Kanunun 4 üncü maddesinin birinci fıkrasının (a) bendi kapsamında sigortalı sayılarak aylık bağlanacaklar için;
+> b) (Değişik: 17/4/2008-5754/69 md.) 28 inci maddenin üçüncü fıkrasında belirtilen 5400 günlük süre ilk defa;
+> 1) 30/4/2008 tarihi ile 31/12/2008 tarihleri arasında sigortalı sayılanlar için 4600 gün olarak,
+> 2) 1/1/2009 tarihinden itibaren sigortalı sayılanlar için ise her takvim yılı başında 4600 güne 100 gün eklenmek suretiyle 5400 günü geçmemek üzere,
+
+As this review reads it (not a lawyer's translation): for those to be given a pension as insured within Article 4(1)(a), the 5,400-day period of the third paragraph of Article 28 applies as 4,600 days to those counted as insured from 30/4/2008 to 31/12/2008, and, to those counted as insured from 1/1/2009, as 4,600 days with 100 days added at the start of each calendar year, not above 5,400.
+The paragraph goes on with items (c) to (e), which the checker did not quote and which, by its account, do the same for the 3,960-, 4,320- and 4,680-day periods of the fourth and fifth paragraphs of Article 28; the encoding applies none of them.
+
+What the page prints, and what it does not:
+
+- **Printed:** 30/4/2008 as the first day of item (b)(1); 31/12/2008 as its last day; 4,600 days for that cohort; and, from 1/1/2009, 4,600 days plus 100 days at the start of each calendar year, "5400 günü geçmemek üzere" (not above 5,400).
+- **Not printed:** 1 May 2008 ("1/5/2008" does not occur in the article); 31/12/2015 (it does not occur in Temporary Article 6); and 5,300 and 5,399 (neither number occurs anywhere on the page).
+- **Arithmetic, not printed:** 100 days added at the start of each calendar year from 2009 reach 5,300 at the start of 2015 and 5,400 at the start of 2016, if the first addition is at 1 January 2009.
+  The page does not say whether the first addition is at 1 January 2009.
+  The end date 2015-12-31 and the figure 5,300 of the contributor's notice are this arithmetic, and so is the upper edge of the encoding's range, 5,399 days ("less than 5,400").
+
+### (c) Other provisions that touch the age, days or premium conditions of Article 28
+
+The checker split the page into its 115 temporary articles and searched them for "28 inci" and for age and day-count wording; it read in full only the five below, and took the sentences it quotes from them as the page prints them.
+
+- **Temporary Article 7** (marked 5754/68): "30/4/2008 tarihinden sonra 506, 1479, 5434, 2925 ve 2926 sayılı kanunlara göre ilk defa sigortalı veya iştirakçi olanlar hakkında bu Kanunun 28 inci maddesinin ikinci ve üçüncü fıkrası hükümleri uygulanır": paragraphs 2 and 3 of Article 28 apply to those first insured under the five named laws after 30/4/2008.
+  The seat asks whether the person was first insured under this Law (R4); it does not say what to answer for such a person, and for FALSE the answer on paragraph 2, 3 or 6 is "not decided" (R3).
+- **Temporary Article 10**: for persons within Article 4(1)(a) first insured before the Law came into force who had, before first working, an illness or impairment of the kind that would count as invalidity and cannot get an invalidity pension, an old-age pension "yaşları ne olursa olsun" (whatever their age) on at least fifteen years and "en az 3600 gün" of premiums; and, for persons whose old-age pension was granted while they used the disability tax reduction, "Bunlar hakkında 28 inci maddenin beşinci fıkrası ile 94 üncü madde hükümleri uygulanır" (the paragraph marked 7538/15), with a pension rate not lower than the rate calculated on 5,400 days.
+  The encoding has no route of 3,600 days.
+- **Temporary Article 2** (the paragraph marked 7538/12): for those who ask for a pension under the fifth paragraph of Article 28, the pension rate for service before the Law is set with the repealed Article 61(4) of Law 506 taken into account.
+  It states no age, days or premium condition.
+- **Temporary Article 4** (marked 5754/68, and the paragraph marked 7517/41): for persons who were under Law 5434 and now fall within Article 4(1)(c), an old-age pension on at least 5,400 days (with a health-board report of at least 40% disability from before starting work); and a pension "yaş şartı aranmaksızın" (with no age condition) on 25 service years for those retired for lack of a post.
+- **Temporary Article 103** (marked 7517/42): refers to Temporary Articles 4 and 95; it concerns only the retirement bonus ("emekli ikramiyesi") and sets no age or days condition.
+
+The checker did not read the other temporary articles in full, and did not read the supplementary (Ek) articles.
+It read only the sentences that matched its search in Temporary Articles 17, 30, 39, 43, 44, 69 and 74: none of the sentences it read in 17, 30, 43, 44, 69 and 74 states an old-age condition of Article 28, and in 39 the sentences it read have age 50 or 55 and 5,000-day terms inside a pension-rate formula for old Law 506 pensions (it did not read the rest of that article).
+The other temporary articles did not match its search at all, or matched only on "yaşlılık" in other contexts, and it did not open them.
+So a provision that bears on Article 28 and avoids the words the checker searched for may be missing.
+It also did not read the Official Gazette copies of Laws 5754 and 7538: every amendment note above is as the page prints it.
+
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
@@ -306,6 +375,11 @@ Each entry gives the subject of its commit.
 24. *This list, the counts and the checks.*
    Commit subject: `tr/social-security-5510-2006: the list of changes in NOTES has one entry for each commit, and the counts and checks are those of the final tree`.
    Notes and `encoding.json` only (counts: 162 assertions, 21 and 141).
+
+25. *NOTES says what the official page shows.*
+   Commit subject: `tr/social-security-5510-2006: NOTES says what the official page of Law 5510 shows, as a checker read it on 2026-12-22, for Article 28, Temporary Article 95, the schedule of Temporary Article 6 and five other temporary articles`.
+   Notes only: the new section "What the official page shows"; no answer changed.
+   The page is cited by its address and the date it was read and is not part of the deposit.
 
 ## Limits
 
