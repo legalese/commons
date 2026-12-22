@@ -27,7 +27,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (94 assertions added by Commons, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (113 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -60,7 +60,7 @@ Line numbers are those of the deposit.
 | 11(1) | 38-45 | After a defect is found the consumer may choose rescission, price reduction, free repair (if it needs no excessive expense) or replacement (if possible); the seller must perform the chosen right. | encoded | `Article 11: assess elective remedy` and `Article 11: elective rights open against the seller`. Repair and replacement were each closed too widely before Commons' changes; see "Changes made on review". |
 | 11(2) | 46-49 | Repair and replacement may also be demanded from the producer or importer; seller, producer and importer are jointly liable; the producer or importer is not liable if it proves the defect arose after it put the good on the market. | encoded | Sentences 1 and 3 are encoded. Rescission and price reduction are treated as lying against the seller only: fork F3. Sentence 2 (joint liability) is out-of-scope: no input or answer says who owes what to whom beyond "enforceable against respondent". |
 | 11(3) | 50-54 | Where repair or replacement would bring disproportionate difficulties for the seller, the consumer may use rescission or price reduction; the value of the good, the importance of the defect and whether the other rights would be a problem for the consumer are considered. | encoded | Sentence 1: the input `disproportionate difficulty` (forks F2 and F4: who the respondent is, and whether a disproportionate repair also closes replacement). Sentence 2 is out-of-scope: the factors are not asked, the user decides whether the difficulty is disproportionate. |
-| 11(4) | 55-61 | A chosen repair or replacement must be done within 30 business days (60 for residential and holiday immovables) of the demand; but a request for free repair ("ücretsiz onarım") of a good on the list that goes with the regulation made under Art. 58 is done within the maximum repair time that the regulation sets; otherwise the consumer may use the other rights. | encoded | The 30 and 60 business-day limits and the consequence of exceeding them. Goods on the regulation's list are out-of-scope: the regulation is not deposited, so a repair of such a good is answered with 30 days (open question Q5). The words give the regulation's time to the repair request only (line 59, "tüketicinin ücretsiz onarım talebi"), so a replacement of a listed good keeps the 30 days. The business days elapsed are an input, counted by the user. |
+| 11(4) | 55-61 | A chosen repair or replacement must be done within 30 business days (60 for residential and holiday immovables) of the demand; but a request for free repair ("ücretsiz onarım") of a good on the list that goes with the regulation made under Art. 58 is done within the maximum repair time that the regulation sets; otherwise the consumer may use the other rights. | encoded | The 30 and 60 business-day limits and the consequence of exceeding them: the answer lists the other rights of Art. 11(1) that the same facts leave open. Goods on the regulation's list are out-of-scope: the regulation is not deposited, so a repair of such a good is answered with 30 days (open question Q5). The words give the regulation's time to the repair request only (line 59, "tüketicinin ücretsiz onarım talebi"), so a replacement of a listed good keeps the 30 days. The business days elapsed are an input, counted by the user. |
 | 11(5) | 62-64 | On rescission or price reduction the whole price paid, or the amount of the reduction, is refunded at once. | encoded | As the text of the two answers ("seller must refund ... immediately"); "derhâl" (at once) is not timed or computed. |
 | 11(6) | 65-68 | The costs of using the elective rights are borne by the party that performs the chosen right; the consumer may also claim damages under Law No. 6098. | out-of-scope | No input or answer concerns costs or damages: the encoding answers which right is open and in time, not who pays or how much. |
 | 12(1) | 72 | Unless a longer period is fixed by law or by the contract, liability for a defective good is subject to a limitation period of two years from delivery, even if the defect appears later; five years for a residential or holiday immovable. | encoded | `Article 12: check limitation on one reading of Article 12(2)`. A longer period fixed by a contract is the input `contractual liability years`; a longer period fixed by another law has no input of its own (none is encoded). |
@@ -223,7 +223,7 @@ Measured 2026-12-22:
 
 | Build | `l4 --version` | Result |
 |---|---|---|
-| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 125 satisfied (31 + 94); 0 failed; 0 refused; 0 warnings |
+| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 144 satisfied (31 + 113); 0 failed; 0 refused; 0 warnings |
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
@@ -249,7 +249,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
-- **Q12.** An overdue repair or replacement (Art. 11(4)): the answer `deadline exceeded; consumer is free to switch to any other elective right (Art. 11(4))` follows the words of the article ("diğer seçimlik haklarını kullanmakta serbesttir"). Where a repair is overdue and no replacement is possible it still says any other right, though Art. 11(1)(ç) opens replacement only "İmkân varsa"; where a replacement is overdue and repair would need excessive expense, it says the same of repair, which Art. 11(1)(c) opens only "Aşırı bir masraf gerektirmediği takdirde". Should the answer list the rights that are still open, as `chosen remedy unavailable; the other elective rights remain open (Art. 11(1))` does? The contributor's rule, unchanged (`Article 11: assess elective remedy`, the two deadline arms).
+- **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions.
 
 ## Changes made on review (2026-12-22)
 
@@ -316,11 +316,11 @@ Commits on top of the contributor's commit, oldest first, each its own commit; e
 
 ## Corrected after the contributor's second comment
 
-On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University by their own account, commented on this encoding.
+On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented on this encoding.
 Commons has not checked that account, and does not claim that the contributor approves these files.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-One point of that comment rests on the deposited words alone and is corrected here.
-The other points are not applied.
+The points of that comment that rest on the deposited words alone, or that show a slip of ours, are corrected here, one entry each.
+The points that need more work are listed under "Open work pointed out by the contributor"; the others are not applied here.
 
 ### The thirty-day ceiling of Art. 48(3) was applied to every contract except one for goods made to order
 
@@ -357,6 +357,29 @@ Choices of ours, assumed, not ruled:
 - For a contract for goods and services together, answering from the promised period alone where a promise of 1 to 30 days or goods made to order mean the ceiling cannot change the answer, and `depends` elsewhere, including where the outcome is the same but the limit and the days late differ (a promise of 40 days, delivery on day 30 or day 41).
 - Reading `custom-made good`, for a contract for goods and services together, as saying that the goods in it are made to order.
   The words do not say whether the exception for such goods reaches a contract that also has services; the promise alone answers on either reading (if the ceiling reaches such a contract the exception removes it, and if it does not there is none), and with no promise the answer is the one for made-to-order goods, `exempt from 30-day cap (...)`.
+
+### An overdue repair or replacement said "any other elective right" (open question Q12)
+
+- Before: where the repair or replacement that was chosen was not made within the maximum period of Art. 11(4), the answer was `deadline exceeded; consumer is free to switch to any other elective right (Art. 11(4))` OF 30, with no list.
+  A consumer whose repair was overdue was told the same where no replacement was possible, and one whose replacement was overdue where repair would need excessive expense.
+- Now: the answer is `deadline exceeded; consumer is free to switch to the other elective rights that remain open (Art. 11(4))` OF 30, followed by the list of the rights of Art. 11(1) that the same facts leave open against the seller, without the one that was chosen.
+  After an overdue repair the list is rescission and price reduction, and replacement if one is possible.
+  After an overdue replacement the list is rescission and price reduction, and repair if it would not need excessive expense.
+  A remedy that Art. 11(1)(c) or (ç) closes is answered as before.
+- The words that decide it (deposit lines 60-61): "Aksi hâlde tüketici diğer seçimlik haklarını kullanmakta serbesttir" (otherwise the consumer is free to use the other elective rights), read with the conditions of lines 41-43: repair "Aşırı bir masraf gerektirmediği takdirde" (if it needs no excessive expense) and replacement "İmkân varsa" (if it is possible).
+- Who wrote it: the answer and both arms of the rule were in the contributor's first commit (`3dbb212a3`).
+  Commons' review recorded the question as open question Q12 (commit `8792c9d2d`) and left the rule as it was.
+- Pointed out by the contributor: yes, in the comment of 2026-12-22 (only "remedies that remain feasible should be listed as open"), after Q12 had asked the same.
+- No exported question changed its inputs.
+  The answer type `Remedy answer` has a renamed answer with a second field, which the consumer's seat passes on in `remedy status`.
+  The only callers that name the answer are two assertions of the contributor's tests (`tr-6502-tests.l4`, the overdue repairs of a movable and of an immovable), which now name the new answer and the list; no other file in the repository names it.
+- Files changed: `tr-6502-domain.l4` (the answer), `tr-6502-rules.l4` (two helpers, `Article 11(4): elective rights open after an overdue repair` and `... after an overdue replacement`, and the two deadline arms), `tr-6502-tests.l4` (two assertions), `tr-6502-tests-review.l4` (19 assertions added), this file and `encoding.json`.
+
+Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
+
+- The new name of the answer, "the other elective rights that remain open", for "any other elective right", and the name of the new field, which follows the sibling answer `chosen remedy unavailable; the other elective rights remain open (Art. 11(1))`.
+- The list leaves out the remedy that was chosen.
+- The list holds what is open against the seller, as for the sibling answer, though the demand may have been made to the manufacturer or importer.
 
 ## Before trusting this encoding
 
