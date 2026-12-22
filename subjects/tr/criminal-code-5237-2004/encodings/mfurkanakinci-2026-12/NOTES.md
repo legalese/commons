@@ -81,7 +81,9 @@ Answers differ only for a deaf-mute person aged 18 to 20, or aged 15 to 17 with 
 Taken (default): aged 65 or over.
 Licence: the contributor read "yaşını bitirmiş" as having completed 65 years; both articles use the same words (lines 76 and 95), and the encoding gives the same threshold to both.
 Other reading: older than 65, so that a person aged exactly 65 does not count.
-Licence: the Code says "doldurmuş" for every other age it names (for example lines 6 and 75, "oniki yaşını doldurmamış", "onsekiz yaşını doldurmamış") and "bitirmiş" only for 65, and a different word may mark a different point.
+Licence: in the five articles deposited (31, 33, 49, 50 and 51), the Code says "doldurmuş" or "doldurmamış" for the other ages it names in terms of completed years (12, 15, 18 and 21: for example lines 6 and 75, "oniki yaşını doldurmamış", "onsekiz yaşını doldurmamış") and "bitirmiş" only for 65 (lines 76 and 95), and a different word may mark a different point.
+Article 51(4)(c) (line 115) says "Onsekiz yaşından küçük", a third wording for under 18, so the choice of word does not follow one pattern even in the deposit.
+What the Code says in the articles that are not deposited is not known here.
 No reading is supported by anything in the deposit.
 Answers differ only at exactly age 65: "must" or "may" convert (Article 50(3)); a ceiling of 3 or of 2 years for suspension (Article 51(1)).
 
