@@ -13,7 +13,7 @@ The contributor `mfurkanakinci`, who describes themselves as a faculty member in
 The contributor wrote that an encoding which asks only for the date of the decision is therefore wrong for a suit filed after that day, and gave the example of a suit of 50,000 TRY filed in 2025 and decided in 2026, which is open to istinaf on the limit of the year it was filed and not on the limit of the year it was decided.
 The encoding on main told people that the date of the decision fixes the limit; since Law No. 7550 Art. 7 (in force 4 June 2025) that is wrong for a suit filed on or after that date.
 It now asks for both dates ("Which date fixes the monetary limit").
-That is what the contributor said, and no Turkish lawyer has read this encoding.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 ## Scope
 
@@ -37,7 +37,7 @@ Artefacts of the extraction, left as deposited and not edited:
 Law No. 7550, Art. 7 and Art. 21 (Official Gazette of 4 June 2025, No. 32920 (Mükerrer)).
 Art. 7 replaces paragraph 2 of Additional Art. 1 of Law No. 2577: for deciding which cases need a hearing under Art. 17 and which decisions may go to istinaf or cassation under Arts. 45 and 46, the monetary limit as at the date the suit was filed is the basis.
 Art. 21 brings the law into force on its publication, 4 June 2025, and Art. 7 is its only change to Law No. 2577; it has no transitional article.
-These were read on 2026-12-22 from official pages (the Gazette issue, and the consolidated text of Law No. 2577, which marks paragraph 2 of Additional Art. 1 as replaced on 4 June 2025 by Art. 7 of Law No. 7550) by two assistants working for Commons, and are not deposited; no Turkish lawyer has checked that reading.
+These were read on 2026-12-22 from official pages (the Gazette issue, and the consolidated text of Law No. 2577, which marks paragraph 2 of Additional Art. 1 as replaced on 4 June 2025 by Art. 7 of Law No. 7550) and are not deposited; the reading of Art. 7 is the contributor's and was checked against those pages only.
 The deposit has no text of Law No. 7550, so no `src:` line cites it, no Turkish text of it is in this repository, and the rules and tests cite it by number and article.
 The change date, 4 June 2025, was taken from Art. 21 of Law No. 7550, and the day of publication is taken to be a day on which the new rule applies (decided by Claude 2026-12-22, pending Meng's review; the tests have a suit filed on 3 June and one on 4 June 2025, and a decision given on 3 June and one on 4 June 2025).
 
@@ -194,7 +194,7 @@ No Turkish lawyer has been asked about any of them.
 - What the words leave open: whether the new paragraph reaches a suit that was already filed before 4 June 2025 and was not yet decided on that day, or the earlier paragraph continues for it. A law with no transitional article can be read either way: as applying to every decision given after it came into force, or as leaving a suit filed earlier under the rule in force when it was filed.
 - Reading 1: the date the suit was filed fixes the limit, and the limits entered for that date are used.
 - Reading 2: the date of the decision fixes the limit, and the limits entered for that date are used.
-- No default is given: the words that would decide it are not deposited, and the choice decides whether a decision is final (decided by Claude 2026-12-22, pending Meng's review). No Turkish lawyer has been asked.
+- No default is given: the words that would decide it are not deposited, and the choice decides whether a decision is final (decided by Claude 2026-12-22, pending Meng's review).
 - Where it differs: only for a suit filed before 4 June 2025 and decided on or after it, and only when the two limits give different answers. Example: a dispute of 40,000 TL filed on 1 December 2024 (the base figure of 31,000 TL fits that date) and decided on 4 June 2025, with 44,000 TL entered for the day of the decision, is open to istinaf on reading 1 and final on reading 2.
 - The answer is `answer depends on whether Additional Art. 1(2), as Law No. 7550 Art. 7 wrote it, applies to a suit filed before 4 June 2025 and decided on or after it` (`cassation: answer depends on ...` for cassation), with both answers and both readings in words; the seat asks for the limits of both dates. Where the two answers are the same, it is given plain.
 
