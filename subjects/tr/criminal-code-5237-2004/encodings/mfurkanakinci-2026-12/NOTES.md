@@ -85,7 +85,8 @@ Licence: in the five articles deposited (31, 33, 49, 50 and 51), the Code says "
 Article 51(4)(c) (line 115) says "Onsekiz yaşından küçük", a third wording for under 18, so the choice of word does not follow one pattern even in the deposit.
 What the Code says in the articles that are not deposited is not known here.
 No reading is supported by anything in the deposit.
-Answers differ only at exactly age 65: "must" or "may" convert (Article 50(3)); a ceiling of 3 or of 2 years for suspension (Article 51(1)).
+Answers can differ only at exactly age 65: "must" or "may" convert (Article 50(3)); eligible or not eligible, or a ceiling of 3 or of 2 years, for suspension (Article 51(1)).
+The answer is plain, with no reading named, where the two readings agree: 30 days or less, an earlier prison sentence, or a sentence of more than one year (Article 50(3)); a sentence of more than three years, an earlier sentence of more than three months for an intentional offence, or no finding of remorse, each of which refuses the suspension on both readings (Article 51(1)).
 
 **F3. "May" and "must" are one answer (Article 31(1) and (2)).**
 Under 12, security measures "uygulanabilir" (may be applied) and prosecution is barred (31(1), lines 7-8).
@@ -136,7 +137,7 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   The deposit shows nothing about when the Code itself came into force, and this encoding does not say.
 - **R3. The two readings F1 and F2 are shown in the answer, not asked as inputs.**
   An extra input would have changed every call of the exported questions and every test.
-  The cost: the answer at exactly age 65, and for a deaf-mute person under a finding, is a nested answer (the reading applied, its answer, the other reading, its answer), not a plain one.
+  The cost: where the readings differ (exactly age 65, and a deaf-mute person under a finding), the answer is a nested answer (the reading applied, its answer, the other reading, its answer), not a plain one.
   Two of the contributor's tests, at exactly age 65 (`tr-5237-tests.l4`, the Article 50 test and the Article 51 test with 3 years), were changed for this: the answer they expect is the same, now inside the new constructor beside the other reading's answer.
 - **R4. F3 and the joined adult-regime answer are noted, not changed** (reasons under F3).
 
@@ -158,7 +159,7 @@ Article 51(1): suspension for a sentence of 2 years or less; 3 years for a perso
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **5 modules; 0 errors; 76 assertions satisfied (34 in `tr-5237-tests.l4`, 42 in `tr-5237-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Both runs: **5 modules; 0 errors; 86 assertions satisfied (34 in `tr-5237-tests.l4`, 52 in `tr-5237-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-5237-tr.txt *.l4`: 59 src: lines, 5 runs, 6 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`).
@@ -207,7 +208,25 @@ Each change is one commit on top of the contributor's commit; the old answer is 
    Every other case: unchanged.
 6. `say which figure to enter as the base penalty (Article 31(2)-(3))`.
    Description only; no answer changes.
-7. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
+The next commits, 7 to 13, answer a second reading of the first six; "old" there is what the first six commits returned.
+
+7. `do not announce two readings of "altmışbeş yaşını bitirmiş" for a sentence of more than three years (Article 51(1))`.
+   Old: aged 65 with a sentence of 4 years (or 3.5): "answer depends on how altmışbeş yaşını bitirmiş is read", with "not eligible for suspension" on both sides, the two differing only in the encoding's own sentence (">= 65" against "> 65").
+   New: the plain "not eligible for suspension" with the wording of the contributor's encoding.
+8. `give the plain answer where a person aged 65 is refused a suspension on both readings (Article 51(1))`.
+   Old: aged 65, a sentence of 3 or 2.5 years, with an earlier sentence of more than three months for an intentional offence (or with no finding of remorse): "answer depends on how altmışbeş yaşını bitirmiş is read", with "not eligible" on both sides and a different reason on each.
+   New: the plain "not eligible for suspension" with the reason on the reading applied, which is true on the other reading too.
+9. `say exactly which dates the deposit gives for Law No. 5377`.
+   Wording of a comment and of decision R2 only; no answer changes.
+10. `say in the age inputs that the answer at exactly 65 names both readings only where they differ`.
+    Description only; no answer changes.
+11. `say only what the deposited articles show about the words for age (Articles 50(3) and 51(1))`.
+    Wording of the fork register and of the string that the answer prints for the other reading of F2; no verdict changes.
+12. `state the notes and the build record as facts about the encoding, not about how the review was run`.
+    Wording only.
+13. `tell the person that a year is 365 days and that Article 33 is not applied to the age limits of Articles 50 and 51`.
+    Descriptions only, and fork F6 in the register; no answer changes.
+14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
 
 ## Before trusting this encoding
 
