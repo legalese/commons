@@ -322,9 +322,10 @@ The contributor commented on the points listed here; nobody has reviewed the enc
 One point of that comment rests on the deposited words alone and is corrected here.
 The other points are not applied.
 
-### The thirty-day ceiling of Art. 48(3) was applied to every contract
+### The thirty-day ceiling of Art. 48(3) was applied to every contract except one for goods made to order
 
-- Before: every distance contract was held to its promised period, or to 30 days if the promise was longer or absent.
+- Before: every distance contract except one for goods made to the consumer's wishes (the input `custom-made good`) was held to its promised period, or to 30 days if the promise was longer or absent.
+  A contract for goods made to the consumer's wishes was held to its promised period alone, and to no limit if there was no promise.
   A contract for services with a promised 40 days, 35 days after the order, was answered `governing delivery deadline exceeded; consumer may terminate (Art. 48(3))` OF 30, 5.
 - Now: a sale of goods that are not made to order is held to the promised period or 30 days, whichever is shorter (as before); a sale of goods made to the consumer's wishes, and a contract for services only, are held to the promised period alone.
   The same contract for services is now answered `within governing delivery deadline (Art. 48(3))` OF 40, 5, and exceeded only from day 41.
@@ -335,13 +336,14 @@ The other points are not applied.
 - The words that decide it (deposit lines 145-146): "mal satışlarında bu süre her hâlükârda otuz günü geçemez" (in sales of goods that period never exceeds thirty days), after "Tüketicinin isteği veya kişisel ihtiyaçları doğrultusunda hazırlanan mallara ilişkin sözleşmeler haricinde" (apart from contracts for goods made to the consumer's wishes or needs).
   Lines 143-144 give the period for every distance contract: the promised one ("taahhüt edilen süre içinde").
   The words say nothing of whether the ceiling reaches a contract for goods and services together; they do bind that contract to its promised period, which is why a promise of 1 to 30 days answers it.
-- Who wrote it: the rule, the input and the answers for this article were in the contributor's first commit (`3dbb212a3`), which applied the ceiling to every contract.
+- Who wrote it: the rule, the input and the answers for this article were in the contributor's first commit (`3dbb212a3`), which applied the ceiling to every contract except one for goods made to order.
   Commons' review recorded the question as open question Q9 and left the rule as it was.
 - Pointed out by the contributor: yes, in the comment of 2026-12-22 ("the 30-day performance ceiling in Art. 48(3) applies specifically to sales of goods"), after Q9 had asked the same.
-- The exception for goods made to order was already encoded (the input `custom-made good`) and is kept; it is now read for a sale of goods only, and ignored for services, because the exception in the words is about goods.
+- The exception for goods made to order was already encoded (the input `custom-made good`) and is kept; it is now read for a sale of goods and for a contract for goods and services together, and ignored for services only, because the exception in the words is about goods.
 
 Signature change of the exported question `check seller compliance under Law 6502`: the first input is new, `what the contract is for` (a `Distance contract subject`: `sale of goods`, `services only` or `goods and services in one contract`); the question now takes 10 inputs, not 9.
 A caller that still passes 9 inputs gets a compiler error (code `check/wrong-argument-count`: the question expects 10 and was given 9; the wording differs between builds), not a wrong answer.
+A caller that sends named inputs through `l4 batch` and leaves out `what the contract is for` gets `Missing required field 'what the contract is for' in JSON object` and exit status 1, also an error and not a wrong answer.
 Files changed with it: `tr-6502-domain.l4` (the type, the field `what the distance contract is for` of `Distance delivery facts`, two answers), `tr-6502-rules.l4` (`Article 48(3): check distance sale delivery deadline`), `tr-6502-seat-seller.l4` (the input and its description), `tr-6502-tests.l4` (the three calls of the rule and the two calls of the question in the contributor's tests, each with `sale of goods` added; no expected value changed), `tr-6502-tests-review.l4` (47 assertions added), this file and `encoding.json`.
 The row for this encoding in `subjects/README.md` names no input, and `encoding.json` names none; neither needed a change.
 
