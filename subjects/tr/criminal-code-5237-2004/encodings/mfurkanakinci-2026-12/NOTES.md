@@ -108,6 +108,18 @@ Other reading: the four matters are facts the person can state and the encoding 
 Licence for the one taken: Article 31(4) says the court weighs "hususlarından biri ya da birkaçı" (one or several of the matters), which is a judgment, not a test.
 The guide's rule that a judgment the law hands to someone else is an input applies (`ENCODING-GUIDE.md`, section 4).
 
+**F6. Does Article 33(1) move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person?**
+Taken (default, the contributor's): no.
+A deaf-mute person counts at the age they have in the Article 50 and Article 51 questions, and Article 33(1) is applied to Article 31 only.
+Other reading: yes.
+Article 33(1) extends "Bu Kanunun ... hükümleri" about persons aged 15 to 17 to deaf-mute persons aged 18 to 20 (lines 39-45), and Articles 50(3) and 51(1) have a limb for a person who has not completed 18 ("onsekiz yaşını doldurmamış", lines 75 and 94-95).
+On that reading a deaf-mute person aged 18 to 20 would count as under 18 there.
+Licence for the one taken: Articles 50 and 51 do not mention deaf-mute persons or Article 33 (lines 53-134), and no deposited text says how Article 33(1) applies outside Article 31.
+Answers differ only for a deaf-mute person aged 18 to 20: a sentence of one year or less is converted ("must", Article 50(3)) and not "may", and a sentence of more than two and at most three years may be suspended (Article 51(1)).
+It is not shown in the answer: the Article 50 and Article 51 questions have no input for a deaf-mute person, so the answer cannot tell.
+The descriptions of the age input of both questions tell the person that Article 33(1) is not applied there.
+It is also open question Q3.
+
 ## Decisions made on review
 
 Each is decided by Claude 2026-12-22, pending Meng's review.
@@ -155,7 +167,7 @@ The counts do not see a different `#TRACE` outcome (there are no traces), and th
 
 - **Q1.** F1: does Article 31(4) reach a deaf-mute person through Article 33(1)?
 - **Q2.** F2: "altmışbeş yaşını bitirmiş": 65 or over, or older than 65?
-- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding shifts Article 31 only.
+- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding shifts Article 31 only (fork register F6).
 - **Q4.** When the court does not apply the third paragraph (Article 31(4), first sentence), which provisions apply? The encoding answers "adult regime"; the text says only that the third paragraph "uygulanmayabilir".
 - **Q5.** How many days make a year, and how is a fraction of a year counted (Article 61(6), not deposited)? Also, Article 49(1) sets the minimum of a fixed-term sentence at one month "kanunda aksi belirtilmeyen hallerde", and Article 50(3) speaks of a sentence of "otuz gün ve daha az": which sentences of 30 days or less exist?
 - **Q6.** The second sentence of Article 31(4) (12 to 14-year-olds with responsibility) does not repeat the list of offences of the first sentence (intentional homicide, aggravated injury); the encoding applies the same list to it. Is that right?
