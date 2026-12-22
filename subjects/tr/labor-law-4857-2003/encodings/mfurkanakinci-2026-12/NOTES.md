@@ -24,7 +24,7 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 | Art. 42 | Zorunlu nedenlerle fazla çalışma | encoded | Permissible overtime reason including underground mining |
 | Art. 43 | Olağanüstü hallerde fazla çalışma | encoded | Permissible overtime reason including underground mining |
 | Art. 53 | Yıllık ücretli izin hakkı ve izin süreleri | encoded | 14/20/26-day brackets, seasonal exclusion, age <=18 / >=50 floor of 20 days, post-2014-09-11 underground +4 days, Fork F2 explicit |
-| Art. 71 | Çalıştırma yaşı ve çocukları çalıştırma yasağı | encoded | <14 art/culture/advertising permit, age 14 primary-school light work (7h/35h), age 15–17 (8h/40h), school-term cap (2h/10h) |
+| Art. 71 | Çalıştırma yaşı ve çocukları çalıştırma yasağı | encoded | <14 art/culture/advertising permit, age 14 past the compulsory primary-education age, light work (7h/35h), age 15–17 (8h/40h), school-term cap (2h/10h) |
 
 ## Fork Register
 
