@@ -8,11 +8,12 @@ A reading of Turkish law in this file is a question for a Turkish lawyer, not a 
 ## Scope
 
 This encoding answers three questions of the person to whom the law is applied, from `../../registers/source-bundle/tr-5237-tr.txt` (Law No. 5237, *Türk Ceza Kanunu*, Official Gazette No. 25611 of 2004-10-12) and `../../registers/source-bundle/tr-5237-historical-tr.txt`.
-Which sentence range or cap applies to a person under 18 (and to a deaf-mute person under 21): Articles 31(1)-(4) and 33(1), as Article 33(1) is applied to the ages of Article 31 and, by default, to the "under 18" limbs of Articles 50(3) and 51(1) (fork register F6).
+Which sentence range or cap applies to a person under 18 (and to a deaf-mute person under 21): Articles 31(1)-(4) and 33(1), one question, which takes `is deaf and mute` and an offence date.
+Article 33(1) is also applied, by default, to the "under 18" limbs of Articles 50(3) and 51(1), in the next two questions, each of which takes `is deaf and mute` right after the age (fork register F6).
 Whether a short-term prison sentence must or may be converted: Article 49(2) and Articles 50(1) (only that a short-term sentence may be converted: not the choice among its six alternatives), 50(2), 50(3) and 50(4).
 Whether a prison sentence may be suspended, and the supervision period: Articles 51(1) and 51(3).
-Only the Article 31 question takes an offence date: it covers offence dates from 8 July 2005 and answers an earlier offence date "not covered".
-The Article 50 and Article 51 questions take no offence date and answer on the text of those articles as deposited.
+Only the Article 31 question takes an offence date: it covers offence dates from 8 July 2005 (Articles 31(1)-(4) and 33(1) are that one question) and answers an earlier offence date "not covered".
+The Article 50 and Article 51 questions take no offence date and answer on the text of those articles as deposited, read with Article 33(1) for a deaf-mute person.
 Not encoded: Articles 49(1), 50(1)(b)-(f), 50(5)-(7) and 51(2), 51(4)-(8) (see the coverage table); special-part offence definitions, cumulative sentencing, and parole and execution (Law No. 5275).
 
 ## Seat
@@ -239,10 +240,10 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
 12. `state the notes and the build record as facts that can be checked`.
     Wording only.
 13. `tell the person that a year is 365 days and that Article 33 is not applied to the age limits of Articles 50 and 51`.
-    Descriptions only, and fork F6 in the register; no answer changes. The reading of F6 and the descriptions were changed again by items 15 to 19.
+    Descriptions only, and fork F6 in the register; no answer changes. The reading of F6 and the descriptions were changed again by items 15 to 20.
 14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
 
-The next commits, 15 to 19, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
+The next commits, 15 to 20, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
 
 15. `add an input for a deaf-mute person to the Article 50 and Article 51 questions`.
     Both questions take `is deaf and mute` right after the age; the two fact records, the seat and every call in the test files carry it.
@@ -258,6 +259,8 @@ The next commits, 15 to 19, follow the contributor's comment on pull request #12
     New: "Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given" in both places.
     Aged 18 or over, and a deaf-mute person aged 21 or over: unchanged.
 19. This `NOTES.md` and `encoding.json` (scope, `cases`, `checks`), the descriptions of the four seat inputs concerned (the age and `is deaf and mute` of the Article 50 and Article 51 questions, and the Article 31(4) finding), and the quoted lines of the deposit above the two `@ref`s that cite Article 33(1). No answer changes.
+20. `say which question takes which input in the scope of the notes and of encoding.json`.
+    Words only: Articles 31(1)-(4) and 33(1) are one question, under the offence-date limit; the Article 50 and Article 51 questions take `is deaf and mute` and no offence date. No answer changes.
 
 ## Pointed out by the contributor
 
