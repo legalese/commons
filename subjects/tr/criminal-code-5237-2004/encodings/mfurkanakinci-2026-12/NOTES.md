@@ -233,7 +233,8 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
 ## Pointed out by the contributor
 
 The contributor, who describes themselves as a faculty member in IT law at Boğaziçi University, pointed out the slips below in a comment on pull request #124 on 2026-12-22.
-No Turkish lawyer has read this encoding or these notes; the entries below record two slips in our own files and what we changed, and nothing more.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+The entries below record two slips in our own files and what we changed, and nothing more.
 
 - **Which questions take an offence date.**
   The Scope paragraph of this file and the `scope` field of `encoding.json` said that the encoding covers offence dates from 8 July 2005, which read as if every question took an offence date.
