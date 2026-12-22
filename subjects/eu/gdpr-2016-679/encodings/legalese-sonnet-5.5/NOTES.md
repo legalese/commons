@@ -16,15 +16,14 @@ This file, as far as the sections below go, is P1's own notes and describes P1 a
 | P1 | Articles 2(1)-(2), 4 points (1), (2), (6)-(8), 5 to 11 and 24 | `NOTES.md` | `PLAN.md` |
 | K2 | Articles 1, 2(3)-(4), 3, 4 points (3)-(5) and (9)-(26); Article 99 is inert machinery | `notes/K2-NOTES.md` | `PLAN-K2.md` |
 | P2 | Articles 12 to 23 (Chapter III, the rights of the data subject) | `notes/P2-NOTES.md` | `PLAN-P2.md` |
+| P8 | Articles 68 to 76 (the Board) | `notes/P8-NOTES.md` | `PLAN-P8.md` |
 
 Where parts meet, an answer of another part is a plain input with the name its plan gives.
 `check.sh` runs each module on its own, so it does not measure a clash between names of different parts: no module imports a `P1-` module together with a K2 or P2 one, and the two `tests-independent-2*.l4` modules import K2 and P2 modules together and read without a clash.
 The notes and plans of the parts were written in the build environment: where they say "the brief" (the part's build instruction), "the Guide" or "the lead", or cite `inputs/`, `lead/` or `DEPOSIT/`, those are build-time files that are not in this folder; the source text is `../../registers/source-bundle/eu-gdpr-2016-679-consolidated-20160504.txt`.
 
-**check.sh over the whole folder, both builds** (unstable and main 1.6.112, read by the merge on 2026-11-26): 76 modules, 3726 assertions satisfied, 8 failed, 0 refused, 0 other errors, the same on both builds.
-The 3726 above is the 2026-11-26 reading and stays as it was.
-After the Art 4(2) split of 2026-11-27 (see "Art 4(2): the OR is two inputs" under "Marginal readings for a lawyer") the same check reads 3732 assertions satisfied, with the other counts as above (76 modules, 8 failed and expected, 0 refused, 0 other errors), the same on both builds: measured on 2026-11-27 with the dev build and the cached main build 1.6.112.
-The 8 failed are expected: `tests-independent-2-open.l4` (4); `tests-independent-open.l4` (4).
+**check.sh over the whole folder, both builds** (the unstable prerelease of 2026-12-18, main 1.7.119 and an unmerged build of the next unstable, read by the merge on 2026-12-22): 97 modules, 4177 assertions satisfied, 15 failed, 0 refused, 0 other errors, the same on both builds.
+The 15 failed are expected: `tests-independent-2-open.l4` (4); `tests-independent-open.l4` (4); `tests-independent-p8-open.l4` (7).
 
 <!-- PARTS:END -->
 

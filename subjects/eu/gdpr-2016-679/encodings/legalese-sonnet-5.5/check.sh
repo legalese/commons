@@ -123,6 +123,8 @@ expected_failed() {
     tests-independent-open.l4) echo 4 ;;
     # Part 2: the independent test author's four answers on which the text can be read two ways (K2-006 Art 2(3); C3-032 Art 12(5)(b); C3-036 Art 12(6); C3-052 Art 13(2)(f)); each asserts the reading the encoding does not take.
     tests-independent-2-open.l4) echo 4 ;;
+    # P8's independent pass: seven assertions on four open readings: Art 69(1) a "when" gate (fork F69-3, 2), Art 69(2) a Commission request alone (F69-1, 1), Art 70(2) a "may" gated by "Where" (F70-7, 2), Art 70(4) "without prejudice to Article 76" (F70-4, 2).
+    tests-independent-p8-open.l4) echo 7 ;;
     *) echo 0 ;;
   esac
 }
