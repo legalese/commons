@@ -202,7 +202,7 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 - **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
 - **D8. The reduction answer gives two figures (round 2).** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
   Article 560(1) lets an heir sue to reduce only the dispositions that exceed ("aşan", line 70) the disposable part, so the answer also gives the dispositions above the disposable part: the dispositions less the disposable part.
-  The shortfall can be the larger: where the other heirs received more than their reserved shares, the dispositions above the disposable part are smaller than any one heir's shortfall.
+  The shortfall can be the larger: where the other heirs received more than their reserved shares, the dispositions above the disposable part can be smaller than one heir's shortfall.
   The encoding does not say how much the claimant recovers, nor how the excess is shared where several heirs are short, because the deposited words do not say; neither figure is that amount.
   The blind review's example: a spouse who is the only heir, dispositions 0.5, who received nothing, was told a shortfall of 0.75 while the dispositions above the disposable part are 0.25; in that test and in the sole parent's the heir now receives what the dispositions leave (1 minus them), so that the facts add up.
 
@@ -235,7 +235,7 @@ Commit subjects all begin `tr/civil-code-4721-2001: `.
    Old: a death on 9 May 2007 with both parents dead and only nieces or nephews gave "computed estate shares" 0, 1, 0, 0, 0, 1.
    New: "answer depends on how Article 506(3) as first enacted reaches nieces and nephews": the same figures as the reading applied, and 0, 1, 0, 0.125, 0.125, 0.875 as the other reading.
    The contributor's four tests with nieces or nephews before 10 May 2007 in `tr-4721-tests.l4` (the children of a dead brother only, both parents dead; the mixed family, both parents dead; the mixed family with a spouse and a living parent; the children of a dead brother only, with a living parent; all on 9 May 2007) have their expected value inside the new constructor, the contributor's answer unchanged.
-5. **The notes commit.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
+5. **`notes: coverage table, fork register, answer table, decisions, checks, open questions`.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
 
 ### Round 2 (after a blind review of the five commits above)
 
@@ -245,7 +245,7 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Old: the answer that a claim is available gave one figure, the claimant's shortfall, which can be larger than the dispositions above the disposable part, the only part that Article 560(1) lets the reduction reach (a spouse who was the only heir, dispositions 0.5, received nothing: 0.75, where the excess is 0.25).
    New: a second field, `dispositions above the disposable part fraction`, beside the shortfall (decision D8); the contributor's formula for the shortfall is unchanged.
    The 16 review assertions and the contributor's one that expect an open claim carry both figures; two of them (the sole parent, the sole spouse) were given facts that add up (the heir receives what the dispositions leave), and two (a brother in the mixed family, 9 May 2007, dispositions 0.95) became two-reading answers because the second figure differs between the readings (fork F1).
-7. **`answer "within disposable portion" for a grandchild or a niece where the dispositions are within the disposable part (Article 560(1))`.**
+7. **`answer "within disposable portion" for a grandchild or a niece or nephew where the dispositions do not exceed the disposable part (Article 560(1))`.**
    Old: a grandchild (death 2025, spouse and descendants, dispositions 0.3, within the disposable part 0.375) was told "claimant's reserved share not computed: it needs the family tree", though Article 560(1) reduces only dispositions above the disposable part and there are none; the same for a niece or nephew on the other reading of F1 (9 May 2007, dispositions 0.5 against 0.875).
    New: "no reduction action: dispositions within disposable portion" with what is left (0.075; on the other reading of F1 0.375); "not computed" is kept above the disposable part (decision D3).
    Seven new assertions: both sides of 0.375 and 0.5 for the grandchild, and the niece on the other reading at 0.5 and exactly 0.875; five of them failed on the old rules.
@@ -253,12 +253,12 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Old: the rows for Article 505 as first enacted (historical lines 5-9) and for Law 5650 Arts. 1 and 3 said `encoded`, but no `@ref` reached those lines: the three `@ref`s into the historical file reached only line 14, and Art. 2 of Law 5650 was named in one `@ref` without its lines.
    New: `Law 5650 effective date` has `@ref Law No. 5650 Arts. 1-3 (src:tr-4721-historical-tr:24-35)` with the twelve lines quoted, and the `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches `src:tr-4721-historical-tr:5-9`.
    `srcrefs.py check --strict` passes (64 `src:` lines, 9 runs, 10 locators); checked with two deliberate mutations (a changed letter in a quotation, and a range one line short) that both are reported.
-9. **`name the contributor's tests by their facts, not by line numbers`.**
+9. **`name the contributor's tests by what they test, not by line numbers`.**
    Old: this note and seven comments in `tr-4721-tests-review.l4` cited the contributor's tests by the line numbers of the contributor's commit; the comment line added to the file on review moved the four fork tests to lines 22, 24, 26 and 29 and the third Article 560 test to 48.
    One comment said that a test "is the same shape" under a number that belongs to another test (one living parent with a spouse), where the same case is the test of brothers and sisters only with both parents dead.
    New: each is named by what it tests.
    Where this note cites lines of the deposit (`src:N`), they are lines of a file that does not change.
-10. **`correct three statements in the notes`.**
+10. **`correct three statements in the notes (Articles 510 and 570, the eighth, Article 497(1)) and the fork register's opening`.**
    The scope note said that the answers say where Articles 501, 510, 570 and 571 are not applied: only Articles 501 and 571 appear in an answer, and the note now says so.
    Item 1 above said that the eighth was written twice in the contributor's rule: it was written once, inside the rule.
    The coverage row for 497(1) said `encoded`; its second sentence (equal parts among the grandparents) is not computed, so the row says `encoded in part; deferred in part`.
