@@ -237,6 +237,9 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** only an official holiday ("resmî tatil günü") extends the period, so a last day that is an ordinary Saturday or Sunday does not; the extension is then 0, unless a holiday law (none is deposited) makes the day a holiday.
 - **The words:** for the default, the period ends on "ilk iş günü", the first working day, and a Saturday or Sunday is not one; for the other reading, the trigger is "resmî tatil gününe rastlaması" and the text does not say that a weekend is an official holiday.
 - **Where they differ:** a last day on a Saturday or Sunday that is no official holiday: on the default the caller types the days up to the next working day; on the other reading the caller types 0.
+- **The contributor's view (their comment on pull request #125, 2026-12-22):** Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a last day that falls on a Saturday or Sunday to the next working day "in settled Yargitay practice", and the other reading is unnecessary.
+  They name no decision for this point.
+  The default is unchanged, and the other reading stays in this entry (Open question 9).
 
 ### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22; default changed after the contributor's comment of 2026-12-22)
 
@@ -465,6 +468,10 @@ The decisions they cite were not read by us.
    Recorded: their view in the entry, and Open question 8.
    No answer, input or description changed; the answer still names the other reading.
    The point about the input is also in "Open work pointed out by the contributor", item 2.
+3. **Fork F3 (their comment on pull request #125, 2026-12-22).**
+   Pointed out: Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a Saturday or Sunday last day to the next working day, and the other reading is unnecessary.
+   Recorded: their view in the entry, and Open question 9.
+   No answer, input or description changed.
 
 ## Open work pointed out by the contributor
 
@@ -539,6 +546,9 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 8. **Fork F2: which decision or commentary holds that a valid express waiver closes Art. 109(4) for good?**
    The contributor holds that a waived remainder cannot be revived through Art. 109(4), and names no decision; the default is the same.
    Is there a decision or a commentary that deals with a waiver under Art. 109(3) and Art. 109(4), and which of Arts. 307, 309 and 311 says what makes a waiver valid and express?
+9. **Fork F3: which decisions hold that a last day on a Saturday or a Sunday moves to the next working day?**
+   The contributor reads Art. 93 with Law No. 2429 Art. 3 and Law No. 657 Art. 99 and calls the result settled practice, without naming a decision; the default is the same.
+   Which decisions do they rely on, for a Saturday and for a Sunday?
 
 ## Before trusting this encoding
 
