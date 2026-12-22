@@ -281,6 +281,14 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Who wrote it: Commons' notes (`62988b4de`), not the contributor.
    Pointed out by the contributor: yes (their point 5).
 
+5. **The notes called Decree No. 32 a Presidential Decree.**
+   Old: the list "Before trusting this encoding" said "Presidential Decree No. 32 FX lease restrictions under Law No. 1567", and the next sentence said "the Presidential Decree".
+   New: the list says "Decree No. 32" and the next sentence names it as "Decree No. 32"; a sentence adds that the contributor writes that it is a Council of Ministers Decree, amended by Presidential Decree No. 85, and that this has not been checked on an official page.
+   Neither decree is deposited, so the deposit cannot settle it.
+   Only the wording of the notes changed.
+   Who wrote it: the contributor's own list, in the notes of their first commit (`303303fd6`), kept as written when the review wrote the notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 5).
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
@@ -329,7 +337,8 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 ## Before trusting this encoding
 
 No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
-The contributor's own list of what an independent practitioner review would need, kept as written: independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Presidential Decree No. 32 FX lease restrictions under Law No. 1567.
-The Commercial Code, Arts. 146-147 and the Presidential Decree are not deposited and were not checked on review.
+The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
+The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
+The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.
 
 The contributor's note on renewals, kept: renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.
