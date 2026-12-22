@@ -263,6 +263,10 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Item 1 above said that the eighth was written twice in the contributor's rule: it was written once, inside the rule.
    The coverage row for 497(1) said `encoded`; its second sentence (equal parts among the grandparents) is not computed, so the row says `encoded in part; deferred in part`.
    The fork register's opening said that every fork's answer names its reading: only F1's does.
+11. **`say in the question's text that neither figure of an open reduction claim is the amount recovered (Article 560(1))`.**
+   Old: the text of the question said that an open claim gives the shortfall and the dispositions above the disposable part, and that the shortfall can be larger; it did not say what neither figure is.
+   New: the text adds that neither figure is the amount that the claimant would recover, because the deposited words do not say how much that is or how the excess is shared among several heirs who are short (decision D8).
+   The answer type has no field descriptions (the fields carry comments only), so the sentence is in the question's text alone; no rule, test or count changed.
 
 ## Open questions for a Turkish lawyer
 
