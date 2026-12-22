@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 The review changed these notes and `encoding.json`, and also some rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the pre-2015 assertion, whose reason and then whose answer changed (Fork F4); and the calls of one question, by one argument added and later removed).
 The section "Changes made on review" lists every change, the section "Corrected after the contributor's second comment" lists the corrections that followed, and the section "Readings pointed out by the contributor" lists what was changed or recorded for the contributor's comments on the forks.
@@ -189,7 +189,7 @@ Every default below is the contributor's reading, kept because the deposited tex
 Where the contributor commented on a fork, its entry has a bullet "The contributor's view" with the sources they name; the decisions they cite were not read by us.
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by comparing the input for Art. 109(2) with the deposited words.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
-No case law was checked and no Turkish lawyer has read this register.
+No case law was checked and nobody has reviewed this register.
 There is no switch for any of these readings: none of them is an input.
 The answers for F1 and F2 name the reading they apply and the other reading, wherever the two readings differ; the answers for F3 to F6 do not (Open question 7).
 Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerelease of 2026-12-18, with the same answers.
@@ -334,7 +334,7 @@ Three builds of `l4` ran the modules: an unstable build that prints `dev` (the f
 - The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review" (2 of them removed later: Fork F4), the 11 added after the second comment are listed under "Corrected after the contributor's second comment", and the 5 for the repeal of Art. 109(2) are under "Readings pointed out by the contributor".
 - `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (the contributor's commit had 25 lines and 3 locators; four quotations of the historical file and two locators were added).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
-- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which nobody has reviewed as a whole.
 
 ## Changes made on review (2026-12-22)
 
@@ -359,7 +359,7 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
    New: the scope line says which paragraphs are encoded and which are not, and that no judicial recess is taken into account; the same text is in these notes under "Scope".
    Old (`checks`): "identical on main" for a run recorded as `L4=l4 L4_MAIN=l4`, with both builds 1.7.119.
    New: the unstable build and an unmerged build of the next unstable were each compared with main 1.7.119 (section "Checks").
-   `not_reviewed` now says that the review was made with the help of Claude and that no Turkish lawyer has read it.
+   `not_reviewed` now says that the review was made with the help of Claude and that nobody has reviewed the encoding or that review as a whole.
 5. `name the other reading in the answer where Art. 109(4) reaches a suit filed before 31 July 2026 and where a waiver closes the increase (Arts. 109(3)-(4), 448(1))`.
    This is Forks F1 and F2.
    Old: the answer was the same for a suit filed before Law No. 7589 as for one filed after it, and the waiver answer never mentioned the increase.
@@ -580,7 +580,7 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 
 ## Before trusting this encoding
 
-No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not sought: see `encoding.json`).
 The points for one:
 
 1. A judicial recess is not taken into account (held, Open question 1).

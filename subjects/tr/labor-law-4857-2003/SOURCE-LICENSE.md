@@ -26,7 +26,7 @@ circulars, and judicial decisions is free.")*
   The first paragraph reads the same, including "Cumhurbaşkanlığı kararnamesi" and "her hangi".
   The first line of the quotation, "MADDE 31 — 1. Mevzuat ve içtihatlar", joins the Article's number to the subheading printed above it.
   Older consolidations of the Law (WIPO Lex, last amended by Law No. 5728 of 2008) print "tüzük" in the place of "Cumhurbaşkanlığı kararnamesi".
-  The comparison was made by Claude, an AI model, and no Turkish lawyer has read it.
+  The comparison was made by Claude, an AI model, and nobody has reviewed it.
 - **Only the Turkish text published in the Official Gazette (Resmî Gazete) has legal effect.**
 - English translations, glosses, and L4 rules in this encoding are original works authored for
   Legalese Commons and carry **no official legal standing**.
