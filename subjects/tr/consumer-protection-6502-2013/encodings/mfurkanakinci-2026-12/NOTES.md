@@ -58,7 +58,7 @@ Line numbers are those of the deposit.
 | 10(3) | 28-34 | A defective good put on sale must carry a label describing the defect, or the invoice or receipt must show it; goods that do not conform to their technical regulation cannot be put on the market. | out-of-scope | A duty of the producer, importer and seller when the good is offered, not a right of the consumer once a defect has appeared; no question is built on it and no input records whether a label was given. Art. 12(2) reserves it; see row 12(2). |
 | 11(1) | 38-45 | After a defect is found the consumer may choose rescission, price reduction, free repair (if it needs no excessive expense) or replacement (if possible); the seller must perform the chosen right. | encoded | `Article 11: assess elective remedy` and `Article 11: elective rights open against the seller`. Repair and replacement were each closed too widely before the review; see "Changes made on review". |
 | 11(2) | 46-49 | Repair and replacement may also be demanded from the producer or importer; seller, producer and importer are jointly liable; the producer or importer is not liable if it proves the defect arose after it put the good on the market. | encoded | Sentences 1 and 3 are encoded. Rescission and price reduction are treated as lying against the seller only: fork F3. Sentence 2 (joint liability) is out-of-scope: no input or answer says who owes what to whom beyond "enforceable against respondent". |
-| 11(3) | 50-54 | Where repair or replacement would bring disproportionate difficulties for the seller, the consumer may use rescission or price reduction; the value of the good, the importance of the defect and whether the other rights would be a problem for the consumer are considered. | encoded | Sentence 1: the input `disproportionate difficulty` (fork F2). Sentence 2 is out-of-scope: the factors are not asked, the user decides whether the difficulty is disproportionate. |
+| 11(3) | 50-54 | Where repair or replacement would bring disproportionate difficulties for the seller, the consumer may use rescission or price reduction; the value of the good, the importance of the defect and whether the other rights would be a problem for the consumer are considered. | encoded | Sentence 1: the input `disproportionate difficulty` (forks F2 and F4: who the respondent is, and whether a disproportionate repair also closes replacement). Sentence 2 is out-of-scope: the factors are not asked, the user decides whether the difficulty is disproportionate. |
 | 11(4) | 55-61 | A chosen repair or replacement must be done within 30 business days (60 for residential and holiday immovables) of the demand, or within the maximum repair time of the regulation made under Art. 58 for goods on its list; otherwise the consumer may use the other rights. | encoded | The 30 and 60 business-day limits and the consequence of exceeding them. Goods on the regulation's list are out-of-scope: the regulation is not deposited, so the answer for such a good applies 30 days (open question Q5). The business days elapsed are an input, counted by the user. |
 | 11(5) | 62-64 | On rescission or price reduction the whole price paid, or the amount of the reduction, is refunded at once. | encoded | As the text of the two answers ("seller must refund ... immediately"); "derhâl" (at once) is not timed or computed. |
 | 11(6) | 65-68 | The costs of using the elective rights are borne by the party that performs the chosen right; the consumer may also claim damages under Law No. 6098. | out-of-scope | No input or answer concerns costs or damages: the encoding answers which right is open and in time, not who pays or how much. |
@@ -136,10 +136,34 @@ The article does not say "only"; the exclusion rests on the article naming two r
 Other reading: that the silence does not exclude them. Nothing in the article says either way.
 The review did not raise this; it is recorded because two answers rest on it. No answer changed.
 
+### F4. Does a disproportionate repair also close replacement, and the reverse? (Art. 11(3))
+
+The words (deposit lines 50-54):
+
+- Art. 11(3): "Ücretsiz onarım veya malın ayıpsız misli ile değiştirilmesinin satıcı için orantısız güçlükleri beraberinde getirecek olması hâlinde tüketici, sözleşmeden dönme veya ayıp oranında bedelden indirim haklarından birini kullanabilir. Orantısızlığın tayininde malın ayıpsız değeri, ayıbın önemi ve diğer seçimlik haklara başvurmanın tüketici açısından sorun teşkil edip etmeyeceği gibi hususlar dikkate alınır."
+
+Reading A, the default (the contributor's rule, kept): "repair or replacement" is one condition.
+If either would bring disproportionate difficulties for the seller, repair and replacement are both closed and the consumer has rescission or price reduction.
+The case for it, from the words (ours): "veya" joins the two remedies in the one condition of the sentence, and what the sentence then gives the consumer is "sözleşmeden dönme veya ayıp oranında bedelden indirim haklarından birini" (one of rescission or price reduction), with no word about the other remedy.
+
+Reading B: each of repair and replacement is tested alone.
+A repair that is disproportionate for the seller is closed; a replacement that is possible and not itself disproportionate stays open, and the other way round.
+The case for it, from the words (ours): Art. 11(1)(c) and (ç) condition the two remedies separately ("Aşırı bir masraf gerektirmediği takdirde", "İmkân varsa"), and the second sentence of 11(3) weighs whether "diğer seçimlik haklara başvurmanın" (resorting to the other elective rights) would be a problem for the consumer, which assumes that the other rights may be resorted to.
+It was raised by the independent reading of the first round of fixes on 2026-12-22.
+No case law or commentary has been read.
+
+Where they differ: one of the two is disproportionate and the other is possible and proportionate.
+A consumer whose repair alone is disproportionate is told on A that replacement is closed too, and on B that it is open.
+Where they agree: neither is disproportionate, or both are.
+Only reading A is encoded: the one input `disproportionate difficulty` covers "repair or replacement" and does not say which, and reading B needs to know which (decision D6).
+What the answer says: the reason of `remedy unavailable; consumer may switch to rescission or price reduction` ends with the reading applied (the constant `Article 11(3): the reading the answer applies`), and the description of the seat's input says that TRUE closes both.
+Tests: the 8 rows with disproportion in section 1 of `tr-6502-tests-review.l4` and the 4 in its second table are derived on reading A only; one contributor's test changed (see "Changes made on review").
+
 ## Answer table
 
 Which elective rights stay open against the seller (Art. 11(1)(a)-(ç) and 11(3)); the function `Article 11: elective rights open against the seller`.
 A right that is not on the list is closed, and the answer for a chosen right that is closed carries this list.
+The last row is reading A of fork F4 (disproportion closes repair and replacement together); on reading B the list would depend on which of the two is disproportionate.
 
 | Repair needs excessive expense | A replacement is possible | Disproportion for the seller | Open against the seller |
 |---|---|---|---|
@@ -147,7 +171,7 @@ A right that is not on the list is closed, and the answer for a chosen right tha
 | no | no | no | rescission, price reduction, repair |
 | yes | yes | no | rescission, price reduction, replacement |
 | yes | no | no | rescission, price reduction |
-| any | any | yes | rescission, price reduction (Art. 11(3)) |
+| any | any | yes | rescission, price reduction (Art. 11(3), reading A of fork F4) |
 
 Periods and limits:
 
@@ -179,6 +203,7 @@ Each reads: decided by Claude 2026-12-22, pending Meng's review.
 - **D3.** The two readings of F1 are carried by an answer constructor, not by an extra input, because an extra input would change every positional call of the consumer seat and of the contributor's tests. The Penal Code 5237 encoding (#124) uses the same shape for its readings.
 - **D4.** The answer names both readings wherever the two periods differ, including where both say "within time" (for example six months after delivery), because the period the answer states differs.
 - **D5.** Where the limitation answer names two readings, the consumer seat's remedy answer says `not actionable against respondent` only where the claim is barred on the default reading, and says whether the other reading agrees; where it is in time on both it passes the remedy through. This keeps the contributor's rule that a time-barred claim does not get "seller must refund".
+- **D6.** Fork F4 is answered on reading A and the reading is stated in the reason of the answer, not by a second answer: reading B needs to know which of repair and replacement is disproportionate, and the one input does not say. Splitting it into two inputs would change every positional call of the consumer seat and of the contributor's tests (as in D3).
 
 ## Checks
 
@@ -218,6 +243,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q8.** Art. 47/A (direct sales): the review reports a 30-day withdrawal period for them; the text is not in the deposit. Should it be deposited and a channel added?
 - **Q9.** Art. 48(3) caps the delivery period for "mal satışlarında" (sales of goods). Should the seller seat ask whether the contract is for goods or services?
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
+- **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
 
 ## Changes made on review (2026-12-22)
 
@@ -230,9 +256,16 @@ Commits on top of the contributor's commit, oldest first; each subject begins `t
    Old answer: a used car 18 months after delivery, no contract term: `time-barred under Article 12` with period 1.
    New answer: both readings, A (period 1, time-barred) and B (period 2, within the period); the consumer seat's remedy answer says so.
    One contributor's test changed: second-hand residential immovable, three years, no contract term, from `within limitation period` 3 to the new answer, which holds `within limitation period` 3 and, for reading B, `within limitation period` 5.
-3. `notes and encoding.json: coverage table, fork register, scope line, checks and the changes list` (this commit).
+3. `notes and encoding.json: coverage table, fork register, scope line, checks and the changes list`.
    Old: no coverage table or fork register; the scope listed Art. 8(1) as encoded; `checks.command` ran one binary twice; the notes gave an unsourced figure for goods on the Art. 58 list and mentioned consumer arbitration board ceilings and an article of a regulation, which no deposited text states.
    New: as above; the unsourced mentions are removed.
+
+Round 2, after an independent reader read these three commits; each is its own commit.
+
+4. `state Article 11(3) as a fork and say in the answer which reading it applies`.
+   Old: the rule's comment, the test comments and the notes stated as settled that a disproportionate repair or replacement leaves rescission and price reduction and no other right.
+   New: fork F4 with the words for each reading, decision D6 and open question Q11; the reason of the disproportion answer ends with the reading applied (`Article 11(3): the reading the answer applies`); the description of the seat's input says that TRUE closes both.
+   One contributor's test changed: the replacement test with disproportion in `tr-6502-tests.l4`, whose expected reason now ends with that sentence.
 
 ## Before trusting this encoding
 
