@@ -23,7 +23,7 @@ All 25 `src:` quotations in the rules are lines of `tr-6100-tr.txt`; no quotatio
 ## Temporal vintages modelled
 
 1. **Law No. 6644 (`2015-04-11`) — Article 109(2) repeal.**
-   Before 11 April 2015, Article 109(2) barred partial claims (*kısmi dava*) when the amount of the claim was undisputed or clearly determinable (H:11).
+   Before 11 April 2015, Article 109(2) barred partial claims (*kısmi dava*) when the amount of the claim was undisputed or clearly determined ("açıkça belirli", H:11).
    Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21; Gazette of 11 April 2015, H:18).
    After the repeal, divisible claims may be brought partially regardless of determinability.
 2. **Law No. 7251 (`2020-07-28`) — Article 177(2) post-remand *ıslah*.**
@@ -124,7 +124,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 107(1) | H:5 | encoded | Where the claimant cannot be expected to fix the amount or value exactly at filing, or it is impossible, the claimant may bring an indefinite-debt claim by stating the legal relationship and a minimum amount or value: inputs `amount was undisputed or determinable` (TRUE gives `inadmissible`) and `legal relationship and minimum amount stated`. It applies to a filing date before 31 July 2026 (Temp. Art. 1(10) of Law No. 7589). |
+| 107(1) | H:5 | encoded | Where the claimant cannot be expected to fix the amount or value exactly at filing, or it is impossible, the claimant may bring an indefinite-debt claim by stating the legal relationship and a minimum amount or value: inputs `claimant could be expected to fix the exact amount` (TRUE gives `inadmissible`) and `legal relationship and minimum amount stated`. It applies to a filing date before 31 July 2026 (Temp. Art. 1(10) of Law No. 7589). |
 | 107(2) | H:6 | deferred | When the other side's information or the investigation lets the amount be fixed, the claimant may raise the request free of the ban on expanding the claim. No rule: for a claim of the Art. 107 kind the inputs `increase request date` and `investigation phase still open` are accepted and ignored (see "Limits"). Replaced from 28 July 2020 by Law No. 7251 Art. 7 (row below). |
 | 107(3) | H:7 | out-of-scope | A declaratory suit may also be brought where a suit for part performance could be, and a legal interest is then presumed. The question is about the claim for performance, not a declaratory suit. Repealed by Law No. 7251 Art. 7 (H:24). |
 
@@ -133,7 +133,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 109(1) | H:10 | encoded | The same words as T:10-11. |
-| 109(2) | H:11 | encoded | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. Input `amount was undisputed or determinable`; applied to a filing date before 11 April 2015 (Law No. 6644 Arts. 4-5; Fork F4). |
+| 109(2) | H:11 | encoded | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. Input `amount was undisputed or clearly determined`, a different input from the one for Art. 107(1) (Fork F7); applied to a filing date before 11 April 2015 (Law No. 6644 Arts. 4-5; Fork F4). |
 | 109(3) | H:12 | encoded | The same words as T:14-16. |
 
 #### Art. 448
@@ -181,7 +181,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 ## Fork register
 
 Every default below is the contributor's reading, kept because the deposited text does not settle the point.
-F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table.
+F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by the blind review of the first round.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
 No case law was checked and no Turkish lawyer has read this register.
 There is no switch for any of these readings: none of them is an input.
@@ -234,12 +234,12 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21).
   Art. 448(1) (H:15), quoted at F1.
   The deposit holds only Arts. 4 and 5 of Law No. 6644, so it does not show whether that law has a transitional article.
-- **Reading taken (the contributor's):** the bar is tested at the filing date: a partial claim filed before 11 April 2015 with an undisputed or determinable amount is `inadmissible`, whenever the question is asked.
+- **Reading taken (the contributor's):** the bar is tested at the filing date: a partial claim filed before 11 April 2015 with an amount that is undisputed or clearly determined is `inadmissible`, whenever the question is asked.
   Tested: filed 10 April 2015 gives `inadmissible`; filed 11 April 2015 gives the admissible answer.
   The words for it: the bar is on opening the suit ("kısmi dava açılamaz").
 - **Other reading:** from 11 April 2015 the bar no longer applies to any suit not yet decided, so a suit filed earlier and still pending on that date is not met by it.
   The words for it: Art. 448(1) applies the Code's provisions at once, and the repeal is a provision of the Code taking effect on publication.
-- **Where they differ:** a suit filed before 11 April 2015 with an undisputed or determinable amount and still pending on that date: the encoding says `inadmissible`; on the other reading the suit is not barred.
+- **Where they differ:** a suit filed before 11 April 2015 with an amount that is undisputed or clearly determined and still pending on that date: the encoding says `inadmissible`; on the other reading the suit is not barred.
   The encoding has no "as of" date, so it cannot tell a question about the day of filing, where both readings agree that the bar applied, from a question about a suit that is pending now.
 
 ### Fork F5 — Article 177(2): which date counts (added on review, 2026-12-22)
@@ -264,6 +264,24 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** once in the suit for all parties together.
   The words for it: paragraph (2) has a plural subject, "taraflar", and no "her biri": "in the same suit the parties may resort to amendment only once".
 - **Where they differ:** the other side has already amended and the person asking has not: the default says an amendment is open; on the other reading it is barred, and the encoding gives that answer only if the person enters the other side's amendment as their own, which the `@desc` of the input does not ask for ("this party").
+
+### Fork F7 — Article 109(2): "açıkça belirli" (clearly determined), and the separate test of Article 107(1) (added on review, second round, 2026-12-22)
+
+- **Text:** the original Art. 109(2) (H:11): "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz."
+  Art. 107(1) (H:5): an indefinite-debt claim lies "alacağın miktarını yahut değerini tam ve kesin olarak belirleyebilmesinin kendisinden beklenemeyeceği veya bunun imkânsız olduğu hâllerde".
+  Where the deposit means "can be determined" it uses other forms of the verb: "belirleyebilmesinin" (H:5) and "belirlenebilmesinin" (H:6).
+- **What the contributor wrote:** one input, `amount was undisputed or determinable`, described as "undisputed or clearly determinable", served both Art. 109(2) and Art. 107(1), and these notes said "clearly determinable".
+  The two tests are not the same: Art. 109(2) is about an amount that is undisputed between the parties or clearly determined, Art. 107(1) about what could be expected of the claimant when the suit was filed.
+  A caller who followed the input's name could enter TRUE for a partial suit whose amount could merely have been worked out, and be told the suit is barred.
+- **Reading taken now (the words):** "açıkça belirli" is an amount that is clearly determined, not one that could be worked out.
+  The input for Art. 109(2) is `amount was undisputed or clearly determined`, asked only for a partial claim filed before 11 April 2015, and the barred answer says "undisputed or clearly determined (açıkça belirli)".
+  Art. 107(1) has its own input, `claimant could be expected to fix the exact amount`, asked only for an indefinite-debt claim; each input is ignored for the other kind of claim.
+  This reading was decided by Claude 2026-12-22, pending Meng's review.
+- **Other reading (the contributor's wording):** "açıkça belirli" covers an amount that is clearly determinable: one that can be worked out with certainty, even if it is not yet fixed.
+  The words for it: only "açıkça belirli" itself; whether "belirli" reaches an amount that is not yet fixed but can be worked out with certainty is a question of Turkish usage, which was not checked.
+- **Where they differ:** a partial claim filed before 11 April 2015, the amount neither undisputed nor fixed, but one the claimant could have worked out: on the reading taken now the caller enters FALSE and the suit is not barred; on the other reading the caller enters TRUE and it is.
+  The encoding cannot tell the caller which reading is right; the `@desc` of the input says which one it asks about.
+- **What changed in the contributor's tests:** every call of the Art. 107/109 question has one more argument (the value that leaves its answer unchanged), and the reason in the barred answer of the first assertion says "clearly determined (açıkça belirli)" where it said "clearly determinable".
 
 ## Deposit artefacts
 
@@ -325,7 +343,7 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
   Only the chronology check (an increase request before the filing) applies to both kinds.
   This follows from Art. 107(2) being `deferred` in the coverage table.
 - **No lower date.**
-  The deposit prints the date of acceptance (2011-01-12) and of the Gazette (2011-02-04) of the Code (T:2) and does not say when it came into force, so the encoding answers for any filing date: an indefinite-debt claim filed on 1 January 2005, with the amount not determinable and the relationship and minimum stated, is answered `admissible as indefinite-debt claim`.
+  The deposit prints the date of acceptance (2011-01-12) and of the Gazette (2011-02-04) of the Code (T:2) and does not say when it came into force, so the encoding answers for any filing date: an indefinite-debt claim filed on 1 January 2005, with the claimant not expected to fix the amount exactly and the relationship and minimum stated, is answered `admissible as indefinite-debt claim`.
 - **The post-remand answer omits its limit.**
   `amendment permitted after remand/reversal (Article 177(2))` does not say that the position created by complying with the reversal cannot be undone (second sentence of 177(2), `out-of-scope` in the coverage table).
   The limit is stated in these notes and in the rule's quotation only.
@@ -336,7 +354,7 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
 - **The holiday in the Art. 93 test is not in the deposit.**
   The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
   The test shows only the arithmetic, with the extension of 1 typed by the caller.
-- **Tests that are missing** (the 16 assertions are all in `tr-6100-tests.l4`): Art. 109(4) with the investigation closed; an indivisible claim (Art. 109(1)); an Art. 107 claim whose amount was determinable; a partial claim filed on or after 31 July 2026 with an increase request that is allowed; an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the three answers for impossible input (increase request before the filing, a negative count of earlier amendments, a filing before the service or a negative extension).
+- **Tests that are missing** (tests for Art. 109(4) with the investigation closed, a suit filed on or after 31 July 2026 with an allowed increase, and an Art. 107 claim whose claimant could be expected to fix the amount were added on review, in `tr-6100-tests-review.l4`): an indivisible claim (Art. 109(1)); an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the three answers for impossible input (increase request before the filing, a negative count of earlier amendments, a filing before the service or a negative extension).
 - **The `checks` record said "identical on main" for a run whose two builds are recorded as the same one.**
   The recorded command was `L4=l4 L4_MAIN=l4 ./check.sh`, and `l4_build` and `main_build` are both 1.7.119 (main, 48f25ea, 2026-12-20).
   The section "Checks" says which builds were compared on this review.
@@ -364,8 +382,8 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 5. **Is the claim about Court of Cassation unification decisions right?**
    The contributor's note says that an amendment was barred after the end of the investigation before Law No. 7251 as "settled by Court of Cassation Unification of Case-Law decisions".
    Those decisions are not in the deposit and were not checked; the encoding's answer for that period rests on Art. 177(1) alone.
-6. **The six forks.**
-   Each of F1 to F6 asks a lawyer which reading is right, with the words for each in the register.
+6. **The seven forks.**
+   Each of F1 to F7 asks a lawyer which reading is right, with the words for each in the register.
 7. **Should the other answers name the reading they apply?**
    The answers for F1 and F2 do, wherever the readings differ; the answers for F3 to F6 do not, and none of the six readings is an input.
    F3 is in the `@desc` of its input, and F6 is in the wording of its answer; F4 and F5 would each take a clause in a `@desc`, and the review left them in the notes (decided by Claude 2026-12-22, pending Meng's review).
@@ -377,7 +395,7 @@ The points for one:
 
 1. A judicial recess is not taken into account (held, Open question 1).
 2. The cassation period for earlier decisions is not taken into account (held, Open question 2).
-3. The readings of Forks F1 to F6, and the question of the day of publication (Open question 3).
+3. The readings of Forks F1 to F7, and the question of the day of publication (Open question 3).
 4. Special laws that set another period for an appeal (the third sentence of Art. 345(1), `out-of-scope`), and monetary appeal floors (Arts. 341 and 362 in the contributor's notes, not deposited).
 5. The limit in the second sentence of Art. 177(2), which the answer does not carry.
 6. Art. 107(2), in its 2011 text and as replaced by Law No. 7251, which has no rule (`deferred`).
