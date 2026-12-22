@@ -2,7 +2,7 @@
 
 The encoding was written by the contributor `mfurkanakinci` (their commit `f0c2a46bd`, unchanged).
 Commons' review of 2026-12-22 added the commits listed under "Changes made on review (2026-12-22)" on top of it.
-That review was made with the help of Claude, an AI model, and no Turkish lawyer has read it, the encoding or these notes.
+That review was made with the help of Claude, an AI model, and nobody has reviewed the encoding or these notes as a whole.
 A reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 
 ## Scope
@@ -317,7 +317,7 @@ The old answer is what the contributor's encoding returned, the new is what it r
 - **The third input on a date that is not a Saturday.**
   The description of the third input in `tr-2429-seat.l4` says that TRUE on a date that is not a Saturday is answered as an invalid claim, and decision R2 above says the same.
   The rule in `tr-2429-rules.l4` did not do that for a day that Articles 1-2 name: Sunday 29 October 2023 with the input TRUE was answered with the National Holiday, and Sunday 1 January 2023 with New Year's Day.
-  The contributor (a faculty member in IT law at Boğaziçi University, by their own account) pointed this out in a comment on pull request #126 on 2026-12-22.
+  The contributor (a faculty member in IT law at Boğaziçi University, by their own account in their comment on pull request #119) pointed this out in a comment on pull request #126 on 2026-12-22.
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
   Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
 - **Fork F1: whom the bridge Saturday binds.**
@@ -343,4 +343,4 @@ The contributor commented on the points listed here; nobody has reviewed the enc
 - **Source-extract note:** line 4 of `tr-2429-tr.txt` and the end of line 13 are extraction artefacts (see "Deposit artefacts"); the deposited file was preserved as fetched.
 - **Enacting body:** Law No. 2429 was enacted on `1981-03-17` by the National Security Council (*Milli Güvenlik Konseyi*) and subsequently amended by the TBMM.
 - **Before trusting this encoding:** independent Turkish legal review (HG1) and the annual Hijri holiday calendars of the Presidency of Religious Affairs for Ramazan and Kurban Bayramı are required.
-- **No Turkish lawyer has read this encoding or Commons' review of it** (HG1 not sought).
+- **Nobody has reviewed this encoding or Commons' review of it as a whole** (HG1 not sought).
