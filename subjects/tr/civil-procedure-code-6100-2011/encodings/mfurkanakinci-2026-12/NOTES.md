@@ -367,10 +367,10 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 
 1. **Held: a judicial recess.**
    The review found that the encoding does not take a judicial recess into account in the appeal-period answer.
-   The point is held until the text is deposited: nothing in the deposit says whether there is a recess or what it does to a period, so these notes neither state nor encode it, and the answer of `Is my civil appeal timely under Articles 345 and 361` should not be read as allowing for one.
+   The point is held until the text is deposited: nothing in the deposit says whether there is a recess or what it does to a period, so these notes neither state nor encode it, and the answer of `Is my civil appeal timely under Articles 345 and 361` should not be read as allowing for one; since the second round of the review the question's text says that the answer takes no judicial recess and no earlier or special period into account.
 2. **Held: the cassation period for earlier decisions.**
    The review found a point about the period for a cassation appeal against a decision given before an earlier date, which the encoding does not take into account: it gives the two weeks of the deposited Art. 361(1) for every service date, and the review found that the period for earlier decisions may differ.
-   The text of that earlier period is not in the deposit, so the point is held; the answer for a cassation appeal against an old decision should not be relied on until it is deposited.
+   The text of that earlier period is not in the deposit, so the point is held; the answer for a cassation appeal against an old decision should not be relied on until it is deposited, and the question's text now says that the answer takes no earlier or special period into account.
 3. **Is a suit filed on 31 July 2026 itself "before" the repeal?**
    Temp. Art. 1(10) keeps Art. 107 "yürürlükten kaldırılma tarihinden önce açılan davalar bakımından" (H:44), for suits opened before the date of the repeal.
    The encoding treats a filing on 31 July 2026, the day of publication, as after the repeal (tested: 30 July admissible, 31 July inadmissible).
