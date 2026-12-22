@@ -233,8 +233,8 @@ Each is checked against the deposit lines named.
 - **Not changed:** the bans of Art. 41(6) and Art. 41(9) still answer with a label and no hours (see the open questions).
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
 
-### Fork F6 — Article 17(1): a worker with exactly 18 months of service (added on review, 2026-12-22)
-- **Text:** Art. 17(1)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
+### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
+- **Text:** Art. 17(2)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
 - **Reading taken (the default; the contributor's):** exactly 18 months is in bracket (b), 4 weeks.
   What licenses it: (b) runs "up to" (*kadar*) one and a half years, which can be read as including it.
 - **Other reading:** exactly 18 months is in bracket (c), 6 weeks.
@@ -246,7 +246,7 @@ Each is checked against the deposit lines named.
   The fork was already named in "Before trusting this encoding" and is now in the register.
 
 ### Fork F7 — how part-months and part-years of service are entered (added on review, 2026-12-22)
-- **Text:** Art. 17(1)(a) *"İşi altı aydan az sürmüş"* (less than six months) and (d) *"İşi üç yıldan fazla sürmüş"* (more than three years) (`src:14-21`); Art. 18(1) *"en az altı aylık kıdemi"* (at least six months) (`src:41-42`); Art. 53(4)(a)-(c) *"Bir yıldan beş yıla kadar (beş yıl dahil)"*, *"Beş yıldan fazla onbeş yıldan az"*, *"Onbeş yıl (dahil) ve daha fazla"* (`src:183-185`).
+- **Text:** Art. 17(2)(a) *"İşi altı aydan az sürmüş"* (less than six months) and (d) *"İşi üç yıldan fazla sürmüş"* (more than three years) (`src:14-21`); Art. 18(1) *"en az altı aylık kıdemi"* (at least six months) (`src:41-42`); Art. 53(4)(a)-(c) *"Bir yıldan beş yıla kadar (beş yıl dahil)"*, *"Beş yıldan fazla onbeş yıldan az"*, *"Onbeş yıl (dahil) ve daha fazla"* (`src:183-185`).
   The deposit says nothing about how a part-month or a part-year of service is counted.
 - **What the encoding does (the default):** each question compares the number entered exactly with the thresholds.
   The leave question describes its input as *completed* years (the contributor's wording), so by default a worker with 5 years and 6 months enters 5 and gets 14 days; a decimal counts the part-year (5.5 gives 20 days, as "beş yıldan fazla" reads).
@@ -264,10 +264,11 @@ Each is checked against the deposit lines named.
   Art. 18(5): *"İşletmenin bütününü sevk ve idare eden işveren vekili ve yardımcıları ile işyerinin bütününü sevk ve idare eden ve işçiyi işe alma ve işten çıkarma yetkisi bulunan işveren vekilleri hakkında bu madde, 19 ve 21 inci maddeler ile 25 inci maddenin son fıkrası uygulanmaz."* (`src:63-66`).
 - **Reading taken (the default; the contributor's):** an employer representative whom Art. 18(5) excludes is "not covered by job security", so the employer-seat question gives the 3x figure for them.
   What licenses it: Art. 18(5) says that Articles 18, 19 and 21 do not apply to them, so they are outside Articles 18 to 21 in fact.
-- **Other reading:** Art. 17(6) is limited to those outside Articles 18 to 21 *by the first paragraph* of Art. 18 (fewer than 30 workers, under six months, a fixed-term contract), and a representative is outside them by the fifth paragraph, so no Art. 17(6) indemnity is due for them.
+- **Other reading:** Art. 17(6) is limited to those outside Articles 18 to 21 *by the first paragraph* of Art. 18 (fewer than 30 workers, or under six months of service), and a representative is outside them by the fifth paragraph, so no Art. 17(6) indemnity is due for them.
   What licenses it: the words *"birinci fıkrası uyarınca"* (by the first paragraph).
 - **What the encoding does:** the employer-seat question takes "covered by job security" as an input, so it has no way to tell a representative from any other worker who is not covered; its `@desc` now states the default and the other reading.
-  The answer is not changed, because its constructor has no field for wording and adding one would change contributor tests; that is a limit of this fix.
+  The answer cannot name the reading that was applied, because the question lacks the fact it would need: whether the worker is an employer representative whom Art. 18(5) excludes.
+  An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question for Meng (see "Open questions for Meng").
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
 
@@ -346,6 +347,13 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    The contributor's `@ref` named paragraphs (1) and (4)-(5), which were right, and item 6 made it wrong; it reads 71(1), (4)-(5) again, with the line range extended to 221.
    The coverage table has 53 rows (71(5) and 71(6) merged, 71(7) renumbered 71(6)), and its introduction now says which paragraph numbers the deposit's own cross-references fix.
    No answer changed.
+9. *Fork F8: delete the phrase that Article 17(6) reaches fixed-term workers; say that the answer cannot name the reading; cite Article 17(2) for the brackets; cite Article 18(4); correct the leave `@desc`* (second round).
+   Art. 17 opens "Belirsiz süreli iş sözleşmelerinin feshinden önce" (line 11), indefinite-term contracts, and the encoding itself answers `not applicable to fixed-term contract under Article 17`, so the other reading of F8 cannot rest on a fixed-term contract; the phrase is gone from the `@desc` and from F8.
+   The notice brackets are Art. 17(2), not 17(1): Art. 17(6) calls the notice-pay paragraph the fourth, and the brackets (lines 13-22) are the second paragraph.
+   The `@ref` of the Art. 18 rule now names 18(4) and quotes lines 60-62, which the table marks as encoded.
+   The leave `@desc` said "anything above 5 up to 15 gives 20"; at 15 the answer is 26 ("Onbeş yıl (dahil)", line 185), so it now says "above 5 and under 15" and that 15 gives 26.
+   A test comment that was a remark about how the test was written is now a statement of what the encoding does.
+   No answer changed.
 
 ## Limits
 
@@ -370,6 +378,13 @@ Recorded, not edited: a deposit stays exactly as fetched.
 
 Companion historical amendment provisions deposited in `../../registers/source-bundle/tr-4857-historical-tr.txt`: Laws No. 6552 Arts. 2, 4, 5 and 145; 6645 Arts. 34, 38 and 88; and 7036 Art. 11, Temporary Art. 1 and Art. 38.
 
+## Open questions for Meng
+
+Questions that are Meng's to rule, not a Turkish lawyer's.
+Every default in the fork register is the contributor's reading, kept because the deposited text does not settle the point, and every answer shape below was decided by Claude 2026-12-22, pending Meng's review.
+
+1. **Fork F8: an input for "excluded by Article 18(5)".** The employer-seat question cannot tell an excluded employer representative from any other worker who is not covered by job security, so its answer cannot name the reading it applied. An input would fix that, and would change the exported question's signature and five of the contributor's test calls.
+
 ## Before trusting this encoding
 
 No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
@@ -377,7 +392,7 @@ The open questions for one:
 
 1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), and what does the regulation named in Art. 41's last paragraph say?
 2. Is pay owed for overtime worked without consent (Fork F5)?
-3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(1) (Fork F6)?
+3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(2) (Fork F6)?
 4. Does a part-month or part-year of service count (Fork F7), and what does Art. 54 say?
 5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)?
 6. Is a pre-school child capped at 2 and 10 in the school holidays (Fork F9)?
