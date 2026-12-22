@@ -112,7 +112,7 @@ F5 is withdrawn: the words settle it.
   The effect on the answer is the Saturday after a Bayram only.
 - **F4. Which answer where two named days meet.**
   The text is silent; the contributor decided, and a test records it.
-  On 29 October the answer is the National Holiday whatever the caller says about a Bayram (the Bayram is not named).
+  On 29 October the answer is the National Holiday whatever the second input says about a Bayram (the Bayram is not named); the one exception is the third input TRUE on a date that is not a Saturday, which is an invalid claim (R2).
   On 28 October a Bayram's full day governs, and the answer notes that it overlaps the eve of 28 October (`tr-2429-tests.l4` line 28).
   A Bayram's full day also governs on 23 April, 19 May, 30 August, 1 January, 1 May and 15 July: the arm for a Bayram full day comes before the arms for those days, so the answer is the Bayram full day and does not name the fixed day (its overlap note is empty; the note is filled only for 28 October).
   Evaluated on 2026-12-22 on main with the status `Kurban Bayramı full day` for 23 April, 19 May, 30 August, 1 January, 1 May and 15 July 2024: each answer is `Religious public holiday full day (Article 2(B))` for Kurban Bayramı, 4.5, with the empty note.
@@ -129,15 +129,16 @@ F5 is withdrawn: the words settle it.
 
 Each is decided by Claude 2026-12-22, pending Meng's review.
 
-- **R1. A Sunday that Articles 1-2 name keeps the holiday answer.**
+- **R1. A Sunday that Articles 1-2 name keeps the holiday answer, with the third input FALSE.**
   The Sunday answer ("Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
-  The answer for 1 January 2023, a Sunday, is still New Year's Day; it does not add that Sunday is the weekly rest day.
+  The answer for 1 January 2023, a Sunday, with the third input FALSE, is still New Year's Day; it does not add that Sunday is the weekly rest day.
+  With the third input TRUE a Sunday that Articles 1-2 name is the invalid claim (R2).
   The eves are the exception (R5).
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
   TRUE on a Saturday that the date does not settle gives the new answer `Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))`, which says that it rests on the caller's word.
-  TRUE on a date that is not a Saturday is still "invalid bridge claim: date is not a Saturday (Article 2(D))", as the contributor's test at `tr-2429-tests.l4` line 33 says; that includes a Sunday.
+  TRUE on a date that is not a Saturday is still "invalid bridge claim: date is not a Saturday (Article 2(D))", as the contributor's test at `tr-2429-tests.l4` line 33 says; that includes a Sunday, and a day that Articles 1-2 name: it is answered as an invalid claim before any holiday arm, and its holiday answer is for the input FALSE.
   An extra input, for the Friday's own Bayram status, would have changed every call and every test.
 - **R3. The Friday is classified without a Bayram status.**
   `a day named in Articles 1-2 ends on the evening of` classifies the Friday with `not a religious holiday` and no input, and asks whether the answer is the National Holiday, an official holiday or a general holiday.
@@ -157,6 +158,7 @@ The date question, by the first arm that applies (the order is the code's):
 
 | Date | Answer | Provision |
 |---|---|---|
+| any date that is not a Saturday, with the third input TRUE | invalid bridge claim | Art. 2(D) sentence 2 |
 | 29 October | National Holiday (1.5 days; private workplaces must close) | Art. 1; 2(D) sentence 4 |
 | a day the caller gives as a full day of Ramazan or Kurban Bayramı | Bayram full day (3.5 or 4.5 days), noting an overlap with 28 October | Art. 2(B) |
 | 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
@@ -165,7 +167,6 @@ The date question, by the first arm that applies (the order is the code's):
 | a Saturday, with the third input TRUE and no such Friday, even on 28 October or if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
 | 28 October | National Holiday eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day, subject to the laws that Article 3(B) saves") | Art. 1; 3(A), (B) |
 | a day the caller gives as the eve of a Bayram | eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day, subject to the laws that Article 3(B) saves") | Art. 2(B); 3(A), (B) |
-| any other date, with the third input TRUE | invalid bridge claim | |
 | a Sunday | Sunday weekly rest day, subject to the laws that Article 3(B) saves; not a public holiday under Articles 1-2 | Art. 3(A), (B) |
 | a Saturday | Saturday: not a public holiday under Articles 1-2; the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier; subject to the laws that Article 3(B) saves | Art. 3(A), (B) |
 | any other date, a weekday from Monday to Friday | "regular working day (not a statutory holiday under Articles 1-2)" | |
@@ -183,12 +184,12 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **5 modules; 0 errors; 60 assertions satisfied (17 in `tr-2429-tests.l4`, 43 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
-Before the last four commits the figure was 57 (17 and 40), and before the thirteen commits that precede them it was 46 (17 and 29).
+Both runs: **5 modules; 0 errors; 74 assertions satisfied (17 in `tr-2429-tests.l4`, 57 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+The three commits on the third input and the comment on the eves, after the 60 assertions of the earlier figure (17 and 43), added 9, and the five tests that came after them added 5 more (74: 17 and 57); the figure before those was 57 (17 and 40), and before that 46 (17 and 29).
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 The calls of the first 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
-That comparison was not repeated for the 14 assertions added after them; each of them is satisfied on all three builds, which says that each build returns the expected answer.
+That comparison was not repeated for the 28 assertions added after them; each of them is satisfied on all three builds, which says that each build returns the expected answer.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
@@ -268,12 +269,24 @@ The old answer is what the contributor's encoding returned, the new is what it r
 13. `Saturday 28 October after a Bayram that the caller says ended on Friday is a whole-day holiday (Article 2(D))`.
     Old: Saturday 28 October 2023, third input TRUE: "National Holiday eve half-day (starts 13:00 on 28 October)".
     New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", by line 27 ("tamamı").
-    The arm for a Saturday with the third input TRUE now comes before the 28 October and Bayram-eve arms; the arm after them only answers "invalid bridge claim" for a date that is not a Saturday.
+    The arm for a Saturday with the third input TRUE now comes before the 28 October and Bayram-eve arms.
+    When this commit was made, the arm after them answered "invalid bridge claim" for a date that is not a Saturday; the change described under "Pointed out by the contributor" moved that check to the first arm and removed the later one.
     A Saturday that is given as a Bayram eve and with the third input TRUE is answered the same way.
     Whether any real year has such a Saturday is not checked.
 14. `the Sunday-eve answers carry the Article 3(B) clause, as the Sunday answer does`.
     The two Sunday-eve answers of item 11 now end "..., the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves".
 15. `NOTES.md only`: item 9 says "second input", not "third"; the answer table, decision R5, the Saturday note and the checks follow items 13 and 14.
+
+## Pointed out by the contributor
+
+- **The third input on a date that is not a Saturday.**
+  The description of the third input in `tr-2429-seat.l4` says that TRUE on a date that is not a Saturday is answered as an invalid claim, and decision R2 above says the same.
+  The rule in `tr-2429-rules.l4` did not do that for a day that Articles 1-2 name: Sunday 29 October 2023 with the input TRUE was answered with the National Holiday, and Sunday 1 January 2023 with New Year's Day.
+  The contributor (a faculty member in IT law at Boğaziçi University, by their own account) pointed this out in a comment on pull request #126 on 2026-12-22.
+  We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
+  Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
+
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 ## Before trusting this encoding
 
