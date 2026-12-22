@@ -97,12 +97,20 @@ No fork is named in an answer.
 F1 and F3 change nothing that an answer says.
 F4 is recorded only: the answer for 29 October is the contributor's constructor, which `tr-2429-tests.l4` line 12 asserts with its one field, so naming the Bayram there would change a contributor test.
 F5 is withdrawn: the words settle it.
+The contributor (a faculty member in IT law at Boğaziçi University, by their own account) gave a view on F1, F3 and F4 in a comment on pull request #126 on 2026-12-22; it concerns the points they reviewed only.
+Where an entry says "on the contributor's advice", that is all that supports the reading, and we have read none of the decisions or calendars they cite.
 
 - **F1. Whom the bridge Saturday binds.**
-  Taken: the encoding says only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); it does not say who must close.
+  Taken (decided by Claude 2026-12-22, pending Meng's review): reading B, offices only, on the contributor's advice below.
+  The answers say only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); none says that private workplaces must close on it or that they need not.
   Reading A, a holiday for everyone: "Cuma günü akşamı sona erdiğinde müteakip Cumartesi gününün tamamı tatil yapılır" (lines 26-27) has no subject, says "tamamı" (the whole of it) and speaks of the days "belirtilen" in the Law, which are all of Articles 1 and 2.
   Reading B, offices only: the paragraph divides its duties by sentence; the first makes "resmi daire ve kuruluşlar" close (lines 24-25) and the last says "29 Ekim günü özel işyerlerinin kapanması zorunludur" (line 30), naming private workplaces for 29 October alone.
   The answer for 29 October carries "private workplaces must close" in its name; no other answer says who must close.
+  On the contributor's advice (their comment on pull request #126, 2026-12-22), citing Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653: a bridge Saturday after a Friday holiday end is not treated as an additional *genel tatil* for private-sector holiday-pay calculation, and mandatory closure of private workplaces applies only to 29 October (Article 2(D), fourth sentence).
+  We have not read that decision.
+  No answer text changed.
+  The deposited words name private workplaces only for 29 October (line 30) and say nothing of them for the Saturday of lines 26-27, so an answer that said that private workplaces need not close on a bridge Saturday would say more than the deposit.
+  Reading A stays in this register, and open question Q1 stays open.
 - **F2. Whether the Saturday rule reaches the Bayram days: considered on 2026-12-22 and not kept as a fork.**
   The shorter list of the second sentence of 2(D) ("Ulusal Bayram ve genel tatil günleri", line 26) against the longer list of lines 24-25 could be read to leave out the religious holidays, but lines 12-13 say that the religious holidays are "genel tatil günleridir", so the Saturday rule reaches them; the same argument would also have removed 23 April, 19 May and 30 August.
 - **F3. How the 3.5 and 4.5 days are counted.**
@@ -110,6 +118,9 @@ F5 is withdrawn: the words settle it.
   The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
   The other reading counts the hours from 13:00 on the eve: 3.5 days is 84 hours and 4.5 days is 108, so a holiday starting on an afternoon ends in the early hours of a later day, not on an evening, and "Friday evening" would hardly ever be its end.
   The effect on the answer is the Saturday after a Bayram only.
+  On the contributor's advice (their comment on pull request #126, 2026-12-22), citing official holiday calendars without naming one: the 84/108-hour reading is not used in Turkish practice, and the calendars apply a half-day eve from 13:00 followed by 3 or 4 full calendar days.
+  We have read no calendar for this encoding.
+  The reading taken is that one, since the caller marks the eve and then the full days, so no answer changed.
 - **F4. Which answer where two named days meet.**
   The text is silent; the contributor decided, and a test records it.
   On 29 October the answer is the National Holiday whatever the second input says about a Bayram (the Bayram is not named); the one exception is the third input TRUE on a date that is not a Saturday, which is an invalid claim (R2).
@@ -195,8 +206,10 @@ That comparison was not repeated for the 28 assertions added after them; each of
 ## Open questions for a Turkish lawyer
 
 - **Q1.** F1: does the whole Saturday after a Friday holiday bind private workplaces, or only the offices of the first sentence?
+  The contributor says only the offices, citing a decision we have not read.
 - **Q2.** Withdrawn: the words settle F2 (see the fork register).
 - **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
+  The contributor says that the calendars count a half-day eve from 13:00 and then 3 or 4 full calendar days.
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
 - **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
