@@ -135,6 +135,8 @@ expected_failed() {
     # P9: the independent test author's assertions on which the encoding takes the other reading (open readings,
     # triaged by the lead; notes/P9-NOTES.md, "Independent test pass"): each fails by design.
     tests-independent-p9-open.l4) echo 9 ;;
+    # P4: the independent test author's four assertions that the lead triaged as open readings (NOTES, "Independent test pass").
+    tests-independent-p4-open.l4) echo 4 ;;
     *) echo 0 ;;
   esac
 }
