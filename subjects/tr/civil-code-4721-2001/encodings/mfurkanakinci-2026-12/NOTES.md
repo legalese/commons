@@ -214,7 +214,7 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 - Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
 - Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 98 assertions satisfied (21 in `tr-4721-tests.l4`, 77 in `tr-4721-tests-review.l4`).
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
-- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 98 satisfied, 0 failed, 0 refused; every main column `same`.
+- `check.sh` (unstable build against main 1.7.119, and the unmerged build of the next unstable against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 98 satisfied, 0 failed, 0 refused; every main column `same`.
 - The answers to every assertion in `tr-4721-tests-review.l4` (77), printed with `#EVAL`, are identical on the three builds.
 - `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 77 `src:` lines, 10 runs, 10 locators, 0 problems.
 
@@ -276,7 +276,7 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), that a head count should be a whole number (their point 4a, item 3), and that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4); nothing here says that they have approved the corrections.
+They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), that a head count should be a whole number (their point 4a, item 3), and that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4); item 5 was not pointed out by them; nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -316,6 +316,14 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    No answer changes: the shares question gave the brothers and sisters the whole estate in 2025 where both parents were dead and only they survived (0, 1, 0, 0, 0, 1), and the reduction question's answer for a brother or sister is about the reserved share only.
    Where the earlier text came from: the table row is in commit `5e1242aff` and the comment in commit `e94cfda77`; the contributor's commit `11fd3ed68` has neither.
    Pointed out by the contributor: yes (their point 2: Law 5650 repealed only the reserved share, and the statutory share under Article 496 remains).
+
+5. **`name the build in the checks as the line above it does: the unmerged build of the next unstable`.**
+   Old: the first line of the checks section named a build "an unmerged build of the next unstable that prints `dev`", and the line about `check.sh` named the same build "the merged build".
+   New: both lines say "the unmerged build of the next unstable".
+   The field `l4_build` of `encoding.json` already says "an unmerged build of the next unstable"; no other file of the folder has the word "merged" in this sense.
+   No answer, test or count changed.
+   Where the earlier text came from: both lines are in commit `5e1242aff`; the contributor's commit `11fd3ed68` has neither.
+   Pointed out by the contributor: no.
 
 ## Open questions for a Turkish lawyer
 
