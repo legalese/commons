@@ -178,6 +178,87 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | Art. 26(1)(b) | H:48 | out-of-scope | Arts. 11, 12 and 22 of Law No. 7589, three months after publication: other articles. |
 | Art. 26(1)(c) | H:49-50 | encoded | Every other article, Arts. 19 and 20 among them, in force on publication: constant `Law 7589 effective date`, 31 July 2026 (H:29). |
 
+## Fork register
+
+Every default below is the contributor's reading, kept because the deposited text does not settle the point.
+F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table.
+For each, the other reading is the one a lawyer might prefer, with the words that license it.
+No case law was checked and no Turkish lawyer has read this register.
+There is no switch for any of these readings: none of them is an input, and none of the answers names the reading it applies (Open question 7).
+Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerelease of 2026-12-18, with the same answers.
+
+### Fork F1 — Article 109(4) and a suit filed before 31 July 2026 (added on review, 2026-12-22)
+
+- **Text:** Art. 109(4) (T:17-20): "Alacağın sadece bir kısmının dava edildiği durumlarda talep konusu, aynı davada bir defaya mahsus olmak üzere iddianın genişletilmesi yasağına tabi olmaksızın tahkikatın sona ermesine kadar artırılabilir. Bu durumda zamanaşımı, artırılan kısım bakımından da dava tarihinden itibaren kesilmiş sayılır."
+  Art. 448(1) (H:15): "Bu Kanun hükümleri, tamamlanmış işlemleri etkilememek kaydıyla derhâl uygulanır."
+  Law No. 7589 Temp. Art. 1(1)-(10) (H:35-44) saves some changes by the date of the suit or decision and says nothing about the new Art. 109(4); only the repealed Art. 107 is saved for suits opened before the repeal (H:44).
+- **Reading taken (the contributor's):** an increase requested on or after 31 July 2026 is open under Art. 109(4) even when the suit was filed earlier, if the investigation is still open and the increase was not used.
+  The date that counts is the date of the request (`increase request date`), and a request before 31 July 2026 gets `Art. 109(4) increase unavailable`.
+  Tested: filed 1 May 2026, increase requested 1 August 2026 gives `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))` (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-2026 partial claim").
+  The words for it: Art. 448(1) applies the Code at once and spares only completed acts, and the increase request is a new act, not a completed one; and the same law ties other changes to the date of the suit in so many words (Temp. Art. 1(2), "bu maddenin yürürlüğe girdiği tarihten sonra açılan davalar bakımından uygulanır", H:36, and Temp. Art. 1(3), H:37) and does not do so for Art. 109(4).
+- **Other reading:** Art. 109(4) is open only in a suit filed on or after 31 July 2026.
+  The words for it: the second sentence ties the interruption of limitation to "dava tarihinden itibaren", the date of the suit, so for an earlier suit it would reach back over the filing, and Art. 448(1) spares completed acts ("tamamlanmış işlemleri etkilememek kaydıyla"), which the filing of the suit was.
+- **Where they differ:** a partial claim filed before 31 July 2026, increase requested on or after it, investigation open, no earlier increase, no waiver: the default says the increase is allowed; the other reading says it is unavailable.
+
+### Fork F2 — an express waiver under Article 109(3) and the Article 109(4) increase (added on review, 2026-12-22)
+
+- **Text:** Art. 109(3) (T:14-16): "Dava açılırken, talep konusunun kalan kısmından açıkça feragat edilmiş olması hâli dışında, kısmi dava açılması, talep konusunun geri kalan kısmından feragat edildiği anlamına gelmez."
+  Art. 109(4) (T:17-20), quoted at F1.
+- **Reading taken (the contributor's):** when the remainder was expressly waived, the answer is `admissible with express waiver of remaining portion (Art. 109(3))` and Art. 109(4) is not reached, whatever the other facts: the waiver is tested before every Art. 109(4) condition (`tr-6100-rules.l4`, in the branch for a partial claim).
+  Tested: filed and increase requested on 1 August 2026, waiver TRUE, investigation open, no earlier increase gives the waiver answer.
+  The words for it: with the remainder expressly given up ("kalan kısmından açıkça feragat"), the suit is no longer one in which "alacağın sadece bir kısmının dava edildiği", for there is nothing left to raise.
+- **Other reading:** the increase is judged by Art. 109(4)'s own conditions, whatever the waiver.
+  The words for it: Art. 109(4) states three conditions (only part of the claim sued for, once, up to the end of the investigation) and names no exception for a waiver under Art. 109(3); on those words the increase is open whenever the three hold.
+- **Where they differ:** waiver TRUE, increase requested on or after 31 July 2026, investigation open, no earlier increase: the default gives the waiver answer; the other reading gives the increase answer.
+  Besides, the waiver answer does not say whether Art. 109(4) is open, so a reader sees no sign of the reading.
+
+### Fork F3 — Article 93: are a Saturday and a Sunday official holidays, and who counts the extension (added on review, 2026-12-22)
+
+- **Text:** Art. 93(1) (H:2): "Resmî tatil günleri, süreye dâhildir. Sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter."
+- **Reading taken (the contributor's):** the caller types the number of extra days, and the `@desc` of that input says "Extra days until the next business day if the 14th day falls on a weekend or official holiday under HMK Art. 93 (0 if none)": a weekend extends the period like an official holiday.
+  The encoding applies neither reading itself.
+  It accepts any number: served 1 May 2026, filed 20 May 2026 with an extension of 5 is answered `timely` OF 0, though nothing in the deposit shows a holiday in that period.
+- **Other reading:** only an official holiday ("resmî tatil günü") extends the period, so a last day that is an ordinary Saturday or Sunday does not; the extension is then 0, unless a holiday law (none is deposited) makes the day a holiday.
+- **The words:** for the default, the period ends on "ilk iş günü", the first working day, and a Saturday or Sunday is not one; for the other reading, the trigger is "resmî tatil gününe rastlaması" and the text does not say that a weekend is an official holiday.
+- **Where they differ:** a last day on a Saturday or Sunday that is no official holiday: on the default the caller types the days up to the next working day; on the other reading the caller types 0.
+
+### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22)
+
+- **Text:** the original Art. 109(2) (H:11): "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz."
+  Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21).
+  Art. 448(1) (H:15), quoted at F1.
+  The deposit holds only Arts. 4 and 5 of Law No. 6644, so it does not show whether that law has a transitional article.
+- **Reading taken (the contributor's):** the bar is tested at the filing date: a partial claim filed before 11 April 2015 with an undisputed or determinable amount is `inadmissible`, whenever the question is asked.
+  Tested: filed 10 April 2015 gives `inadmissible`; filed 11 April 2015 gives the admissible answer.
+  The words for it: the bar is on opening the suit ("kısmi dava açılamaz").
+- **Other reading:** from 11 April 2015 the bar no longer applies to any suit not yet decided, so a suit filed earlier and still pending on that date is not met by it.
+  The words for it: Art. 448(1) applies the Code's provisions at once, and the repeal is a provision of the Code taking effect on publication.
+- **Where they differ:** a suit filed before 11 April 2015 with an undisputed or determinable amount and still pending on that date: the encoding says `inadmissible`; on the other reading the suit is not barred.
+  The encoding has no "as of" date, so it cannot tell a question about the day of filing, where both readings agree that the bar applied, from a question about a suit that is pending now.
+
+### Fork F5 — Article 177(2): which date counts (added on review, 2026-12-22)
+
+- **Text:** Art. 177(2) (T:31-35): after "Yargıtayın bozma kararından veya bölge adliye mahkemesinin kaldırma kararından sonra" the file goes to the first-instance court and, if that court takes an investigative step, "tahkikat sona erinceye kadar da ıslah yapılabilir".
+  Law No. 7251 Art. 63 puts the law into force on publication, 28 July 2020 (H:27, H:23).
+  Art. 448(1) (H:15), quoted at F1.
+  The deposit holds only Arts. 7 and 63 of Law No. 7251, so it does not show whether that law has a transitional article for Art. 177(2).
+- **Reading taken (the contributor's):** only the date of the amendment counts: an amendment on or after 28 July 2020, with a post-remand investigative step and the investigation still open, is `amendment permitted after remand/reversal (Article 177(2))`, whenever the suit was filed and the reversal was given.
+  Probe: amendment on 1 September 2026, first investigation ended, post-remand step taken, post-remand investigation open gives that answer; the rule reads no other date.
+  The words for it: Art. 63 and Art. 448(1), and 177(2)'s own "tahkikat sona erinceye kadar da ıslah yapılabilir", which speaks of the amendment.
+- **Other reading:** Art. 177(2) is open only where the reversal or removal was itself given on or after 28 July 2020 (or the suit was filed on or after it).
+  The words for it: the paragraph runs from an event with its own date, "bozma kararından ... sonra", the reversal; the encoding does not ask for it.
+- **Where they differ:** a reversal before 28 July 2020, a post-remand step and an amendment after that date: the default says permitted; the other reading says barred.
+
+### Fork F6 — Article 176(2): once for each party, or once for the parties together (added on review, 2026-12-22)
+
+- **Text:** Art. 176(1) (T:24-25): "Taraflardan her biri, yapmış olduğu usul işlemlerini kısmen veya tamamen ıslah edebilir."
+  Art. 176(2) (T:26): "Aynı davada, taraflar ancak bir kez ıslah yoluna başvurabilir."
+- **Reading taken (the contributor's):** each party may amend once: the input is `prior amendments by this party`, its `@desc` says "max 1", and the answer says "each party may amend only once in the same lawsuit (Article 176(2))".
+  The words for it: paragraph (1) gives the right to "her biri", each of the parties, and paragraph (2) limits that right.
+- **Other reading:** once in the suit for all parties together.
+  The words for it: paragraph (2) has a plural subject, "taraflar", and no "her biri": "in the same suit the parties may resort to amendment only once".
+- **Where they differ:** the other side has already amended and the person asking has not: the default says an amendment is open; on the other reading it is barred, and the encoding gives that answer only if the person enters the other side's amendment as their own, which the `@desc` of the input does not ask for ("this party").
+
 ## Deposit artefacts
 
 Recorded, not edited: a deposit stays exactly as fetched.
