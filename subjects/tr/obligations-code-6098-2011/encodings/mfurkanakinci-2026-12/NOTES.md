@@ -248,6 +248,8 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 - **Commercial dealings.** The questions say "non-commercial contract" for interest; the Commercial Code is not deposited and the claim was not checked.
 - **Law 1567 and Art. 138** are reserved in the answers and not deposited; the encoding does not say what they allow.
 - **The `@ref` of the rent rule** reads `src:30-84`; the quotation above it covers lines 30-33, 38-49, 68-72 and 80-84 only, so the locator spans lines of Arts. 346 to 445 (51-63) and others that the rule does not cite.
+- **Transitional provisions outside the deposit were not checked.**
+  The rent answers apply the articles deposited here and the Temporary Articles 1 and 2; transitional provisions of other laws are not deposited and were not read, so the rent answers may not hold for every kind of tenant.
 
 ## Deposit artefacts
 
