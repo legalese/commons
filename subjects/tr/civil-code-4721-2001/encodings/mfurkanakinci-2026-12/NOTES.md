@@ -271,7 +271,8 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 
 The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, who wrote the earlier behaviour, and whether the contributor pointed it out.
-No Turkish lawyer has read this encoding or these corrections, and nothing here says that the contributor has approved them.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+They pointed out the family of cousins only (their point 6) and, in part, the case of a surviving spouse (item 2); nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
