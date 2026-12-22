@@ -1,0 +1,47 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `tr-4721-domain`
+IMPORT `tr-4721-rules`
+IMPORT `tr-4721-seat`
+
+-- Türkiye: Turkish Civil Code (Law No. 4721) -- TESTS FROM THE SOURCE.
+-- Every expected value is derived by hand from tr-4721-tr.txt and tr-4721-historical-tr.txt.
+
+§ `First parentela (descendants) with and without surviving spouse`
+
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) TRUE `first parentela (descendants survive)`) EQUALS (`computed estate shares` 0.25 0.75 0.25 0.375 0.625 0.375)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) FALSE `first parentela (descendants survive)`) EQUALS (`computed estate shares` 0 1 0 0.5 0.5 0.5)
+
+§ `Second parentela, Law No. 5650 (2007-05-10) sibling vintage, and niece/nephew representation guard`
+
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) TRUE `second parentela: both parents survive`) EQUALS (`computed estate shares` 0.5 0.5 0.5 0.125 0.625 0.375)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) FALSE `second parentela: both parents predeceased, surviving siblings`) EQUALS (`computed estate shares` 0 1 0 0.125 0.125 0.875)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 10) FALSE `second parentela: both parents predeceased, surviving siblings`) EQUALS (`computed estate shares` 0 1 0 0 0 1)
+-- Pre-2007 predeceased sibling's children (nieces/nephews) NEVER had a reserved share!
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) FALSE `second parentela: both parents predeceased, only nieces or nephews (no surviving sibling)`) EQUALS (`computed estate shares` 0 1 0 0 0 1)
+-- Pre-2007 mixed: 1 surviving sibling (1/2) + 1 predeceased sibling's child (1/2) -> total reserved share = 1/2 * 1/8 = 1/16 (0.0625), disposable = 15/16 (0.9375)!
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) FALSE (`second parentela: both parents predeceased, mixed surviving siblings and nieces/nephews` 0.5)) EQUALS (`computed estate shares` 0 1 0 0.0625 0.0625 0.9375)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 10) FALSE (`second parentela: both parents predeceased, mixed surviving siblings and nieces/nephews` 0.5)) EQUALS (`computed estate shares` 0 1 0 0 0 1)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) TRUE (`second parentela: one parent survives, predeceased parent leaves mixed siblings and nieces/nephews` 0.5)) EQUALS (`computed estate shares` 0.5 0.5 0.5 0.078125 0.578125 0.421875)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) FALSE (`second parentela: both parents predeceased, mixed surviving siblings and nieces/nephews` 1.5)) EQUALS `invalid surviving sibling share fraction (must be between 0 and 1)`
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) TRUE `second parentela: one parent survives, predeceased parent leaves surviving siblings`) EQUALS (`computed estate shares` 0.5 0.5 0.5 0.09375 0.59375 0.40625)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 9) TRUE `second parentela: one parent survives, predeceased parent leaves only nieces or nephews`) EQUALS (`computed estate shares` 0.5 0.5 0.5 0.0625 0.5625 0.4375)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2007 5 10) TRUE `second parentela: one parent survives, predeceased parent leaves surviving siblings`) EQUALS (`computed estate shares` 0.5 0.5 0.5 0.0625 0.5625 0.4375)
+
+§ `Third parentela, sole surviving spouse, and State escheat guard (Article 501)`
+
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) TRUE `third parentela (grandparents or their children survive)`) EQUALS (`computed estate shares` 0.75 0.25 0.5625 0 0.5625 0.4375)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) TRUE `no blood relatives in first three parentelae`) EQUALS (`computed estate shares` 1 0 0.75 0 0.75 0.25)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) FALSE `third parentela (grandparents or their children survive)`) EQUALS (`computed estate shares` 0 1 0 0 0 1)
+-- No spouse and no blood relatives -> explicit State escheat out-of-scope result (not 0+0=0!)
+#ASSERT (`What are the statutory and reserved shares in this estate` (YMD 2025 1 1) FALSE `no blood relatives in first three parentelae`) EQUALS `out of scope: State inherits as statutory heir under Article 501 (no spouse or blood relatives in first three parentelae)`
+
+§ `Article 560: Reduction action (tenkis) requires actual reserved-share shortfall`
+
+-- Sole child bequeathed 100% of estate (actual received = 1.0 >= reserved 0.5): NO tenkis right!
+#ASSERT (`Can heirs claim reduction (tenkis) against these dispositions` (YMD 2025 1 1) FALSE `first parentela (descendants survive)` 1 0.5 1) EQUALS `no reduction action: claimant received at least their reserved share`
+-- Spouse + child, 50% given to charity, spouse received 0.125 vs reserved 0.25 -> shortfall 0.125
+#ASSERT (`Can heirs claim reduction (tenkis) against these dispositions` (YMD 2025 1 1) TRUE `first parentela (descendants survive)` 0.5 0.25 0.125) EQUALS (`reduction action (tenkis) available for claimant shortfall` 0.125)
+-- Dispositions within disposable portion (0.375) -> no reduction action
+#ASSERT (`Can heirs claim reduction (tenkis) against these dispositions` (YMD 2025 1 1) TRUE `first parentela (descendants survive)` 0.375 0.25 0.25) EQUALS `no reduction action: claimant received at least their reserved share`
+#ASSERT (`Can heirs claim reduction (tenkis) against these dispositions` (YMD 2025 1 1) TRUE `first parentela (descendants survive)` 1.2 0.25 0) EQUALS `invalid fraction input (must be between 0 and 1)`
