@@ -1,37 +1,229 @@
 # Notes — Turkish Law on National Holiday and General Public Holidays (Law No. 2429)
 
-## Source text
+The encoding was written by the contributor `mfurkanakinci` (their commit `f0c2a46bd`, unchanged).
+Commons' review of 2026-12-22 added the commits listed under "Changes made on review (2026-12-22)" on top of it.
+That review was made with the help of Claude, an AI model, and no Turkish lawyer has read it, the encoding or these notes.
+A reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 
-Deposited in `../../registers/source-bundle/tr-2429-tr.txt` (Mevzuat Bilgi Sistemi consolidated extract of Articles 1, 2, and 3). Exempt from copyright under Article 31 of Law No. 5846 (FSEK); see `SOURCE-LICENSE.md`.
+## Scope
 
-## Temporal vintages modelled
-
-1. **Law No. 5892 (`2009-04-27`)** — Added 1 May (*Emek ve Dayanışma Günü*) to Article 2(C) as a general public holiday. Before 27 April 2009, 1 May was not a statutory public holiday under Law No. 2429.
-2. **Law No. 6752 (`2016-10-29`)** — Added 15 July (*Demokrasi ve Milli Birlik Günü*) to Article 2(C) as a general public holiday. Before 29 October 2016, 15 July was not a statutory public holiday.
-
-## Modelling notes
-
-- **Republic Day (29 October, Art. 1 & Art. 2 final paragraph):** The sole National Holiday (*Ulusal Bayram*); begins on 28 October at 13:00 (1.5 days total), and private workplaces are legally required to close on 29 October.
-- **Hijri lunar religious holidays (Art. 2(B)):** Ramazan Bayramı (3.5 days starting 13:00 on eve) and Kurban Bayramı (4.5 days starting 13:00 on eve) follow the lunar Hijri calendar announced annually by the Presidency of Religious Affairs; the caller provides boolean flags for those dates.
-- **Saturday bridge rule (Art. 2(D)):** When a statutory holiday ends on Friday evening, the entire following Saturday is also a holiday.
-- **Weekly rest (Art. 3(A) & (C)):** Sunday weekly rest of at least 35 hours starting no later than Saturday 13:00, with the Article 3(C) exemption for essential food/clothing retail shops.
-- **Cross-statute note:** Statutory public holidays under Law No. 2429 feed directly into wage calculation under Labour Law No. 4857 Article 47 (double pay for work on national and general public holidays).
+This encoding answers two questions of a worker, a citizen or a business, from `../../registers/source-bundle/tr-2429-tr.txt` (Law No. 2429, *Ulusal Bayram ve Genel Tatiller Hakkında Kanun*, accepted 1981-03-17, Official Gazette 1981-03-19) and `../../registers/source-bundle/tr-2429-historical-tr.txt`.
+What a calendar date is under Articles 1 and 2: the National Holiday of 29 October, with its eve from 13:00 on 28 October (Article 1); the official holidays of Article 2(A); the Ramazan and Kurban Bayramı days and eves of Article 2(B), whose dates the caller supplies; the general holidays of Article 2(C), with 1 May from Law No. 5892 (2009-04-27) and 15 July from Law No. 6752 (2016-10-29); the Saturday after a Friday holiday (Article 2(D), second sentence); and Sunday as the weekly rest day (Article 3(A)).
+The fourth sentence of Article 2(D) ("29 Ekim günü özel işyerlerinin kapanması zorunludur") appears only as the name of the answer for 29 October.
+What the weekly rest rule is on a date: Sunday (Article 3(A)), with Article 3(C) for an essential food or clothing shop given as a note on that answer and Law No. 7033's repeal of Law No. 394 (2017-07-01) as its date.
+Not encoded: the first and third sentences of Article 2(D) (which offices close, the saving of the special laws of bodies that must work continuously); the second sentence of Article 1 (State ceremonies); the check of a given rest period against the 35 hours of Article 3(A); Article 3(B) (the weekly rest provisions of other laws are saved); the dates of Ramazan and Kurban Bayramı, which are inputs.
+The coverage table has the row for each paragraph.
+The deposit holds only the articles it holds, and nothing outside it has been read for this encoding.
 
 ## Seat
 
-Primary seat: `tr-2429-seat.l4` (worker, citizen, or business checking a calendar date). Month, day, and Saturday weekday are derived directly from the input `DATE` via `daydate`.
+Primary seat: `tr-2429-seat.l4` (worker, citizen, or business checking a calendar date).
+Month, day and weekday are derived from the input `DATE` via `daydate`.
+No further seat layer.
 
-## Historical source texts
+## Source text
 
-Companion historical provisions deposited in `../../registers/source-bundle/tr-2429-historical-tr.txt` (Law No. 5892 adding 1 May effective `2009-04-27`, Law No. 6752 adding 15 July effective `2016-10-29`, and Law No. 7033 Art. 1 repealing Law No. 394 effective `2017-07-01`).
+Deposited in `../../registers/source-bundle/tr-2429-tr.txt` (Mevzuat Bilgi Sistemi consolidated extract of Articles 1, 2 and 3), exempt from copyright under Article 31 of Law No. 5846 (FSEK); see `SOURCE-LICENSE.md`.
+Companion historical provisions are in `../../registers/source-bundle/tr-2429-historical-tr.txt`: Law No. 5892 (line 1: accepted 22/4/2009, Official Gazette 27/4/2009; Articles 1 and 2 at lines 2-5), Law No. 6752 (line 7: Official Gazette 29/10/2016; Articles 2 and 3 at lines 8-11) and Law No. 7033 (line 13: Official Gazette 1/7/2017; Article 1 at line 14 and Article 89 at lines 16-19).
+The text of Articles 2 and 3 before these amendments is not deposited, and neither is the Law's own commencement.
+
+## Temporal vintages modelled
+
+1. **Law No. 5892 (`2009-04-27`)**: added 1 May (*Emek ve Dayanışma Günü*) to Article 2(C) as a general public holiday. Its Article 2 says it enters into force on publication (historical line 5). Before 27 April 2009, 1 May is not a holiday of Article 2.
+2. **Law No. 6752 (`2016-10-29`)**: added 15 July (*Demokrasi ve Milli Birlik Günü*) to Article 2(C). Its Article 3(1) says it enters into force on publication (historical line 11). Before 29 October 2016, 15 July is not a holiday of Article 2.
+3. **Law No. 7033 (`2017-07-01`)**: Article 1 repealed Law No. 394 (*Hafta Tatili Kanunu*); Article 89(b) says its articles other than those listed in (a) enter into force on publication (historical lines 14 and 16-19). Used only for the note on Article 3(C).
+
+## Modelling notes
+
+- **Republic Day (Article 1; Article 2(D), last sentence):** the sole National Holiday (*Ulusal Bayram*) is 29 October; it starts on 28 October at 13:00, so the answer for 29 October carries 1.5 days and the answer for 28 October the start hour 13. Private workplaces must close on 29 October, which is the name of that answer.
+- **Hijri lunar religious holidays (Article 2(B)):** Ramazan Bayramı (3.5 days from 13:00 on the eve) and Kurban Bayramı (4.5 days from 13:00 on the eve) follow the lunar calendar announced annually by the Presidency of Religious Affairs; the caller gives the status of the date (eve, full day, or none). See fork F3.
+- **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word.
+- **Weekly rest (Article 3):** every answer says Sunday, with 35 hours at least starting no later than 13:00 on Saturday. For an essential food or clothing shop the answer adds the Article 3(C) note.
+
+## Coverage table
+
+One row per paragraph of each deposited article; line numbers are those of the deposited file named.
+A "paragraph" is the deposit's own paragraph, or its sentence where one paragraph holds several rules (Article 1, Article 2(D) and Article 3(A)).
+Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with the reason), `deferred` (not done, and a later pass should).
+The deposit holds only the articles it holds; the table has a row for each paragraph of those and of the historical extracts, and for nothing else.
+
+`tr-2429-tr.txt`:
+
+| Provision | Lines | Disposition | Where, or why not |
+|---|---|---|---|
+| Art. 1, sentence 1: "1923 yılında Cumhuriyetin ilan edildiği 29 Ekim günü Ulusal Bayramdır." | 6 | encoded | `tr-2429-rules.l4`, the 29 October arm: `National Holiday (Republic Day, private workplaces must close)` 1.5 |
+| Art. 1, sentence 2: State ceremonies only on this day | 7 | out-of-scope | It says when ceremonies in the State's name are held, inside and outside Türkiye; it does not classify a day as a holiday, and no question of the seat asks about ceremonies. |
+| Art. 1, sentence 3: the Bayram starts on 28 October at 13:00 and goes on on 29 October | 7-8 | encoded | the 28 October arm: `National Holiday eve half-day (starts 13:00 on 28 October)` 13; 29 October as above |
+| Art. 2, first paragraph: the official and religious holidays, New Year's Day, 1 May and 15 July are general holidays | 12-13 | encoded | the list of days in the arms below; the digits "1 2" at the end of line 13 are footnote numbers (see "Deposit artefacts") |
+| Art. 2(A), heading: the official holidays | 14 | inert | A heading to 2(A)1-3. |
+| Art. 2(A)1: 23 April | 15-16 | encoded | `Official public holiday (Article 2(A))` |
+| Art. 2(A)2: 19 May | 17 | encoded | the same |
+| Art. 2(A)3: 30 August | 18 | encoded | the same |
+| Art. 2(B), heading: the religious holidays | 19 | inert | A heading to 2(B)1-2. |
+| Art. 2(B)1: Ramazan Bayramı, 3.5 days from 13:00 on the eve | 20 | encoded | as inputs: `Ramazan Bayramı eve ...` and `... full day ...` statuses; durations in the answers (fork F3) |
+| Art. 2(B)2: Kurban Bayramı, 4.5 days from 13:00 on the eve | 21 | encoded | the same, for Kurban |
+| Art. 2(C): 1 January, 1 May (from Law No. 5892) and 15 July (from Law No. 6752), as changed by Law No. 6752 Art. 2 | 22-23 | encoded | `General public holiday (Article 2(C))`; the two vintage dates |
+| Art. 2(D), sentence 1: on those days official offices and bodies are closed | 24-25 | deferred | Not encoded: the date question says the day is a holiday, not which offices close. Nothing in the deposit stops it being encoded. |
+| Art. 2(D), sentence 2: when a holiday ends on Friday evening, the whole following Saturday is a holiday | 26-27 | encoded | `the date preceding`, `a day named in Articles 1-2 ends on the evening of`, and the two Saturday answers (decisions R2 and R3; forks F1, F2, F3) |
+| Art. 2(D), sentence 3: the special laws of bodies that must work continuously are saved | 28-29 | out-of-scope | A saving clause that names no body and no law; the special laws it saves are not deposited, so the encoding cannot say which bodies are saved or what their laws provide. The question's description says the saving is not applied. |
+| Art. 2(D), sentence 4: private workplaces must close on 29 October | 30 | encoded | Only as the name of the 29 October answer. No input says whether a workplace is private, and nothing says who must close on another day (fork F1). |
+| Art. 3(A), sentence 1: the weekly rest is Sunday | 34 | encoded | `Sunday weekly rest day (Article 3(A)); ...` in the date question and `weekly rest is Sunday (...)` in the weekly rest question |
+| Art. 3(A), sentence 2: at least 35 hours, starting on Saturday at 13:00 at the latest | 34-35 | deferred | The words are in the answer, but no input takes a rest period, so the encoding cannot say that a rest of 34 hours, or one starting at 14:00 on Saturday, falls short. The date question does not answer Saturday afternoon (open question Q5). |
+| Art. 3(B): the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws are saved | 37-39 | out-of-scope | A saving clause for other laws' rules, none of which is deposited, so the encoding cannot say where they displace Article 3(A). The answer is the rule of this Law only, and the question's description says so. |
+| Art. 3(C): the Saturday provisions of the Weekly Rest Law (No. 394) do not apply to shops where essential needs such as food, drink and clothing are bought | 40-42 | encoded | As a note on the Sunday answer for a shop: `essential food or clothing shop: Article 3(C) lifts only the Saturday provisions of Law No. 394, ...` and, from 2017-07-01, the "obsolete" note (decision R4; open question Q7) |
+
+`tr-2429-historical-tr.txt`:
+
+| Provision | Lines | Disposition | Where, or why not |
+|---|---|---|---|
+| Law No. 5892, heading: accepted 22/4/2009, Official Gazette 27/4/2009 | 1 | encoded | the date `Law 5892 May Day effective date`, with Article 2 below |
+| Law No. 5892 Art. 1: adds "ve 1 Mayıs günü"; Article 2(C) reads "1 Ocak günü yılbaşı tatili, 1 Mayıs günü Emek ve Dayanışma Günü tatilidir." | 2-3 | encoded | the 1 May arm, read from that date |
+| Law No. 5892 Art. 2: in force on publication | 5 | encoded | the same date |
+| Law No. 6752, heading: accepted 25/10/2016, Official Gazette 29/10/2016 | 7 | encoded | the date `Law 6752 July 15 effective date`, with Article 3 below |
+| Law No. 6752 Art. 2: adds 15 July; replaces Article 2(C) | 8-9 | encoded | the 15 July arm |
+| Law No. 6752 Art. 3(1): in force on publication | 11 | encoded | the same date |
+| Law No. 7033, heading: accepted 18/6/2017, Official Gazette 1/7/2017 | 13 | encoded | the date `Law 7033 repeal of Law 394 effective date`, with Articles 1 and 89 |
+| Law No. 7033 Art. 1: Law No. 394 is repealed | 14 | encoded | the note on Article 3(C) for a shop |
+| Law No. 7033 Art. 89, opening words and (a): the articles listed there (18 and 36, with the Higher Education Law) enter into force on 1/1/2018 | 16-17 | out-of-scope | They concern other articles of Law No. 7033 and another law, not Law No. 2429 or Law No. 394. |
+| Law No. 7033 Art. 89(b): the other articles enter into force on publication | 18-19 | encoded | Article 1 is not listed in (a), so it is in force from 1 July 2017: the same date |
+
+## Fork register
+
+Each entry gives the reading taken, the other, and the words that license each.
+No reading is supported by a deposited court decision or regulator's text; every one is a question for a Turkish lawyer.
+The answers named below do not name the fork, except where said.
+
+- **F1. Whom the bridge Saturday binds.**
+  Taken: the encoding says only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); it does not say who must close.
+  Reading A, a holiday for everyone: "Cuma günü akşamı sona erdiğinde müteakip Cumartesi gününün tamamı tatil yapılır" (lines 26-27) has no subject, says "tamamı" (the whole of it) and speaks of the days "belirtilen" in the Law, which are all of Articles 1 and 2.
+  Reading B, offices only: the paragraph divides its duties by sentence; the first makes "resmi daire ve kuruluşlar" close (lines 24-25) and the last says "29 Ekim günü özel işyerlerinin kapanması zorunludur" (line 30), naming private workplaces for 29 October alone.
+  The answer for 29 October carries "private workplaces must close" in its name; no other answer says who must close.
+- **F2. Whether the Saturday rule reaches the Bayram days.**
+  Taken: it does, both for the Bayram's last day (the caller says it ended on Friday) and for a Friday that is a fixed holiday.
+  The words: Article 2 begins by saying that the official and religious holidays, New Year's Day, 1 May and 15 July "genel tatil günleridir" (lines 12-13); the sentence in 2(D) speaks of "Ulusal Bayram ve genel tatil günleri" (line 26).
+  The other reading takes the shorter list of the second sentence at its words, against the longer list of the first sentence of 2(D) ("Ulusal, resmi ve dini bayram günleri ile yılbaşı günü, 1 Mayıs günü ve 15 Temmuz günü", lines 24-25), and leaves the religious days out, in which case a Bayram that ends on a Friday would give no Saturday holiday under this sentence.
+  Nothing in the deposit supports the other reading beyond the different wording.
+- **F3. How the 3.5 and 4.5 days are counted.**
+  Taken: the caller gives the status of each date (eve from 13:00, then full days), so the encoding does not count; it takes the day the caller marks as the Bayram's last as the day that ends on the evening, and the third input is TRUE for the Saturday after a Friday that is that day.
+  The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
+  The other reading counts the hours from 13:00 on the eve: 3.5 days is 84 hours and 4.5 days is 108, so a holiday starting on an afternoon ends in the early hours of a later day, not on an evening, and "Friday evening" would hardly ever be its end.
+  The effect on the answer is the Saturday after a Bayram only.
+- **F4. Which answer where two named days meet.**
+  The text is silent; the contributor decided, and a test records it.
+  On 29 October the answer is the National Holiday whatever the caller says about a Bayram (the Bayram is not named).
+  On 28 October a Bayram's full day governs, and the answer notes that it overlaps the eve of 28 October (`tr-2429-tests.l4` line 28).
+  The other reading gives the answers of both days.
+  The words: Article 1, "Bayram 28 Ekim günü saat 13.00'ten itibaren başlar ve 29 Ekim günü devam eder" (lines 7-8), and Article 2(B) (lines 20-21).
+- **F5. A Saturday that is a Bayram eve and also follows a Friday holiday end.**
+  Taken, unchanged from the contributor's order: the eve answer ("holiday from 13:00").
+  The other reading: the whole Saturday is a holiday under 2(D) ("gününün tamamı", line 27), so the eve's 13:00 start does not matter.
+  Whether any real year has such a Saturday has not been checked; the encoding returns the eve answer for it.
+
+## Decisions made on review
+
+Each is decided by Claude 2026-12-22, pending Meng's review.
+
+- **R1. A Sunday that Articles 1-2 name keeps the holiday answer.**
+  The Sunday answer ("Sunday weekly rest day (Article 3(A)); not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
+  The answer for 1 January 2023, a Sunday, is still New Year's Day; it does not add that Sunday is the weekly rest day.
+- **R2. The third input keeps its name and its place, and now means one thing.**
+  "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
+  A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
+  TRUE on a Saturday that the date does not settle gives the new answer "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))".
+  TRUE on a date that is not a Saturday is still "invalid bridge claim: date is not a Saturday (Article 2(D))", as the contributor's test at `tr-2429-tests.l4` line 33 says; that includes a Sunday.
+  An extra input, for the Friday's own Bayram status, would have changed every call and every test.
+- **R3. The Friday is classified without a Bayram status.**
+  `a day named in Articles 1-2 ends on the evening of` classifies the Friday with `not a religious holiday` and no input, and asks whether the answer is the National Holiday, an official holiday or a general holiday.
+  It calls the classification again only for a Saturday, and a Friday is not one, so the calls end.
+  A Friday that is 28 October ends nothing: the holiday goes on into 29 October.
+- **R4. Every weekly rest answer begins with the Sunday words.**
+  For an essential food or clothing shop the answer continues, after a semicolon, with the note on Article 3(C): before 1 July 2017 that it lifts only the Saturday provisions of Law No. 394, then in force; from 1 July 2017 that its reference to Law No. 394 is obsolete.
+  The second note keeps the contributor's words.
+
+## Answer table
+
+The date question, by the first arm that applies (the order is the code's):
+
+| Date | Answer | Provision |
+|---|---|---|
+| 29 October | National Holiday (1.5 days; private workplaces must close) | Art. 1; 2(D) sentence 4 |
+| a day the caller gives as a full day of Ramazan or Kurban Bayramı | Bayram full day (3.5 or 4.5 days), noting an overlap with 28 October | Art. 2(B) |
+| 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
+| 1 January; 1 May from 27 April 2009; 15 July from 29 October 2016 | general public holiday | Art. 2(C), Laws No. 5892 and 6752 |
+| 28 October | National Holiday eve, from 13:00 | Art. 1 |
+| a day the caller gives as the eve of a Bayram | eve, from 13:00 | Art. 2(B) |
+| a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws | Saturday bridge holiday | Art. 2(D) sentence 2 |
+| a Saturday, with the third input TRUE and no such Friday | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
+| any other date, with the third input TRUE | invalid bridge claim | |
+| a Sunday | Sunday weekly rest day; not a public holiday under Articles 1-2 | Art. 3(A) |
+| any other date | "regular working day (not a statutory holiday under Articles 1-2)" | |
+
+The weekly rest question:
+
+| Workplace | Date | Answer | Provision |
+|---|---|---|---|
+| any, not an essential food or clothing shop | any | weekly rest is Sunday (at least 35 hours, starting no later than Saturday 13:00) | Art. 3(A) |
+| essential food or clothing shop | before 1 July 2017 | the same, and Article 3(C) lifts only the Saturday provisions of Law No. 394, then in force | Art. 3(A), (C) |
+| essential food or clothing shop | from 1 July 2017 | the same, and the Article 3(C) reference to Law No. 394 is obsolete | Art. 3(A), (C); Law No. 7033 Art. 1 |
 
 ## Checks
 
-- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **4 modules; 0 errors; 17 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
-- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-2429-tr.txt *.l4: 21 src: lines, 2 runs, 2 locators, 0 problems`.
+Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
+The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
+What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
+Both runs: **5 modules; 0 errors; 46 assertions satisfied (17 in `tr-2429-tests.l4`, 29 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+No assertion is expected to fail.
+The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
+The calls of the 29 new assertions were also evaluated with `#EVAL` on all three builds, and the 29 answers are identical.
+- Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 24 src: lines, 3 runs, 5 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`).
+
+## Open questions for a Turkish lawyer
+
+- **Q1.** F1: does the whole Saturday after a Friday holiday bind private workplaces, or only the offices of the first sentence?
+- **Q2.** F2: do the religious holidays belong to the days whose Friday end gives a holiday Saturday?
+- **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
+- **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
+- **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00). The date question answers an ordinary Saturday "regular working day (not a statutory holiday under Articles 1-2)"; is that right for the afternoon? Not changed.
+- **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
+- **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
+- **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
+- **Q9.** F5: which answer does a Saturday get that is both a Bayram eve and the day after a Friday holiday?
+
+## Deposit artefacts
+
+Recorded, not edited: a deposit stays exactly as fetched.
+- `tr-2429-tr.txt` line 4 reads "MADDE 1 — Yayımlandığı Düstur : Tertip: 5 Cilt: 20 Sayfa: 227".
+  What follows "MADDE 1 —" is a publication reference to the Düstur (series 5, volume 20, page 227), where the article's own heading would be; the text of Article 1 begins at line 6.
+  The contributor's notes recorded this line as an extraction artefact too.
+- `tr-2429-tr.txt` line 13 ends "genel tatil günleridir.1 2": the digits appear to be footnote numbers 1 and 2 run into the text, and the footnotes themselves are not deposited.
+  The encoding's quotation of line 13 keeps them, as the file has them.
+- The historical file's metadata is named `tr-2429-historical-tr.txt.meta.json`, where the guide's form is `<source-id>.meta.json`, that is `tr-2429-historical-tr.meta.json`.
+- Both deposits' recorded sha256, byte and line counts match the files (checked 2026-12-22 with `sha256sum`, `wc -c` and `wc -l`).
+
+## Changes made on review (2026-12-22)
+
+Each change is one commit on top of the contributor's commit, and its subject here has the prefix `tr/national-holidays-2429-1981: ` left off.
+The old answer is what the contributor's encoding returned, the new is what it returns now.
+
+1. `answer an ordinary Sunday as the weekly rest day, not as a regular working day (Article 3(A))`.
+   Old: Sunday 8 November 2026: "regular working day (not a statutory holiday under Articles 1-2)".
+   New: "Sunday weekly rest day (Article 3(A)); not a public holiday under Articles 1-2".
+   A Sunday that Articles 1-2 name, or that the caller gives as a Bayram day, is answered as before (R1).
+2. `find the Saturday after a Friday holiday from the date, not from the caller (Article 2(D))`.
+   Old: Saturday 2 January 2027 (after 1 January) and Saturday 31 August 2024 (after 30 August), with the third input FALSE: "regular working day"; Saturday 7 November 2026 with the input TRUE: "Saturday bridge holiday following a Friday holiday end", although Friday 6 November is no day named in Articles 1-2.
+   New: the first two are "Saturday bridge holiday following a Friday holiday end" whatever the input; the third is "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday".
+   Saturday after Friday 1 May 1992 or 15 July 2016 (before the two Laws): not a bridge holiday.
+   The contributor's tests are unchanged.
+3. `say that Sunday is still the weekly rest day for an essential food or clothing shop (Article 3(A) and (C))`.
+   Old: a shop on 30 June 2017: "exempt retail shop for essential food/clothing needs under Article 3(C) (pre-2017-07-01, while Law No. 394 was in force)"; on 1 July 2017: "Article 3(C) reference to Law No. 394 Saturday rule is obsolete since 2017-07-01 (...)".
+   New: both begin "weekly rest is Sunday (at least 35 hours starting no later than Saturday 13:00)" and continue with the Article 3(C) note (R4).
+   Two of the contributor's tests (`tr-2429-tests.l4`, the Article 3 section, shop cases) asserted the old constructors and now assert the new ones; the dates and inputs are unchanged.
+4. This `NOTES.md`, `encoding.json` (scope, `cases`, `checks`), and the descriptions in `tr-2429-seat.l4` of what the two questions do not answer.
+   The earlier note that Labour Law No. 4857 Article 47 gives double pay for work on these days is removed: that law is not deposited and the claim was not checked (open question Q8).
 
 ## Before trusting this encoding
 
-- **Source-extract note:** Line 4 of `tr-2429-tr.txt` preserves a Düstur publication footnote artifact merged into the Article 1 heading from the Mevzuat text extraction; the deposited file was preserved verbatim.
+- **Source-extract note:** line 4 of `tr-2429-tr.txt` and the end of line 13 are extraction artefacts (see "Deposit artefacts"); the deposited file was preserved as fetched.
 - **Enacting body:** Law No. 2429 was enacted on `1981-03-17` by the National Security Council (*Milli Güvenlik Konseyi*) and subsequently amended by the TBMM.
-- **Before trusting this encoding:** Independent Turkish legal review (HG1) and official annual Presidency of Religious Affairs Hijri holiday calendars for Ramazan and Kurban Bayramı are required.
+- **Before trusting this encoding:** independent Turkish legal review (HG1) and the annual Hijri holiday calendars of the Presidency of Religious Affairs for Ramazan and Kurban Bayramı are required.
+- **No Turkish lawyer has read this encoding or Commons' review of it** (HG1 not sought).
