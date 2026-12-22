@@ -1,0 +1,172 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Fair Work Act 2009 (Cth) -- the employer side of a business sale or outsourcing (transfer of business, Part 2-8; service
+-- and redundancy pay on a transfer of employment, ss 22, 122) and standing employees down (Part 3-5).
+--
+-- SEATS: (1) the buyer or incoming contractor (the new employer): "Is this a transfer of business? Do the seller's enterprise
+-- agreement and awards come with the employees?"; (2) the seller (the old employer): "Do I owe redundancy pay to employees
+-- the buyer takes on, or who refuse the buyer's offer?"; (3) an employer facing a stoppage: "May I stand employees down
+-- without pay?".
+--
+-- PROVISIONS COVERED: s 311(1)-(6) (transfer of business; connection by assets, outsourcing, insourcing, associated entity);
+-- ss 312, 313(1) (transferable instruments follow the transferring employees, subject to an FWC order under s 318); s 22(5),
+-- (7), (8) with s 122(1)-(3) (service carried over; redundancy pay); ss 524, 525 (stand down). Out, with reasons, in
+-- NOTES.md.
+--
+-- Edition: Compilation No. 73, in force from 7 July 2026 (C2026C00355), ../../registers/source-bundle/C2009A00028.txt, still
+-- the latest on 22 December 2026.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Fair Work Act 2009: transfer of business and stand down`
+
+§§ `Section 311 -- transfer of business`
+
+DECLARE `Connection` IS ONE OF
+    `the new employer has assets the old employer used for the work`
+    `the old employer outsourced the work to the new employer`
+    `the new employer brought outsourced work back in-house`
+    `the new employer is an associated entity of the old`
+    `no connection`
+
+-- s 311(1): a transfer of business if "(a) the employment of an employee of the old employer has terminated; (b) within 3
+-- months after the termination, the employee becomes employed by the new employer; (c) the work ... the employee performs for
+-- the new employer is the same, or substantially the same, as the work the employee performed for the old employer; (d)
+-- there is a connection" under (3) assets (owned or used, under an arrangement, relating to the transferring work), (4)
+-- outsourcing, (5) insourcing, or (6) associated entity. Read (fork F1): "within 3 months after" ends on the same day three
+-- months after termination, month-end clamped.
+@export New employer's question: is there a transfer of business for this employee (s 311)?
+GIVEN `the day employment with the old employer ended` IS A DATE @desc The day the employee's employment with the old employer terminated
+      `the day employment with the new employer began` IS A DATE @desc The day the employee became employed by the new employer
+      `the same or substantially the same work` IS A BOOLEAN @desc Is the work for the new employer the same, or substantially the same, as for the old?
+      `the connection` IS A `Connection` @desc The connection between the employers, if any
+GIVETH A BOOLEAN
+DECIDE `is there a transfer of business` `the day employment with the old employer ended` `the day employment with the new employer began` `the same or substantially the same work` `the connection` IF
+        `the day employment with the new employer began` GREATER THAN `the day employment with the old employer ended`
+    AND `the day employment with the new employer began` AT MOST (`the last day to be employed by the new employer` `the day employment with the old employer ended`)
+    AND `the same or substantially the same work`
+    AND NOT (`the connection` EQUALS `no connection`)
+
+@export New employer's question: by what day must the employee start with us for a transfer of business (s 311(1)(b))?
+GIVEN `the day employment with the old employer ended` IS A DATE @desc The day the employee's employment with the old employer terminated
+GIVETH A DATE
+`the last day to be employed by the new employer` `the day employment with the old employer ended` MEANS
+    Date `the day` `the month` `the year`
+    WHERE
+        `s` MEANS `the day employment with the old employer ended`
+        `the count` MEANS (DATE_YEAR `s` TIMES 12) PLUS (DATE_MONTH `s` MINUS 1) PLUS 3
+        `the month index` MEANS `the count` MODULO 12
+        `the month` MEANS `the month index` PLUS 1
+        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
+        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
+        `the last day` MEANS
+            BRANCH
+                IF `the month` EQUALS 2 AND `a leap year` THEN 29
+                IF `the month` EQUALS 2 THEN 28
+                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
+                OTHERWISE 31
+        `the day` MEANS IF DATE_DAY `s` GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY `s`
+
+DECLARE `Instrument` IS ONE OF
+    `an approved enterprise agreement`
+    `a workplace determination`
+    `a modern award naming the old employer`
+    `an industry or occupational modern award`
+
+DECLARE `Instrument outcome` IS ONE OF
+    `does not transfer: there is no transfer of business`
+    `does not transfer under Part 2-8: it covers employers by industry or occupation, not by name`
+    `does not transfer: an FWC order says so`
+    `transfers: it covers the new employer and the transferring employee for the transferring work`
+
+-- s 312(1): transferable instruments are "(a) an enterprise agreement that has been approved by the FWC; (b) a workplace
+-- determination; (c) a named employer award". s 313(1): if one "covered the old employer and a transferring employee
+-- immediately before the termination", it "covers the new employer and the transferring employee in relation to the
+-- transferring work" and displaces the new employer's own enterprise agreement or named employer award for that work; (3)
+-- subject to an FWC order under s 318(1). An industry or occupational modern award does not travel under Part 2-8; it covers
+-- the new employer, if at all, on its own terms.
+@export New employer's question: does the old employer's instrument come with the transferring employee (ss 312, 313)?
+GIVEN `there is a transfer of business` IS A BOOLEAN @desc Is there a transfer of business (s 311) for this employee?
+      `the instrument` IS AN `Instrument` @desc The instrument that covered the old employer and the employee immediately before termination
+      `an FWC order that it does not transfer` IS A BOOLEAN @desc Has the FWC ordered under s 318 that it does not cover the new employer?
+GIVETH AN `Instrument outcome`
+`does the instrument transfer` `there is a transfer of business` `the instrument` `an FWC order that it does not transfer` MEANS
+    BRANCH
+        IF NOT `there is a transfer of business` THEN `does not transfer: there is no transfer of business`
+        IF `the instrument` EQUALS `an industry or occupational modern award` THEN `does not transfer under Part 2-8: it covers employers by industry or occupation, not by name`
+        IF `an FWC order that it does not transfer` THEN `does not transfer: an FWC order says so`
+        OTHERWISE `transfers: it covers the new employer and the transferring employee for the transferring work`
+
+§§ `Sections 22 and 122 -- service and redundancy pay on a sale`
+
+DECLARE `Redundancy pay from the seller` IS ONE OF
+    `the seller owes redundancy pay (subject to the other limits in s 121 and s 123)`
+    `no redundancy pay: service carries over to the buyer`
+    `no redundancy pay: the employee refused a comparable offer that recognised service (the FWC may order some)`
+
+-- s 22(7): a transfer of employment (between associated entities, or non-associated entities where the second employer takes
+-- over assets or work, within 3 months, doing the same or substantially the same work), an input. s 22(5): "any period of
+-- service of the employee with the first employer counts as service ... with the second employer". s 122(1): between
+-- non-associated entities, s 22(5) does not apply for redundancy pay "if the second employer decides not to recognise the
+-- employee's service". (2): if s 22(5) applies, "the employee is not entitled to redundancy pay ... in relation to the
+-- termination of his or her employment with the first employer". (3): nor if the employee "rejects an offer of employment"
+-- by the second employer on "terms and conditions substantially similar to, and, considered on an overall basis, no less
+-- favourable" that "recognises the employee's service", where acceptance would have been a transfer of employment; (4) the
+-- FWC may order an amount if (3) operates unfairly.
+@export Seller's question: do I owe this employee redundancy pay on the sale (ss 22(5), 122)?
+GIVEN `the employee took a job with the buyer` IS A BOOLEAN @desc Did the employee become employed by the buyer?
+      `that was a transfer of employment` IS A BOOLEAN @desc Was it (or, for a refused offer, would it have been) a transfer of employment under s 22(7)?
+      `the buyer is an associated entity` IS A BOOLEAN @desc Is the buyer an associated entity of the seller?
+      `the buyer recognises the employee's service for redundancy` IS A BOOLEAN @desc Has the buyer recognised (or, in its offer, offered to recognise) the employee's service with you for redundancy pay?
+      `the offer was on substantially similar, no less favourable terms` IS A BOOLEAN @desc For a refused offer: were its terms substantially similar and, overall, no less favourable?
+GIVETH A `Redundancy pay from the seller`
+`do I owe redundancy pay` `the employee took a job with the buyer` `that was a transfer of employment` `the buyer is an associated entity` `the buyer recognises the employee's service for redundancy` `the offer was on substantially similar, no less favourable terms` MEANS
+    BRANCH
+        IF `the employee took a job with the buyer` AND `that was a transfer of employment` AND (`the buyer is an associated entity` OR `the buyer recognises the employee's service for redundancy`)
+            THEN `no redundancy pay: service carries over to the buyer`
+        IF (NOT `the employee took a job with the buyer`) AND `that was a transfer of employment` AND `the buyer recognises the employee's service for redundancy` AND `the offer was on substantially similar, no less favourable terms`
+            THEN `no redundancy pay: the employee refused a comparable offer that recognised service (the FWC may order some)`
+        OTHERWISE `the seller owes redundancy pay (subject to the other limits in s 121 and s 123)`
+
+§§ `Sections 524 and 525 -- stand down`
+
+DECLARE `Stoppage cause` IS ONE OF
+    `industrial action not organised by the employer`
+    `industrial action the employer organised or engaged in`
+    `a machinery breakdown the employer is not responsible for`
+    `a stoppage the employer is not responsible for`
+    `a cause the employer is responsible for`
+
+DECLARE `Stand down` IS ONE OF
+    `may stand down under s 524, without pay`
+    `stand down under the enterprise agreement or contract instead, not s 524`
+    `not stood down: the employee is on authorised leave or absence`
+    `may not stand down under s 524`
+
+-- s 524(1): an employer "may ... stand down an employee during a period in which the employee cannot usefully be employed
+-- because of ... (a) industrial action (other than industrial action organised or engaged in by the employer); (b) a breakdown
+-- of machinery or equipment, if the employer cannot reasonably be held responsible ...; (c) a stoppage of work for any cause
+-- for which the employer cannot reasonably be held responsible". (2): not where an enterprise agreement or contract applies
+-- and provides for stand down in that period for that circumstance. (3): no pay is required for the period. s 525: an employee
+-- on authorised paid or unpaid leave, or otherwise authorised to be absent, is not stood down.
+@export Employer's question: may I stand this employee down without pay (ss 524, 525)?
+GIVEN `the cause` IS A `Stoppage cause` @desc Why work has stopped
+      `the employee cannot usefully be employed` IS A BOOLEAN @desc Is it a period in which the employee cannot usefully be employed because of that cause?
+      `an agreement or contract provides for stand down for this` IS A BOOLEAN @desc Does an enterprise agreement or the contract that applies provide for stand down in this period for this circumstance?
+      `the employee is on authorised leave or absence` IS A BOOLEAN @desc Is the employee on authorised paid or unpaid leave, or otherwise authorised to be absent?
+GIVETH A `Stand down`
+`may I stand down` `the cause` `the employee cannot usefully be employed` `an agreement or contract provides for stand down for this` `the employee is on authorised leave or absence` MEANS
+    BRANCH
+        IF `the employee is on authorised leave or absence` THEN `not stood down: the employee is on authorised leave or absence`
+        IF NOT (`a qualifying cause` AND `the employee cannot usefully be employed`) THEN `may not stand down under s 524`
+        IF `an agreement or contract provides for stand down for this` THEN `stand down under the enterprise agreement or contract instead, not s 524`
+        OTHERWISE `may stand down under s 524, without pay`
+    WHERE
+        `a qualifying cause` MEANS
+            CONSIDER `the cause`
+            WHEN `industrial action not organised by the employer` THEN TRUE
+            WHEN `a machinery breakdown the employer is not responsible for` THEN TRUE
+            WHEN `a stoppage the employer is not responsible for` THEN TRUE
+            OTHERWISE FALSE
