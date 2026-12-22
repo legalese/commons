@@ -144,7 +144,7 @@ The spouse's statutory share is in `Articles 495-499: surviving spouse statutory
 | A child (head count n) | the relatives' part divided by n | half of it | 495(2)-(3), 506 item 1 |
 | A parent | half of the second parentela's part where the other side has heirs; all of it where nobody is on the other side | a quarter of it | 496, 506 item 2 |
 | A brother or sister (head count n), death before 10 May 2007 | their part of the second parentela's part (all of it where both parents are dead; a half where one is alive; times the fraction f where the family has nieces or nephews too), divided by n | an eighth of it | 496(2), 506 item 3 as first enacted |
-| A brother or sister, death on or after 10 May 2007 | none | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 506 item 3 repealed |
+| A brother or sister, death on or after 10 May 2007 | the same as in the row above (Law 5650 repealed the reserved share only: its deposited Articles 1 to 3 amend Articles 505 and 506 and nothing else) | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 496(2); 506 item 3 repealed |
 | A niece or nephew who takes a dead brother's or sister's place | needs the family tree | none on the default reading; before 10 May 2007 the other reading gives an eighth, not computed (fork F1): on that reading the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 496(2), 506 item 3 |
 | A grandchild who takes a dead child's place | needs the family tree | a reserved share exists (a descendant), not computed: the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 495(3), 506 item 1 |
 | Any other relative (grandparent, uncle, aunt, cousin) | not needed | none named | 506 |
@@ -273,10 +273,10 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 
 ## Corrected after the contributor's second comment
 
-The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), and that a head count should be a whole number (their point 4a, item 3); nothing here says that they have approved the corrections.
+They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), that a head count should be a whole number (their point 4a, item 3), and that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4); nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -308,6 +308,14 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    Where the earlier behaviour came from: the check `n LESS THAN 1`, the message and the `@desc` of `claimant` are in commit `e94cfda77`; decision D6 in its first version (commit `5e1242aff`) gave as the reason against a whole-number test that `MODULO` raises an error for a fraction; `FLOOR` does not.
    The contributor's commit `11fd3ed68` has no head counts: it took the claimant's reserved share as an input.
    Pointed out by the contributor: yes (their point 4a: head counts should be positive integers, and 1.5 was accepted).
+
+4. **`correct the statutory share of a brother or sister after 10 May 2007 in the notes and in a test comment`.**
+   Old: the answer table gave "none" as the statutory share of a brother or sister for a death on or after 10 May 2007, and a comment in the review tests said that "since 10 May 2007 the sibling has none", in a sentence about reserved shares.
+   New: the statutory share cell is the same as in the row for a death before that date, and the comment says that the sibling has no reserved share.
+   The words that decide it: Law 5650 Article 2 removes item (3) of Article 506(1) and nothing else (historical lines 31-33), and the deposited Article 506 shows item 3 repealed (line 60); the deposited Law 5650 has no word about Article 496.
+   No answer changes: the shares question gave the brothers and sisters the whole estate in 2025 where both parents were dead and only they survived (0, 1, 0, 0, 0, 1), and the reduction question's answer for a brother or sister is about the reserved share only.
+   Where the earlier text came from: the table row is in commit `5e1242aff` and the comment in commit `e94cfda77`; the contributor's commit `11fd3ed68` has neither.
+   Pointed out by the contributor: yes (their point 2: Law 5650 repealed only the reserved share, and the statutory share under Article 496 remains).
 
 ## Open questions for a Turkish lawyer
 
