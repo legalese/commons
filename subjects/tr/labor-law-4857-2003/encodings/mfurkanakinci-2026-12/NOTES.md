@@ -228,8 +228,8 @@ Each is checked against the deposit lines named.
   On a contract of 45 hours or more both readings bar the same hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
 - **What the encoding does:** `How is my overtime calculated` keeps the default and, wherever the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar (the 5 at 46 hours) and the wording of the other reading.
   `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`).
-  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the flag `consent missing` for those 5 hours (Art. 41(7), see F5) and the wording of the default reading.
-  At exactly 45 hours, with no consent, the answer is `employee consent required for Article 41 overtime` OF 5, 0, TRUE; at 46 and 47 hours it is the constructor above with the flag TRUE, and with consent the flag is FALSE.
+  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the free time of those 5 hours (5 x 75 = 375 minutes, Art. 41(4)), the annual-cap flag (Art. 41(8)) and the wording of the default reading, as `overtime computation` does for the hours it computes.
+  Without consent (Art. 41(7), see F5) the answer is `overtime partly prohibited ..., employee consent required (Article 41(7))`, with the hours barred, the hours not barred, the flag `consent missing` TRUE and the wording of the default reading, and no free time and no cap flag, as at exactly 45 hours, where the answer without consent is `employee consent required for Article 41 overtime` OF 5, 0, TRUE.
   Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
   `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract, the other reading also at 47 hours and with and without consent, and both readings at 46 hours on a 45-hour contract.
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
@@ -244,7 +244,7 @@ Each is checked against the deposit lines named.
 - **What the encoding did before this review:** answered only `employee consent required for Article 41 overtime`, with no hours, so a worker who had already worked the hours could read "consent required" as "nothing is owed".
 - **What the encoding does now:** the same constructor carries the hours worked above the contract (the hours above the contract and up to the weekly limit, then the hours above it) and a flag `consent missing`.
   It says nothing about pay.
-  Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case carries the same flag.
+  Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case without consent, `overtime partly prohibited ..., employee consent required (Article 41(7))`, carries the hours and the same flag and nothing about pay or free time.
   The default reading bars every hour above the contract, so there is no hour left for consent to apply to.
 - **Not changed:** the ban of Art. 41(9), and the ban of Art. 41(6) on a contract of 45 hours or more, still answer with a label and no hours (see "Limits").
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
@@ -335,7 +335,7 @@ Each is checked against the deposit lines named.
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 131 assertions satisfied (55 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 136 assertions satisfied (60 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
 - `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
@@ -358,10 +358,11 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
    New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
    Above 45 hours the readings still differ on a contract shorter than 45: on a 40-hour contract at 46 hours the default bars 6 hours, and the other reading bars 1 and leaves 5 at +25%.
    Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`.
-   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
+   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, 375, TRUE and the wording of the default reading (hours barred, hours not barred, free time of the hours not barred, annual-cap flag); without consent it answers `overtime partly prohibited ..., employee consent required (Article 41(7))` OF 1, 5, TRUE and the wording.
    On a contract of 45 hours or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
    The other reading must still report a missing consent for the hours it does not bar (Art. 41(7)).
-   The `overtime partly prohibited` answer of the other reading has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
+   Without consent the answer of the other reading carries the consent flag and, as at 45 hours, nothing about pay; with consent it carries the free time and the cap flag of the hours that are not barred, as the 45-hour answer does.
+   46, 47 and 50 hours are tested with and without consent, 45 hours without consent, and the cap flag at annual totals of 270, 271 and 300.
    No contributor test edited.
 3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
    Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
@@ -413,6 +414,10 @@ No Turkish lawyer has read this encoding.
    The deposited sentence that attaches the indemnity runs the month from the worker's application: "İşçiyi başvurusu üzerine işveren bir ay içinde işe başlatmaz ise ..." (`src:92-94`); the first sentence of the paragraph gives a month and does not say from when; the application itself is due within 10 working days of service of the final decision (`src:106-108`).
    Both rows now say that the month runs from the worker's application.
    No rule, input or test changed: the constant 1 (`employer reinstatement window months`) carries no start point.
+2. *The answer for the hours that Art. 41(6) does not bar, on the other reading.*
+   On the reading that Art. 41(6) bars only hours above 45 a week, a night worker on a 40-hour contract with consent got `overtime computation` OF 5, 0, 375, TRUE at 45 hours worked, and at 46 hours got `overtime partly prohibited ...` OF 1, 5, FALSE with no free time and no annual-cap flag for the 5 hours that are not barred.
+   With consent the answer now carries the free time of those hours (5 x 75 = 375 minutes, `src:137-139`) and the annual-cap flag (`src:145`), as the 45-hour answer does; without consent it carries the hours and the consent flag in a separate answer and nothing about pay, as at 45 hours (Fork F5).
+   Tests were added first for both cases.
 
 ## Limits
 
@@ -425,7 +430,6 @@ No Turkish lawyer has read this encoding.
 - **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
 - **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or the tests added on review cover.
 - **Art. 71(4), "Bu süre" (line 216):** the text lets "this period" be raised to 8 hours a day and 40 a week for children who have completed 15; the encoding gives 8 and 40 to every 15- to 17-year-old not at school in term, in art work too, which reads "Bu süre" as covering the art figures (5 and 30) as well as 7 and 35. The words could mean the 7 and 35 only. This is the contributor's behaviour and is not registered as a fork.
-- **The answer `overtime partly prohibited ...` gives no free-time figure** for the hours it does not bar (375 minutes for 5 hours at +25%), as `employee consent required for Article 41 overtime` gives none either; `overtime computation` does.
 - **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
 
 ## Deposit artefacts
