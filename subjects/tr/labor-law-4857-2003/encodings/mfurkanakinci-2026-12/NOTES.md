@@ -73,6 +73,18 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Not changed:** the bans of Art. 41(6) and Art. 41(9) still answer with a label and no hours (see the open questions).
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
 
+### Fork F6 — Article 17(1): a worker with exactly 18 months of service (added on review, 2026-12-22)
+- **Text:** Art. 17(1)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
+- **Reading taken (the default; the contributor's):** exactly 18 months is in bracket (b), 4 weeks.
+  What licenses it: (b) runs "up to" (*kadar*) one and a half years, which can be read as including it.
+- **Other reading:** exactly 18 months is in bracket (c), 6 weeks.
+  What licenses it: (c) begins "from" (*-dan*) one and a half years, which can be read as including it.
+  The two ends that are plainly exclusive are in (a), *"altı aydan az"* (less than six months), and (d), *"üç yıldan fazla"* (more than three years); the text does not say the same of the end shared by (b) and (c).
+- **What the encoding does:** 4 weeks at exactly 18 months, with the choice stated in the `@desc` of the months input; the other reading is not selectable and the answer carries no wording about it (the answer type has no field for it, and changing it would change a contributor's test).
+  `tr-4857-tests-review.l4` tests 17.9 months (4 weeks) and 18.1 months (6 weeks), where both readings agree.
+- **Why it matters:** 4 weeks is the shorter figure.
+  The fork was already named in "Before trusting this encoding" and is now in the register.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
