@@ -248,6 +248,7 @@ Each is checked against the deposit lines named.
   The default reading bars every hour above the contract, so there is no hour left for consent to apply to.
 - **Not changed:** the ban of Art. 41(9), and the ban of Art. 41(6) on a contract of 45 hours or more, still answer with a label and no hours (see "Limits").
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
+  Assumed, not ruled: for the other reading of Art. 41(6), the answer without consent is a separate answer, `overtime partly prohibited ..., employee consent required (Article 41(7))`, from the answer with consent, and it leaves out the free time and the annual-cap flag of the hours not barred, as the answer without consent at 45 hours does.
 
 ### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
 - **Text:** Art. 17(2)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
