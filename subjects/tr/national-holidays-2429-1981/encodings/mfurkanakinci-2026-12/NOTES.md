@@ -93,7 +93,7 @@ The deposit holds only the articles it holds; the table has a row for each parag
 
 Each entry gives the reading taken, the other, and the words that license each.
 No reading is supported by a deposited court decision or regulator's text; every one is a question for a Turkish lawyer.
-Only F2 is named in an answer (the new constructor of decision R2).
+No fork is named in an answer.
 F1 and F3 change nothing that an answer says.
 F4 and F5 are recorded only: naming them in the answers would change the contributor's own tests.
 
@@ -102,13 +102,8 @@ F4 and F5 are recorded only: naming them in the answers would change the contrib
   Reading A, a holiday for everyone: "Cuma günü akşamı sona erdiğinde müteakip Cumartesi gününün tamamı tatil yapılır" (lines 26-27) has no subject, says "tamamı" (the whole of it) and speaks of the days "belirtilen" in the Law, which are all of Articles 1 and 2.
   Reading B, offices only: the paragraph divides its duties by sentence; the first makes "resmi daire ve kuruluşlar" close (lines 24-25) and the last says "29 Ekim günü özel işyerlerinin kapanması zorunludur" (line 30), naming private workplaces for 29 October alone.
   The answer for 29 October carries "private workplaces must close" in its name; no other answer says who must close.
-- **F2. Whether the Saturday rule reaches the Bayram days.**
-  Taken: it does; the last day of a Bayram, when the caller says that it was a Friday, gives a holiday Saturday.
-  The words: Article 2 begins by saying that the official and religious holidays, New Year's Day, 1 May and 15 July "genel tatil günleridir" (lines 12-13), and the sentence in 2(D) speaks of "Ulusal Bayram ve genel tatil günleri" (line 26).
-  The other reading takes the shorter list of the second sentence at its words, against the longer list of the first sentence of 2(D) ("Ulusal, resmi ve dini bayram günleri ile yılbaşı günü, 1 Mayıs günü ve 15 Temmuz günü", lines 24-25), and leaves out the religious holidays, so that a Bayram that ends on a Friday gives no Saturday holiday under this sentence.
-  The other reading is a construction of the review from the difference between the two lists; nothing in the deposit supports it beyond that difference.
-  The same difference could be read against the official holidays of 2(A) (23 April, 19 May, 30 August); the review did not carry the other reading that far, and the encoding gives them a holiday Saturday.
-  The answer for a Saturday after a Bayram's last day, which rests on the caller's word, names the reading it applies and what the other would give.
+- **F2. Whether the Saturday rule reaches the Bayram days: considered on 2026-12-22 and not kept as a fork.**
+  The shorter list of the second sentence of 2(D) ("Ulusal Bayram ve genel tatil günleri", line 26) against the longer list of lines 24-25 could be read to leave out the religious holidays, but lines 12-13 say that the religious holidays are "genel tatil günleridir", so the Saturday rule reaches them; the same argument would also have removed 23 April, 19 May and 30 August.
 - **F3. How the 3.5 and 4.5 days are counted.**
   Taken: the caller gives the status of each date (eve from 13:00, then full days), so the encoding does not count; it takes the day the caller marks as the Bayram's last as the day that ends on the evening, and the third input is TRUE for the Saturday after a Friday that is that day.
   The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
@@ -135,7 +130,7 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
-  TRUE on a Saturday that the date does not settle gives the new answer `Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D)); reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it`, which names the reading applied (F2) and what the other reading gives.
+  TRUE on a Saturday that the date does not settle gives the new answer `Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))`, which says that it rests on the caller's word.
   TRUE on a date that is not a Saturday is still "invalid bridge claim: date is not a Saturday (Article 2(D))", as the contributor's test at `tr-2429-tests.l4` line 33 says; that includes a Sunday.
   An extra input, for the Friday's own Bayram status, would have changed every call and every test.
 - **R3. The Friday is classified without a Bayram status.**
@@ -187,7 +182,7 @@ The calls of the 29 new assertions were also evaluated with `#EVAL` on all three
 ## Open questions for a Turkish lawyer
 
 - **Q1.** F1: does the whole Saturday after a Friday holiday bind private workplaces, or only the offices of the first sentence?
-- **Q2.** F2: do the religious holidays belong to the days whose Friday end gives a holiday Saturday?
+- **Q2.** Withdrawn in round 2: the words settle F2 (see the fork register).
 - **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
 - **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
@@ -239,6 +234,11 @@ The old answer is what the contributor's encoding returned, the new is what it r
    The Sunday answer gets the same Article 3(B) clause.
    No test on either side of 13:00 itself: the question takes no hour, so one answer covers both.
    This item, the scope sentence, the coverage rows, R1, the answer table and open question Q5 are this commit's `NOTES.md` changes.
+8. `drop the warning that the Saturday after a Bayram might not be a holiday (Article 2(D))` (round 2).
+   Old: item 5's wording, "...; reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it".
+   New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", the wording of item 2.
+   The verdict is unchanged.
+   Fork F2 and open question Q2 are withdrawn in this commit's `NOTES.md` changes (the fork register keeps one entry saying what was considered).
 
 ## Before trusting this encoding
 
