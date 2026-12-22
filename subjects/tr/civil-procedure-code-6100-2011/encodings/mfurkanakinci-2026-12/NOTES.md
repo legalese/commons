@@ -18,7 +18,7 @@ Line numbers in this file are lines of these files: `T:N` is line N of `tr-6100-
 
 Both files match the `sha256`, byte and line counts recorded beside them (checked on 2026-12-22 with `shasum -a 256` and `wc`).
 The text is exempt from copyright under Article 31 of Law No. 5846 (FSEK); see `SOURCE-LICENSE.md`.
-All 25 `src:` quotations in the rules are lines of `tr-6100-tr.txt`; no quotation cites the historical file.
+The rules quote 29 lines: 25 of `tr-6100-tr.txt` (the contributor's) and 4 of the historical file (lines 2, 5, 11 and 15, added on review, cited as `src:tr-6100-historical-tr:N`).
 
 ## Temporal vintages modelled
 
@@ -59,6 +59,8 @@ The deposit prints the paragraph numbers; the consolidated Art. 107 is only its 
 The headings are the consolidated file's; the historical file prints none of its own (its four bare lines are discussed under "Deposit artefacts").
 Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
 Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
+The rows for Law No. 6644, 7251 and 7589 rest on the three date constants of the rules (the section "Key statutory amendment dates", whose comments name the laws) and on the branches that use them; no `@ref` names those laws' articles.
+The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and cited in the `@ref` of the rule that uses them, by `src:tr-6100-historical-tr:N`.
 
 ### Law No. 6100, consolidated text (`tr-6100-tr.txt`)
 
@@ -140,7 +142,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 448(1) | H:15 | encoded (as a reading) | "Bu Kanun hükümleri, tamamlanmış işlemleri etkilememek kaydıyla derhâl uygulanır": the Code's provisions apply at once, without affecting completed acts. No rule quotes it and no input stands for it; it is the text behind the readings of Forks F1, F4 and F5. |
+| 448(1) | H:15 | encoded (as a reading) | "Bu Kanun hükümleri, tamamlanmış işlemleri etkilememek kaydıyla derhâl uygulanır": the Code's provisions apply at once, without affecting completed acts. The `@ref` of the Art. 107 and 109 rule quotes and cites it (`src:tr-6100-historical-tr:15`), but no input stands for it and no branch tests it as a condition; it is the text behind the readings of Forks F1, F4 and F5. |
 
 ### Law No. 6644 (`tr-6100-historical-tr.txt`, H:18-21)
 
@@ -303,7 +305,7 @@ Three builds of `l4` ran the modules: an unstable build that prints `dev` (the f
 - The unstable build against main 1.7.119: **4 modules; 0 errors; 16 assertions satisfied (all in `tr-6100-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The `l4 run` output of all four modules is the same byte for byte on the three builds (`cmp`), and the counts at the start of the review, before any change, were the same.
-- `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 25 `src:` lines, 3 runs, 3 locators, 0 problems (unchanged).
+- `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (it was 25 lines and 3 locators before the second round of the review, which added four quotations of the historical file and two locators).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
 
@@ -348,9 +350,9 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
   `amendment permitted after remand/reversal (Article 177(2))` does not say that the position created by complying with the reversal cannot be undone (second sentence of 177(2), `out-of-scope` in the coverage table).
   Since the second round of the review the `@desc` of the input `post-remand investigation act performed` quotes the sentence and says the answer does not apply it; the answer itself is unchanged, because a new answer text would change the contributor's assertion for it.
 - **A period is counted as the service date plus 14 days** (Open question 4), and the answer works in whole days: the end of working hours (Art. 93) is not modelled.
-- **Art. 93 and Art. 448 have no `src:` quotation in the rules.**
-  Each is named in the title of an exported question, in comments and in `@desc` texts, and Art. 93 also in the names of an input and of answers; neither is quoted.
-  All 25 quotations are of `tr-6100-tr.txt`.
+- **The amending laws have no `@ref`.**
+  The rows for Laws No. 6644, 7251 and 7589 rest on date constants and branches; none of those laws' articles is quoted or cited with a locator.
+  The original Arts. 93(1), 107(1), 109(2) and 448(1) were in the same position until the second round of the review, which quoted them and gave their rules a locator into the historical file.
 - **The holiday in the Art. 93 test is not in the deposit.**
   The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
   The test shows only the arithmetic, with the extension of 1 typed by the caller.
