@@ -79,7 +79,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | 109(2) | T:12 | encoded | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is encoded from H:11 (row below). |
 | 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2; where the readings differ, the answer names both. |
 | 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1); for a suit filed before that day the answer names both readings. |
-| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit. The words are in the name of the answer (`retroactive limitation tolling`); no limitation period is computed, because none is deposited. |
+| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit. The words are in the name of the answer (`limitation deemed interrupted`); no limitation period is computed, because none is deposited. |
 
 #### Art. 176 — Kapsamı ve sayısı
 
@@ -203,8 +203,8 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** Art. 109(4) is open only in a suit filed on or after 31 July 2026.
   The words for it: the second sentence ties the interruption of limitation to "dava tarihinden itibaren", the date of the suit, so for an earlier suit it would reach back over the filing, and Art. 448(1) spares completed acts ("tamamlanmış işlemleri etkilememek kaydıyla"), which the filing of the suit was.
 - **Where they differ:** a partial claim filed before 31 July 2026, increase requested on or after it, investigation open, no earlier increase, no waiver: the default says the increase is allowed; the other reading says it is unavailable.
-- **What the answer says:** in exactly that case the answer is `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4)) in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it` OF "Art. 109(4) is open only in a suit filed on or after 31 July 2026, so an increase in this suit would be unavailable (NOTES.md, Fork F1)".
-  Filed on or after 31 July 2026 the two readings agree and the answer is the plain `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))`; where the increase is unavailable on both readings (a request before 31 July 2026, an increase already used, an investigation that has ended) the answer is the plain `Art. 109(4) increase unavailable` one.
+- **What the answer says:** in exactly that case the answer is `admissible with one-time claim increase and limitation deemed interrupted (Art. 109(4)) in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it` OF "Art. 109(4) is open only in a suit filed on or after 31 July 2026, so an increase in this suit would be unavailable (NOTES.md, Fork F1)".
+  Filed on or after 31 July 2026 the two readings agree and the answer is the plain `admissible with one-time claim increase and limitation deemed interrupted (Art. 109(4))`; where the increase is unavailable on both readings (a request before 31 July 2026, an increase already used, an investigation that has ended) the answer is the plain `Art. 109(4) increase unavailable` one.
   The contributor's assertion for the 1 August request on a suit filed on 1 May 2026 was changed in its expected value only; the facts and the reading are the contributor's (`tr-6100-tests-review.l4` tests both sides, with the day of publication).
 
 ### Fork F2 — an express waiver under Article 109(3) and the Article 109(4) increase (added on review, 2026-12-22)
@@ -367,6 +367,7 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
 12. `the answer for a suit filed before 31 July 2026 keeps "and retroactive limitation tolling" (Art. 109(4), second sentence)`.
    Old: the answer of item 5 for a suit filed before Law No. 7589 lacked "and retroactive limitation tolling", which the answer for a later suit has, so a reader would think limitation is not interrupted in the earlier suit.
    New: the words are in the name of that answer (domain, rule, notes and the two assertions that name it).
+   The words in the name were replaced later: see "Corrected after the contributor's second comment".
 13. `comments in the tests say plain facts, and the description of the increase date says where the answer names both readings`.
    Old: comments above three contributor assertions and the header of `tr-6100-tests-review.l4` described how the file had been edited, and the `@desc` of `increase request date` said that every suit filed before 2026-07-31 gets an answer naming both readings.
    New: the comments say what the assertion shows, and the `@desc` says that the answer names both readings only where the increase is otherwise open.
@@ -402,6 +403,18 @@ A change that belongs to a choice of ours is labelled as one.
    Written by the contributor's first commit (`d38515601`).
    The contributor pointed it out.
    No answer changed.
+3. **The words "retroactive limitation tolling" in the names of the two answers for an allowed Art. 109(4) increase.**
+   Said: `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))`, and the same with the suffix " in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it".
+   The phrase stood in 9 places in the `.l4` files (the two answers in `tr-6100-domain.l4` and `tr-6100-rules.l4`, one assertion in `tr-6100-tests.l4` and four in `tr-6100-tests-review.l4`) and in 5 places in these notes.
+   The second sentence of Art. 109(4) says that limitation "dava tarihinden itibaren kesilmiş sayılır" (T:20), that is, it is deemed interrupted from the date of the suit; "tolling" is not a word of the deposit.
+   The contributor wrote that "retroactive interruption of limitation" is more accurate in Turkish law than "retroactive limitation tolling".
+   Says now: `admissible with one-time claim increase and limitation deemed interrupted (Art. 109(4))`, and the same with the same suffix.
+   The wording follows the statute's "kesilmiş sayılır" and not the contributor's suggested wording (decided by Claude 2026-12-22, pending Meng's review).
+   Where the phrase was replaced: the two answers, the five assertions that name them (`tr-6100-tests.l4` line 23, the contributor's, and `tr-6100-tests-review.l4` lines 20, 22, 23 and 45; only the name in the expected value changed), the row for Art. 109(4), second sentence, and Fork F1.
+   Where the old words remain: item 12 of "Changes made on review" quotes the subject of a commit and the "Old" line under it, so the old words stand there, and a line after it says that they were replaced later.
+   Written by the contributor's first commit (`d38515601`), in its answer for an allowed increase; a review commit (`8349972a6`) copied the words into the second answer, for a suit filed before Law No. 7589.
+   The contributor pointed out the word.
+   The two answers are different values from before, so a caller that matches on the old names must use the new ones; what each answer says about admissibility did not change.
 
 ## Limits
 
