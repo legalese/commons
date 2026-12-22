@@ -462,7 +462,7 @@ The open questions for one:
 5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)?
 6. Is a pre-school child capped at 2 and 10 in the school holidays (Fork F9)?
 7. Does the art, culture and advertising exception reach a 14-year-old who is not past the compulsory primary-education age (Fork F10)?
-8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (7) list?
+8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
 9. What did Art. 20(1) say before Law 7036?
 10. Whether a court would read Art. 17(3) so that an extension that binds only the employee is valid (Fork F3), as the contributor left open.
 Severance pay (Art. 14 of Law No. 1475), just-cause dismissal (Arts. 24-26) and equalisation (Art. 63) are outside the encoding and would be needed before operational use.
