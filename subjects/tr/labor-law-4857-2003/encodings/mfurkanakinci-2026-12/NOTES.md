@@ -34,7 +34,8 @@ No money is computed: no rule takes a wage.
 
 ## Provision Coverage Table
 
-One row for each paragraph (*fıkra*) of each deposited article.
+One row for each paragraph (*fıkra*) of each deposited article, 54 rows in all.
+The deposit has no paragraph numbers: the numbers here follow the contributor's own citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)) and the layout of the deposit's lines, and the `Lines` column says which lines each row means, so a reader can check a paragraph break that was inferred.
 Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
 Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
 
