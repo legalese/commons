@@ -139,6 +139,9 @@ This is not a fork: the deposited text fixes the date.
 - **Taken:** the encoding takes no reading: `reading` is an input of the controller's question, and both are tested.
   Discriminating tests: `tr-6698-tests.l4` asserts `FALSE` under Reading A and `TRUE` under Reading B when Art. 5(2)(c) contract necessity holds alongside valid consent.
 - **Open:** which decision or decisions of the Board lie behind Reading A (Open question 1).
+- **The contributor calls this fork settled (decided by Claude 2026-12-22, pending Meng's review; nothing in the encoding changed):** in a comment on pull request #120 on 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account, wrote that Board Principle Decision No. 2026/347 (18 February 2026), building on Decisions 2020/335, 2019/81 and 2019/165, 2020/173 and 2020/404, directs controllers not to solicit explicit consent when another statutory processing ground applies, so that Reading A is settled Board practice.
+  None of these decisions was read by us.
+  `reading` stays an input of the controller's question and both readings stay tested.
 
 ### Fork F3 — Before 1 June 2024, "provided by law" with or without the word "expressly" (added on review)
 
@@ -320,6 +323,9 @@ Counts below are for each commit as a whole, read on all three builds.
   In a comment on pull request #120 on 2026-12-22, the contributor, a faculty member in IT law at Boğaziçi University, by their own account, advised that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
   Our default already is the reading they describe, so no answer, input or description changed.
   Changed: a register line in Fork F3 that gives their advice and its sources and says that we have not read them, and a sentence in Open question 2.
+- **Fork F2: the contributor calls it settled.**
+  In a comment on pull request #120 on 2026-12-22, the contributor, a faculty member in IT law at Boğaziçi University, by their own account, wrote that Board Principle Decision No. 2026/347 and five earlier decisions settle Reading A (the numbers are in the register line of Fork F2).
+  Changed: one register line in Fork F2 that records this and says that we have not read any of the decisions; no rule, input, answer or test changed.
 
 ## Open questions
 
