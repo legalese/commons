@@ -190,7 +190,7 @@ Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `
 - Unstable build against main 1.7.119: **5 modules; 0 errors; 52 assertions satisfied (35 in `tr-6098-tests.l4`, 17 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The answers to the 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, are identical.
-- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 52 `src:` lines, 11 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before this review; the new lines are quotations above the new tests).
+- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 56 `src:` lines, 11 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before this review; the new lines are quotations above the new tests and lines 43 and 47-49 in the rent rule).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -226,7 +226,7 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 - **Arts. 88 and 120 take the statutory rate from the caller** and cannot be asked when no rate is agreed (coverage rows 88(1), 120(1), 120(3)).
 - **Commercial dealings.** The questions say "non-commercial contract" for interest; the Commercial Code is not deposited and the claim was not checked.
 - **Law 1567 and Art. 138** are reserved in the answers and not deposited; the encoding does not say what they allow.
-- **The `@ref` of the rent rule** reads `src:30-84`; the quotation above it is five runs (lines 30-33, 38-42, 44-46, 68-72 and 80-84), so the locator spans lines of Arts. 346 to 445 that the rule does not cite.
+- **The `@ref` of the rent rule** reads `src:30-84`; the quotation above it covers lines 30-33, 38-49, 68-72 and 80-84 only, so the locator spans lines of Arts. 346 to 445 (51-63) and others that the rule does not cite.
 
 ## Deposit artefacts
 
