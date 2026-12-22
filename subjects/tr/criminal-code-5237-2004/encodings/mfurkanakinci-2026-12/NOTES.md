@@ -90,7 +90,7 @@ What the Code says in the articles that are not deposited is not known here.
 No reading is supported by anything in the deposit.
 On the contributor's advice (comment on pull request #124, 2026-12-22), citing Yargıtay 17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; and 7. CD E. 2022/4636, K. 2026/3772, "altmışbeş yaşını bitirmiş" means having completed 65, the same as "doldurmuş", and there is no real "older than 65" reading; decisions not read by us.
 Our default already is "aged 65 or over", and nothing changed in the answers.
-The contributor suggested dropping the other reading and the answer that names both at exactly 65; we have not dropped them (decided by Claude 2026-12-22, pending Meng's review), because nothing in the deposit shows which word marks which point.
+The contributor suggested dropping the other reading and the answer that names both at exactly 65; we have not dropped them (decided by Claude 2026-12-22, pending Meng's review), and Q2 asks.
 Answers can differ only at exactly age 65: "must" or "may" convert (Article 50(3)); eligible or not eligible, or a ceiling of 3 or of 2 years, for suspension (Article 51(1)).
 The answer is plain, with no reading named, where the two readings agree: 30 days or less, an earlier prison sentence, or a sentence of more than one year (Article 50(3)); a sentence of more than three years, an earlier sentence of more than three months for an intentional offence, or no finding of remorse, each of which refuses the suspension on both readings (Article 51(1)).
 
@@ -99,7 +99,7 @@ Under 12, security measures "uygulanabilir" (may be applied) and prosecution is 
 From 12 to 14 without the capacity finding, they "hükmolunur" (must be ordered, 31(2), line 12).
 The encoding answers both "no criminal liability: child-specific security measures only", which says neither "may" nor "must", and nothing about prosecution.
 What the answer therefore says: no criminal responsibility, with security measures as the other consequence, without saying whether they may or must be ordered.
-Not changed: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 31), and what an answer says to the person is a choice for the people who rule on the encoding.
+Not changed: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 31), and what an answer says to the person is a choice for the people who review the encoding.
 The answer for a 15 to 17-year-old under a finding was joined with the answer for an adult, and was split from it on 2026-12-22 (decision R5); the may/must join of this fork is not changed, for the reason above.
 
 **F4. One year is 365 days.**
@@ -245,7 +245,7 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
     Descriptions only, and fork F6 in the register; no answer changes. The reading of F6 and the descriptions were changed again by items 15 to 20.
 14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
 
-The next commits, 15 to 25, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
+The next commits, 15 to 26, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
 
 15. `add an input for a deaf-mute person to the Article 50 and Article 51 questions`.
     Both questions take `is deaf and mute` right after the age; the two fact records, the seat and every call in the test files carry it.
@@ -274,13 +274,15 @@ The next commits, 15 to 25, follow the contributor's comment on pull request #12
 25. `rename the answer for an adult so that it does not say Article 31(4) was invoked` (decision R5), and this `NOTES.md`.
     Old: a person aged 18 or over, or a deaf-mute person aged 21 or over, with or without the finding: "adult criminal regime applies (or Art. 31(4) judicial exception invoked)".
     New: "adult criminal regime applies". Names only; no verdict changes.
+26. `say in plainer words who decides what an answer says, and what was not read`.
+    Wording of the notes only. No answer changes.
 
 ## Pointed out by the contributor
 
 The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), raised the points below in a comment on pull request #124 on 2026-12-22.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 Each entry below names a point of that comment and what we changed for it.
-Their statements about Turkish law are theirs, and we have not read the decisions they cite.
+We have not read the decisions they cite.
 
 - **Which questions take an offence date.**
   The Scope paragraph of this file and the `scope` field of `encoding.json` said that the encoding covers offence dates from 8 July 2005, which read as if every question took an offence date.
