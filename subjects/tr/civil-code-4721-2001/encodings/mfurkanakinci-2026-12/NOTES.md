@@ -37,8 +37,10 @@ The deposited statute text is the contributor's, exactly as fetched; nothing und
 - The individual shares of a descendant who takes the place of a dead child, and of nieces and nephews: they need the family tree, which the inputs do not give.
   The reduction question says so where the dispositions exceed the disposable part; where they do not, it answers "dispositions within disposable portion", because Article 560(1) then has nothing to reduce whatever the share is.
 - Article 498 (children born outside marriage), Article 507(2) (what is deducted to reach the net estate: the questions take fractions of the net estate), Article 560(2) (how to read a disposition that mentions the heirs' shares).
-- Other articles of the Code that the contributor's scope note, the answers or this review name and that are not in the deposit: State escheat (Article 501), disinheritance (Article 510), the order of reduction among several dispositions (Article 570) and the time limits on a reduction claim (Article 571).
-  Their text is not here, no row below is made for them, and the answers say where they are not applied.
+- Other articles of the Code that the contributor's scope note or an answer names and that are not in the deposit: State escheat (Article 501), disinheritance (Article 510), the order of reduction among several dispositions (Article 570) and the time limits on a reduction claim (Article 571).
+  Their text is not here and no row below is made for them.
+  Only two of them appear in an answer: Article 501, in the two State-escheat answers, and Article 571, in the name of the answer that a reduction claim is available ("if still in time: the time limits of Article 571 are not applied").
+  The contributor's scope note named Articles 510 and 570 as out of scope; no answer and no rule mentions them, so nothing in the encoding says that they are not applied.
 - The law before 1 January 2002: the encoding answers "not covered".
 - No money is computed: every figure is a fraction of the net estate.
 
@@ -74,7 +76,7 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 497(1) | 21-22 | encoded | With no descendants, parents or their descendants, the grandparents inherit equally: the option `third parentela`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506). |
+| 497(1) | 21-22 | encoded in part; deferred in part | First sentence (who inherits: with no descendants, parents or their descendants, the grandparents): the option `third parentela`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506). Second sentence ("Bunlar, eşit olarak mirasçıdırlar", line 22: they inherit in equal parts): deferred, for the reason given at 497(2): the questions give the class as a total, so no grandparent's own share is computed. |
 | 497(2) | 23-24 | deferred | A dead grandparent's place is taken by their descendants at every degree. Operative and encodable from the deposit, but the questions give the third parentela as a total and a grandparent has no reserved share, so no answer needs it. |
 | 497(3) | 25-26 | deferred | A grandparent on one side dies without descendants: the share goes to the same side. Same reason as 497(2). |
 | 497(4) | 27-28 | deferred | Both on one side die without descendants: everything goes to the other side. Same reason as 497(2). |
@@ -149,8 +151,9 @@ The spouse's statutory share is in `Articles 495-499: surviving spouse statutory
 
 ## Fork register
 
-The default is the contributor's reading in every case.
-Where the two readings give different answers, the answer says which it applied and gives both (the constructors `answer depends on how Article 506(3) as first enacted reaches nieces and nephews` and its reduction twin).
+Fork F1 has two readings of the text, and the contributor's is the default.
+Where they give different answers, the answer says which it applied and gives both (the constructors `answer depends on how Article 506(3) as first enacted reaches nieces and nephews` and its reduction twin).
+F2 has no second reading that fits the text and F3 is a limit, so no answer names a reading for either.
 No Turkish case law or commentary was checked for any fork; the words quoted are the deposit's.
 
 ### F1. Did the old one-eighth of brothers and sisters pass to the children of a dead brother or sister? (Article 506(3) as first enacted; deaths before 10 May 2007)
@@ -220,7 +223,7 @@ Commit subjects all begin `tr/civil-code-4721-2001: `.
    Old: the reduction question took `claimant individual reserved share fraction` from the person and checked only that it lay between 0 and 1.
    A brother in 2025 (spouse, one brother, both parents dead, will leaves 80%) who typed 0.0625 was told "reduction action (tenkis) available for claimant shortfall" 0.0625; a child with a surviving spouse who typed one half (dispositions 0.7, received 0.3) was told 0.2.
    New: the question takes `claimant` (spouse, child, parent, brother or sister, niece or nephew, grandchild, any other relative) and head counts, and the rules work the share out: the brother gets "no reduction action: brothers and sisters have no reserved share from 10 May 2007 (Article 506(3) repealed)", and on 9 May 2007 the shortfall 0.0625; the child's shortfall is 0.075.
-   Also: the eighth is named once (it was written twice); the contributor's four Article 560 tests have their fifth argument changed from a typed share to the claimant, their expected values unchanged; the comment above the third said "within disposable portion" though the assertion stops at the earlier answer, and is corrected.
+   Also: the eighth, which the contributor wrote as `0.125` inside the rule (once), is now a named constant that both rules use; the contributor's four Article 560 tests have their fifth argument changed from a typed share to the claimant, their expected values unchanged; the comment above the third said "within disposable portion" though the assertion stops at the earlier answer, and is corrected.
 2. **`say that the time limits of Article 571 are not applied where a reduction claim is available (Article 560)`.**
    Old: "reduction action (tenkis) available for claimant shortfall" for any death date.
    New: "reduction action (tenkis) available for claimant shortfall, if still in time: the time limits of Article 571 are not applied", and the question's text and the death-date @desc say so.
@@ -255,6 +258,11 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    One comment said that a test "is the same shape" under a number that belongs to another test (one living parent with a spouse), where the same case is the test of brothers and sisters only with both parents dead.
    New: each is named by what it tests.
    Where this note cites lines of the deposit (`src:N`), they are lines of a file that does not change.
+10. **`correct three statements in the notes`.**
+   The scope note said that the answers say where Articles 501, 510, 570 and 571 are not applied: only Articles 501 and 571 appear in an answer, and the note now says so.
+   Item 1 above said that the eighth was written twice in the contributor's rule: it was written once, inside the rule.
+   The coverage row for 497(1) said `encoded`; its second sentence (equal parts among the grandparents) is not computed, so the row says `encoded in part; deferred in part`.
+   The fork register's opening said that every fork's answer names its reading: only F1's does.
 
 ## Open questions for a Turkish lawyer
 
