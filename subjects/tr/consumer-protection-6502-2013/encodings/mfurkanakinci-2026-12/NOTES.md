@@ -114,6 +114,7 @@ Where they differ: only for a second-hand sale where the contract sets no term (
 A used car, 18 months after delivery, with no term in the contract is time-barred on A (period 1) and in time on B (period 2).
 Where they agree, the answer is plain: a contract term (both readings give the longer of the term and the one-year or three-year least), fraud or gross fault (Art. 12(3)), an invalid input, and every new sale.
 What the answer says: `answer depends on how Article 12(2) is read for a second-hand sale (two readings; neither is settled here)`, holding the reading applied (A), its answer, the other reading (B) and its answer.
+The answer names the readings by what they say, the one-year reading (A) and the two-year reading (B), not by who proposed them.
 The consumer seat then refuses the remedy only where the claim is barred on A, and says whether B agrees.
 Shape: an answer constructor, not an extra input (decision D3).
 Tests: `tr-6502-tests-review.l4`, section "the period of a second-hand sale where the contract sets no term (two readings)"; one contributor's test changed (see "Changes made on review").
@@ -281,6 +282,9 @@ Round 2, after an independent reader read these three commits; each is its own c
 9. `notes: Article 47(5), no separate input for a demand for payment`.
    Old: the coverage row said that no input records a demand for payment.
    New: no separate input does; the input `seller breached Art 47`, which takes 47(6), is where a seller's breach of the duties of the article is entered.
+10. `name the two readings of Article 12(2) in the answer by what they say`.
+    Old: the answer for a second-hand sale called them "default reading (the contributor's)" and "other reading (the review's)", and the consumer seat's refusal said "the default reading" and "the other reading"; a consumer reading the answer knows neither a contributor nor a review.
+    New: "one-year reading: ..." and "two-year reading: ...", each stating what it says about Article 12(1) and (2); the seat's refusal says "the one-year reading" and "the two-year reading". The tests name the two constants, not their text; the one assertion that holds the seat's refusal changed with it (1 failed before the change, 46 passed).
 
 ## Before trusting this encoding
 
