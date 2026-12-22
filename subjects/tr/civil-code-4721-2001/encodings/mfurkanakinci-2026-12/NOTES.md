@@ -342,6 +342,8 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
 The contributor pointed out three matters that this encoding does not build; each is listed once, and nothing here says that they have approved this encoding.
 
 - **Shares by side for brothers and sisters of different parents (their point 4b).** The contributor says that the maternal and paternal halves divide separately, and the question would need the number of brothers and sisters on each side and the claimant's side to give each claimant's own figure; it is not built (fork F3, open question 7).
+- **The fixed reduction ratio and the order of reduction (their point 5).** The contributor says that the amount a claimant recovers needs a fixed reduction ratio and the statutory order of reduction, under Articles 508, 519, 561, 563, 564 and 570, none of which is in the deposit; it is not built, and the text of the reduction question says that the amount recovered is not computed.
+- **The time limits of Article 571 (their point 5).** The contributor says that the claim lapses one year after the claimant learns of the infringement and ten years after the will is opened, and that the defence of reduction is not time-barred; Article 571 is not in the deposit, no period is applied (decision D4), and it is not built.
 
 ## Open questions for a Turkish lawyer
 
