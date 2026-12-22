@@ -1,0 +1,245 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Corporations Act 2001 (Cth) -- members' meetings (Part 2G.2) and capital reductions (Part 2J.1 Division 1).
+--
+-- SEATS: (1) the company (its board and company secretary): "How much notice must we give, and can we shorten it? By when
+-- must the notice go out? By when must we hold the AGM, or a meeting members asked for? Is this capital reduction equal or
+-- selective, what approval does it need, and when can we make it?"; (2) members: "Can we requisition a meeting, call one
+-- ourselves, or put a resolution? When will it be considered? Did the special resolution pass?".
+--
+-- PROVISIONS COVERED: s 105 (counting days; business days); s 249D(1), (5), s 249E(1), (2), s 249F(1) (meetings members
+-- ask for or call); s 249H(1)-(4), s 249HA (amount of notice; shorter notice); s 249J(4) (when notice is taken to be given,
+-- a replaceable rule); s 249N(1)(a), (b), s 249O(1) (members' resolutions); s 250MA(b) (special resolution, 75%); s 250N(1),
+-- (2) (AGM); s 256B(1), (2) (when a reduction may be made; equal or selective); s 256C(1)-(3) (approval; lodging the
+-- resolution; waiting 14 days). Out, with reasons, in NOTES.md.
+--
+-- Edition: Compilation No. 151, in force from 4 December 2026 (C2026C00553), ../../registers/source-bundle/C2026C00553.txt.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Corporations Act 2001: meetings and capital reductions`
+
+§§ `Days`
+
+-- s 9 business day: not a Saturday, Sunday, or public or bank holiday in the place. Holidays are an input list.
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A BOOLEAN
+DECIDE `is a business day` d holidays IF
+        NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)
+    AND NOT (elem d holidays)
+    WHERE
+        `weekday` MEANS DATE_SERIAL d MODULO 7
+
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A DATE
+`the first business day from` d `given` holidays MEANS
+    IF `is a business day` d holidays THEN d ELSE `the first business day from` (d PLUS 1) `given` holidays
+
+GIVEN n IS A NUMBER, d IS A DATE
+GIVETH A DATE
+`the same day` n `months after` d MEANS
+    Date `the day` `the month` `the year`
+    WHERE
+        `the count` MEANS (DATE_YEAR d TIMES 12) PLUS (DATE_MONTH d MINUS 1) PLUS n
+        `the month index` MEANS `the count` MODULO 12
+        `the month` MEANS `the month index` PLUS 1
+        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
+        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
+        `the last day` MEANS
+            BRANCH
+                IF `the month` EQUALS 2 AND `a leap year` THEN 29
+                IF `the month` EQUALS 2 THEN 28
+                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
+                OTHERWISE 31
+        `the day` MEANS IF DATE_DAY d GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY d
+
+§§ `Sections 249H, 249HA and 249J -- notice of meetings`
+
+-- s 249H(1): "at least 21 days notice must be given of a meeting of a company's members", or a longer minimum in the
+-- constitution; s 249HA: "at least 28 days" for a listed company, "despite anything in the company's constitution".
+@export Company's question: how many days' notice must we give of a members' meeting (ss 249H(1), 249HA)?
+GIVEN `the company is listed` IS A BOOLEAN @desc Is the company listed?
+      `a longer minimum in the constitution` IS A MAYBE NUMBER @desc A longer minimum notice period in days set by the constitution, if any
+GIVETH A NUMBER
+`the minimum days of notice` `the company is listed` `a longer minimum in the constitution` MEANS
+    CONSIDER `a longer minimum in the constitution`
+    WHEN JUST c THEN IF c GREATER THAN `statutory` THEN c ELSE `statutory`
+    WHEN NOTHING THEN `statutory`
+    WHERE
+        `statutory` MEANS IF `the company is listed` THEN 28 ELSE 21
+
+-- s 249H(2): shorter notice for "(a) an AGM, if all the members entitled to attend and vote ... agree beforehand; and (b) any
+-- other general meeting, if members with at least 95% of the votes ... agree beforehand", but not (3) for a public company
+-- meeting to remove a director under s 203D or appoint a replacement, nor (4) to remove an auditor under s 329. s 249HA
+-- applies "despite section 249H", so a listed company cannot shorten its 28 days (fork F10).
+@export Company's question: may we call this meeting on shorter notice (s 249H(2)-(4), s 249HA)?
+GIVEN `the company is listed` IS A BOOLEAN @desc Is the company listed?
+      `it is an AGM` IS A BOOLEAN @desc Is the meeting an AGM?
+      `all members entitled to vote agreed beforehand` IS A BOOLEAN @desc Did all the members entitled to attend and vote agree beforehand?
+      `the percentage of votes that agreed beforehand` IS A NUMBER @desc The percentage of the votes that may be cast at the meeting held by members who agreed beforehand
+      `it will remove a director under s 203D or an auditor` IS A BOOLEAN @desc Will a resolution be moved to remove a director under s 203D (public company) or appoint a replacement, or to remove an auditor?
+GIVETH A BOOLEAN
+DECIDE `may we give shorter notice` `the company is listed` `it is an AGM` `all members entitled to vote agreed beforehand` `the percentage of votes that agreed beforehand` `it will remove a director under s 203D or an auditor` IF
+        NOT `the company is listed`
+    AND NOT `it will remove a director under s 203D or an auditor`
+    AND (IF `it is an AGM` THEN `all members entitled to vote agreed beforehand` ELSE `the percentage of votes that agreed beforehand` AT LEAST 95)
+
+DECLARE `Notice dates` HAS
+    `notice must be given by` IS A DATE
+    `post by` IS A DATE
+    `send electronically by` IS A DATE
+
+-- s 105(2): in counting how many days one day is before another, the first is counted and the other is not; so notice of
+-- n days is given on or before the day n days before the meeting. s 249J(4) (replaceable rule): notice is taken to be given
+-- "(a) if it is sent by post -- 3 days after it is posted; ... (b) if it is sent by means of an electronic communication ...
+-- -- on the business day after it is sent". Read (fork F10): the last day to send electronically is the latest day whose next
+-- business day is no later than the day notice must be given.
+@export Company's question: by when must the notice of meeting be given, posted or sent electronically (ss 105(2), 249J(4))?
+GIVEN `the day of the meeting` IS A DATE @desc The day of the meeting
+      `days of notice` IS A NUMBER @desc The minimum days of notice (ss 249H, 249HA, or the constitution)
+      holidays IS A LIST OF DATE @desc Public holidays in the place
+GIVETH A `Notice dates`
+`my notice dates` `the day of the meeting` `days of notice` holidays MEANS
+    `Notice dates` WITH
+        `notice must be given by` IS `given by`
+        `post by` IS `given by` MINUS 3
+        `send electronically by` IS `latest send from` (`given by` MINUS 1)
+    WHERE
+        `given by` MEANS `the day of the meeting` MINUS `days of notice`
+        `latest send from` s MEANS
+            IF (`the first business day from` (s PLUS 1) `given` holidays) AT MOST `given by`
+            THEN s
+            ELSE `latest send from` (s MINUS 1)
+
+§§ `Sections 249D to 249F, 249N and 249O -- members' rights`
+
+DECLARE `Members' powers` HAS
+    `may request a meeting` IS A BOOLEAN
+    `may call a meeting themselves at their own cost` IS A BOOLEAN
+    `may propose a resolution` IS A BOOLEAN
+
+-- s 249D(1): directors must call a meeting "on the request of members with at least 5% of the votes"; s 249F(1): members
+-- with at least 5% "may call, and arrange to hold, a general meeting" at their own expense; s 249N(1): notice of a
+-- resolution may be given by "(a) members with at least 5% of the votes that may be cast on the resolution; or (b) at least
+-- 100 members who are entitled to vote". Percentages are worked out at the midnight before (ss 249D(4), 249F(3), 249N(4)).
+@export Members' question: what can we do with our votes and numbers (ss 249D, 249F, 249N)?
+GIVEN `our percentage of the votes` IS A NUMBER @desc The percentage of the votes that may be cast at a general meeting (or on the resolution) you hold together
+      `how many of us are entitled to vote` IS A NUMBER @desc How many members entitled to vote at a general meeting are acting together
+GIVETH A `Members' powers`
+`what can we do` `our percentage of the votes` `how many of us are entitled to vote` MEANS
+    `Members' powers` WITH
+        `may request a meeting` IS `our percentage of the votes` AT LEAST 5
+        `may call a meeting themselves at their own cost` IS `our percentage of the votes` AT LEAST 5
+        `may propose a resolution` IS `our percentage of the votes` AT LEAST 5 OR `how many of us are entitled to vote` AT LEAST 100
+
+DECLARE `Requisitioned meeting dates` HAS
+    `directors must call it by` IS A DATE
+    `directors must hold it by` IS A DATE
+    `if not called, the members may hold it by` IS A DATE
+
+-- s 249D(5): "The directors must call the meeting within 21 days after the request is given to the company. The meeting is to
+-- be held not later than 2 months after the request". s 249E(1), (2): if they do not call it within the 21 days, members with
+-- more than 50% of the requesting members' votes may call it, to be held "not later than 3 months after the request is given".
+-- s 105(3) moves a last day that is not a business day.
+@export Members' question: by when must the directors call and hold the meeting we asked for, and by when may we hold it if they do not (ss 249D(5), 249E)?
+GIVEN `the day the request was given` IS A DATE @desc The day your request was given to the company
+      holidays IS A LIST OF DATE @desc Public holidays in the place
+GIVETH A `Requisitioned meeting dates`
+`my requisitioned meeting dates` `the day the request was given` holidays MEANS
+    `Requisitioned meeting dates` WITH
+        `directors must call it by` IS `the first business day from` (`the day the request was given` PLUS 21) `given` holidays
+        `directors must hold it by` IS `the first business day from` (`the same day` 2 `months after` `the day the request was given`) `given` holidays
+        `if not called, the members may hold it by` IS `the first business day from` (`the same day` 3 `months after` `the day the request was given`) `given` holidays
+
+-- s 249O(1): a members' resolution "is to be considered at the next general meeting that occurs more than 2 months after the
+-- notice is given". Read (fork F11): a meeting on a day after the same day two months on.
+@export Members' question: from what day can a meeting consider our proposed resolution (s 249O(1))?
+GIVEN `the day we gave notice of the resolution` IS A DATE @desc The day the company was given notice of the resolution
+GIVETH A DATE
+`the first meeting day for our resolution` `the day we gave notice of the resolution` MEANS
+    (`the same day` 2 `months after` `the day we gave notice of the resolution`) PLUS 1
+
+-- s 250MA(b): a special resolution must be "passed by at least 75% of the votes cast by members who are entitled to vote".
+@export Party's question: did the special resolution pass the 75% vote (s 250MA(b))?
+GIVEN `votes for` IS A NUMBER @desc Votes cast for the resolution by members entitled to vote on it
+      `votes against` IS A NUMBER @desc Votes cast against it
+GIVETH A BOOLEAN
+DECIDE `did the special resolution pass` `votes for` `votes against` IF
+    (`votes for` TIMES 4) AT LEAST ((`votes for` PLUS `votes against`) TIMES 3) AND `votes for` GREATER THAN 0
+
+§§ `Section 250N -- the AGM`
+
+-- s 250N(1): a public company "must hold an annual general meeting (AGM) within 18 months after its registration"; (2): "at
+-- least once in each calendar year and within 5 months after the end of its financial year"; (4): not if it has only one
+-- member. Read (fork F11) "within 5 months after" as ending on the same day five months on (30 June gives 30 November).
+@export Company's question: by what day must we hold our AGM (s 250N)?
+GIVEN `the last day of the financial year` IS A DATE @desc The last day of the financial year just ended
+GIVETH A DATE
+`the last day for the AGM` `the last day of the financial year` MEANS
+    `the same day` 5 `months after` `the last day of the financial year`
+
+@export Company's question: by what day must a new public company hold its first AGM (s 250N(1))?
+GIVEN `the day of registration` IS A DATE @desc The day the company was registered
+GIVETH A DATE
+`the last day for the first AGM` `the day of registration` MEANS
+    `the same day` 18 `months after` `the day of registration`
+
+§§ `Sections 256B and 256C -- capital reductions`
+
+-- s 256B(1): a reduction "not otherwise authorised by law" may be made if it "(a) is fair and reasonable to the company's
+-- shareholders as a whole; and (b) does not materially prejudice the company's ability to pay its creditors; and (c) is
+-- approved by shareholders under section 256C" ((b) does not apply to a cancellation for no consideration).
+@export Company's question: may we make this capital reduction (s 256B(1))?
+GIVEN `fair and reasonable to shareholders as a whole` IS A BOOLEAN @desc Is the reduction fair and reasonable to the shareholders as a whole?
+      `no material prejudice to paying creditors` IS A BOOLEAN @desc Does it not materially prejudice the company's ability to pay its creditors?
+      `a cancellation for no consideration` IS A BOOLEAN @desc Is it a cancellation of shares for no consideration?
+      `approved under s 256C` IS A BOOLEAN @desc Has it been approved as s 256C requires?
+GIVETH A BOOLEAN
+DECIDE `may we reduce capital` `fair and reasonable to shareholders as a whole` `no material prejudice to paying creditors` `a cancellation for no consideration` `approved under s 256C` IF
+        `fair and reasonable to shareholders as a whole`
+    AND (`no material prejudice to paying creditors` OR `a cancellation for no consideration`)
+    AND `approved under s 256C`
+
+DECLARE `Approval for a reduction` IS ONE OF
+    `equal reduction: an ordinary resolution at a general meeting`
+    `selective reduction: a special resolution with no votes for it from those who benefit or their associates, or all ordinary shareholders agreeing`
+    `selective reduction with cancellation: as for a selective reduction, plus a special resolution of the shareholders whose shares are cancelled`
+
+-- s 256B(2): an equal reduction "(a) relates only to ordinary shares; and (b) applies to each holder of ordinary shares in
+-- proportion ...; and (c) the terms of the reduction are the same for each holder" (ignoring differences for dividend
+-- entitlements, unpaid amounts and rounding, (3)); otherwise it is selective. s 256C(1), (2): the approvals.
+@export Company's question: is the reduction equal or selective, and what approval does it need (ss 256B(2), 256C(1), (2))?
+GIVEN `only ordinary shares` IS A BOOLEAN @desc Does it relate only to ordinary shares?
+      `in proportion for every ordinary holder` IS A BOOLEAN @desc Does it apply to each ordinary holder in proportion to their holding?
+      `the same terms for every holder` IS A BOOLEAN @desc Are the terms the same for each holder (ignoring s 256B(3) differences)?
+      `shares are cancelled` IS A BOOLEAN @desc Does the reduction involve cancelling shares?
+GIVETH AN `Approval for a reduction`
+`what approval does the reduction need` `only ordinary shares` `in proportion for every ordinary holder` `the same terms for every holder` `shares are cancelled` MEANS
+    BRANCH
+        IF `only ordinary shares` AND `in proportion for every ordinary holder` AND `the same terms for every holder`
+            THEN `equal reduction: an ordinary resolution at a general meeting`
+        IF `shares are cancelled`
+            THEN `selective reduction with cancellation: as for a selective reduction, plus a special resolution of the shareholders whose shares are cancelled`
+        OTHERWISE `selective reduction: a special resolution with no votes for it from those who benefit or their associates, or all ordinary shareholders agreeing`
+
+DECLARE `Selective reduction dates` HAS
+    `lodge the resolution with ASIC by` IS A DATE
+    `first day the reduction may be made` IS A MAYBE DATE
+
+-- s 256C(3): "The company must lodge with ASIC a copy of any resolution under subsection (2) within 14 days after it is
+-- passed. The company must not make the reduction until 14 days after lodgment." Read (fork F11): lodge by the 14th day after
+-- the resolution (moved by s 105(3) if not a business day); the reduction may be made from the 14th day after lodgment.
+@export Company's question: for a selective reduction, by when must we lodge the resolution, and from when may we make the reduction (s 256C(3))?
+GIVEN `the day the resolution was passed` IS A DATE @desc The day the s 256C(2) resolution was passed
+      `the day we lodged it` IS A MAYBE DATE @desc The day you lodged it with ASIC, if you have
+      holidays IS A LIST OF DATE @desc Public holidays in the place
+GIVETH A `Selective reduction dates`
+`my selective reduction dates` `the day the resolution was passed` `the day we lodged it` holidays MEANS
+    `Selective reduction dates` WITH
+        `lodge the resolution with ASIC by` IS `the first business day from` (`the day the resolution was passed` PLUS 14) `given` holidays
+        `first day the reduction may be made` IS
+            CONSIDER `the day we lodged it`
+            WHEN JUST l THEN JUST (l PLUS 14)
+            WHEN NOTHING THEN NOTHING

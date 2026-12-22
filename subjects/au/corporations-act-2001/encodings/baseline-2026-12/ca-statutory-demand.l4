@@ -1,0 +1,195 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Corporations Act 2001 (Cth) -- statutory demands (Part 5.4, Divisions 2 to 4).
+--
+-- SEATS: (1) the creditor: "Can I serve a statutory demand for this debt? When does the company fail to comply, and until
+-- when can I rely on that failure to presume insolvency?"; (2) the company: "By when must I apply to set the demand aside?
+-- Will the court set it aside? Can I raise this ground later?".
+--
+-- PROVISIONS COVERED: s 9 (statutory minimum, statutory period) with reg 5.4.01AAA of the Corporations Regulations 2001;
+-- s 459C(2)(a), (3) (presumption of insolvency, failure to comply with a statutory demand); s 459E(1), (3) (who may serve;
+-- affidavit); s 459F (when the company fails to comply); s 459G(2), (3) (time to apply to set aside); s 459H(1)-(5)
+-- (dispute or offsetting claim; substantiated amount); s 459J(2) (defects); s 459R(1) (6 months to determine a winding-up
+-- application); s 459S (grounds the company cannot later raise); s 105(1), (3) (counting days; a last day that is not a
+-- business day). Out, with reasons, in NOTES.md.
+--
+-- Edition: Compilation No. 151, in force from 4 December 2026 (C2026C00553), ../../registers/source-bundle/C2026C00553.txt;
+-- the Regulations as deposited (F2026C00854, retrieved 21 October 2026; a newer compilation from 4 December 2026 was not
+-- deposited), ../../../corporations-regulations-2001/registers/source-bundle/F2001B00274.txt.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Corporations Act 2001: statutory demands`
+
+§§ `Days`
+
+-- s 105(1): a period "dating from a given day, act or event, is to be calculated exclusive of such day"; (3): if a thing
+-- may be done "within a specified period" and "the last day of the period is not a business day in the place where the
+-- thing must or may be done", it "may instead be done on the next day that is a business day in that place" (s 9: not a
+-- Saturday, Sunday, or public or bank holiday there). Read (fork F9) as moving both the last day to apply to set aside and
+-- the last day to comply. Public holidays in the place are an input list.
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A BOOLEAN
+DECIDE `is a working day` d holidays IF
+        NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)
+    AND NOT (elem d holidays)
+    WHERE
+        `weekday` MEANS DATE_SERIAL d MODULO 7
+
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A DATE
+`the first working day from` d `given` holidays MEANS
+    IF `is a working day` d holidays THEN d ELSE `the first working day from` (d PLUS 1) `given` holidays
+
+GIVEN n IS A NUMBER, d IS A DATE
+GIVETH A DATE
+`the same day` n `months after` d MEANS
+    Date `the day` `the month` `the year`
+    WHERE
+        `the count` MEANS (DATE_YEAR d TIMES 12) PLUS (DATE_MONTH d MINUS 1) PLUS n
+        `the month index` MEANS `the count` MODULO 12
+        `the month` MEANS `the month index` PLUS 1
+        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
+        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
+        `the last day` MEANS
+            BRANCH
+                IF `the month` EQUALS 2 AND `a leap year` THEN 29
+                IF `the month` EQUALS 2 THEN 28
+                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
+                OTHERWISE 31
+        `the day` MEANS IF DATE_DAY d GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY d
+
+§§ `Section 9 and Division 2 -- serving a demand`
+
+-- s 9: "statutory minimum" is $2,000 or a greater prescribed amount; reg 5.4.01AAA(1)(b): "$4,000" (the $20,000 for
+-- companies in temporary restructuring relief ended for demands served from 1 August 2021, reg 5.4.01AAA(3)). "statutory
+-- period" is 21 days (reg 5.4.01AAA(2)(b)).
+@export Party's question: what is the statutory minimum for a demand served now (s 9, reg 5.4.01AAA)?
+GIVETH A NUMBER
+`the statutory minimum` MEANS 4000
+
+@export Party's question: how many days is the statutory period (s 9, reg 5.4.01AAA)?
+GIVETH A NUMBER
+`the statutory period in days` MEANS 21
+
+-- s 459E(1): a person may serve a demand for "(a) a single debt that the company owes to the person, that is due and
+-- payable and whose amount is at least the statutory minimum; or (b) 2 or more debts ... whose amounts total at least the
+-- statutory minimum"; (4): including as assignee.
+@export Creditor's question: may I serve a statutory demand for these debts (s 459E(1))?
+GIVEN `the total of the debts that are due and payable` IS A NUMBER @desc The total of the debts the company owes you (including as assignee) that are due and payable now
+GIVETH A BOOLEAN
+DECIDE `may I serve a statutory demand` `the total of the debts that are due and payable` IF
+    `the total of the debts that are due and payable` AT LEAST `the statutory minimum`
+
+-- s 459E(3): "Unless the debt, or each of the debts, is a judgment debt, the demand must be accompanied by an affidavit".
+@export Creditor's question: must my demand be accompanied by an affidavit verifying the debt (s 459E(3))?
+GIVEN `every debt is a judgment debt` IS A BOOLEAN @desc Is the debt, or each of the debts, a judgment debt?
+GIVETH A BOOLEAN
+DECIDE `is an affidavit required` `every debt is a judgment debt` IF NOT `every debt is a judgment debt`
+
+§§ `Sections 459F, 459G, 459C and 459R -- the timetable`
+
+DECLARE `Statutory demand dates` HAS
+    `last day to apply to set aside` IS A DATE
+    `the company fails to comply at the end of` IS A MAYBE DATE
+    `last day to apply to wind up relying on the presumption` IS A MAYBE DATE
+
+-- s 459G(2), (3): an application to set aside "may only be made within the statutory period after the demand is so served",
+-- and counts only if, within that period, a supporting affidavit is filed and copies are served on the creditor. s 459F(2):
+-- the period for compliance is (a) where the company applied under s 459G, the period a court order sets or, otherwise,
+-- the period "ending 7 days after the application ... is finally determined or otherwise disposed of"; (b) otherwise, "the
+-- statutory period after the demand is served". s 459F(1): the company "is taken to fail to comply ... at the end of that
+-- period" if the demand is still in effect and unmet. s 459C(2)(a): the court must presume insolvency on a winding-up
+-- application if the failure happened "during or after the 3 months ending on the day when the application was made".
+-- Read (fork F9): "within 21 days after" ends on the 21st day after service, "7 days after" on the 7th day, each moved to
+-- the next working day if it is a weekend or holiday; the presumption lasts while the application is made no later than
+-- the same day three months after the failure. NOTHING where the date is not yet known (the set-aside application not yet
+-- disposed of) or where the demand is set aside.
+@export Party's question: by when must the company apply to set the demand aside, when does it fail to comply, and until when can the creditor rely on that failure (ss 459C, 459F, 459G)?
+GIVEN `the day the demand was served` IS A DATE @desc The day the demand was served on the company
+      `the company applied to set aside in time, with affidavit and service` IS A BOOLEAN @desc Did the company apply, file its affidavit and serve copies on the creditor, all within the statutory period?
+      `the day the application was finally disposed of` IS A MAYBE DATE @desc If it applied, the day the application was finally determined or otherwise disposed of (if it has been)
+      `the demand was set aside` IS A BOOLEAN @desc Did the court set the demand aside?
+      `a later day for compliance ordered by the court` IS A MAYBE DATE @desc A period for compliance the court set by order, if any (the last day of it)
+      holidays IS A LIST OF DATE @desc Public holidays in the period
+GIVETH A `Statutory demand dates`
+`my statutory demand dates` `the day the demand was served` `the company applied to set aside in time, with affidavit and service` `the day the application was finally disposed of` `the demand was set aside` `a later day for compliance ordered by the court` holidays MEANS
+    `Statutory demand dates` WITH
+        `last day to apply to set aside` IS `apply by`
+        `the company fails to comply at the end of` IS `fails`
+        `last day to apply to wind up relying on the presumption` IS
+            CONSIDER `fails`
+            WHEN JUST f THEN JUST (`the same day` 3 `months after` f)
+            WHEN NOTHING THEN NOTHING
+    WHERE
+        `apply by` MEANS `the first working day from` (`the day the demand was served` PLUS `the statutory period in days`) `given` holidays
+        `fails` MEANS
+            BRANCH
+                IF `the demand was set aside` THEN NOTHING
+                IF NOT `the company applied to set aside in time, with affidavit and service` THEN JUST `apply by`
+                OTHERWISE
+                    CONSIDER `a later day for compliance ordered by the court`
+                    WHEN JUST o THEN JUST o
+                    WHEN NOTHING THEN
+                        CONSIDER `the day the application was finally disposed of`
+                        WHEN JUST x THEN JUST (`the first working day from` (x PLUS 7) `given` holidays)
+                        WHEN NOTHING THEN NOTHING
+
+-- s 459R(1): "An application for a company to be wound up in insolvency is to be determined within 6 months after it is
+-- made"; (3): otherwise it is dismissed (unless extended under (2)).
+@export Party's question: by what day must the winding-up application be determined, unless extended (s 459R)?
+GIVEN `the day the winding-up application was made` IS A DATE @desc The day the application was made
+GIVETH A DATE
+`the last day to determine the winding-up application` `the day the winding-up application was made` MEANS
+    `the same day` 6 `months after` `the day the winding-up application was made`
+
+§§ `Sections 459H, 459J and 459S -- setting aside`
+
+-- s 459H(2): "substantiated amount" = admitted total - offsetting total. (5): the admitted amount of a debt is nil if its
+-- existence is genuinely disputed, the undisputed part if its amount is disputed, otherwise the whole; the offsetting total
+-- is the company's genuine counterclaims, set-offs and cross-demands.
+@export Company's question: what is the substantiated amount of the demand (s 459H(2), (5))?
+GIVEN `the admitted total` IS A NUMBER @desc The total of the debts the court is satisfied are not genuinely disputed (nil for a debt whose existence is disputed)
+      `the offsetting total` IS A NUMBER @desc The total of the company's genuine offsetting claims (0 if none)
+GIVETH A NUMBER
+`the substantiated amount` `the admitted total` `the offsetting total` MEANS
+    `the admitted total` MINUS `the offsetting total`
+
+DECLARE `Outcome of a set-aside application` IS ONE OF
+    `set aside: the substantiated amount is below the statutory minimum`
+    `may be varied to the substantiated amount, and otherwise stands`
+    `set aside for a defect causing substantial injustice, or another reason`
+    `dismissed: the demand stands`
+
+-- s 459H(3): "If the substantiated amount is less than the statutory minimum, the Court must, by order, set aside the
+-- demand"; (4): if at least the minimum, it may vary the demand. s 459J(1): it may set aside for a defect causing
+-- "substantial injustice" or "some other reason"; (2): not "merely because of a defect". s 459L: otherwise the application
+-- is dismissed. The court's satisfaction on dispute, offsetting claim, injustice and other reason are inputs.
+@export Company's question: what will happen to my application to set the demand aside (ss 459H, 459J, 459L)?
+GIVEN `the court is satisfied of a genuine dispute or offsetting claim` IS A BOOLEAN @desc Is the court satisfied there is a genuine dispute about a debt, or an offsetting claim?
+      `the admitted total` IS A NUMBER @desc The total of the debts not genuinely disputed (nil for a debt whose existence is disputed)
+      `the offsetting total` IS A NUMBER @desc The total of the company's genuine offsetting claims
+      `a defect will cause substantial injustice, or there is another reason` IS A BOOLEAN @desc Is the court satisfied a defect will cause substantial injustice unless set aside, or of some other reason (s 459J(1))?
+GIVETH AN `Outcome of a set-aside application`
+`what happens to my set-aside application` `the court is satisfied of a genuine dispute or offsetting claim` `the admitted total` `the offsetting total` `a defect will cause substantial injustice, or there is another reason` MEANS
+    BRANCH
+        IF `the court is satisfied of a genuine dispute or offsetting claim` AND (`the substantiated amount` `the admitted total` `the offsetting total`) LESS THAN `the statutory minimum`
+            THEN `set aside: the substantiated amount is below the statutory minimum`
+        IF `a defect will cause substantial injustice, or there is another reason`
+            THEN `set aside for a defect causing substantial injustice, or another reason`
+        IF `the court is satisfied of a genuine dispute or offsetting claim`
+            THEN `may be varied to the substantiated amount, and otherwise stands`
+        OTHERWISE `dismissed: the demand stands`
+
+-- s 459S(1): on a winding-up application relying on the failure, the company may not, without leave, oppose it on a ground
+-- "(a) that the company relied on for the purposes of an application ... for the demand to be set aside; or (b) that the
+-- company could have so relied on, but did not"; (2): leave only if "the ground is material to proving that the company is
+-- solvent".
+@export Company's question: may I oppose the winding-up application on this ground (s 459S)?
+GIVEN `I relied on it, or could have relied on it, to set aside the demand` IS A BOOLEAN @desc Did you rely on this ground, or could you have relied on it, in an application to set aside the demand?
+      `the court gives leave because it is material to solvency` IS A BOOLEAN @desc Has the court given leave because the ground is material to proving solvency?
+GIVETH A BOOLEAN
+DECIDE `may I oppose on this ground` `I relied on it, or could have relied on it, to set aside the demand` `the court gives leave because it is material to solvency` IF
+    (NOT `I relied on it, or could have relied on it, to set aside the demand`) OR `the court gives leave because it is material to solvency`
