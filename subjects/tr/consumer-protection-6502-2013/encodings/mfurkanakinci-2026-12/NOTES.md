@@ -26,7 +26,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (47 assertions added on review, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (47 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -56,7 +56,7 @@ Line numbers are those of the deposit.
 | 10(1) | 22-24 | A defect that appears within six months of delivery is presumed to have existed at delivery, and the seller must prove otherwise, unless that is incompatible with the good or the defect. | encoded | `Article 10: assess defect burden of proof`: six calendar months by `add months`, the proviso as the input `presumption compatible`. |
 | 10(2) | 25-27 | No breach where the consumer knew, or was expected to know, of the defect when the contract was made; the elective rights are kept for other defects. | encoded | First sentence: the same function answers `no breach of contract`, and the consumer seat then refuses the remedy. Second sentence: carried by the Art. 11 rules, with no rule of its own. |
 | 10(3) | 28-34 | A defective good put on sale must carry a label describing the defect, or the invoice or receipt must show it; goods that do not conform to their technical regulation cannot be put on the market. | out-of-scope | A duty of the producer, importer and seller when the good is offered, not a right of the consumer once a defect has appeared; no question is built on it and no input records whether a label was given. Art. 12(2) reserves it; see row 12(2). |
-| 11(1) | 38-45 | After a defect is found the consumer may choose rescission, price reduction, free repair (if it needs no excessive expense) or replacement (if possible); the seller must perform the chosen right. | encoded | `Article 11: assess elective remedy` and `Article 11: elective rights open against the seller`. Repair and replacement were each closed too widely before the review; see "Changes made on review". |
+| 11(1) | 38-45 | After a defect is found the consumer may choose rescission, price reduction, free repair (if it needs no excessive expense) or replacement (if possible); the seller must perform the chosen right. | encoded | `Article 11: assess elective remedy` and `Article 11: elective rights open against the seller`. Repair and replacement were each closed too widely before Commons' changes; see "Changes made on review". |
 | 11(2) | 46-49 | Repair and replacement may also be demanded from the producer or importer; seller, producer and importer are jointly liable; the producer or importer is not liable if it proves the defect arose after it put the good on the market. | encoded | Sentences 1 and 3 are encoded. Rescission and price reduction are treated as lying against the seller only: fork F3. Sentence 2 (joint liability) is out-of-scope: no input or answer says who owes what to whom beyond "enforceable against respondent". |
 | 11(3) | 50-54 | Where repair or replacement would bring disproportionate difficulties for the seller, the consumer may use rescission or price reduction; the value of the good, the importance of the defect and whether the other rights would be a problem for the consumer are considered. | encoded | Sentence 1: the input `disproportionate difficulty` (forks F2 and F4: who the respondent is, and whether a disproportionate repair also closes replacement). Sentence 2 is out-of-scope: the factors are not asked, the user decides whether the difficulty is disproportionate. |
 | 11(4) | 55-61 | A chosen repair or replacement must be done within 30 business days (60 for residential and holiday immovables) of the demand; but a request for free repair ("ücretsiz onarım") of a good on the list that goes with the regulation made under Art. 58 is done within the maximum repair time that the regulation sets; otherwise the consumer may use the other rights. | encoded | The 30 and 60 business-day limits and the consequence of exceeding them. Goods on the regulation's list are out-of-scope: the regulation is not deposited, so a repair of such a good is answered with 30 days (open question Q5). The words give the regulation's time to the repair request only (line 59, "tüketicinin ücretsiz onarım talebi"), so a replacement of a listed good keeps the 30 days. The business days elapsed are an input, counted by the user. |
@@ -87,7 +87,7 @@ Line numbers are those of the deposit.
 | 56(2) | 195-197 | The warranty period is at least two years from delivery; for some goods the Ministry may set the warranty terms in another unit of measure. | encoded | Sentence 1: `warranty years` checked against 2. The start from delivery is not applied (no date is asked), and sentence 2 is out-of-scope: a good with warranty terms in another unit is not handled. |
 | 56(3) | 198-202 | A consumer who chose repair may use the other Art. 11 rights if the good breaks down again within the warranty period, the maximum repair time is exceeded or repair proves impossible; the seller cannot refuse; if the demand is not met seller, producer and importer are jointly liable. | encoded | `Article 56: check warranty minimum and remedy switch right` (seller seat), sentences 1 and 2. Sentence 3 (joint liability) is out-of-scope, as at 11(2). |
 | 56(4) | 203-204 | A regulation sets which goods must be sold with a warranty certificate and other procedure. | out-of-scope | The regulation is not deposited. |
-| 47/A | not deposited | The review reported that this article gives a consumer who buys through a direct-selling system a withdrawal period of 30 days. | out-of-scope | The text of the article is not in the deposit, so the report is not checked here and nothing is quoted. The consumer seat has no direct-selling channel. A consumer who bought through a direct-selling system and enters `off-premises contract (Article 47)` is answered with the 14 days of Art. 47(5); if the report is right, that is not their period (open question Q8). |
+| 47/A | not deposited | It has been reported, not from any deposited text, that this article gives a consumer who buys through a direct-selling system a withdrawal period of 30 days. | out-of-scope | The text of the article is not in the deposit, so the report is not checked here and nothing is quoted. The consumer seat has no direct-selling channel. A consumer who bought through a direct-selling system and enters `off-premises contract (Article 47)` is answered with the 14 days of Art. 47(5); if the report is right, that is not their period (open question Q8). |
 
 ## Fork register
 
@@ -106,9 +106,9 @@ Reading A, the default (the contributor's): Art. 12(2) is the period for a secon
 The case for it, from the words: 12(2) is written about second-hand sales alone and states figures (one and three years) that differ from those of 12(1) (two and five), and 12(1) itself yields to a longer period fixed "taraflar arasındaki sözleşmede".
 The contributor gave no reason in the notes; this case is ours.
 
-Reading B (the review's): Art. 12(1) gives two years (five) for every sale, second-hand included, unless a longer period is fixed; Art. 12(2) is the least that a contract may shorten that period to in a second-hand sale: one year (three).
+Reading B: Art. 12(1) gives two years (five) for every sale, second-hand included, unless a longer period is fixed; Art. 12(2) is the least that a contract may shorten that period to in a second-hand sale: one year (three).
 The case for it, from the words: 12(1) says "ayıplı maldan sorumluluk" without an exception for second-hand sales, and 12(2) is worded as a floor ("az olamaz", cannot be less than), which fits a rule that the period may be shortened but not below the floor.
-The review wrote that it had checked no case law or commentary and that a Turkish consumer lawyer should confirm.
+A Turkish consumer lawyer should confirm which reading holds.
 
 Where they differ: only for a second-hand sale where the contract sets no term (the input `contractual liability years` is 0).
 A used car, 18 months after delivery, with no term in the contract is time-barred on A (period 1) and in time on B (period 2).
@@ -126,7 +126,7 @@ Art. 11(2) (lines 46-49): repair and replacement "üretici veya ithalatçıya ka
 
 Reading taken (the contributor's): the one input `disproportionate difficulty` closes repair and replacement whoever the respondent is.
 The case for it, from the words (ours): 11(2) makes the three jointly liable for the same rights, so a right that cannot be asked of the seller is not asked of the others either.
-Other reading (the review's): the article names the seller's difficulty only, so the seller's difficulty does not close a claim against the producer or importer, and the article says nothing about their own difficulty.
+Other reading: the article names the seller's difficulty only, so the seller's difficulty does not close a claim against the producer or importer, and the article says nothing about their own difficulty.
 The answer does not name this fork: no answer changed. Recorded only.
 
 ### F3. Rescission and price reduction against the producer or importer (Art. 11(2))
@@ -135,7 +135,7 @@ Art. 11(1) puts the duty to perform the chosen right on the seller ("Satıcı, t
 Reading taken: rescission and price reduction lie against the seller only, and the answers say `not actionable against respondent` for the producer or importer.
 The article does not say "only"; the exclusion rests on the article naming two rights and not the other two.
 Other reading: that the silence does not exclude them. Nothing in the article says either way.
-The review did not raise this; it is recorded because two answers rest on it. No answer changed.
+It is recorded because two answers rest on it. No answer changed.
 
 ### F4. Does a disproportionate repair also close replacement, and the reverse? (Art. 11(3))
 
@@ -150,7 +150,6 @@ The case for it, from the words (ours): "veya" joins the two remedies in the one
 Reading B: each of repair and replacement is tested alone.
 A repair that is disproportionate for the seller is closed; a replacement that is possible and not itself disproportionate stays open, and the other way round.
 The case for it, from the words (ours): Art. 11(1)(c) and (ç) condition the two remedies separately ("Aşırı bir masraf gerektirmediği takdirde", "İmkân varsa"), and the second sentence of 11(3) weighs whether "diğer seçimlik haklara başvurmanın" (resorting to the other elective rights) would be a problem for the consumer, which assumes that the other rights may be resorted to.
-It was raised by the independent reading of the first round of fixes on 2026-12-22.
 No case law or commentary has been read.
 
 Where they differ: one of the two is disproportionate and the other is possible and proportionate.
@@ -225,9 +224,9 @@ Measured 2026-12-22:
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
 `srcrefs.py check --strict`: 84 src: lines, 8 runs, 9 locators, 0 problems.
-Before the review the contributor's claim was 5 modules, 31 assertions, 69 src: lines, 7 runs, 7 locators; it was reproduced on all three builds at the start.
+At the start the contributor's claim was 5 modules, 31 assertions, 69 src: lines, 7 runs, 7 locators; it was reproduced on all three builds at the start.
 The answers to 14 of the new questions were printed with `#EVAL` on the three builds and compared: identical.
-After the second round the 8 answers with disproportion (4 for repair, 4 for replacement) and the two readings of Art. 12(2) were printed and compared the same way: identical.
+The 8 answers with disproportion (4 for repair, 4 for replacement) and the two readings of Art. 12(2) were also printed and compared the same way: identical.
 The contributor's `checks.command` ran one binary twice (`L4=l4 L4_MAIN=l4`), which is not a comparison with the main release; `encoding.json` now says what was run.
 No assertion is expected to fail.
 
@@ -242,7 +241,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q5.** Which goods are on the list of the regulation under Art. 58, and what are their maximum repair times? The regulation is not deposited.
 - **Q6.** Art. 8: should the encoding decide whether a good is defective, or is the defect rightly an input?
 - **Q7.** Art. 12(2) is subject to Art. 10(3) ("saklı olmak üzere"). What follows for a good sold with a label describing its defect? No input says so.
-- **Q8.** Art. 47/A (direct sales): the review reports a 30-day withdrawal period for them; the text is not in the deposit. Should it be deposited and a channel added?
+- **Q8.** Art. 47/A (direct sales): a report, not from a deposited text, gives them a 30-day withdrawal period; the text is not in the deposit. Should it be deposited and a channel added?
 - **Q9.** Art. 48(3) caps the delivery period for "mal satışlarında" (sales of goods). Should the seller seat ask whether the contract is for goods or services?
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
@@ -250,7 +249,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 
 ## Changes made on review (2026-12-22)
 
-Commits on top of the contributor's commit, oldest first; each subject begins `tr/consumer-protection-6502-2013: `.
+Commits on top of the contributor's commit, oldest first, each its own commit; each subject begins `tr/consumer-protection-6502-2013: `.
 
 1. `when only repair or only replacement is unavailable, do not close the other (Article 11(1)(c), (ç), (3))`.
    Old answer: free repair where repair needs excessive expense, or replacement where none is possible, gave `remedy unavailable; consumer may switch to rescission or price reduction`, which closes the other of the two as well.
@@ -262,8 +261,6 @@ Commits on top of the contributor's commit, oldest first; each subject begins `t
 3. `notes and encoding.json: coverage table, fork register, scope line, checks and the changes list`.
    Old: no coverage table or fork register; the scope listed Art. 8(1) as encoded; `checks.command` ran one binary twice; the notes gave an unsourced figure for goods on the Art. 58 list and mentioned consumer arbitration board ceilings and an article of a regulation, which no deposited text states.
    New: as above; the unsourced mentions are removed.
-
-Round 2, after an independent reader read these three commits; each is its own commit.
 
 4. `state Article 11(3) as a fork and say in the answer which reading it applies`.
    Old: the rule's comment, the test comments and the notes stated as settled that a disproportionate repair or replacement leaves rescission and price reduction and no other right.
@@ -285,7 +282,7 @@ Round 2, after an independent reader read these three commits; each is its own c
    Old: the coverage row said that no input records a demand for payment.
    New: no separate input does; the input `seller breached Art 47`, which takes 47(6), is where a seller's breach of the duties of the article is entered.
 10. `name the two readings of Article 12(2) in the answer by what they say`.
-    Old: the answer for a second-hand sale called them "default reading (the contributor's)" and "other reading (the review's)", and the consumer seat's refusal said "the default reading" and "the other reading"; a consumer reading the answer knows neither a contributor nor a review.
+    Old: the answer for a second-hand sale named the readings after the people who proposed them, and the consumer seat's refusal said "the default reading" and "the other reading"; none of that tells a consumer what the periods are.
     New: "one-year reading: ..." and "two-year reading: ...", each stating what it says about Article 12(1) and (2); the seat's refusal says "the one-year reading" and "the two-year reading". The tests name the two constants, not their text; the one assertion that holds the seat's refusal changed with it (1 failed before the change, 46 passed).
 11. `say which condition applies in the answer that closes repair or replacement on Article 11(3)`.
     Old: with disproportion alone, a consumer who chose free repair read "excessive expense or disproportionate difficulty", and one who chose a replacement that was possible read "replacement is impossible or entails disproportionate difficulty".
@@ -294,14 +291,24 @@ Round 2, after an independent reader read these three commits; each is its own c
     Old: nothing recorded that the deadline answer (the contributor's rule) says "any other elective right" where 11(1)(c) or (ç) closes the other remedy.
     New: open question Q12 says so for both arms. No rule changed.
 
-Round 3, after the independent reader's second reading of the commits above.
-
-13. `tests: correct the comment on the contributor's replacement test with disproportion`.
-    Old: the comment above that assertion in `tr-6502-tests.l4` said that the first part of the reason is unchanged, which stopped being true with commit 11.
+13. `notes: checks, with the new answers printed on the three builds`.
+    Old: the Checks section did not say that the answers with disproportion and the two readings of Art. 12(2) had been printed and compared on the three builds.
+    New: it says so, and that they are identical. No rule, test or count changed.
+14. `tests: correct the comment on the contributor's replacement test with disproportion`.
+    Old: the comment above that assertion in `tr-6502-tests.l4` said that the first part of the reason is unchanged, which stopped being true with entry 11.
     New: it says that the constructor is unchanged, that the reason names only the condition that applies and ends with the reading of Article 11(3) applied. Comment only.
-14. `name the two readings of Article 12(2) as the shorter and the longer reading`.
-    Old: "one-year reading" and "two-year reading" (commit 10), which is wrong for a residential or holiday immovable, where the periods are three and five years.
+15. `name the two readings of Article 12(2) as the shorter and the longer reading`.
+    Old: "one-year reading" and "two-year reading" (entry 10), which is wrong for a residential or holiday immovable, where the periods are three and five years.
     New: "shorter reading" and "longer reading" in the two constants and in the consumer seat's refusal. The assertion that holds the refusal changed first (1 failed, 46 passed on main before the change). The limitation status beside the refusal gives the figures.
+16. `comments: describe the readings and examples by what they say`.
+    Old: some comment lines in the .l4 files named who proposed a reading or when a test was added.
+    New: they say what the reading or the example is. Comment lines only: with every `--` comment line deleted, each of the six .l4 files is identical before and after.
+17. `notes: fork F4, name the case where the readings agree because the other remedy is already closed`.
+    Old: F4 said the readings agree where neither remedy is disproportionate or both are.
+    New: it also names the case where the other remedy is already closed by Art. 11(1)(c) or (ç). No rule, test or count changed.
+18. `notes: say what each reading and point is, not who raised it`.
+    Old: the notes labelled some readings and changes by who raised them or by when they were made.
+    New: they say what the reading or the point is; the coverage row and open question for direct sales (47/A) say that the report does not come from a deposited text. Nothing in a rule, a test or an assertion count changed.
 
 ## Before trusting this encoding
 
