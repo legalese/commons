@@ -85,6 +85,20 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Why it matters:** 4 weeks is the shorter figure.
   The fork was already named in "Before trusting this encoding" and is now in the register.
 
+### Fork F7 — how part-months and part-years of service are entered (added on review, 2026-12-22)
+- **Text:** Art. 17(1)(a) *"İşi altı aydan az sürmüş"* (less than six months) and (d) *"İşi üç yıldan fazla sürmüş"* (more than three years) (`src:14-21`); Art. 18(1) *"en az altı aylık kıdemi"* (at least six months) (`src:41-42`); Art. 53(4)(a)-(c) *"Bir yıldan beş yıla kadar (beş yıl dahil)"*, *"Beş yıldan fazla onbeş yıldan az"*, *"Onbeş yıl (dahil) ve daha fazla"* (`src:183-185`).
+  The deposit says nothing about how a part-month or a part-year of service is counted.
+- **What the encoding does (the default):** each question compares the number entered exactly with the thresholds.
+  The leave question describes its input as *completed* years (the contributor's wording), so by default a worker with 5 years and 6 months enters 5 and gets 14 days; a decimal counts the part-year (5.5 gives 20 days, as "beş yıldan fazla" reads).
+  The notice question's months input has no such wording: 36 months and 10 days entered as 36 gives 6 weeks, entered as 36.33 gives 8 ("üç yıldan fazla").
+- **Other reading:** a part-year or part-month always counts, so that 5 years and 6 months is "more than five years" (20 days) and 36 months and 10 days is "more than three years" (8 weeks).
+  What licenses it: the words "fazla" (more than) and "az" (less than) in the text above.
+  Article 54 may bear on how years of service are counted for leave; it is not deposited and has not been read for this review, so it is not known whether it settles the leave case.
+- **What changed on review:** the `@desc` of the three inputs (notice months, job-security months, leave years) now says how a fraction is entered and what each way gives.
+  No answer changed.
+  `tr-4857-tests-review.l4` pins the behaviour at 5.9, 36.33 and 5.5, 14.99 years, and 5.9 months for job security.
+- **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
