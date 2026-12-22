@@ -76,8 +76,8 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 497(1) | 21-22 | encoded in part; deferred in part | First sentence (who inherits: with no descendants, parents or their descendants, the grandparents): the option `third parentela`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506). Second sentence ("Bunlar, eşit olarak mirasçıdırlar", line 22: they inherit in equal parts): deferred, for the reason given at 497(2): the questions give the class as a total, so no grandparent's own share is computed. |
-| 497(2) | 23-24 | deferred | A dead grandparent's place is taken by their descendants at every degree. Operative and encodable from the deposit, but the questions give the third parentela as a total and a grandparent has no reserved share, so no answer needs it. |
+| 497(1) | 21-22 | encoded in part; deferred in part | First sentence (who inherits: with no descendants, parents or their descendants, the grandparents): the option `third parentela (grandparents or their children survive)`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506), and the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` for a family with no grandparent and no child of a grandparent, in which, with no spouse, the relatives have the whole estate. Second sentence ("Bunlar, eşit olarak mirasçıdırlar", line 22: they inherit in equal parts): deferred, for the reason given at 497(2): the questions give the class as a total, so no grandparent's own share is computed. |
+| 497(2) | 23-24 | encoded in part; deferred in part | A dead grandparent's place is taken by their descendants at every degree. Encoded as to who inherits: the option `third parentela: only descendants of grandparents beyond their children survive (cousins and below)` is the family in which only such descendants are left. Their individual shares are deferred: the questions give the third parentela as a total, and a grandparent or a cousin has no reserved share, so no answer needs them. |
 | 497(3) | 25-26 | deferred | A grandparent on one side dies without descendants: the share goes to the same side. Same reason as 497(2). |
 | 497(4) | 27-28 | deferred | Both on one side die without descendants: everything goes to the other side. Same reason as 497(2). |
 | 497(5) | 29-32 | deferred | With a surviving spouse a dead grandparent's share goes to their child, else to the grandparent on that side, else to the other side. Same reason as 497(2); the spouse's total is Article 499(3). |
@@ -267,6 +267,24 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    New: the text adds that neither figure is the amount that the claimant would recover, because the deposited words do not say how much that is or how the excess is shared among several heirs who are short (decision D8).
    The answer type has no field descriptions (the fields carry comments only), so the sentence is in the question's text alone; no rule, test or count changed.
 
+## Corrected after the contributor's second comment
+
+The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
+This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, who wrote the earlier behaviour, and whether the contributor pointed it out.
+No Turkish lawyer has read this encoding or these corrections, and nothing here says that the contributor has approved them.
+The corrections were decided by Claude 2026-12-22, pending Meng's review.
+Commit subjects begin `tr/civil-code-4721-2001: `.
+
+1. **`answer a family whose only relatives are cousins as a family with heirs, not as the State's case (Article 497)`.**
+   Old: there were two options for a family with no relative of the first two parentelae: `third parentela (grandparents or their children survive)` and `no blood relatives in first three parentelae`.
+   A family in which only a cousin survives fits neither; with no spouse, the person who chose the second was told "out of scope: State inherits as statutory heir under Article 501".
+   New: a third option, `third parentela: only descendants of grandparents beyond their children survive (cousins and below)`; with no spouse the relatives have the whole estate (0, 1, 0, 0, 0, 1), and the State answer is given only where the person says that no relative of any of the three parentelae survives.
+   The words that decide it: Article 497, lines 21-24 of the deposit: the grandparents are the heirs, and a dead grandparent's descendants take that grandparent's place "her derecede", at every degree.
+   Who wrote the earlier behaviour: the two options, their labels and the State answer were in the contributor's original commit `11fd3ed68`, which had no option for this family; the commit `5e1242aff` of this review recorded the gap as open question 9 and did not correct it.
+   Pointed out by the contributor: yes (a family with no spouse and only cousins).
+   A surviving spouse's share with the new option is the subject of the next item.
+   The input `blood relatives` of both questions has one more allowed value; the number of inputs of each question is the same, and an input that was valid before gives the answer it gave before.
+
 ## Open questions for a Turkish lawyer
 
 1. Fork F1: do the nieces and nephews who take a dead brother's or sister's place carry the old one-eighth?
@@ -277,7 +295,8 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 6. The shares of descendants who take a dead child's place, of nieces and nephews, and of grandparents' lines are not computed: how should an encoding ask for them (a family tree)?
 7. Half-brothers and half-sisters with different parents (F3).
 8. The encoding names Article 501 (the State inherits) in two answers; its text is not in the deposit, so that the State inherits where nobody else is left rests on the contributor's reading.
-9. The third-parentela option says "grandparents or their children survive"; a person with no spouse and only more remote cousins fits no option, and "no blood relatives" is then answered as State escheat (the contributor's own note mentions "cousin-only sub-lines").
+9. The third-parentela option says "grandparents or their children survive".
+   A family in which only cousins survive is an option of its own ("Corrected after the contributor's second comment", item 1); what is left open for it is what any family of the third parentela leaves open: the individual shares are not computed (question 6).
 
 ## Noticed and left
 
