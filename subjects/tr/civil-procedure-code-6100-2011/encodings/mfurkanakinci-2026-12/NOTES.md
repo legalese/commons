@@ -186,6 +186,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 ## Fork register
 
 Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exceptions are F7, whose default is the deposited words, the contributor's wording being its other reading, and F4, whose default became, after the contributor's comment on pull request #125 of 2026-12-22, the reading that the repeal applies at once to suits not yet decided; the former default is its other reading.
+Where the contributor commented on a fork, its entry has a bullet "The contributor's view" with the sources they name; the decisions they cite were not read by us.
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by comparing the input for Art. 109(2) with the deposited words.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
 No case law was checked and no Turkish lawyer has read this register.
@@ -223,6 +224,9 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   In a suit filed before 31 July 2026, where Fork F1 applies as well, the text ends instead "(NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
   Where Art. 109(4) would be closed in any case (a request before 31 July 2026, an increase already used, an investigation that has ended) the readings agree and the answer is the plain `admissible with express waiver of remaining portion (Art. 109(3))`.
   The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
+- **The contributor's view (their comment on pull request #125, 2026-12-22):** once a party has validly and expressly waived the remaining portion, Art. 109(4) cannot revive it, and the other reading should be removed; the input should stand for a valid, express, substantive waiver of the unfiled balance (Arts. 307, 309 and 311), and silence or an omitted reservation of rights is not one.
+  They name no decision for this point, and Arts. 307, 309 and 311 are not in the deposit.
+  The default is unchanged, and the answer still names the other reading (Open question 8).
 
 ### Fork F3 — Article 93: are a Saturday and a Sunday official holidays, and who counts the extension (added on review, 2026-12-22)
 
@@ -456,6 +460,11 @@ The decisions they cite were not read by us.
    Three assertions in `tr-6100-tests-review.l4` are for the repeal, for a filing on 1 January 2014, on 10 April 2015 and on 11 April 2015: the one for 10 April 2015 existed and expects a new answer, and the other two are new.
    Not built: a date of evaluation as an input (decided by Claude 2026-12-22, pending Meng's review).
    Our earlier reading stays in the entry as the other reading.
+2. **Fork F2 (their comment on pull request #125, 2026-12-22).**
+   Pointed out: a valid express waiver closes Art. 109(4) for good, the other reading should be removed, and the input should stand for a valid, express, substantive waiver (Arts. 307, 309 and 311).
+   Recorded: their view in the entry, and Open question 8.
+   No answer, input or description changed; the answer still names the other reading.
+   The point about the input is also in "Open work pointed out by the contributor", item 2.
 
 ## Open work pointed out by the contributor
 
@@ -527,6 +536,9 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 7. **Should the other answers name the reading they apply?**
    The answers for F1 and F2 do, wherever the readings differ; the answers for F3 to F6 do not, and none of the six readings is an input.
    F3 is in the `@desc` of its input, F4 in the `@desc` of `filing date` and F6 in the wording of its answer; F5 would take a clause in a `@desc`, and the review left it in the notes (decided by Claude 2026-12-22, pending Meng's review).
+8. **Fork F2: which decision or commentary holds that a valid express waiver closes Art. 109(4) for good?**
+   The contributor holds that a waived remainder cannot be revived through Art. 109(4), and names no decision; the default is the same.
+   Is there a decision or a commentary that deals with a waiver under Art. 109(3) and Art. 109(4), and which of Arts. 307, 309 and 311 says what makes a waiver valid and express?
 
 ## Before trusting this encoding
 
