@@ -33,7 +33,7 @@ The council of the gmina (art. 8) chooses criteria and ceilings: those are input
 
 ## Target
 
-`unstable`, as the sibling subject (the Petitions Act).
+`l4-ide-build-121`, the first `main` release on which every trace ends as on `unstable`.
 Since 2026-12-20 every module and test also reads on `main` build 119 (`1.7.119 (main, 48f25ea, 2026-12-20)`).
 
 What changed so that `main` reads it (no rule, test or expected outcome changed):
@@ -51,6 +51,7 @@ No `TYPICALLY` appears in the encoding or in the independent file: `main` reads 
 On `unstable`, all 1185 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day. `check-traces.py` gives the same answers as before: 151 match and 10 differ (registered) in `tests-independent.l4`, 27 of 27 match in `dop-testy-terminy.l4`.
 On `main` build 119, `check.sh` gives the same counts as `unstable` for every module, and 29 traces end differently: 18 of `coroczne oświadczenia najemcy` (the summons after missed declarations) and 11 of `poinformowanie organu o czynności prawnej` (informing after the 30 days).
 All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
+From build 121 `main` starts that duty on the missed day too, and these traces end as they do on `unstable`.
 
 ## Two languages
 
