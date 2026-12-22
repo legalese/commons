@@ -321,8 +321,10 @@ Each is checked against the deposit lines named.
   The words of the text do not license it; it rests on that purpose, and on the fact that the first limb states the age condition for light work, not for the exception.
   This is Commons' review's argument, made with the help of Claude; no Turkish lawyer has read it.
 - **What the encoding does:** answers `prohibited under Article 71`.
-  For a 14-year-old who is not past the age, in art, culture or advertising work with a written contract and permit, the message states the literal reading and then says that another reading exists, that the exception would then apply as for a child under 14, and that the deposited text does not settle it.
-  In every other refusal at 14 (no permit, not art, past the age but not light work) the other reading refuses too, so the message is the plain one ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))").
+  For a 14-year-old who is not past the age, in art, culture or advertising work with a written contract and permit, the message states the literal reading and then says that another reading exists, that the exception would then apply as for a child under 14, that the words of Art. 71(1) do not license it ("On dört yaşını doldurmamış çocuklar ise" names children who have not completed 14), and that it rests on the purpose that a 13-year-old may do this work and a 14-year-old in the same position may not.
+  A 14-year-old who is past the age and does art, culture or advertising work that is not light work, with a written contract and permit, is refused with the plain message.
+  The other reading of this fork is defined for a child who is not past the age, so it does not change that answer; the same purpose argument would reach this child too (a 13-year-old may do the work), but that is a wider reading than the one recorded here, and the answer does not name it.
+  In the other refusals at 14 without a permit or outside art, culture and advertising work, the other reading recorded here refuses too, so the message is the plain one ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))").
   The `@desc` of the activity input states the default and the other reading.
   One contributor test is edited, with only its expected message changed: the 14-year-old who is not past the age, in art with a permit, in the Art. 71 section of `tr-4857-tests.l4`.
   `tr-4857-tests-review.l4` pins the 13-year-old and the 14-year-old.
@@ -405,7 +407,7 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    Contributor's test edited: the pre-school assertion in the Art. 71 section of `tr-4857-tests.l4`, expected answer only; one of ours has the same new expectation.
 14. *Fork F10: the refusal of a 14-year-old in art work says that another reading exists* (second round).
    Old: age 14, not past the compulsory primary-education age, art with a written contract and permit: `prohibited under Article 71` with the message that states the literal rule only.
-   New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only; the other refusals at 14 keep the plain message, because the other reading refuses them too.
+   New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only, and says that the words of Art. 71(1) do not license that reading and that it rests on purpose; the other refusals at 14 keep the plain message, because the other reading, as recorded in F10, refuses them too.
    Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only (it failed with the new rule's message before the rule was changed: 75 satisfied, 1 failed).
 15. *Fork F7 and limits* (second round).
    A note in the answer at exactly 36 months and 5 years was considered and not added (see F7); the `@desc`s are taken as enough.
