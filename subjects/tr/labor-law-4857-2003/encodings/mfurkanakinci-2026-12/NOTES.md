@@ -213,11 +213,14 @@ Each is checked against the deposit lines named.
   What licenses it: Art. 41(1) defines "fazla çalışma" as work above 45 hours, Art. 41(3) gives the hours between a shorter contract and 45 a different name, and Art. 41(6) names only "fazla çalışma".
 - **Not in the deposit:** the last paragraph of Art. 41 says that the way "fazla çalışma" and "fazla sürelerle çalışma" are applied is shown in a regulation (`src:153-154`).
   That regulation is not deposited and has not been read; it may settle the question either way.
-- **Where the readings differ:** only for hours above the contract and up to 45 a week (for a worker on a 40-hour contract, 41 to 45 hours worked).
-  Above 45 both readings bar the hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
-- **What the encoding does:** `How is my overtime calculated` keeps the default and, where the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar and the wording of the other reading.
-  `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`) and, on the other reading, answers `overtime computation` for the same hours.
-  `tr-4857-tests-review.l4` tests both readings at 44, 45 and 46 hours.
+- **Where the readings differ:** whenever the contract is shorter than 45 and more hours are worked than the contract: the hours between the contract and 45 are barred on one reading and not on the other, whether the week stays within 45 or goes above it.
+  On a 40-hour contract, 44 hours: the default bars 4 hours and the other reading none; 46 hours: the default bars all 6, the other reading bars 1 and leaves 5 at +25%.
+  On a contract of 45 hours or more both readings bar the same hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
+- **What the encoding does:** `How is my overtime calculated` keeps the default and, wherever the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar (the 5 at 46 hours) and the wording of the other reading.
+  `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`).
+  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5) and the wording of the default reading.
+  Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
+  `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract and at 46 hours on a 45-hour contract.
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
   The reading itself is not decided.
 
@@ -325,7 +328,7 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 2. *Article 41(6) bans "fazla çalışma", which Article 41(1) puts above 45 hours; record both readings and say which one an answer applies.*
    Old: a night worker on a 40-hour contract who worked 44 hours, with consent, got `overtime prohibited for health-limited or night work (Article 41(6))`.
    New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
-   Above 45 hours nothing changed.
+   Above 45 hours on a contract of 45 or more nothing changed; on a shorter contract the first round was incomplete (item 10).
    No contributor test edited.
 3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
    Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
@@ -354,6 +357,12 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    The leave `@desc` said "anything above 5 up to 15 gives 20"; at 15 the answer is 26 ("Onbeş yıl (dahil)", line 185), so it now says "above 5 and under 15" and that 15 gives 26.
    A test comment that was a remark about how the test was written is now a statement of what the encoding does.
    No answer changed.
+10. *Article 41(6) above 45 hours: name the reading there too* (second round).
+   On a 40-hour contract the readings still differed at 46 hours (the default bars 6 hours; the other reading bars 1 and leaves 5 at +25%), but both questions returned the plain label, and the `@desc`, the tests and F4 said that above 45 the readings agree.
+   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`, on either reading.
+   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5 and the wording of the default reading.
+   On a contract of 45 or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
+   Two of our tests changed their expected answer (the 46-hour default and the 46-hour other reading), four were added (50 hours on both readings, 46 hours on a 45-hour contract on both readings); no contributor test changed.
 
 ## Limits
 
