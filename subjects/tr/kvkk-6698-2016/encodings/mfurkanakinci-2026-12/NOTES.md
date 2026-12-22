@@ -182,10 +182,17 @@ This is not a fork: the deposited text fixes the date.
   The chronology fix does not depend on either reading: an answer can arrive on day 28 and be read on day 33, and the expected values of its tests did not change.
 - **Not decided here:** which reading Turkish law takes.
 
-### Reading taken on review (decided by Claude 2026-12-22, pending Meng's review)
+### Readings taken on review (decided by Claude 2026-12-22, pending Meng's review)
 
 - **R2. Days are counted as elapsed days from the application (day 0), and day 30 and day 60 are inside the period,** the contributor's reading, asserted at 30/31 and 60/61 days.
   The deposit has no rule for counting a period; see Open question 4.
+- **R3. A controller's answer that is late but satisfactory is still a ground to complain,** the contributor's reading, asserted at `tr-6698-tests.l4:61` (`TRUE 40 TRUE FALSE 1 FALSE` is `eligible to file complaint with KVKK Board`).
+  Words for it: Art. 14(1) lists "süresinde başvuruya cevap verilmemesi" (the request not being answered in time) as a ground of its own, beside the refusal and the answer found insufficient (`src:103-104`), and says nothing of the answer's content.
+  The other view: a late answer that gives the person everything they asked leaves nothing to complain of, and the ground is meant for a request that was never answered.
+  The contributor's note records a Board decision `2019/9` for the first view (see "Before trusting this encoding"); that decision is not in the deposit and was not looked for.
+  The encoding keeps the contributor's answer; it does not follow the other view, which would make a late answer a ground only if `response unsatisfactory or rejected` is also TRUE.
+  Open question 9.
+
 ## Answer table: which grounds allow processing special-category data without consent
 
 As the encoding answers, with the security measures of 6(4) taken.
@@ -283,6 +290,7 @@ For a Turkish data-protection lawyer.
    A note only; the Law's own commencement is not in the deposit.
 7. Whether a note on the answer `unlawful: valid legal basis missing on the question as asked` is the right way to show the other reading of Fork F3 to a user (decided by Claude 2026-12-22, pending Meng's review).
 8. Does the original Art. 6(3), which allows health and sexual-life data "ancak ... amacıyla ... işlenebilir" without the word "gerekli", ask for the same necessity as the present 6(3)(e) ("amacıyla gerekli olması"), the question beside Fork F3?
+9. Is a controller's answer that is late but satisfactory a ground to complain under Art. 14(1) ("süresinde başvuruya cevap verilmemesi"), as the encoding reads it (reading R3)?
 
 ## Before trusting this encoding
 
