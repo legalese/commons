@@ -276,6 +276,71 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 - Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **4 modules; 0 errors; 16 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
 - Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-6100-tr.txt *.l4: 25 src: lines, 3 runs, 3 locators, 0 problems`.
 
+## Limits
+
+Noticed on review and not changed: each is a place where the answer is narrower than the question reads, or where a claim has no source in the deposit.
+Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable prerelease too, with the same answers.
+
+- **The Art. 93 extension is whatever number the caller types** (Fork F3).
+  Served 1 May 2026, filed 20 May 2026, extension 5 is answered `timely` OF 0.
+- **An Art. 107 claim ignores two inputs.**
+  `increase request date` and `investigation phase still open` are accepted for a claim of the Art. 107 kind and change nothing: filed 30 July 2026, increase requested 1 September 2026, investigation closed, is answered `admissible as indefinite-debt claim`.
+  Only the chronology check (an increase request before the filing) applies to both kinds.
+  This follows from Art. 107(2) being `deferred` in the coverage table.
+- **No lower date.**
+  The deposit prints the date of acceptance (2011-01-12) and of the Gazette (2011-02-04) of the Code (T:2) and does not say when it came into force, so the encoding answers for any filing date: an indefinite-debt claim filed on 1 January 2005, with the amount not determinable and the relationship and minimum stated, is answered `admissible as indefinite-debt claim`.
+- **The post-remand answer omits its limit.**
+  `amendment permitted after remand/reversal (Article 177(2))` does not say that the position created by complying with the reversal cannot be undone (second sentence of 177(2), `out-of-scope` in the coverage table).
+  The limit is stated in these notes and in the rule's quotation only.
+- **A period is counted as the service date plus 14 days** (Open question 4), and the answer works in whole days: the end of working hours (Art. 93) is not modelled.
+- **Art. 93 and Art. 448 have no `src:` quotation in the rules.**
+  Each is named in the title of an exported question, in comments and in `@desc` texts, and Art. 93 also in the names of an input and of answers; neither is quoted.
+  All 25 quotations are of `tr-6100-tr.txt`.
+- **The holiday in the Art. 93 test is not in the deposit.**
+  The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
+  The test shows only the arithmetic, with the extension of 1 typed by the caller.
+- **Tests that are missing** (the 16 assertions are all in `tr-6100-tests.l4`): Art. 109(4) with the investigation closed; an indivisible claim (Art. 109(1)); an Art. 107 claim whose amount was determinable; a partial claim filed on or after 31 July 2026 with an increase request that is allowed; an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the three answers for impossible input (increase request before the filing, a negative count of earlier amendments, a filing before the service or a negative extension).
+- **The `checks` record said "identical on main" for a run whose two builds are recorded as the same one.**
+  The recorded command was `L4=l4 L4_MAIN=l4 ./check.sh`, and `l4_build` and `main_build` are both 1.7.119 (main, 48f25ea, 2026-12-20).
+  The section "Checks" says which builds were compared on this review.
+
+## Open questions
+
+For someone who knows Turkish civil procedure, or who maintains this encoding.
+Questions 1 and 2 are points the review found and holds, because the text they depend on is not in the deposit; the notes say nothing more about them and no rule, input or answer was changed for them.
+How each question was handled was decided by Claude 2026-12-22, pending Meng's review.
+
+1. **Held: a judicial recess.**
+   The review found that the encoding does not take a judicial recess into account in the appeal-period answer.
+   The point is held until the text is deposited: nothing in the deposit says whether there is a recess or what it does to a period, so these notes neither state nor encode it, and the answer of `Is my civil appeal timely under Articles 345 and 361` should not be read as allowing for one.
+2. **Held: the cassation period for earlier decisions.**
+   The review found a point about the period for a cassation appeal against a decision given before an earlier date, which the encoding does not take into account: it gives the two weeks of the deposited Art. 361(1) for every service date, and the review found that the period for earlier decisions may differ.
+   The text of that earlier period is not in the deposit, so the point is held; the answer for a cassation appeal against an old decision should not be relied on until it is deposited.
+3. **Is a suit filed on 31 July 2026 itself "before" the repeal?**
+   Temp. Art. 1(10) keeps Art. 107 "yürürlükten kaldırılma tarihinden önce açılan davalar bakımından" (H:44), for suits opened before the date of the repeal.
+   The encoding treats a filing on 31 July 2026, the day of publication, as after the repeal (tested: 30 July admissible, 31 July inadmissible).
+   The deposit does not say from what hour the repeal took effect.
+4. **How is a period of two weeks counted?**
+   Arts. 345(1) and 361(1) say that the period starts on service (T:42-43) and runs "tebliğ tarihinden itibaren iki hafta içinde" (T:49-50).
+   The encoding takes the last day to be the service date plus 14 days, and tests it on 1 May 2026 (last day 15 May).
+   The deposit holds no rule on how a period is counted.
+5. **Is the claim about Court of Cassation unification decisions right?**
+   The contributor's note says that an amendment was barred after the end of the investigation before Law No. 7251 as "settled by Court of Cassation Unification of Case-Law decisions".
+   Those decisions are not in the deposit and were not checked; the encoding's answer for that period rests on Art. 177(1) alone.
+6. **The six forks.**
+   Each of F1 to F6 asks a lawyer which reading is right, with the words for each in the register.
+7. **Should an answer name the reading it applies?**
+   None of the answers does, for F1 to F6, and none of the readings is an input.
+   Giving the answers a message that names the reading, or the other reading an input, would change what the exported questions return and what some tests assert; the review left it so.
+
 ## Before trusting this encoding
 
-- **Before trusting this encoding:** Independent Turkish civil-procedure review (HG1), monetary appeal floors (Arts. 341 & 362), judicial recess (Arts. 102–104), and case-specific vested-right preservation under Art. 177(2) sentence 2 are out of scope.
+No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+The points for one:
+
+1. A judicial recess is not taken into account (held, Open question 1).
+2. The cassation period for earlier decisions is not taken into account (held, Open question 2).
+3. The readings of Forks F1 to F6, and the question of the day of publication (Open question 3).
+4. Special laws that set another period for an appeal (the third sentence of Art. 345(1), `out-of-scope`), and monetary appeal floors (Arts. 341 and 362 in the contributor's notes, not deposited).
+5. The limit in the second sentence of Art. 177(2), which the answer does not carry.
+6. Art. 107(2), in its 2011 text and as replaced by Law No. 7251, which has no rule (`deferred`).
