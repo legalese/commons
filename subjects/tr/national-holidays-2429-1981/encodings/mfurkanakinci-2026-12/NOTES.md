@@ -204,13 +204,14 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **5 modules; 0 errors; 74 assertions satisfied (17 in `tr-2429-tests.l4`, 57 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Both runs: **5 modules; 0 errors; 88 assertions satisfied (17 in `tr-2429-tests.l4`, 71 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
 The three commits on the third input and the comment on the eves, after the 60 assertions of the earlier figure (17 and 43), added 9, and the five tests that came after them added 5 more (74: 17 and 57); the figure before those was 57 (17 and 40), and before that 46 (17 and 29).
+The tests for a Bayram that meets another named day, written before the rules that answer them, then added 14 to `tr-2429-tests-review.l4` and changed the expected note of one of the contributor's 17; 13 of the 88 failed before those rules (12 of the new ones and the contributor's), and the two guards passed.
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 The calls of the first 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
-That comparison was not repeated for the 28 assertions added after them; each of them is satisfied on all three builds, which says that each build returns the expected answer.
-- Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
+That comparison was not repeated for the 42 assertions added after them (28 of earlier commits and the 14 of fork F4); each of them is satisfied on all three builds, which says that each build returns the expected answer.
+- Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 46 src: lines, 7 runs, 15 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
 
@@ -221,9 +222,12 @@ That comparison was not repeated for the 28 assertions added after them; each of
   The contributor says that the calendars count a half-day eve from 13:00 and then 3 or 4 full calendar days.
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
 - **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
+  The contributor's comment on pull request #126 (2026-12-22) also gives its own account of what the Labour Law (No. 4857) and the Civil Servants Law (No. 657) provide for the weekly rest; neither is deposited and we have not read either, so the account is not restated here, and nothing is built on it.
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
+  The contributor says that dates before 1981 are outside the Law's temporal scope and that the current wording of 23 April comes from the amendment of 20 April 1983, which lines 15 and 24 note; what a date before the Law, or before that amendment, should be answered is open work, and nothing is built.
 - **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
 - **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
+  The contributor's comment on pull request #126 (2026-12-22) also gives an account of how the Labour Law treats work on a full holiday; that law is not deposited, and the account is not restated here.
 - **Q9.** Withdrawn: the words settle F5 (see the fork register).
 
 ## Deposit artefacts
@@ -308,6 +312,22 @@ The old answer is what the contributor's encoding returned, the new is what it r
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
   Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
   No Turkish lawyer has read this encoding.
+- **Fork F1: whom the bridge Saturday binds.**
+  Their comment on pull request #126 (2026-12-22) cites Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653 for the reading that a bridge Saturday is not an additional *genel tatil* for private-sector holiday pay, and says that mandatory closure of private workplaces applies only to 29 October.
+  We took reading B, offices only, as the reading in the fork register; no answer, test or description changed, because the deposited words name private workplaces only for 29 October.
+  We have not read the decision (F1, Q1).
+- **Fork F3: 3.5 and 4.5 days against 84 and 108 hours.**
+  Their comment on pull request #126 (2026-12-22) says that the 84/108-hour reading is not used in practice and that the official calendars apply a half-day eve from 13:00 and then 3 or 4 full calendar days.
+  The reading the encoding takes was already that one, so we recorded their account in F3 and Q3 and changed nothing else; we have read no calendar.
+- **Fork F4: two named days on one date.**
+  Their comment on pull request #126 (2026-12-22) says that real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), that the statute states no priority between named holidays and that both designations legally co-exist.
+  We changed the default from the one-day reading to both days named: the answers for a Bayram on 23 April, 19 May, 30 August, 1 January, 1 May, 15 July, 28 October and 29 October name both days and say which reading they applied, and 14 assertions in `tr-2429-tests-review.l4` record it.
+  One contributor assertion changed, `tr-2429-tests.l4` line 28 (a Bayram's full day on 28 October: its note); line 12, the answer for 29 October with no Bayram, did not.
+  The one-day reading stays in F4, carried by no input or answer.
+- **Dates before 1981 and before 1983 (their point 6(b)).**
+  Recorded under Q6; nothing changed.
+- **The weekly rest and holiday pay under other laws (their points 1 and 5).**
+  Recorded under Q5 and Q8, without restating what they say of those laws, which are not deposited and which we have not read; nothing changed.
 
 ## Before trusting this encoding
 
