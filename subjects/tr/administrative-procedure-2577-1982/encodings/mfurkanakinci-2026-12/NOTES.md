@@ -5,11 +5,13 @@ The encoding was written by the contributor `mfurkanakinci`.
 Commons' review of 2026-12-22 added the changes listed under "Changes made on review" and the tests in `tr-2577-tests-review.l4`.
 That review was made with the help of Claude (Sonnet 5.5), and no Turkish lawyer has read the encoding or the review.
 Every statement below about what the encoding answers was checked by running it on three builds of `l4` (see "Checks"); every statement about what the law says rests only on the deposited text in `../../registers/source-bundle/`.
+Where a choice is marked "decided by Claude 2026-12-22, pending Meng's review", no one with authority over this subject has ruled on it.
 
 ## Scope
 
-Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a first-instance decision is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run; the monetary limits are inputs, except that the base figures of Law No. 7524 are used for a suit filed from 2 August to 31 December 2024.
-Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the urgent procedure (Art. 20/A(1)), the court's own timetable (Art. 20/A(2)(c)-(f), (h)-(j)), the content of regional court decisions (Art. 45(2)-(7)), the subjects listed in Art. 46(1)(d)-(n) (one input), the seven-day cassation of Art. 45(2) (it depends on Art. 48, which is not deposited), the monetary limits of any other period, and Articles 8 and 27, which are not deposited.
+Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
+The monetary limits of Articles 45 and 46 are inputs, except that the base figures of Law No. 7524 are used for a decision given from 2 August to 31 December 2024; the limit is the one of the day the final decision was given (see "Which date fixes the monetary limit").
+Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the urgent procedure (Art. 20/A(1)), the court's own timetable (Art. 20/A(2)(c)-(f), (h)-(j)), the content of regional court decisions (Art. 45(2)-(7)), the subjects listed in Art. 46(1)(d)-(n) (one input), the seven-day cassation of Art. 45(2) (it depends on Art. 48, which is not deposited), the monetary limits for a decision given outside 2 August to 31 December 2024 (they are inputs, or the answer says that the limit is needed or that the period is not covered), the hearing question of Art. 17 (the deposited Additional Art. 1(2) fixes its limit by the date of the suit; Art. 17 is not deposited), the last sentence of Additional Art. 1(2) (a later rise is not applied to a case looked at again after removal or reversal), and Articles 8 and 27, which are not deposited.
 
 ## Source text
 
@@ -42,7 +44,7 @@ Line numbers are those of the files as deposited.
 |---|---|---|---|
 | 10(1) | A person may apply to the authorities for an act or action that could be the subject of an administrative suit | inert | It gives a right to apply; the seat asks whether an application was made (`Art 10 application made`) and when |
 | 10(2), sentences 1-2 | No reply in thirty days: the request is deemed refused; suit within the suit period from the end of the thirty days | encoded | `Article 10: assess administrative silence`; 60 days for an application before 14 July 2021 (Law No. 7331, Temp. Art. 10); the last day is fork F1 |
-| 10(2), sentences 3-5 | A reply within the thirty days that is not final may be treated as a refusal, or the final reply awaited; the suit period does not run meanwhile; the wait cannot pass four months from the application (six before 14 July 2021) | encoded | Same function; answers `non-final reply received: claimant may sue now or wait up to statutory cap` and `non-final reply: waiting cap over; the filing period counts from its end`; the count after the cap is fork F3; the claimant who treats the reply as a refusal and sues at once is an open question (Q1) |
+| 10(2), sentences 3-5 | A reply within the thirty days that is not final may be treated as a refusal, or the final reply awaited; the suit period does not run meanwhile; the wait cannot pass four months from the application (six before 14 July 2021) | encoded | Same function; answers `non-final reply received: claimant may sue now or wait up to statutory cap` and `non-final reply: waiting cap over; the filing period counts from its end`; the count after the cap is assumption A1; the claimant who treats the reply as a refusal and sues at once is an open question (Q1) |
 | 10(2), sentence 6 | If no suit was filed, or the suit was dismissed as out of time, and the authority replies after the thirty days: sixty days from service of the reply | encoded | Same function; answers `late reply reopens 60-day filing window` and `late reply: the 60 days from its service have passed`; the flag `prior merits judgment already entered` is the contributor's reading of the two cases the sentence names (Q2) |
 | 10(3) | Repealed (4001, 1994) | inert | Nothing to encode |
 
@@ -51,8 +53,8 @@ Line numbers are those of the files as deposited.
 | Provision | What it says | Disposition | Where, or why not |
 |---|---|---|---|
 | 11(1) | Before suing, a person may ask the superior authority (or the authority that acted) to withdraw or change the act, within the suit period; the petition stops the running period | encoded | `Article 11: assess petition tolling and remaining deadline`; a petition made after the period has run out stops nothing (`Article 11 petition filed after original deadline expired`) |
-| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer |
-| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left |
+| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer; the silent days beyond the window count as days since the refusal (assumption A2) |
+| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left, or `out of time after Article 11 rejection` with the days late; the days since the refusal are the days entered, or the silent days beyond the window if there are more (assumption A2) |
 | 11(4) | Repealed (4001, 1994) | inert | Nothing to encode |
 
 ### Article 20/A: urgent procedure (lines 50-88)
@@ -76,10 +78,10 @@ Line numbers are those of the files as deposited.
 
 | Provision | What it says | Disposition | Where, or why not |
 |---|---|---|---|
-| 45(1), sentence 1 | Istinaf within thirty days of service, to the regional administrative court | encoded | `Article 45: check regional administrative appeal (istinaf)` |
-| 45(1), sentence 2 | Tax suits, full-remedy suits and annulment suits not exceeding 31,000 TL are final | encoded | Same function; "does not exceed" is `AT MOST`; the limit is an input, and the base figure is used only for a suit filed from 2 August to 31 December 2024 (fork F4) |
-| 45(2), sentence 1 | Istinaf follows the forms of cassation; files are sent to the regional court whatever the petition asks | out-of-scope | Court procedure |
-| 45(2), sentence 2 | Seven days to apply for cassation against decisions the regional court gives under Art. 48(7) | deferred | Art. 48 is not deposited, so when it applies is not known; no answer carries the seven days |
+| 45(1), sentence 1 | Against decisions of administrative and tax courts, istinaf within thirty days of service, to the regional administrative court | encoded | `Article 45: check regional administrative appeal (istinaf)`; a decision of a Council of State chamber is answered `istinaf not open` (it goes to cassation, Art. 46(1)) |
+| 45(1), sentence 2 | Tax suits, full-remedy suits and annulment suits against administrative acts whose subject does not exceed 31,000 TL are final | encoded | Same function; "does not exceed" is `AT MOST`; the limit is an input, and the base figure is used only for a decision given from 2 August to 31 December 2024 ("Which date fixes the monetary limit"); a dispute with no money value is fork F3 |
+| 45(2), sentences 1-2 | Istinaf follows the forms and procedures of cassation; files are sent to the regional court whatever the petition asks | out-of-scope | Court procedure |
+| 45(2), sentence 3 | Seven days to apply for cassation against decisions the regional court gives under Art. 48(7) | deferred | Art. 48 is not deposited, so when it applies is not known; no answer carries the seven days |
 | 45(3) | The regional court's three ways of dismissing the istinaf | out-of-scope | What the court decides, not whether the claimant may apply |
 | 45(4) | If the decision is unlawful the regional court removes it and decides again | inert | Its event is the input `is BIM removal and redecision`, which the cassation answers read |
 | 45(5), (a)-(g) | Seven cases in which the regional court removes the decision and sends the file back, finally | out-of-scope | Such a decision is not a redecision, so with that input FALSE the cassation answer is that it is final; the cases themselves are not tested |
@@ -93,13 +95,13 @@ Line numbers are those of the files as deposited.
 |---|---|---|---|
 | 46(1), chapeau | Council of State chamber final decisions and regional court decisions in the listed cases: cassation within thirty days of service | encoded | `Article 46: check Council of State cassation (temyiz)` |
 | 46(1)(a) | Annulment suits against regulatory acts | encoded | One input, `is enumerated Art. 46(1) non-monetary subject` |
-| 46(1)(b) | Over 920,000 TL: tax, full-remedy and administrative-act suits | encoded | Same function; "exceeds" is `GREATER THAN`; the limit is an input (fork F4) |
+| 46(1)(b) | Over 920,000 TL: tax, full-remedy and administrative-act suits | encoded | Same function; "exceeds" is `GREATER THAN`; the limit is an input ("Which date fixes the monetary limit"); a dispute with no money value does not exceed it on any reading |
 | 46(1)(c) | (Added by Law No. 7524, repealed by Law No. 7589) over 270,000 and not over 920,000, after removal and redecision by the regional court | encoded | The deposited consolidation shows only the repeal (line 155); the wording is in the historical file (Law No. 7524 Art. 53, line 24); used for decisions from 2 August 2024 up to the day before 31 July 2026, and on the day itself under fork F2 |
 | 46(1)(d)-(n) | Twelve further subjects (dismissal, trade bans, appointments, plans, mining, exams and others) | encoded | The same one input as (a); the subjects are not told apart, and the caller says whether the dispute is one of them |
 | 46(2), chapeau | After removal and redecision by the regional court, cassation within thirty days in cases outside paragraph (1), except (a)-(f) | encoded | Same function, for decisions after 31 July 2026 (fork F2 for the day itself) |
 | 46(2)(a) | Single-judge cases | encoded | `excluded under Article 46(2)(a)` |
 | 46(2)(b)-(d) | Laws 4081, 3091 and 6458 | encoded | One input, `falls under Art. 46(2)(b)-(d) or (f) exclusion` |
-| 46(2)(e) | Value under the 920,000 TL limit, and the difference between the two decisions not over the Art. 45(1) limit | encoded | `excluded under Article 46(2)(e)`; "altında kalan" is `LESS THAN`, "geçmeyen" is `AT MOST`; both limits are inputs |
+| 46(2)(e) | Value under the 920,000 TL limit, and the difference between the two decisions not over the Art. 45(1) limit | encoded | `excluded under Article 46(2)(e)`; "altında kalan" is `LESS THAN`, "geçmeyen" is `AT MOST`; both limits are inputs; a dispute with no money value is fork F3 |
 | 46(2)(f) | Only costs and fees | encoded | Same input as (b)-(d) |
 
 ### The amending laws in the historical file
@@ -111,9 +113,9 @@ Line numbers are those of the files as deposited.
 | Law No. 7331 Art. 3 (line 6) | Art. 13(1): sixty becomes thirty | out-of-scope | Art. 13 is not deposited |
 | Law No. 7331 Art. 5, Temp. Art. 10 (line 9) | Applications made to the authority before commencement keep the earlier periods | encoded | An application dated before `Law 7331 effective date` gets 60 days and six months; one made on that day gets the new periods |
 | Law No. 7331 Art. 27 (lines 11-15) | Commencement: Arts. 1, 2, 5 on publication (14 July 2021) | encoded | `Law 7331 effective date`; the rest of the article concerns other articles |
-| Law No. 7524 Art. 52 (lines 18-20) | Art. 45(1) 31,000 TL; seven days for cassation against Art. 48(7) decisions | encoded / deferred | The 31,000 TL as under 45(1); the seven days as under 45(2) |
+| Law No. 7524 Art. 52 (lines 18-20) | Art. 45(1) 31,000 TL; seven days for cassation against Art. 48(7) decisions | encoded / deferred | The 31,000 TL as under 45(1); the seven days as under 45(2), sentence 3 |
 | Law No. 7524 Art. 53 (lines 22-24) | Art. 46(1)(b) 920,000 TL; new (c) 270,000 to 920,000 | encoded | As under 46(1)(b), (c) |
-| Law No. 7524 Art. 54, Add. Art. 1 (lines 26-28) | Limits rise every year by the revaluation rate from the start of the calendar year; which date fixes the limit | encoded in part | Which period a date belongs to and the figures that fit it (fork F4); the yearly figures themselves are not deposited, so they are inputs |
+| Law No. 7524 Art. 54, Add. Art. 1 (lines 26-28) | Limits rise every year by the revaluation rate from the start of the calendar year; for istinaf and cassation the limit is the one of the day the final decision was given; for the hearing of Art. 17 the one of the day the suit was filed; a later rise is not applied to a case looked at again after removal or reversal | encoded in part | The date of the decision fixes the limit, and the figures that fit it ("Which date fixes the monetary limit"); the yearly figures themselves are not deposited, so they are inputs; not encoded: the Art. 17 limb (Art. 17 is not deposited) and the last sentence |
 | Law No. 7524 Art. 60 (lines 30-41) | Commencement; Arts. 52-54 are in the "other provisions" paragraph, on publication (2 August 2024) | encoded | `Law 7524 effective date` |
 | Law No. 7589 Art. 5 (lines 44-58) | Art. 45(3) and (5) as now worded | out-of-scope | See 45(3), 45(5) above |
 | Law No. 7589 Art. 6 (lines 60-67) | Art. 46(1) numbered, (c) repealed, new 46(2) | encoded | See 46(1)(c), 46(2) above |
@@ -130,7 +132,7 @@ Line numbers are those of the files as deposited.
 ## Fork register
 
 A fork is a point where the deposited words allow two readings and the encoding keeps one.
-The default is the contributor's reading, or the reading the review chose where the contributor had none; the answer says which was applied and gives the other in words, so a reader who prefers the other reading sees where it would differ.
+The default is the contributor's reading; the answer says which was applied and gives the other in words, so a reader who prefers the other reading sees where it would differ.
 Decided by Claude 2026-12-22, pending Meng's review: that each is a fork, and each default.
 No Turkish lawyer has been asked about any of them.
 
@@ -150,7 +152,21 @@ No Turkish lawyer has been asked about any of them.
 - Other reading: the earlier provisions (former Art. 46(1)(b), (c) of Law No. 7524) apply to it.
 - Where it differs: only for a decision given on that day, and only when the two readings answer differently (for example, a removal and redecision with a value of 500,000 TL and a difference of 31,000 TL is final on the new text and open under former 46(1)(c) on the old). The answer is `answer depends on how Temp. Art. 1(3) of Law No. 7589 treats a decision given on the day it came into force`, with both answers and both readings in words. Where both give the same answer, it is given plain.
 
-### F3: when the suit period counts after a non-final reply and the four-month cap (Art. 10(2), sentences 3-5)
+### F3: a dispute with no money value (Art. 45(1); Art. 46(2)(e))
+
+- Words: Art. 45(1) makes final the decisions in tax suits, full-remedy suits and annulment suits against administrative acts "konusu otuz bir bin Türk lirasını geçmeyen" (whose subject does not exceed 31,000 lira); Art. 46(2)(e) excludes a regional court decision whose "miktar veya değeri" (amount or value) remains "altında" (below) the cassation limit, where the difference from the first-instance decision does not exceed the Art. 45(1) limit. An annulment suit against an act may have no money value at all (the input `dispute value TRY` is 0), and the words do not say whether such a dispute is a subject that "does not exceed" a limit, or an amount below one.
+- Default reading (the contributor's, whose NOTES said that a dispute with `dispute value TRY = 0` is "treated as not barred by the monetary istinaf floor"): such a dispute is neither; the monetary finality bar of Art. 45(1) does not apply to it, and Art. 46(2)(e) does not exclude it. Istinaf is open (or out of time) as for any other decision, and a figure is not asked for.
+- Other reading: a dispute with no money value does not exceed any limit and is below any limit, so Art. 45(1) makes the first-instance judgment final, and Art. 46(2)(e) excludes a regional court's redecision where the difference does not exceed the istinaf limit. The answer on this reading needs the limits for the date of the decision, so it can be `monetary limit needed` or `not covered`.
+- Where it differs: istinaf, for every dispute with no money value that is not in the urgent procedure and not a Council of State chamber decision and has no negative input; cassation, only for a decision after 31 July 2026 (or on it, on the reading that applies the new text) on which the regional court removed and redecided, with no exclusion of Art. 46(2)(a)-(d) or (f) (those answer first, the same on both readings). The answers are `answer depends on whether a dispute with no money value counts as one that does not exceed the limit (Art. 45(1))` and `answer depends on whether a dispute with no money value counts as an amount below the cassation limit (Art. 46(2)(e))`, each with both answers and both readings in words.
+- Not forked: Art. 46(1)(b) and the former Art. 46(1)(c) need a subject that exceeds a limit ("aşan"), which no reading gives a dispute with no amount; a dispute with a money value of any size has one answer.
+- As contributed, the encoding applied the default reading without naming it as a reading. Two of the contributor's seat tests enter a value of 0 for cassation; the answer is the same on both readings (a chamber decision, or an exclusion of Art. 46(2)(b)-(d), settles it first), so neither of them changed.
+
+## Assumptions that are not forks
+
+An assumption is a choice for which no second reading was found in the deposited text; it is listed so that a reader can check it.
+Decided by Claude 2026-12-22, pending Meng's review.
+
+### A1: when the suit period counts after a non-final reply and the four-month cap (Art. 10(2), sentences 3-5)
 
 - Words: while a non-final reply is awaited "dava açma süresi işlemez" (the suit period does not run), and the wait "başvuru tarihinden itibaren dört ayı geçemez" (cannot pass four months from the application).
 - Reading applied: the suit period counts from the end of the four months (the same day of the month, four months after the application; six months before 14 July 2021), so the answer gives days left or days late from that day. The contributor's encoding answered only "filing period runs", for every day after the cap, which did not say when the period ended; the answer's name now says what is counted.
@@ -158,14 +174,20 @@ No Turkish lawyer has been asked about any of them.
 - The same counting, from the end of the thirty days, is applied to the plain silence and gives the answers of F1.
 - Not checked: how `add months` treats an application on a day that does not exist four months later (the thirty-first, for example); it is the library's rule and no test here uses such a date.
 
-### F4: which date fixes the monetary limit (Art. 45(1), Art. 46(1), (2); Additional Art. 1)
+### A2: the days since the refusal of an Article 11 petition that was not answered (Art. 11(2), (3))
 
-- Words: Additional Art. 1(1), as deposited in Law No. 7524 Art. 54 (line 27): the limits "her yıl ... takvim yılı başından geçerli olmak üzere" (every year, from the start of the calendar year) rise by the revaluation rate, and parts of a limit not over a thousand lira are ignored. Additional Art. 1(2), same place (line 28): for the hearing question the date the suit was filed ("davanın açıldığı"); for istinaf and cassation "nihai kararın verildiği tarihteki parasal sınır esas alınır" (the limit on the date the final decision was given), and a later increase does not apply to cases looked at again after the regional court's removal or the Council of State's reversal.
-- Default reading: the limit in force on the date the suit was filed fixes it (the contributor's "filing-year" limits, and the instruction under which the review was made).
-- Other reading: the limit in force on the date of the final decision, which is what the Law No. 7524 wording above says for istinaf and cassation.
-- The current text of Additional Art. 1 is not deposited and was not read here; the review does not say whether it still reads as in Law No. 7524.
-- What the encoding does: the caller enters the date the suit was filed and the limits. A limit that is entered is used. A limit of 0 is replaced by the base figure of Law No. 7524 only when the suit was filed from 2 August to 31 December 2024; for any other date the answer is `monetary limit needed` (istinaf) or `cassation: monetary limit needed`, carrying the date; for a date before 2 August 2024 the answer is `not covered`, because the text then in force is not deposited. Where the filing date and the decision date fall in different periods (the base period, or a calendar year) and the dispute has a money value, the answer is `answer depends on which date fixes the monetary limit (Additional Art. 1)`, with the answer on the default reading and the other reading in words; the answer on the other reading is not computed, because the encoding is not given the limits in force on the decision date.
-- A figure is demanded only where the answer rests on a comparison with money: not for a dispute with no money value, the urgent procedure, a subject listed in Art. 46(1), a Council of State chamber decision, or a case closed by 46(2)(a)-(d) or (f).
+- Words: "Otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır" (11(2)) and "İsteğin reddedilmesi veya reddedilmiş sayılması halinde dava açma süresi yeniden işlemeye başlar ve başvurma tarihine kadar geçmiş süre de hesaba katılır" (11(3)): the period starts again when the request is refused or deemed refused, and the days up to the petition count.
+- Reading applied: for a petition that was not expressly refused, the days since the refusal are the days waited beyond the silence window (thirty days, or sixty for a petition before 14 July 2021) if that is more than the number the caller entered as the days after the rejection. A claimant who petitioned on day 10 of a 60-day period and heard nothing for 100 days had 50 days of the period left at the petition and has been refused for 70 days (100 days less the 30-day window), so is 20 days too late, whatever was entered as "days after rejection". The contributor's encoding used only the number entered; with 0 entered it told the same claimant that 50 days were left.
+- Other reading: none was found. An express refusal uses the number entered.
+
+## Which date fixes the monetary limit (Art. 45(1), Art. 46(1), (2); Additional Art. 1(2))
+
+Decided by Claude 2026-12-22, pending Meng's review: that the deposited words settle the question, so it is not a fork.
+- Words: Additional Art. 1(1), as deposited in Law No. 7524 Art. 54 (line 27): the limits "her yıl ... takvim yılı başından geçerli olmak üzere" (every year, from the start of the calendar year) rise by the revaluation rate, and parts of a limit not over a thousand lira are ignored. Additional Art. 1(2), same place (line 28): for the hearing of Art. 17 the date the suit was filed ("davanın açıldığı"); for istinaf and cassation "ilk derece mahkemesi veya bölge idare mahkemesince nihai kararın verildiği tarihteki parasal sınır esas alınır" (the limit on the day the first-instance or the regional court gave the final decision); and a later rise is not applied to a case looked at again after the regional court's removal or the Council of State's reversal.
+- What the encoding does: the caller enters the date of the decision and the limits. A limit that is entered is used for a decision given from 2 August 2024. A limit of 0 is replaced by the base figure of Law No. 7524 only for a decision given from 2 August to 31 December 2024; for any later date the answer is `monetary limit needed` (istinaf) or `cassation: monetary limit needed`, carrying the date of the decision; for a decision given before 2 August 2024 the answer is `not covered` (`cassation: not covered`) whatever figure was entered, because the text then in force is not deposited.
+- A figure is demanded only where the answer rests on a comparison with money: not for the urgent procedure, a subject listed in Art. 46(1), a Council of State chamber decision, a case closed by 46(2)(a)-(d) or (f), or (on the contributor's reading of F3) a dispute with no money value.
+- Not encoded: the hearing of Art. 17 (the limit of the date of the suit; Art. 17 is not deposited) and the last sentence of paragraph 2 (a case looked at again after removal or reversal keeps the limit of the earlier decision; the caller enters the date of the decision whose limit applies).
+- Hold: Additional Art. 1 is deposited only as Law No. 7524 Art. 54 wrote it. The text in force today is not deposited and is not encoded here; whether it still reads as above is not known to this encoding. A decision given after 31 December 2024 is answered `monetary limit needed` unless the caller enters the limit.
 
 ## Open questions
 
@@ -174,60 +196,83 @@ No Turkish lawyer has been asked about any of them.
 - Q3. Art. 20/A(2)(a) sets the urgent procedure's period at thirty days; the encoding lets it override a period that a special law sets. The text of Art. 7(1) gives way to a special law; whether Art. 20/A(2)(a) does is not settled by the deposit.
 - Q4. Both an Article 10 application and an Article 11 petition: the order of events is not encoded, so the answer is `no filing verdict` with its reason, and not a number of days.
 - Q5. No Constitutional Court decision is deposited for Art. 45 and none was checked; whether the text has been cancelled or its application stayed is not known to this encoding.
-- Q6. The current text of Additional Art. 1 is not deposited (see F4).
+- Q6. Additional Art. 1 is deposited only as Law No. 7524 Art. 54 wrote it; the text in force today is not deposited (see "Which date fixes the monetary limit").
 - Q7. Which article of Law No. 7589 holds its Temp. Art. 1, and so when Temp. Art. 1(3) came into force (see F2).
 
 ## Seat
 
 `tr-2577-seat.l4` (a citizen or taxpayer challenging an administrative act or court decision).
-It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made, the date the suit was filed and the date of the decision.
+It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made and when, and the date of the decision, which fixes the monetary limits.
 `first-instance filing` is the one answer on whether the suit is in time; `article 10 silence` and `article 11 tolling` give the detail.
 
 ## Changes made on review (2026-12-22)
 
 Each commit sits on top of the contributor's own commit `7ffc95a2a`, which is unchanged.
-The tests of each were run before the change on main 1.7.119 and the counts are in the commit message.
+The tests of each commit were run before its change on main 1.7.119; the counts of new tests that failed and passed then are given with each.
 
 1. `tr/administrative-procedure-2577-1982: after the silence window, count the suit period from its end (Article 10(2))`.
    Old: after the thirty days (or sixty), and after a non-final reply with the cap over, the answer was "filing period runs" for ever (day 400 as on day 31); a late reply whose sixty days had passed said only that the window had expired.
-   New: days left or days late counted from the end of the silence window or of the cap (fork F3), and from the service of a late reply.
+   New: days left or days late counted from the end of the silence window or of the cap (assumption A1), and from the service of a late reply.
+   26 new tests: 23 failed, 3 passed.
    Contributor's test changed: the one at line 22 of `tr-2577-tests.l4` (non-final reply, day 365, cap over) now expects `out of time` by 185 days instead of "filing period runs".
 2. `tr/administrative-procedure-2577-1982: say which reading is applied on the last day of the silence window (Article 10(2))`.
    Old: on day 30 the answer was "implied rejection triggered; filing period runs".
    New: the answer for that day names the two readings (fork F1).
+   7 new tests: 4 failed, 3 passed.
    Contributor's test changed: line 19 of `tr-2577-tests.l4`, expected value only.
 3. `tr/administrative-procedure-2577-1982: give one answer on whether the suit is in time after an Article 10 application or an Article 11 petition (Articles 7, 10(2), 11)`.
    Old: `first-instance filing` counted from the service of the act only; for a claimant served 80 days ago who petitioned on day 10 and heard nothing for 30 days, `first-instance filing` said `out of time` by 20 days and `article 11 tolling` said `timely` with 10 days left; an Article 10 date and an Article 11 date shared one input.
    New: `first-instance filing` is one answer (timely, 10 days left, in that example); the seat has separate inputs and flags for the two; two applications give `no filing verdict`.
+   33 new tests: 12 failed, 21 passed (the 21 include the answers that did not change).
    Contributor's tests changed: the two seat assertions (inputs only).
 4. `tr/administrative-procedure-2577-1982: use the monetary limit that fits the filing date, and say when none is given (Articles 45(1), 46(1)-(2), Additional Article 1)`.
    Old: a limit of 0 meant the base figure for a suit of any year, so a 2026 dispute of 50,000 TL with no limit entered was "open" against 31,000 TL, and a 2019 dispute of 25,000 TL was "final", without warning.
-   New: the figures above (fork F4).
-   Contributor's tests changed: the five `Appeal check facts` records and the two seat assertions got a filing date, and the records that relied on 0 for a 2026 date enter the base figure; no expected value changed.
+   New: a limit of 0 means the base figure only for the one period of 2 August to 31 December 2024; any other date says that the limit is needed, or that the period is not covered.
+   That commit took the date of the suit as the date that fixes the limit; item 10 replaced it with the date of the decision, which is what the deposited words say.
+   36 new tests: 10 failed, 26 passed.
+   Contributor's tests changed: the five `Appeal check facts` records and the two seat assertions got a filing date (removed again in item 10), and the records that relied on 0 for a 2026 date enter the base figure; no expected value changed.
 5. `tr/administrative-procedure-2577-1982: name both readings for a decision given on 31 July 2026 (Law No. 7589 Temporary Article 1(3), Article 46)`.
    Old: such a decision was under the new Art. 46(2), and a comment said "on or after 2026-07-31".
    New: fork F2.
+   9 new tests: 3 failed, 6 passed.
    Contributor's tests changed: the three decided on 31 July 2026 expect the answer with both readings; the first of them is the answer the test expected before; the former 46(1)(c) limit is entered as 270,000 in those three.
-   The commit message says that Law No. 7589 came into force on 31 July 2026 "for its other articles"; the deposit does not say which article holds the temporary article (Q7), so that sentence is an assumption and not a finding.
 6. `tr/administrative-procedure-2577-1982: add tests for the last day and the day after of the filing, istinaf and cassation periods (Articles 7(1), 20/A(2), 45(1), 46)`.
-   Tests only.
-   Its message says the tests cover the thirty-day periods "at both days" for a tax court and for the urgent procedure; they cover the tax court on day 30, the urgent procedure on day 31, and the urgent procedure in a tax court on day 30.
-7. The commit that completes this file and `encoding.json`: the coverage tables, the scope line, the fork register and the checks; it removes two statements that the deposit does not support (that the National Security Council enacted the law, and the sentence about passing 0 for a "filing-year" limit, which F4 replaces) and corrects the checks (the earlier line was measured with one binary on both sides).
+   Tests only: 16 new tests, all of which passed on the code as it stood.
+   They cover the tax court on day 30, the urgent procedure on day 31, and the urgent procedure in a tax court on day 30.
+7. `tr/administrative-procedure-2577-1982: complete NOTES.md and encoding.json: coverage table, fork register, scope line, counts and the changes made on review`.
+   It added the coverage tables, the scope line, the fork register and the checks; it removed the statement that the National Security Council enacted the law (the deposit gives the date of adoption, 6 January 1982, and the Gazette issue of 20 January 1982, not the body that adopted it) and replaced the contributor's checks line, which names only the main build (1.7.119), with the counts of the three builds.
+8. `tr/administrative-procedure-2577-1982: count the silence after an Article 11 petition as days since the refusal (Article 11(2) and (3))`.
+   Old: a petition made on day 10 of a 60-day period and left unanswered for 100 days, with 0 entered as the days after the rejection, was told that 50 days were left.
+   New: that claimant is 20 days late (assumption A2).
+   10 new tests: 7 failed, 3 passed.
+   A second commit, `put the quotation of Article 11(2) and (3) above an assertion, as srcrefs asks`, moved the quotation of the two paragraphs in the test file; no answer changed.
+9. `tr/administrative-procedure-2577-1982: say that istinaf does not lie against a Council of State chamber decision (Article 45(1))`.
+   Old: for a Council of State chamber decision the question about istinaf answered `istinaf admissible and timely` (or compared the value with the limit), although Art. 45(1) gives istinaf against decisions of administrative and tax courts and Art. 46(1) gives cassation against the chamber's decision.
+   New: `istinaf not open`, naming Art. 46(1); no figure is asked for; the urgent-procedure answer and the invalid-number answer still come first.
+   6 new tests: 3 failed, 3 passed.
+10. `tr/administrative-procedure-2577-1982: take the monetary limit of Articles 45 and 46 from the date of the final decision, as Additional Article 1(2) says`.
+    Old: the date of the suit fixed the limit by default, and where the date of the decision fell in another period the answer was a wrapper with both readings (the former fork F4).
+    New: the date of the decision fixes the limit; the filing date is no longer an input; the wrapper and its two answer forms are gone; the answers that name a date name the date of the decision; an entered limit is used only for a decision given from 2 August 2024.
+    8 new tests, and the four tests of the former fork removed: with the new tests added to the old rules, 8 failed and 143 passed (the whole file).
+    Contributor's tests changed: the five records and two seat assertions lose the filing date again, and the comment above them is reworded; no expected value changed.
+11. `tr/administrative-procedure-2577-1982: answer on both readings for a dispute with no money value (Article 45(1) and Article 46(2)(e))`.
+    Old: a dispute with a value of 0 was treated as not barred by the istinaf floor and not excluded by Art. 46(2)(e); the contributor's NOTES said so for the istinaf floor, and this file did not carry the statement until now.
+    New: the reading is the default of fork F3, with the other reading in the answer.
+    14 new tests: 7 failed, 7 passed; two earlier assertions that expected a plain answer for a value of 0 changed: one was removed, and one now has a value of 50,000 TL and a decision of 2024.
+12. The commit that rewrote this file and `encoding.json`: it rewrote the scope, the coverage rows, the fork register (F3 replaced by A1; F4 removed; a new F3), the assumptions, the section on the monetary limit, and the checks, to match the code after items 8 to 11.
 
 ## Checks
 
-The counts below are of the last run before this file was finished; the figures are those of `check.sh` and `l4count`, not of an earlier commit.
-
-- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 5 modules, 0 errors, 149 assertions satisfied (127 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
+- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 5 modules, 0 errors, 182 assertions satisfied (160 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
 - `check.sh` with the unmerged build of the next unstable against main: the same counts; exit 0.
 - The contributor's commit had 22 assertions satisfied and nothing else, on all three builds.
-- The answers of the 127 new assertions, taken from `#EVAL` versions of each, are identical on the three builds (the first line of each result was compared).
-- `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 90 src: lines, 17 runs, 7 locators, 0 problems.
+- The answers of the 160 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, are identical on the three builds (the whole text of each result was compared).
+- `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 102 src: lines, 21 runs, 7 locators, 0 problems.
 - Not checked: Windows; `l4` builds other than the three above; the behaviour of `add months` on month-end dates; that the deposited text is the text in force today.
 
 ## Before trusting this encoding
 
 - Independent Turkish administrative-law review (HG1) has not been sought; neither has HG2.
-- The yearly limits of Additional Art. 1 are inputs; the official yearly figures are needed for any suit not filed from 2 August to 31 December 2024.
+- The yearly limits of Additional Art. 1 are inputs; the official yearly figures are needed for any decision not given from 2 August to 31 December 2024.
 - Art. 8 (judicial recess, holidays, time limits ending on a day off) and Art. 27 (stay of execution) are not deposited and not encoded; a period the encoding calls out of time may be in time under Art. 8.
 - The way the count of days starts (Art. 7(2)-(4)) is the caller's.
