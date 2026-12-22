@@ -91,7 +91,9 @@ The deposit holds only the articles it holds; the table has a row for each parag
 
 Each entry gives the reading taken, the other, and the words that license each.
 No reading is supported by a deposited court decision or regulator's text; every one is a question for a Turkish lawyer.
-The answers named below do not name the fork, except where said.
+Only F2 is named in an answer (the new constructor of decision R2).
+F1 and F3 change nothing that an answer says.
+F4 and F5 are recorded only: naming them in the answers would change the contributor's own tests.
 
 - **F1. Whom the bridge Saturday binds.**
   Taken: the encoding says only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); it does not say who must close.
@@ -99,10 +101,12 @@ The answers named below do not name the fork, except where said.
   Reading B, offices only: the paragraph divides its duties by sentence; the first makes "resmi daire ve kuruluşlar" close (lines 24-25) and the last says "29 Ekim günü özel işyerlerinin kapanması zorunludur" (line 30), naming private workplaces for 29 October alone.
   The answer for 29 October carries "private workplaces must close" in its name; no other answer says who must close.
 - **F2. Whether the Saturday rule reaches the Bayram days.**
-  Taken: it does, both for the Bayram's last day (the caller says it ended on Friday) and for a Friday that is a fixed holiday.
-  The words: Article 2 begins by saying that the official and religious holidays, New Year's Day, 1 May and 15 July "genel tatil günleridir" (lines 12-13); the sentence in 2(D) speaks of "Ulusal Bayram ve genel tatil günleri" (line 26).
-  The other reading takes the shorter list of the second sentence at its words, against the longer list of the first sentence of 2(D) ("Ulusal, resmi ve dini bayram günleri ile yılbaşı günü, 1 Mayıs günü ve 15 Temmuz günü", lines 24-25), and leaves the religious days out, in which case a Bayram that ends on a Friday would give no Saturday holiday under this sentence.
-  Nothing in the deposit supports the other reading beyond the different wording.
+  Taken: it does; the last day of a Bayram, when the caller says that it was a Friday, gives a holiday Saturday.
+  The words: Article 2 begins by saying that the official and religious holidays, New Year's Day, 1 May and 15 July "genel tatil günleridir" (lines 12-13), and the sentence in 2(D) speaks of "Ulusal Bayram ve genel tatil günleri" (line 26).
+  The other reading takes the shorter list of the second sentence at its words, against the longer list of the first sentence of 2(D) ("Ulusal, resmi ve dini bayram günleri ile yılbaşı günü, 1 Mayıs günü ve 15 Temmuz günü", lines 24-25), and leaves out the religious holidays, so that a Bayram that ends on a Friday gives no Saturday holiday under this sentence.
+  The other reading is a construction of the review from the difference between the two lists; nothing in the deposit supports it beyond that difference.
+  The same difference could be read against the official holidays of 2(A) (23 April, 19 May, 30 August); the review did not carry the other reading that far, and the encoding gives them a holiday Saturday.
+  The answer for a Saturday after a Bayram's last day, which rests on the caller's word, names the reading it applies and what the other would give.
 - **F3. How the 3.5 and 4.5 days are counted.**
   Taken: the caller gives the status of each date (eve from 13:00, then full days), so the encoding does not count; it takes the day the caller marks as the Bayram's last as the day that ends on the evening, and the third input is TRUE for the Saturday after a Friday that is that day.
   The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
@@ -129,7 +133,7 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
-  TRUE on a Saturday that the date does not settle gives the new answer "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))".
+  TRUE on a Saturday that the date does not settle gives the new answer `Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D)); reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it`, which names the reading applied (F2) and what the other reading gives.
   TRUE on a date that is not a Saturday is still "invalid bridge claim: date is not a Saturday (Article 2(D))", as the contributor's test at `tr-2429-tests.l4` line 33 says; that includes a Sunday.
   An extra input, for the Friday's own Bayram status, would have changed every call and every test.
 - **R3. The Friday is classified without a Bayram status.**
@@ -211,7 +215,7 @@ The old answer is what the contributor's encoding returned, the new is what it r
    A Sunday that Articles 1-2 name, or that the caller gives as a Bayram day, is answered as before (R1).
 2. `find the Saturday after a Friday holiday from the date, not from the caller (Article 2(D))`.
    Old: Saturday 2 January 2027 (after 1 January) and Saturday 31 August 2024 (after 30 August), with the third input FALSE: "regular working day"; Saturday 7 November 2026 with the input TRUE: "Saturday bridge holiday following a Friday holiday end", although Friday 6 November is no day named in Articles 1-2.
-   New: the first two are "Saturday bridge holiday following a Friday holiday end" whatever the input; the third is "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday".
+   New: the first two are "Saturday bridge holiday following a Friday holiday end" whatever the input; the third is "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))" (this commit's wording; item 5 below adds the reading).
    Saturday after Friday 1 May 1992 or 15 July 2016 (before the two Laws): not a bridge holiday.
    The contributor's tests are unchanged.
 3. `say that Sunday is still the weekly rest day for an essential food or clothing shop (Article 3(A) and (C))`.
@@ -220,6 +224,10 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Two of the contributor's tests (`tr-2429-tests.l4`, the Article 3 section, shop cases) asserted the old constructors and now assert the new ones; the dates and inputs are unchanged.
 4. This `NOTES.md`, `encoding.json` (scope, `cases`, `checks`), and the descriptions in `tr-2429-seat.l4` of what the two questions do not answer.
    The earlier note that Labour Law No. 4857 Article 47 gives double pay for work on these days is removed: that law is not deposited and the claim was not checked (open question Q8).
+5. `name the reading of Article 2(D) in the answer for a Bayram that ended on a Friday (fork F2)`.
+   Old (item 2's wording): "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))".
+   New: the same words, then "; reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it".
+   Two of the review's own tests changed their expected constructor; no contributor test is touched; the verdicts of all other answers are unchanged.
 
 ## Before trusting this encoding
 
