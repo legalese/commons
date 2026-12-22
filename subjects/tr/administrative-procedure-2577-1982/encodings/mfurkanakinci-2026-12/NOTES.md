@@ -12,6 +12,10 @@ Where a choice is marked "decided by Claude 2026-12-22, pending Meng's review", 
 The contributor `mfurkanakinci`, a faculty member in IT law at Boğaziçi University by their own account (in their comment on pull request #119), wrote in a comment on pull request #127 that Law No. 7550 Art. 7 changed Additional Art. 1(2) of Law No. 2577 from 4 June 2025, so that the istinaf and cassation limits are fixed by the date the suit was filed.
 The contributor wrote that an encoding which asks only for the date of the decision is therefore wrong for a suit filed after that day, and gave the example of a suit of 50,000 TRY filed in 2025 and decided in 2026, which is open to istinaf on the limit of the year it was filed and not on the limit of the year it was decided.
 The encoding on main told people that the date of the decision fixes the limit; since Law No. 7550 Art. 7 (in force 4 June 2025) that is wrong for a suit filed on or after that date.
+The contributor's original notes (commit `7ffc95a2a`, line 37) said that callers may supply the filing year's revalued istinaf, former Art. 46(1)(c) and temyiz thresholds.
+Our review of 2026-12-22 changed that to the date of the decision, on the text deposited from Law No. 7524 and without the 2025 amendment (commit `c1aaafad2`).
+The contributor pointed out Law No. 7550.
+This is corrected here.
 It now asks for both dates ("Which date fixes the monetary limit").
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
