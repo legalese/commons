@@ -240,6 +240,9 @@ No Turkish lawyer has read this encoding or these notes; the entries below recor
   Only the Article 31 question does; the Article 50 and Article 51 questions take none.
   Both sentences now say so.
   The `versions_encoded` field of `encoding.json`, which had the same wording, was changed with them.
+- **What the second build is called.**
+  The `command` field of `checks` in `encoding.json` called one of the two builds it compares a "merged build", and the next field, `l4_build`, called the same build an "unmerged build of the next unstable".
+  It is the unmerged one, and the `command` field now says "unmerged build of the next unstable".
 
 ## Before trusting this encoding
 
