@@ -227,6 +227,7 @@ Measured 2026-12-22:
 `srcrefs.py check --strict`: 84 src: lines, 8 runs, 9 locators, 0 problems.
 Before the review the contributor's claim was 5 modules, 31 assertions, 69 src: lines, 7 runs, 7 locators; it was reproduced on all three builds at the start.
 The answers to 14 of the new questions were printed with `#EVAL` on the three builds and compared: identical.
+After the second round the 8 answers with disproportion (4 for repair, 4 for replacement) and the two readings of Art. 12(2) were printed and compared the same way: identical.
 The contributor's `checks.command` ran one binary twice (`L4=l4 L4_MAIN=l4`), which is not a comparison with the main release; `encoding.json` now says what was run.
 No assertion is expected to fail.
 
