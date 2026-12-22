@@ -6,7 +6,7 @@ The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 The review changed these notes and `encoding.json`, and also some rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the reason of the pre-2015 bar; and every call of one question by one argument).
-The section "Changes made on review" lists every change.
+The section "Changes made on review" lists every change, and the section "Corrected after the contributor's second comment" lists the corrections that followed.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 
 ## Source text
@@ -44,7 +44,7 @@ Law No. 7251 Art. 63 and Law No. 6644 Art. 5 put those laws into force on public
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: its words are in the name of an answer, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
+That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: only "limitation deemed interrupted" is in the name of two answers, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
 
 **Not encoded:** every other paragraph of the deposited articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; Article 107(2) in either version; limitation periods; special laws that set other appeal periods; jurisdiction, evidence, monetary appeal thresholds (the contributor's notes place them in Arts. 341 and 362, which are not deposited) and enforcement.
 The deadline answers take no judicial recess into account; this is held (see "Open questions").
@@ -79,7 +79,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | 109(2) | T:12 | encoded | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is encoded from H:11 (row below). |
 | 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2; where the readings differ, the answer names both. |
 | 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1); for a suit filed before that day the answer names both readings. |
-| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit. The words are in the name of the answer (`limitation deemed interrupted`); no limitation period is computed, because none is deposited. |
+| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit (T:20, "dava tarihinden itibaren kesilmiş sayılır"). The name of the answer carries only "limitation deemed interrupted": neither the increased part nor the date of the suit is in the name or in any description, and those words are in the quoted source line of `tr-6100-rules.l4` (`src:20`) and in these notes; no limitation period is computed, because none is deposited. |
 
 #### Art. 176 — Kapsamı ve sayısı
 
@@ -411,7 +411,9 @@ A change that belongs to a choice of ours is labelled as one.
    The contributor wrote that "retroactive interruption of limitation" is more accurate in Turkish law than "retroactive limitation tolling".
    Says now: `admissible with one-time claim increase and limitation deemed interrupted (Art. 109(4))`, and the same with the same suffix.
    The wording follows the statute's "kesilmiş sayılır" and not the contributor's suggested wording (decided by Claude 2026-12-22, pending Meng's review).
-   Where the phrase was replaced: the two answers, the five assertions that name them (`tr-6100-tests.l4` line 23, the contributor's, and `tr-6100-tests-review.l4` lines 20, 22, 23 and 45; only the name in the expected value changed), the row for Art. 109(4), second sentence, and Fork F1.
+   The name leaves out "retroactive", because the deposited words (T:20) do not use it: they say "from the date of the suit" ("dava tarihinden itibaren").
+   The name does not carry that date or the increased part either; they are in T:20, in the quoted source line of `tr-6100-rules.l4` (`src:20`) and in these notes, and in no description of an input or a question.
+   Where the phrase was replaced: the two answers, the five assertions that name them (`tr-6100-tests.l4` line 23, the contributor's, and `tr-6100-tests-review.l4` lines 20, 22, 23 and 49; only the name in the expected value changed), the row for Art. 109(4), second sentence, the Scope paragraph, and Fork F1.
    Where the old words remain: item 12 of "Changes made on review" quotes the subject of a commit and the "Old" line under it, so the old words stand there, and a line after it says that they were replaced later.
    Written by the contributor's first commit (`d38515601`), in its answer for an allowed increase; a review commit (`8349972a6`) copied the words into the second answer, for a suit filed before Law No. 7589.
    The contributor pointed out the word.
