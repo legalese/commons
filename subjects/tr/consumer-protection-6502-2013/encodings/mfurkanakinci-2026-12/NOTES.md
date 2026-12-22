@@ -316,7 +316,8 @@ Commits on top of the contributor's commit, oldest first, each its own commit; e
 ## Corrected after the contributor's second comment
 
 On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University by their own account, commented on this encoding.
-Commons has not checked that account, and does not claim that the contributor approves these files; no Turkish lawyer has read this encoding.
+Commons has not checked that account, and does not claim that the contributor approves these files.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 One point of that comment rests on the deposited words alone and is corrected here.
 The other points are not applied.
 
