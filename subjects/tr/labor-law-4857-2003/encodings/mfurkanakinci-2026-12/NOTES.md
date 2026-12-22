@@ -22,7 +22,7 @@ The deposited statute text is the contributor's, exactly as fetched; nothing und
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 15(1) and the first sentence of 15(2) (probation); Article 17(1)-(3) and (6) (notice brackets, contractual increase, and the three-times indemnity with a flag for the payment of 17(4)); Article 18(1) and (5), and 18(4) as the meaning of two inputs (job security); Article 20(1) (which procedure and which date regime); Article 21(1), (3) and (6) as constants; Article 41(1)-(4) and (6)-(10) (overtime and extra hours, consent, the 270-hour limit, underground mining) with Articles 42 and 43 as the reason for overtime; Article 53(1) and (3)-(5) (annual leave); Article 71(1) and (4)-(6) (child and young worker limits).
+That is Article 15(1) and the first sentence of 15(2) (probation); Article 17(1)-(3) and (6) (notice brackets, contractual increase, and the three-times indemnity with a flag for the payment of 17(4)); Article 18(1) and (5), and 18(4) as the meaning of two inputs (job security); Article 20(1) (which procedure and which date regime); Article 21(1), (3) and (6) as constants; Article 41(1)-(4) and (6)-(10) (overtime and extra hours, consent, the 270-hour limit, underground mining) with Articles 42 and 43 as the reason for overtime; Article 53(1) and (3)-(5) (annual leave); Article 71(1) and (4)-(5) (child and young worker limits).
 No money is computed: no rule takes a wage.
 
 **Not encoded:** every other paragraph of those ten articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; severance pay (*kıdem tazminatı*, which remains governed by surviving Article 14 of Law No. 1475 via Article 120); summary dismissal grounds (Arts. 24-25); collective redundancy (Art. 29); subcontracting (Art. 2); and the regulations that Articles 41 and 71 refer to, which are not deposited.
@@ -34,8 +34,10 @@ No money is computed: no rule takes a wage.
 
 ## Provision Coverage Table
 
-One row for each paragraph (*fıkra*) of each deposited article, 54 rows in all.
-The deposit has no paragraph numbers: the numbers here follow the contributor's own citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)) and the layout of the deposit's lines, and the `Lines` column says which lines each row means, so a reader can check a paragraph break that was inferred.
+One row for each paragraph (*fıkra*) of each deposited article, 53 rows in all.
+The deposit prints no paragraph numbers.
+Its own cross-references fix some of them: the fourth paragraph of Art. 17 ("dördüncü fıkra", line 32); the first, third and fourth of Art. 20 (the amendment notes at lines 70, 82 and 85); the second and third of Art. 21 (lines 100-101 and 113-114); the eighth, ninth and tenth of Art. 41 (Law 6552 Art. 4 adds two paragraphs after the eighth, and its Art. 145(a) names the tenth: `tr-4857-historical-tr.txt` lines 12-13 and 31-33); the fourth of Art. 53 (Law 6552 Art. 5, historical lines 24-25); and the first, third, fourth and fifth of Art. 71, with the paragraph added at its end as the sixth (Law 6645 Art. 38, historical lines 61-67).
+The other numbers are counted from the layout of the lines and agree with the contributor's citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)); the `Lines` column says which lines each row means, so a reader can check a break that was counted and not cross-referenced.
 Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
 Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
 
@@ -139,9 +141,8 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | 71(2) | 203-206 | out-of-scope | Safety, health and development are to be considered when placing children and young workers; the work must not stop schooling. A duty of care with no condition the encoding can test; the `light work` input stands for the regulation's list. |
 | 71(3) | 207-212 | out-of-scope | The work forbidden to under-18s, the work allowed at 15 to 17, the light work for children of 14 past the compulsory age, and the kinds of work for 16- and 17-year-olds are set by a regulation of the Ministry that is not deposited. The `light work` input stands for it. Line 212 carries a deposit artefact (see "Deposit artefacts"). |
 | 71(4) | 213-217 | encoded | Hours for a child past the compulsory primary-education age and not in formal schooling: 7 a day and 35 a week; art, culture and advertising 5 and 30; 8 and 40 from age 15. |
-| 71(5) | 218-219 | encoded | Pre-school children and schoolchildren in the education period: 2 hours a day and 10 a week. Fork F9. |
-| 71(6) | 220-221 | encoded | In the school holidays the hours may not exceed the fourth paragraph's figures: the `during school term` FALSE branch gives them. Cited by the rule's `@ref` since this review (it was implemented but not cited). |
-| 71(7) | 222-227 | out-of-scope | The scope of the art, culture and advertising work, the permits, the hours by age group and the rest are set by a regulation that is not deposited. |
+| 71(5) | 218-221 | encoded | Pre-school children and schoolchildren in the education period: 2 hours a day and 10 a week (first sentence, lines 218-219); in the school holidays the hours may not exceed the fourth paragraph's figures (second sentence, lines 220-221: the `during school term` FALSE branch gives them). Fork F9. The second sentence belongs to this paragraph: Law 6645 Art. 38 changes "birinci" to "dördüncü" in the fifth paragraph, and "dördüncü" occurs in this paragraph only at line 220. |
+| 71(6) | 222-227 | out-of-scope | The scope of the art, culture and advertising work, the permits, the hours by age group and the rest are set by a regulation that is not deposited. |
 
 ## Figures
 
@@ -271,13 +272,15 @@ Each is checked against the deposit lines named.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
 
 ### Fork F9 — Article 71(5): is a pre-school child capped at 2 hours and 10 hours all year, or only in the education period? (added on review, 2026-12-22)
-- **Text:** Art. 71(5): *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
-  Art. 71(6): *"Okulun kapalı olduğu dönemlerde çalışma süreleri yukarıda dördüncü fıkrada öngörülen süreleri aşamaz."* (`src:218-221`).
+- **Text:** Art. 71(5), first sentence: *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
+  Second sentence: *"Okulun kapalı olduğu dönemlerde çalışma süreleri yukarıda dördüncü fıkrada öngörülen süreleri aşamaz."* (`src:218-221`).
+  Both sentences are in the fifth paragraph: Law 6645 Art. 38 says that in the fifth paragraph "Okula devam eden" becomes "Okul öncesi çocuklar ile okula devam eden" and "birinci" becomes "dördüncü" (`tr-4857-historical-tr.txt` lines 64-66), and in the consolidated text "dördüncü" occurs in that place only at line 220.
 - **Reading taken (the default; the contributor's):** a pre-school child is capped at 2 and 10 all year, including the school holidays.
   What licenses it: "Okul öncesi çocuklar" (pre-school children) stands outside the phrase "okula devam eden çocukların eğitim dönemindeki" (of school-attending children in the education period), joined to it by *ile* (and), so "eğitim dönemindeki" can be read as qualifying only the schoolchildren.
   This is a reading of the grammar made by Commons' review with the help of Claude; no Turkish speaker has checked it.
-- **Other reading:** "eğitim dönemindeki" (in the education period) qualifies both groups, so the 2 and 10 cap applies to a pre-school child only in the education period, and in the periods when the school is closed Art. 71(6) applies and the hours may not exceed the fourth paragraph's figures (for a child under 14 doing art, culture or advertising work, 5 and 30).
-  What licenses it: the sentence has one "eğitim dönemindeki", and Art. 71(6) gives the school holidays a sentence of their own.
+- **Other reading:** "eğitim dönemindeki" (in the education period) qualifies both groups, so the 2 and 10 cap applies to a pre-school child only in the education period, and in the periods when the school is closed the second sentence applies and the hours may not exceed the fourth paragraph's figures (for a child under 14 doing art, culture or advertising work, 5 and 30).
+  What licenses it: the sentence has one "eğitim dönemindeki", and the next sentence of the same paragraph gives the school holidays a rule of their own.
+  The amendment bears on this too: before Law 6645 the sentence began "Okula devam eden çocukların eğitim dönemindeki" (the consolidated words with the inserted ones taken out), and the law put "Okul öncesi çocuklar ile" in front of them; the deposit does not say whether the legislator meant the qualifier "eğitim dönemindeki" to reach the group that was added.
 - **What the encoding does:** 2 and 10 all year for a pre-school child; the `@desc` of the pre-school input now states the default and the other reading.
   The answer is not changed, because it has no field for wording.
   `tr-4857-tests-review.l4` pins the default in term and in the holidays, and the 5 and 30 figure for a schoolchild in the holidays.
@@ -333,11 +336,16 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 5. *Test all five Article 21 figures and say what the Article 20 test with a December 2017 date really tests.*
    Three assertions for the Article 21 constants that nothing tested; the comment above the 2017-12-29 assertion now says that the input is a filing date, not a notice date.
    The Article 20 and 21 questions themselves are unchanged (see "Limits").
-6. *Cite Article 71(6) in the rule that applies it.*
-   The rule for Art. 71 implemented the school-holiday cap but cited only 71(1) and (4)-(5); its `@ref` now reads 71(1), (4)-(6) and quotes lines 220-221.
+6. *Cite Article 71(6) in the rule that applies it* (this made the `@ref` read 71(1), (4)-(6), on the belief that the school-holiday sentence was a sixth paragraph; item 8 reverses the number and keeps the quoted lines).
+   The rule for Art. 71 implemented the school-holiday cap but its `@ref` cited lines up to 219 only; it now quotes lines 220-221.
    No answer changed.
-7. *This commit* (`NOTES.md` and `encoding.json`): `NOTES.md` rewritten with one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and re-measured counts.
+7. *The first NOTES rewrite* (`NOTES.md` and `encoding.json`): `NOTES.md` rewritten with one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and re-measured counts.
    Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
+8. *Article 71 has six paragraphs and the school-holiday sentence is in the fifth: restore the contributor's `@ref` and correct our numbering* (second round, after a blind review).
+   Law 6645 Art. 38 (historical lines 61-67) changes "birinci" to "dördüncü" in the fifth paragraph, and in the consolidated text "dördüncü" occurs in that place only at line 220, so lines 218-221 are one paragraph; the paragraph added at the end (lines 222-227) is the sixth.
+   The contributor's `@ref` named paragraphs (1) and (4)-(5), which were right, and item 6 made it wrong; it reads 71(1), (4)-(5) again, with the line range extended to 221.
+   The coverage table has 53 rows (71(5) and 71(6) merged, 71(7) renumbered 71(6)), and its introduction now says which paragraph numbers the deposit's own cross-references fix.
+   No answer changed.
 
 ## Limits
 
@@ -347,7 +355,7 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 - **The Article 20 question** takes a filing date, not a notice date, and returns a label, not a deadline: "What deadline" is asked and no date is computed.
 - **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
 - **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
-- **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (7) are not deposited.
+- **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
 - **The bans of Art. 41(6) and Art. 41(9)** still answer with a label and no hours, unlike the consent case (Fork F5).
 
 ## Deposit artefacts
