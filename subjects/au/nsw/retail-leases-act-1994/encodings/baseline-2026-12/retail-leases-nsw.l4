@@ -1,0 +1,368 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Retail Leases Act 1994 (NSW) -- retail shop leases.
+--
+-- SEATS: (1) the tenant (lessee): "Does the Act cover my lease? Can I walk away for a bad disclosure statement? When can I
+-- ask for market rent to be fixed before my option? What must the landlord tell me before the lease ends? Has my assignment
+-- been consented to?"; (2) the landlord (lessor): "By when must I disclose, register, lodge the bond, return the bank
+-- guarantee, or tell the tenant what happens at the end? How much notice for relocation or demolition? Is this rent review
+-- clause valid? May I charge this?".
+--
+-- PROVISIONS COVERED: s 3 (business day); s 5(a), (b), s 6(1)(b), s 6A(1), (2) (application); s 11(1)-(3), s 11A(1)
+-- (disclosure statements; termination); s 14(1), (3), (4), s 45(1) (key-money and lease preparation expenses); s 16(1), (3)
+-- (registration); s 16BA(1)-(3) (bank guarantees); s 16C(2) (lodging security bonds); s 18(2)-(4) (rent review); s 32(1)(a),
+-- (2) (early market rent determination); s 34A(b), (d) (relocation); s 35(1)(b), (c), (2) (demolition); s 39(1), s 41(g),
+-- (h) (assignment); s 44(1)-(6) (lessor's intentions at end of lease). Out, with reasons, in NOTES.md.
+--
+-- Edition: the NSW Legislation version in force on 19 February 2024 (nsw_legislation:2024-02-19/act-1994-046), from the
+-- Open Australian Legal Corpus, deposited on 21 December 2026, ../../registers/source-bundle/act-1994-046.txt. NOT the
+-- current official text. The Retail Leases Amendment (Review) Act 2026 (No 73 of 2026, assented 26 November 2026) amends
+-- ss 5, 9, 11, 11A, 14, 15, 16, 20, 28, 34A and 44 among others from days to be proclaimed; no proclamation was found on
+-- 21 December 2026. Its amendments do not apply to a lease entered into, or a disclosure statement given, before they
+-- commence, so this encoding stays the law for leases entered into before then. Each affected rule is marked "2026 Act".
+--
+-- Sourced from the NSW Legislation website (State of New South Wales, CC BY 4.0) via the Open Australian Legal Corpus
+-- (CC BY 4.0) (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Retail Leases Act 1994 (NSW)`
+
+§§ `Days`
+
+-- s 3: "business day means any day except Saturday or Sunday or a day that is a public or bank holiday throughout the
+-- State". Holidays are an input list.
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A BOOLEAN
+DECIDE `is a business day` d holidays IF
+        NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)
+    AND NOT (elem d holidays)
+    WHERE
+        `weekday` MEANS DATE_SERIAL d MODULO 7
+
+GIVEN n IS A NUMBER, d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A DATE
+`the business day` n `after` d `given` holidays MEANS
+    IF n EQUALS 0 THEN d
+    ELSE IF `is a business day` (d PLUS 1) holidays
+         THEN `the business day` (n MINUS 1) `after` (d PLUS 1) `given` holidays
+         ELSE `the business day` n `after` (d PLUS 1) `given` holidays
+
+-- "n months after/before" read as the same day of the month n months on (clamped to the month's last day); n may be
+-- negative (fork F1).
+GIVEN n IS A NUMBER, d IS A DATE
+GIVETH A DATE
+`the same day` n `months from` d MEANS
+    Date `the day` `the month` `the year`
+    WHERE
+        `the count` MEANS (DATE_YEAR d TIMES 12) PLUS (DATE_MONTH d MINUS 1) PLUS n
+        `the month index` MEANS `the count` MODULO 12
+        `the month` MEANS `the month index` PLUS 1
+        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
+        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
+        `the last day` MEANS
+            BRANCH
+                IF `the month` EQUALS 2 AND `a leap year` THEN 29
+                IF `the month` EQUALS 2 THEN 28
+                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
+                OTHERWISE 31
+        `the day` MEANS IF DATE_DAY d GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY d
+
+§§ `Application`
+
+-- s 5: the Act does not apply to "(a) shops that have a lettable area of 1,000 square metres or more, (b) shops that are used
+-- wholly or predominantly for the carrying on of a business by the lessee on behalf of the lessor" (paras (c)-(e), and the
+-- s 3 definition of retail shop, are an input). s 6(1)(b): nor to "leases for a term of 25 years or more (with the term ...
+-- taken to include any term for which the lease may be extended or renewed at the option of the lessee)". s 6A(1): nor to a
+-- lease "for a term of less than 6 months without any right for the lessee to extend", unless (2) the lessee has been in
+-- possession without interruption "for more than one year". (2026 Act: s 5(d) replaced.)
+@export Tenant's question: does the Retail Leases Act apply to my lease (ss 5, 6, 6A)?
+GIVEN `a retail shop not otherwise excluded` IS A BOOLEAN @desc Are the premises a retail shop (s 3, Schedule 1) not excluded by s 5(c)-(e) (cinema operators, excluded uses, prescribed premises)?
+      `lettable area in square metres` IS A NUMBER @desc The shop's lettable area in square metres
+      `run mainly for the landlord's business` IS A BOOLEAN @desc Is the shop used wholly or mainly to carry on a business on the landlord's behalf?
+      `term in months including tenant's options` IS A NUMBER @desc The term of the lease in months, including any extension or renewal at the tenant's option
+      `the tenant has a right to extend` IS A BOOLEAN @desc Does the tenant have any right to extend or renew?
+      `months in uninterrupted possession` IS A NUMBER @desc How many months the tenant has been in possession of the shop without interruption, across leases
+GIVETH A BOOLEAN
+DECIDE `does the Act apply to my lease` `a retail shop not otherwise excluded` `lettable area in square metres` `run mainly for the landlord's business` `term in months including tenant's options` `the tenant has a right to extend` `months in uninterrupted possession` IF
+        `a retail shop not otherwise excluded`
+    AND `lettable area in square metres` LESS THAN 1000
+    AND NOT `run mainly for the landlord's business`
+    AND `term in months including tenant's options` LESS THAN 300
+    AND (`term in months including tenant's options` AT LEAST 6 OR `the tenant has a right to extend` OR `months in uninterrupted possession` GREATER THAN 12)
+
+§§ `Disclosure`
+
+-- s 11(1): "At least 7 days before a retail shop lease is entered into, the lessor must give the lessee a disclosure
+-- statement". s 11A(1): the lessee's statement is due "No later than 7 days after receiving the lessor's disclosure
+-- statement" (or a longer agreed period). Days counted as for the Interpretation Act 1987 s 36 (fork F2): the lessor's
+-- statement is given on or before the day 7 days before entry. (2026 Act: s 11 replaced; the 7 days may be reduced or waived
+-- if both parties take legal advice.)
+@export Landlord's question: by what day must I give the disclosure statement (s 11(1))?
+GIVEN `the day the lease will be entered into` IS A DATE @desc The day the lease will be entered into (s 8: possession, first rent, or both parties signing)
+GIVETH A DATE
+`the last day for the lessor's disclosure statement` `the day the lease will be entered into` MEANS
+    `the day the lease will be entered into` MINUS 7
+
+@export Tenant's question: by what day must I give my lessee's disclosure statement (s 11A(1))?
+GIVEN `the day I received the lessor's statement` IS A DATE @desc The day you received the landlord's disclosure statement
+      `a longer agreed period in days` IS A MAYBE NUMBER @desc A longer period the landlord agreed to, in days, if any
+GIVETH A DATE
+`the last day for the lessee's disclosure statement` `the day I received the lessor's statement` `a longer agreed period in days` MEANS
+    CONSIDER `a longer agreed period in days`
+    WHEN JUST n THEN `the day I received the lessor's statement` PLUS (IF n GREATER THAN 7 THEN n ELSE 7)
+    WHEN NOTHING THEN `the day I received the lessor's statement` PLUS 7
+
+DECLARE `Disclosure termination` IS ONE OF
+    `no right to terminate for disclosure`
+    `may terminate by written notice, and recover entry and fit-out costs`
+    `too late: more than 6 months after the lease was entered into`
+
+-- s 11(2): if the lessee "was not given a disclosure statement as required ... or if the disclosure statement ... was
+-- incomplete or contained information that at the time it was given was materially false or misleading, the lessee may
+-- terminate the lease by notice in writing ... at any time within 6 months after the lease was entered into, unless
+-- subsection (3) prevents termination"; (2A) compensation for costs, including fit-out. (3): not for an incomplete or false
+-- statement if "(a) the lessor has acted honestly and reasonably and ought reasonably to be excused ..., and (b) the lessee
+-- is in substantially as good a position". Read (fork F1): within 6 months means on or before the same day six months on.
+@export Tenant's question: can I terminate my lease because of the landlord's disclosure statement (s 11(2)-(3))?
+GIVEN `no statement was given at least 7 days before` IS A BOOLEAN @desc Was no disclosure statement given as s 11(1) requires (including too late)?
+      `the statement was incomplete or materially false or misleading` IS A BOOLEAN @desc Was the statement incomplete, or materially false or misleading when given?
+      `the landlord acted honestly and reasonably and I am as well off` IS A BOOLEAN @desc Did the landlord act honestly and reasonably (and ought to be excused), and are you in substantially as good a position as without the failure?
+      `the day the lease was entered into` IS A DATE @desc The day the lease was entered into
+      `today` IS A DATE @desc The day you would give notice
+GIVETH A `Disclosure termination`
+`may I terminate for disclosure` `no statement was given at least 7 days before` `the statement was incomplete or materially false or misleading` `the landlord acted honestly and reasonably and I am as well off` `the day the lease was entered into` `today` MEANS
+    BRANCH
+        IF NOT (`no statement was given at least 7 days before` OR (`the statement was incomplete or materially false or misleading` AND NOT `the landlord acted honestly and reasonably and I am as well off`))
+            THEN `no right to terminate for disclosure`
+        IF `today` GREATER THAN `the same day` 6 `months from` `the day the lease was entered into`
+            THEN `too late: more than 6 months after the lease was entered into`
+        OTHERWISE `may terminate by written notice, and recover entry and fit-out costs`
+
+§§ `Money the landlord may ask for`
+
+DECLARE `Payment sought` IS ONE OF
+    `key-money`
+    `lease preparation expenses`
+    `preparation expenses for an amendment the tenant asked for`
+    `rent in advance`
+    `a security bond or guarantee`
+    `goodwill the landlord built, plant and fittings sold, or a franchise`
+
+-- s 14(1): a person must not, as lessor, "seek or accept the payment of key-money or lease preparation expenses in connection
+-- with the granting of a retail shop lease" (100 penalty units; recoverable as a debt, (2)). (3): it does not prevent rent in
+-- advance, a bond or guarantee, payment for goodwill attributable to the lessor's conduct of the business, for plant,
+-- equipment, fixtures or fittings sold, or for a franchise. (4): a reasonable sum for preparing an amendment the lessee
+-- requested, except to insert or vary the lessee, rent or term, to fix the lessor's own omission, or one requested before
+-- the lessee's disclosure statement. s 45 is to the same effect on renewal or extension (without goodwill or plant). (2026
+-- Act: s 14(4A) adds a new lease in place of an assignment.)
+@export Landlord's question: may I ask the tenant to pay this when granting the lease (s 14)?
+GIVEN `what is sought` IS A `Payment sought` @desc What the payment is for
+      `the amendment only changes the tenant, rent or term, fixes our omission, or came before the lessee's statement` IS A BOOLEAN @desc For an amendment the tenant asked for: does it only insert or vary the tenant, rent or term, fix your own omission, or was it asked for before the tenant's disclosure statement?
+GIVETH A BOOLEAN
+DECIDE `may I ask for this payment` `what is sought` `the amendment only changes the tenant, rent or term, fixes our omission, or came before the lessee's statement` IF
+    CONSIDER `what is sought`
+    WHEN `key-money` THEN FALSE
+    WHEN `lease preparation expenses` THEN FALSE
+    WHEN `preparation expenses for an amendment the tenant asked for` THEN NOT `the amendment only changes the tenant, rent or term, fixes our omission, or came before the lessee's statement`
+    WHEN `rent in advance` THEN TRUE
+    WHEN `a security bond or guarantee` THEN TRUE
+    WHEN `goodwill the landlord built, plant and fittings sold, or a franchise` THEN TRUE
+
+§§ `Registration, bonds and bank guarantees`
+
+DECLARE `Registration` HAS
+    `must be registered` IS A BOOLEAN
+    `lodge for registration by` IS A MAYBE DATE
+
+-- s 16(1): "If a retail shop lease is for a term of more than 3 years or if the parties ... have agreed that the lease is to
+-- be registered, the lessor must lodge the lease for registration ... within 3 months after the lease is returned to the
+-- lessor or the lessor's lawyer or agent following its execution by the lessee" (extended for consent and titles office
+-- delays, (2), an input not modelled); (3): the term includes options. (2026 Act: s 16(2) replaced.)
+@export Landlord's question: must the lease be registered, and by when (s 16)?
+GIVEN `term in months including tenant's options` IS A NUMBER @desc The term in months, including any extension or renewal at the tenant's option
+      `the parties agreed to register it` IS A BOOLEAN @desc Did the parties agree the lease is to be registered?
+      `the day the signed lease came back` IS A DATE @desc The day the lease, signed by the tenant, was returned to you or your lawyer or agent
+GIVETH A `Registration`
+`my registration duty` `term in months including tenant's options` `the parties agreed to register it` `the day the signed lease came back` MEANS
+    `Registration` WITH
+        `must be registered` IS `must`
+        `lodge for registration by` IS IF `must` THEN JUST (`the same day` 3 `months from` `the day the signed lease came back`) ELSE NOTHING
+    WHERE
+        `must` MEANS `term in months including tenant's options` GREATER THAN 36 OR `the parties agreed to register it`
+
+-- s 16C(2): the lessor must deposit the bond with the Secretary "not later than 20 business days ... after -- (a) the date of
+-- receipt of the security bond, or (b) the date on which the lease became ... binding on the parties, whichever is the later".
+@export Landlord's question: by when must I lodge the tenant's security bond (s 16C(2))?
+GIVEN `the day the bond was received` IS A DATE @desc The day you (or your agent) received the security bond
+      `the day the lease became binding` IS A DATE @desc The day the lease became binding on the parties
+      holidays IS A LIST OF DATE @desc Public and bank holidays throughout NSW
+GIVETH A DATE
+`the last day to lodge the bond` `the day the bond was received` `the day the lease became binding` holidays MEANS
+    `the business day` 20 `after` `the later` `given` holidays
+    WHERE
+        `the later` MEANS IF `the day the bond was received` GREATER THAN `the day the lease became binding` THEN `the day the bond was received` ELSE `the day the lease became binding`
+
+-- s 16BA(1): the lessor "must return the original bank guarantee ... within 2 months (the maximum return period) after the
+-- lessee completes performance of the obligations under the lease"; (2) not if it has expired or been cancelled; (3) the
+-- period does not run while the lessor's entitlement is the subject of pending proceedings (days paused are an input).
+@export Tenant's question: by when must the landlord return my bank guarantee (s 16BA)?
+GIVEN `the day I completed my obligations` IS A DATE @desc The day you completed performance of your obligations under the lease
+      `days of pending proceedings` IS A NUMBER @desc Days during which the landlord's entitlement to the guarantee was the subject of pending court or Tribunal proceedings
+      `it expired or was cancelled` IS A BOOLEAN @desc Has the guarantee expired or been cancelled?
+GIVETH A MAYBE DATE
+`the last day to return my bank guarantee` `the day I completed my obligations` `days of pending proceedings` `it expired or was cancelled` MEANS
+    IF `it expired or was cancelled` THEN NOTHING
+    ELSE JUST ((`the same day` 2 `months from` `the day I completed my obligations`) PLUS `days of pending proceedings`)
+
+§§ `Rent`
+
+-- s 18(2): a lease "must not provide for a change to base rent less than 12 months after the lease is entered into and must
+-- not provide for a change to that rent less than 12 months after any previous change", except "a change to base rent by a
+-- specified amount or specified percentage". (3): void if it reserves to one party a choice of method or whether to apply it,
+-- or takes the higher of 2 or more methods ("ratchet"); (4): if the change could decrease the rent (such as market rent),
+-- void to the extent it prevents or limits a decrease.
+@export Landlord's question: is this rent review provision valid (s 18)?
+GIVEN `a fixed amount or percentage change` IS A BOOLEAN @desc Is the change by a specified amount or specified percentage?
+      `months since entry or the last change` IS A NUMBER @desc Months between the change and the lease being entered into, or the previous change
+      `one party chooses the method or whether to apply it` IS A BOOLEAN @desc Does the clause leave one party to choose the method, or whether to apply it, on a review?
+      `the higher of two or more methods` IS A BOOLEAN @desc Does the clause take whichever of two or more methods gives the higher rent?
+      `it could decrease but a decrease is blocked or capped` IS A BOOLEAN @desc For a review that could decrease the rent (such as to market): does the clause prevent or limit the decrease?
+GIVETH A BOOLEAN
+DECIDE `is the rent review valid` `a fixed amount or percentage change` `months since entry or the last change` `one party chooses the method or whether to apply it` `the higher of two or more methods` `it could decrease but a decrease is blocked or capped` IF
+        (`a fixed amount or percentage change` OR `months since entry or the last change` AT LEAST 12)
+    AND NOT `one party chooses the method or whether to apply it`
+    AND NOT `the higher of two or more methods`
+    AND NOT `it could decrease but a decrease is blocked or capped`
+
+DECLARE `Early market rent window` HAS
+    `request from` IS A DATE
+    `request until` IS A DATE
+
+-- s 32(1)(a): where a lease gives an option at current market rent, the lessee may request a determination "at any time within
+-- the period that begins 6 months before and ends 3 months before the last day on which the option may be exercised"; (2) for
+-- a term of 12 months or less, "3 months and 30 days respectively".
+@export Tenant's question: when can I ask for market rent to be fixed before exercising my option (s 32)?
+GIVEN `the last day to exercise the option` IS A DATE @desc The last day on which the option may be exercised under the lease
+      `term in months` IS A NUMBER @desc The term of the lease in months
+GIVETH AN `Early market rent window`
+`my early market rent window` `the last day to exercise the option` `term in months` MEANS
+    IF `term in months` AT MOST 12
+    THEN `Early market rent window` WITH
+        `request from` IS `the same day` (0 MINUS 3) `months from` `the last day to exercise the option`
+        `request until` IS `the last day to exercise the option` MINUS 30
+    ELSE `Early market rent window` WITH
+        `request from` IS `the same day` (0 MINUS 6) `months from` `the last day to exercise the option`
+        `request until` IS `the same day` (0 MINUS 3) `months from` `the last day to exercise the option`
+
+§§ `Relocation and demolition`
+
+DECLARE `Relocation dates` HAS
+    `the earliest relocation` IS A DATE
+    `tenant may terminate until` IS A DATE
+    `if the tenant terminates, the lease ends on` IS A DATE
+
+-- s 34A(b): no relocation unless "the lessor has given the lessee at least 3 months written notice of relocation"; (d): the
+-- lessee "may terminate the lease within 1 month after the relocation notice is given ..., in which case the lease is
+-- terminated 3 months after the relocation notice was given unless the parties agree" otherwise. (2026 Act: rent for the
+-- alternative shop, s 34A(c1).)
+@export Tenant's question: after a relocation notice, by when can I terminate and when would the lease end (s 34A)?
+GIVEN `the day the relocation notice was given` IS A DATE @desc The day the relocation notice was given
+GIVETH A `Relocation dates`
+`my relocation dates` `the day the relocation notice was given` MEANS
+    `Relocation dates` WITH
+        `the earliest relocation` IS `three months on`
+        `tenant may terminate until` IS `the same day` 1 `months from` `the day the relocation notice was given`
+        `if the tenant terminates, the lease ends on` IS `three months on`
+    WHERE
+        `three months on` MEANS `the same day` 3 `months from` `the day the relocation notice was given`
+
+DECLARE `Demolition dates` HAS
+    `landlord must give notice by` IS A DATE
+    `tenant may give 7 days' notice from` IS A DATE
+    `tenant's notice must be given by` IS A DATE
+
+-- s 35(1)(b): the lessor cannot terminate for demolition "without at least 6 months written notice"; (c) the lessee "may
+-- terminate the lease by giving the lessor not less than 7 days written notice of termination at any time within 6 months
+-- before the termination date notified by the lessor"; (2) 3 months for a lease of 12 months or less. Read (fork F2): the
+-- lessee's notice may be given from the same day six months before the notified date, and at least 7 days before it ends.
+@export Party's question: for a demolition termination date, when must notice be given (s 35)?
+GIVEN `the termination date` IS A DATE @desc The termination date the landlord gives (or proposes)
+      `term in months` IS A NUMBER @desc The term of the lease in months
+GIVETH A `Demolition dates`
+`my demolition dates` `the termination date` `term in months` MEANS
+    `Demolition dates` WITH
+        `landlord must give notice by` IS `start`
+        `tenant may give 7 days' notice from` IS `start`
+        `tenant's notice must be given by` IS `the termination date` MINUS 7
+    WHERE
+        `months` MEANS IF `term in months` AT MOST 12 THEN 3 ELSE 6
+        `start` MEANS `the same day` (0 MINUS `months`) `months from` `the termination date`
+
+§§ `Assignment`
+
+-- s 39(1): the lessor may withhold consent to assignment only "(a) if the proposed assignee proposes to change the use ...,
+-- (b) if the proposed assignee has financial resources or retailing skills that are inferior to those of the proposed
+-- assignor, (c) if the lessee has not complied with section 41", (d) under s 80E, or (e) for a lease awarded by public tender
+-- whose criteria the assignee fails.
+@export Landlord's question: may I withhold consent to this assignment (s 39(1))?
+GIVEN `the assignee will change the use` IS A BOOLEAN @desc Does the proposed assignee propose to change the use of the shop?
+      `the assignee is weaker in money or retail skill` IS A BOOLEAN @desc Are the assignee's financial resources or retailing skills inferior to the tenant's?
+      `the tenant has not followed s 41` IS A BOOLEAN @desc Has the tenant not complied with the s 41 procedure?
+      `another listed ground` IS A BOOLEAN @desc Does s 80E apply, or does an assignee of a publicly tendered lease fail the tender criteria?
+GIVETH A BOOLEAN
+DECIDE `may I withhold consent to assignment` `the assignee will change the use` `the assignee is weaker in money or retail skill` `the tenant has not followed s 41` `another listed ground` IF
+    `the assignee will change the use` OR `the assignee is weaker in money or retail skill` OR `the tenant has not followed s 41` OR `another listed ground`
+
+-- s 41(g): "The lessor has 28 days (the decision period) to decide ... The decision period starts from when the request for
+-- consent was made by the lessee or from when the lessee has complied with the requirements of this section (whichever is
+-- later)"; (h): consent is taken to be given if the lessee has complied and the lessor has not given written notice within
+-- the decision period.
+@export Tenant's question: by when must the landlord decide on my assignment request, after which consent is taken as given (s 41(g), (h))?
+GIVEN `the day I asked for consent` IS A DATE @desc The day you made the written request for consent
+      `the day I completed the s 41 steps` IS A DATE @desc The day you finished giving the information and updated disclosure statement s 41 requires
+GIVETH A DATE
+`the end of the decision period` `the day I asked for consent` `the day I completed the s 41 steps` MEANS
+    `the later` PLUS 28
+    WHERE
+        `the later` MEANS IF `the day I asked for consent` GREATER THAN `the day I completed the s 41 steps` THEN `the day I asked for consent` ELSE `the day I completed the s 41 steps`
+
+§§ `The end of the lease`
+
+DECLARE `End of lease notice` HAS
+    `section 44 applies` IS A BOOLEAN
+    `give notice from` IS A MAYBE DATE
+    `give notice by` IS A MAYBE DATE
+
+-- s 44(1): "Not less than 6 months and not more than 12 months before the expiry of a lease, the lessor must by written
+-- notification" offer a renewal or extension on stated terms or say it will not; (2) an offer stays open 1 month; (3) if not
+-- given, the lessee may ask before expiry for the term to run until 6 months after the notice is given; (5) not for a lease
+-- with an option to renew or extend, or an agreement to renew; (6) 6 months and 3 months for a lease of 12 months or less.
+-- (2026 Act: s 44(5) omitted and "expiry" defined, so leases with options are covered at the end of the last option.)
+@export Landlord's question: when must I tell the tenant whether I will offer a renewal (s 44)?
+GIVEN `the day the lease expires` IS A DATE @desc The day the lease expires
+      `term in months` IS A NUMBER @desc The term of the lease in months
+      `there is an option or agreement to renew` IS A BOOLEAN @desc Does the lease contain an option to renew or extend, or is there an agreement to renew or extend?
+GIVETH AN `End of lease notice`
+`my end of lease notice` `the day the lease expires` `term in months` `there is an option or agreement to renew` MEANS
+    IF `there is an option or agreement to renew`
+    THEN `End of lease notice` WITH `section 44 applies` IS FALSE, `give notice from` IS NOTHING, `give notice by` IS NOTHING
+    ELSE `End of lease notice` WITH
+        `section 44 applies` IS TRUE
+        `give notice from` IS JUST (`the same day` (0 MINUS `longer`) `months from` `the day the lease expires`)
+        `give notice by` IS JUST (`the same day` (0 MINUS `shorter`) `months from` `the day the lease expires`)
+    WHERE
+        `longer` MEANS IF `term in months` AT MOST 12 THEN 6 ELSE 12
+        `shorter` MEANS IF `term in months` AT MOST 12 THEN 3 ELSE 6
+
+-- s 44(3): where the lessor did not notify, and the lessee asked in writing before expiry, "the term of the lease is
+-- extended until the end of 6 months after the lessor gives the notification".
+@export Tenant's question: if the landlord gave the s 44 notice late, to when does my lease run (s 44(3))?
+GIVEN `the day the landlord finally gave notice` IS A DATE @desc The day the landlord gave the s 44 notice
+      `I asked for the extension before expiry` IS A BOOLEAN @desc Did you ask in writing for the extension before the lease would otherwise have expired?
+      `the day the lease would have expired` IS A DATE @desc The day the lease would otherwise have expired
+GIVETH A DATE
+`my extended expiry` `the day the landlord finally gave notice` `I asked for the extension before expiry` `the day the lease would have expired` MEANS
+    IF `I asked for the extension before expiry`
+    THEN `the same day` 6 `months from` `the day the landlord finally gave notice`
+    ELSE `the day the lease would have expired`
