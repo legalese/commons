@@ -17,11 +17,13 @@ Our review of 2026-12-22 changed that to the date of the decision, on the text d
 The contributor pointed out Law No. 7550.
 This is corrected here.
 It now asks for both dates ("Which date fixes the monetary limit").
+The contributor also pointed out, in the same comment (their point 3), that the Constitutional Court annulled the first sentence of Art. 45(6) from 26 June 2025 insofar as it barred cassation against a regional court decision that grants an istinaf appeal in whole or in part, and that the encoding, which did not model the period from then to 31 July 2026, answered a non-monetary decision of 1 April 2026 on removal and redecision `cassation barred (BIM decision is final)`.
+That answer is corrected from the footnote and the amendment table of the official consolidated text, which say less than the contributor does: the sentence no longer makes such a decision final, and no conditions for cassation are given ("The annulment of the first sentence of Art. 45(6)").
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 ## Scope
 
-Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
+Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run; and that a regional court decision that accepts the istinaf application, given from 26 June 2025 under the earlier Art. 46, is no longer final under the first sentence of Art. 45(6), which is answered as depending on conditions that the sources we read do not give.
 Four points where the words allow two readings are answered on both (F1, F2, F4, F5); one (F3, a dispute with no money value) is answered on the contributor's reading, with the other reading recorded in this file; the seat's description of the input states the default as an assumption and points here.
 The monetary limits of Articles 45 and 46 are inputs, except that the base figures of Law No. 7524 are used for a date from 2 August to 31 December 2024; the date that fixes the limit is the date of the decision for a decision given before 4 June 2025 and the date the suit was filed for a suit filed on or after it, and a suit filed before that day and decided on or after it is answered on both readings (see "Which date fixes the monetary limit").
 Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the urgent procedure (Art. 20/A(1)), the court's own timetable (Art. 20/A(2)(c)-(f), (h)-(j)), the content of regional court decisions (Art. 45(2)-(7)), the subjects listed in Art. 46(1)(d)-(n) (one input), the seven-day cassation of Art. 45(2) (it depends on Art. 48, which is not deposited), the monetary limits for a date outside 2 August to 31 December 2024 (they are inputs, or the answer says that the limit is needed or that the period is not covered), the hearing question of Art. 17 (Additional Art. 1(2) fixes its limit by the date of the suit; Art. 17 is not deposited), the last sentence of Additional Art. 1(2) as Law No. 7524 Art. 54 wrote it (a later rise is not applied to a case looked at again after removal or reversal; whether Law No. 7550 kept it is not known to this encoding), and Articles 8 and 27, which are not deposited.
@@ -105,9 +107,10 @@ Line numbers are those of the files as deposited.
 | 45(2), sentences 1-2 | Istinaf follows the forms and procedures of cassation; files are sent to the regional court whatever the petition asks | out-of-scope | Court procedure |
 | 45(2), sentence 3 | Seven days to apply for cassation against decisions the regional court gives under Art. 48(7) | deferred | Art. 48 is not deposited, so when it applies is not known; no answer carries the seven days |
 | 45(3) | The regional court's three ways of dismissing the istinaf | out-of-scope | What the court decides, not whether the claimant may apply |
-| 45(4) | If the decision is unlawful the regional court removes it and decides again | inert | Its event is the input `is BIM removal and redecision`, which the cassation answers read |
-| 45(5), (a)-(g) | Seven cases in which the regional court removes the decision and sends the file back, finally | out-of-scope | Such a decision is not a redecision, so with that input FALSE the cassation answer is that it is final; the cases themselves are not tested |
-| 45(6) | Regional court decisions not open to cassation under Art. 46 are final; they go back to the first-instance court, which serves them within seven days | out-of-scope | The finality is in the `cassation barred` answers; the seven days are the court's |
+| 45(4) | If the decision is unlawful the regional court removes it and decides again | inert | Its event is the input `is BIM removal and redecision`, which the cassation answers read; it also counts as an acceptance of the istinaf application for the annulment of the first sentence of Art. 45(6) |
+| 45(5), (a)-(g) | Seven cases in which the regional court removes the decision and sends the file back, finally | out-of-scope | Such a decision is not a redecision, so with that input and `istinaf accepted in whole or in part` both FALSE the cassation answer is that it is final; whether the annulment of the first sentence of Art. 45(6) reaches it is not decided here; the cases themselves are not tested |
+| 45(6), sentence 1 | Regional court decisions not open to cassation under Art. 46 are final | encoded | The finality is in the `cassation barred` answers, except for a decision that accepts the istinaf application and was given from 26 June 2025 under the earlier Art. 46, which the Constitutional Court's annulment of this sentence reaches; that answer is `answer depends on whether cassation lies after the annulment of the first sentence of Art. 45(6)` ("The annulment of the first sentence of Art. 45(6)") |
+| 45(6), sentence 2 | These decisions go back to the first-instance court, which serves them within seven days | out-of-scope | The seven days are the court's |
 | 45(7) | A judge who took part cannot sit on the istinaf | out-of-scope | Court composition |
 | 45(8) | No istinaf in the urgent procedure | encoded | `istinaf barred in Article 20/A urgent procedure` |
 
@@ -245,13 +248,44 @@ Decided by Claude 2026-12-22, pending Meng's review: that a suit filed on or aft
 - Hold: Law No. 7550 is not deposited, and the deposit does not hold the consolidated text of Additional Art. 1 as Law No. 7550 changed it (the deposit is the consolidated articles in scope, retrieved 2026-12-20, and Additional Art. 1 is not among them). Whether Additional Art. 1(2) has been changed again since 4 June 2025 is not known to this encoding. A date after 31 December 2024 is answered `monetary limit needed` unless the caller enters the limit.
 - Before this change the encoding told people that the date of the decision fixes the limit; since Law No. 7550 Art. 7 (in force 4 June 2025) that is wrong for a suit filed on or after that date ("Changes made on review", items 10 and 18).
 
+## The annulment of the first sentence of Art. 45(6)
+
+Source: the footnote on Art. 45(6) and the amendment table of the official consolidated text of Law No. 2577 on mevzuat.gov.tr, read by us on 2026-12-22.
+Neither is deposited.
+The Constitutional Court's decision itself has not been read, and a reading will be made when a source for it is available.
+What they say, in our words: the Constitutional Court's decision of 27/3/2025, E. 2024/189, K. 2025/83, annulled the first sentence of Art. 45(6) as to the case where the istinaf application is accepted in whole or in part; the table gives 26/6/2025 as the date the change took effect.
+The table gives 31/7/2026 for Law No. 7589 and the new Art. 46(2), and Temp. Art. 1(3) of Law No. 7589 (deposited, `tr-2577-historical-tr.txt` line 71) applies the changes to Art. 46 to regional court decisions given after that day.
+The deposited first sentence reads as it did before (lines 137-138 of `tr-2577-tr.txt`): it makes final a regional court decision that Art. 46 does not open to cassation.
+Neither the footnote nor the table says whether, or on what conditions, cassation lies against a decision that the annulled sentence no longer makes final.
+The contributor cites a decision of a Council of State board of 22 April 2026 as having applied the annulment directly; we could not find it, and no rule, test or answer cites it.
+
+What the encoding does, and decided by Claude 2026-12-22, pending Meng's review:
+
+| Regional court decision | Cassation answer |
+|---|---|
+| Given before 26 June 2025 | As before: final on the deposited sentence unless Art. 46 opens it |
+| Given from 26 June 2025 to 30 July 2026, accepts the istinaf application, and no arm of Art. 46 opens cassation or asks for a limit | `answer depends on whether cassation lies after the annulment of the first sentence of Art. 45(6)`, with a text that says what it depends on |
+| Given on 31 July 2026 | The two readings of fork F2: the new Art. 46(2) on one, and on the other the earlier Art. 46 with the annulment in effect, which is the answer above |
+| Given from 1 August 2026 | The new Art. 46(2) governs; the annulment is not applied |
+| Does not accept the istinaf application | As before |
+
+- Input: the seat has one more input, `istinaf accepted in whole or in part`, after `BIM removal and redecision`, in the words of the footnote; a removal and redecision counts as an acceptance even where it is FALSE, because Art. 45(4) has the court remove the first-instance judgment "kabulü ile" (with the acceptance of the istinaf application), and so that no pair of inputs can contradict itself and silently give the older answer.
+- The date that decides is the date of the decision: the table gives the date the change took effect and, as we read it, says nothing about a decision given earlier and not yet final; a decision given before 26 June 2025 is answered as before.
+- The answer carries no number of days: the footnote gives no period for cassation after the annulment.
+- The arm comes after every arm that opens cassation (Art. 46(1), the former Art. 46(1)(c), Art. 20/A(2)(g)) or asks for a limit, because those answers do not rest on the annulled sentence; so a value of 270,001 TL after removal and redecision is still answered under the former Art. 46(1)(c), and 270,000 TL is answered that it depends.
+- A removal of the judgment with the file sent back under Art. 45(5) is final in its own words (lines 131-132), and whether the annulment reaches it is not decided here; the input's description tells the caller to enter FALSE for it.
+- After the window: a decision given on or after 1 August 2026 that accepts the application without removal and redecision is answered as before (final); that is the edge of what is encoded, and not a statement of what the law says after that date, which the table, as we read it, does not end.
+- 31 July 2026 on the earlier-text reading now gives the answer above where it gave `cassation barred`; one expected value of `tr-2577-tests-limit-date.l4` changed with it (the 400,000 TL decision of 31 July 2026 with the limits of the decision date, whose second reading was `cassation barred (BIM decision is final)`); no other expected value of the three earlier test files changed.
+- Not encoded: the conditions of cassation after the annulment, the reasoning of the decision, and any later decision of the Constitutional Court or the Council of State on it.
+- The tests are in `tr-2577-tests-annulment.l4` (25 assertions, both sides of 26 June 2025 and of 31 July 2026).
+
 ## Open questions
 
 - Q1. A claimant who receives a non-final reply and treats it as a refusal ("isteminin reddi sayarak dava açabileceği gibi") and sues at once: the text does not say whether the suit period counts from the reply or from the end of the thirty days. The encoding gives `non-final reply received: claimant may sue now or wait up to statutory cap` and no number of days.
 - Q2. Art. 10(2), sentence 6 names two cases for the sixty days from a late reply: no suit was filed, or the suit was dismissed as out of time. The encoding's flag is `prior merits judgment already entered`. A suit dismissed on another ground is neither case in the text and is not one the flag describes.
 - Q3. Art. 20/A(2)(a) sets the urgent procedure's period at thirty days; the encoding lets it override a period that a special law sets. The text of Art. 7(1) gives way to a special law; whether Art. 20/A(2)(a) does is not settled by the deposit.
 - Q4. Both an Article 10 application and an Article 11 petition: the order of events is not encoded, so the answer is `no filing verdict` with its reason, and not a number of days.
-- Q5. No Constitutional Court decision is deposited for Art. 45 and none was checked; whether the text has been cancelled or its application stayed is not known to this encoding.
+- Q5. No Constitutional Court decision is deposited for Art. 45 or 46. The annulment of the first sentence of Art. 45(6) is encoded from the footnote and table of the official consolidated text ("The annulment of the first sentence of Art. 45(6)"); no other decision was checked, and whether any other text has been cancelled or its application stayed is not known to this encoding.
 - Q6. Additional Art. 1 is deposited only as Law No. 7524 Art. 54 wrote it; Law No. 7550 Art. 7, which replaced paragraph 2 from 4 June 2025, and the text in force today are not deposited, and whether anything has changed it since is not known (see "Which date fixes the monetary limit").
 - Q7. Which article of Law No. 7589 holds its Temp. Art. 1, and so when Temp. Art. 1(3) came into force (see F2).
 - Q8. Whether Additional Art. 1(2), as Law No. 7550 Art. 7 wrote it, reaches a suit filed before 4 June 2025 and decided on or after it (see F5).
@@ -259,7 +293,7 @@ Decided by Claude 2026-12-22, pending Meng's review: that a suit filed on or aft
 ## Seat
 
 `tr-2577-seat.l4` (a citizen or taxpayer challenging an administrative act or court decision).
-It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates.
+It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates, and whether the regional court accepted the istinaf application in whole or in part (the annulment of the first sentence of Art. 45(6)).
 `first-instance filing` is the one answer on whether the suit is in time; `article 10 silence` and `article 11 tolling` give the detail.
 
 ## Changes made on review (2026-12-22)
@@ -349,12 +383,12 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
 
 ## Checks
 
-- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 6 modules, 0 errors, 244 assertions satisfied (49 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
+- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 7 modules, 0 errors, 269 assertions satisfied (25 in `tr-2577-tests-annulment.l4`, 49 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
 - `check.sh` with the unmerged build of the next unstable against main: the same counts; exit 0.
 - The contributor's commit had 22 assertions satisfied and nothing else, on all three builds.
-- The answers of the 173 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
-- Each of the six files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 49, 173 and 22 satisfied in the three files of tests.
-- `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 102 src: lines, 21 runs, 7 locators, 0 problems.
+- The answers of the 173 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since (the annulment changed none of those 173).
+- Each of the seven files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 25, 49, 173 and 22 satisfied in the four files of tests.
+- `srcrefs.py check`, `check --refs` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 109 src: lines, 23 runs, 7 locators, 0 problems.
 - Not checked: Windows; `l4` builds other than the three above; the behaviour of `add months` on month-end dates; that the deposited text is the text in force today.
 
 ## Before trusting this encoding
