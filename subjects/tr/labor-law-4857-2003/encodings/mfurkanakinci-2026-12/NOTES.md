@@ -176,7 +176,7 @@ Each is checked against the deposit lines named.
    Asserted in `tr-4857-tests-review.l4`.
 2. **Article 41 uses three different phrases for hours:** "fazla çalışma" (work above 45 hours, +50%; lines 125-126, 130-131), "fazla sürelerle çalışma" (between a shorter contract and 45, +25%; lines 132-136) and "fazla saatlerle çalışmak" (the hours for which consent is required; line 144).
    Which of them the ban of 41(6) reaches is Fork F4.
-   `tr-4857-tests.l4` asserts the ban only at 50 hours on a 45-hour contract, where both readings agree; `tr-4857-tests-review.l4` asserts a 40-hour contract at 44, 45, 46 and 50 hours on both readings, and a 45-hour contract at 46.
+   `tr-4857-tests.l4` asserts the ban only at 50 hours on a 45-hour contract, where both readings agree; `tr-4857-tests-review.l4` asserts a 40-hour contract at 44, 45, 46 and 50 hours on both readings (and at 47 on the other reading, with and without consent), and a 45-hour contract at 46.
 3. **The underground-mining rules came in three steps.**
    The seniority waiver (Art. 2), the ban on overtime outside Arts. 42-43 (Art. 4, the ninth paragraph) and the 4 extra leave days (Art. 5) took effect on publication, 2014-09-11 (Law 6552 Art. 145(g); `tr-4857-historical-tr.txt` lines 3, 48-49); the +100% premium above 36 hours (Art. 4, the tenth paragraph) took effect on 2015-01-01 (Art. 145(a), lines 30-33); and the threshold became 37.5 hours on the publication of Law 6645, 2015-04-23 (its Art. 34, lines 56-58, which falls under Art. 88(e), lines 103-104, and the date at line 53).
    `tr-4857-tests.l4` asserts the seniority waiver and the leave days on 2014-09-10 and 2014-09-11, the premium on 2015-01-01, and the threshold on 2015-04-22 and 2015-04-23; it asserts the overtime ban on 2014-09-11 and 2014-12-31 but not on 2014-09-10, so the day before the ban is not tested.
@@ -231,7 +231,7 @@ Each is checked against the deposit lines named.
   On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the flag `consent missing` for those 5 hours (Art. 41(7), see F5) and the wording of the default reading.
   At exactly 45 hours, with no consent, the answer is `employee consent required for Article 41 overtime` OF 5, 0, TRUE; at 46 and 47 hours it is the constructor above with the flag TRUE, and with consent the flag is FALSE.
   Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
-  `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract and at 46 hours on a 45-hour contract.
+  `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract, the other reading also at 47 hours and with and without consent, and both readings at 46 hours on a 45-hour contract.
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
   The reading itself is not decided.
 
@@ -335,7 +335,7 @@ Each is checked against the deposit lines named.
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 126 assertions satisfied (50 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 131 assertions satisfied (55 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
 - `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
