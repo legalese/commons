@@ -26,7 +26,7 @@ New rulings below read "decided by Claude 2026-12-22, pending Meng's review".
 
 **Encoded:** the paragraphs that the coverage table marks `encoded`.
 That is Article 28(2) to (10) as the conditions of the old-age pension of an insured person first insured under this Law (the age limits and their 2036-2048 phase-in, the day counts, the disability, work-capacity-loss, mining and early-ageing routes, the credit of the woman with a severely disabled child, the written claim and the self-employed insured's debt), and Temporary Article 95(1) (the age waiver of Law No. 7438).
-A person who was not first insured under this Law is answered "not covered".
+For a person who was not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided", and a grant under paragraph 4, 5 or 7 is kept with the reading named (R3, F8).
 No benefit amount is computed.
 
 **Not encoded:** the lump-sum payment of Article 28(1)(b); the control examination and the regulation named in Article 28(5) and (11); the paragraph of Temporary Article 95 that the deposit marks repealed; the provisions that govern an insured person first insured under an earlier regime; the provisions that the review found and that are not in the deposit (see Open questions); and every article of the Law other than the two deposited.
@@ -51,18 +51,18 @@ Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and 
 |---|---|---|---|
 | 28(1)(a) | 6-7 | inert | The list of rights names the old-age pension (`yaşlılık aylığı`), whose conditions are in paragraphs 2 to 10; there is nothing to compute in the line itself. |
 | 28(1)(b) | 8 | out-of-scope | The lump-sum payment (`toptan ödeme`): the deposit says only that it is a right and holds no condition for it, so there is nothing to compute from the deposit. |
-| 28(2), opening words | 9-10 | encoded | "İlk defa bu Kanuna göre sigortalı sayılanlara": the input `first insured under this Law`; for anyone else the answer is "not covered" (R3, R4). TRUE with a first insured date before 2006-05-31, the day the Law was accepted (line 2), is refused as invalid input (R4). |
+| 28(2), opening words | 9-10 | encoded | "İlk defa bu Kanuna göre sigortalı sayılanlara": the input `first insured under this Law`; for anyone else an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, R4). TRUE with a first insured date before 2006-05-31, the day the Law was accepted (line 2), is refused as invalid input (R4). |
 | 28(2)(a) | 11-14 | encoded | 58 (woman) or 60 (man) completed, and 9,000 days; 7,200 days for a person insured under Article 4(1)(a). The age is counted from the date of birth on the claim date (R1, R2). |
 | 28(2)(b) | 15-24 | encoded | The seven age bands by the date the days of (a) were completed, and the last sentence that the limits of that date apply. The date is an input; F2 is about which days. |
-| 28(3) | 25-27 | encoded | The age limits of paragraph 2 plus three years, never above 65, with 5,400 days. Fork F2. |
-| 28(4) | 28-32 | encoded | Two conditions on the person, then 15 years insured and 3,960 days, no age. The two conditions: an illness or disability, before first working, of the degree that Article 25(2) counts as invalid; and, for that reason, unable to draw the invalidity pension ("ve bu nedenle malûllük aylığından yararlanamayan", lines 29-30). Article 25 is not deposited, so both are one yes or no input, `pre-entry severe disability`, which the caller gives only if both hold (the contributor's input asked only for the first). |
+| 28(3) | 25-27 | encoded | The age limits of paragraph 2 plus three years, never above 65, with 5,400 days. It changes paragraph 2's limits, so it reaches the people paragraph 2 reaches (R3). Fork F2. |
+| 28(4) | 28-32 | encoded | Two conditions on the person, then 15 years insured and 3,960 days, no age. Kept for a person first insured before this Law, with the reading named (F8). The two conditions: an illness or disability, before first working, of the degree that Article 25(2) counts as invalid; and, for that reason, unable to draw the invalidity pension ("ve bu nedenle malûllük aylığından yararlanamayan", lines 29-30). Article 25 is not deposited, so both are one yes or no input, `pre-entry severe disability`, which the caller gives only if both hold (the contributor's input asked only for the first). |
 | 28(5), opening words | 33-35 | encoded | The percentage of loss of working capacity found by the Board is an input; the reports and the Board are not modelled. |
-| 28(5)(a) | 37-38 | encoded | 50% to 59%: 16 years insured and 4,320 days. |
-| 28(5)(b) | 39-40 | encoded | 40% to 49%: 18 years insured and 4,680 days. |
+| 28(5)(a) | 37-38 | encoded | 50% to 59%: 16 years insured and 4,320 days. Kept for a person first insured before this Law, with the reading named (F8). |
+| 28(5)(b) | 39-40 | encoded | 40% to 49%: 18 years insured and 4,680 days. Kept for a person first insured before this Law, with the reading named (F8). |
 | 28(5), closing words | 41-42 | encoded | The age conditions of paragraph 2(a) are not required on these two routes. |
 | 28(5), last sentence | 42-43 | out-of-scope | Control examination under Article 94, which is not deposited; no output depends on it. |
-| 28(6) | 44-46 | encoded | 20 years in underground mining work: the age of paragraph 2 is 50. The text changes the age only, so the days of paragraph 2 are still needed (the contributor's reading, and the review's). |
-| 28(7) | 47-48 | encoded | Age 55 and a finding of premature ageing, with "the other conditions except age". Fork F1: the answer names the reading. |
+| 28(6) | 44-46 | encoded | 20 years in underground mining work: the age of paragraph 2 is 50. The text changes the age only, so the days of paragraph 2 are still needed (the contributor's reading, and the review's). It changes paragraph 2's age, so it reaches the people paragraph 2 reaches (R3). |
+| 28(7) | 47-48 | encoded | Age 55 and a finding of premature ageing, with "the other conditions except age". Fork F1: the answer names the reading. Kept for a person first insured before this Law, with the reading named (F8). |
 | 28(8) | 49-53 | encoded | For the woman with a severely disabled child needing constant care: a quarter of the premium days after entry into force is added to the days and taken off the age limits. Forks F3, F4, F7. |
 | 28(9) | 54-59 | encoded | The written claim after leaving work (4(1)(a)), after declaring whether activity stops (4(1)(b)), or after approval for retirement (4(1)(c)). One yes or no input stands for all three. |
 | 28(10) | 60-63 | encoded | The self-employed insured (4(1)(b)) must owe no premium debt, health premium included, on the date of the written claim. The bar is theirs alone. |
@@ -106,7 +106,8 @@ Before 1/1/2036 the limits are 58 and 60 (line 11).
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
-Where the two readings give a different answer, the answer or the description of the input names the reading.
+Where the two readings give a different answer, the answer or the description of the input names the reading: F1, F2 and F8 in the answer (only where the readings give a different verdict), F2 and F4 also in the description of their input.
+F3, F5, F6 and F7 are recorded here only.
 
 **F1 — Article 28(7): which are "the other conditions" (the answer names the reading).**
 Text: "55 yaşını dolduran ve erken yaşlanmış olduğu tespit edilen sigortalılar, yaş dışındaki diğer şartları taşımaları halinde yaşlılık aylığından yararlanırlar" (lines 47-48): those who have completed 55 and are found prematurely aged benefit if they meet the other conditions except age.
@@ -161,11 +162,22 @@ Reading A (the contributor's, the default): off every limit the encoding tests, 
 Reading B: only the limits of paragraph 2 and, through it, paragraph 3.
 They differ for a miner or a person certified prematurely aged who is also a woman with the child.
 
+**F8 — Article 28(4), (5) and (7): do they reach a person first insured before this Law (the answer names the reading).**
+Text: paragraph 2 opens "İlk defa bu Kanuna göre sigortalı sayılanlara" (lines 9-10): to those first treated as insured under this Law.
+Paragraph 4 gives the pension to "sigortalılara" who were disabled before first working (lines 28-32), paragraph 5 to "sigortalılar" found to have lost 40% to 59% of working capacity (lines 33-42, which names paragraph 2(a) only to switch its age conditions off), paragraph 7 to "sigortalılar" who have completed 55 and are found prematurely aged (lines 47-48).
+Each has its own conditions; none says that it is for people first insured under this Law.
+Reading A (the contributor's, the default): paragraphs 4, 5 and 7 reach every insured person, whenever first insured.
+Reading B: the opening words of paragraph 2 govern the whole article; the deposit then says nothing of a person first insured earlier, and the answer for that person is "not decided".
+They differ for a person first insured before this Law who meets the conditions of paragraph 4, 5 or 7.
+For that person the answer is the constructor `eligible under a paragraph of Article 28 that may not reach a person first insured before this Law`: the paragraph applied (4, 5(a), 5(b) or 7, and for 7 the reading of F1), the reading applied, what it rests on and the other reading.
+For a person first insured under this Law the answer is the contributor's, unchanged.
+Paragraphs 3 and 6 are not part of this fork: their words change the age limit of paragraph 2 (lines 25-27 and 45-46), so they reach the people paragraph 2 reaches, and for others the answer is "not decided" (R3); that too is a reading, and the one the words support most closely.
+
 ## Decisions made on review
 
 - **R1 — the age is measured on the claim date** (the input `pension claim date`, which the seat already asked for), not on today's date and not on the date the days were completed. The text says "yaşını doldurmuş olmaları" (has completed the age, line 11) and does not say when. Decided by Claude 2026-12-22, pending Meng's review.
 - **R2 — the age is counted in 30-day months and a 360-day year.** Completed calendar months since the date of birth, times 30, plus the days since the last completed month (at most 29), over 360; the credit comes off in the same unit (F3). So a person is exactly 58 on the 58th birthday and the day before is short of it. A person born on 29 February reaches an age on 28 February of a year that has no 29 February (measured 2026-12-22: born 1980-02-29, 57.997 years on 2038-02-27 and exactly 58 on 2038-02-28); no deposited text says so. Decided by Claude 2026-12-22, pending Meng's review.
-- **R3 — "not covered" replaces every Article 28 answer** for a person not first insured under this Law, including the routes of paragraphs 4 to 7 and the procedural bars, because no deposited text says which of them reach such a person. The seat's own checks still come first (care-period days that are negative or exceed the total days, a claim date before the date of birth), but the checks inside the Article 28 assessment (negative insurance years or mining years, a work-capacity loss below 0 or over 100%) are skipped for this person: with a loss of 150% the answer is "not covered", not "invalid input" (measured on main 1.7.119, 2026-12-22). Decided by Claude 2026-12-22, pending Meng's review.
+- **R3 — for a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided"; a grant under paragraph 4, 5 or 7 stays, with the reading named (F8).** Paragraph 2 opens "İlk defa bu Kanuna göre sigortalı sayılanlara" (lines 9-10), and paragraphs 3 and 6 work by changing its age limit, so they reach the people it reaches. The deposit does not say what governs anyone else, so for them the seat gives neither a refusal nor a grant on paragraph 2, 3 or 6, and says that it is not decided. Paragraphs 4, 5 and 7 state their own conditions and do not mention first insurance, so the contributor's grants stay and the answer says what that reading rests on (F8). The seat's own invalid-input checks, the invalid-input check of the Article 28 assessment and the procedural bars of paragraphs 9 and 10 apply to everyone, so a loss of 150% is invalid input whoever the person is. A miner who is also certified prematurely aged has paragraph 6's answer in the rules, which comes first; for a person not first insured under this Law the wrapper gives paragraph 7's grant, which paragraph 7 gives on the contributor's reading. Decided by Claude 2026-12-22, pending Meng's review.
 - **R4 — the seat asks whether the person was first insured under this Law; it does not work it out from the date of first insurance.** The date from which this Law applies is not in the deposit (the only 2008 in it is in three amendment notes, lines 9, 49 and 54). The deposit does give the day the Law was accepted, 2006-05-31 (line 2), and nobody can have been first insured under a Law before it was accepted: TRUE with an earlier first insured date is refused as invalid input, and from that day on the caller's answer is taken as it is. That is a lower bound, not the date from which the Law applies, so the seat still accepts a TRUE with a date between the acceptance and that date. Decided by Claude 2026-12-22, pending Meng's review.
 - **R5 — the answers of F1 and F2 name the readings only where they differ.** A constructor that announced a fork where both readings give "eligible" would tell the person something that is not so. Decided by Claude 2026-12-22, pending Meng's review.
 
@@ -180,7 +192,7 @@ Each commit sits on top of the contributor's commit `d82f257cf`; the subjects ar
    Contributor's tests: the four seat calls got dates of birth that give exactly the ages 54, 54, 58 and 48 they had; no expected value changed.
 2. **answer "not covered" for a person who was not first insured under this Law (Article 28(2))**.
    Old: Article 28(2)-(3) was applied to everyone: a man of 60 with 7,000 days was "not yet eligible" (60, 7,200, 63) and a woman of 61 with 5,400 days "eligible under Article 28(3)".
-   New: a new input `first insured under this Law` (after `first insured date`); FALSE gives the new answer `not covered: ...` for every Article 28 answer.
+   New: a new input `first insured under this Law` (after `first insured date`); FALSE gives the new answer `not covered: ...` for every Article 28 answer (as committed; a later commit narrows it to `not decided: ...` for paragraphs 2, 3 and 6 and keeps the grants of paragraphs 4, 5 and 7: R3, F8).
    Contributor's tests: the four seat calls got the new argument (TRUE in three, FALSE in the EYT call); no expected value changed.
 3. **name the two readings of "the other conditions" in the answer of Article 28(7)**.
    Old: a certified person of 55 with 5,400 days up to 7,199 (8,999 for the self-employed and civil servants) got "eligible under Article 28(7) premature aging pathway (age 55, 5400 days)".
@@ -202,9 +214,9 @@ Each commit sits on top of the contributor's commit `d82f257cf`; the subjects ar
 
 For a Turkish social-security lawyer, in rough order of weight.
 
-1. **Provisions that are not in the deposit.** The review found a point about the conditions of some insured persons under a transitional provision of this Law that is not deposited here; it is not quoted, listed or encoded, and it is held until its text is deposited. Until then the answers for such persons may be incomplete or wrong in either direction. The encoding answers "not covered" for a person not first insured under this Law and gives its ordinary answer for everyone else.
+1. **Provisions that are not in the deposit.** The review found a point about the conditions of some insured persons under a transitional provision of this Law that is not deposited here; it is not quoted, listed or encoded, and it is held until its text is deposited. Until then the answers for such persons may be incomplete or wrong in either direction. For a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, F8); everyone else gets the ordinary answer.
 2. **Who is "first insured under this Law" (R4).** The answer depends on a yes or no that the caller gives. What would make it computable is the date from which this Law applies, which the deposit does not hold; it holds only the day of acceptance, 2006-05-31, which serves as a lower bound (R4).
-3. **F1 to F7 above.** In particular F1 (5,400 days from a circular that is not deposited, or the days of paragraph 2) and F2 (which days fix the age band of Article 28(3)).
+3. **F1 to F8 above.** In particular F1 (5,400 days from a circular that is not deposited, or the days of paragraph 2) and F2 (which days fix the age band of Article 28(3)).
 4. **The Temporary Article 6 notice (the contributor's).** For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers `out of scope: ... Temporary Article 6 graduated 4,600-5,300 day transitional schedule ...`. Neither the article nor those figures nor those dates are in the deposit; the notice is the contributor's and is kept. Whether the dates, in particular the first day, are right is not checked here.
 5. **The 29 February birth and the 30-day month (R2).** No deposited text says how a person born on 29 February reaches an age, or how many days a month has when a credit is taken off an age.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
