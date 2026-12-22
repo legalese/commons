@@ -64,7 +64,8 @@ Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with t
 ## Fork register
 
 Each fork: the reading taken (the contributor's, kept as the default), the other reading, the words that license each.
-Where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
+For F1 and F2, where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
+For F3 to F6 the answer does not name the reading: it is stated here and, where the `@desc` of the question mentions it, there.
 Nothing in the deposit settles any of these: no commentary and no decision is deposited.
 
 **F1. Does the court's finding under Article 31(4) reach a deaf-mute person through Article 33(1)?**
