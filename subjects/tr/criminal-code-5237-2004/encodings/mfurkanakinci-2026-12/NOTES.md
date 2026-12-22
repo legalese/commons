@@ -65,7 +65,7 @@ Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with t
 
 ## Fork register
 
-Each fork: the reading taken (the contributor's, kept as the default), the other reading, the words that license each.
+Each fork: the reading taken (the contributor's, kept as the default; in F6 their advice replaced it), the other reading, the words that license each.
 For F1, F2 and F6, where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
 For F3 to F5 the answer does not name the reading: it is stated here and, where the `@desc` of the question mentions it, there.
 Nothing in the deposit settles any of these: no commentary and no decision is deposited.
@@ -99,7 +99,7 @@ Under 12, security measures "uygulanabilir" (may be applied) and prosecution is 
 From 12 to 14 without the capacity finding, they "hükmolunur" (must be ordered, 31(2), line 12).
 The encoding answers both "no criminal liability: child-specific security measures only", which says neither "may" nor "must", and nothing about prosecution.
 What the answer therefore says: no criminal responsibility, with security measures as the other consequence, without saying whether they may or must be ordered.
-Not changed: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 30), and what an answer says to the person is a choice for the people who rule on the encoding.
+Not changed: a separate answer for each would change a constructor that the contributor's tests assert (`tr-5237-tests.l4`, lines 12, 13 and 31), and what an answer says to the person is a choice for the people who rule on the encoding.
 The answer for a 15 to 17-year-old under a finding was joined with the answer for an adult, and was split from it on 2026-12-22 (decision R5); the may/must join of this fork is not changed, for the reason above.
 
 **F4. One year is 365 days.**
@@ -107,7 +107,7 @@ Taken (default, the contributor's `isShortTerm`): a sentence of 365 days is "bir
 Other reading: a year counted by the calendar (366 days in a leap year) or by months, so that 366 days may be one year.
 The encoding cites Article 61(6) for the counting of days, months and years, but Article 61 is not deposited, so neither reading is supported by a deposited text.
 Answers differ for a sentence of exactly 366 days (and of days between, if the counting were by months); the answer does not name this reading.
-It is recorded here and in the tests (`tr-5237-tests-review.l4`, the 365 and 366 day tests, whose comments say so); it is not shown in the answer (the answer-naming shape of decision R3 was added for F1 and F2 only).
+It is recorded here and in the tests (`tr-5237-tests-review.l4`, the 365 and 366 day tests, whose comments say so); it is not shown in the answer (the answer-naming shape of decision R3 was added for F1, F2 and F6 only).
 
 **F5. The court's finding under Article 31(4), and the four matters (a)-(d), are one input.**
 Taken: the court's finding is a fact the person can state ("the court applied Article 31(4)").
@@ -118,14 +118,16 @@ The guide's rule that a judgment the law hands to someone else is an input appli
 **F6. Does Article 33(1) move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person?**
 Taken (default, since 2026-12-22): yes.
 Decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice (comment on pull request #124, 2026-12-22), citing the three Yargıtay decisions they name: 17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674; decisions not read by us.
-One other decision, 2. CD E. 2023/8192, K. 2025/1630, is paraphrased on a law-firm page as applying the shift to Art. 50(3); we have not read it, and as far as our source check of 2026-12-22 found, the page does not mention Art. 51 or "erteleme".
+One other decision, 2. CD E. 2023/8192, K. 2025/1630, is paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3); we have not read it, and as far as our source check of 2026-12-22 found, the page does not mention Art. 51 or "erteleme".
 Article 33(1) extends "Bu Kanunun ... hükümleri" about persons aged 15 to 17 to deaf-mute persons aged 18 to 20 (lines 39-45), and Articles 50(3) and 51(1) have a limb for a person who has not completed 18 ("onsekiz yaşını doldurmamış", lines 75 and 94-95).
 So a deaf-mute person under 21 counts as under 18 in both questions.
 Other reading: no.
 A deaf-mute person counts at the age they have in the Article 50 and Article 51 questions, and Article 33(1) is applied to Article 31 only; this was the contributor's original reading and the encoding's until 2026-12-22, and it stays in the register as the reading that their advice above replaced as the default.
 Licence for it: Articles 50 and 51 do not mention deaf-mute persons or Article 33 (lines 53-134), and no deposited text says how Article 33(1) applies outside Article 31.
+Article 33(1) carries over the provisions about three closed age groups (under 12, 12 to 14, and 15 to 17; lines 39-45), while the limb of Articles 50(3) and 51(1) is "onsekiz yaşını doldurmamış" (under 18), which covers everyone under 18 and is not worded as a provision about 15 to 17-year-olds.
 The deposit does not settle it either way: Articles 31(2)-(4) do not mention Article 33 (lines 6-35) and the encoding applies Article 33(1) to them, and Article 33(1) opens with "Bu Kanunun" (line 39), the words of this Code as a whole.
 Answers differ only for a deaf-mute person aged 18 to 20: a sentence of one year or less, with no earlier prison sentence, is converted ("must", Article 50(3)) on the default and "may" on the other reading; a sentence of more than two and at most three years may be suspended on the default and not on the other (Article 51(1)); a sentence of two years or less may be suspended on both, with a stated ceiling of three years on the default and of two on the other.
+Where both readings refuse, the answer is plain and names no reading: a deaf-mute person aged 18 to 20 with a sentence of more than two and at most three years, and an earlier sentence of more than three months for an intentional offence or no finding of remorse, is told that reason; before 2026-12-22 the answer said that the sentence exceeded the ceiling.
 The answer names the reading where they differ: `answer depends on how Article 33(1) is read for the age limit of Article 50(3) (the text leaves it open)` and its Article 51(1) twin, with the other reading's answer beside it; tests in `tr-5237-tests-readings.l4`.
 Both questions take `is deaf and mute` right after the age.
 How the other reading is carried: as the other answer inside the nested answer, and here in the register; not as a second input (decision R3; decided by Claude 2026-12-22, pending Meng's review).
@@ -153,7 +155,9 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R5. A 15 to 17-year-old under a finding of Article 31(4) is not answered as an adult** (2026-12-22, after the contributor's comment on pull request #124).
   The first sentence says that the provisions of the third paragraph "uygulanmayabilir" (lines 32-33) and nothing else: not that the person becomes an adult, and not which rules apply instead (Q4).
   The answer for such a person is now `Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given`, and the answer `adult criminal regime applies (or Art. 31(4) judicial exception invoked)` is kept for a person aged 18 or over (and a deaf-mute person aged 21 or over).
-  The kept answer's name still ends "(or Art. 31(4) judicial exception invoked)", which no longer describes the case it is returned for; renaming it would change the contributor's tests and was not done (decided by Claude 2026-12-22, pending Meng's review).
+  The kept answer's name still ends "(or Art. 31(4) judicial exception invoked)", which is no longer true of any case it is returned for: it is now returned only for a person aged 18 or over (and a deaf-mute person aged 21 or over), to whom Article 31(4) does not apply, so the name is misleading.
+  It was not renamed in this change, so that the change would not also rename an answer, and six assertions in `tr-5237-tests-readings.l4` and `tr-5237-tests-review.l4` expect the name as it is (decided by Claude 2026-12-22, pending Meng's review).
+  Question for Meng: should it be renamed, for example to `adult criminal regime applies`?
 - **R6. A deaf-mute person aged 18 to 20 counts as under 18 in the Article 50 and Article 51 questions by default** (2026-12-22): fork F6.
 
 ## Answer table
@@ -183,7 +187,7 @@ The counts do not see a different `#TRACE` outcome (there are no traces), and th
 
 - **Q1.** F1: does Article 31(4) reach a deaf-mute person through Article 33(1)?
 - **Q2.** F2: "altmışbeş yaşını bitirmiş": 65 or over, or older than 65? The contributor says that settled Yargıtay case law reads it as having completed 65 (17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; 7. CD E. 2022/4636, K. 2026/3772; decisions not read by us). Is there any reason to keep the reading "older than 65", and the answer that names both readings at exactly 65?
-- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding says yes by default, on the contributor's advice, citing the three Yargıtay decisions they name (17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674); decisions not read by us; and names the reading in the answer (fork register F6).
+- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding says yes by default, on the contributor's advice, citing the three Yargıtay decisions they name (17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674); decisions not read by us; one other decision, 2. CD E. 2023/8192, K. 2025/1630, is paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3), and is not read by us either; the answer names the reading (fork register F6).
 - **Q4.** When the court does not apply the third paragraph (Article 31(4), first sentence), which provisions apply? The encoding answers that the ranges, the reduction and the caps of the third paragraph are not applied, and says nothing else; the text says only that the third paragraph "uygulanmayabilir".
 - **Q5.** How many days make a year, and how is a fraction of a year counted (Article 61(6), not deposited)? Also, Article 49(1) sets the minimum of a fixed-term sentence at one month "kanunda aksi belirtilmeyen hallerde", and Article 50(3) speaks of a sentence of "otuz gün ve daha az": which sentences of 30 days or less exist?
 - **Q6.** The second sentence of Article 31(4) (12 to 14-year-olds with responsibility) does not repeat the list of offences of the first sentence (intentional homicide, aggravated injury); the encoding applies the same list to it. Is that right?
@@ -243,7 +247,7 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
     Descriptions only, and fork F6 in the register; no answer changes. The reading of F6 and the descriptions were changed again by items 15 to 20.
 14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
 
-The next commits, 15 to 20, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
+The next commits, 15 to 24, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
 
 15. `add an input for a deaf-mute person to the Article 50 and Article 51 questions`.
     Both questions take `is deaf and mute` right after the age; the two fact records, the seat and every call in the test files carry it.
@@ -253,14 +257,22 @@ The next commits, 15 to 20, follow the contributor's comment on pull request #12
 17. `read Article 33(1) as reaching the under-18 limb of Articles 50(3) and 51(1), and say so in the answer` (fork F6).
     Old: a deaf-mute person aged 19, one year, first sentence: "discretionary conversion"; three years, remorse: "not eligible for suspension"; two years: "eligible for suspension" with a ceiling of 2.
     New: nested answers naming the reading, with "mandatory conversion"; "eligible for suspension (erteleme)" 3 3 3; and "eligible" with a ceiling of 3, as the reading applied.
-    Ages 17 and 21 of a deaf-mute person, a hearing person of 19, and every sentence on which the readings agree: unchanged.
+    Ages 17 and 21 of a deaf-mute person, a hearing person of 19, and every sentence on which the readings agree and give the same reason: unchanged.
+    Where both readings refuse for different reasons (a deaf-mute person aged 18 to 20 with more than two and up to three years, and an earlier sentence of more than three months for an intentional offence, or no finding of remorse), the plain answer now gives that reason; it said before that the sentence exceeded the ceiling.
 18. `answer a finding under Article 31(4) without saying that the person is an adult` (decision R5).
     Old: aged 15 to 17 with the finding: "adult criminal regime applies (or Art. 31(4) judicial exception invoked)"; a deaf-mute person aged 18 to 20 on the default reading of F1: the same, inside the nested answer.
     New: "Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given" in both places.
     Aged 18 or over, and a deaf-mute person aged 21 or over: unchanged.
-19. This `NOTES.md` and `encoding.json` (scope, `cases`, `checks`), the descriptions of the four seat inputs concerned (the age and `is deaf and mute` of the Article 50 and Article 51 questions, and the Article 31(4) finding), and the quoted lines of the deposit above the two `@ref`s that cite Article 33(1). No answer changes.
+19. This `NOTES.md` and `encoding.json` (scope, `cases`, `checks`), the descriptions of the five seat inputs concerned (the age and `is deaf and mute` of the Article 50 and Article 51 questions, and the Article 31(4) finding), and the quoted lines of the deposit above the two `@ref`s that cite Article 33(1). No answer changes.
 20. `say which question takes which input in the scope of the notes and of encoding.json`.
     Words only: Articles 31(1)-(4) and 33(1) are one question, under the offence-date limit; the Article 50 and Article 51 questions take `is deaf and mute` and no offence date. No answer changes.
+21. `say in the notes whose reading each choice follows, and ask for a source on the 65-year reading`.
+    Wording of the notes: the contributor's advice on F6 and F2, and a question for them in Q2. No answer changes.
+22. `cite the comment where the contributor describes themselves, and the comment that raised the points`.
+    Wording of the notes only. No answer changes.
+23. `say which ages the new answer to a finding under Article 31(4) is given for`.
+    A comment in `tr-5237-domain.l4` only. No answer changes.
+24. This `NOTES.md`: the other Yargıtay decision, 2. CD E. 2023/8192, in Q3, the three closed age groups of Article 33(1) and the refusal reason in F6, the reason and a question in R5, and the line numbers, counts and lists that earlier commits had made untrue (F3, F4, the opening of the fork register, items 17 and 19, and this list). No answer changes.
 
 ## Pointed out by the contributor
 
