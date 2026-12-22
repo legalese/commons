@@ -27,7 +27,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (113 assertions added by Commons, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (131 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -223,7 +223,7 @@ Measured 2026-12-22:
 
 | Build | `l4 --version` | Result |
 |---|---|---|
-| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 144 satisfied (31 + 113); 0 failed; 0 refused; 0 warnings |
+| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 162 satisfied (31 + 131); 0 failed; 0 refused; 0 warnings |
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
@@ -241,7 +241,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q1 (F1).** In a second-hand sale where the contract sets no term, is the period one year (three) or two years (five)?
 - **Q2 (F2).** Does the seller's disproportionate difficulty close a claim for repair or replacement against the producer or importer?
 - **Q3 (F3).** Can rescission or price reduction be claimed from the producer or importer?
-- **Q4.** What starts the seven and fourteen days of withdrawal? Arts. 18(1), 47(5) and 48(4) say "içinde" (within) with no starting event, and the encoding takes the start date as an input. It also counts the day of the start as day zero: a notice sent seven days after the start is in time (the contributor's instalment-sale assertion: start 1 May 2025, notice 8 May 2025, permitted).
+- **Q4.** What starts the seven and fourteen days of withdrawal? Arts. 18(1), 47(5) and 48(4) say "içinde" (within) with no starting event, and the encoding takes the start date as an input. It also counts the day of the start as day zero: a notice sent seven days after the start is in time (the contributor's instalment-sale assertion: start 1 May 2025, notice 8 May 2025, permitted). A notice dated before the start date is answered as a notice in time (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment").
 - **Q5.** Which goods are on the list of the regulation under Art. 58, and what are their maximum repair times? The regulation is not deposited.
 - **Q6.** Art. 8: should the encoding decide whether a good is defective, or is the defect rightly an input?
 - **Q7.** Art. 12(2) is subject to Art. 10(3) ("saklı olmak üzere"). What follows for a good sold with a label describing its defect? No input says so.
@@ -380,6 +380,32 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - The new name of the answer, "the other elective rights that remain open", for "any other elective right", and the name of the new field, which follows the sibling answer `chosen remedy unavailable; the other elective rights remain open (Art. 11(1))`.
 - The list leaves out the remedy that was chosen.
 - The list holds what is open against the seller, as for the sibling answer, though the demand may have been made to the manufacturer or importer.
+
+### A withdrawal notice dated before the start date was refused as invalid
+
+- Before: where the notice date was earlier than the withdrawal period start date that the caller enters, the answer was `invalid chronology: notice date precedes period start`, for an instalment sale, an off-premises contract and a distance contract alike.
+  With the start 1 May 2025 and the notice 28 April 2025, a consumer who had been informed got that answer, and not a permission or an expiry.
+- Now: such a notice is answered like any other notice that is not after the end of the period: `withdrawal permitted without reason or penalty`, naming the last day counted from the start date (7 days for an instalment sale, 14 days for an off-premises or distance contract, and one year after the 14 days for a distance contract where the consumer was not informed).
+  A contract under the exemption of Art. 47(7) or 48(7) is still answered `withdrawal barred by statutory exception`.
+  The answer `invalid chronology: notice date precedes period start` no longer exists.
+- What the words say: Arts. 18(1), 47(5) and 48(4) give seven or fourteen days "içinde" (within), with no starting event and no rule on a notice sent earlier, and a notice sent within the period suffices (lines 78-81, 114-115, 148-149).
+  No deposited word refuses a notice sent before the period starts, or calls it late.
+  The contributor cites Art. 9(2) of the Distance Contracts Regulation for withdrawal between the conclusion of the contract and delivery; that regulation is not deposited here.
+- Who wrote it: the guard and the answer were in the contributor's first commit (`3dbb212a3`).
+  Commons' review did not change them, and no assertion in either test file held the refusal.
+- Pointed out by the contributor: yes, in the comment of 2026-12-22 (that "withdrawal before delivery is rejected as invalid").
+  The rule has no delivery date; it compared the notice date with the start date that the caller enters.
+- The answer for the period was decided by Claude 2026-12-22, pending Meng's review: the notice is in time, and the last day named is still the end of the period counted from the start date, as for a notice sent on that date.
+  The cost is that a start date entered later than the notice by mistake is no longer caught; the caller counts the start date (open question Q4).
+- No input and no exported question changed.
+  The answer type `Withdrawal answer` lost its first answer; no test, seat rule or other file in the repository named it, and the seat passes `withdrawal status` on unchanged.
+- Files changed: `tr-6502-rules.l4` (the guard, and the indentation of the arms under it), `tr-6502-domain.l4` (the answer), `tr-6502-seat.l4` (the description of `withdrawal notice date`), `tr-6502-tests-review.l4` (18 assertions added), this file and `encoding.json`.
+
+Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
+
+- That a notice dated before the start date is in time, and the last day it names.
+- Removing the answer `invalid chronology: notice date precedes period start`, and not keeping it unused.
+- The sentence added to the description of `withdrawal notice date`.
 
 ## Before trusting this encoding
 
