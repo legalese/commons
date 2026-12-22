@@ -213,6 +213,16 @@ Each is checked against the deposit lines named.
   What licenses it: Art. 41(1) defines "fazla çalışma" as work above 45 hours, Art. 41(3) gives the hours between a shorter contract and 45 a different name, and Art. 41(6) names only "fazla çalışma".
 - **Not in the deposit:** the last paragraph of Art. 41 says that the way "fazla çalışma" and "fazla sürelerle çalışma" are applied is shown in a regulation (`src:153-154`).
   That regulation is not deposited and has not been read; it may settle the question either way.
+- **The same words in Article 41(9), read the other way by the encoding:** Art. 41(9) says *"… yer altında maden işlerinde çalışan işçilere fazla çalışma yaptırılamaz"* (`src:146-147`), in the words of Art. 41(6).
+  The encoding bars a miner only above the weekly limit: a miner on a 30-hour contract who worked 34 hours is not barred and gets `overtime computation` OF 4 (4 hours of "fazla sürelerle çalışma"), as the contributor's tests assert (`tr-4857-tests.l4`: the 2014-09-11 miner at 40 and 44 hours, the 2025 miner at 30 and 34, and the comment "Extra hours ... remain preserved for underground miners").
+  A night worker on a 30-hour contract who worked 34 hours is barred by the default reading of 41(6).
+  So the contributor reads "fazla çalışma" as work above a threshold in 41(9) and as work above the contract in 41(6); that is evidence for the narrow reading of 41(6) inside the contributor's own work.
+  The default of F4 stays, because it is the contributor's choice and nothing in the deposit settles it, but the two choices do not agree.
+- **The threshold of the Article 41(9) ban:** the encoding starts the ban above the weekly limit, which is 45 from 2014-09-11 until 2014-12-31, 36 from 2015-01-01 and 37.5 from 2015-04-23.
+  The 36 and 37.5 are the figures of Art. 41(10), which fixes the premium for Arts. 42-43 cases: *"haftalık otuz yedi buçuk saati aşan her bir saat fazla çalışma için"* (`src:149-150`), so for miners the text itself calls the hours above 37.5 "fazla çalışma", and that licenses starting the ban there.
+  The other reading follows Art. 41(1), which defines "fazla çalışma" as work above 45 hours, so the ban would start above 45 for miners as for everyone; and a third reading, that of F4's default, would bar every hour above the contract.
+  A miner on a 30-hour contract who worked 38 hours after 2015-04-23 is barred by the encoding; at 37 hours the same miner is not.
+  `tr-4857-tests-review.l4` pins those two cases; the label of the ban does not say which threshold applied (see "Limits").
 - **Where the readings differ:** whenever the contract is shorter than 45 and more hours are worked than the contract: the hours between the contract and 45 are barred on one reading and not on the other, whether the week stays within 45 or goes above it.
   On a 40-hour contract, 44 hours: the default bars 4 hours and the other reading none; 46 hours: the default bars all 6, the other reading bars 1 and leaves 5 at +25%.
   On a contract of 45 hours or more both readings bar the same hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
@@ -363,6 +373,10 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5 and the wording of the default reading.
    On a contract of 45 or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
    Two of our tests changed their expected answer (the 46-hour default and the 46-hour other reading), four were added (50 hours on both readings, 46 hours on a 45-hour contract on both readings); no contributor test changed.
+11. *Article 41(9): record that the encoding reads the words of 41(6) the other way for miners* (second round).
+   The contributor's tests let a miner work the hours between the contract and the weekly limit (30-hour contract, 34 hours worked), which is the narrow reading of "fazla çalışma", while F4's default for night workers bars every hour above the contract.
+   Fork F4 now records this and the threshold of the 41(9) ban (45, 36 or 37.5 hours), with the words of both readings; the `works underground in mining` `@desc` says it; two tests pin the threshold (30-hour contract, 37 and 38 hours, 2025).
+   No answer changed.
 
 ## Limits
 
@@ -373,7 +387,7 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 - **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
 - **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
 - **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
-- **The bans of Art. 41(6) and Art. 41(9)** still answer with a label and no hours, unlike the consent case (Fork F5).
+- **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
 
 ## Deposit artefacts
 
