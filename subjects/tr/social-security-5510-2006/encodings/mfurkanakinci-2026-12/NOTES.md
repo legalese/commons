@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
@@ -110,7 +110,7 @@ A checker read it on 2026-12-22, in several runs between 14:50Z and 14:54Z; the 
 The page is not the deposit.
 Nothing from it was added to `../../registers/source-bundle/`, no `src:` locator points to it and the coverage table does not count it; it is cited here by its address and the date it was read.
 The Turkish below is the checker's copy of what the page prints, with the page's line breaks collapsed to single spaces.
-Nobody on this review has compared it with the Official Gazette, and no Turkish lawyer has read this section.
+Nobody on this review has compared it with the Official Gazette, and nobody has reviewed this section.
 
 ### (a) Article 28 and Temporary Article 95, as deposited
 

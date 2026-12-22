@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
@@ -151,7 +151,7 @@ The figures the encoding applies, each with the words that fix it.
 - **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer carries both: the constructor `at 5-year cycle court determines equitable rent under Article 344(3), and whether an agreed increase is still capped depends on the reading` has the reading applied, the other reading, the ceiling in percent on the other reading and whether the agreed increase is above it.
   An extra input would have changed the exported question's signature and every call of it, including the contributor's tests.
   The default is the contributor's reading.
-- **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
+- **Not settled.** No Turkish court decision or commentary was checked for this fork, and nobody has reviewed it as a whole.
 - **Looked in for other forks.** Each deposited paragraph (the coverage table), a reading of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2 made from the deposit alone, and the contributor's tests.
   Two readings were found, F1 and F2.
   No other reading of the deposited text was found, apart from the point held (open question 4); the remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
@@ -171,7 +171,7 @@ The figures the encoding applies, each with the words that fix it.
   For a dwelling renewed inside the windows the Temporary Articles say that only the excess is void, so there is no fork.
 - **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer label is the contributor's and was not changed; the `@desc` of the input `agreed increase percent` says that "the excess is void" is the Temporary Articles' consequence for a dwelling in their windows and, for any other renewal, the contributor's reading of 344(1).
   A nested answer like Fork F1's would name the reading in the answer itself; the only assertion outside the windows that would change is one added on review (the 4-year case in `tr-6098-tests-review.l4`).
-- **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
+- **Not settled.** No Turkish court decision or commentary was checked for this fork, and nobody has reviewed it as a whole.
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
@@ -194,7 +194,7 @@ Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `
 - `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
-- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which nobody has reviewed as a whole.
 
 ## Changes made on review (2026-12-22)
 
@@ -366,7 +366,7 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 
 ## Before trusting this encoding
 
-No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not sought: see `encoding.json`).
 The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
 The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
 The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.
