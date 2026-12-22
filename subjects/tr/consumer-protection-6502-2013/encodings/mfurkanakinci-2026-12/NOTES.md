@@ -4,6 +4,7 @@ Commons' review of this encoding was made with the help of Claude, an AI model, 
 Every reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 The encoding is a draft (`encoding.json`: `status` is `draft`; the review gates HG1 and HG2 are not sought) and is not legal advice.
 On 2026-12-22 Commons made fixes on top of the contributor's commit, each as its own commit; "Changes made on review" below lists them.
+A later correction is under "Corrected after the contributor's second comment".
 
 ## What is encoded, and what is not
 
@@ -15,7 +16,7 @@ Operative encoding of Law No. 6502, from two seats, of these provisions:
 - Art. 12(1)-(3): the limitation period.
 - Art. 18(1), the first sentence of 18(2), and 18(3)-(4): withdrawal from an instalment sale.
 - Art. 47(4)-(6): written form for off-premises contracts, the 14-day withdrawal period and its extension.
-- Art. 48(3)-(4): the delivery limit for distance sales of goods, the 14-day withdrawal period and its extension.
+- Art. 48(3)-(4): the delivery limit for distance contracts (the promised period; for a sale of goods that is not made to order, never more than 30 days), the 14-day withdrawal period and its extension.
 - Art. 56(2)-(3): the two-year minimum warranty and the switch of remedy after a repair.
 
 Not encoded: Art. 8 (a defect is an input and is not decided: 8(1) is only quoted, 8(2)-(3) are not used), Arts. 10(3), 11(6), 47(1)-(3) and (7), 48(1)-(2) and (5)-(7), 56(1) and (4), the parts of other paragraphs that the coverage table names, the regulations the articles refer to (not deposited), and the withdrawal period for direct sales (Art. 47/A, whose text is not in the deposit).
@@ -26,7 +27,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (47 assertions added by Commons, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (94 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -78,7 +79,7 @@ Line numbers are those of the deposit.
 | 47(7) | 127-129 | A regulation sets the mandatory content of the contract, the contracts outside scope, the parties' rights and duties, withdrawal, information, delivery and other procedure. | out-of-scope | The regulation is not deposited. A contract that the regulation excludes from withdrawal is the input `regulatory withdrawal exception`; no exclusion is listed. The footnote marker at line 127 is an artefact of the deposit. |
 | 48(1) | 133-137 | Defines a distance contract. | out-of-scope | The user chooses the channel; no rule decides whether a contract is a distance contract. |
 | 48(2) | 138-142 | Before the consumer accepts the contract they must be informed clearly on the points set by regulation, including that ordering obliges them to pay; the seller proves it. | out-of-scope | Same reason as 47(3). |
-| 48(3) | 143-147 | The seller performs within the promised period, counted from when the order reaches it; in sales of goods, other than goods made to the consumer's wishes, that period can never exceed 30 days; if it is not met the consumer may terminate. | encoded | `Article 48(3): check distance sale delivery deadline` (seller seat). The 30-day limit covers sales of goods ("mal satışlarında"); the input asks about a good and nothing asks whether the contract is for goods or services, so a service would be tested against 30 days too (open question Q9). |
+| 48(3) | 143-147 | The seller performs within the promised period, counted from when the order reaches it; in sales of goods, other than goods made to the consumer's wishes, that period can never exceed 30 days; if it is not met the consumer may terminate. | encoded | `Article 48(3): check distance sale delivery deadline` (seller seat). The 30-day limit covers sales of goods ("mal satışlarında") other than goods made to the consumer's wishes or needs (lines 145-146). The first input of the seller seat says what the contract is for: a sale of goods (the 30 days apply unless the goods are made to order, the input `custom-made good`), services only (the promised period alone, no ceiling; with no promise, `no promised period and no ceiling: ...`), or goods and services in one contract (the promised period alone where a promise of 1 to 30 days, or goods made to order, means the ceiling cannot change the answer; otherwise the words do not say: `depends: ...`, open question Q9). |
 | 48(4) | 148-155 | Fourteen days to withdraw, without reason or penalty; a notice sent in time suffices; the seller proves the consumer was informed; if the consumer is not properly informed the 14 days do not bind and the period ends one year after it; the consumer is not liable for changes from ordinary use. | encoded | Sentences 1, 2, 4 and 5: the same rule as 47(5)-(6). Sentences 3 and 6 are out-of-scope: who proves what and the consumer's liability for use are not modelled. |
 | 48(5) | 156-161 | Intermediary service providers must keep a system open through which consumers can send and follow their requests. | out-of-scope | A duty of intermediaries; there is no seat for them. |
 | 48(6) | 163-184 | Intermediary service providers are liable in the cases (a) to (f); in (a) and (d) jointly with the seller or provider ("müteselsilen", lines 166 and 178). | out-of-scope | A liability of intermediaries; there is no seat for them. Already stated as out of scope by the contributor. |
@@ -184,6 +185,9 @@ Periods and limits:
 | Withdrawal, instalment sale | 7 days | 18(1) |
 | Withdrawal, off-premises or distance contract | 14 days; if the consumer was not properly informed (off-premises: or the seller breached its duties), until one year after the 14 days end | 47(5)-(6), 48(4) |
 | Delivery, distance sale of goods | the promised period, never more than 30 days (goods not made to the consumer's wishes) | 48(3) |
+| Delivery, distance sale of goods made to the consumer's wishes, or a contract for services only | the promised period alone, however long | 48(3) |
+| Delivery, a contract for goods and services together, with a promise of 1 to 30 days or with goods made to the consumer's wishes | the promised period alone: the ceiling cannot change the answer | 48(3), Q9 |
+| Delivery, a contract for goods and services together, with no promise or a promise over 30 days, goods not made to order | not decided by the words: the answer is `depends` | 48(3), Q9 |
 | Warranty | at least 2 years | 56(2) |
 
 ## Modelling notes
@@ -219,7 +223,7 @@ Measured 2026-12-22:
 
 | Build | `l4 --version` | Result |
 |---|---|---|
-| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 78 satisfied (31 + 47); 0 failed; 0 refused; 0 warnings |
+| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 125 satisfied (31 + 94); 0 failed; 0 refused; 0 warnings |
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
@@ -242,7 +246,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q6.** Art. 8: should the encoding decide whether a good is defective, or is the defect rightly an input?
 - **Q7.** Art. 12(2) is subject to Art. 10(3) ("saklı olmak üzere"). What follows for a good sold with a label describing its defect? No input says so.
 - **Q8.** Art. 47/A (direct sales): a report, not from a deposited text, gives them a 30-day withdrawal period; the text is not in the deposit. Should it be deposited and a channel added?
-- **Q9.** Art. 48(3) caps the delivery period for "mal satışlarında" (sales of goods). Should the seller seat ask whether the contract is for goods or services?
+- **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
 - **Q12.** An overdue repair or replacement (Art. 11(4)): the answer `deadline exceeded; consumer is free to switch to any other elective right (Art. 11(4))` follows the words of the article ("diğer seçimlik haklarını kullanmakta serbesttir"). Where a repair is overdue and no replacement is possible it still says any other right, though Art. 11(1)(ç) opens replacement only "İmkân varsa"; where a replacement is overdue and repair would need excessive expense, it says the same of repair, which Art. 11(1)(c) opens only "Aşırı bir masraf gerektirmediği takdirde". Should the answer list the rights that are still open, as `chosen remedy unavailable; the other elective rights remain open (Art. 11(1))` does? The contributor's rule, unchanged (`Article 11: assess elective remedy`, the two deadline arms).
@@ -309,6 +313,50 @@ Commits on top of the contributor's commit, oldest first, each its own commit; e
 18. `notes: say what each reading and point is, not who raised it`.
     Old: the notes labelled some readings and changes by who raised them or by when they were made.
     New: they say what the reading or the point is; the coverage row and open question for direct sales (47/A) say that the report does not come from a deposited text. Nothing in a rule, a test or an assertion count changed.
+
+## Corrected after the contributor's second comment
+
+On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University by their own account, commented on this encoding.
+Commons has not checked that account, and does not claim that the contributor approves these files.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+One point of that comment rests on the deposited words alone and is corrected here.
+The other points are not applied.
+
+### The thirty-day ceiling of Art. 48(3) was applied to every contract except one for goods made to order
+
+- Before: every distance contract except one for goods made to the consumer's wishes (the input `custom-made good`) was held to its promised period, or to 30 days if the promise was longer or absent.
+  A contract for goods made to the consumer's wishes was held to its promised period alone, and to no limit if there was no promise.
+  A contract for services with a promised 40 days, 35 days after the order, was answered `governing delivery deadline exceeded; consumer may terminate (Art. 48(3))` OF 30, 5.
+- Now: a sale of goods that are not made to order is held to the promised period or 30 days, whichever is shorter (as before); a sale of goods made to the consumer's wishes, and a contract for services only, are held to the promised period alone.
+  The same contract for services is now answered `within governing delivery deadline (Art. 48(3))` OF 40, 5, and exceeded only from day 41.
+  A contract for services with no promised period is answered `no promised period and no ceiling: a contract for services has nothing to measure delivery against (Art. 48(3))`.
+  A contract for goods and services together is answered from its promised period alone where the ceiling could not change the answer: a promise of 1 to 30 days (the limit is the promise on either reading), or goods made to the consumer's wishes (the ceiling does not reach them on either reading).
+  Where the two readings can part, that is with no promise or a promise over 30 days and goods not made to order, it is answered `depends: Article 48(3) does not say whether its 30-day ceiling reaches a contract for goods and services together`.
+  That includes a promise of 40 days with delivery on day 30 or day 41, where the outcome is the same on both readings but the limit and the days late are not.
+- The words that decide it (deposit lines 145-146): "mal satışlarında bu süre her hâlükârda otuz günü geçemez" (in sales of goods that period never exceeds thirty days), after "Tüketicinin isteği veya kişisel ihtiyaçları doğrultusunda hazırlanan mallara ilişkin sözleşmeler haricinde" (apart from contracts for goods made to the consumer's wishes or needs).
+  Lines 143-144 give the period for every distance contract: the promised one ("taahhüt edilen süre içinde").
+  The words say nothing of whether the ceiling reaches a contract for goods and services together; they do bind that contract to its promised period, which is why a promise of 1 to 30 days answers it.
+- Who wrote it: the rule, the input and the answers for this article were in the contributor's first commit (`3dbb212a3`), which applied the ceiling to every contract except one for goods made to order.
+  Commons' review recorded the question as open question Q9 and left the rule as it was.
+- Pointed out by the contributor: yes, in the comment of 2026-12-22 ("the 30-day performance ceiling in Art. 48(3) applies specifically to sales of goods"), after Q9 had asked the same.
+- The exception for goods made to order was already encoded (the input `custom-made good`) and is kept; it is now read for a sale of goods and for a contract for goods and services together, and ignored for services only, because the exception in the words is about goods.
+
+Signature change of the exported question `check seller compliance under Law 6502`: the first input is new, `what the contract is for` (a `Distance contract subject`: `sale of goods`, `services only` or `goods and services in one contract`); the question now takes 10 inputs, not 9.
+A caller that still passes 9 inputs gets a compiler error (code `check/wrong-argument-count`: the question expects 10 and was given 9; the wording differs between builds), not a wrong answer.
+A caller that sends named inputs through `l4 batch` and leaves out `what the contract is for` gets `Missing required field 'what the contract is for' in JSON object` and exit status 1, also an error and not a wrong answer.
+Files changed with it: `tr-6502-domain.l4` (the type, the field `what the distance contract is for` of `Distance delivery facts`, two answers), `tr-6502-rules.l4` (`Article 48(3): check distance sale delivery deadline`), `tr-6502-seat-seller.l4` (the new input and its description, and the descriptions of `custom-made good` and `promised delivery days`), `tr-6502-tests.l4` (the three calls of the rule and the two calls of the question in the contributor's tests, each with `sale of goods` added; no expected value changed), `tr-6502-tests-review.l4` (47 assertions added), this file and `encoding.json`.
+The row for this encoding in `subjects/README.md` names no input, and `encoding.json` names none; neither needed a change.
+
+Choices of ours, assumed, not ruled:
+
+- The wording of the input, of its three values and of the two new answers.
+- Placing the new input first, ahead of `custom-made good`.
+- Asking for the subject as three values and not as a yes or no, so that a mixed contract is not forced to be goods or services.
+- For services with no promised period, an answer that says there is nothing to measure, and not a figure.
+- Leaving the case of goods with no promised period as it was (held to 30 days), since the corrected point is about services.
+- For a contract for goods and services together, answering from the promised period alone where a promise of 1 to 30 days or goods made to order mean the ceiling cannot change the answer, and `depends` elsewhere, including where the outcome is the same but the limit and the days late differ (a promise of 40 days, delivery on day 30 or day 41).
+- Reading `custom-made good`, for a contract for goods and services together, as saying that the goods in it are made to order.
+  The words do not say whether the exception for such goods reaches a contract that also has services; the promise alone answers on either reading (if the ceiling reaches such a contract the exception removes it, and if it does not there is none), and with no promise the answer is the one for made-to-order goods, `exempt from 30-day cap (...)`.
 
 ## Before trusting this encoding
 
