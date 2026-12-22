@@ -114,6 +114,8 @@ F5 is withdrawn: the words settle it.
   The text is silent; the contributor decided, and a test records it.
   On 29 October the answer is the National Holiday whatever the caller says about a Bayram (the Bayram is not named).
   On 28 October a Bayram's full day governs, and the answer notes that it overlaps the eve of 28 October (`tr-2429-tests.l4` line 28).
+  A Bayram's full day also governs on 23 April, 19 May, 30 August, 1 January, 1 May and 15 July: the arm for a Bayram full day comes before the arms for those days, so the answer is the Bayram full day and does not name the fixed day (its overlap note is empty; the note is filled only for 28 October).
+  Evaluated on 2026-12-22 on main with the status `Kurban Bayramı full day` for 23 April, 19 May, 30 August, 1 January, 1 May and 15 July 2024: each answer is `Religious public holiday full day (Article 2(B))` for Kurban Bayramı, 4.5, with the empty note.
   The other reading gives the answers of both days.
   The words: Article 1, "Bayram 28 Ekim günü saat 13.00'ten itibaren başlar ve 29 Ekim günü devam eder" (lines 7-8), and Article 2(B) (lines 20-21).
 - **F5. A Saturday that is a Bayram eve and also follows a Friday holiday end: settled by the words on 2026-12-22, no longer a fork.**
@@ -246,6 +248,8 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Old: Saturday 2 January 2027 with the third input's religious status "Kurban Bayramı eve" or "Ramazan Bayramı eve": "Religious public holiday eve half-day from 13:00 (Article 2(B))".
    New: "Saturday bridge holiday following a Friday holiday end (Article 2(D))".
    Fork F5 and open question Q9 are withdrawn, and the statement that naming F5 would change the contributor's tests is corrected, in this commit's `NOTES.md` changes.
+10. `NOTES.md` only (round 2): fork F4 now lists the fixed days that a Bayram's full day outranks (23 April, 19 May, 30 August, 1 January, 1 May, 15 July), with the answers evaluated on main.
+    No answer changes.
 
 ## Before trusting this encoding
 
