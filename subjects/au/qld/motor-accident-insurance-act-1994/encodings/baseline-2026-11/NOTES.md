@@ -38,10 +38,10 @@ Not deposited, and so asked as facts:
 | `mai-dates.l4` | `l4 run` | 0 errors, 0 warnings |
 | `mai-core.l4` | `l4 run` | 0 errors, 0 warnings |
 | `mai-seat.l4` | `l4 run` | 0 errors, 0 warnings |
-| `mai-cases-claimant.l4` | `l4 run` | 0 errors, 0 warnings; **153 assertions written, 153 satisfied** |
+| `mai-cases-claimant.l4` | `l4 run` | 0 errors, 0 warnings; **158 assertions written, 158 satisfied** (153 before the court's time limit became an input) |
 
-In addition, 9 `#TRACE`s carry an `-- expect:` line, one per regulative rule, each ending in the breach expected (the late refund, response, liability notice, additional information form, answer to a request, response to an offer, proceedings started while an offer is open, action started after the court's limit, notice to the Nominal Defendant after 9 months). Each was read and matches.
-`l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read (run on 2026-11-07). Every expected value was written by hand from the text, with the arithmetic in the comment above the assertion.
+In addition, 13 `#TRACE`s carry an `-- expect:` line, each ending in the breach expected (the late refund, response, liability notice, additional information form, answer to a request, response to an offer, proceedings started while an offer is open, action started after the court's limit (5 traces: orders fixing day 90, 120, 105 and 168 as the last day, each one day late, and the order fixing day 90 with an action started on day 100), notice to the Nominal Defendant after 9 months). Each was read and matches, on l4-ide build 121 and on the unstable prerelease of 2026-12-18 (2026-12-22).
+`l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read (run on 2026-11-07; the s 51D cases again on 2026-12-22, on l4-ide build 121 and on the unstable prerelease of 2026-12-18). Every expected value was written by hand from the text, with the arithmetic in the comment above the assertion.
 
 ## Seat
 
@@ -120,6 +120,7 @@ Fork lines (case-by-case decisions under Meng's ruling of 2026-11-05, for the re
 10. **s 55F where the claimant's offer is at or below the insurer's.** Paragraphs (b) and (c) of s 55F(2) and (3) then overlap. The encoding applies them in their order, so (b) is taken. Asserted.
 11. **s 57 helps only a notice given in the last 6 months of the limitation period**, unless the court allows a longer period: proceedings after the period may only be brought within 6 months after the notice. A claimant who gave notice early and waits past the limitation period has no s 57 extension. Asserted.
 12. **s 57(3)** lets a notice go to the commission in the last 14 days when the claimant is unsure which insurer; read as the last day and the 13 before it. Asserted at both edges.
+13. **s 51D(4)(b)-(5): the court's time limit has no anchor in the Act.** The court "may, on the insurer's application, make an order fixing a time limit within which the action must be started", after the time to start has expired, and the Act says neither when the limit runs from nor for how long. The regulative rule therefore takes the limit's last day, counted in days after the conference concluded, as an input (`the last day of the court's time limit`), and the caller works it out from the order (an order made on day 75 fixing 30 days after the order, counted under Acts Interpretation Act 1954 s 38(1), gives day 105). Before 2026-12-22 the rule took a number of days to run from the end of the 60 days, so a 30-day limit ended on day 90; that day came from the encoding's assumption, not from the Act, and is now only one of the orders the cases run (an order fixing day 90 as the last day). Asserted at the last day and the day after, for orders fixing day 90, 105, 120 and 168 (30 September 2026 after a conference on 15 April 2026, as in the question `Is my claim barred for not starting in time`). The question already took the last day as a date.
 
 ## Before relying on it
 
