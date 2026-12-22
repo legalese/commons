@@ -94,7 +94,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 445(1) | TR 62 | encoded | No unreasonable limit of place, time and kind of work (three inputs), and a duration of at most two years unless special circumstances (an input). Over two years without special circumstances answers `duration exceeds 2-year cap without special circumstances (Article 445)`. |
+| 445(1) | TR 62 | encoded | The ban may not contain limits that are unsuitable in place ("yer"), time ("zaman") and kind of work ("işlerin türü") so as to endanger the employee's economic future unfairly, and may not last more than two years unless special circumstances. Three inputs carry the first part: place (`geographic scope reasonable`), kind of work (`business type scope reasonable`) and economic future (`does not unfairly endanger economic future`); none asks whether the limit in time is unsuitable, so time is reached only through the economic-future input and the two-year cap (a duration input and a special-circumstances input). Over two years without special circumstances answers `duration exceeds 2-year cap without special circumstances (Article 445)`. |
 | 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. See Limits for the wording of the labels. |
 
 ### Temporary Arts. 1 and 2 — The 25% cap
@@ -219,6 +219,7 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
 - **A rent reduction cannot be asked.** An agreed increase below 0 answers `invalid negative input`; 344(1) limits an increase from above ("geçmemek") and does not speak of a reduction.
 - **The edge of the CPI regime.** The contributor tests a renewal in 2017 only; the review's tests add 31 December 2018 and 1 January 2019, at six years since the start, so the edge is tested on both sides only in the fork branch.
+- **No input asks whether the limit in time is unsuitable.** Art. 445(1) names place, time and kind of work ("yer, zaman ve işlerin türü", TR 62); the question has an input for place, one for kind of work and one for economic future. A ban of two years or less that is unsuitable in time can be reached only through the economic-future input.
 - **The label of an excessive limit** (`excessive non-compete limitation (subject to judicial reduction or invalidity under Article 445)`) says "invalidity"; Art. 445(2) in the deposit says only that the judge may limit the ban ("sınırlayabilir", TR 63).
   The duration answer (`duration exceeds 2-year cap without special circumstances (Article 445)`) does not name the judge's power, though the other three do.
   Neither label was changed on review.
