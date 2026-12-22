@@ -61,6 +61,18 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
   The reading itself is not decided.
 
+### Fork F5 — Article 41(7): pay for overtime worked without the employee's consent (added on review, 2026-12-22)
+- **Text:** Art. 41(7): *"Fazla saatlerle çalışmak için işçinin onayının alınması gerekir."* (`src:144`).
+  Art. 41(2) prices each hour: *"Her bir saat fazla çalışma için verilecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir."* (`src:130-131`).
+- **What the deposited text does not decide:** whether pay for those hours is owed, or lost, when they were worked without consent.
+  No deposited paragraph says that pay is lost without consent, and none says that it is owed.
+  No reading is taken, and no reading is recorded as the default.
+- **What the encoding did before this review:** answered only `employee consent required for Article 41 overtime`, with no hours, so a worker who had already worked the hours could read "consent required" as "nothing is owed".
+- **What the encoding does now:** the same constructor carries the hours worked above the contract (the hours above the contract and up to the weekly limit, then the hours above it) and a flag `consent missing`.
+  It says nothing about pay.
+- **Not changed:** the bans of Art. 41(6) and Art. 41(9) still answer with a label and no hours (see the open questions).
+- **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
