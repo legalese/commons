@@ -43,12 +43,13 @@ One row for each paragraph of each deposited article, and one for each line grou
 Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
 No row is `deferred`.
 Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
+Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and `srcrefs.py` checks that the quotation under each locator is in the deposit and that every locator lies inside quoted lines; it does not check that a locator names the right provision.
 
 ### Article 28 — Yaşlılık sigortasından sağlanan haklar ve yararlanma şartları
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 28(1)(a) | 6-7 | encoded | The right to an old-age pension (`yaşlılık aylığı`); every Article 28 answer is about it. |
+| 28(1)(a) | 6-7 | inert | The list of rights names the old-age pension (`yaşlılık aylığı`), whose conditions are in paragraphs 2 to 10; there is nothing to compute in the line itself. |
 | 28(1)(b) | 8 | out-of-scope | The lump-sum payment (`toptan ödeme`): the deposit says only that it is a right and holds no condition for it, so there is nothing to compute from the deposit. |
 | 28(2), opening words | 9-10 | encoded | "İlk defa bu Kanuna göre sigortalı sayılanlara": the input `first insured under this Law`; for anyone else the answer is "not covered" (R3, R4). |
 | 28(2)(a) | 11-14 | encoded | 58 (woman) or 60 (man) completed, and 9,000 days; 7,200 days for a person insured under Article 4(1)(a). The age is counted from the date of birth on the claim date (R1, R2). |
@@ -81,9 +82,9 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 |---|---|---|---|
 | header | 1 | inert | Law No. 7438: acceptance 1/3/2023, Official Gazette 3/3/2023 No. 32121. |
 | Article 1, enacting words | 2 | inert | Adds a temporary article to Law No. 5510. |
-| Article 1, Temporary Article 95 as inserted, first paragraph | 3 | encoded | The same text as lines 70-77 of the main file. |
+| Article 1, Temporary Article 95 as inserted, first paragraph | 3 | inert | The same words as lines 70-77 of the main file, once the inserted heading "GEÇİCİ MADDE 95-" is left out (compared by script, 2026-12-22); the row for 95(1) above carries them. |
 | Article 1, Temporary Article 95 as inserted, second paragraph | 4 | out-of-scope | A relief of the employer's share of the social-security support premium, paid by the Treasury, for people who start work again within 30 days. It is the only other paragraph deposited, so the repeal note at line 78 of the main file presumably means it; the deposit does not say so. Repealed, so not encoded. |
-| Article 3 | 6 | encoded | "Bu Kanun yayımı tarihinde yürürlüğe girer": in force on publication, which with line 1 gives the date constant 2023-03-03. |
+| Article 3 | 6 | encoded | "Bu Kanun yayımı tarihinde yürürlüğe girer": in force on publication, which with line 1 gives the date constant 2023-03-03 (`Law 7438 EYT effective date`, whose `@ref` quotes lines 1 and 6 of this file). |
 
 ## Answer table
 
