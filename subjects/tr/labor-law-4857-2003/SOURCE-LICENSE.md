@@ -21,6 +21,12 @@ be freely reproduced, distributed, adapted, and used:
 officially published or promulgated laws, Presidential decrees, regulations, communiques,
 circulars, and judicial decisions is free.")*
 
+- **Check of the quotation (Commons, 2026-12-22).**
+  The words of Article 31 above were compared with the HTML text of Law No. 5846 on mevzuat.gov.tr, read through a page reader on 2026-12-22; the page does not print a consolidation date.
+  The first paragraph reads the same, including "Cumhurbaşkanlığı kararnamesi" and "her hangi".
+  The first line of the quotation, "MADDE 31 — 1. Mevzuat ve içtihatlar", joins the Article's number to the subheading printed above it.
+  Older consolidations of the Law (WIPO Lex, last amended by Law No. 5728 of 2008) print "tüzük" in the place of "Cumhurbaşkanlığı kararnamesi".
+  The comparison was made by Claude, an AI model, and no Turkish lawyer has read it.
 - **Only the Turkish text published in the Official Gazette (Resmî Gazete) has legal effect.**
 - English translations, glosses, and L4 rules in this encoding are original works authored for
   Legalese Commons and carry **no official legal standing**.
