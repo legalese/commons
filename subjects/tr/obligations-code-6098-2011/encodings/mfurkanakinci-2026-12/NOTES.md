@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, one reading is the default and the other is recorded in the fork register (the default of Fork F1 is the one that the contributor advised in their comment on pull request #121, 2026-12-22); the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
@@ -187,7 +187,7 @@ The figures the encoding applies, each with the words that fix it.
   They cite Art. 27(2) of the Code, Yargıtay 3. HD E. 2017/4999 K. 2019/307, Yargıtay 3. HD E. 2024/1083 K. 2025/1439, Yargıtay 12. HD E. 2024/5987 K. 2024/7709, and Yargıtay Hukuk Genel Kurulu E. 2025/502 K. 2026/15 (cited for the public-order character of the cap); decisions not read by us.
   The default already is Reading A, so no answer was changed.
   Facts for the reader: Art. 27(2) is not deposited and was not read by us; and the deposited Art. 344(1) has no sentence that says that only the excess is void (that sentence is in the Temporary Articles, TR 73-74 and 85-86, which is what licenses Reading A above).
-- **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
+- **Not settled.** No Turkish court decision or commentary was checked for this fork, and nobody has reviewed it as a whole.
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
@@ -214,7 +214,7 @@ Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `
 - `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
-- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which nobody has reviewed as a whole.
 
 ## Changes made on review (2026-12-22)
 
@@ -411,7 +411,7 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 
 ## Before trusting this encoding
 
-No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not sought: see `encoding.json`).
 The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
 The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
 The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.

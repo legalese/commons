@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
@@ -209,7 +209,7 @@ Each is checked against the deposit lines named.
   Art. 41(3) gives the hours between a contract shorter than 45 and 45 another name: *"… ortalama haftalık çalışma süresini aşan ve kırkbeş saate kadar yapılan çalışmalar fazla sürelerle çalışmalardır."* (`src:132-134`).
 - **Reading taken (the default; the contributor's):** the ban reaches every hour above the contracted hours.
   What licenses it: Art. 41(3) itself prices the hours above a short contract as *"her bir saat fazla çalışma için"*, each hour of "fazla çalışma" (`src:135-136`), so the text uses the words "fazla çalışma" for an hour above the contract too, and Art. 41(6) does not say that "fazla sürelerle çalışma" is left out.
-- **Other reading (Commons' review, made with the help of Claude; no Turkish lawyer has read it):** the ban reaches only hours above 45 a week.
+- **Other reading (Commons' review, made with the help of Claude; nobody has reviewed it as a whole):** the ban reaches only hours above 45 a week.
   What licenses it: Art. 41(1) defines "fazla çalışma" as work above 45 hours, Art. 41(3) gives the hours between a shorter contract and 45 a different name, and Art. 41(6) names only "fazla çalışma".
 - **Not in the deposit:** the last paragraph of Art. 41 says that the way "fazla çalışma" and "fazla sürelerle çalışma" are applied is shown in a regulation (`src:153-154`).
   That regulation is not deposited and has not been read; it may settle the question either way.
@@ -321,7 +321,7 @@ Each is checked against the deposit lines named.
   What licenses it: the words *"On dört yaşını doldurmamış çocuklar ise"* (children who have not completed 14).
 - **Other reading:** the exception also reaches a 14-year-old who is not past that age, because otherwise a 13-year-old may do this work and a 14-year-old in the same position may not.
   The words of the text do not license it; it rests on that purpose, and on the fact that the first limb states the age condition for light work, not for the exception.
-  This is Commons' review's argument, made with the help of Claude; no Turkish lawyer has read it.
+  This is Commons' review's argument, made with the help of Claude; nobody has reviewed it as a whole.
 - **What the encoding does:** answers `prohibited under Article 71`.
   For a 14-year-old who is not past the age, in art, culture or advertising work with a written contract and permit, the message states the literal reading and then says that another reading exists, that the exception would then apply as for a child under 14, that the words of Art. 71(1) do not license it ("On dört yaşını doldurmamış çocuklar ise" names children who have not completed 14), and that it rests on the purpose that a 13-year-old may do this work and a 14-year-old in the same position may not.
   A 14-year-old who is past the age and does art, culture or advertising work that is not light work, with a written contract and permit, is refused with the plain message.
@@ -341,7 +341,7 @@ Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4
 - The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
 - `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
-- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which nobody has reviewed as a whole.
 
 ## Changes made on review (2026-12-22)
 
@@ -462,7 +462,7 @@ Every default in the fork register is the contributor's reading, kept because th
 
 ## Before trusting this encoding
 
-No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not sought: see `encoding.json`).
 The open questions for one:
 
 1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), does Art. 41(9) bar them for miners, from which weekly limit, and what does the regulation named in Art. 41's last paragraph say?
