@@ -37,7 +37,7 @@ The text of Articles 2 and 3 before these amendments is not deposited, and neith
 
 - **Republic Day (Article 1; Article 2(D), last sentence):** the sole National Holiday (*Ulusal Bayram*) is 29 October; it starts on 28 October at 13:00, so the answer for 29 October carries 1.5 days and the answer for 28 October the start hour 13. Private workplaces must close on 29 October, which is the name of that answer.
 - **Hijri lunar religious holidays (Article 2(B)):** Ramazan Bayramı (3.5 days from 13:00 on the eve) and Kurban Bayramı (4.5 days from 13:00 on the eve) follow the lunar calendar announced annually by the Presidency of Religious Affairs; the caller gives the status of the date (eve, full day, or none). See fork F3.
-- **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word.
+- **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says; this arm comes before the eve arms, because the whole Saturday ("tamamı", line 27) is a holiday. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word.
 - **An ordinary Saturday (Article 3(A), second sentence):** a Saturday that no other arm answers is not "a regular working day": Article 3(A) says the weekly rest, of at least 35 hours, "Cumartesi günü en geç saat 13.00'ten itibaren başlar" (lines 34-35). The date question takes a date and no hour, so the answer states the rule for both sides of 13:00: not a public holiday under Articles 1-2, the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier. The words of 3(A) name no class of persons or workplaces to which it is limited. Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39), none of which is deposited, so the answers say that the saving is not applied and the fact cannot be asked for (open question Q5).
 - **Weekly rest (Article 3):** every answer says Sunday, with 35 hours at least starting no later than 13:00 on Saturday. For an essential food or clothing shop the answer adds the Article 3(C) note.
 
@@ -95,7 +95,8 @@ Each entry gives the reading taken, the other, and the words that license each.
 No reading is supported by a deposited court decision or regulator's text; every one is a question for a Turkish lawyer.
 No fork is named in an answer.
 F1 and F3 change nothing that an answer says.
-F4 and F5 are recorded only: naming them in the answers would change the contributor's own tests.
+F4 is recorded only: the answer for 29 October is the contributor's constructor, which `tr-2429-tests.l4` line 12 asserts with its one field, so naming the Bayram there would change a contributor test.
+F5 is withdrawn: the words settle it.
 
 - **F1. Whom the bridge Saturday binds.**
   Taken: the encoding says only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); it does not say who must close.
@@ -115,10 +116,12 @@ F4 and F5 are recorded only: naming them in the answers would change the contrib
   On 28 October a Bayram's full day governs, and the answer notes that it overlaps the eve of 28 October (`tr-2429-tests.l4` line 28).
   The other reading gives the answers of both days.
   The words: Article 1, "Bayram 28 Ekim günü saat 13.00'ten itibaren başlar ve 29 Ekim günü devam eder" (lines 7-8), and Article 2(B) (lines 20-21).
-- **F5. A Saturday that is a Bayram eve and also follows a Friday holiday end.**
-  Taken, unchanged from the contributor's order: the eve answer ("holiday from 13:00").
-  The other reading: the whole Saturday is a holiday under 2(D) ("gününün tamamı", line 27), so the eve's 13:00 start does not matter.
-  Whether any real year has such a Saturday has not been checked; the encoding returns the eve answer for it.
+- **F5. A Saturday that is a Bayram eve and also follows a Friday holiday end: settled by the words on 2026-12-22, no longer a fork.**
+  Line 27, "müteakip Cumartesi gününün tamamı tatil yapılır" (the whole of the following Saturday is made a holiday), makes the whole Saturday a holiday, so the answer is the Saturday bridge holiday and not the eve's half day from 13:00.
+  The contributor's order gave the eve answer; the arm for a Saturday after a named Friday now comes before the eve arms.
+  An earlier version of this file said that naming F5 in the answers would change the contributor's own tests.
+  That was not so: with the arm moved, all 17 of the contributor's assertions pass unchanged.
+  Whether any real year has such a Saturday has not been checked; the tests give the eve as the caller's input on a hypothetical date.
 
 ## Decisions made on review
 
@@ -151,9 +154,9 @@ The date question, by the first arm that applies (the order is the code's):
 | a day the caller gives as a full day of Ramazan or Kurban Bayramı | Bayram full day (3.5 or 4.5 days), noting an overlap with 28 October | Art. 2(B) |
 | 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
 | 1 January; 1 May from 27 April 2009; 15 July from 29 October 2016 | general public holiday | Art. 2(C), Laws No. 5892 and 6752 |
+| a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws, even if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday | Art. 2(D) sentence 2 |
 | 28 October | National Holiday eve, from 13:00 | Art. 1 |
 | a day the caller gives as the eve of a Bayram | eve, from 13:00 | Art. 2(B) |
-| a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws | Saturday bridge holiday | Art. 2(D) sentence 2 |
 | a Saturday, with the third input TRUE and no such Friday | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
 | any other date, with the third input TRUE | invalid bridge claim | |
 | a Sunday | Sunday weekly rest day, subject to the laws that Article 3(B) saves; not a public holiday under Articles 1-2 | Art. 3(A), (B) |
@@ -189,7 +192,7 @@ The calls of the 29 new assertions were also evaluated with `#EVAL` on all three
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
 - **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
 - **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
-- **Q9.** F5: which answer does a Saturday get that is both a Bayram eve and the day after a Friday holiday?
+- **Q9.** Withdrawn in round 2: the words settle F5 (see the fork register).
 
 ## Deposit artefacts
 
@@ -239,6 +242,10 @@ The old answer is what the contributor's encoding returned, the new is what it r
    New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", the wording of item 2.
    The verdict is unchanged.
    Fork F2 and open question Q2 are withdrawn in this commit's `NOTES.md` changes (the fork register keeps one entry saying what was considered).
+9. `a Bayram eve that is the Saturday after a Friday holiday is a whole-day holiday (Article 2(D))` (round 2).
+   Old: Saturday 2 January 2027 with the third input's religious status "Kurban Bayramı eve" or "Ramazan Bayramı eve": "Religious public holiday eve half-day from 13:00 (Article 2(B))".
+   New: "Saturday bridge holiday following a Friday holiday end (Article 2(D))".
+   Fork F5 and open question Q9 are withdrawn, and the statement that naming F5 would change the contributor's tests is corrected, in this commit's `NOTES.md` changes.
 
 ## Before trusting this encoding
 
