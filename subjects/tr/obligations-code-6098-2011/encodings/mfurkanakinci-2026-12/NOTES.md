@@ -188,10 +188,10 @@ Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this f
 The figures below were measured again on 2026-12-22, on the tree that holds the corrections listed under "Corrected after the contributor's second comment".
 Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable build against main 1.7.119: **5 modules; 0 errors; 66 assertions satisfied (35 in `tr-6098-tests.l4`, 31 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 72 assertions satisfied (35 in `tr-6098-tests.l4`, 37 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 14 added since are asserted on all three builds by `check.sh`, with the same counts.
-- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the 14 assertions added then).
+- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 20 added since are asserted on all three builds by `check.sh`, with the same counts.
+- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -251,10 +251,13 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    New: the CPI figure is refused for being negative only for a rent not in foreign currency, where the ceiling is built from it.
    The same inputs now answer `valid rent increase` OF 0; with agreed 5 the freeze; with Article 138 invoked the reserved answer; at 6 years the plain pointer to the court; and a renewal before 2019 gets the out-of-scope answer.
    The refusal of a negative agreed increase and of a negative number of years is unchanged for both kinds of rent, and a rent not in foreign currency still refuses a negative CPI figure, before and after five years and before 2019.
-   The words that decide it: Article 344(4), TR 44-49, which gives for a rent in foreign currency no change for five years and then the third paragraph, and names no index.
+   The words and the answers: Article 344(4), TR 44-49, allows no change to a rent in foreign currency for five years, whatever the CPI figure, and then applies the third paragraph, where the judge weighs the CPI change among other things (TR 40-42).
+   The answers of the encoding for such a rent are a figure of 0, the freeze, the reserved hardship answer and, from five years on, the pointer to the court; none of them computes anything from the CPI figure, so none reads it.
+   Whether a CPI ceiling bears on such a rent after five years is open question 3.
    Who wrote it: the guard was in the contributor's first commit (`303303fd6`, found with `git log -S`), and the later changes to this folder kept it.
    Pointed out by the contributor: yes (their point 5: the guard runs before the foreign-currency branch).
    The exported question has the same inputs; 14 assertions were added to `tr-6098-tests-review.l4`, of which 5 failed before the change; no existing assertion changed.
+   Six more were added afterwards, for a rent in foreign currency at 4.99 years and at exactly 5 years on both lease kinds; they passed before and after.
 
 2. **The answer `valid non-compete clause` did not say that the judge may still limit a ban of two years or less.**
    Old: the `@desc` of the input `agreed duration years` read "Agreed duration of the non-compete in years."; the Limits named the judge's power as missing from the label of the duration answer only, and the coverage row for Art. 445(2) said that the answers for an excessive limit name it in their label.
@@ -313,7 +316,7 @@ The contributor commented on the points listed here; nobody has reviewed the enc
   Pointed out by the contributor.
 - **The ban on foreign-currency contracts before Art. 344(4).**
   The contributor writes that a lease in foreign currency is first subject to the ban on such contracts and its exceptions, in Council of Ministers Decree No. 32 Art. 4(g) as amended by Presidential Decree No. 85 and in Art. 8 of the implementing Communique (their point 4, on foreign-currency leases).
-  Not built: neither text is deposited and neither was checked; the answers for a rent in foreign currency say only that Law No. 1567 is reserved (Limits).
+  Not built: neither text is deposited and neither was checked; of the answers for a rent in foreign currency, the freeze and the hardship answer name Law No. 1567 as reserved and the other two do not mention it (Limits).
   Pointed out by the contributor.
 
 ## Limits
