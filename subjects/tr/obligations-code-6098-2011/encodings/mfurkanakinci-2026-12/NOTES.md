@@ -296,6 +296,25 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Who wrote it: Commons' notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 4 names Arts. 59 and 69(b) of Law 7161 for the date of 1 January 2019).
 
+## Open work pointed out by the contributor
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), pointed out the three items below in their comment on pull request #121 on 2026-12-22.
+None of them is built.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+
+- **A court's determination as a question of its own.**
+  The contributor suggests that a court's determination of the rent under Art. 344(3) be modelled as a separate question or as an explicit input, apart from the question about an agreed increase (their point 1, last sentence).
+  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding points to the court and names the two readings (Fork F1).
+  Pointed out by the contributor.
+- **The source of the rates in Arts. 88(1) and 120(1).**
+  The contributor writes that, for debts that are not commercial, the statutory and default rates which those paragraphs refer to come from Law No. 3095 Arts. 1-2 (their point 3).
+  Not built: the questions take the statutory rate as an input, and Law No. 3095 is not deposited and was not checked; if it were deposited, the description of the input `statutory annual rate percent` could cite it.
+  Pointed out by the contributor.
+- **The ban on foreign-currency contracts before Art. 344(4).**
+  The contributor writes that a lease in foreign currency is first subject to the ban on such contracts and its exceptions, in Council of Ministers Decree No. 32 Art. 4(g) as amended by Presidential Decree No. 85 and in Art. 8 of the implementing Communique (their point 4, on foreign-currency leases).
+  Not built: neither text is deposited and neither was checked; the answers for a rent in foreign currency say only that Law No. 1567 is reserved (Limits).
+  Pointed out by the contributor.
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
