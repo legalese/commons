@@ -43,7 +43,7 @@ Law No. 7251 Art. 63 and Law No. 6644 Art. 5 put those laws into force on public
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(4), with (2) as it stood until Law No. 6644; Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
+That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: its words are in the name of an answer, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
 
 **Not encoded:** every other paragraph of the deposited articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; Article 107(2) in either version; limitation periods; special laws that set other appeal periods; jurisdiction, evidence, monetary appeal thresholds (the contributor's notes place them in Arts. 341 and 362, which are not deposited) and enforcement.
 The deadline answers take no judicial recess into account; this is held (see "Open questions").
@@ -340,7 +340,7 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
 
 - **The Art. 93 extension is whatever number the caller types** (Fork F3).
   Served 1 May 2026, filed 20 May 2026, extension 5 is answered `timely` OF 0.
-- **An Art. 107 claim ignores two inputs.**
+- **An Art. 107 claim ignores two inputs that Art. 107(2) would use.**
   `increase request date` and `investigation phase still open` are accepted for a claim of the Art. 107 kind and change nothing: filed 30 July 2026, increase requested 1 September 2026, investigation closed, is answered `admissible as indefinite-debt claim`.
   Only the chronology check (an increase request before the filing) applies to both kinds.
   This follows from Art. 107(2) being `deferred` in the coverage table.
@@ -353,6 +353,9 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
 - **The amending laws have no `@ref`.**
   The rows for Laws No. 6644, 7251 and 7589 rest on date constants and branches; none of those laws' articles is quoted or cited with a locator.
   The original Arts. 93(1), 107(1), 109(2) and 448(1) were in the same position until the second round of the review, which quoted them and gave their rules a locator into the historical file.
+- **An appeal filed before the service date is answered `invalid chronology or negative holiday extension`.**
+  The deposit says only that the period starts on service (T:42-43, T:49-50); it does not say what a petition filed before service is.
+  The answer is the contributor's choice and says nothing of what the law makes of such a petition.
 - **The holiday in the Art. 93 test is not in the deposit.**
   The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
   The test shows only the arithmetic, with the extension of 1 typed by the caller.
