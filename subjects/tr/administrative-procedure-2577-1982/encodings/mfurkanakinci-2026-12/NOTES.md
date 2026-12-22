@@ -33,6 +33,17 @@ Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, 
   Pointed out by the contributor: yes.
   Six tests were added at the end of `tr-2577-tests-review.l4`; no earlier test changed.
 
+- Days since the refusal of an Article 11 petition that was not expressly refused (the contributor's point 6(b)).
+  Said: the encoding took the larger of the days entered and the days waited beyond the silence window (assumption A2) and accepted any pair, so 31 days of silence with 100 days since the refusal was answered `out of time after Article 11 rejection`, by 50 days, although 31 days of silence give at most one day since the refusal.
+  Says now: for a petition that was not expressly refused, and that has been waited for at least the window, more days since the refusal than the days waited beyond the window are answered `invalid chronology: the days since the deemed refusal cannot exceed the days waited beyond the silence window` in `article 11 tolling`, and `no filing verdict` with the reason that the Article 11 facts are inconsistent in `first-instance filing`.
+  Fewer days than the days waited beyond the window are still accepted, as before (A2 takes the larger), and where less than the window has been waited no refusal has been deemed, so the days since the refusal are not read.
+  Written by: the contributor's code used only the days entered, and its own test of 35 days since the refusal after 30 days of silence enters such a pair; the rule of the larger number is Claude's (item 8 of "Changes made on review"), and it did not refuse the pairs that cannot happen.
+  Pointed out by the contributor: yes.
+  Eight earlier tests entered such a pair (30 days of silence and 40 days since the refusal, for example); their inputs changed to a possible pair (70 days of silence and 40 days since), and no expected value changed.
+  One of the eight is the contributor's test of 35 days since the refusal, which now enters 65 days of silence.
+  Ten tests were added in the Article 11 section of `tr-2577-tests-review.l4`.
+  The answer type `Article 11 tolling answer` has one more constructor: a caller that matches every constructor of it needs a new arm.
+
 ## Scope
 
 Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
@@ -89,8 +100,8 @@ Line numbers are those of the files as deposited.
 | Provision | What it says | Disposition | Where, or why not |
 |---|---|---|---|
 | 11(1) | Before suing, a person may ask the superior authority (or the authority that acted) to withdraw or change the act, within the suit period; the petition stops the running period | encoded | `Article 11: assess petition tolling and remaining deadline`; a petition made after the period has run out stops nothing (`Article 11 petition filed after original deadline expired`) |
-| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer; the silent days beyond the window count as days since the refusal (assumption A2); an express refusal that comes after the window is fork F4 |
-| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left, or `out of time after Article 11 rejection` with the days late; the days since the refusal are the days entered, or the silent days beyond the window if there are more (assumption A2); an express refusal after the window is fork F4 |
+| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer; the silent days beyond the window count as days since the refusal, and more days than those, without an express refusal, are an invalid chronology (assumption A2); an express refusal that comes after the window is fork F4 |
+| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left, or `out of time after Article 11 rejection` with the days late; the days since the refusal are the days entered, or the silent days beyond the window if there are more; without an express refusal, more days entered than the silent days beyond the window are an invalid chronology (assumption A2); an express refusal after the window is fork F4 |
 | 11(4) | Repealed (4001, 1994) | inert | Nothing to encode |
 
 ### Article 20/A: urgent procedure (lines 50-88)
@@ -234,6 +245,7 @@ Decided by Claude 2026-12-22, pending Meng's review.
 
 - Words: "Otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır" (11(2)) and "İsteğin reddedilmesi veya reddedilmiş sayılması halinde dava açma süresi yeniden işlemeye başlar ve başvurma tarihine kadar geçmiş süre de hesaba katılır" (11(3)): the period starts again when the request is refused or deemed refused, and the days up to the petition count.
 - Reading applied: for a petition that was not expressly refused, the days since the refusal are the days waited beyond the silence window (thirty days, or sixty for a petition before 14 July 2021) if that is more than the number the caller entered as the days after the rejection. A claimant who petitioned on day 10 of a 60-day period and heard nothing for 100 days had 50 days of the period left at the petition and has been refused for 70 days (100 days less the 30-day window), so is 20 days too late, whatever was entered as "days after rejection". The contributor's encoding used only the number entered; with 0 entered it told the same claimant that 50 days were left.
+- The days since the refusal cannot be more than the days waited beyond the window: a petition waited for 31 days with a 30-day window has been refused for one day at most. More is answered `invalid chronology` (see "Corrected after the contributor's second comment"), and the days since the refusal are not read where less than the window has been waited.
 - Other reading: none was found for a petition that was not expressly refused. An express refusal that comes after the window is fork F4; one inside it uses the number entered.
 
 ## Which date fixes the monetary limit (Art. 45(1), Art. 46(1), (2); Additional Art. 1(2))
