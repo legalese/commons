@@ -95,7 +95,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 445(1) | TR 62 | encoded | The ban may not contain limits that are unsuitable in place ("yer"), time ("zaman") and kind of work ("işlerin türü") so as to endanger the employee's economic future unfairly, and may not last more than two years unless special circumstances. Three inputs carry the first part: place (`geographic scope reasonable`), kind of work (`business type scope reasonable`) and economic future (`does not unfairly endanger economic future`); none asks whether the limit in time is unsuitable, so time is reached only through the economic-future input and the two-year cap (a duration input and a special-circumstances input). Over two years without special circumstances answers `duration exceeds 2-year cap without special circumstances (Article 445)`. |
-| 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. See Limits for the wording of the labels. |
+| 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. The answer `valid non-compete clause` does not name it, and the `@desc` of `agreed duration years` says so. See Limits for the wording of the labels. |
 
 ### Temporary Arts. 1 and 2 — The 25% cap
 
@@ -109,7 +109,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | Law 7161 Art. 56 | H 2 | encoded (through the rent rule) | Replaces "üretici fiyat endeksindeki artış" (the producer price index) with the CPI twelve-month-average change in 344(1)-(3), and adds the reservation of Law 1567 to 344(4). Its effect in the encoding is the refusal before 1 January 2019, in the rent rule; it has no `@ref` of its own, only the comment above the date constant. |
-| Law 7161 Art. 69 | H 4-11 | encoded (limb b, through the rent rule); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`, named in the comment above it and used by the rent rule. The other limbs concern other articles of Law 7161. |
+| Law 7161 Art. 69 | H 4-11 | encoded (limb b, through the rent rule); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`, named in the comment above it and used by the rent rule. Limb (b) also names Art. 59 beside Art. 56 ("56 ncı ve 59 uncu maddeleri 1/1/2019 tarihinden geçerli", H 6); the text of Art. 59 is not deposited, so what it does is not known here. The other limbs concern other articles of Law 7161. |
 | Law 7409 Art. 4 | H 14-15 | encoded (through the rent rule) | Its text is the text of Temp. Art. 1 at TR 68-75, word for word (compared on review, line breaks ignored); the rent rule cites that text (`src:68-72`), not the amending law. |
 | Law 7409 Art. 5 | H 17 | encoded (through the rent rule) | The law comes into force on publication; the Official Gazette date is 11 June 2022 (H 13), the start of the 25% window: the date `Temp Art 1 start date`, named in the comment above it. |
 | Law 7456 Art. 23 | H 20-21 | encoded (through the rent rule) | Its text is the text of Temp. Art. 2 at TR 80-87, word for word (compared on review); the rent rule cites that text (`src:80-84`), not the amending law. |
@@ -185,12 +185,13 @@ The figures the encoding applies, each with the words that fix it.
 ## Checks
 
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
+The figures below were measured again on 2026-12-22, on the tree that holds the corrections listed under "Corrected after the contributor's second comment".
 Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable build against main 1.7.119: **5 modules; 0 errors; 52 assertions satisfied (35 in `tr-6098-tests.l4`, 17 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 72 assertions satisfied (35 in `tr-6098-tests.l4`, 37 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The answers to the 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, are identical.
-- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 56 `src:` lines, 11 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before this review; the new lines are quotations above the new tests and lines 43 and 47-49 in the rent rule).
+- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 20 added since are asserted on all three builds by `check.sh`, with the same counts.
+- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -235,6 +236,89 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
    - Wording only: the comments in the `.l4` files and the text of this file say what each point is, without naming the step of the review that raised it; the subjects quoted in this section are copied from the commit list.
      Subjects: `comments in the .l4 files no longer name the review that added them`, `NOTES says what each point is and no longer which step raised it` and `NOTES quotes the commit subjects word for word`.
 
+## Corrected after the contributor's second comment
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented on this encoding on pull request #121 on 2026-12-22.
+This section lists what was corrected because of that comment: what each text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+Nothing here says that the contributor has approved these files.
+The choices marked "decided by Claude 2026-12-22, pending Meng's review" are Commons' own.
+Commit subjects begin `tr/obligations-code-6098-2011: `.
+
+1. **A negative CPI figure was refused for a rent in foreign currency.**
+   Old: the rent question answered `invalid negative input` whenever the CPI figure was below 0, whatever the kind of rent.
+   A rent in foreign currency, 3 years, agreed 0 and CPI -1 was refused, although no answer for such a rent reads the CPI figure (with CPI 50 the same inputs answer `valid rent increase` OF 0, as `tr-6098-tests.l4` asserts).
+   New: the CPI figure is refused for being negative only for a rent not in foreign currency, where the ceiling is built from it.
+   The same inputs now answer `valid rent increase` OF 0; with agreed 5 the freeze; with Article 138 invoked the reserved answer; at 6 years the plain pointer to the court; and a renewal before 2019 gets the out-of-scope answer.
+   The refusal of a negative agreed increase and of a negative number of years is unchanged for both kinds of rent, and a rent not in foreign currency still refuses a negative CPI figure, before and after five years and before 2019.
+   The words and the answers: Article 344(4), TR 44-49, allows no change to a rent in foreign currency for five years, whatever the CPI figure, and then applies the third paragraph, where the judge weighs the CPI change among other things (TR 40-42).
+   The answers of the encoding for such a rent are a figure of 0, the freeze, the reserved hardship answer and, from five years on, the pointer to the court; none of them computes anything from the CPI figure, so none reads it.
+   Whether a CPI ceiling bears on such a rent after five years is open question 3.
+   Who wrote it: the guard was in the contributor's first commit (`303303fd6`, found with `git log -S`), and the later changes to this folder kept it.
+   Pointed out by the contributor: yes (their point 5: the guard runs before the foreign-currency branch).
+   The exported question has the same inputs; 14 assertions were added to `tr-6098-tests-review.l4`, of which 5 failed before the change; no existing assertion changed.
+   Six more were added afterwards, for a rent in foreign currency at 4.99 years and at exactly 5 years on both lease kinds; they passed before and after.
+
+2. **The answer `valid non-compete clause` did not say that the judge may still limit a ban of two years or less.**
+   Old: the `@desc` of the input `agreed duration years` read "Agreed duration of the non-compete in years."; the Limits named the judge's power as missing from the label of the duration answer only, and the coverage row for Art. 445(2) said that the answers for an excessive limit name it in their label.
+   New: the `@desc` says that `valid non-compete clause` does not say that the judge may limit the ban under Art. 445(2), and that a ban of two years or less is not for that reason out of the judge's reach; the Limits and the coverage row say the same.
+   No answer, assertion or signature changed, and no test was needed.
+   The words that decide it: Art. 445(1), TR 62 ("yer, zaman ve işlerin türü bakımından uygun olmayan sınırlamalar": limits unsuitable in place, time and kind of work) and Art. 445(2), TR 63 ("kapsamı veya süresi bakımından sınırlayabilir": may limit in scope or duration).
+   The choice of route is decided by Claude 2026-12-22, pending Meng's review: the note is in the input's description and in NOTES, not in the answer.
+   A new answer for a short ban, or a note carried by `valid non-compete clause`, would change the answers that the contributor's assertions at `tr-6098-tests.l4` lines 53 and 55 expect (2 years, and 3 years with special circumstances: the plain `valid non-compete clause`), and the judge's power in TR 63 is not tied to the length of the ban.
+   Who wrote it: the answer and the `@desc` were in the contributor's first commit (`303303fd6`); the Limits entry and the coverage row, which named the gap for the other labels only, are Commons' notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 4: a ban shorter than two years can also be excessive in duration, and the judge may limit it under Art. 445(2)).
+
+3. **A test comment called the renewal one year after a court fix "year 6"; it is the renewal that starts lease year 7.**
+   Old: the comment above the assertion with 1 year since the last 5-year fix (`tr-6098-tests.l4`, line 33) read "Year 6 after a year-5 judicial rent fix".
+   New: it reads "The renewal that starts lease year 7, one year after a judicial rent fix for year 6".
+   The court fixes the rent for the new lease year that follows five years (Art. 344(3), TR 38-40), the input counts from that fix (its `@desc` says that it resets to 0 at a 5-year determination), so 1 year since the fix is the renewal after the year for which the rent was fixed.
+   A comment only: the assertion, its inputs and its answer are unchanged.
+   Who wrote it: the contributor's first commit (`303303fd6`).
+   Pointed out by the contributor: yes (their point 5).
+
+4. **The deposit note said "second sentence" of Art. 344(2); the paragraph is one sentence.**
+   Old: the note on the blank line at `tr-6098-tr.txt` line 35 said that it is "in the middle of the second sentence of Art. 344(2)".
+   New: it says "the one sentence of Art. 344(2)".
+   Lines 34-37 of the deposit are one sentence (the only full stop is at the end of line 37), and the blank line is inside it.
+   Only the wording of the note changed.
+   Who wrote it: Commons' notes (`62988b4de`), not the contributor.
+   Pointed out by the contributor: yes (their point 5).
+
+5. **The notes called Decree No. 32 a Presidential Decree.**
+   Old: the list "Before trusting this encoding" said "Presidential Decree No. 32 FX lease restrictions under Law No. 1567", and the next sentence said "the Presidential Decree".
+   New: the list says "Decree No. 32" and the next sentence names it as "Decree No. 32"; a sentence adds that the contributor writes that it is a Council of Ministers Decree, amended by Presidential Decree No. 85, and that this has not been checked on an official page.
+   Neither decree is deposited, so the deposit cannot settle it.
+   Only the wording of the notes changed.
+   Who wrote it: the contributor's own list, in the notes of their first commit (`303303fd6`), kept as written when the review wrote the notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 5).
+
+6. **The coverage row for Law 7161 Art. 69 named only Art. 56 for limb (b).**
+   Old: the row said that limb (b) puts Art. 56 in force from 1 January 2019.
+   New: the row also says that limb (b) names Art. 59 beside Art. 56, and that the text of Art. 59 is not deposited, so what it does is not known here.
+   Nothing in the encoding changed: the date 2019-01-01 is the one that H 6 gives, and the answers do not read Art. 59.
+   Who wrote it: Commons' notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 4 names Arts. 59 and 69(b) of Law 7161 for the date of 1 January 2019).
+
+## Open work pointed out by the contributor
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), pointed out the three items below in their comment on pull request #121 on 2026-12-22.
+None of them is built.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+
+- **A court's determination as a question of its own.**
+  The contributor suggests that a court's determination of the rent under Art. 344(3) be modelled as a separate question or as an explicit input, apart from the question about an agreed increase (their point 1, last sentence).
+  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding points to the court and names the two readings (Fork F1).
+  Pointed out by the contributor.
+- **The source of the rates in Arts. 88(1) and 120(1).**
+  The contributor writes that, for debts that are not commercial, the statutory and default rates which those paragraphs refer to come from Law No. 3095 Arts. 1-2 (their point 3).
+  Not built: the questions take the statutory rate as an input, and Law No. 3095 is not deposited and was not checked; if it were deposited, the description of the input `statutory annual rate percent` could cite it.
+  Pointed out by the contributor.
+- **The ban on foreign-currency contracts before Art. 344(4).**
+  The contributor writes that a lease in foreign currency is first subject to the ban on such contracts and its exceptions, in Council of Ministers Decree No. 32 Art. 4(g) as amended by Presidential Decree No. 85 and in Art. 8 of the implementing Communique (their point 4, on foreign-currency leases).
+  Not built: neither text is deposited and neither was checked; of the answers for a rent in foreign currency, the freeze and the hardship answer name Law No. 1567 as reserved and the other two do not mention it (Limits).
+  Pointed out by the contributor.
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
@@ -244,6 +328,8 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 - **The label of an excessive limit** (`excessive non-compete limitation (subject to judicial reduction or invalidity under Article 445)`) says "invalidity"; Art. 445(2) in the deposit says only that the judge may limit the ban ("sınırlayabilir", TR 63).
   The duration answer (`duration exceeds 2-year cap without special circumstances (Article 445)`) does not name the judge's power, though the other three do.
   Neither label was changed on review.
+  The answer `valid non-compete clause` does not name the judge's power either, and it is given for a ban of two years or less and for a longer ban with special circumstances: Article 445(1) bars limits unsuitable in time as well as a duration over two years (TR 62), and Article 445(2) lets the judge limit an excessive ban in scope or duration (TR 63), so a ban of two years or less can also be limited.
+  The `@desc` of `agreed duration years` in the seat now says this; the answer is unchanged (see "Corrected after the contributor's second comment", item 2).
 - **Arts. 88 and 120 take the statutory rate from the caller** and cannot be asked when no rate is agreed (coverage rows 88(1), 120(1), 120(3)).
 - **Commercial dealings.** The questions say "non-commercial contract" for interest; the Commercial Code is not deposited and the claim was not checked.
 - **Law 1567 and Art. 138** are reserved in the answers and not deposited; the encoding does not say what they allow.
@@ -255,7 +341,7 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 
 Recorded, not edited: a deposit stays exactly as fetched.
 
-- `tr-6098-tr.txt` line 35 is a blank line in the middle of the second sentence of Art. 344(2) ("… bir önceki kira yılının" on line 34, "tüketici fiyat endeksindeki …" on line 36).
+- `tr-6098-tr.txt` line 35 is a blank line in the middle of the one sentence of Art. 344(2) ("… bir önceki kira yılının" on line 34, "tüketici fiyat endeksindeki …" on line 36).
   `srcrefs.py` counts raw lines and leaves blank lines out of a quotation, so locators are not affected.
 - The deposit prints no paragraph numbers (see Method).
 
@@ -281,7 +367,8 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 ## Before trusting this encoding
 
 No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
-The contributor's own list of what an independent practitioner review would need, kept as written: independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Presidential Decree No. 32 FX lease restrictions under Law No. 1567.
-The Commercial Code, Arts. 146-147 and the Presidential Decree are not deposited and were not checked on review.
+The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
+The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
+The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.
 
 The contributor's note on renewals, kept: renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.

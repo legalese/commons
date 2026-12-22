@@ -144,7 +144,7 @@ The spouse's statutory share is in `Articles 495-499: surviving spouse statutory
 | A child (head count n) | the relatives' part divided by n | half of it | 495(2)-(3), 506 item 1 |
 | A parent | half of the second parentela's part where the other side has heirs; all of it where nobody is on the other side | a quarter of it | 496, 506 item 2 |
 | A brother or sister (head count n), death before 10 May 2007 | their part of the second parentela's part (all of it where both parents are dead; a half where one is alive; times the fraction f where the family has nieces or nephews too), divided by n | an eighth of it | 496(2), 506 item 3 as first enacted |
-| A brother or sister, death on or after 10 May 2007 | none | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 506 item 3 repealed |
+| A brother or sister, death on or after 10 May 2007 | the same as in the row above (Law 5650 repealed the reserved share only: its deposited Articles 1 to 3 amend Articles 505 and 506 and nothing else) | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 496(2); 506 item 3 repealed |
 | A niece or nephew who takes a dead brother's or sister's place | needs the family tree | none on the default reading; before 10 May 2007 the other reading gives an eighth, not computed (fork F1): on that reading the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 496(2), 506 item 3 |
 | A grandchild who takes a dead child's place | needs the family tree | a reserved share exists (a descendant), not computed: the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 495(3), 506 item 1 |
 | Any other relative (grandparent, uncle, aunt, cousin) | not needed | none named | 506 |
@@ -182,8 +182,17 @@ No Turkish case law or commentary was checked for any fork; the words quoted are
 ### F3. The head count assumes equal parts (a limit, not an ambiguity)
 
 A child's share is the descendants' part divided by the number of children (Article 495(2): "eşit olarak").
-A brother or sister's share is the line's part divided by the number of brothers and sisters, which is right where they are all children of the same parents.
-Where there are half-brothers and half-sisters, each parent's half is divided among that parent's descendants and the shares differ; the encoding does not split them (the contributor's own note said the same).
+A brother or sister's share is the line's part divided by the number of brothers and sisters.
+That is right where they are all children of the same two parents, and where one parent is alive, because the brothers and sisters who inherit are then the dead parent's children (Article 496(2)) and nothing in Article 496 separates them from one another.
+Where both parents are dead and the brothers and sisters do not all have the same two parents (full and half, or half-brothers and half-sisters on both sides), each parent's half is divided among that parent's descendants and their shares can differ; the encoding does not split them (the contributor's own note said the same).
+The contributor's example: with no spouse and both parents dead, one full and one half brother or sister take 3/4 and 1/4 of their part, not 1/2 each.
+On the same reading (an equal division inside a side), two half-brothers on the mother's side and one on the father's, with no full brother or sister, take 1/4, 1/4 and 1/2.
+For such a family the answer that the reduction question gives a brother or sister before 10 May 2007 may not be right, in either direction.
+On the contributor's split the full brother's reserved share is 3/32 = 0.09375 and the half brother's 1/32 = 0.03125, where a count of 2 gives each 1/16 = 0.0625.
+With dispositions 0.9, a full brother who received 0.075 is told that he received at least his reserved share (on the split he is short by 0.01875), and a half brother who received 0.04 is told that a claim is available with a shortfall of 0.0225 (on the split he has more than his reserved share).
+The dispositions above the disposable part are right, because the reserved shares of the brothers and sisters add up to the same eighth.
+The `@desc` of `claimant` says so to the person who asks.
+The shares by side are open work ("Open work pointed out by the contributor").
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
@@ -197,7 +206,11 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 - **D4. The time limits of Article 571.** The text of Article 571 is not in the deposit, so the answer that a claim is available says that the limits are not applied ("if still in time"), and no period is stated.
 - **D5. Shape of the fork answers.** A constructor in each answer type holds the reading applied, its answer, the other reading and its answer; the plain answer is returned wherever the readings agree.
   The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
-- **D6. Head counts are checked only to be at least 1.** The language's `MODULO` raises an error for a fraction, so a whole-number test would stop with an error rather than answer; a fractional count gives a fractional share.
+- **D6. A head count must be a whole number, at least 1.** A count below 1, or one that is not a whole number (1.5, 2.5), gets "invalid number sharing the claimant's line (must be a whole number, at least 1)"; the test is `n EQUALS FLOOR n`.
+  The first version of this note checked only that the count was at least 1, because, it said, `MODULO` raises an error for a fraction, so that a whole-number test would stop with an error rather than answer; a fractional count then gave a fractional share.
+  `MODULO` does raise an error for a fraction; `FLOOR` does not, and `1.5 EQUALS FLOOR 1.5` is FALSE and `2 EQUALS FLOOR 2` is TRUE on `main` 1.7.119 and on both unstable builds, so the test answers.
+  The count is a number of persons (Articles 495(2) and 496 divide the part among persons); the deposit does not use the words "whole number".
+  Decided by Claude 2026-12-22, pending Meng's review; item 3 of "Corrected after the contributor's second comment" gives the old and new answers.
 - **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
 - **D8. The reduction answer gives two figures.** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
   Article 560(1) lets an heir sue to reduce only the dispositions that exceed ("aşan", line 70) the disposable part, so the answer also gives the dispositions above the disposable part: the dispositions less the disposable part.
@@ -208,10 +221,10 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 ## Checks
 
 - Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
-- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 83 assertions satisfied (21 in `tr-4721-tests.l4`, 62 in `tr-4721-tests-review.l4`).
+- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 98 assertions satisfied (21 in `tr-4721-tests.l4`, 77 in `tr-4721-tests-review.l4`).
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
-- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 83 satisfied, 0 failed, 0 refused; every main column `same`.
-- The answers to every assertion in `tr-4721-tests-review.l4` (62), printed with `#EVAL`, are identical on the three builds.
+- `check.sh` (unstable build against main 1.7.119, and the unmerged build of the next unstable against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 98 satisfied, 0 failed, 0 refused; every main column `same`.
+- The answers to every assertion in `tr-4721-tests-review.l4` (77), printed with `#EVAL`, are identical on the three builds.
 - `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 77 `src:` lines, 10 runs, 10 locators, 0 problems.
 
 ## Changes made on review (2026-12-22)
@@ -269,10 +282,11 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 
 ## Corrected after the contributor's second comment
 
-The contributor, a faculty member in IT law at Boğaziçi University by their own account, commented a second time on the pull request on 22 December 2026.
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-They pointed out the family of cousins only (their point 6) and, in part, the case of a surviving spouse (item 2); nothing here says that they have approved the corrections.
+They pointed out the family of cousins only (their point 6); in part the case of a surviving spouse (item 2); that a head count should be a whole number (their point 4a, item 3); that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4); and that the head count of brothers and sisters assumes the same parents (their point 4b, item 6).
+Item 5 was not pointed out by them; nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -294,6 +308,54 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    A family in which a grandparent or a child of a grandparent survives is unchanged, whatever cousins also survive: three quarters to the spouse and the rest to the relatives (individual shares not computed).
    Where the earlier behaviour came from: the three quarters for the third parentela is in commit `11fd3ed68`; it is right for the family that option names (a grandparent or a child of a grandparent), and the option list had no option for a family without them.
    Pointed out by the contributor: in part; the comment says that cousins are excluded where a surviving spouse competes with them (Article 499(3)); the whole estate to the spouse is the deposited words' ("tamamı eşe").
+
+3. **`refuse a head count that is not a whole number (Articles 495 and 496)`.**
+   Old: the reduction question refused a head count below 1 and accepted a count of 1.5 or 2.5, giving a share of it: a child (spouse surviving, dispositions 0.7, received 0.1) with the count 1.5 was told a shortfall of 0.15 and with 2.5 a shortfall of 0.05, where the counts 1, 2 and 3 give 0.275, 0.0875 and 0.025; a brother or sister on 9 May 2007 (no spouse, both parents dead, dispositions 0.9, received nothing) with 1.5 was told 0.08333333333333333, and a brother or sister in 2025 with 1.5 was told that brothers and sisters have no reserved share.
+   New: such a count gets "invalid number sharing the claimant's line (must be a whole number, at least 1)", as a count below 1 does, for a child and for a brother or sister, and for a brother or sister in 2025 as well, because the count is checked first, as a count of 0 is.
+   For the same reason a fractional count typed for a claimant who is not among the relatives chosen (a child where only the second parentela survives) gets the refusal, where it got "the claimant's relationship does not occur among the surviving relatives chosen".
+   The counts 1, 2 and 3 give the answers they gave before.
+   The name of that answer ends "(must be a whole number, at least 1)" where it ended "(must be at least 1)": the answer type of the reduction question has the new name, the two assertions that quoted the old name quote the new one, and the inputs of both questions are unchanged.
+   The words that decide it: none states that a count is a whole number; the encoding treats the count as a number of persons, which Articles 495(2) and 496 divide the part among (decision D6).
+   Where the earlier behaviour came from: the check `n LESS THAN 1`, the message and the `@desc` of `claimant` are in commit `e94cfda77`; decision D6 in its first version (commit `5e1242aff`) gave as the reason against a whole-number test that `MODULO` raises an error for a fraction; `FLOOR` does not.
+   The contributor's commit `11fd3ed68` has no head counts: it took the claimant's reserved share as an input.
+   Pointed out by the contributor: yes (their point 4a: head counts should be positive integers, and 1.5 was accepted).
+
+4. **`correct the statutory share of a brother or sister after 10 May 2007 in the notes and in a test comment`.**
+   Old: the answer table gave "none" as the statutory share of a brother or sister for a death on or after 10 May 2007, and a comment in the review tests said that "since 10 May 2007 the sibling has none", in a sentence about reserved shares.
+   New: the statutory share cell is the same as in the row for a death before that date, and the comment says that the sibling has no reserved share.
+   The words that decide it: Law 5650 Article 2 removes item (3) of Article 506(1) and nothing else (historical lines 31-33), and the deposited Article 506 shows item 3 repealed (line 60); the deposited Law 5650 has no word about Article 496.
+   No answer changes: the shares question gave the brothers and sisters the whole estate in 2025 where both parents were dead and only they survived (0, 1, 0, 0, 0, 1), and the reduction question's answer for a brother or sister is about the reserved share only.
+   Where the earlier text came from: the table row is in commit `5e1242aff` and the comment in commit `e94cfda77`; the contributor's commit `11fd3ed68` has neither.
+   Pointed out by the contributor: yes (their point 2: Law 5650 repealed only the reserved share, and the statutory share under Article 496 remains).
+
+5. **`call the build in the checks the unmerged build of the next unstable in both lines`.**
+   Old: the first line of the checks section named a build "an unmerged build of the next unstable that prints `dev`", and the line about `check.sh` named the same build "the merged build".
+   New: the line about `check.sh` says "the unmerged build of the next unstable"; the first line is unchanged, so the two lines now name the same build in agreeing words ("an unmerged build" where it is introduced, "the unmerged build" where it is referred to).
+   The subject of the commit says "in both lines"; one line changed.
+   The field `l4_build` of `encoding.json` already says "an unmerged build of the next unstable"; no other file of the folder has the word "merged" in this sense.
+   No answer, test or count changed.
+   Where the earlier text came from: both lines are in commit `5e1242aff`; the contributor's commit `11fd3ed68` has neither.
+   Pointed out by the contributor: no.
+
+6. **`say in the text of the input claimant that the head count of brothers and sisters assumes the same parents and equal parts`.**
+   Old: the `@desc` of `claimant` said, for brothers and sisters, "those who share their part of the estate", and did not say that the answer may not be right for a family of brothers and sisters who do not all have the same parents; fork F3 in these notes, and the comment on the constructor in the domain module ("no half-siblings with different parents"), said that the encoding does not split the halves.
+   New: the `@desc` and that comment say that the count assumes equal parts; that this holds where one parent is alive (the brothers and sisters are then the dead parent's children) and where they all have the same two parents; and that where both parents are dead and they do not all have the same two parents, each parent's half is divided separately, the shares can differ, and the answer for a brother or sister before 10 May 2007, whether a claim is open and how much it is, may not be right for that family.
+   Fork F3 gives the contributor's example and two inputs for which, on the contributor's split, the answer is wrong in opposite directions.
+   The words that decide it: Article 496, lines 13-17 of the deposit: the parents inherit equally, a dead parent's place is taken by that parent's descendants at every degree, and where one side has no heir everything goes to the other.
+   Where both parents are dead the two sides therefore divide separately, and a full brother and a half-brother by the father do not take 1/2 each, because the mother's half goes to the full brother alone.
+   Where one parent is alive, only the dead parent's descendants take that parent's place, and nothing in Article 496 separates the dead parent's children from one another, so the count is as right as for brothers and sisters of the same two parents.
+   That the half of one side is divided equally among its heirs is not written there: Article 496 has "eşit" for the parents (line 14), and Article 495 has it for the children (line 7); the 3/4 and 1/4 are the contributor's figures on that division.
+   No answer changes; the shares by side are not computed and are listed as open work.
+   Where the earlier text came from: fork F3 and open question 7 are in commit `5e1242aff`; the `@desc` and the comment are in commit `e94cfda77`; the contributor's commit `11fd3ed68` has no brother or sister as a claimant.
+   Pointed out by the contributor: yes (their point 4b: under Article 496 the two halves divide separately; their example is the one in fork F3).
+
+## Open work pointed out by the contributor
+
+The contributor pointed out three matters that this encoding does not build; each is listed once, and nothing here says that they have approved this encoding.
+
+- **Shares by side for brothers and sisters of different parents (their point 4b).** The contributor says that the maternal and paternal halves divide separately, and the question would need the number of brothers and sisters on each side and the claimant's side to give each claimant's own figure; it is not built (fork F3, open question 7).
+- **The fixed reduction ratio and the order of reduction (their point 5).** The contributor says that the amount a claimant recovers needs a fixed reduction ratio and the statutory order of reduction, under Articles 508, 519, 561, 563, 564 and 570, none of which is in the deposit; it is not built, and the text of the reduction question says that the amount recovered is not computed.
+- **The time limits of Article 571 (their point 5).** The contributor says that the claim lapses one year after the claimant learns of the infringement and ten years after the will is opened, and that the defence of reduction is not time-barred; Article 571 is not in the deposit, no period is applied (decision D4), and it is not built.
 
 ## Open questions for a Turkish lawyer
 
