@@ -273,8 +273,39 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 
 ## Checks
 
-- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **4 modules; 0 errors; 16 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
-- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-6100-tr.txt *.l4: 25 src: lines, 3 runs, 3 locators, 0 problems`.
+Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so nothing was downloaded).
+Three builds of `l4` ran the modules: an unstable build that prints `dev` (the file is dated 2026-12-18), an unmerged build of the next unstable that prints `dev` (dated 2026-12-22), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
+
+- The unstable build against main 1.7.119: **4 modules; 0 errors; 16 assertions satisfied (all in `tr-6100-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
+- The `l4 run` output of all four modules is the same byte for byte on the three builds (`cmp`), and the counts at the start of the review, before any change, were the same.
+- `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 25 `src:` lines, 3 runs, 3 locators, 0 problems (unchanged).
+- `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
+
+## Changes made on review (2026-12-22)
+
+The changes are four commits on top of the contributor's commit (`d38515601`); `git log` on this folder lists them, and each commit message says what it changes.
+Each subject begins `tr/civil-procedure-code-6100-2011: `, left out below.
+They changed these notes and `encoding.json` and nothing else: no `.l4` file, no `@desc`, no test, no answer.
+"Old" is what the notes or the record said before.
+
+1. `notes get a coverage table with a row for each paragraph of every deposited article`.
+   Old: no table, so nothing showed which paragraphs of the deposited text the rules carry.
+   New: 49 rows with a disposition for each; Art. 107(2), in its 2011 text and as replaced by Law No. 7251, is marked `deferred`, which the notes did not say before.
+   The same commit adds "Source text" (the checked `sha256`, byte and line counts), says why the Gazette dates are used and not the dates in the consolidated notes, says that Arts. 345(1) and 361(1) have one vintage, records four bare lines of the historical file as deposit artefacts, and marks the contributor's sentence that the pre-2020 bar on amending was "settled by Court of Cassation Unification of Case-Law decisions" as not in the deposit and not checked (Open question 5).
+2. `notes register the six readings the rules take (Arts. 109(4) with 448, 109(3), 93, 109(2), 177(2), 176(2))`.
+   Old: no register, and none of the six readings was named.
+   New: F1 to F6, each with the other reading and the words for both; no answer changed.
+3. `notes list the limits and the open questions, and hold two points whose text is not in the deposit`.
+   Old: the judicial recess was named, with article numbers, in the list of things out of scope, and the appeal deadlines were called "uniform".
+   New: the recess is held without a statement of what it says or which articles; a second point, about the cassation period for earlier decisions, is held in the same way; the notes say the deposit holds no earlier text of Arts. 345 and 361; limits and open questions are listed.
+4. `scope line names Arts. 93 and 448, and the checks record the builds compared on review`.
+   Old (`encoding.json`): "Operative encoding of Articles 107, 109(1)-(4), 176(1)-(2), 177(1)-(2), 345(1), and 361(1)", which named neither Art. 93 nor Art. 448, though both are in the rules, and listed Art. 176(1) and all of Art. 177(2), though the first only states a right and the second sentence of 177(2) has no rule.
+   New: the scope line says which paragraphs are encoded and which are not, and that no judicial recess is taken into account; the same text is in these notes under "Scope".
+   Old (`checks`): "identical on main" for a run recorded as `L4=l4 L4_MAIN=l4`, with both builds 1.7.119.
+   New: the unstable build and an unmerged build of the next unstable were each compared with main 1.7.119 (section "Checks").
+   `not_reviewed` now says that the review was made with the help of Claude and that no Turkish lawyer has read it.
 
 ## Limits
 
