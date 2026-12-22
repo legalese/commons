@@ -83,7 +83,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 21(1) | 90-94 | encoded | Reinstate within 1 month; otherwise an indemnity of at least 4 and at most 8 months of pay. Returned as constants (the question takes no facts). |
+| 21(1) | 90-94 | encoded | Reinstate within 1 month; otherwise an indemnity of at least 4 and at most 8 months of pay. The first sentence (lines 90-92) states the duty "when" invalidity is decided (*karar verildiğinde*) and has no express "from"; the second (lines 92-94) ties the indemnity to the employer not reinstating the worker within a month "on the worker's application" (*başvurusu üzerine*). Taking the application as the start of the month is our reading, not ruled. Returned as constants (the question takes no facts). |
 | 21(2) | 95-96 | out-of-scope | The court or arbitrator fixes the indemnity amount when the worker is not reinstated. A judgment left to someone else; the encoding returns the range of 21(1). |
 | 21(3) | 97-98 | encoded | Pay and other rights for the time not worked until the decision becomes final, up to 4 months. A constant. |
 | 21(4) | 99-101 | out-of-scope | The court or arbitrator states the indemnity and the 21(3) pay in money, on the pay at the date of the suit. Needs a wage; the encoding takes none. |
@@ -103,7 +103,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | 41(5) | 140-141 | deferred | The worker uses the free time within six months, in working time, without pay deduction. No rule: the questions take no dates for the free time. |
 | 41(6) | 142-143 | encoded | No overtime in health-limited work (Art. 63) and night work (Art. 69). Fork F4. |
 | 41(7) | 144 | encoded | The worker's consent is required. Fork F5. |
-| 41(8) | 145 | encoded | The 270-hour annual limit (the flag `within 270-hour annual cap`). |
+| 41(8) | 145 | encoded | The 270-hour annual limit (the flag `within 270-hour annual cap`). The flag compares the annual total entered with 270 and does not decide whether the hours between a contract shorter than 45 and 45 count towards it (see Limits). |
 | 41(9) | 146-147 | encoded | No overtime for underground mining outside Arts. 42 and 43, from 2014-09-11 (Law 6552 Art. 4). |
 | 41(10) | 148-151 | encoded | Underground mining under Arts. 42 and 43: at least +100% above the weekly threshold, 36 hours from 2015-01-01 and 37.5 hours from 2015-04-23 (Law 6552 Art. 145(a), Law 6645 Art. 34). |
 | 41(11) | 153-154 | out-of-scope | How overtime and extra hours are applied is shown in a regulation. Not deposited; it may bear on Fork F4. |
@@ -155,7 +155,7 @@ No amount of money is computed.
 | Notice | under 6 months of service 2 weeks; 6 months up to 1.5 years 4 weeks; 1.5 years up to 3 years 6 weeks; more than 3 years 8 weeks (exactly 1.5 years: Fork F6) | 17(2)(a)-(d) | 14-21 |
 | Abusive termination outside Arts. 18-21 | three times the notice pay | 17(6) | 29-32 |
 | Job security | 30 or more workers; at least 6 months of seniority; indefinite-term contract | 18(1) | 41-44 |
-| Reinstatement | within 1 month of the decision; otherwise 4 to 8 months of pay | 21(1) | 92-94 |
+| Reinstatement | within 1 month; the indemnity of 4 to 8 months of pay follows if the employer does not reinstate within a month of the worker's application (taking the application as the start is our reading, not ruled); the application is due within 10 working days of service of the final decision | 21(1), (6) | 90-94, 106-107 |
 | Pay for time not worked | up to 4 months | 21(3) | 97-98 |
 | Application to the employer | within 10 working days of service of the final decision | 21(6) | 106-107 |
 | Overtime | work above 45 hours a week; +50%, or 1 hour 30 minutes of free time for each hour | 41(1), (2), (4) | 125-126, 130-131, 137-139 |
@@ -228,8 +228,8 @@ Each is checked against the deposit lines named.
   On a contract of 45 hours or more both readings bar the same hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
 - **What the encoding does:** `How is my overtime calculated` keeps the default and, wherever the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar (the 5 at 46 hours) and the wording of the other reading.
   `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`).
-  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the flag `consent missing` for those 5 hours (Art. 41(7), see F5) and the wording of the default reading.
-  At exactly 45 hours, with no consent, the answer is `employee consent required for Article 41 overtime` OF 5, 0, TRUE; at 46 and 47 hours it is the constructor above with the flag TRUE, and with consent the flag is FALSE.
+  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the free time of those 5 hours (5 x 75 = 375 minutes, Art. 41(4)), the annual-cap flag (Art. 41(8)) and the wording of the default reading, as `overtime computation` does for the hours it computes.
+  Without consent (Art. 41(7), see F5) the answer is `overtime partly prohibited ..., employee consent required (Article 41(7))`, with the hours barred, the hours not barred, the flag `consent missing` TRUE and the wording of the default reading, and no free time and no cap flag, as at exactly 45 hours, where the answer without consent is `employee consent required for Article 41 overtime` OF 5, 0, TRUE.
   Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
   `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract, the other reading also at 47 hours and with and without consent, and both readings at 46 hours on a 45-hour contract.
 - **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
@@ -244,10 +244,11 @@ Each is checked against the deposit lines named.
 - **What the encoding did before this review:** answered only `employee consent required for Article 41 overtime`, with no hours, so a worker who had already worked the hours could read "consent required" as "nothing is owed".
 - **What the encoding does now:** the same constructor carries the hours worked above the contract (the hours above the contract and up to the weekly limit, then the hours above it) and a flag `consent missing`.
   It says nothing about pay.
-  Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case carries the same flag.
+  Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case without consent, `overtime partly prohibited ..., employee consent required (Article 41(7))`, carries the hours and the same flag and nothing about pay or free time.
   The default reading bars every hour above the contract, so there is no hour left for consent to apply to.
 - **Not changed:** the ban of Art. 41(9), and the ban of Art. 41(6) on a contract of 45 hours or more, still answer with a label and no hours (see "Limits").
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
+  Assumed, not ruled: for the other reading of Art. 41(6), the answer without consent is a separate answer, `overtime partly prohibited ..., employee consent required (Article 41(7))`, from the answer with consent, and it leaves out the free time and the annual-cap flag of the hours not barred, as the answer without consent at 45 hours does.
 
 ### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
 - **Text:** Art. 17(2)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
@@ -335,7 +336,7 @@ Each is checked against the deposit lines named.
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 131 assertions satisfied (55 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 136 assertions satisfied (60 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
 - `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
@@ -358,10 +359,11 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
    New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
    Above 45 hours the readings still differ on a contract shorter than 45: on a 40-hour contract at 46 hours the default bars 6 hours, and the other reading bars 1 and leaves 5 at +25%.
    Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`.
-   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
+   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, 375, TRUE and the wording of the default reading (hours barred, hours not barred, free time of the hours not barred, annual-cap flag); without consent it answers `overtime partly prohibited ..., employee consent required (Article 41(7))` OF 1, 5, TRUE and the wording.
    On a contract of 45 hours or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
    The other reading must still report a missing consent for the hours it does not bar (Art. 41(7)).
-   The `overtime partly prohibited` answer of the other reading has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
+   Without consent the answer of the other reading carries the consent flag and, as at 45 hours, nothing about pay; with consent it carries the free time and the cap flag of the hours that are not barred, as the 45-hour answer does.
+   46, 47 and 50 hours are tested with and without consent, 45 hours without consent, and the cap flag at annual totals of 270, 271 and 300.
    No contributor test edited.
 3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
    Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
@@ -403,8 +405,31 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
    `NOTES.md` has one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and measured counts.
    Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
 
+## Pointed out by the contributor
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account, pointed out the slips below in a comment on pull request #119 on 2026-12-22.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+
+1. *The one-month reinstatement window of Art. 21(1).*
+   The Figures table said "within 1 month of the decision", and the coverage-table row for 21(1) gave a month with no start.
+   The first sentence of the paragraph (`src:90-92`) states the duty "when" invalidity is decided and has no express "from".
+   The sentence that attaches the indemnity ties the month to the application: "İşçiyi başvurusu üzerine işveren bir ay içinde işe başlatmaz ise ..." (`src:92-94`); the application itself is due within 10 working days of service of the final decision (`src:106-108`).
+   Both rows now say that the indemnity follows if the employer does not reinstate within a month of the worker's application, and that taking the application as the start of the month is our reading, not ruled; the Figures row also gives the lines 106-107 for the application period.
+   No rule, input or test changed: the constant 1 (`employer reinstatement window months`) carries no start point.
+2. *The answer for the hours that Art. 41(6) does not bar, on the other reading.*
+   On the reading that Art. 41(6) bars only hours above 45 a week, a night worker on a 40-hour contract with consent got `overtime computation` OF 5, 0, 375, TRUE at 45 hours worked, and at 46 hours got `overtime partly prohibited ...` OF 1, 5, FALSE with no free time and no annual-cap flag for the 5 hours that are not barred.
+   With consent the answer now carries the free time of those hours (5 x 75 = 375 minutes, `src:137-139`) and the annual-cap flag (`src:145`), as the 45-hour answer does; without consent it carries the hours and the consent flag in a separate answer and nothing about pay, as at 45 hours (Fork F5).
+   Tests were added first for both cases.
+
 ## Limits
 
+- **The annual-cap flag and the hours between a contract shorter than 45 and 45.** The flag `within 270-hour annual cap` only compares the annual total that the user enters with 270, and does not decide whether the hours between a contract shorter than 45 and 45 count towards it.
+  Line 145 says *"Fazla çalışma süresinin toplamı bir yılda ikiyüzyetmiş saatten fazla olamaz"*, a cap on "fazla çalışma", which Art. 41 defines as work above 45 hours a week (lines 125-126), while lines 132-134 call the hours between a shorter contract and 45 "fazla sürelerle çalışma".
+  Read narrowly, line 145 caps only the hours above 45 and the hours between the contract and 45 do not count; read broadly, it caps all of them.
+  The deposited text does not say which.
+  The flag is the same in `overtime computation`, where the contributor's code already computed it for the hours up to 45, and in `overtime partly prohibited ...`, which carries it for the hours that the other reading of Art. 41(6) does not bar; the answer without consent for that reading carries no flag.
+  The answer with consent for the other reading of Art. 41(6) treats those hours as "fazla sürelerle çalışma", which sits with the narrow reading, and its flag does not subtract them: the input `annual overtime hours total` is described as the overtime hours worked during the year, and the flag compares whatever total is entered.
+  Decided by Claude 2026-12-22, pending Meng's review (assumed, not ruled): to compute the flag the same way in every answer that has it, and to leave the question to a Turkish lawyer (see "Before trusting this encoding", question 11).
 - **Article 20 before 2018.** The deposit holds the amending text of Law 7036 and not the paragraph it replaced, so the answer "pre-2018 direct court filing within 1 month" has no source in the deposit.
   It rests on the contributor's reading and on the dates of the amending law.
 - **Article 54.** It is not deposited and has not been read for this review; it may bear on how years of service count for leave (Fork F7).
@@ -414,7 +439,6 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
 - **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
 - **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or the tests added on review cover.
 - **Art. 71(4), "Bu süre" (line 216):** the text lets "this period" be raised to 8 hours a day and 40 a week for children who have completed 15; the encoding gives 8 and 40 to every 15- to 17-year-old not at school in term, in art work too, which reads "Bu süre" as covering the art figures (5 and 30) as well as 7 and 35. The words could mean the 7 and 35 only. This is the contributor's behaviour and is not registered as a fork.
-- **The answer `overtime partly prohibited ...` gives no free-time figure** for the hours it does not bar (375 minutes for 5 hours at +25%), as `employee consent required for Article 41 overtime` gives none either; `overtime computation` does.
 - **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
 
 ## Deposit artefacts
@@ -451,4 +475,5 @@ The open questions for one:
 8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
 9. What did Art. 20(1) say before Law 7036?
 10. Whether a court would read Art. 17(3) so that an extension that binds only the employee is valid (Fork F3), as the contributor left open.
+11. Do the hours between a contract shorter than 45 and 45 ("fazla sürelerle çalışma", lines 132-134) count towards the 270 hours of Art. 41(8) (line 145, "fazla çalışma süresinin toplamı")? The flag `within 270-hour annual cap` only compares the annual total entered with 270 (see Limits).
 Severance pay (Art. 14 of Law No. 1475), just-cause dismissal (Arts. 24-26) and equalisation (Art. 63) are outside the encoding and would be needed before operational use.

@@ -120,7 +120,7 @@ The 2026-10-18 defaults:
 | s 48(9): apply and elect within 1 month; payments continue | worker, then the Corporation | receipt of the notice | none (a choice) |
 | s 100(1): an application to the Tribunal within 1 month, or the time the Tribunal allows | worker or employer (s 99(2)) | receipt of notice of the decision | none (the permission lapses) |
 
-Business-day and month periods are given to a rule as the calendar days they span in the case (from `rtw-dates.l4`); the seat questions give the dates themselves. A rule under `LEST` starts when the trace first notices that the deadline has passed.
+Business-day and month periods are given to a rule as the calendar days they span in the case (from `rtw-dates.l4`); the seat questions give the dates themselves. A rule under `LEST` counts from the deadline that was missed (l4-ide build 121, the `target`); on earlier builds it started when the trace first noticed that the deadline had passed, which can be a day later.
 
 ## Commonwealth and other links
 

@@ -1142,7 +1142,7 @@ Every `#TRACE` in the test modules has a `-- EXPECT` line decided from the text 
 `check.sh` counts assertions and never reads a `#TRACE` outcome, so it cannot see the differences below; they were found by running each trace on both builds.
 The two builds differ on traces in four known ways: a `MAY` that lapses, a `LEST` continuation's clock, two parties in breach at once, and the first event after a wait device lapses.
 Where a unit's traces read differently on main, its test module ends with a `READS-DIFFERENTLY-ON-MAIN` block listing them, and the count is in the table.
-The traces are the ones to read on unstable; main 112 gives a different class for the listed ones.
+Those differences are from main 112. From `l4-ide-build-121`, `main` gives the class in the `-- EXPECT` line for every trace.
 
 | unit (module) | provisions | traces | read differently on main 112 |
 | --- | --- | --- | --- |

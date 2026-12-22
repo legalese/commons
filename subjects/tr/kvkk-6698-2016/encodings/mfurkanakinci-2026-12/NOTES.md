@@ -14,12 +14,12 @@ The encoding answers, over the deposited text of Law No. 6698 (`../../registers/
 1. whether a consent is valid explicit consent (Art. 3(1)(a));
 2. whether processing of general personal data has a legal basis (Art. 5(1)-(2));
 3. whether processing of special-category personal data has a legal basis, and the Board's security measures are taken (Art. 6(1), (3), (4)), under the original text before 2024-06-01 and as amended by Law No. 7499 Art. 33 from that day;
-4. whether the person may complain to the Board (Art. 13(2), first sentence, for its 30 days only; Art. 14(1)-(2));
+4. whether the person may complain to the Board (Art. 13(2), first sentence, for its 30 days only; Art. 13(3), first sentence, for the one fact that a refusal is part of the answer; Art. 14(1)-(2));
 5. from the controller's seat, whether a controller may add an explicit-consent clause when an Art. 5(2) ground already applies (Fork F2).
 
 The questions of 2 and 3 test the legal basis (for Art. 6, also the security measures of 6(4)) and no other requirement of the Law.
 
-Deposited but not encoded: the definitions of Art. 3(1) other than (a), Art. 11, Art. 13(1) and (3), the fee sentence of Art. 13(2), Art. 14(3), and the commencement of articles of Law No. 7499 other than its Art. 33.
+Deposited but not encoded: the definitions of Art. 3(1) other than (a), Art. 11, Art. 13(1), the rest of Art. 13(3), the fee sentence of Art. 13(2), Art. 14(3), and the commencement of articles of Law No. 7499 other than its Art. 33.
 The coverage table says why for each.
 Neither deposited nor encoded: cross-border transfers (Art. 9), erasure and destruction (Art. 7), VERBİS registration (Art. 16) and administrative fines (Art. 18).
 
@@ -97,7 +97,8 @@ No row is `deferred`.
 | Art. 13(1) | 91-92 | İlgili kişi … taleplerini yazılı olarak veya Kurulun belirleyeceği diğer yöntemlerle veri sorumlusuna iletir. | out-of-scope | The encoding asks whether an application was made, not whether it met the form of 13(1) (in writing, or by a method the Board sets); the Board's methods are not in the deposit. |
 | Art. 13(2), first sentence | 93-94 | Veri sorumlusu başvuruda yer alan talepleri … en geç otuz gün içinde ücretsiz olarak sonuçlandırır. | encoded | Only the 30 days are used: the input `controller responded within 30 days` and, when the controller has not answered, "controller still within its 30-day statutory response period" up to day 30. "En kısa sürede" (as soon as possible, by the nature of the request) and "ücretsiz" (free of charge) are not tested. |
 | Art. 13(2), second sentence | 94-95 | Ancak, işlemin ayrıca bir maliyeti gerektirmesi hâlinde … | out-of-scope | The fee that may be charged under the Board's tariff is not asked, and the tariff is not in the deposit. |
-| Art. 13(3) | 96-99 | Veri sorumlusu talebi kabul eder veya gerekçesini açıklayarak reddeder … | out-of-scope | The form of the controller's answer (acceptance, or refusal with reasons, in writing or electronically), its performance and the refund of a fee are not asked: the encoding takes "responded" and "rejected or insufficient" as inputs. |
+| Art. 13(3), first sentence | 96-97 | Veri sorumlusu talebi kabul eder veya gerekçesini açıklayarak reddeder ve cevabını … bildirir. | encoded | Only that a refusal is part of the answer is used: with no answer (`controller responded` FALSE), `response unsatisfactory or rejected` cannot be TRUE. That `controller responded within 30 days` cannot be TRUE with no answer either follows from that input's own wording ("If the controller answered, ..."), not from Art. 13(3). The Art. 14 rule refuses both combinations. The form of the notification (in writing, or electronically) is not tested. |
+| Art. 13(3), the rest | 97-99 | … Başvuruda yer alan talebin kabul edilmesi hâlinde veri sorumlusunca gereği yerine getirilir. Başvurunun veri sorumlusunun hatasından kaynaklanması hâlinde alınan ücret ilgiliye iade edilir. | out-of-scope | The performance of an accepted request and the refund of a fee are not asked. |
 | Art. 14 heading | 101 | Kurula şikâyet | inert | Heading. |
 | Art. 14(1) | 103-106 | Başvurunun reddedilmesi, verilen cevabın yetersiz bulunması veya süresinde başvuruya cevap verilmemesi hâllerinde … | encoded | `Article 14: can data subject file a complaint with the KVKK Board`: the three grounds (refusal, insufficient answer, no answer in time), 30 days from learning of the answer and in any case 60 days from the application. |
 | Art. 14(2) | 107 | 13 üncü madde uyarınca başvuru yolu tüketilmeden … | encoded | Read as: an application was made and either the controller answered or the 30 days have run (see Open question 5). |
@@ -138,6 +139,7 @@ This is not a fork: the deposited text fixes the date.
 - **Taken:** the encoding takes no reading: `reading` is an input of the controller's question, and both are tested.
   Discriminating tests: `tr-6698-tests.l4` asserts `FALSE` under Reading A and `TRUE` under Reading B when Art. 5(2)(c) contract necessity holds alongside valid consent.
 - **Open:** which decision or decisions of the Board lie behind Reading A (Open question 1).
+- **The contributor calls this fork settled** in their comment on pull request #120, citing Board Principle Decision No. 2026/347 (18 February 2026), building on Decisions 2020/335, 2019/81 and 2019/165, 2020/173 and 2020/404; decisions not read by us; nothing in the encoding changed (decided by Claude 2026-12-22, pending Meng's review).
 
 ### Fork F3 — Before 1 June 2024, "provided by law" with or without the word "expressly" (added on review)
 
@@ -157,6 +159,10 @@ This is not a fork: the deposited text fixes the date.
   The lawful answer for this ground reads "Pre-2024 Article 6(3): provided for by laws", which is true on either reading.
   The first version of this fork put a long note on the lawful answer instead, where the readings agree, and left the answer where they differ bare; the review of that version found the note on the wrong answer, and the second round moved it.
   Both readings are tested in `tr-6698-tests-review.l4`.
+- **The contributor advises that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin* and Board decision 2019/165; decisions not read by us:** the contributor gave this advice in their comment on pull request #120 on 2026-12-22.
+  They say that the judgment and the decision already required an explicit statutory basis before 2024, and they cite the Authority's guide on special-category data (pp. 37-38), which they say notes that Law No. 7499 added "açıkça" to harmonize Art. 6(3) with Art. 5(2)(a).
+  The judgment, the decision and the guide were not read by us, and we could not confirm the judgment's application number from the public search results we saw.
+  Reading B stays recorded and Reading A stays the default (decided by Claude 2026-12-22, pending Meng's review): one input asks the "expressly" question for both periods, which is the reading they describe, so their advice changed no answer, input or description.
 - **Not decided here:** which reading Turkish law takes.
 - **Beside F3, a second difference between the two texts, about necessity (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** the present Art. 6(3)(e) allows the processing "amacıyla gerekli olması" (when it is necessary for the purpose; `src:56-57`), and the original Art. 6(3) says that health and sexual-life data "ancak ... amacıyla ... işlenebilir" (may be processed only for the purpose), without "gerekli" (`tr-6698-historical-tr.txt:4`).
   The encoding asks one input, `public health secrecy`, for both periods and does not ask the question twice.
@@ -225,25 +231,25 @@ Where the security measures are not taken the answer is `unlawful: Board adequat
 
 ## Checks
 
-Run on 2026-12-22, `check.sh` unchanged, on the six modules as they stand after the review's commits.
+Run on 2026-12-22, `check.sh` unchanged, on the six modules of this folder; the counts below are those of the tree that holds this file.
 `check.sh` was run twice, each time against the main release `1.7.119 (main, 48f25ea, 2026-12-20)` supplied by `L4_MAIN`; `fetch-main-l4.sh` was not run, so nothing was downloaded.
 
 | Run | Your build | Modules | Errors | Satisfied | Failed | Refused | Same on main | Exit |
 |---|---|---|---|---|---|---|---|---|
-| 1 | the unstable build named for the review as the prerelease of 2026-12-18 (`--version` prints `dev`) | 6 | 0 | 78 (38 in `tr-6698-tests.l4`, 40 in `tr-6698-tests-review.l4`) | 0 | 0 | yes, all six | 0 |
-| 2 | an unmerged build of the next unstable (`--version` prints `dev`) | 6 | 0 | 78 (38 and 40) | 0 | 0 | yes, all six | 0 |
+| 1 | the unstable prerelease of 2026-12-18 (`--version` prints `dev`) | 6 | 0 | 87 (38 in `tr-6698-tests.l4`, 49 in `tr-6698-tests-review.l4`) | 0 | 0 | yes, all six | 0 |
+| 2 | an unmerged build of the next unstable (`--version` prints `dev`) | 6 | 0 | 87 (38 and 49) | 0 | 0 | yes, all six | 0 |
 
 No module is expected to fail (`expected_red` is absent), and none does.
 The contributor's own recorded run was `L4=l4 L4_MAIN=l4 ./check.sh`, which sets the two to the same name, and its `l4_build` and `main_build` fields hold the same version string, so "identical on main" in that record does not show a comparison of two different builds; which binaries `l4` pointed to was not checked.
 The assertions of `tr-6698-tests-review.l4` are satisfied at the same lines on all three builds (the two above and the main release).
 There is no `#TRACE` in any module, so the trace difference that `check.sh` cannot see does not arise here.
 
-Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 96 `src:` lines, 13 runs, 8 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
+Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 101 `src:` lines, 14 runs, 8 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
 The `src:ID:N` form is used for quotations of the historical deposit.
 Each row marked `encoded` for the historical deposit (original Art. 6(1)-(4), Law No. 7499 Art. 33 and Art. 40(1)(a)) has an `@ref` in `tr-6698-rules.l4` whose locator names its lines (`src:tr-6698-historical-tr:2-5`, `:9`, `:10-19`, `:21-26`).
 
-Before the review the contributor recorded 5 modules and 38 assertions; the count is now 6 modules and 78 assertions.
-The 40 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24 on Arts. 5 and 6, 5 for Fork F3, 1 for Fork F4.
+Before the review the contributor recorded 5 modules and 38 assertions; the count is now 6 modules and 87 assertions.
+The 49 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24 on Arts. 5 and 6, 5 for Fork F3, 1 for Fork F4, 9 on inputs that contradict each other when the controller has not answered.
 
 ## Changes made on review (2026-12-22)
 
@@ -300,12 +306,31 @@ Counts below are for each commit as a whole, read on all three builds.
 12. **`tr/kvkk-6698-2016: correct the coverage row for the title and dates, which said the dates are quoted in the module headers`.**
     NOTES.md only.
 
+## Pointed out by the contributor
+
+- **Inputs that contradict each other were not refused when the controller had not answered.**
+  The Art. 14 rule in `tr-6698-rules.l4` took `controller responded` FALSE together with `controller responded within 30 days` TRUE, or together with `response unsatisfactory or rejected` TRUE, and ignored the second input: the answer was the same as with that input FALSE (for example `TRUE 40 FALSE TRUE 0 FALSE` gave `eligible to file complaint with KVKK Board`).
+  The contributor, a faculty member in IT law at Boğaziçi University, by their own account, pointed this out in a comment on pull request #120 on 2026-12-22.
+  Changed: the rule now answers `invalid chronology: contradictory application, response, or timeliness dates` for those two combinations, after the question whether the person applied to the controller first (a person who has not applied is told so first) and before the 60-day limit (so that such an input asked on day 61, which was answered `not eligible` for exceeding the 60 days, is now `invalid chronology`, as the other contradictions are); the descriptions of the two inputs in `tr-6698-seat.l4` say to answer FALSE when the controller has not answered; nine assertions in `tr-6698-tests-review.l4` (section "Article 13(3)") cover the six refused inputs (two of them on day 61) and the three that stay as they were.
+  The place of the check, after the question about the application and before the 60-day limit, is decided by Claude 2026-12-22, pending Meng's review (assumed, not ruled).
+  The ground is Art. 13(3) (`src:96-97`): a refusal is part of the controller's answer, so there is no refusal without an answer.
+  That an answer never given cannot have arrived in time follows from the input's own wording ("If the controller answered, ..."), not from Art. 13(3).
+  The check takes Reading A of Fork F4, in which the 30 days run to the day the answer arrives; on Reading B a person whose answer was sent in time but has not yet reached them might otherwise enter `controller responded within 30 days` TRUE with `controller responded` FALSE, and the description now tells them to answer FALSE.
+  Not changed, and why (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled): both flags FALSE with no answer is the ordinary input of a person who has had no answer, so "satisfactory" with no answer is not refused; and fractions of a day, which the same comment lists, are still accepted, because the input descriptions say "calendar days elapsed" and the deposit has no rule for counting a period (Open question 4), so a fraction is an elapsed time that the rule compares as it compares whole days (reading R2).
+- **Fork F3: the contributor's advice on the reading before 1 June 2024.**
+  The contributor advised in their comment on pull request #120, 2026-12-22, that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
+  Our default already is the reading they describe, so their advice changed no answer, input or description.
+  Recorded: a register line in Fork F3 that gives their advice and its sources and says that we have not read them, and a question in Open question 2.
+- **Fork F2:** the contributor calls it settled in their comment on pull request #120, 2026-12-22.
+  Recorded: one register line in Fork F2; no rule, input, answer or test changed.
+
 ## Open questions
 
 For a Turkish data-protection lawyer.
 
 1. Which decision or decisions of the Board lie behind Reading A of Fork F2, and where can each be read? The deposit names none.
-2. Does "kanunlarda öngörülen hâllerde" in the original Art. 6(3) mean the same as "kanunlarda açıkça öngörülmesi" in the present 6(3)(b) (Fork F3)?
+2. Does "kanunlarda öngörülen hâllerde" in the original Art. 6(3) mean the same as "kanunlarda açıkça öngörülmesi" in the present 6(3)(b) (Fork F3)? The contributor advises that Reading B is largely theoretical, citing a Constitutional Court judgment (*Ramazan Şahin*) and Board decision 2019/165; we have not read them.
+   Where can each be read, and what are the judgment's application number and Gazette date?
 3. Do the 30 days of Art. 13(2) run to the day the controller sends its answer, or to the day it reaches the person, or otherwise (Fork F4)?
 4. How is a period counted: is the day of the application, or of learning, counted, and is the last day inside the period (reading R2)? The deposit has no counting rule.
 5. Is a person's Art. 13 application route "exhausted" (Art. 14(2)) as soon as the controller answers or 30 days have run, as the encoding reads it, or by something else?
