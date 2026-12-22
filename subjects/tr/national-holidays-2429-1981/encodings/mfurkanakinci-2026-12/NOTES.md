@@ -183,10 +183,12 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **5 modules; 0 errors; 46 assertions satisfied (17 in `tr-2429-tests.l4`, 29 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Both runs, after round 2: **5 modules; 0 errors; 57 assertions satisfied (17 in `tr-2429-tests.l4`, 40 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Before round 2 the figure was 46 (17 and 29).
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
-The calls of the 29 new assertions were also evaluated with `#EVAL` on all three builds, and the 29 answers are identical.
+After round 1 the calls of the 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
+That comparison was not repeated for the 11 assertions added in round 2; each of them is satisfied on all three builds, which says that each build returns the expected answer.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
