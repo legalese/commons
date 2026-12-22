@@ -5,7 +5,7 @@
 The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
-The first round of the review changed only these notes and `encoding.json`; the second round, after an independent reader had read the first, also changed rules, descriptions and tests (two of the contributor's assertions in their expected value, and every call of one question by one argument).
+The first round of the review changed only these notes and `encoding.json`; the second round, after an independent reader had read the first, also changed rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the reason of the pre-2015 bar; and every call of one question by one argument).
 The section "Changes made on review" lists every change.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 
