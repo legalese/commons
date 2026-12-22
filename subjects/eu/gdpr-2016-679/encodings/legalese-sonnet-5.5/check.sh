@@ -132,6 +132,9 @@ expected_failed() {
     tests-independent-p7-open.l4) echo 16 ;;
     # P3: the independent test author's two assertions on Art 26(1) "in particular" (fork F-IP) that the lead triaged as an open reading; each asserts the reading the encoding does not take.
     tests-independent-p3-open.l4) echo 2 ;;
+    # P9: the independent test author's assertions on which the encoding takes the other reading (open readings,
+    # triaged by the lead; notes/P9-NOTES.md, "Independent test pass"): each fails by design.
+    tests-independent-p9-open.l4) echo 9 ;;
     *) echo 0 ;;
   esac
 }
