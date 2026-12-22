@@ -1,6 +1,8 @@
 # NOTES -- P8 of Regulation (EU) 2016/679 (GDPR), Articles 68 to 76: the European Data Protection Board
 
-> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are not shipped in this folder; the modules and tests they wrote are.
+> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are, with the exceptions named in the next sentence, not shipped in this folder; the modules and tests they wrote are.
+> Of the helper scripts this file names, `notes/check-kinds.py`, `notes/expand-quotes.py`, `notes/mutate.py` are also in this folder, as the versions shipped with the earlier parts (K2 and P2); they may differ from the copy this part's builder ran, and `notes/check-kinds.py`, where named, reads only the `P2-art-*.l4` modules, so it does not give the numbers quoted here for this part's modules.
+> The other scripts it names are not shipped, and the commands below that name a script are a record of how the numbers were obtained, not commands that run here.
 
 Written by P8 (Sonnet 5.5); revised on 2026-12-22 after a blind review (see "What review changed (fix round after the blind review, 2026-12-22)").
 Every claim below was checked against the files in this folder on the day P8 stopped (2026-11-26) and again after the fix round; `check.sh`'s output is under "What check.sh prints", and the numbers in this file come from `notes/count.py`, `notes/gen-coverage.py`, `notes/check-kinds.py`, `notes/mutate.py` and `srcrefs.py`, not from memory.
