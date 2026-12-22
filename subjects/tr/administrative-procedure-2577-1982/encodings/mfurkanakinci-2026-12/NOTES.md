@@ -260,6 +260,11 @@ It asks, among others, whether an Article 10 application was made and when, whet
 
 ## Changes made on review (2026-12-22)
 
+The contributor's original notes (commit `7ffc95a2a`, line 37) said that the filing year's figures could be supplied: "Callers may supply the filing-year revalued istinaf, former Art. 46(1)(c), and temyiz thresholds"; its seat described the figures only as "Applicable annually revalued", and its code had no filing date.
+Our review of 2026-12-22 changed that to the date of the decision (item 10, commit `c1aaafad2`), on the text deposited from Law No. 7524 and without the 2025 amendment.
+The contributor pointed out Law No. 7550.
+This is corrected here (item 18).
+
 Each commit sits on top of the contributor's own commit `7ffc95a2a`, which is unchanged.
 The tests of each commit were run before its change on main 1.7.119; the counts of new tests that failed and passed then are given with each.
 Every subject below begins `tr/administrative-procedure-2577-1982: `.
@@ -283,8 +288,6 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
    Old: a limit of 0 meant the base figure for a suit of any year, so a 2026 dispute of 50,000 TL with no limit entered was "open" against 31,000 TL, and a 2019 dispute of 25,000 TL was "final", without warning.
    New: a limit of 0 means the base figure only for the one period of 2 August to 31 December 2024; any other date says that the limit is needed, or that the period is not covered.
    That commit took the date of the suit as the date that fixes the limit; item 10 replaced it with the date of the decision, which is what the deposited words say, and item 18 asks for the date of the suit again, for a suit filed on or after 4 June 2025.
-   The contributor's NOTES (commit `7ffc95a2a`, line 37) had said that callers may supply the filing-year revalued istinaf, former Art. 46(1)(c) and temyiz thresholds, while its seat described them only as "Applicable annually revalued" and its code had no filing date.
-   Recording this is assumed, not ruled: decided by Claude 2026-12-22, pending Meng's review.
    36 new tests: 10 failed, 26 passed.
    Contributor's tests changed: the five `Appeal check facts` records and the two seat assertions got a filing date (removed again in item 10), and the records that relied on 0 for a 2026 date enter the base figure; no expected value changed.
 5. `name both readings for a decision given on 31 July 2026 (Law No. 7589 Temporary Article 1(3), Article 46)`.
@@ -308,7 +311,6 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
    6 new tests: 3 failed, 3 passed.
 10. `take the monetary limit of Articles 45 and 46 from the date of the final decision, as Additional Article 1(2) says`.
     Old: the date of the suit fixed the limit by default, and where the date of the decision fell in another period the answer was a wrapper with both readings.
-    The rule that the date of the decision fixes the limit came from commit `c1aaafad2` of the review.
     New: the date of the decision fixes the limit (since Law No. 7550 Art. 7, wrong for a suit filed on or after 4 June 2025; item 18 corrects it); the filing date is no longer an input; the wrapper and its two answer forms are gone; the answers that name a date name the date of the decision; an entered limit is used only for a decision given from 2 August 2024.
     8 new tests, and the four tests of the former wrapper removed: with the new tests added to the old rules, 8 failed and 143 passed (the whole file).
     Contributor's tests changed: the five records and two seat assertions lose the filing date again, and the comment above them is reworded; no expected value changed.
