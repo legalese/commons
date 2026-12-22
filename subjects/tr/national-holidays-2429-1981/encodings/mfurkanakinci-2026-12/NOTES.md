@@ -311,7 +311,6 @@ The old answer is what the contributor's encoding returned, the new is what it r
   The contributor (a faculty member in IT law at Boğaziçi University, by their own account) pointed this out in a comment on pull request #126 on 2026-12-22.
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
   Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
-  No Turkish lawyer has read this encoding.
 - **Fork F1: whom the bridge Saturday binds.**
   Their comment on pull request #126 (2026-12-22) cites Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653 for the reading that a bridge Saturday is not an additional *genel tatil* for private-sector holiday pay, and says that mandatory closure of private workplaces applies only to 29 October.
   We took reading B, offices only, as the reading in the fork register; no answer, test or description changed, because the deposited words name private workplaces only for 29 October.
@@ -328,6 +327,8 @@ The old answer is what the contributor's encoding returned, the new is what it r
   Recorded under Q6; nothing changed.
 - **The weekly rest and holiday pay under other laws (their points 1 and 5).**
   Recorded under Q5 and Q8, without restating what they say of those laws, which are not deposited and which we have not read; nothing changed.
+
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 ## Before trusting this encoding
 
