@@ -145,13 +145,17 @@ This is not a fork: the deposited text fixes the date.
   For health and sexual life the original has no "provided by law" ground at all, only the public-health and secrecy purposes (`tr-6698-historical-tr.txt:4`).
 - **Reading A (taken; the contributor's):** one input, `provided by law`, asks the present, "expressly" question for both periods.
   Both texts speak of what laws provide for ("öngörülmesi", "öngörülen"), and one input treats them as one question.
-  A case that a law provides for without saying so expressly is answered `unlawful: valid legal basis missing` for a date before 2024-06-01.
+  A case that a law provides for without saying so expressly, with no valid consent, is answered `unlawful: valid legal basis missing on the question as asked`, with a note, for a date before 2024-06-01.
 - **Reading B (not taken):** the original has no "açıkça", the present text has it, so the two periods ask different questions and the earlier one is the looser.
   On that reading the same case is lawful before 2024-06-01 and the input is answered TRUE for any case a law provides for.
 - **Where the readings give different answers:** only for non-health special-category data, before 2024-06-01, when a law provides for the processing without saying so expressly.
 - **How the encoding shows it (shape decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** there is no reading selector; adding an input would change the signature of the question.
-  The `@desc` of `provided by law` in `tr-6698-seat.l4` states the default and what to answer on Reading B; the lawful answer for this ground names the reading it applied and the other one.
-  The `unlawful: valid legal basis missing` answer cannot carry such text (the constructor has no field for it), so a user on Reading A who is told "unlawful" is told nothing of Reading B except through the question's `@desc`.
+  The `@desc` of `provided by law` in `tr-6698-seat.l4` states the default and what to answer on Reading B.
+  A new answer, `unlawful: valid legal basis missing on the question as asked`, carries a note and is given only where the readings can differ: data other than health and sexual life, before 2024-06-01, no ground and no valid consent.
+  The note says that "provided by law" was asked as "expressly" (açıkça), that the original text lacks that word, and that a case a law provides for without saying so expressly may be lawful on the other reading.
+  Every other answer is as it was, `unlawful: valid legal basis missing` included, and so are all the others of the encoding.
+  The lawful answer for this ground reads "Pre-2024 Article 6(3): provided for by laws", which is true on either reading.
+  The first version of this fork put a long note on the lawful answer instead, where the readings agree, and left the answer where they differ bare; the review of that version found the note on the wrong answer, and the second round moved it.
   Both readings are tested in `tr-6698-tests-review.l4`.
 - **Not decided here:** which reading Turkish law takes.
 
@@ -216,19 +220,19 @@ Run on 2026-12-22, `check.sh` unchanged, on the six modules as they stand after 
 
 | Run | Your build | Modules | Errors | Satisfied | Failed | Refused | Same on main | Exit |
 |---|---|---|---|---|---|---|---|---|
-| 1 | the unstable build named for the review as the prerelease of 2026-12-18 (`--version` prints `dev`) | 6 | 0 | 74 (38 in `tr-6698-tests.l4`, 36 in `tr-6698-tests-review.l4`) | 0 | 0 | yes, all six | 0 |
-| 2 | an unmerged build of the next unstable (`--version` prints `dev`) | 6 | 0 | 74 (38 and 36) | 0 | 0 | yes, all six | 0 |
+| 1 | the unstable build named for the review as the prerelease of 2026-12-18 (`--version` prints `dev`) | 6 | 0 | 78 (38 in `tr-6698-tests.l4`, 40 in `tr-6698-tests-review.l4`) | 0 | 0 | yes, all six | 0 |
+| 2 | an unmerged build of the next unstable (`--version` prints `dev`) | 6 | 0 | 78 (38 and 40) | 0 | 0 | yes, all six | 0 |
 
 No module is expected to fail (`expected_red` is absent), and none does.
 The contributor's own recorded run was `L4=l4 L4_MAIN=l4 ./check.sh`, which sets the two to the same name, and its `l4_build` and `main_build` fields hold the same version string, so "identical on main" in that record does not show a comparison of two different builds; which binaries `l4` pointed to was not checked.
 The assertions of `tr-6698-tests-review.l4` are satisfied at the same lines on all three builds (the two above and the main release).
 There is no `#TRACE` in any module, so the trace difference that `check.sh` cannot see does not arise here.
 
-Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 82 `src:` lines, 11 runs, 4 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
+Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 86 `src:` lines, 12 runs, 4 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
 The `src:ID:N` form is used for quotations of the historical deposit.
 
-Before the review the contributor recorded 5 modules and 38 assertions; the count is now 6 modules and 74 assertions.
-The 36 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24 on Arts. 5 and 6, 2 for Fork F3.
+Before the review the contributor recorded 5 modules and 38 assertions; the count is now 6 modules and 78 assertions.
+The 40 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24 on Arts. 5 and 6, 5 for Fork F3, 1 for Fork F4.
 
 ## Changes made on review (2026-12-22)
 
@@ -248,10 +252,19 @@ Each change is a commit on top of the contributor's own commit, which is unchang
    Old: the lawful answer for the ground, before 2024-06-01, for data other than health and sexual life, read "Pre-2024 Article 6(3): expressly provided for by laws", which attributes "expressly" to a text that lacks it.
    New: the answer names the reading it applied and the other one (the text is in `tr-6698-rules.l4`).
    One of the contributor's assertions, `tr-6698-tests.l4` line 48, is edited minimally: only its expected text changes to the new answer text.
+   Superseded by item 6 below: the note moved to the answer where the readings differ.
 5. **`tr/kvkk-6698-2016: complete NOTES.md and encoding.json: coverage by paragraph, fork register, one Checks section, changes made on review`.**
    NOTES.md: coverage rows for every paragraph of the deposited articles; Fork F1 recast as Amendment A1; Fork F2 says that no decision is identified; Fork F3 and the readings taken on review; one `Checks` section instead of two; the answer table, the numbered findings, the method, the open questions.
    `encoding.json`: the `scope` line says only what is encoded; `checks` says what was run; `not_reviewed` says that Claude helped with the review.
    `versions_encoded` and `target` are as they were.
+
+6. **`tr/kvkk-6698-2016: put the Fork F3 note on the answer where the readings differ, and keep the lawful answer true on either reading`.**
+   Old: the lawful answer for "provided by law" before 2024-06-01 carried a long note about the reading ("This answer applies the present text's word 'açıkça' ... a reader who applies it as written may also count a case ..."), which is false on the reading that does not apply "expressly", where the same answer is simply lawful; and `unlawful: valid legal basis missing`, the answer given to a user who answered the question as asked, carried nothing.
+   New: the lawful answer reads "Pre-2024 Article 6(3): provided for by laws".
+   A new answer, `unlawful: valid legal basis missing on the question as asked` (with a `note`), is given only for data other than health and sexual life, before 2024-06-01, with no ground and no valid consent; its note says that the question asked "expressly", that the original text lacks that word, and that a case a law provides for without saying so expressly may be lawful on the other reading.
+   Every other answer is as it was.
+   The expected text of `tr-6698-tests.l4` line 48 changes again (only the expected text) and four review assertions, which expected the bare `unlawful`, expect the new answer.
+   Three assertions are added: a consent missing an element, the same facts from 2024-06-01, and health data before 2024-06-01, which keep their answers.
 
 ## Open questions
 
@@ -264,7 +277,7 @@ For a Turkish data-protection lawyer.
 5. Is a person's Art. 13 application route "exhausted" (Art. 14(2)) as soon as the controller answers or 30 days have run, as the encoding reads it, or by something else?
 6. Dates before the Law: the Art. 6 rule answers for any processing date before 2024-06-01 under the original text, including a date before the Law was enacted (2016-03-24 per the deposit's header); the encoding does not say that such a date is outside the Law's time.
    A note only; the Law's own commencement is not in the deposit.
-7. Whether the extra words in the lawful answer of Fork F3 are the right way to show the other reading to a user (decided by Claude 2026-12-22, pending Meng's review).
+7. Whether a note on the answer `unlawful: valid legal basis missing on the question as asked` is the right way to show the other reading of Fork F3 to a user (decided by Claude 2026-12-22, pending Meng's review).
 
 ## Before trusting this encoding
 
