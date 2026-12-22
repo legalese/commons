@@ -159,7 +159,7 @@ This is not a fork: the deposited text fixes the date.
   The lawful answer for this ground reads "Pre-2024 Article 6(3): provided for by laws", which is true on either reading.
   The first version of this fork put a long note on the lawful answer instead, where the readings agree, and left the answer where they differ bare; the review of that version found the note on the wrong answer, and the second round moved it.
   Both readings are tested in `tr-6698-tests-review.l4`.
-- **The contributor advises that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin* and Board decision 2019/165; decisions not read by us:** the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), gave this advice in their comment on pull request #120 on 2026-12-22.
+- **The contributor advises that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin* and Board decision 2019/165; decisions not read by us:** the contributor gave this advice in their comment on pull request #120 on 2026-12-22.
   They say that the judgment and the decision already required an explicit statutory basis before 2024, and they cite the Authority's guide on special-category data (pp. 37-38), which they say notes that Law No. 7499 added "açıkça" to harmonize Art. 6(3) with Art. 5(2)(a).
   The judgment, the decision and the guide were not read by us, and we could not confirm the judgment's application number from the public search results we saw.
   Reading B stays recorded and Reading A stays the default (decided by Claude 2026-12-22, pending Meng's review): one input asks the "expressly" question for both periods, which is the reading they describe, so their advice changed no answer, input or description.
@@ -318,10 +318,10 @@ Counts below are for each commit as a whole, read on all three builds.
   The check takes Reading A of Fork F4, in which the 30 days run to the day the answer arrives; on Reading B a person whose answer was sent in time but has not yet reached them might otherwise enter `controller responded within 30 days` TRUE with `controller responded` FALSE, and the description now tells them to answer FALSE.
   Not changed, and why (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled): both flags FALSE with no answer is the ordinary input of a person who has had no answer, so "satisfactory" with no answer is not refused; and fractions of a day, which the same comment lists, are still accepted, because the input descriptions say "calendar days elapsed" and the deposit has no rule for counting a period (Open question 4), so a fraction is an elapsed time that the rule compares as it compares whole days (reading R2).
 - **Fork F3: the contributor's advice on the reading before 1 June 2024.**
-  The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), advised in their comment on pull request #120, 2026-12-22, that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
+  The contributor advised in their comment on pull request #120, 2026-12-22, that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
   Our default already is the reading they describe, so their advice changed no answer, input or description.
   Recorded: a register line in Fork F3 that gives their advice and its sources and says that we have not read them, and a question in Open question 2.
-- **Fork F2:** the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), calls it settled in their comment on pull request #120, 2026-12-22.
+- **Fork F2:** the contributor calls it settled in their comment on pull request #120, 2026-12-22.
   Recorded: one register line in Fork F2; no rule, input, answer or test changed.
 
 ## Open questions
