@@ -225,8 +225,8 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Where Art. 109(4) would be closed in any case (a request before 31 July 2026, an increase already used, an investigation that has ended) the readings agree and the answer is the plain `admissible with express waiver of remaining portion (Art. 109(3))`.
   The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** once a party has validly and expressly waived the remaining portion, Art. 109(4) cannot revive it, and the other reading should be removed; the input should stand for a valid, express, substantive waiver of the unfiled balance (Arts. 307, 309 and 311), and silence or an omitted reservation of rights is not one.
-  They name no decision for this point, and Arts. 307, 309 and 311 are not in the deposit.
-  The default is unchanged, and the answer still names the other reading (Open question 8).
+  Arts. 307, 309 and 311 are not in the deposit.
+  The default is unchanged, and the answer still names the other reading, until a source for the contributor's view can be cited (Open question 8).
 
 ### Fork F3 — Article 93: are a Saturday and a Sunday official holidays, and who counts the extension (added on review, 2026-12-22)
 
@@ -238,8 +238,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **The words:** for the default, the period ends on "ilk iş günü", the first working day, and a Saturday or Sunday is not one; for the other reading, the trigger is "resmî tatil gününe rastlaması" and the text does not say that a weekend is an official holiday.
 - **Where they differ:** a last day on a Saturday or Sunday that is no official holiday: on the default the caller types the days up to the next working day; on the other reading the caller types 0.
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a last day that falls on a Saturday or Sunday to the next working day "in settled Yargitay practice", and the other reading is unnecessary.
-  They name no decision for this point.
-  The default is unchanged, and the other reading stays in this entry (Open question 9).
+  The default is unchanged, and the other reading stays in this entry until a source for the contributor's view can be cited (Open question 9).
 
 ### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22; default changed after the contributor's comment of 2026-12-22)
 
@@ -281,7 +280,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Where they differ:** a reversal before 28 July 2020, a post-remand step and an amendment after that date: the default says permitted; the other reading says barred.
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** keying on the date of the amendment act (*ıslah*) is correct, and they cite the Unification Decisions (04.02.1948 E. 1944/10 K. 1948/3; 06.05.2016 E. 2015/1 K. 2016/1) and Yargitay 9. HD E. 2021/11252, K. 2021/16429; decisions not read by us.
   Two decisions of the 3rd Civil Chamber of the Court of Cassation are named on secondary web pages as contrary to that view: Yargıtay 3. HD E. 2020/3512, K. 2020/7931, 17.12.2020, and 3. HD E. 2024/2954, K. 2025/2609, 06.05.2025; decisions not read by us.
-  The default is unchanged (Open question 10).
+  The default is unchanged until the question is answered (Open question 10).
 
 ### Fork F6 — Article 176(2): once for each party, or once for the parties together (added on review, 2026-12-22)
 
@@ -293,8 +292,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   The words for it: paragraph (2) has a plural subject, "taraflar", and no "her biri": "in the same suit the parties may resort to amendment only once".
 - **Where they differ:** the other side has already amended and the person asking has not: the default says an amendment is open; on the other reading it is barred, and the encoding gives that answer only if the person enters the other side's amendment as their own, which the `@desc` of the input does not ask for ("this party").
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** each party has one amendment right independently, and the shared-right reading can be removed.
-  They name no source for this point.
-  The default is unchanged, and the other reading stays in this entry (Open question 11).
+  The default is unchanged, and the other reading stays in this entry until a source for the contributor's view can be cited (Open question 11).
 
 ### Fork F7 — Article 109(2): "açıkça belirli" (clearly determined), and the separate test of Article 107(1) (added on review, 2026-12-22)
 
@@ -478,7 +476,7 @@ We have not read the decisions they cite.
 2. **Fork F2 (their comment on pull request #125, 2026-12-22).**
    Pointed out: a valid express waiver closes Art. 109(4) for good, the other reading should be removed, and the input should stand for a valid, express, substantive waiver (Arts. 307, 309 and 311).
    Recorded: their view in the entry, and Open question 8.
-   No answer, input or description changed; the answer still names the other reading.
+   No answer, input or description changed; the answer still names the other reading, until a source for the contributor's view can be cited.
    The point about the input is also in "Open work pointed out by the contributor", item 2.
 3. **Fork F3 (their comment on pull request #125, 2026-12-22).**
    Pointed out: Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a Saturday or Sunday last day to the next working day, and the other reading is unnecessary.
@@ -565,17 +563,17 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
    The answers for F1 and F2 do, wherever the readings differ; the answers for F3 to F6 do not, and none of the six readings is an input.
    F3 is in the `@desc` of its input, F4 in the `@desc` of `filing date` and F6 in the wording of its answer; F5 would take a clause in a `@desc`, and the review left it in the notes (decided by Claude 2026-12-22, pending Meng's review).
 8. **Fork F2: which decision or commentary holds that a valid express waiver closes Art. 109(4) for good?**
-   The contributor holds that a waived remainder cannot be revived through Art. 109(4), and names no decision; the default is the same.
-   Is there a decision or a commentary that deals with a waiver under Art. 109(3) and Art. 109(4), and which of Arts. 307, 309 and 311 says what makes a waiver valid and express?
+   The contributor holds that a waived remainder cannot be revived through Art. 109(4); the default is the same.
+   We would like to cite a source for it: is there a decision or a commentary that deals with a waiver under Art. 109(3) and Art. 109(4), and which of Arts. 307, 309 and 311 says what makes a waiver valid and express?
 9. **Fork F3: which decisions hold that a last day on a Saturday or a Sunday moves to the next working day?**
-   The contributor reads Art. 93 with Law No. 2429 Art. 3 and Law No. 657 Art. 99 and calls the result settled practice, without naming a decision; the default is the same.
-   Which decisions do they rely on, for a Saturday and for a Sunday?
+   The contributor reads Art. 93 with Law No. 2429 Art. 3 and Law No. 657 Art. 99 and describes the result as settled practice; the default is the same.
+   We would like to cite the decisions: which are they, for a Saturday and for a Sunday?
 10. **Fork F5: which of two lines of decisions does the contributor hold to be the Court of Cassation's present view?**
     The contributor holds that the date of the amendment act decides, citing the two Unification Decisions and the 9th Civil Chamber decision named at Fork F5; two decisions of the 3rd Civil Chamber are named on secondary web pages as contrary to that view; none of them was read by us.
-    Which do they hold to state the present view of an amendment made after a reversal, and why?
+    Which line should the encoding follow for an amendment made after a reversal?
 11. **Fork F6: which decision or commentary holds that each party has one amendment right of its own?**
-    The contributor holds that each party has one amendment right independently, and names no source; the default is the same.
-    Is there a decision or a commentary on Art. 176(2) that says whether the right is one for each party or one for the parties together?
+    The contributor holds that each party has one amendment right independently; the default is the same.
+    We would like to cite a source for it: is there a decision or a commentary on Art. 176(2) that says whether the right is one for each party or one for the parties together?
 12. **Fork F4: where can each of the two General Assembly decisions be read?**
     The contributor cites Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24 for applying the repeal of Art. 109(2) at once to pending actions; we have not read them.
     Where can each of them be read?
