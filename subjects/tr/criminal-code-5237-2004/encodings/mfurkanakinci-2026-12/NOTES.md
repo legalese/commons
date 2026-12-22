@@ -223,7 +223,7 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
     Description only; no answer changes.
 11. `say only what the deposited articles show about the words for age (Articles 50(3) and 51(1))`.
     Wording of the fork register and of the string that the answer prints for the other reading of F2; no verdict changes.
-12. `state the notes and the build record as facts about the encoding, not about how the review was run`.
+12. `state the notes and the build record as facts that can be checked`.
     Wording only.
 13. `tell the person that a year is 365 days and that Article 33 is not applied to the age limits of Articles 50 and 51`.
     Descriptions only, and fork F6 in the register; no answer changes.
