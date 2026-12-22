@@ -125,11 +125,11 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Art. 505 as first enacted, paragraph 1 | 5-7 | encoded | The list of those who limit the testator includes brothers and sisters: before 10 May 2007 the free part is cut by their reserved share. The `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches these lines (added in round 2). |
+| Art. 505 as first enacted, paragraph 1 | 5-7 | encoded | The list of those who limit the testator includes brothers and sisters: before 10 May 2007 the free part is cut by their reserved share. The `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches these lines. |
 | Art. 505 as first enacted, paragraph 2 | 8-9 | encoded | With none of them the whole estate is disposable (same as the present 505(2)). Same `@ref`. |
 | Art. 506 as first enacted | 10-17 | encoded | Items 1, 2 and 4 are the present text; item 3 (line 14) gives each brother or sister an eighth of their statutory share: `reserved share of each brother or sister before Law 5650, as a fraction of their statutory share`. Fork F1 is about this line. |
 | Heading of Art. 507 as first enacted | 18-20 | inert | A heading fragment ("III. Tasarruf edilebilir kısmın hesabı", "1. Borçların indirilmesi") with no operative words. |
-| Law 5650 Art. 1 | 24-30 | encoded | Replaces the first paragraph of Article 505 (the brothers and sisters leave the list): the vintage from 10 May 2007. The `@ref` of `Law 5650 effective date` quotes lines 24-35 (added in round 2). |
+| Law 5650 Art. 1 | 24-30 | encoded | Replaces the first paragraph of Article 505 (the brothers and sisters leave the list): the vintage from 10 May 2007. The `@ref` of `Law 5650 effective date` quotes lines 24-35. |
 | Law 5650 Art. 2 | 31-33 | encoded | Removes item 3 of Article 506: the brothers' and sisters' eighth is repealed from the same day. Same `@ref`. |
 | Law 5650 Art. 3 | 34-35 | encoded | "yayımı tarihinde yürürlüğe girer": it takes effect on its publication date; the Gazette date is 10 May 2007 (line 22). That is the date `Law 5650 effective date`, whose `@ref` is lines 24-35. The amendment notes in `tr-4721-tr.txt` (lines 50 and 60) give 4/5/2007, the date of acceptance, not the date of effect. |
 
@@ -178,7 +178,6 @@ No Turkish case law or commentary was checked for any fork; the words quoted are
 - **Other reading.** The class is the parents alone.
   No other reading was found that fits the text: it would leave a spouse who inherits with brothers and sisters in none of the three classes of Article 499.
 - **What differs.** Every second-parentela family with a spouse.
-  The review's blind readers took the contributor's reading.
 
 ### F3. The head count assumes equal parts (a limit, not an ambiguity)
 
@@ -193,18 +192,18 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
   The deposit gives the Code's acceptance date (22 November 2001) and its Gazette date (8 December 2001, line 2) and no commencement date, so the boundary is set by this review and is not a quotation; no other law's article is cited.
 - **D2. Article 506's list is read as closed.** A grandparent, an uncle, an aunt or a cousin gets "Article 506 names no reserved share for the claimant's relationship".
   Words: "Saklı pay aşağıdaki oranlardan ibarettir:" (line 57: the reserved share consists of the following rates).
-- **D3. Claimants whose share needs the family tree** (a grandchild or lower descendant taking a dead child's place; a niece or nephew on the other reading of F1) get "not computed" and not a guess, but only where the dispositions exceed the disposable part (round 2).
+- **D3. Claimants whose share needs the family tree** (a grandchild or lower descendant taking a dead child's place; a niece or nephew on the other reading of F1) get "not computed" and not a guess, but only where the dispositions exceed the disposable part.
   Where the dispositions are within it, Article 560(1) has nothing to reduce whatever the share, so the answer is "dispositions within disposable portion" with what is left.
 - **D4. The time limits of Article 571.** The text of Article 571 is not in the deposit, so the answer that a claim is available says that the limits are not applied ("if still in time"), and no period is stated.
 - **D5. Shape of the fork answers.** A constructor in each answer type holds the reading applied, its answer, the other reading and its answer; the plain answer is returned wherever the readings agree.
   The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
 - **D6. Head counts are checked only to be at least 1.** The language's `MODULO` raises an error for a fraction, so a whole-number test would stop with an error rather than answer; a fractional count gives a fractional share.
 - **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
-- **D8. The reduction answer gives two figures (round 2).** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
+- **D8. The reduction answer gives two figures.** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
   Article 560(1) lets an heir sue to reduce only the dispositions that exceed ("aşan", line 70) the disposable part, so the answer also gives the dispositions above the disposable part: the dispositions less the disposable part.
   The shortfall can be the larger: where the other heirs received more than their reserved shares, the dispositions above the disposable part can be smaller than one heir's shortfall.
   The encoding does not say how much the claimant recovers, nor how the excess is shared where several heirs are short, because the deposited words do not say; neither figure is that amount.
-  The blind review's example: a spouse who is the only heir, dispositions 0.5, who received nothing, was told a shortfall of 0.75 while the dispositions above the disposable part are 0.25; in that test and in the sole parent's the heir now receives what the dispositions leave (1 minus them), so that the facts add up.
+  Example: a spouse who is the only heir, dispositions 0.5, who received nothing, was told a shortfall of 0.75 while the dispositions above the disposable part are 0.25; in that test and in the sole parent's the heir now receives what the dispositions leave (1 minus them), so that the facts add up.
 
 ## Checks
 
@@ -237,7 +236,7 @@ Commit subjects all begin `tr/civil-code-4721-2001: `.
    The contributor's four tests with nieces or nephews before 10 May 2007 in `tr-4721-tests.l4` (the children of a dead brother only, both parents dead; the mixed family, both parents dead; the mixed family with a spouse and a living parent; the children of a dead brother only, with a living parent; all on 9 May 2007) have their expected value inside the new constructor, the contributor's answer unchanged.
 5. **`notes: coverage table, fork register, answer table, decisions, checks, open questions`.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
 
-### Round 2 (after a blind review of the five commits above)
+### Later changes to the commits above
 
 Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -283,5 +282,5 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 ## Noticed and left
 
 - The option "one parent survives, no heirs on other side" (Article 496(3)) has no test of its own for the shares question; the reduction tests cover it for a parent claimant.
-- The commit subject of the contributor's commit says "Arts. 495-499"; Article 498 is not encoded (the table says so). `subjects/README.md` carries the same range; it is the coordinator's file and was not touched.
+- The commit subject of the contributor's commit says "Arts. 495-499"; Article 498 is not encoded (the table says so). `subjects/README.md` carries the same range; it is outside this encoding's folder and was not touched.
 - The deposited text has the amendment notes of Law 5650 inline (lines 50 and 60) with its date of acceptance (4/5/2007), not its date of effect; recorded in the coverage table, the deposit is unchanged.
