@@ -396,6 +396,13 @@ Each entry gives the subject of its commit.
    Question 4 says that only item (b) of the seventh paragraph of Temporary Article 6 is quoted.
    Notes only: no answer changed.
 
+28. *The edges of the Temporary Article 6 cohort are pinned.*
+   Commit subject: `tr/social-security-5510-2006: tests pin the edges of the cohort of the Temporary Article 6 notice, one day and one premium day either side of each end, and the Article 4(1)(b) case (tests only: no answer changed)`.
+   Eleven assertions and one helper in `tr-5510-tests-review.l4`: first insured 2008-04-29, 2008-04-30, 2008-05-01, 2015-12-31 and 2016-01-01 with 5,000 days; first insured 2010-01-01 with 4,599, 4,600, 5,399 and 5,400 days; and an Article 4(1)(b) insured with the same facts.
+   They record how the encoding answers, not what the law says; in particular a person first insured on 2008-04-30 gets no notice (open question 4).
+   Moving the first day, the last day or the lower day count of the cohort by one makes at least one of them fail (checked 2026-12-22 on copies of the rules module).
+   The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 173 assertions, 21 and 152.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -406,8 +413,8 @@ Each entry gives the subject of its commit.
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
-- **Result.** 5 modules; 0 errors; 162 assertions satisfied (21 in `tr-5510-tests.l4`, 141 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions.
-- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 141 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
+- **Result.** 5 modules; 0 errors; 173 assertions satisfied (21 in `tr-5510-tests.l4`, 152 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions.
+- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 152 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
 - **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 9 locators, 0 problems (59, 4, 4 in the contributor's commit: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
