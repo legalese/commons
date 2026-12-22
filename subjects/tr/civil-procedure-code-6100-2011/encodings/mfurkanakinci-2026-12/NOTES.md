@@ -91,7 +91,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 |---|---|---|---|
 | 177(1) | T:30 | encoded | Amendment until the end of the investigation: input `initial investigation phase ended`. |
 | 177(2), first sentence | T:31-34 | encoded | After a reversal or removal and the return of the file, an amendment is possible until the investigation ends if the first-instance court takes an investigative step: inputs `post-remand investigation act performed` and `post-remand investigation phase ended`. Only for an amendment dated on or after 28 July 2020 (Fork F5). |
-| 177(2), second sentence | T:34-35 | out-of-scope | "Ancak bozma kararına uymakla ortaya çıkan hukuki durum ortadan kaldırılamaz": the position created by complying with the reversal cannot be undone. Whether a given amendment would undo it depends on what the amendment asks for and on what the compliance created, which the three inputs cannot say; the contributor treated it as a case-specific judicial determination. The answer `amendment permitted after remand/reversal (Article 177(2))` does not carry the limit (see "Limits"). |
+| 177(2), second sentence | T:34-35 | out-of-scope | "Ancak bozma kararına uymakla ortaya çıkan hukuki durum ortadan kaldırılamaz": the position created by complying with the reversal cannot be undone. Whether a given amendment would undo it depends on what the amendment asks for and on what the compliance created, which the three inputs cannot say; the contributor treated it as a case-specific judicial determination. The answer `amendment permitted after remand/reversal (Article 177(2))` does not carry the limit; the `@desc` of the input `post-remand investigation act performed` says so (see "Limits"). |
 | 177(3) | T:36-38 | out-of-scope | An amendment may be made orally or in writing, and a written request or the minutes are notified to a party who was absent. The question is whether and when a party may amend, not how it is made and notified, so this is not checked. |
 
 #### Art. 345 — Başvuru süresi
@@ -344,9 +344,9 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
   This follows from Art. 107(2) being `deferred` in the coverage table.
 - **No lower date.**
   The deposit prints the date of acceptance (2011-01-12) and of the Gazette (2011-02-04) of the Code (T:2) and does not say when it came into force, so the encoding answers for any filing date: an indefinite-debt claim filed on 1 January 2005, with the claimant not expected to fix the amount exactly and the relationship and minimum stated, is answered `admissible as indefinite-debt claim`.
-- **The post-remand answer omits its limit.**
+- **The post-remand answer omits its limit, and the question's description says so.**
   `amendment permitted after remand/reversal (Article 177(2))` does not say that the position created by complying with the reversal cannot be undone (second sentence of 177(2), `out-of-scope` in the coverage table).
-  The limit is stated in these notes and in the rule's quotation only.
+  Since the second round of the review the `@desc` of the input `post-remand investigation act performed` quotes the sentence and says the answer does not apply it; the answer itself is unchanged, because a new answer text would change the contributor's assertion for it.
 - **A period is counted as the service date plus 14 days** (Open question 4), and the answer works in whole days: the end of working hours (Art. 93) is not modelled.
 - **Art. 93 and Art. 448 have no `src:` quotation in the rules.**
   Each is named in the title of an exported question, in comments and in `@desc` texts, and Art. 93 also in the names of an input and of answers; neither is quoted.
