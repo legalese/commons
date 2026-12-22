@@ -273,6 +273,8 @@ Commits on top of the contributor's commit, oldest first, each its own commit; e
 5. `notes: Article 48(6), intermediaries are jointly liable in two of the six cases`.
    Old: the coverage row said that intermediaries are liable in the cases (a) to (f) jointly with the seller or provider.
    New: jointly only in (a) and (d), where the words say "müteselsilen" (lines 166 and 178); the other five cases, (b), (c), (ç), (e) and (f), have no such word, and the list ends with one "sorumludur" (line 184). The row stays out-of-scope.
+   Correction, 2026-12-22: the title above is the subject of that commit and is kept word for word, but it miscounts.
+   Art. 48(6) has seven subclauses, (a), (b), (c), (ç), (d), (e) and (f) (lines 165-182), so the liability is joint in two of the seven, and the line above names the other five.
 6. `notes: Article 47(4), say what the one input covers`.
    Old: the coverage row said that sentences 1 to 3 are encoded, the seller's duties being one input.
    New: the input covers the writing, the handwritten date and the signature; it does not cover giving a copy or supplying the good or service (lines 110-111); it joins the writing to the date and signature, which the words do not (line 107).
@@ -406,6 +408,17 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - That a notice dated before the start date is in time, and the last day it names.
 - Removing the answer `invalid chronology: notice date precedes period start`, and not keeping it unused.
 - The sentence added to the description of `withdrawal notice date`.
+
+### The subclauses of Art. 48(6) were counted as six
+
+- Before: the entry of the list of changes numbered 5 was titled "two of the six cases", which is the subject of the commit that made the change (`331f1a0a2`).
+  The body of the entry named five other cases besides (a) and (d), so the entry did not agree with itself.
+- Now: the entry keeps the subject as it was written and says next to it that Art. 48(6) has seven subclauses, so the liability is joint in two of seven.
+- The words that decide it: the deposit has seven lines in lines 165-182 that begin with a letter and a bracket, (a), (b), (c), (ç), (d), (e) and (f), where ç follows c in the Turkish alphabet.
+- Who wrote it: Commons' review, in that commit.
+  The contributor's coverage row says "(a) to (f)", which is right in the Turkish alphabet, and gave no count.
+- Pointed out by the contributor: yes, in the comment of 2026-12-22 (Art. 48(6) "lists seven subclauses (including Turkish ç)").
+- Only this file changed; no rule, test or count changed.
 
 ## Before trusting this encoding
 
