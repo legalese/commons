@@ -71,6 +71,16 @@ Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, 
   Pointed out by the contributor: yes.
   A comment only: no code, no test and no expected value changed.
 
+- Istinaf and cassation both shown as open for one decision (the contributor's point 6(c)).
+  Said: nothing.
+  The seat has no input for the tier of the decision appealed (first-instance court, regional administrative court, Council of State chamber) except the flag for a Council of State chamber's own decision, so for one decision of 1 September 2026 on a subject enumerated in Art. 46(1) it answered `istinaf admissible and timely within 30 days` in `regional appeal (istinaf)` and `cassation admissible under Art. 46(1) and timely within 30 days` in `Council of State cassation (temyiz)`.
+  Art. 45(1) gives istinaf against the decisions of administrative and tax courts, and Art. 46(1) gives cassation against the final decisions of the Council of State chambers and the regional administrative courts' decisions in the listed cases; a decision of a regional administrative court is not appealed to istinaf.
+  Says now: the seat's description of `court type` says that the seat does not ask which court gave the decision, that both answers can be shown as open for one decision, and that the reader should read only the answer that fits.
+  The input for the tier of the decision is not built: it is open work (see "Open work pointed out by the contributor").
+  Written by: the contributor's seat, from their first commit (its `court type` is the court of the filing period, Council of State or administrative court against tax court); item 9 of "Changes made on review" added the flag for a Council of State chamber's decision, which settles that tier only.
+  Pointed out by the contributor: yes.
+  A description only: no code, no test and no expected value changed.
+
 ## Scope
 
 Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the final reply given within it, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
