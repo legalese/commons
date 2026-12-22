@@ -125,6 +125,18 @@ expected_failed() {
     tests-independent-2-open.l4) echo 4 ;;
     # P8's independent pass: seven assertions on four open readings: Art 69(1) a "when" gate (fork F69-3, 2), Art 69(2) a Commission request alone (F69-1, 1), Art 70(2) a "may" gated by "Where" (F70-7, 2), Art 70(4) "without prejudice to Article 76" (F70-4, 2).
     tests-independent-p8-open.l4) echo 7 ;;
+    # P6: the independent test author's three assertions that the lead triaged as open readings (notes/P6-NOTES.md, forks F57-4 (Q124),
+    # F51-1 (Q3, seat) and F58-7 (Q187)): each asserts the reading the encoding does not take.
+    tests-independent-p6-open.l4) echo 3 ;;
+    # P7: the independent test author's assertions that the lead triaged as open readings (P7-NOTES.md, "Independent test pass").
+    tests-independent-p7-open.l4) echo 16 ;;
+    # P3: the independent test author's two assertions on Art 26(1) "in particular" (fork F-IP) that the lead triaged as an open reading; each asserts the reading the encoding does not take.
+    tests-independent-p3-open.l4) echo 2 ;;
+    # P9: the independent test author's assertions on which the encoding takes the other reading (open readings,
+    # triaged by the lead; notes/P9-NOTES.md, "Independent test pass"): each fails by design.
+    tests-independent-p9-open.l4) echo 9 ;;
+    # P4: the independent test author's four assertions that the lead triaged as open readings (NOTES, "Independent test pass").
+    tests-independent-p4-open.l4) echo 4 ;;
     *) echo 0 ;;
   esac
 }
