@@ -344,7 +344,7 @@ Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4
 
 ## Changes made on review (2026-12-22)
 
-The changes are commits on top of the contributor's commit (`f6df42b95`); `git log` on this folder lists them, and each commit message gives the article, the old answer and the new one.
+The changes are commits on top of the contributor's commit (`f6df42b95`); `git log` on this folder lists them, and each commit message says what it changes.
 "Old" is the contributor's answer and "new" is the answer now, of the seat questions.
 
 1. *Article 71 asks whether the 14-year-old is past the compulsory primary-education age, not whether school was finished.*
@@ -357,12 +357,11 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
    Old: a night worker on a 40-hour contract who worked 44 hours, with consent, got `overtime prohibited for health-limited or night work (Article 41(6))`.
    New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
    Above 45 hours the readings still differ on a contract shorter than 45: on a 40-hour contract at 46 hours the default bars 6 hours, and the other reading bars 1 and leaves 5 at +25%.
-   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`, on either reading.
+   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`.
    New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
    On a contract of 45 hours or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
    The other reading must still report a missing consent for the hours it does not bar (Art. 41(7)).
-   Old: night worker, 40-hour contract, no consent, other reading: 45 hours gave `employee consent required for Article 41 overtime` OF 5, 0, TRUE; 46 hours gave `overtime partly prohibited ...` OF 1, 5 with nothing about consent, so one more hour made the missing consent disappear and the answer called the 5 hours "not barred".
-   New: that constructor has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
+   The `overtime partly prohibited` answer of the other reading has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
    No contributor test edited.
 3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
    Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
@@ -396,11 +395,8 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
    Law 6645 Art. 38 (historical lines 61-67) changes "birinci" to "dördüncü" in the fifth paragraph, and in the consolidated text "dördüncü" occurs in that place only at line 220, so lines 218-221 are one paragraph, the fifth; the paragraph added at the end (lines 222-227) is the sixth.
    The coverage table has 53 rows (71(5) is lines 218-221, 71(6) lines 222-227), and its introduction says which paragraph numbers the deposit's own cross-references fix.
    No answer changed.
-11. *Fork F8: the phrase that Article 17(6) reaches fixed-term workers is gone; the notice brackets are cited as Article 17(2); the Art. 18 rule cites 18(4); the leave `@desc` is corrected.*
-   Art. 17 opens "Belirsiz süreli iş sözleşmelerinin feshinden önce" (line 11), indefinite-term contracts, and the encoding itself answers `not applicable to fixed-term contract under Article 17`, so the other reading of F8 cannot rest on a fixed-term contract; the phrase is not in the `@desc` or in F8.
-   The notice brackets are Art. 17(2), not 17(1): Art. 17(6) calls the notice-pay paragraph the fourth, and the brackets (lines 13-22) are the second paragraph.
+11. *Fork F8 and the Art. 18 rule: the Art. 18 rule cites 18(4), and the answer of F8 says that it does not name its reading.*
    The `@ref` of the Art. 18 rule names 18(4) and quotes lines 60-62, which the table marks as encoded.
-   The leave `@desc` said "anything above 5 up to 15 gives 20"; at 15 the answer is 26 ("Onbeş yıl (dahil)", line 185), so it says "above 5 and under 15" and that 15 gives 26.
    The answer of F8 does not say which reading it applied (see F8).
    No answer changed.
 12. *`NOTES.md` and `encoding.json`.*
@@ -436,7 +432,7 @@ Companion historical amendment provisions deposited in `../../registers/source-b
 ## Open questions
 
 Questions about how the encoding is built, for someone who knows Turkish labour law or maintains this encoding; the readings of the law are listed under "Before trusting this encoding".
-Every default in the fork register is the contributor's reading, kept because the deposited text does not settle the point, and every answer shape below was decided by Claude 2026-12-22, pending Meng's review.
+Every default in the fork register is the contributor's reading, kept because the deposited text does not settle the point (F10: because the words support it), and every answer shape below was decided by Claude 2026-12-22, pending Meng's review.
 
 1. **Fork F8: an input for "excluded by Article 18(5)".** The employer-seat question cannot tell an excluded employer representative from any other worker who is not covered by job security, so its answer cannot name the reading it applied. An input would fix that, and would change the exported question's signature and five of the contributor's test calls.
 
