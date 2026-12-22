@@ -4,7 +4,7 @@ Commons' review of this encoding was made with the help of Claude, an AI model, 
 Every reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 The encoding is a draft (`encoding.json`: `status` is `draft`; the review gates HG1 and HG2 are not sought) and is not legal advice.
 On 2026-12-22 Commons made fixes on top of the contributor's commit, each as its own commit; "Changes made on review" below lists them.
-A later correction is under "Corrected after the contributor's second comment".
+Later corrections are under "Corrected after the contributor's second comment", and points that need more work are under "Open work pointed out by the contributor".
 
 ## What is encoded, and what is not
 
@@ -249,7 +249,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
-- **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions.
+- **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions. The seller's seat answer for Art. 56(3) is not changed (see "Open work pointed out by the contributor").
 
 ## Changes made on review (2026-12-22)
 
@@ -372,6 +372,7 @@ Choices of ours, assumed, not ruled:
 - Who wrote it: the answer and both arms of the rule were in the contributor's first commit (`3dbb212a3`).
   Commons' review recorded the question as open question Q12 (commit `8792c9d2d`) and left the rule as it was.
 - Pointed out by the contributor: yes, in the comment of 2026-12-22 (only "remedies that remain feasible should be listed as open"), after Q12 had asked the same.
+- The seller's seat has the same wording for an exceeded repair period in Art. 56(3) and is not changed; see "Open work pointed out by the contributor".
 - No exported question changed its inputs.
   The answer type `Remedy answer` has a renamed answer with a second field, which the consumer's seat passes on in `remedy status`.
   The only callers that name the answer are two assertions of the contributor's tests (`tr-6502-tests.l4`, the overdue repairs of a movable and of an immovable), which now name the new answer and the list; no other file in the repository names it.
@@ -387,10 +388,11 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 
 - Before: where the notice date was earlier than the withdrawal period start date that the caller enters, the answer was `invalid chronology: notice date precedes period start`, for an instalment sale, an off-premises contract and a distance contract alike.
   With the start 1 May 2025 and the notice 28 April 2025, a consumer who had been informed got that answer, and not a permission or an expiry.
-- Now: such a notice is answered like any other notice that is not after the end of the period: `withdrawal permitted without reason or penalty`, naming the last day counted from the start date (7 days for an instalment sale, 14 days for an off-premises or distance contract, and one year after the 14 days for a distance contract where the consumer was not informed).
-  A contract under the exemption of Art. 47(7) or 48(7) is still answered `withdrawal barred by statutory exception`.
+- Now: such a notice is answered like any other notice that is not after the end of the period: `withdrawal permitted without reason or penalty`, naming the last day counted from the start date (7 days for an instalment sale, 14 days for an off-premises or distance contract, and one year after the 14 days where the consumer was not informed, or, for an off-premises contract, the seller breached the duties of Art. 47).
+  The arms that follow the date test are unchanged and still apply to such a notice: the extension to one year after the 14 days, the exemption of Art. 47(7) or 48(7), and the three bars of an instalment sale (a good used beyond ordinary inspection and a service begun with the consumer's consent, Art. 18(3), and financial leasing where the consumer found the seller, Art. 18(4)).
+  The exemption and the three bars are still answered `withdrawal barred by statutory exception`.
   The answer `invalid chronology: notice date precedes period start` no longer exists.
-- What the words say: Arts. 18(1), 47(5) and 48(4) give seven or fourteen days "içinde" (within), with no starting event and no rule on a notice sent earlier, and a notice sent within the period suffices (lines 78-81, 114-115, 148-149).
+- What the words say: Arts. 18(1), 47(5) and 48(4) give seven or fourteen days "içinde" (within), with no starting event and no rule on a notice sent earlier, and a notice sent within the period suffices (lines 78-81, 114-116, 148-150).
   No deposited word refuses a notice sent before the period starts, or calls it late.
   The contributor cites Art. 9(2) of the Distance Contracts Regulation for withdrawal between the conclusion of the contract and delivery; that regulation is not deposited here.
 - Who wrote it: the guard and the answer were in the contributor's first commit (`3dbb212a3`).
@@ -401,7 +403,7 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
   The cost is that a start date entered later than the notice by mistake is no longer caught; the caller counts the start date (open question Q4).
 - No input and no exported question changed.
   The answer type `Withdrawal answer` lost its first answer; no test, seat rule or other file in the repository named it, and the seat passes `withdrawal status` on unchanged.
-- Files changed: `tr-6502-rules.l4` (the guard, and the indentation of the arms under it), `tr-6502-domain.l4` (the answer), `tr-6502-seat.l4` (the description of `withdrawal notice date`), `tr-6502-tests-review.l4` (18 assertions added), this file and `encoding.json`.
+- Files changed: `tr-6502-rules.l4` (the guard, and the indentation of the arms under it), `tr-6502-domain.l4` (the answer), `tr-6502-seat.l4` (the description of `withdrawal notice date`), `tr-6502-tests-review.l4` (27 assertions added, 9 of them for the arms that follow the date test), this file and `encoding.json`.
 
 Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 
@@ -416,13 +418,13 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - Now: the entry keeps the subject as it was written and says next to it that Art. 48(6) has seven subclauses, so the liability is joint in two of seven.
 - The words that decide it: the deposit has seven lines in lines 165-182 that begin with a letter and a bracket, (a), (b), (c), (ç), (d), (e) and (f), where ç follows c in the Turkish alphabet.
 - Who wrote it: Commons' review, in that commit.
-  The contributor's coverage row says "(a) to (f)", which is right in the Turkish alphabet, and gave no count.
+  The coverage row for Art. 48(6), which says "(a) to (f)", is Commons' too (commits `391d3dc61` and `331f1a0a2`); it is right in the Turkish alphabet, where ç follows c, and gave no count.
 - Pointed out by the contributor: yes, in the comment of 2026-12-22 (Art. 48(6) "lists seven subclauses (including Turkish ç)").
 - Only this file changed; no rule, test or count changed.
 
 ## Open work pointed out by the contributor
 
-These points come from the comment of 2026-12-22 by the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119).
+These points come from the comment of 2026-12-22 by the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), except where a point says that it is Commons' own.
 None of them is built.
 Most of the sources they name are not in the deposit; the points are listed so that the work is not lost.
 
@@ -430,6 +432,7 @@ Most of the sources they name are not in the deposit; the points are listed so t
 - Limitation as a defence: the contributor points out that the respondent must raise limitation (Art. 161 of the Code of Obligations, not deposited here), so the seat should say that a defence is available and not that the claim is barred; the seat's refusal and the answer names still say "time-barred".
 - Liability after a failed repair: the contributor points out that, after a failed repair or an exceeded repair period, the importer or producer can also be jointly liable (Art. 56(3), which is deposited, and a warranty regulation and three court decisions, which are not); the seller's question does not ask who the claim is against.
 - A fresh 14 days after late information: the contributor points out that where prior information is omitted and supplied later, a new 14-day period runs from then; the encoding has no input for the date the information was given, and it applies the one-year limit of the deposited words only.
+- The seller's seat after an exceeded repair period (Commons' own observation, from the contributor's point about Art. 11(4)): Art. 56(3) uses the same words for the other elective rights, and the seller's answer `consumer may switch to any other Art. 11 elective right; seller cannot refuse (Art. 56(3))` (`tr-6502-rules.l4`, line 375, and `tr-6502-domain.l4`, line 156, when this was written) still says "any other" and lists nothing, because the exported question `check seller compliance under Law 6502` has no input for whether a replacement is possible or whether repair would need excessive expense; not built, decided by Claude 2026-12-22, pending Meng's review.
 - Direct sales: the contributor points out that Art. 47/A(5) gives a consumer who buys through a direct-selling system 30 days to withdraw; Art. 47/A is not deposited, open question Q8 already reports the figure, and the encoding has no channel for it.
 
 ## Before trusting this encoding
