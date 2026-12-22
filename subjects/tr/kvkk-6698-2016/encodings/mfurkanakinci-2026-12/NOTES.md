@@ -248,6 +248,7 @@ The 40 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24
 ## Changes made on review (2026-12-22)
 
 Each change is a commit on top of the contributor's own commit, which is unchanged.
+Items 1 to 5 are the first round; items 6 to 12 are the second round, after an independent review of the first.
 
 1. **`tr/kvkk-6698-2016: a complaint in time is no longer refused as "invalid chronology" (Art. 14(1))`.**
    Old: a person who applied on day 0, whose refusal arrived on day 28, who read it on day 33 and who asks on day 40 (`TRUE 40 TRUE TRUE 7 TRUE`) was answered `invalid chronology: contradictory application, response, or timeliness dates`; so were four more cases of that kind (asking on day 60 and day 61, an answer that arrived on day 30 and was read on day 31, and a satisfactory answer read late).
@@ -263,19 +264,41 @@ Each change is a commit on top of the contributor's own commit, which is unchang
    Old: the lawful answer for the ground, before 2024-06-01, for data other than health and sexual life, read "Pre-2024 Article 6(3): expressly provided for by laws", which attributes "expressly" to a text that lacks it.
    New: the answer names the reading it applied and the other one (the text is in `tr-6698-rules.l4`).
    One of the contributor's assertions, `tr-6698-tests.l4` line 48, is edited minimally: only its expected text changes to the new answer text.
-   Superseded by item 6 below: the note moved to the answer where the readings differ.
+   Superseded by item 7 below: the note moved to the answer where the readings differ.
 5. **`tr/kvkk-6698-2016: complete NOTES.md and encoding.json: coverage by paragraph, fork register, one Checks section, changes made on review`.**
    NOTES.md: coverage rows for every paragraph of the deposited articles; Fork F1 recast as Amendment A1; Fork F2 says that no decision is identified; Fork F3 and the readings taken on review; one `Checks` section instead of two; the answer table, the numbered findings, the method, the open questions.
    `encoding.json`: the `scope` line says only what is encoded; `checks` says what was run; `not_reviewed` says that Claude helped with the review.
    `versions_encoded` and `target` are as they were.
 
-6. **`tr/kvkk-6698-2016: put the Fork F3 note on the answer where the readings differ, and keep the lawful answer true on either reading`.**
+### Second round
+
+An independent review of the first round's five commits found no regression and the chronology fix correct, and found eight things to repair.
+Seven are answered by the commits below, each on top of the first round's, and none rewrites it.
+The eighth concerns the wording of one commit message and is not dealt with in these commits.
+Counts below are for each commit as a whole, read on all three builds.
+
+6. **`tr/kvkk-6698-2016: restore the contributor's "arrive" wording for the 30 days of Art. 13(2), and record sending against arrival as a fork (Fork F4)`.**
+   Old: the first round's first commit had changed the `@desc` of `controller responded within 30 days` from the contributor's "did the answer arrive within the statutory 30-day limit" to "did it send its answer", and NOTES recorded that as a reading ("R1") of ours.
+   New: the contributor's wording is restored with the sentence that the day an answer arrived can be earlier than the day the person learned of it, and "R1" is Fork F4 with both readings and the case where they differ (an answer sent on day 28 that arrives on day 33).
+   The expected values of the chronology tests did not change; one assertion is added, which passes at once.
+7. **`tr/kvkk-6698-2016: put the Fork F3 note on the answer where the readings differ, and keep the lawful answer true on either reading`.**
    Old: the lawful answer for "provided by law" before 2024-06-01 carried a long note about the reading ("This answer applies the present text's word 'açıkça' ... a reader who applies it as written may also count a case ..."), which is false on the reading that does not apply "expressly", where the same answer is simply lawful; and `unlawful: valid legal basis missing`, the answer given to a user who answered the question as asked, carried nothing.
    New: the lawful answer reads "Pre-2024 Article 6(3): provided for by laws".
    A new answer, `unlawful: valid legal basis missing on the question as asked` (with a `note`), is given only for data other than health and sexual life, before 2024-06-01, with no ground and no valid consent; its note says that the question asked "expressly", that the original text lacks that word, and that a case a law provides for without saying so expressly may be lawful on the other reading.
    Every other answer is as it was.
-   The expected text of `tr-6698-tests.l4` line 48 changes again (only the expected text) and four review assertions, which expected the bare `unlawful`, expect the new answer.
+   The expected text of `tr-6698-tests.l4` line 48 changes again (only the expected text); four review assertions, which expected the bare `unlawful`, expect the new answer, and the one for the other reading expects the shorter lawful text.
    Three assertions are added: a consent missing an element (it takes the new answer), and the same facts from 2024-06-01 and health data before 2024-06-01 (which keep `unlawful: valid legal basis missing`).
+   Run before the rules changed, six review assertions and line 48 of the contributor's tests failed, each for the old answer.
+8. **`tr/kvkk-6698-2016: say in both lawfulness questions what "unlawful" means and that the Law's application is not tested`.**
+   The description of each `@export` adds what "unlawful" means and that whether the Law applies to the processing at all is not tested; no article that is not deposited is named; no answer changed.
+9. **`tr/kvkk-6698-2016: add @refs for the historical deposit, so that each encoded row has one`.**
+   Quotations and `@ref`s for the original Art. 6(1)-(4), Law No. 7499 Art. 33 and Art. 40(1)(a), in `tr-6698-rules.l4`; no answer changed.
+10. **`tr/kvkk-6698-2016: record that the original Art. 6(3) says nothing of necessity for health data, where 6(3)(e) now does, and say so in the question`.**
+    The `@desc` of `public health secrecy` and a note beside Fork F3; no answer changed; Open question 8.
+11. **`tr/kvkk-6698-2016: add a register line for a controller's answer that is late but satisfactory (reading R3)`.**
+    NOTES.md only; the answer stays the contributor's; Open question 9.
+12. **`tr/kvkk-6698-2016: correct the coverage row for the title and dates, which said the dates are quoted in the module headers`.**
+    NOTES.md only.
 
 ## Open questions
 
