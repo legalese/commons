@@ -132,6 +132,11 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R1. A Sunday that Articles 1-2 name keeps the holiday answer.**
   The Sunday answer ("Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
   The answer for 1 January 2023, a Sunday, is still New Year's Day; it does not add that Sunday is the weekly rest day.
+  The eves are the exception (R5).
+- **R5. A half-day eve that falls on a Sunday says so.**
+  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
+  Line 34 makes Sunday the weekly rest day, and an eve answer that says only "from 13:00" reads as if the morning were working time.
+  A Sunday that Articles 1-2 name for the whole day (1 January 2023) is still R1's case, and the eve answers on other days are the contributor's own.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
@@ -157,8 +162,8 @@ The date question, by the first arm that applies (the order is the code's):
 | 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
 | 1 January; 1 May from 27 April 2009; 15 July from 29 October 2016 | general public holiday | Art. 2(C), Laws No. 5892 and 6752 |
 | a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws, even if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday | Art. 2(D) sentence 2 |
-| 28 October | National Holiday eve, from 13:00 | Art. 1 |
-| a day the caller gives as the eve of a Bayram | eve, from 13:00 | Art. 2(B) |
+| 28 October | National Holiday eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day") | Art. 1; 3(A) |
+| a day the caller gives as the eve of a Bayram | eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day") | Art. 2(B); 3(A) |
 | a Saturday, with the third input TRUE and no such Friday | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
 | any other date, with the third input TRUE | invalid bridge claim | |
 | a Sunday | Sunday weekly rest day, subject to the laws that Article 3(B) saves; not a public holiday under Articles 1-2 | Art. 3(A), (B) |
@@ -250,6 +255,10 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Fork F5 and open question Q9 are withdrawn, and the statement that naming F5 would change the contributor's tests is corrected, in this commit's `NOTES.md` changes.
 10. `NOTES.md` only (round 2): fork F4 now lists the fixed days that a Bayram's full day outranks (23 April, 19 May, 30 August, 1 January, 1 May, 15 July), with the answers evaluated on main.
     No answer changes.
+11. `say that a half-day eve on a Sunday falls on the weekly rest day (Article 3(A))` (round 2).
+    Old: Sunday 28 October 2018: "National Holiday eve half-day (starts 13:00 on 28 October)", and a Sunday given as a Bayram eve (11 September 2016 as a Kurban Bayramı eve): the Bayram eve half-day from 13:00.
+    New: the same words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
+    Decision R5 is this commit's `NOTES.md` change, with the answer table.
 
 ## Before trusting this encoding
 
