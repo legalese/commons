@@ -31,7 +31,7 @@ No question takes a rent or another amount of money: the rent questions take per
 
 **Not encoded:** the paragraphs marked `deferred` or `out-of-scope` in the coverage table, each with its reason: the rate that applies when none is agreed (88(1), 120(1)), the contract rate as default rate (120(3)), how a deposit is held and returned (342(2)-(3)), what the court fixes when the parties made no agreement (344(2)), and the court's limiting of an excessive non-compete (445(2)).
 The deposit holds only the articles it holds; other articles of the Code, and other laws, are not encoded.
-The contributor also names, as not covered, commercial interest freedom under the Turkish Commercial Code (Law No. 6102) Art. 8(1) and eviction grounds (Arts. 350-352); those articles are not deposited and their content was not checked on review.
+The contributor's own scope also named, as out of scope, the court's reduction of an excessive non-compete (Art. 445(2), which is deposited: see its coverage row), commercial interest freedom under the Turkish Commercial Code (Law No. 6102) Art. 8(1) and eviction grounds (Arts. 350-352); the last two are not deposited and their content was not checked on review.
 
 ## Seat
 
