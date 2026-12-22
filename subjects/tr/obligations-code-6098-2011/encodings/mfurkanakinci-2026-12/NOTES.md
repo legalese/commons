@@ -349,7 +349,7 @@ The contributor commented on the points listed here; nobody has reviewed the enc
 
 - **A court's determination as a question of its own.**
   The contributor suggests that a court's determination of the rent under Art. 344(3) be modelled as a separate question or as an explicit input, apart from the question about an agreed increase (their point 1, last sentence).
-  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding points to the court and names the two readings (Fork F1).
+  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding applies the ceiling and names the court reading as the other reading in the answer (Fork F1), except for a rent in foreign currency, which gets the plain pointer to the court.
   Pointed out by the contributor.
 - **The source of the rates in Arts. 88(1) and 120(1).**
   The contributor writes that, for debts that are not commercial, the statutory and default rates which those paragraphs refer to come from Law No. 3095 Arts. 1-2 (their point 3).
