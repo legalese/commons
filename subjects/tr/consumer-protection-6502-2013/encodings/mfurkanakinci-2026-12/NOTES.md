@@ -245,6 +245,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q9.** Art. 48(3) caps the delivery period for "mal satışlarında" (sales of goods). Should the seller seat ask whether the contract is for goods or services?
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
+- **Q12.** An overdue repair or replacement (Art. 11(4)): the answer `deadline exceeded; consumer is free to switch to any other elective right (Art. 11(4))` follows the words of the article ("diğer seçimlik haklarını kullanmakta serbesttir"). Where a repair is overdue and no replacement is possible it still says any other right, though Art. 11(1)(ç) opens replacement only "İmkân varsa"; where a replacement is overdue and repair would need excessive expense, it says the same of repair, which Art. 11(1)(c) opens only "Aşırı bir masraf gerektirmediği takdirde". Should the answer list the rights that are still open, as `chosen remedy unavailable; the other elective rights remain open (Art. 11(1))` does? The contributor's rule, unchanged (`Article 11: assess elective remedy`, the two deadline arms).
 
 ## Changes made on review (2026-12-22)
 
@@ -288,6 +289,9 @@ Round 2, after an independent reader read these three commits; each is its own c
 11. `say which condition applies in the answer that closes repair or replacement on Article 11(3)`.
     Old: with disproportion alone, a consumer who chose free repair read "excessive expense or disproportionate difficulty", and one who chose a replacement that was possible read "replacement is impossible or entails disproportionate difficulty".
     New: the reason names the conditions that apply (disproportion alone, or with excessive expense for repair, or with impossibility for replacement) and ends with the reading applied (fork F4). The 8 expected reasons in `tr-6502-tests-review.l4` and the contributor's test of a replacement with disproportion were changed first (8 failed and 1 failed on main before the change). Decision D2 is rewritten.
+12. `notes: open question Q12, an overdue repair or replacement says any other right`.
+    Old: nothing recorded that the deadline answer (the contributor's rule) says "any other elective right" where 11(1)(c) or (ç) closes the other remedy.
+    New: open question Q12 says so for both arms. No rule changed.
 
 ## Before trusting this encoding
 
