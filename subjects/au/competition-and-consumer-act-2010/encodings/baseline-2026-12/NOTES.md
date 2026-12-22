@@ -4,17 +4,18 @@
 
 ## Method
 
-BASELINE. Written by Claude (Opus 5.5) on 20-21 December 2026 straight from the deposited text, from the seat of the acquirer. Expected values in the cases were written by hand from the text before the files were run. No pipeline, no independent test pass, no human gate. The design defaults ruled on 18 October 2026 apply: seat of the person the law is applied to, fixed defaults, no REFUSE. Matters the text leaves to judgment or to other instruments are inputs, named as such in each question's `@desc`.
+BASELINE. Written by Claude (Opus 5.5) on 20-22 December 2026 straight from the deposited text, from the seat of the acquirer (merger notification) and the business dealing with competitors (cartel conduct). Expected values in the cases were written by hand from the text before the files were run. No pipeline, no independent test pass, no human gate. The design defaults ruled on 18 October 2026 apply: seat of the person the law is applied to, fixed defaults, no REFUSE. Matters the text leaves to judgment or to other instruments are inputs, named as such in each question's `@desc`.
 
-A new encoding. Earlier encodings of this subject, if any, are left as they are.
+The merger notification module was added on 20 December 2026; the cartel conduct module on 22 December 2026. Earlier encodings of this subject (baseline-2026-10, baseline-2026-11, naive-2026-10) are left as they are.
 
 ## Edition
 
-The Act, Compilation No. 168, compilation date 27 October 2026 (C2026C00486), and the Competition and Consumer (Notification of Acquisitions) Determination 2025, Compilation No. 1, compilation date 1 January 2026 (F2026C00002), both deposited on 20 December 2026 at ../../registers/source-bundle/ beside the older deposit C2004A00109.txt, which is unchanged.
+The Act, Compilation No. 168, compilation date 27 October 2026 (C2026C00486), and the Competition and Consumer (Notification of Acquisitions) Determination 2025, Compilation No. 1, compilation date 1 January 2026 (F2026C00002), both deposited on 20 December 2026 at ../../registers/source-bundle/ beside the older deposit C2004A00109.txt, which is unchanged. The Act's compilation was still the latest on 22 December 2026.
 
 ## Seats
 
 - `cca-merger-notice.l4`: SEAT: the acquirer, the principal party to an acquisition of shares or assets (s 51ABI(1)(a)): "Must I notify?", "When can I complete?", "What fee do I pay?", "What happens if I complete without clearance?". A layer beside baseline-2026-10 (which asks whether to notify with the thresholds as an input), baseline-2026-11 and naive-2026-10, which stay untouched.
+- `cca-cartel.l4`: SEATS: the business (its board, in-house counsel and the managers who deal with competitors): "Is this provision we are agreeing with a competitor a cartel provision? Does an exception cover it? What is the most we, or our people, could be fined, and over which turnover period?".
 
 ## Checks
 
@@ -23,12 +24,14 @@ Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extensio
 | Cases file | #ASSERT | Satisfied | Errors | Warnings |
 |---|---|---|---|---|
 | `cca-merger-notice-cases.l4` | 74 | 74 | 0 | 0 |
+| `cca-cartel-cases.l4` | 27 | 27 | 0 | 0 |
 
-Total: 74 of 74 satisfied.
+Total: 101 of 101 satisfied.
 
 ## Scope
 
 - `cca-merger-notice.l4`: 
+- `cca-cartel.l4`: PROVISIONS COVERED: s 45AD(1)-(4), (6) (cartel provision: purpose/effect, purpose and competition conditions; recommended prices); ss 45AF, 45AG (offences) and 45AJ, 45AK (civil penalty provisions) as the consequence; s 45AF(3), (4) and s 76(1A) item 1, (1B)(a), (b), (d) (maximum penalties); s 4 breach turnover period; exceptions s 45AL (collective bargaining notice), s 45AM (authorisation within 14 days), s 45AN (related bodies corporate), ss 45AO, 45AP (joint ventures), s 45AT(1) (acquisition of shares or assets), s 45AU (collective acquisition). Out, with reasons, in NOTES.md.
 
 ## Forks, findings and what is not modelled
 
@@ -44,6 +47,13 @@ Finding 1: s 45AZA voids only stays under 51ABE(3),(4),(5); never-notified requi
 Finding 2: s 2-4 asset thresholds apply only to acquisitions put into effect from 1 Apr 2026 (s 10-6(2)); Part 3 Div 2 too (10-6(3)).
 Finding 3: voluntary notification also stays (51ABE(3)).
 Not modelled: extensions 51ABZZE, 51ABZZL-M hostile bids, 51ABZB material change resets, penalties s 76, conditions content.
+
+- F7 Subdivision D exceptions are tried in a fixed order (related bodies corporate, joint venture, collective acquisition, shares or assets, collective bargaining notice, authorisation); the first that fits is named, though more than one may apply.
+- Finding 1: the body corporate ceiling is the same for the offence (ss 45AF(3), 45AG(3)) and the civil penalty (s 76(1A) item 1, (1B)): the greater of $100 million, 3 times the benefits obtained by anyone, or, if the benefits cannot be valued, 30% of adjusted turnover in the breach turnover period.
+- Finding 2: the breach turnover period (s 4) is the longer of the 12 months ending at the end of the month the conduct ceased (or the company was charged or sued, if earlier) and the run from the start of the month it began; long-running cartels are measured over their whole life.
+- Finding 3: the joint venture exceptions (ss 45AO, 45AP) put a legal burden on the defendant (balance of probabilities); the others carry only an evidential burden.
+- Finding 4: a collective bargaining notice (s 45AL) never covers bid rigging, and the collective acquisition exception (s 45AU) covers only price provisions.
+- Not modelled: s 45AC extended meaning of party; s 45AD(5), (7)-(11) as reading rules (inputs); ss 45AH, 45AI; s 45AMA (acquisition subject to notification); ss 45AQ, 45AR, 45AS (resale price maintenance, exclusive dealing, dual listed companies); s 45AT(3) notified acquisitions; s 45 (concerted practices), s 46, s 47; immunity and cooperation policies; ss 79, 80, 86C-87.
 
 ## Before reliance
 
