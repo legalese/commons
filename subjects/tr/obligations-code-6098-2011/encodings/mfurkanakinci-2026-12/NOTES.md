@@ -201,9 +201,9 @@ Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this f
 The figures below were measured again on 2026-12-22, on the tree that holds the corrections listed under "Corrected after the contributor's second comment".
 Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable build against main 1.7.119: **5 modules; 0 errors; 72 assertions satisfied (35 in `tr-6098-tests.l4`, 37 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 82 assertions satisfied (35 in `tr-6098-tests.l4`, 47 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 20 added since are asserted on all three builds by `check.sh`, with the same counts.
+- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 30 added since are asserted on all three builds by `check.sh`, with the same counts.
 - `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
