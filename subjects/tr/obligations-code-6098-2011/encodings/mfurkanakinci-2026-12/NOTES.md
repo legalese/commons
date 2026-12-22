@@ -158,7 +158,9 @@ The figures the encoding applies, each with the words that fix it.
   The constructor was renamed when the default changed, because its old name led with the court reading, which had become the other reading; the new name fits both (decided by Claude 2026-12-22, pending Meng's review; see R6).
   An extra input would have changed the exported question's signature and every call of it, including the contributor's tests.
   The default is Reading B since 2026-12-22 (decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice); before that it was Reading A.
-  The change made the two texts change places and renamed the two fields that hold the ceiling and the verdict, from "on the other reading" to "on the reading applied", so that a caller that reads them by name gets an error and not a changed meaning; the inputs of the question are the same.
+  The change made the two texts change places and renamed the two fields that hold the ceiling and the verdict, from "on the other reading" to "on the reading applied".
+  The inputs of the question are the same, so a call still works, but the answer is not the same: both texts changed, and the ceiling and the verdict now belong to the reading applied.
+  A caller that reads the two fields by name gets an error; a caller that reads them by position (a `CONSIDER ... WHEN` pattern, as the two helpers in `tr-6098-tests-review.l4` do) gets the changed meaning with no error.
 - **Not settled.** The default follows the contributor's advice; the decisions that they cite under either reading were not read by us, and their comment does not say whether a roofed workplace differs from a dwelling (open question 1).
 - **Looked in for other forks.** Each deposited paragraph (the coverage table), a reading of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2 made from the deposit alone, and the contributor's tests.
   Two readings were found, F1 and F2.
@@ -323,7 +325,8 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    New: it applies the reading that the ceiling still binds (Reading B) and names the court reading as the other one; the two texts changed places, and the ceiling and the verdict now belong to the reading applied.
    Example: a dwelling renewed on 1 January 2025, 5 years since the start, agreed 40, CPI 50: the ceiling is 50 and the agreed 40 is not above it, as before; the answer now says that this is the reading applied (the text opens "Ceiling reading").
    The two fields that hold the ceiling and the verdict were renamed from "on the other reading" to "on the reading applied".
-   A caller that reads them by name gets an error, not a changed meaning; the inputs of the question are the same, so a caller with the old number of inputs sees no difference.
+   The inputs of the question are the same, so a call with the old number of inputs still works, but for a rent not in foreign currency at five years or more the answer is not the same: both texts changed, and the ceiling and the verdict now belong to the reading applied.
+   A caller that reads the two fields by name gets an error; a caller that reads them by position (a `CONSIDER ... WHEN` pattern, as the two helpers in `tr-6098-tests-review.l4` do) gets the changed meaning with no error.
    A rent in foreign currency still gets the plain pointer to the court, and a rent under five years the plain verdict.
    The choice is decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137; decisions not read by us.
    Who wrote the earlier text: the default was the reading of the contributor's first commit (its test expected the plain pointer), kept as the default by the first review of this folder (commit `33210fd66`, which added the two readings).
