@@ -235,6 +235,26 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
    - Wording only: the comments in the `.l4` files and the text of this file say what each point is, without naming the step of the review that raised it; the subjects quoted in this section are copied from the commit list.
      Subjects: `comments in the .l4 files no longer name the review that added them`, `NOTES says what each point is and no longer which step raised it` and `NOTES quotes the commit subjects word for word`.
 
+## Corrected after the contributor's second comment
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented on this encoding on pull request #121 on 2026-12-22.
+This section lists what was corrected because of that comment: what each text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+Nothing here says that the contributor has approved these files.
+The choices marked "decided by Claude 2026-12-22, pending Meng's review" are Commons' own.
+Commit subjects begin `tr/obligations-code-6098-2011: `.
+
+1. **A negative CPI figure was refused for a rent in foreign currency.**
+   Old: the rent question answered `invalid negative input` whenever the CPI figure was below 0, whatever the kind of rent.
+   A rent in foreign currency, 3 years, agreed 0 and CPI -1 was refused, although no answer for such a rent reads the CPI figure (with CPI 50 the same inputs answer `valid rent increase` OF 0, as `tr-6098-tests.l4` asserts).
+   New: the CPI figure is refused for being negative only for a rent not in foreign currency, where the ceiling is built from it.
+   The same inputs now answer `valid rent increase` OF 0; with agreed 5 the freeze; with Article 138 invoked the reserved answer; at 6 years the plain pointer to the court; and a renewal before 2019 gets the out-of-scope answer.
+   The refusal of a negative agreed increase and of a negative number of years is unchanged for both kinds of rent, and a rent not in foreign currency still refuses a negative CPI figure, before and after five years and before 2019.
+   The words that decide it: Article 344(4), TR 44-49, which gives for a rent in foreign currency no change for five years and then the third paragraph, and names no index.
+   Who wrote it: the guard was in the contributor's first commit (`303303fd6`, found with `git log -S`), and the later changes to this folder kept it.
+   Pointed out by the contributor: yes (their point 5: the guard runs before the foreign-currency branch).
+   The exported question has the same inputs; 14 assertions were added to `tr-6098-tests-review.l4`, of which 5 failed before the change; no existing assertion changed.
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
