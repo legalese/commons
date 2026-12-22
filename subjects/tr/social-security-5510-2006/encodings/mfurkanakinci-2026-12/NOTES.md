@@ -158,7 +158,7 @@ What the page prints, and what it does not:
 The checker split the page into its 115 temporary articles and searched them for "28 inci" and for age and day-count wording; it read in full only the five below, and took the sentences it quotes from them as the page prints them.
 
 - **Temporary Article 7** (marked 5754/68): "30/4/2008 tarihinden sonra 506, 1479, 5434, 2925 ve 2926 sayılı kanunlara göre ilk defa sigortalı veya iştirakçi olanlar hakkında bu Kanunun 28 inci maddesinin ikinci ve üçüncü fıkrası hükümleri uygulanır": paragraphs 2 and 3 of Article 28 apply to those first insured under the five named laws after 30/4/2008.
-  The seat asks whether the person was first insured under this Law (R4); it does not say what to answer for such a person, and for FALSE the answer on paragraph 2, 3 or 6 is "not decided" (R3).
+  The seat tells the caller to answer FALSE for anyone first insured under an earlier regime (the description of the input, R4), and for FALSE an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3): so for a person first insured under one of those laws after 30/4/2008 the encoding does not give the answer on paragraphs 2 and 3 that this provision points to (open question 2).
 - **Temporary Article 10**: for persons within Article 4(1)(a) first insured before the Law came into force who had, before first working, an illness or impairment of the kind that would count as invalidity and cannot get an invalidity pension, an old-age pension "yaşları ne olursa olsun" (whatever their age) on at least fifteen years and "en az 3600 gün" of premiums; and, for persons whose old-age pension was granted while they used the disability tax reduction, "Bunlar hakkında 28 inci maddenin beşinci fıkrası ile 94 üncü madde hükümleri uygulanır" (the paragraph marked 7538/15), with a pension rate not lower than the rate calculated on 5,400 days.
   The encoding has no route of 3,600 days.
 - **Temporary Article 2** (the paragraph marked 7538/12): for those who ask for a pension under the fifth paragraph of Article 28, the pension rate for service before the Law is set with the repealed Article 61(4) of Law 506 taken into account.
@@ -403,6 +403,12 @@ Each entry gives the subject of its commit.
    Moving the first day, the last day or the lower day count of the cohort by one makes at least one of them fail (checked 2026-12-22 on copies of the rules module).
    The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 173 assertions, 21 and 152.
 
+29. *The notes say what the seat answers for a person first insured under an earlier law after 30/4/2008.*
+   Commit subject: `tr/social-security-5510-2006: NOTES says that a person first insured under an earlier law after 30/4/2008, whom Temporary Article 7 puts under paragraphs 2 and 3 of Article 28, is answered "not decided" on them unless the caller says TRUE`.
+   Old: the sentence on Temporary Article 7 in the section "What the official page shows" said that the seat does not say what to answer for such a person.
+   New: it says what the seat does say (answer FALSE for anyone first insured under an earlier regime, so "not decided" on paragraphs 2, 3 and 6), and open question 2 says that Temporary Article 7 puts such a person under paragraphs 2 and 3.
+   Notes only: no answer changed.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -431,6 +437,7 @@ For a Turkish social-security lawyer, in rough order of weight.
    Until a Turkish lawyer has read the provisions that bear on Article 28, the answers for the persons they govern may be incomplete or wrong in either direction.
    For a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, F8); everyone else gets the ordinary answer.
 2. **Who is "first insured under this Law" (R4).** The answer depends on a yes or no that the caller gives. What would make it computable is the date from which this Law applies, which the deposit does not hold; it holds only the day of acceptance, 2006-05-31, which serves as a lower bound (R4).
+   Temporary Article 7 on the official page applies paragraphs 2 and 3 of Article 28 to those first insured under five earlier laws after 30/4/2008 (the section "What the official page shows", part (c)); the seat answers "not decided" on those paragraphs for a person it is told was not first insured under this Law, and nothing here settles whether such a person is to be answered TRUE.
 3. **F1 to F8 above.** In particular F1 (5,400 days from a circular that is not deposited, or the days of paragraph 2) and F2 (which days fix the age band of Article 28(3)).
 4. **The Temporary Article 6 notice.**
    For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers with a notice that names Temporary Article 6, seventh paragraph, item (b), says what the official page prints for it and says that the encoding does not decide the person's eligibility (the section "What the official page shows", part (b)).
