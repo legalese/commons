@@ -130,6 +130,8 @@ expected_failed() {
     tests-independent-p6-open.l4) echo 3 ;;
     # P7: the independent test author's assertions that the lead triaged as open readings (P7-NOTES.md, "Independent test pass").
     tests-independent-p7-open.l4) echo 16 ;;
+    # P3: the independent test author's two assertions on Art 26(1) "in particular" (fork F-IP) that the lead triaged as an open reading; each asserts the reading the encoding does not take.
+    tests-independent-p3-open.l4) echo 2 ;;
     *) echo 0 ;;
   esac
 }
