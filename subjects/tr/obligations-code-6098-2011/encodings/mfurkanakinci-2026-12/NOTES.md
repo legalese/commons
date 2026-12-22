@@ -72,7 +72,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 344(1) | TR 30-33 | encoded | An agreement on the rent of a renewed period is valid if it does not exceed the change in the twelve-month-average CPI of the previous rent year; the second sentence (also for leases longer than one year) is carried by the question taking no lease length. The caller enters the CPI figure. Renewals before 1 January 2019 are refused as out of scope, because Law 7161 replaced the producer price index with the CPI from that date (H 2, H 6). |
+| 344(1) | TR 30-33 | encoded | An agreement on the rent of a renewed period is valid if it does not exceed the change in the twelve-month-average CPI of the previous rent year; the second sentence (also for leases longer than one year) is carried by the question taking no lease length. The caller enters the CPI figure. Renewals before 1 January 2019 are refused as out of scope, because Law 7161 replaced the producer price index with the CPI from that date (H 2, H 6). What follows when the agreed increase is above the ceiling ("excess is void") is Fork F2. |
 | 344(2) | TR 34-37 | deferred | If the parties made no agreement, the judge fixes the rent, at most the CPI change, with regard to the condition of the property. The question asks about an agreed increase, so it does not answer for a rent the court fixes. Temporary Arts. 1 and 2 bind the judge under this paragraph too (TR 74-75, 86-87); that is not encoded either. |
 | 344(3) | TR 38-43 | encoded (as a pointer, with Fork F1) | First sentence: for a lease longer than five years or renewed after five years, and at the end of each five years after, the judge fixes the rent for the new year whether or not the parties made an agreement ("bakılmaksızın", TR 38). The answer points to the court and, for a rent not in foreign currency, names two readings of whether an agreed figure is still capped (Fork F1); what the court would fix is not computed. Second sentence (TR 42-43, the rent so fixed may be changed in each later year under the principles of the earlier paragraphs): used only as the meaning of the input `years since lease start or last 5-year court fix`, which the contributor resets to 0 at a court fix, so that the ceiling of 344(1) applies in the years after it (the contributor's test with 1 year since the last fix). Exactly five years is treated as "after five years" (open question 2). |
 | 344(4) | TR 44-49 | encoded | A rent agreed in foreign currency cannot change for five years, subject to Law 1567 and Art. 138; after five years the third paragraph applies. Answers: freeze, hardship adaptation reserved (an input says Art. 138 is invoked), valid at 0; from five years on, the plain pointer to the court (no readings: decision R2). Law 1567 and Art. 138 are not deposited; the encoding only says they are reserved. |
@@ -153,7 +153,25 @@ The figures the encoding applies, each with the words that fix it.
   The default is the contributor's reading.
 - **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
 - **Looked in for other forks.** Each deposited paragraph (the coverage table), the review's blind readings of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2, and the contributor's tests.
-  No other reading of the deposited text was found there, apart from the point held (open question 4); the review's remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
+  Two readings were found, F1 and F2 (F2 on a second reading of the encoding by someone who had not written it, after this register had first said that no other reading was found).
+  No other reading of the deposited text was found, apart from the point held (open question 4); the review's remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
+
+### Fork F2 — Article 344(1): when an agreed increase is above the ceiling, is only the excess void?
+
+- **Text.** Art. 344(1): agreements on the rent of renewed periods are valid *"… değişim oranını geçmemek koşuluyla geçerlidir"* (TR 31-32).
+  Temporary Arts. 1 and 2, in their own sentence: *"Bu oranları geçecek şekilde yapılan sözleşmeler, fazla miktar yönünden geçersizdir"* (TR 73-74 and TR 85-86).
+  Art. 344(2): if the parties made no agreement, the judge fixes the rent, at most the CPI change (TR 34-37).
+- **Reading A (the default; the contributor's).** Only the excess is void: the agreement stands up to the ceiling.
+  What licenses it: the Temporary Articles use the same condition ("geçmemek koşuluyla geçerlidir", TR 70-71, 82) and say in the next sentences that the contract is void as to the excess ("fazla miktar yönünden"), so the same condition in 344(1) can be read to have the same consequence.
+- **Reading B (the other; Commons' review, made with the help of Claude).** An agreement above the CPI figure does not meet the condition on which 344(1) makes it valid, so it is not valid as a whole, and the rent is as if nothing had been agreed: the judge fixes it under 344(2), at most the CPI change.
+  What licenses it: 344(1) states a condition of validity and nothing about the excess; the words "fazla miktar yönünden geçersizdir" appear only in the Temporary Articles (TR 73-74, 85-86), so the text of 344(1) does not itself limit the invalidity to the excess.
+- **Where the two readings give different answers.** For an agreed increase above the ceiling that the Temporary Articles' own sentence does not reach: a dwelling renewed outside 11 June 2022 to 1 July 2024, and a roofed workplace on any date.
+  Both readings say that the agreed figure is above the ceiling and give the same ceiling; they differ in what follows (the excess is void and the rest stands, or the agreement falls and the court fixes the rent).
+  The answer `exceeds statutory rent cap: excess is void` OF ceiling is Reading A there.
+  For a dwelling renewed inside the windows the Temporary Articles say that only the excess is void, so there is no fork.
+- **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer label is the contributor's and was not changed; the `@desc` of the input `agreed increase percent` says that "the excess is void" is the Temporary Articles' consequence for a dwelling in their windows and, for any other renewal, the contributor's reading of 344(1).
+  A nested answer like Fork F1's would name the reading in the answer itself; the only assertion outside the windows that would change is one added on review (the 4-year case in `tr-6098-tests-review.l4`).
+- **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
@@ -162,6 +180,7 @@ The figures the encoding applies, each with the words that fix it.
   Fork F1 is shown for both lease kinds (dwelling and roofed workplace), because the words that license each reading (344(1) and 344(3)) are not limited to dwellings; the 25% applies to dwellings only, as the Temporary Articles say.
 - **R3. The coverage dispositions** above (which paragraphs are `deferred` and which `out-of-scope`).
 - **R4. One contributor test edited:** see "Changes made on review", item 1.
+- **R5. Shape of Fork F2:** the register and a sentence in the `@desc` of `agreed increase percent`; the contributor's answer label is unchanged.
 
 ## Checks
 
@@ -233,6 +252,7 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
    It is held until the text is deposited.
 5. **Gaps marked `deferred`:** 120(3), 342(2), 342(3) and 344(2).
    Which of them should be encoded before the encoding is used?
+6. **Fork F2.** When an agreed increase is above the ceiling of Art. 344(1) outside the Temporary Articles' windows, is only the excess void, or the whole agreement?
 
 ## Before trusting this encoding
 
