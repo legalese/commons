@@ -285,7 +285,8 @@ The old answer is what the contributor's encoding returned, the new is what it r
   The contributor (a faculty member in IT law at Boğaziçi University, by their own account) pointed this out in a comment on pull request #126 on 2026-12-22.
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
   Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
-  No Turkish lawyer has read this encoding.
+
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
 ## Before trusting this encoding
 
