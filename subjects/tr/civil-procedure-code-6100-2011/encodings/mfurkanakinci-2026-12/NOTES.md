@@ -198,7 +198,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Law No. 7589 Temp. Art. 1(1)-(10) (H:35-44) saves some changes by the date of the suit or decision and says nothing about the new Art. 109(4); only the repealed Art. 107 is saved for suits opened before the repeal (H:44).
 - **Reading taken (the contributor's):** an increase requested on or after 31 July 2026 is open under Art. 109(4) even when the suit was filed earlier, if the investigation is still open and the increase was not used.
   The date that counts is the date of the request (`increase request date`), and a request before 31 July 2026 gets `Art. 109(4) increase unavailable`.
-  Tested: filed 1 May 2026, increase requested 1 August 2026 gives the answer below that names both readings (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-2026 partial claim").
+  Tested: filed 1 May 2026, increase requested 1 August 2026 gives the answer below that names both readings (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-Law No. 7589 partial claim", which read "pre-2026" until it was corrected: see "Corrected after the contributor's second comment").
   The words for it: Art. 448(1) applies the Code at once and spares only completed acts, and the increase request is a new act, not a completed one; and the same law ties other changes to the date of the suit in so many words (Temp. Art. 1(2), "bu maddenin yürürlüğe girdiği tarihten sonra açılan davalar bakımından uygulanır", H:36, and Temp. Art. 1(3), H:37) and does not do so for Art. 109(4).
 - **Other reading:** Art. 109(4) is open only in a suit filed on or after 31 July 2026.
   The words for it: the second sentence ties the interruption of limitation to "dava tarihinden itibaren", the date of the suit, so for an earlier suit it would reach back over the filing, and Art. 448(1) spares completed acts ("tamamlanmış işlemleri etkilememek kaydıyla"), which the filing of the suit was.
@@ -391,6 +391,14 @@ A change that belongs to a choice of ours is labelled as one.
    Says now: "Art. 177(2) of Law No. 6100, added by Law No. 7251 Art. 18, took effect 2020-07-28".
    The comment above the date constant `Law 7251 effective date` in `tr-6100-rules.l4` says the same.
    Not changed: the reason text of the answer `amendment barred` still says "amendment predates Law No. 7251 (Article 177)", which is loose and not wrong, and which the assertions quote.
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   No answer changed.
+2. **The comment above the first assertion on a suit filed before Law No. 7589 (`tr-6100-tests.l4`).**
+   Said: "Pending pre-2026 partial claim requesting Art. 109(4) increase on 2026-08-01".
+   The assertion below it is for a suit filed on 1 May 2026, which is in 2026 and before Law No. 7589, so "pre-2026" did not describe it.
+   Says now: "Pending pre-Law No. 7589 partial claim requesting Art. 109(4) increase on 2026-08-01".
+   The Fork F1 entry quotes the comment, and says that it has been corrected.
    Written by the contributor's first commit (`d38515601`).
    The contributor pointed it out.
    No answer changed.
