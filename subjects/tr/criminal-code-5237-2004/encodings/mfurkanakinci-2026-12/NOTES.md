@@ -154,10 +154,8 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R4. F3 (may and must) is noted, not changed** (reasons under F3).
 - **R5. A 15 to 17-year-old under a finding of Article 31(4) is not answered as an adult** (2026-12-22, after the contributor's comment on pull request #124).
   The first sentence says that the provisions of the third paragraph "uygulanmayabilir" (lines 32-33) and nothing else: not that the person becomes an adult, and not which rules apply instead (Q4).
-  The answer for such a person is now `Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given`, and the answer `adult criminal regime applies (or Art. 31(4) judicial exception invoked)` is kept for a person aged 18 or over (and a deaf-mute person aged 21 or over).
-  The kept answer's name still ends "(or Art. 31(4) judicial exception invoked)", which is no longer true of any case it is returned for: it is now returned only for a person aged 18 or over (and a deaf-mute person aged 21 or over), to whom Article 31(4) does not apply, so the name is misleading.
-  It was not renamed in this change, so that the change would not also rename an answer, and six assertions in `tr-5237-tests-readings.l4` and `tr-5237-tests-review.l4` expect the name as it is (decided by Claude 2026-12-22, pending Meng's review).
-  Question for Meng: should it be renamed, for example to `adult criminal regime applies`?
+  The answer for such a person is now `Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given`; a person aged 18 or over (and a deaf-mute person aged 21 or over) still gets the adult answer.
+  The adult answer was renamed from `adult criminal regime applies (or Art. 31(4) judicial exception invoked)` to `adult criminal regime applies`, because Article 31(4) does not apply to an adult and the old name said that it was invoked for every adult (decided by Claude 2026-12-22, pending Meng's review; names only, no verdict changed).
 - **R6. A deaf-mute person aged 18 to 20 counts as under 18 in the Article 50 and Article 51 questions by default** (2026-12-22): fork F6.
 
 ## Answer table
@@ -247,7 +245,7 @@ The next commits, 7 to 13, answer a second reading of the first six; "old" there
     Descriptions only, and fork F6 in the register; no answer changes. The reading of F6 and the descriptions were changed again by items 15 to 20.
 14. This `NOTES.md` and `encoding.json` (scope, `checks`, `cases`).
 
-The next commits, 15 to 24, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
+The next commits, 15 to 25, follow the contributor's comment on pull request #124 (2026-12-22); "old" there is what commit 14 returned.
 
 15. `add an input for a deaf-mute person to the Article 50 and Article 51 questions`.
     Both questions take `is deaf and mute` right after the age; the two fact records, the seat and every call in the test files carry it.
@@ -272,7 +270,10 @@ The next commits, 15 to 24, follow the contributor's comment on pull request #12
     Wording of the notes only. No answer changes.
 23. `say which ages the new answer to a finding under Article 31(4) is given for`.
     A comment in `tr-5237-domain.l4` only. No answer changes.
-24. This `NOTES.md`: the other Yargıtay decision, 2. CD E. 2023/8192, in Q3, the three closed age groups of Article 33(1) and the refusal reason in F6, the reason and a question in R5, and the line numbers, counts and lists that earlier commits had made untrue (F3, F4, the opening of the fork register, items 17 and 19, and this list). No answer changes.
+24. This `NOTES.md`: the other Yargıtay decision, 2. CD E. 2023/8192, in Q3, the three closed age groups of Article 33(1) and the refusal reason in F6, the reason in R5, and the line numbers, counts and lists that earlier commits had made untrue (F3, F4, the opening of the fork register, items 17 and 19, and this list). No answer changes.
+25. `rename the answer for an adult so that it does not say Article 31(4) was invoked` (decision R5), and this `NOTES.md`.
+    Old: a person aged 18 or over, or a deaf-mute person aged 21 or over, with or without the finding: "adult criminal regime applies (or Art. 31(4) judicial exception invoked)".
+    New: "adult criminal regime applies". Names only; no verdict changes.
 
 ## Pointed out by the contributor
 
@@ -301,12 +302,12 @@ Their statements about Turkish law are theirs, and we have not read the decision
 - **Fork F2, point 3 of their comment on pull request #124, 2026-12-22: "altmışbeş yaşını bitirmiş".**
   They say that settled Yargıtay case law reads it as having completed 65, citing 17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; and 7. CD E. 2022/4636, K. 2026/3772, and that the two-reading answer at exactly 65 can be dropped; we have not read those decisions.
   We changed nothing in the answers: our default already is "aged 65 or over".
-  Their source is recorded in fork F2, with that we kept the other reading (decided by Claude 2026-12-22, pending Meng's review), and a question for them is added to Q2.
+  Their source is recorded in fork F2, with the fact that we kept the other reading (decided by Claude 2026-12-22, pending Meng's review), and a question for them is added to Q2.
 - **Article 31(4), point 5 of their comment on pull request #124, 2026-12-22: only the reduction of Article 31(3) is withheld.**
   They say that withholding the Article 31(3) reduction does not remove juvenile status as a whole.
   We changed: the answer for a 15 to 17-year-old under a finding no longer says "adult criminal regime applies (or Art. 31(4) judicial exception invoked)".
   It is now "Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given", which says nothing about adult status and nothing about which rules apply instead (decision R5).
-  A person aged 18 or over still gets the adult answer.
+  A person aged 18 or over still gets the adult answer, now called "adult criminal regime applies" (decision R5).
 
 ## Before trusting this encoding
 
