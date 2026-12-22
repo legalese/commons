@@ -37,7 +37,7 @@ The text of Articles 2 and 3 before these amendments is not deposited, and neith
 
 - **Republic Day (Article 1; Article 2(D), last sentence):** the sole National Holiday (*Ulusal Bayram*) is 29 October; it starts on 28 October at 13:00, so the answer for 29 October carries 1.5 days and the answer for 28 October the start hour 13. Private workplaces must close on 29 October, which is the name of that answer.
 - **Hijri lunar religious holidays (Article 2(B)):** Ramazan Bayramı (3.5 days from 13:00 on the eve) and Kurban Bayramı (4.5 days from 13:00 on the eve) follow the lunar calendar announced annually by the Presidency of Religious Affairs; the caller gives the status of the date (eve, full day, or none). See fork F3.
-- **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says; this arm comes before the eve arms, because the whole Saturday ("tamamı", line 27) is a holiday. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word.
+- **The Saturday after a Friday holiday (Article 2(D), second sentence):** for a Saturday, the rule classifies the Friday before it with the same rule as any other date. If that Friday is a day Articles 1-2 name by date (1 January, 23 April, 19 May, 30 August, 29 October, and 1 May and 15 July from their Laws), the Saturday is a holiday whatever the third input says; this arm comes before the eve arms, because the whole Saturday ("tamamı", line 27) is a holiday. A Bayram that ended on a Friday cannot be found from the date, so the caller says so with the third input (TRUE), and the answer says that it rests on the caller's word; for a Saturday this arm too comes before the eve arms, including 28 October, for the same reason.
 - **An ordinary Saturday (Article 3(A), second sentence):** a Saturday that no other arm answers is not "a regular working day": Article 3(A) says the weekly rest, of at least 35 hours, "Cumartesi günü en geç saat 13.00'ten itibaren başlar" (lines 34-35). The date question takes a date and no hour, so the answer states the rule for both sides of 13:00: not a public holiday under Articles 1-2, the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier. The words of 3(A) name no class of persons or workplaces to which it is limited. Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39), none of which is deposited, so the answers say that the saving is not applied and the fact cannot be asked for (open question Q5).
 - **Weekly rest (Article 3):** every answer says Sunday, with 35 hours at least starting no later than 13:00 on Saturday. For an essential food or clothing shop the answer adds the Article 3(C) note.
 
@@ -147,7 +147,7 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   For an essential food or clothing shop the answer continues, after a semicolon, with the note on Article 3(C): before 1 July 2017 that it lifts only the Saturday provisions of Law No. 394, then in force; from 1 July 2017 that its reference to Law No. 394 is obsolete.
   The second note keeps the contributor's words.
 - **R5. A half-day eve that falls on a Sunday says so.**
-  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
+  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves", with the same fields.
   Line 34 makes Sunday the weekly rest day, and an eve answer that says only "from 13:00" reads as if the morning were working time.
   A Sunday that Articles 1-2 name for the whole day (1 January 2023) is still R1's case, and the eve answers on other days are the contributor's own.
 
@@ -162,9 +162,9 @@ The date question, by the first arm that applies (the order is the code's):
 | 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
 | 1 January; 1 May from 27 April 2009; 15 July from 29 October 2016 | general public holiday | Art. 2(C), Laws No. 5892 and 6752 |
 | a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws, even if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday | Art. 2(D) sentence 2 |
-| 28 October | National Holiday eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day") | Art. 1; 3(A) |
-| a day the caller gives as the eve of a Bayram | eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day") | Art. 2(B); 3(A) |
-| a Saturday, with the third input TRUE and no such Friday | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
+| a Saturday, with the third input TRUE and no such Friday, even on 28 October or if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday on the caller's word | Art. 2(D) sentence 2 |
+| 28 October | National Holiday eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day, subject to the laws that Article 3(B) saves") | Art. 1; 3(A), (B) |
+| a day the caller gives as the eve of a Bayram | eve, from 13:00 (on a Sunday, also "that falls on a Sunday, the weekly rest day, subject to the laws that Article 3(B) saves") | Art. 2(B); 3(A), (B) |
 | any other date, with the third input TRUE | invalid bridge claim | |
 | a Sunday | Sunday weekly rest day, subject to the laws that Article 3(B) saves; not a public holiday under Articles 1-2 | Art. 3(A), (B) |
 | a Saturday | Saturday: not a public holiday under Articles 1-2; the weekly rest begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier; subject to the laws that Article 3(B) saves | Art. 3(A), (B) |
@@ -183,12 +183,12 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs, after round 2: **5 modules; 0 errors; 57 assertions satisfied (17 in `tr-2429-tests.l4`, 40 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
-Before round 2 the figure was 46 (17 and 29).
+Both runs, after round 3: **5 modules; 0 errors; 60 assertions satisfied (17 in `tr-2429-tests.l4`, 43 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Before round 3 the figure was 57 (17 and 40), and before round 2 it was 46 (17 and 29).
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 After round 1 the calls of the 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
-That comparison was not repeated for the 11 assertions added in round 2; each of them is satisfied on all three builds, which says that each build returns the expected answer.
+That comparison was not repeated for the 14 assertions added in rounds 2 and 3; each of them is satisfied on all three builds, which says that each build returns the expected answer.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
@@ -265,6 +265,15 @@ The old answer is what the contributor's encoding returned, the new is what it r
     The nine historical coverage rows that said "encoded" had no `@ref`; each now cites its lines through the `@ref` on the date's definition (the coverage table says which locator).
     The locator `src:6-30` of the Articles 1-2 rule, which ran over lines 24-25 and 28-29 that the table does not call encoded, is now `6-23`, `26-27` and `30`, plus `34-35` and `37-39` for Article 3(A) second sentence and the Article 3(B) saving that the answers name; the Article 3 rule's `34-42` is `34-35` and `40-42`.
     Comments and `@ref`s only; no answer changes.
+13. `Saturday 28 October after a Bayram that the caller says ended on Friday is a whole-day holiday (Article 2(D))` (round 3).
+    Old: Saturday 28 October 2023, third input TRUE: "National Holiday eve half-day (starts 13:00 on 28 October)".
+    New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", by line 27 ("tamamı").
+    The arm for a Saturday with the third input TRUE now comes before the 28 October and Bayram-eve arms; the arm after them only answers "invalid bridge claim" for a date that is not a Saturday.
+    A Saturday that is given as a Bayram eve and with the third input TRUE is answered the same way.
+    Whether any real year has such a Saturday is not checked.
+14. `the Sunday-eve answers carry the Article 3(B) clause, as the Sunday answer does` (round 3).
+    The two Sunday-eve answers of item 11 now end "..., the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves".
+15. `NOTES.md only` (round 3): item 9 says "second input", not "third"; the answer table, decision R5, the Saturday note and the checks follow items 13 and 14.
 
 ## Before trusting this encoding
 
