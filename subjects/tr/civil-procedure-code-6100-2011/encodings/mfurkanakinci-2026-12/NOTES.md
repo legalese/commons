@@ -377,6 +377,24 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
    Old: the notes and `encoding.json` said which stage of the work made each change.
    New: each item above says what changed and why; the Checks, Fork and Limits sections and `not_reviewed` no longer say when.
 
+## Corrected after the contributor's second comment
+
+On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), made a second comment on pull request #125 with notes on the review's changes.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+Each item below says what the text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+"Written by" names the commit that first carried the text.
+A change that belongs to a choice of ours is labelled as one.
+
+1. **The citation of Art. 177(2) in the description of `amendment date` (`tr-6100-seat.l4`).**
+   Said: "Law No. 7251 Art. 177(2) took effect 2020-07-28".
+   The deposit marks the paragraph as added to Law No. 6100 by Law No. 7251 Art. 18 (T:31, "Ek:22/7/2020-7251/18 md."), so the citation named the wrong law's article.
+   Says now: "Art. 177(2) of Law No. 6100, added by Law No. 7251 Art. 18, took effect 2020-07-28".
+   The comment above the date constant `Law 7251 effective date` in `tr-6100-rules.l4` says the same.
+   Not changed: the reason text of the answer `amendment barred` still says "amendment predates Law No. 7251 (Article 177)", which is loose and not wrong, and which the assertions quote.
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   No answer changed.
+
 ## Limits
 
 Places not changed: each is a place where the answer is narrower than the question reads, or where a claim has no source in the deposit.
