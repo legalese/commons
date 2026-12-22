@@ -123,13 +123,13 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Art. 505 as first enacted, paragraph 1 | 5-7 | encoded | The list of those who limit the testator includes brothers and sisters: before 10 May 2007 the free part is cut by their reserved share. |
-| Art. 505 as first enacted, paragraph 2 | 8-9 | encoded | With none of them the whole estate is disposable (same as the present 505(2)). |
+| Art. 505 as first enacted, paragraph 1 | 5-7 | encoded | The list of those who limit the testator includes brothers and sisters: before 10 May 2007 the free part is cut by their reserved share. The `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches these lines (added in round 2). |
+| Art. 505 as first enacted, paragraph 2 | 8-9 | encoded | With none of them the whole estate is disposable (same as the present 505(2)). Same `@ref`. |
 | Art. 506 as first enacted | 10-17 | encoded | Items 1, 2 and 4 are the present text; item 3 (line 14) gives each brother or sister an eighth of their statutory share: `reserved share of each brother or sister before Law 5650, as a fraction of their statutory share`. Fork F1 is about this line. |
 | Heading of Art. 507 as first enacted | 18-20 | inert | A heading fragment ("III. Tasarruf edilebilir kısmın hesabı", "1. Borçların indirilmesi") with no operative words. |
-| Law 5650 Art. 1 | 24-30 | encoded | Replaces the first paragraph of Article 505 (the brothers and sisters leave the list): the vintage from 10 May 2007. |
-| Law 5650 Art. 2 | 31-33 | encoded | Removes item 3 of Article 506: the brothers' and sisters' eighth is repealed from the same day. |
-| Law 5650 Art. 3 | 34-35 | encoded | "yayımı tarihinde yürürlüğe girer": it takes effect on its publication date; the Gazette date is 10 May 2007 (line 22). That is the date `Law 5650 effective date`. The amendment notes in `tr-4721-tr.txt` (lines 50 and 60) give 4/5/2007, the date of acceptance, not the date of effect. |
+| Law 5650 Art. 1 | 24-30 | encoded | Replaces the first paragraph of Article 505 (the brothers and sisters leave the list): the vintage from 10 May 2007. The `@ref` of `Law 5650 effective date` quotes lines 24-35 (added in round 2). |
+| Law 5650 Art. 2 | 31-33 | encoded | Removes item 3 of Article 506: the brothers' and sisters' eighth is repealed from the same day. Same `@ref`. |
+| Law 5650 Art. 3 | 34-35 | encoded | "yayımı tarihinde yürürlüğe girer": it takes effect on its publication date; the Gazette date is 10 May 2007 (line 22). That is the date `Law 5650 effective date`, whose `@ref` is lines 24-35. The amendment notes in `tr-4721-tr.txt` (lines 50 and 60) give 4/5/2007, the date of acceptance, not the date of effect. |
 
 ## Reserved share of one claimant (answer table)
 
@@ -210,7 +210,7 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
 - `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 72 satisfied, 0 failed, 0 refused; every main column `same`.
 - The answers to every assertion in `tr-4721-tests-review.l4` (51), printed with `#EVAL`, are identical on the three builds.
-- `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 47 `src:` lines, 7 runs, 8 locators, 0 problems.
+- `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 64 `src:` lines, 9 runs, 10 locators, 0 problems.
 
 ## Changes made on review (2026-12-22)
 
@@ -246,6 +246,10 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Old: a grandchild (death 2025, spouse and descendants, dispositions 0.3, within the disposable part 0.375) was told "claimant's reserved share not computed: it needs the family tree", though Article 560(1) reduces only dispositions above the disposable part and there are none; the same for a niece or nephew on the other reading of F1 (9 May 2007, dispositions 0.5 against 0.875).
    New: "no reduction action: dispositions within disposable portion" with what is left (0.075; on the other reading of F1 0.375); "not computed" is kept above the disposable part (decision D3).
    Seven new assertions: both sides of 0.375 and 0.5 for the grandchild, and the niece on the other reading at 0.5 and exactly 0.875; five of them failed on the old rules.
+8. **`quote Law 5650 Arts. 1-3 and Article 505 as first enacted in an @ref, as the coverage table says`.**
+   Old: the rows for Article 505 as first enacted (historical lines 5-9) and for Law 5650 Arts. 1 and 3 said `encoded`, but no `@ref` reached those lines: the three `@ref`s into the historical file reached only line 14, and Art. 2 of Law 5650 was named in one `@ref` without its lines.
+   New: `Law 5650 effective date` has `@ref Law No. 5650 Arts. 1-3 (src:tr-4721-historical-tr:24-35)` with the twelve lines quoted, and the `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches `src:tr-4721-historical-tr:5-9`.
+   `srcrefs.py check --strict` passes (64 `src:` lines, 9 runs, 10 locators); checked with two deliberate mutations (a changed letter in a quotation, and a range one line short) that both are reported.
 
 ## Open questions for a Turkish lawyer
 
