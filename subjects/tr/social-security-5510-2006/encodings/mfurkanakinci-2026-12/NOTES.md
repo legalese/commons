@@ -224,6 +224,13 @@ Each commit sits on top of the contributor's commit `d82f257cf`; the subjects ar
 14. **say which forks are named where, and name F1, F3, F5, F6 and F7 in the descriptions of their inputs**: descriptions and the head of the fork register.
 15. **test the three edges of the men's age bands that no test reached**: tests only; all passed.
 
+## Limits
+
+- **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
+  If the caller gives an earlier date for the days of paragraph 2(a), the limit on the other reading is the lower one, and the answer is the default reading's without a word about the other (measured 2026-12-22 on main 1.7.119: a woman born 1975-01-01 on 2037-06-01 with 5,400 days, the 7,200 days completed 2035-06-01 and the 5,400 days 2040-06-01, is "not yet eligible" with the age limit 64, and the answer does not say that on the other reading she is eligible).
+- **Between the two limits of Article 28(3) the answer for a person certified prematurely aged names F1 only.** For such a person with 5,400 days and fewer than those of paragraph 2(a), at an age between the limit of each reading of F2, the answer is the F1 constructor; its other reading says that it is the other conditions together with the other age band, but the answer does not give the two age limits of F2, which the answer for a person who is not certified does give.
+- **A lower bound, not a date, for first insurance (R4).** The seat refuses TRUE with a first insured date before the day the Law was accepted, and takes any later date as the caller gives it.
+
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
