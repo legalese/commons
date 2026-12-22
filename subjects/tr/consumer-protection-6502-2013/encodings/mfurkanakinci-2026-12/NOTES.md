@@ -420,6 +420,18 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - Pointed out by the contributor: yes, in the comment of 2026-12-22 (Art. 48(6) "lists seven subclauses (including Turkish ç)").
 - Only this file changed; no rule, test or count changed.
 
+## Open work pointed out by the contributor
+
+These points come from the comment of 2026-12-22 by the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119).
+None of them is built.
+Most of the sources they name are not in the deposit; the points are listed so that the work is not lost.
+
+- Two inputs for disproportion: the contributor suggests asking separately whether repair and whether replacement would bring disproportionate difficulty, and it would change the inputs of the exported question `check consumer rights under Law 6502`.
+- Limitation as a defence: the contributor points out that the respondent must raise limitation (Art. 161 of the Code of Obligations, not deposited here), so the seat should say that a defence is available and not that the claim is barred; the seat's refusal and the answer names still say "time-barred".
+- Liability after a failed repair: the contributor points out that, after a failed repair or an exceeded repair period, the importer or producer can also be jointly liable (Art. 56(3), which is deposited, and a warranty regulation and three court decisions, which are not); the seller's question does not ask who the claim is against.
+- A fresh 14 days after late information: the contributor points out that where prior information is omitted and supplied later, a new 14-day period runs from then; the encoding has no input for the date the information was given, and it applies the one-year limit of the deposited words only.
+- Direct sales: the contributor points out that Art. 47/A(5) gives a consumer who buys through a direct-selling system 30 days to withdraw; Art. 47/A is not deposited, open question Q8 already reports the figure, and the encoding has no channel for it.
+
 ## Before trusting this encoding
 
 - No Turkish lawyer has read it or the review (HG1 not sought).
