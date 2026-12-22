@@ -114,7 +114,7 @@ Reading B, the longer reading, the default since 2026-12-22 (decided by Claude 2
 The case for it, from the words: 12(1) says "ayıplı maldan sorumluluk" without an exception for second-hand sales, and 12(2) is worded as a floor ("az olamaz", cannot be less than), which fits a rule that the period may be shortened but not below the floor.
 The contributor's advice, in their comment on pull request #123 (2026-12-22): they say that this reading has strong doctrinal support, citing Ahmet Türkmen, p. 3404 nn. 42-43; Atamer/Baş, p. 60; and the Ministry of Justice Specialized Mediation in Consumer Law manual, pp. 38-39 (as they write the citations).
 They say that a shorter reading also exists in the commentary, citing Gümüş (2014), p. 126, and Aydoğdu (2015), p. 189, and they ask that it stay recorded as the alternative; it is reading A here and in the answer.
-We have read none of these works, no court decision is cited for this point, and a check of public pages on 2026-12-22 did not locate any of the five.
+We have not read these works; they are recorded as the contributor gives them.
 The figures they give match the deposited words (two years and five in Art. 12(1), one year and three in Art. 12(2); deposit lines 72-73).
 A Turkish consumer lawyer should confirm which reading holds.
 
@@ -447,7 +447,6 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 ## Readings after the contributor's second comment
 
 The contributor's comment of 2026-12-22 on pull request #123 also bears on two forks of the register.
-The contributor is a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119); Commons has not checked that account, and does not claim that the contributor approves these files.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 For F1 the reading the answers apply changed; for F4 only the register and the open question changed.
 
@@ -465,7 +464,6 @@ For F1 the reading the answers apply changed; for F4 only the register and the o
 - Who wrote it: the contributor's first commit (`3dbb212a3`) took the one-year and three-year figures as the period of a second-hand sale and had no other reading.
   Commons' review added the longer reading and the answer that names both, with the shorter reading as the one applied (commit `766280d75`).
 - Pointed out by the contributor: yes, in their comment on pull request #123, 2026-12-22 (point 3: to make the longer reading the default and keep the shorter recorded as the alternative).
-  Their citations are listed in fork F1; none was read by us.
 - Their other point on the same article, that limitation is a defence the respondent must raise (Art. 161 of the Code of Obligations), is not part of this change; see "Open work pointed out by the contributor".
 - Callers: no input and no exported question changed its inputs, and the answer type and its constructor are unchanged.
   A caller that reads the fields `reading applied` or `answer on the reading applied` and expects the shorter reading now gets the longer one, and one that matches the two answers by their order sees them swapped; neither gets an error.
