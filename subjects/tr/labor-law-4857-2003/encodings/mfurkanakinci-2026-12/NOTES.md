@@ -294,7 +294,10 @@ Each is checked against the deposit lines named.
   The question lacks the fact the answer would need: whether the worker is an employer representative whom Art. 18(5) excludes.
   An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question (see "Open questions").
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
-- **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
+- **Source for the default:** on the contributor's advice (comment on pull request #119, 2026-12-22), who calls the default supported by a decision of the 9th Civil Chamber of the Court of Cassation (E. 2017/4155, K. 2017/6723) on the bad-faith indemnity for employer representatives outside job security.
+  We have not read the decision, and a search of public sources did not find it.
+  Nothing in the encoding changed for this: the default was already this reading, and the answer still does not name its reading.
+- **Not known:** which reading Turkish courts take; neither the deposit nor this review says, and the contributor's decision is unread.
 
 ### Fork F9 — Article 71(5): is a pre-school child capped at 2 hours and 10 hours all year, or only in the education period? (added on review, 2026-12-22)
 - **Text:** Art. 71(5), first sentence: *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
@@ -469,7 +472,7 @@ The open questions for one:
 2. Is pay owed for overtime worked without consent (Fork F5)?
 3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(2) (Fork F6)?
 4. Does a part-month or part-year of service count (Fork F7), and what does Art. 54 say?
-5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)?
+5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)? The default is the contributor's reading, on a decision we have not read.
 6. Is a pre-school child capped at 2 and 10 in the school holidays (Fork F9)?
 7. Does the art, culture and advertising exception reach a 14-year-old who is not past the compulsory primary-education age (Fork F10)?
 8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
