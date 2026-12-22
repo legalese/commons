@@ -78,16 +78,16 @@ The deposit holds only the articles it holds; the table has a row for each parag
 
 | Provision | Lines | Disposition | Where, or why not |
 |---|---|---|---|
-| Law No. 5892, heading: accepted 22/4/2009, Official Gazette 27/4/2009 | 1 | encoded | the date `Law 5892 May Day effective date`, with Article 2 below |
-| Law No. 5892 Art. 1: adds "ve 1 Mayıs günü"; Article 2(C) reads "1 Ocak günü yılbaşı tatili, 1 Mayıs günü Emek ve Dayanışma Günü tatilidir." | 2-3 | encoded | the 1 May arm, read from that date |
-| Law No. 5892 Art. 2: in force on publication | 5 | encoded | the same date |
-| Law No. 6752, heading: accepted 25/10/2016, Official Gazette 29/10/2016 | 7 | encoded | the date `Law 6752 July 15 effective date`, with Article 3 below |
-| Law No. 6752 Art. 2: adds 15 July; replaces Article 2(C) | 8-9 | encoded | the 15 July arm |
-| Law No. 6752 Art. 3(1): in force on publication | 11 | encoded | the same date |
-| Law No. 7033, heading: accepted 18/6/2017, Official Gazette 1/7/2017 | 13 | encoded | the date `Law 7033 repeal of Law 394 effective date`, with Articles 1 and 89 |
-| Law No. 7033 Art. 1: Law No. 394 is repealed | 14 | encoded | the note on Article 3(C) for a shop |
+| Law No. 5892, heading: accepted 22/4/2009, Official Gazette 27/4/2009 | 1 | encoded | the date `Law 5892 May Day effective date`, with Article 2 below (`@ref` on that date's definition, `src:tr-2429-historical-tr:1-5`) |
+| Law No. 5892 Art. 1: adds "ve 1 Mayıs günü"; Article 2(C) reads "1 Ocak günü yılbaşı tatili, 1 Mayıs günü Emek ve Dayanışma Günü tatilidir." | 2-3 | encoded | the 1 May arm, read from that date (`@ref` on that date's definition, `src:tr-2429-historical-tr:1-5`) |
+| Law No. 5892 Art. 2: in force on publication | 5 | encoded | the same date (`@ref` on that date's definition, `src:tr-2429-historical-tr:1-5`) |
+| Law No. 6752, heading: accepted 25/10/2016, Official Gazette 29/10/2016 | 7 | encoded | the date `Law 6752 July 15 effective date`, with Article 3 below (`@ref` on that date's definition, `src:tr-2429-historical-tr:7-11`) |
+| Law No. 6752 Art. 2: adds 15 July; replaces Article 2(C) | 8-9 | encoded | the 15 July arm, read from that date (`@ref` on that date's definition, `src:tr-2429-historical-tr:7-11`) |
+| Law No. 6752 Art. 3(1): in force on publication | 11 | encoded | the same date (`@ref` on that date's definition, `src:tr-2429-historical-tr:7-11`) |
+| Law No. 7033, heading: accepted 18/6/2017, Official Gazette 1/7/2017 | 13 | encoded | the date `Law 7033 repeal of Law 394 effective date`, with Articles 1 and 89 (`@ref` on that date's definition, `src:tr-2429-historical-tr:13-14`) |
+| Law No. 7033 Art. 1: Law No. 394 is repealed | 14 | encoded | the note on Article 3(C) for a shop (`@ref` on that date's definition, `src:tr-2429-historical-tr:13-14`) |
 | Law No. 7033 Art. 89, opening words and (a): the articles listed there (18 and 36, with the Higher Education Law) enter into force on 1/1/2018 | 16-17 | out-of-scope | They concern other articles of Law No. 7033 and another law, not Law No. 2429 or Law No. 394. |
-| Law No. 7033 Art. 89(b): the other articles enter into force on publication | 18-19 | encoded | Article 1 is not listed in (a), so it is in force from 1 July 2017: the same date |
+| Law No. 7033 Art. 89(b): the other articles enter into force on publication | 18-19 | encoded | Article 1 is not listed in (a), so it is in force from 1 July 2017: the same date (`@ref` on that date's definition, `src:tr-2429-historical-tr:18-19`) |
 
 ## Fork register
 
@@ -133,10 +133,6 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   The Sunday answer ("Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
   The answer for 1 January 2023, a Sunday, is still New Year's Day; it does not add that Sunday is the weekly rest day.
   The eves are the exception (R5).
-- **R5. A half-day eve that falls on a Sunday says so.**
-  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
-  Line 34 makes Sunday the weekly rest day, and an eve answer that says only "from 13:00" reads as if the morning were working time.
-  A Sunday that Articles 1-2 name for the whole day (1 January 2023) is still R1's case, and the eve answers on other days are the contributor's own.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
@@ -150,6 +146,10 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
 - **R4. Every weekly rest answer begins with the Sunday words.**
   For an essential food or clothing shop the answer continues, after a semicolon, with the note on Article 3(C): before 1 July 2017 that it lifts only the Saturday provisions of Law No. 394, then in force; from 1 July 2017 that its reference to Law No. 394 is obsolete.
   The second note keeps the contributor's words.
+- **R5. A half-day eve that falls on a Sunday says so.**
+  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
+  Line 34 makes Sunday the weekly rest day, and an eve answer that says only "from 13:00" reads as if the morning were working time.
+  A Sunday that Articles 1-2 name for the whole day (1 January 2023) is still R1's case, and the eve answers on other days are the contributor's own.
 
 ## Answer table
 
@@ -187,7 +187,7 @@ Both runs: **5 modules; 0 errors; 46 assertions satisfied (17 in `tr-2429-tests.
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 The calls of the 29 new assertions were also evaluated with `#EVAL` on all three builds, and the 29 answers are identical.
-- Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 24 src: lines, 3 runs, 5 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`).
+- Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
 
@@ -259,6 +259,10 @@ The old answer is what the contributor's encoding returned, the new is what it r
     Old: Sunday 28 October 2018: "National Holiday eve half-day (starts 13:00 on 28 October)", and a Sunday given as a Bayram eve (11 September 2016 as a Kurban Bayramı eve): the Bayram eve half-day from 13:00.
     New: the same words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
     Decision R5 is this commit's `NOTES.md` change, with the answer table.
+12. `give the three amendment dates and the Article 3 wording a quotation and an @ref with a src: locator` (round 2).
+    The nine historical coverage rows that said "encoded" had no `@ref`; each now cites its lines through the `@ref` on the date's definition (the coverage table says which locator).
+    The locator `src:6-30` of the Articles 1-2 rule, which ran over lines 24-25 and 28-29 that the table does not call encoded, is now `6-23`, `26-27` and `30`, plus `34-35` and `37-39` for Article 3(A) second sentence and the Article 3(B) saving that the answers name; the Article 3 rule's `34-42` is `34-35` and `40-42`.
+    Comments and `@ref`s only; no answer changes.
 
 ## Before trusting this encoding
 
