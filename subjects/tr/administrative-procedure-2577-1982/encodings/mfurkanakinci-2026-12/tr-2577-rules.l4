@@ -135,6 +135,10 @@ GIVETH AN `Article 10 silence answer`
         `suit period` BE `days of the suit period` (s's `court type`) (s's `is urgent procedure under Article 20/A`) (s's `special statutory deadline days`)
     IN BRANCH IF (s's `days since application` LESS THAN 0) OR (s's `days since late reply service` LESS THAN 0) OR (s's `special statutory deadline days` LESS THAN 0)
               THEN `invalid negative days`
+              -- A final reply given within the thirty days: the request is not deemed refused ("Otuz gün içinde bir cevap verilmezse"), whatever else was entered (the non-final and late reply inputs are not read).
+              -- The time to sue then counts from the service of that reply, a date the encoding does not have.
+              IF s's `final reply given within the silence window`
+              THEN `final reply given within the silence window: no refusal is deemed (Art. 10(2))` `silence window`
               IF s's `late reply served after silence window` AND ((s's `days since late reply service` GREATER THAN s's `days since application`) OR (`actual reply day` LESS THAN `silence window`))
               THEN `invalid chronology: late reply cannot precede end of silence window`
               IF s's `late reply served after silence window`
@@ -192,7 +196,7 @@ GIVETH AN `Article 11 tolling answer`
             ELSE 60
         `remaining before rejection` BE `original limit` MINUS t's `days elapsed before Article 11 application`
         -- Without an express refusal the petition is deemed refused when the silence window is over (Art. 11(2)), and the period runs again from then (11(3)):
-        -- the days since the refusal are at least the days of silence beyond the window, whatever number was entered for them (see NOTES, assumption A2).
+        -- the days since the refusal are the days of silence beyond the window, whatever number up to that was entered for them; a larger number is an invalid chronology (see NOTES, assumption A2).
         -- An express refusal that comes after the window: on the contributor's reading it starts the period from its own day (the days entered);
         -- on the other reading the period started when the window ended, so the days of silence beyond the window come first (see NOTES, fork F4).
         `days since refusal` BE
@@ -209,6 +213,9 @@ GIVETH AN `Article 11 tolling answer`
               THEN `Article 11 petition filed after original deadline expired`
               IF (NOT (t's `explicit rejection received`)) AND (t's `days waited with no administrative reply` LESS THAN `silence window`)
               THEN `still within administrative silence window (not yet deemed rejected)` `silence window`
+              -- Without an express refusal, the days since the refusal cannot be more than the days waited beyond the window.
+              IF (NOT (t's `explicit rejection received`)) AND (t's `days elapsed after explicit or implied rejection` GREATER THAN (t's `days waited with no administrative reply` MINUS `silence window`))
+              THEN `invalid chronology: the days since the deemed refusal cannot exceed the days waited beyond the silence window`
               IF `days since refusal` AT MOST `remaining before rejection`
               THEN `timely suit after Article 11 rejection (tolled period resumed)` (`remaining before rejection` MINUS `days since refusal`) `silence window`
               OTHERWISE `out of time after Article 11 rejection` (`days since refusal` MINUS `remaining before rejection`)
@@ -243,8 +250,16 @@ GIVETH A STRING
     "a reply that is not final was given within the thirty days; the claimant may treat it as a refusal and sue, or wait for the final answer, and the suit period does not run while waiting (Art. 10(2)); the encoding gives no suit period for the choice to sue at once, because the text does not say from which day it would count"
 
 GIVETH A STRING
+`reason: a final reply was given within the silence window` MEANS
+    "a final reply was given within the thirty days of the Article 10 application (sixty days for an application before 14 July 2021), so no refusal is deemed (Art. 10(2)) and no suit period counts from the end of that time; the time to sue counts from the service of that reply (Art. 7(2)(a)); this question does not ask for that date and does not work out the last day."
+
+GIVETH A STRING
 `reason: the Article 10 facts are inconsistent` MEANS
     "the facts of the Article 10 application are inconsistent: a late reply cannot have been served before the thirty days ended"
+
+GIVETH A STRING
+`reason: the Article 11 facts are inconsistent` MEANS
+    "the facts of the Article 11 petition are inconsistent: a petition that was not expressly refused is deemed refused when the silence window ends (Art. 11(2)), so the days since that refusal cannot be more than the days waited beyond the window"
 
 GIVETH A STRING
 `reason: a late reply after a merits judgment does not reopen the suit period` MEANS
@@ -269,6 +284,7 @@ GIVETH A `Filing deadline answer`
     WHEN `late reply reopens 60-day filing window (Art. 10(2))` left THEN `timely filing` 60 left
     WHEN `late reply: the 60 days from its service have passed (Art. 10(2))` late THEN `out of time: filing deadline expired` 60 late
     WHEN `awaiting administrative response (within silence window)` window THEN `no filing verdict` `reason: the authority's time to answer an Article 10 application has not ended`
+    WHEN `final reply given within the silence window: no refusal is deemed (Art. 10(2))` window THEN `no filing verdict` `reason: a final reply was given within the silence window`
     WHEN `non-final reply received: claimant may sue now or wait up to statutory cap` months THEN `no filing verdict` `reason: a non-final reply to an Article 10 application is awaited`
     WHEN `non-final reply: waiting cap over; the filing period counts from its end (Art. 10(2))` months period THEN period
     WHEN `implied rejection (zımni ret): the filing period counts from the end of the silence window (Art. 10(2))` window period THEN period
@@ -288,6 +304,7 @@ GIVETH A `Filing deadline answer`
        WHEN `still within administrative silence window (not yet deemed rejected)` window THEN `no filing verdict` `reason: the authority's time to answer an Article 11 petition has not ended`
        WHEN `timely suit after Article 11 rejection (tolled period resumed)` left window THEN `timely filing` `original period` left
        WHEN `out of time after Article 11 rejection` late THEN `out of time: filing deadline expired` `original period` late
+       WHEN `invalid chronology: the days since the deemed refusal cannot exceed the days waited beyond the silence window` THEN `no filing verdict` `reason: the Article 11 facts are inconsistent`
        WHEN `no Article 11 petition was made` THEN plain
        WHEN `answer depends on whether an express refusal after the silence window starts the period again (Art. 11(3))` applied first other second
             THEN `filing deadline depends on whether an express refusal after the silence window starts the suit period again (Art. 11(3))`
@@ -550,7 +567,8 @@ GIVETH A `Temyiz answer`
                                THEN `cassation barred (BIM decision is final)` "excluded under Article 46(2)(a): single-judge first-instance case"
                                IF a's `falls under Art. 46(2)(b)-(d) or (f) exclusion`
                                THEN `cassation barred (BIM decision is final)` "excluded under Article 46(2)(b)-(d) or (f)"
-                               IF (a's `dispute monetary value TRY` GREATER THAN 0) AND (NOT (`monetary limit is available` (`istinaf limit entered`) `date fixing the limit`))
+                               -- The istinaf limit is asked for only where Art. 46(2)(e) can apply, that is, to a value strictly below the cassation limit ("altında kalan"); a value equal to it is not below it.
+                               IF (a's `dispute monetary value TRY` GREATER THAN 0) AND (a's `dispute monetary value TRY` LESS THAN `temyiz floor`) AND (NOT (`monetary limit is available` (`istinaf limit entered`) `date fixing the limit`))
                                THEN `cassation: monetary limit needed: no figure was given for the date that fixes the limit, and the base figures fit only a date from 2 August to 31 December 2024 (Additional Art. 1(2))` `date fixing the limit`
                                IF `excluded under Art 46(2)(e)`
                                THEN `cassation barred (BIM decision is final)` "excluded under Article 46(2)(e): monetary difference does not exceed applicable istinaf floor"
