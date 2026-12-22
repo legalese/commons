@@ -1,8 +1,8 @@
 # NOTES -- P10 of Regulation (EU) 2016/679 (GDPR): Articles 92 to 98 (delegated acts, committee procedure, final provisions)
 
-> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are not shipped in this folder; the modules and tests they wrote are.
-> `notes/check-kinds.py` in this folder is part P2's version: it reads only the `P2-art-*.l4` modules and takes no arguments, so it does not run on the P10 modules; the version that checked P10's quotations, which took a text and module names, is not shipped, and neither is `notes/trace-view.py`.
-> The commands below that name them are a record of how the numbers were obtained, not commands that run here.
+> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are, with the exceptions named in the next sentence, not shipped in this folder; the modules and tests they wrote are.
+> Of the helper scripts this file names, `notes/check-kinds.py`, `notes/trace-view.py` are also in this folder, as the versions shipped with the earlier parts (K2 and P2); they may differ from the copy this part's builder ran, and `notes/check-kinds.py`, where named, reads only the `P2-art-*.l4` modules, so it does not give the numbers quoted here for this part's modules.
+> The other scripts it names are not shipped, and the commands below that name a script are a record of how the numbers were obtained, not commands that run here.
 
 Written by P10 (Sonnet 5.5).
 Every claim below was checked against the files in this folder: on 2026-11-26, at the end of fix round 1, and again on 2026-12-22 in fix round 2, when the builds, the counts and the traces were measured afresh on three builds.
