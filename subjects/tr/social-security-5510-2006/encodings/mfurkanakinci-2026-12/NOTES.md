@@ -172,6 +172,29 @@ The other temporary articles did not match its search at all, or matched only on
 So a provision that bears on Article 28 and avoids the words the checker searched for may be missing.
 It also did not read the Official Gazette copies of Laws 5754 and 7538: every amendment note above is as the page prints it.
 
+### (d) What the encoding answers for a person who may be under Temporary Article 7, 10 or 4
+
+These three provisions may apply to people the seat answers, and none of them is encoded.
+The seat has no input for the 3,600 days of Temporary Article 10, for the report of at least 40% disability or the 5,400 days of Temporary Article 4, or for 25 service years; for a person first insured before this Law or under an earlier law the caller says FALSE (R4).
+Measured 2026-12-22 on main 1.7.119, the unstable prerelease and the merged build (the same answer on all three), and pinned by tests in `tr-5510-tests-review.l4`; the person is a woman born 1974-01-01 with a claim date of 2035-06-01, an Article 4(1)(a) employee, unless the row says otherwise.
+
+| Person | What the caller gives | The encoding answers |
+|---|---|---|
+| Temporary Article 7: first insured under an earlier law on 2008-07-01 | FALSE; 7,200, 5,400 or 5,000 days | "not decided", each time |
+| the same | TRUE; 7,200 days | the standard pension of Article 28(2) (limits 58 and 7,200) |
+| the same | TRUE; 5,000 days | the notice of Temporary Article 6 |
+| Temporary Article 10: first insured 2000-01-01, an illness or impairment before first working, 15 years, 3,600 days | FALSE; the pre-entry flag TRUE or FALSE | "not decided", each time |
+| the same, 3,960 days | FALSE; pre-entry flag TRUE | the grant of paragraph 4 that may not reach a person first insured before this Law, naming both readings (F8) |
+| the same, 16 years, 4,320 days | FALSE; work-capacity loss 55% | the grant of paragraph 5(a), in the same form |
+| Temporary Article 4: Article 4(1)(c), first insured 1985-01-01, 20 years, 5,400 days | FALSE; nothing else | "not decided" |
+| the same | FALSE; work-capacity loss 40% | the grant of paragraph 5(b), in the same form |
+| the same | FALSE; pre-entry flag TRUE | the grant of paragraph 4, in the same form |
+| Temporary Article 4, 25 service years: born 1960-01-01, 9,000 days, 25 years, claim date 2010-06-01 | FALSE | "not decided" |
+
+So a person whose only route would be the temporary article's own condition (the 3,600 days, the 40% report with 5,400 days, the 25 service years, or a person first insured under an earlier law after 30/4/2008 on paragraphs 2 and 3) gets "not decided".
+A person whose facts also meet the days and years of paragraph 4 or 5 gets that grant with the two readings named, as for any person not first insured under this Law (R3, F8): that is not "not decided", and the answer says that the paragraph may not reach the person.
+Not run: persons under the other provisions of part (c), and other facts than those in the table.
+
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
@@ -416,6 +439,12 @@ Each entry gives the subject of its commit.
    The same inputs get the notice as before, and a person first insured on 30 April 2008 is answered as before: the ordinary answer.
    Two assertions quote the notice (as in entry 26) and one more through a helper; they changed with it and were run first against the old words, which they refused to load.
 
+31. *What the encoding answers for a person who may be under Temporary Article 7, 10 or 4 is pinned and written down.*
+   Commit subject: `tr/social-security-5510-2006: tests pin what the encoding answers for people who may be under Temporary Articles 7, 10 and 4, and NOTES lists those articles as provisions that may apply and are not encoded (tests and notes only: no answer changed)`.
+   Thirteen assertions and one helper in `tr-5510-tests-review.l4`; NOTES part (d) of "What the official page shows" has the table, and open question 1 names the three articles.
+   They record how the encoding answers: "not decided" where only the temporary article's own condition could give a grant, and the grant of paragraph 4 or 5 with the reading named where the facts also meet that paragraph.
+   The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 186 assertions, 21 and 165.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -426,8 +455,8 @@ Each entry gives the subject of its commit.
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
-- **Result.** 5 modules; 0 errors; 173 assertions satisfied (21 in `tr-5510-tests.l4`, 152 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions.
-- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 152 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
+- **Result.** 5 modules; 0 errors; 186 assertions satisfied (21 in `tr-5510-tests.l4`, 165 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions.
+- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 165 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
 - **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 9 locators, 0 problems (59, 4, 4 in the contributor's commit: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
@@ -439,6 +468,7 @@ For a Turkish social-security lawyer, in rough order of weight.
    Only Article 28 and Temporary Article 95 are deposited.
    For the other provisions of the Law that touch the age, days or premium conditions of Article 28, the section "What the official page shows" says what a checker read on the official page on 2026-12-22: the seventh paragraph of Temporary Article 6 (item (b) only) and Temporary Articles 7, 10, 2, 4 and 103.
    None of them is encoded; the notice of question 4 only names Temporary Article 6.
+   Temporary Articles 7, 10 and 4 may apply to persons the seat answers; the same section, part (d), says what the encoding answers for them: "not decided" where only their own conditions could give a grant, and the grant of paragraph 4 or 5 with the reading named where the facts also meet that paragraph.
    The checker did not read the other temporary articles in full, nor the supplementary (Ek) articles, so a provision that bears on Article 28 may be missing.
    Two provisions stay held: Temporary Article 9 and Article 108 were left aside when the checker read the page, and are neither quoted nor encoded here.
    Until a Turkish lawyer has read the provisions that bear on Article 28, the answers for the persons they govern may be incomplete or wrong in either direction.
