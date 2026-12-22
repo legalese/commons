@@ -109,7 +109,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | Law 7161 Art. 56 | H 2 | encoded (through the rent rule) | Replaces "üretici fiyat endeksindeki artış" (the producer price index) with the CPI twelve-month-average change in 344(1)-(3), and adds the reservation of Law 1567 to 344(4). Its effect in the encoding is the refusal before 1 January 2019, in the rent rule; it has no `@ref` of its own, only the comment above the date constant. |
-| Law 7161 Art. 69 | H 4-11 | encoded (limb b, through the rent rule); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`, named in the comment above it and used by the rent rule. The other limbs concern other articles of Law 7161. |
+| Law 7161 Art. 69 | H 4-11 | encoded (limb b, through the rent rule); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`, named in the comment above it and used by the rent rule. Limb (b) also names Art. 59 beside Art. 56 ("56 ncı ve 59 uncu maddeleri 1/1/2019 tarihinden geçerli", H 6); the text of Art. 59 is not deposited, so what it does is not known here. The other limbs concern other articles of Law 7161. |
 | Law 7409 Art. 4 | H 14-15 | encoded (through the rent rule) | Its text is the text of Temp. Art. 1 at TR 68-75, word for word (compared on review, line breaks ignored); the rent rule cites that text (`src:68-72`), not the amending law. |
 | Law 7409 Art. 5 | H 17 | encoded (through the rent rule) | The law comes into force on publication; the Official Gazette date is 11 June 2022 (H 13), the start of the 25% window: the date `Temp Art 1 start date`, named in the comment above it. |
 | Law 7456 Art. 23 | H 20-21 | encoded (through the rent rule) | Its text is the text of Temp. Art. 2 at TR 80-87, word for word (compared on review); the rent rule cites that text (`src:80-84`), not the amending law. |
@@ -288,6 +288,13 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Only the wording of the notes changed.
    Who wrote it: the contributor's own list, in the notes of their first commit (`303303fd6`), kept as written when the review wrote the notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 5).
+
+6. **The coverage row for Law 7161 Art. 69 named only Art. 56 for limb (b).**
+   Old: the row said that limb (b) puts Art. 56 in force from 1 January 2019.
+   New: the row also says that limb (b) names Art. 59 beside Art. 56, and that the text of Art. 59 is not deposited, so what it does is not known here.
+   Nothing in the encoding changed: the date 2019-01-01 is the one that H 6 gives, and the answers do not read Art. 59.
+   Who wrote it: Commons' notes (`62988b4de`).
+   Pointed out by the contributor: yes (their point 4 names Arts. 59 and 69(b) of Law 7161 for the date of 1 January 2019).
 
 ## Limits
 
