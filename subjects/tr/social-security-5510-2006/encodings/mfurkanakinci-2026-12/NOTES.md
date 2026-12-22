@@ -189,7 +189,7 @@ Each commit sits on top of the contributor's commit `d82f257cf`; the subjects ar
    New: the seat asks `date of birth` instead (same position) and measures the age on `pension claim date`; she is eligible on her 53y10m day and not the day before; a claim date before the date of birth is invalid input.
    The rules module is unchanged except for a new age function.
    Contributor's tests: the four seat calls got dates of birth that give exactly the ages 54, 54, 58 and 48 they had; no expected value changed.
-2. **answer "not covered" for a person who was not first insured under this Law (Article 28(2))**.
+2. **answer differently for a person who was not first insured under this Law (Article 28(2))**.
    Old: Article 28(2)-(3) was applied to everyone: a man of 60 with 7,000 days was "not yet eligible" (60, 7,200, 63) and a woman of 61 with 5,400 days "eligible under Article 28(3)".
    New: a new input `first insured under this Law` (after `first insured date`); FALSE gives the new answer `not covered: ...` for every Article 28 answer (as committed; a later commit narrows it to `not decided: ...` for paragraphs 2, 3 and 6 and keeps the grants of paragraphs 4, 5 and 7: R3, F8).
    Contributor's tests: the four seat calls got the new argument (TRUE in three, FALSE in the EYT call); no expected value changed.
@@ -201,12 +201,31 @@ Each commit sits on top of the contributor's commit `d82f257cf`; the subjects ar
 5. **say in two descriptions that the input rests on a reading (Article 28(3) date, Article 28(8) days)**: descriptions only (F2, F4).
 6. **notes for the review: coverage table, fork register, answer table, decisions, checks, open questions**: this file and `encoding.json` (scope, versions encoded, counts, checks).
 
+7. **take five remarks about the review process out of the notes and the tests**: comments and notes only.
+8. **say that Article 28(4) also needs that the person cannot draw the invalidity pension (lines 29-30)**.
+   Old: the input `pre-entry severe disability` asked only whether the person was disabled before first working to the degree of Article 25(2).
+   New: its description, a comment at the field, a comment at the rule and the coverage row say that the caller answers TRUE only if the person also cannot draw the invalidity pension; no call and no answer changes, because Article 25 is not deposited and the input stays one yes or no.
+9. **give each coverage row marked encoded its `@ref`, or mark it inert**: Article 28(1)(a) and line 3 of the Law No. 7438 file are now `inert`; the date constant `Law 7438 EYT effective date` has an `@ref` that quotes lines 1 and 6 of that file.
+10. **refuse a first insured date before the Law was accepted when the person is said to be first insured under it (R4)**.
+    Old: TRUE with a first insured date of 1995-01-01 was answered "not yet eligible" like any other; the review's own tests used 2005-01-01.
+    New: TRUE with a date before 2006-05-31 (line 2 of the deposit: "Kabul Tarihi") is a new invalid-input answer; the tests use 2016-01-01.
+11. **name the two readings of the Article 28(3) age band in the answer (F2), and recheck F1 against it**.
+    Old: a woman of 61 with 5,400 days completed 2035-12-31 and 7,200 completed 2040-06-01 was "eligible under Article 28(3)" at 61, with nothing in the answer about the other reading (limit 64); a man certified prematurely aged, 63, with 5,400 days completed 2034-12-31 and 7,200 completed 2046-01-01 was given the plain Article 28(7) answer, on the ground that both readings of F1 agree, which holds only on the default reading of F2.
+    New: the first is the constructor that names both limits (61 and 64); the second names F1 with an other reading that says it is the two other readings together, because on the other reading of either fork alone he is still eligible.
+    Contributor's test (`tr-5510-tests.l4`, the first test of the second section): the expected value is now the new constructor with the same verdict, and its comment says so.
+12. **correct decision R3 on which invalid-input checks still come first**: notes only; it was true only of the seat's own checks.
+13. **say "not decided" and not "not covered", and keep the grants of Article 28(4), (5) and (7) with the reading named (F8)**.
+    Old: for a person not first insured under this Law, every Article 28 answer, including the grants of paragraphs 4, 5 and 7, the procedural bars and a loss of 150%, was `not covered: ... is governed by a provision that is not encoded here`.
+    New: `not decided: ...` where the answer rests on paragraph 2, 3 or 6; the grants of paragraphs 4, 5 and 7 inside a constructor that names the paragraph and the reading (F8); the bars and invalid input as for everyone.
+14. **say which forks are named where, and name F1, F3, F5, F6 and F7 in the descriptions of their inputs**: descriptions and the head of the fork register.
+15. **test the three edges of the men's age bands that no test reached**: tests only; all passed.
+
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
-- **Result.** 5 modules; 0 errors; 112 assertions satisfied (21 in `tr-5510-tests.l4`, 91 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds. Before the review: 4 modules and 21 assertions.
-- **Answers.** The 91 evaluations of `tr-5510-tests-review.l4` give identical answers on all three builds.
-- **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 62 `src:` lines, 6 runs, 6 locators, 0 problems (59, 4, 4 before the review: the added lines quote lines 9-10 and 11 again).
+- **Result.** 5 modules; 0 errors; 151 assertions satisfied (21 in `tr-5510-tests.l4`, 130 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). Before the review: 4 modules and 21 assertions.
+- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 130 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
+- **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 9 locators, 0 problems (59, 4, 4 before the review: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
 ## Open questions
@@ -220,3 +239,4 @@ For a Turkish social-security lawyer, in rough order of weight.
 5. **The 29 February birth and the 30-day month (R2).** No deposited text says how a person born on 29 February reaches an age, or how many days a month has when a credit is taken off an age.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
 7. **The name of the credit input.** `qualifying post-2008 care-period premium days` carries the contributor's "2008"; the deposit says "after this Law came into force" and gives no year.
+8. **A work-capacity loss that is not a whole percentage.** Article 28(5) names "% 50 ilâ %59" and "% 40 ilâ %49" (lines 37 and 39), and the encoding takes any number: a loss of 59.5% or 49.5% is on neither route and is answered "not yet eligible" with no notice (measured 2026-12-22 on main 1.7.119: 59.5 and 49.5 refused, 59, 50 and 49 granted). The words give whole percentages, so the question is whether a finding can be anything else.
