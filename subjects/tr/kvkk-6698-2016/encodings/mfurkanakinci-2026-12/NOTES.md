@@ -158,6 +158,10 @@ This is not a fork: the deposited text fixes the date.
   The first version of this fork put a long note on the lawful answer instead, where the readings agree, and left the answer where they differ bare; the review of that version found the note on the wrong answer, and the second round moved it.
   Both readings are tested in `tr-6698-tests-review.l4`.
 - **Not decided here:** which reading Turkish law takes.
+- **Beside F3, a second difference between the two texts, about necessity (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** the present Art. 6(3)(e) allows the processing "amacıyla gerekli olması" (when it is necessary for the purpose; `src:56-57`), and the original Art. 6(3) says that health and sexual-life data "ancak ... amacıyla ... işlenebilir" (may be processed only for the purpose), without "gerekli" (`tr-6698-historical-tr.txt:4`).
+  The encoding asks one input, `public health secrecy`, for both periods and does not ask the question twice.
+  Its `@desc` now says that from 2024-06-01 the processing must also be necessary for the purpose, and that the original text has no such word; an answer to that input for a later date is the user's reading of necessity.
+  Whether the original text means the same (a purpose that is not necessary would not be "for" it) is not decided here; it is Open question 8.
 
 ### Fork F4 — "Within 30 days": from the controller's sending, or from the answer's arrival (added on review)
 
@@ -182,7 +186,6 @@ This is not a fork: the deposited text fixes the date.
 
 - **R2. Days are counted as elapsed days from the application (day 0), and day 30 and day 60 are inside the period,** the contributor's reading, asserted at 30/31 and 60/61 days.
   The deposit has no rule for counting a period; see Open question 4.
-
 ## Answer table: which grounds allow processing special-category data without consent
 
 As the encoding answers, with the security measures of 6(4) taken.
@@ -279,6 +282,7 @@ For a Turkish data-protection lawyer.
 6. Dates before the Law: the Art. 6 rule answers for any processing date before 2024-06-01 under the original text, including a date before the Law was enacted (2016-03-24 per the deposit's header); the encoding does not say that such a date is outside the Law's time.
    A note only; the Law's own commencement is not in the deposit.
 7. Whether a note on the answer `unlawful: valid legal basis missing on the question as asked` is the right way to show the other reading of Fork F3 to a user (decided by Claude 2026-12-22, pending Meng's review).
+8. Does the original Art. 6(3), which allows health and sexual-life data "ancak ... amacıyla ... işlenebilir" without the word "gerekli", ask for the same necessity as the present 6(3)(e) ("amacıyla gerekli olması"), the question beside Fork F3?
 
 ## Before trusting this encoding
 
