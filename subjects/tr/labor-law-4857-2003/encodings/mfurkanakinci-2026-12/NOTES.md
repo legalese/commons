@@ -176,7 +176,7 @@ Each is checked against the deposit lines named.
    Asserted in `tr-4857-tests-review.l4`.
 2. **Article 41 uses three different phrases for hours:** "fazla çalışma" (work above 45 hours, +50%; lines 125-126, 130-131), "fazla sürelerle çalışma" (between a shorter contract and 45, +25%; lines 132-136) and "fazla saatlerle çalışmak" (the hours for which consent is required; line 144).
    Which of them the ban of 41(6) reaches is Fork F4.
-   `tr-4857-tests.l4` asserts the ban only at 50 hours on a 45-hour contract, where both readings agree; `tr-4857-tests-review.l4` asserts a 40-hour contract at 44, 45 and 46 hours on both readings.
+   `tr-4857-tests.l4` asserts the ban only at 50 hours on a 45-hour contract, where both readings agree; `tr-4857-tests-review.l4` asserts a 40-hour contract at 44, 45, 46 and 50 hours on both readings, and a 45-hour contract at 46.
 3. **The underground-mining rules came in three steps.**
    The seniority waiver (Art. 2), the ban on overtime outside Arts. 42-43 (Art. 4, the ninth paragraph) and the 4 extra leave days (Art. 5) took effect on publication, 2014-09-11 (Law 6552 Art. 145(g); `tr-4857-historical-tr.txt` lines 3, 48-49); the +100% premium above 36 hours (Art. 4, the tenth paragraph) took effect on 2015-01-01 (Art. 145(a), lines 30-33); and the threshold became 37.5 hours on the publication of Law 6645, 2015-04-23 (its Art. 34, lines 56-58, which falls under Art. 88(e), lines 103-104, and the date at line 53).
    `tr-4857-tests.l4` asserts the seniority waiver and the leave days on 2014-09-10 and 2014-09-11, the premium on 2015-01-01, and the threshold on 2015-04-22 and 2015-04-23; it asserts the overtime ban on 2014-09-11 and 2014-12-31 but not on 2014-09-10, so the day before the ban is not tested.
@@ -243,7 +243,7 @@ Each is checked against the deposit lines named.
 - **What the encoding did before this review:** answered only `employee consent required for Article 41 overtime`, with no hours, so a worker who had already worked the hours could read "consent required" as "nothing is owed".
 - **What the encoding does now:** the same constructor carries the hours worked above the contract (the hours above the contract and up to the weekly limit, then the hours above it) and a flag `consent missing`.
   It says nothing about pay.
-- **Not changed:** the bans of Art. 41(6) and Art. 41(9) still answer with a label and no hours (see the open questions).
+- **Not changed:** the ban of Art. 41(9), and the ban of Art. 41(6) on a contract of 45 hours or more, still answer with a label and no hours (see "Limits").
 - **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
 
 ### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
@@ -274,6 +274,9 @@ Each is checked against the deposit lines named.
   No answer changed.
   `tr-4857-tests-review.l4` pins the behaviour at 5.9, 36.33 and 5.5, 14.99 years, and 5.9 months for job security.
 - **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round.
+- **Considered in the second round and not done: a note in the answer at exactly 36 months and exactly 5 years.** The `@desc` of each input, which is where the number is entered, says how a fraction is entered and what each way gives; that is taken as enough.
+  A note in the answer would fire for every worker who enters exactly 36 or exactly 5, including a worker with exactly three years, for whom 6 weeks is right on the words of Art. 17(2)(c) ("üç yıla kadar"), because the answer cannot tell an exact 36 from a truncated 36.33.
+  It would also need a new constructor in each of two answer types (notice and leave) and edits to the contributor's tests at exactly 36 months and at exactly 5 and 15 years.
 
 ### Fork F8 — Article 17(6): does the 3x indemnity reach an employer representative excluded by Article 18(5)? (added on review, 2026-12-22)
 - **Text:** Art. 17(6): the indemnity of three times the notice pay is owed to *"18 inci maddenin birinci fıkrası uyarınca bu Kanunun 18, 19, 20 ve 21 inci maddelerinin uygulanma alanı dışında kalan işçilerin"* (workers who fall outside Articles 18 to 21 by the first paragraph of Article 18) when the right to dismiss is abused (`src:29-32`).
@@ -323,13 +326,13 @@ Each is checked against the deposit lines named.
 
 ## Checks
 
-Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; no download was made).
+Measured on 2026-12-22 on the final tree, after the second round of review, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 116 assertions satisfied (40 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 126 assertions satisfied (50 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The files read the same on the three builds: the `l4 run` output of the two test modules is identical line for line.
-- `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 164 `src:` lines, 20 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests and the two lines for Art. 71(6) in the rule).
+- The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
+- `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
 
@@ -400,6 +403,11 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    Old: age 14, not past the compulsory primary-education age, art with a written contract and permit: `prohibited under Article 71` with the message that states the literal rule only.
    New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only; the other refusals at 14 keep the plain message, because the other reading refuses them too.
    Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only (it failed with the new rule's message before the rule was changed: 75 satisfied, 1 failed).
+15. *Fork F7 and limits* (second round).
+   A note in the answer at exactly 36 months and 5 years was considered and not added (see F7); the `@desc`s are taken as enough.
+   Two behaviours of the contributor's rule that the second round of review noted are now in "Limits": a 14-year-old past the age with light art work and no permit gets 5 and 30, and "Bu süre" in Art. 71(4) is read as covering the art figures at 15 to 17.
+   Item 4 above said that no answer changed for F6 to F10; items 12 to 14 changed the answers for F6, F9 and F10 in this round.
+   No answer changed.
 
 ## Limits
 
@@ -410,6 +418,8 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 - **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
 - **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
 - **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
+- **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or this review's tests cover.
+- **Art. 71(4), "Bu süre" (line 216):** the text lets "this period" be raised to 8 hours a day and 40 a week for children who have completed 15; the encoding gives 8 and 40 to every 15- to 17-year-old not at school in term, in art work too, which reads "Bu süre" as covering the art figures (5 and 30) as well as 7 and 35. The words could mean the 7 and 35 only. This is the contributor's behaviour and is not registered as a fork.
 - **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
 
 ## Deposit artefacts
@@ -436,7 +446,7 @@ Every default in the fork register is the contributor's reading, kept because th
 No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
 The open questions for one:
 
-1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), and what does the regulation named in Art. 41's last paragraph say?
+1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), does Art. 41(9) bar them for miners, from which weekly limit, and what does the regulation named in Art. 41's last paragraph say?
 2. Is pay owed for overtime worked without consent (Fork F5)?
 3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(2) (Fork F6)?
 4. Does a part-month or part-year of service count (Fork F7), and what does Art. 54 say?
