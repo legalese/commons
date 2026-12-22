@@ -252,7 +252,7 @@ The old answer is what the contributor's encoding returned, the new is what it r
    The verdict is unchanged.
    Fork F2 and open question Q2 are withdrawn in this commit's `NOTES.md` changes (the fork register keeps one entry saying what was considered).
 9. `a Bayram eve that is the Saturday after a Friday holiday is a whole-day holiday (Article 2(D))` (round 2).
-   Old: Saturday 2 January 2027 with the third input's religious status "Kurban Bayramı eve" or "Ramazan Bayramı eve": "Religious public holiday eve half-day from 13:00 (Article 2(B))".
+   Old: Saturday 2 January 2027 with the second input (the religious status) "Kurban Bayramı eve" or "Ramazan Bayramı eve": "Religious public holiday eve half-day from 13:00 (Article 2(B))".
    New: "Saturday bridge holiday following a Friday holiday end (Article 2(D))".
    Fork F5 and open question Q9 are withdrawn, and the statement that naming F5 would change the contributor's tests is corrected, in this commit's `NOTES.md` changes.
 10. `NOTES.md` only (round 2): fork F4 now lists the fixed days that a Bayram's full day outranks (23 April, 19 May, 30 August, 1 January, 1 May, 15 July), with the answers evaluated on main.
