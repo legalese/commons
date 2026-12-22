@@ -2,7 +2,7 @@
 
 The encoding was written by the contributor `mfurkanakinci` (their commit `33d092718`, unchanged).
 Commons' review of 2026-12-22 added the commits listed under "Changes made on review (2026-12-22)" on top of it.
-That review was made with the help of Claude, an AI model, and no Turkish lawyer has read it, the encoding or these notes.
+That review was made with the help of Claude, an AI model, and nobody has reviewed the encoding or these notes as a whole.
 A reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 
 ## Scope
@@ -314,4 +314,4 @@ We have not read the decisions they cite.
 ## Before trusting this encoding
 
 - **Article 61(6) sentence units:** `Imposed prison duration` keeps day-denominated and calendar-year-denominated sentences separate, so a sentence of one calendar year is not entered as 365 days; but the rule that a short-term sentence is "one year or less" counts 365 days as one year (fork F4), and a fraction of a year is not accepted (R1).
-- **No Turkish lawyer has read this encoding or Commons' review of it** (HG1 not sought); special-part offence definitions, cumulative sentencing and Law No. 5275 parole and execution rules are out of scope.
+- **Nobody has reviewed this encoding or Commons' review of it as a whole** (HG1 not sought); special-part offence definitions, cumulative sentencing and Law No. 5275 parole and execution rules are out of scope.

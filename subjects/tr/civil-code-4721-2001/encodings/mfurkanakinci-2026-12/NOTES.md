@@ -3,7 +3,7 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register, the decisions and the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register, the decisions and the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
