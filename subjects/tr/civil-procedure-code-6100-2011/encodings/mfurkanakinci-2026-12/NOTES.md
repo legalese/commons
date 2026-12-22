@@ -286,6 +286,9 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** once in the suit for all parties together.
   The words for it: paragraph (2) has a plural subject, "taraflar", and no "her biri": "in the same suit the parties may resort to amendment only once".
 - **Where they differ:** the other side has already amended and the person asking has not: the default says an amendment is open; on the other reading it is barred, and the encoding gives that answer only if the person enters the other side's amendment as their own, which the `@desc` of the input does not ask for ("this party").
+- **The contributor's view (their comment on pull request #125, 2026-12-22):** each party has one amendment right independently, and the shared-right reading can be removed.
+  They name no source for this point.
+  The default is unchanged, and the other reading stays in this entry (Open question 11).
 
 ### Fork F7 — Article 109(2): "açıkça belirli" (clearly determined), and the separate test of Article 107(1) (added on review, 2026-12-22)
 
@@ -479,6 +482,10 @@ The decisions they cite were not read by us.
    Pointed out: keying on the date of the amendment act is correct, and they cite two Unification Decisions and a decision of the 9th Civil Chamber.
    Recorded: their view in the entry, with the two 3rd Civil Chamber decisions named on secondary pages as contrary to it, and Open question 10.
    No answer, input or description changed.
+5. **Fork F6 (their comment on pull request #125, 2026-12-22).**
+   Pointed out: each party has one amendment right independently, and the shared-right reading can be removed.
+   Recorded: their view in the entry, and Open question 11.
+   No answer, input or description changed.
 
 ## Open work pointed out by the contributor
 
@@ -559,6 +566,9 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
 10. **Fork F5: which of two lines of decisions does the contributor hold to be the Court of Cassation's present view?**
     The contributor holds that the date of the amendment act decides, citing the two Unification Decisions and the 9th Civil Chamber decision named at Fork F5; two decisions of the 3rd Civil Chamber are named on secondary web pages as contrary to that view; none of them was read by us.
     Which do they hold to state the present view of an amendment made after a reversal, and why?
+11. **Fork F6: which decision or commentary holds that each party has one amendment right of its own?**
+    The contributor holds that each party has one amendment right independently, and names no source; the default is the same.
+    Is there a decision or a commentary on Art. 176(2) that says whether the right is one for each party or one for the parties together?
 
 ## Before trusting this encoding
 
