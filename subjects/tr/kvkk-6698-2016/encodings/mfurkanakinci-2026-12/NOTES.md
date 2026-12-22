@@ -264,7 +264,7 @@ Each change is a commit on top of the contributor's own commit, which is unchang
    A new answer, `unlawful: valid legal basis missing on the question as asked` (with a `note`), is given only for data other than health and sexual life, before 2024-06-01, with no ground and no valid consent; its note says that the question asked "expressly", that the original text lacks that word, and that a case a law provides for without saying so expressly may be lawful on the other reading.
    Every other answer is as it was.
    The expected text of `tr-6698-tests.l4` line 48 changes again (only the expected text) and four review assertions, which expected the bare `unlawful`, expect the new answer.
-   Three assertions are added: a consent missing an element, the same facts from 2024-06-01, and health data before 2024-06-01, which keep their answers.
+   Three assertions are added: a consent missing an element (it takes the new answer), and the same facts from 2024-06-01 and health data before 2024-06-01 (which keep `unlawful: valid legal basis missing`).
 
 ## Open questions
 
