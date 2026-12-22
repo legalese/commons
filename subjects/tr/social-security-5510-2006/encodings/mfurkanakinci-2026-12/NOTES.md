@@ -389,6 +389,13 @@ Each entry gives the subject of its commit.
    Two assertions quote the notice and were changed with it: one of the contributor's (the 2008-05-01 entrant at 61 with 4,600 days) and one of the tests added on review.
    The comment above the cohort's dates in the rules module says the same.
 
+27. *The open question about provisions that are not in the deposit says what was read, what was not and what stays held.*
+   Commit subject: `tr/social-security-5510-2006: the open questions say which provisions of Law 5510 the checker read on the official page, which it did not read, and which stay held`.
+   Old: question 1 said that a point about the conditions of some insured persons under a transitional provision was not deposited, was not quoted, listed or encoded, and was held until its text was deposited.
+   New: question 1 names the provisions the checker read on the page (Temporary Article 6, seventh paragraph, item (b), and Temporary Articles 7, 10, 2, 4 and 103), says that the other temporary articles and the supplementary articles were not read in full, and says which two provisions stay held.
+   Question 4 says that only item (b) of the seventh paragraph of Temporary Article 6 is quoted.
+   Notes only: no answer changed.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -408,7 +415,14 @@ Each entry gives the subject of its commit.
 
 For a Turkish social-security lawyer, in rough order of weight.
 
-1. **Provisions that are not in the deposit.** There is a point about the conditions of some insured persons under a transitional provision of this Law that is not deposited here; it is not quoted, listed or encoded, and it is held until its text is deposited. Until then the answers for such persons may be incomplete or wrong in either direction. For a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, F8); everyone else gets the ordinary answer.
+1. **Provisions that are not in the deposit.**
+   Only Article 28 and Temporary Article 95 are deposited.
+   For the other provisions of the Law that touch the age, days or premium conditions of Article 28, the section "What the official page shows" says what a checker read on the official page on 2026-12-22: the seventh paragraph of Temporary Article 6 (item (b) only) and Temporary Articles 7, 10, 2, 4 and 103.
+   None of them is encoded; the notice of question 4 only names Temporary Article 6.
+   The checker did not read the other temporary articles in full, nor the supplementary (Ek) articles, so a provision that bears on Article 28 may be missing.
+   Two provisions stay held: Temporary Article 9 and Article 108 were left aside when the checker read the page, and are neither quoted nor encoded here.
+   Until a Turkish lawyer has read the provisions that bear on Article 28, the answers for the persons they govern may be incomplete or wrong in either direction.
+   For a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, F8); everyone else gets the ordinary answer.
 2. **Who is "first insured under this Law" (R4).** The answer depends on a yes or no that the caller gives. What would make it computable is the date from which this Law applies, which the deposit does not hold; it holds only the day of acceptance, 2006-05-31, which serves as a lower bound (R4).
 3. **F1 to F8 above.** In particular F1 (5,400 days from a circular that is not deposited, or the days of paragraph 2) and F2 (which days fix the age band of Article 28(3)).
 4. **The Temporary Article 6 notice.**
@@ -427,6 +441,7 @@ For a Turkish social-security lawyer, in rough order of weight.
      The range of days, 4,600 to 5,399, and the last day were kept as the contributor's.
    - **The other three figures.**
      Items (c) to (e) of the same paragraph do the same, by the checker's account, for the 3,960-, 4,320- and 4,680-day periods of Article 28(4) and (5); the checker did not quote them, and the encoding gives no notice and applies none of them for those routes.
+   Only item (b) of the seventh paragraph is quoted here; the other paragraphs and items of Temporary Article 6 are not quoted, and what stays held is in question 1.
 5. **The 29 February birth and the 30-day month (R2).** No deposited text says how a person born on 29 February reaches an age, or how many days a month has when a credit is taken off an age.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
 7. **The name of the credit input.** `qualifying post-2008 care-period premium days` carries the contributor's "2008"; the deposit says "after this Law came into force" and gives no year.
