@@ -1,6 +1,8 @@
 # NOTES -- P6 of Regulation (EU) 2016/679 (GDPR): Chapter VI, independent supervisory authorities (Articles 51 to 59)
 
-> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are not shipped in this folder; the modules and tests they wrote are.
+> The helper scripts this part's builder used (generators, quote and trace checkers, a mutation probe) are, with the exceptions named in the next sentence, not shipped in this folder; the modules and tests they wrote are.
+> Of the helper scripts this file names, `notes/mutate.py`, `notes/trace-view.py` are also in this folder, as the versions shipped with the earlier parts (K2 and P2); they may differ from the copy this part's builder ran.
+> The other scripts it names are not shipped, and the commands below that name a script are a record of how the numbers were obtained, not commands that run here.
 
 Written by P6 (Sonnet 5.5).
 Status of this file, 2026-12-22: it was written on 2026-11-26, and a fix round of 2026-12-22 changed it after a blind review (`review-blind/HANDBACK-gdpr-p6-blind.md`; each finding and its disposition is under "Findings of the blind review, 2026-12-22").
