@@ -183,25 +183,25 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs, after round 3: **5 modules; 0 errors; 60 assertions satisfied (17 in `tr-2429-tests.l4`, 43 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
-Before round 3 the figure was 57 (17 and 40), and before round 2 it was 46 (17 and 29).
+Both runs: **5 modules; 0 errors; 60 assertions satisfied (17 in `tr-2429-tests.l4`, 43 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Before the last four commits the figure was 57 (17 and 40), and before the thirteen commits that precede them it was 46 (17 and 29).
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
-After round 1 the calls of the 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
-That comparison was not repeated for the 14 assertions added in rounds 2 and 3; each of them is satisfied on all three builds, which says that each build returns the expected answer.
+The calls of the first 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
+That comparison was not repeated for the 14 assertions added after them; each of them is satisfied on all three builds, which says that each build returns the expected answer.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 40 src: lines, 6 runs, 13 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
 
 - **Q1.** F1: does the whole Saturday after a Friday holiday bind private workplaces, or only the offices of the first sentence?
-- **Q2.** Withdrawn in round 2: the words settle F2 (see the fork register).
+- **Q2.** Withdrawn: the words settle F2 (see the fork register).
 - **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
 - **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
 - **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
 - **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
-- **Q9.** Withdrawn in round 2: the words settle F5 (see the fork register).
+- **Q9.** Withdrawn: the words settle F5 (see the fork register).
 
 ## Deposit artefacts
 
@@ -240,40 +240,40 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Two of the review's own tests changed their expected constructor; no contributor test is touched; the verdicts of all other answers are unchanged.
 6. `say in two test comments that the Bayram dates are the caller's word, not a checked calendar`, and this item of the list.
    Comments only; no answer and no assertion changes.
-7. `answer an ordinary Saturday with the weekly rest rule, not as a regular working day (Article 3(A))` (round 2).
+7. `answer an ordinary Saturday with the weekly rest rule, not as a regular working day (Article 3(A))`.
    Old: Saturday 7 November 2026, 2 March 2024 and 31 October 2020, third input FALSE: "regular working day (not a statutory holiday under Articles 1-2)".
    New: "Saturday: not a public holiday under Articles 1-2; the weekly rest of at least 35 hours begins at 13:00 at the latest, so it is under way from 13:00 and may begin earlier (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves".
    The Sunday answer gets the same Article 3(B) clause.
    No test on either side of 13:00 itself: the question takes no hour, so one answer covers both.
    This item, the scope sentence, the coverage rows, R1, the answer table and open question Q5 are this commit's `NOTES.md` changes.
-8. `drop the warning that the Saturday after a Bayram might not be a holiday (Article 2(D))` (round 2).
+8. `drop the warning that the Saturday after a Bayram might not be a holiday (Article 2(D))`.
    Old: item 5's wording, "...; reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it".
    New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", the wording of item 2.
    The verdict is unchanged.
    Fork F2 and open question Q2 are withdrawn in this commit's `NOTES.md` changes (the fork register keeps one entry saying what was considered).
-9. `a Bayram eve that is the Saturday after a Friday holiday is a whole-day holiday (Article 2(D))` (round 2).
+9. `a Bayram eve that is the Saturday after a Friday holiday is a whole-day holiday (Article 2(D))`.
    Old: Saturday 2 January 2027 with the second input (the religious status) "Kurban Bayramı eve" or "Ramazan Bayramı eve": "Religious public holiday eve half-day from 13:00 (Article 2(B))".
    New: "Saturday bridge holiday following a Friday holiday end (Article 2(D))".
    Fork F5 and open question Q9 are withdrawn, and the statement that naming F5 would change the contributor's tests is corrected, in this commit's `NOTES.md` changes.
-10. `NOTES.md` only (round 2): fork F4 now lists the fixed days that a Bayram's full day outranks (23 April, 19 May, 30 August, 1 January, 1 May, 15 July), with the answers evaluated on main.
+10. `NOTES.md` only: fork F4 now lists the fixed days that a Bayram's full day outranks (23 April, 19 May, 30 August, 1 January, 1 May, 15 July), with the answers evaluated on main.
     No answer changes.
-11. `say that a half-day eve on a Sunday falls on the weekly rest day (Article 3(A))` (round 2).
+11. `say that a half-day eve on a Sunday falls on the weekly rest day (Article 3(A))`.
     Old: Sunday 28 October 2018: "National Holiday eve half-day (starts 13:00 on 28 October)", and a Sunday given as a Bayram eve (11 September 2016 as a Kurban Bayramı eve): the Bayram eve half-day from 13:00.
     New: the same words followed by "that falls on a Sunday, the weekly rest day (Article 3(A))", with the same fields.
     Decision R5 is this commit's `NOTES.md` change, with the answer table.
-12. `give the three amendment dates and the Article 3 wording a quotation and an @ref with a src: locator` (round 2).
+12. `give the three amendment dates and the Article 3 wording a quotation and an @ref with a src: locator`.
     The nine historical coverage rows that said "encoded" had no `@ref`; each now cites its lines through the `@ref` on the date's definition (the coverage table says which locator).
     The locator `src:6-30` of the Articles 1-2 rule, which ran over lines 24-25 and 28-29 that the table does not call encoded, is now `6-23`, `26-27` and `30`, plus `34-35` and `37-39` for Article 3(A) second sentence and the Article 3(B) saving that the answers name; the Article 3 rule's `34-42` is `34-35` and `40-42`.
     Comments and `@ref`s only; no answer changes.
-13. `Saturday 28 October after a Bayram that the caller says ended on Friday is a whole-day holiday (Article 2(D))` (round 3).
+13. `Saturday 28 October after a Bayram that the caller says ended on Friday is a whole-day holiday (Article 2(D))`.
     Old: Saturday 28 October 2023, third input TRUE: "National Holiday eve half-day (starts 13:00 on 28 October)".
     New: "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))", by line 27 ("tamamı").
     The arm for a Saturday with the third input TRUE now comes before the 28 October and Bayram-eve arms; the arm after them only answers "invalid bridge claim" for a date that is not a Saturday.
     A Saturday that is given as a Bayram eve and with the third input TRUE is answered the same way.
     Whether any real year has such a Saturday is not checked.
-14. `the Sunday-eve answers carry the Article 3(B) clause, as the Sunday answer does` (round 3).
+14. `the Sunday-eve answers carry the Article 3(B) clause, as the Sunday answer does`.
     The two Sunday-eve answers of item 11 now end "..., the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves".
-15. `NOTES.md only` (round 3): item 9 says "second input", not "third"; the answer table, decision R5, the Saturday note and the checks follow items 13 and 14.
+15. `NOTES.md only`: item 9 says "second input", not "third"; the answer table, decision R5, the Saturday note and the checks follow items 13 and 14.
 
 ## Before trusting this encoding
 
