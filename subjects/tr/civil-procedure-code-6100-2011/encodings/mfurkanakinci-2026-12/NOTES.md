@@ -304,10 +304,10 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so nothing was downloaded).
 Three builds of `l4` ran the modules: an unstable build that prints `dev` (the file is dated 2026-12-18), an unmerged build of the next unstable that prints `dev` (dated 2026-12-22), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- The unstable build against main 1.7.119: **5 modules; 0 errors; 32 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 16 in `tr-6100-tests-review.l4`, added on review), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unstable build against main 1.7.119: **5 modules; 0 errors; 43 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 27 in `tr-6100-tests-review.l4`, 16 of them added on review and 11 after the contributor's second comment), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The `l4 run` output of all five modules is the same byte for byte on the three builds (`cmp`).
-- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review".
+- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review", and the 11 added after the second comment are listed under "Corrected after the contributor's second comment".
 - `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (the contributor's commit had 25 lines and 3 locators; four quotations of the historical file and two locators were added).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -434,6 +434,16 @@ A change that belongs to a choice of ours is labelled as one.
    Written by a review commit (`657e03598`).
    The contributor did not point it out.
    The answer's constructor is the same; only the text of its `other reading` changed, for a suit filed on or after 31 July 2026.
+
+## Open work pointed out by the contributor
+
+The contributor's second comment points at four things that this encoding does not do.
+None of them is built; each is listed here so that it is not lost, and each is the contributor's point.
+
+1. The contributor pointed out that whether limitation is deemed interrupted for an amendment completed before 31 July 2026 is a separate question from whether a new increase request is admissible, and cited a 2026 decision of the Court of Cassation's General Assembly of Civil Chambers; this is not built, because the encoding computes no limitation (Art. 109(4), second sentence, is `inert` in the coverage table) and the decision is not in the deposit.
+2. The contributor pointed out that the waiver input should stand for a valid, express and substantive waiver, naming Arts. 307, 309 and 311; this is not built, because the description of `expressly waived remaining portion` says only "expressly" and those articles are not in the deposit.
+3. The contributor pointed out that the limit in the second sentence of Art. 177(2) should show in the answer itself and not only in the description of the input; this is not built, because the answer `amendment permitted after remand/reversal (Article 177(2))` would have to change, and with it the contributor's assertion at `tr-6100-tests.l4` line 35.
+4. The contributor pointed out that the encoding should guard the date from which the Code applies, which they give as 1 October 2011 (Art. 451); this is not built, because the deposit holds neither that article nor that date (Limits, "No lower date").
 
 ## Limits
 
