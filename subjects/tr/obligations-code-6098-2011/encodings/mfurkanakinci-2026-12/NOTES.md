@@ -108,11 +108,11 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Law 7161 Art. 56 | H 2 | encoded | Replaces "üretici fiyat endeksindeki artış" (the producer price index) with the CPI twelve-month-average change in 344(1)-(3), and adds the reservation of Law 1567 to 344(4). Its effect in the encoding is the refusal before 1 January 2019. |
-| Law 7161 Art. 69 | H 4-11 | encoded (limb b); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`. The other limbs concern other articles of Law 7161. |
-| Law 7409 Art. 4 | H 14-15 | encoded | Its text is the text of Temp. Art. 1 at TR 68-75, word for word (compared on review, line breaks ignored). |
-| Law 7409 Art. 5 | H 17 | encoded | The law comes into force on publication; the Official Gazette date is 11 June 2022 (H 13), the start of the 25% window. |
-| Law 7456 Art. 23 | H 20-21 | encoded | Its text is the text of Temp. Art. 2 at TR 80-87, word for word (compared on review). |
+| Law 7161 Art. 56 | H 2 | encoded (through the rent rule) | Replaces "üretici fiyat endeksindeki artış" (the producer price index) with the CPI twelve-month-average change in 344(1)-(3), and adds the reservation of Law 1567 to 344(4). Its effect in the encoding is the refusal before 1 January 2019, in the rent rule; it has no `@ref` of its own, only the comment above the date constant. |
+| Law 7161 Art. 69 | H 4-11 | encoded (limb b, through the rent rule); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`, named in the comment above it and used by the rent rule. The other limbs concern other articles of Law 7161. |
+| Law 7409 Art. 4 | H 14-15 | encoded (through the rent rule) | Its text is the text of Temp. Art. 1 at TR 68-75, word for word (compared on review, line breaks ignored); the rent rule cites that text (`src:68-72`), not the amending law. |
+| Law 7409 Art. 5 | H 17 | encoded (through the rent rule) | The law comes into force on publication; the Official Gazette date is 11 June 2022 (H 13), the start of the 25% window: the date `Temp Art 1 start date`, named in the comment above it. |
+| Law 7456 Art. 23 | H 20-21 | encoded (through the rent rule) | Its text is the text of Temp. Art. 2 at TR 80-87, word for word (compared on review); the rent rule cites that text (`src:80-84`), not the amending law. |
 | Law 7456 Art. 30 | H 23-33 | inert | Which articles come into force when. Art. 23 is in none of limbs (a) to (g), so "ğ) Diğer hükümleri yayımı tarihinde" reaches it, publication 15 July 2023 (H 19). Not used: Temp. Art. 2's window is given by its own words. |
 
 ## Answer table
