@@ -81,6 +81,28 @@ Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, 
   Pointed out by the contributor: yes.
   A description only: no code, no test and no expected value changed.
 
+## Open work pointed out by the contributor
+
+These points of the contributor's second comment are not built.
+Each is something they pointed out, credited to them here; none of the texts or decisions they cite is in the deposit, and we have not checked any of them.
+
+- A transitional article of Law No. 7524, on regional court decisions given in the weeks before 2 August 2024, should be deposited (point 1).
+  Not built: a decision given before 2 August 2024 is still answered `not covered`, because the limits for that time are not deposited.
+- The limits for 2025 and 2026 that the contributor gives as the official ones (point 1).
+  Not built as constants: no rule holds a figure for those years, so the limits stay inputs and the answer still says that a limit is needed where none is entered; the tests in `tr-2577-tests-limit-date.l4` use the contributor's figures as inputs, which we have not checked against an official source.
+- A new administrative act, independent of the refused petition, which the contributor says would change the example of fork F4 (point 2).
+  Not built: no input says that the authority issued one.
+- Two further Constitutional Court decisions that the contributor asks to be modelled with the Art. 45(6) point, for our Q5 (point 3).
+  Not built here: they are not deposited and we have not checked them.
+- The enacting body of Law No. 2577: the contributor says that it can be named and that the TBMM parliamentary archive shows it (point 5).
+  Not built: this file stopped naming it because the deposit gives the date of adoption and the Gazette issue and not the body (item 7 of "Changes made on review"); we have not checked the archive.
+- The contributor says that where an administrative act does not state a shorter special filing period the general period applies, and cites a decision of the Council of State for it (point 6, on our Q3, which asks a different question).
+  Not built: no input says whether the act states a period; `special deadline days` is 0 where none is given.
+- An input for the tier of the decision appealed (first-instance court, regional administrative court, Council of State chamber), which would stop the seat showing both istinaf and cassation as open for one decision (point 6(c)).
+  Not built: the seat's description of `court type` says that it does not ask.
+- Public holidays and the judicial recess (Arts. 8 and 61), as a calendar boundary (point 6(e)).
+  Not built: neither article is deposited; a comment at the test of the four-month cap says that day 182 is a Sunday.
+
 ## Scope
 
 Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the final reply given within it, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
@@ -322,7 +344,7 @@ Decided by Claude 2026-12-22, pending Meng's review: that a suit filed on or aft
 ## Seat
 
 `tr-2577-seat.l4` (a citizen or taxpayer challenging an administrative act or court decision).
-It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates.
+It asks, among others, whether an Article 10 application was made and when, whether a final reply was given within the thirty days, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates.
 `first-instance filing` is the one answer on whether the suit is in time; `article 10 silence` and `article 11 tolling` give the detail.
 
 ## Changes made on review (2026-12-22)
@@ -412,12 +434,12 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
 
 ## Checks
 
-- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 6 modules, 0 errors, 244 assertions satisfied (49 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
+- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 7 modules, 0 errors, 274 assertions satisfied (49 in `tr-2577-tests-limit-date.l4`, 189 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`, 14 in `tr-2577-tests-final-reply.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
 - `check.sh` with the unmerged build of the next unstable against main: the same counts; exit 0.
 - The contributor's commit had 22 assertions satisfied and nothing else, on all three builds.
-- The answers of the 173 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
-- Each of the six files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 49, 173 and 22 satisfied in the three files of tests.
-- `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 102 src: lines, 21 runs, 7 locators, 0 problems.
+- The answers of the 173 assertions that `tr-2577-tests-review.l4` held then, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
+- Each of the seven files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 49, 189, 22 and 14 satisfied in the four files of tests.
+- `srcrefs.py check`, `check --refs` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 108 src: lines, 23 runs, 7 locators, 0 problems.
 - Not checked: Windows; `l4` builds other than the three above; the behaviour of `add months` on month-end dates; that the deposited text is the text in force today.
 
 ## Before trusting this encoding
