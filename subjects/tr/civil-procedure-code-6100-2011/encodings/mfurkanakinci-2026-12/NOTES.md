@@ -226,7 +226,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** once a party has validly and expressly waived the remaining portion, Art. 109(4) cannot revive it, and the other reading should be removed; the input should stand for a valid, express, substantive waiver of the unfiled balance (Arts. 307, 309 and 311), and silence or an omitted reservation of rights is not one.
   Arts. 307, 309 and 311 are not in the deposit.
-  The default is unchanged, and the answer still names the other reading, until a source for the contributor's view can be cited (Open question 8).
+  The default is unchanged, and the answer still names the other reading, while Open question 8 is open.
 
 ### Fork F3 — Article 93: are a Saturday and a Sunday official holidays, and who counts the extension (added on review, 2026-12-22)
 
@@ -238,7 +238,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **The words:** for the default, the period ends on "ilk iş günü", the first working day, and a Saturday or Sunday is not one; for the other reading, the trigger is "resmî tatil gününe rastlaması" and the text does not say that a weekend is an official holiday.
 - **Where they differ:** a last day on a Saturday or Sunday that is no official holiday: on the default the caller types the days up to the next working day; on the other reading the caller types 0.
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a last day that falls on a Saturday or Sunday to the next working day "in settled Yargitay practice", and the other reading is unnecessary.
-  The default is unchanged, and the other reading stays in this entry until a source for the contributor's view can be cited (Open question 9).
+  The default is unchanged, and the other reading stays in this entry while Open question 9 is open.
 
 ### Fork F4 — Article 109(2): is the bar tested at the filing date? (added on review, 2026-12-22; default changed after the contributor's comment of 2026-12-22)
 
@@ -292,7 +292,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   The words for it: paragraph (2) has a plural subject, "taraflar", and no "her biri": "in the same suit the parties may resort to amendment only once".
 - **Where they differ:** the other side has already amended and the person asking has not: the default says an amendment is open; on the other reading it is barred, and the encoding gives that answer only if the person enters the other side's amendment as their own, which the `@desc` of the input does not ask for ("this party").
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** each party has one amendment right independently, and the shared-right reading can be removed.
-  The default is unchanged, and the other reading stays in this entry until a source for the contributor's view can be cited (Open question 11).
+  The default is unchanged, and the other reading stays in this entry while Open question 11 is open.
 
 ### Fork F7 — Article 109(2): "açıkça belirli" (clearly determined), and the separate test of Article 107(1) (added on review, 2026-12-22)
 
@@ -476,7 +476,7 @@ We have not read the decisions they cite.
 2. **Fork F2 (their comment on pull request #125, 2026-12-22).**
    Pointed out: a valid express waiver closes Art. 109(4) for good, the other reading should be removed, and the input should stand for a valid, express, substantive waiver (Arts. 307, 309 and 311).
    Recorded: their view in the entry, and Open question 8.
-   No answer, input or description changed; the answer still names the other reading, until a source for the contributor's view can be cited.
+   No answer, input or description changed; the answer still names the other reading, while the open question on it is open.
    The point about the input is also in "Open work pointed out by the contributor", item 2.
 3. **Fork F3 (their comment on pull request #125, 2026-12-22).**
    Pointed out: Art. 93, read with Law No. 2429 Art. 3 and Law No. 657 Art. 99, extends a Saturday or Sunday last day to the next working day, and the other reading is unnecessary.
