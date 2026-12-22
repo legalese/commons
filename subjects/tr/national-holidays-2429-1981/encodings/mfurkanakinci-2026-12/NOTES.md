@@ -210,13 +210,15 @@ The weekly rest question:
 Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **5 modules; 0 errors; 88 assertions satisfied (17 in `tr-2429-tests.l4`, 71 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Both runs: **5 modules; 0 errors; 96 assertions satisfied (17 in `tr-2429-tests.l4`, 79 in `tr-2429-tests-review.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
 The three commits on the third input and the comment on the eves, after the 60 assertions of the earlier figure (17 and 43), added 9, and the five tests that came after them added 5 more (74: 17 and 57); the figure before those was 57 (17 and 40), and before that 46 (17 and 29).
 The tests for a Bayram that meets another named day, written before the rules that answer them, then added 14 to `tr-2429-tests-review.l4` and changed the expected note of one of the contributor's 17; 13 of the 88 failed before those rules (12 of the new ones and the contributor's), and the two guards passed.
+Eight assertions were then added for the answer to a Bayram's eve on a named day, which now says that the day is a holiday for the whole day: seven of them failed before the rule that says so (the two eves on 23 April that were already there, and new eves on 19 May, 30 August, 1 January, 1 May and 15 July), and the one for a full Bayram day on 23 April 2023 and the two for 15 July 2016 passed.
+Run against main's rules, with this folder's domain and tests, 19 of the 96 assertions fail (the contributor's line 28 and 18 of the 22 of fork F4), and the other 4 of the 22 are guards.
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 The calls of the first 29 assertions then in `tr-2429-tests-review.l4` were also evaluated with `#EVAL` on all three builds, and the 29 answers were identical.
-That comparison was not repeated for the 42 assertions added after them (28 of earlier commits and the 14 of fork F4); each of them is satisfied on all three builds, which says that each build returns the expected answer.
+That comparison was not repeated for the 50 assertions added after them (28 of earlier commits and the 22 of fork F4); each of them is satisfied on all three builds, which says that each build returns the expected answer.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-2429-tr.txt *.l4`: 46 src: lines, 7 runs, 15 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`; the quotations from `tr-2429-historical-tr.txt` use the `src:tr-2429-historical-tr:N` form).
 
 ## Open questions for a Turkish lawyer
