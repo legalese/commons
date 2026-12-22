@@ -114,7 +114,7 @@ Where they differ: only for a second-hand sale where the contract sets no term (
 A used car, 18 months after delivery, with no term in the contract is time-barred on A (period 1) and in time on B (period 2).
 Where they agree, the answer is plain: a contract term (both readings give the longer of the term and the one-year or three-year least), fraud or gross fault (Art. 12(3)), an invalid input, and every new sale.
 What the answer says: `answer depends on how Article 12(2) is read for a second-hand sale (two readings; neither is settled here)`, holding the reading applied (A), its answer, the other reading (B) and its answer.
-The answer names the readings by what they say, the one-year reading (A) and the two-year reading (B), not by who proposed them.
+The answer names the readings by what they say, the shorter reading (A: one year, three for a residential or holiday immovable) and the longer reading (B: two years, five), not by who proposed them.
 The consumer seat then refuses the remedy only where the claim is barred on A, and says whether B agrees.
 Shape: an answer constructor, not an extra input (decision D3).
 Tests: `tr-6502-tests-review.l4`, section "the period of a second-hand sale where the contract sets no term (two readings)"; one contributor's test changed (see "Changes made on review").
@@ -293,6 +293,15 @@ Round 2, after an independent reader read these three commits; each is its own c
 12. `notes: open question Q12, an overdue repair or replacement says any other right`.
     Old: nothing recorded that the deadline answer (the contributor's rule) says "any other elective right" where 11(1)(c) or (ç) closes the other remedy.
     New: open question Q12 says so for both arms. No rule changed.
+
+Round 3, after the independent reader's second reading of the commits above.
+
+13. `tests: correct the comment on the contributor's replacement test with disproportion`.
+    Old: the comment above that assertion in `tr-6502-tests.l4` said that the first part of the reason is unchanged, which stopped being true with commit 11.
+    New: it says that the constructor is unchanged, that the reason names only the condition that applies and ends with the reading of Article 11(3) applied. Comment only.
+14. `name the two readings of Article 12(2) as the shorter and the longer reading`.
+    Old: "one-year reading" and "two-year reading" (commit 10), which is wrong for a residential or holiday immovable, where the periods are three and five years.
+    New: "shorter reading" and "longer reading" in the two constants and in the consumer seat's refusal. The assertion that holds the refusal changed first (1 failed, 46 passed on main before the change). The limitation status beside the refusal gives the figures.
 
 ## Before trusting this encoding
 
