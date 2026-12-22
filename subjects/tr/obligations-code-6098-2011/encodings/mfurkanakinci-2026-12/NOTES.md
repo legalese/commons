@@ -217,7 +217,7 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
-- **A rent reduction cannot be asked.** An agreed increase below 0 answers `invalid negative input`; 344(1) limits an increase from above ("geçmemek") and does not speak of a reduction.
+- **A rent reduction cannot be asked (a Limit).** An agreed increase below 0 answers `invalid negative input`, yet a lower agreed rent does not exceed the CPI figure, so on the words of 344(1) ("geçmemek koşuluyla geçerlidir") such an agreement is valid; the question refuses the input instead of giving that verdict. Not changed on review.
 - **The edge of the CPI regime.** The contributor tests a renewal in 2017 only; the review's tests add 31 December 2018 and 1 January 2019, at six years since the start, so the edge is tested on both sides only in the fork branch.
 - **No input asks whether the limit in time is unsuitable.** Art. 445(1) names place, time and kind of work ("yer, zaman ve işlerin türü", TR 62); the question has an input for place, one for kind of work and one for economic future. A ban of two years or less that is unsuitable in time can be reached only through the economic-future input.
 - **The label of an excessive limit** (`excessive non-compete limitation (subject to judicial reduction or invalidity under Article 445)`) says "invalidity"; Art. 445(2) in the deposit says only that the judge may limit the ban ("sınırlayabilir", TR 63).
