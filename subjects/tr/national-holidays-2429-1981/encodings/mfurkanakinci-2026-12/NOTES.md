@@ -113,7 +113,7 @@ An entry that says "on the contributor's advice" rests on that advice; we have r
   The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
   The other reading counts the hours from 13:00 on the eve: 3.5 days is 84 hours and 4.5 days is 108, so a holiday starting on an afternoon ends in the early hours of a later day, not on an evening, and "Friday evening" would hardly ever be its end.
   The effect on the answer is the Saturday after a Bayram only.
-  The reading taken already is the contributor's, on their advice, citing official holiday calendars, none named; calendars not read by us.
+  The encoding already took this reading; the contributor's comment supports it, citing official holiday calendars, none named; calendars not read by us.
   The contributor says that the 84/108-hour reading is not used in Turkish practice and that the calendars apply a half-day eve from 13:00 followed by 3 or 4 full calendar days.
   No answer changed.
   Question for the contributor: which calendar shows that?
@@ -122,7 +122,14 @@ An entry that says "on the contributor's advice" rests on that advice; we have r
   Taken (decided by Claude 2026-12-22, pending Meng's review): both days are named, and the answer says which reading it applied, on the contributor's advice below.
   A Bayram's full day on 23 April, 19 May, 30 August, 1 January, 1 May (from 27 April 2009), 15 July (from 29 October 2016) or 28 October answers `Religious public holiday full day (Article 2(B))` with the other day named in its overlapping fixed holiday note, followed by "both days are named: Articles 1 and 2 make each of them a holiday and state no priority between them (reading applied: both designations apply; the other reading names only one of the days)".
   A Bayram's full day or eve on 29 October answers `National Holiday (Republic Day, private workplaces must close) that is also a day of a Bayram (Articles 1 and 2(B))`: 1.5 days, the Bayram's name and length, whether the date is its eve or a full day, and the same note.
-  A Bayram's eve on one of the other named days, 28 October included, answers `Religious public holiday eve half-day from 13:00 (Article 2(B)) on a day that Articles 1-2 also name`: the Bayram's name and length, the other day, and the same note; on a Sunday the note adds that the day is the weekly rest day, as the other Sunday eves do (R5).
+  A Bayram's eve on 23 April, 19 May, 30 August, 1 January, 1 May or 15 July answers `Religious public holiday eve half-day from 13:00 (Article 2(B)) on a day that Articles 1-2 also name`: the Bayram's name and length, the other day followed by "; a holiday for the whole day, as Article 2 gives no starting hour for it", and the same note; on a Sunday the note adds that the day is the weekly rest day, as the other Sunday eves do (R5).
+  Lines 15-18 and 22-23 name those days with no starting hour, and only the eve of a Bayram starts at 13:00 (lines 20-21), so the phrase says what the answer's name does not.
+  A Bayram's eve on 28 October answers the same, with the eve of Republic Day, from 13:00, as the other day and without that phrase, because that day itself starts at 13:00 (line 8).
+  A Bayram's day or eve on a named day gets an answer that names both days, except in three cases.
+  The third input TRUE on a date that is not a Saturday is the invalid claim (R2).
+  Saturday 28 October given as a Bayram eve, with the third input TRUE, is the Saturday bridge holiday on the caller's word, which names neither day.
+  1 May before 27 April 2009 and 15 July before 29 October 2016 name no second day, as Article 2 did not yet name them.
+  Evaluated on 2026-12-22 for the eight dates, the nine years 2017 to 2025, the four Bayram statuses and both values of the third input: of 576 answers, 324 name both days, 248 are the invalid claim and 4 are the Saturday bridge answer on the caller's word.
   The answer on a date that no other day names, and the answer for 29 October with no Bayram, are unchanged: `tr-2429-tests.l4` line 12 still asserts the National Holiday with its one field, and line 28, the only contributor assertion that changes, asserts the new note for a Bayram's full day on 28 October.
   The other reading names one day only.
   It was this encoding's reading until 2026-12-22, and `tr-2429-tests.l4` line 28 asserted it for 28 October.
@@ -136,7 +143,7 @@ An entry that says "on the contributor's advice" rests on that advice; we have r
   Line 27, "müteakip Cumartesi gününün tamamı tatil yapılır" (the whole of the following Saturday is made a holiday), makes the whole Saturday a holiday, so the answer is the Saturday bridge holiday and not the eve's half day from 13:00.
   The contributor's order gave the eve answer; the arm for a Saturday after a named Friday now comes before the eve arms.
   An earlier version of this file said that naming F5 in the answers would change the contributor's own tests.
-  That was not so: with the arm moved, all 17 of the contributor's assertions pass unchanged.
+  That was not so: with the arm moved, all 17 of the contributor's assertions passed unchanged at that commit (the note that line 28 expects changed later, under F4).
   Whether any real year has such a Saturday has not been checked; the tests give the eve as the caller's input on a hypothetical date.
 
 ## Decisions made on review
@@ -147,7 +154,7 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   The Sunday answer ("Sunday weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves; not a public holiday under Articles 1-2") is for the Sundays that no other arm answers.
   The answer for 1 January 2023, a Sunday, with the third input FALSE, is still New Year's Day; it does not add that Sunday is the weekly rest day.
   With the third input TRUE a Sunday that Articles 1-2 name is the invalid claim (R2).
-  The eves are the exception (R5).
+  The eves are the exception (R5); a Bayram's full day on such a Sunday is answered under F4 and does not add it either.
 - **R2. The third input keeps its name and its place, and now means one thing.**
   "Say TRUE only if the preceding Friday was the last day of a Ramazan Bayramı or Kurban Bayramı holiday."
   A Saturday after a Friday that Articles 1-2 name by date is answered from the date, whatever the input says.
@@ -162,9 +169,11 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   For an essential food or clothing shop the answer continues, after a semicolon, with the note on Article 3(C): before 1 July 2017 that it lifts only the Saturday provisions of Law No. 394, then in force; from 1 July 2017 that its reference to Law No. 394 is obsolete.
   The second note keeps the contributor's words.
 - **R5. A half-day eve that falls on a Sunday says so.**
-  Sunday 28 October 2018, and a Sunday that the caller gives as a Bayram eve, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves", with the same fields.
+  Sunday 28 October 2018 with no Bayram given, and a Sunday that the caller gives as a Bayram eve on a date that no other day names, get their own answers: the eve's words followed by "that falls on a Sunday, the weekly rest day (Article 3(A)), subject to the weekly rest provisions of other laws that Article 3(B) saves", with the same fields.
+  Where a Sunday that is a Bayram eve is also a day that Articles 1-2 name (28 October, or 23 April, 19 May, 30 August, 1 January, 1 May or 15 July), the answer is F4's, with both days named, and the Sunday sentence is added at the end of its note, after the words on the reading applied.
   Line 34 makes Sunday the weekly rest day, and an eve answer that says only "from 13:00" reads as if the morning were working time.
-  A Sunday that Articles 1-2 name for the whole day (1 January 2023) is still R1's case, and the eve answers on other days are the contributor's own.
+  A Sunday that Articles 1-2 name for the whole day (1 January 2023), with no Bayram given, is still R1's case, and so is a Bayram's full day on it.
+  The eve answers on a weekday are the contributor's own, except on a day that Articles 1-2 name, where they are F4's.
 
 ## Answer table
 
@@ -176,7 +185,7 @@ The date question, by the first arm that applies (the order is the code's):
 | 29 October, with a Bayram's full day or eve given | National Holiday that is also a day of a Bayram (1.5 days; the Bayram, its length, full day or eve; both days named, reading stated) | Art. 1; 2(B); 2(D) sentence 4 |
 | 29 October | National Holiday (1.5 days; private workplaces must close) | Art. 1; 2(D) sentence 4 |
 | a day the caller gives as a full day of Ramazan or Kurban Bayramı | Bayram full day (3.5 or 4.5 days); on 23 April, 19 May, 30 August, 1 January, 1 May, 15 July or 28 October it names that day too and states the reading | Art. 2(B); 1; 2(A), (C) |
-| a day the caller gives as the eve of a Bayram, on 23 April, 19 May, 30 August, 1 January, 1 May or 15 July | Bayram eve that names that day too and states the reading (on a Sunday, also the weekly rest day sentence) | Art. 2(B); 2(A), (C); 3(A), (B) |
+| a day the caller gives as the eve of a Bayram, on 23 April, 19 May, 30 August, 1 January, 1 May or 15 July | Bayram eve that names that day too, as a holiday for the whole day, and states the reading (on a Sunday, also the weekly rest day sentence) | Art. 2(B); 2(A), (C); 3(A), (B) |
 | 23 April, 19 May, 30 August | official public holiday | Art. 2(A) |
 | 1 January; 1 May from 27 April 2009; 15 July from 29 October 2016 | general public holiday | Art. 2(C), Laws No. 5892 and 6752 |
 | a Saturday whose Friday is 29 October, 23 April, 19 May, 30 August, 1 January, or 1 May or 15 July from their Laws, even if the caller gives the Saturday as a Bayram eve | Saturday bridge holiday | Art. 2(D) sentence 2 |
@@ -317,7 +326,7 @@ The old answer is what the contributor's encoding returned, the new is what it r
   The reading the encoding takes was already that one; we recorded it in F3 and Q3 and changed nothing else.
 - **Fork F4: two named days on one date.**
   Their comment on pull request #126, 2026-12-22, says that real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), that the statute states no priority between named holidays and that both designations legally co-exist.
-  We changed the default from the one-day reading to both days named: the answers for a Bayram on 23 April, 19 May, 30 August, 1 January, 1 May, 15 July, 28 October and 29 October name both days and say which reading they applied, and 14 assertions in `tr-2429-tests-review.l4` record it.
+  We changed the default from the one-day reading to both days named: the answers for a Bayram on 23 April, 19 May, 30 August, 1 January, 1 May, 15 July, 28 October and 29 October name both days and say which reading they applied, except where the third input is TRUE (F4), and 22 assertions in `tr-2429-tests-review.l4` cover it: 18 record the change and 4 are guards that passed before it.
   One contributor assertion changed, `tr-2429-tests.l4` line 28 (a Bayram's full day on 28 October: its note); line 12, the answer for 29 October with no Bayram, did not.
   The one-day reading stays in F4, carried by no input or answer.
 - **Dates before 1981 and before 1983.**
