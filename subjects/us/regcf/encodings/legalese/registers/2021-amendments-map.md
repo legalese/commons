@@ -1,8 +1,10 @@
 # Rel. 33-10884 (86 FR 3496) and the 2020 temporary relief: what changed, when, and where it is encoded
 
 Written 2026-12-22 by the encoder of `regcf-2021.l4`.
-Status: **draft, unreviewed.**
-Nothing here has been checked by a second reader.
+Status: **reviewed by an AI model, not by a lawyer.**
+A second Claude session, which wrote its own expected answers from the law before it opened the encoding, checked the encoding, and the figures and references in this map, against its own reading in five reports; its fifth found nothing that blocks (`NOTES.md` section 5 says what it checked and what it did not).
+Not checked: the release and the eCFR were read through a page-reading tool that returns summaries and short quotes, not the pages, so no quotation has been compared with a page word for word and the page numbers here may be one off; and no lawyer has read any of it.
+A second reader should check each row against the Federal Register and the eCFR.
 
 ## How to read this table
 

@@ -1,7 +1,10 @@
 # Interpretive forks in `regcf-2021.l4`
 
 Written 2026-12-22.
-Status: **draft, unreviewed.**
+Status: **reviewed by an AI model, not by a lawyer.**
+A second Claude session, which wrote its own expected answers from the law before it opened the encoding, checked the encoding against its own reading in five reports; its fifth found nothing that blocks (`NOTES.md` section 5 says what it checked and what it did not).
+Not checked: the release and the eCFR were read through a page-reading tool that returns summaries and short quotes, not the pages, so no quotation has been compared with a page word for word and the page numbers here may be one off; and no lawyer has read any of it.
+A second reader should check each fork against the Federal Register and the eCFR.
 This file is separate from `fork-register.json`, which registers forks in `regcf.l4` and is left as deposited.
 Each entry names where in the module the reading is taken, the reading taken, the other readings, and the text that licenses each.
 **No text decides any of these entries.**
