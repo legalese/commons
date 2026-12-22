@@ -1,6 +1,6 @@
 # NOTES — Turkish Penal Code (Law No. 5237 / TCK)
 
-The encoding was written by the contributor `mfurkanakinci` (their commit `41b973f0c`, unchanged).
+The encoding was written by the contributor `mfurkanakinci` (their commit `33d092718`, unchanged).
 Commons' review of 2026-12-22 added the commits listed under "Changes made on review (2026-12-22)" on top of it.
 That review was made with the help of Claude, an AI model, and no Turkish lawyer has read it, the encoding or these notes.
 A reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
