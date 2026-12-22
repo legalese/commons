@@ -1,25 +1,243 @@
 # NOTES — Turkish Code of Obligations (Law No. 6098 / TBK)
 
+## About this review (2026-12-22)
+
+The contributor `mfurkanakinci` made this encoding.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
+Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
+The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
+Decisions the review made are marked "decided by Claude 2026-12-22, pending Meng's review".
+
+## Method
+
+- **Sources.** The contributor deposited the consolidated text of nine articles of Law No. 6098 (Arts. 88, 120, 342, 344, 346, 444, 445 and Temporary Arts. 1 and 2) from Mevzuat Bilgi Sistemi (`../../registers/source-bundle/tr-6098-tr.txt`, retrieved 2026-12-20) and a companion extract of three amending laws, Laws No. 7161, 7409 and 7456 (`tr-6098-historical-tr.txt`).
+  `TR n` below means line n of the first file and `H n` line n of the second; `src:N` in the L4 is a line of the first.
+  The recorded `sha256`, byte count and line count of both files match the files (checked on review with `shasum -a 256`, `wc -c` and `wc -l`).
+  The deposit prints no paragraph numbers.
+  The numbers used here follow the layout of the lines and the contributor's own citations (342(1), 344(1), (3), (4), 445(1)), and the deposit's own cross-references agree: Arts. 88(2) and 120(2)-(3) say "birinci fıkra" (TR 9, 16, 19), Temporary Arts. 1 and 2 speak of "344 üncü maddenin ikinci fıkrası" (TR 74-75, 86-87), and Art. 344(4) of "üçüncü fıkra" (TR 48-49).
+- **Structure (the contributor's).** A domain module of nouns, one rules module, one seat module for the tenant, debtor or employee, and a tests module whose header says that every expected value is derived by hand from the deposit.
+  Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
+- **How the review worked.** Read every file against the deposit; ran every module on three builds of `l4`; wrote the tests for each point from the words of the article first and kept the failing run; then made the smallest change, in its own commit.
+  Tests added on review are in `tr-6098-tests-review.l4`.
+  One contributor test was edited, because its expected value was the answer the fix changes; it is listed under "Changes made on review".
+- **Dialect.** The target is `main` (`encoding.json`): the files read the same on `main` 1.7.119 and on the unstable builds, and use no `REFUSE`.
+
 ## Scope
 
-This encoding covers the core mandatory contractual ceilings of **Law No. 6098** (*Türk Borçlar Kanunu*, Official Gazette No. 27836 of 2011-02-04) from `../../registers/source-bundle/tr-6098-tr.txt`: non-commercial ordinary and default interest caps (Arts. 88 and 120), residential and roofed workplace lease security deposit cap (Art. 342), renewal rent-increase caps across Temporary Articles 1 & 2 and general Art. 344, tenant penalty/acceleration ban (Art. 346), and post-employment non-compete validity and 2-year ceiling (Arts. 444–445).
+**Encoded:** the paragraphs that the coverage table below marks `encoded`.
+That is Article 88(2) (contract interest at most the statutory rate plus 50%); Article 120(2) (default interest at most the statutory rate plus 100%); Article 342(1) (a deposit of at most three months' rent); Article 344(1) (an agreed rent increase on renewal at most the CPI change), 344(3) as a pointer to the court from the fifth year with two readings (Fork F1), and 344(4) (rent in foreign currency); Article 346 (what a tenant may be made to pay, and the void penalty and acceleration clauses); Articles 444 and 445(1) (post-employment non-compete); and Temporary Articles 1 and 2 (the 25% cap on dwelling rent increases, renewals from 11 June 2022 to 1 July 2024).
+No question takes a rent or another amount of money: the rent questions take percentages.
 
-Out of scope: commercial interest freedom under Turkish Commercial Code (Law No. 6102) Art. 8(1), eviction grounds (Arts. 350–352), and judicial reduction discretion under Art. 445(2).
+**Not encoded:** the paragraphs marked `deferred` or `out-of-scope` in the coverage table, each with its reason: the rate that applies when none is agreed (88(1), 120(1)), the contract rate as default rate (120(3)), how a deposit is held and returned (342(2)-(3)), what the court fixes when the parties made no agreement (344(2)), and the court's limiting of an excessive non-compete (445(2)).
+The deposit holds only the articles it holds; other articles of the Code, and other laws, are not encoded.
+The contributor also names, as not covered, commercial interest freedom under the Turkish Commercial Code (Law No. 6102) Art. 8(1) and eviction grounds (Arts. 350-352); those articles are not deposited and their content was not checked on review.
 
 ## Seat
 
-Primary seat: `tr-6098-seat.l4` (tenant, debtor, or employee).
+Primary seat: `tr-6098-seat.l4`, the individual who is tenant, debtor or employee and is protected by the mandatory ceilings of the deposited articles.
+There is no second seat (no landlord, lender or employer module).
 
-## Historical source texts
+## Provision Coverage Table
 
-Companion historical provisions deposited in `../../registers/source-bundle/tr-6098-historical-tr.txt` (Law No. 7161 Arts. 56 & 69 replacing PPI/ÜFE with CPI/TÜFE effective `2019-01-01`, Law No. 7409 Art. 4, and Law No. 7456 Art. 23).
+One row for each paragraph (*fıkra*) of each deposited article, 19 rows, and one row for each deposited article of the amending laws, 6 rows.
+Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
+The dispositions were decided by Claude 2026-12-22, pending Meng's review.
+No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(2)) are the gaps a reader should know about.
+
+### Art. 88 — Contract interest
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 88(1) | TR 6-8 | out-of-scope | The rate that applies when none is agreed is "faiz borcunun doğduğu tarihte yürürlükte olan mevzuat hükümlerine göre belirlenir": other legislation fixes it, and that legislation is not deposited. The question takes the statutory rate in force when the interest debt arose as an input (`@desc` of `statutory annual rate percent`) and asks about an agreed rate, so it does not return the rate that applies when none is agreed. |
+| 88(2) | TR 9-10 | encoded | An agreed annual rate may not exceed the rate of the first paragraph by 50% ("yüzde elli fazlasını aşamaz"): the ceiling is 1.5 times the statutory rate (`Article 88: assess contractual ordinary interest rate`). A rate equal to the ceiling is valid; the contributor tests both sides. |
+
+### Art. 120 — Default interest
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 120(1) | TR 14-15 | out-of-scope | The default rate when none is agreed is fixed by the legislation in force when the interest debt arose; as for 88(1). |
+| 120(2) | TR 16-17 | encoded | An agreed default rate may not exceed the rate of the first paragraph by 100% ("yüzde yüz fazlasını aşamaz"): the ceiling is 2 times the statutory rate. |
+| 120(3) | TR 18-20 | deferred | If a contract rate is agreed but no default rate, and the contract rate is above the rate named in the first paragraph, the contract rate governs default interest. Encodable (two rates in, one rate out); not done, so no answer says which default rate applies when none was agreed. |
+
+### Art. 342 — The tenant's deposit
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 342(1) | TR 24 | encoded | For dwellings and roofed workplaces the deposit may not exceed three months' rent. The question takes no lease kind and no date: it applies the deposited text as it stands. |
+| 342(2) | TR 25 | deferred | Money given as a deposit goes to a term savings account that cannot be drawn without the landlord's consent, and securities to a bank; the bank returns them only on both parties' consent, a final enforcement proceeding or a final judgment. No rule; the question asks only the amount. |
+| 342(3) | TR 26 | deferred | The bank must return the deposit at the tenant's request if the landlord has not told it in writing, within three months after the lease ended, that he has sued or begun enforcement or bankruptcy proceedings. Encodable (dates in, yes or no out); not done. |
+
+### Art. 344 — Fixing the rent
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 344(1) | TR 30-33 | encoded | An agreement on the rent of a renewed period is valid if it does not exceed the change in the twelve-month-average CPI of the previous rent year; the second sentence (also for leases longer than one year) is carried by the question taking no lease length. The caller enters the CPI figure. Renewals before 1 January 2019 are refused as out of scope, because Law 7161 replaced the producer price index with the CPI from that date (H 2, H 6). |
+| 344(2) | TR 34-37 | deferred | If the parties made no agreement, the judge fixes the rent, at most the CPI change, with regard to the condition of the property. The question asks about an agreed increase, so it does not answer for a rent the court fixes. Temporary Arts. 1 and 2 bind the judge under this paragraph too (TR 74-75, 86-87); that is not encoded either. |
+| 344(3) | TR 38-43 | encoded (as a pointer, with Fork F1) | First sentence: for a lease longer than five years or renewed after five years, and at the end of each five years after, the judge fixes the rent for the new year whether or not the parties made an agreement ("bakılmaksızın", TR 38). The answer points to the court and, for a rent not in foreign currency, names two readings of whether an agreed figure is still capped (Fork F1); what the court would fix is not computed. Second sentence (TR 42-43, the rent so fixed may be changed in each later year under the principles of the earlier paragraphs): used only as the meaning of the input `years since lease start or last 5-year court fix`, which the contributor resets to 0 at a court fix, so that the ceiling of 344(1) applies in the years after it (the contributor's test with 1 year since the last fix). Exactly five years is treated as "after five years" (open question 2). |
+| 344(4) | TR 44-49 | encoded | A rent agreed in foreign currency cannot change for five years, subject to Law 1567 and Art. 138; after five years the third paragraph applies. Answers: freeze, hardship adaptation reserved (an input says Art. 138 is invoked), valid at 0; from five years on, the plain pointer to the court (no readings: decision R2). Law 1567 and Art. 138 are not deposited; the encoding only says they are reserved. |
+
+### Art. 346 — Ban on arrangements against the tenant
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 346 | TR 53 | encoded | One paragraph, two sentences. First: no payment obligation beyond rent and ancillary expenses may be imposed on the tenant. Second: agreements that a penalty is due on late payment of rent, or that later rents fall due, are void. The three flags of the question carry them; the user classifies the clause, the encoding does not read it. The question takes no lease kind and no date. |
+
+### Art. 444 — Non-compete
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 444(1) | TR 57 | encoded | A worker with full capacity may undertake in writing not to compete after the contract ends: the inputs `employee has full legal capacity` and `in writing`. |
+| 444(2) | TR 58 | encoded | The clause is valid only if the employment gives access to the customers, production secrets or the employer's business, and use of that knowledge could cause the employer significant loss: two inputs. |
+
+### Art. 445 — Limits of the non-compete
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 445(1) | TR 62 | encoded | No unreasonable limit of place, time and kind of work (three inputs), and a duration of at most two years unless special circumstances (an input). Over two years without special circumstances answers `duration exceeds 2-year cap without special circumstances (Article 445)`. |
+| 445(2) | TR 63 | out-of-scope | The judge may limit an excessive ban in scope or duration, with regard to all the circumstances and to what the employer gave in return. A discretion: the answers for an excessive limit name it in their label, and no limit the judge would set is computed. See Limits for the wording of the labels. |
+
+### Temporary Arts. 1 and 2 — The 25% cap
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| Temp. 1 | TR 67-75 | encoded | Dwellings only ("Konut kiraları bakımından"). Renewals from the day the article came into force (11 June 2022: H 13, H 17) to 1 July 2023 inclusive: the agreed increase is valid up to 25% of the previous year's rent, or the CPI change if that is below 25%; the excess alone is void; also for leases longer than one year. The last sentence binds the judge under 344(2); not encoded (344(2) is not). |
+| Temp. 2 | TR 77-87 | encoded | The same rule for renewals from 2 July 2023 to 1 July 2024, "bu tarihler dâhil" (both days included). The encoding merges the two windows into one, 11 June 2022 to 1 July 2024. |
+
+### The amending laws (`tr-6098-historical-tr.txt`)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| Law 7161 Art. 56 | H 2 | encoded | Replaces "üretici fiyat endeksindeki artış" (the producer price index) with the CPI twelve-month-average change in 344(1)-(3), and adds the reservation of Law 1567 to 344(4). Its effect in the encoding is the refusal before 1 January 2019. |
+| Law 7161 Art. 69 | H 4-11 | encoded (limb b); out-of-scope (the other limbs) | Limb (b) puts Art. 56 in force from 1 January 2019 (H 6): the date `Law 7161 CPI effective date`. The other limbs concern other articles of Law 7161. |
+| Law 7409 Art. 4 | H 14-15 | encoded | Its text is the text of Temp. Art. 1 at TR 68-75, word for word (compared on review, line breaks ignored). |
+| Law 7409 Art. 5 | H 17 | encoded | The law comes into force on publication; the Official Gazette date is 11 June 2022 (H 13), the start of the 25% window. |
+| Law 7456 Art. 23 | H 20-21 | encoded | Its text is the text of Temp. Art. 2 at TR 80-87, word for word (compared on review). |
+| Law 7456 Art. 30 | H 23-33 | inert | Which articles come into force when. Art. 23 is in none of limbs (a) to (g), so "ğ) Diğer hükümleri yayımı tarihinde" reaches it, publication 15 July 2023 (H 19). Not used: Temp. Art. 2's window is given by its own words. |
+
+## Answer table
+
+The figures the encoding applies, each with the words that fix it.
+
+| Question | Figure | Provision (lines) |
+|---|---|---|
+| Contract interest | at most the statutory rate plus 50% (1.5 times) | Art. 88(2), TR 9-10 |
+| Default interest | at most the statutory rate plus 100% (2 times) | Art. 120(2), TR 16-17 |
+| Lease deposit | at most 3 months' rent | Art. 342(1), TR 24 |
+| Rent increase on renewal | at most the change in the twelve-month-average CPI of the previous rent year | Art. 344(1), TR 30-32 |
+| Rent increase on renewal, dwellings, 11 June 2022 to 1 July 2023 inclusive | at most 25%, or the CPI change if below 25% | Temp. Art. 1, TR 68-72 |
+| Rent increase on renewal, dwellings, 2 July 2023 to 1 July 2024 inclusive | the same | Temp. Art. 2, TR 80-84 |
+| Rent in foreign currency | no change for five years, Law 1567 and Art. 138 reserved | Art. 344(4), TR 44-47 |
+| Court fixes the rent | from five years after the start (or after the last fix) | Art. 344(3), TR 38-40 |
+| Renewals under the CPI | from 1 January 2019; earlier renewals are refused | Law 7161 Art. 69(b), H 6 |
+| Non-compete duration | at most 2 years unless special circumstances | Art. 445(1), TR 62 |
+
+## Fork Register
+
+### Fork F1 — Article 344(3): is an agreed increase still capped from the fifth year when nobody asks the court?
+
+- **Text.** Art. 344(1): *"Tarafların yenilenen kira dönemlerinde uygulanacak kira bedeline ilişkin anlaşmaları, bir önceki kira yılında tüketici fiyat endeksindeki oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla geçerlidir. Bu kural, bir yıldan daha uzun süreli kira sözleşmelerinde de uygulanır."* (TR 30-33).
+  Art. 344(2) uses the same words as a limit on the judge: *"… değişim oranını geçmemek koşuluyla hâkim tarafından … belirlenir"* (TR 34-37).
+  Art. 344(3): *"Taraflarca bu konuda bir anlaşma yapılıp yapılmadığına bakılmaksızın, beş yıldan uzun süreli veya beş yıldan sonra yenilenen kira sözleşmelerinde ve bundan sonraki her beş yılın sonunda, yeni kira yılında uygulanacak kira bedeli, hâkim tarafından … hakkaniyete uygun biçimde belirlenir."* (TR 38-42).
+  Temporary Arts. 1 and 2: the agreements of renewed periods are valid *"yüzde yirmi beşini geçmemek koşuluyla"*, also for leases longer than one year, and *"Bu fıkra hükmü, 344 üncü maddenin ikinci fıkrası uyarınca hâkim tarafından verilecek kararlar bakımından da uygulanır"* (TR 68-75 and TR 80-87).
+- **Reading A (the default; the contributor's).** From the fifth year the rent for the new year is the one the court fixes, whether or not the parties made an agreement ("bakılmaksızın", TR 38), so the answer is a pointer to the court and states no ceiling on an agreed figure.
+  What licenses it: the words of 344(3) quoted above, which make the agreement beside the point; in 344(3) the CPI change, the condition of the property and comparable rents are things the judge takes into account ("göz önünde tutularak", TR 40-42), where 344(2) uses "geçmemek koşuluyla" for the CPI change (TR 36), so the third paragraph names no ceiling; and the last sentence of Temp. Arts. 1 and 2 extends the 25% to the judge under 344(2) and names no other paragraph.
+- **Reading B (the other; Commons' review, made with the help of Claude).** Where nobody asks the court to fix the rent, an agreed increase in years six to nine is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25%.
+  What licenses it: 344(1) and the Temporary Articles say that agreements on the rent of renewed periods are valid only up to the ceiling, and say that this also applies to leases longer than one year, and the words of neither name an exception for a lease past its fifth year; 344(3) speaks of what the judge fixes and does not say that an agreement made without the court loses the ceiling.
+- **Words that bear on both.** The second sentence of 344(3), *"Her beş yıldan sonraki kira yılında bu biçimde belirlenen kira bedeli, önceki fıkralarda yer alan ilkelere göre değiştirilebilir"* (TR 42-43): the rent so fixed may be changed under the principles of the earlier paragraphs.
+  The contributor reads it so that the ceiling applies again in the years after a court fix (the contributor's test with 1 year since the last fix); it says nothing directly about years six to nine when no court has fixed the rent.
+- **Where the two readings give different answers.** For a rent not in foreign currency, at five years or more since the lease began or since the last court fix: Reading A says only that the court fixes the rent; Reading B gives the ceiling (the CPI figure, or 25 for a dwelling renewed from 11 June 2022 to 1 July 2024 when CPI is above 25) and says whether the agreed figure is above it.
+  Example, the review's: a dwelling renewed on 1 March 2023, year 6, no court case, agreed 60%, CPI 70%: Reading A, the court fixes the rent; Reading B, the ceiling is 25% and 60% is above it.
+- **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer carries both: the constructor `at 5-year cycle court determines equitable rent under Article 344(3), and whether an agreed increase is still capped depends on the reading` has the reading applied, the other reading, the ceiling in percent on the other reading and whether the agreed increase is above it.
+  An extra input would have changed the exported question's signature and every call of it, including the contributor's tests.
+  The default is the contributor's reading.
+- **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
+- **Looked in for other forks.** Each deposited paragraph (the coverage table), the review's blind readings of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2, and the contributor's tests.
+  No other reading of the deposited text was found there, apart from the point held (open question 4); the review's remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
+
+## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
+
+- **R1. Shape of Fork F1:** one new answer constructor carrying both readings (above), with the contributor's reading as the default.
+- **R2. Fork F1 is not shown for a rent in foreign currency.** Past five years such a rent keeps the plain pointer to the court: Art. 344(4) says only that the third paragraph applies (TR 48-49), and whether any CPI ceiling bears on a rent in foreign currency is a different question (open question 3).
+  Fork F1 is shown for both lease kinds (dwelling and roofed workplace), because the words that license each reading (344(1) and 344(3)) are not limited to dwellings; the 25% applies to dwellings only, as the Temporary Articles say.
+- **R3. The coverage dispositions** above (which paragraphs are `deferred` and which `out-of-scope`).
+- **R4. One contributor test edited:** see "Changes made on review", item 1.
 
 ## Checks
 
-- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **4 modules; 0 errors; 35 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
-- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-6098-tr.txt *.l4: 36 src: lines, 6 runs, 6 locators, 0 problems`.
+Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
+Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), a build described to the review as an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
+
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 52 assertions satisfied (35 in `tr-6098-tests.l4`, 17 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
+- The answers to the 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, are identical.
+- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 52 `src:` lines, 11 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before this review; the new lines are quotations above the new tests).
+  `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
+- `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
+
+## Changes made on review (2026-12-22)
+
+The changes are commits on top of the contributor's commit (`303303fd6`); `git log` on this folder lists them, and each commit message says what it changes.
+"Old" is the contributor's answer and "new" is the answer now, of the seat questions.
+
+1. *Article 344(3) from the fifth year: the answer names both readings* (Fork F1).
+   Commit subject: `tr/obligations-code-6098-2011: from the fifth year, name the two readings of Article 344(3) and give the ceiling the other reading would apply (Fork F1)`.
+   Old: a dwelling renewed on 1 March 2023, year 6, no court case, agreed 60%, CPI 70%, answered `at 5-year cycle court determines equitable rent under Article 344(3)` and nothing about a ceiling.
+   New: the same pointer, as the constructor with the reading applied, the other reading, the ceiling 25 and "above it" (TRUE).
+   A rent in foreign currency past five years still gets the plain pointer.
+   Contributor's test edited: `tr-6098-tests.l4`, the assertion for a dwelling renewed on 1 January 2025 with 5 years, agreed 40, CPI 50, expected the plain pointer; it now expects the pointer with the two readings (ceiling 50, not above it).
+   The default is still the contributor's reading; the answer adds the other reading and its ceiling.
+   New: `tr-6098-tests-review.l4` (17 assertions; 12 failed before the change, 5 passed before and after as controls), the `@desc` of the `years` input in the seat, and the answer constructor in the domain module.
+2. *`NOTES.md` and `encoding.json`.*
+   `NOTES.md` has one row for each paragraph in the coverage table, the method, the answer table, the fork register, the decisions, one `Checks` section, the limits and the open questions.
+   `encoding.json` has a `scope` that says only what is encoded, the new test module and measured counts.
+   Old `scope` said "Articles 88, 120(1)-(2)"; new: 88(2) and 120(2), because the first paragraph of each (the rate that applies when none is agreed) is not computed.
+   Commit subject: `tr/obligations-code-6098-2011: notes for the review: coverage by paragraph, fork register, answer table, decisions, checks, open questions`.
+
+## Limits
+
+- **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
+- **A rent reduction cannot be asked.** An agreed increase below 0 answers `invalid negative input`; 344(1) limits an increase from above ("geçmemek") and does not speak of a reduction.
+- **The edge of the CPI regime.** The contributor tests a renewal in 2017 only; the review's tests add 31 December 2018 and 1 January 2019, at six years since the start, so the edge is tested on both sides only in the fork branch.
+- **The label of an excessive limit** (`excessive non-compete limitation (subject to judicial reduction or invalidity under Article 445)`) says "invalidity"; Art. 445(2) in the deposit says only that the judge may limit the ban ("sınırlayabilir", TR 63).
+  The duration answer (`duration exceeds 2-year cap without special circumstances (Article 445)`) does not name the judge's power, though the other three do.
+  Neither label was changed on review.
+- **Arts. 88 and 120 take the statutory rate from the caller** and cannot be asked when no rate is agreed (coverage rows 88(1), 120(1), 120(3)).
+- **Commercial dealings.** The questions say "non-commercial contract" for interest; the Commercial Code is not deposited and the claim was not checked.
+- **Law 1567 and Art. 138** are reserved in the answers and not deposited; the encoding does not say what they allow.
+- **The `@ref` of the rent rule** reads `src:30-84`; the quotation above it is five runs (lines 30-33, 38-42, 44-46, 68-72 and 80-84), so the locator spans lines of Arts. 346 to 445 that the rule does not cite.
+
+## Deposit artefacts
+
+Recorded, not edited: a deposit stays exactly as fetched.
+
+- `tr-6098-tr.txt` line 35 is a blank line in the middle of the second sentence of Art. 344(2) ("… bir önceki kira yılının" on line 34, "tüketici fiyat endeksindeki …" on line 36).
+  `srcrefs.py` counts raw lines and leaves blank lines out of a quotation, so locators are not affected.
+- The deposit prints no paragraph numbers (see Method).
+
+## Historical source texts
+
+Companion historical provisions deposited in `../../registers/source-bundle/tr-6098-historical-tr.txt`: Law No. 7161 Arts. 56 and 69 (the CPI replaces the producer price index from 1 January 2019), Law No. 7409 Arts. 4 and 5 (Temporary Art. 1), and Law No. 7456 Arts. 23 and 30 (Temporary Art. 2).
+The coverage table has one row for each.
+
+## Open questions
+
+Questions about how the encoding is built, for someone who knows Turkish obligations law or maintains this encoding; the readings of the law are in the fork register.
+
+1. **Fork F1.** From the fifth year, does the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still bind an agreed increase when nobody asks the court?
+   Is the answer different for a roofed workplace and for a dwelling?
+2. **Exactly five years.** The encoding treats a lease with exactly five years since the start as "beş yıldan sonra yenilenen" (344(3)): the rule is `AT LEAST 5` and the contributor's test asserts it; the contributor's notes do not discuss the edge.
+3. **Foreign-currency rent after five years.** The answer is the plain pointer to the court under 344(4); does the ceiling of 344(1) or the 25% bear on an agreed figure there, and in which currency would a CPI figure be entered?
+4. **A point held.** The review found a point about a tenant's status under a transitional law; it is not encoded and nothing about it is stated here, because its text is not in the deposit.
+   It is held until the text is deposited.
+5. **Gaps marked `deferred`:** 120(3), 342(2), 342(3) and 344(2).
+   Which of them should be encoded before the encoding is used?
 
 ## Before trusting this encoding
 
-- **Pre-2019 renewals:** Renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.
-- **Before trusting this encoding:** Independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146–147), and Presidential Decree No. 32 FX lease restrictions under Law No. 1567 would be needed.
+No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+The contributor's own list of what an independent practitioner review would need, kept as written: independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Presidential Decree No. 32 FX lease restrictions under Law No. 1567.
+The Commercial Code, Arts. 146-147 and the Presidential Decree are not deposited and were not checked on review.
+
+The contributor's note on renewals, kept: renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.
