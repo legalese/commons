@@ -15,7 +15,7 @@ The deposited statute text is the contributor's, exactly as fetched; nothing und
   The deposit has no paragraph numbers; the paragraph numbers used here follow the contributor's own citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)) and the layout of the lines.
 - **Structure (the contributor's).** A domain module of nouns, one rules module, an employee seat and an employer seat that call the rules, and a tests module whose header says that every expected value is derived by hand from the deposit.
   Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
-- **How the review worked.** Read every file against the deposit; ran every module on three builds of `l4`; for each point, wrote the test from the words of the article first and kept the failing run; then made the smallest change; one commit for each point.
+- **How the review worked.** Read every file against the deposit; ran every module on three builds of `l4`; for each point, wrote the test from the words of the article first and kept the failing run; then made the smallest change, in its own commit.
   Tests added on review are in `tr-4857-tests-review.l4`; a contributor's test was edited only where its expected value or comment said the wrong thing, and each such edit is listed below.
 - **Dialect.** The target is `main` (`encoding.json`): the files read the same on `main` 1.7.119 and on the unstable builds, and use no `REFUSE`.
 
@@ -277,7 +277,7 @@ Each is checked against the deposit lines named.
   No answer changed.
   `tr-4857-tests-review.l4` pins the behaviour at 5.9, 36.33 and 5.5, 14.99 years, and 5.9 months for job security.
 - **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round.
-- **Considered in the second round and not done: a note in the answer at exactly 36 months and exactly 5 years.** The `@desc` of each input, which is where the number is entered, says how a fraction is entered and what each way gives; that is taken as enough.
+- **Considered and not done: a note in the answer at exactly 36 months and exactly 5 years.** The `@desc` of each input, which is where the number is entered, says how a fraction is entered and what each way gives; that is taken as enough.
   A note in the answer would fire for every worker who enters exactly 36 or exactly 5, including a worker with exactly three years, for whom 6 weeks is right on the words of Art. 17(2)(c) ("üç yıla kadar"), because the answer cannot tell an exact 36 from a truncated 36.33.
   It would also need a new constructor in each of two answer types (notice and leave) and edits to the contributor's tests at exactly 36 months and at exactly 5 and 15 years.
 
@@ -291,7 +291,7 @@ Each is checked against the deposit lines named.
 - **What the encoding does:** the employer-seat question takes "covered by job security" as an input, so it has no way to tell a representative from any other worker who is not covered; its `@desc` now states the default and the other reading.
   **The answer does not say which reading it applied, and there is no input yet that would let it.** Of the forks F4 to F10, only this one and F7 have answers that do not name their reading (F7 is a matter of how a number is entered; see there).
   The question lacks the fact the answer would need: whether the worker is an employer representative whom Art. 18(5) excludes.
-  An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question for Meng (see "Open questions for Meng").
+  An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question (see "Open questions").
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
 
@@ -332,7 +332,7 @@ Each is checked against the deposit lines named.
 
 ## Checks
 
-Measured on 2026-12-22 on the final tree, after the second round of review, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
+Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
 Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
 - Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 126 assertions satisfied (50 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
@@ -344,9 +344,8 @@ Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4
 
 ## Changes made on review (2026-12-22)
 
-Each change is one commit on top of the contributor's commit (`f6df42b95`), and each commit passed all three builds.
-The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` prefix left off.
-"Old" and "new" are answers of the seat questions.
+The changes are commits on top of the contributor's commit (`f6df42b95`); `git log` on this folder lists them, and each commit message gives the article, the old answer and the new one.
+"Old" is the contributor's answer and "new" is the answer now, of the seat questions.
 
 1. *Article 71 asks whether the 14-year-old is past the compulsory primary-education age, not whether school was finished.*
    The input `completed compulsory primary education` is now `past compulsory primary education age`, with a new `@desc` and a new refusal message.
@@ -354,72 +353,59 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    Old: a 14-year-old who was past the compulsory age but had not finished primary school had to be entered as FALSE and was answered `prohibited under Article 71`.
    New: that child is entered TRUE and, for light work and out of formal education, gets `permitted with limits` OF 7, 35; the refusal message now says "being past the compulsory primary-education age".
    Contributor's tests edited: the message in two assertions and one comment; their expected answers (a refusal) are unchanged.
-2. *Article 41(6) bans "fazla çalışma", which Article 41(1) puts above 45 hours; record both readings and say which one an answer applies.*
+2. *Article 41(6) bans "fazla çalışma", which Article 41(1) puts above 45 hours: both readings are recorded, and an answer says which one it applies wherever they differ* (Fork F4).
    Old: a night worker on a 40-hour contract who worked 44 hours, with consent, got `overtime prohibited for health-limited or night work (Article 41(6))`.
    New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
-   Above 45 hours on a contract of 45 or more nothing changed; on a shorter contract the first round was incomplete (item 10).
+   Above 45 hours the readings still differ on a contract shorter than 45: on a 40-hour contract at 46 hours the default bars 6 hours, and the other reading bars 1 and leaves 5 at +25%.
+   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`, on either reading.
+   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
+   On a contract of 45 hours or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
+   The other reading must still report a missing consent for the hours it does not bar (Art. 41(7)).
+   Old: night worker, 40-hour contract, no consent, other reading: 45 hours gave `employee consent required for Article 41 overtime` OF 5, 0, TRUE; 46 hours gave `overtime partly prohibited ...` OF 1, 5 with nothing about consent, so one more hour made the missing consent disappear and the answer called the 5 hours "not barred".
+   New: that constructor has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
    No contributor test edited.
 3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
    Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
    New: the same constructor OF 0, 5, TRUE (extra hours 0, overtime hours 5, consent missing).
    Contributor's test edited: the one assertion that expected the bare constructor.
-4. *Register Article 17(1) at exactly 18 months as a fork* (F6), *say how part-months and part-years of service are entered, and register it as a fork* (F7), *register Article 17(6) and employer representatives excluded by Article 18(5) as a fork* (F8), *register Article 71(5) and pre-school children in the school holidays as a fork* (F9), and *register Article 71(1) and 14-year-olds in art, culture or advertising work as a fork* (F10): five commits.
-   No answer changed.
-   The `@desc` of each affected input now states the default and the other reading, and new tests pin the default.
-5. *Test all five Article 21 figures and say what the Article 20 test with a December 2017 date really tests.*
-   Three assertions for the Article 21 constants that nothing tested; the comment above the 2017-12-29 assertion now says that the input is a filing date, not a notice date.
-   The Article 20 and 21 questions themselves are unchanged (see "Limits").
-6. *Cite Article 71(6) in the rule that applies it* (this made the `@ref` read 71(1), (4)-(6), on the belief that the school-holiday sentence was a sixth paragraph; item 8 reverses the number and keeps the quoted lines).
-   The rule for Art. 71 implemented the school-holiday cap but its `@ref` cited lines up to 219 only; it now quotes lines 220-221.
-   No answer changed.
-7. *The first NOTES rewrite* (`NOTES.md` and `encoding.json`): `NOTES.md` rewritten with one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and re-measured counts.
-   Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
-8. *Article 71 has six paragraphs and the school-holiday sentence is in the fifth: restore the contributor's `@ref` and correct our numbering* (second round, after a blind review).
-   Law 6645 Art. 38 (historical lines 61-67) changes "birinci" to "dördüncü" in the fifth paragraph, and in the consolidated text "dördüncü" occurs in that place only at line 220, so lines 218-221 are one paragraph; the paragraph added at the end (lines 222-227) is the sixth.
-   The contributor's `@ref` named paragraphs (1) and (4)-(5), which were right, and item 6 made it wrong; it reads 71(1), (4)-(5) again, with the line range extended to 221.
-   The coverage table has 53 rows (71(5) and 71(6) merged, 71(7) renumbered 71(6)), and its introduction now says which paragraph numbers the deposit's own cross-references fix.
-   No answer changed.
-9. *Fork F8: delete the phrase that Article 17(6) reaches fixed-term workers; say that the answer cannot name the reading; cite Article 17(2) for the brackets; cite Article 18(4); correct the leave `@desc`* (second round).
-   Art. 17 opens "Belirsiz süreli iş sözleşmelerinin feshinden önce" (line 11), indefinite-term contracts, and the encoding itself answers `not applicable to fixed-term contract under Article 17`, so the other reading of F8 cannot rest on a fixed-term contract; the phrase is gone from the `@desc` and from F8.
-   The notice brackets are Art. 17(2), not 17(1): Art. 17(6) calls the notice-pay paragraph the fourth, and the brackets (lines 13-22) are the second paragraph.
-   The `@ref` of the Art. 18 rule now names 18(4) and quotes lines 60-62, which the table marks as encoded.
-   The leave `@desc` said "anything above 5 up to 15 gives 20"; at 15 the answer is 26 ("Onbeş yıl (dahil)", line 185), so it now says "above 5 and under 15" and that 15 gives 26.
-   A test comment that was a remark about how the test was written is now a statement of what the encoding does.
-   No answer changed.
-10. *Article 41(6) above 45 hours: name the reading there too* (second round).
-   On a 40-hour contract the readings still differed at 46 hours (the default bars 6 hours; the other reading bars 1 and leaves 5 at +25%), but both questions returned the plain label, and the `@desc`, the tests and F4 said that above 45 the readings agree.
-   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`, on either reading.
-   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
-   Without consent the same night worker, on the other reading, gets that constructor with consent missing TRUE; the constructor first returned no word on consent (night work, 40-hour contract, no consent: 45 hours gave `employee consent required for Article 41 overtime` OF 5, 0, TRUE, and 46 hours gave the constructor with nothing about consent).
-   On a contract of 45 or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
-   Two of our tests changed their expected answer (the 46-hour default and the 46-hour other reading), four were added (50 hours on both readings, 46 hours on a 45-hour contract on both readings); no contributor test changed.
-11. *Article 41(9): record that the encoding reads the words of 41(6) the other way for miners* (second round).
+4. *Article 41(9): record that the encoding reads the words of 41(6) the other way for miners, and the weekly limit it uses* (Fork F4).
    The contributor's tests let a miner work the hours between the contract and the weekly limit (30-hour contract, 34 hours worked), which is the narrow reading of "fazla çalışma", while F4's default for night workers bars every hour above the contract.
-   Fork F4 now records this and the threshold of the 41(9) ban (45, 36 or 37.5 hours), with the words of both readings; the `works underground in mining` `@desc` says it; two tests pin the threshold (30-hour contract, 37 and 38 hours, 2025).
+   Fork F4 records this and the threshold of the 41(9) ban (45, 36 or 37.5 hours), with the words of both readings; the `works underground in mining` `@desc` says it; two tests pin the threshold (30-hour contract, 37 and 38 hours, 2025).
    No answer changed.
-12. *Fork F6: an answer at exactly 18 months that names the reading* (second round).
+5. *Fork F6: an answer at exactly 18 months that names the reading.*
    A user who reads only the answer could not tell that 18 months fits two brackets.
    Old: `indefinite-term`, 18 months, no contractual notice: `statutory notice weeks` 4.
    New: `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` OF 4, 6 and a sentence naming the other reading; with a contractual notice of 6 weeks or more the plain `statutory notice weeks` stays, because both readings give the same figure.
    Contributor's test edited: the 18-month assertion in `tr-4857-tests.l4`, expected answer only.
-13. *Fork F9: an answer for a pre-school child in the school holidays that names the reading* (second round).
+6. *Fork F9: an answer for a pre-school child in the school holidays that names the reading.*
    Old: a 4-year-old pre-school child in art with a written contract and permit, school closed: `permitted with limits` 2 10, with nothing to show that the figure depends on a reading.
    New: `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, 5, 30 and a sentence naming the other reading; in term, and for a schoolchild, the plain `permitted with limits` stays.
    Contributor's test edited: the pre-school assertion in the Art. 71 section of `tr-4857-tests.l4`, expected answer only; one of ours has the same new expectation.
-14. *Fork F10: the refusal of a 14-year-old in art work says that another reading exists* (second round).
+7. *Fork F10: the refusal of a 14-year-old in art work says that another reading exists, and that the words do not license it.*
    Old: age 14, not past the compulsory primary-education age, art with a written contract and permit: `prohibited under Article 71` with the message that states the literal rule only.
    New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only, and says that the words of Art. 71(1) do not license that reading and that it rests on purpose; the other refusals at 14 keep the plain message, because the other reading, as recorded in F10, refuses them too.
-   Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only (it failed with the new rule's message before the rule was changed: 75 satisfied, 1 failed).
-15. *Fork F7 and limits* (second round).
-   A note in the answer at exactly 36 months and 5 years was considered and not added (see F7); the `@desc`s are taken as enough.
-   Two behaviours of the contributor's rule that the second round of review noted are now in "Limits": a 14-year-old past the age with light art work and no permit gets 5 and 30, and "Bu süre" in Art. 71(4) is read as covering the art figures at 15 to 17.
-   Item 4 above said that no answer changed for F6 to F10; items 12 to 14 changed the answers for F6, F9 and F10 in this round.
+   Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only.
+8. *Register Article 17(2) at exactly 18 months* (F6), *how part-months and part-years of service are entered* (F7), *Article 17(6) and employer representatives excluded by Article 18(5)* (F8), *Article 71(5) and pre-school children in the school holidays* (F9), *and Article 71(1) and 14-year-olds in art, culture or advertising work* (F10) *as forks.*
+   The `@desc` of each affected input states the default and the other reading, and new tests pin the default.
+   The answers of F6, F9 and F10 now name the reading where the readings differ (items 5 to 7); the answers of F7 and F8 do not (see F7 and F8).
+9. *Test all five Article 21 figures and say what the Article 20 test with a December 2017 date really tests.*
+   Three assertions for the Article 21 constants that nothing tested; the comment above the 2017-12-29 assertion now says that the input is a filing date, not a notice date.
+   The Article 20 and 21 questions themselves are unchanged (see "Limits").
+10. *The Art. 71 rule cites its school-holiday sentence, and Article 71 has six paragraphs.*
+   The rule for Art. 71 implemented the school-holiday cap but its `@ref` cited lines up to 219 only; it now reads 71(1), (4)-(5) with the line range extended to 221 and quotes lines 220-221.
+   Law 6645 Art. 38 (historical lines 61-67) changes "birinci" to "dördüncü" in the fifth paragraph, and in the consolidated text "dördüncü" occurs in that place only at line 220, so lines 218-221 are one paragraph, the fifth; the paragraph added at the end (lines 222-227) is the sixth.
+   The coverage table has 53 rows (71(5) is lines 218-221, 71(6) lines 222-227), and its introduction says which paragraph numbers the deposit's own cross-references fix.
    No answer changed.
-16. *Article 41(6), other reading, above 45 hours: report a missing consent*.
-   Old: night worker, 40-hour contract, no consent, other reading: 45 hours gave `employee consent required for Article 41 overtime` OF 5, 0, TRUE; 46 hours gave `overtime partly prohibited ...` OF 1, 5 with nothing about consent, so one more hour made the missing consent disappear and the answer called the 5 hours "not barred".
-   New: that constructor has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
-   No contributor test edited.
-   The constructor still gives no free-time figure for the 5 hours (375 minutes at 45 hours); neither does `employee consent required for Article 41 overtime`; `overtime computation` does.
+11. *Fork F8: the phrase that Article 17(6) reaches fixed-term workers is gone; the notice brackets are cited as Article 17(2); the Art. 18 rule cites 18(4); the leave `@desc` is corrected.*
+   Art. 17 opens "Belirsiz süreli iş sözleşmelerinin feshinden önce" (line 11), indefinite-term contracts, and the encoding itself answers `not applicable to fixed-term contract under Article 17`, so the other reading of F8 cannot rest on a fixed-term contract; the phrase is not in the `@desc` or in F8.
+   The notice brackets are Art. 17(2), not 17(1): Art. 17(6) calls the notice-pay paragraph the fourth, and the brackets (lines 13-22) are the second paragraph.
+   The `@ref` of the Art. 18 rule names 18(4) and quotes lines 60-62, which the table marks as encoded.
+   The leave `@desc` said "anything above 5 up to 15 gives 20"; at 15 the answer is 26 ("Onbeş yıl (dahil)", line 185), so it says "above 5 and under 15" and that 15 gives 26.
+   The answer of F8 does not say which reading it applied (see F8).
+   No answer changed.
+12. *`NOTES.md` and `encoding.json`.*
+   `NOTES.md` has one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and measured counts.
+   Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
 
 ## Limits
 
@@ -430,8 +416,9 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
 - **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
 - **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
 - **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
-- **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or this review's tests cover.
+- **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or the tests added on review cover.
 - **Art. 71(4), "Bu süre" (line 216):** the text lets "this period" be raised to 8 hours a day and 40 a week for children who have completed 15; the encoding gives 8 and 40 to every 15- to 17-year-old not at school in term, in art work too, which reads "Bu süre" as covering the art figures (5 and 30) as well as 7 and 35. The words could mean the 7 and 35 only. This is the contributor's behaviour and is not registered as a fork.
+- **The answer `overtime partly prohibited ...` gives no free-time figure** for the hours it does not bar (375 minutes for 5 hours at +25%), as `employee consent required for Article 41 overtime` gives none either; `overtime computation` does.
 - **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
 
 ## Deposit artefacts
@@ -446,9 +433,9 @@ Recorded, not edited: a deposit stays exactly as fetched.
 
 Companion historical amendment provisions deposited in `../../registers/source-bundle/tr-4857-historical-tr.txt`: Laws No. 6552 Arts. 2, 4, 5 and 145; 6645 Arts. 34, 38 and 88; and 7036 Art. 11, Temporary Art. 1 and Art. 38.
 
-## Open questions for Meng
+## Open questions
 
-Questions that are Meng's to rule, not a Turkish lawyer's.
+Questions about how the encoding is built, for someone who knows Turkish labour law or maintains this encoding; the readings of the law are listed under "Before trusting this encoding".
 Every default in the fork register is the contributor's reading, kept because the deposited text does not settle the point, and every answer shape below was decided by Claude 2026-12-22, pending Meng's review.
 
 1. **Fork F8: an input for "excluded by Article 18(5)".** The employer-seat question cannot tell an excluded employer representative from any other worker who is not covered by job security, so its answer cannot name the reading it applied. An input would fix that, and would change the exported question's signature and five of the contributor's test calls.
