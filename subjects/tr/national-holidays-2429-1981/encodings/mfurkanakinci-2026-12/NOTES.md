@@ -93,23 +93,19 @@ The deposit holds only the articles it holds; the table has a row for each parag
 
 Each entry gives the reading taken, the other, and the words that license each.
 No reading is supported by a deposited court decision or regulator's text; every one is a question for a Turkish lawyer.
-F4 is named in the answers where its two readings differ: the answer says that it applied the reading that both days are named.
-No other fork is named in an answer, and F1 and F3 change nothing that an answer says.
+F4 is named in the answers where its two readings differ; no other fork is named in an answer, and F1 and F3 change nothing that an answer says.
 F5 is withdrawn: the words settle it.
-The contributor (a faculty member in IT law at Boğaziçi University, by their own account) gave a view on F1, F3 and F4 in a comment on pull request #126 on 2026-12-22; it concerns the points they reviewed only.
-Where an entry says "on the contributor's advice", that is all that supports the reading, and we have read none of the decisions or calendars they cite.
+The contributor gave a view on F1, F3 and F4 in their comment on pull request #126, 2026-12-22.
+An entry that says "on the contributor's advice" rests on that advice; we have read none of the decisions or calendars it cites.
 
 - **F1. Whom the bridge Saturday binds.**
-  Taken (decided by Claude 2026-12-22, pending Meng's review): reading B, offices only, on the contributor's advice below.
-  The answers say only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); none says that private workplaces must close on it or that they need not.
+  Taken (decided by Claude 2026-12-22, pending Meng's review): reading B, offices only, on the contributor's advice, citing Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653; decisions not read by us.
+  The contributor says that a bridge Saturday is not an additional *genel tatil* for private-sector holiday pay, and that mandatory closure of private workplaces applies only to 29 October (Article 2(D), fourth sentence).
+  The answers say only that the Saturday is a holiday of the Act ("Saturday bridge holiday ..."); none says that private workplaces must close on it or that they need not, and the answer for 29 October carries "private workplaces must close" in its name.
+  No answer text changed: the deposited words name private workplaces only for 29 October (line 30) and say nothing of them for the Saturday of lines 26-27, so an answer that said that private workplaces need not close would say more than the deposit.
   Reading A, a holiday for everyone: "Cuma günü akşamı sona erdiğinde müteakip Cumartesi gününün tamamı tatil yapılır" (lines 26-27) has no subject, says "tamamı" (the whole of it) and speaks of the days "belirtilen" in the Law, which are all of Articles 1 and 2.
   Reading B, offices only: the paragraph divides its duties by sentence; the first makes "resmi daire ve kuruluşlar" close (lines 24-25) and the last says "29 Ekim günü özel işyerlerinin kapanması zorunludur" (line 30), naming private workplaces for 29 October alone.
-  The answer for 29 October carries "private workplaces must close" in its name; no other answer says who must close.
-  On the contributor's advice (their comment on pull request #126, 2026-12-22), citing Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653: a bridge Saturday after a Friday holiday end is not treated as an additional *genel tatil* for private-sector holiday-pay calculation, and mandatory closure of private workplaces applies only to 29 October (Article 2(D), fourth sentence).
-  We have not read that decision.
-  No answer text changed.
-  The deposited words name private workplaces only for 29 October (line 30) and say nothing of them for the Saturday of lines 26-27, so an answer that said that private workplaces need not close on a bridge Saturday would say more than the deposit.
-  Reading A stays in this register, and open question Q1 stays open.
+  Question for the contributor: does any decision say whether a private workplace must close on the bridge Saturday?
 - **F2. Whether the Saturday rule reaches the Bayram days: considered on 2026-12-22 and not kept as a fork.**
   The shorter list of the second sentence of 2(D) ("Ulusal Bayram ve genel tatil günleri", line 26) against the longer list of lines 24-25 could be read to leave out the religious holidays, but lines 12-13 say that the religious holidays are "genel tatil günleridir", so the Saturday rule reaches them; the same argument would also have removed 23 April, 19 May and 30 August.
 - **F3. How the 3.5 and 4.5 days are counted.**
@@ -117,24 +113,25 @@ Where an entry says "on the contributor's advice", that is all that supports the
   The words: "Arefe günü saat 13.00'ten itibaren 3,5 gündür" (line 20) and "... 4,5 gündür" (line 21).
   The other reading counts the hours from 13:00 on the eve: 3.5 days is 84 hours and 4.5 days is 108, so a holiday starting on an afternoon ends in the early hours of a later day, not on an evening, and "Friday evening" would hardly ever be its end.
   The effect on the answer is the Saturday after a Bayram only.
-  On the contributor's advice (their comment on pull request #126, 2026-12-22), citing official holiday calendars without naming one: the 84/108-hour reading is not used in Turkish practice, and the calendars apply a half-day eve from 13:00 followed by 3 or 4 full calendar days.
-  We have read no calendar for this encoding.
-  The reading taken is that one, since the caller marks the eve and then the full days, so no answer changed.
+  The reading taken already is the contributor's, on their advice, citing official holiday calendars, none named; calendars not read by us.
+  The contributor says that the 84/108-hour reading is not used in Turkish practice and that the calendars apply a half-day eve from 13:00 followed by 3 or 4 full calendar days.
+  No answer changed.
+  Question for the contributor: which calendar shows that?
 - **F4. Which answer where two named days meet.**
-  The deposit is silent: nothing in lines 4-42 gives a priority between two named days that fall on one date (checked on 2026-12-22 by reading those lines and searching them for "öncelik", "üstün" and "önce").
-  Taken (decided by Claude 2026-12-22, pending Meng's review): both days are named, and the answer says that it applied that reading.
+  The deposit states no priority between two named days that fall on one date (lines 4-42, read and searched for "öncelik", "üstün" and "önce" on 2026-12-22).
+  Taken (decided by Claude 2026-12-22, pending Meng's review): both days are named, and the answer says which reading it applied, on the contributor's advice below.
   A Bayram's full day on 23 April, 19 May, 30 August, 1 January, 1 May (from 27 April 2009), 15 July (from 29 October 2016) or 28 October answers `Religious public holiday full day (Article 2(B))` with the other day named in its overlapping fixed holiday note, followed by "both days are named: Articles 1 and 2 make each of them a holiday and state no priority between them (reading applied: both designations apply; the other reading names only one of the days)".
   A Bayram's full day or eve on 29 October answers `National Holiday (Republic Day, private workplaces must close) that is also a day of a Bayram (Articles 1 and 2(B))`: 1.5 days, the Bayram's name and length, whether the date is its eve or a full day, and the same note.
   A Bayram's eve on one of the other named days, 28 October included, answers `Religious public holiday eve half-day from 13:00 (Article 2(B)) on a day that Articles 1-2 also name`: the Bayram's name and length, the other day, and the same note; on a Sunday the note adds that the day is the weekly rest day, as the other Sunday eves do (R5).
   The answer on a date that no other day names, and the answer for 29 October with no Bayram, are unchanged: `tr-2429-tests.l4` line 12 still asserts the National Holiday with its one field, and line 28, the only contributor assertion that changes, asserts the new note for a Bayram's full day on 28 October.
   The other reading names one day only.
-  This encoding returned it until 2026-12-22, and `tr-2429-tests.l4` line 28 asserted it for 28 October.
-  On 28 October a Bayram's full day governed and its note said "overlaps 28 October Republic Day eve (full religious holiday day governs)"; a Bayram's eve on 28 October was answered as the National Holiday eve; on 29 October the National Holiday governed without naming a Bayram; on the six fixed days above a Bayram's full day governed and its note was empty; a Bayram's eve on a fixed day was answered as that day.
+  It was this encoding's reading until 2026-12-22, and `tr-2429-tests.l4` line 28 asserted it for 28 October.
+  Under it, a Bayram's full day governed on 28 October (its note said "overlaps 28 October Republic Day eve (full religious holiday day governs)") and on the six fixed days above (its note was empty); a Bayram's eve was answered as the 28 October eve or as the fixed day; and 29 October was the National Holiday without naming a Bayram.
   Evaluated on 2026-12-22 on main with the status `Kurban Bayramı full day` for 23 April, 19 May, 30 August, 1 January, 1 May and 15 July 2024: each answer was `Religious public holiday full day (Article 2(B))` for Kurban Bayramı, 4.5, with the empty note.
-  No input or answer carries the other reading now (assumed, not ruled: an input for it would change the exported signature, and no decision has been read).
-  The words: Article 1, "Bayram 28 Ekim günü saat 13.00'ten itibaren başlar ve 29 Ekim günü devam eder" (lines 7-8), and Article 2(B) (lines 20-21), with line 12-13, which makes each of the listed days a general holiday.
-  On the contributor's advice (their comment on pull request #126, 2026-12-22): real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), the statute states no priority between named holidays, so a single label is "purely a modeling choice", and both designations legally co-exist.
-  We have read no calendar or decision for this; that the deposit states no priority is our own check of lines 4-42.
+  No input or answer carries the other reading (decided by Claude 2026-12-22, pending Meng's review: an input for it would change the exported signature).
+  The words: Article 1, "Bayram 28 Ekim günü saat 13.00'ten itibaren başlar ve 29 Ekim günü devam eder" (lines 7-8), and Article 2(B) (lines 20-21), with lines 12-13, which make each of the listed days a general holiday.
+  On the contributor's advice, no source cited; calendars and decisions not read by us: real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), the statute states no priority, a single label is "purely a modeling choice", and both designations legally co-exist.
+  Question for the contributor: where two designations fall on one day, is that day counted as one holiday or as two?
 - **F5. A Saturday that is a Bayram eve and also follows a Friday holiday end: settled by the words on 2026-12-22, no longer a fork.**
   Line 27, "müteakip Cumartesi gününün tamamı tatil yapılır" (the whole of the following Saturday is made a holiday), makes the whole Saturday a holiday, so the answer is the Saturday bridge holiday and not the eve's half day from 13:00.
   The contributor's order gave the eve answer; the arm for a Saturday after a named Friday now comes before the eve arms.
@@ -216,18 +213,19 @@ That comparison was not repeated for the 42 assertions added after them (28 of e
 ## Open questions for a Turkish lawyer
 
 - **Q1.** F1: does the whole Saturday after a Friday holiday bind private workplaces, or only the offices of the first sentence?
-  The contributor says only the offices, citing a decision we have not read.
+  The contributor says only the offices, citing Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653; decision not read by us.
 - **Q2.** Withdrawn: the words settle F2 (see the fork register).
 - **Q3.** F3: how are the 3.5 and 4.5 days counted, and so on which evening does a Bayram end?
-  The contributor says that the calendars count a half-day eve from 13:00 and then 3 or 4 full calendar days.
+  The contributor says that the calendars count a half-day eve from 13:00 and then 3 or 4 full calendar days; no calendar named.
 - **Q4.** Article 2(D), third sentence: which bodies are "mahiyetleri itibariyle sürekli görev yapması gereken kuruluşlar", and what do their special laws provide? None of them is deposited.
 - **Q5.** Article 3(A) has the weekly rest start on Saturday "en geç saat 13.00'ten itibaren" (at the latest from 13:00), and Article 3(B) saves the weekly rest provisions of Laws No. 394, 657, 926 and 1475 and of other laws (lines 37-39). The answer for an ordinary Saturday says that the rest begins at 13:00 at the latest and that the saving is not applied. Which persons or workplaces do the saved laws govern, and does 3(A) give them a different Saturday? Their texts are not deposited, so the encoding cannot ask for that fact as an input.
-  The contributor's comment on pull request #126 (2026-12-22) also gives its own account of what the Labour Law (No. 4857) and the Civil Servants Law (No. 657) provide for the weekly rest; neither is deposited and we have not read either, so the account is not restated here, and nothing is built on it.
+  The contributor's comment on pull request #126, 2026-12-22, also covers the weekly rest provisions of Laws No. 4857 and 657; neither is deposited and we have read neither, so it is not restated here and nothing is built on it.
 - **Q6.** The deposited Article 2(A)1 and 2(D) carry the note "(Değişik: 20/4/1983 - 2818/1 md.)" (lines 15 and 24), and the Law was accepted on 1981-03-17 (line 2). The text before the amendments is not deposited, and the encoding answers every date by the present text, so a date before the Law or before 20 April 1983, 1 January 1970 for one, is answered as if it applied. Is a lower date needed?
-  The contributor says that dates before 1981 are outside the Law's temporal scope and that the current wording of 23 April comes from the amendment of 20 April 1983, which lines 15 and 24 note; what a date before the Law, or before that amendment, should be answered is open work, and nothing is built.
+  The contributor says that dates before 1981 are outside the Law's temporal scope and that the current wording of 23 April comes from the amendment of 20 April 1983, which lines 15 and 24 note.
+  What a date before the Law, or before that amendment, should be answered is open work; nothing is built.
 - **Q7.** Article 3(C) says "Yemek, içmek, giyinmek gibi zaruri ihtiyaçların giderilmesi için alışveriş yapılan dükkan ve mağazalar" ("gibi": such as). The input reads the class as "essential food, drink, or clothing retail shop". Does the class reach other shops where an essential need is met?
 - **Q8.** How the Labour Law (No. 4857) and other laws treat work on these days for employees is not in the deposit and not checked.
-  The contributor's comment on pull request #126 (2026-12-22) also gives an account of how the Labour Law treats work on a full holiday; that law is not deposited, and the account is not restated here.
+  The contributor's comment on pull request #126, 2026-12-22, also covers the Labour Law's treatment of work on a full holiday; that law is not deposited and it is not restated here.
 - **Q9.** Withdrawn: the words settle F5 (see the fork register).
 
 ## Deposit artefacts
@@ -312,21 +310,20 @@ The old answer is what the contributor's encoding returned, the new is what it r
   We changed the rule and not the description: for any date that is not a Saturday, the input TRUE is now answered as an invalid claim before any holiday arm, and nine assertions in `tr-2429-tests-review.l4` (six that failed before the change, three that guard the answers that stay and that repeat assertions elsewhere in the folder) record it.
   Five more assertions in the same section, which passed when they were added, give the input TRUE on a Friday, on a Bayram eve and on a Kurban full day that are not Saturdays, and on two Saturdays that Articles 1-2 name (1 January 2022 and 29 October 2022).
 - **Fork F1: whom the bridge Saturday binds.**
-  Their comment on pull request #126 (2026-12-22) cites Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653 for the reading that a bridge Saturday is not an additional *genel tatil* for private-sector holiday pay, and says that mandatory closure of private workplaces applies only to 29 October.
-  We took reading B, offices only, as the reading in the fork register; no answer, test or description changed, because the deposited words name private workplaces only for 29 October.
-  We have not read the decision (F1, Q1).
+  Their comment on pull request #126, 2026-12-22, cites Yargıtay 9. HD, 23.10.2003, E. 2003/17723, K. 2003/17653 for reading B (offices only) and says that mandatory closure of private workplaces applies only to 29 October.
+  We took reading B in the fork register and changed no answer, test or description; decision not read by us (F1, Q1).
 - **Fork F3: 3.5 and 4.5 days against 84 and 108 hours.**
-  Their comment on pull request #126 (2026-12-22) says that the 84/108-hour reading is not used in practice and that the official calendars apply a half-day eve from 13:00 and then 3 or 4 full calendar days.
-  The reading the encoding takes was already that one, so we recorded their account in F3 and Q3 and changed nothing else; we have read no calendar.
+  Their comment on pull request #126, 2026-12-22, says that the 84/108-hour reading is not used in practice and that the official calendars apply a half-day eve from 13:00 and then 3 or 4 full calendar days.
+  The reading the encoding takes was already that one; we recorded it in F3 and Q3 and changed nothing else.
 - **Fork F4: two named days on one date.**
-  Their comment on pull request #126 (2026-12-22) says that real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), that the statute states no priority between named holidays and that both designations legally co-exist.
+  Their comment on pull request #126, 2026-12-22, says that real overlaps occur (23 April 2023 overlapped Ramazan Bayramı), that the statute states no priority between named holidays and that both designations legally co-exist.
   We changed the default from the one-day reading to both days named: the answers for a Bayram on 23 April, 19 May, 30 August, 1 January, 1 May, 15 July, 28 October and 29 October name both days and say which reading they applied, and 14 assertions in `tr-2429-tests-review.l4` record it.
   One contributor assertion changed, `tr-2429-tests.l4` line 28 (a Bayram's full day on 28 October: its note); line 12, the answer for 29 October with no Bayram, did not.
   The one-day reading stays in F4, carried by no input or answer.
-- **Dates before 1981 and before 1983 (their point 6(b)).**
-  Recorded under Q6; nothing changed.
-- **The weekly rest and holiday pay under other laws (their points 1 and 5).**
-  Recorded under Q5 and Q8, without restating what they say of those laws, which are not deposited and which we have not read; nothing changed.
+- **Dates before 1981 and before 1983.**
+  Their comment on pull request #126, 2026-12-22, point 6(b): recorded under Q6; nothing changed.
+- **The weekly rest and holiday pay under other laws.**
+  Their comment on pull request #126, 2026-12-22, points 1 and 5: recorded under Q5 and Q8 without restating what they say of those laws, which are not deposited and which we have not read; nothing changed.
 
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
