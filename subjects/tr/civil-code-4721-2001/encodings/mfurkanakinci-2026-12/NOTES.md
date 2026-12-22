@@ -231,7 +231,7 @@ Commit subjects all begin `tr/civil-code-4721-2001: `.
 4. **`name the two readings of whether the old one-eighth of brothers and sisters passed to their children (Article 506(3) as first enacted)`.**
    Old: a death on 9 May 2007 with both parents dead and only nieces or nephews gave "computed estate shares" 0, 1, 0, 0, 0, 1.
    New: "answer depends on how Article 506(3) as first enacted reaches nieces and nephews": the same figures as the reading applied, and 0, 1, 0, 0.125, 0.125, 0.875 as the other reading.
-   The contributor's four tests with nieces or nephews before 10 May 2007 (lines 21, 23, 25, 28 of `tr-4721-tests.l4`) have their expected value inside the new constructor, the contributor's answer unchanged.
+   The contributor's four tests with nieces or nephews before 10 May 2007 in `tr-4721-tests.l4` (the children of a dead brother only, both parents dead; the mixed family, both parents dead; the mixed family with a spouse and a living parent; the children of a dead brother only, with a living parent; all on 9 May 2007) have their expected value inside the new constructor, the contributor's answer unchanged.
 5. **The notes commit.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
 
 ### Round 2 (after a blind review of the five commits above)
@@ -250,6 +250,11 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Old: the rows for Article 505 as first enacted (historical lines 5-9) and for Law 5650 Arts. 1 and 3 said `encoded`, but no `@ref` reached those lines: the three `@ref`s into the historical file reached only line 14, and Art. 2 of Law 5650 was named in one `@ref` without its lines.
    New: `Law 5650 effective date` has `@ref Law No. 5650 Arts. 1-3 (src:tr-4721-historical-tr:24-35)` with the twelve lines quoted, and the `@ref` of `Articles 495-507: compute inheritance and reserved shares under one reading of Article 506(3)` reaches `src:tr-4721-historical-tr:5-9`.
    `srcrefs.py check --strict` passes (64 `src:` lines, 9 runs, 10 locators); checked with two deliberate mutations (a changed letter in a quotation, and a range one line short) that both are reported.
+9. **`name the contributor's tests by their facts, not by line numbers`.**
+   Old: this note and seven comments in `tr-4721-tests-review.l4` cited the contributor's tests by the line numbers of the contributor's commit; the comment line added to the file on review moved the four fork tests to lines 22, 24, 26 and 29 and the third Article 560 test to 48.
+   One comment said that a test "is the same shape" under a number that belongs to another test (one living parent with a spouse), where the same case is the test of brothers and sisters only with both parents dead.
+   New: each is named by what it tests.
+   Where this note cites lines of the deposit (`src:N`), they are lines of a file that does not change.
 
 ## Open questions for a Turkish lawyer
 
