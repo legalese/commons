@@ -1,30 +1,190 @@
 # NOTES — Turkish Labor Law (Law No. 4857 / 4857 sayılı İş Kanunu)
 
+## About this review (2026-12-22)
+
+The contributor `mfurkanakinci` made this encoding.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
+Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
+The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
+
+## Method
+
+- **Sources.** The contributor deposited the consolidated text of ten articles of Law No. 4857 from Mevzuat Bilgi Sistemi (`../../registers/source-bundle/tr-4857-tr.txt`) and a companion extract of three amending laws, Laws No. 6552, 6645 and 7036 (`tr-4857-historical-tr.txt`).
+  Line numbers (`src:N`) in this file and in the L4 are lines of those files.
+  The deposit has no paragraph numbers; the paragraph numbers used here follow the contributor's own citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)) and the layout of the lines.
+- **Structure (the contributor's).** A domain module of nouns, one rules module, an employee seat and an employer seat that call the rules, and a tests module whose header says that every expected value is derived by hand from the deposit.
+  Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
+- **How the review worked.** Read every file against the deposit; ran every module on three builds of `l4`; for each point, wrote the test from the words of the article first and kept the failing run; then made the smallest change, in its own commit.
+  Tests added on review are in `tr-4857-tests-review.l4`; a contributor's test was edited only where its expected value or comment said the wrong thing, and each such edit is listed below.
+- **Dialect.** The target is `main` (`encoding.json`): the files read the same on `main` 1.7.119 and on the unstable builds, and use no `REFUSE`.
+
 ## Scope
 
-This encoding covers the core individual-employment protections of **Law No. 4857** (*İş Kanunu*, enacted 2003-05-22, Official Gazette No. 25134 of 2003-06-10) from the deposited Mevzuat Bilgi Sistemi extract (`../../registers/source-bundle/tr-4857-tr.txt`): probation limits (Art. 15), statutory notice periods and bad-faith indemnity (Art. 17), job security eligibility (Art. 18), reemployment challenge procedure and financial consequences (Arts. 20–21), weekly overtime / extra hours / underground mining overtime (Arts. 41–43), minimum annual paid leave (Art. 53), and child/young worker age and hour limits (Art. 71).
+**Encoded:** the paragraphs that the coverage table below marks `encoded`.
+That is Article 15(1) and the first sentence of 15(2) (probation); Article 17(1)-(3) and (6) (notice brackets, contractual increase, and the three-times indemnity with a flag for the payment of 17(4)); Article 18(1) and (5), and 18(4) as the meaning of two inputs (job security); Article 20(1) (which procedure and which date regime); Article 21(1), (3) and (6) as constants; Article 41(1)-(4) and (6)-(10) (overtime and extra hours, consent, the 270-hour limit, underground mining) with Articles 42 and 43 as the reason for overtime; Article 53(1) and (3)-(5) (annual leave); Article 71(1) and (4)-(5) (child and young worker limits).
+No money is computed: no rule takes a wage.
 
-Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surviving Article 14 of Law No. 1475 via Article 120), summary dismissal grounds (Arts. 24–25), collective redundancy (Art. 29), subcontracting (Art. 2), and ministerial secondary regulations.
+**Not encoded:** every other paragraph of those ten articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; severance pay (*kıdem tazminatı*, which remains governed by surviving Article 14 of Law No. 1475 via Article 120); summary dismissal grounds (Arts. 24-25); collective redundancy (Art. 29); subcontracting (Art. 2); and the regulations that Articles 41 and 71 refer to, which are not deposited.
 
 ## Seats
 
-1. **Employee (*işçi*) — primary required seat (`tr-4857-seat.l4`):** answers probation validity, statutory notice weeks, job security eligibility, reemployment challenge deadlines, annual paid leave minimums, overtime/extra-hours breakdown, and child/young worker hour limits.
-2. **Employer (*işveren*) — secondary seat (`tr-4857-seat-employer.l4`):** answers bad-faith termination indemnity exposure under Art. 17(6) and statutory financial obligations upon invalid dismissal under Art. 21, sharing `tr-4857-rules.l4` so the two seats cannot diverge.
+1. **Employee (*işçi*) — primary required seat (`tr-4857-seat.l4`):** answers probation validity, statutory notice weeks, job security eligibility, reemployment challenge procedure, annual paid leave minimums, overtime and extra hours (two questions, see Fork F4), and child and young worker hour limits.
+2. **Employer (*işveren*) — secondary seat (`tr-4857-seat-employer.l4`):** answers bad-faith termination indemnity exposure under Art. 17(6) and the statutory figures after an invalid dismissal under Art. 21, sharing `tr-4857-rules.l4` so the two seats cannot diverge.
 
 ## Provision Coverage Table
 
-| Provision | Turkish Heading | Disposition | Notes |
+One row for each paragraph (*fıkra*) of each deposited article, 53 rows in all.
+The deposit prints no paragraph numbers.
+Its own cross-references fix some of them: the fourth paragraph of Art. 17 ("dördüncü fıkra", line 32); the first, third and fourth of Art. 20 (the amendment notes at lines 70, 82 and 85); the second and third of Art. 21 (lines 100-101 and 113-114); the eighth, ninth and tenth of Art. 41 (Law 6552 Art. 4 adds two paragraphs after the eighth, and its Art. 145(a) names the tenth: `tr-4857-historical-tr.txt` lines 12-13 and 31-33); the fourth of Art. 53 (Law 6552 Art. 5, historical lines 23-28); and the first, third, fourth and fifth of Art. 71, with the paragraph added at its end as the sixth (Law 6645 Art. 38, historical lines 61-67).
+The other numbers are counted from the layout of the lines and agree with the contributor's citations (17(6), 41(6)-(10), 53(4)-(5), 71(4)-(5)); the `Lines` column says which lines each row means, so a reader can check a break that was counted and not cross-referenced.
+Dispositions: `encoded` (a rule or an input carries it), `inert` (quoted or noted but nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
+Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
+
+### Art. 15 — Deneme süreli iş sözleşmesi
+
+| Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Art. 15 | Deneme süreli iş sözleşmesi | encoded | 2-month cap (4 months by collective agreement); notice-free termination during probation |
-| Art. 17 | Süreli fesih | encoded | 2/4/6/8-week notice brackets; contractual increase; 3× bad-faith indemnity (Art. 17(6)) |
-| Art. 18 | Feshin geçerli sebebe dayandırılması | encoded | 30+ workers, 6-month tenure, indefinite contract, senior representative exclusion, post-2014-09-11 underground waiver |
-| Art. 20(1) | Fesih bildirimine itiraz ve usulü | encoded | Vintage split: pre-2018 direct court filing vs post-2018-01-01 (Law No. 7036) mandatory 1-month mediation + 2-week suit |
-| Art. 21(1),(3),(6) | Geçersiz sebeple yapılan feshin sonuçları | encoded | 10-business-day employee application; 1-month reinstatement or 4–8 months indemnity + up to 4 months idle-time wages |
-| Art. 41 | Fazla çalışma ücreti | encoded | 45h threshold (+50% / 90 min), contracted<45h extra hours (+25% / 75 min), consent, 270h/year cap, post-2014-09-11 underground mining ban & 37.5h / +100% rule |
-| Art. 42 | Zorunlu nedenlerle fazla çalışma | encoded | Permissible overtime reason including underground mining |
-| Art. 43 | Olağanüstü hallerde fazla çalışma | encoded | Permissible overtime reason including underground mining |
-| Art. 53 | Yıllık ücretli izin hakkı ve izin süreleri | encoded | 14/20/26-day brackets, seasonal exclusion, age <=18 / >=50 floor of 20 days, post-2014-09-11 underground +4 days, Fork F2 explicit |
-| Art. 71 | Çalıştırma yaşı ve çocukları çalıştırma yasağı | encoded | <14 art/culture/advertising permit, age 14 primary-school light work (7h/35h), age 15–17 (8h/40h), school-term cap (2h/10h) |
+| 15(1) | 6 | encoded | Probation clause of at most 2 months, up to 4 months by collective agreement (`Article 15: assess probation period`). |
+| 15(2) | 7 | encoded (first sentence); out-of-scope (second) | First sentence: no notice during probation; used as the `in valid probation` input of the Art. 17 question. The "tazminatsız" (without indemnity) half has no output, because the encoding has no indemnity amounts. Second sentence: the worker keeps pay and other rights for the days worked; no wage is computed. |
+
+### Art. 17 — Süreli fesih
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 17(1) | 11-12 | encoded | Notice before ending an indefinite-term contract. A fixed-term contract answers `not applicable to fixed-term contract under Article 17`. |
+| 17(2) | 13-22 | encoded | Brackets (a)-(d): 2, 4, 6 and 8 weeks. Forks F6 (exactly 18 months) and F7 (part-months). |
+| 17(3) | 23 | encoded | The brackets are minima; a longer contractual period applies; a shorter one is overridden. Fork F3. |
+| 17(4) | 24-25 | deferred | The party who gives no notice owes the pay for the notice period. Cited under the notice-weeks rule but not computed, because the encoding takes no wage; the Art. 17(6) answer carries a flag (`additional notice pay`) that points to it. |
+| 17(5) | 26 | deferred | The employer may end the contract by paying the notice-period pay in advance. No rule; it appears only in the words of the employer seat's `notice requirement violated` input ("notice or pay in lieu"). |
+| 17(6) | 27-33 | encoded (sentences 2 and 3); out-of-scope (sentence 1) | Sentences 2 and 3: three times the notice pay for abusive termination of a worker outside Arts. 18-21, and the extra payment of paragraph 4 if notice was not given (the multiplier 3 and a flag). Fork F8. Sentence 1 (failing to give notice, or paying in advance, does not stop Arts. 18-21 applying): nothing to compute, because the encoding answers each article separately. |
+| 17(7) | 34-37 | out-of-scope | What counts as pay for notice pay and indemnities (money and benefits beyond the Art. 32(1) wage). Art. 32 is not deposited and the encoding takes no wage. |
+
+### Art. 18 — Feshin geçerli sebebe dayandırılması
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 18(1) | 41-45 | encoded | Coverage test: 30 or more workers, at least 6 months of seniority, an indefinite-term contract; no seniority needed for underground work from 2014-09-11 (Law 6552 Art. 2). Coverage means the employer must rely on a valid reason; whether a given reason is valid is not decided. |
+| 18(2) | 46 | out-of-scope | Periods under Art. 66 count towards the 6 months. Art. 66 is not deposited; the months input is asked as a total. |
+| 18(3) | 47-59 | deferred | The six reasons that never justify dismissal (union membership and activity, union representation, complaints against the employer, race and similar grounds, absence during the Art. 74 periods, short absence through illness or accident). Operative and encodable one leaf for each reason; no rule, because the encoding has no input for the reason given. |
+| 18(4) | 60-62 | encoded | As the meaning of two inputs: the service length is the total with the employer, and the worker count is the total across the employer's workplaces in the same line of business (the `@desc`s of `tenure months` and `workplace employee count` say so). The encoding does not compute either total. |
+| 18(5) | 63-66 | encoded | Two kinds of employer representative are excluded: the manager of the whole enterprise and the deputy, and the manager of the whole workplace who can hire and dismiss. Fork F8. |
+
+### Art. 20 — Fesih bildirimine itiraz ve usulü
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 20(1) | 70-79 | encoded | Which procedure applies, by filing date: from 2018-01-01 mediation first, then a suit within 2 weeks of the final report; the 2-week mediation window after a dismissal for skipping mediation. The question takes no notice date and returns a label, not a deadline. The pre-2018 answer has no source in the deposit (see "Limits"). |
+| 20(2) | 80-81 | out-of-scope | Burden of proof: the employer proves the valid reason, the worker any other reason they allege. A rule for the court on who proves what; no input or answer of the encoding concerns evidence. |
+| 20(3) | 82-84 | out-of-scope | The case is decided urgently; appeal rules. Court procedure. |
+| 20(4) | 85-86 | inert | Annulled by Constitutional Court decision 19/10/2005 (E.:2003/66, K.:2005/72); no text remains. |
+
+### Art. 21 — Geçersiz sebeple yapılan feshin sonuçları
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 21(1) | 90-94 | encoded | Reinstate within 1 month; otherwise an indemnity of at least 4 and at most 8 months of pay. Returned as constants (the question takes no facts). |
+| 21(2) | 95-96 | out-of-scope | The court or arbitrator fixes the indemnity amount when the worker is not reinstated. A judgment left to someone else; the encoding returns the range of 21(1). |
+| 21(3) | 97-98 | encoded | Pay and other rights for the time not worked until the decision becomes final, up to 4 months. A constant. |
+| 21(4) | 99-101 | out-of-scope | The court or arbitrator states the indemnity and the 21(3) pay in money, on the pay at the date of the suit. Needs a wage; the encoding takes none. |
+| 21(5) | 102-105 | out-of-scope | Advance notice pay and severance pay are set off against the payment; notice pay not given is paid separately. Needs money amounts, and severance pay is out of scope. |
+| 21(6) | 106-109 | encoded | The worker must apply to the employer within 10 working days of service of the final decision, or the dismissal stands. The 10 is a constant; the consequence of missing it is not computed. |
+| 21(7) | 110-118 | deferred | If the parties agree in mediation to reinstate, the agreement must fix the start date, the pay of 21(3) and the indemnity of 21(2); otherwise there is no agreement; if the worker does not start on the date, the dismissal becomes valid. Operative, but needs mediation facts the encoding does not take. |
+| 21(8) | 119-120 | inert | Paragraphs 1 to 3 cannot be changed by contract. The encoding returns their figures as constants and takes no contract terms, so there is nothing to compute. |
+
+### Art. 41 — Fazla çalışma ücreti
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 41(1) | 124-129 | encoded (sentences 1 and 2); out-of-scope (sentence 3) | Overtime ("fazla çalışma") is work above 45 hours a week. Sentence 3 (under the Art. 63 equalisation system a week above 45 is not overtime if the average does not exceed the normal week): Art. 63 is not deposited; the question takes the hours worked "without equalization". |
+| 41(2) | 130-131 | encoded | +50% for each hour above 45, carried as the label `overtime hours (1.50x)`; no pay amount is computed. |
+| 41(3) | 132-136 | encoded | Hours between a contract shorter than 45 and 45 are "fazla sürelerle çalışma", +25% (`extra hours (1.25x)`). |
+| 41(4) | 137-139 | encoded | Free time instead of pay: 1 hour 30 minutes for each overtime hour, 1 hour 15 minutes for each extra hour (`total free time minutes`). |
+| 41(5) | 140-141 | deferred | The worker uses the free time within six months, in working time, without pay deduction. No rule: the questions take no dates for the free time. |
+| 41(6) | 142-143 | encoded | No overtime in health-limited work (Art. 63) and night work (Art. 69). Fork F4. |
+| 41(7) | 144 | encoded | The worker's consent is required. Fork F5. |
+| 41(8) | 145 | encoded | The 270-hour annual limit (the flag `within 270-hour annual cap`). |
+| 41(9) | 146-147 | encoded | No overtime for underground mining outside Arts. 42 and 43, from 2014-09-11 (Law 6552 Art. 4). |
+| 41(10) | 148-151 | encoded | Underground mining under Arts. 42 and 43: at least +100% above the weekly threshold, 36 hours from 2015-01-01 and 37.5 hours from 2015-04-23 (Law 6552 Art. 145(a), Law 6645 Art. 34). |
+| 41(11) | 153-154 | out-of-scope | How overtime and extra hours are applied is shown in a regulation. Not deposited; it may bear on Fork F4. |
+
+### Art. 42 — Zorunlu nedenlerle fazla çalışma
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 42(1) | 158-162 | encoded | Overtime for breakdown, urgent work or force majeure is taken as a reason (`compulsory reasons (Article 42)`); the answer notes that adequate rest is required but computes no rest. |
+| 42(2) | 163-164 | encoded | Art. 41(1)-(3) apply to the pay for such overtime; the answer applies the hour classification of those paragraphs. |
+
+### Art. 43 — Olağanüstü hallerde fazla çalışma
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 43(1) | 168-171 | encoded | Overtime during mobilisation is taken as a reason (`extraordinary circumstances (Article 43)`); the answer notes that the decree of the President is a prerequisite. What the decree may set is not computed. |
+| 43(2) | 172-173 | encoded | Art. 41(1)-(3) apply to the pay; as for Art. 42(2). |
+
+### Art. 53 — Yıllık ücretli izin hakkı ve izin süreleri
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 53(1) | 177-178 | encoded | At least one year of service, probation included, gives the right (`not yet eligible: less than one year of service`). Fork F7 on part-years. |
+| 53(2) | 179 | inert | The right to annual leave cannot be waived. The question returns the minimum entitlement and takes no waiver. |
+| 53(3) | 180-181 | encoded | Seasonal or campaign work under one year is excluded. |
+| 53(4) | 182-187 | encoded | 14, 20 and 26 days by length of service; +4 days for underground work from 2014-09-11. Forks F2 and F7. |
+| 53(5) | 188-189 | encoded | At least 20 days for workers aged 18 or under and 50 or over. Forks F1 and F2. |
+| 53(6) | 190 | inert | Contracts may increase the leave. The answer is already a minimum (`minimum annual paid leave days`) and the question takes no contract term. |
+
+### Art. 71 — Çalıştırma yaşı ve çocukları çalıştırma yasağı
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 71(1) | 194-202 | encoded | Under 15 prohibited; at 14 or over and past the compulsory primary-education age, light work; under 14, art, culture and advertising with a written contract and a permit for each activity. Forks F10; the age test was corrected on review (Finding 1). |
+| 71(2) | 203-206 | out-of-scope | Safety, health and development are to be considered when placing children and young workers; the work must not stop schooling. A duty of care with no condition the encoding can test; the `light work` input stands for the regulation's list. |
+| 71(3) | 207-212 | out-of-scope | The work forbidden to under-18s, the work allowed at 15 to 17, the light work for children of 14 past the compulsory age, and the kinds of work for 16- and 17-year-olds are set by a regulation of the Ministry that is not deposited. The `light work` input stands for it. Line 212 carries a deposit artefact (see "Deposit artefacts"). |
+| 71(4) | 213-217 | encoded | Hours for a child past the compulsory primary-education age and not in formal schooling: 7 a day and 35 a week; art, culture and advertising 5 and 30; 8 and 40 from age 15. |
+| 71(5) | 218-221 | encoded | Pre-school children and schoolchildren in the education period: 2 hours a day and 10 a week (first sentence, lines 218-219); in the school holidays the hours may not exceed the fourth paragraph's figures (second sentence, lines 220-221: the `during school term` FALSE branch gives them). Fork F9. The second sentence belongs to this paragraph: Law 6645 Art. 38 changes "birinci" to "dördüncü" in the fifth paragraph, and "dördüncü" occurs in this paragraph only at line 220. |
+| 71(6) | 222-227 | out-of-scope | The scope of the art, culture and advertising work, the permits, the hours by age group and the rest are set by a regulation that is not deposited. |
+
+## Figures
+
+The figures the questions return, each with its provision and the deposit lines that state it.
+No amount of money is computed.
+
+| Figure | Value | Provision | Lines |
+|---|---|---|---|
+| Probation clause | at most 2 months; up to 4 months by collective agreement | 15(1) | 6 |
+| Notice | under 6 months of service 2 weeks; 6 months up to 1.5 years 4 weeks; 1.5 years up to 3 years 6 weeks; more than 3 years 8 weeks (exactly 1.5 years: Fork F6) | 17(2)(a)-(d) | 14-21 |
+| Abusive termination outside Arts. 18-21 | three times the notice pay | 17(6) | 29-32 |
+| Job security | 30 or more workers; at least 6 months of seniority; indefinite-term contract | 18(1) | 41-44 |
+| Reinstatement | within 1 month of the decision; otherwise 4 to 8 months of pay | 21(1) | 92-94 |
+| Pay for time not worked | up to 4 months | 21(3) | 97-98 |
+| Application to the employer | within 10 working days of service of the final decision | 21(6) | 106-107 |
+| Overtime | work above 45 hours a week; +50%, or 1 hour 30 minutes of free time for each hour | 41(1), (2), (4) | 125-126, 130-131, 137-139 |
+| Extra hours under a contract shorter than 45 | hours between the contract and 45; +25%, or 1 hour 15 minutes of free time for each hour | 41(3), (4) | 132-136, 137-139 |
+| Annual overtime limit | 270 hours | 41(8) | 145 |
+| Underground mining | no overtime outside Arts. 42-43 from 2014-09-11; in Arts. 42-43 cases, hours above 36 (from 2015-01-01) or 37.5 (from 2015-04-23) a week paid at least +100% | 41(9), (10) | 146-151 |
+| Annual leave | 1 to 5 years (5 included) at least 14 days; more than 5 and under 15 years at least 20; 15 years or more at least 26; underground +4; age 18 or under, or 50 or over, at least 20 | 53(4), (5) | 182-189 |
+| Children and young workers | under 15 prohibited except as stated; 7 hours a day and 35 a week (art, culture, advertising 5 and 30); 8 and 40 from age 15; pre-school and schoolchildren in the education period 2 and 10 | 71(1), (4), (5) | 194-202, 213-219 |
+
+## Findings
+
+What the text turns out to say, as the encoding and its tests rely on it.
+Each is checked against the deposit lines named.
+
+1. **Article 71 turns on the compulsory primary-education age, not on finishing school.**
+   Article 71(1) and (4) say "zorunlu ilköğretim çağını tamamlamış" (lines 196-197, 213-214); the historical deposit shows that Law 6645 Art. 38 replaced "ilk öğretimini tamamlamış" (finished primary education) with those words in the third paragraph (`tr-4857-historical-tr.txt` lines 61-64).
+   The age at which the compulsory age ends is fixed by another law that is not deposited, so the encoding asks it as a fact.
+   Asserted in `tr-4857-tests-review.l4`.
+2. **Article 41 uses three different phrases for hours:** "fazla çalışma" (work above 45 hours, +50%; lines 125-126, 130-131), "fazla sürelerle çalışma" (between a shorter contract and 45, +25%; lines 132-136) and "fazla saatlerle çalışmak" (the hours for which consent is required; line 144).
+   Which of them the ban of 41(6) reaches is Fork F4.
+   `tr-4857-tests.l4` asserts the ban only at 50 hours on a 45-hour contract, where both readings agree; `tr-4857-tests-review.l4` asserts a 40-hour contract at 44, 45, 46 and 50 hours on both readings (and at 47 on the other reading, with and without consent), and a 45-hour contract at 46.
+3. **The underground-mining rules came in three steps.**
+   The seniority waiver (Art. 2), the ban on overtime outside Arts. 42-43 (Art. 4, the ninth paragraph) and the 4 extra leave days (Art. 5) took effect on publication, 2014-09-11 (Law 6552 Art. 145(g); `tr-4857-historical-tr.txt` lines 3, 48-49); the +100% premium above 36 hours (Art. 4, the tenth paragraph) took effect on 2015-01-01 (Art. 145(a), lines 30-33); and the threshold became 37.5 hours on the publication of Law 6645, 2015-04-23 (its Art. 34, lines 56-58, which falls under Art. 88(e), lines 103-104, and the date at line 53).
+   `tr-4857-tests.l4` asserts the seniority waiver and the leave days on 2014-09-10 and 2014-09-11, the premium on 2015-01-01, and the threshold on 2015-04-22 and 2015-04-23; it asserts the overtime ban on 2014-09-11 and 2014-12-31 but not on 2014-09-10, so the day before the ban is not tested.
+4. **Mediation turns on the filing date.**
+   Law 7036 Art. 11 changed Art. 20 and took effect on 2018-01-01 (Art. 38(1)(a), lines 144-146); its Temporary Art. 1(2) says that the provisions making mediation a condition of the suit do not apply to suits pending, on the date those provisions came into force, before the first-instance and regional courts and the Court of Cassation (lines 132-135).
+   Asserted in `tr-4857-tests.l4`.
+5. **Article 53 has two edges that the contributor registered:** the age-18 cliff (Fork F1) and the way the underground +4 days combine with the 20-day floor (Fork F2).
+6. **Article 17(6)'s extra payment** for not giving notice is the paragraph-4 payment, owed in addition to the three-times figure (lines 32-33); the encoding carries it as a flag, not as an amount.
 
 ## Fork Register
 
@@ -43,26 +203,252 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Text:** *"Bu süreler asgari olup sözleşmeler ile artırılabilir."* (`src:23`).
 - **Reading taken:** Contractual extensions above the statutory minimum apply; contractual reductions below the statutory floor are overridden by the statutory floor. Whether an asymmetric extension solely binding the employee is valid under Turkish Court of Cassation (*Yargıtay*) case law is left open for human review.
 
+### Fork F4 — Article 41(6): which hours the ban on health-limited and night work reaches (added on review, 2026-12-22)
+- **Text:** Art. 41(6): *"63 üncü maddenin son fıkrasında yazılı sağlık nedenlerine dayanan kısa veya sınırlı süreli işlerde ve 69 uncu maddede belirtilen gece çalışmasında fazla çalışma yapılamaz."* (`src:142-143`).
+  Art. 41(1): *"Fazla çalışma, Kanunda yazılı koşullar çerçevesinde, haftalık kırkbeş saati aşan çalışmalardır."* (`src:125-126`).
+  Art. 41(3) gives the hours between a contract shorter than 45 and 45 another name: *"… ortalama haftalık çalışma süresini aşan ve kırkbeş saate kadar yapılan çalışmalar fazla sürelerle çalışmalardır."* (`src:132-134`).
+- **Reading taken (the default; the contributor's):** the ban reaches every hour above the contracted hours.
+  What licenses it: Art. 41(3) itself prices the hours above a short contract as *"her bir saat fazla çalışma için"*, each hour of "fazla çalışma" (`src:135-136`), so the text uses the words "fazla çalışma" for an hour above the contract too, and Art. 41(6) does not say that "fazla sürelerle çalışma" is left out.
+- **Other reading (Commons' review, made with the help of Claude; no Turkish lawyer has read it):** the ban reaches only hours above 45 a week.
+  What licenses it: Art. 41(1) defines "fazla çalışma" as work above 45 hours, Art. 41(3) gives the hours between a shorter contract and 45 a different name, and Art. 41(6) names only "fazla çalışma".
+- **Not in the deposit:** the last paragraph of Art. 41 says that the way "fazla çalışma" and "fazla sürelerle çalışma" are applied is shown in a regulation (`src:153-154`).
+  That regulation is not deposited and has not been read; it may settle the question either way.
+- **The same words in Article 41(9), read the other way by the encoding:** Art. 41(9) says *"… yer altında maden işlerinde çalışan işçilere fazla çalışma yaptırılamaz"* (`src:146-147`), in the words of Art. 41(6).
+  The encoding bars a miner only above the weekly limit: a miner on a 30-hour contract who worked 34 hours is not barred and gets `overtime computation` OF 4 (4 hours of "fazla sürelerle çalışma"), as the contributor's tests assert (`tr-4857-tests.l4`: the 2014-09-11 miner at 40 and 44 hours, the 2025 miner at 30 and 34, and the comment "Extra hours ... remain preserved for underground miners").
+  A night worker on a 30-hour contract who worked 34 hours is barred by the default reading of 41(6).
+  So the contributor reads "fazla çalışma" as work above a threshold in 41(9) and as work above the contract in 41(6); that is evidence for the narrow reading of 41(6) inside the contributor's own work.
+  The default of F4 stays, because it is the contributor's choice and nothing in the deposit settles it, but the two choices do not agree.
+- **The threshold of the Article 41(9) ban:** the encoding starts the ban above the weekly limit, which is 45 from 2014-09-11 until 2014-12-31, 36 from 2015-01-01 and 37.5 from 2015-04-23.
+  The 36 and 37.5 are the figures of Art. 41(10), which fixes the premium for Arts. 42-43 cases: *"haftalık otuz yedi buçuk saati aşan her bir saat fazla çalışma için"* (`src:149-150`), so for miners the text itself calls the hours above 37.5 "fazla çalışma", and that licenses starting the ban there.
+  The other reading follows Art. 41(1), which defines "fazla çalışma" as work above 45 hours, so the ban would start above 45 for miners as for everyone; and a third reading, that of F4's default, would bar every hour above the contract.
+  A miner on a 30-hour contract who worked 38 hours after 2015-04-23 is barred by the encoding; at 37 hours the same miner is not.
+  `tr-4857-tests-review.l4` pins those two cases; the label of the ban does not say which threshold applied (see "Limits").
+- **Where the readings differ:** whenever the contract is shorter than 45 and more hours are worked than the contract: the hours between the contract and 45 are barred on one reading and not on the other, whether the week stays within 45 or goes above it.
+  On a 40-hour contract, 44 hours: the default bars 4 hours and the other reading none; 46 hours: the default bars all 6, the other reading bars 1 and leaves 5 at +25%.
+  On a contract of 45 hours or more both readings bar the same hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
+- **What the encoding does:** `How is my overtime calculated` keeps the default and, wherever the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar (the 5 at 46 hours) and the wording of the other reading.
+  `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`).
+  On the other reading it answers `overtime computation` while the week stays within 45, and above 45 `overtime partly prohibited for health-limited or night work, on the reading that it bars only hours above 45 a week (Article 41(6))`, which carries the hours barred (1 at 46), the hours not barred (5), the flag `consent missing` for those 5 hours (Art. 41(7), see F5) and the wording of the default reading.
+  At exactly 45 hours, with no consent, the answer is `employee consent required for Article 41 overtime` OF 5, 0, TRUE; at 46 and 47 hours it is the constructor above with the flag TRUE, and with consent the flag is FALSE.
+  Where the readings agree (a contract of 45 or more) the plain label stays, and so does the contributor's 45-hour test.
+  `tr-4857-tests-review.l4` tests both readings at 44, 45, 46 and 50 hours on a 40-hour contract, the other reading also at 47 hours and with and without consent, and both readings at 46 hours on a 45-hour contract.
+- **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
+  The reading itself is not decided.
+
+### Fork F5 — Article 41(7): pay for overtime worked without the employee's consent (added on review, 2026-12-22)
+- **Text:** Art. 41(7): *"Fazla saatlerle çalışmak için işçinin onayının alınması gerekir."* (`src:144`).
+  Art. 41(2) prices each hour: *"Her bir saat fazla çalışma için verilecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir."* (`src:130-131`).
+- **What the deposited text does not decide:** whether pay for those hours is owed, or lost, when they were worked without consent.
+  No deposited paragraph says that pay is lost without consent, and none says that it is owed.
+  No reading is taken, and no reading is recorded as the default.
+- **What the encoding did before this review:** answered only `employee consent required for Article 41 overtime`, with no hours, so a worker who had already worked the hours could read "consent required" as "nothing is owed".
+- **What the encoding does now:** the same constructor carries the hours worked above the contract (the hours above the contract and up to the weekly limit, then the hours above it) and a flag `consent missing`.
+  It says nothing about pay.
+  Where the ban of Art. 41(6), on its other reading, bars only some of the hours (a 40-hour contract, more than 45 hours), the hours it does not bar need consent too, and the answer for that case carries the same flag.
+  The default reading bars every hour above the contract, so there is no hour left for consent to apply to.
+- **Not changed:** the ban of Art. 41(9), and the ban of Art. 41(6) on a contract of 45 hours or more, still answer with a label and no hours (see "Limits").
+- **Decided by Claude 2026-12-22, pending Meng's review:** to report the hours and the flag and to leave pay unsaid.
+
+### Fork F6 — Article 17(2): a worker with exactly 18 months of service (added on review, 2026-12-22)
+- **Text:** Art. 17(2)(b): *"İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için … dört hafta sonra"*; (c): *"İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için … altı hafta sonra"* (`src:16-19`).
+- **Reading taken (the default; the contributor's):** exactly 18 months is in bracket (b), 4 weeks.
+  What licenses it: (b) runs "up to" (*kadar*) one and a half years, which can be read as including it.
+- **Other reading:** exactly 18 months is in bracket (c), 6 weeks.
+  What licenses it: (c) begins "from" (*-dan*) one and a half years, which can be read as including it.
+  The two ends that are plainly exclusive are in (a), *"altı aydan az"* (less than six months), and (d), *"üç yıldan fazla"* (more than three years); the text does not say the same of the end shared by (b) and (c).
+- **What the encoding does:** at exactly 18 months it applies (b) and answers `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` with the weeks (4, or the contract's own figure if higher), the figure on the other reading (6) and a sentence that names the other reading.
+  The two readings give the same figure when the contract's own notice is 6 weeks or more, and then the answer is the plain `statutory notice weeks`.
+  The reading is not selectable; the `@desc` of the months input states the choice.
+  One contributor test is edited, with only its expected answer changed: the 18-month test in `tr-4857-tests.l4` (`indefinite-term`, 18 months, no contractual notice), which expected `statutory notice weeks` 4 and now expects the constructor above with 4, 6 and the sentence.
+  `tr-4857-tests-review.l4` tests 17.9 months (4 weeks) and 18.1 months (6 weeks), where both readings agree, and 18 months with a contractual notice of 5, 6 and 10 weeks.
+- **Why it matters:** 4 weeks is the shorter figure.
+  The fork was already named in "Before trusting this encoding" and is now in the register.
+
+### Fork F7 — how part-months and part-years of service are entered (added on review, 2026-12-22)
+- **Text:** Art. 17(2)(a) *"İşi altı aydan az sürmüş"* (less than six months) and (d) *"İşi üç yıldan fazla sürmüş"* (more than three years) (`src:14-21`); Art. 18(1) *"en az altı aylık kıdemi"* (at least six months) (`src:41-42`); Art. 53(4)(a)-(c) *"Bir yıldan beş yıla kadar (beş yıl dahil)"*, *"Beş yıldan fazla onbeş yıldan az"*, *"Onbeş yıl (dahil) ve daha fazla"* (`src:183-185`).
+  The deposit says nothing about how a part-month or a part-year of service is counted.
+- **What the encoding does (the default):** each question compares the number entered exactly with the thresholds.
+  The leave question describes its input as *completed* years (the contributor's wording), so by default a worker with 5 years and 6 months enters 5 and gets 14 days; a decimal counts the part-year (5.5 gives 20 days, as "beş yıldan fazla" reads).
+  The notice question's months input has no such wording: 36 months and 10 days entered as 36 gives 6 weeks, entered as 36.33 gives 8 ("üç yıldan fazla").
+- **Other reading:** a part-year or part-month always counts, so that 5 years and 6 months is "more than five years" (20 days) and 36 months and 10 days is "more than three years" (8 weeks).
+  What licenses it: the words "fazla" (more than) and "az" (less than) in the text above.
+  Article 54 may bear on how years of service are counted for leave; it is not deposited and has not been read for this review, so it is not known whether it settles the leave case.
+- **What changed on review:** the `@desc` of the three inputs (notice months, job-security months, leave years) now says how a fraction is entered and what each way gives.
+  No answer changed.
+  `tr-4857-tests-review.l4` pins the behaviour at 5.9, 36.33 and 5.5, 14.99 years, and 5.9 months for job security.
+- **Not done:** the inputs are not changed to whole numbers or rounded, because the deposit does not say how to round.
+- **Considered and not done: a note in the answer at exactly 36 months and exactly 5 years.** The `@desc` of each input, which is where the number is entered, says how a fraction is entered and what each way gives; that is taken as enough.
+  A note in the answer would fire for every worker who enters exactly 36 or exactly 5, including a worker with exactly three years, for whom 6 weeks is right on the words of Art. 17(2)(c) ("üç yıla kadar"), because the answer cannot tell an exact 36 from a truncated 36.33.
+  It would also need a new constructor in each of two answer types (notice and leave) and edits to the contributor's tests at exactly 36 months and at exactly 5 and 15 years.
+
+### Fork F8 — Article 17(6): does the 3x indemnity reach an employer representative excluded by Article 18(5)? (added on review, 2026-12-22)
+- **Text:** Art. 17(6): the indemnity of three times the notice pay is owed to *"18 inci maddenin birinci fıkrası uyarınca bu Kanunun 18, 19, 20 ve 21 inci maddelerinin uygulanma alanı dışında kalan işçilerin"* (workers who fall outside Articles 18 to 21 by the first paragraph of Article 18) when the right to dismiss is abused (`src:29-32`).
+  Art. 18(5): *"İşletmenin bütününü sevk ve idare eden işveren vekili ve yardımcıları ile işyerinin bütününü sevk ve idare eden ve işçiyi işe alma ve işten çıkarma yetkisi bulunan işveren vekilleri hakkında bu madde, 19 ve 21 inci maddeler ile 25 inci maddenin son fıkrası uygulanmaz."* (`src:63-66`).
+- **Reading taken (the default; the contributor's):** an employer representative whom Art. 18(5) excludes is "not covered by job security", so the employer-seat question gives the 3x figure for them.
+  What licenses it: Art. 18(5) says that Articles 18, 19 and 21 do not apply to them, so they are outside Articles 18 to 21 in fact.
+- **Other reading:** Art. 17(6) is limited to those outside Articles 18 to 21 *by the first paragraph* of Art. 18 (fewer than 30 workers, or under six months of service), and a representative is outside them by the fifth paragraph, so no Art. 17(6) indemnity is due for them.
+  What licenses it: the words *"birinci fıkrası uyarınca"* (by the first paragraph).
+- **What the encoding does:** the employer-seat question takes "covered by job security" as an input, so it has no way to tell a representative from any other worker who is not covered; its `@desc` now states the default and the other reading.
+  **The answer does not say which reading it applied, and there is no input yet that would let it.** Of the forks F4 to F10, only this one and F7 have answers that do not name their reading (F7 is a matter of how a number is entered; see there).
+  The question lacks the fact the answer would need: whether the worker is an employer representative whom Art. 18(5) excludes.
+  An input for that fact would change the exported question's signature and five of the contributor's calls (and one of ours); it was not added, and whether to add it is an open question (see "Open questions").
+  `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
+- **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
+
+### Fork F9 — Article 71(5): is a pre-school child capped at 2 hours and 10 hours all year, or only in the education period? (added on review, 2026-12-22)
+- **Text:** Art. 71(5), first sentence: *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
+  Second sentence: *"Okulun kapalı olduğu dönemlerde çalışma süreleri yukarıda dördüncü fıkrada öngörülen süreleri aşamaz."* (`src:218-221`).
+  Both sentences are in the fifth paragraph: Law 6645 Art. 38 says that in the fifth paragraph "Okula devam eden" becomes "Okul öncesi çocuklar ile okula devam eden" and "birinci" becomes "dördüncü" (`tr-4857-historical-tr.txt` lines 64-66), and in the consolidated text "dördüncü" occurs in that place only at line 220.
+- **Reading taken (the default; the contributor's):** a pre-school child is capped at 2 and 10 all year, including the school holidays.
+  What licenses it: "Okul öncesi çocuklar" (pre-school children) stands outside the phrase "okula devam eden çocukların eğitim dönemindeki" (of school-attending children in the education period), joined to it by *ile* (and), so "eğitim dönemindeki" can be read as qualifying only the schoolchildren.
+  This is a reading of the grammar made by Commons' review with the help of Claude; no Turkish speaker has checked it.
+- **Other reading:** "eğitim dönemindeki" (in the education period) qualifies both groups, so the 2 and 10 cap applies to a pre-school child only in the education period, and in the periods when the school is closed the second sentence applies and the hours may not exceed the fourth paragraph's figures (for a child under 14 doing art, culture or advertising work, 5 and 30).
+  What licenses it: the sentence has one "eğitim dönemindeki", and the next sentence of the same paragraph gives the school holidays a rule of their own.
+  The amendment bears on this too: before Law 6645 the sentence began "Okula devam eden çocukların eğitim dönemindeki" (the consolidated words with the inserted ones taken out), and the law put "Okul öncesi çocuklar ile" in front of them; the deposit does not say whether the legislator meant the qualifier "eğitim dönemindeki" to reach the group that was added.
+- **What the encoding does:** 2 and 10 all year for a pre-school child.
+  The readings differ only for a child under 14 who is pre-school, in art, culture or advertising work with a written contract and permit, when the school is closed; there the answer is `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, the figures of the other reading (5, 30) and a sentence that names it.
+  In the education period, and for a schoolchild in the holidays (5 and 30 on either reading), the answer is the plain `permitted with limits`.
+  The `@desc` of the pre-school input states the default and the other reading.
+  One contributor test is edited, with only its expected answer changed: the 4-year-old pre-school child in art with a permit and school closed, in the Art. 71 section of `tr-4857-tests.l4`, which expected `permitted with limits` 2 10.
+  `tr-4857-tests-review.l4` pins the default in term and in the holidays, and the 5 and 30 figure for a schoolchild in the holidays.
+- **Not known:** how the deposited text's "okul öncesi" is applied in practice, and whether a pre-school child is within Art. 71(1) at all.
+  The deposit and this review do not say.
+
+### Fork F10 — Article 71(1): a 14-year-old who is not past the compulsory primary-education age, in art, culture or advertising work (added on review, 2026-12-22)
+- **Text:** Art. 71(1): *"On dört yaşını doldurmuş ve zorunlu ilköğretim çağını tamamlamış olan çocuklar; … hafif işlerde çalıştırılabilirler. On dört yaşını doldurmamış çocuklar ise … sanat, kültür ve reklam faaliyetlerinde yazılı sözleşme yapmak ve her bir faaliyet için ayrı izin almak şartıyla çalıştırılabilirler."* (`src:196-202`).
+- **Reading taken (the default; the contributor's):** the art, culture and advertising exception is for children who have *not* completed 14; a 14-year-old who is not past the compulsory primary-education age is in neither limb, so Art. 71 prohibits the work.
+  What licenses it: the words *"On dört yaşını doldurmamış çocuklar ise"* (children who have not completed 14).
+- **Other reading:** the exception also reaches a 14-year-old who is not past that age, because otherwise a 13-year-old may do this work and a 14-year-old in the same position may not.
+  The words of the text do not license it; it rests on that purpose, and on the fact that the first limb states the age condition for light work, not for the exception.
+  This is Commons' review's argument, made with the help of Claude; no Turkish lawyer has read it.
+- **What the encoding does:** answers `prohibited under Article 71`.
+  For a 14-year-old who is not past the age, in art, culture or advertising work with a written contract and permit, the message states the literal reading and then says that another reading exists, that the exception would then apply as for a child under 14, that the words of Art. 71(1) do not license it ("On dört yaşını doldurmamış çocuklar ise" names children who have not completed 14), and that it rests on the purpose that a 13-year-old may do this work and a 14-year-old in the same position may not.
+  A 14-year-old who is past the age and does art, culture or advertising work that is not light work, with a written contract and permit, is refused with the plain message.
+  The other reading of this fork is defined for a child who is not past the age, so it does not change that answer; the same purpose argument would reach this child too (a 13-year-old may do the work), but that is a wider reading than the one recorded here, and the answer does not name it.
+  In the other refusals at 14 without a permit or outside art, culture and advertising work, the other reading recorded here refuses too, so the message is the plain one ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))").
+  The `@desc` of the activity input states the default and the other reading.
+  One contributor test is edited, with only its expected message changed: the 14-year-old who is not past the age, in art with a permit, in the Art. 71 section of `tr-4857-tests.l4`.
+  `tr-4857-tests-review.l4` pins the 13-year-old and the 14-year-old.
+
 ## Checks
 
-- `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
-- `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`: 105 `src:` lines, 9 runs, 9 locators, 0 problems.
+Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
+Three builds of `l4` ran the modules: the unstable prerelease of 2026-12-18 (`l4 --version` prints `dev`), an unmerged build of the next unstable (also `dev`), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-## Seat
+- Unstable prerelease against main 1.7.119: **6 modules; 0 errors; 131 assertions satisfied (55 in `tr-4857-tests-review.l4`, 76 in `tr-4857-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
+- The files read the same on the three builds: the `l4 run` output of all six modules is identical byte for byte (`cmp`).
+- `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4`, and the same with `--refs`: 173 `src:` lines, 21 runs, 9 locators, 0 problems (it was 105 lines and 9 runs before this review; the new lines are quotations above the new tests, lines 220-221 in the rule for Art. 71 and lines 60-62 in the rule for Art. 18).
+- `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
+- Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
 
-Primary seat: `tr-4857-seat.l4` (employee). Secondary seat: `tr-4857-seat-employer.l4` (employer bad-faith indemnity and Article 21 reinstatement obligations). Paired same-fact tests verify both seats against shared rules.
+## Changes made on review (2026-12-22)
+
+The changes are commits on top of the contributor's commit (`f6df42b95`); `git log` on this folder lists them, and each commit message says what it changes.
+"Old" is the contributor's answer and "new" is the answer now, of the seat questions.
+
+1. *Article 71 asks whether the 14-year-old is past the compulsory primary-education age, not whether school was finished.*
+   The input `completed compulsory primary education` is now `past compulsory primary education age`, with a new `@desc` and a new refusal message.
+   The same inputs give the same answers; what changed is what the question asks.
+   Old: a 14-year-old who was past the compulsory age but had not finished primary school had to be entered as FALSE and was answered `prohibited under Article 71`.
+   New: that child is entered TRUE and, for light work and out of formal education, gets `permitted with limits` OF 7, 35; the refusal message now says "being past the compulsory primary-education age".
+   Contributor's tests edited: the message in two assertions and one comment; their expected answers (a refusal) are unchanged.
+2. *Article 41(6) bans "fazla çalışma", which Article 41(1) puts above 45 hours: both readings are recorded, and an answer says which one it applies wherever they differ* (Fork F4).
+   Old: a night worker on a 40-hour contract who worked 44 hours, with consent, got `overtime prohibited for health-limited or night work (Article 41(6))`.
+   New: the same question answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))` OF 4 and a sentence that names the other reading; the new question `How is my overtime calculated if Article 41(6) is read a stated way`, given the other reading, answers `overtime computation` OF 4, 0, 300, TRUE.
+   Above 45 hours the readings still differ on a contract shorter than 45: on a 40-hour contract at 46 hours the default bars 6 hours, and the other reading bars 1 and leaves 5 at +25%.
+   Old: night worker, 40-hour contract, 46 hours, consent: `overtime prohibited for health-limited or night work (Article 41(6))`.
+   New: the default answers the reading-naming constructor OF 5 and the wording of the other reading; the other reading answers `overtime partly prohibited ... on the reading that it bars only hours above 45 a week (Article 41(6))` OF 1, 5, FALSE (consent missing) and the wording of the default reading.
+   On a contract of 45 hours or more both readings give the plain label, as before (the contributor's 45/50 test is unchanged).
+   The other reading must still report a missing consent for the hours it does not bar (Art. 41(7)).
+   The `overtime partly prohibited` answer of the other reading has a field `consent missing`, TRUE when the employee did not consent; 46, 47 and 50 hours are tested with and without consent, and 45 hours without consent.
+   No contributor test edited.
+3. *Article 41(7) overtime worked without consent now returns the hours and a flag that consent is missing, and says nothing about pay.*
+   Old: a 45-hour contract, 50 hours worked, no consent: `employee consent required for Article 41 overtime`, with nothing else.
+   New: the same constructor OF 0, 5, TRUE (extra hours 0, overtime hours 5, consent missing).
+   Contributor's test edited: the one assertion that expected the bare constructor.
+4. *Article 41(9): record that the encoding reads the words of 41(6) the other way for miners, and the weekly limit it uses* (Fork F4).
+   The contributor's tests let a miner work the hours between the contract and the weekly limit (30-hour contract, 34 hours worked), which is the narrow reading of "fazla çalışma", while F4's default for night workers bars every hour above the contract.
+   Fork F4 records this and the threshold of the 41(9) ban (45, 36 or 37.5 hours), with the words of both readings; the `works underground in mining` `@desc` says it; two tests pin the threshold (30-hour contract, 37 and 38 hours, 2025).
+   No answer changed.
+5. *Fork F6: an answer at exactly 18 months that names the reading.*
+   A user who reads only the answer could not tell that 18 months fits two brackets.
+   Old: `indefinite-term`, 18 months, no contractual notice: `statutory notice weeks` 4.
+   New: `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` OF 4, 6 and a sentence naming the other reading; with a contractual notice of 6 weeks or more the plain `statutory notice weeks` stays, because both readings give the same figure.
+   Contributor's test edited: the 18-month assertion in `tr-4857-tests.l4`, expected answer only.
+6. *Fork F9: an answer for a pre-school child in the school holidays that names the reading.*
+   Old: a 4-year-old pre-school child in art with a written contract and permit, school closed: `permitted with limits` 2 10, with nothing to show that the figure depends on a reading.
+   New: `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, 5, 30 and a sentence naming the other reading; in term, and for a schoolchild, the plain `permitted with limits` stays.
+   Contributor's test edited: the pre-school assertion in the Art. 71 section of `tr-4857-tests.l4`, expected answer only; one of ours has the same new expectation.
+7. *Fork F10: the refusal of a 14-year-old in art work says that another reading exists, and that the words do not license it.*
+   Old: age 14, not past the compulsory primary-education age, art with a written contract and permit: `prohibited under Article 71` with the message that states the literal rule only.
+   New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only, and says that the words of Art. 71(1) do not license that reading and that it rests on purpose; the other refusals at 14 keep the plain message, because the other reading, as recorded in F10, refuses them too.
+   Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only.
+8. *Register Article 17(2) at exactly 18 months* (F6), *how part-months and part-years of service are entered* (F7), *Article 17(6) and employer representatives excluded by Article 18(5)* (F8), *Article 71(5) and pre-school children in the school holidays* (F9), *and Article 71(1) and 14-year-olds in art, culture or advertising work* (F10) *as forks.*
+   The `@desc` of each affected input states the default and the other reading, and new tests pin the default.
+   The answers of F6, F9 and F10 now name the reading where the readings differ (items 5 to 7); the answers of F7 and F8 do not (see F7 and F8).
+9. *Test all five Article 21 figures and say what the Article 20 test with a December 2017 date really tests.*
+   Three assertions for the Article 21 constants that nothing tested; the comment above the 2017-12-29 assertion now says that the input is a filing date, not a notice date.
+   The Article 20 and 21 questions themselves are unchanged (see "Limits").
+10. *The Art. 71 rule cites its school-holiday sentence, and Article 71 has six paragraphs.*
+   The rule for Art. 71 implemented the school-holiday cap but its `@ref` cited lines up to 219 only; it now reads 71(1), (4)-(5) with the line range extended to 221 and quotes lines 220-221.
+   Law 6645 Art. 38 (historical lines 61-67) changes "birinci" to "dördüncü" in the fifth paragraph, and in the consolidated text "dördüncü" occurs in that place only at line 220, so lines 218-221 are one paragraph, the fifth; the paragraph added at the end (lines 222-227) is the sixth.
+   The coverage table has 53 rows (71(5) is lines 218-221, 71(6) lines 222-227), and its introduction says which paragraph numbers the deposit's own cross-references fix.
+   No answer changed.
+11. *Fork F8 and the Art. 18 rule: the Art. 18 rule cites 18(4), and the answer of F8 says that it does not name its reading.*
+   The `@ref` of the Art. 18 rule names 18(4) and quotes lines 60-62, which the table marks as encoded.
+   The answer of F8 does not say which reading it applied (see F8).
+   No answer changed.
+12. *`NOTES.md` and `encoding.json`.*
+   `NOTES.md` has one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and measured counts.
+   Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
+
+## Limits
+
+- **Article 20 before 2018.** The deposit holds the amending text of Law 7036 and not the paragraph it replaced, so the answer "pre-2018 direct court filing within 1 month" has no source in the deposit.
+  It rests on the contributor's reading and on the dates of the amending law.
+- **Article 54.** It is not deposited and has not been read for this review; it may bear on how years of service count for leave (Fork F7).
+- **The Article 20 question** takes a filing date, not a notice date, and returns a label, not a deadline: "What deadline" is asked and no date is computed.
+- **The Article 21 question** takes no facts and returns five constants, so it cannot say what follows from applying on day 11 or from a decision on a given date; its tests restate the constants.
+- **The compulsory primary-education age** ends at an age fixed by another law that is not deposited (Finding 1).
+- **Regulations.** The regulations named in the last paragraph of Art. 41 and in Art. 71(3) and (6) are not deposited.
+- **Art. 71 for a 14-year-old past the age, in light work that is art, culture or advertising, with no permit:** the answer is `permitted with limits` 5 and 30, because the permit is only asked for under 14 (Art. 71(1), lines 199-202), so this follows the words, but it is not a case the contributor's tests or the tests added on review cover.
+- **Art. 71(4), "Bu süre" (line 216):** the text lets "this period" be raised to 8 hours a day and 40 a week for children who have completed 15; the encoding gives 8 and 40 to every 15- to 17-year-old not at school in term, in art work too, which reads "Bu süre" as covering the art figures (5 and 30) as well as 7 and 35. The words could mean the 7 and 35 only. This is the contributor's behaviour and is not registered as a fork.
+- **The answer `overtime partly prohibited ...` gives no free-time figure** for the hours it does not bar (375 minutes for 5 hours at +25%), as `employee consent required for Article 41 overtime` gives none either; `overtime computation` does.
+- **The bans of Art. 41(6) on a contract of 45 hours or more, and of Art. 41(9),** still answer with a label and no hours, unlike the consent case (Fork F5); the label of the Art. 41(9) ban does not say which weekly limit (45, 36 or 37.5) it used.
+
+## Deposit artefacts
+
+Recorded, not edited: a deposit stays exactly as fetched.
+
+- `tr-4857-tr.txt` line 212 ends "belirlenir.2122": the digits after the full stop look like two footnote numbers (21 and 22) that ran into the text.
+- `tr-4857-tr.txt` line 195 is a blank line in the middle of the sentence of Art. 71(1) that starts at line 194 ("On beş yaşını") and ends at line 196 ("doldurmamış çocukların …").
+  `srcrefs.py` counts raw lines and leaves blank lines out of a quotation, so locators are not affected.
 
 ## Historical source texts
 
-Companion historical amendment provisions deposited in `../../registers/source-bundle/tr-4857-historical-tr.txt` (Laws No. 6552 Arts. 2/4/5/145, 6645 Arts. 34/38/88, and 7036 Art. 11/Temp. Art. 1/Art. 38).
+Companion historical amendment provisions deposited in `../../registers/source-bundle/tr-4857-historical-tr.txt`: Laws No. 6552 Arts. 2, 4, 5 and 145; 6645 Arts. 34, 38 and 88; and 7036 Art. 11, Temporary Art. 1 and Art. 38.
 
-## Checks
+## Open questions
 
-- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **5 modules; 0 errors; 76 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
-- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-4857-tr.txt *.l4: 105 src: lines, 9 runs, 9 locators, 0 problems`.
+Questions about how the encoding is built, for someone who knows Turkish labour law or maintains this encoding; the readings of the law are listed under "Before trusting this encoding".
+Every default in the fork register is the contributor's reading, kept because the deposited text does not settle the point (F10: because the words support it), and every answer shape below was decided by Claude 2026-12-22, pending Meng's review.
+
+1. **Fork F8: an input for "excluded by Article 18(5)".** The employer-seat question cannot tell an excluded employer representative from any other worker who is not covered by job security, so its answer cannot name the reading it applied. An input would fix that, and would change the exported question's signature and five of the contributor's test calls.
 
 ## Before trusting this encoding
 
-- **Article 17 18-month boundary:** Because clauses (b) (*altı aydan birbuçuk yıla kadar*) and (c) (*birbuçuk yıldan üç yıla kadar*) meet at 18 months, this encoding treats exact 18 months as `<= 18` (4 weeks) and > 18 to `<= 36` as 6 weeks; an alternative reading assigning exact 18 months to 6 weeks would shift that boundary point.
-- **Underground mining overtime 3-phase vintage:** Law No. 6552 Art. 145 put the 36-hour threshold into force on `2015-01-01` (not `2014-09-11`), and Law No. 6645 Arts. 34 & 88 raised it to 37.5 hours effective `2015-04-23`.
-- **Before trusting this encoding:** Independent Turkish labour-law practitioner review (HG1), severance pay (repealed Law No. 1475 Art. 14), just-cause dismissal deadlines (Arts. 24–26), and equalization schedules (Art. 63) are needed before operational use.
+No Turkish lawyer has read the encoding or this review (HG1 and HG2 are not sought: see `encoding.json`).
+The open questions for one:
+
+1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), does Art. 41(9) bar them for miners, from which weekly limit, and what does the regulation named in Art. 41's last paragraph say?
+2. Is pay owed for overtime worked without consent (Fork F5)?
+3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(2) (Fork F6)?
+4. Does a part-month or part-year of service count (Fork F7), and what does Art. 54 say?
+5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)?
+6. Is a pre-school child capped at 2 and 10 in the school holidays (Fork F9)?
+7. Does the art, culture and advertising exception reach a 14-year-old who is not past the compulsory primary-education age (Fork F10)?
+8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
+9. What did Art. 20(1) say before Law 7036?
+10. Whether a court would read Art. 17(3) so that an extension that binds only the employee is valid (Fork F3), as the contributor left open.
+Severance pay (Art. 14 of Law No. 1475), just-cause dismissal (Arts. 24-26) and equalisation (Art. 63) are outside the encoding and would be needed before operational use.
