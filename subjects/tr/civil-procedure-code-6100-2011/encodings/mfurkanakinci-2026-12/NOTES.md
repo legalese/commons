@@ -6,7 +6,7 @@ The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 The review changed these notes and `encoding.json`, and also some rules, descriptions and tests (three of the contributor's assertions in their expected value: the increase in a suit filed before Law No. 7589, the waiver, and the reason of the pre-2015 bar; and every call of one question by one argument).
-The section "Changes made on review" lists every change.
+The section "Changes made on review" lists every change, and the section "Corrected after the contributor's second comment" lists the corrections that followed.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 
 ## Source text
@@ -44,7 +44,7 @@ Law No. 7251 Art. 63 and Law No. 6644 Art. 5 put those laws into force on public
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: its words are in the name of an answer, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
+That is Article 93(1) as a number of extra days typed by the caller; Article 107(1) as it stood until Law No. 7589 repealed it, with the repeal; Article 109(1)-(3) and the first sentence of 109(4), with (2) as it stood until Law No. 6644 (the second sentence of 109(4) is `inert`: its words are in the name of two answers, and no limitation period is computed); Article 176(2); Article 177(1) and the first sentence of 177(2); Article 345(1), first two sentences; Article 361(1), the period; and Article 448(1) only as the text behind Forks F1, F4 and F5.
 
 **Not encoded:** every other paragraph of the deposited articles, each marked `inert`, `out-of-scope` or `deferred` with a reason in the coverage table; Article 107(2) in either version; limitation periods; special laws that set other appeal periods; jurisdiction, evidence, monetary appeal thresholds (the contributor's notes place them in Arts. 341 and 362, which are not deposited) and enforcement.
 The deadline answers take no judicial recess into account; this is held (see "Open questions").
@@ -79,14 +79,14 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | 109(2) | T:12 | encoded | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is encoded from H:11 (row below). |
 | 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2; where the readings differ, the answer names both. |
 | 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1); for a suit filed before that day the answer names both readings. |
-| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit. The words are in the name of the answer (`retroactive limitation tolling`); no limitation period is computed, because none is deposited. |
+| 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit (T:20, "dava tarihinden itibaren kesilmiş sayılır"). The words are in the name of the two answers for an allowed increase (`limitation deemed interrupted from the date of the suit`); no limitation period is computed, because none is deposited. |
 
 #### Art. 176 — Kapsamı ve sayısı
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 176(1) | T:24-25 | inert | Each party may amend the procedural acts it has made, in part or in whole. The question asks whether a party may still use that right, so the right itself is assumed and no input depends on it. |
-| 176(2) | T:26 | encoded | Only one amendment in the same suit: input `prior amendments by this party`; one or more gives `amendment barred`. The encoding counts per party (Fork F6). |
+| 176(2) | T:26 | encoded | Only one amendment in the same suit: input `prior amendments by this party`; one or more gives `amendment barred`, a negative count `invalid negative count` and a fraction `invalid fractional count`. The encoding counts per party (Fork F6). |
 
 #### Art. 177 — Islahın zamanı ve şekli
 
@@ -198,13 +198,13 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Law No. 7589 Temp. Art. 1(1)-(10) (H:35-44) saves some changes by the date of the suit or decision and says nothing about the new Art. 109(4); only the repealed Art. 107 is saved for suits opened before the repeal (H:44).
 - **Reading taken (the contributor's):** an increase requested on or after 31 July 2026 is open under Art. 109(4) even when the suit was filed earlier, if the investigation is still open and the increase was not used.
   The date that counts is the date of the request (`increase request date`), and a request before 31 July 2026 gets `Art. 109(4) increase unavailable`.
-  Tested: filed 1 May 2026, increase requested 1 August 2026 gives the answer below that names both readings (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-2026 partial claim").
+  Tested: filed 1 May 2026, increase requested 1 August 2026 gives the answer below that names both readings (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-Law No. 7589 partial claim", which read "pre-2026" until it was corrected: see "Corrected after the contributor's second comment").
   The words for it: Art. 448(1) applies the Code at once and spares only completed acts, and the increase request is a new act, not a completed one; and the same law ties other changes to the date of the suit in so many words (Temp. Art. 1(2), "bu maddenin yürürlüğe girdiği tarihten sonra açılan davalar bakımından uygulanır", H:36, and Temp. Art. 1(3), H:37) and does not do so for Art. 109(4).
 - **Other reading:** Art. 109(4) is open only in a suit filed on or after 31 July 2026.
   The words for it: the second sentence ties the interruption of limitation to "dava tarihinden itibaren", the date of the suit, so for an earlier suit it would reach back over the filing, and Art. 448(1) spares completed acts ("tamamlanmış işlemleri etkilememek kaydıyla"), which the filing of the suit was.
 - **Where they differ:** a partial claim filed before 31 July 2026, increase requested on or after it, investigation open, no earlier increase, no waiver: the default says the increase is allowed; the other reading says it is unavailable.
-- **What the answer says:** in exactly that case the answer is `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4)) in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it` OF "Art. 109(4) is open only in a suit filed on or after 31 July 2026, so an increase in this suit would be unavailable (NOTES.md, Fork F1)".
-  Filed on or after 31 July 2026 the two readings agree and the answer is the plain `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))`; where the increase is unavailable on both readings (a request before 31 July 2026, an increase already used, an investigation that has ended) the answer is the plain `Art. 109(4) increase unavailable` one.
+- **What the answer says:** in exactly that case the answer is `admissible with one-time claim increase and limitation deemed interrupted from the date of the suit (Art. 109(4)) in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it` OF "Art. 109(4) is open only in a suit filed on or after 31 July 2026, so an increase in this suit would be unavailable (NOTES.md, Fork F1)".
+  Filed on or after 31 July 2026 the two readings agree and the answer is the plain `admissible with one-time claim increase and limitation deemed interrupted from the date of the suit (Art. 109(4))`; where the increase is unavailable on both readings (a request before 31 July 2026, an increase already used, an investigation that has ended) the answer is the plain `Art. 109(4) increase unavailable` one.
   The contributor's assertion for the 1 August request on a suit filed on 1 May 2026 was changed in its expected value only; the facts and the reading are the contributor's (`tr-6100-tests-review.l4` tests both sides, with the day of publication).
 
 ### Fork F2 — an express waiver under Article 109(3) and the Article 109(4) increase (added on review, 2026-12-22)
@@ -217,7 +217,8 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
 - **Other reading:** the increase is judged by Art. 109(4)'s own conditions, whatever the waiver.
   The words for it: Art. 109(4) states three conditions (only part of the claim sued for, once, up to the end of the investigation) and names no exception for a waiver under Art. 109(3); on those words the increase is open whenever the three hold.
 - **Where they differ:** waiver TRUE, increase requested on or after 31 July 2026, investigation open, no earlier increase: the default gives the waiver answer; the other reading gives the increase answer.
-- **What the answer says:** in exactly that case the answer is `admissible with express waiver of remaining portion (Art. 109(3)); Art. 109(4) increase treated as closed by the waiver` OF "Art. 109(4) is judged by its own conditions whatever the waiver, so the one-time increase would be open (NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
+- **What the answer says:** in exactly that case the answer is `admissible with express waiver of remaining portion (Art. 109(3)); Art. 109(4) increase treated as closed by the waiver` OF "Art. 109(4) is judged by its own conditions whatever the waiver, so the one-time increase would be open (NOTES.md, Fork F2)".
+  In a suit filed before 31 July 2026, where Fork F1 applies as well, the text ends instead "(NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
   Where Art. 109(4) would be closed in any case (a request before 31 July 2026, an increase already used, an investigation that has ended) the readings agree and the answer is the plain `admissible with express waiver of remaining portion (Art. 109(3))`.
   The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
 
@@ -303,10 +304,10 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so nothing was downloaded).
 Three builds of `l4` ran the modules: an unstable build that prints `dev` (the file is dated 2026-12-18), an unmerged build of the next unstable that prints `dev` (dated 2026-12-22), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- The unstable build against main 1.7.119: **5 modules; 0 errors; 32 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 16 in `tr-6100-tests-review.l4`, added on review), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unstable build against main 1.7.119: **5 modules; 0 errors; 43 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 27 in `tr-6100-tests-review.l4`, 16 of them added on review and 11 after the contributor's second comment), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
 - The `l4 run` output of all five modules is the same byte for byte on the three builds (`cmp`).
-- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review".
+- The contributor's commit has 4 modules and 16 assertions, all satisfied on the three builds; the 16 added on review are in `tr-6100-tests-review.l4` and listed under "Changes made on review", and the 11 added after the second comment are listed under "Corrected after the contributor's second comment".
 - `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (the contributor's commit had 25 lines and 3 locators; four quotations of the historical file and two locators were added).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
@@ -367,6 +368,7 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
 12. `the answer for a suit filed before 31 July 2026 keeps "and retroactive limitation tolling" (Art. 109(4), second sentence)`.
    Old: the answer of item 5 for a suit filed before Law No. 7589 lacked "and retroactive limitation tolling", which the answer for a later suit has, so a reader would think limitation is not interrupted in the earlier suit.
    New: the words are in the name of that answer (domain, rule, notes and the two assertions that name it).
+   The words in the name were replaced later: see "Corrected after the contributor's second comment".
 13. `comments in the tests say plain facts, and the description of the increase date says where the answer names both readings`.
    Old: comments above three contributor assertions and the header of `tr-6100-tests-review.l4` described how the file had been edited, and the `@desc` of `increase request date` said that every suit filed before 2026-07-31 gets an answer naming both readings.
    New: the comments say what the assertion shows, and the `@desc` says that the answer names both readings only where the increase is otherwise open.
@@ -376,6 +378,70 @@ Items 1 to 4 changed these notes and `encoding.json` and nothing else: no `.l4` 
 15. `notes state the changes made and the checks, without the history of how they were made`.
    Old: the notes and `encoding.json` said which stage of the work made each change.
    New: each item above says what changed and why; the Checks, Fork and Limits sections and `not_reviewed` no longer say when.
+
+## Corrected after the contributor's second comment
+
+On 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), made a second comment on pull request #125 with notes on the review's changes.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+Each item below says what the text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+"Written by" names the commit that first carried the text.
+A change that belongs to a choice of ours is labelled as one.
+
+1. **The citation of Art. 177(2) in the description of `amendment date` (`tr-6100-seat.l4`).**
+   Said: "Law No. 7251 Art. 177(2) took effect 2020-07-28".
+   The deposit marks the paragraph as added to Law No. 6100 by Law No. 7251 Art. 18 (T:31, "Ek:22/7/2020-7251/18 md."), so the citation named the wrong law's article.
+   Says now: "Art. 177(2) of Law No. 6100, added by Law No. 7251 Art. 18, took effect 2020-07-28".
+   The comment above the date constant `Law 7251 effective date` in `tr-6100-rules.l4` says the same.
+   Not changed: the reason text of the answer `amendment barred` still says "amendment predates Law No. 7251 (Article 177)", which is loose and not wrong, and which the assertions quote.
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   No answer changed.
+2. **The comment above the first assertion on a suit filed before Law No. 7589 (`tr-6100-tests.l4`).**
+   Said: "Pending pre-2026 partial claim requesting Art. 109(4) increase on 2026-08-01".
+   The assertion below it is for a suit filed on 1 May 2026, which is in 2026 and before Law No. 7589, so "pre-2026" did not describe it.
+   Says now: "Pending pre-Law No. 7589 partial claim requesting Art. 109(4) increase on 2026-08-01".
+   The Fork F1 entry quotes the comment, and says that it has been corrected.
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   No answer changed.
+3. **The names of the two answers for an allowed Art. 109(4) increase.**
+   Said: `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))`, and the same with the suffix " in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it".
+   The words "retroactive limitation tolling" stood in 9 places in the `.l4` files (the two answers in `tr-6100-domain.l4` and `tr-6100-rules.l4`, one assertion in `tr-6100-tests.l4` and four in `tr-6100-tests-review.l4`) and in 5 places in these notes.
+   The second sentence of Art. 109(4) says that limitation "dava tarihinden itibaren kesilmiş sayılır" (T:20), that is, it is deemed interrupted from the date of the suit; "tolling" is not a word of the deposit.
+   Says now: `admissible with one-time claim increase and limitation deemed interrupted from the date of the suit (Art. 109(4))`, and the same with the same suffix; the words are those of T:20 (decided by Claude 2026-12-22, pending Meng's review).
+   Where the phrase was replaced: the two answers, the five assertions that name them (`tr-6100-tests.l4` line 23, the contributor's, and `tr-6100-tests-review.l4` lines 20, 22, 23 and 49; only the name in the expected value changed), the row for Art. 109(4), second sentence, the Scope paragraph, and Fork F1.
+   Where the old words remain: item 12 of "Changes made on review" quotes the subject of a commit and the "Old" line under it, so the old words stand there, and a line after it says that they were replaced later.
+   Written by the contributor's first commit (`d38515601`), in its answer for an allowed increase; a review commit (`8349972a6`) copied the words into the second answer, for a suit filed before Law No. 7589.
+   The contributor pointed out the word.
+   The two answers are different values from before, so a caller that matches on the old names must use the new ones; what each answer says about admissibility did not change.
+4. **A fraction accepted as the count of earlier amendments (`prior amendments by this party`).**
+   Said: the question took any number, and read 0.5 as no earlier amendment (`amendment (ıslah) permitted`) and 1.5 and 2.5 as a second amendment (`amendment barred`), while a negative count was refused with `invalid negative count`.
+   Art. 176(2) lets a party use ıslah "bir kez" (once, T:26), so the input counts occasions, and occasions are whole numbers.
+   Says now: a fraction is refused with the new answer `invalid fractional count`, tested after the negative count and before the rule for a second amendment, so a negative fraction still gets `invalid negative count`; the `@desc` of the input says "a whole number".
+   The test of a whole number is that rounding the count down gives the count back (`FLOOR`); it gives the same result on the three builds named under "Checks" (probe of 12 values).
+   The answer type has one more value, `invalid fractional count`, which a caller that lists the values of the type has to handle; its name is decided by Claude 2026-12-22, pending Meng's review.
+   Nine assertions are new in `tr-6100-tests-review.l4`: the counts 0, 1 and 2, the fractions 0.5, 1.5 and 2.5, 0.5 with the facts of a post-remand amendment, and the negative counts -1 and -0.5 (the last two keep their answer).
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   The answers for a fraction changed (0.5 from permitted, 1.5 and 2.5 from barred); no answer for a whole number changed.
+5. **The sentence about Fork F1 at the end of the other reading in the waiver answer (`tr-6100-rules.l4`).**
+   Said: the text of the other reading ended "in a suit filed before 31 July 2026 Fork F1 applies as well" in every case where the answer names it, including a suit filed on 1 August 2026, where Fork F1 does not apply.
+   Says now: the sentence is added only where the suit was filed before 31 July 2026; for a suit filed on or after that day the text ends "(NOTES.md, Fork F2)".
+   The text has two forms, in two named values, and the rule chooses by the filing date (the same date test as the answer of Fork F1).
+   Two assertions are new, for a suit filed on 30 July 2026 (with the sentence) and on 31 July 2026 (without it); the expected values of three assertions changed in their text, which they now spell out: `tr-6100-tests.l4` line 28 (the contributor's) and `tr-6100-tests-review.l4` lines 36 and 38.
+   Written by a review commit (`657e03598`).
+   The contributor did not point it out.
+   The answer's constructor is the same; only the text of its `other reading` changed, for a suit filed on or after 31 July 2026.
+
+## Open work pointed out by the contributor
+
+The contributor's second comment points at four things that this encoding does not do.
+None of them is built; each is listed here so that it is not lost, and each is the contributor's point.
+
+1. The contributor pointed out that whether limitation is deemed interrupted for an amendment completed before 31 July 2026 is a separate question from whether a new increase request is admissible, and cited a 2026 decision of the Court of Cassation's General Assembly of Civil Chambers; this is not built, because the encoding computes no limitation (Art. 109(4), second sentence, is `inert` in the coverage table) and the decision is not in the deposit.
+2. The contributor pointed out that the waiver input should stand for a valid, express and substantive waiver, naming Arts. 307, 309 and 311; this is not built, because the description of `expressly waived remaining portion` says only "expressly" and those articles are not in the deposit.
+3. The contributor pointed out that the limit in the second sentence of Art. 177(2) should show in the answer itself and not only in the description of the input; this is not built, because the answer `amendment permitted after remand/reversal (Article 177(2))` would have to change, and with it the contributor's assertion at `tr-6100-tests.l4` line 35.
+4. The contributor pointed out that the encoding should guard the date from which the Code applies, which they give as 1 October 2011 (Art. 451); this is not built, because the deposit holds neither that article nor that date (Limits, "No lower date").
 
 ## Limits
 
@@ -403,7 +469,7 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
 - **The holiday in the Art. 93 test is not in the deposit.**
   The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
   The test shows only the arithmetic, with the extension of 1 typed by the caller.
-- **Tests that are missing:** an indivisible claim (Art. 109(1)); an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the three answers for impossible input (increase request before the filing, a negative count of earlier amendments, a filing before the service or a negative extension).
+- **Tests that are missing:** an indivisible claim (Art. 109(1)); an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the answers for impossible input (increase request before the filing, a filing before the service or a negative extension).
   `tr-6100-tests-review.l4` tests Art. 109(4) with the investigation closed, a suit filed on or after 31 July 2026 with an allowed increase, and an Art. 107 claim whose claimant could be expected to fix the amount.
 - **The `checks` record said "identical on main" for a run whose two builds are recorded as the same one.**
   The recorded command was `L4=l4 L4_MAIN=l4 ./check.sh`, and `l4_build` and `main_build` are both 1.7.119 (main, 48f25ea, 2026-12-20).
