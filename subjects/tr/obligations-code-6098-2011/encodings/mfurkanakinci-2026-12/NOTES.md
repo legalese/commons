@@ -185,12 +185,13 @@ The figures the encoding applies, each with the words that fix it.
 ## Checks
 
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so no download was made).
+The figures below were measured again on 2026-12-22, on the tree that holds the corrections listed under "Corrected after the contributor's second comment".
 Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable build against main 1.7.119: **5 modules; 0 errors; 52 assertions satisfied (35 in `tr-6098-tests.l4`, 17 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 66 assertions satisfied (35 in `tr-6098-tests.l4`, 31 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The answers to the 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, are identical.
-- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 56 `src:` lines, 11 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before this review; the new lines are quotations above the new tests and lines 43 and 47-49 in the rent rule).
+- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 14 added since are asserted on all three builds by `check.sh`, with the same counts.
+- `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the 14 assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form (the new answer is a constructor with text and number fields, and how a form shows it was not looked at); and the answers themselves against Turkish law, which no Turkish lawyer has read.
