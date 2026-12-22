@@ -54,7 +54,7 @@ No row is `deferred`.
 
 | Provision | Lines | Opening words | Disposition | Where it is used, or why not |
 |---|---|---|---|---|
-| Title and dates | 1-2 | Kişisel Verilerin Korunması Kanunu (6698 sayılı Kanun) | inert | Title, number and dates; the dates are quoted in the module headers. |
+| Title and dates | 1-2 | Kişisel Verilerin Korunması Kanunu (6698 sayılı Kanun) | inert | Title, number and dates; the enactment and Official Gazette dates are in the header of `tr-6698-domain.l4` (its line 4) only, no other module states them, and no rule uses them. |
 | Art. 3 heading | 4 | Tanımlar | inert | Heading. |
 | Art. 3(1) opening and closing words | 6, 18 | Bu Kanunun uygulanmasında; … ifade eder. | inert | Introduce the list of defined terms; no rule reads them. |
 | Art. 3(1)(a) | 7 | Açık rıza | encoded | `Article 3(1)(a): is explicit consent valid`: three conjunctive leaves (specific subject, prior information, free will). |
