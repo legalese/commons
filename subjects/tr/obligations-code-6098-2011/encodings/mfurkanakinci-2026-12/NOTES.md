@@ -265,6 +265,14 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Who wrote it: the answer and the `@desc` were in the contributor's first commit (`303303fd6`); the Limits entry and the coverage row, which named the gap for the other labels only, are Commons' notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 4: a ban shorter than two years can also be excessive in duration, and the judge may limit it under Art. 445(2)).
 
+3. **A test comment called the renewal one year after a court fix "year 6"; it is the renewal that starts lease year 7.**
+   Old: the comment above the assertion with 1 year since the last 5-year fix (`tr-6098-tests.l4`, line 33) read "Year 6 after a year-5 judicial rent fix".
+   New: it reads "The renewal that starts lease year 7, one year after a judicial rent fix for year 6".
+   The court fixes the rent for the new lease year that follows five years (Art. 344(3), TR 38-40), the input counts from that fix (its `@desc` says that it resets to 0 at a 5-year determination), so 1 year since the fix is the renewal after the year for which the rent was fixed.
+   A comment only: the assertion, its inputs and its answer are unchanged.
+   Who wrote it: the contributor's first commit (`303303fd6`).
+   Pointed out by the contributor: yes (their point 5).
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
