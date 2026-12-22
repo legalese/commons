@@ -264,7 +264,7 @@ The next commits, 15 to 20, follow the contributor's comment on pull request #12
 
 ## Pointed out by the contributor
 
-The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #124, 2026-12-22), raised the points below.
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), raised the points below in a comment on pull request #124 on 2026-12-22.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 Each entry below names a point of that comment and what we changed for it.
 Their statements about Turkish law are theirs, and we have not read the decisions they cite.
