@@ -83,7 +83,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 21(1) | 90-94 | encoded | Reinstate within 1 month; otherwise an indemnity of at least 4 and at most 8 months of pay. Returned as constants (the question takes no facts). |
+| 21(1) | 90-94 | encoded | Reinstate within 1 month; if the employer does not reinstate the worker within a month of the worker's application, an indemnity of at least 4 and at most 8 months of pay (the second sentence, lines 92-94, runs the month from the application; the first sentence, lines 90-92, gives a month and no start). Returned as constants (the question takes no facts). |
 | 21(2) | 95-96 | out-of-scope | The court or arbitrator fixes the indemnity amount when the worker is not reinstated. A judgment left to someone else; the encoding returns the range of 21(1). |
 | 21(3) | 97-98 | encoded | Pay and other rights for the time not worked until the decision becomes final, up to 4 months. A constant. |
 | 21(4) | 99-101 | out-of-scope | The court or arbitrator states the indemnity and the 21(3) pay in money, on the pay at the date of the suit. Needs a wage; the encoding takes none. |
@@ -155,7 +155,7 @@ No amount of money is computed.
 | Notice | under 6 months of service 2 weeks; 6 months up to 1.5 years 4 weeks; 1.5 years up to 3 years 6 weeks; more than 3 years 8 weeks (exactly 1.5 years: Fork F6) | 17(2)(a)-(d) | 14-21 |
 | Abusive termination outside Arts. 18-21 | three times the notice pay | 17(6) | 29-32 |
 | Job security | 30 or more workers; at least 6 months of seniority; indefinite-term contract | 18(1) | 41-44 |
-| Reinstatement | within 1 month of the decision; otherwise 4 to 8 months of pay | 21(1) | 92-94 |
+| Reinstatement | within 1 month of the worker's application (the application is due within 10 working days of service of the final decision, 21(6)); otherwise 4 to 8 months of pay | 21(1) | 92-94 |
 | Pay for time not worked | up to 4 months | 21(3) | 97-98 |
 | Application to the employer | within 10 working days of service of the final decision | 21(6) | 106-107 |
 | Overtime | work above 45 hours a week; +50%, or 1 hour 30 minutes of free time for each hour | 41(1), (2), (4) | 125-126, 130-131, 137-139 |
@@ -402,6 +402,17 @@ The changes are commits on top of the contributor's commit (`f6df42b95`); `git l
 12. *`NOTES.md` and `encoding.json`.*
    `NOTES.md` has one row for each paragraph in the coverage table, the method, the figures, the findings, one `Checks` section and the limits; `encoding.json` has a `scope` that says only what is encoded, no Law 6645 claim for Art. 71 in `versions_encoded`, and measured counts.
    Old `versions_encoded` said that Art. 71 was encoded in versions around Law 6645 (2015-04-23); the Art. 71 rule takes no date, so only the text as amended by Law 6645 is encoded.
+
+## Pointed out by the contributor
+
+The contributor, who describes themselves in a comment on pull request #119 as a faculty member in IT law at Boğaziçi University, pointed out the slips below in that comment on 2026-12-22.
+No Turkish lawyer has read this encoding.
+
+1. *The one-month reinstatement window of Art. 21(1).*
+   The Figures table said "within 1 month of the decision", and the coverage-table row for 21(1) gave a month with no start.
+   The deposited sentence that attaches the indemnity runs the month from the worker's application: "İşçiyi başvurusu üzerine işveren bir ay içinde işe başlatmaz ise ..." (`src:92-94`); the first sentence of the paragraph gives a month and does not say from when; the application itself is due within 10 working days of service of the final decision (`src:106-108`).
+   Both rows now say that the month runs from the worker's application.
+   No rule, input or test changed: the constant 1 (`employer reinstatement window months`) carries no start point.
 
 ## Limits
 
