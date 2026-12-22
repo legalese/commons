@@ -62,7 +62,8 @@ Fields no rule reads under the default reading have a fixed placeholder inside t
 
 ## Target
 
-`unstable`, run with unstable-20261217-dc89348 (`l4 --version`: `unstable-20261217-dc89348 (unstable, dc89348, 2026-12-17)`), `JL4_LIBRARY_PATH` unset.
+`l4-ide-build-121`, the first `main` release on which every trace ends as on `unstable`.
+Written on `unstable` and run with unstable-20261217-dc89348 (`l4 --version`: `unstable-20261217-dc89348 (unstable, dc89348, 2026-12-17)`), `JL4_LIBRARY_PATH` unset.
 Since 2026-12-20 every module and test also reads on `main` build 119 (`1.7.119 (main, 48f25ea, 2026-12-20)`).
 
 What changed so that `main` reads it (no rule, test or expected outcome changed):
@@ -75,7 +76,8 @@ What changed so that `main` reads it (no rule, test or expected outcome changed)
 **Measured on 2026-12-20.**
 On `unstable`, all 810 directives give the same result as before the change, also with every trace run on to 1 January 2100, so that each open deadline lapses and the breach names the day.
 On `main` build 119, `check.sh` gives the same counts as `unstable` for every module, and 11 traces end differently, 7 in `pakt-testy.l4` and 4 in `tests-independent.l4`: each is a notice given after the timely window, where `unstable` refuses (fork 1) or, with an assessment, is fulfilled, and `main` leaves the duty open.
-All of them pass through a `LEST` that starts a new duty. `main` starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That is a difference in `main`, not in the encoding.
+All of them pass through a `LEST` that starts a new duty. Build 119 starts that duty when the missed deadline is noticed, not on the missed day, and the event that reveals the lapse does not count toward the new duty. That was a difference in `main`, not in the encoding.
+From build 121 `main` starts that duty on the missed day, as `unstable` does, and these traces end the same on both.
 
 The host's `~/.local/share/jl4/libraries` holds older copies of `prelude` and `daydate`, so every run prints an "Import Resolution" warning; the embedded library is the one chosen.
 
@@ -846,7 +848,7 @@ On the literal reading of fork 33, a derogation its own author calls partial wou
 
 The cases were run with `unstable-20261218-cd9a20f` (`l4 --version`: `unstable-20261218-cd9a20f (unstable, cd9a20f, 2026-12-18)`), `JL4_LIBRARY_PATH` unset.
 On `main` build 119 the 87 assertions of `pakt-testy-onz.l4` give the same results as on `unstable`.
-Of its 21 traces, 4 end differently, each a late notice that passes through a `LEST` that starts a duty (Türkiye under (G) with no number, with and without a judgement; Togo's first duty and its extension with no number): `unstable` refuses (fork 1) or, with the judgement, fulfils, and `main` leaves the duty open, the difference "Target" describes.
+Of its 21 traces, 4 end differently, each a late notice that passes through a `LEST` that starts a duty (Türkiye under (G) with no number, with and without a judgement; Togo's first duty and its extension with no number): `unstable` refuses (fork 1) or, with the judgement, fulfils, and `main` leaves the duty open, the difference "Target" describes, which is gone from build 121.
 The 8 breached traces name the same party and reason on both; `main` prints them without the day of the breach.
 
 ## Failures of the encoding itself: loud and silent
