@@ -74,8 +74,8 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 |---|---|---|---|
 | 109(1) | T:10-11 | encoded | A partial claim needs a divisible subject matter: input `subject matter is divisible`; otherwise `inadmissible` "Article 109(1) requires a divisible subject matter". |
 | 109(2) | T:12 | encoded | Repealed by Law No. 6644 Art. 4, so the consolidated text keeps only the note. The text before the repeal is encoded from H:11 (row below). |
-| 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2. |
-| 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1). |
+| 109(3) | T:14-16 | encoded | An express waiver of the remainder when the suit is opened gives `admissible with express waiver of remaining portion (Art. 109(3))`; without one, `admissible without implied waiver of remainder`. Its effect on 109(4) is Fork F2; where the readings differ, the answer names both. |
+| 109(4), first sentence | T:17-19 | encoded | One increase in the same suit, up to the end of the investigation, free of the ban on expanding the claim: inputs `already used Art 109(4) increase` and `investigation phase still open`. Only an increase requested on or after 31 July 2026 gets it, whenever the suit was filed (Fork F1); for a suit filed before that day the answer names both readings. |
 | 109(4), second sentence | T:19-20 | inert | Limitation is treated as interrupted for the increased part from the date of the suit. The words are in the name of the answer (`retroactive limitation tolling`); no limitation period is computed, because none is deposited. |
 
 #### Art. 176 — Kapsamı ve sayısı
@@ -184,7 +184,8 @@ Every default below is the contributor's reading, kept because the deposited tex
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
 No case law was checked and no Turkish lawyer has read this register.
-There is no switch for any of these readings: none of them is an input, and none of the answers names the reading it applies (Open question 7).
+There is no switch for any of these readings: none of them is an input.
+The answers for F1 and F2 name the reading they apply and the other reading, wherever the two readings differ (added in the second round of the review); the answers for F3 to F6 do not (Open question 7).
 Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerelease of 2026-12-18, with the same answers.
 
 ### Fork F1 — Article 109(4) and a suit filed before 31 July 2026 (added on review, 2026-12-22)
@@ -194,23 +195,28 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Law No. 7589 Temp. Art. 1(1)-(10) (H:35-44) saves some changes by the date of the suit or decision and says nothing about the new Art. 109(4); only the repealed Art. 107 is saved for suits opened before the repeal (H:44).
 - **Reading taken (the contributor's):** an increase requested on or after 31 July 2026 is open under Art. 109(4) even when the suit was filed earlier, if the investigation is still open and the increase was not used.
   The date that counts is the date of the request (`increase request date`), and a request before 31 July 2026 gets `Art. 109(4) increase unavailable`.
-  Tested: filed 1 May 2026, increase requested 1 August 2026 gives `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))` (`tr-6100-tests.l4`, the assertion after the comment "Pending pre-2026 partial claim").
+  Tested: filed 1 May 2026, increase requested 1 August 2026 gives the answer below that names both readings (`tr-6100-tests.l4`, the assertion after the comment "Changed on review (2026-12-22)" that follows "Pending pre-2026 partial claim").
   The words for it: Art. 448(1) applies the Code at once and spares only completed acts, and the increase request is a new act, not a completed one; and the same law ties other changes to the date of the suit in so many words (Temp. Art. 1(2), "bu maddenin yürürlüğe girdiği tarihten sonra açılan davalar bakımından uygulanır", H:36, and Temp. Art. 1(3), H:37) and does not do so for Art. 109(4).
 - **Other reading:** Art. 109(4) is open only in a suit filed on or after 31 July 2026.
   The words for it: the second sentence ties the interruption of limitation to "dava tarihinden itibaren", the date of the suit, so for an earlier suit it would reach back over the filing, and Art. 448(1) spares completed acts ("tamamlanmış işlemleri etkilememek kaydıyla"), which the filing of the suit was.
 - **Where they differ:** a partial claim filed before 31 July 2026, increase requested on or after it, investigation open, no earlier increase, no waiver: the default says the increase is allowed; the other reading says it is unavailable.
+- **What the answer says (second round of the review):** in exactly that case the answer is `admissible with one-time claim increase (Art. 109(4)) in a suit filed before Law No. 7589, on the reading that Art. 448(1) applies it` OF "Art. 109(4) is open only in a suit filed on or after 31 July 2026, so an increase in this suit would be unavailable (NOTES.md, Fork F1)".
+  Filed on or after 31 July 2026 the two readings agree and the answer is the plain `admissible with one-time claim increase and retroactive limitation tolling (Art. 109(4))`; where the increase is unavailable on both readings (a request before 31 July 2026, an increase already used, an investigation that has ended) the answer is the plain `Art. 109(4) increase unavailable` one.
+  The contributor's assertion for the 1 August request on a suit filed on 1 May 2026 was changed in its expected value only; the facts and the reading are the contributor's (`tr-6100-tests-review.l4` tests both sides, with the day of publication).
 
 ### Fork F2 — an express waiver under Article 109(3) and the Article 109(4) increase (added on review, 2026-12-22)
 
 - **Text:** Art. 109(3) (T:14-16): "Dava açılırken, talep konusunun kalan kısmından açıkça feragat edilmiş olması hâli dışında, kısmi dava açılması, talep konusunun geri kalan kısmından feragat edildiği anlamına gelmez."
   Art. 109(4) (T:17-20), quoted at F1.
 - **Reading taken (the contributor's):** when the remainder was expressly waived, the answer is `admissible with express waiver of remaining portion (Art. 109(3))` and Art. 109(4) is not reached, whatever the other facts: the waiver is tested before every Art. 109(4) condition (`tr-6100-rules.l4`, in the branch for a partial claim).
-  Tested: filed and increase requested on 1 August 2026, waiver TRUE, investigation open, no earlier increase gives the waiver answer.
+  Tested: filed and increase requested on 1 August 2026, waiver TRUE, investigation open, no earlier increase gives the waiver answer that names both readings (below).
   The words for it: with the remainder expressly given up ("kalan kısmından açıkça feragat"), the suit is no longer one in which "alacağın sadece bir kısmının dava edildiği", for there is nothing left to raise.
 - **Other reading:** the increase is judged by Art. 109(4)'s own conditions, whatever the waiver.
   The words for it: Art. 109(4) states three conditions (only part of the claim sued for, once, up to the end of the investigation) and names no exception for a waiver under Art. 109(3); on those words the increase is open whenever the three hold.
 - **Where they differ:** waiver TRUE, increase requested on or after 31 July 2026, investigation open, no earlier increase: the default gives the waiver answer; the other reading gives the increase answer.
-  Besides, the waiver answer does not say whether Art. 109(4) is open, so a reader sees no sign of the reading.
+- **What the answer says (second round of the review):** in exactly that case the answer is `admissible with express waiver of remaining portion (Art. 109(3)); Art. 109(4) increase treated as closed by the waiver` OF "Art. 109(4) is judged by its own conditions whatever the waiver, so the one-time increase would be open (NOTES.md, Fork F2); in a suit filed before 31 July 2026 Fork F1 applies as well".
+  Where Art. 109(4) would be closed in any case (a request before 31 July 2026, an increase already used, an investigation that has ended) the readings agree and the answer is the plain `admissible with express waiver of remaining portion (Art. 109(3))`.
+  The contributor's assertion for a waiver on 1 August 2026 was changed in its expected value only; the facts and the reading are the contributor's.
 
 ### Fork F3 — Article 93: are a Saturday and a Sunday official holidays, and who counts the extension (added on review, 2026-12-22)
 
@@ -360,9 +366,9 @@ How each question was handled was decided by Claude 2026-12-22, pending Meng's r
    Those decisions are not in the deposit and were not checked; the encoding's answer for that period rests on Art. 177(1) alone.
 6. **The six forks.**
    Each of F1 to F6 asks a lawyer which reading is right, with the words for each in the register.
-7. **Should an answer name the reading it applies?**
-   None of the answers does, for F1 to F6, and none of the readings is an input.
-   Giving the answers a message that names the reading, or the other reading an input, would change what the exported questions return and what some tests assert; the review left it so.
+7. **Should the other answers name the reading they apply?**
+   The answers for F1 and F2 do, wherever the readings differ; the answers for F3 to F6 do not, and none of the six readings is an input.
+   F3 is in the `@desc` of its input, and F6 is in the wording of its answer; F4 and F5 would each take a clause in a `@desc`, and the review left them in the notes (decided by Claude 2026-12-22, pending Meng's review).
 
 ## Before trusting this encoding
 
