@@ -155,12 +155,27 @@ This is not a fork: the deposited text fixes the date.
   Both readings are tested in `tr-6698-tests-review.l4`.
 - **Not decided here:** which reading Turkish law takes.
 
-### Readings taken on review (decided by Claude 2026-12-22, pending Meng's review)
+### Fork F4 — "Within 30 days": from the controller's sending, or from the answer's arrival (added on review)
 
-- **R1. "Controller responded within 30 days" means that the controller sent its answer within 30 days of the application,** not that the person learned of it by then.
-  Words: Art. 13(2) puts the duty on the controller, who "sonuçlandırır" (concludes) the request "en geç otuz gün içinde" (`src:93-94`); Art. 14(1) counts the person's 30 days "veri sorumlusunun cevabını öğrendiği tarihten itibaren" (from the day they learned of the answer, `src:104-105`).
-  The other reading (the answer must have reached the person within 30 days) would make the two dates one; the check that was removed from the complaint rule treated the input as "learned by day 30".
-  The `@desc` of the input says which day to answer for.
+- **Texts:** Art. 13(2) puts the duty on the controller, who "en geç otuz gün içinde … sonuçlandırır" (concludes the requests within thirty days at the latest) (`src:93-94`).
+  Art. 13(3) has the controller "cevabını ilgili kişiye yazılı olarak veya elektronik ortamda bildirir" (notify its answer to the person in writing or electronically) (`src:96-97`).
+  Art. 14(1) counts the person's 30 days "veri sorumlusunun cevabını öğrendiği tarihten itibaren" (from the day they learned of the answer) (`src:104-105`).
+- **Reading A (taken; the contributor's):** the input `controller responded within 30 days` asks whether the answer *arrived* within the 30-day limit (the contributor's `@desc`: "did the answer arrive within the statutory 30-day limit under Article 13(2)?"); the day it arrived can be earlier than the day the person learned of it.
+  Words for it: the notification of 13(3).
+- **Reading B (not taken):** the 30 days run to the day the controller *sent* (concluded) its answer, which can be earlier than the day it arrived.
+  Words for it: "sonuçlandırır" in 13(2), a duty of the controller.
+- **Where the readings give different answers:** a satisfactory answer sent on day 28 that arrives on day 33, the person asking on day 40 (7 days after learning of it).
+  Reading A: the input is FALSE and the answer is `eligible to file complaint with KVKK Board` (`TRUE 40 TRUE FALSE 7 FALSE`).
+  Reading B: the input is TRUE and the answer is `not eligible` ("controller fulfilled request satisfactorily within 30 days") (`TRUE 40 TRUE TRUE 7 FALSE`).
+  For an answer that refused the application or was found insufficient the answer is `eligible` on both readings.
+- **How the encoding shows it (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** through the `@desc` of the input only, which states the default and that the day of arrival can precede the day of learning; the `eligible` answer carries no text, so it does not say that Reading B would give `not eligible`.
+  Both readings are tested in `tr-6698-tests-review.l4`.
+- **History:** the first commit of the review changed the `@desc` from "arrive" to "send its answer" and recorded that as a reading of ours; the second round restores the contributor's wording as the default, because the first change replaced the contributor's reading without a ruling.
+  The chronology fix does not depend on either reading: an answer can arrive on day 28 and be read on day 33, and the expected values of its tests did not change.
+- **Not decided here:** which reading Turkish law takes.
+
+### Reading taken on review (decided by Claude 2026-12-22, pending Meng's review)
+
 - **R2. Days are counted as elapsed days from the application (day 0), and day 30 and day 60 are inside the period,** the contributor's reading, asserted at 30/31 and 60/61 days.
   The deposit has no rule for counting a period; see Open question 4.
 
@@ -220,10 +235,10 @@ The 36 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24
 Each change is a commit on top of the contributor's own commit, which is unchanged.
 
 1. **`tr/kvkk-6698-2016: a complaint in time is no longer refused as "invalid chronology" (Art. 14(1))`.**
-   Old: a person who applied on day 0, whose refusal was sent on day 28, who read it on day 33 and who asks on day 40 (`TRUE 40 TRUE TRUE 7 TRUE`) was answered `invalid chronology: contradictory application, response, or timeliness dates`; so were four more cases of that kind (asking on day 60 and day 61, an answer sent on day 30 and read on day 31, and a satisfactory answer read late).
+   Old: a person who applied on day 0, whose refusal arrived on day 28, who read it on day 33 and who asks on day 40 (`TRUE 40 TRUE TRUE 7 TRUE`) was answered `invalid chronology: contradictory application, response, or timeliness dates`; so were four more cases of that kind (asking on day 60 and day 61, an answer that arrived on day 30 and was read on day 31, and a satisfactory answer read late).
    New: `eligible to file complaint with KVKK Board` (7 days after learning, 40 after the application); the same person asking on day 61 is `not eligible` (60-day limit); a satisfactory answer read late is `not eligible` ("controller fulfilled request satisfactorily within 30 days").
-   The contradiction that stays: an answer learned of on day 30 or earlier cannot have been sent after day 30.
-   The `@desc` of `controller responded within 30 days` now says it is the day the controller sent its answer.
+   The contradiction that stays: an answer learned of on day 30 or earlier cannot have arrived after day 30.
+   This commit also changed the `@desc` of `controller responded within 30 days` from the contributor's "did the answer arrive" to "did it send its answer"; the second round restores the contributor's wording (Fork F4).
 2. **`tr/kvkk-6698-2016: the two lawfulness questions say they test only the legal basis of Articles 5 and 6`.**
    Old: the questions said "lawful" and "unlawful: valid legal basis missing" without saying what was not tested.
    New: the description of each `@export` says what it tests; no answer changed.
@@ -244,7 +259,7 @@ For a Turkish data-protection lawyer.
 
 1. Which decision or decisions of the Board lie behind Reading A of Fork F2, and where can each be read? The deposit names none.
 2. Does "kanunlarda öngörülen hâllerde" in the original Art. 6(3) mean the same as "kanunlarda açıkça öngörülmesi" in the present 6(3)(b) (Fork F3)?
-3. Does a controller "conclude" its application, within 13(2)'s 30 days, by sending its answer, by the answer reaching the person, or otherwise (reading R1)?
+3. Do the 30 days of Art. 13(2) run to the day the controller sends its answer, or to the day it reaches the person, or otherwise (Fork F4)?
 4. How is a period counted: is the day of the application, or of learning, counted, and is the last day inside the period (reading R2)? The deposit has no counting rule.
 5. Is a person's Art. 13 application route "exhausted" (Art. 14(2)) as soon as the controller answers or 30 days have run, as the encoding reads it, or by something else?
 6. Dates before the Law: the Art. 6 rule answers for any processing date before 2024-06-01 under the original text, including a date before the Law was enacted (2016-03-24 per the deposit's header); the encoding does not say that such a date is outside the Law's time.
