@@ -381,6 +381,14 @@ Each entry gives the subject of its commit.
    Notes only: the new section "What the official page shows"; no answer changed.
    The page is cited by its address and the date it was read and is not part of the deposit.
 
+26. *The Temporary Article 6 notice says what the official page prints for item (b) of its seventh paragraph.*
+   Commit subject: `tr/social-security-5510-2006: the Temporary Article 6 notice says what the official page prints for item (b) of its seventh paragraph, and that the end date 2015-12-31 and the figure 5,300 are arithmetic`.
+   Old: the notice read `out of scope: Law No. 5510 Temporary Article 6 graduated 4,600-5,300 day transitional schedule may grant eligibility for 2008-2015 entrants`: a "graduated 4,600-5,300 day" schedule for "2008-2015 entrants", figures and dates that the official page does not print.
+   New: the notice names Temporary Article 6, seventh paragraph, item (b); says that it applies the 5,400-day period of Article 28(3) as 4,600 days to those first counted as insured from 30 April 2008 to 31 December 2008 and, to those first counted as insured from 1 January 2009, as 4,600 days plus 100 days added at the start of each calendar year, not above 5,400; and says that the end date 2015-12-31 and the figure of 5,300 days are arithmetic, not printed on the official page.
+   The same inputs get the notice as before (the cohort, the first day 2008-05-01 and the range of 4,600 to 5,399 days were not changed; open question 4); only its words changed, and a person first insured on 30 April 2008 is answered as before.
+   Two assertions quote the notice and were changed with it: one of the contributor's (the 2008-05-01 entrant at 61 with 4,600 days) and one of the tests added on review.
+   The comment above the cohort's dates in the rules module says the same.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -403,7 +411,22 @@ For a Turkish social-security lawyer, in rough order of weight.
 1. **Provisions that are not in the deposit.** There is a point about the conditions of some insured persons under a transitional provision of this Law that is not deposited here; it is not quoted, listed or encoded, and it is held until its text is deposited. Until then the answers for such persons may be incomplete or wrong in either direction. For a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, F8); everyone else gets the ordinary answer.
 2. **Who is "first insured under this Law" (R4).** The answer depends on a yes or no that the caller gives. What would make it computable is the date from which this Law applies, which the deposit does not hold; it holds only the day of acceptance, 2006-05-31, which serves as a lower bound (R4).
 3. **F1 to F8 above.** In particular F1 (5,400 days from a circular that is not deposited, or the days of paragraph 2) and F2 (which days fix the age band of Article 28(3)).
-4. **The Temporary Article 6 notice (the contributor's).** For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers `out of scope: ... Temporary Article 6 graduated 4,600-5,300 day transitional schedule ...`. Neither the article nor those figures nor those dates are in the deposit; the notice is the contributor's and is kept. Whether the dates, in particular the first day, are right is not checked here.
+4. **The Temporary Article 6 notice.**
+   For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers with a notice that names Temporary Article 6, seventh paragraph, item (b), says what the official page prints for it and says that the encoding does not decide the person's eligibility (the section "What the official page shows", part (b)).
+   The notice, its cohort and its range of days are the contributor's; on review the words of the notice were changed to the page's words, and the dates and the range were not.
+   Three points are for the contributor and for a Turkish lawyer.
+   - **The first day.**
+     The page prints 30/4/2008 as the first day of item (b)(1), and the encoding's cohort starts on 2008-05-01, one day later.
+     2008-05-01 is the day after 30/4/2008, the date from which Temporary Article 7 counts ("30/4/2008 tarihinden sonra"); the contributor's notes give the two dates of the cohort and no reason for them.
+     A person first insured on 30 April 2008 itself is, on the page's words, within item (b)(1), and the encoding answers for that person as for anyone first insured earlier, with no notice and with the same answer as before the notice's words were changed (measured 2026-12-22 on main 1.7.119: a woman born 1974-01-01, first insured 2008-04-30, 5,000 days, on a claim date of 2035-06-01, is "not yet eligible under Article 28" with the limits 58, 7200 and 61, and so is a person first insured 2008-04-29).
+     The first day was kept: decided by Claude 2026-12-22, pending Meng's review.
+     The question is why the first day is 2008-05-01 and not 2008-04-30.
+   - **The last day, the figure 5,300 and the range of days.**
+     The page prints neither 2015-12-31 nor 5,300 nor 5,399.
+     The end date and 5,300 are the arithmetic of 100 days added at the start of each calendar year, which reaches 5,300 at the start of 2015 and 5,400 at the start of 2016 only if the first addition is at 1 January 2009, and the page does not say that it is.
+     The range of days, 4,600 to 5,399, and the last day were kept as the contributor's.
+   - **The other three figures.**
+     Items (c) to (e) of the same paragraph do the same, by the checker's account, for the 3,960-, 4,320- and 4,680-day periods of Article 28(4) and (5); the checker did not quote them, and the encoding gives no notice and applies none of them for those routes.
 5. **The 29 February birth and the 30-day month (R2).** No deposited text says how a person born on 29 February reaches an age, or how many days a month has when a credit is taken off an age.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
 7. **The name of the credit input.** `qualifying post-2008 care-period premium days` carries the contributor's "2008"; the deposit says "after this Law came into force" and gives no year.
