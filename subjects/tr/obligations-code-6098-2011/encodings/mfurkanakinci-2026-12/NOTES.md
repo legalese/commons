@@ -26,7 +26,7 @@ Decisions the review made are marked "decided by Claude 2026-12-22, pending Meng
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 88(2) (contract interest at most the statutory rate plus 50%); Article 120(2) (default interest at most the statutory rate plus 100%); Article 342(1) (a deposit of at most three months' rent); Article 344(1) (an agreed rent increase on renewal at most the CPI change), 344(3) as a pointer to the court from the fifth year with two readings (Fork F1), and 344(4) (rent in foreign currency); Article 346 (what a tenant may be made to pay, and the void penalty and acceleration clauses); Articles 444 and 445(1) (post-employment non-compete); and Temporary Articles 1 and 2 (the 25% cap on dwelling rent increases, renewals from 11 June 2022 to 1 July 2024).
+That is Article 88(2) (contract interest at most the statutory rate plus 50%); Article 120(2) (default interest at most the statutory rate plus 100%); Article 342(1) (a deposit of at most three months' rent); Article 344(1) (an agreed rent increase on renewal at most the CPI change), 344(3) as a pointer to the court once five years have passed, with two readings (Fork F1), and 344(4) (rent in foreign currency); Article 346 (what a tenant may be made to pay, and the void penalty and acceleration clauses); Articles 444 and 445(1) (post-employment non-compete); and Temporary Articles 1 and 2 (the 25% cap on dwelling rent increases, renewals from 11 June 2022 to 1 July 2024).
 No question takes a rent or another amount of money: the rent questions take percentages.
 
 **Not encoded:** the paragraphs marked `deferred` or `out-of-scope` in the coverage table, each with its reason: the rate that applies when none is agreed (88(1), 120(1)), the contract rate as default rate (120(3)), how a deposit is held and returned (342(2)-(3)), what the court fixes when the parties made no agreement (344(2)), and the court's limiting of an excessive non-compete (445(2)).
@@ -134,20 +134,20 @@ The figures the encoding applies, each with the words that fix it.
 
 ## Fork Register
 
-### Fork F1 — Article 344(3): is an agreed increase still capped from the fifth year when nobody asks the court?
+### Fork F1 — Article 344(3): is an agreed increase still capped once five years have passed when nobody asks the court?
 
 - **Text.** Art. 344(1): *"Tarafların yenilenen kira dönemlerinde uygulanacak kira bedeline ilişkin anlaşmaları, bir önceki kira yılında tüketici fiyat endeksindeki oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla geçerlidir. Bu kural, bir yıldan daha uzun süreli kira sözleşmelerinde de uygulanır."* (TR 30-33).
   Art. 344(2) uses the same words as a limit on the judge: *"… değişim oranını geçmemek koşuluyla hâkim tarafından … belirlenir"* (TR 34-37).
   Art. 344(3): *"Taraflarca bu konuda bir anlaşma yapılıp yapılmadığına bakılmaksızın, beş yıldan uzun süreli veya beş yıldan sonra yenilenen kira sözleşmelerinde ve bundan sonraki her beş yılın sonunda, yeni kira yılında uygulanacak kira bedeli, hâkim tarafından … hakkaniyete uygun biçimde belirlenir."* (TR 38-42).
   Temporary Arts. 1 and 2: the agreements of renewed periods are valid *"yüzde yirmi beşini geçmemek koşuluyla"*, also for leases longer than one year, and *"Bu fıkra hükmü, 344 üncü maddenin ikinci fıkrası uyarınca hâkim tarafından verilecek kararlar bakımından da uygulanır"* (TR 68-75 and TR 80-87).
-- **Reading A (the default; the contributor's).** From the fifth year the rent for the new year is the one the court fixes, whether or not the parties made an agreement ("bakılmaksızın", TR 38), so the answer is a pointer to the court and states no ceiling on an agreed figure.
+- **Reading A (the default; the contributor's).** Once five years have passed since the start of the lease ("beş yıldan sonra yenilenen", TR 39), and at the end of each five years after ("bundan sonraki her beş yılın sonunda", TR 39-40), the rent for the new year is the one the court fixes, whether or not the parties made an agreement ("bakılmaksızın", TR 38), so the answer is a pointer to the court and states no ceiling on an agreed figure.
   What licenses it: the words of 344(3) quoted above, which make the agreement beside the point; in 344(3) the CPI change, the condition of the property and comparable rents are things the judge takes into account ("göz önünde tutularak", TR 40-42), where 344(2) uses "geçmemek koşuluyla" for the CPI change (TR 36), so the third paragraph names no ceiling; and the last sentence of Temp. Arts. 1 and 2 extends the 25% to the judge under 344(2) and names no other paragraph.
-- **Reading B (the other; Commons' review, made with the help of Claude).** Where nobody asks the court to fix the rent, an agreed increase in years six to nine is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25%.
+- **Reading B (the other; Commons' review, made with the help of Claude).** Where nobody asks the court to fix the rent, an agreed increase is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25%.
   What licenses it: 344(1) and the Temporary Articles say that agreements on the rent of renewed periods are valid only up to the ceiling, and say that this also applies to leases longer than one year, and the words of neither name an exception for a lease past its fifth year; 344(3) speaks of what the judge fixes and does not say that an agreement made without the court loses the ceiling.
 - **Words that bear on both.** The second sentence of 344(3), *"Her beş yıldan sonraki kira yılında bu biçimde belirlenen kira bedeli, önceki fıkralarda yer alan ilkelere göre değiştirilebilir"* (TR 42-43): the rent so fixed may be changed under the principles of the earlier paragraphs.
-  The contributor reads it so that the ceiling applies again in the years after a court fix (the contributor's test with 1 year since the last fix); it says nothing directly about years six to nine when no court has fixed the rent.
+  The contributor reads it so that the ceiling applies again in the years after a court fix (the contributor's test with 1 year since the last fix); it says nothing directly about the time after five years when no court has fixed the rent.
 - **Where the two readings give different answers.** For a rent not in foreign currency, at five years or more since the lease began or since the last court fix: Reading A says only that the court fixes the rent; Reading B gives the ceiling (the CPI figure, or 25 for a dwelling renewed from 11 June 2022 to 1 July 2024 when CPI is above 25) and says whether the agreed figure is above it.
-  Example, the review's: a dwelling renewed on 1 March 2023, year 6, no court case, agreed 60%, CPI 70%: Reading A, the court fixes the rent; Reading B, the ceiling is 25% and 60% is above it.
+  Example, the review's: a dwelling renewed on 1 March 2023, 6 years since the start, no court case, agreed 60%, CPI 70%: Reading A, the court fixes the rent; Reading B, the ceiling is 25% and 60% is above it.
 - **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer carries both: the constructor `at 5-year cycle court determines equitable rent under Article 344(3), and whether an agreed increase is still capped depends on the reading` has the reading applied, the other reading, the ceiling in percent on the other reading and whether the agreed increase is above it.
   An extra input would have changed the exported question's signature and every call of it, including the contributor's tests.
   The default is the contributor's reading.
@@ -181,9 +181,9 @@ Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `
 The changes are commits on top of the contributor's commit (`303303fd6`); `git log` on this folder lists them, and each commit message says what it changes.
 "Old" is the contributor's answer and "new" is the answer now, of the seat questions.
 
-1. *Article 344(3) from the fifth year: the answer names both readings* (Fork F1).
-   Commit subject: `tr/obligations-code-6098-2011: from the fifth year, name the two readings of Article 344(3) and give the ceiling the other reading would apply (Fork F1)`.
-   Old: a dwelling renewed on 1 March 2023, year 6, no court case, agreed 60%, CPI 70%, answered `at 5-year cycle court determines equitable rent under Article 344(3)` and nothing about a ceiling.
+1. *Article 344(3) once five years have passed: the answer names both readings* (Fork F1).
+   Commit subject: `tr/obligations-code-6098-2011: once five years have passed, name the two readings of Article 344(3) and give the ceiling the other reading would apply (Fork F1)`.
+   Old: a dwelling renewed on 1 March 2023, 6 years since the start, no court case, agreed 60%, CPI 70%, answered `at 5-year cycle court determines equitable rent under Article 344(3)` and nothing about a ceiling.
    New: the same pointer, as the constructor with the reading applied, the other reading, the ceiling 25 and "above it" (TRUE).
    A rent in foreign currency past five years still gets the plain pointer.
    Contributor's test edited: `tr-6098-tests.l4`, the assertion for a dwelling renewed on 1 January 2025 with 5 years, agreed 40, CPI 50, expected the plain pointer; it now expects the pointer with the two readings (ceiling 50, not above it).
@@ -225,7 +225,7 @@ The coverage table has one row for each.
 
 Questions about how the encoding is built, for someone who knows Turkish obligations law or maintains this encoding; the readings of the law are in the fork register.
 
-1. **Fork F1.** From the fifth year, does the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still bind an agreed increase when nobody asks the court?
+1. **Fork F1.** Once five years have passed, does the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still bind an agreed increase when nobody asks the court?
    Is the answer different for a roofed workplace and for a dwelling?
 2. **Exactly five years.** The encoding treats a lease with exactly five years since the start as "beş yıldan sonra yenilenen" (344(3)): the rule is `AT LEAST 5` and the contributor's test asserts it; the contributor's notes do not discuss the edge.
 3. **Foreign-currency rent after five years.** The answer is the plain pointer to the court under 344(4); does the ceiling of 344(1) or the 25% bear on an agreed figure there, and in which currency would a CPI figure be entered?
