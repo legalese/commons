@@ -228,8 +228,9 @@ The contributor's own recorded run was `L4=l4 L4_MAIN=l4 ./check.sh`, which sets
 The assertions of `tr-6698-tests-review.l4` are satisfied at the same lines on all three builds (the two above and the main release).
 There is no `#TRACE` in any module, so the trace difference that `check.sh` cannot see does not arise here.
 
-Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 86 `src:` lines, 12 runs, 4 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
+Source references: `python3 -I srcrefs.py check --refs ../../registers/source-bundle/tr-6698-tr.txt *.l4` and the same with `--strict`: 96 `src:` lines, 13 runs, 8 locators, 0 problems (`srcrefs.py` was run from the encoding skill's `assets/`; it is not in this folder).
 The `src:ID:N` form is used for quotations of the historical deposit.
+Each row marked `encoded` for the historical deposit (original Art. 6(1)-(4), Law No. 7499 Art. 33 and Art. 40(1)(a)) has an `@ref` in `tr-6698-rules.l4` whose locator names its lines (`src:tr-6698-historical-tr:2-5`, `:9`, `:10-19`, `:21-26`).
 
 Before the review the contributor recorded 5 modules and 38 assertions; the count is now 6 modules and 78 assertions.
 The 40 assertions of `tr-6698-tests-review.l4` are: 10 on the complaint rule, 24 on Arts. 5 and 6, 5 for Fork F3, 1 for Fork F4.
