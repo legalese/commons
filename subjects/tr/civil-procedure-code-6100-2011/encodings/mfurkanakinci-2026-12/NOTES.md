@@ -5,7 +5,8 @@
 The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the open questions below is a question for a lawyer, not a ruling.
 The review's changes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
-The review changed no rule, no `@desc` and no test; the section "Changes made on review" lists what it did change, which is these notes and `encoding.json`.
+The first round of the review changed only these notes and `encoding.json`; the second round, after an independent reader had read the first, also changed rules, descriptions and tests (two of the contributor's assertions in their expected value, and every call of one question by one argument).
+The section "Changes made on review" lists every change.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 
 ## Source text
@@ -182,7 +183,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 
 ## Fork register
 
-Every default below is the contributor's reading, kept because the deposited text does not settle the point.
+Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exception is F7, whose default is the deposited words, the contributor's wording being its other reading.
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by the blind review of the first round.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
 No case law was checked and no Turkish lawyer has read this register.
@@ -302,18 +303,20 @@ Companion historical provisions deposited in `../../registers/source-bundle/tr-6
 Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this folder (it does not read `L4_TARGET`; it was run with `L4_MAIN` set, so nothing was downloaded).
 Three builds of `l4` ran the modules: an unstable build that prints `dev` (the file is dated 2026-12-18), an unmerged build of the next unstable that prints `dev` (dated 2026-12-22), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- The unstable build against main 1.7.119: **4 modules; 0 errors; 16 assertions satisfied (all in `tr-6100-tests.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- The unstable build against main 1.7.119: **5 modules; 0 errors; 32 assertions satisfied (16 in `tr-6100-tests.l4`, the contributor's, and 16 in `tr-6100-tests-review.l4`, added on review), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The `l4 run` output of all four modules is the same byte for byte on the three builds (`cmp`), and the counts at the start of the review, before any change, were the same.
+- The `l4 run` output of all five modules is the same byte for byte on the three builds (`cmp`).
+- At the start of the review the counts were 4 modules and 16 assertions satisfied on all three builds; the 16 added on review are listed under "Changes made on review".
 - `srcrefs.py check --refs ../../registers/source-bundle/tr-6100-tr.txt *.l4`, and the same with `--strict`: 29 `src:` lines, 3 runs, 5 locators, 0 problems (it was 25 lines and 3 locators before the second round of the review, which added four quotations of the historical file and two locators).
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
 - Not checked: `#TRACE` output (the encoding has none); any build other than these three; the encoding on Legalese Cloud or in the web form; and the answers themselves against Turkish law, which no Turkish lawyer has read.
 
 ## Changes made on review (2026-12-22)
 
-The changes are four commits on top of the contributor's commit (`d38515601`); `git log` on this folder lists them, and each commit message says what it changes.
+The changes are commits on top of the contributor's commit (`d38515601`); `git log` on this folder lists them, and each commit message says what it changes.
 Each subject begins `tr/civil-procedure-code-6100-2011: `, left out below.
-They changed these notes and `encoding.json` and nothing else: no `.l4` file, no `@desc`, no test, no answer.
+Items 1 to 4 are the first round and changed these notes and `encoding.json` and nothing else: no `.l4` file, no `@desc`, no test, no answer.
+Items 5 to 11 are the second round; each item is one commit, in this order.
 "Old" is what the notes or the record said before.
 
 1. `notes get a coverage table with a row for each paragraph of every deposited article`.
@@ -332,6 +335,33 @@ They changed these notes and `encoding.json` and nothing else: no `.l4` file, no
    Old (`checks`): "identical on main" for a run recorded as `L4=l4 L4_MAIN=l4`, with both builds 1.7.119.
    New: the unstable build and an unmerged build of the next unstable were each compared with main 1.7.119 (section "Checks").
    `not_reviewed` now says that the review was made with the help of Claude and that no Turkish lawyer has read it.
+5. `name the other reading in the answer where Art. 109(4) reaches a suit filed before 31 July 2026 and where a waiver closes the increase` (Forks F1 and F2).
+   Old: the answer was the same for a suit filed before Law No. 7589 as for one filed after it, and the waiver answer never mentioned the increase.
+   New: where the two readings differ the answer names the reading applied and the other reading (two new answer constructors, each with an `other reading` text); where they agree the answers are the old ones.
+   The new module `tr-6100-tests-review.l4` tests both sides of each fork; 3 of its first 12 assertions failed before the rule changed.
+   Two of the contributor's assertions in `tr-6100-tests.l4` (the 1 August 2026 increase request in a suit filed on 1 May 2026, and the waiver on 1 August 2026) changed in their expected value only; a comment above each says so.
+   The `@desc` of the two inputs that carry the forks say that the answer names both readings.
+6. `ask for "clearly determined" under Art. 109(2) and give Art. 107(1) its own input` (Fork F7).
+   Old: one input, `amount was undisputed or determinable`, served both the Art. 109(2) bar and the Art. 107(1) test, and the words were "determinable" where H:11 says "açıkça belirli".
+   New: two inputs, `amount was undisputed or clearly determined` (Art. 109(2), a filing before 11 April 2015) and `claimant could be expected to fix the exact amount` (Art. 107(1), an indefinite-debt claim), each ignored for the other kind of claim.
+   Every call of the question in both test modules has one more argument, with the value that leaves its answer unchanged, and the reason in the first contributor assertion says "clearly determined (açıkça belirli)"; a comment above says so.
+   Four assertions were added to `tr-6100-tests-review.l4`; 3 failed before the rules changed.
+7. `say in the question that the post-remand answer does not apply the second sentence of Art. 177(2)`.
+   Old: the limit was in these notes and the rule's quotation only.
+   New: the `@desc` of `post-remand investigation act performed` quotes the sentence and says the answer does not apply it; the answer text is unchanged.
+8. `the appeal question says that its answer applies the deposited two weeks to every date and takes no recess, earlier period or special period into account`.
+   Old: the question's text said nothing of what the answer leaves out.
+   New: it says so, naming none of them, and points to these notes.
+9. `quote the original Arts. 93(1), 107(1), 109(2) and 448(1) and cite them in the rules' references`.
+   Old: the rows for Art. 93(1) and Art. 448(1) said `encoded` and no `@ref` named those articles.
+   New: the two rules quote H:2, H:5, H:11 and H:15 and cite them as `src:tr-6100-historical-tr:N`; the rows for the amending laws are said, above the table, to have no `@ref`.
+10. `encoding.json and the Scope line give each article the versions and paragraphs that are actually encoded (Arts. 107, 109(4))`.
+   Old: Art. 107 had the three vintages of Art. 109 in `versions_encoded`, and all of Art. 109(4) was listed as encoded.
+   New: three vintages for Art. 109; for Art. 107, paragraph (1) before and after its repeal, with Law No. 7251's replacement of 107(2) not encoded; only the first sentence of Art. 109(4) as encoded.
+   Two smaller points from the blind review are in Limits: an Art. 107 claim ignores "two inputs that Art. 107(2) would use", and an appeal filed before the service date is answered `invalid chronology or negative holiday extension`.
+11. `notes and encoding.json record the second round` (the last commit).
+   Old: the About-this-review paragraph said the review changed no rule, `@desc` or test, the counts in "Checks" and in `checks` were 4 modules and 16 assertions, and `not_reviewed` said the review changed the notes and the file only.
+   New: those statements say what the second round changed, the counts are 5 modules and 32 assertions (measured on the final tree on three builds), and this list has items 5 to 11.
 
 ## Limits
 
