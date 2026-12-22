@@ -178,6 +178,10 @@ The figures the encoding applies, each with the words that fix it.
   For a dwelling renewed inside the windows the Temporary Articles say that only the excess is void, so there is no fork.
 - **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer label is the contributor's and was not changed; the `@desc` of the input `agreed increase percent` says that "the excess is void" is the Temporary Articles' consequence for a dwelling in their windows and, for any other renewal, the contributor's reading of 344(1).
   A nested answer like Fork F1's would name the reading in the answer itself; the only assertion outside the windows that would change is one added on review (the 4-year case in `tr-6098-tests-review.l4`).
+- **The contributor's view (their comment on pull request #121, 2026-12-22).** They describe Reading A, that only the excess is void and the rent rises up to the ceiling, as settled under Art. 27(2) of the Code and the case law of the Court of Cassation, and hold that Reading B should not be weighted equally.
+  They cite Art. 27(2) of the Code, Yargıtay 3. HD E. 2017/4999 K. 2019/307, Yargıtay 3. HD E. 2024/1083 K. 2025/1439, Yargıtay 12. HD E. 2024/5987 K. 2024/7709, and Yargıtay Hukuk Genel Kurulu E. 2025/502 K. 2026/15 (cited for the public-order character of the cap); decisions not read by us.
+  The default already is Reading A, so no answer was changed.
+  Facts for the reader: Art. 27(2) is not deposited; the deposited Art. 344(1) has no sentence that says that only the excess is void (that sentence is in the Temporary Articles, TR 73-74 and 85-86, which is what licenses Reading A above); and Art. 27(2), as read on mevzuat.gov.tr on 2026-12-22 (not deposited), says that the voidness of some terms does not affect the others and that the whole contract is void where it would clearly not have been made without them, and does not say in terms that the void part is replaced by a lawful amount.
 - **Not settled.** No Turkish court decision or commentary was checked for this fork, and no Turkish lawyer has read it.
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
@@ -324,6 +328,12 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Changed: the default and the texts of the answer.
    Recorded: both readings, their sources and their view in Fork F1 of the fork register; their further suggestion, a separate question or an input for a court's determination, is under "Open work pointed out by the contributor" and is not built.
 
+8. **Fork F2: recorded, not changed.**
+   The answer `exceeds statutory rent cap: excess is void` OF ceiling is Reading A, the default, and the contributor's view agrees with it; no answer, input, test or count changed.
+   Who wrote the earlier text: the label is the contributor's first commit (`303303fd6`); the fork register entry is from the first review of this folder (commit `259572d6c`).
+   Pointed out by the contributor: yes (their comment on pull request #121, 2026-12-22, point 2): that only the excess is void, as settled under Art. 27(2) of the Code and the case law, and that Reading B should not be weighted equally.
+   Recorded: their view, the provisions and decisions they cite (decisions not read by us) and three facts about the text, in Fork F2 of the fork register; decision R7; and a question for them in open question 6.
+
 ## Open work pointed out by the contributor
 
 The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), pointed out the three items below in their comment on pull request #121 on 2026-12-22.
@@ -388,6 +398,8 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 5. **Gaps marked `deferred`:** 120(3), 342(2), 342(3) and 344(2).
    Which of them should be encoded before the encoding is used?
 6. **Fork F2.** When an agreed increase is above the ceiling of Art. 344(1) outside the Temporary Articles' windows, is only the excess void, or the whole agreement?
+   The contributor holds that only the excess is void, citing Art. 27(2) and four decisions that we have not read.
+   Which of those decisions states that where Art. 344(1) alone is the ground, outside the Temporary Articles' windows, and on what reasoning does the rent then rise to the ceiling and not fall to what the court fixes?
 
 ## Before trusting this encoding
 
