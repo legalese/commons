@@ -139,8 +139,8 @@ This is not a fork: the deposited text fixes the date.
 - **Taken:** the encoding takes no reading: `reading` is an input of the controller's question, and both are tested.
   Discriminating tests: `tr-6698-tests.l4` asserts `FALSE` under Reading A and `TRUE` under Reading B when Art. 5(2)(c) contract necessity holds alongside valid consent.
 - **Open:** which decision or decisions of the Board lie behind Reading A (Open question 1).
-- **The contributor calls this fork settled (decided by Claude 2026-12-22, pending Meng's review; nothing in the encoding changed):** in a comment on pull request #120 on 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account, wrote that Board Principle Decision No. 2026/347 (18 February 2026), building on Decisions 2020/335, 2019/81 and 2019/165, 2020/173 and 2020/404, directs controllers not to solicit explicit consent when another statutory processing ground applies, so that Reading A is settled Board practice.
-  None of these decisions was read by us.
+- **The contributor calls this fork settled (decided by Claude 2026-12-22, pending Meng's review; nothing in the encoding changed):** the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #120), wrote on 2026-12-22 that Board Principle Decision No. 2026/347 (18 February 2026), building on Decisions 2020/335, 2019/81 and 2019/165, 2020/173 and 2020/404, directs controllers not to solicit explicit consent when another statutory processing ground applies, so that Reading A is settled Board practice.
+  Decisions not read by us.
   `reading` stays an input of the controller's question and both readings stay tested.
 
 ### Fork F3 — Before 1 June 2024, "provided by law" with or without the word "expressly" (added on review)
@@ -161,10 +161,10 @@ This is not a fork: the deposited text fixes the date.
   The lawful answer for this ground reads "Pre-2024 Article 6(3): provided for by laws", which is true on either reading.
   The first version of this fork put a long note on the lawful answer instead, where the readings agree, and left the answer where they differ bare; the review of that version found the note on the wrong answer, and the second round moved it.
   Both readings are tested in `tr-6698-tests-review.l4`.
-- **On the contributor's advice, Reading A stays the default and Reading B stays recorded (decided by Claude 2026-12-22, pending Meng's review):** in a comment on pull request #120 on 2026-12-22 the contributor, a faculty member in IT law at Boğaziçi University, by their own account, advised that Reading B is largely theoretical in Turkish law.
-  They cite the Constitutional Court judgment *Ramazan Şahin* and Board decision 2019/165, which they say already required an explicit statutory basis before 2024, and the Authority's guide on special-category data (pp. 37-38), which they say notes that Law No. 7499 added "açıkça" to harmonize Art. 6(3) with Art. 5(2)(a).
-  The judgment, the decision and the guide were not read by us; a check of public listings found two that disagree on the judgment's application number and Gazette date.
-  Our default already is the reading they describe, so no answer, input or description changed.
+- **Reading B stays recorded, on the contributor's advice, citing the Constitutional Court judgment *Ramazan Şahin* and Board decision 2019/165; decisions not read by us (decided by Claude 2026-12-22, pending Meng's review):** the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #120), advised on 2026-12-22 that Reading B is largely theoretical in Turkish law.
+  They say that the judgment and the decision already required an explicit statutory basis before 2024, and they cite the Authority's guide on special-category data (pp. 37-38), which they say notes that Law No. 7499 added "açıkça" to harmonize Art. 6(3) with Art. 5(2)(a).
+  The judgment, the decision and the guide were not read by us; a public check found two listings that disagree on the judgment's application number and Gazette date.
+  Reading A is the default, as it was: one input asks the "expressly" question for both periods, which is the reading they describe, so their advice changed no answer, input or description.
 - **Not decided here:** which reading Turkish law takes.
 - **Beside F3, a second difference between the two texts, about necessity (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled):** the present Art. 6(3)(e) allows the processing "amacıyla gerekli olması" (when it is necessary for the purpose; `src:56-57`), and the original Art. 6(3) says that health and sexual-life data "ancak ... amacıyla ... işlenebilir" (may be processed only for the purpose), without "gerekli" (`tr-6698-historical-tr.txt:4`).
   The encoding asks one input, `public health secrecy`, for both periods and does not ask the question twice.
@@ -320,19 +320,20 @@ Counts below are for each commit as a whole, read on all three builds.
   The check takes Reading A of Fork F4, in which the 30 days run to the day the answer arrives; on Reading B a person whose answer was sent in time but has not yet reached them might otherwise enter `controller responded within 30 days` TRUE with `controller responded` FALSE, and the description now tells them to answer FALSE.
   Not changed, and why (decided by Claude 2026-12-22, pending Meng's review; assumed, not ruled): both flags FALSE with no answer is the ordinary input of a person who has had no answer, so "satisfactory" with no answer is not refused; and fractions of a day, which the same comment lists, are still accepted, because the input descriptions say "calendar days elapsed" and the deposit has no rule for counting a period (Open question 4), so a fraction is an elapsed time that the rule compares as it compares whole days (reading R2).
 - **Fork F3: the contributor's advice on the reading before 1 June 2024.**
-  In a comment on pull request #120 on 2026-12-22, the contributor, a faculty member in IT law at Boğaziçi University, by their own account, advised that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
-  Our default already is the reading they describe, so no answer, input or description changed.
-  Changed: a register line in Fork F3 that gives their advice and its sources and says that we have not read them, and a sentence in Open question 2.
+  The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #120, 2026-12-22), advised that Reading B is largely theoretical in Turkish law, citing the Constitutional Court judgment *Ramazan Şahin*, Board decision 2019/165 and the Authority's guide on special-category data.
+  Our default already is the reading they describe, so their advice changed no answer, input or description.
+  Recorded: a register line in Fork F3 that gives their advice and its sources and says that we have not read them, and a question in Open question 2.
 - **Fork F2: the contributor calls it settled.**
-  In a comment on pull request #120 on 2026-12-22, the contributor, a faculty member in IT law at Boğaziçi University, by their own account, wrote that Board Principle Decision No. 2026/347 and five earlier decisions settle Reading A (the numbers are in the register line of Fork F2).
-  Changed: one register line in Fork F2 that records this and says that we have not read any of the decisions; no rule, input, answer or test changed.
+  The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #120, 2026-12-22), wrote that Board Principle Decision No. 2026/347 and five earlier decisions settle Reading A (the numbers are in the register line of Fork F2).
+  Recorded: one register line in Fork F2 that says so and that we have not read any of the decisions; no rule, input, answer or test changed.
 
 ## Open questions
 
 For a Turkish data-protection lawyer.
 
 1. Which decision or decisions of the Board lie behind Reading A of Fork F2, and where can each be read? The deposit names none.
-2. Does "kanunlarda öngörülen hâllerde" in the original Art. 6(3) mean the same as "kanunlarda açıkça öngörülmesi" in the present 6(3)(b) (Fork F3)? The contributor advises that it does, citing a Constitutional Court judgment and Board decision 2019/165; we have not read them.
+2. Does "kanunlarda öngörülen hâllerde" in the original Art. 6(3) mean the same as "kanunlarda açıkça öngörülmesi" in the present 6(3)(b) (Fork F3)? The contributor advises that Reading B is largely theoretical, citing a Constitutional Court judgment (*Ramazan Şahin*) and Board decision 2019/165; we have not read them.
+   Where can each be read, and what are the judgment's application number and Gazette date, which public listings give differently?
 3. Do the 30 days of Art. 13(2) run to the day the controller sends its answer, or to the day it reaches the person, or otherwise (Fork F4)?
 4. How is a period counted: is the day of the application, or of learning, counted, and is the last day inside the period (reading R2)? The deposit has no counting rule.
 5. Is a person's Art. 13 application route "exhausted" (Art. 14(2)) as soon as the controller answers or 30 days have run, as the encoding reads it, or by something else?
