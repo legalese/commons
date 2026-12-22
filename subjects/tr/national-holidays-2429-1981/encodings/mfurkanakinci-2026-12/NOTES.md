@@ -228,6 +228,8 @@ The old answer is what the contributor's encoding returned, the new is what it r
    Old (item 2's wording): "Saturday bridge holiday on the caller's word that a Ramazan or Kurban Bayramı holiday ended on the preceding Friday (Article 2(D))".
    New: the same words, then "; reading F2: the Saturday rule reaches the Bayram days, and on the other reading this Saturday is not a holiday under it".
    Two of the review's own tests changed their expected constructor; no contributor test is touched; the verdicts of all other answers are unchanged.
+6. `say in two test comments that the Bayram dates are the caller's word, not a checked calendar`, and this item of the list.
+   Comments only; no answer and no assertion changes.
 
 ## Before trusting this encoding
 
