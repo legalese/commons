@@ -253,8 +253,11 @@ Each is checked against the deposit lines named.
 - **Other reading:** exactly 18 months is in bracket (c), 6 weeks.
   What licenses it: (c) begins "from" (*-dan*) one and a half years, which can be read as including it.
   The two ends that are plainly exclusive are in (a), *"altı aydan az"* (less than six months), and (d), *"üç yıldan fazla"* (more than three years); the text does not say the same of the end shared by (b) and (c).
-- **What the encoding does:** 4 weeks at exactly 18 months, with the choice stated in the `@desc` of the months input; the other reading is not selectable and the answer carries no wording about it (the answer type has no field for it, and changing it would change a contributor's test).
-  `tr-4857-tests-review.l4` tests 17.9 months (4 weeks) and 18.1 months (6 weeks), where both readings agree.
+- **What the encoding does:** at exactly 18 months it applies (b) and answers `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` with the weeks (4, or the contract's own figure if higher), the figure on the other reading (6) and a sentence that names the other reading.
+  The two readings give the same figure when the contract's own notice is 6 weeks or more, and then the answer is the plain `statutory notice weeks`.
+  The reading is not selectable; the `@desc` of the months input states the choice.
+  One contributor test is edited, with only its expected answer changed: the 18-month test in `tr-4857-tests.l4` (`indefinite-term`, 18 months, no contractual notice), which expected `statutory notice weeks` 4 and now expects the constructor above with 4, 6 and the sentence.
+  `tr-4857-tests-review.l4` tests 17.9 months (4 weeks) and 18.1 months (6 weeks), where both readings agree, and 18 months with a contractual notice of 5, 6 and 10 weeks.
 - **Why it matters:** 4 weeks is the shorter figure.
   The fork was already named in "Before trusting this encoding" and is now in the register.
 
@@ -377,6 +380,11 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    The contributor's tests let a miner work the hours between the contract and the weekly limit (30-hour contract, 34 hours worked), which is the narrow reading of "fazla çalışma", while F4's default for night workers bars every hour above the contract.
    Fork F4 now records this and the threshold of the 41(9) ban (45, 36 or 37.5 hours), with the words of both readings; the `works underground in mining` `@desc` says it; two tests pin the threshold (30-hour contract, 37 and 38 hours, 2025).
    No answer changed.
+12. *Fork F6: an answer at exactly 18 months that names the reading* (second round).
+   A user who reads only the answer could not tell that 18 months fits two brackets.
+   Old: `indefinite-term`, 18 months, no contractual notice: `statutory notice weeks` 4.
+   New: `statutory notice weeks, on the reading that exactly 18 months is in bracket (b)` OF 4, 6 and a sentence naming the other reading; with a contractual notice of 6 weeks or more the plain `statutory notice weeks` stays, because both readings give the same figure.
+   Contributor's test edited: the 18-month assertion in `tr-4857-tests.l4`, expected answer only.
 
 ## Limits
 
