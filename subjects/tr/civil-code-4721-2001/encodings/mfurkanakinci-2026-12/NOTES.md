@@ -34,7 +34,8 @@ The deposited statute text is the contributor's, exactly as fetched; nothing und
 **Not encoded:**
 
 - The individual shares of grandparents and of lines below them (Article 497(2)-(5)): the questions give the grandparents' class as a total, and a grandparent has no reserved share under Article 506.
-- The individual shares of a descendant who takes the place of a dead child, and of nieces and nephews: they need the family tree, which the inputs do not give; the reduction question says so.
+- The individual shares of a descendant who takes the place of a dead child, and of nieces and nephews: they need the family tree, which the inputs do not give.
+  The reduction question says so where the dispositions exceed the disposable part; where they do not, it answers "dispositions within disposable portion", because Article 560(1) then has nothing to reduce whatever the share is.
 - Article 498 (children born outside marriage), Article 507(2) (what is deducted to reach the net estate: the questions take fractions of the net estate), Article 560(2) (how to read a disposition that mentions the heirs' shares).
 - Other articles of the Code that the contributor's scope note, the answers or this review name and that are not in the deposit: State escheat (Article 501), disinheritance (Article 510), the order of reduction among several dispositions (Article 570) and the time limits on a reduction claim (Article 571).
   Their text is not here, no row below is made for them, and the answers say where they are not applied.
@@ -59,7 +60,7 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 |---|---|---|---|
 | 495(1) | 6 | encoded | The first parentela is the descendants: the option `first parentela (descendants survive)` of the input `blood relatives`. |
 | 495(2) | 7 | encoded | Children inherit equally: a child claimant's statutory share is the descendants' part divided by the head count `children sharing the descendants' part equally` (added on review). |
-| 495(3) | 8-9 | encoded in part; out-of-scope in part | Encoded as the meaning of the head count: a child who died first and left descendants counts one. Out-of-scope: the share of the descendants who take that child's place needs the family tree; a grandchild claimant gets "claimant's reserved share not computed". |
+| 495(3) | 8-9 | encoded in part; out-of-scope in part | Encoded as the meaning of the head count: a child who died first and left descendants counts one. Out-of-scope: the share of the descendants who take that child's place needs the family tree; a grandchild claimant gets "dispositions within disposable portion" where the dispositions are within the disposable part (nothing to reduce, whatever the share) and "claimant's reserved share not computed" where they exceed it. |
 
 ### Art. 496 — II. Ana ve baba (lines 11-17)
 
@@ -142,8 +143,8 @@ The spouse's statutory share is in `Articles 495-499: surviving spouse statutory
 | A parent | half of the second parentela's part where the other side has heirs; all of it where nobody is on the other side | a quarter of it | 496, 506 item 2 |
 | A brother or sister (head count n), death before 10 May 2007 | their part of the second parentela's part (all of it where both parents are dead; a half where one is alive; times the fraction f where the family has nieces or nephews too), divided by n | an eighth of it | 496(2), 506 item 3 as first enacted |
 | A brother or sister, death on or after 10 May 2007 | none | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 506 item 3 repealed |
-| A niece or nephew who takes a dead brother's or sister's place | needs the family tree | none on the default reading; before 10 May 2007 the other reading gives an eighth, not computed (fork F1) | 496(2), 506 item 3 |
-| A grandchild who takes a dead child's place | needs the family tree | a reserved share exists (a descendant), not computed | 495(3), 506 item 1 |
+| A niece or nephew who takes a dead brother's or sister's place | needs the family tree | none on the default reading; before 10 May 2007 the other reading gives an eighth, not computed (fork F1): on that reading the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 496(2), 506 item 3 |
+| A grandchild who takes a dead child's place | needs the family tree | a reserved share exists (a descendant), not computed: the answer is "within disposable portion" where the dispositions are within the disposable part, and "not computed" above it | 495(3), 506 item 1 |
 | Any other relative (grandparent, uncle, aunt, cousin) | not needed | none named | 506 |
 
 ## Fork register
@@ -189,7 +190,8 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
   The deposit gives the Code's acceptance date (22 November 2001) and its Gazette date (8 December 2001, line 2) and no commencement date, so the boundary is set by this review and is not a quotation; no other law's article is cited.
 - **D2. Article 506's list is read as closed.** A grandparent, an uncle, an aunt or a cousin gets "Article 506 names no reserved share for the claimant's relationship".
   Words: "Saklı pay aşağıdaki oranlardan ibarettir:" (line 57: the reserved share consists of the following rates).
-- **D3. Claimants whose share needs the family tree** (a grandchild or lower descendant taking a dead child's place; a niece or nephew on the other reading of F1) get "not computed" and not a guess.
+- **D3. Claimants whose share needs the family tree** (a grandchild or lower descendant taking a dead child's place; a niece or nephew on the other reading of F1) get "not computed" and not a guess, but only where the dispositions exceed the disposable part (round 2).
+  Where the dispositions are within it, Article 560(1) has nothing to reduce whatever the share, so the answer is "dispositions within disposable portion" with what is left.
 - **D4. The time limits of Article 571.** The text of Article 571 is not in the deposit, so the answer that a claim is available says that the limits are not applied ("if still in time"), and no period is stated.
 - **D5. Shape of the fork answers.** A constructor in each answer type holds the reading applied, its answer, the other reading and its answer; the plain answer is returned wherever the readings agree.
   The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
@@ -204,10 +206,10 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
 ## Checks
 
 - Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
-- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 65 assertions satisfied (21 in `tr-4721-tests.l4`, 44 in `tr-4721-tests-review.l4`).
+- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 72 assertions satisfied (21 in `tr-4721-tests.l4`, 51 in `tr-4721-tests-review.l4`).
   The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
-- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 65 satisfied, 0 failed, 0 refused; every main column `same`.
-- The answers to every assertion in `tr-4721-tests-review.l4`, printed with `#EVAL`, are identical on the three builds.
+- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 72 satisfied, 0 failed, 0 refused; every main column `same`.
+- The answers to every assertion in `tr-4721-tests-review.l4` (51), printed with `#EVAL`, are identical on the three builds.
 - `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 47 `src:` lines, 7 runs, 8 locators, 0 problems.
 
 ## Changes made on review (2026-12-22)
@@ -240,6 +242,10 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
    Old: the answer that a claim is available gave one figure, the claimant's shortfall, which can be larger than the dispositions above the disposable part, the only part that Article 560(1) lets the reduction reach (a spouse who was the only heir, dispositions 0.5, received nothing: 0.75, where the excess is 0.25).
    New: a second field, `dispositions above the disposable part fraction`, beside the shortfall (decision D8); the contributor's formula for the shortfall is unchanged.
    The 16 review assertions and the contributor's one that expect an open claim carry both figures; two of them (the sole parent, the sole spouse) were given facts that add up (the heir receives what the dispositions leave), and two (a brother in the mixed family, 9 May 2007, dispositions 0.95) became two-reading answers because the second figure differs between the readings (fork F1).
+7. **`answer "within disposable portion" for a grandchild or a niece where the dispositions are within the disposable part (Article 560(1))`.**
+   Old: a grandchild (death 2025, spouse and descendants, dispositions 0.3, within the disposable part 0.375) was told "claimant's reserved share not computed: it needs the family tree", though Article 560(1) reduces only dispositions above the disposable part and there are none; the same for a niece or nephew on the other reading of F1 (9 May 2007, dispositions 0.5 against 0.875).
+   New: "no reduction action: dispositions within disposable portion" with what is left (0.075; on the other reading of F1 0.375); "not computed" is kept above the disposable part (decision D3).
+   Seven new assertions: both sides of 0.375 and 0.5 for the grandchild, and the niece on the other reading at 0.5 and exactly 0.875; five of them failed on the old rules.
 
 ## Open questions for a Turkish lawyer
 
