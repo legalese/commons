@@ -14,7 +14,7 @@ New rulings below read "decided by Claude 2026-12-22, pending Meng's review".
 - **Sources.** The contributor deposited the consolidated text of Article 28 and Temporary Article 95 of Law No. 5510 from Mevzuat Bilgi Sistemi (`../../registers/source-bundle/tr-5510-tr.txt`, 78 lines) and a companion extract of Law No. 7438, which inserted Temporary Article 95 (`tr-5510-historical-tr.txt`, 6 lines).
   Line numbers (`src:N`) in this file and in the L4 are lines of those files.
   The recorded `sha256`, byte and line counts of both files match the files (checked 2026-12-22).
-  Lines 1, 2, 4 and 67 of the main file are headings and header lines, not paragraphs of the article; the review reported that one heading is the contributor's own wording (not re-checked here).
+  Lines 1, 2, 4 and 67 of the main file are headings and header lines, not paragraphs of the article.
   The deposit has no paragraph numbers except in cross-references that fix the second paragraph of Article 28 (lines 9, 25, 41-42, 45); the other numbers are counted from the layout of the lines and agree with the contributor's citations (28(8), 28(9), 28(10)).
 - **Structure (the contributor's).** A domain module of nouns, one rules module, one seat (the insured worker) and a tests module.
   Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
@@ -114,7 +114,6 @@ It rests on SGK Circular 2018/38, as the contributor cites it; the circular is n
 The nearest deposited figure is the 5,400 days of Article 28(3) (lines 26-27), the lowest day count in paragraphs 2 and 3.
 Reading B: "yaş dışındaki diğer şartları" means every condition of paragraph 2 other than age, so the days of Article 28(2)(a): 7,200 under Article 4(1)(a), 9,000 for the others (lines 11-14).
 That is how the neighbouring paragraphs change an age and leave the rest: paragraph 6 changes only the age of paragraph 2 to 50 (lines 45-46), and paragraph 5 lifts only "the age conditions of paragraph 2(a)" (lines 41-42).
-The review named 7,200 and 9,000; they are B for the two groups.
 The answers differ for a person certified prematurely aged, of 55 or more, with at least 5,400 days and fewer days than B needs, who does not also have the age of Article 28(3) (then both readings give "eligible" through Article 28(3)).
 There the answer is the constructor `eligible under Article 28(7) early-ageing pathway on one reading of the other conditions`, holding the reading applied, what it rests on, the days on that reading (5,400), the other reading and its days (7,200 or 9,000).
 Elsewhere the answer is the contributor's, unchanged.
@@ -124,7 +123,7 @@ Text: paragraph 2(b) ends "yaş hadlerinin uygulanmasında (a) bendinde belirtil
 Reading A (the contributor's, the default): the 3 years are added to the band of the date the 5,400 days were completed (the input `reduced 5400-day completion date`).
 Reading B: the band is that of the date the days of (a) (7,200 or 9,000) were completed, as the words say, and the 3 years are added to it.
 They differ for a person whose 5,400 days were completed before 2036 and whose 7,200 days are completed later: on the contributor's own test of a woman of 61 with 5,400 days (5,400 days completed 2035-12-31, 7,200 days completed 2040-06-01), A gives "eligible under Article 28(3)" at 61 and B gives "not yet eligible" with a limit of 64 (run on three builds, 2026-12-22).
-Only the description of the input says so; the answer does not (the review's list did not ask for it; see Open questions).
+Only the description of the input says so; the answer does not.
 
 **F3 — Article 28(8): how many days make a year (recorded, not changed).**
 Text: the added periods "emeklilik yaş hadlerinden de indirilir" are taken off the age limits (lines 52-53); the article gives no conversion from days to years.
