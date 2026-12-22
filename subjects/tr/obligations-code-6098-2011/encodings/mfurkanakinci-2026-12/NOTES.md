@@ -273,6 +273,14 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Who wrote it: the contributor's first commit (`303303fd6`).
    Pointed out by the contributor: yes (their point 5).
 
+4. **The deposit note said "second sentence" of Art. 344(2); the paragraph is one sentence.**
+   Old: the note on the blank line at `tr-6098-tr.txt` line 35 said that it is "in the middle of the second sentence of Art. 344(2)".
+   New: it says "the one sentence of Art. 344(2)".
+   Lines 34-37 of the deposit are one sentence (the only full stop is at the end of line 37), and the blank line is inside it.
+   Only the wording of the note changed.
+   Who wrote it: Commons' notes (`62988b4de`), not the contributor.
+   Pointed out by the contributor: yes (their point 5).
+
 ## Limits
 
 - **Only the rent question takes a date.** The other questions (Arts. 88, 120, 342, 346, 444-445) apply the text as deposited (retrieved 2026-12-20), and no earlier or later text of those articles is deposited.
@@ -295,7 +303,7 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
 
 Recorded, not edited: a deposit stays exactly as fetched.
 
-- `tr-6098-tr.txt` line 35 is a blank line in the middle of the second sentence of Art. 344(2) ("… bir önceki kira yılının" on line 34, "tüketici fiyat endeksindeki …" on line 36).
+- `tr-6098-tr.txt` line 35 is a blank line in the middle of the one sentence of Art. 344(2) ("… bir önceki kira yılının" on line 34, "tüketici fiyat endeksindeki …" on line 36).
   `srcrefs.py` counts raw lines and leaves blank lines out of a quotation, so locators are not affected.
 - The deposit prints no paragraph numbers (see Method).
 
