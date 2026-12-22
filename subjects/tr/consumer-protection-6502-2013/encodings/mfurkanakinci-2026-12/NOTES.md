@@ -66,7 +66,7 @@ Line numbers are those of the deposit.
 | 12(2) | 73 | Subject to Art. 10(3), the seller's liability in a second-hand sale cannot be less than one year (three for a residential or holiday immovable). | encoded | Fork F1: two readings, both answered. The reservation of Art. 10(3) ("saklı olmak üzere") is not applied: no input says whether a defect label was given (open question Q7). |
 | 12(3) | 74 | The limitation rules do not apply where the defect was concealed by gross fault or fraud. | encoded | The input `concealed by fraud or gross fault`. |
 | 18(1) | 78-79 | Seven days to withdraw, without reason or penalty, from an instalment sale. | encoded | `Articles 18, 47, 48: assess right of withdrawal`, channel `installment sale (Article 18)`. |
-| 18(2) | 80-82 | A notice of withdrawal sent to the seller or provider within the period suffices; the seller or provider must prove the consumer was informed of the right. | encoded | Sentence 1 only: the rule compares the date the notice was sent with the end of the period (the rule's `@ref` does not name 18(2); the same sentence is quoted at 47(5) and 48(4)). Sentence 2 is out-of-scope: the instalment channel has no input about information, and for the other two channels information is an input, not a burden. |
+| 18(2) | 80-82 | A notice of withdrawal sent to the seller or provider within the period suffices; the seller or provider must prove the consumer was informed of the right. | encoded | Sentence 1 only: the rule compares the date the notice was sent with the end of the period (lines 80-81 are quoted in the rule, whose `@ref` names 18(1)-(4); the same sentence stands in 47(5) and 48(4) and is treated the same way). Sentence 2 is out-of-scope: the instalment channel has no input about information, and for the other two channels information is an input, not a burden. |
 | 18(3) | 83-86 | If the seller delivered the good within the period the consumer may use it only as an ordinary inspection requires, or lose the right; likewise where a service began with the consumer's consent before the period ended. | encoded | The two bars `used beyond ordinary inspection` and `service started with consent`. |
 | 18(4) | 87-88 | No withdrawal in financial leasing where the consumer found the seller. | encoded | The input `consumer-found financial leasing`. |
 | 47(1) | 92-100 | Defines off-premises contracts in three situations, (a) to (c). | out-of-scope | The user chooses the channel (`contract channel`); no rule decides whether a contract is an off-premises one or asks which of the three situations it fits. |
@@ -223,7 +223,7 @@ Measured 2026-12-22:
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
-`srcrefs.py check --strict`: 82 src: lines, 8 runs, 9 locators, 0 problems.
+`srcrefs.py check --strict`: 84 src: lines, 8 runs, 9 locators, 0 problems.
 Before the review the contributor's claim was 5 modules, 31 assertions, 69 src: lines, 7 runs, 7 locators; it was reproduced on all three builds at the start.
 The answers to 14 of the new questions were printed with `#EVAL` on the three builds and compared: identical.
 The contributor's `checks.command` ran one binary twice (`L4=l4 L4_MAIN=l4`), which is not a comparison with the main release; `encoding.json` now says what was run.
@@ -272,6 +272,9 @@ Round 2, after an independent reader read these three commits; each is its own c
 6. `notes: Article 47(4), say what the one input covers`.
    Old: the coverage row said that sentences 1 to 3 are encoded, the seller's duties being one input.
    New: the input covers the writing, the handwritten date and the signature; it does not cover giving a copy or supplying the good or service (lines 110-111); it joins the writing to the date and signature, which the words do not (line 107).
+7. `name Article 18(2) in the withdrawal rule's reference and quote its first sentence`.
+   Old: the coverage row said `encoded` for 18(2), and the rule's `@ref` named only 18(1), (3) and (4), with no quotation of lines 80-82.
+   New: lines 80-81 (the first sentence) are quoted in the rule and its `@ref` reads Arts. 18(1)-(4); the srcrefs count goes from 82 to 84 src: lines (8 runs, 9 locators, 0 problems, both with and without `--strict`). Sentence 2 of 18(2) stays out-of-scope.
 
 ## Before trusting this encoding
 
