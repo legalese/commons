@@ -19,6 +19,20 @@ This is corrected here.
 It now asks for both dates ("Which date fixes the monetary limit").
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
+## Corrected after the contributor's second comment
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), made further points in a second comment on pull request #127 on 2026-12-22.
+This section lists the slips in the files of this folder that the comment pointed out, one entry each: what the text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+Other points of that comment are not listed here.
+Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, pending Meng's review".
+
+- A value equal to the cassation limit under Art. 46(2)(e) (the contributor's point 6(d)).
+  Said: for a regional court decision after Law No. 7589 on which the court removed and redecided, a value equal to the cassation limit, with the Art. 45(1) limit left at 0, was answered `cassation: monetary limit needed`, as a value below the limit is.
+  Says now: the Art. 45(1) limit is asked for only for a value below the cassation limit, because Art. 46(2)(e) says "altında kalan" (below) and a value equal to the limit is not below it; at the limit, cassation is open under Art. 46(2) when no other exclusion applies.
+  Written by: Claude, in the change that made the encoding ask for a limit only for the period it fits (item 4 of "Changes made on review"); the contributor's own exclusion in `excluded under Art 46(2)(e)` was already strict.
+  Pointed out by the contributor: yes.
+  Six tests were added at the end of `tr-2577-tests-review.l4`; no earlier test changed.
+
 ## Scope
 
 Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
