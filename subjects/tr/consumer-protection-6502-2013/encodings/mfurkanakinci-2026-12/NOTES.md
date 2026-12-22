@@ -170,13 +170,11 @@ Tests: the 8 rows with disproportion in section 1 of `tr-6502-tests-review.l4` a
 
 The contributor's view (their comment on pull request #123, 2026-12-22): they prefer reading B, citing the parliamentary drafting rationale of Art. 11 ("TBMM Bill Rationale, p. 16", as they write it).
 They say that where a single screw of a washing machine is defective, replacing the entire machine may be disproportionate while free repair remains appropriate, and they suggest two inputs, one for repair and one for replacement (see "Open work pointed out by the contributor").
-No court decision is cited for this point.
-We have not read the rationale in the parliamentary document.
 A check of their citations on 2026-12-22 read the rationale of Art. 11 as printed on a secondary page (app.e-uyar.com, `gerekce/index/35d8664d-6840-4f53-b55c-d3d40ec162da`, the third paragraph), which gives no page number, so "p. 16" is unchecked.
-As that check reports it, the same paragraph holds two examples that go in opposite directions.
-In one, a washing machine has a single spoiled screw: demanding another machine meets the defence of disproportion, and replacing the screw is the proper solution.
-In the other, a screw has faulty threads: it is better replaced than repaired.
-Which of the two governs where only one of repair and replacement is disproportionate is open question Q11.
+As that check reports it, the same paragraph gives two examples: in one, replacement of the machine is disproportionate and repair is proper; in the other, the part is better replaced than repaired.
+In each, one remedy is closed and the other stays open, which appears to support reading B.
+We have not read the parliamentary document, so the default is unchanged for now.
+Whether the rationale means that each remedy is tested alone is open question Q11.
 No answer changed: the default stays reading A (decision D6).
 
 ## Answer table
@@ -270,7 +268,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q8.** Art. 47/A (direct sales): a report, not from a deposited text, gives them a 30-day withdrawal period; the text is not in the deposit. Should it be deposited and a channel added?
 - **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
-- **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well? The contributor prefers that each remedy be tested alone, citing the drafting rationale of Art. 11, and that rationale, as printed on a secondary page, gives two examples that go in opposite directions (see fork F4): which of the two governs? The answers still apply the reading that closes both together.
+- **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well? The contributor prefers that each remedy be tested alone, citing the drafting rationale of Art. 11, whose two examples, as a check reports them from a secondary page, each close one remedy and leave the other open (see fork F4). Does the rationale, read in the parliamentary document, mean that each remedy is tested alone? The answers still apply the reading that closes both together.
 - **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions. The seller's seat answer for Art. 56(3) is not changed (see "Open work pointed out by the contributor").
 
 ## Changes made on review (2026-12-22)
@@ -479,12 +477,12 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - Dropping the refusal for a claim "barred on the reading applied only", which cannot arise now that the reading applied is the longer period.
 - Keeping the labels A and B of the register as they were, so that A is the shorter reading and B the longer.
 
-### The two examples of the drafting rationale of Art. 11 point in opposite directions (fork F4)
+### The contributor's view on Art. 11(3) and the drafting rationale (fork F4)
 
 - Before: fork F4 recorded both readings and applied reading A (disproportion of repair or replacement closes both), with no source from the contributor.
-- Now: the register records the contributor's view, that each remedy be tested alone (reading B), with the source they give and the conflict that a check found in the rationale as printed on a secondary page; open question Q11 asks which of the two examples governs.
+- Now: the register records the contributor's view, that each remedy be tested alone (reading B), with the source they give and what a check reports of the rationale as printed on a secondary page; open question Q11 asks whether the rationale, read in the parliamentary document, means that each remedy is tested alone.
   No answer, input, rule or test changed, and the default stays reading A (decision D6).
-- What is recorded is the contributor's view and their source ("TBMM Bill Rationale, p. 16", as they write it); no court decision is cited; we have not read the rationale in the parliamentary document, and "p. 16" is unchecked.
+- What is recorded is the contributor's view and their source ("TBMM Bill Rationale, p. 16", as they write it); we have not read the parliamentary document, and "p. 16" is unchecked.
 - Who wrote it: Commons' review made F4 a fork and recorded reading A as the default (commit `39dc4a82b`); the rule that closes both was in the contributor's first commit.
 - Pointed out by the contributor: yes, in their comment on pull request #123, 2026-12-22 (point 2).
 - Only this file changed for F4.
