@@ -115,7 +115,7 @@ The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance a
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| 560(1) | 70 | encoded | An heir who does not get the value of their reserved share may sue to reduce dispositions that exceed the disposable part: both conditions are tested (a shortfall for this claimant, and dispositions above the disposable part). The claimant's reserved share is now worked out from who the claimant is. The time limits on the claim are not applied (decision D4). |
+| 560(1) | 70 | encoded | An heir who does not get the value of their reserved share may sue to reduce dispositions that exceed the disposable part: both conditions are tested (a shortfall for this claimant, and dispositions above the disposable part), and an answer that a claim is available gives both figures (decision D8). The claimant's reserved share is now worked out from who the claimant is. The time limits on the claim are not applied (decision D4). |
 | 560(2) | 71 | out-of-scope | A rule in a disposition about the legal heirs' shares counts only as a rule of partition unless the disposition shows another wish. The encoding has no input for the text of a will, so it takes the dispositions as one fraction. |
 
 ### `tr-4721-historical-tr.txt` — the first text and Law No. 5650
@@ -160,6 +160,7 @@ No Turkish case law or commentary was checked for any fork; the words quoted are
   Words that license it: "yerlerini, her derecede halefiyet yoluyla kendi altsoyları alır" (lines 15-16, Article 496(2)): the descendants take a dead person's place at every degree.
   That sentence is about a dead parent's place; whether "place" carries a reserved share is the question.
 - **What differs.** Only deaths before 10 May 2007 in a family with nieces or nephews: the reserved share of the second parentela (and so the disposable part) is larger on the other reading; a spouse's or a parent's reduction claim can be open on one reading and closed on the other; a niece's own reserved share exists on one reading (not computed here) and not on the other.
+  A claim that is open on both can still differ in its second figure, the dispositions above the disposable part: a brother in the contributor's mixed family (the surviving brothers and sisters hold half), death on 9 May 2007, dispositions 0.95, gets 0.0125 on the reading taken and 0.075 on the other, with the same shortfall.
   Every other answer is the same on both and is returned plain.
 - **Best case for the reading not taken.** The text speaks of the legal share ("yasal miras payı") of "each" brother or sister; a niece who takes the place of a dead brother holds, by succession, what the brother would have held.
 - **Best case for the reading taken.** The list in Article 506 is short and closed ("ibarettir"), and its third item names brothers and sisters and no one else.
@@ -194,6 +195,11 @@ Where there are half-brothers and half-sisters, each parent's half is divided am
   The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
 - **D6. Head counts are checked only to be at least 1.** The language's `MODULO` raises an error for a fraction, so a whole-number test would stop with an error rather than answer; a fractional count gives a fractional share.
 - **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
+- **D8. The reduction answer gives two figures (round 2).** The contributor's figure, the claimant's reserved share less what the claimant received, is kept and is called the shortfall.
+  Article 560(1) lets an heir sue to reduce only the dispositions that exceed ("aşan", line 70) the disposable part, so the answer also gives the dispositions above the disposable part: the dispositions less the disposable part.
+  The shortfall can be the larger: where the other heirs received more than their reserved shares, the dispositions above the disposable part are smaller than any one heir's shortfall.
+  The encoding does not say how much the claimant recovers, nor how the excess is shared where several heirs are short, because the deposited words do not say; neither figure is that amount.
+  The blind review's example: a spouse who is the only heir, dispositions 0.5, who received nothing, was told a shortfall of 0.75 while the dispositions above the disposable part are 0.25; in that test and in the sole parent's the heir now receives what the dispositions leave (1 minus them), so that the facts add up.
 
 ## Checks
 
@@ -225,6 +231,15 @@ Commit subjects all begin `tr/civil-code-4721-2001: `.
    New: "answer depends on how Article 506(3) as first enacted reaches nieces and nephews": the same figures as the reading applied, and 0, 1, 0, 0.125, 0.125, 0.875 as the other reading.
    The contributor's four tests with nieces or nephews before 10 May 2007 (lines 21, 23, 25, 28 of `tr-4721-tests.l4`) have their expected value inside the new constructor, the contributor's answer unchanged.
 5. **The notes commit.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
+
+### Round 2 (after a blind review of the five commits above)
+
+Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
+
+6. **`give the dispositions above the disposable part beside the claimant's shortfall in the reduction answer (Article 560(1))`.**
+   Old: the answer that a claim is available gave one figure, the claimant's shortfall, which can be larger than the dispositions above the disposable part, the only part that Article 560(1) lets the reduction reach (a spouse who was the only heir, dispositions 0.5, received nothing: 0.75, where the excess is 0.25).
+   New: a second field, `dispositions above the disposable part fraction`, beside the shortfall (decision D8); the contributor's formula for the shortfall is unchanged.
+   The 16 review assertions and the contributor's one that expect an open claim carry both figures; two of them (the sole parent, the sole spouse) were given facts that add up (the heir receives what the dispositions leave), and two (a brother in the mixed family, 9 May 2007, dispositions 0.95) became two-reading answers because the second figure differs between the readings (fork F1).
 
 ## Open questions for a Turkish lawyer
 
