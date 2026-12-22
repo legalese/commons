@@ -125,6 +125,16 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Not known:** how the deposited text's "okul öncesi" is applied in practice, and whether a pre-school child is within Art. 71(1) at all.
   The deposit and this review do not say.
 
+### Fork F10 — Article 71(1): a 14-year-old who is not past the compulsory primary-education age, in art, culture or advertising work (added on review, 2026-12-22)
+- **Text:** Art. 71(1): *"On dört yaşını doldurmuş ve zorunlu ilköğretim çağını tamamlamış olan çocuklar; … hafif işlerde çalıştırılabilirler. On dört yaşını doldurmamış çocuklar ise … sanat, kültür ve reklam faaliyetlerinde yazılı sözleşme yapmak ve her bir faaliyet için ayrı izin almak şartıyla çalıştırılabilirler."* (`src:196-202`).
+- **Reading taken (the default; the contributor's):** the art, culture and advertising exception is for children who have *not* completed 14; a 14-year-old who is not past the compulsory primary-education age is in neither limb, so Art. 71 prohibits the work.
+  What licenses it: the words *"On dört yaşını doldurmamış çocuklar ise"* (children who have not completed 14).
+- **Other reading:** the exception also reaches a 14-year-old who is not past that age, because otherwise a 13-year-old may do this work and a 14-year-old in the same position may not.
+  The words of the text do not license it; it rests on that purpose, and on the fact that the first limb states the age condition for light work, not for the exception.
+  This is Commons' review's argument, made with the help of Claude; no Turkish lawyer has read it.
+- **What the encoding does:** answers `prohibited under Article 71` with a message that states the literal reading ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))"); the `@desc` of the activity input now states the default and the other reading.
+  `tr-4857-tests-review.l4` pins the 13-year-old and the 14-year-old.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
