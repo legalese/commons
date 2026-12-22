@@ -43,6 +43,24 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
 - **Text:** *"Bu süreler asgari olup sözleşmeler ile artırılabilir."* (`src:23`).
 - **Reading taken:** Contractual extensions above the statutory minimum apply; contractual reductions below the statutory floor are overridden by the statutory floor. Whether an asymmetric extension solely binding the employee is valid under Turkish Court of Cassation (*Yargıtay*) case law is left open for human review.
 
+### Fork F4 — Article 41(6): which hours the ban on health-limited and night work reaches (added on review, 2026-12-22)
+- **Text:** Art. 41(6): *"63 üncü maddenin son fıkrasında yazılı sağlık nedenlerine dayanan kısa veya sınırlı süreli işlerde ve 69 uncu maddede belirtilen gece çalışmasında fazla çalışma yapılamaz."* (`src:142-143`).
+  Art. 41(1): *"Fazla çalışma, Kanunda yazılı koşullar çerçevesinde, haftalık kırkbeş saati aşan çalışmalardır."* (`src:125-126`).
+  Art. 41(3) gives the hours between a contract shorter than 45 and 45 another name: *"… ortalama haftalık çalışma süresini aşan ve kırkbeş saate kadar yapılan çalışmalar fazla sürelerle çalışmalardır."* (`src:132-134`).
+- **Reading taken (the default; the contributor's):** the ban reaches every hour above the contracted hours.
+  What licenses it: Art. 41(3) itself prices the hours above a short contract as *"her bir saat fazla çalışma için"*, each hour of "fazla çalışma" (`src:135-136`), so the text uses the words "fazla çalışma" for an hour above the contract too, and Art. 41(6) does not say that "fazla sürelerle çalışma" is left out.
+- **Other reading (Commons' review, made with the help of Claude; no Turkish lawyer has read it):** the ban reaches only hours above 45 a week.
+  What licenses it: Art. 41(1) defines "fazla çalışma" as work above 45 hours, Art. 41(3) gives the hours between a shorter contract and 45 a different name, and Art. 41(6) names only "fazla çalışma".
+- **Not in the deposit:** the last paragraph of Art. 41 says that the way "fazla çalışma" and "fazla sürelerle çalışma" are applied is shown in a regulation (`src:153-154`).
+  That regulation is not deposited and has not been read; it may settle the question either way.
+- **Where the readings differ:** only for hours above the contract and up to 45 a week (for a worker on a 40-hour contract, 41 to 45 hours worked).
+  Above 45 both readings bar the hours, and the answer is the plain `overtime prohibited for health-limited or night work (Article 41(6))`.
+- **What the encoding does:** `How is my overtime calculated` keeps the default and, where the readings differ, answers `overtime prohibited for health-limited or night work, on the reading that it bars every hour above the contract (Article 41(6))`, which carries the hours the other reading would not bar and the wording of the other reading.
+  `How is my overtime calculated if Article 41(6) is read a stated way` takes the reading as an input (`Overtime ban reading`) and, on the other reading, answers `overtime computation` for the same hours.
+  `tr-4857-tests-review.l4` tests both readings at 44, 45 and 46 hours.
+- **Decided by Claude 2026-12-22, pending Meng's review:** the shape (a second question that takes the reading, so that no existing question changes its inputs, and an answer that names its reading).
+  The reading itself is not decided.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
