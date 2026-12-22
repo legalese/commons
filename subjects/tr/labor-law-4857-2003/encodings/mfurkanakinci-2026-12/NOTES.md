@@ -314,7 +314,11 @@ Each is checked against the deposit lines named.
 - **Other reading:** the exception also reaches a 14-year-old who is not past that age, because otherwise a 13-year-old may do this work and a 14-year-old in the same position may not.
   The words of the text do not license it; it rests on that purpose, and on the fact that the first limb states the age condition for light work, not for the exception.
   This is Commons' review's argument, made with the help of Claude; no Turkish lawyer has read it.
-- **What the encoding does:** answers `prohibited under Article 71` with a message that states the literal reading ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))"); the `@desc` of the activity input now states the default and the other reading.
+- **What the encoding does:** answers `prohibited under Article 71`.
+  For a 14-year-old who is not past the age, in art, culture or advertising work with a written contract and permit, the message states the literal reading and then says that another reading exists, that the exception would then apply as for a child under 14, and that the deposited text does not settle it.
+  In every other refusal at 14 (no permit, not art, past the age but not light work) the other reading refuses too, so the message is the plain one ("art/culture/advertising special permit applies only under age 14 under Art. 71(1))").
+  The `@desc` of the activity input states the default and the other reading.
+  One contributor test is edited, with only its expected message changed: the 14-year-old who is not past the age, in art with a permit, in the Art. 71 section of `tr-4857-tests.l4`.
   `tr-4857-tests-review.l4` pins the 13-year-old and the 14-year-old.
 
 ## Checks
@@ -392,6 +396,10 @@ The subject is the commit's first line, with the `tr/labor-law-4857-2003: ` pref
    Old: a 4-year-old pre-school child in art with a written contract and permit, school closed: `permitted with limits` 2 10, with nothing to show that the figure depends on a reading.
    New: `permitted with limits, on the reading that a pre-school child is capped all year (Article 71(5))` OF 2, 10, 5, 30 and a sentence naming the other reading; in term, and for a schoolchild, the plain `permitted with limits` stays.
    Contributor's test edited: the pre-school assertion in the Art. 71 section of `tr-4857-tests.l4`, expected answer only; one of ours has the same new expectation.
+14. *Fork F10: the refusal of a 14-year-old in art work says that another reading exists* (second round).
+   Old: age 14, not past the compulsory primary-education age, art with a written contract and permit: `prohibited under Article 71` with the message that states the literal rule only.
+   New: the same constructor, and the message adds "other reading: ..." with the limits of the exception as for a child under 14, in this case only; the other refusals at 14 keep the plain message, because the other reading refuses them too.
+   Contributor's test edited: the one assertion for this case in `tr-4857-tests.l4`, expected message only (it failed with the new rule's message before the rule was changed: 75 satisfied, 1 failed).
 
 ## Limits
 
