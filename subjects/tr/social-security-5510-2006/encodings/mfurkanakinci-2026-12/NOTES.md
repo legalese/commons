@@ -106,8 +106,7 @@ Before 1/1/2036 the limits are 58 and 60 (line 11).
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
-Where the two readings give a different answer, the answer or the description of the input names the reading: F1, F2 and F8 in the answer (only where the readings give a different verdict), F2 and F4 also in the description of their input.
-F3, F5, F6 and F7 are recorded here only.
+Every fork is named in the description of the input it concerns (`tr-5510-seat.l4`), and F1, F2 and F8 are named in the answer too, where the two readings give a different verdict.
 
 **F1 — Article 28(7): which are "the other conditions" (the answer names the reading).**
 Text: "55 yaşını dolduran ve erken yaşlanmış olduğu tespit edilen sigortalılar, yaş dışındaki diğer şartları taşımaları halinde yaşlılık aylığından yararlanırlar" (lines 47-48): those who have completed 55 and are found prematurely aged benefit if they meet the other conditions except age.
