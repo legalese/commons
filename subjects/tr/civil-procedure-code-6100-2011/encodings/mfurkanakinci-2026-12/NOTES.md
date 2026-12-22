@@ -86,7 +86,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 176(1) | T:24-25 | inert | Each party may amend the procedural acts it has made, in part or in whole. The question asks whether a party may still use that right, so the right itself is assumed and no input depends on it. |
-| 176(2) | T:26 | encoded | Only one amendment in the same suit: input `prior amendments by this party`; one or more gives `amendment barred`. The encoding counts per party (Fork F6). |
+| 176(2) | T:26 | encoded | Only one amendment in the same suit: input `prior amendments by this party`; one or more gives `amendment barred`, a negative count `invalid negative count` and a fraction `invalid fractional count`. The encoding counts per party (Fork F6). |
 
 #### Art. 177 — Islahın zamanı ve şekli
 
@@ -415,6 +415,16 @@ A change that belongs to a choice of ours is labelled as one.
    Written by the contributor's first commit (`d38515601`), in its answer for an allowed increase; a review commit (`8349972a6`) copied the words into the second answer, for a suit filed before Law No. 7589.
    The contributor pointed out the word.
    The two answers are different values from before, so a caller that matches on the old names must use the new ones; what each answer says about admissibility did not change.
+4. **A fraction accepted as the count of earlier amendments (`prior amendments by this party`).**
+   Said: the question took any number, and read 0.5 as no earlier amendment (`amendment (ıslah) permitted`) and 1.5 and 2.5 as a second amendment (`amendment barred`), while a negative count was refused with `invalid negative count`.
+   Art. 176(2) lets a party use ıslah "bir kez" (once, T:26), so the input counts occasions, and occasions are whole numbers.
+   Says now: a fraction is refused with the new answer `invalid fractional count`, tested after the negative count and before the rule for a second amendment, so a negative fraction still gets `invalid negative count`; the `@desc` of the input says "a whole number".
+   The test of a whole number is that rounding the count down gives the count back (`FLOOR`); it gives the same result on the three builds named under "Checks" (probe of 12 values).
+   The answer type has one more value, `invalid fractional count`, which a caller that lists the values of the type has to handle; its name is decided by Claude 2026-12-22, pending Meng's review.
+   Nine assertions are new in `tr-6100-tests-review.l4`: the counts 0, 1 and 2, the fractions 0.5, 1.5 and 2.5, 0.5 with the facts of a post-remand amendment, and the negative counts -1 and -0.5 (the last two keep their answer).
+   Written by the contributor's first commit (`d38515601`).
+   The contributor pointed it out.
+   The answers for a fraction changed (0.5 from permitted, 1.5 and 2.5 from barred); no answer for a whole number changed.
 
 ## Limits
 
@@ -442,7 +452,7 @@ Probes were run on `l4` main 1.7.119 and, for the first two, on the unstable pre
 - **The holiday in the Art. 93 test is not in the deposit.**
   The comment above the test with service on 9 April 2026 calls 23 April 2026 "National Sovereignty Day, official holiday"; no holiday law is deposited.
   The test shows only the arithmetic, with the extension of 1 typed by the caller.
-- **Tests that are missing:** an indivisible claim (Art. 109(1)); an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the three answers for impossible input (increase request before the filing, a negative count of earlier amendments, a filing before the service or a negative extension).
+- **Tests that are missing:** an indivisible claim (Art. 109(1)); an amendment on or after 28 July 2020 with the first investigation ended and no post-remand step; an appeal one day late with an extension; and the answers for impossible input (increase request before the filing, a filing before the service or a negative extension).
   `tr-6100-tests-review.l4` tests Art. 109(4) with the investigation closed, a suit filed on or after 31 July 2026 with an allowed increase, and an Art. 107 claim whose claimant could be expected to fix the amount.
 - **The `checks` record said "identical on main" for a run whose two builds are recorded as the same one.**
   The recorded command was `L4=l4 L4_MAIN=l4 ./check.sh`, and `l4_build` and `main_build` are both 1.7.119 (main, 48f25ea, 2026-12-20).
