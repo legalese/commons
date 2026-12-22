@@ -154,7 +154,8 @@ The spouse's statutory share is in `Articles 495-499: surviving spouse statutory
 Fork F1 has two readings of the text, and the contributor's is the default.
 Where they give different answers, the answer says which it applied and gives both (the constructors `answer depends on how Article 506(3) as first enacted reaches nieces and nephews` and its reduction twin).
 F2 has no second reading that fits the text and F3 is a limit, so no answer names a reading for either.
-No Turkish case law or commentary was checked for any fork; the words quoted are the deposit's.
+No Turkish case law or commentary was read for any fork; the words quoted from the statute are the deposit's.
+The sources that the contributor gives for fork F1 are listed under F1 as theirs, and we have not read them.
 
 ### F1. Did the old one-eighth of brothers and sisters pass to the children of a dead brother or sister? (Article 506(3) as first enacted; deaths before 10 May 2007)
 
@@ -168,7 +169,17 @@ No Turkish case law or commentary was checked for any fork; the words quoted are
   Every other answer is the same on both and is returned plain.
 - **Best case for the reading not taken.** The text speaks of the legal share ("yasal miras payı") of "each" brother or sister; a niece who takes the place of a dead brother holds, by succession, what the brother would have held.
 - **Best case for the reading taken.** The list in Article 506 is short and closed ("ibarettir"), and its third item names brothers and sisters and no one else.
+- **The contributor's second comment (their comment on pull request #122, 2026-12-22).**
+  The contributor says that the first reading is settled in Turkish law: representation under Article 496(2) applies to intestate succession only and never gave the children of a dead brother or sister a reserved share.
+  They ask that fork F1 and its two-reading wrapper be removed.
+  The sources they give, as they write them: the doctrine of Dural/Öz, İmre/Erman and Oğuzman; Yargıtay 2. HD, 19.11.2003, E. 2003/14757, K. 2003/15888; Yargıtay 1. HD, 29.11.2012, E. 2012/14681, K. 2012/14061; Yargıtay 1. HD, E. 2023/4557, K. 2023/7433; and, "see also", HGK, 09.04.1997, E. 1996/2-888, K. 1997/206.
+  Decisions and doctrine not read by us.
+  The HGK decision of 9 April 1997 predates the present Code (in force from 1 January 2002), so for this period the other three are the ones to read first.
+  What we did: no answer changed, because our default is already the reading they state (a niece or nephew has no reserved share), and the other reading stays in this register and in the two-reading answers.
+  We have kept F1 and its two-reading answers until one of these decisions has been read (decided by Claude 2026-12-22, pending Meng's review); the question for them is open question 1.
+  Pointed out by the contributor: yes (their comment on pull request #122, 2026-12-22, point 1): their view and sources are recorded here, in the opening of this register, in the status below and in open question 1; no rule, input, answer or test changed.
 - **Status.** The contributor's note stated the first reading as settled; it is recorded here as a reading.
+  Their second comment states it as settled again, with the sources above; the status is unchanged until a decision that decides this point has been read.
   A Turkish lawyer should say which is right.
 
 ### F2. Does "ana ve baba zümresi" cover the brothers and sisters and their children where the parents are dead? (Articles 499(2) and 506 item 4)
@@ -360,6 +371,7 @@ The contributor pointed out three matters that this encoding does not build; eac
 ## Open questions for a Turkish lawyer
 
 1. Fork F1: do the nieces and nephews who take a dead brother's or sister's place carry the old one-eighth?
+   A question for the contributor: which of the decisions they list, if any, holds that the children of a dead brother or sister have no reserved share under Article 506(3) as first enacted, for a death from 1 January 2002 to 9 May 2007, and where can its text be read?
 2. Fork F2: is "ana ve baba zümresi" the whole second parentela?
 3. Decision D1: is the boundary of 1 January 2002 right, and what law governs a death before it? The deposit does not say.
 4. Decision D4: the time limits on a reduction claim, which the encoding does not apply.
