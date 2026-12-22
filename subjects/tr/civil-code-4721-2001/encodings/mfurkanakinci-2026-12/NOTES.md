@@ -1,25 +1,245 @@
 # NOTES — Turkish Civil Code (Law No. 4721 / TMK) — Inheritance & Reserved Shares
 
+## About this review (2026-12-22)
+
+The contributor `mfurkanakinci` made this encoding.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register, the decisions and the changes below is a question for a lawyer, not a ruling.
+The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
+Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
+The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
+
+## Method
+
+- **Sources.** The contributor deposited an extract of nine articles of Law No. 4721 from Mevzuat Bilgi Sistemi (`../../registers/source-bundle/tr-4721-tr.txt`, 71 lines, retrieved 2026-12-20) and a companion file with Articles 505 and 506 as first enacted and Articles 1 to 3 of Law No. 5650 (`tr-4721-historical-tr.txt`, 35 lines).
+  Line numbers (`src:N`) in this file and in the L4 are lines of the first file; `src:tr-4721-historical-tr:N` is a line of the second.
+  The deposit has no paragraph numbers; the paragraph numbers used here follow the layout of the lines and, where there is one, the deposit's own cross-reference (the amendment notes at lines 50 and 60).
+- **Structure (the contributor's).** A domain module of nouns, one rules module, one seat module for the heir, the spouse and the descendant that calls the rules, and a tests module whose header says that each expected value is derived by hand from the deposit.
+  Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
+- **How the review worked.** Read every file against the deposit; ran every module on three builds of `l4`; for each point, wrote the test from the words of the articles first and kept the failing run; then made the smallest change, in its own commit.
+  Tests added on review are in `tr-4721-tests-review.l4`.
+  A contributor's test was edited only where its call had to change with a new signature, where its expected value had to name a reading, or where its comment said the wrong thing; each such edit is listed below.
+- **Dialect.** The target is `main` (`encoding.json`): the files read the same on `main` 1.7.119 and on the unstable builds, and use no `REFUSE`.
+
 ## Scope
 
-This encoding covers statutory intestate succession shares, reserved portions (*saklı pay*), disposable portion (*tasarruf nisabı*), and reduction action eligibility (*tenkis*) under **Law No. 4721** (*Türk Medeni Kanunu*, Official Gazette No. 24607 of 2001-12-08) from `../../registers/source-bundle/tr-4721-tr.txt`: Articles 495–497, 499, 505–507(1), and 560(1).
+**Encoded** (each paragraph's disposition is in the coverage table):
 
-Out of scope: net estate deduction accounting (Art. 507(2)), out-of-wedlock filiation establishment (Art. 498, inert in bundle), escheat to the State (Art. 501), disinheritance (Art. 510), and reduction priority among multiple gifts/wills (Art. 570).
+- Articles 495(1), 496(1)-(3) and 497(1) as the family that survives: the input `blood relatives` names which class and which configuration of it.
+- Article 495(2) and (3) for a claimant who is a child: the descendants' part divided equally by a head count (a child who died first and left descendants counts one).
+- Article 496(1)-(3) for a claimant who is a parent, and for brothers and sisters before 10 May 2007 (their part of the second parentela's part, divided equally by a head count).
+- Article 499 (the surviving spouse's share in each class, and everything to the spouse where nobody else is left).
+- Article 505(1)-(2) (what may be disposed of by will), Article 506 items 1, 2 and 4 and item 3 as first enacted with its repeal from 10 May 2007 (the two vintages), and Article 507(1) as the unit of every figure (fractions of the estate as at the day of death).
+- Article 560(1), with the claimant's reserved share worked out from the claimant's relationship (added on review).
+
+**Not encoded:**
+
+- The individual shares of grandparents and of lines below them (Article 497(2)-(5)): the questions give the grandparents' class as a total, and a grandparent has no reserved share under Article 506.
+- The individual shares of a descendant who takes the place of a dead child, and of nieces and nephews: they need the family tree, which the inputs do not give; the reduction question says so.
+- Article 498 (children born outside marriage), Article 507(2) (what is deducted to reach the net estate: the questions take fractions of the net estate), Article 560(2) (how to read a disposition that mentions the heirs' shares).
+- Other articles of the Code that the contributor's scope note, the answers or this review name and that are not in the deposit: State escheat (Article 501), disinheritance (Article 510), the order of reduction among several dispositions (Article 570) and the time limits on a reduction claim (Article 571).
+  Their text is not here, no row below is made for them, and the answers say where they are not applied.
+- The law before 1 January 2002: the encoding answers "not covered".
+- No money is computed: every figure is a fraction of the net estate.
 
 ## Seat
 
-Primary seat: `tr-4721-seat.l4` (heir, surviving spouse, or descendant).
+The primary seat is `tr-4721-seat.l4`: the heir, the surviving spouse or the descendant who asks what the shares are and whether a reduction action is open.
 
-## Historical source texts
+## Provision coverage table
 
-Companion historical provisions deposited in `../../registers/source-bundle/tr-4721-historical-tr.txt` (original Law No. 4721 Arts. 505–506 with 1/8 sibling reserved share and Law No. 5650 Arts. 1–3 effective `2007-05-10`).
+One row for each paragraph of each article in the deposit, 27 rows in all: 20 for the nine articles of `tr-4721-tr.txt` and 7 for `tr-4721-historical-tr.txt`.
+The deposit holds only the articles it holds; the Code has many more.
+Dispositions: `encoded` (a rule, an option or an input carries it), `inert` (a heading, a title or a note with nothing to compute), `out-of-scope` (with the reason), `deferred` (operative and encodable from the deposit, not done).
+Dispositions on this review's rows were decided by Claude 2026-12-22, pending Meng's review.
+The first two lines of `tr-4721-tr.txt` (the title and the dates of acceptance and publication) and lines 1 and 3 of the historical file are titles and headings: `inert`.
+
+### Art. 495 — A. Kan hısımları (lines 4-9)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 495(1) | 6 | encoded | The first parentela is the descendants: the option `first parentela (descendants survive)` of the input `blood relatives`. |
+| 495(2) | 7 | encoded | Children inherit equally: a child claimant's statutory share is the descendants' part divided by the head count `children sharing the descendants' part equally` (added on review). |
+| 495(3) | 8-9 | encoded in part; out-of-scope in part | Encoded as the meaning of the head count: a child who died first and left descendants counts one. Out-of-scope: the share of the descendants who take that child's place needs the family tree; a grandchild claimant gets "claimant's reserved share not computed". |
+
+### Art. 496 — II. Ana ve baba (lines 11-17)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 496(1) | 13-14 | encoded | With no descendants the parents inherit, equally: the second parentela options with a living parent; a parent claimant's statutory share is a half (all, where nobody is left on the other side). |
+| 496(2) | 15-16 | encoded in part; out-of-scope in part | The dead parent's place is taken by their descendants at every degree: the options with brothers, sisters, nieces and nephews; a brother or sister claimant's share is the line's part divided by a head count (before 10 May 2007). Out-of-scope: nieces and nephews and lower lines need the family tree. Fork F1 and limit F3. |
+| 496(3) | 17 | encoded | Nobody on one side: everything goes to the other side: the option `one parent survives, no heirs on other side`. |
+
+### Art. 497 — III. Büyük ana ve büyük baba (lines 19-32)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 497(1) | 21-22 | encoded | With no descendants, parents or their descendants, the grandparents inherit equally: the option `third parentela`, which carries the spouse's three-quarters (Article 499) and no reserved share for the grandparents (Article 506). |
+| 497(2) | 23-24 | deferred | A dead grandparent's place is taken by their descendants at every degree. Operative and encodable from the deposit, but the questions give the third parentela as a total and a grandparent has no reserved share, so no answer needs it. |
+| 497(3) | 25-26 | deferred | A grandparent on one side dies without descendants: the share goes to the same side. Same reason as 497(2). |
+| 497(4) | 27-28 | deferred | Both on one side die without descendants: everything goes to the other side. Same reason as 497(2). |
+| 497(5) | 29-32 | deferred | With a surviving spouse a dead grandparent's share goes to their child, else to the grandparent on that side, else to the other side. Same reason as 497(2); the spouse's total is Article 499(3). |
+
+### Art. 498 — IV. Evlilik dışı hısımlar (lines 34-37)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 498 | 36-37 | out-of-scope | Children born outside marriage inherit from the father's side like relatives within marriage. The questions take the surviving relatives as the person describes them (the option chosen), so no rule decides who counts as a relative. The contributor's note called this "inert". |
+
+### Art. 499 — B. Sağ kalan eş (lines 39-46)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 499 (one paragraph: introduction and items 1-3) | 41-46 | encoded | The spouse's share by class: a quarter with descendants (item 1, line 43), a half with the parents' class (item 2, line 44; fork F2), three quarters with grandparents and their children (item 3, lines 45-46), everything where none of these exist (the last words of item 3). `Articles 495-499: surviving spouse statutory share`. |
+
+### Art. 505 — A. Tasarruf edilebilir kısım (lines 48-53)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 505(1) | 50-52 | encoded | A person with descendants, parents or a spouse may dispose by will only of what lies outside the reserved shares. The amendment note at line 50 (Law 5650 Art. 1) is the second vintage: before 10 May 2007 the original text lists brothers and sisters too (historical lines 5-7). |
+| 505(2) | 53 | encoded | With none of them, the whole estate is disposable (the disposable portion is 1 where no reserved share exists). |
+
+### Art. 506 — II. Saklı pay (lines 55-61)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 506 (one paragraph: items 1-4) | 57-61 | encoded | Item 1: descendants, half of their statutory share. Item 2: each parent, a quarter of theirs. Item 3: repealed by Law 5650 (line 60); the first text gave each brother or sister an eighth (historical line 14), encoded as the vintage before 10 May 2007. Item 4: the spouse, the whole of the statutory share with descendants or the parents' class (fork F2), three quarters otherwise. The list is read as closed ("ibarettir", line 57): decision D2. |
+
+### Art. 507 — III. Tasarruf edilebilir kısmın hesabı (lines 63-66)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 507(1) | 65 | encoded | The disposable part is worked out on the estate as it stood on the day of death: every figure is a fraction of the estate, and nothing is computed for later changes. |
+| 507(2) | 66 | out-of-scope | Debts, funeral costs, the costs of sealing and inventory and three months' keep of dependants come off the estate. The questions take fractions of the net estate, so the person does this first; no deduction is computed. |
+
+### Art. 560 — I. Koşulları (lines 68-71)
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| 560(1) | 70 | encoded | An heir who does not get the value of their reserved share may sue to reduce dispositions that exceed the disposable part: both conditions are tested (a shortfall for this claimant, and dispositions above the disposable part). The claimant's reserved share is now worked out from who the claimant is. The time limits on the claim are not applied (decision D4). |
+| 560(2) | 71 | out-of-scope | A rule in a disposition about the legal heirs' shares counts only as a rule of partition unless the disposition shows another wish. The encoding has no input for the text of a will, so it takes the dispositions as one fraction. |
+
+### `tr-4721-historical-tr.txt` — the first text and Law No. 5650
+
+| Provision | Lines | Disposition | Notes |
+|---|---|---|---|
+| Art. 505 as first enacted, paragraph 1 | 5-7 | encoded | The list of those who limit the testator includes brothers and sisters: before 10 May 2007 the free part is cut by their reserved share. |
+| Art. 505 as first enacted, paragraph 2 | 8-9 | encoded | With none of them the whole estate is disposable (same as the present 505(2)). |
+| Art. 506 as first enacted | 10-17 | encoded | Items 1, 2 and 4 are the present text; item 3 (line 14) gives each brother or sister an eighth of their statutory share: `reserved share of each brother or sister before Law 5650, as a fraction of their statutory share`. Fork F1 is about this line. |
+| Heading of Art. 507 as first enacted | 18-20 | inert | A heading fragment ("III. Tasarruf edilebilir kısmın hesabı", "1. Borçların indirilmesi") with no operative words. |
+| Law 5650 Art. 1 | 24-30 | encoded | Replaces the first paragraph of Article 505 (the brothers and sisters leave the list): the vintage from 10 May 2007. |
+| Law 5650 Art. 2 | 31-33 | encoded | Removes item 3 of Article 506: the brothers' and sisters' eighth is repealed from the same day. |
+| Law 5650 Art. 3 | 34-35 | encoded | "yayımı tarihinde yürürlüğe girer": it takes effect on its publication date; the Gazette date is 10 May 2007 (line 22). That is the date `Law 5650 effective date`. The amendment notes in `tr-4721-tr.txt` (lines 50 and 60) give 4/5/2007, the date of acceptance, not the date of effect. |
+
+## Reserved share of one claimant (answer table)
+
+Fractions of the net estate.
+The spouse's statutory share is in `Articles 495-499: surviving spouse statutory share`; the relatives' part is one minus it.
+
+| Claimant | Statutory share | Reserved share | Articles |
+|---|---|---|---|
+| Surviving spouse | a quarter (descendants), a half (second parentela), three quarters (third), all (nobody else) | all of it with descendants or the parents' class; three quarters of it otherwise | 499, 506 item 4 |
+| A child (head count n) | the relatives' part divided by n | half of it | 495(2)-(3), 506 item 1 |
+| A parent | half of the second parentela's part where the other side has heirs; all of it where nobody is on the other side | a quarter of it | 496, 506 item 2 |
+| A brother or sister (head count n), death before 10 May 2007 | their part of the second parentela's part (all of it where both parents are dead; a half where one is alive; times the fraction f where the family has nieces or nephews too), divided by n | an eighth of it | 496(2), 506 item 3 as first enacted |
+| A brother or sister, death on or after 10 May 2007 | none | none: "no reduction action: brothers and sisters have no reserved share from 10 May 2007" | 506 item 3 repealed |
+| A niece or nephew who takes a dead brother's or sister's place | needs the family tree | none on the default reading; before 10 May 2007 the other reading gives an eighth, not computed (fork F1) | 496(2), 506 item 3 |
+| A grandchild who takes a dead child's place | needs the family tree | a reserved share exists (a descendant), not computed | 495(3), 506 item 1 |
+| Any other relative (grandparent, uncle, aunt, cousin) | not needed | none named | 506 |
+
+## Fork register
+
+The default is the contributor's reading in every case.
+Where the two readings give different answers, the answer says which it applied and gives both (the constructors `answer depends on how Article 506(3) as first enacted reaches nieces and nephews` and its reduction twin).
+No Turkish case law or commentary was checked for any fork; the words quoted are the deposit's.
+
+### F1. Did the old one-eighth of brothers and sisters pass to the children of a dead brother or sister? (Article 506(3) as first enacted; deaths before 10 May 2007)
+
+- **Reading taken (the contributor's).** The one-eighth belongs to brothers and sisters only; a niece or nephew who takes a dead brother's or sister's place has no reserved share.
+  Words that license it: "3. Kardeşlerden her biri için yasal miras payının sekizde biri," (historical line 14): it names brothers and sisters ("for each of the brothers and sisters").
+- **Other reading.** The nieces and nephews who take a dead brother's or sister's place carry that brother's or sister's one-eighth with their share.
+  Words that license it: "yerlerini, her derecede halefiyet yoluyla kendi altsoyları alır" (lines 15-16, Article 496(2)): the descendants take a dead person's place at every degree.
+  That sentence is about a dead parent's place; whether "place" carries a reserved share is the question.
+- **What differs.** Only deaths before 10 May 2007 in a family with nieces or nephews: the reserved share of the second parentela (and so the disposable part) is larger on the other reading; a spouse's or a parent's reduction claim can be open on one reading and closed on the other; a niece's own reserved share exists on one reading (not computed here) and not on the other.
+  Every other answer is the same on both and is returned plain.
+- **Best case for the reading not taken.** The text speaks of the legal share ("yasal miras payı") of "each" brother or sister; a niece who takes the place of a dead brother holds, by succession, what the brother would have held.
+- **Best case for the reading taken.** The list in Article 506 is short and closed ("ibarettir"), and its third item names brothers and sisters and no one else.
+- **Status.** The contributor's note stated the first reading as settled; it is recorded here as a reading.
+  A Turkish lawyer should say which is right.
+
+### F2. Does "ana ve baba zümresi" cover the brothers and sisters and their children where the parents are dead? (Articles 499(2) and 506 item 4)
+
+- **Reading taken (the contributor's).** Yes: the parents' class is the whole second parentela, so a spouse with brothers and sisters only takes a half (Article 499(2)) and has a reserved share of the whole of it (Article 506 item 4).
+  Words that license it: the heading "II. Ana ve baba" (line 11) over all of Article 496, and "yerlerini, her derecede halefiyet yoluyla kendi altsoyları alır" (lines 15-16).
+- **Other reading.** The class is the parents alone.
+  No other reading was found that fits the text: it would leave a spouse who inherits with brothers and sisters in none of the three classes of Article 499.
+- **What differs.** Every second-parentela family with a spouse.
+  The review's blind readers took the contributor's reading.
+
+### F3. The head count assumes equal parts (a limit, not an ambiguity)
+
+A child's share is the descendants' part divided by the number of children (Article 495(2): "eşit olarak").
+A brother or sister's share is the line's part divided by the number of brothers and sisters, which is right where they are all children of the same parents.
+Where there are half-brothers and half-sisters, each parent's half is divided among that parent's descendants and the shares differ; the encoding does not split them (the contributor's own note said the same).
+
+## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
+
+- **D1. The boundary of 1 January 2002.** A death before it is answered "not covered", for both questions, ahead of the State-escheat answer.
+  The reasons the answer gives are only these: the deposited text is the Code as it stands, and the law before it is not encoded here.
+  The deposit gives the Code's acceptance date (22 November 2001) and its Gazette date (8 December 2001, line 2) and no commencement date, so the boundary is set by this review and is not a quotation; no other law's article is cited.
+- **D2. Article 506's list is read as closed.** A grandparent, an uncle, an aunt or a cousin gets "Article 506 names no reserved share for the claimant's relationship".
+  Words: "Saklı pay aşağıdaki oranlardan ibarettir:" (line 57: the reserved share consists of the following rates).
+- **D3. Claimants whose share needs the family tree** (a grandchild or lower descendant taking a dead child's place; a niece or nephew on the other reading of F1) get "not computed" and not a guess.
+- **D4. The time limits of Article 571.** The text of Article 571 is not in the deposit, so the answer that a claim is available says that the limits are not applied ("if still in time"), and no period is stated.
+- **D5. Shape of the fork answers.** A constructor in each answer type holds the reading applied, its answer, the other reading and its answer; the plain answer is returned wherever the readings agree.
+  The nested answers have not been run through `jl4-service` or the website form; how Legalese Cloud renders a recursive answer type is not known.
+- **D6. Head counts are checked only to be at least 1.** The language's `MODULO` raises an error for a fraction, so a whole-number test would stop with an error rather than answer; a fractional count gives a fractional share.
+- **D7. The statutory share of a brother or sister uses the contributor's fraction `f`** (the share of the line that the surviving brothers and sisters hold where nieces or nephews share it), and equal parts among the head count (F3).
 
 ## Checks
 
-- Official compiler: `l4 1.7.119 (main, 48f25ea, 2026-12-20)` via `check.sh` — **4 modules; 0 errors; 21 assertions satisfied, 0 failed, 0 refused; identical on main; check.sh exit 0**.
-- Source references: `srcrefs.py check --strict ../../registers/source-bundle/tr-4721-tr.txt *.l4: 25 src: lines, 3 runs, 3 locators, 0 problems`.
+- Compilers: `main` 1.7.119 (main, 48f25ea, 2026-12-20); an unstable prerelease build that prints `dev` (file dated 18 December 2026); an unmerged build of the next unstable that prints `dev`.
+- Counts on all three builds, one run of `l4 run` per file: 5 files; 0 errors, 0 failed, 0 refused, 0 warnings; 65 assertions satisfied (21 in `tr-4721-tests.l4`, 44 in `tr-4721-tests-review.l4`).
+  The contributor's pull request claimed 21 assertions and 4 modules; the first run of this review gave 21 on each build before any change.
+- `check.sh` (unstable build against main 1.7.119, and the merged build against main 1.7.119, `L4_MAIN` set so nothing is fetched): exit 0; TOTAL 5 modules, 0 errors, 65 satisfied, 0 failed, 0 refused; every main column `same`.
+- The answers to every assertion in `tr-4721-tests-review.l4`, printed with `#EVAL`, are identical on the three builds.
+- `srcrefs.py check` and `check --strict` against `../../registers/source-bundle/tr-4721-tr.txt`: 47 `src:` lines, 7 runs, 8 locators, 0 problems.
 
-## Before trusting this encoding
+## Changes made on review (2026-12-22)
 
-- **Representation and sub-line splits:** Pre-2007 sibling reserved shares (`1/8`) belonged solely to surviving siblings and never passed by representation to nieces/nephews (explicitly separated in `Parentela configuration`). Asymmetric maternal/paternal half-sibling splits and cousin-only sub-lines require case-level genealogical decomposition.
-- **Before trusting this encoding:** Independent Turkish inheritance-law review (HG1), full per-stirpes representation trees, marital property liquidation (Arts. 202–241), and State escheat (Art. 501) are out of scope.
+Commit subjects all begin `tr/civil-code-4721-2001: `.
+
+1. **`work out the claimant's reserved share from who the claimant is (Articles 506 and 560)`.**
+   Old: the reduction question took `claimant individual reserved share fraction` from the person and checked only that it lay between 0 and 1.
+   A brother in 2025 (spouse, one brother, both parents dead, will leaves 80%) who typed 0.0625 was told "reduction action (tenkis) available for claimant shortfall" 0.0625; a child with a surviving spouse who typed one half (dispositions 0.7, received 0.3) was told 0.2.
+   New: the question takes `claimant` (spouse, child, parent, brother or sister, niece or nephew, grandchild, any other relative) and head counts, and the rules work the share out: the brother gets "no reduction action: brothers and sisters have no reserved share from 10 May 2007 (Article 506(3) repealed)", and on 9 May 2007 the shortfall 0.0625; the child's shortfall is 0.075.
+   Also: the eighth is named once (it was written twice); the contributor's four Article 560 tests have their fifth argument changed from a typed share to the claimant, their expected values unchanged; the comment above the third said "within disposable portion" though the assertion stops at the earlier answer, and is corrected.
+2. **`say that the time limits of Article 571 are not applied where a reduction claim is available (Article 560)`.**
+   Old: "reduction action (tenkis) available for claimant shortfall" for any death date.
+   New: "reduction action (tenkis) available for claimant shortfall, if still in time: the time limits of Article 571 are not applied", and the question's text and the death-date @desc say so.
+   The contributor's test of that answer has its expected name changed, its value unchanged.
+3. **`answer "not covered" for a death before 1 January 2002 (both questions)`.**
+   Old: a death on 1 June 1995 with a spouse and a child gave "computed estate shares" 0.25, 0.75, 0.25, 0.375, 0.625, 0.375.
+   New: "not covered: the death was before 1 January 2002; ..." (and the reduction twin); 1 January 2002 is answered as before.
+4. **`name the two readings of whether the old one-eighth of brothers and sisters passed to their children (Article 506(3) as first enacted)`.**
+   Old: a death on 9 May 2007 with both parents dead and only nieces or nephews gave "computed estate shares" 0, 1, 0, 0, 0, 1.
+   New: "answer depends on how Article 506(3) as first enacted reaches nieces and nephews": the same figures as the reading applied, and 0, 1, 0, 0.125, 0.125, 0.875 as the other reading.
+   The contributor's four tests with nieces or nephews before 10 May 2007 (lines 21, 23, 25, 28 of `tr-4721-tests.l4`) have their expected value inside the new constructor, the contributor's answer unchanged.
+5. **The notes commit.** Coverage table, fork register, answer table, decisions, checks, open questions; `encoding.json` scope, cases and counts.
+
+## Open questions for a Turkish lawyer
+
+1. Fork F1: do the nieces and nephews who take a dead brother's or sister's place carry the old one-eighth?
+2. Fork F2: is "ana ve baba zümresi" the whole second parentela?
+3. Decision D1: is the boundary of 1 January 2002 right, and what law governs a death before it? The deposit does not say.
+4. Decision D4: the time limits on a reduction claim, which the encoding does not apply.
+5. Does a death on 10 May 2007 itself fall under the new text? The law took effect "on its publication date" (historical lines 34-35); the encoding applies the new text from that day.
+6. The shares of descendants who take a dead child's place, of nieces and nephews, and of grandparents' lines are not computed: how should an encoding ask for them (a family tree)?
+7. Half-brothers and half-sisters with different parents (F3).
+8. The encoding names Article 501 (the State inherits) in two answers; its text is not in the deposit, so that the State inherits where nobody else is left rests on the contributor's reading.
+9. The third-parentela option says "grandparents or their children survive"; a person with no spouse and only more remote cousins fits no option, and "no blood relatives" is then answered as State escheat (the contributor's own note mentions "cousin-only sub-lines").
+
+## Noticed and left
+
+- The option "one parent survives, no heirs on other side" (Article 496(3)) has no test of its own for the shares question; the reduction tests cover it for a parent claimant.
+- The commit subject of the contributor's commit says "Arts. 495-499"; Article 498 is not encoded (the table says so). `subjects/README.md` carries the same range; it is the coordinator's file and was not touched.
+- The deposited text has the amendment notes of Law 5650 inline (lines 50 and 60) with its date of acceptance (4/5/2007), not its date of effect; recorded in the coverage table, the deposit is unchanged.
