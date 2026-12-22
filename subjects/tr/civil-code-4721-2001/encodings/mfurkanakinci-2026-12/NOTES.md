@@ -184,6 +184,10 @@ No Turkish case law or commentary was checked for any fork; the words quoted are
 A child's share is the descendants' part divided by the number of children (Article 495(2): "eşit olarak").
 A brother or sister's share is the line's part divided by the number of brothers and sisters, which is right where they are all children of the same parents.
 Where there are half-brothers and half-sisters, each parent's half is divided among that parent's descendants and the shares differ; the encoding does not split them (the contributor's own note said the same).
+The contributor's example: with no spouse and both parents dead, one full and one half brother or sister take 3/4 and 1/4 of their part, not 1/2 each.
+For such a family the shortfall that the reduction question gives a brother or sister before 10 May 2007 is not right (with a count of 2 it gives the same figure to both); the dispositions above the disposable part are right, because the reserved shares of the brothers and sisters add up to the same eighth.
+The `@desc` of `claimant` says so to the person who asks.
+The shares by side are open work ("Open work pointed out by the contributor").
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
@@ -276,7 +280,7 @@ Each item is its own commit; commit subjects begin `tr/civil-code-4721-2001: `.
 The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), commented a second time on the pull request on 22 December 2026.
 This section lists the answers that were corrected because of what the comment said and what the deposited words decide: what each answer was, what it is now, which words decide it, where the earlier behaviour came from, and whether the contributor pointed it out.
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
-They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), that a head count should be a whole number (their point 4a, item 3), and that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4); item 5 was not pointed out by them; nothing here says that they have approved the corrections.
+They pointed out the family of cousins only (their point 6), in part the case of a surviving spouse (item 2), that a head count should be a whole number (their point 4a, item 3), and that Law 5650 repealed only the reserved share of brothers and sisters (their point 2, item 4), and that the head count of brothers and sisters assumes the same parents (their point 4b, item 6); item 5 was not pointed out by them; nothing here says that they have approved the corrections.
 The corrections were decided by Claude 2026-12-22, pending Meng's review.
 Commit subjects begin `tr/civil-code-4721-2001: `.
 
@@ -324,6 +328,20 @@ Commit subjects begin `tr/civil-code-4721-2001: `.
    No answer, test or count changed.
    Where the earlier text came from: both lines are in commit `5e1242aff`; the contributor's commit `11fd3ed68` has neither.
    Pointed out by the contributor: no.
+
+6. **`say in the text of the input claimant that the head count of brothers and sisters assumes the same parents and equal parts`.**
+   Old: the `@desc` of `claimant` said, for brothers and sisters, "those who share their part of the estate", and did not say that the figure is not right for a family with both full and half brothers and sisters; fork F3 in these notes, and the comment on the constructor in the domain module ("no half-siblings with different parents"), said that the encoding does not split the halves.
+   New: the `@desc` and that comment say that the count assumes the same parents and equal parts, that for a family with both full and half brothers and sisters the shares are not equal, and that the shortfall given for a brother or sister before 10 May 2007 is not right for that family; fork F3 gives the contributor's example.
+   The words that decide it: Article 496, lines 13-17 of the deposit: the parents inherit equally, a dead parent's place is taken by that parent's descendants at every degree, and where one side has no heir everything goes to the other, so the two sides divide separately and one full and one half brother or sister do not take 1/2 each; that the half of one side is divided equally among its heirs is not written there: Article 496 has "eşit" for the parents (line 14), and Article 495 has it for the children (line 7).
+   No answer changes; the shares by side are not computed and are listed as open work.
+   Where the earlier text came from: fork F3 and open question 7 are in commit `5e1242aff`; the `@desc` and the comment are in commit `e94cfda77`; the contributor's commit `11fd3ed68` has no brother or sister as a claimant.
+   Pointed out by the contributor: yes (their point 4b: under Article 496 the two halves divide separately; their example is the one in fork F3).
+
+## Open work pointed out by the contributor
+
+The contributor pointed out three matters that this encoding does not build; each is listed once, and nothing here says that they have approved this encoding.
+
+- **Shares by side for brothers and sisters of different parents (their point 4b).** The contributor says that the maternal and paternal halves divide separately, and the question would need the number of brothers and sisters on each side and the claimant's side to give each claimant's own figure; it is not built (fork F3, open question 7).
 
 ## Open questions for a Turkish lawyer
 
