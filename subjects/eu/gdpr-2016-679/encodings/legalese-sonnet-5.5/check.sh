@@ -128,6 +128,8 @@ expected_failed() {
     # P6: the independent test author's three assertions that the lead triaged as open readings (notes/P6-NOTES.md, forks F57-4 (Q124),
     # F51-1 (Q3, seat) and F58-7 (Q187)): each asserts the reading the encoding does not take.
     tests-independent-p6-open.l4) echo 3 ;;
+    # P7: the independent test author's assertions that the lead triaged as open readings (P7-NOTES.md, "Independent test pass").
+    tests-independent-p7-open.l4) echo 16 ;;
     *) echo 0 ;;
   esac
 }
