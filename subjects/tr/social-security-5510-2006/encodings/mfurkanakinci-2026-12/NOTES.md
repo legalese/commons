@@ -54,7 +54,7 @@ Dispositions on this review's rows were decided by Claude 2026-12-22, pending Me
 | 28(2)(a) | 11-14 | encoded | 58 (woman) or 60 (man) completed, and 9,000 days; 7,200 days for a person insured under Article 4(1)(a). The age is counted from the date of birth on the claim date (R1, R2). |
 | 28(2)(b) | 15-24 | encoded | The seven age bands by the date the days of (a) were completed, and the last sentence that the limits of that date apply. The date is an input; F2 is about which days. |
 | 28(3) | 25-27 | encoded | The age limits of paragraph 2 plus three years, never above 65, with 5,400 days. Fork F2. |
-| 28(4) | 28-32 | encoded | Disabled before first working (to the Article 25 degree, which is not deposited, so a yes or no input), 15 years insured and 3,960 days, no age. |
+| 28(4) | 28-32 | encoded | Two conditions on the person, then 15 years insured and 3,960 days, no age. The two conditions: an illness or disability, before first working, of the degree that Article 25(2) counts as invalid; and, for that reason, unable to draw the invalidity pension ("ve bu nedenle malûllük aylığından yararlanamayan", lines 29-30). Article 25 is not deposited, so both are one yes or no input, `pre-entry severe disability`, which the caller gives only if both hold (the contributor's input asked only for the first). |
 | 28(5), opening words | 33-35 | encoded | The percentage of loss of working capacity found by the Board is an input; the reports and the Board are not modelled. |
 | 28(5)(a) | 37-38 | encoded | 50% to 59%: 16 years insured and 4,320 days. |
 | 28(5)(b) | 39-40 | encoded | 40% to 49%: 18 years insured and 4,680 days. |
