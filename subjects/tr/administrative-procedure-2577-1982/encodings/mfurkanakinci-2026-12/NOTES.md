@@ -19,9 +19,96 @@ This is corrected here.
 It now asks for both dates ("Which date fixes the monetary limit").
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
+## Corrected after the contributor's second comment
+
+The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), made further points in a second comment on pull request #127 on 2026-12-22.
+This section lists the slips in the files of this folder that the comment pointed out, one entry each: what the text said, what it says now, who wrote the earlier text, and whether the contributor pointed it out.
+Other points of that comment are not listed here.
+Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, pending Meng's review".
+
+- A value equal to the cassation limit under Art. 46(2)(e) (the contributor's point 6(d)).
+  Said: for a regional court decision after Law No. 7589 on which the court removed and redecided, a value equal to the cassation limit, with the Art. 45(1) limit left at 0, was answered `cassation: monetary limit needed`, as a value below the limit is.
+  Says now: the Art. 45(1) limit is asked for only for a value below the cassation limit, because Art. 46(2)(e) says "altında kalan" (below) and a value equal to the limit is not below it; at the limit, cassation is open under Art. 46(2) when no other exclusion applies.
+  Written by: Claude, in the change that made the encoding ask for a limit only for the period it fits (item 4 of "Changes made on review"); the contributor's own exclusion in `excluded under Art 46(2)(e)` was already strict.
+  Pointed out by the contributor: yes.
+  Six tests were added at the end of `tr-2577-tests-review.l4`; no earlier test changed.
+
+- Days since the refusal of an Article 11 petition that was not expressly refused (the contributor's point 6(b)).
+  Said: the encoding took the larger of the days entered and the days waited beyond the silence window (assumption A2) and accepted any pair, so 31 days of silence with 100 days since the refusal was answered `out of time after Article 11 rejection`, by 50 days, although 31 days of silence give at most one day since the refusal.
+  Says now: for a petition that was not expressly refused, and that has been waited for at least the window, more days since the refusal than the days waited beyond the window are answered `invalid chronology: the days since the deemed refusal cannot exceed the days waited beyond the silence window` in `article 11 tolling`, and `no filing verdict` with the reason that the Article 11 facts are inconsistent in `first-instance filing`.
+  Fewer days than the days waited beyond the window are still accepted, as before (A2 takes the larger), and where less than the window has been waited no refusal has been deemed, so the days since the refusal are not read.
+  Written by: the contributor's code used only the days entered, and its own test of 35 days since the refusal after 30 days of silence enters such a pair; the rule of the larger number is Claude's (item 8 of "Changes made on review"), and it did not refuse the pairs that cannot happen.
+  Pointed out by the contributor: yes.
+  Eight earlier tests entered such a pair (30 days of silence and 40 days since the refusal, for example); their inputs changed to a possible pair (70 days of silence and 40 days since), and no expected value changed.
+  One of the eight is the contributor's test of 35 days since the refusal, which now enters 65 days of silence; with 65 days of silence the days since the refusal are the 35 days beyond the window whatever number up to 35 is entered, so that test no longer shows separately that the number entered is used.
+  A ninth test still enters such a pair: the contributor's test in `tr-2577-tests.l4` of 30 days of silence and 1 day since the refusal, for a petition made after the original period had expired; the answer `Article 11 petition filed after original deadline expired` settles it before the days since the refusal are read, so its answer is right and it was left as it was.
+  Ten tests were added in the Article 11 section of `tr-2577-tests-review.l4`.
+  The answer type `Article 11 tolling answer` has one more constructor: a caller that matches every constructor of it needs a new arm.
+
+- A final reply given within the thirty days of an Article 10 application (the contributor's point 6(a)).
+  Said: the encoding had no way to say that the authority replied within the thirty days, so 70 days after an application, with no reply flag set, it answered `implied rejection (zımni ret)` with the days of the suit period, although Art. 10(2) deems the request refused only "Otuz gün içinde bir cevap verilmezse" (if no reply is given within thirty days).
+  Says now: the seat has a new input, `Art 10 final reply within window` (34 inputs, from 33), and `Article 10 silence facts` a new field, `final reply given within the silence window`.
+  If it is TRUE, `article 10 silence` is `final reply given within the silence window: no refusal is deemed (Art. 10(2))`, and `first-instance filing` is `no filing verdict` with a reason that says that the time to sue counts from the service of that reply (Art. 7(2)(a)) and that the question does not ask for that date and does not work out the last day; neither the reason nor the description of the input tells the user how to count a suit period from that service.
+  Decided by Claude 2026-12-22, pending Meng's review: that the answer carries no number of days, because the encoding has no input for the date of the service of the reply; and that the flag is read first, after the check for negative numbers, so a non-final reply or a late reply entered as well is not read.
+  Written by: the contributor's seat and rules, from their first commit; the gap was not in this file before.
+  Pointed out by the contributor: yes.
+  A caller that passes the old 33 inputs gets an error from `l4` ("expects 34 inputs, but here it is given 33"), not a wrong answer; a service deployed from the seat needs the new parameter.
+  Every earlier test that builds the Article 10 facts or calls the seat enters the new input as FALSE; no expected value changed.
+  The answer type `Article 10 silence answer` has one more constructor: a caller that matches every constructor of it needs a new arm.
+  Fourteen tests were added in a new file, `tr-2577-tests-final-reply.l4`.
+
+- Figures in the review tests that are not the limits of any year (the contributor's point 1, last sentence).
+  Said: one comment, in the section on which monetary figure fits which date, said that the figures entered for later years are inputs of the tests and not the figures of those years; the sections after it, which enter figures for 2025 and 2026 of their own, said nothing, and 44,000 TL was both an input of the tests and the figure that the contributor gives as the official istinaf limit for 2025.
+  Says now: each section of `tr-2577-tests-review.l4` that enters such figures says that they are illustrative inputs of the tests, not the limits of any year, and the helper that enters a cassation limit of 1,500,000 TL says so too; each section that uses 44,000 TL or 55,000 TL says that 44,000 is the figure the contributor gives for 2025 and 55,000 the one they give for 2026 (the figures that `tr-2577-tests-limit-date.l4` labels in the same way), which we have not checked against an official source, and where a section enters one of them for a date it does not belong to (44,000 for a date in 2026) it says so.
+  Written by: Claude (the tests of items 4, 5, 10, 11 and 14 of "Changes made on review").
+  Pointed out by the contributor: yes.
+  Comments only: no test and no expected value changed.
+
+- Day 182 in the test of the four-month cap (the contributor's point 6(e)).
+  Said: the test of an application made on 1 March 2026 called day 182 the last day of the suit period and day 183 late, without saying that day 182 is 30 August 2026, a Sunday.
+  Says now: a comment at that test says so, and says that Art. 8 is not deposited and not encoded, so a period the encoding calls out of time may be in time under it.
+  Art. 8 and Art. 61 (the contributor names both, for holidays and the judicial recess) are not in the deposit; the encoding does not count a period that ends on a day off any differently, and this file already said so under "Before trusting this encoding".
+  Written by: Claude (item 1 of "Changes made on review").
+  Pointed out by the contributor: yes.
+  A comment only: no code, no test and no expected value changed.
+
+- Istinaf and cassation both shown as open for one decision (the contributor's point 6(c)).
+  Said: nothing.
+  The seat has no input for the tier of the decision appealed (first-instance court, regional administrative court, Council of State chamber) except the flag for a Council of State chamber's own decision, so for one decision of 1 September 2026 on a subject enumerated in Art. 46(1) it answered `istinaf admissible and timely within 30 days` in `regional appeal (istinaf)` and `cassation admissible under Art. 46(1) and timely within 30 days` in `Council of State cassation (temyiz)`.
+  Art. 45(1) gives istinaf against the decisions of administrative and tax courts, and Art. 46(1) gives cassation against the final decisions of the Council of State chambers and the regional administrative courts' decisions in the listed cases; a decision of a regional administrative court is not appealed to istinaf.
+  Says now: the seat's description of `court type` says that the seat does not ask which court gave the decision, that both answers can be shown as open for one decision, and that the reader should read only the answer that fits.
+  The input for the tier of the decision is not built: it is open work (see "Open work pointed out by the contributor").
+  Written by: the contributor's seat, from their first commit (its `court type` is the court of the filing period, Council of State or administrative court against tax court); item 9 of "Changes made on review" added the flag for a Council of State chamber's decision, which settles that tier only.
+  Pointed out by the contributor: yes.
+  A description only: no code, no test and no expected value changed.
+
+## Open work pointed out by the contributor
+
+These points of the contributor's second comment are not built.
+Each is something they pointed out, credited to them here; none of the texts or decisions they cite is in the deposit, and we have not checked any of them.
+
+- A transitional article of Law No. 7524, on regional court decisions given in the weeks before 2 August 2024, should be deposited (point 1).
+  Not built: a decision on a money dispute given before 2 August 2024 is still answered `not covered`, because the limits for that time are not deposited.
+- The limits for 2025 and 2026 that the contributor gives as the official ones (point 1).
+  Not built as constants: no rule holds a figure for those years, so the limits stay inputs and the answer still says that a limit is needed where none is entered; the tests in `tr-2577-tests-limit-date.l4` use the contributor's figures as inputs, which we have not checked against an official source.
+- A new administrative act, independent of the refused petition, which the contributor says would change the example of fork F4 (point 2).
+  Not built: no input says that the authority issued one.
+- Two further Constitutional Court decisions that the contributor asks to be modelled with the Art. 45(6) point, for our Q5 (point 3).
+  Not built here: they are not deposited and we have not checked them.
+- The enacting body of Law No. 2577: the contributor says that it can be named and that the TBMM parliamentary archive shows it (point 5).
+  Not built: this file stopped naming it because the deposit gives the date of adoption and the Gazette issue and not the body (item 7 of "Changes made on review"); we have not checked the archive.
+- The contributor says that where an administrative act does not state a shorter special filing period the general period applies, and cites a decision of the Council of State for it (point 6, on our Q3, which asks a different question).
+  Not built: no input says whether the act states a period; `special deadline days` is 0 where none is given.
+- Days since the service of a final reply (the contributor's point 6(a), in their comment on pull request #127 of 2026-12-22, which raised the final reply): the time to sue counts from the service of that reply (Art. 7(2)(a)), and the seat has no input for the date of that service.
+  Not built: it needs a new input for that date; a final reply now gives `no filing verdict` with no number of days.
+- An input for the tier of the decision appealed (first-instance court, regional administrative court, Council of State chamber), which would stop the seat showing both istinaf and cassation as open for one decision (point 6(c)).
+  Not built: the seat's description of `court type` says that it does not ask.
+- Public holidays and the judicial recess (Arts. 8 and 61), as a calendar boundary (point 6(e)).
+  Not built: neither article is deposited; a comment at the test of the four-month cap says that day 182 is a Sunday.
+
 ## Scope
 
-Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
+Encoded: the number of days of the suit period (Art. 7(1), Art. 20/A(2)(a)) and whether a suit filed so many days after the event is in time; the silence window, the final reply given within it, the non-final reply, the four-month waiting cap and the late reply of Art. 10(2), before and after Law No. 7331; the petition to the superior authority and its effect on the suit period (Art. 11(1)-(3)), not in the urgent procedure (Art. 20/A(2)(b)); one answer for the suit that takes an Article 10 application or an Article 11 petition into account; the 15-day direct cassation of Art. 20/A(2)(g); whether a decision of an administrative or tax court is open to istinaf (Art. 45(1), (8)) and a regional court decision to cassation (Art. 46(1), (2) and the former Art. 46(1)(c)) and whether the thirty days still run.
 Four points where the words allow two readings are answered on both (F1, F2, F4, F5); one (F3, a dispute with no money value) is answered on the contributor's reading, with the other reading recorded in this file; the seat's description of the input states the default as an assumption and points here.
 The monetary limits of Articles 45 and 46 are inputs, except that the base figures of Law No. 7524 are used for a date from 2 August to 31 December 2024; the date that fixes the limit is the date of the decision for a decision given before 4 June 2025 and the date the suit was filed for a suit filed on or after it, and a suit filed before that day and decided on or after it is answered on both readings (see "Which date fixes the monetary limit").
 Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the urgent procedure (Art. 20/A(1)), the court's own timetable (Art. 20/A(2)(c)-(f), (h)-(j)), the content of regional court decisions (Art. 45(2)-(7)), the subjects listed in Art. 46(1)(d)-(n) (one input), the seven-day cassation of Art. 45(2) (it depends on Art. 48, which is not deposited), the monetary limits for a date outside 2 August to 31 December 2024 (they are inputs, or the answer says that the limit is needed or that the period is not covered), the hearing question of Art. 17 (Additional Art. 1(2) fixes its limit by the date of the suit; Art. 17 is not deposited), the last sentence of Additional Art. 1(2) as Law No. 7524 Art. 54 wrote it (a later rise is not applied to a case looked at again after removal or reversal; whether Law No. 7550 kept it is not known to this encoding), and Articles 8 and 27, which are not deposited.
@@ -65,7 +152,7 @@ Line numbers are those of the files as deposited.
 | Provision | What it says | Disposition | Where, or why not |
 |---|---|---|---|
 | 10(1) | A person may apply to the authorities for an act or action that could be the subject of an administrative suit | inert | It gives a right to apply; the seat asks whether an application was made (`Art 10 application made`) and when |
-| 10(2), sentences 1-2 | No reply in thirty days: the request is deemed refused; suit within the suit period from the end of the thirty days | encoded | `Article 10: assess administrative silence`; 60 days for an application before 14 July 2021 (Law No. 7331, Temp. Art. 10); the last day is fork F1 |
+| 10(2), sentences 1-2 | No reply in thirty days: the request is deemed refused; suit within the suit period from the end of the thirty days | encoded | `Article 10: assess administrative silence`; 60 days for an application before 14 July 2021 (Law No. 7331, Temp. Art. 10); the last day is fork F1; a final reply given within the thirty days deems no refusal and no days are counted (the input `Art 10 final reply within window`) |
 | 10(2), sentences 3-5 | A reply within the thirty days that is not final may be treated as a refusal, or the final reply awaited; the suit period does not run meanwhile; the wait cannot pass four months from the application (six before 14 July 2021) | encoded | Same function; answers `non-final reply received: claimant may sue now or wait up to statutory cap` and `non-final reply: waiting cap over; the filing period counts from its end`; the count after the cap is assumption A1; the claimant who treats the reply as a refusal and sues at once is an open question (Q1) |
 | 10(2), sentence 6 | If no suit was filed, or the suit was dismissed as out of time, and the authority replies after the thirty days: sixty days from service of the reply | encoded | Same function; answers `late reply reopens 60-day filing window` and `late reply: the 60 days from its service have passed`; the flag `prior merits judgment already entered` is the contributor's reading of the two cases the sentence names (Q2) |
 | 10(3) | Repealed (4001, 1994) | inert | Nothing to encode |
@@ -75,8 +162,8 @@ Line numbers are those of the files as deposited.
 | Provision | What it says | Disposition | Where, or why not |
 |---|---|---|---|
 | 11(1) | Before suing, a person may ask the superior authority (or the authority that acted) to withdraw or change the act, within the suit period; the petition stops the running period | encoded | `Article 11: assess petition tolling and remaining deadline`; a petition made after the period has run out stops nothing (`Article 11 petition filed after original deadline expired`) |
-| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer; the silent days beyond the window count as days since the refusal (assumption A2); an express refusal that comes after the window is fork F4 |
-| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left, or `out of time after Article 11 rejection` with the days late; the days since the refusal are the days entered, or the silent days beyond the window if there are more (assumption A2); an express refusal after the window is fork F4 |
+| 11(2) | No reply in thirty days (sixty before Law No. 7331): deemed refused | encoded | Same function; the last day is the same choice as fork F1, not named in the answer; the silent days beyond the window count as days since the refusal, and more days than those, without an express refusal, are an invalid chronology (assumption A2); an express refusal that comes after the window is fork F4 |
+| 11(3) | After the refusal the period starts again and the days already used count | encoded | Same function: `timely suit after Article 11 rejection (tolled period resumed)` with the days left, or `out of time after Article 11 rejection` with the days late; the days since the refusal are the days entered after an express refusal; without one they are the silent days beyond the window, and more days entered than those are an invalid chronology (assumption A2); an express refusal after the window is fork F4 |
 | 11(4) | Repealed (4001, 1994) | inert | Nothing to encode |
 
 ### Article 20/A: urgent procedure (lines 50-88)
@@ -219,7 +306,8 @@ Decided by Claude 2026-12-22, pending Meng's review.
 ### A2: the days since the refusal of an Article 11 petition that was not answered (Art. 11(2), (3))
 
 - Words: "Otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır" (11(2)) and "İsteğin reddedilmesi veya reddedilmiş sayılması halinde dava açma süresi yeniden işlemeye başlar ve başvurma tarihine kadar geçmiş süre de hesaba katılır" (11(3)): the period starts again when the request is refused or deemed refused, and the days up to the petition count.
-- Reading applied: for a petition that was not expressly refused, the days since the refusal are the days waited beyond the silence window (thirty days, or sixty for a petition before 14 July 2021) if that is more than the number the caller entered as the days after the rejection. A claimant who petitioned on day 10 of a 60-day period and heard nothing for 100 days had 50 days of the period left at the petition and has been refused for 70 days (100 days less the 30-day window), so is 20 days too late, whatever was entered as "days after rejection". The contributor's encoding used only the number entered; with 0 entered it told the same claimant that 50 days were left.
+- Reading applied: for a petition that was not expressly refused, the days since the refusal are the days waited beyond the silence window (thirty days, or sixty for a petition before 14 July 2021); a caller who enters fewer is answered as if the larger number had been entered, and a caller who enters more is answered `invalid chronology`, so the number entered changes no count. A claimant who petitioned on day 10 of a 60-day period and heard nothing for 100 days had 50 days of the period left at the petition and has been refused for 70 days (100 days less the 30-day window), so is 20 days too late, whatever number up to 70 was entered as "days after rejection"; 71 or more is an invalid chronology. The contributor's encoding used only the number entered; with 0 entered it told the same claimant that 50 days were left.
+- The days since the refusal cannot be more than the days waited beyond the window: a petition waited for 31 days with a 30-day window has been refused for one day at most. More is answered `invalid chronology` (see "Corrected after the contributor's second comment"), and the days since the refusal are not read where less than the window has been waited.
 - Other reading: none was found for a petition that was not expressly refused. An express refusal that comes after the window is fork F4; one inside it uses the number entered.
 
 ## Which date fixes the monetary limit (Art. 45(1), Art. 46(1), (2); Additional Art. 1(2))
@@ -259,7 +347,7 @@ Decided by Claude 2026-12-22, pending Meng's review: that a suit filed on or aft
 ## Seat
 
 `tr-2577-seat.l4` (a citizen or taxpayer challenging an administrative act or court decision).
-It asks, among others, whether an Article 10 application was made and when, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates.
+It asks, among others, whether an Article 10 application was made and when, whether a final reply was given within the thirty days, whether an Article 11 petition was made and when, and the date of the decision and the date the suit was filed, which between them fix the monetary limits (the date of the decision for a decision given before 4 June 2025, the date the suit was filed for a suit filed on or after it, and both readings for a suit filed before it and decided on or after it), and the limits for both dates.
 `first-instance filing` is the one answer on whether the suit is in time; `article 10 silence` and `article 11 tolling` give the detail.
 
 ## Changes made on review (2026-12-22)
@@ -286,6 +374,7 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
 3. `give one answer on whether the suit is in time after an Article 10 application or an Article 11 petition (Articles 7, 10(2), 11)`.
    Old: `first-instance filing` counted from the service of the act only; for a claimant served 80 days ago who petitioned on day 10 and heard nothing for 30 days, `first-instance filing` said `out of time` by 20 days and `article 11 tolling` said `timely` with 10 days left; an Article 10 date and an Article 11 date shared one input.
    New: `first-instance filing` is one answer (timely, 10 days left, in that example); the seat has separate inputs and flags for the two; two applications give `no filing verdict`.
+   (The inputs of that example, 30 days of silence and 40 days since the refusal, are now answered `invalid chronology`; the test enters 70 and 40; see "Corrected after the contributor's second comment".)
    33 new tests: 12 failed, 21 passed (the 21 include the answers that did not change).
    Contributor's tests changed: the two seat assertions (inputs only).
 4. `use a monetary limit only for the period it fits, and say when none is given (Articles 45(1), 46(1)-(2), Additional Article 1)`.
@@ -349,12 +438,12 @@ Every subject below begins `tr/administrative-procedure-2577-1982: `.
 
 ## Checks
 
-- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 6 modules, 0 errors, 244 assertions satisfied (49 in `tr-2577-tests-limit-date.l4`, 173 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
+- `check.sh` with unstable (the prerelease of 2026-12-18) against main 1.7.119 (`48f25ea`, 2026-12-20): 7 modules, 0 errors, 274 assertions satisfied (49 in `tr-2577-tests-limit-date.l4`, 189 in `tr-2577-tests-review.l4`, 22 in `tr-2577-tests.l4`, 14 in `tr-2577-tests-final-reply.l4`), 0 failed, 0 refused, every module the same on main; exit 0.
 - `check.sh` with the unmerged build of the next unstable against main: the same counts; exit 0.
 - The contributor's commit had 22 assertions satisfied and nothing else, on all three builds.
-- The answers of the 173 assertions in `tr-2577-tests-review.l4`, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
-- Each of the six files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 49, 173 and 22 satisfied in the three files of tests.
-- `srcrefs.py check` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 102 src: lines, 21 runs, 7 locators, 0 problems.
+- The answers of the 173 assertions that `tr-2577-tests-review.l4` held then, taken from `#EVAL` versions of each, were identical on the three builds, the whole text of each result being compared; that was done before item 18 and has not been repeated since.
+- Each of the seven files, run alone through `l4 run` on each of the three builds: 0 errors, 0 failed, 0 refused, and 49, 189, 22 and 14 satisfied in the four files of tests.
+- `srcrefs.py check`, `check --refs` and `check --strict` on `../../registers/source-bundle/tr-2577-tr.txt` and `*.l4`: 108 src: lines, 23 runs, 7 locators, 0 problems.
 - Not checked: Windows; `l4` builds other than the three above; the behaviour of `add months` on month-end dates; that the deposited text is the text in force today.
 
 ## Before trusting this encoding
