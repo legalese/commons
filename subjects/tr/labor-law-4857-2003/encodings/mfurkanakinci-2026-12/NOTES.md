@@ -111,6 +111,20 @@ Out of scope: severance pay (*kıdem tazminatı*, which remains governed by surv
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says.
 
+### Fork F9 — Article 71(5): is a pre-school child capped at 2 hours and 10 hours all year, or only in the education period? (added on review, 2026-12-22)
+- **Text:** Art. 71(5): *"Okul öncesi çocuklar ile okula devam eden çocukların eğitim dönemindeki çalışma süreleri, eğitim saatleri dışında olmak üzere, en fazla günde iki saat ve haftada on saat olabilir."*
+  Art. 71(6): *"Okulun kapalı olduğu dönemlerde çalışma süreleri yukarıda dördüncü fıkrada öngörülen süreleri aşamaz."* (`src:218-221`).
+- **Reading taken (the default; the contributor's):** a pre-school child is capped at 2 and 10 all year, including the school holidays.
+  What licenses it: "Okul öncesi çocuklar" (pre-school children) stands outside the phrase "okula devam eden çocukların eğitim dönemindeki" (of school-attending children in the education period), joined to it by *ile* (and), so "eğitim dönemindeki" can be read as qualifying only the schoolchildren.
+  This is a reading of the grammar made by Commons' review with the help of Claude; no Turkish speaker has checked it.
+- **Other reading:** "eğitim dönemindeki" (in the education period) qualifies both groups, so the 2 and 10 cap applies to a pre-school child only in the education period, and in the periods when the school is closed Art. 71(6) applies and the hours may not exceed the fourth paragraph's figures (for a child under 14 doing art, culture or advertising work, 5 and 30).
+  What licenses it: the sentence has one "eğitim dönemindeki", and Art. 71(6) gives the school holidays a sentence of their own.
+- **What the encoding does:** 2 and 10 all year for a pre-school child; the `@desc` of the pre-school input now states the default and the other reading.
+  The answer is not changed, because it has no field for wording.
+  `tr-4857-tests-review.l4` pins the default in term and in the holidays, and the 5 and 30 figure for a schoolchild in the holidays.
+- **Not known:** how the deposited text's "okul öncesi" is applied in practice, and whether a pre-school child is within Art. 71(1) at all.
+  The deposit and this review do not say.
+
 ## Checks
 
 - `L4=l4 L4_MAIN=l4 ./check.sh` (`1.7.119 (main, 48f25ea, 2026-12-20)`): 5 modules, 0 errors, 76 assertions satisfied, 0 failed, 0 refused, identical on `main`.
