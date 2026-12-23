@@ -11,8 +11,9 @@
 #              in the folder; no .l4 file has the name of a library that ships with l4
 #   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
 #   l4         every .l4 file runs with the newest main release, or with the newest unstable release when encoding.json says the
-#              target is `unstable`: no error, no warning, and as many failed and refused assertions as `expected_red` in
-#              encoding.json says (none, for a file it does not name). Both targets are checked as strictly.
+#              target is `unstable`: no error, as many warnings as `expected_warnings` in encoding.json says (none, for a file
+#              it does not name), and as many failed and refused assertions as `expected_red` says (none, for a file it does
+#              not name). Both targets are checked as strictly.
 # It cannot tell whether the encoding is right: that takes the independent test pass and a person who knows the law.
 #
 # It needs l4 (from PATH, or set L4=/path/to/l4), curl, and the usual awk, grep and sed. On Windows, run it in Git Bash.
@@ -84,9 +85,12 @@ flatten() {
 
 # json_get FILE PATH_REGEX: the values at the paths that match, without their quotes.
 json_get() { LC_ALL=C awk -F '\t' -v path="^$2\$" '$1 ~ path { v = $2; gsub(/^"|"$/, "", v); print v }' "$1"; }
+# json_get_exact FILE PATH: the values at that path, which is compared as a string. For a path with a file name in it: a name with
+# a dot, a plus or a bracket is not a pattern, and `a.b.l4` is not `a-b.l4`.
+json_get_exact() { P="$2" LC_ALL=C awk -F '\t' '$1 == ENVIRON["P"] { v = $2; gsub(/^"|"$/, "", v); print v }' "$1"; }
 
 # fits SCHEMA FLATTENED NAME: a line for each place the record does not fit. It knows these words of JSON Schema: type,
-# enum, pattern (written for awk), required, properties, additionalProperties, items, and anyOf over `required` alone.
+# enum, pattern (written for awk), minimum, required, properties, additionalProperties, items, and anyOf over `required` alone.
 fits() {
   flatten < "$1" | LC_ALL=C awk -F '\t' -v name="$3" '
     function at(path, key) { return path == "" ? key : path "," key }
@@ -114,6 +118,7 @@ fits() {
       }
       p = at(s, "\"enum\""); if (p in S) { all = among(p, v); if (!found) say(d, "must be " all ", not " v) }
       p = at(s, "\"pattern\""); if (p in S && plain(v) !~ plain(S[p])) say(d, "is " v ", which does not have the form " plain(S[p]))
+      p = at(s, "\"minimum\""); if (p in S && (kind(v) == "integer" || kind(v) == "number") && v + 0 < S[p] + 0) say(d, "is " v ", which is less than " plain(S[p]))
       p = at(s, "\"required\"")
       for (i = 0; at(p, i) in S; i++) if (!(at(d, S[at(p, i)]) in D)) say(d, "has no " plain(S[at(p, i)]))
       p = at(s, "\"anyOf\"")
@@ -319,26 +324,40 @@ run_files() { # L4_BINARY OUT_FOLDER: run every .l4 file, and keep what each pri
   ls ./*.l4 | sed 's|^\./||' | env -u JL4_LIBRARY_PATH L4="$1" OUT="$2" xargs -P 4 -I '{}' sh -c '"$L4" run "$1" > "$OUT/$1.out" 2>&1' _ '{}'
 }
 
-run_all() { # L4_BINARY OUT_FOLDER: run every .l4 file, print the table, report what differs from expected_red
-  local f line counts want_failed want_refused key total="0 0 0 0 0" out="$2"
+run_all() { # L4_BINARY OUT_FOLDER: run every .l4 file, print the table, report what differs from expected_red and expected_warnings
+  local f line counts want_failed want_refused want_warnings key total="0 0 0 0 0" out="$2"
   run_files "$1" "$out"
   printf '  %-44s %7s %8s %9s %7s %7s\n' "" errors warnings satisfied failed refused
-  : > "$TMP/problems"
+  : > "$TMP/problems"; : > "$TMP/notes"
   for f in *.l4; do
-    counts=""
+    counts=""; : > "$TMP/filelines"
     outcomes "$f" < "$out/$f.out" > "$TMP/outcomes" # a file, because bash 3.2 keeps every <( ) in a loop open
     while IFS= read -r line; do
-      case "$line" in "= "*) counts="${line#= }" ;; *) echo "$f: $line" >> "$TMP/problems" ;; esac
+      case "$line" in "= "*) counts="${line#= }" ;; *) echo "$f: $line" >> "$TMP/filelines" ;; esac
     done < "$TMP/outcomes"
     set -- $counts $total
     total="$(($1 + $6)) $(($2 + $7)) $(($3 + $8)) $(($4 + $9)) $(($5 + ${10}))"
     printf '  %-44s %7d %8d %9d %7d %7d\n' "$f" "$1" "$2" "$3" "$4" "$5"
+    # expected_warnings counts what the warnings column counts, so a count that is not what the entry says is a failure on
+    # either side; when it is, the file's warning lines are no failure, and one note says why.
+    want_warnings="$(json_get_exact "$TMP/record" "\"expected_warnings\",\"$f\",\"warnings\"")"
+    case "$want_warnings" in
+      ""|*[!0-9]*) cat "$TMP/filelines" >> "$TMP/problems" ;; # no entry, or one the record check reports as malformed
+      *) if [ "$2" -eq "$want_warnings" ]; then
+           LC_ALL=C awk -v prefix="$f: " 'index($0, prefix) == 1 && substr($0, length(prefix) + 1) ~ /^(warning at |[0-9]+ more warnings; )/ { next } { print }' "$TMP/filelines" >> "$TMP/problems"
+           echo "$f: $2 warnings, as expected_warnings says: $(json_get_exact "$TMP/record" "\"expected_warnings\",\"$f\",\"why\"")" >> "$TMP/notes"
+         else
+           echo "$f: $2 warnings, and expected_warnings says $want_warnings" >> "$TMP/problems"
+           cat "$TMP/filelines" >> "$TMP/problems"
+         fi ;;
+    esac
     key="\"expected_red\",\"$f\""
-    want_failed="$(json_get "$TMP/record" "$key,\"failed\"")"; want_refused="$(json_get "$TMP/record" "$key,\"refused\"")"
+    want_failed="$(json_get_exact "$TMP/record" "$key,\"failed\"")"; want_refused="$(json_get_exact "$TMP/record" "$key,\"refused\"")"
     [ "$4" -eq "${want_failed:-0}" ] || echo "$f: $4 assertions failed, and expected_red says ${want_failed:-0}" >> "$TMP/problems"
     [ "$5" -eq "${want_refused:-0}" ] || echo "$f: $5 assertions refused, and expected_red says ${want_refused:-0}" >> "$TMP/problems"
   done
   printf '  %-44s %7d %8d %9d %7d %7d\n' TOTAL $total
+  while IFS= read -r line; do note "$line"; done < "$TMP/notes"
   fail_lines < "$TMP/problems"
 }
 
@@ -382,6 +401,12 @@ check_lists() { # do modules and cases list the .l4 files, all of them, and noth
   ls ./*.l4 | sed 's|^\./||' | sort > "$TMP/present"
   fail_lines < <(comm -23 "$TMP/listed" "$TMP/present" | sed 's/$/ is listed in encoding.json, and is not in the folder/')
   fail_lines < <(comm -13 "$TMP/listed" "$TMP/present" | sed 's/$/ is in neither modules nor cases of encoding.json/')
+}
+
+check_expected_warnings() { # does expected_warnings name only .l4 files of this folder? (expected_red is not asked this)
+  # a name is the one string after `"expected_warnings",` in the path; the paths of what is inside an entry have more after it
+  LC_ALL=C awk -F '\t' 'BEGIN { p = "\"expected_warnings\"," } index($1, p) == 1 { k = substr($1, length(p) + 1); if (k ~ /^"([^"\\]|\\.)*"$/) { gsub(/^"|"$/, "", k); print k } }' "$TMP/record" | sort -u > "$TMP/warned"
+  fail_lines < <(comm -23 "$TMP/warned" "$TMP/present" | sed 's/^/expected_warnings names /; s/$/, which is not a .l4 file of this folder/')
 }
 
 check_libraries() { # l4 can import a module from an empty folder only when it ships with l4
@@ -447,6 +472,7 @@ main() {
   [ -s "$TMP/texts" ] || [ -n "$UNDEPOSITED" ] || [ -n "$(json_get "$TMP/record" '"quoted_subjects",0')" ] ||
     fail "the subject has no text in registers/source-bundle/"
   check_lists
+  check_expected_warnings
   # A main release cannot read an unstable encoding, so it is not run over one: check_release says so, and nothing else runs.
   [ "$target" != unstable ] || [ "$(kind_of "$("$L4" --version 2>/dev/null)")" != main ] || NO_RUN=1
   [ -n "$NO_RUN" ] || check_libraries
