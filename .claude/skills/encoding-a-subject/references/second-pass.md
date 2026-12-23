@@ -11,7 +11,7 @@ Hand it the brief, the sources and the encoding directory, with this prompt:
 > You are an INDEPENDENT TEST AUTHOR. An L4 encoding of this subject is in `ENCODING_DIR`.
 > Read the brief at `BRIEF` and the SOURCES in `INPUTS_DIR` first, and decide, from the sources alone, what the answers to a set of scenarios should be.
 > Write those answers down before you open the encoding.
-> Only then open the encoding, to learn its exported names, and write `ENCODING_DIR/tests-independent.l4` asserting the answers you decided.
+> Only then open the encoding, to learn its names, and write `ENCODING_DIR/tests-independent.l4` asserting the answers you decided.
 > Cover: every cell of the answer table the brief asks for, in every vintage; every threshold on both sides; every date edge on both sides; at least one scenario per route through each schedule or list of conditions; commencement.
 > An assertion that FAILS is a finding: leave it failing and list it, with the provision you read it from.
 > Do not edit any other file.
