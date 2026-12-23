@@ -124,6 +124,8 @@ Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the 
 
 Deposited in `../../registers/source-bundle/tr-2577-tr.txt` (Mevzuat Bilgi Sistemi consolidated extract of Articles 7, 10, 11, 20/A, 45 and 46; 202 lines) and `tr-2577-historical-tr.txt` (84 lines).
 Exempt from copyright under Article 31 of Law No. 5846 (FSEK); see `SOURCE-LICENSE.md`.
+Since 2026-12-23 the same folder also holds extracts of the Official Gazette prints of Laws No. 6545, 6637, 7035, 7524, 7550 and 7589 and four Constitutional Court decisions as the Gazette printed them (see `../../SOURCE-LICENSE.md`).
+The sentences below that say a law is "not deposited" were written before that and have not yet been brought up to date.
 
 Artefacts of the extraction, left as deposited and not edited:
 
