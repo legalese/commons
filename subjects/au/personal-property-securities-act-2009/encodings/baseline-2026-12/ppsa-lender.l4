@@ -1,295 +1,76 @@
 IMPORT prelude
 IMPORT daydate
+IMPORT `ppsa-lender-law`
 
--- Personal Property Securities Act 2009 (Cth), with Corporations Act 2001 s 588FL -- the secured lender's questions.
+-- Personal Property Securities Act 2009: leases, priority, registration and insolvency.
 --
 -- SEAT: a lender, supplier or lessor that holds (or is about to take) a security interest: "Is this lease a PPS lease? Do
 -- I get purchase money super-priority if I register by then? Who ranks first? Is my registration defective? If the grantor
 -- goes into administration or liquidation, do I lose my interest?".
 --
--- PROVISIONS COVERED: PPSA ss 10 (business day), 13(1)-(3), 55(2)-(5), 57(1), 62(2)-(3), 63, 164(1), 165, 267(1)-(2),
--- 267A(1), 268(1) (as an input); Corporations Act ss 588FL(1), (2)(a), (2)(b)(i), (ii), (iv), (4), 588FN (as an input).
--- Out, with reasons, in NOTES.md.
---
--- Edition: PPSA Compilation No. 22 (register id C2024C00719), ../../registers/source-bundle/C2009A00130.txt, still the
--- latest on 20 December 2026. Corporations Act Compilation No. 151 (C2026C00553), in force from 4 December 2026.
---
--- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
--- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+-- Every answer comes from ppsa-lender-law.l4; there is no law in this file. A seat file takes plain inputs, one for each fact the
+-- person can state, each with an @desc worded from that seat.
 
 § `Personal Property Securities Act 2009: the secured lender`
 
-§§ `Section 10 -- business days`
-
--- s 10: "business day means a day other than: (a) a Saturday or a Sunday; or (b) a day which is a public holiday for the
--- whole of: (i) any State; or (ii) the Australian Capital Territory; or (iii) the Northern Territory; or (c) a day that
--- falls between Christmas Day and New Year's Day; or (d) a day on which the Registrar has refused access to the register,
--- or otherwise suspended the operation of the register ...; or (e) a day that is prescribed by the regulations". Days under
--- (b), (d) and (e) are an input list. (c) is read (fork F1) as 26 to 31 December; 25 December and 1 January are public
--- holidays for the whole of every State and so fall under (b).
-GIVEN d IS A DATE, `excluded days` IS A LIST OF DATE
-GIVETH A BOOLEAN
-DECIDE `is a PPSA business day` d `excluded days` IF
-        NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)
-    AND NOT (elem d `excluded days`)
-    AND NOT (DATE_MONTH d EQUALS 12 AND DATE_DAY d AT LEAST 26)
-    WHERE
-        `weekday` MEANS DATE_SERIAL d MODULO 7
-
-GIVEN n IS A NUMBER, d IS A DATE, `excluded days` IS A LIST OF DATE
-GIVETH A DATE
-`the PPSA business day` n `after` d `given` `excluded days` MEANS
-    IF n AT MOST 0 THEN d
-    ELSE IF `is a PPSA business day` (d PLUS 1) `excluded days`
-         THEN `the PPSA business day` (n MINUS 1) `after` (d PLUS 1) `given` `excluded days`
-         ELSE `the PPSA business day` n `after` (d PLUS 1) `given` `excluded days`
-
 §§ `Section 13 -- PPS leases`
 
-DECLARE `The lease` HAS
-    `term in months (0 if indefinite)` IS A NUMBER
-    `the term is indefinite` IS A BOOLEAN
-    `renewals could take the total of all terms past 2 years` IS A BOOLEAN
-    `the lessee has had possession, with consent, for more than 2 years` IS A BOOLEAN
-    `the lessor is regularly engaged in the business of leasing or bailing goods` IS A BOOLEAN
-    `it is a lease of consumer property incidental to a lease of land` IS A BOOLEAN
-    `it is of a kind prescribed by the regulations` IS A BOOLEAN
-    `it is a bailment for which the bailee gives no value` IS A BOOLEAN
-
--- s 13(1): a PPS lease is a lease or bailment of goods "(a) for a term of more than 2 years; or (c) for a term of up to 2
--- years that is automatically renewable, or that is renewable at the option of one of the parties, for one or more terms
--- if the total of all the terms might exceed 2 years; or (d) for a term of up to 2 years, or a lease for an indefinite
--- term, in a case in which the lessee or bailee, with the consent of the lessor or bailor, retains uninterrupted (or
--- substantially uninterrupted) possession ... for a period of more than 2 years". (2): not a lease or bailment by a person
--- "not regularly engaged in the business" of leasing or bailing goods, a lease of consumer property incidental to a lease
--- of land, or a prescribed kind. (3): a bailment counts only if the bailee provides value. Paragraphs (b) and (e) are no
--- longer in s 13(1) (finding 1).
 @export Lessor's question: is my lease or bailment of goods a PPS lease, so that my interest is a security interest I must perfect (PPSA s 13)?
 GIVEN l IS A `The lease` @desc The facts of the lease or bailment
 GIVETH A BOOLEAN
-DECIDE `is it a PPS lease` l IF
-        (`more than 2 years` OR `renewable past 2 years` OR `long possession`)
-    AND l's `the lessor is regularly engaged in the business of leasing or bailing goods`
-    AND (NOT (l's `it is a lease of consumer property incidental to a lease of land`))
-    AND (NOT (l's `it is of a kind prescribed by the regulations`))
-    AND (NOT (l's `it is a bailment for which the bailee gives no value`))
-    WHERE
-        `more than 2 years` MEANS (NOT (l's `the term is indefinite`)) AND l's `term in months (0 if indefinite)` GREATER THAN 24
-        `renewable past 2 years` MEANS (NOT (l's `the term is indefinite`)) AND l's `term in months (0 if indefinite)` AT MOST 24 AND l's `renewals could take the total of all terms past 2 years`
-        `long possession` MEANS ((l's `the term is indefinite`) OR l's `term in months (0 if indefinite)` AT MOST 24) AND l's `the lessee has had possession, with consent, for more than 2 years`
+`is it a PPS lease` `l` MEANS
+    `the lease or bailment is a PPS lease` `l`
+
 
 §§ `Sections 62 and 63 -- purchase money super-priority`
 
-DECLARE `My purchase money interest` HAS
-    `the collateral is inventory` IS A BOOLEAN
-    `the collateral is goods` IS A BOOLEAN
-    `registered no later than the moment the grantor obtained possession, or the interest attached` IS A BOOLEAN
-    `the day the grantor obtained possession, or the interest attached` IS A DATE
-    `the day I registered` IS A DATE
-    `my registration says it is a purchase money security interest` IS A BOOLEAN
-
--- s 62(2): over inventory, the purchase money security interest has priority if it "is perfected by registration at the
--- time" the grantor obtains possession (goods) or the interest attaches (other inventory), and the registration states it
--- is a purchase money security interest (s 153 table item 7). (3): over other property, if it "is perfected by
--- registration before the end of 15 business days after" the day the grantor obtains possession (goods) or the interest
--- attaches (other property), and the registration so states. s 293 lets a court extend the 15 days (not modelled).
--- Whether the interest is a purchase money security interest at all (s 14) is taken as given.
 @export Supplier's or financier's question: does my purchase money security interest take priority over the grantor's other (non-purchase money) secured lenders (PPSA s 62)?
 GIVEN p IS A `My purchase money interest` @desc The facts of your purchase money security interest
       `excluded days` IS A LIST OF DATE @desc Public holidays for a whole State, the ACT or the NT, and days the register was suspended, in the period
 GIVETH A BOOLEAN
-DECIDE `does my PMSI have super-priority` p `excluded days` IF
-        p's `my registration says it is a purchase money security interest`
-    AND (IF p's `the collateral is inventory`
-         THEN p's `registered no later than the moment the grantor obtained possession, or the interest attached`
-         ELSE p's `the day I registered` AT MOST `the PPSA business day` 15 `after` (p's `the day the grantor obtained possession, or the interest attached`) `given` `excluded days`)
+`does my PMSI have super-priority` `p` `excluded days` MEANS
+    `the PMSI has super-priority over the grantor's other security interests` `p` `excluded days`
 
 @export Supplier's question: what is the last day to register my non-inventory purchase money security interest and keep super-priority (PPSA ss 62(3)(b), 63(c), (d))?
 GIVEN `the day the grantor obtained possession, or the interest attached` IS A DATE @desc For goods, the day the grantor (or someone at its request) got possession; otherwise the day the interest attached
       `excluded days` IS A LIST OF DATE @desc Public holidays for a whole State, the ACT or the NT, and days the register was suspended, in the period
 GIVETH A DATE
 `the last day to register my PMSI` `the day the grantor obtained possession, or the interest attached` `excluded days` MEANS
-    `the PPSA business day` 15 `after` `the day the grantor obtained possession, or the interest attached` `given` `excluded days`
+    `the last day to register the purchase money security interest and keep super-priority` `the day the grantor obtained possession, or the interest attached` `excluded days`
 
--- s 63: between two perfected purchase money security interests from the same grantor, one granted "to a seller, lessor
--- or consignor of the collateral" has priority if perfected within the same timing as s 62.
 @export Seller's question: does my purchase money security interest, as seller, lessor or consignor, rank ahead of a lender's competing purchase money security interest (PPSA s 63)?
 GIVEN `I am the seller, lessor or consignor` IS A BOOLEAN @desc Were you the seller, lessor or consignor of the collateral?
       p IS A `My purchase money interest` @desc The facts of your purchase money security interest
       `excluded days` IS A LIST OF DATE @desc Public holidays for a whole State, the ACT or the NT, and days the register was suspended, in the period
 GIVETH A BOOLEAN
-DECIDE `does my seller's PMSI come first` `I am the seller, lessor or consignor` p `excluded days` IF
-        `I am the seller, lessor or consignor`
-    AND (IF p's `the collateral is inventory`
-         THEN p's `registered no later than the moment the grantor obtained possession, or the interest attached`
-         ELSE p's `the day I registered` AT MOST `the PPSA business day` 15 `after` (p's `the day the grantor obtained possession, or the interest attached`) `given` `excluded days`)
+`does my seller's PMSI come first` `I am the seller, lessor or consignor` `p` `excluded days` MEANS
+    `the seller's PMSI ranks ahead of the lender's PMSI` `I am the seller, lessor or consignor` `p` `excluded days`
+
 
 §§ `Sections 55 and 57 -- default priority`
 
-DECLARE `A security interest` HAS
-    `is perfected` IS A BOOLEAN
-    `is perfected by control` IS A BOOLEAN
-    `attached on` IS A DATE
-    `priority time` IS A DATE
-
-DECLARE `Who ranks first` IS ONE OF
-    `mine ranks first`
-    `theirs ranks first`
-    `the default rules cannot separate them on these dates`
-
--- s 57(1): an interest "currently perfected by control has priority over a security interest in the same collateral that
--- is currently perfected by another means"; (2) between two by control, the order of perfection by control (treated here
--- as the priority time). s 55(2): between unperfected interests, "the order of attachment"; (3): "A perfected security
--- interest ... has priority over an unperfected security interest"; (4), (5): between perfected interests, the order of
--- the priority time -- the earliest of the registration time, perfection by possession or control, or perfection by force
--- of the Act, provided (6) the interest stayed continuously perfected. The priority time is an input; same-day times
--- cannot be ordered from dates alone. Purchase money (ss 62, 63) and the other special rules are separate questions.
 @export Lender's question: under the default priority rules, does my security interest or the other one rank first in the same collateral (PPSA ss 55, 57)?
 GIVEN mine IS A `A security interest` @desc Your security interest
       theirs IS A `A security interest` @desc The competing security interest
 GIVETH A `Who ranks first`
-`who ranks first` mine theirs MEANS
-    BRANCH
-        IF mine's `is perfected by control` AND theirs's `is perfected` AND (NOT (theirs's `is perfected by control`))
-            THEN `mine ranks first`
-        IF theirs's `is perfected by control` AND mine's `is perfected` AND (NOT (mine's `is perfected by control`))
-            THEN `theirs ranks first`
-        IF mine's `is perfected` AND (NOT (theirs's `is perfected`))
-            THEN `mine ranks first`
-        IF theirs's `is perfected` AND (NOT (mine's `is perfected`))
-            THEN `theirs ranks first`
-        IF mine's `is perfected`
-            THEN `in order` (mine's `priority time`) (theirs's `priority time`)
-        OTHERWISE `in order` (mine's `attached on`) (theirs's `attached on`)
-    WHERE
-        `in order` a b MEANS
-            BRANCH
-                IF a LESS THAN b THEN `mine ranks first`
-                IF b LESS THAN a THEN `theirs ranks first`
-                OTHERWISE `the default rules cannot separate them on these dates`
+`who ranks first` `mine` `theirs` MEANS
+    `which security interest ranks first` `mine` `theirs`
+
 
 §§ `Sections 164 and 165 -- defects in registration`
 
-DECLARE `My registration` HAS
-    `there is a seriously misleading defect, not of a prescribed kind` IS A BOOLEAN
-    `the collateral must be described by serial number` IS A BOOLEAN
-    `a serial number search finds the registration` IS A BOOLEAN
-    `a grantor search finds the registration` IS A BOOLEAN
-    `it says purchase money but the interest is not a purchase money security interest to any extent` IS A BOOLEAN
-    `circumstances prescribed under s 165(d) exist` IS A BOOLEAN
-
--- s 164(1): a registration "is ineffective because of a defect in the register if, and only if, there exists: (a) a
--- seriously misleading defect in any data relating to the registration, other than a defect of a kind prescribed by the
--- regulations; or (b) a defect mentioned in section 165." s 165: (a) serial-numbered collateral that no search by serial
--- number discloses; (b) other collateral that no search by the grantor's details discloses; (c) a registration marked
--- purchase money where "the security interest is not a purchase money security interest (to any extent)"; (d) prescribed
--- circumstances. The temporary effectiveness in s 166 is not modelled.
 @export Lender's question: is my registration effective, or is it made ineffective by a defect (PPSA ss 164, 165)?
 GIVEN r IS A `My registration` @desc The facts about your registration
 GIVETH A BOOLEAN
-DECIDE `is my registration effective` r IF
-        (NOT (r's `there is a seriously misleading defect, not of a prescribed kind`))
-    AND (IF r's `the collateral must be described by serial number`
-         THEN r's `a serial number search finds the registration`
-         ELSE r's `a grantor search finds the registration`)
-    AND (NOT (r's `it says purchase money but the interest is not a purchase money security interest to any extent`))
-    AND (NOT (r's `circumstances prescribed under s 165(d) exist`))
+`is my registration effective` `r` MEANS
+    `the registration is effective` `r`
+
 
 §§ `Sections 267, 267A and Corporations Act s 588FL -- vesting on insolvency`
 
-DECLARE `On insolvency` HAS
-    `an insolvency event has occurred (winding up, administration, deed, restructuring or plan)` IS A BOOLEAN
-    `excluded by PPSA s 268 or Corporations Act s 588FN` IS A BOOLEAN
-    `the interest had attached by the critical time` IS A BOOLEAN
-    `the interest was perfected at the critical time` IS A BOOLEAN
-    `perfected only by registration, and enforceable against third parties, at the critical time` IS A BOOLEAN
-    `there was a registration in place at the critical time` IS A BOOLEAN
-    `the security agreement was made before the critical time` IS A BOOLEAN
-    `when it later attaches, it is perfected by possession or control` IS A BOOLEAN
-    `the critical time` IS A DATE
-    `the day the security agreement came into force` IS A DATE
-    `the day I registered` IS A DATE
-    `a later time ordered by the Court under s 588FM` IS A MAYBE DATE
-
-DECLARE `Do I lose my interest` IS ONE OF
-    `no: no insolvency event`
-    `no: the vesting rules do not apply to this interest (PPSA s 268, Corporations Act s 588FN)`
-    `yes: unperfected at the critical time, it vests in the grantor (PPSA s 267(2))`
-    `yes: it attached after the critical time without an earlier registration, and vests in the grantor (PPSA s 267A)`
-    `yes: registered too late, it vests in the company (Corporations Act s 588FL(4))`
-    `no: it survives the vesting rules`
-
--- Corporations Act s 588FL(2)(b): the interest is caught if "the registration time for the collateral is after the latest
--- of the following times: (i) 6 months before the critical time; (ii) the time that is the end of 20 business days after
--- the security agreement that gave rise to the security interest came into force, or the time that is the critical time,
--- whichever time is earlier; ... (iv) a later time ordered by the Court under section 588FM." Business days are those of
--- Corporations Act s 9 (the place concerned), an input list. Times are read as days (fork F2): a registration on the day
--- of the latest time is not after it. Item (iii) (foreign security agreements) is not modelled.
-GIVEN v IS A `On insolvency`, holidays IS A LIST OF DATE
-GIVETH A DATE
-`the s 588FL deadline` v holidays MEANS
-    CONSIDER v's `a later time ordered by the Court under s 588FM`
-    WHEN JUST `ordered` THEN IF `ordered` AT LEAST `the statutory latest` THEN `ordered` ELSE `the statutory latest`
-    WHEN NOTHING THEN `the statutory latest`
-    WHERE
-        `six months before` MEANS `the same day six months before` (v's `the critical time`)
-        `twenty business days` MEANS `the s 9 business day` 20 `after` (v's `the day the security agreement came into force`) `given` holidays
-        `the earlier of 20 days and the critical time` MEANS IF `twenty business days` AT MOST v's `the critical time` THEN `twenty business days` ELSE v's `the critical time`
-        `the statutory latest` MEANS IF `six months before` AT LEAST `the earlier of 20 days and the critical time` THEN `six months before` ELSE `the earlier of 20 days and the critical time`
-
-GIVEN d IS A DATE
-GIVETH A DATE
-`the same day six months before` d MEANS
-    Date `the day` `the month` `the year`
-    WHERE
-        `the count` MEANS (DATE_YEAR d TIMES 12) PLUS (DATE_MONTH d MINUS 1) MINUS 6
-        `the month index` MEANS `the count` MODULO 12
-        `the month` MEANS `the month index` PLUS 1
-        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
-        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
-        `the last day` MEANS
-            BRANCH
-                IF `the month` EQUALS 2 AND `a leap year` THEN 29
-                IF `the month` EQUALS 2 THEN 28
-                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
-                OTHERWISE 31
-        `the day` MEANS IF DATE_DAY d GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY d
-
--- Corporations Act s 9 business day: not a Saturday, Sunday, or public or bank holiday in the place concerned.
-GIVEN n IS A NUMBER, d IS A DATE, holidays IS A LIST OF DATE
-GIVETH A DATE
-`the s 9 business day` n `after` d `given` holidays MEANS
-    IF n AT MOST 0 THEN d
-    ELSE IF `next is a business day`
-         THEN `the s 9 business day` (n MINUS 1) `after` (d PLUS 1) `given` holidays
-         ELSE `the s 9 business day` n `after` (d PLUS 1) `given` holidays
-    WHERE
-        `weekday` MEANS DATE_SERIAL (d PLUS 1) MODULO 7
-        `next is a business day` MEANS (NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)) AND (NOT (elem (d PLUS 1) holidays))
-
--- PPSA s 267(1), (2): on a winding up, administration, deed, restructuring or plan, an interest "unperfected at" the
--- critical time "vests in the grantor immediately before the event". s 267A(1): an interest under a security agreement
--- made before the critical time that had not attached and had no registration that would perfect it at the critical time,
--- and that attaches afterwards unperfected or perfected only by a later registration, "vests in the grantor when it
--- attaches". Corporations Act s 588FL(1), (2), (4): an interest perfected only by registration and enforceable against
--- third parties at the critical time, registered after the s 588FL deadline, vests in the company. PPSA s 268 and
--- Corporations Act s 588FN exclusions are an input. The good-faith purchaser protections (ss 267(3), 267A(2), 588FL(5))
--- concern third parties and are not modelled. Interests arising after the critical time under s 588FL(2)(a), (4)(b) are
--- not modelled.
 @export Lender's question: if the grantor company is wound up, goes into administration or restructuring, or makes a deed or plan, do I lose my security interest (PPSA ss 267, 267A; Corporations Act s 588FL)?
 GIVEN v IS A `On insolvency` @desc The facts at the critical time
       holidays IS A LIST OF DATE @desc Public and bank holidays in the place concerned, for counting 20 business days
 GIVETH A `Do I lose my interest`
-`do I lose my interest` v holidays MEANS
-    BRANCH
-        IF NOT (v's `an insolvency event has occurred (winding up, administration, deed, restructuring or plan)`)
-            THEN `no: no insolvency event`
-        IF v's `excluded by PPSA s 268 or Corporations Act s 588FN`
-            THEN `no: the vesting rules do not apply to this interest (PPSA s 268, Corporations Act s 588FN)`
-        IF (NOT (v's `the interest had attached by the critical time`)) AND v's `the security agreement was made before the critical time` AND (NOT (v's `there was a registration in place at the critical time`)) AND (NOT (v's `when it later attaches, it is perfected by possession or control`))
-            THEN `yes: it attached after the critical time without an earlier registration, and vests in the grantor (PPSA s 267A)`
-        IF v's `the interest had attached by the critical time` AND (NOT (v's `the interest was perfected at the critical time`))
-            THEN `yes: unperfected at the critical time, it vests in the grantor (PPSA s 267(2))`
-        IF v's `perfected only by registration, and enforceable against third parties, at the critical time` AND v's `the day I registered` GREATER THAN `the s 588FL deadline` v holidays
-            THEN `yes: registered too late, it vests in the company (Corporations Act s 588FL(4))`
-        OTHERWISE `no: it survives the vesting rules`
+`do I lose my interest` `v` `holidays` MEANS
+    `the security interest is lost on the grantor's insolvency` `v` `holidays`
