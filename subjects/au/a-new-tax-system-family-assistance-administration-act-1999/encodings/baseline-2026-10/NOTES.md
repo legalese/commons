@@ -1,5 +1,15 @@
 # A New Tax System (Family Assistance) (Administration) Act 1999 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `faa-administration.l4` | `faa-administration-law.l4` | 36 |
+
+- **The 36 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 79 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
 No REFUSE. Checked with the stable `l4` of VS Code extension 1.6.98.
 No pipeline, no coverage table, no independent test pass, no human gate. Not for public use as advice.
@@ -115,3 +125,7 @@ Left out because no life asks for them and each is a scheme of its own:
   - The date of effect of Secretary-initiated reviews (s 107).
   - The child care subsidy reconciliation (ss 103A–103C, 105E), if a life asks for it.
 - **Review.** An independent test pass and a human gate. No ART decision or Services Australia guidance was consulted.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `faa-cases-administration.l4` 79 of 79: **79 of 79 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
