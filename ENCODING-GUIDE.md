@@ -25,7 +25,7 @@ Older briefs and notes cite these rules as `CLAUDE.md` (now `AGENTS.md`) or `doc
 
 An encoding answers the questions that people ask about the law that applies to them. The position of the person who asks is a **seat**.
 
-**The law itself is encoded from no seat (ruled 2026-12-23).** The law modules keep the law's own words, and each seat is a file of its own on top of them (section 3). The rules below are about the seat files.
+**The law itself is encoded from no seat (ruled 2026-12-23).** Each seat is a file on top of it (section 3), and the rules below are about those files.
 
 This is the rule of 2026-10-18:
 
@@ -51,25 +51,20 @@ Typical cases of a further seat:
 A small business owner or a company is fine.
 
 Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` section) and in `encoding.json` (`"seat"`, or `"seats": [...]`).
-Name it with the law's own word for that person, in the law's language, with the English in brackets if it is not English: `"seat": "najemca (the tenant)"`.
+Name it in the law's own language, such as `"seat": "najemca (the tenant)"`.
 
 ## 3. Law modules and seat files
 
-**Every new encoding has both (ruled 2026-12-23):**
+An encoding has two layers (ruled 2026-12-23):
 
-- **Law modules** say what the law says, as close to its own words as L4 allows: its terms, its actor, its "must", "may" and "must not", its exceptions, its order, and its language: a Hebrew law gets Hebrew names. They have no `@export`.
-- **A seat file for each seat** adapts them to one person: `<prefix>-seat.l4` for the individual, `<prefix>-seat-<party>.l4` for another party. Its names, questions and `@desc` are in the law's language too.
+- **Law modules** say what the law says, as close to its own words as L4 allows, in its own language, and from nobody's seat.
+- **A seat file for each seat** (`<prefix>-seat.l4` for the individual, `<prefix>-seat-<party>.l4` for another party) is an adapter: it asks the law modules and passes on their answer. It has the `@export`s. The law modules have none, because the exports of an imported file are published too.
 
-A law with several official languages is encoded in the language of the text you encode from. File names stay ASCII.
-
-The files live in one folder, because `l4` finds an IMPORT only in the importing file's folder and the libraries.
-
-**Encodings made before this rule are brought up to it one at a time,** in their own folder: [how](.claude/skills/encoding-a-subject/references/upgrading.md). Many put the person's questions straight into the law; they are not wrong in the meantime. Never delete one, or replace it with a new encoding, to add a seat (ruled 2026-10-21).
+**Older encodings** are brought up to this one at a time, in place; [#184](https://github.com/legalese/commons/pull/184) is an example.
+Questions that exist keep their names, inputs and answers, because deployments use them, and their cases still pass unchanged.
+Never delete or replace an encoding to add a seat (ruled 2026-10-21).
 
 A seat file:
-- IMPORTs the law modules and calls their rules, never copying or restating a rule, a number or a date;
-- passes on what they answer, a refusal or a `NOTHING` included;
-- asks the seat's questions, each with `@export` and `@desc`;
 - takes **plain inputs**, one per fact the person can state (yes/no, a number, a date, a choice from a list), each with a `@desc` worded from that seat:
   - employee: "How many complete months have you worked for this employer?"
   - employer: "How many complete months has this employee worked for you?"
@@ -117,7 +112,7 @@ In practice:
 - **`IMPORT` finds only modules in the importing file's own folder** (and the libraries). One encoding cannot import another from a different subject, and a file in a `cases/` subfolder cannot reach the modules above it. A name defined in two imported modules cannot be used at all. Cross-encoding links go in `docs/au-baseline-links.md` style registers, not code, until the language allows them.
 - **Dates: write `Date day month year`, and never define a `YMD` of your own.** `Date` (from `IMPORT daydate`) is in every build. Unstable builds have had a year-first `YMD` in daydate since 29 July 2026, and it reached the stable line on 4 November 2026 (legalese/l4-ide#768, merged into `main`; the tagged extension builds from 109 on have it in `daydate.l4`); a file that imports daydate and also defines `YMD` then fails with "There are multiple definitions for the identifier YMD", and so does every file that imports it. Earlier encodings followed this guide's old advice to add a `YMD` shim; on 29 October 2026 the shim was renamed `YearMonthDay` in the 50 files that define it and the 809 others that call it, so that the collision no longer stops them (checked on 29 October 2026 over those files and every file that imports them: no file that checked before fails after, on stable 1.6.98, on unstable-20261028-5e95b5a, or with the daydate of #768). Keep `YearMonthDay` where an encoding already uses it, and do not start a new encoding with it. `Date` and the shim roll an impossible date forward (`Date 29 2 2023` is 1 March 2023); daydate's `YMD` refuses it. The stable line has had `YMD` since 4 November 2026, so the shims are now to be deleted and `YearMonthDay` renamed back; that has not been done (checked 6 December 2026 on `main`: 50 files still define it).
   Renaming back is not behaviour-neutral for an impossible date, whether written out or built from a variable: `YMD` refuses it, where a shim built on `Date` rolls it forward and one built on `DATE_FROM_DMY` reports an error. **Smaller gaps:** `WAIT UNTIL` is spelled `WAITUNTIL`. `TYPICALLY` on a record field is not accepted.
-- **`@export` and `@desc` on every question** in a seat file, and no `@export` in a law module. Legalese Cloud publishes the exports of a file and of the files it imports, and the website's Interact form asks them.
+- **`@export` and `@desc` on every question** in a seat file. Legalese Cloud publishes those, and the website's Interact form asks them.
 - **Expected values are hand-written from the text,** never copied from the encoding's own output.
 - **Checks before committing:** `l4 run` on every file shows no `DiagnosticSeverity_Error` or `_Warning`, and every case file has assertions written equal to assertions satisfied. A test that fails on purpose is allowed only where NOTES.md records it as a finding, as the HVAC worked example does.
 
