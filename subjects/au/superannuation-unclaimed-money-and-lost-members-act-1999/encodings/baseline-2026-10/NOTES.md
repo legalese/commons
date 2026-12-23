@@ -1,5 +1,18 @@
 # Superannuation (Unclaimed Money and Lost Members) Act 1999 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `sumlma-formulas.l4` | `sumlma-formulas-law.l4` | 3 |
+| `sumlma-member.l4` | `sumlma-member-law.l4` | 15 |
+| `sumlma-regulations.l4` | `sumlma-regulations-law.l4` | 8 |
+| `sumlma-statement-days.l4` | `sumlma-statement-days-law.l4` | 1 |
+
+- **The 27 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 141 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -32,6 +45,8 @@ In `sumlma-member.l4`, which brings in no instrument, what the Act leaves to an 
 - **Eligibility age:** the Act's own 65 (a man) and 60 (a woman) are used. An age prescribed by the regulations would change the answers (finding 1).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sumlma-cases-formulas.l4` 10 of 10, `sumlma-cases-member.l4` 90 of 90, `sumlma-cases-regulations.l4` 26 of 26, `sumlma-cases-statement-days.l4` 15 of 15: **141 of 141 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
