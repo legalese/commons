@@ -35,7 +35,7 @@ One edition only: the annual edition revised as of 1 April 2025, the authoritati
 The 2023 rule (88 FR 16543) is read as evidence for fork F1 and is not a vintage of its own: its text of (b)(1), (b)(3) and (C) is the same as the 2025 text.
 
 Modules, in reading order: `c520441-nouns.l4` (the types), `c520441-b-sponsors.l4` (paragraph (b)), `c520441-d4iiiC.l4` (the rules of (C)), `c520441-seat.l4` (the seat layer, which carries the `REFUSE`s a person meets), then `c520441-tests.l4` and `c520441-cases-seat.l4`, and `proofs/` (not run by `check.sh`).
-The slaughter bars in `c520441-d4iiiC.l4` are plain BOOLEANs and NUMBERs over enumerations with no `REFUSE`, so that `l4 prove` can reach them; a `REFUSE` makes a rule `out of fragment`, which was measured on a ten-line file before the modules were written; the one `REFUSE` in that module is in `the withdrawal period in hours that paragraph (C) prescribes for the sponsor`, for a sponsor (C) does not name, and the proofs do not call it.
+The slaughter bars in `c520441-d4iiiC.l4` are plain BOOLEANs and NUMBERs over enumerations with no `REFUSE`, so that `l4 prove` can reach them; a `REFUSE` made a rule `out of fragment` on the build then current, which was measured on a ten-line file before the modules were written (on `unstable` at c25b9c9da5 `l4 prove` reads a `REFUSE` as a point at which a claim is not decided); the one `REFUSE` in that module is in `the withdrawal period in hours that paragraph (C) prescribes for the sponsor`, for a sponsor (C) does not name, and the proofs do not call it.
 What (C) prescribes is kept apart from whether anyone complied with it: `the conditions of use that paragraph (C) prescribes` returns the values (a fresh solution each day, the sole source, at most 5 days, a veterinarian), and `the use followed the conditions of use` compares an observed use with them.
 What the text permits is kept apart from what was done: the bars say what (C) forbids at a given time; nothing in them reads whether the producer complied with the conditions on use.
 Time is a NUMBER of hours; the rules do no date arithmetic.
@@ -234,6 +234,7 @@ Mutations: the tests, the cases and the independent tests were run against a cop
 
 `proofs/prove.sh` copies the modules and `proofs/c520441-proofs.l4` into a fresh directory and runs `l4 prove` there.
 The proofs target `unstable`; the verdicts below are from `unstable-20261218-06ddf83` with z3 4.16.0.
+Run again on 2026-12-23 with an `l4` built from `unstable` at c25b9c9da5 (the commit of the prerelease `unstable-20261223-c25b9c9`; its `l4 --version` prints `dev`) and z3 4.16.0, `l4 prove` gives the same verdict at every line and the same `coverage:` line.
 Output:
 
 ```
