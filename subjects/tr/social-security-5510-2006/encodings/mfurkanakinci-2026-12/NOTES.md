@@ -327,6 +327,8 @@ They differ by a few days whenever the month borrowed does not have 30 days, and
 The answers differ only for a person on the edge: the woman born 1977-06-25 who claims on 2035-03-19 with 7,200 days, 384 of them care days (a credit of 96 days, 3 months and 6 days), is exactly at her limit of 57 years, 8 months and 24 days on A and 2 days short on B.
 For her the answer is the constructor `the answer depends on a reading that the text does not settle`: the reading applied, what it rests on, its answer (eligible under Article 28(2)), the other reading and its answer (not yet eligible, with the limits 58, 7,200 and 61).
 Elsewhere the answer is the one it was.
+Forks F7 and F9 are applied one inside the other: F7 compares its two readings of the 55 on one way of counting the age, and F9 compares the verdicts of its two ways of counting, each on the default reading of F7.
+A case in which the verdict changes only with the calendar count and the credit reading of F7 together gets a plain answer (the contributor's boundary case: a woman born 1980-07-25 on a claim date of 2035-04-18; open question 10).
 A difference of 30 days (born on the 1st, claim date the 31st) is counted as 29 on A, so that no age is complete before its birthday (assumed, not ruled: the circular's way for that case is not known).
 The same comment adds that the next page of the circular exempts from refusal a claimant who completes the age within one month of the claim; no deposited text says so and the encoding does not encode it.
 
@@ -606,11 +608,22 @@ Each entry gives the subject of its commit.
    Evaluation: the answers of all 287 assertions, run as `#EVAL`, are identical on the three builds (compared 2026-12-23).
    The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 287 assertions, 21 and 266.
 
+38. *A test for the calendar count of the age and the credit reading of the 55 together (forks F7 and F9; open question 10).*
+   Commit subject: `tr/social-security-5510-2006: add the contributor's boundary case for the age counted by the calendar and the credit reading of the 55 of Article 28(7) together, with what the encoding answers (forks F7 and F9)`.
+   Old: no test of a person for whom the two forks together matter; the contributor's comment on pull request #181 (point 5) says that for a woman born 1980-07-25 who claims on 2035-04-18 with 5,400 days, 384 care days and a finding of premature ageing the verdict flips when the alternative readings of F7 and F9 are combined, and that the answer is a plain "not yet eligible".
+   New: no rule and no answer changes; eight assertions in a new section of `tr-5510-tests-review.l4`: the two ways of counting her age on 2035-04-18 (19,703 and 19,704 days: 54 years, 8 months and 23 days is 656 * 30 + 23, and 24 real days after 2035-03-25 is 656 * 30 + 24), fork F7 on each of them with a credit of 96 days (a quarter of 384; 55 years are 19,800 days, and 19,703 + 96 = 19,799, 19,704 + 96 = 19,800), her answer end to end (plain `not yet eligible under Article 28` with the limits 58, 7,200 and 61, as the comment says), the answer one day later (which does name a reading), and the same woman without the finding.
+   The comments say what the contributor expects: an answer that says that the verdict depends on a reading.
+   No answer shape is chosen for it (open question 10).
+   Callers: no change.
+   Tests: the eight assertions pass on all three builds and did not fail before this commit, because they describe what the encoding already does; two mutations of the rules, 365 for 360 in the credit of fork F7 and one day fewer after the last completed month in the calendar count, each fail at least one of them (checked 2026-12-23 on copies).
+   The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 295 assertions, 21 and 274.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
   If the caller gives an earlier date for the days of paragraph 2(a), the limit on the other reading is the lower one, and the answer is the default reading's without a word about the other (measured 2026-12-22 on main 1.7.119: a woman born 1975-01-01 on 2037-06-01 with 5,400 days, the 7,200 days completed 2035-06-01 and the 5,400 days 2040-06-01, is "not yet eligible" with the age limit 64, and the answer does not say that on the other reading she is eligible).
 - **Between the two limits of Article 28(3) the answer for a person certified prematurely aged names F1 only.** For such a person with 5,400 days and fewer than those of paragraph 2(a), at an age between the limit of each reading of F2, the answer is the F1 constructor; its other reading says that it is the other conditions together with the other age band, but the answer does not give the two age limits of F2, which the answer for a person who is not certified does give.
+- **The calendar count of the age and the credit reading of the 55 together are not compared (forks F7 and F9).** A person certified prematurely aged who is under 55 on the attained age on both ways of counting, and who would be 55 with the credit only on the calendar count, gets the plain refusal; the answer says nothing of the two readings (open question 10).
 - **A lower bound, not a date, for first insurance (R4).** The seat refuses TRUE with a first insured date before the day the Law was accepted, and does not refuse any later date; the caller's answer is consulted for that refusal only.
 - **Temporary Article 7, ninth paragraph, is read from the page and is not deposited.** The rule rests on one sentence of that paragraph (read on 2026-12-22 and 2026-12-23); the rest of the article, Article 108 and Temporary Articles 4, 6, 9 and 10 were not read in full, so what governs a person first insured before 2008-05-01 is not encoded.
   A person first insured from that day who is under another provision as well is answered on paragraphs 2 and 3, and, where the person reports a disability, a work-capacity loss of 40% or more or underground work, "not decided" in place of a refusal (R6); a person under such a provision who reports none of the three is answered on paragraphs 2 and 3 only.
@@ -618,8 +631,8 @@ Each entry gives the subject of its commit.
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
-- **Result.** 5 modules; 0 errors; 287 assertions satisfied (21 in `tr-5510-tests.l4`, 266 in `tr-5510-tests-review.l4`), 0 failed, 0 refused, on `main` 1.7.119, the unstable prerelease and a later build of the next unstable (2026-12-23); `check.sh` with `main` 1.7.119 reports only the two build-number lines. The contributor's commit had 4 modules and 21 assertions, and the tree after the first review had 186.
-- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 266 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-23).
+- **Result.** 5 modules; 0 errors; 295 assertions satisfied (21 in `tr-5510-tests.l4`, 274 in `tr-5510-tests-review.l4`), 0 failed, 0 refused, on `main` 1.7.119, the unstable prerelease and a later build of the next unstable (2026-12-23); `check.sh` with `main` 1.7.119 reports only the two build-number lines. The contributor's commit had 4 modules and 21 assertions, and the tree after the first review had 186.
+- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 274 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-23).
 - **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 10 locators, 0 problems (2026-12-23; 59, 4, 4 in the contributor's commit: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
@@ -709,3 +722,10 @@ For a Turkish social-security lawyer, in rough order of weight.
      We ask whether every refusal of such a person should be "not decided".
    - **Underground work of a later entrant.** From 2008-10-01 paragraph 6 is read as written, and a refusal of an insured person who reports underground work stays a refusal; the comment names no table for these entrants.
    - **An Article 4(1)(b) or (c) insured first insured from 2008-10-01.** The comment puts the graduated schedule with the Article 4(1)(a) insured, so these entrants keep the refusal; for a person first insured from May to September 2008 all three branches are "not decided" where they report one of the three facts.
+10. **The calendar count of the age and the credit reading of the 55 together (forks F7 and F9; open item of 2026-12-23).**
+   The contributor's comment on pull request #181 says that for a woman born 1980-07-25 who claims on 2035-04-18 with 5,400 days, 384 qualifying care days and a finding of premature ageing, the age is 19,703 days field by field and 19,704 by the calendar, so that combining the alternative readings of F7 and F9 flips the verdict, and that the answer is a plain "not yet eligible".
+   The arithmetic is right (the test section on the two forks together): with the credit of 96 days she is 19,799 days old field by field, one day short of 55 years, and exactly 55 years (19,800 days) by the calendar, and the attained age is under 55 either way.
+   The encoding answers a plain "not yet eligible" (limits 58, 7,200 and 61) because F9 compares the verdicts of the two ways of counting, each on the default reading of F7, and both refuse; the grant of the credit reading of F7 with the calendar count is not looked at.
+   One day later, on 2035-04-19, the answer does name a reading (F7), because the credit reading then grants on both ways of counting.
+   What the answer should say for the first day is for the contributor and a Turkish lawyer; we have not chosen a shape for it, and nothing in this encoding has been changed.
+   We ask: should the answer for this woman say that the verdict depends on a reading, and if so which readings does it name?
