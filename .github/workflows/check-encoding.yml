@@ -1,6 +1,7 @@
 # Runs the skill's check.sh, with the newest main release of l4, on each
 # encoding that a pull request adds or changes. Red means there is something to
-# fix; the log says what.
+# fix; the log says what. main requires this check, so it runs on every pull
+# request, and is green at once where no encoding is touched.
 #
 # This runs files from the pull request, so it has no secrets and can only read.
 # Closing a pull request that touches the wrong files is encoding-pr.yml's job.
@@ -9,7 +10,6 @@ name: check-encoding
 
 on:
   pull_request:
-    paths: ['subjects/**']
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  check-encoding: # the name main's rule asks for
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -29,7 +29,17 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: List the encodings this changes
+        id: list
+        shell: bash
+        run: |
+          git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD -- subjects |
+            sed -nE 's#^(subjects/.*/encodings/[^/]+)/.*#\1#p; s#^(subjects/.*/encodings)/([^/]+\.l4|encoding\.json)$#\1#p' |
+            sort -u > "$RUNNER_TEMP/encodings.txt"
+          if [ -s "$RUNNER_TEMP/encodings.txt" ]; then echo "any=yes" >> "$GITHUB_OUTPUT"; else echo "No encoding was added or changed."; fi
+
       - name: Get the newest main release of l4
+        if: steps.list.outputs.any
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,6 +49,7 @@ jobs:
           echo "L4=$RUNNER_TEMP/l4/extension/bin/linux-x64/l4" >> "$GITHUB_ENV"
 
       - name: Run check.sh
+        if: steps.list.outputs.any
         shell: bash
         run: |
           most=20 # a change to more encodings than this is a sweep, and would run for hours
@@ -51,8 +62,6 @@ jobs:
             status=0; .claude/skills/encoding-a-subject/check.sh "$folder" || status=$?
             echo "::endgroup::"
             [ "$status" -eq 0 ] || { red=1; echo "::error::$folder does not pass check.sh. Open its group in the log to see what to fix."; }
-          done < <(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD -- subjects |
-            sed -nE 's#^(subjects/.*/encodings/[^/]+)/.*#\1#p; s#^(subjects/.*/encodings)/([^/]+\.l4|encoding\.json)$#\1#p' | sort -u)
+          done < "$RUNNER_TEMP/encodings.txt"
           [ "$count" -le "$most" ] || echo "::warning::This changes $count encodings. Only the first $most were checked."
-          [ "$count" -gt 0 ] || echo "No encoding was added or changed."
           exit "$red"
