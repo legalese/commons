@@ -1,6 +1,6 @@
 ---
 name: encoding-a-subject
-description: Encodes a whole body of law — an Act, a set of regulations, a fee schedule, a standard-form contract — into L4 from its source text, and deposits the result in legalese/commons. Covers the work around the L4 itself — gathering the sources, writing the brief, a coverage table so nothing is silently skipped, nouns before rules, tests taken from the source, a self-check that reads diagnostics rather than exit codes, an independent test pass, NOTES.md, and the Commons layout. Use when the user asks to encode, formalise or translate an entire statute, regulation or contract into L4, to "do an encoding" of something for Commons, or to write a brief for one. For L4 syntax and drafting idioms it hands off to `writing-l4-rules`.
+description: Encodes a whole body of law — an Act, a set of regulations, a fee schedule, a standard-form contract — into L4 from its source text, and deposits the result in legalese/commons. Covers the work around the L4 itself — gathering the sources, writing the brief, a coverage table so nothing is silently skipped, nouns before rules, tests taken from the source, a self-check that reads diagnostics rather than exit codes, an independent test pass, NOTES.md, and the Commons layout. Use when the user asks to encode, formalise or translate an entire statute, regulation or contract into L4, to "do an encoding" of something for Commons, to bring an older encoding up to date, or to write a brief for one. For L4 syntax and drafting idioms it hands off to `writing-l4-rules`.
 ---
 
 # Encoding a body of law in L4
@@ -27,10 +27,11 @@ Most of the quality comes from the brief.
 ## Whose seat
 
 An encoding answers the questions that a person asks about the law that applies to them, and that person's position is a **seat**.
+The law itself is encoded from nobody's seat; each seat is a file on top of it (step 5).
 There is always the seat of the individual the law is applied to (the tenant, under a tenancy law), and there may be others beside it, for other parties the law puts duties on (the landlord).
 So a request to encode an Act "from the seat of the landlord" asks for that seat, and the tenant's is still required.
 Settle the seats before you write the brief, and name them there.
-Which seats a law needs, how their questions are put and where to record them are in the guide, under [Whose seat](../../../ENCODING-GUIDE.md#2-whose-seat); to add a seat to a law that already has a longer encoding, read [Longer encodings and seat layers](../../../ENCODING-GUIDE.md#3-longer-encodings-and-seat-layers).
+Which seats a law needs, how their questions are put and where to record them are in the guide, under [Whose seat](../../../ENCODING-GUIDE.md#2-whose-seat); for the seat files, and for bringing an older encoding up to date, read [Law modules and seat files](../../../ENCODING-GUIDE.md#3-law-modules-and-seat-files).
 
 ## The workflow
 
@@ -95,6 +96,7 @@ Now encode, a section or a unit at a time, moving each coverage row as you go.
 How to write each construct is the job of `writing-l4-rules` and the L4 documentation it points to.
 The rules that decide whether a reviewer can trust the result:
 
+- **In the law's own words and language.** Stay as close to the source as L4 allows, and reword nothing to suit a question.
 - **Isomorphic.** Someone holding the source beside your module can check it provision by provision.
   One source provision → one recognisable place in the L4, with the source's numbering and an `@ref` citation on every rule.
   If you keep the source as a text file, quote it and put source locators on the `@ref`, so that `check.sh` can check the quotation and the citation against the file: [`references/source-locators.md`](references/source-locators.md).
@@ -119,6 +121,7 @@ The rules that decide whether a reviewer can trust the result:
   - **If it does not answer your question, do not bend it.** Write what you need in your own module, and say in the fork register why the copy was not enough.
   - **Record where it came from** in `NOTES.md` (step 9): the source folder, the commit you copied it at, and its `sha256`. List it in `encoding.json`'s `modules` like any other module.
   - **Refresh it on purpose.** A newer version of the source is not picked up by itself. Copying it again is a change to your encoding: re-run `check.sh`, and record the new commit and `sha256` in `NOTES.md`.
+- **A seat file for each seat.** It is an adapter: it takes the facts as that person would state them, asks the law modules, and passes on their answer. The questions and their `@export`s are here, and no law is. [#184](https://github.com/legalese/commons/pull/184) is an example.
 
 ### 6. Tests: from the source, never from the code
 

@@ -9,5 +9,5 @@ The one exception is the `encoding-a-subject` skill in [`.claude/skills/encoding
 When you change the skill, raise `version` in [`.claude/.claude-plugin/plugin.json`](.claude/.claude-plugin/plugin.json): people who installed it get your change only then.
 
 **Before you encode anything, read [`ENCODING-GUIDE.md`](ENCODING-GUIDE.md).**
-It is the one home for the rules: what to load and which `l4` to check with, seats and seat layers, the design defaults, priorities and the requirement ledgers, sources, the folder layout, and how to commit or send a pull request.
+It is the one home for the rules: what to load and which `l4` to check with, seats and seat files, the design defaults, priorities and the requirement ledgers, sources, the folder layout, and how to commit or send a pull request.
 This file does not repeat them.
