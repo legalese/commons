@@ -1,0 +1,865 @@
+IMPORT prelude
+IMPORT `rta-road`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file rta-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Road Traffic Act 1974 (WA), with the Road Traffic Code 2000 and the regulations the baseline uses -- the questions
+-- people ask, with the seat and the situation as parameters (the Q&A layer).
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every question takes `my role`
+-- first ("Which of these describes you"); a question about another role answers `does not arise for you` without
+-- reading any other input, so the form never asks those inputs. The rules are the baseline's (rta-road.l4): this layer
+-- builds the baseline's records from plain answers and calls its functions, and restates none of them. The one rule
+-- the baseline does not have, s 49(1)(b) (employing or permitting an unlicensed driver), is built here from the
+-- baseline's s 49(1)(a) rule, as s 49(1)(b) itself is ("as described in paragraph (a)").
+--
+-- ROLES. The baseline's seat, "the rider and the driver", is split in two, because the Code's eRideable rules and the
+-- Act's driving offences are asked by different people: the rider of an electric scooter, skateboard or similar device,
+-- and the driver of a car, motorcycle or other motor vehicle. The third role is the person s 49(1)(b) puts a duty on:
+-- the one who employs another person to drive, or lets them drive. The police, the court, the CEO and the Minister are
+-- never a seat; what they may or must do appears as what it means for the person asking.
+--
+-- SITUATIONS (design D8 of the Graffiti Vandalism Act layer). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and when it does not hold answers `does not arise
+-- for you` without reading anything else. The questions of one situation share one input, with the same name, type
+-- and @desc. The situations, each a BOOLEAN that gives `does not arise for you` when FALSE, are:
+--   `I had alcohol in my blood when I drove or rode`            the five drink-driving questions (rider, driver);
+--   `I am charged with dangerous driving`                         the two s 61 questions (rider, driver);
+--   `I am charged with careless driving`                          the two s 62 questions (rider, driver);
+--   `I am charged with reckless driving or a reckless speed`      the four s 60B questions (driver);
+--   `I drove a motor vehicle without a licence that let me make that drive`
+--                                                                 the seven s 49 questions (driver);
+--   `the person who drove had no licence that let them make that drive`
+--                                                                 the six s 49(1)(b) questions (employer or permitter).
+-- s 49, s 60B, s 61, s 62 and the drink-driving sections tie their penalties to the offence (the drive while not
+-- authorised, the charge, the alcohol), so those are the situations. The speed, speed-limit, aggravation and eRideable
+-- questions arise for every driver or rider and take none.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Road Traffic Act 1974 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I ride an electric scooter, skateboard or similar device`
+    `I drive a car, motorcycle or other motor vehicle`
+    `I employ someone to drive, or let someone drive my vehicle`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Penalty units` IS ONE OF
+    `does not arise for you`
+    `PU` HAS `number of penalty units` IS A NUMBER
+
+DECLARE `Months` IS ONE OF
+    `does not arise for you`
+    `months` HAS `number of months` IS A NUMBER
+
+DECLARE `Speed` IS ONE OF
+    `does not arise for you`
+    `km/h` HAS `kilometres per hour` IS A NUMBER
+
+DECLARE `Demerit points` IS ONE OF
+    `does not arise for you`
+    `points` HAS `number of demerit points` IS A NUMBER
+
+DECLARE `Kind of device answer` IS ONE OF
+    `does not arise for you`
+    `the device is` HAS `which kind` IS A `Kind of device`
+
+DECLARE `Blood alcohol answer` IS ONE OF
+    `does not arise for you`
+    `the offence is` HAS `which offence` IS A `Blood alcohol offence`
+
+§§ `Building the baseline's inputs`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+GIVEN `has a wheel` IS A BOOLEAN
+      `for one person` IS A BOOLEAN
+      `electric motor` IS A BOOLEAN
+      `stopping system` IS A BOOLEAN
+      `top speed` IS A NUMBER
+      `length` IS A NUMBER
+      `width` IS A NUMBER
+      `height` IS A NUMBER
+      `mass` IS A NUMBER
+      `approved` IS A BOOLEAN
+      `pedals` IS A BOOLEAN
+      `excluded kind` IS A BOOLEAN
+GIVETH A `My device`
+`the device built from` MEANS
+    `My device` WITH
+        `it has at least 1 wheel` IS `has a wheel`
+        `it is designed for a single person` IS `for one person`
+        `it has an electric motor` IS `electric motor`
+        `it has an effective stopping system` IS `stopping system`
+        `top speed on its motor alone on level ground, in km/h` IS `top speed`
+        `length in mm` IS `length`
+        `width in mm` IS `width`
+        `height in mm` IS `height`
+        `unladen mass in kg` IS `mass`
+        `it meets other mass and dimension requirements the Minister has approved` IS `approved`
+        `it has pedals` IS `pedals`
+        `it is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy` IS `excluded kind`
+
+GIVEN `where` IS A `Where I am riding`
+      `limit` IS A NUMBER
+      `crossing` IS A BOOLEAN
+      `avoiding` IS A BOOLEAN
+      `wheeled sign` IS A BOOLEAN
+      `bicycles sign` IS A BOOLEAN
+      `speed` IS A NUMBER
+GIVETH A `My ride`
+`the ride built from` MEANS
+    `My ride` WITH
+        `where I am` IS `where`
+        `the speed limit of the carriageway, in km/h` IS `limit`
+        `I am only crossing the carriageway, by the shortest safe route` IS `crossing`
+        `I am only avoiding an obstruction, for no longer than necessary` IS `avoiding`
+        `I pass a no wheeled devices sign` IS `wheeled sign`
+        `a no bicycles sign or marking applies here` IS `bicycles sign`
+        `my speed, in km/h` IS `speed`
+
+GIVEN `signed` IS A BOOLEAN
+      `signed limit` IS A NUMBER
+      `built-up` IS A BOOLEAN
+      `heavy` IS A BOOLEAN
+GIVETH A `Where I am driving`
+`the place built from` MEANS
+    `Where I am driving` WITH
+        `a sign sets the limit here (speed zone, school zone in its hours, shared zone or speed limited area)` IS `signed`
+        `the signed limit, in km/h` IS `signed limit`
+        `I am in a built-up area` IS `built-up`
+        `I am towing, over 12 t GVM, or driving a bus over 5 t GVM` IS `heavy`
+
+GIVEN `no consent` IS A BOOLEAN
+      `never held` IS A BOOLEAN
+      `s 49(3) person` IS A BOOLEAN
+      `wrong kind` IS A BOOLEAN
+      `s 38(1)` IS A BOOLEAN
+      `over by` IS A NUMBER
+      `escaping` IS A BOOLEAN
+GIVETH A `My driving`
+`the driving built from` MEANS
+    `My driving` WITH
+        `I was driving without the owner's consent` IS `no consent`
+        `I have never held a licence or permit` IS `never held`
+        `I am a person described in s 49(3)(a), (b), (ca), (c) or (da)` IS `s 49(3) person`
+        `my licence does not cover this kind of vehicle` IS `wrong kind`
+        `I am committing an offence under the ATD Act s 38(1)` IS `s 38(1)`
+        `km/h above the speed limit` IS `over by`
+        `I was driving to escape pursuit by a police officer` IS `escaping`
+
+GIVEN `on an eRideable` IS A BOOLEAN
+      `authorised` IS A BOOLEAN
+      `under regulations or permit` IS A BOOLEAN
+      `why` IS A `Why I am not authorised`
+      `subsequent` IS A BOOLEAN
+GIVETH A `My unlicensed drive`
+`the drive built from` MEANS
+    `My unlicensed drive` WITH
+        `I was riding an electric rideable device` IS `on an eRideable`
+        `I am authorised under the ATD Act Part 2 to drive this vehicle` IS `authorised`
+        `I drove under the ATD Act s 11(1) regulations or a s 49A necessity permit` IS `under regulations or permit`
+        `why I am not authorised` IS `why`
+        `this is a subsequent offence under s 49(6)` IS `subsequent`
+
+GIVEN `bac` IS A NUMBER
+      `novice` IS A BOOLEAN
+      `s 64A(2) person` IS A BOOLEAN
+      `s 64A(5) vehicle` IS A BOOLEAN
+GIVETH A `My drinking and driving`
+`the drinking built from` MEANS
+    `My drinking and driving` WITH
+        `my blood alcohol content, in g per 100 mL` IS `bac`
+        `I am a novice driver (ATD Act s 40(2))` IS `novice`
+        `I am otherwise a person s 64A(2) lists (drink-driving disqualification, extraordinary licence, recently disqualified)` IS `s 64A(2) person`
+        `my vehicle is one s 64A(5) lists (bus with passengers, hire passengers, GCM 22.5 t or more, dangerous goods)` IS `s 64A(5) vehicle`
+
+-- s 49(1)(b): "A person who ... employs or permits another person to drive a motor vehicle as described in paragraph
+-- (a), commits an offence." The drive "as described in paragraph (a)" is the baseline's s 49(1)(a) offence, defence
+-- (s 49(2)) and r 55(2)(h) eRideable included, so that rule is called on the other person's drive. The reason the
+-- driver was not authorised and whether it is their subsequent offence are not read by it; they are given fixed
+-- placeholders.
+GIVEN `I employed or permitted them to drive it` IS A BOOLEAN
+      `they were riding an electric rideable device` IS A BOOLEAN
+      `they were authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `it was driven under the ATD Act s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `s 49(1)(b) -- the person employs or permits another person to drive while not authorised` IF
+        `I employed or permitted them to drive it`
+    AND `the offence of driving unlicensed has been committed`
+            (`the drive built from` `they were riding an electric rideable device` `they were authorised under the ATD Act Part 2 all the same` `it was driven under the ATD Act s 11(1) regulations or a s 49A necessity permit` `I never held a licence of the kind needed, or it expired or I surrendered it` FALSE)
+
+-- The reason the person who drove was not authorised, in the employer's words: the baseline's `Why I am not authorised`,
+-- value for value. It is read only through `the driver's reason`, which lists every value with no OTHERWISE (graffiti
+-- finding 31), and only after the role and the situation.
+DECLARE `Why the driver was not authorised` IS ONE OF
+    `they never held a licence of the kind needed, or it had expired or been surrendered`
+    `they were a type 1A novice driving between midnight and 5 a.m. or over the passenger limit`
+    `they had lost their licence under penalty enforcement laws (s 49(3)(d))`
+    `they were refused, disqualified, cancelled or suspended, or in a prescribed class (s 49(3)(a), (b), (ca), (c), (da))`
+
+GIVEN `why they` IS A `Why the driver was not authorised`
+GIVETH A `Why I am not authorised`
+`the driver's reason` MEANS
+    CONSIDER `why they`
+    WHEN `they never held a licence of the kind needed, or it had expired or been surrendered` THEN `I never held a licence of the kind needed, or it expired or I surrendered it`
+    WHEN `they were a type 1A novice driving between midnight and 5 a.m. or over the passenger limit` THEN `I am a type 1A novice driving between midnight and 5 a.m. or over the passenger limit`
+    WHEN `they had lost their licence under penalty enforcement laws (s 49(3)(d))` THEN `I lost my licence under penalty enforcement laws (s 49(3)(d))`
+    WHEN `they were refused, disqualified, cancelled or suspended, or in a prescribed class (s 49(3)(a), (b), (ca), (c), (da))` THEN `I was refused, disqualified, cancelled or suspended, or am in a prescribed class (s 49(3)(a), (b), (ca), (c), (da))`
+
+-- The drive the employer's penalty is worked on (NOTES QA2): the driver's (1)(a) offence, committed (no eRideable, no
+-- authorisation, no defence: the offence question asks those), for the driver's reason, and a subsequent offence if
+-- the employer has an earlier s 49(1) conviction (s 49(6)).
+GIVEN `why they` IS A `Why the driver was not authorised`
+      `convicted before` IS A BOOLEAN
+GIVETH A `My unlicensed drive`
+`the employer's drive built from` MEANS
+    `the drive built from` FALSE FALSE FALSE (`the driver's reason` `why they`) `convicted before`
+
+§§ `For every role`
+
+GIVEN `my role` IS A Role
+      `penalty units` IS A NUMBER
+GIVETH AN `Amount`
+`the dollars equal to a fine of this many penalty units` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN amount (`the dollars equal to this many penalty units` `penalty units`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN amount (`the dollars equal to this many penalty units` `penalty units`)
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN amount (`the dollars equal to this many penalty units` `penalty units`)
+
+§§ `For the rider of an electric scooter, skateboard or similar device (Code r 3A, 5, 15, 210B-228; ATD Regulations r 55, 65; Vehicles Regulations r 15)`
+
+-- Every question here arises for every rider, so none takes a situation input. The rider also shares the Code,
+-- drink-driving, dangerous and careless driving questions with the driver (below): finding 6 of the baseline reads an
+-- eRideable as a "motor vehicle" for this Act's offences.
+
+§§§ `Code r 3A; ATD Regulations r 55; Vehicles Regulations r 15; Administration Act s 4 -- what my device is`
+
+GIVEN `my role` IS A Role
+      `my device has at least 1 wheel` IS A BOOLEAN
+      `my device is designed for one person` IS A BOOLEAN
+      `my device has an electric motor` IS A BOOLEAN
+      `my device has an effective stopping system` IS A BOOLEAN
+      `the top speed of my device on its motor, in km/h` IS A NUMBER
+      `the length of my device in mm` IS A NUMBER
+      `the width of my device in mm` IS A NUMBER
+      `the height of my device in mm` IS A NUMBER
+      `the unladen mass of my device in kg` IS A NUMBER
+      `my device meets other requirements the Minister has approved` IS A BOOLEAN
+      `my device has pedals` IS A BOOLEAN
+      `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy` IS A BOOLEAN
+GIVETH A `Kind of device answer`
+`what kind of device the device is` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `the device is` (`what kind of device is being ridden` (`the device built from` `my device has at least 1 wheel` `my device is designed for one person` `my device has an electric motor` `my device has an effective stopping system` `the top speed of my device on its motor, in km/h` `the length of my device in mm` `the width of my device in mm` `the height of my device in mm` `the unladen mass of my device in kg` `my device meets other requirements the Minister has approved` `my device has pedals` `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my device has at least 1 wheel` IS A BOOLEAN
+      `my device is designed for one person` IS A BOOLEAN
+      `my device has an electric motor` IS A BOOLEAN
+      `my device has an effective stopping system` IS A BOOLEAN
+      `the top speed of my device on its motor, in km/h` IS A NUMBER
+      `the length of my device in mm` IS A NUMBER
+      `the width of my device in mm` IS A NUMBER
+      `the height of my device in mm` IS A NUMBER
+      `the unladen mass of my device in kg` IS A NUMBER
+      `my device meets other requirements the Minister has approved` IS A BOOLEAN
+      `my device has pedals` IS A BOOLEAN
+      `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the device may be ridden without a driver's licence` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`it may be ridden without a driver's licence` (`the device built from` `my device has at least 1 wheel` `my device is designed for one person` `my device has an electric motor` `my device has an effective stopping system` `the top speed of my device on its motor, in km/h` `the length of my device in mm` `the width of my device in mm` `the height of my device in mm` `the unladen mass of my device in kg` `my device meets other requirements the Minister has approved` `my device has pedals` `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my device has at least 1 wheel` IS A BOOLEAN
+      `my device is designed for one person` IS A BOOLEAN
+      `my device has an electric motor` IS A BOOLEAN
+      `my device has an effective stopping system` IS A BOOLEAN
+      `the top speed of my device on its motor, in km/h` IS A NUMBER
+      `the length of my device in mm` IS A NUMBER
+      `the width of my device in mm` IS A NUMBER
+      `the height of my device in mm` IS A NUMBER
+      `the unladen mass of my device in kg` IS A NUMBER
+      `my device meets other requirements the Minister has approved` IS A BOOLEAN
+      `my device has pedals` IS A BOOLEAN
+      `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the device needs a vehicle licence` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`the eRideable needs a vehicle licence` (`the device built from` `my device has at least 1 wheel` `my device is designed for one person` `my device has an electric motor` `my device has an effective stopping system` `the top speed of my device on its motor, in km/h` `the length of my device in mm` `the width of my device in mm` `the height of my device in mm` `the unladen mass of my device in kg` `my device meets other requirements the Minister has approved` `my device has pedals` `my device is a motorised scooter, motorised wheelchair, electric personal transporter or wheeled toy`))
+    OTHERWISE `does not arise for you`
+
+-- The baseline's rule reads only the motor and the pedals; the other fields get fixed placeholders it never reads.
+GIVEN `my role` IS A Role
+      `my device has an electric motor` IS A BOOLEAN
+      `my device has pedals` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the device is a motor vehicle for this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`the eRideable is a motor vehicle for this Act` (`the device built from` TRUE TRUE `my device has an electric motor` TRUE 0 0 0 0 0 FALSE `my device has pedals` FALSE))
+    OTHERWISE `does not arise for you`
+
+§§§ `Code r 228, r 212, r 223B -- who may ride, and how`
+
+GIVEN `my role` IS A Role
+      `my age in years` IS A NUMBER
+GIVETH A `Yes or no`
+`the person is old enough to ride the device` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`the person is old enough to ride an eRideable` `my age in years`)
+    OTHERWISE `does not arise for you`
+
+-- The answer is fixed for the role: no (r 212(5)).
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`a passenger or animal may be carried on the device` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` `a passenger may be carried on the eRideable`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I wear a customary religious or cultural headdress that makes a helmet impractical` IS A BOOLEAN
+      `the CEO has exempted me in writing for medical reasons and I keep its terms` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a helmet must be worn on the device` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`a helmet must be worn` `I wear a customary religious or cultural headdress that makes a helmet impractical` `the CEO has exempted me in writing for medical reasons and I keep its terms`)
+    OTHERWISE `does not arise for you`
+
+§§§ `Code r 210B, r 215, r 218, r 218A, r 15 -- where I may ride, and how fast`
+
+-- The baseline's ride record has a speed the place questions never read, and signs the r 210B and r 15 questions
+-- never read; each question takes only what its rule reads, and the rest get fixed placeholders.
+GIVEN `my role` IS A Role
+      `where I am riding` IS A `Where I am riding`
+      `the speed limit on the carriageway, in km/h` IS A NUMBER
+      `I am just crossing the carriageway by the shortest safe route` IS A BOOLEAN
+      `I am just going round an obstruction, no longer than necessary` IS A BOOLEAN
+      `I am passing a no wheeled devices sign` IS A BOOLEAN
+      `a no bicycles sign or marking applies where I am` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the device may be ridden where the rider is` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`the eRideable may be ridden here` (`the ride built from` `where I am riding` `the speed limit on the carriageway, in km/h` `I am just crossing the carriageway by the shortest safe route` `I am just going round an obstruction, no longer than necessary` `I am passing a no wheeled devices sign` `a no bicycles sign or marking applies where I am` 0))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where I am riding` IS A `Where I am riding`
+      `the speed limit on the carriageway, in km/h` IS A NUMBER
+      `I am just crossing the carriageway by the shortest safe route` IS A BOOLEAN
+      `I am just going round an obstruction, no longer than necessary` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the modified penalty for riding the device on the carriageway` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `PU` (`the modified penalty for riding the eRideable on the carriageway` (`the ride built from` `where I am riding` `the speed limit on the carriageway, in km/h` `I am just crossing the carriageway by the shortest safe route` `I am just going round an obstruction, no longer than necessary` FALSE FALSE 0))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where I am riding` IS A `Where I am riding`
+      `the speed limit on the carriageway, in km/h` IS A NUMBER
+GIVETH A `Speed`
+`the fastest the device may be ridden where the rider is` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `km/h` (`the fastest the eRideable may be ridden here` (`the ride built from` `where I am riding` `the speed limit on the carriageway, in km/h` FALSE FALSE FALSE FALSE 0))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where I am riding` IS A `Where I am riding`
+      `the speed limit on the carriageway, in km/h` IS A NUMBER
+      `my riding speed, in km/h` IS A NUMBER
+GIVETH A `Penalty units`
+`the modified penalty for the speed on the device` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `PU` (`the modified penalty for the eRideable speed` (`the ride built from` `where I am riding` `the speed limit on the carriageway, in km/h` FALSE FALSE FALSE FALSE `my riding speed, in km/h`))
+    OTHERWISE `does not arise for you`
+
+§§ `For the rider and the driver (Code r 5, r 9, r 17; s 61, 62, 64-64AAA)`
+
+§§§ `Code r 5, r 9(2), r 17 -- Code offences and points`
+
+GIVEN `my role` IS A Role
+      `my age when the offence was committed` IS A NUMBER
+GIVETH A `Yes or no`
+`an infringement notice can be given for a Code offence` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `yes if` (`a Code infringement notice can be given` `my age when the offence was committed`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `yes if` (`a Code infringement notice can be given` `my age when the offence was committed`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have committed a Code offence before` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the most a court can fine for a Code offence such as speeding` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN `PU` (`the most a court can fine for a Code offence` `I have committed a Code offence before`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `PU` (`the most a court can fine for a Code offence` `I have committed a Code offence before`)
+    OTHERWISE `does not arise for you`
+
+-- For the rider the answer is fixed: no offence on a motorised scooter or an eRideable is a demerit point offence (ATD
+-- Regulations r 65(4)), which is the baseline's answer with that input TRUE, whatever the speed. A device that is a
+-- bicycle is not a motor vehicle and carries no points either. So it settles on the role alone.
+GIVEN `my role` IS A Role
+      `km/h over the limit` IS A NUMBER
+      `in a holiday period` IS A BOOLEAN
+GIVETH A `Demerit points`
+`how many demerit points the speeding costs` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN points 0
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN points (`how many demerit points the speeding carries` `km/h over the limit` `in a holiday period` FALSE)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 64, s 64AA, s 64A, s 64AAA -- drink-driving (situation: alcohol in my blood)`
+
+GIVEN `my role` IS A Role
+      `I had alcohol in my blood when I drove or rode` IS A BOOLEAN
+      `my blood alcohol content, g per 100 mL` IS A NUMBER
+      `I am a novice driver` IS A BOOLEAN
+      `I am otherwise someone s 64A(2) lists` IS A BOOLEAN
+      `my vehicle is one s 64A(5) lists` IS A BOOLEAN
+GIVETH A `Blood alcohol answer`
+`which blood alcohol offence is committed by driving or riding` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `the offence is` (`which blood alcohol offence is committed` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`))
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `the offence is` (`which blood alcohol offence is committed` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I had alcohol in my blood when I drove or rode` IS A BOOLEAN
+      `my blood alcohol content, g per 100 mL` IS A NUMBER
+      `I am a novice driver` IS A BOOLEAN
+      `I am otherwise someone s 64A(2) lists` IS A BOOLEAN
+      `my vehicle is one s 64A(5) lists` IS A BOOLEAN
+      `which drink-driving offence of mine this is` IS A NUMBER
+GIVETH A `Penalty units`
+`the least that must be fined for drink-driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the least that can be fined for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the least that can be fined for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I had alcohol in my blood when I drove or rode` IS A BOOLEAN
+      `my blood alcohol content, g per 100 mL` IS A NUMBER
+      `I am a novice driver` IS A BOOLEAN
+      `I am otherwise someone s 64A(2) lists` IS A BOOLEAN
+      `my vehicle is one s 64A(5) lists` IS A BOOLEAN
+      `which drink-driving offence of mine this is` IS A NUMBER
+GIVETH A `Penalty units`
+`the most that may be fined for drink-driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I had alcohol in my blood when I drove or rode` IS A BOOLEAN
+      `my blood alcohol content, g per 100 mL` IS A NUMBER
+      `I am a novice driver` IS A BOOLEAN
+      `I am otherwise someone s 64A(2) lists` IS A BOOLEAN
+      `my vehicle is one s 64A(5) lists` IS A BOOLEAN
+      `which drink-driving offence of mine this is` IS A NUMBER
+GIVETH A `Months`
+`the shortest disqualification that must be given for drink-driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE months (`the shortest disqualification for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE months (`the shortest disqualification for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I had alcohol in my blood when I drove or rode` IS A BOOLEAN
+      `my blood alcohol content, g per 100 mL` IS A NUMBER
+      `I am a novice driver` IS A BOOLEAN
+      `I am otherwise someone s 64A(2) lists` IS A BOOLEAN
+      `my vehicle is one s 64A(5) lists` IS A BOOLEAN
+      `which drink-driving offence of mine this is` IS A NUMBER
+GIVETH A `Penalty units`
+`the infringement penalty for the drink-driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the modified penalty for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I had alcohol in my blood when I drove or rode` THEN `does not arise for you`
+        ELSE `PU` (`the modified penalty for drink-driving` (`the drinking built from` `my blood alcohol content, g per 100 mL` `I am a novice driver` `I am otherwise someone s 64A(2) lists` `my vehicle is one s 64A(5) lists`) `which drink-driving offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 61, s 62 -- dangerous and careless driving (situation: the charge)`
+
+GIVEN `my role` IS A Role
+      `I am charged with dangerous driving` IS A BOOLEAN
+      `earlier offences against s 59, 59A, 60, 60A or 61` IS A NUMBER
+      `I was escaping police pursuit` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the most that may be fined for dangerous driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I am charged with dangerous driving` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for dangerous driving` `earlier offences against s 59, 59A, 60, 60A or 61` `I was escaping police pursuit`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with dangerous driving` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for dangerous driving` `earlier offences against s 59, 59A, 60, 60A or 61` `I was escaping police pursuit`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with dangerous driving` IS A BOOLEAN
+      `earlier offences against s 59, 59A, 60, 60A or 61` IS A NUMBER
+      `I was escaping police pursuit` IS A BOOLEAN
+GIVETH A `Months`
+`the shortest disqualification that must be given for dangerous driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I am charged with dangerous driving` THEN `does not arise for you`
+        ELSE months (`the shortest disqualification for dangerous driving` `earlier offences against s 59, 59A, 60, 60A or 61` `I was escaping police pursuit`)
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with dangerous driving` THEN `does not arise for you`
+        ELSE months (`the shortest disqualification for dangerous driving` `earlier offences against s 59, 59A, 60, 60A or 61` `I was escaping police pursuit`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with careless driving` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the infringement penalty for careless driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I am charged with careless driving` THEN `does not arise for you`
+        ELSE `PU` `the modified penalty for careless driving`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with careless driving` THEN `does not arise for you`
+        ELSE `PU` `the modified penalty for careless driving`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with careless driving` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the most that may be fined for careless driving` MEANS
+    CONSIDER `my role`
+    WHEN `I ride an electric scooter, skateboard or similar device` THEN
+        IF NOT `I am charged with careless driving` THEN `does not arise for you`
+        ELSE `PU` `the most that can be fined for careless driving`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with careless driving` THEN `does not arise for you`
+        ELSE `PU` `the most that can be fined for careless driving`
+    OTHERWISE `does not arise for you`
+
+§§ `For the driver of a car, motorcycle or other motor vehicle (Code r 11, 13, 17; s 49, 49AAA, 49AB, 60A, 60B)`
+
+§§§ `Code r 11, r 13; s 49AAA; r 17 -- my speed limit, and what my speeding costs`
+
+GIVEN `my role` IS A Role
+      `a sign sets the speed limit where I am driving` IS A BOOLEAN
+      `the signed speed limit, in km/h` IS A NUMBER
+      `I am driving in a built-up area` IS A BOOLEAN
+      `I am towing, or my vehicle is over 12 t GVM or a bus over 5 t GVM` IS A BOOLEAN
+GIVETH A `Speed`
+`what speed limit applies` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `km/h` (`the speed limit` (`the place built from` `a sign sets the speed limit where I am driving` `the signed speed limit, in km/h` `I am driving in a built-up area` `I am towing, or my vehicle is over 12 t GVM or a bus over 5 t GVM`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my speed, in km/h` IS A NUMBER
+      `my speed limit, in km/h` IS A NUMBER
+GIVETH A `Speed`
+`how far above the speed limit the driver is` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `km/h` (`by how many km/h the person is above the speed limit` `my speed, in km/h` `my speed limit, in km/h`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `km/h over the limit` IS A NUMBER
+      `driving a heavy vehicle` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the infringement penalty for the speeding` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `PU` (`the modified penalty for the speeding as asked` `km/h over the limit` `driving a heavy vehicle`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 49AB, s 60A, s 60B -- aggravation and reckless speed`
+
+GIVEN `my role` IS A Role
+      `I drove without the owner's consent` IS A BOOLEAN
+      `I have never held a driver's licence or permit` IS A BOOLEAN
+      `I am refused, disqualified, suspended or in a class s 49(3) lists` IS A BOOLEAN
+      `my licence is not for this kind of vehicle` IS A BOOLEAN
+      `I am driving in breach of the ATD Act s 38(1)` IS A BOOLEAN
+      `how many km/h above the speed limit I was` IS A NUMBER
+      `I was escaping police pursuit` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the driving is in aggravating circumstances` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `yes if` (`the driving is in circumstances of aggravation` (`the driving built from` `I drove without the owner's consent` `I have never held a driver's licence or permit` `I am refused, disqualified, suspended or in a class s 49(3) lists` `my licence is not for this kind of vehicle` `I am driving in breach of the ATD Act s 38(1)` `how many km/h above the speed limit I was` `I was escaping police pursuit`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my speed, in km/h` IS A NUMBER
+      `my speed limit, in km/h` IS A NUMBER
+GIVETH A `Yes or no`
+`the speed is a reckless speed` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN `yes if` (`the driving is at a reckless speed` `my speed, in km/h` `my speed limit, in km/h`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with reckless driving or a reckless speed` IS A BOOLEAN
+      `which offence of mine this is` IS A NUMBER
+GIVETH A `Penalty units`
+`the most that may be fined for reckless driving or speed` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with reckless driving or a reckless speed` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for reckless driving or speed` `which offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with reckless driving or a reckless speed` IS A BOOLEAN
+      `which offence of mine this is` IS A NUMBER
+      `I was escaping police pursuit` IS A BOOLEAN
+GIVETH A `Months`
+`the longest that may be imprisoned for reckless driving or speed` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with reckless driving or a reckless speed` THEN `does not arise for you`
+        ELSE months (`the longest that can be imprisoned for reckless driving or speed` `which offence of mine this is` `I was escaping police pursuit`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with reckless driving or a reckless speed` IS A BOOLEAN
+      `which offence of mine this is` IS A NUMBER
+      `I was escaping police pursuit` IS A BOOLEAN
+GIVETH A `Months`
+`the shortest disqualification that must be given for reckless driving or speed` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with reckless driving or a reckless speed` THEN `does not arise for you`
+        ELSE months (`the shortest disqualification for reckless driving or speed` `which offence of mine this is` `I was escaping police pursuit`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am charged with reckless driving or a reckless speed` IS A BOOLEAN
+      `which offence of mine this is` IS A NUMBER
+GIVETH A `Yes or no`
+`the licence must be lost permanently for reckless driving or speed` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I am charged with reckless driving or a reckless speed` THEN `does not arise for you`
+        ELSE `yes if` (`the person must be permanently disqualified` `which offence of mine this is`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 49; Administration Regulations r 23 -- driving without a licence (situation: I drove without one)`
+
+-- The driver is not on an eRideable (that is the rider's role), so the baseline's eRideable field is FALSE here.
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+GIVETH A `Yes or no`
+`an offence is committed by driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `yes if` (`the offence of driving unlicensed has been committed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `I never held a licence of the kind needed, or it expired or I surrendered it` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+      `this is a subsequent offence for me under s 49(6)` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the most that may be fined for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` `this is a subsequent offence for me under s 49(6)`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+      `this is a subsequent offence for me under s 49(6)` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the least that must be fined for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `PU` (`the least that can be fined for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` `this is a subsequent offence for me under s 49(6)`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+      `this is a subsequent offence for me under s 49(6)` IS A BOOLEAN
+GIVETH A `Months`
+`the longest that may be imprisoned for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE months (`the longest that can be imprisoned for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` `this is a subsequent offence for me under s 49(6)`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+GIVETH A `Yes or no`
+`disqualification must be ordered for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `yes if` (`disqualification must be ordered for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+GIVETH A `Yes or no`
+`the police may arrest without a warrant for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `yes if` (`the person may be arrested without a warrant for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I drove a motor vehicle without a licence that let me make that drive` IS A BOOLEAN
+      `I was authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+      `why I was not authorised` IS A `Why I am not authorised`
+GIVETH A `Penalty units`
+`the infringement penalty for driving without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive a car, motorcycle or other motor vehicle` THEN
+        IF NOT `I drove a motor vehicle without a licence that let me make that drive` THEN `does not arise for you`
+        ELSE `PU` (`the modified penalty for driving unlicensed` (`the drive built from` FALSE `I was authorised under the ATD Act Part 2 all the same` `the vehicle was driven under the s 11(1) regulations or a s 49A necessity permit` `why I was not authorised` FALSE))
+    OTHERWISE `does not arise for you`
+
+§§ `For the person who employs someone to drive, or lets someone drive their vehicle (s 49(1)(b))`
+
+-- Every question here arises only where the person who drove had no licence that let them make the drive (the
+-- situation). The penalty follows the reason the driver was not authorised. s 49(3) opens "If an offence under
+-- subsection (1)(a) is committed by a person -- (a) who ...", and the penalty for the whole of s 49(1), the (1)(b)
+-- offence included, turns on whether "subsection (3)(d), but no other paragraph of subsection (3), applies" (penalty
+-- (b)) or "subsection (3)(a), (b), (ca), (c) or (da) applies" (penalty (c)). When the driver's (1)(a) offence was
+-- committed by such a person, subsection (3) applies, so the employer's penalty is the same tier as the driver's.
+-- s 49(6) supports this: it limits its "relevant offence" rule to where subsection (3) "applies to an offence under
+-- subsection (1)(a)", which would be needless if (3) could apply to no other offence. That limit does not reach the
+-- employer, so any earlier s 49(1) conviction makes theirs a subsequent offence. The arrest power in s 49(3) is over
+-- "the person" who committed the (1)(a) offence, the driver, so it never reaches the employer. This reading is the
+-- encoder's (INFERENCE; NOTES QA2). The baseline's s 49(1) penalty rules are called on a drive built from the
+-- driver's reason and the employer's own record of convictions.
+
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+      `I employed or permitted them to drive it` IS A BOOLEAN
+      `they were riding an electric rideable device` IS A BOOLEAN
+      `they were authorised under the ATD Act Part 2 all the same` IS A BOOLEAN
+      `it was driven under the ATD Act s 11(1) regulations or a s 49A necessity permit` IS A BOOLEAN
+GIVETH A `Yes or no`
+`an offence is committed by letting the person drive` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE `yes if` (`s 49(1)(b) -- the person employs or permits another person to drive while not authorised` `I employed or permitted them to drive it` `they were riding an electric rideable device` `they were authorised under the ATD Act Part 2 all the same` `it was driven under the ATD Act s 11(1) regulations or a s 49A necessity permit`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+      `why the person who drove was not authorised` IS A `Why the driver was not authorised`
+      `I have been convicted of an offence under s 49(1) before` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the most that may be fined for letting someone drive without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE `PU` (`the most that can be fined for driving unlicensed` (`the employer's drive built from` `why the person who drove was not authorised` `I have been convicted of an offence under s 49(1) before`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+      `why the person who drove was not authorised` IS A `Why the driver was not authorised`
+      `I have been convicted of an offence under s 49(1) before` IS A BOOLEAN
+GIVETH A `Penalty units`
+`the least that must be fined for letting someone drive without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE `PU` (`the least that can be fined for driving unlicensed` (`the employer's drive built from` `why the person who drove was not authorised` `I have been convicted of an offence under s 49(1) before`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+      `why the person who drove was not authorised` IS A `Why the driver was not authorised`
+      `I have been convicted of an offence under s 49(1) before` IS A BOOLEAN
+GIVETH A `Months`
+`the longest that may be imprisoned for letting someone drive without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE months (`the longest that can be imprisoned for driving unlicensed` (`the employer's drive built from` `why the person who drove was not authorised` `I have been convicted of an offence under s 49(1) before`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+      `why the person who drove was not authorised` IS A `Why the driver was not authorised`
+GIVETH A `Yes or no`
+`disqualification must be ordered for letting someone drive without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE `yes if` (`disqualification must be ordered for driving unlicensed` (`the employer's drive built from` `why the person who drove was not authorised` FALSE))
+    OTHERWISE `does not arise for you`
+
+-- s 49(3): the police may arrest "the person" who committed the s 49(1)(a) offence: the driver, not the employer.
+GIVEN `my role` IS A Role
+      `the person who drove had no licence that let them make that drive` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the police may arrest without a warrant for letting someone drive without a licence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ someone to drive, or let someone drive my vehicle` THEN
+        IF NOT `the person who drove had no licence that let them make that drive` THEN `does not arise for you`
+        ELSE no
+    OTHERWISE `does not arise for you`
