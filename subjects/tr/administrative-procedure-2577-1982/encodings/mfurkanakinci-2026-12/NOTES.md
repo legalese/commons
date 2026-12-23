@@ -497,6 +497,8 @@ Nothing in the encoding is quoted from any of these except the one sentence of t
   Whether the general thirty days of Art. 46 apply, and from which day, is not settled by anything we have read.
   The contributor's comment on pull request #179 answers a question we asked: pointing users to the 30-day period of Art. 46(1) on an "open" answer is helpful, so that it does not read as open indefinitely.
   The two answers that say cassation is open (`what the answer rests on for a dispute with no money value` and `what the answer rests on for the other reading of a money dispute`) now say that the period Art. 46(1) gives is thirty days from the service of the decision and is the one to look to, and that whether it applies after the annulment is not settled; they still do not count the days left, and the question stays open.
+- Q13 and Q14 are our own questions, and they are new: the contributor did not leave either of them open.
+  They come from our reading of the contributor's comment on pull request #179, and neither has been asked yet.
 - Q13. A question to the contributor (to be asked, on their comment on pull request #179): what makes a regional court decision still not final on 26 June 2025, for the input `regional court decision not yet final on 26 June 2025`?
   The comment says that the annulment reaches decisions that had not become final by that day, and cites three decisions of the Council of State that we have not read; nothing we have read says when such a decision is final.
   The encoding leaves it to the caller, as it does for the input for 4 June 2025 (Q12), and does not define it.
