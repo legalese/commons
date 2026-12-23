@@ -1,5 +1,18 @@
 # Workers Compensation and Injury Management Regulations 2024 (WA) -- baseline encoding, the injured worker
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `wcimr-amounts.l4` | `wcimr-amounts-law.l4` | 12 |
+| `wcimr-claims.l4` | `wcimr-claims-law.l4` | 17 |
+| `wcimr-diseases.l4` | `wcimr-diseases-law.l4` | 6 |
+| `wcimr-hearing.l4` | `wcimr-hearing-law.l4` | 13 |
+
+- **The 48 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 196 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its
@@ -26,6 +39,8 @@ operation on 1 July 2027 and is not in the deposit. The Act (mrdoc 48940) was re
 65, 66, 74, 86, 90 and 538, which these regulations serve.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `wcimr-cases-amounts.l4` 34 of 34, `wcimr-cases-claims.l4` 52 of 52, `wcimr-cases-diseases.l4` 53 of 53, `wcimr-cases-hearing.l4` 57 of 57: **196 of 196 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this
 folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read.
