@@ -3,6 +3,7 @@
 The encoding was written by the contributor `mfurkanakinci` (their commit `33d092718`, unchanged).
 Commons' review of 2026-12-22 added the commits listed under "Changes made on review (2026-12-22)" on top of it.
 That review was made with the help of Claude, an AI model, and nobody has reviewed the encoding or these notes as a whole.
+A follow-up, also made with the help of Claude, on 2026-12-23 dropped the other reading of "altmışbeş yaşını bitirmiş" (fork F2).
 A reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 
 ## Scope
@@ -49,12 +50,12 @@ Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with t
 | 50(1)(e) | 65-68 | out-of-scope | Withdrawal of licences and a ban on a trade, where the offence was committed by abusing the rights and powers the licence gave or by breaching the duty of care it required. The court's choice; it also needs a finding about how the offence was committed. |
 | 50(1)(f) | 69-70 | out-of-scope | Voluntary public-benefit work, for half to one times the sentence. The court's choice, and so is the duration (half to one times the sentence). |
 | 50(2) | 72-73 | encoded | If the offence offers imprisonment or a judicial fine as alternatives and imprisonment was imposed, the sentence is no longer converted to a fine: carried as the flag "fine conversion barred by Art 50(2)" on the answers of 50(1) and 50(3), and as its own answer for the negligence case. It bars conversion to a fine, not conversion altogether. |
-| 50(3) | 74-77 | encoded | A first-time prison convict: 30 days or less, or one year or less where under 18 or "altmışbeş yaşını bitirmiş" at the offence: "çevrilir" (must be converted). A sentence entered as a fraction of a year is not accepted (decision R1). "Bitirmiş": fork register F2. |
+| 50(3) | 74-77 | encoded | A first-time prison convict: 30 days or less, or one year or less where under 18 or "altmışbeş yaşını bitirmiş" at the offence: "çevrilir" (must be converted). A sentence entered as a fraction of a year is not accepted (decision R1). "Altmışbeş yaşını bitirmiş" is read as having completed 65 years, so aged 65 or over: fork register F2. |
 | 50(4) | 78-80 | encoded | A prison sentence for a negligent offence, however long, may be converted to a fine under 50(1)(a); not where the negligence is conscious. |
 | 50(5) | 81-82 | inert | States that after conversion the conviction is the fine or the measure. No question asks about it. |
 | 50(6) | 83-87 | deferred | If, after the prosecutor's notice, the converted measure is not begun within thirty days or is not kept up, the execution judge orders the prison sentence served in whole or in part. A duty of the person with a period, which the answer "must be converted" does not mention. Not encoded by the contributor. |
 | 50(7) | 88-89 | deferred | If the measure cannot be carried out for reasons outside the convict's control, the execution judge changes it. What may be done to the person after conversion; not encoded by the contributor. |
-| 51(1) with (a) and (b) | 93-102 | encoded | A sentence of two years or less (three for a person under 18 or "altmışbeş yaşını bitirmiş" at the offence) may be suspended, if the person has not earlier been sentenced to more than three months for an intentional offence (input) and the court has formed the view that the person will not offend again (input). "Bitirmiş": fork register F2. |
+| 51(1) with (a) and (b) | 93-102 | encoded | A sentence of two years or less (three for a person under 18 or "altmışbeş yaşını bitirmiş" at the offence) may be suspended, if the person has not earlier been sentenced to more than three months for an intentional offence (input) and the court has formed the view that the person will not offend again (input). "Altmışbeş yaşını bitirmiş" is read as having completed 65 years, so aged 65 or over: fork register F2. |
 | 51(2) | 103-107 | deferred | The court may make suspension conditional on full restoration or compensation of the harm, and until that is done the sentence continues to be served in the institution. The answer "eligible for suspension" does not say that the court may attach this condition. Not encoded by the contributor. |
 | 51(3) | 108-109 | encoded | A supervision period of not less than one year and not more than three, and not less than the length of the sentence. |
 | 51(4)(a)-(c) | 110-118 | out-of-scope | Measures the court may order during the supervision period (a training programme, supervised paid work, schooling for those under 18). They are the court's choice and describe what happens inside the period; the two questions encoded are whether suspension is available and how long the period is. |
@@ -66,7 +67,8 @@ Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with t
 ## Fork register
 
 Each fork: the reading taken (the contributor's, kept as the default; in F6 their advice replaced it), the other reading, the words that license each.
-For F1, F2 and F6, where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
+F2 is a settled point: its other reading was dropped on 2026-12-23, and F2 describes the reading taken, names the other reading in one sentence with the reason it was dropped, and says what the drop changed in the answers.
+For F1 and F6, where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
 For F3 to F5 the answer does not name the reading: it is stated here and, where the `@desc` of the question mentions it, there.
 Nothing in the deposit settles any of these: no commentary and no decision is deposited.
 
@@ -80,19 +82,25 @@ Licence: Article 31(4) only makes a harsher sentence possible, as a power of the
 The argument for this reading is that a provision that takes a protection away need not travel with the provisions that give one, and that such a power is not among the "provisions relating to" the younger groups that Article 33(1) extends.
 Answers differ only for a deaf-mute person aged 18 to 20, or aged 15 to 17 with the capacity finding, at an offence from 18 August 2026 of the kind listed in 31(4), with the finding made: tests in `tr-5237-tests-review.l4`.
 
-**F2. "Altmışbeş yaşını bitirmiş" (Articles 50(3) and 51(1)): aged 65 or over, or older than 65?**
-Taken (default): aged 65 or over.
-Licence: the contributor read "yaşını bitirmiş" as having completed 65 years; both articles use the same words (lines 76 and 95), and the encoding gives the same threshold to both.
-Other reading: older than 65, so that a person aged exactly 65 does not count.
-Licence: in the five articles deposited (31, 33, 49, 50 and 51), the Code says "doldurmuş" or "doldurmamış" for the other ages it names in terms of completed years (12, 15, 18 and 21: for example lines 6 and 75, "oniki yaşını doldurmamış", "onsekiz yaşını doldurmamış") and "bitirmiş" only for 65 (lines 76 and 95), and a different word may mark a different point.
+**F2. "Altmışbeş yaşını bitirmiş" (Articles 50(3) and 51(1)): having completed 65, so aged 65 or over (a settled point since 2026-12-23).**
+Taken: aged 65 or over.
+Both articles use the same words (lines 76 and 95), and the encoding gives the same threshold to both.
+The age input is the completed age on the date of the offence, so a person aged 65 counts and a person aged 64 does not.
+On the contributor's advice (their comments on pull requests #124 and #167), "altmışbeş yaşını bitirmiş" means having completed 65 years of age, the same as "doldurmuş", and the right condition is `age >= 65`.
+We have not read any of the decisions they cite; they are listed here as they gave them, so that a Turkish lawyer can check them.
+Cited by them for the wording: Yargıtay 17. CD E. 2015/2854, K. 2015/4177, 18 June 2015 (Article 50(3)); 3. CD E. 2016/12204, K. 2017/5863, 8 May 2017 (Article 51(1)); 7. CD E. 2022/4636, K. 2026/3772, 1 April 2026 (Article 51(1)), which by their account quotes the statutory wording in point 2 and then uses "65 yaşını doldurmuş" when it applies the three-year ceiling.
+Cited by them for the boundary: 3. CD E. 2020/6144, K. 2020/9088, 9 July 2020, by their account a defendant born on 15 December 1951 who offended on 10 September 2017, so aged 65, where the Chamber accepted the Ministry of Justice's request for reversal in the interest of the law, which argued that conversion under Article 50(3) was mandatory; 4. CD E. 2023/16541, K. 2024/801, 23 January 2024, by their account Article 50(3) applied to a defendant born on 8 January 1956 who offended on 10 December 2021, again aged 65; 3. CD E. 2019/17857, K. 2020/2394, 10 February 2020, by their account on the other side of the boundary: the offence was 15 days before the defendant's 65th birthday, and suspending a sentence of two years, five months and five days contravened Article 51(1).
+Their links are in "Pointed out by the contributor" below.
+Nothing in the deposit settles the word either way: in the five articles deposited (31, 33, 49, 50 and 51), the Code says "doldurmuş" or "doldurmamış" for the other ages it names in terms of completed years (12, 15, 18 and 21: for example lines 6 and 75, "oniki yaşını doldurmamış", "onsekiz yaşını doldurmamış") and "bitirmiş" only for 65 (lines 76 and 95).
 Article 51(4)(c) (line 115) says "Onsekiz yaşından küçük", a third wording for under 18, so the choice of word does not follow one pattern even in the deposit.
 What the Code says in the articles that are not deposited is not known here.
-No reading is supported by anything in the deposit.
-On the contributor's advice (comment on pull request #124, 2026-12-22), citing Yargıtay 17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; and 7. CD E. 2022/4636, K. 2026/3772, "altmışbeş yaşını bitirmiş" means having completed 65, the same as "doldurmuş", and there is no real "older than 65" reading; decisions not read by us.
-Our default already is "aged 65 or over", and nothing changed in the answers.
-The contributor suggested dropping the other reading and the answer that names both at exactly 65; we have not dropped them (decided by Claude 2026-12-22, pending Meng's review), and Q2 asks.
-Answers can differ only at exactly age 65: "must" or "may" convert (Article 50(3)); eligible or not eligible, or a ceiling of 3 or of 2 years, for suspension (Article 51(1)).
-The answer is plain, with no reading named, where the two readings agree: 30 days or less, an earlier prison sentence, or a sentence of more than one year (Article 50(3)); a sentence of more than three years, an earlier sentence of more than three months for an intentional offence, or no finding of remorse, each of which refuses the suspension on both readings (Article 51(1)).
+The other reading, "older than 65", under which a person aged exactly 65 does not count, rested only on the different word, and was dropped on 2026-12-23 together with the answer that named both readings at exactly 65 (decided by Claude 2026-12-23, pending Meng's review; assumed, not ruled), because the contributor sees no reason to keep either.
+What that did to the answer: at exactly age 65 the answers of Article 50(3) and Article 51(1) were a nested answer that named both readings, and are now the plain answer of the reading taken.
+For a first-time convict with a sentence of one year, "mandatory conversion" instead of that beside "discretionary conversion"; for a sentence of three years, "eligible for suspension" with the ceiling 3 instead of that beside "not eligible for suspension"; for a sentence of two years or of one and a half, the ceiling 3 instead of the ceiling 3 beside the ceiling 2.
+The same holds for a deaf-mute person aged exactly 65, because Article 33(1) reaches a deaf-mute person under 21 only (fork F6), so the answer there is plain too.
+Every other age, and every sentence at 65 that was already answered plainly (30 days or less, more than one year, an earlier prison sentence, more than three years, an earlier sentence of more than three months for an intentional offence, no finding of remorse), is unchanged.
+The refusal over the ceiling of Article 51(1) has one text, whatever the age: "imposed sentence exceeds statutory ceiling (2 years, or 3 years for age < 18 or >= 65; for a deaf and mute person under 21, see Article 33(1))" (`tr-5237-rules.l4`, `ceilingText`).
+Tests at 64, 65 and 66 for both articles are in `tr-5237-tests-review.l4`.
 
 **F3. "May" and "must" are one answer (Article 31(1) and (2)).**
 Under 12, security measures "uygulanabilir" (may be applied) and prosecution is barred (31(1), lines 7-8).
@@ -107,7 +115,7 @@ Taken (default, the contributor's `isShortTerm`): a sentence of 365 days is "bir
 Other reading: a year counted by the calendar (366 days in a leap year) or by months, so that 366 days may be one year.
 The encoding cites Article 61(6) for the counting of days, months and years, but Article 61 is not deposited, so neither reading is supported by a deposited text.
 Answers differ for a sentence of exactly 366 days (and of days between, if the counting were by months); the answer does not name this reading.
-It is recorded here and in the tests (`tr-5237-tests-review.l4`, the 365 and 366 day tests, whose comments say so); it is not shown in the answer (the answer-naming shape of decision R3 was added for F1, F2 and F6 only).
+It is recorded here and in the tests (`tr-5237-tests-review.l4`, the 365 and 366 day tests, whose comments say so); it is not shown in the answer (the answer-naming shape of decision R3 is used for F1 and F6 only).
 
 **F5. The court's finding under Article 31(4), and the four matters (a)-(d), are one input.**
 Taken: the court's finding is a fact the person can state ("the court applied Article 31(4)").
@@ -118,7 +126,14 @@ The guide's rule that a judgment the law hands to someone else is an input appli
 **F6. Does Article 33(1) move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person?**
 Taken (default, since 2026-12-22): yes.
 Decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice (comment on pull request #124, 2026-12-22), citing the three Yargıtay decisions they name: 17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674; decisions not read by us.
-One other decision, 2. CD E. 2023/8192, K. 2025/1630, is paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3); we have not read it, and as far as our source check of 2026-12-22 found, the page does not mention Art. 51 or "erteleme".
+One other decision, 2. CD E. 2023/8192, K. 2025/1630, was first found paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3); we have not read it, and as far as our source check of 2026-12-22 found, the page does not mention Art. 51 or "erteleme".
+In the contributor's comment on pull request #167 they say that this decision is available in full and confirms the same application of Article 50(3) in its point 1; that is their statement, and we have not read it.
+The same comment says what each of the four decisions applied, as follows; it is their account, and we have not read any of the four (their links are in "Pointed out by the contributor").
+17. CD E. 2019/3946, K. 2019/5566 (16 April 2019), which they call the most useful because it addresses both provisions: in point B/1, a sentence of two years and one month for theft was within the three-year ceiling of Article 51(1) by operation of Article 33, and the Chamber reversed because the trial court gave no reason for not suspending it; in point B/2, on a separate count of workplace trespass, conversion was mandatory under Articles 50(3) and 50(1) through Article 33(1).
+13. CD E. 2015/5546, K. 2016/10119 (31 May 2016): point 1 identifies the defendant as having completed 18 but not 21 at the offence, and the Chamber applied Article 33(1) and held conversion under Article 50(3) mandatory, since the defendant had no earlier prison sentence.
+6. CD E. 2021/9660, K. 2021/7674 (21 April 2021): in point 2, a further ground stated on the trial court's own findings ("kabule göre"), the Chamber held that the final clause of Article 33 required Articles 31(3) and 50(3) to be applied to a defendant who was deaf and mute and under 21.
+2. CD E. 2023/8192, K. 2025/1630 (5 February 2025): the same application of Article 50(3), in point 1.
+They say that, of the four, only the first directly addresses the three-year suspension ceiling of Article 51(1), and that all four support mandatory conversion under Article 50(3).
 Article 33(1) extends "Bu Kanunun ... hükümleri" about persons aged 15 to 17 to deaf-mute persons aged 18 to 20 (lines 39-45), and Articles 50(3) and 51(1) have a limb for a person who has not completed 18 ("onsekiz yaşını doldurmamış", lines 75 and 94-95).
 So a deaf-mute person under 21 counts as under 18 in both questions.
 Other reading: no.
@@ -147,10 +162,11 @@ Each is decided by Claude 2026-12-22, pending Meng's review.
   The text before the law is not deposited and Law No. 5377's own commencement article is not deposited either, and nothing in the deposit shows that its text applied before it was published, so an offence on 29 June to 7 July 2005 is also "not covered".
   Article 31(1) carries no amendment note, but its earlier text is not deposited, so the whole question is refused for an earlier date.
   The deposit shows nothing about when the Code itself came into force, and this encoding does not say.
-- **R3. The readings F1, F2 and F6 are shown in the answer, not asked as inputs.**
+- **R3. The readings F1 and F6 are shown in the answer, not asked as inputs.**
   An extra input would have changed every call of the exported questions and every test.
-  The cost: where the readings differ (exactly age 65, a deaf-mute person under a finding, and a deaf-mute person aged 18 to 20 in the Article 50 and Article 51 questions), the answer is a nested answer (the reading applied, its answer, the other reading, its answer), not a plain one.
-  Two of the contributor's tests, at exactly age 65 (`tr-5237-tests.l4`, the Article 50 test and the Article 51 test with 3 years), were changed for this: the answer they expect is the same, now inside the new constructor beside the other reading's answer.
+  The cost: where the readings differ (a deaf-mute person under a finding, and a deaf-mute person aged 18 to 20 in the Article 50 and Article 51 questions), the answer is a nested answer (the reading applied, its answer, the other reading, its answer), not a plain one.
+  The reading of F2 was shown in the same way until 2026-12-23, when the other reading was dropped (fork F2).
+  The contributor's two tests at exactly age 65 (`tr-5237-tests.l4`, the Article 50 test and the Article 51 test with 3 years) expect the plain answer, as they were written.
 - **R4. F3 (may and must) is noted, not changed** (reasons under F3).
 - **R5. A 15 to 17-year-old under a finding of Article 31(4) is not answered as an adult** (2026-12-22, after the contributor's comment on pull request #124).
   The first sentence says that the provisions of the third paragraph "uygulanmayabilir" (lines 32-33) and nothing else: not that the person becomes an adult, and not which rules apply instead (Q4).
@@ -168,15 +184,15 @@ Article 31(2) and (3): the range (years) when the offence requires aggravated li
 | 12-14, with the capacity finding (31(2)) | 12-15 | 13-18 | 9-11 | 10-12 | 7 | 9 |
 | 15-17 (31(3)) | 18-24 | 19-27 | 12-15 | 15-18 | 12 | 15 |
 
-Article 50(3): 30 days or less, or one year or less for a person under 18 (a deaf-mute person under 21: fork F6) or "altmışbeş yaşını bitirmiş" (fork F2), with no earlier prison sentence: must be converted.
-Article 51(1): suspension for a sentence of 2 years or less; 3 years for a person under 18 (a deaf-mute person under 21: fork F6) or "altmışbeş yaşını bitirmiş" (fork F2); supervision period at least 1 year and at most 3, never less than the sentence (51(3)).
+Article 50(3): 30 days or less, or one year or less for a person under 18 (a deaf-mute person under 21: fork F6) or aged 65 or over ("altmışbeş yaşını bitirmiş": fork F2), with no earlier prison sentence: must be converted.
+Article 51(1): suspension for a sentence of 2 years or less; 3 years for a person under 18 (a deaf-mute person under 21: fork F6) or aged 65 or over ("altmışbeş yaşını bitirmiş": fork F2); supervision period at least 1 year and at most 3, never less than the sentence (51(3)).
 
 ## Checks
 
-Run on 2026-12-22, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
+Run on 2026-12-23, from this folder, with a limit of 15 minutes and 4 GB of memory on each run.
 The contributor's `checks.command`, `L4=l4 L4_MAIN=l4 ./check.sh`, runs one binary twice, so its "identical on main" compared a binary with itself.
 What was compared on review: `check.sh` with an unstable build as `L4` (`l4 --version` prints `dev`; the file is dated 18 December 2026) against main `1.7.119 (main, 48f25ea, 2026-12-20)` as `L4_MAIN`; and `check.sh` with an unmerged build of the next unstable as `L4` (`--version` prints `dev`) against the same main build.
-Both runs: **6 modules; 0 errors; 119 assertions satisfied (34 in `tr-5237-tests.l4`, 52 in `tr-5237-tests-review.l4`, 33 in `tr-5237-tests-readings.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
+Both runs: **6 modules; 0 errors; 123 assertions satisfied (34 in `tr-5237-tests.l4`, 56 in `tr-5237-tests-review.l4`, 33 in `tr-5237-tests-readings.l4`), 0 failed, 0 refused; every main column the same; check.sh exit 0.**
 No assertion is expected to fail.
 The counts do not see a different `#TRACE` outcome (there are no traces), and they compare counts, not which assertion passes.
 - Source references: `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-5237-tr.txt *.l4`: 87 src: lines, 10 runs, 8 locators, 0 problems (the script is the copy in `.claude/skills/encoding-a-subject/assets/`).
@@ -184,8 +200,8 @@ The counts do not see a different `#TRACE` outcome (there are no traces), and th
 ## Open questions for a Turkish lawyer
 
 - **Q1.** F1: does Article 31(4) reach a deaf-mute person through Article 33(1)?
-- **Q2.** F2: "altmışbeş yaşını bitirmiş": 65 or over, or older than 65? The contributor says that settled Yargıtay case law reads it as having completed 65 (17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; 7. CD E. 2022/4636, K. 2026/3772; decisions not read by us). Is there any reason to keep the reading "older than 65", and the answer that names both readings at exactly 65?
-- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding says yes by default, on the contributor's advice, citing the three Yargıtay decisions they name (17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674); decisions not read by us; one other decision, 2. CD E. 2023/8192, K. 2025/1630, is paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3), and is not read by us either; the answer names the reading (fork register F6).
+- **Q2.** F2: "altmışbeş yaşını bitirmiş": 65 or over, or older than 65? *Answered 2026-12-23 on the contributor's advice (decided by Claude, pending Meng's review; assumed, not ruled): having completed 65, so aged 65 or over; the decisions they cite are listed in fork F2 and are not read by us. A Turkish lawyer should confirm it.*
+- **Q3.** Does Article 33(1) also move the "under 18" limbs of Articles 50(3) and 51(1) for a deaf-mute person under 21? The encoding says yes by default, on the contributor's advice, citing the three Yargıtay decisions they name (17. CD, 16.04.2019, E. 2019/3946, K. 2019/5566; 13. CD E. 2015/5546, K. 2016/10119; 6. CD E. 2021/9660, K. 2021/7674); a fourth, 2. CD E. 2023/8192, K. 2025/1630, was first found paraphrased on a law-firm page (barandogan.av.tr, dated 2 February 2026) as applying the shift to Art. 50(3); the answer names the reading (fork register F6). *Where the decisions can be read: answered by the links in the contributor's comment on pull request #167, which also says what each of the four applied (fork F6, their account). We have not read any of the four, and the question of law stays for a Turkish lawyer.*
 - **Q4.** When the court does not apply the third paragraph (Article 31(4), first sentence), which provisions apply? The encoding answers that the ranges, the reduction and the caps of the third paragraph are not applied, and says nothing else; the text says only that the third paragraph "uygulanmayabilir".
 - **Q5.** How many days make a year, and how is a fraction of a year counted (Article 61(6), not deposited)? Also, Article 49(1) sets the minimum of a fixed-term sentence at one month "kanunda aksi belirtilmeyen hallerde", and Article 50(3) speaks of a sentence of "otuz gün ve daha az": which sentences of 30 days or less exist?
 - **Q6.** The second sentence of Article 31(4) (12 to 14-year-olds with responsibility) does not repeat the list of offences of the first sentence (intentional homicide, aggravated injury); the encoding applies the same list to it. Is that right?
@@ -204,7 +220,10 @@ Recorded, not edited: a deposit stays exactly as fetched.
 
 ## Changes made on review (2026-12-22)
 
-Each change is one commit on top of the contributor's commit; the old answer is what the contributor's encoding returned, the new is what it returns now.
+Each change is one commit on top of the contributor's commit; the old answer is what the contributor's encoding returned, the new is what it returned when the commit was made.
+Items 4, 7, 8, 10 and 11 describe the answer that named two readings of "altmışbeş yaşını bitirmiş" at exactly age 65; that answer was removed on 2026-12-23 (fork F2).
+Of the answers that these items call new, only item 4's (the two readings named in one answer) is no longer returned.
+The plain refusals that items 7 and 8 call new are still returned: only the answer that named two readings was removed from those two items.
 
 1. `do not let a fraction of a year slip past the 30-day rule of Article 50(3)`.
    Old: a first-time offender aged 40 given 0.08 years: "discretionary conversion to alternative sanction (Article 50(1))", while the same sentence as 29 days gave "mandatory conversion"; half a year at age 17: "mandatory conversion"; 1.5 years: "not eligible for Article 50 conversion".
@@ -303,8 +322,9 @@ We have not read the decisions they cite.
   Every caller of the two questions passes one more argument (see fork F6 and the changes below).
 - **Fork F2, point 3 of their comment on pull request #124, 2026-12-22: "altmışbeş yaşını bitirmiş".**
   They say that settled Yargıtay case law reads it as having completed 65, citing 17. CD E. 2015/2854, K. 2015/4177; 3. CD E. 2016/12204, K. 2017/5863; and 7. CD E. 2022/4636, K. 2026/3772, and that the two-reading answer at exactly 65 can be dropped; we have not read those decisions.
-  We changed nothing in the answers: our default already is "aged 65 or over".
-  Their source is recorded in fork F2, with the fact that we kept the other reading (decided by Claude 2026-12-22, pending Meng's review), and a question for them is added to Q2.
+  We changed nothing in the answers at the time: our default already was "aged 65 or over".
+  Their source is recorded in fork F2.
+  On 2026-12-23 we dropped the other reading and the answer that named both at exactly 65, after their reply on pull request #167 (below, and fork F2).
 - **Article 31(4), point 5 of their comment on pull request #124, 2026-12-22: only the reduction of Article 31(3) is withheld.**
   They say that withholding the Article 31(3) reduction does not remove juvenile status as a whole.
   We changed: the answer for a 15 to 17-year-old under a finding no longer says "adult criminal regime applies (or Art. 31(4) judicial exception invoked)".
@@ -316,10 +336,12 @@ We have not read the decisions they cite.
   They point out that the answer for a sentence over the ceiling said "age < 18 or >= 65", which leaves out a deaf-mute person under 21, to whom the three-year ceiling applies by default (fork F6).
   We changed: the text now ends "; for a deaf and mute person under 21, see Article 33(1))", in the rules, in the tests that quote it, and in the description of the age input of the Article 51 question; no verdict changed.
   They give these decisions on the portal of the Ministry of Justice, which we have not read.
+  They also say what each of the four decisions for Article 33(1) applied, and that only the first directly addresses the three-year suspension ceiling while all four support mandatory conversion under Article 50(3); fork F6 has their account, and we have not read the decisions.
   For Article 33(1): 17. CD E. 2019/3946, K. 2019/5566 (https://mevzuat.adalet.gov.tr/ictihat/521202700); 13. CD E. 2015/5546, K. 2016/10119 (https://mevzuat.adalet.gov.tr/ictihat/201869800); 6. CD E. 2021/9660, K. 2021/7674 (https://mevzuat.adalet.gov.tr/ictihat/658091100); 2. CD E. 2023/8192, K. 2025/1630 (https://mevzuat.adalet.gov.tr/ictihat/1146240500).
   For "altmışbeş yaşını bitirmiş": 17. CD E. 2015/2854, K. 2015/4177 (https://mevzuat.adalet.gov.tr/ictihat/178675200); 3. CD E. 2016/12204, K. 2017/5863 (https://mevzuat.adalet.gov.tr/ictihat/335635500); 7. CD E. 2022/4636, K. 2026/3772 (https://mevzuat.adalet.gov.tr/ictihat/1220808400); 3. CD E. 2020/6144, K. 2020/9088 (https://mevzuat.adalet.gov.tr/ictihat/608150900); 4. CD E. 2023/16541, K. 2024/801 (https://mevzuat.adalet.gov.tr/ictihat/996966500); 3. CD E. 2019/17857, K. 2020/2394 (https://mevzuat.adalet.gov.tr/ictihat/584313500).
   They see no reason to keep the reading "older than 65", or the answer that names both readings at exactly 65, and say that this can be done separately.
-  We have not changed that in this pull request: the default already is "aged 65 or over".
+  We did that in a follow-up on 2026-12-23 (decided by Claude 2026-12-23, pending Meng's review; assumed, not ruled): fork F2 has what it changed.
+  They also name three further decisions on the boundary itself and describe each; fork F2 lists them as theirs, and we have not read them.
 
 ## Before trusting this encoding
 

@@ -45,7 +45,8 @@ Name anything deliberately left out, and why.⟩
 ## Deliverables, all under `DEPOSIT`
 
 1. `.l4` modules with ASCII filenames. Decompose as you see fit, but put the shared nouns (the entities, their fields, the enumerations) in one module that the others import.
-   ⟨If the source language is not English, say which language the identifiers are in.⟩
+   Names are the law's own words, in its own language.
+   On top of them, a seat file for each seat, with that person's questions as `@export`s.
 2. A tests module that asserts, for each scenario, what the SOURCE says the answer is.
    ⟨Name any scenario set the tests must cover: worked examples printed in the source, a regulator's published examples, a table of cases.⟩
 3. `NOTES.md`: what is encoded, what is not, a **coverage table** (every provision in scope, with its disposition), a **fork register** (every ambiguity you met, the readings you saw, the one you took and why), and ⟨any answer table the reader will want — e.g. the fee for each service in each vintage, with the regulation cited per cell⟩.

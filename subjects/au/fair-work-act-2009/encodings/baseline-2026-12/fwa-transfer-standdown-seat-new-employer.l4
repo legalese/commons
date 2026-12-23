@@ -1,0 +1,82 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `fwa-transfer-standdown`
+
+-- Fair Work Act 2009 (Cth): transfer of business and stand down.
+--
+-- SEAT: the new employer: the buyer of a business, or the incoming contractor.
+--
+-- "Is this a transfer of business? Does the old employer's enterprise agreement or award come with the employees?"
+-- Every answer comes from fwa-transfer-standdown.l4; there is no law in this file.
+
+§ `The new employer's questions`
+
+DECLARE `Connection` IS ONE OF
+    `the new employer has assets the old employer used for the work`
+    `the old employer outsourced the work to the new employer`
+    `the new employer brought outsourced work back in-house`
+    `the new employer is an associated entity of the old`
+    `no connection`
+
+@export New employer's question: is there a transfer of business for this employee (s 311)?
+GIVEN `the day employment with the old employer ended` IS A DATE @desc The day the employee's employment with the old employer terminated
+      `the day employment with the new employer began` IS A DATE @desc The day the employee became employed by the new employer
+      `the same or substantially the same work` IS A BOOLEAN @desc Is the work for the new employer the same, or substantially the same, as for the old?
+      `the connection` IS A `Connection` @desc The connection between the employers, if any
+GIVETH A BOOLEAN
+DECIDE `is there a transfer of business` `the day employment with the old employer ended` `the day employment with the new employer began` `the same or substantially the same work` `the connection` IF
+    `there is a transfer of business from the old employer to the new employer` `this employee's move`
+    WHERE
+        `this employee's move` MEANS `Move to the new employer` WITH
+            `the day of the termination` IS `the day employment with the old employer ended`
+            `the day the employee becomes employed by the new employer` IS `the day employment with the new employer began`
+            `the work is the same` IS `the same or substantially the same work`
+            -- The question asks "the same, or substantially the same" at once, so this half adds nothing.
+            `the work is substantially the same` IS FALSE
+            `the connection` IS `the connection between us`
+        `the connection between us` MEANS `Connection between the employers` WITH
+            `transfer of assets from old employer to new employer` IS `the connection` EQUALS `the new employer has assets the old employer used for the work`
+            `old employer outsources work to new employer` IS `the connection` EQUALS `the old employer outsourced the work to the new employer`
+            `new employer ceases to outsource work to old employer` IS `the connection` EQUALS `the new employer brought outsourced work back in-house`
+            `new employer is associated entity of old employer` IS `the connection` EQUALS `the new employer is an associated entity of the old`
+
+@export New employer's question: by what day must the employee start with us for a transfer of business (s 311(1)(b))?
+GIVEN `the day employment with the old employer ended` IS A DATE @desc The day the employee's employment with the old employer terminated
+GIVETH A DATE
+`the last day to be employed by the new employer` `the day employment with the old employer ended` MEANS
+    `the last day within 3 months after the termination` `the day employment with the old employer ended`
+
+DECLARE `Instrument` IS ONE OF
+    `an approved enterprise agreement`
+    `a workplace determination`
+    `a modern award naming the old employer`
+    `an industry or occupational modern award`
+
+DECLARE `Instrument outcome` IS ONE OF
+    `does not transfer: there is no transfer of business`
+    `does not transfer under Part 2-8: it covers employers by industry or occupation, not by name`
+    `does not transfer: an FWC order says so`
+    `transfers: it covers the new employer and the transferring employee for the transferring work`
+
+@export New employer's question: does the old employer's instrument come with the transferring employee (ss 312, 313)?
+GIVEN `there is a transfer of business` IS A BOOLEAN @desc Is there a transfer of business (s 311) for this employee?
+      `the instrument` IS AN `Instrument` @desc The instrument that covered the old employer and the employee immediately before termination
+      `an FWC order that it does not transfer` IS A BOOLEAN @desc Has the FWC ordered under s 318 that it does not cover the new employer?
+GIVETH AN `Instrument outcome`
+`does the instrument transfer` `there is a transfer of business` `the instrument` `an FWC order that it does not transfer` MEANS
+    BRANCH
+        IF `the transferable instrument covers the new employer and the transferring employee in relation to the transferring work` `there is a transfer of business` `their instrument` TRUE `an FWC order that it does not transfer`
+            THEN `transfers: it covers the new employer and the transferring employee for the transferring work`
+        IF NOT `there is a transfer of business` THEN `does not transfer: there is no transfer of business`
+        IF NOT (`is a transferable instrument` `their instrument`) THEN `does not transfer under Part 2-8: it covers employers by industry or occupation, not by name`
+        OTHERWISE `does not transfer: an FWC order says so`
+    WHERE
+        -- TRUE above: the question is about the instrument that covered both of them just before the termination.
+        `their instrument` MEANS `Instrument that covered the old employer` WITH
+            `an enterprise agreement` IS `the instrument` EQUALS `an approved enterprise agreement`
+            `approved by the FWC` IS `the instrument` EQUALS `an approved enterprise agreement`
+            `a workplace determination` IS `the instrument` EQUALS `a workplace determination`
+            `a modern award that is expressed to cover one or more named employers` IS `the instrument` EQUALS `a modern award naming the old employer`
+            -- Not one of this question's choices (finding 5 in NOTES.md).
+            `a modern enterprise award that is expressed to cover one or more specified classes of employers` IS FALSE
+            `expressed to relate to one or more enterprises as described in paragraph 168A(2)(b)` IS FALSE
