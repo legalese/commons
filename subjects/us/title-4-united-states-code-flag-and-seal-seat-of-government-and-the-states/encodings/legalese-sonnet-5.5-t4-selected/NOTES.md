@@ -457,6 +457,7 @@ exit status 0
 ```
 
 **`proofs/prove.sh`** (`unstable-20261218-06ddf83`, z3 4.16.0), verbatim except that each long line is cut at 200 characters, keeping at the end of a proved line the tool's count of the points where the premises held:
+Run again on 2026-12-23 with an `l4` built from `unstable` at c25b9c9da5 (the commit of the prerelease `unstable-20261223-c25b9c9`; its `l4 --version` prints `dev`) and z3 4.16.0, `l4 prove` gives the same verdict at every line and the same `coverage:` line.
 
 ```
 l4: unstable-20261218-06ddf83 (unstable, 06ddf83, 2026-12-18)
@@ -513,7 +514,7 @@ Seventeen assertions: thirteen proved, four refuted, none unknown.
 So a proof that stops proving does not fail the script, and a prover that reads more needs no change to it; compare the lines with this table.
 No proved verdict is vacuous: each proved implication says at how many points the premises held (22 of 44 sample points for both halves of obligation 1; 22, 12 and 9 of 64 for the three of obligation 3; one point, which the solver found, for each of the six proved in obligation 4), and each premise of obligations 1, 3 and 4, run as `premise IMPLIES FALSE`, is refuted.
 Obligations 2 and 3 hold by construction as said above; obligations 1 and 4 do not.
-No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s, which `l4 prove` does not read, and the function that gives the end date also has `REFUSE` arms); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
+No obligation covers the end date where a limb has not happened or never will (those dates are `MAYBE DATE`s and the function that gives the end date has `REFUSE` arms; on `unstable-20261218-06ddf83` `l4 prove` read neither, and on `unstable` at c25b9c9da5 it reads both, so the reason no obligation covers it is that none was written, not a limit of the prover); it is tested over the combinations in `tests-mobile-sourcing.l4` ("A limb that has not happened yet is not a limb that never will").
 Obligations 1 and 2 are stated over functions that have no refusal and that build their dates with `DATE_FROM_DMY`, which needs no day number.
 The same properties are also tested in `tests-flag-stars.l4` (the effective date on both sides of 4 July and at the year's ends) and `tests-mobile-sourcing.l4` (the termination date in every order of the two dates).
 The `l4` of prerelease `unstable-20261218-cd9a20f` (l4-ide commit `cd9a20f80`, which added day-number support in legalese/l4-ide#1110) reads day numbers, `Date` and `YMD` too; an `l4` built from the source of that commit gives the verdicts and reasons recorded in this section, with z3 4.16.0.
