@@ -44,7 +44,8 @@ No HG1 grant or waiver was found for this encoding.
 ## 5. The 2021 amendments and the temporary relief (added 2026-12-22)
 
 `regcf-2021.l4` and `regcf-2021-tests.l4` extend `regcf.l4`.
-They import it and change nothing in it, in `regcf-wizard.l4` or in the eight goldens under `tests/`.
+They import it and change nothing in it, in `regcf-wizard.l4` or in the eight goldens of those two modules under `tests/`.
+Their own eight goldens, four for each, were made on 2026-12-24 by l4-ide's test harness on its `unstable` branch, where all 748 assertions of `regcf-2021-tests.l4` hold.
 Read `registers/2021-amendments-map.md` for the table of what changed (section, paragraph, effective date, release instruction, Federal Register page, the definition that encodes it) and `registers/2021-forks.md` for the readings taken.
 
 **Status, 2026-12-22: tested and reviewed by AI models; no lawyer has read it.**
@@ -121,7 +122,6 @@ Encoded:
 - The 2022 inflation release's effect on the $107,000 and $250,000 bounds of Rules 201(aa)(3) and 201(bb): not checked.
 - The text of the 2020 releases (85 FR 27116, 85 FR 54490): only the eCFR effective-date notes were read.
 - A word-by-word comparison of 2020 paragraph (z) with 2021 paragraph (aa): read as a renumbering (fork F-Z-RENUMBER).
-- Goldens for the two new modules: none, because they are produced by l4-ide's test harness, which is not run here.
 
 ### 5.3 How the law was read, and what that does and does not support
 
