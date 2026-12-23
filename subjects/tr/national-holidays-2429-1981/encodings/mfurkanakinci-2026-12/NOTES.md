@@ -338,6 +338,23 @@ The old answer is what the contributor's encoding returned, the new is what it r
 
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 
+**Their reply on pull request #173 (2026-12-22).**
+They agree with the readings taken in F1, F3 and F4, say that no answer needs to change, and have no objection to the pull request being merged; they also found no issue with the correction merged in pull request #156 (the invalid bridge claim moved to the first branch).
+We have not read the decisions, calendars or handbook they give, and nothing in the rules or the tests changed for this reply: this entry records what they say.
+F4 (two designations on one day): they read it as one holiday day with both designations kept, because Articles 1 and 2 of Law No. 2429 give neither designation priority and no extra or substitute holiday when two coincide.
+They say the public holiday calendars of the Presidency of Religious Affairs are consistent with that: 23 April 2023 (the third day of Ramazan Bayramı and National Sovereignty and Children's Day, two rows for the same Sunday and no extra holiday on Monday 24 April; https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=155), 19 May 2027 (the fourth day of Kurban Bayramı and 19 May; https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=159) and 1 May 2022 (Labour and Solidarity Day and the eve of Ramazan Bayramı in one entry of one day; https://vakithesaplama.diyanet.gov.tr/resmitatiller.php?yil=2022).
+Their rule for the holiday time on a date: two full-day designations, one full day; a full-day designation and a Bayram eve, one full day; a full Bayram day and 28 October, one full day; a Bayram eve and 28 October, one half-day from 13:00 (taking it that the Saturday bridge rule does not apply).
+Each designation keeps its own effects, so a Bayram on 29 October does not displace the closure of private workplaces in Article 2(D); and the length of a named holiday (1.5, 3.5 and 4.5 days) is kept apart from the holiday time on a date, and is not added where two overlap.
+They would not infer two additional daily wages under Article 47 of Law No. 4857 from two designations; that is a separate employment-law question outside this deposit.
+F1 (the Saturday after a Friday holiday): 9th Civil Chamber, 23 October 2003, E. 2003/17723, K. 2003/17653 (https://yargi.calismatoplum.org/genel-tatil-gunu-olan-cuma-gununden-sonraki-cumartesinin-tatil-gunu-sayilmamasi/ and https://yargi.calismatoplum.org/pdf/yargitay-kararlari-4965-0bc8412a.pdf, pp. 153-154).
+They say the Court held, on the pay claim before it, that the following Saturday could not be accepted as a general holiday; that the case concerned remuneration under a collective agreement and the former Labour Law No. 1475; and that it did not decide whether a private workplace must close.
+They say the same of the General Assembly of Civil Chambers, 16 May 2019, E. 2015/3352, K. 2019/569 (https://mevzuat.adalet.gov.tr/ictihat/520427300), which concerned absence from work on and around 19 May.
+So neither decision settles whether a private workplace must close on the bridge Saturday, and their conclusion, Reading B, rests on the wording and structure of Article 2(D): the first sentence addresses public offices and institutions, the fourth requires private workplaces to close on 29 October, and the third keeps the special legislation for bodies that must operate continuously.
+F3 (how the 3.5 and 4.5 days are counted): the calendars give Ramazan Bayramı as a half-day eve on 20 April 2023 and three full days, 21 to 23 April, and Kurban Bayramı as an eve on 27 June 2023 and four full days, 28 June to 1 July (https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=155).
+In 2024 Ramazan Bayramı began on the afternoon of Tuesday 9 April and its third and last full day was Friday 12 April, so Saturday 13 April is a date for which the caller supplies TRUE as the third input (https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=156).
+The Ministry of Labour and Social Security handbook "Dinlenme Hakkı ve Süreleri" (June 2026, pp. 3-4; https://www.csgb.gov.tr/Media/jqap5ja0/dinlenme-hakk%C4%B1-ve-s%C3%BCreleri_05_07_2026.pdf) gives the same durations and the 13:00 start, and treats the eves of the Bayrams and 28 October as half-days for holiday pay.
+They say that counting 84 or 108 elapsed hours from 13:00 would give an end different from the one in the calendars, which supports the calendar-day reading.
+
 ## Before trusting this encoding
 
 - **Source-extract note:** line 4 of `tr-2429-tr.txt` and the end of line 13 are extraction artefacts (see "Deposit artefacts"); the deposited file was preserved as fetched.
