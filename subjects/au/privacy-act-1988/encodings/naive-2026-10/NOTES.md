@@ -1,5 +1,15 @@
 # Privacy Act 1988 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`pa-privacy.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `pa-seat.l4` (the individual whose personal information is held: 8 questions, 5 `§` groups; its cases `pa-cases-seat.l4`); `pa-seat-organisation.l4` (the organisation that holds or uses personal information: 11 questions, 6 `§` groups; its cases `pa-cases-seat-organisation.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. The helper `the larger of` is arithmetic, not a rule of the Act, so it is not a question. Three figures that the Act itself writes (the small business turnover limit, the default floor, the days to complete an assessment) take no input, so they are not questions; the 3 assertions about them in the organisation seat cases name the law module definitions directly.
+
+| file | satisfied |
+|---|---|
+| `pa-cases-privacy.l4` | 50 |
+| `pa-cases-seat-organisation.l4` | 28 |
+| `pa-cases-seat.l4` | 22 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text, following the conventions of the
 finished naive encodings in `subjects/sg` (the `writing-l4-rules` skill was not
 available in this session). No pipeline, no coverage table, no independent test
