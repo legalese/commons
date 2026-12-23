@@ -8,11 +8,23 @@ pass, no human gate. Not for public use.
 Act No. 62, 2026; register id C2026C00355), as deposited at
 `../../registers/source-bundle/C2009A00028.txt`.
 
-**Checks:** one case file (`fwa-cases-employment.l4`), 55 assertions satisfied, 0 errors, 0 warnings.
+**Brought up to date on 23 December 2026** (version 0.2.0, [#184](https://github.com/legalese/commons/pull/184) is the model): the law module `fwa-employment.l4` is unchanged, byte for byte, and has no `@export`. New: the employee's seat file `fwa-employment-seat.l4`, which asks the law module's rules in the employee's words, and its cases `fwa-employment-cases-seat.l4`. Before, the encoding had no questions that a form could ask.
+
+**Checks:** `l4 run` on each file (the unstable build `l4-unstable-20261012-708c40f`; `check.sh` was not run, see "Before this is worth anything"):
+
+| file | satisfied | failed | refused | errors and warnings |
+|---|---|---|---|---|
+| `fwa-cases-employment.l4` (the law module, as before) | 55 | 0 | 0 | 0 |
+| `fwa-employment-cases-seat.l4` (the employee's questions) | 91 | 0 | 0 | 0 |
+| `fwa-employment-seat.l4`, `fwa-employment.l4` | none to run | | | 0 |
 
 ## Seat
 
-**The employee.** The rules decide their entitlement to flexible work, parental leave, holidays, notice, redundancy pay and unfair dismissal protection. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+**The employee.** The rules decide their entitlement to flexible work, parental leave, holidays, notice, redundancy pay and unfair dismissal protection. The author recorded no seat; this one was worked out from the rules on 23 December 2026. Its file is `fwa-employment-seat.l4`: 31 questions, each with an `@export` and a `@desc` worded for the employee, in seven `§` groups. The group on notice and redundancy pay applies only if the employer has ended the job, and the group on unfair dismissal only if the person has been dismissed.
+
+No other seat is encoded: the employer's side of this Act is in `baseline-2026-10` and `baseline-2026-12`.
+
+**Questions in the seat file.** The law module has no `@export`, so no question existed to keep. The seat file's questions take plain inputs. The law module's records `PlatformWorker` and `Termination` are built inside the seat file from those inputs; a field a question does not read gets a fixed placeholder (age for redundancy pay, and for notice the job, turnover, insolvency, headcount, apprentice and scheme fields), with a comment in the file. `Holiday` and `OrderTerm` are choices from lists in the law module and are asked as such. The figures the person states for themselves (the high income threshold, a higher small claims limit) are inputs, as in the law module: a minister's substitution would not change the Act's own figures here.
 
 ## Why this Act, and why scoped
 
@@ -203,6 +215,7 @@ The shortfall itself depends on the award's overtime rate, which is an input. As
 
 ## What would need doing before this is worth anything
 
+- Run `check.sh` with a main release of `l4` (build 121 or later). On 23 December 2026 only an unstable build was installed, so the seat file and its cases were run with `l4 run` alone, and `encoding.json`'s `target` is unchanged.
 - Deposit and encode the three awards (General Retail, Security Services, Cleaning
   Services): the scenario's k060, k061 and k087 answers live there, not in the Act.
 - Supply the regulated figures: the high income threshold, any prescribed small claims
