@@ -148,8 +148,8 @@ The figures the encoding applies, each with the words that fix it.
 - **Reading B (the default since 2026-12-22, decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137; decisions not read by us).** Where nobody asks the court to fix the rent, an agreed increase is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25% or the CPI change if that is lower (Temp. Art. 1, TR 70-72; Temp. Art. 2, TR 82-84).
   What licenses it: 344(1) and the Temporary Articles say that agreements on the rent of renewed periods are valid only up to the ceiling, and say that this also applies to leases longer than one year, and the words of neither name an exception for a lease past its fifth year; 344(3) speaks of what the judge fixes and does not say that an agreement made without the court loses the ceiling.
   The contributor's view (their comment on pull request #121, 2026-12-22): completing five years does not by itself lift the statutory cap on a contractual renewal rate; where no rent-determination suit is brought, the ceiling still caps the agreed increase; and for a question that asks whether an agreed increase is valid when no court case has been filed, this reading is the better default.
-  The decision they cite is numbered 2018.
-  Law No. 7161 replaced the producer price index with the CPI from 1 January 2019 (H 2, H 6), and the 25% of Temporary Arts. 1 and 2 applies from 11 June 2022; open question 1 asks whether the ceiling binds in the same way there.
+  The decision they cite is Yargıtay 3. HD E. 2017/6550 K. 2018/7137; their reply on pull request #170 gives its official text, which we have not read (see "Their reply on pull request #170 (2026-12-22)").
+  Law No. 7161 replaced the producer price index with the CPI from 1 January 2019 (H 2, H 6), and the 25% of Temporary Arts. 1 and 2 applies from 11 June 2022; open question 1 asks whether the ceiling binds in the same way there, and the contributor answers it in their reply on pull request #170 (see "Their reply on pull request #170 (2026-12-22)").
 - **Words that bear on both.** The second sentence of 344(3), *"Her beş yıldan sonraki kira yılında bu biçimde belirlenen kira bedeli, önceki fıkralarda yer alan ilkelere göre değiştirilebilir"* (TR 42-43): the rent so fixed may be changed under the principles of the earlier paragraphs.
   The contributor reads it so that the ceiling applies again in the years after a court fix (the contributor's test with 1 year since the last fix); it says nothing directly about the time after five years when no court has fixed the rent.
 - **Where the two readings give different answers.** For a rent not in foreign currency, at five years or more since the lease began or since the last court fix: Reading B (applied) gives the ceiling (the CPI figure, or 25 for a dwelling renewed from 11 June 2022 to 1 July 2024 when CPI is above 25) and says whether the agreed figure is above it; Reading A (named as the other) says only that the court fixes the rent and states no ceiling on an agreed figure.
@@ -162,7 +162,8 @@ The figures the encoding applies, each with the words that fix it.
   The change made the two texts change places and renamed the two fields that hold the ceiling and the verdict, from "on the other reading" to "on the reading applied".
   The inputs of the question are the same, so a call still works, but the answer is not the same: both texts changed, and the ceiling and the verdict now belong to the reading applied.
   A caller that reads the two fields by name gets an error; a caller that reads them by position (a `CONSIDER ... WHEN` pattern, as the two helpers in `tr-6098-tests-review.l4` do) gets the changed meaning with no error.
-- **Not settled.** The default follows the contributor's advice; the decisions that they cite under either reading were not read by us; whether a roofed workplace differs from a dwelling is open question 1.
+- **Not settled.** The default follows the contributor's advice; the decisions that they cite under either reading were not read by us; whether a roofed workplace differs from a dwelling is open question 1, which the contributor answers in their reply on pull request #170: the temporary 25% covered dwellings only, and a roofed workplace stays under the ordinary CPI ceiling.
+  The contributor found no published decision on the exact combination of a residential renewal after five years, no determination action and the temporary 25% ceiling, and would keep that qualification in these notes (see "Their reply on pull request #170 (2026-12-22)").
 - **Looked in for other forks.** Each deposited paragraph (the coverage table), a reading of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2 made from the deposit alone, and the contributor's tests.
   Two readings were found, F1 and F2.
   No other reading of the deposited text was found, apart from the point held (open question 4); the remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
@@ -314,6 +315,7 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Only the wording of the notes changed.
    Who wrote it: the contributor's own list, in the notes of their first commit (`303303fd6`), kept as written when the review wrote the notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 5).
+   Their reply on pull request #170 later gave the official pages for these decisions; we have not read them (see "Their reply on pull request #170 (2026-12-22)").
 
 6. **The coverage row for Law 7161 Art. 69 named only Art. 56 for limb (b).**
    Old: the row said that limb (b) puts Art. 56 in force from 1 January 2019.
@@ -350,6 +352,7 @@ We have not read the decisions or the provisions they give, and nothing in the r
 - **The five-year question (F1).**
   For a Turkish lira lease with an existing contractual increase clause, completing five years does not by itself release the clause from the statutory ceiling; if neither party seeks a judicial determination of the rent under Art. 344(3), the contractual increase stays within the ceiling that applies.
   The same holds for the two temporary residential provisions: Temporary Article 1 (Law No. 7409, Arts. 4 and 5; renewals from 11 June 2022 to 1 July 2023 inclusive) and Temporary Article 2 (Law No. 7456, Art. 23; renewals from 2 July 2023 to 1 July 2024 inclusive).
+  Their links: Law No. 7409, Arts. 4 and 5, in the Official Gazette (https://www.resmigazete.gov.tr/eskiler/2022/06/20220611-1.htm); Law No. 7456, Art. 23, in the Official Gazette (https://www.resmigazete.gov.tr/eskiler/2023/07/20230715-2.htm); and the text of Law No. 6098 for Art. 345 (https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf).
   They say both invalidate only the excess and keep the lower CPI figure where the twelve-month average CPI change is below 25%, and neither makes an exception for a lease that has completed five years.
   Their final sentences extend the ceiling to a judicial determination under Art. 344(2) and not to one under Art. 344(3); a court under Art. 344(3) weighs CPI, the condition of the property and comparable rents, and neither the ordinary CPI ceiling nor the temporary 25% ceiling limits it; Art. 345 says when the figure takes effect.
   For roofed workplaces the same distinction applies, but the temporary 25% provisions covered residential leases only.
@@ -364,6 +367,11 @@ We have not read the decisions or the provisions they give, and nothing in the r
   Their account of the reasoning: the statute limits the enforceable extent of the agreed increase, and the literature calls the result modified partial invalidity, the statutory maximum taking the place of the excessive rate by operation of law (Burak Özen, https://dergipark.org.tr/en/download/article-file/372918, pp. 2037-2038 and 2041).
 - **The corrections in #160.**
   They confirm the six, and add for the last that Law No. 7161, Arts. 56, 59 and 69(b) (https://resmigazete.gov.tr/eskiler/2019/01/20190118-1.htm) confirm the effective date of 1 January 2019, and that Art. 59 added a paragraph to Provisional Article 2 of Law No. 6217, which makes the CPI provision apply on renewal to the workplace leases covered by the earlier postponement as well as to other existing leases.
+  For the fifth correction (Decree No. 32 in these notes) they give the official pages.
+  Decision No. 32 was adopted by the Council of Ministers under Decision No. 89/14391 of 7 August 1989 (https://mevzuat.gov.tr/MevzuatMetin/20.5.8914391.pdf).
+  Presidential Decision No. 85 of 12 September 2018 added Art. 4(g) and Provisional Art. 8 (https://www.resmigazete.gov.tr/eskiler/2018/09/20180913-7.pdf).
+  Communiqué No. 2018-32/52 amended Art. 8 of Communiqué No. 2008-32/34 (https://resmigazete.gov.tr/eskiler/2018/11/20181116-8.htm).
+  We have not read these pages.
   They say that if the point held in open question 4 concerns merchant and legal-person tenants, Provisional Article 2 is probably the text to deposit; it is not deposited here.
 
 ## Open work pointed out by the contributor
@@ -420,9 +428,11 @@ The coverage table has one row for each.
 
 Questions about how the encoding is built, for someone who knows Turkish obligations law or maintains this encoding; the readings of the law are in the fork register.
 
-1. **Fork F1.** The default applies the reading that, once five years have passed, the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still binds an agreed increase when nobody asks the court, on the contributor's advice, citing a decision numbered 2018 that we have not read.
+1. **Fork F1.** The default applies the reading that, once five years have passed, the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still binds an agreed increase when nobody asks the court, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137, which we have not read.
    Does the ceiling bind in the same way for a dwelling renewed inside the 25% windows of 2022 to 2024?
    Is the answer different for a roofed workplace and for a dwelling?
+   Answered by the contributor in their reply on pull request #170 (2026-12-22): they agree that the ceiling binds in the same way for a dwelling renewed inside both 25% windows, and say that the temporary 25% covered residential leases only, so a roofed workplace stayed under the ordinary CPI ceiling during those windows.
+   They found no published decision on the exact combination; see "Their reply on pull request #170 (2026-12-22)".
 2. **Exactly five years.** The encoding treats a lease with exactly five years since the start as "beş yıldan sonra yenilenen" (344(3)): the rule is `AT LEAST 5` and the contributor's test asserts it; the contributor's notes do not discuss the edge.
 3. **Foreign-currency rent after five years.** The answer is the plain pointer to the court under 344(4); does the ceiling of 344(1) or the 25% bear on an agreed figure there, and in which currency would a CPI figure be entered?
 4. **A point held.** The review found a point about a tenant's status under a transitional law; it is not encoded and nothing about it is stated here, because its text is not in the deposit.
@@ -432,6 +442,8 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 6. **Fork F2.** When an agreed increase is above the ceiling of Art. 344(1) outside the Temporary Articles' windows, is only the excess void, or the whole agreement?
    The contributor holds that only the excess is void, citing Art. 27(2) and four decisions that we have not read.
    Which of those decisions states that where Art. 344(1) alone is the ground, outside the Temporary Articles' windows, and on what reasoning does the rent then rise to the ceiling and not fall to what the court fixes?
+   Answered by the contributor in their reply on pull request #170 (2026-12-22): they give 3rd Civil Chamber E. 2024/1083, K. 2025/1439, which states the rule, and E. 2017/4999, K. 2019/307, which applies it, as the direct authorities, and for the reasoning the account of modified partial invalidity in Özen, pp. 2037-2038 and 2041.
+   We have not read them; see "Their reply on pull request #170 (2026-12-22)".
 
 ## Before trusting this encoding
 
@@ -439,5 +451,6 @@ Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not 
 The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
 The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
 The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.
+Their reply on pull request #170 gives the official pages (see "Their reply on pull request #170 (2026-12-22)"), which we have not read.
 
 The contributor's note on renewals, kept: renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.
