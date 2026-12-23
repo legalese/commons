@@ -1,5 +1,15 @@
 # Long Service Leave Act 1976 (Tas) — baseline encoding, the employee's seat
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `taslsl-employee.l4` | `taslsl-employee-law.l4` | 24 |
+
+- **The 24 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 154 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18, the rulings on negatives of 2026-11-04 and 2026-11-05 (copied below), and the `writing-l4-rules` skill (with `references/regulative.md`).
@@ -25,6 +35,8 @@ The consolidated version **published 2025-01-22**, current on Tasmanian Legislat
 **Regulations.** None are deposited. The Act's numbers (weeks, years, fractions, the 20-penalty-unit fine) are all in the Act itself; the regulations only prescribe procedure (ss 13(2), 14(2), 15(1), (2)) and the form of the leave record (s 18). The penalty unit's dollar value is fixed outside this Act, so the maximum fine is given in penalty units.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `taslsl-cases.l4` 154 of 154: **154 of 154 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
