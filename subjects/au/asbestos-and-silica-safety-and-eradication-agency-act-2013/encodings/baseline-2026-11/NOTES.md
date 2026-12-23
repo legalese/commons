@@ -1,5 +1,15 @@
 # Asbestos and Silica Safety and Eradication Agency Act 2013 — baseline encoding, the seat of a person with an asbestos- or silica-related disease
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `asa-person.l4` | `asa-person-law.l4` | 16 |
+
+- **The 16 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 86 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the `writing-l4-rules` skill (regulative rules for the Agency's duty to report and publish, and for my permission to answer the CEO).
@@ -29,6 +39,8 @@ The compilation registered as **C2024C00186** (Compilation No. 4, compilation da
 Nothing else is brought in. No rules under s 48 are deposited (they would set Council allowances and default remuneration, which no question here computes). The Constitution's s 51(v) (s 14A(4)) is glossed, not read: "postal, telegraphic, telephonic, or other like services" is asked as a fact (post, telephone, email, an online form). The Public Governance, Performance and Accountability Act 2013 s 29 (disclosure of interests) and the Remuneration Tribunal Act 1973 s 7(11) are not read; the first is asked as a fact, the second answered `NOTHING`. Section 36 of the Acts Interpretation Act 1901 is applied to count s 14A(3)'s 14 days (the day of giving excluded); it is not deposited here.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `asa-cases-person.l4` 86 of 86: **86 of 86 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
