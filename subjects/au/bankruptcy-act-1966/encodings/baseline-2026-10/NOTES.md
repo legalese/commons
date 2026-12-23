@@ -1,5 +1,16 @@
 # Bankruptcy Act 1966 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `bda-bankruptcy.l4` | `bda-bankruptcy-law.l4` | 8 |
+| `bda-debt-agreements.l4` | `bda-debt-agreements-law.l4` | 28 |
+
+- **The 36 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 70 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
 individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No REFUSE. No pipeline, no coverage
 table, no independent test pass, no human gate. Not for public use as advice.
@@ -156,3 +167,7 @@ duration, release and income contribution liability are in.
 - The child support interaction in finding 4 checked against the Child Support (Registration and Collection) Act 1988.
 - Case law on "majority in value", "insolvent", s 185K and s 40(1)(ha).
 - An independent test pass and the human gates.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `bda-cases-bankruptcy.l4` 16 of 16, `bda-cases-debt-agreements.l4` 54 of 54: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
