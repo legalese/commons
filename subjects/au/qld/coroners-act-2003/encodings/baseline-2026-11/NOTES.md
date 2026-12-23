@@ -1,5 +1,19 @@
 # Coroners Act 2003 (Queensland) -- baseline encoding, the family of the person who died
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `coq-access.l4` | `coq-access-law.l4` | 3 |
+| `coq-body.l4` | `coq-body-law.l4` | 10 |
+| `coq-common.l4` | `coq-common-law.l4` | 1 |
+| `coq-deaths.l4` | `coq-deaths-law.l4` | 6 |
+| `coq-inquest.l4` | `coq-inquest-law.l4` | 11 |
+
+- **The 31 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 221 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its
@@ -43,6 +57,8 @@ date arithmetic.
   readings taken instead are forks F5-F7.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `coq-cases-access.l4` 26 of 26, `coq-cases-body.l4` 54 of 54, `coq-cases-deaths.l4` 78 of 78, `coq-cases-inquest.l4` 63 of 63: **221 of 221 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of the L4 VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), from this folder, `JL4_LIBRARY_PATH`
 unset, at most two at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read.
