@@ -1,0 +1,108 @@
+IMPORT prelude
+IMPORT `nha-patient`
+
+-- National Health Act 1953 (Cth), s 99G -- the 1 January indexation of the PBS charges and the general patient safety net,
+-- computed from the formulas recovered in ../../registers/source-bundle/C1953A00095.formulas.md, beside nha-patient.l4
+-- (unchanged, whose questions take the amounts in force as inputs).
+--
+-- Formulas (sidecar): s 99G(3) indexed amount = Current figure x Indexation factor; s 99G(4) indexation factor = Most recent
+-- index number / previous index number. From the text: s 99G(1) (the five amounts, indexed each 1 January on the September
+-- quarter, "rounding to the nearest multiple of 10 cents", a multiple of 5 cents "increased by 5 cents"); (1A) no indexation of the
+-- general patient charge on 1 January 2026; (1B) none of the general patient reduced charge and the concessional beneficiary
+-- charge on 1 January 2025 to 2029; (3) "current figure" (the amount, or the amount most recently substituted); (4) "where:" the
+-- most recent index number is the September quarter's before the indexation day, the previous index number that of the September
+-- quarter immediately before it; (5)-(7) to 3 decimal places, raised by 0.001 if the 4th place "is greater than 4", never below 1.
+--
+-- INPUTS: the CPI index numbers (the Australian Statistician's; not deposited) and the current figure the chain starts from. The
+-- published amounts in force are NOT used: REQ-0104 in ../../../requirements.jsonl, which asked for them, was declined because the
+-- Department's site (pbs.gov.au) allows personal use only; it is not reopened here. Whether the printed figures are themselves the
+-- current figures on some day is a question of the amending Acts' history, not answered here.
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file nha-indexation.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- SEAT: the patient, as in nha-patient.l4. Edition: as nha-patient.l4. BASELINE. See NOTES.md.
+
+§ `National Health Act 1953 -- the s 99G indexation of the PBS amounts`
+
+DECLARE `PBS amount` IS ONE OF
+    `the general patient charge`                         -- s 99G(1) item 1 (s 84(1))
+    `the general patient reduced charge`                 -- item 2
+    `the concessional beneficiary charge`                -- item 3
+    `the general patient safety net`                     -- item 4 (s 99F)
+    `the increased discounting upper Commonwealth price` -- item 5
+
+-- s 99G(1A), (1B): the freezes.
+GIVEN `which` IS A `PBS amount`, `year` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `is not indexed on 1 January of` `which` `year` IF
+    CONSIDER `which`
+    WHEN `the general patient charge`         THEN `year` EQUALS 2026
+    WHEN `the general patient reduced charge` THEN `year` AT LEAST 2025 AND `year` AT MOST 2029
+    WHEN `the concessional beneficiary charge` THEN `year` AT LEAST 2025 AND `year` AT MOST 2029
+    OTHERWISE FALSE
+
+GIVEN `most recent index number` IS A NUMBER
+      `previous index number` IS A NUMBER
+GIVETH A NUMBER
+`the PBS indexation factor` MEANS
+    IF `raised` LESS THAN 1 THEN 1 ELSE `raised`
+    WHERE
+        `ratio` MEANS `most recent index number` DIVIDED BY `previous index number`
+        `to 3 places` MEANS FLOOR (`ratio` TIMES 1000) DIVIDED BY 1000
+        `fourth place` MEANS FLOOR (`ratio` TIMES 10000) MINUS (FLOOR (`ratio` TIMES 1000) TIMES 10)
+        `raised` MEANS IF `fourth place` GREATER THAN 4 THEN `to 3 places` PLUS 0.001 ELSE `to 3 places`
+
+GIVEN `which` IS A `PBS amount`
+      `year` IS A NUMBER
+      `current figure` IS A NUMBER
+      `most recent index number` IS A NUMBER
+      `previous index number` IS A NUMBER
+GIVETH A NUMBER
+`what the PBS amount becomes on 1 January` MEANS
+    IF `is not indexed on 1 January of` `which` `year`
+    THEN `current figure`
+    ELSE FLOOR ((`current figure` TIMES `the PBS indexation factor` `most recent index number` `previous index number` TIMES 10) PLUS 0.5) DIVIDED BY 10
+
+
+GIVEN `xs` IS A LIST OF NUMBER
+      `n` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the index number at` MEANS
+    CONSIDER `xs`
+    WHEN EMPTY THEN NOTHING
+    WHEN `x` FOLLOWED BY `rest` THEN IF `n` AT MOST 0 THEN JUST `x` ELSE `the index number at` `rest` (`n` MINUS 1)
+
+-- Each 1 January from (start year + 1) to the year asked, in turn. The September index numbers are listed from the September
+-- quarter of (start year - 1), one a year: the 1 January of year Y uses items (Y - start year) and (Y - start year - 1).
+GIVEN `which` IS A `PBS amount`
+      `the known figure` IS A NUMBER
+      `start year` IS A NUMBER
+      `year` IS A NUMBER
+      `september index numbers` IS A LIST OF NUMBER
+GIVETH A MAYBE NUMBER
+`the PBS amount in force from 1 January` MEANS
+    BRANCH IF `year` LESS THAN `start year` THEN NOTHING
+           IF `year` EQUALS `start year` THEN JUST `the known figure`
+           OTHERWISE CONSIDER `the PBS amount in force from 1 January` `which` `the known figure` `start year` (`year` MINUS 1) `september index numbers`
+              WHEN NOTHING THEN NOTHING
+              WHEN JUST `before` THEN
+                  CONSIDER `the index number at` `september index numbers` (`year` MINUS `start year`)
+                  WHEN NOTHING THEN NOTHING
+                  WHEN JUST `recent` THEN
+                      CONSIDER `the index number at` `september index numbers` (`year` MINUS `start year` MINUS 1)
+                      WHEN NOTHING THEN NOTHING
+                      WHEN JUST `previous` THEN JUST (`what the PBS amount becomes on 1 January` `which` `year` `before` `recent` `previous`)
+
+-- s 99F: the concessional beneficiary safety net is 36 times the concessional beneficiary charge, so it follows the charge.
+GIVEN `the known charge` IS A NUMBER
+      `start year` IS A NUMBER
+      `year` IS A NUMBER
+      `september index numbers` IS A LIST OF NUMBER
+GIVETH A MAYBE NUMBER
+`the concessional safety net from 1 January` MEANS
+    CONSIDER `the PBS amount in force from 1 January` `the concessional beneficiary charge` `the known charge` `start year` `year` `september index numbers`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST `charge` THEN JUST (`charge` TIMES 36)
