@@ -168,6 +168,7 @@ The branch is the input `branch`; the first insured date decides whether the per
 | T7 | Temporary Article 9, fifth paragraph, item (a) | Article 4(1)(a), first insured before the commencement | continuous work in the underground workplaces of the listed mines for 20 years (fork F16) and 5,000 days of premiums in that work; no age | `eligible under Temporary Article 9, fifth paragraph, item (a)` (years, days) |
 
 The order in the rules is: invalid input, procedural bars and the plain grants of the ordinary assessment come first and are not displaced (a plain grant of paragraph 2 or 3, of Temporary Article 9, first paragraph, and so on); then the routes; then the answer the encoding gave before.
+An ordinary grant that names a reading of F1 or F2 is not kept ahead of a route: a route that grants is tried first, so that a person with a grant on every reading gets the plain grant of the route and no fork is announced (R5).
 The routes are computed on each reading of F10, then of F15 and F16, one inside the other, and an answer names a reading only where the verdicts differ (R5).
 
 **T1.**
@@ -615,6 +616,7 @@ Paragraph 6 of Article 28 has no first-work date, so on its words an earlier ent
   Decided by Claude 2026-12-23, pending Meng's review.
   The contributor's comment on pull request #128 asks that the yes or no be dropped and paragraphs 2 and 3 tested against 2008-05-01; the input is kept.
 - **R5 — the answers of F1 and F2 name the readings only where they differ.** A constructor that announced a fork where both readings give "eligible" would tell the person something that is not so. Decided by Claude 2026-12-22, pending Meng's review.
+  This includes the case where a route of the temporary articles grants whatever the reading of F1 or F2: the route is tried before an answer that names F1 or F2 is kept (2026-12-23: a woman of 61 first insured in 2008 with a loss of 55%, 16 years and 3,700 days has the grant of item (d) on every reading, and the answer is that grant and not "not yet eligible on the other reading").
 - **R6 — a person first insured from 2008-05-01 on is answered on the transitional rules where the facts reported could bring one of them in.**
   The contributor's comment on pull request #181 says that Temporary Article 7, ninth paragraph, extends only paragraphs 2 and 3 of Article 28, and not the whole article, so that a person first insured under an earlier law between May and September 2008 who is sent through the whole of Article 28 loses the qualification of F8 and gets wrong outcomes where transitional rules govern.
   It gives four cases, each with the rule it says governs (Temporary Article 6(7)(d) as amended by Law No. 7538, Temporary Articles 10(1), 9(5)(a) and 4); all four were read on the official page on 2026-12-23 (section "Routes of the temporary articles"), and each has a route (T1, T5, T7, T6).
