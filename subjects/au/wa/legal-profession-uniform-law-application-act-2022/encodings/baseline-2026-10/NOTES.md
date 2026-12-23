@@ -1,5 +1,17 @@
 # Legal Profession Uniform Law Application Act 2022 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `lpula-costs.l4` | `lpula-costs-law.l4` | 15 |
+| `lpula-practice.l4` | `lpula-practice-law.l4` | 27 |
+| `lpula-qa.l4` | `lpula-qa-law.l4` | 53 |
+
+- **The 95 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 332 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the law is applied, with the design defaults
 ruled on 2026-10-18. No REFUSE: a case the encoding does not cover returns a value that says
@@ -316,3 +328,7 @@ For the lawyer's costs questions the admission input comes second and the costs 
 - 108 are worked by hand from the text, for both roles, on Daniel's d023, d031 and d038 and the baseline's fixtures (copied into the case file, since a case file cannot be imported without running its assertions).
 
 Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset: `lpula-qa.l4`, `lpula-qa-cases.l4`, and the baseline's four files (46 and 24 cases, unchanged) give 0 errors and 0 warnings; `l4 check lpula-qa.l4` succeeds. A script listed every `@export` of `lpula-qa.l4` with its inputs and checked that `my role` is first in all 53, that each of the three situation inputs has one name, type and `@desc` wherever it is taken, and that no input is DEONTIC or EVENT. A negative control (a wrong excess in two cases, and a client's "no agreement" case given a conditional agreement with its inputs still ASSUMEd) gave 3 failures out of 262.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `lpula-cases-costs.l4` 24 of 24, `lpula-cases-practice.l4` 46 of 46, `lpula-qa-cases.l4` 262 of 262: **332 of 332 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
