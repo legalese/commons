@@ -64,7 +64,7 @@ Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and 
 | 28(5)(b) | 39-40 | encoded | 40% to 49%: 18 years insured and 4,680 days. Kept for a person first insured before this Law, with the reading named (F8). |
 | 28(5), closing words | 41-42 | encoded | The age conditions of paragraph 2(a) are not required on these two routes. |
 | 28(5), last sentence | 42-43 | out-of-scope | Control examination under Article 94, which is not deposited; no output depends on it. |
-| 28(6) | 44-46 | encoded | 20 years in underground mining work: the age of paragraph 2 is 50. The text changes the age only, so the days of paragraph 2 are still needed (the contributor's reading, which is kept). It changes paragraph 2's age, so it reaches the people paragraph 2 reaches (R3). |
+| 28(6) | 44-46 | encoded | 20 years in underground mining work: the age of paragraph 2 is 50. The text changes the age only, so the days of paragraph 2 are still needed (the contributor's reading, which is kept). It changes paragraph 2's age, so it reaches the people paragraph 2 reaches (R3). The contributor's comment on pull request #128 says that the test is when the person first began underground work: Article 28(6) covers those who began after the start of October 2008, and Temporary Article 9 has separate rules for earlier miners. The encoding asks only for the years of underground work and no start date, so it cannot tell the two groups apart; Temporary Article 9 has not been read here (question 5a). |
 | 28(7) | 47-48 | encoded | Age 55 completed (the age attained; the credit of paragraph 8 does not lower it, F7) and a finding of premature ageing, with "the other conditions except age". Forks F1 and F7: the answer names the reading. Kept for a person first insured before this Law, with the reading named (F8). |
 | 28(8) | 49-53 | encoded | For the woman with a severely disabled child needing constant care: a quarter of the premium days after entry into force is added to the days and taken off the age limits. Forks F3, F4, F7. |
 | 28(9) | 54-59 | encoded | The written claim after leaving work (4(1)(a)), after declaring whether activity stops (4(1)(b)), or after approval for retirement (4(1)(c)). One yes or no input stands for all three. |
@@ -86,7 +86,7 @@ Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and 
 | header | 1 | inert | Law No. 7438: acceptance 1/3/2023, Official Gazette 3/3/2023 No. 32121. |
 | Article 1, enacting words | 2 | inert | Adds a temporary article to Law No. 5510. |
 | Article 1, Temporary Article 95 as inserted, first paragraph | 3 | inert | The same words as lines 70-77 of the main file, once the inserted heading "GEÇİCİ MADDE 95-" is left out (compared by script, 2026-12-22); the row for 95(1) above carries them. |
-| Article 1, Temporary Article 95 as inserted, second paragraph | 4 | out-of-scope | A relief of the employer's share of the social-security support premium, paid by the Treasury, for people who start work again within 30 days. It is the only other paragraph deposited, so the repeal note at line 78 of the main file presumably means it; the deposit does not say so. Repealed, so not encoded. |
+| Article 1, Temporary Article 95 as inserted, second paragraph | 4 | out-of-scope | A relief of the employer's share of the social-security support premium, paid by the Treasury, for people who start work again within 30 days. It is the only other paragraph deposited, so the repeal note at line 78 of the main file presumably means it; the deposit does not say so. Repealed, so not encoded. The contributor's comment on pull request #128 says that the repeal is Article 30 of Law No. 7524 (the number in the note at line 78), in force on 1 September 2024 under Article 60(1)(b) of that Law, which was published on 2 August 2024; that the repealed paragraph concerned an employer premium subsidy; and that the age waiver of the first paragraph is not affected. We have not read Law No. 7524; the statement fits the presumption above. |
 | Article 3 | 6 | encoded | "Bu Kanun yayımı tarihinde yürürlüğe girer": in force on publication, which with line 1 gives the date constant 2023-03-03 (`Law 7438 EYT effective date`, whose `@ref` quotes lines 1 and 6 of this file). |
 
 ## Answer table
@@ -147,6 +147,8 @@ Its opening and its item (b) read:
 
 As this review reads it (not a lawyer's translation): for those to be given a pension as insured within Article 4(1)(a), the 5,400-day period of the third paragraph of Article 28 applies as 4,600 days to those counted as insured between 30/4/2008 and 31/12/2008, and, to those counted as insured from 1/1/2009, as 4,600 days with 100 days added at the start of each calendar year, not above 5,400.
 The paragraph goes on with items (c) to (e), which the checker did not quote and which, by its account, do the same for the 3,960-, 4,320- and 4,680-day periods of the fourth and fifth paragraphs of Article 28; the encoding applies none of them.
+The contributor's comment on pull request #128 says what items (c) to (e) give a person first insured under Article 4(1)(a) from October 2008: a graduated schedule that starts at 3,700 days for Article 28(4), 3,700 days for 28(5)(a) and 4,100 days for 28(5)(b), and rises by 100 days each year to the ordinary figures.
+We have not read items (c) to (e); the comment says that without them the answers can be wrong in both directions.
 
 What the page prints, and what it does not:
 
@@ -155,6 +157,10 @@ What the page prints, and what it does not:
 - **Arithmetic, not printed:** 100 days added at the start of each calendar year from 2009 reach 5,300 at the start of 2015 and 5,400 at the start of 2016, if the first addition is at 1 January 2009.
   The page does not say whether the first addition is at 1 January 2009.
   The end date 2015-12-31 and the figure 5,300 of the contributor's notice are this arithmetic, and so is the upper edge of the encoding's range, 5,399 days ("less than 5,400").
+- **The contributor's statement about the circular's table (the circular has not been read here).**
+  The contributor's comment on pull request #128 says that the table in Circular 2018/38 of the Social Security Institution prints the schedule: 4,600 days for 1 May to 31 December 2008, 4,700 for 2009, then 100 more each year up to 5,300 for 2015, and 5,400 from 2016.
+  It adds that the end date 2015-12-31 and the figure 5,300 are therefore published by the Institution as well as derivable by arithmetic.
+  So there are two statements, and this review has checked only the first: the figures are arithmetic from the Law's page (the bullet above), and the contributor says that the circular's table prints them.
 
 ### (c) Other provisions that touch the age, days or premium conditions of Article 28
 
@@ -171,6 +177,8 @@ The checker split the page into its 115 temporary articles and searched them for
 - **Temporary Article 2** (the paragraph marked 7538/12): for those who ask for a pension under the fifth paragraph of Article 28, the pension rate for service before the Law is set with the repealed Article 61(4) of Law 506 taken into account.
   It states no age, days or premium condition.
 - **Temporary Article 4** (marked 5754/68, and the paragraph marked 7517/41): for persons who were under Law 5434 and now fall within Article 4(1)(c), an old-age pension on at least 5,400 days (with a health-board report of at least 40% disability from before starting work); and a pension "yaş şartı aranmaksızın" (with no age condition) on 25 service years for those retired for lack of a post.
+  The contributor's comment on pull request #128 says that the paragraph of Temporary Article 4 that it cites for the 5,400 days with at least 40% disability before entry into service is the seventh paragraph in the current consolidated text, and that the implementing regulation still cites it as the sixth, its number before Law No. 7517 inserted a paragraph in 2024.
+  We have not counted the paragraphs on the page or read the regulation; this is their statement.
 - **Temporary Article 103** (marked 7517/42): refers to Temporary Articles 4 and 95; it concerns only the retirement bonus ("emekli ikramiyesi") and sets no age or days condition.
 
 The checker did not read the other temporary articles in full, and did not read the supplementary (Ek) articles.
@@ -245,12 +253,18 @@ Text: "bu Kanunun yürürlüğe girdiği tarihten sonra geçen prim ödeme gün 
 Reading A (the contributor's, the default): only the days after entry into force and while the child needed constant care.
 Reading B: every premium day after entry into force; the words name no condition on the child for the days.
 The caller supplies the days, so the readings differ in what is typed; the description of the input says so.
+The contributor's comment on pull request #128 says that section 2.2.4 of Circular 2018/38 confirms Reading A as the default: days count from the date fixed by the Health Board of the Social Security Institution, and only after the Law's commencement.
+It adds, citing the Institution's public guidance, that if the child dies or the need for care ends, the days up to that point still count.
+We have not read the circular or the guidance; the default and the readings are unchanged.
+The comment also says that the description of the input should not suggest that the need for care must still exist on the claim date; that was not changed (question 5a).
 
 **F5 — Temporary Article 95: a claim on the day of entry into force (recorded, not changed).**
 Text: "Bu maddenin yürürlük tarihinden sonra aylık bağlanması için talepte bulunanlardan" (line 70): those who claim after the article's entry into force date.
 Reading A (the contributor's, the default, tested by the contributor): a claim on 2023-03-03 itself is covered.
 Reading B: "sonra" is after; a claim on 2023-03-03 is not, and the first covered day is 2023-03-04.
 They differ for one day only.
+The contributor's comment on pull request #128 says that Circular 2023/13 treats a claim made on 3 March 2023 as covered, which confirms Reading A as the default.
+We have not read the circular; the default and the readings are unchanged.
 
 **F6 — Temporary Article 95: the 1999-09-08 line (recorded, not changed).**
 The encoding answers "ineligible" for a person first insured after 1999-09-08 even when the caller says the four earlier provisions cover them, and its reason says "outside the pre-Law 4447 transitional provisions listed in Temporary Article 95".
@@ -258,6 +272,8 @@ No deposited text gives that date or names Law No. 4447: neither deposited file 
 Reading A (the contributor's, the default): the cut-off is exact.
 Reading B: no date test; the caller's answer about the four earlier provisions and their other conditions decides, because those provisions are what the article names (lines 71-74).
 The earlier provisions are not deposited, so neither reading can be checked here.
+The contributor's comment on pull request #128 says that Circular 2023/13 treats 8 September 1999 as included for first insurance, which confirms the default.
+We have not read the circular; the default and the readings are unchanged.
 
 **F7 — Article 28(8): which age limits the credit comes off (the answer names the reading for the 55 of paragraph 7).**
 Text: "emeklilik yaş hadlerinden de indirilir" (line 53): the plural, "the retirement age limits"; Article 28(7) gives the pension to those "55 yaşını dolduran" (who have completed 55) and found prematurely aged (lines 47-48).
@@ -322,6 +338,7 @@ The same comment adds that the next page of the circular exempts from refusal a 
   The deposit also gives the day the Law was accepted, 2006-05-31 (line 2), and nobody can have been first insured under a Law before it was accepted: TRUE with an earlier first insured date is refused as invalid input, and from that day on the caller's TRUE is taken as it is.
   That is a lower bound, not the date from which the Law applies, so the seat still accepts a TRUE with a date between the acceptance and 2008-05-01.
   The contributor's comment on pull request #128 asks that the yes or no be dropped and paragraphs 2 and 3 tested against 2008-05-01; the input is kept, so that no caller's call has to change, and consulted only for a date before 2008-05-01.
+  Keeping the input is our choice (assumed, not ruled), and we ask the contributor about it in question 5a.
   Decided by Claude 2026-12-22, changed 2026-12-23, pending Meng's review.
 - **R5 — the answers of F1 and F2 name the readings only where they differ.** A constructor that announced a fork where both readings give "eligible" would tell the person something that is not so. Decided by Claude 2026-12-22, pending Meng's review.
 
@@ -527,6 +544,12 @@ Each entry gives the subject of its commit.
    The article is not in the deposit: the rule has an `@ref` to it and no `src:` locator, as the notice of Temporary Article 6 does.
    The texts that the contributor's comment names for the commencement (Article 108) and for the neighbouring rules (Temporary Articles 4, 6, 9 and 10) were not read in full, and nothing was added to `../../registers/`.
 
+35. *The notes record the other statements of the contributor's comment as theirs, and say why each was not taken up.*
+   Commit subject: `tr/social-security-5510-2006: NOTES records the other statements of the contributor's comment on pull request #128 as theirs (30 April 2008, the circular's table, F4 to F6, Temporary Articles 4 and 6, mining, Law No. 7524) and says why each was not taken up`.
+   Old: question 4 left the first day to the contributor and said that the end date and 5,300 were arithmetic and not printed; question 5a gave one reason for all the points; the notes did not carry the statements on F4 to F6, the paragraph number of Temporary Article 4, items (c) to (e) of Temporary Article 6, mining or Law No. 7524.
+   New: each statement is recorded as the contributor's, with the sentence that the circular or law has not been read here; question 4 marks the first day as answered by them and says that the figures are arithmetic from the Law's page and, on their statement, printed in the circular; question 5a gives a reason for each point, the three F8 examples with their measured answers, and two choices of ours (R2, R4) put to the contributor as questions.
+   No rule, test, answer, seat or assertion count changed.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -564,26 +587,66 @@ For a Turkish social-security lawyer, in rough order of weight.
    For an Article 4(1)(a) insured first insured between 2008-05-01 and 2015-12-31 with 4,600 to 5,399 days, the encoding answers with a notice that names Temporary Article 6, seventh paragraph, item (b), says what the official page prints for it and says that the encoding does not decide the person's eligibility (the section "What the official page shows", part (b)).
    The notice, its cohort and its range of days are the contributor's; on review the words of the notice were changed to the page's words, and the dates and the range were not.
    Three points are for the contributor and for a Turkish lawyer.
-   - **The first day: 30 April 2008.**
+   - **The first day: 30 April 2008 (answered by the contributor's comment on pull request #128; the circular has not been read here).**
      Temporary Article 7 says "30/4/2008 tarihinden sonra" (after 30/4/2008), which does not include 30 April itself.
      Item (b)(1) says "30/4/2008 tarihi ile 31/12/2008 tarihleri arasında sigortalı sayılanlar" (counted as insured between 30/4/2008 and 31/12/2008), and its words do not say whether 30/4/2008 and 31/12/2008 are themselves included.
      The encoding's cohort starts on 2008-05-01, the first day after 30/4/2008: that is the same day as Temporary Article 7's, and it is the same day as item (b)(1)'s only if item (b)(1) leaves 30 April out.
      For a person first insured on 30 April 2008 itself the encoding gives the ordinary Article 28 answer and no notice, the same answer as for a person first insured on 29 April 2008 and the same as before the words of the notice were changed (measured 2026-12-22 on main 1.7.119: a woman born 1974-01-01, first insured 2008-04-30, 5,000 days, on a claim date of 2035-06-01 is "not yet eligible under Article 28" with the limits 58, 7200 and 61).
-     So item (b)(1) may reach that one day, and then that person should have had the notice; whether it does is an open question for the contributor (who gives the two dates of the cohort and no reason for them) and for a Turkish lawyer.
+     So item (b)(1) may reach that one day, and then that person should have had the notice; whether it does is an open question for the contributor (who gave the two dates of the cohort and, at the time, no reason for them; their comment on pull request #128 gives one, below) and for a Turkish lawyer.
      The rule was not changed: decided by Claude 2026-12-22, pending Meng's review.
+     The contributor's comment on pull request #128 answers this half: it says that sections 2.1.2 and 2.1.3 of Circular 2018/38 place 30 April 2008 in the earlier regime and start the new one on 1 May, and that the statute prints 30 April 2008 in both Temporary Article 6 and Temporary Article 9.
+     We have not read the circular, so this is their statement and not something checked here.
+     The encoding's rule already starts the cohort on 1 May 2008, so it was not changed.
    - **The last day, the figure 5,300 and the range of days.**
-     The page prints neither 2015-12-31 nor 5,300 nor 5,399.
+     The Law's page prints neither 2015-12-31 nor 5,300 nor 5,399.
      The end date and 5,300 are the arithmetic of 100 days added at the start of each calendar year, which reaches 5,300 at the start of 2015 and 5,400 at the start of 2016 only if the first addition is at 1 January 2009, and the page does not say that it is.
      The range of days, 4,600 to 5,399, and the last day were kept as the contributor's.
+     The contributor's comment on pull request #128 says that the table in Circular 2018/38 prints 4,600 days for 1 May to 31 December 2008, 4,700 for 2009, then 100 more each year up to 5,300 for 2015, and 5,400 from 2016 (part (b)).
+     We have not read the circular, so both statements stand: the figures are arithmetic from the Law's page, and the contributor says that the circular prints them.
    - **The other three figures.**
      Items (c) to (e) of the same paragraph do the same, by the checker's account, for the 3,960-, 4,320- and 4,680-day periods of Article 28(4) and (5); the checker did not quote them, and the encoding gives no notice and applies none of them for those routes.
+     The contributor's comment on pull request #128 gives their starting figures for people first insured under Article 4(1)(a) from October 2008: 3,700 days for Article 28(4), 3,700 for 28(5)(a) and 4,100 for 28(5)(b), rising by 100 days each year to the ordinary figures (part (b)); we have not read them.
    Only item (b) of the seventh paragraph is quoted here; the other paragraphs and items of Temporary Article 6 are not quoted, and what stays held is in question 1.
 5a. **The other points of the contributor's comment on pull request #128, not taken up here.**
-   The comment also says: that the circular supports the default of F2 for Article 4(1)(a) entrants and leaves it open for 4(1)(b) and (c), and that the name of the input `reduced 5400-day completion date` should not fix the number of days; that the description of the care-days input should not suggest that the need for care must continue on the claim date (F4); a table of what paragraphs 4, 5 and 7 give each category of person first insured before October 2008 (F8), with three of the encoding's answers that it says are wrong in both directions, for which it suggests "not decided" until they are encoded; a certified band in place of a percentage for the work-capacity loss (question 8); and, for Temporary Article 95, that a Law No. 5434 participant who petitioned on 1 March 2023 and was released from service on 16 March 2023 should be tested on the date of release, and that the input should ask for the legally effective start of insurance.
-   For the F8 table the encoding gives, on 2026-12-23, the answers that the comment lists as current (a 4(1)(a) entrant of 1 October 2008 with 17 years and 3,700 days and a qualifying disability before entry: "not yet eligible"; the same with a work-capacity loss of 55%: "not yet eligible"; a Law No. 5434 participant with a loss of 55%, 17 years and 4,320 days: the grant of paragraph 5(a) that may not reach a person first insured before this Law); whether the rules the comment gives for them are right has not been checked against Temporary Articles 4, 6 and 10 and the circulars.
-   For Temporary Article 95 the encoding answers "ineligible" for a claim date of 2023-03-01 (the petition) and "eligible" for 2023-03-16 (the release), so the date entered decides; the seat does not ask for the date of release.
-   None of these was changed.
+   The comment says the following, and none of it was changed in this pull request.
+   For each point the reason is that we have not read what the comment cites for it, so we do not know whether it is right, and we ask the contributor whether to make the change.
+   - **F2, and the name of the input `reduced 5400-day completion date`.**
+     The comment says that Circular 2018/38 supports the default of F2 for Article 4(1)(a) entrants and leaves it open for 4(1)(b) and (c), and that the name of the input should not fix the number of days.
+     Not changed: the circular has not been read, and we ask whether to rename the input.
+   - **F4, the description of the care-days input.**
+     The comment says that the description should not suggest that the need for care must still exist on the claim date.
+     Not changed: section 2.2.4 of the circular and the Institution's guidance have not been read, and we ask whether to change the description.
+   - **F8, the table for people first insured before October 2008, and "not decided".**
+     The comment gives a table of what paragraphs 4, 5 and 7 give each category of person first insured before October 2008, and three examples whose current answers, it says, are wrong in both directions.
+     Not changed: the sources the comment cites for the table (Temporary Articles 4, 6 and 10, Articles 14 and 15 of Law No. 7538, Circular 2025/4 and section 2.2.1 of the consolidated circular) have not been read here, so the rules in the table have not been checked against them.
+     The comment suggests that "not decided" would be the safer answer for these groups until the rules are encoded.
+     That change was not made in this pull request, and we ask the contributor whether to make it.
+     Their three examples are answered as they were answered before this pull request when the caller says TRUE to `first insured under this Law` (measured on 2026-12-23 on main 1.7.119 and on the three builds with this branch's files, for a woman born on 1 January 1980 whose claim date is 1 June 2035):
+     - a person under Article 4(1)(a) first insured on 1 October 2008, with 17 years, 3,700 days and a qualifying disability from before entry: "not yet eligible under Article 28", with the limits 58, 7,200 and 61;
+     - the same person with a loss of work capacity of 55% instead: "not yet eligible under Article 28", with the same limits;
+     - a Law No. 5434 participant under Article 4(1)(c), first insured on 1 January 1990 (the comment gives no date), with a loss of 55%, 17 years and 4,320 days: the grant of paragraph 5(a) that may not reach a person first insured before this Law, which is the answer "eligible under a paragraph of Article 28 that may not reach a person first insured before this Law".
+     With FALSE the first two were "not decided" until change 34; they are now "not yet eligible" with TRUE and with FALSE.
+     The third does not depend on the input.
+   - **A certified band for the loss of work capacity (question 8).**
+     The comment says that Article 4 of the Regulation on the Determination of Invalidity and Loss of Work Capacity defines the 40-49% and 50-59% bands as "mild" and "moderate" loss, and that it would ask for the certified band, or flag a value such as 49.5 or 59.5 for checking and not answer "not yet eligible".
+     Not changed: the Regulation has not been read here, and we ask whether to change the input.
+   - **Mining: when the person first began underground work.**
+     The comment says that the test is when the person first began underground work: Article 28(6) covers those who began after the start of October 2008, and Temporary Article 9 has separate rules for earlier miners.
+     The encoding asks only for the years of underground work and no start date, so it cannot tell the two groups apart.
+     Not changed: Temporary Article 9 has not been read here, and we ask whether to add a start date.
+   - **Temporary Article 95: the date of release, and the start of insurance.**
+     The comment says that in Example 2 of Circular 2023/13 a Law No. 5434 participant who petitioned on 1 March 2023 and was released from service on 16 March 2023 receives the pension without an age condition, so that for this group the date of release should be tested; and that the input should ask for the legally effective start of insurance, because some purchases of service move the start back and others do not (purchased military service does not, for a Law No. 5434 participant).
+     The encoding answers "ineligible" for a claim date of 2023-03-01 (the petition) and "eligible" for 2023-03-16 (the release), so the date entered decides; the seat does not ask for the date of release.
+     Not changed: the circular has not been read, and we ask whether to change the inputs.
+   - **Points recorded where they belong.**
+     The comment's statements on the numbering of the paragraph of Temporary Article 4, on items (c) to (e) of Temporary Article 6, seventh paragraph, on the repeal of the second paragraph of Temporary Article 95 by Law No. 7524, and on the circulars' confirmation of F4, F5 and F6 are recorded as the contributor's in part (b), part (c), the coverage table and the fork register; they change no answer.
+   - **Two choices of ours, put to the contributor.**
+     A difference of exactly 30 days between the date of birth and the claim date (born on the 1st, claim date the 31st) is counted as 29 (R2): assumed, not ruled.
+     We ask: does the circular say how that case is counted?
+     The input `first insured under this Law` is kept, and consulted only for a first insured date before 2008-05-01 (R4): assumed, not ruled.
+     We ask: should the input go, and what should answer for a person first insured before 2008-05-01 if it does?
 5. **The 29 February birth and the 30-day month (R2, F9).** No deposited text says how a person born on 29 February reaches an age, how an age is counted in months and days, or how many days a month has when a credit is taken off an age; the circular that the contributor cites for the subtraction has not been read for this encoding.
+   A difference of exactly 30 days counted as 29 is our choice (assumed, not ruled), and we ask the contributor about it in question 5a.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
 7. **The name of the credit input.** `qualifying post-2008 care-period premium days` carries the contributor's "2008"; the deposit says "after this Law came into force" and gives no year.
 8. **A work-capacity loss that is not a whole percentage.** Article 28(5) names "% 50 ilâ %59" and "% 40 ilâ %49" (lines 37 and 39), and the encoding takes any number: a loss of 59.5% or 49.5% is on neither route and is answered "not yet eligible" with no notice (measured 2026-12-22 on main 1.7.119: 59.5 and 49.5 refused, 59, 50 and 49 granted). The words give whole percentages, so the question is whether a finding can be anything else.
