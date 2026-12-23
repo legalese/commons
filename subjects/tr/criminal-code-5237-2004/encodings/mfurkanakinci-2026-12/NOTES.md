@@ -311,6 +311,16 @@ We have not read the decisions they cite.
   It is now "Article 31(3) not applied (Article 31(4) finding): no range, reduction or cap of Article 31(3) is given", which says nothing about adult status and nothing about which rules apply instead (decision R5).
   A person aged 18 or over still gets the adult answer, now called "adult criminal regime applies" (decision R5).
 
+- **Their reply on pull request #167, 2026-12-22: the text of the Article 51 ceiling, and the decisions.**
+  They agree with the defaults of F2 and F6 and with the answer of R5 (Article 31(4)), and are happy for the pull request to be merged.
+  They point out that the answer for a sentence over the ceiling said "age < 18 or >= 65", which leaves out a deaf-mute person under 21, to whom the three-year ceiling applies by default (fork F6).
+  We changed: the text now ends "; for a deaf and mute person under 21, see Article 33(1))", in the rules, in the tests that quote it, and in the description of the age input of the Article 51 question; no verdict changed.
+  They give these decisions on the portal of the Ministry of Justice, which we have not read.
+  For Article 33(1): 17. CD E. 2019/3946, K. 2019/5566 (https://mevzuat.adalet.gov.tr/ictihat/521202700); 13. CD E. 2015/5546, K. 2016/10119 (https://mevzuat.adalet.gov.tr/ictihat/201869800); 6. CD E. 2021/9660, K. 2021/7674 (https://mevzuat.adalet.gov.tr/ictihat/658091100); 2. CD E. 2023/8192, K. 2025/1630 (https://mevzuat.adalet.gov.tr/ictihat/1146240500).
+  For "altmışbeş yaşını bitirmiş": 17. CD E. 2015/2854, K. 2015/4177 (https://mevzuat.adalet.gov.tr/ictihat/178675200); 3. CD E. 2016/12204, K. 2017/5863 (https://mevzuat.adalet.gov.tr/ictihat/335635500); 7. CD E. 2022/4636, K. 2026/3772 (https://mevzuat.adalet.gov.tr/ictihat/1220808400); 3. CD E. 2020/6144, K. 2020/9088 (https://mevzuat.adalet.gov.tr/ictihat/608150900); 4. CD E. 2023/16541, K. 2024/801 (https://mevzuat.adalet.gov.tr/ictihat/996966500); 3. CD E. 2019/17857, K. 2020/2394 (https://mevzuat.adalet.gov.tr/ictihat/584313500).
+  They see no reason to keep the reading "older than 65", or the answer that names both readings at exactly 65, and say that this can be done separately.
+  We have not changed that in this pull request: the default already is "aged 65 or over".
+
 ## Before trusting this encoding
 
 - **Article 61(6) sentence units:** `Imposed prison duration` keeps day-denominated and calendar-year-denominated sentences separate, so a sentence of one calendar year is not entered as 365 days; but the rule that a short-term sentence is "one year or less" counts 365 days as one year (fork F4), and a fraction of a year is not accepted (R1).
