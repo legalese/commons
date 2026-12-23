@@ -5,6 +5,10 @@
 encodes an instrument that **was never law at all**, and exists to support a measurement. Do not
 promote it to `draft` by analogy with the rows beside it.
 
+## Seat
+
+**The policyholder claiming a hospital cash benefit.** The rules decide whether the policy is in effect and a benefit is payable on their claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is, and what it is not
 
 The subject is a **synthetic** supplemental hospitalization cash policy. The insurer

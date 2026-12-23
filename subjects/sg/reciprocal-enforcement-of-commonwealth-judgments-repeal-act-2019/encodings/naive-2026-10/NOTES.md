@@ -13,6 +13,10 @@ top of the deposit is out of step with the body; the body's numbers are used.
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The judgment creditor or arbitration award holder.** The rules decide whether the repealed law still reaches their judgment, order or award. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **Requirement REQ-0259** in `subjects/sg/requirements.jsonl`: Tier 4 of the

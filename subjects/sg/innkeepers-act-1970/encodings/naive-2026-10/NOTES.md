@@ -11,6 +11,10 @@ body carries no amendment annotations.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The hotel guest whose property is lost or held for an unpaid bill.** The rules decide how much the innkeeper is liable for, and when the innkeeper may sell the goods. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0062**: Tier 2 of the remaining Singapore Acts, ordered by

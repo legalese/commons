@@ -14,6 +14,10 @@ follow the body: the arrangement at the top of the deposit is out of step.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person donating their body or organs, or their family.** The rules decide whether a gift or post-mortem authority is valid or revoked and what relatives may do. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0184**: tier 3 of the remaining Singapore Acts, ordered by

@@ -14,6 +14,10 @@ numbering.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party holding an international mediated settlement agreement.** The rules decide whether the settlement qualifies, whether they can record or invoke it in court, and when the court may refuse. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **requirement REQ-0049**: Tier 2 of the remaining Singapore Acts, ordered

@@ -11,6 +11,10 @@ of 2025 wef 17/08/2026 (ss 3, 6(1), 7(1)); the earlier one is Act 3 of 2021 wef
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of possessing or using corrosive substances or weapons.** The rules decide whether possession, use or carrying is an offence, what is presumed, and the punishment. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0054:** tier 2 of the remaining Singapore Acts, ordered by everyday-life

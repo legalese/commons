@@ -11,6 +11,10 @@ Act 11 of 2013 (Insurance (Amendment) Act 2013).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person buying goods on hire-purchase.** The rules decide whether the agreement is regulated, when goods can be repossessed, and what money they recover. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it governs buying a car or household

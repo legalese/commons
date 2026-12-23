@@ -10,6 +10,10 @@ pass, no human gate.
 
 **Checks:** one case file, 122 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shareholder or company controlling a financial group.** The rules decide whether approval is needed, what control thresholds apply, and which defences are available. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes what a

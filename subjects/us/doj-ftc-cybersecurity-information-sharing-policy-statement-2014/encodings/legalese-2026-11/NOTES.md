@@ -5,6 +5,10 @@ This is a policy statement by the Department of Justice and the Federal Trade Co
 The text has no sentence about its own legal force (checked by search for the words "force", "binding" and "legal advice" on 2026-11-26; `check.sh` repeats the search); the label above is this repository's.
 Nothing in this row says what a court must hold.
 
+## Seat
+
+**The business sharing cyber threat information with competitors.** Nothing is encoded in L4; the statement tells such a business how the agencies view sharing that information. The author recorded no seat; this one was worked out from the text on 23 December 2026.
+
 ## 1. Status and what was checked
 
 Status: `draft`, version 0.1.0, written 2026-11-26.

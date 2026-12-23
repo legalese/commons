@@ -14,6 +14,10 @@ only the 1989 and 2014 Revised Editions, and a predecessor, the Public Service
 
 **Checks:** one case file, 36 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The public servant.** The rules decide whether a pay cut order applies, what is paid, and how pension is computed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0199** in `subjects/sg/requirements.jsonl`: Tier 3 of the

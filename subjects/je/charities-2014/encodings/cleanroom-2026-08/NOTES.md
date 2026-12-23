@@ -2,6 +2,10 @@
 
 Free prose for humans. **No script reads this file.**
 
+## Seat
+
+**The body applying to be registered as a charity.** The rules decide whether it meets the charity test. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Where this row came from, and why its layout was not changed
 
 Deposited on 2026-09-23 from `legalese/l4-ide`, byte-identical to `jl4/examples/legal/charities-cleanroom/` at l4-ide `7df7a3ca6`.

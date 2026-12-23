@@ -10,6 +10,10 @@ to and including 1 December 2021 (the latest amending Act annotated in the body 
 
 **Checks:** one case file, 81 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The holder of land under a State title.** The rules decide what conditions and covenants bind them, how deep the land goes, and when it can be forfeited. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes what runs with

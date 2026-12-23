@@ -9,6 +9,10 @@ December 2025).
 
 **Checks:** one case file, 28 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person who has a time limit to meet under a written law.** The rules decide which days are excluded, whether something is done in time, and that no rule fixes when an age is attained. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0013** in `subjects/sg/requirements.jsonl`, raised three times by

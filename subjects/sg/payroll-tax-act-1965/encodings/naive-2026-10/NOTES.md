@@ -11,6 +11,10 @@ in the body is Act 5 of 2025 (wef 9 March 2025), to s 12(2), (3) and (3A).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employer paying payroll tax.** The rules decide which staff and pay count, whether tax was paid in time, and related offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0064** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining Singapore

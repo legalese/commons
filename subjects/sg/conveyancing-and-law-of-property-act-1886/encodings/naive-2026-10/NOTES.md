@@ -11,6 +11,10 @@ effect from 1 April 2022.
 
 **Checks:** one case file, 60 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The mortgagor, mortgagee, landlord, tenant or property buyer.** The rules decide when a lender may sell, when a lease may be forfeited, and what title is good. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0029**: Tier 2 of the remaining Singapore Acts, ordered by

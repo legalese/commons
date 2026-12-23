@@ -5,6 +5,10 @@ Status: **draft**. Version **0.7.0** (2026-11-09): seven cells of Schedule J cor
 No domain expert has read it against the source; HG1 has not been sought.
 Correction of 2026-11-09 (no version bump, no code or count changed): the bullet in section 7 saying that the Law's s 342(e)(3)-(4) name column E for the deduction rates was wrong; the consolidation prints column E and the official text says column D (see section 7 and row IL-05's `NOTES.md`).
 
+## Seat
+
+**The insured person who pays national insurance contributions.** The rules decide the rates and thresholds of contributions for each kind of insured person and how they are computed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Correction 2026-11-09 (version 0.7.0): seven cells of Schedule J are the consolidation's error
 
 Task SJFIX of the session "israel" (encoder: Sonnet 5.5, one session; the lead commits), on the finding of the lead and a separate tracing pass that Schedule J as this row encoded it was not Schedule J as the instruments print it.

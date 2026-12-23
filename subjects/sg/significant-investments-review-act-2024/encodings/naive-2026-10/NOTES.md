@@ -10,6 +10,10 @@ annotates no amending Act or subsidiary legislation.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The investor in a designated entity.** The rules cover controller level, when to notify or seek approval, void transactions and defences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0079**: Tier 2 of the remaining Singapore Acts, ordered by

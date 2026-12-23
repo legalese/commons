@@ -13,6 +13,10 @@ amendments are annotated in the body, [Act 25 of 2021 wef 01/04/2022] on s 7(1) 
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The Member of Parliament.** The rules decide their immunity, arrest and punishment, alongside witnesses' summonses and evidence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0139** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

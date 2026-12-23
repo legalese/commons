@@ -13,6 +13,10 @@ cross-references agree with it: the Disciplinary Committee's powers are s 31G.
 
 **Checks:** one case file, 202 assertions satisfied, 0 errors.
 
+## Seat
+
+**The architect or person supplying architectural services.** The rules decide whether they may practise, prepare plans or use the title, and what sanctions and renewal rules apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes what an

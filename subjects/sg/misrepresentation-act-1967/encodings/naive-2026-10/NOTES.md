@@ -12,6 +12,10 @@ at 1 October 2026.
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who entered a contract after a false statement.** The rules decide whether they may rescind or claim damages and whether an exclusion clause has effect. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone who buys a flat, a used car, a

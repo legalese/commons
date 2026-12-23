@@ -11,6 +11,10 @@ force from 1/7/2026". The latest amendment annotated is Act 17 of 2026 (wef 1 Ju
 
 **Checks:** one module, one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only what the listed statutory corporations must pay to the Government, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0220** in `subjects/sg/requirements.jsonl`: Tier 3 of the

@@ -14,6 +14,10 @@ the body's numbering is followed.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the Singapore Labour Foundation.** The rules decide whether membership can be ended, meetings called and records inspected, and whether an applicant falls within the bursary object. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0211** in `subjects/sg/requirements.jsonl`: Tier 3 of the

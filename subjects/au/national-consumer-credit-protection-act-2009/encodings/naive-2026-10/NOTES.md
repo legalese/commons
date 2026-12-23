@@ -12,6 +12,10 @@ to Act No. 57, 2026), register id C2026C00340, as deposited at
 **Checks:** one module (`nccp-credit.l4`), one case file (`nccp-cases-credit.l4`),
 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The borrower.** The rules decide whether the lender could lawfully lend, what fees are barred, and whether the contract or mortgage can be enforced. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0017** in `subjects/au/requirements.jsonl` (priority 1). The three

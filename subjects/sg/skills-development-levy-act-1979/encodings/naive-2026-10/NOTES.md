@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** one case file, 25 assertions satisfied, 0 errors. The first case is
 requirement REQ-0004's own: monthly remuneration $4,200 gives a levy of **$10.50**.
 
+## Seat
+
+**The employer paying the skills development levy.** The rules decide whether a worker counts as an employee for whom the levy is due. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0004** in `subjects/sg/requirements.jsonl`, raised by the

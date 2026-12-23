@@ -4,6 +4,10 @@ Version 0.1.0, status `draft`; no domain expert has read this against the source
 Semi-cleanroom: nothing of the Axiom Foundation was read, and this file has no comparison with theirs.
 Run `IL-29-20261008`, encoder `enc-il-29`.
 
+## Seat
+
+**The individual taxpayer.** The rules decide whether they are an Israeli resident, and what value of car or phone use counts as income. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded, and what is not
 
 **s 1 "Israeli resident", for an individual (paragraph (a)).**

@@ -11,6 +11,10 @@ encode.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The designer, design owner or business accused of infringing.** The rules decide whether a design is registrable, what infringes, remedies, threats and offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

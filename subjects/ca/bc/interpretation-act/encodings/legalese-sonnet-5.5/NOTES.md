@@ -5,6 +5,10 @@ Pass 2 completes the draft that pass 1 wrote, to "whole": every unit of the text
 A single Sonnet 5.5 agent wrote both passes, working alone from the briefs, with no subagents and no other encoding to copy from.
 Status: **draft**. No domain expert has read it against the statute.
 
+## Seat
+
+**The person who has a time limit to meet under a British Columbia enactment, or needs to know when it takes effect.** The rules decide when periods end, when enactments start to bind, and how words and powers are read. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. What this is, and the status of the source
 
 **What it is.**

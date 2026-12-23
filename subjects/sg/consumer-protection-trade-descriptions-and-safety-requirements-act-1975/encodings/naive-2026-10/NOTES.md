@@ -11,6 +11,10 @@ Schedule is annotated S 796/2023 (wef 8 December 2023).
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader who sells or describes goods.** The rules decide whether descriptions are false, when they commit offences, what defences exist, and who may sue. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it is

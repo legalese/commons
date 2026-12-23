@@ -9,6 +9,10 @@ of 2025 (in force 9 March 2025) shown.
 
 **Checks:** one case file, 131 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who runs or teaches at a school.** The rules decide whether registration is needed, when it can be refused or cancelled, and which names are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes the decisions

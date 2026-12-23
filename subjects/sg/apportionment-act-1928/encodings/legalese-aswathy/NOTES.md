@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The person whose interest in a periodical payment ends part-way, or their executor.** The rules decide whether a payment is apportionable, how much accrued, when it is payable and how it is recovered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act, ss 1–7**, as printed by SSO, current version as at 05 Oct 2026 (2020 Revised Edition).

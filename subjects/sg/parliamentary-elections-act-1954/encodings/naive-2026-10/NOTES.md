@@ -11,6 +11,10 @@ force from 28/3/2025". The latest amendment annotated is S 200/2025 (wef 28 Marc
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The voter or election candidate.** The rules decide who may be registered to vote, lost deposits, corrupt practices, expenses and campaign bans. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

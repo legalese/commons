@@ -14,6 +14,10 @@ in operation 31 December 2021), informal consolidation, deposited as
 **Checks:** one module (`rsa-retail.l4`), one case file (`rsa-cases-retail.l4`),
 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The retailer.** The rules cover free take-back duties, carrier bag charges and registration, beverage deposits and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0066** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

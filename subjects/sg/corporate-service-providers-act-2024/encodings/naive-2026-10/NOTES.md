@@ -12,6 +12,10 @@ left to Gazette notification (s 1) and is not in the deposit.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The corporate service provider or qualified individual.** The rules decide whether they need registration, when business is an offence, and when registration is refused. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what a

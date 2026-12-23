@@ -13,6 +13,10 @@ one number out of step with the body; the body's numbering is followed.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The student, donor or Board member of Nanyang Polytechnic.** The rules decide whether documents are duly executed, fees can be challenged, diplomas awarded and resolutions carried. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0186** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining Singapore

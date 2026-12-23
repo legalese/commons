@@ -9,6 +9,10 @@ of 2022 (in force 1 November 2022) and S 759/2022 shown.
 
 **Checks:** one case file, 75 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The seller, pharmacist or advertiser of medicines.** The rules decide whether a licence or exemption applies and whether a sale or advertisement is lawful. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

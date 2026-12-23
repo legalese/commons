@@ -11,6 +11,10 @@ deposited at `../../registers/source-bundle/C1966A00033.txt`.
 **Checks:** one module (`bda-debt-agreements.l4`), one case file
 (`bda-cases-debt-agreements.l4`), 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The debtor.** The rules decide whether they may propose a debt agreement, how creditors accept it, and which debts and enforcement it stops. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0022** in `subjects/au/requirements.jsonl` (priority 1), raised

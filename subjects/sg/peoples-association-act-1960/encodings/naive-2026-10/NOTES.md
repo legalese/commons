@@ -11,6 +11,10 @@ S 267/2025, which deleted item 4 of the Schedule with effect from 14 April 2025.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the People's Association or its Board.** The rules cover membership of office, meetings and quorum, alongside symbol misuse and suit immunity. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0198** in `subjects/sg/requirements.jsonl`: tier 3 of the

@@ -11,6 +11,10 @@ s 12(4). Deposited at `../../registers/source-bundle/SBFA2001.txt`.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The company that is a member of the Singapore Business Federation.** The rules decide whether it is a member, what subscription it must pay, and when failing to give information is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0207** in `subjects/sg/requirements.jsonl`: Tier 3 of the

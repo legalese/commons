@@ -14,6 +14,10 @@ Act 1993, and the 1994 Revised Edition (Cap. 388).
 
 **Checks:** one case file, 41 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The guarantor or co-debtor who has paid another's debt.** The rules decide whether they may take over securities, sue in the creditor's name and recover from others. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0042** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

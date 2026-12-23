@@ -17,6 +17,10 @@ Surrogacy Act 2025 Pt 17 Div 10; neither is shown or encoded.
 **Checks:** one module (`gaa-instruments.l4`), one case file
 (`gaa-cases-instruments.l4`), 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The adult planning for loss of capacity.** The rules decide whether their power of attorney, guardian appointment or health directive is valid and when it operates. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0006** (priority 1), raised **8 times** by the three Western

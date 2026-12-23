@@ -21,6 +21,10 @@ used here are Annex B's.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose citizenship, office or rights changed at Singapore's separation from Malaysia.** The rules decide whether citizenship ended, officers transferred, and existing laws and treaties continued. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0257** in `subjects/sg/requirements.jsonl`: tier 4 of the

@@ -10,6 +10,10 @@ incorporates amendments up to 1 December 2021, but the body carries annotations 
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person insured under MediShield Life or paying their premiums.** The rules decide who is covered, who must pay, what penalties apply and when conduct is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what an insured

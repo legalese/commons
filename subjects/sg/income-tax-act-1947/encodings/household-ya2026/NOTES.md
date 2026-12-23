@@ -1,5 +1,9 @@
 # A Singapore household's income tax and employee CPF, YA 2026: notes for a reviewer
 
+## Seat
+
+**The resident adult working out their household's income tax and CPF.** The rules decide what income tax and CPF they pay and what take-home income remains. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is
 
 A calculator for one or two resident adults and their children: the income tax for the year of assessment, the employee's CPF, and the net income, for income year 2025 (YA 2026) or 2026 (YA 2027).

@@ -13,6 +13,10 @@ of line with it (it lists "1." with no heading, then "2. Short title").
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who photographs, receives or passes on protected information.** The rules decide whether their conduct is an offence, what is presumed and what they must disclose on demand. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0057**: Tier 2 of the remaining Singapore Acts, ordered by

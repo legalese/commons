@@ -13,6 +13,10 @@ numbering is followed.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who fishes, farms or deals in fish.** The rules decide whether their licence holds, which fishing methods are offences, and what penalties and forfeiture follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what a

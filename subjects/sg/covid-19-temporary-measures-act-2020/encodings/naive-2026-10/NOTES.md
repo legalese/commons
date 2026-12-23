@@ -12,6 +12,10 @@ repeal of Parts 8C and 10A).
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to a contract or lease who could not perform because of COVID-19.** The rules decide whether relief applies, what the other party is barred from doing, and deposits and fees. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0120** in `../../../requirements.jsonl`: tier 2 of the remaining

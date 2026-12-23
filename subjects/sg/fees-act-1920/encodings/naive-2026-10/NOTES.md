@@ -12,6 +12,10 @@ amendment annotated is "[Act 4 of 2008 wef 01/04/2024]", against ss 2, 3, 5, 8, 
 
 **Checks:** one case file, 43 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who has to pay a government fee.** The rules decide how it is paid, whether service can be refused, remission, and how unpaid fees are recovered. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0151** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

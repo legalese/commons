@@ -10,6 +10,10 @@ of 2022 (in force 1 July 2022) and First Schedule changes to S 568/2026 (in forc
 
 **Checks:** one case file, 87 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of financing terrorism or bound to report it.** The rules decide whether an offence is committed, whether an exemption applies, and whether they must disclose. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what a

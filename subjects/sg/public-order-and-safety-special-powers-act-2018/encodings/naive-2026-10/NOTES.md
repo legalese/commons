@@ -13,6 +13,10 @@ first numbered entries are shifted); the body's numbering is followed throughout
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the public in an area under special police powers.** The rules decide which powers may be exercised, non-compliance offences, and penalties. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what a member

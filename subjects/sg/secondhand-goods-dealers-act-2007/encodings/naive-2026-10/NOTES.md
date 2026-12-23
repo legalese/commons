@@ -13,6 +13,10 @@ encoding follows the body.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The secondhand goods dealer.** The rules decide whether they need a licence, records and reporting duties, revocation, appeals and orders. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone who sells a used phone, laptop,

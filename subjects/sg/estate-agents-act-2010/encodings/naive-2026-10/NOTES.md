@@ -11,6 +11,10 @@ Act 15 of 2025, in force 1 July 2025.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The estate agent or property salesperson.** The rules decide whether they need a licence, are fit to hold one, and can sue for commission. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone who sells, buys or rents a home

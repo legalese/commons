@@ -11,6 +11,10 @@ amendment annotated in the body is Act 4 of 2022, in force 21 March 2022.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The former member or seat-holder of the merged exchanges.** The rules decide what shares they were allotted, whether old certificates hold, and how shares and dividends count. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0112** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

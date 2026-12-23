@@ -12,6 +12,10 @@ are annotated S 486/2003.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipowner liable for, or person harmed by, a tanker oil spill.** The rules decide whether the owner is liable, what may be recovered from owner or fund and whether claims are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is **REQ-0106** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

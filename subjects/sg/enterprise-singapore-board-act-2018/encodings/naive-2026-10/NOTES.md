@@ -10,6 +10,10 @@ the deposit's metadata says "Current version as at 03 Oct 2026".
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business applying to Enterprise Singapore or using its names and marks.** The rules decide whether false applications, mark misuse or protected names are offences, plus board membership rules. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act,

@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 39 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The HDB flat owner.** The rules decide whether they must pay upgrading contributions, whether their flat can be sold for arrears, and parking liability. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **27 of the 527 Singapore Acts** deposited here cite it, 16 of them for s 4, which

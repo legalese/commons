@@ -11,6 +11,10 @@ Ordinances and Modification of Laws Order; the later entries are revised edition
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person organising or making a public collection.** The rules decide whether it is regulated, whether permission can be refused, and which acts are offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is **REQ-0060** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

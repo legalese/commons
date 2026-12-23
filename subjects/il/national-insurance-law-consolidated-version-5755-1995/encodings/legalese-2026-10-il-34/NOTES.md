@@ -7,6 +7,10 @@ Run `IL-34-20261008`, encoder `enc-il-34`, 2026-10-09 (SGT); the check run below
 Read BRIEF.md first for the scope and the rules.
 Every Markdown sentence here is on its own line, so a grep hit is a whole sentence.
 
+## Seat
+
+**The person liable to pay national insurance contributions.** The rules decide how contributions apply in special cases, such as several employers or civic service. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. What is encoded and what is not
 
 **Encoded, in the lead's priority order.**

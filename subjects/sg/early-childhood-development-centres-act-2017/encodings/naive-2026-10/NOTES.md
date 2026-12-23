@@ -11,6 +11,10 @@ text is Act 14 of 2025, in force 1 July 2026 (Schedule item 5).
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The operator of a childcare centre or kindergarten.** The rules decide whether a licence is needed, when it lapses, who is disqualified, and what may be appealed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides which childcare centres and

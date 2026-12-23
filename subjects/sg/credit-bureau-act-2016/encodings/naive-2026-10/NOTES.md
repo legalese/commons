@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 92 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose credit is reported.** The rules decide whether a licence is needed, what may be disclosed, and the right to copies and corrections. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what a credit

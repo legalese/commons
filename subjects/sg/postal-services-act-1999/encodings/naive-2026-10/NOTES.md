@@ -15,6 +15,10 @@ body has s 19). Section numbers here follow the body.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The sender or courier of letters and parcels.** The rules decide what counts as a letter, carriage and mail offences, locker rules and liability. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes the rules an

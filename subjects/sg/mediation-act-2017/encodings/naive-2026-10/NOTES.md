@@ -12,6 +12,10 @@ and 11).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to a private mediation.** The rules decide whether the Act applies, whether a lawsuit is stayed, what stays confidential and whether a settlement is recorded. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1 of the remaining Acts), not by

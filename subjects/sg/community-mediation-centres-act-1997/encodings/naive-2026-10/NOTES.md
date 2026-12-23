@@ -15,6 +15,10 @@ s 23 Regulations.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to a neighbour, family or community dispute in mediation.** The rules decide whether their dispute is accepted, whether attendance is voluntary, who represents them, and if settlement binds. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1), not by citation count. Community

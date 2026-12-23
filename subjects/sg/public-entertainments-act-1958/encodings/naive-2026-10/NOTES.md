@@ -9,6 +9,10 @@ and S 566/2023).
 
 **Checks:** one case file, 17 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The organiser of a public entertainment.** The rules decide whether an event needs a licence and who commits the unlicensed offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes whether a

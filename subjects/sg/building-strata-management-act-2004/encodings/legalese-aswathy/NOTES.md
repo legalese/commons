@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The subsidiary proprietor of a lot in a strata development.** The rules decide whether decisions are valid, whether they may sit on council, and what arrears or breaches cost them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1-8 and the First, Second and Fourth Schedules; Parts 3 and 7 are repealed, and the Third Schedule is omitted as having had effect), as printed in SSO's informal consolidation of the version in force from 1 October 2026. The Act was enacted as the Building Maintenance and Strata Management Act and has since been renamed. It is encoded from the text already deposited in this repository.

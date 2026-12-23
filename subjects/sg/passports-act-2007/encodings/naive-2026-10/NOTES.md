@@ -15,6 +15,10 @@ section numbers are used.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The passport holder or applicant.** The rules decide whether a passport is issued or extended, appeals, and duties to report or surrender. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes what a holder,

@@ -5,6 +5,10 @@ Everything here is what the Immigration & Checkpoints Authority (ICA) says on it
 ICA can change any figure without legislation and without notice.
 The pages give a "Last updated" date but no effective date, so each figure is dated by its page (below) and nothing has a dated arm.
 
+## Seat
+
+**The foreign spouse of a Singapore citizen.** The rules decide whether they are eligible for a long-term visit pass, permanent residence or citizenship. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Method
 
 NAIVE. One pass, straight from the pages, by an assistant session working without the writing-l4-rules skill (it was not available).

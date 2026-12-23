@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 45 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The relative of someone who died without a will.** The rules decide whether the Act applies, who counts as a child and who inherits which share. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides who inherits when a

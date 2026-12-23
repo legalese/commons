@@ -12,6 +12,10 @@ version as at 01 Oct 2026".
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The operator or care worker of a social residential home.** The rules decide whether the home needs a licence, when restraint is permitted, and when conduct or publication is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the licensing law for adult

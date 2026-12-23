@@ -10,6 +10,10 @@ up to and including 1 December 2021. The latest amendment annotated in the body 
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who runs a chit fund or subscribes to one.** The rules decide whether they may transact, bid or be paid, how subscribers vote, and when conduct is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **4 of the 527 Singapore Acts** deposited here cite it. This row takes who may run a

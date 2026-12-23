@@ -2,6 +2,10 @@
 
 Free prose for humans. **No script reads this file.**
 
+## Seat
+
+**The company raising money through Regulation Crowdfunding.** The rules decide whether it is exempt, how much it may raise, what it must disclose and report, plus investor limits. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Where this row came from
 
 Deposited on 2026-09-23 from `legalese/l4-ide`, byte-identical to `jl4/examples/legal/regcf/denovo/` at l4-ide `7df7a3ca6`.

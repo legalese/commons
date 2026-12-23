@@ -13,6 +13,10 @@ penalties as they stood before that amendment.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of a trafficking offence.** The rules decide whether conduct is trafficking or abetment, the penalties, and detention limits. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0058** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

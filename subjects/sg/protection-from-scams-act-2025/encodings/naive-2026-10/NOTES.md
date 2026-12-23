@@ -10,6 +10,10 @@ legislation; its metadata records it as the current version as at 1 October 2026
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The scam victim whose bank account may be restricted.** The rules decide whether a restriction order is issued or extended, and applications to vary or appeal. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it lets

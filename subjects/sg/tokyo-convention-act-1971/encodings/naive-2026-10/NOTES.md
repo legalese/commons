@@ -11,6 +11,10 @@ the body is 32/2018, which brought in the Montreal Protocol of 2014.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The passenger or commander on board an aircraft.** The rules decide when the person may be restrained or disembarked, who may act, and which offences apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0124** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

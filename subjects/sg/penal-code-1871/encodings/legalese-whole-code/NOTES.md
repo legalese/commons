@@ -13,6 +13,10 @@ Rows are equal; none is primary.
 Completed on 4 November 2026 (version 0.2.0): see "Completion pass 2026-11-04".
 **No lawyer or other domain expert has read any of it against the text, the 0.2.0 additions included.**
 
+## Seat
+
+**The accused person.** The rules decide whether an offence is committed, whether an exception applies, and what charge can be framed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Where things are
 
 - `*.l4` — 31 encoding modules and 13 tests modules (44 files, 66,529 lines). The 36 files of version 0.1.0 (27 + 9, 49,537 lines) are as found; version 0.2.0 adds `pc-body-a-deferred`, `pc-body-b-deferred`, `pc-body-b-deferred-images` and `pc-general-moved`, each with a `-tests` module (16,992 lines). `pc-domain.l4` holds the shared nouns and `pc-general.l4` holds Chapter 2, the `Punishment` and `Charge` records and the shared helpers; every other module imports both.

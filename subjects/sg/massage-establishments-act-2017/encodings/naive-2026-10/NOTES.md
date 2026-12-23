@@ -16,6 +16,10 @@ deposited legislative history. SSO's metadata calls it the "Current version as a
 
 **Checks:** one module, one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The massage business operator, its worker or landlord.** The rules decide whether conduct is an offence, whether a licence or approval can be revoked and how to appeal. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it

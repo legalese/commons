@@ -13,6 +13,10 @@ to the Legislative History.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or occupier of a monument.** The rules cover notices of dealings, works needing permission, preservation orders, appeals and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0129** in `subjects/sg/requirements.jsonl`: Tier 2 of the

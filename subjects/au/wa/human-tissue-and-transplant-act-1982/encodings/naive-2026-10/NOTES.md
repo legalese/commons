@@ -15,6 +15,10 @@ Technology and Surrogacy Act 2025 is listed as uncommenced and is not reflected 
 (`htta-cases-donation.l4`): 50 assertions satisfied, 0 errors, 0 warnings. As a mutation
 check, one expected value was inverted in a scratch copy, and the failure was reported.
 
+## Seat
+
+**The potential tissue donor or their next of kin.** The rules decide who may consent to donation before or after death, and when tissue may be removed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **au/wa:REQ-0009** (priority 1). The ledger entry was raised 4 times

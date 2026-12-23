@@ -267,6 +267,8 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q7.** Art. 12(2) is subject to Art. 10(3) ("saklı olmak üzere"). What follows for a good sold with a label describing its defect? No input says so.
 - **Q8.** Art. 47/A (direct sales): a report, not from a deposited text, gives them a 30-day withdrawal period; the text is not in the deposit. Should it be deposited and a channel added?
 - **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
+  Answered by the contributor in their comment on pull request #158 (2026-12-22): neither the Law nor the Regulation settles whether the ceiling reaches such a contract, and they would keep `depends` where the ceiling could change the result.
+  The answers keep `depends`; see "Their reply on pull request #158 (2026-12-22)".
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
 - **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well? The contributor prefers that each remedy be tested alone, citing the drafting rationale of Art. 11, whose two examples, as a check reports them from a secondary page, each close one remedy and leave the other open (see fork F4); as reported, the examples point the way the contributor prefers. Does the rationale, read in the parliamentary document, mean that each remedy is tested alone? The answers still apply the reading that closes both together.
 - **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions. The seller's seat answer for Art. 56(3) is not changed (see "Open work pointed out by the contributor").
@@ -507,6 +509,42 @@ We have not read the sources they give, and nothing in the rules or the tests ch
   For services, they say the rationale of Art. 15(2) (p. 20 of the same document) is more explicit, and that the same page says Art. 15 was drafted in parallel with Art. 11; they treat it as supporting material only.
   They understand the single-input constraint recorded in D6 and would keep the change to two separate inputs as follow-up work; when those inputs are introduced, the lists of remaining remedies under Art. 11(4) should take them into account.
   Not changed here: the default of F4 stays reading A (decision D6) and Q11 stays open; the inputs are a follow-up, not part of this pull request.
+
+### Their reply on pull request #158 (2026-12-22)
+
+This records the contributor's comment on pull request #158, which concerns the thirty-day ceiling of Art. 48(3).
+They say they agree with the distinction between sales of goods and contracts for services only, and that they see no correction needed to it.
+We have not read the sources they give, and nothing in the rules or the tests changed for this reply: this entry records what they say.
+
+- **Q9 (Art. 48(3) and a contract for goods and services together).**
+  They say that neither the Law nor the Regulation expressly settles whether the ceiling reaches such a contract.
+  They would keep the answer `depends` where the ceiling could change the result: no promised period, or a promise over 30 days, and goods not made to the consumer's wishes.
+  They agree with the three outcomes the answers now give: for a promise of 1 to 30 days the promise governs on either reading; where the goods fall within the exception for goods made to order the ceiling does not change the result; the other mixed contracts stay `depends`.
+  Q9 is marked as answered by them, and the answer is kept as `depends`.
+- **Contracts for services only.**
+  They read Art. 48(3) as requiring performance within the promised period and as attaching the mandatory 30-day ceiling to "mal satışlarında" (sales of goods), subject to the exception for goods prepared to the consumer's wishes or personal needs.
+  They say that Art. 16(1) of the Distance Contracts Regulation follows the same approach (https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.20237.htm).
+  For leaving a contract for services only outside the ceiling they also cite Özge Uzun Kazmacı, p. 2810 (https://dergipark.org.tr/tr/download/article-file/373445#page=20), and Mehmet Doğar, p. 424, n. 35 (https://doi.org/10.51120/neuhfd.2022.50).
+  The Regulation is not deposited.
+- **Mixed contracts in the Regulation.**
+  They say that Art. 9(5) of the Regulation applies the rules on withdrawal for goods to a contract that combines delivery of goods and performance of services, that its wording concerns withdrawal, and that Art. 16 has no equivalent provision for the performance deadline.
+- **Comparison with Directive 2011/83/EU.**
+  They say that Art. 2(5) of the Directive (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) expressly includes mixed contracts in its definition of a sales contract, and that section 1.4 of the Commission's guidance (https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52021XC1229%2804%29#page=9) classifies such contracts by their main purpose.
+  They say that the Turkish provisions do not reproduce that general definition, and that the delivery rule of Art. 18(1) of the Directive also differs, because the parties may agree another delivery time.
+- **Their view on mixed contracts.**
+  They say there is a good argument for applying the Turkish ceiling to the delivery of ordinary goods where the transaction is in substance a sale with an ancillary service.
+  They would be more cautious where the transaction is primarily for a service and goods are supplied incidentally, and they say that a contract containing both elements is not enough by itself to decide the point.
+  The encoding asks for the three values (a sale of goods, services only, or goods and services in one contract) and has no input for the main purpose of the contract.
+  Where the ceiling could change the answer, it answers `depends`.
+  Nothing changed for this view, and they say that they agree with the implementation given the current inputs.
+- **Art. 90 of the Code of Obligations (Law No. 6098) and a contract with no promised period.**
+  They say that the absence of a deadline under Art. 48(3) does not mean that performance is never due, and that this holds for contracts with no promised period, those for services only included.
+  Their reason is Art. 90: an obligation falls due immediately unless the parties have agreed on a time or one follows from the nature of the legal relationship.
+  For a contract for services only with no promised period, the answer still reads `no promised period and no ceiling: a contract for services has nothing to measure delivery against (Art. 48(3))`.
+  We did not change that wording.
+  Their Art. 90 point bears on it: the wording speaks of the ceiling of Art. 48(3) and says nothing of Art. 90.
+  We ask nothing new of them on it; this entry records it.
+  Nothing else in the answers for a missing promise changed, including the 30 days for a sale of goods.
 
 ## Open work pointed out by the contributor
 

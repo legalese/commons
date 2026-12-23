@@ -24,6 +24,10 @@ assertions written and 62 satisfied (7 of them assert a `not covered` answer), a
 40 traces, each matching the `-- expect:` line above it. (First pass: 53 of 53, one
 module.)
 
+## Seat
+
+**The parent or family registering a birth, death or marriage.** The rules decide what must be registered, by when, who may be named, and when failing to do so is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **au/wa:REQ-0001**, priority 1, raised 12 times by the three

@@ -12,6 +12,10 @@ pass, no human gate.
 **Checks:** two case files, 166 assertions satisfied (120 in `wsha-cases-duties.l4`, 46 in
 `wsha-cases-occupier-and-employer.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The employer, principal or worker with workplace safety duties.** The rules decide who owes which duty, when it is breached, what offences and penalties apply, and appeal time. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes what an

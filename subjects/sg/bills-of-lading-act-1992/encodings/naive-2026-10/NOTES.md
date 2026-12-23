@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and came into operation on
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The holder of a bill of lading or other shipping document.** The rules decide whether they may sue the carrier and what liabilities under the contract they take on. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0100** in `subjects/sg/requirements.jsonl`. It is in Tier 2 of the

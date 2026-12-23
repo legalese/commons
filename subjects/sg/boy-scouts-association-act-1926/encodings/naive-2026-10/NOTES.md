@@ -12,6 +12,10 @@ Ordinance, Ordinance 37 of 1952 (Law Revision (Penalties Amendment)), in force
 
 **Checks:** one case file, 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who wears, uses or sells scout badges or names.** The rules decide whether they contravene the badge and name rules and what fine they face. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0228** in `subjects/sg/requirements.jsonl`. It sits in

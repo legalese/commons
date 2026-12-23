@@ -9,6 +9,10 @@ of 2025).
 
 **Checks:** one case file, 47 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The director or member of a variable capital company.** The rules decide whether a director is disqualified or may resign, when members are personally liable, and how sub-funds are protected. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **37 of the 527 Singapore Acts** deposited here cite it, mostly s 2 (20) and s 58

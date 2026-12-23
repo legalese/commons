@@ -13,6 +13,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The supplier bidding for a government contract.** The rules decide whether they are owed the duty, their challenge is in time, and what remedy follows. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0114** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

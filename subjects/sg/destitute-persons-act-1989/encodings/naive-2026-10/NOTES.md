@@ -11,6 +11,10 @@ Deposit: `../../registers/source-bundle/DPA1989.txt`.
 
 **Checks:** one module, one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The destitute person or person found begging.** The rules decide whether they are destitute, may be admitted or made resident, and when they may leave. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance. The Act decides what happens to a person

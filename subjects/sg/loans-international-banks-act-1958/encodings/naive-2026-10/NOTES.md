@@ -14,6 +14,10 @@ title" as 2); the body's numbering, s 1 to s 12, is followed.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The lender or creditor of a statutory authority borrowing from the Bank.** The rules decide whether the authority may borrow or charge assets, how disputes go and which taxes may be remitted. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0182** in `subjects/sg/requirements.jsonl`: tier 3 of the remaining

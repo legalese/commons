@@ -11,6 +11,10 @@ Act 2025), in force 23 September 2026, against s 11(2) and (3).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business shipping goods or carrying them by multiple modes.** The rules decide when the operator or consignor is liable, the limits, and whether a claim is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0102**: tier 2 of the remaining Singapore Acts, ordered by

@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** `l4 run lta-cases.l4` — 113 assertions satisfied, 0 errors,
 0 warnings.
 
+## Seat
+
+**The landowner who has lost land or suffered from a registration error.** The rules decide whether their title is safe and whether they can recover the land or claim from the assurance fund. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 The shortlist that produced this row named "LTA s 155". The Land Transport

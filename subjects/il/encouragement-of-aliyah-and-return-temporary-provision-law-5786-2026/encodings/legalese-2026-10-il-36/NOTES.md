@@ -4,6 +4,10 @@ Version 0.1.0, 2026-10-08.
 Status `draft`: no domain expert has read this encoding against the source, and no independent test pass has been run.
 Every expected value in `il36-tests.l4` was worked by hand from the Hebrew text before the module was run.
 
+## Seat
+
+**The new immigrant or veteran returning resident.** The rules decide whether their work income is exempt from tax, in which years, and up to what ceiling. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. The text, and how it was read
 
 The Law is chapter D of the 5786 Economic Efficiency Law, enacted by that Law's section 9 (Sefer HaChukim 3511, pp. 416-418).

@@ -15,6 +15,10 @@ the body, where the definition is s 1 and the short title s 47.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The partner in a business.** The rules decide whether a partnership exists, liability for firm debts, internal defaults and dissolution. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0028** in `subjects/sg/requirements.jsonl`: Tier 2 of the

@@ -15,6 +15,10 @@ deposit names no compilation or reprint number. Its compilation table lists the 
 **Checks:** two modules (`lpula-practice.l4`, `lpula-costs.l4`), two case files,
 54 assertions satisfied (34 practice, 20 costs), 0 errors, 0 warnings.
 
+## Seat
+
+**The lawyer or law graduate.** The rules decide whether they can be admitted and certified to practise, and which costs rules bind their fees. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0012** (priority 1), raised 3 times by the Western

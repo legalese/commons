@@ -10,6 +10,10 @@ amending Act annotated in the body is Act 4 of 2021.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors.
 
+## Seat
+
+**The valuer of immovable property.** The rules decide whether they must take out a licence, when they commit an offence, and when a licence is refused or cancelled. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **4 of the 527 Singapore Acts** deposited here cite it. The Act has only ten live

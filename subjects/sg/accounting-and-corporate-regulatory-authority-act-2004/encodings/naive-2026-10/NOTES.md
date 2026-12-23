@@ -12,6 +12,10 @@ composition).
 
 **Checks:** one case file, 112 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The chartered accountant or person wanting to use that title.** The rules decide who may use the title, registration renewal and appeals, and when home addresses are disclosed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up the

@@ -13,6 +13,10 @@ version as at 1 October 2026. The Arrangement of Sections agrees with the body (
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who joins, or recruits others into, a foreign State's service.** The rules decide whether an order forbids it, whether they commit an offence, and what sentence applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0137** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

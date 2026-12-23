@@ -10,6 +10,10 @@ pass, no human gate.
 
 **Checks:** one case file, 119 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The private investigator, security officer or security service provider.** The rules decide whether work needs a licence, related offences, and false alarm charges. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes the

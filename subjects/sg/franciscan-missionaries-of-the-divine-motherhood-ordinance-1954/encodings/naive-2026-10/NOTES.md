@@ -14,6 +14,10 @@ arrangement at the top of the deposit is shifted by the PDF extraction.
 **Checks:** one module (`fmd-corporation.l4`), one case file
 (`fmd-cases-corporation.l4`), 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person buying from, leasing from or lending to the Mission's corporation.** The rules decide whether it has the power, and whether its deed was properly executed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0234** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

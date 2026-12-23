@@ -4,6 +4,10 @@
 This row encodes five sections of the Israeli Penal Law and nothing else.
 It was built to stand beside `sg/penal-code-1871`'s `robbery-390-392.l4` so that the same crime can be read in two codes at once.
 
+## Seat
+
+**The person accused of robbery.** The rules decide whether the act is theft, robbery or a related offence, the charge, and the maximum prison term. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is here
 
 | file | what it is |

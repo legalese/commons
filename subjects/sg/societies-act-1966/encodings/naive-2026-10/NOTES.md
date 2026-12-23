@@ -10,6 +10,10 @@ s 3; the body numbers it s 2. The encoding follows the body.
 
 **Checks:** three case files, 333 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member or officer of a society.** The rules decide whether the group must be registered, when they commit offences, and what the Registrar can do. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 A citation count across the 527 Singapore Acts deposited in this repository found

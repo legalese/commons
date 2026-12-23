@@ -13,6 +13,10 @@ exclude any activity whose Part 3 definition "has not been brought into operatio
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person harmed online, or accused of causing the harm.** The rules decide whether it can be reported, what relief applies and whether the person responsible is liable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance to ordinary people in Singapore: anyone

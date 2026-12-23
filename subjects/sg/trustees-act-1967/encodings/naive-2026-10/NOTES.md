@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trustee of a private trust.** The rules decide their duty of care, what they may invest or delegate, pay, replacement, and relief from liability. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **16 of the 527 Singapore Acts** deposited here cite it. This row takes what a private

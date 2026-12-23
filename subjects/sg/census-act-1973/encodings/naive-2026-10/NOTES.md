@@ -14,6 +14,10 @@ body's numbers.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The householder or other person who must give census information.** The rules decide what they must complete, who may see their answers, and when conduct is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is **REQ-0128** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

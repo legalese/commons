@@ -11,6 +11,10 @@ Act 5 of 2025 (in force 9 March 2025).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The reader relying on the revised edition of Singapore's laws.** The rules decide what Commissioners may change, which laws stay in force, and publication steps. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. Its own cover says the

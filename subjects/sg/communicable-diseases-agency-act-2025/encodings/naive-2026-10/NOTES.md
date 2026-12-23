@@ -12,6 +12,10 @@ inference from the consolidation date, not something the text says.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who uses the Agency's name or symbol, or works for it.** The rules decide whether using the name or symbol or disclosing information is an offence, and who is protected. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0163** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

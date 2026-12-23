@@ -12,6 +12,10 @@ Amendments) Act 2025), commencement 5 December 2025.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The research participant or tissue donor.** The rules decide who may consent, whether consent can be withdrawn, and how their tissue may be used. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0025** in `subjects/sg/requirements.jsonl`: Tier 2 of the

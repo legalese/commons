@@ -13,6 +13,10 @@ in s 4.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The ride-hail or street-hail driver or service provider.** The rules decide whether a service needs authority, booking offences, penalties, suspension and appeals. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for **everyday-life relevance**: it is the Act behind the taxis and

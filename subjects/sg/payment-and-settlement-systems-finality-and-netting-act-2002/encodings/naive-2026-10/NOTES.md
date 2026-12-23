@@ -13,6 +13,10 @@ numbers are followed.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The operator or participant of a designated payment system.** The rules decide whether transfers survive insolvency, netting, notification duties and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0111**: tier 2 of the remaining Singapore Acts, ordered by

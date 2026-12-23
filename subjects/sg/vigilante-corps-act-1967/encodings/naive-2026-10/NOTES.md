@@ -14,6 +14,10 @@ title"); the encoding follows the body.
 
 **Checks:** one module, one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the Vigilante Corps.** The rules decide whether they take the oath, may resign or be discharged, how they are disciplined, and how to appeal. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0133** in `subjects/sg/requirements.jsonl`: Tier 2 of

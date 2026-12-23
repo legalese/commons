@@ -13,6 +13,10 @@ step by one.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person holding or seeking rights over the foreshore.** The rules decide whether old rights survive, compensation or appeal is available, and leases or licences may be granted. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0153**: tier 2 of the remaining Singapore Acts, ordered by

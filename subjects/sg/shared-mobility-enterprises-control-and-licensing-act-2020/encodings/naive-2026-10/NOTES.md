@@ -12,6 +12,10 @@ and inserted "mobility vehicle".
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The rider of a hired bicycle or scooter.** The rules cover improper parking, refusal of hire, officers' questions, offences and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for **everyday-life relevance**: it governs the bike-share and scooter-share

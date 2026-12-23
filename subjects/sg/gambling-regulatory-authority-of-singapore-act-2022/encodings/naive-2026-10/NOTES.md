@@ -11,6 +11,10 @@ deposit has no legislative history table.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member or staff of the Gambling Regulatory Authority.** The rules decide whether they are disqualified, keep their seat, breach secrecy or are shielded from liability. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0148** in `subjects/sg/requirements.jsonl`: Tier 2 of the

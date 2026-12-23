@@ -13,6 +13,10 @@ the 2000 Revised Edition.
 
 **Checks:** one case file, 41 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The beneficiary of the Sultan Hussain annuity scheme.** The rules decide whether they are eligible for the annuity, whether the scheme still runs, and whether dealings are barred. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0252** in `subjects/sg/requirements.jsonl`: Tier 4 of the

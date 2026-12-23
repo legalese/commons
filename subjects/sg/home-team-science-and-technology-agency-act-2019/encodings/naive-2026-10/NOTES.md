@@ -17,6 +17,10 @@ the body's numbering.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The board member or staff of the Home Team technology agency.** The rules decide whether they are disqualified or lose office, breach secrecy, or are protected from liability. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0174** in `subjects/sg/requirements.jsonl`: Tier 3 of the

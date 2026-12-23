@@ -11,6 +11,10 @@ Act 3 of 2022 and Act 18 of 2023, both in force 2 January 2025 (s 5A(6) to (8)).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The parent or guardian of a child.** The rules decide who may apply for custody or access, how orders are enforced, and how guardians are appointed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the Act under which a parent

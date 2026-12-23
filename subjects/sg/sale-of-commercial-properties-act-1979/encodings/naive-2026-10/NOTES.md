@@ -13,6 +13,10 @@ encoding follows the body's numbers.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The developer selling commercial property.** The rules decide whether sales are lawful, options and money, disqualified persons, and buyer's damages. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0031** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

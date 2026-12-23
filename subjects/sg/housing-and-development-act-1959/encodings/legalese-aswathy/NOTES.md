@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The owner of an HDB flat, or a person applying to buy one.** The rules decide whether they may buy, whether the flat is safe from creditors, and when it can be taken. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1-6 and the two Schedules), as printed in SSO's informal consolidation of the version in force from 15 July 2026. It is encoded from the text already deposited in this repository; no PDF was supplied.

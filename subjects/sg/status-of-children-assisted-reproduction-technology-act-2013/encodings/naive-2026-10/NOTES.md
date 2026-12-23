@@ -10,6 +10,10 @@ amendment annotated is Act 25 of 2021, in force 15/10/2024 (s 10(2), (3)).
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The parent of a child born through assisted reproduction.** The rules decide who is legally the mother or father, whether consent counts, and who may ask a court. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday relevance: it decides who a child's legal mother and father

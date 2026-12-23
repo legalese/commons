@@ -10,6 +10,10 @@ Act No. 90, 2026; register id C2026C00411), as deposited at
 
 **Checks:** one case file (`hia-cases-medicare.l4`), 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The patient.** The rules decide whether they are eligible for Medicare, whether a benefit is payable, and whether charging them breaches the Act. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0008** in `subjects/au/requirements.jsonl` (priority 1). The three Western

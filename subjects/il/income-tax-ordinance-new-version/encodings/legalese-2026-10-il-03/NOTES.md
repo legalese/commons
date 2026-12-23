@@ -4,6 +4,10 @@ Income Tax Ordinance [New Version], **s 120B** (indexation), **s 121** (the indi
 Status: **draft**. Version **0.3.0** (2026-10-08): forks F1, F2 and F4 are switches, declined by default where their readings part, ruled by Meng (SHRUG; BACKLOG IL-48); F5 and 03-S13 recorded and left; see "Version 0.3.0" below. Version 0.2.0 (2026-10-08): repairs of the independent pass's two observations (O1, O2) and seven riders (BACKLOG IL-16); one helper's answer for 2025 is now declined, a silent 2028 answer is now declined by name, and four names were renamed; see "Version 0.2.0" below.
 No domain expert has read it against the source; HG1 has not been sought.
 
+## Seat
+
+**The individual taxpayer.** The rules decide the tax rates on their income, the extra tax on high incomes, and how amounts are indexed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.3.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-48)
 
 Backlog row IL-48, agent `shrug-il-48` (the same session as `rep-il-16`), one session, no sub-agents.

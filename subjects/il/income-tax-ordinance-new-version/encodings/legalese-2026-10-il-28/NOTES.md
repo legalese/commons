@@ -3,6 +3,10 @@
 Version 0.1.0, status `draft`; no domain expert has read this against the source.
 Semi-cleanroom: nothing of the Axiom Foundation was read, and this file has no comparison with theirs.
 
+## Seat
+
+**The Area resident or foreign worker claiming tax credits.** The rules decide how many tax credit points they are allowed or denied. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded, and what is not
 
 The law gives ordinary Israeli residents two credit points under s 34, a quarter point under s 36, half a point to a woman under s 36A, one point under s 37 to a favoured individual who proves he maintained his spouse, and the rest of Chapter Three's credits.

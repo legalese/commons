@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from and transcribes the two formulas the PDF prints as images.
 
+## Seat
+
+**The policy owner.** The rules decide whether an activity is permitted or an offence, whether a policy is valid and who may be paid under it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**, as printed by SSO as the "Current version as at 07 Oct 2026": Parts 1 to 4 and both Schedules.

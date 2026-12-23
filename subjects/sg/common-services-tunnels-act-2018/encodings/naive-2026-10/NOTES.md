@@ -14,6 +14,10 @@ Legislative History lists Act 17 of 2018 (commenced 6 November 2020) and Act 40 
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or occupier of land in a common services tunnel area.** The rules decide when entry needs notice, who pays for removal, and what offences and fines they face. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0092**: Tier 2 of the remaining Singapore Acts, ordered by

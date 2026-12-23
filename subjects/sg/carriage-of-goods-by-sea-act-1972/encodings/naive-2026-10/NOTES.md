@@ -13,6 +13,10 @@ as amended by the Brussels Protocol 1968" (the name "Hague-Visby Rules" used in
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipper or cargo owner.** The rules decide whether the carrier is liable for lost or damaged goods, whether suit is in time, and shipper liability. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0099**: Tier 2 of the remaining Singapore Acts, ordered by

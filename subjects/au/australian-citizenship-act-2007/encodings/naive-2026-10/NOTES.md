@@ -14,6 +14,10 @@ cases are built by a generator in the session scratchpad
 (`gen_australian-citizenship-act-2007.py`); every expected value was written by hand
 from the text.
 
+## Seat
+
+**The person claiming or applying for Australian citizenship.** The rules decide whether they are a citizen by birth or descent, eligible for conferral, and when the pledge takes effect. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0006** in `subjects/au/requirements.jsonl`: priority 1, raised

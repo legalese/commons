@@ -13,6 +13,10 @@ is out of step with the body; the body's numbering (ss 1 to 10) is followed.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who joins or promotes a multi-level marketing scheme.** The rules decide whether the scheme is illegal pyramid selling and whether they are guilty or must pay a penalty. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance: anyone invited to join a sales network,

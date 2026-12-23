@@ -11,6 +11,10 @@ Legislative History lists one amending Act, the Criminal Procedure Code 2010 (Ac
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who publishes reports of court proceedings.** The rules decide what may be reported, when publication is an offence and who can be convicted. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0051**: Tier 2 of the remaining Singapore Acts, ordered by

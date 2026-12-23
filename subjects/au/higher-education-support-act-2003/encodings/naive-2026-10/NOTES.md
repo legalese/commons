@@ -22,6 +22,10 @@ Now an increase is subtracted (step 5), a reduction is added (step 6), and the s
 No case had an amendment before, so the tests did not cover steps 5 and 6; six cases with values worked by hand from the Act's steps now do.
 A person with no amended assessment gets the same figure as before.
 
+## Seat
+
+**The student with a study loan.** The rules decide whether they get a supported place and a loan, when a debt is incurred, and when they must repay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers requirement **REQ-0016** in `subjects/au/requirements.jsonl`

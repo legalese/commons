@@ -11,6 +11,10 @@ wef 1 April 2022 is annotated at s 77.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person entering, photographing or building at or near protected places.** The rules decide whether entry, photography or works are offences, and what officers may do to them. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes what a

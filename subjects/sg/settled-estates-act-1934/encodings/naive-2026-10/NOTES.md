@@ -11,6 +11,10 @@ annotated in the body is Act 25 of 2021, in force 1 April 2022, against s 15(2).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with an interest in a settled estate.** The rules decide whether sale or lease may be authorised, who may apply, consents and money. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0041** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

@@ -10,6 +10,10 @@ up to 1 December 2021. The latest annotations in the body are 26/2018 and "Act 1
 
 **Checks:** one case file, 122 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The organiser or participant in a public assembly or procession.** The rules decide when notice and permit are needed, offences, defences and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row covers what an
