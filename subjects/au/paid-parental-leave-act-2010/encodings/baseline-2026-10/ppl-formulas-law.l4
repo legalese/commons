@@ -1,0 +1,131 @@
+IMPORT prelude
+IMPORT `ppl-parent`
+
+-- Paid Parental Leave Act 2010 (Cth) -- the indexed income limits and the present value of a debt, computed from the formulas
+-- recovered on 2026-10-24, beside ppl-parent.l4 (unchanged, where the indexed limits are inputs).
+--
+-- The sidecar ../../registers/source-bundle/C2010A00104.formulas.md gives the two formulas the text deposit lost:
+--   * s 43(1): indexation factor = Index number for the reference December quarter / Index number for the base December quarter;
+--   * s 198(6): present value = (Annual repayment / Settlement interest) x [1 - (1 / (1 + Settlement interest)^rp)].
+-- From the text: s 41 (the $150,000 individual limit from 1 October 2010 to 30 June 2021, the $350,000 family limit from 1 July
+-- 2023 to 30 June 2024, then the indexed amount); s 42 (indexed on 1 July each year, from 1 July 2021 and 1 July 2024; previous
+-- amount x factor, rounded); s 43(1) "where" (the reference December quarter is "the last December quarter before the indexation
+-- day"; the base December quarter is the December quarter "that has the highest index number of the December quarters before the
+-- reference December quarter (but not earlier than the December quarter 2007)"), (2) "to 3 decimal places, but increased by 0.001
+-- if the fourth decimal place is more than 4", (3) never below 1; s 44 (rounded to the nearest $1); s 198(5)(b).
+--
+-- INPUTS: the CPI index numbers (All Groups, weighted average of the 8 capital cities, published by the Australian Statistician;
+-- not deposited), as a list of December-quarter numbers starting with the December quarter 2007, one a year in order; and the
+-- settlement interest rate (the Minister's notice). s 44 does not say how to round a provisional amount that ends in exactly 50
+-- cents; it is rounded up here (an INFERENCE).
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file ppl-formulas.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- SEAT: the parent, as in ppl-parent.l4. Edition: as ppl-parent.l4. BASELINE. See NOTES.md.
+
+§ `Paid Parental Leave Act -- the indexed income limits and the present value of a debt`
+
+§§ `ss 42-44 -- one indexation`
+
+GIVEN `index number for the reference December quarter` IS A NUMBER
+      `index number for the base December quarter` IS A NUMBER
+GIVETH A NUMBER
+`the PPL indexation factor as asked` MEANS
+    IF `raised` LESS THAN 1 THEN 1 ELSE `raised`
+    WHERE
+        `ratio` MEANS `index number for the reference December quarter` DIVIDED BY `index number for the base December quarter`
+        `to 3 places` MEANS FLOOR (`ratio` TIMES 1000) DIVIDED BY 1000
+        `fourth place` MEANS FLOOR (`ratio` TIMES 10000) MINUS (FLOOR (`ratio` TIMES 1000) TIMES 10)
+        `raised` MEANS IF `fourth place` GREATER THAN 4 THEN `to 3 places` PLUS 0.001 ELSE `to 3 places`
+
+GIVEN `the previous amount` IS A NUMBER
+      `index number for the reference December quarter` IS A NUMBER
+      `index number for the base December quarter` IS A NUMBER
+GIVETH A NUMBER
+`the PPL limit after one indexation as asked` MEANS
+    FLOOR ((`the previous amount` TIMES `the PPL indexation factor as asked` `index number for the reference December quarter` `index number for the base December quarter`)
+           PLUS 0.5)
+
+§§ `ss 41-44 -- the limit in force on a day, from the December CPI numbers`
+
+
+GIVEN `xs` IS A LIST OF NUMBER
+      `n` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the item at` MEANS
+    CONSIDER `xs`
+    WHEN EMPTY THEN NOTHING
+    WHEN `x` FOLLOWED BY `rest` THEN IF `n` AT MOST 0 THEN JUST `x` ELSE `the item at` `rest` (`n` MINUS 1)
+
+
+GIVEN `xs` IS A LIST OF NUMBER
+      `n` IS A NUMBER
+GIVETH A NUMBER
+`the highest of the first` MEANS
+    CONSIDER `xs`
+    WHEN EMPTY THEN 0
+    WHEN `x` FOLLOWED BY `rest` THEN
+        IF `n` AT MOST 0 THEN 0 ELSE max `x` (`the highest of the first` `rest` (`n` MINUS 1))
+
+-- The indexation on 1 July of year k: the reference quarter is December (k - 1), item (k - 1 - 2007) of the list counting from 0;
+-- the base quarter is the highest of the December quarters 2007 to (k - 2), which are the first (k - 1 - 2007) items. NOTHING if
+-- the list does not reach December (k - 1).
+
+GIVEN `amount` IS A NUMBER
+      `from year` IS A NUMBER
+      `to year` IS A NUMBER
+      `december index numbers` IS A LIST OF NUMBER
+GIVETH A MAYBE NUMBER
+`the limit indexed through` MEANS
+    IF `from year` GREATER THAN `to year`
+    THEN JUST `amount`
+    ELSE CONSIDER `the item at` `december index numbers` (`from year` MINUS 1 MINUS 2007)
+         WHEN NOTHING THEN NOTHING
+         WHEN JUST `reference` THEN
+             `the limit indexed through`
+                 (`the PPL limit after one indexation as asked` `amount` `reference`
+                     (`the highest of the first` `december index numbers` (`from year` MINUS 1 MINUS 2007)))
+                 (`from year` PLUS 1) `to year` `december index numbers`
+
+
+GIVEN `the day` IS A NUMBER
+GIVETH A NUMBER
+`the year of the last 1 July on or before` MEANS
+    IF `the day` MINUS (FLOOR (`the day` DIVIDED BY 10000) TIMES 10000) AT LEAST 701
+    THEN FLOOR (`the day` DIVIDED BY 10000)
+    ELSE FLOOR (`the day` DIVIDED BY 10000) MINUS 1
+
+-- s 41(1): $150,000 from 1 October 2010 to 30 June 2021; from 1 July 2021, the indexed amount (first indexation day 1 July 2021).
+-- Before 1 October 2010 the Act sets no limit: NOTHING.
+GIVEN `the day` IS A NUMBER
+      `december index numbers` IS A LIST OF NUMBER
+GIVETH A MAYBE NUMBER
+`the individual PPL income limit from the CPI as asked` MEANS
+    BRANCH IF `the day` LESS THAN 20101001 THEN NOTHING
+           IF `the day` LESS THAN 20210701 THEN JUST (`the individual PPL income limit as set` `the day` 0)
+           OTHERWISE `the limit indexed through` 150000 2021 (`the year of the last 1 July on or before` `the day`) `december index numbers`
+
+-- s 41(2): $350,000 from 1 July 2023 to 30 June 2024; from 1 July 2024, the indexed amount. Before 1 July 2023 this subsection
+-- sets no family limit: NOTHING.
+GIVEN `the day` IS A NUMBER
+      `december index numbers` IS A LIST OF NUMBER
+GIVETH A MAYBE NUMBER
+`the family PPL income limit from the CPI as asked` MEANS
+    BRANCH IF `the day` LESS THAN 20230701 THEN NOTHING
+           IF `the day` LESS THAN 20240701 THEN JUST (`the family PPL income limit as set` `the day` 0)
+           OTHERWISE `the limit indexed through` 350000 2024 (`the year of the last 1 July on or before` `the day`) `december index numbers`
+
+§§ `s 198(5), (6) -- the present value of an unpaid debt`
+
+-- s 198(6), formula (sidecar): (Annual repayment / Settlement interest) x [1 - (1 / (1 + Settlement interest)^rp)], with rp the
+-- repayment period in years and the settlement interest the Minister's rate. (5)(b): a part-payment agreement needs the agreed
+-- amount to be at least that present value.
+GIVEN `annual repayment` IS A NUMBER
+      `settlement interest` IS A NUMBER
+      `repayment period` IS A NUMBER
+GIVETH A NUMBER
+`the present value of the unpaid PPL debt as asked` MEANS
+    (`annual repayment` DIVIDED BY `settlement interest`) TIMES (1 MINUS (1 DIVIDED BY (EXPONENT (1 PLUS `settlement interest`) `repayment period`)))
