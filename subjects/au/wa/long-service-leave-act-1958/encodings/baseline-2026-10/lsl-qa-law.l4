@@ -1,0 +1,710 @@
+IMPORT prelude
+IMPORT `lsl-employee`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file lsl-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Long Service Leave Act 1958 (WA) -- the Q&A layer: the questions people ask, with the seat and the situation as
+-- parameters.
+--
+-- SEATS (`my role`, "Which of these describes you"): the employee (the baseline's seat); the employer, on whom the Act
+-- puts the duties to grant the leave, pay it out, keep and show the records and pass them on a transfer of business; and
+-- the personal representative of an employee who has died, to whom the employer must pay the leave on request
+-- (s 9(2A)(b)). Every exported question takes `my role` first. A question about another role answers `does not arise
+-- for you` without reading any other input, so the form never asks those inputs. An industrial inspector, the
+-- industrial magistrate's court and the Commission are never a seat.
+--
+-- SITUATIONS (graffiti design D8). Within a role, a question that arises only in a situation takes that situation's
+-- fact straight after `my role`, and when it does not hold answers `does not arise for you` without reading anything
+-- else. The questions of one situation share one input, the same name, type and @desc, so the form asks it once. All
+-- are BOOLEAN, and FALSE gives `does not arise for you`:
+--   - for the employee, `my employment has ended`: the entitlement on termination, the weeks and dollars paid out
+--     (ss 8(2), (3), 9(2), (2A)) and the deduction for leave taken in advance (s 10(2));
+--   - for the employee, `I have had an absence or break in my employment`: continuity and what counts (ss 6, 6A);
+--   - for the employee, `I have moved to a new employer`: whether the service carries over (ss 7E-7H, 41);
+--   - for the employee, `I am taking, or about to take, long service leave`: the s 9(1C), (1D) options, payment before
+--     the leave (s 9(3)), public holidays (s 9(4)) and work during the leave (s 27);
+--   - for the employer, `my employee's employment has ended`: the weeks and dollars to pay out and the s 10(2)
+--     deduction;
+--   - for the employer, `my employee has had an absence or break in their employment`: continuity and what counts
+--     (ss 6, 6A).
+-- No question that arises in every situation of its role takes one. The personal representative's role is itself the
+-- situation (the employee died), so its questions take none.
+--
+-- For the employee, each question calls the baseline function of the same subject in lsl-employee.l4 and restates no
+-- rule; where its situation holds its answer is the baseline export's, carried in the answer types below. The employer's
+-- and the personal representative's questions call the same functions, asked from their side. No exported question
+-- takes a DEONTIC or EVENT input.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md.
+
+§ `Long Service Leave Act 1958 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am an employee in Western Australia`
+    `I employ people in Western Australia`
+    `I am the personal representative of an employee who has died`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Weeks answer` IS ONE OF
+    `does not arise for you`
+    weeks HAS `number of weeks` IS A NUMBER
+
+DECLARE `Days answer` IS ONE OF
+    `does not arise for you`
+    `this many days` HAS `number of days` IS A NUMBER
+
+DECLARE `Fraction answer` IS ONE OF
+    `does not arise for you`
+    `this fraction of your ordinary pay` HAS `fraction` IS A NUMBER
+
+DECLARE `Years answer` IS ONE OF
+    `does not arise for you`
+    `during the employment and for at least this many years after it` HAS `years` IS A NUMBER
+
+DECLARE `Text answer` IS ONE OF
+    `does not arise for you`
+    text HAS `the answer` IS A STRING
+
+-- ss 7E-7H, 41, carried: the baseline's three answers, worded so either party can read them, and `does not arise for
+-- you`.
+DECLARE `Service answer` IS ONE OF
+    `does not arise for you`
+    `the service carries over to the new employer`
+    `the service with the new employer starts from zero`
+    `the former s 6 decides, as the business was transmitted before 20 June 2022 (s 41)`
+
+§§ `Carrying the baseline's answers, and the helpers the other roles need`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+GIVEN `the outcome` IS A ServiceOutcome
+GIVETH A `Service answer`
+`the service outcome, carried` `the outcome` MEANS
+    CONSIDER `the outcome`
+    WHEN `my service carries over to the new employer` THEN `the service carries over to the new employer`
+    WHEN `my service with the new employer starts from zero` THEN `the service with the new employer starts from zero`
+    WHEN `the former s 6 decides, as the business was transmitted before 20 June 2022` THEN `the former s 6 decides, as the business was transmitted before 20 June 2022 (s 41)`
+
+-- s 7I(2): "On the transfer of a business, the old employer must transfer copies of all transferring employees'
+-- employment records to the new employer." A transfer of business is s 7E's, the test the carry-over function applies;
+-- for a business transmitted before 20 June 2022, s 41(2)(b) disapplies Part II Division 3, s 7I with it. Every value
+-- is listed, with no OTHERWISE (graffiti finding 31).
+GIVEN `the outcome` IS A ServiceOutcome
+GIVETH A BOOLEAN
+DECIDE `there is a transfer of business under Division 3` IF
+    CONSIDER `the outcome`
+    WHEN `my service carries over to the new employer` THEN TRUE
+    WHEN `my service with the new employer starts from zero` THEN FALSE
+    WHEN `the former s 6 decides, as the business was transmitted before 20 June 2022` THEN FALSE
+
+-- s 9(2), (2A)(b): an employee entitled under s 8(2) or (3) whose employment ends before all the leave is taken is taken
+-- to start the leave on that day, and the employer must pay the full amount, "if the employee has died -- on request,
+-- to the employee's personal representative".
+GIVEN `the employee's years of continuous employment` IS A NUMBER
+      `weeks of long service leave the employee had taken` IS A NUMBER
+      `I have asked the employer for it` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the employer must pay the personal representative` IF
+        `I have asked the employer for it`
+    AND `how many weeks must be paid out` `the employee's years of continuous employment` `I died` `weeks of long service leave the employee had taken` GREATER THAN 0
+
+-- ss 6, 6A: the absence as the form asks it. The baseline's AbsenceFacts has the kind of absence (10 values) and 7
+-- yes/no fields: 1280 combinations, more than the 1024 the site's form tries before it gives up dropping a question for
+-- a role it is not about. Three of the yes/no fields matter for one kind each -- whether s 6(1) leave was paid (s 6A(1)(a),
+-- (2)(a)), and whether a dismissal was to avoid leave (s 6(2)(a)) or for slackness of trade (s 6(4)) -- so they are folded
+-- into the kind: 13 kinds x 2^4 = 208 combinations, 416 with the situation. The helpers below build the baseline's record;
+-- each lists every kind, with no OTHERWISE (graffiti finding 31). A dismissal both to avoid leave and for slackness of
+-- trade is asked as the first: s 6(2)(a) keeps continuity whatever the gap, which is the baseline's order too.
+DECLARE `Kind of absence` IS ONE OF
+    `paid leave of a kind listed in s 6(1)`
+    `unpaid leave of a kind listed in s 6(1)`
+    `a dismissal by my employer made to avoid long service leave or annual leave`
+    `a dismissal by my employer for slackness of trade`
+    `a dismissal by my employer on another ground`
+    `service in the Reserves of the defence force`
+    `an absence that my employer authorised`
+    `a stand-down under an award, an agreement or the Fair Work Act`
+    `an absence during an industrial dispute`
+    `an absence on union business after leave was refused`
+    `a gap between my casual or seasonal engagements`
+    `an absence of another kind`
+    `the end of my employment by my resignation`
+
+DECLARE `My absence` HAS
+    `what the absence was` IS A `Kind of absence`
+    `I am employed on a casual or seasonal basis` IS A BOOLEAN
+    `I came back from the Reserves as soon as practicable` IS A BOOLEAN
+    `I went back to work on the terms that settled the dispute` IS A BOOLEAN
+    `my employer gave me written notice, within 14 days, that continuity was broken` IS A BOOLEAN
+    `months before my employer took me back` IS A NUMBER
+
+GIVEN `the kind` IS A `Kind of absence`
+GIVETH AN Absence
+`the s 6 absence, for` `the kind` MEANS
+    CONSIDER `the kind`
+    WHEN `paid leave of a kind listed in s 6(1)` THEN `leave of a kind listed in s 6(1)`
+    WHEN `unpaid leave of a kind listed in s 6(1)` THEN `leave of a kind listed in s 6(1)`
+    WHEN `a dismissal by my employer made to avoid long service leave or annual leave` THEN `a dismissal by my employer`
+    WHEN `a dismissal by my employer for slackness of trade` THEN `a dismissal by my employer`
+    WHEN `a dismissal by my employer on another ground` THEN `a dismissal by my employer`
+    WHEN `service in the Reserves of the defence force` THEN `service in the defence force Reserves`
+    WHEN `an absence that my employer authorised` THEN `an absence my employer authorised`
+    WHEN `a stand-down under an award, an agreement or the Fair Work Act` THEN `a stand-down under an award, agreement or the Fair Work Act`
+    WHEN `an absence during an industrial dispute` THEN `an absence in an industrial dispute`
+    WHEN `an absence on union business after leave was refused` THEN `union business after leave was refused`
+    WHEN `a gap between my casual or seasonal engagements` THEN `a gap between casual or seasonal engagements`
+    WHEN `an absence of another kind` THEN `some other absence`
+    WHEN `the end of my employment by my resignation` THEN `my resignation`
+
+GIVEN `the kind` IS A `Kind of absence`
+GIVETH A BOOLEAN
+`the leave was paid, for` `the kind` MEANS
+    CONSIDER `the kind`
+    WHEN `paid leave of a kind listed in s 6(1)` THEN TRUE
+    WHEN `unpaid leave of a kind listed in s 6(1)` THEN FALSE
+    WHEN `a dismissal by my employer made to avoid long service leave or annual leave` THEN FALSE
+    WHEN `a dismissal by my employer for slackness of trade` THEN FALSE
+    WHEN `a dismissal by my employer on another ground` THEN FALSE
+    WHEN `service in the Reserves of the defence force` THEN FALSE
+    WHEN `an absence that my employer authorised` THEN FALSE
+    WHEN `a stand-down under an award, an agreement or the Fair Work Act` THEN FALSE
+    WHEN `an absence during an industrial dispute` THEN FALSE
+    WHEN `an absence on union business after leave was refused` THEN FALSE
+    WHEN `a gap between my casual or seasonal engagements` THEN FALSE
+    WHEN `an absence of another kind` THEN FALSE
+    WHEN `the end of my employment by my resignation` THEN FALSE
+
+GIVEN `the kind` IS A `Kind of absence`
+GIVETH A BOOLEAN
+`the dismissal was for slackness of trade, for` `the kind` MEANS
+    CONSIDER `the kind`
+    WHEN `paid leave of a kind listed in s 6(1)` THEN FALSE
+    WHEN `unpaid leave of a kind listed in s 6(1)` THEN FALSE
+    WHEN `a dismissal by my employer made to avoid long service leave or annual leave` THEN FALSE
+    WHEN `a dismissal by my employer for slackness of trade` THEN TRUE
+    WHEN `a dismissal by my employer on another ground` THEN FALSE
+    WHEN `service in the Reserves of the defence force` THEN FALSE
+    WHEN `an absence that my employer authorised` THEN FALSE
+    WHEN `a stand-down under an award, an agreement or the Fair Work Act` THEN FALSE
+    WHEN `an absence during an industrial dispute` THEN FALSE
+    WHEN `an absence on union business after leave was refused` THEN FALSE
+    WHEN `a gap between my casual or seasonal engagements` THEN FALSE
+    WHEN `an absence of another kind` THEN FALSE
+    WHEN `the end of my employment by my resignation` THEN FALSE
+
+GIVEN `the kind` IS A `Kind of absence`
+GIVETH A BOOLEAN
+`the dismissal was made to avoid leave, for` `the kind` MEANS
+    CONSIDER `the kind`
+    WHEN `paid leave of a kind listed in s 6(1)` THEN FALSE
+    WHEN `unpaid leave of a kind listed in s 6(1)` THEN FALSE
+    WHEN `a dismissal by my employer made to avoid long service leave or annual leave` THEN TRUE
+    WHEN `a dismissal by my employer for slackness of trade` THEN FALSE
+    WHEN `a dismissal by my employer on another ground` THEN FALSE
+    WHEN `service in the Reserves of the defence force` THEN FALSE
+    WHEN `an absence that my employer authorised` THEN FALSE
+    WHEN `a stand-down under an award, an agreement or the Fair Work Act` THEN FALSE
+    WHEN `an absence during an industrial dispute` THEN FALSE
+    WHEN `an absence on union business after leave was refused` THEN FALSE
+    WHEN `a gap between my casual or seasonal engagements` THEN FALSE
+    WHEN `an absence of another kind` THEN FALSE
+    WHEN `the end of my employment by my resignation` THEN FALSE
+
+GIVEN `the absence as asked` IS A `My absence`
+GIVETH AN AbsenceFacts
+`the baseline's facts for` `the absence as asked` MEANS
+    AbsenceFacts WITH
+        `the absence` IS `the s 6 absence, for` (`the absence as asked`'s `what the absence was`)
+        `it was paid` IS `the leave was paid, for` (`the absence as asked`'s `what the absence was`)
+        `I am a casual or seasonal employee` IS `the absence as asked`'s `I am employed on a casual or seasonal basis`
+        `I came back as soon as practicable` IS `the absence as asked`'s `I came back from the Reserves as soon as practicable`
+        `I returned on the terms that settled the dispute` IS `the absence as asked`'s `I went back to work on the terms that settled the dispute`
+        `my employer gave written notice within 14 days that continuity was broken` IS `the absence as asked`'s `my employer gave me written notice, within 14 days, that continuity was broken`
+        `months until my employer re-employed me` IS `the absence as asked`'s `months before my employer took me back`
+        `the dismissal was for slackness of trade` IS `the dismissal was for slackness of trade, for` (`the absence as asked`'s `what the absence was`)
+        `if the dismissal was made to avoid long service leave or annual leave` IS `the dismissal was made to avoid leave, for` (`the absence as asked`'s `what the absence was`)
+
+§§ `For the employee (the baseline's seat)`
+
+-- Each question calls the baseline's function of the same subject (lsl-employee.l4) and restates no rule: for this
+-- role, and where its situation holds, its answer is the baseline's, carried in the answer types above.
+
+§§§ `s 4A -- does the Act apply to me`
+
+GIVEN `my role` IS A Role
+      `I am an employee` IS A BOOLEAN
+      `my award, agreement or another law gives me long service leave` IS A BOOLEAN
+      `what I get instead is only a loading or extra payment` IS A BOOLEAN
+      `if that entitlement is at least equivalent to the Act's` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the WA Long Service Leave Act applies to the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `yes if` (`the Act applies to the employee` `I am an employee` `my award, agreement or another law gives me long service leave` `what I get instead is only a loading or extra payment` `if that entitlement is at least equivalent to the Act's`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 6, 6A -- what counts as continuous employment`
+
+GIVEN `my role` IS A Role
+      `I have had an absence or break in my employment` IS A BOOLEAN
+      `the facts` IS A `My absence`
+GIVETH A `Yes or no`
+`the employment is still continuous after the absence or break` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I have had an absence or break in my employment`
+        THEN `yes if` (`the employment is still continuous` (`the baseline's facts for` `the facts`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have had an absence or break in my employment` IS A BOOLEAN
+      `the facts` IS A `My absence`
+GIVETH A `Yes or no`
+`the absence counts towards the length of service` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I have had an absence or break in my employment`
+        THEN `yes if` (`the period counts towards the service` (`the baseline's facts for` `the facts`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I did my apprenticeship with this employer` IS A BOOLEAN
+      `weeks from finishing it to my new contract` IS A NUMBER
+GIVETH A `Yes or no`
+`the apprenticeship counts towards the long service leave` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `yes if` (`the apprenticeship counts` `I did my apprenticeship with this employer` `weeks from finishing it to my new contract`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 7E-7H, 41 -- does my service follow me to a new employer`
+
+GIVEN `my role` IS A Role
+      `I have moved to a new employer` IS A BOOLEAN
+      `the change` IS A ChangeOfEmployer
+GIVETH A `Service answer`
+`the service carries over to the new employer` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I have moved to a new employer`
+        THEN `the service outcome, carried` (`the service carries over` `the change`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `s 8 -- how much long service leave have I earned`
+
+GIVEN `my role` IS A Role
+      `years of continuous employment` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of long service leave have been earned so far` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `weeks` (`how many weeks of long service leave have been earned` `years of continuous employment`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employment has ended` IS A BOOLEAN
+      `years of continuous employment` IS A NUMBER
+      `how it ended` IS A Termination
+GIVETH A `Weeks answer`
+`how many weeks of long service leave are due now the employment has ended` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `my employment has ended`
+        THEN `weeks` (`how many weeks are due on termination` `years of continuous employment` `how it ended`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employment has ended` IS A BOOLEAN
+      `years of continuous employment` IS A NUMBER
+      `how it ended` IS A Termination
+      `weeks of long service leave already taken` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of long service leave must be paid out` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `my employment has ended`
+        THEN `weeks` (`how many weeks must be paid out` `years of continuous employment` `how it ended` `weeks of long service leave already taken`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 7, 7A, 7B, 7C, 9(2A) -- what is my ordinary pay, and what I am paid out`
+
+GIVEN `my role` IS A Role
+      `my pay` IS A PayFacts
+GIVETH AN `Amount`
+`the weekly ordinary pay for long service leave` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `amount` (`the weekly ordinary pay` `my pay`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employment has ended` IS A BOOLEAN
+      `years of continuous employment` IS A NUMBER
+      `how it ended` IS A Termination
+      `weeks of long service leave already taken` IS A NUMBER
+      `my weekly ordinary pay` IS A NUMBER
+GIVETH AN `Amount`
+`how much must be paid for long service leave now the employment has ended` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `my employment has ended`
+        THEN `amount` (`how much must be paid out` `years of continuous employment` `how it ended` `weeks of long service leave already taken` `my weekly ordinary pay`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `s 9 -- taking the leave`
+
+GIVEN `my role` IS A Role
+      `my employer and I have agreed when I take it` IS A BOOLEAN
+      `months since I became entitled to it` IS A NUMBER
+      `weeks of notice I give` IS A NUMBER
+GIVETH A `Yes or no`
+`the long service leave may be taken at a time chosen` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `yes if` (`the leave may be taken when chosen` `my employer and I have agreed when I take it` `months since I became entitled to it` `weeks of notice I give`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am taking, or about to take, long service leave` IS A BOOLEAN
+      `weeks of leave` IS A NUMBER
+      `the mode` IS A LeaveMode
+GIVETH A `Weeks answer`
+`how many weeks of leave are given if the request is granted` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I am taking, or about to take, long service leave`
+        THEN `weeks` (`the number of weeks of leave if granted` `weeks of leave` `the mode`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am taking, or about to take, long service leave` IS A BOOLEAN
+      `the mode` IS A LeaveMode
+GIVETH A `Fraction answer`
+`what fraction of ordinary pay is paid during the leave` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I am taking, or about to take, long service leave`
+        THEN `this fraction of your ordinary pay` (`what fraction of ordinary pay is paid during leave` `the mode`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am taking, or about to take, long service leave` IS A BOOLEAN
+      `I asked in writing to be paid before the leave starts` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the leave must be paid for before it starts` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I am taking, or about to take, long service leave`
+        THEN `yes if` (`payment must be made before the leave starts` `I asked in writing to be paid before the leave starts`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am taking, or about to take, long service leave` IS A BOOLEAN
+      `public holidays during my leave that I would otherwise get` IS A NUMBER
+      `the leave is taken under s 8(2)(a) or (b)` IS A BOOLEAN
+GIVETH A `Days answer`
+`how many days longer the leave is because of public holidays` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I am taking, or about to take, long service leave`
+        THEN `this many days` (`how many days longer the leave is` `public holidays during my leave that I would otherwise get` `the leave is taken under s 8(2)(a) or (b)`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 5, 10, 27 -- cashing out, leave in advance, working during leave`
+
+GIVEN `my role` IS A Role
+      `the leave has already accrued under s 8(2)(a) or (b)` IS A BOOLEAN
+      `the agreement is in writing signed by both of us` IS A BOOLEAN
+      `the amount I am paid` IS A NUMBER
+      `ordinary pay I would have received for that leave` IS A NUMBER
+GIVETH A `Yes or no`
+`the agreement to cash out the long service leave is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `yes if` (`the cash-out agreement is valid` `the leave has already accrued under s 8(2)(a) or (b)` `the agreement is in writing signed by both of us` `the amount I am paid` `ordinary pay I would have received for that leave`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employment has ended` IS A BOOLEAN
+      `weeks of leave I took` IS A NUMBER
+      `weeks I was entitled to when my employment ended` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of leave taken in advance the employer can recover from the final pay` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `my employment has ended`
+        THEN `weeks` (`how many weeks the employer can deduct` `weeks of leave I took` `weeks I was entitled to when my employment ended`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am taking, or about to take, long service leave` IS A BOOLEAN
+      `I worked for reward in place of my job during the leave` IS A BOOLEAN
+      `this is leave I was taken to start on termination` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the rest of the leave is forfeited by working elsewhere during it` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN
+        IF `I am taking, or about to take, long service leave`
+        THEN `yes if` (`the rest of the leave is forfeited` `I worked for reward in place of my job during the leave` `this is leave I was taken to start on termination`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `s 26A -- seeing my records`
+
+GIVEN `my role` IS A Role
+      `I or someone I authorised in writing asked in writing` IS A BOOLEAN
+      `years since my employment ended` IS A NUMBER
+GIVETH A `Yes or no`
+`the employer must let the employee see the long service leave records` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `yes if` (`the employer must let the employee see the records` `I or someone I authorised in writing asked in writing` `years since my employment ended`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Text answer`
+`the day by which the employer must let the employee see the records` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee in Western Australia` THEN `text` (`the day by which the records must be shown`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the employer (ss 4A, 5, 6, 6A, 7E-7I, 8, 9, 10, 26, 26A, 27)`
+
+-- The Act puts on the employer the duties to grant the leave (s 9(1), (1a)), to pay it out on termination (s 9(2A)),
+-- to keep records for 7 years after the employment (s 26), to let the employee see them (s 26A) and, on a transfer of
+-- business, to pass them to the new employer (s 7I). The employee's facts are asked of the employer through the same
+-- records and functions as the employee's questions: the record fields keep the employee's first-person wording.
+
+§§§ `s 4A -- does the Act apply to my employee`
+
+GIVEN `my role` IS A Role
+      `the person is my employee` IS A BOOLEAN
+      `an award, agreement or another law gives the employee long service leave` IS A BOOLEAN
+      `what the employee gets instead is only a loading or extra payment` IS A BOOLEAN
+      `that entitlement is at least equivalent to the Act's` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Act applies to the employer's employee` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`the Act applies to the employee` `the person is my employee` `an award, agreement or another law gives the employee long service leave` `what the employee gets instead is only a loading or extra payment` `that entitlement is at least equivalent to the Act's`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 6, 6A -- my employee's continuous employment`
+
+GIVEN `my role` IS A Role
+      `my employee has had an absence or break in their employment` IS A BOOLEAN
+      `the employee's absence` IS A `My absence`
+GIVETH A `Yes or no`
+`the employer's employee's employment is still continuous after the absence` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN
+        IF `my employee has had an absence or break in their employment`
+        THEN `yes if` (`the employment is still continuous` (`the baseline's facts for` `the employee's absence`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employee has had an absence or break in their employment` IS A BOOLEAN
+      `the employee's absence` IS A `My absence`
+GIVETH A `Yes or no`
+`the employer's employee's absence counts towards their length of service` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN
+        IF `my employee has had an absence or break in their employment`
+        THEN `yes if` (`the period counts towards the service` (`the baseline's facts for` `the employee's absence`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 7E-7I, 41 -- transfer of business`
+
+GIVEN `my role` IS A Role
+      `the employee's move to me` IS A ChangeOfEmployer
+GIVETH A `Service answer`
+`the new employee's service with their old employer counts with the new employer` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `the service outcome, carried` (`the service carries over` `the employee's move to me`)
+    OTHERWISE `does not arise for you`
+
+-- s 7I(2) binds the old employer "on the transfer of a business", which is s 7E's: the same test as the carry-over
+-- question. For a business transmitted before 20 June 2022, Part II Division 3, s 7I with it, does not apply (s 41(2)(b)).
+GIVEN `my role` IS A Role
+      `the employee's move away from me` IS A ChangeOfEmployer
+GIVETH A `Yes or no`
+`the former employees' records must be passed to the new employer` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`there is a transfer of business under Division 3` (`the service carries over` `the employee's move away from me`))
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 8, 9, 10 -- my employee's leave, and paying it out`
+
+GIVEN `my role` IS A Role
+      `the employee's years of continuous employment` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of long service leave the employee has earned` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN weeks (`how many weeks of long service leave have been earned` `the employee's years of continuous employment`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `we have agreed when the employee takes it` IS A BOOLEAN
+      `months since the employee became entitled to it` IS A NUMBER
+      `weeks of notice the employee gave` IS A NUMBER
+GIVETH A `Yes or no`
+`the employer must let the employee take their leave at the time they choose` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`the leave may be taken when chosen` `we have agreed when the employee takes it` `months since the employee became entitled to it` `weeks of notice the employee gave`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employee asked in writing to be paid before the leave starts` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer must pay the employee for the leave before it starts` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`payment must be made before the leave starts` `the employee asked in writing to be paid before the leave starts`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employee's employment has ended` IS A BOOLEAN
+      `the employee's years of continuous employment` IS A NUMBER
+      `how the employment ended` IS A Termination
+      `weeks of long service leave the employee has taken` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of long service leave must be paid out to the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN
+        IF `my employee's employment has ended`
+        THEN weeks (`how many weeks must be paid out` `the employee's years of continuous employment` `how the employment ended` `weeks of long service leave the employee has taken`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employee's employment has ended` IS A BOOLEAN
+      `the employee's years of continuous employment` IS A NUMBER
+      `how the employment ended` IS A Termination
+      `weeks of long service leave the employee has taken` IS A NUMBER
+      `the employee's weekly ordinary pay` IS A NUMBER
+GIVETH AN `Amount`
+`how much must be paid to the employee for long service leave now their employment has ended` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN
+        IF `my employee's employment has ended`
+        THEN amount (`how much must be paid out` `the employee's years of continuous employment` `how the employment ended` `weeks of long service leave the employee has taken` `the employee's weekly ordinary pay`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my employee's employment has ended` IS A BOOLEAN
+      `weeks of leave the employee took` IS A NUMBER
+      `weeks the employee was entitled to when the employment ended` IS A NUMBER
+GIVETH A `Weeks answer`
+`how many weeks of leave taken in advance may be deducted from the employee's final pay` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN
+        IF `my employee's employment has ended`
+        THEN weeks (`how many weeks the employer can deduct` `weeks of leave the employee took` `weeks the employee was entitled to when the employment ended`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 5, 27 -- cashing out, and work during leave`
+
+GIVEN `my role` IS A Role
+      `the leave has already accrued under s 8(2)(a) or (b)` IS A BOOLEAN
+      `the agreement is in writing signed by both of us` IS A BOOLEAN
+      `the amount I pay` IS A NUMBER
+      `ordinary pay the employee would have received for that leave` IS A NUMBER
+GIVETH A `Yes or no`
+`the agreement to cash out the employee's long service leave is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`the cash-out agreement is valid` `the leave has already accrued under s 8(2)(a) or (b)` `the agreement is in writing signed by both of us` `the amount I pay` `ordinary pay the employee would have received for that leave`)
+    OTHERWISE `does not arise for you`
+
+-- s 27(2): the employee's forfeiture and the employer's right to withhold and reclaim are one consequence.
+GIVEN `my role` IS A Role
+      `the employee worked for reward in place of their job during the leave` IS A BOOLEAN
+      `this is leave the employee was taken to start on termination` IS A BOOLEAN
+GIVETH A `Yes or no`
+`leave pay may be withheld or reclaimed from an employee who worked elsewhere during the leave` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`the rest of the leave is forfeited` `the employee worked for reward in place of their job during the leave` `this is leave the employee was taken to start on termination`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 26, 26A -- records`
+
+-- s 26 binds every employer, so the answer is settled by the role alone.
+GIVEN `my role` IS A Role
+GIVETH A `Years answer`
+`how long the employees' long service leave records must be kept` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `during the employment and for at least this many years after it` 7
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employee or someone they authorised in writing asked in writing` IS A BOOLEAN
+      `years since the employment ended` IS A NUMBER
+GIVETH A `Yes or no`
+`the employee may see their long service leave records` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN `yes if` (`the employer must let the employee see the records` `the employee or someone they authorised in writing asked in writing` `years since the employment ended`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Text answer`
+`the day by which the employee must be allowed to see their records` MEANS
+    CONSIDER `my role`
+    WHEN `I employ people in Western Australia` THEN text (`the day by which the records must be shown`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the personal representative of an employee who has died (ss 8(2), (3), 9(2), (2A)(b))`
+
+-- s 9(2A)(b): when an employee dies before taking all their leave, the employer must pay "on request, to the
+-- employee's personal representative". The questions call the baseline's termination functions with `I died`.
+
+§§§ `ss 8, 9(2), (2A)(b) -- the leave of an employee who died`
+
+GIVEN `my role` IS A Role
+      `the employee's years of continuous employment` IS A NUMBER
+      `weeks of long service leave the employee had taken` IS A NUMBER
+      `I have asked the employer for it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer must pay the long service leave of the employee who died` MEANS
+    CONSIDER `my role`
+    WHEN `I am the personal representative of an employee who has died` THEN `yes if` (`the employer must pay the personal representative` `the employee's years of continuous employment` `weeks of long service leave the employee had taken` `I have asked the employer for it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employee's years of continuous employment` IS A NUMBER
+      `weeks of long service leave the employee had taken` IS A NUMBER
+GIVETH A `Weeks answer`
+`the number of weeks of long service leave to be paid for the employee who died` MEANS
+    CONSIDER `my role`
+    WHEN `I am the personal representative of an employee who has died` THEN weeks (`how many weeks must be paid out` `the employee's years of continuous employment` `I died` `weeks of long service leave the employee had taken`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employee's years of continuous employment` IS A NUMBER
+      `weeks of long service leave the employee had taken` IS A NUMBER
+      `the employee's weekly ordinary pay` IS A NUMBER
+GIVETH AN `Amount`
+`how much must be paid for the long service leave of the employee who died` MEANS
+    CONSIDER `my role`
+    WHEN `I am the personal representative of an employee who has died` THEN amount (`how much must be paid out` `the employee's years of continuous employment` `I died` `weeks of long service leave the employee had taken` `the employee's weekly ordinary pay`)
+    OTHERWISE `does not arise for you`
