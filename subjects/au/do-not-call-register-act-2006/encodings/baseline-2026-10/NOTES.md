@@ -1,5 +1,15 @@
 # Do Not Call Register Act 2006 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `dnc-consumer.l4` | `dnc-consumer-law.l4` | 12 |
+
+- **The 12 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 45 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
 individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No REFUSE. No pipeline, no coverage
 table, no independent test pass, no human gate. Not for public use as advice.
@@ -143,3 +153,7 @@ encoding decides the text message: that belongs to the Spam Act 2003, which has 
 - Encode the Telecommunications Act 1997 complaint route to the ACMA: in practice it is what the consumer does.
 - Add marketing faxes (Part 2A, Schedule 1A) and Schedule 1 cl 4(2) if a life needs them.
 - Have someone other than the encoder test it, and take it through the human gates.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `dnc-cases-consumer.l4` 45 of 45: **45 of 45 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
