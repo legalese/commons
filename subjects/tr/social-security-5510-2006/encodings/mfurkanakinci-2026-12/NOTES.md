@@ -15,6 +15,9 @@ The contributor's comment on pull request #181, also of 2026-12-23, asked for fu
 Later on 2026-12-23 the seven routes of the temporary articles that those comments name were encoded (T1 to T7), after the articles were read on the official page.
 The section "Routes of the temporary articles" says what the Law's words give, what we added to the contributor's table and what stays open (questions 12 to 24), and changes 42 to 74 list the commits.
 On 2026-12-24 four grants were replaced by "not decided" after the contributor's comment on pull request #194 (changes 75 to 78); a section with one row for each point of that comment says which were taken and which wait for a text that we do not hold.
+On the same day the Gazette page of 8 May 2008, which prints Law No. 5754, was read, and three changes rest on it (changes 81 to 83).
+A claim from 30 April 2008 can have the grant of Temporary Article 9, first paragraph, and a person first insured from the commencement to 31 December 2008 has the days of items (d) and (e) of Temporary Article 6, seventh paragraph, for a claim before 15 January 2025 as well: both give grants that the encoding did not give before.
+The other provisions came into force at the beginning of October 2008, so that many answers that named two readings of the commencement are plain, and any other claim before that month is "not decided".
 
 ## Method
 
@@ -1403,6 +1406,10 @@ Decided by Claude 2026-12-24, pending Meng's review.
    Tests: 9 rows added.
    The tree after this commit had 882 assertions: 22, 321 and 539.
 
+84. *What the Gazette page of 8 May 2008 settles.*
+   Commit subject: `tr-5510: NOTES records what the Gazette page of 8 May 2008 settled and what it did not`.
+   Text only: the section "What the Gazette page of Law No. 5754 settles", below.
+
 ## The contributor's comment on pull request #194: what was taken and what waits
 
 One row for each point of the comment, by its own sections 1 to 7, the numbers of our open questions (Q) that it answers, and the seven items of its suggested scope.
@@ -1461,6 +1468,36 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 | Scope item 6 | Temporary Article 10, first paragraph, "not decided" in the meantime | TAKEN NOW (kind K1) | Change 77 |
 | Scope item 7 | Temporary Article 4, seventh paragraph, "not decided" in the meantime | TAKEN NOW (kind K1) | Change 78 |
 
+## What the Gazette page of Law No. 5754 settles
+
+The Official Gazette of 8 May 2008, No. 26870, prints Law No. 5754; its Articles 69, 70, 74 and 93 were read on 2026-12-24 (the section "Where the words come from").
+Every row is read on the Gazette page of 8 May 2008, not deposited.
+What each point changed was decided by Claude 2026-12-24, pending Meng's review.
+
+| Point | What the page prints | What the encoding does |
+| --- | --- | --- |
+| Temporary Article 9, first to fourth paragraphs | In force on 30/4/2008 (Article 74: new Article 108, lettered paragraph (b)); read on the Gazette page of 8 May 2008, not deposited | The grant of the first paragraph holds for a claim from 2008-04-30 (change 81) |
+| The provisions that the new Article 108 does not name | In force at the beginning of October 2008, no day named (Article 74: new Article 108, lettered paragraph (d)); read on the Gazette page of 8 May 2008, not deposited | A fork over October 2008 only, with 1 October applied; a claim before that month is "not decided" (change 82) |
+| Temporary Article 6, seventh paragraph, items (d)(1) and (e)(1) | 3,700 and 4,100 days for those first insured from the commencement to 31/12/2008 (Article 69); read on the Gazette page of 8 May 2008, not deposited | These days for that group on every claim date (change 83) |
+| The last paragraph of Temporary Article 7, now the ninth | In force on 30/4/2008 (Article 74); read on the Gazette page of 8 May 2008, not deposited | Already so: it reaches a person first insured from 2008-05-01, its own words being "after 30/4/2008" (`tr-5510-rules.l4:46`); no answer changed |
+| Temporary Article 6, seventh paragraph, item (c) | 3,700 days from the commencement to 31/12/2008, then 100 more at the start of each calendar year to 3,960 (Article 69); read on the Gazette page of 8 May 2008, not deposited | Already so (T2); no answer changed |
+| The same, item (b)(1), and items (d)(2) and (e)(2) | 4,600 days between 30/4/2008 and 31/12/2008; 100 days more at the start of each calendar year from 1/1/2009, to 4,320 and 4,680 (Article 69); read on the Gazette page of 8 May 2008, not deposited | Already so (T3, T1); no answer changed; item (b) is in force from 30/4/2008 (Article 74), and a claim under it waits for Article 28 (F10) |
+| Temporary Article 9, first and third paragraphs | "30/4/2008" in place of the words for the day the Law came into force; for an Article 4(1)(b) insured, "8/9/1999 tarihinden 30/4/2008 tarihine kadar" (from 8/9/1999 to 30/4/2008) (Article 70); read on the Gazette page of 8 May 2008, not deposited | Already so for the last day of the first paragraph (T4); the rest is not encoded |
+| The commencement of Law No. 5754 itself | The day of publication, 8 May 2008, but for Articles 76 to 78, 80, 87, 89 and 90 (first to fourth paragraphs), at the beginning of October 2008 (Article 93); read on the Gazette page of 8 May 2008, not deposited | Nothing turns on it |
+
+What the page does not settle, and what each point waits for:
+
+- **A fork of 1 to 14 October 2008, for an Article 4(1)(a) or (c) insured only.**
+  The page names the month and no day; it waits for Article 3(14) of this Law and Circular 2018/38 (F10).
+- **The first day of Temporary Article 9, first paragraph, 8 or 9 September 1999.**
+  It waits for the Circular and for Temporary Article 81 of Law No. 506; `tr-5510-rules.l4:27` is unchanged.
+- **Whether a person first insured on 30 April 2008 is under item (b)(1) of Temporary Article 6, seventh paragraph, or under the earlier arrangements.**
+  The page prints 30/4/2008 in both articles; it waits for the Circular, and the answer names both readings (T3, F11).
+- **What applied to an Article 4(1)(a) insured first insured before the commencement who claims under Article 28(5) before 15 January 2025.**
+  It waits for the Circular and for the repealed rules of Law No. 506 (F8, F13).
+- **Whether a later law changed Article 108.**
+  It was not checked beyond Laws No. 7438 and 7538, and waits for the consolidated text.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `date the days required by Article 28(3) were completed` says so, and the seat does not check it.
@@ -1487,10 +1524,10 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 
 ## Checks
 
-- **What was run.** `l4 run` on every module with two builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`) and the unstable prerelease of 2026-12-18 (prints `dev`); then `check.sh` with `main` 1.7.119 (2026-12-23, after the last change): 65 quote lines, 6 modules, and exactly two FAIL lines, about the installed build number (119, the newest main release being 122) and the target of `encoding.json` (`l4-ide-build-122`, the check being with build 119).
+- **What was run.** `l4 run` on every module with two builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`) and the unstable prerelease of 2026-12-18 (prints `dev`); then `check.sh` with `main` 1.7.119 (last run on 2026-12-23, before the changes of 2026-12-24; the CI check on the pull request runs it again): 65 quote lines, 6 modules, and exactly two FAIL lines, about the installed build number (119, the newest main release being 122) and the target of `encoding.json` (`l4-ide-build-122`, the check being with build 119).
 - **Result.** 6 modules; 0 errors; 882 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 539 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-24). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
 - **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 466 answers of the tree of entry 74 are identical on both builds (compared 2026-12-23); the later rows are satisfied on both.
-- **Source references.** `check.sh` reads the quotation under each `src:` locator against the deposit: 65 quote lines, no failure about them (2026-12-23, after the last change). The routes of the temporary articles have no `src:` locator, because their text is not deposited; their `@ref` lines name the article and this file.
+- **Source references.** `check.sh` reads the quotation under each `src:` locator against the deposit: 65 quote lines, no failure about them (last run on 2026-12-23, before the changes of 2026-12-24). The routes of the temporary articles have no `src:` locator, because their text is not deposited; their `@ref` lines name the article and this file.
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
 ## Open questions
