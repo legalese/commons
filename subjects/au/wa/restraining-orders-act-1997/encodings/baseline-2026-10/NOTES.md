@@ -1,5 +1,16 @@
 # Restraining Orders Act 1997 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ro-orders.l4` | `ro-orders-law.l4` | 22 |
+| `ro-qa.l4` | `ro-qa-law.l4` | 33 |
+
+- **The 55 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 251 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
 No REFUSE, no BECAUSE.
 No pipeline, no coverage table, no independent test pass, no human gate.
@@ -188,3 +199,7 @@ One input, shared by both roles with the same name, type and `@desc`, always sec
 - 96 are worked by hand from the text, for both roles, on k063 and the baseline's variants (the baseline's fixtures are copied into the case file, since a case file cannot be imported without running its assertions).
 
 Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset: `ro-qa.l4`, `ro-qa-cases.l4`, and the baseline's `ro-orders.l4` and `ro-cases-orders.l4` (45 of 45, unchanged) give 0 errors and 0 warnings; `l4 check ro-qa.l4` succeeds. A script listed every `@export` of `ro-qa.l4` with its inputs and checked that `my role` is first in all 33, that `the order so far` has one name, type and `@desc` in all 16 questions that take it (and every other shared input one each), that no input is DEONTIC, EVENT or a record, and the number of combinations of each question's yes/no and choice inputs other than the role (at most 768). A negative control (a wrong number of hours, and two "no order" cases given a final order) gave 3 failures out of 171, before the 6 November fix. After it, the site's form engine (`interact-engine.ts`, through a local jl4-service and 100 random completions per question per state) found no ground-truth issues for either role; the respondent's form keeps their 11 questions, drops the protected person's 22, and asks 7 inputs at the start (49 before).
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ro-cases-orders.l4` 45 of 45, `ro-qa-cases.l4` 206 of 206: **251 of 251 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
