@@ -415,7 +415,7 @@ Elsewhere the answer is the contributor's, unchanged.
 
 **F2 — Article 28(3): which date fixes the age band (the answer names the reading).**
 Text: paragraph 2(b) ends "yaş hadlerinin uygulanmasında (a) bendinde belirtilen prim gün sayısı şartının doldurulduğu tarihte geçerli olan yaş hadleri esas alınır" (lines 23-24): the age limits that apply are those of the date the day-count condition of (a) was completed; paragraph 3 adds three years to the limits of (a) and (b) (lines 25-27).
-Reading A (the contributor's, the default): the 3 years are added to the band of the date the 5,400 days were completed (the input `reduced 5400-day completion date`).
+Reading A (the contributor's, the default): the 3 years are added to the band of the date the days that Article 28(3) asks of the person were completed: 5,400 days, or for an Article 4(1)(a) insured first insured from 2008-05-01 whom item (b) of Temporary Article 6, seventh paragraph, reaches, the lower figure of that item (4,600 to 5,300 days; the input `date the days required by Article 28(3) were completed`).
 Reading B: the band is that of the date the days of (a) (7,200 or 9,000) were completed, as the words say, and the 3 years are added to it.
 They differ whenever the date of the 5,400 days and the date of the 7,200 (or 9,000) days fall in bands of Article 28(2)(b) with different limits, for example 5,400 days completed in 2037 and 7,200 days in 2041 give a woman the limits 62 and 64 (a test in `tr-5510-tests-review.l4`).
 On the contributor's own test of a woman of 61 with 5,400 days (5,400 days completed 2035-12-31, 7,200 days completed 2040-06-01), A gives "eligible under Article 28(3)" at 61 and B gives "not yet eligible" with a limit of 64 (run on main 1.7.119 and the unstable prerelease, 2026-12-22).
@@ -1004,7 +1004,7 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
 
 ## Limits
 
-- **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
+- **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `date the days required by Article 28(3) were completed` says so, and the seat does not check it.
   If the caller gives an earlier date for the days of paragraph 2(a), the limit on the other reading is the lower one, and the answer is the default reading's without a word about the other (measured 2026-12-22 on main 1.7.119: a woman born 1975-01-01 on 2037-06-01 with 5,400 days, the 7,200 days completed 2035-06-01 and the 5,400 days 2040-06-01, is "not yet eligible" with the age limit 64, and the answer does not say that on the other reading she is eligible).
 - **Between the two limits of Article 28(3) the answer for a person certified prematurely aged names F1 only.** For such a person with 5,400 days and fewer than those of paragraph 2(a), at an age between the limit of each reading of F2, the answer is the F1 constructor; its other reading says that it is the other conditions together with the other age band, but the answer does not give the two age limits of F2, which the answer for a person who is not certified does give.
 - **The calendar count of the age and the credit reading of the 55 together are not compared (forks F7 and F9).** A person certified prematurely aged who is under 55 on the attained age on both ways of counting, and who would be 55 with the credit only on the calendar count, gets the plain refusal; the answer says nothing of the two readings (open question 10).
@@ -1049,9 +1049,10 @@ For a Turkish social-security lawyer, in rough order of weight.
 5a. **The other points of the contributor's comment on pull request #128, not taken up here.**
    The comment says the following, and none of it was changed in this pull request.
    For each point the reason is that we have not read what the comment cites for it (the circulars and the Regulation; the temporary articles that the comment names were read on the official page on 2026-12-23), so we do not know whether it is right, and we ask the contributor whether to make the change.
-   - **F2, and the name of the input `reduced 5400-day completion date`.**
+   - **F2, and the name of the input `date the days required by Article 28(3) were completed`.**
      The comment says that Circular 2018/38 supports the default of F2 for Article 4(1)(a) entrants and leaves it open for 4(1)(b) and (c), and that the name of the input should not fix the number of days.
-     Not changed: the circular has not been read, and we ask whether to rename the input.
+     Done on 2026-12-23: the input, which was named after the date of the 5,400th day, is renamed, and its description says that it is the date on which the days that Article 28(3) asks of this person were completed (5,400, or the lower figure of item (b) of Temporary Article 6, seventh paragraph), because the schedule of item (b) made the number vary; the two readings of F2 are as before.
+     Not changed: the circular has not been read, so whether F2 should be settled for 4(1)(a), (b) and (c) as the comment says is still a question for the contributor.
    - **F4, the description of the care-days input.**
      The comment says that the description should not suggest that the need for care must still exist on the claim date.
      Not changed: section 2.2.4 of the circular and the Institution's guidance have not been read, and we ask whether to change the description.
