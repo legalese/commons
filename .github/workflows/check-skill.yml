@@ -1,0 +1,69 @@
+# Runs the tests of the encoding-a-subject skill (tests/run-tests.sh) with the newest
+# main release and the newest unstable release of l4, when a pull request changes the
+# skill or the workflow that runs check.sh. It does not run on other pull requests, and
+# main does not require it.
+#
+# The two releases are fetched as check-encoding.yml fetches them: the main one from
+# legalese/l4-ide, and the unstable one from the shelf legalese/prereleases, by the
+# latest published_at among its unstable-* releases, which the log names.
+#
+# This runs files from the pull request, so it has no secrets and can only read.
+
+name: check-skill
+
+on:
+  pull_request:
+    paths:
+      - '.claude/skills/encoding-a-subject/**'
+      - '.github/workflows/check-encoding.yml'
+      - '.github/workflows/check-skill.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-skill-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  check-skill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Get the newest main release of l4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo legalese/l4-ide --pattern 'l4-vscode-linux-x64-*.vsix' --output "$RUNNER_TEMP/l4.zip"
+          unzip -q "$RUNNER_TEMP/l4.zip" 'extension/bin/linux-x64/*' -d "$RUNNER_TEMP/l4"
+          chmod +x "$RUNNER_TEMP"/l4/extension/bin/linux-x64/*
+          echo "L4_MAIN=$RUNNER_TEMP/l4/extension/bin/linux-x64/l4" >> "$GITHUB_ENV"
+
+      - name: Get the newest unstable release of l4
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="$RUNNER_TEMP/unstable"
+          mkdir -p "$dir"
+          gh api repos/legalese/prereleases/releases --paginate > "$dir/releases.json"
+          # The newest by publication date: not by name (two tags of one day sort by their hash) and not by the order of the list.
+          tag="$(.claude/skills/encoding-a-subject/newest-unstable.sh "$dir/releases.json")"
+          published="$(jq -rs --arg tag "$tag" '[.. | objects | select(.tag_name? == $tag) | .published_at][0]' "$dir/releases.json")"
+          gh release download "$tag" --repo legalese/prereleases --pattern "l4-$tag-linux-x64.tar.gz" --pattern SHA256SUMS --dir "$dir"
+          (cd "$dir" && sha256sum -c --ignore-missing SHA256SUMS | tee sums.txt && grep -qx "l4-$tag-linux-x64.tar.gz: OK" sums.txt)
+          tar -xzf "$dir/l4-$tag-linux-x64.tar.gz" -C "$dir"
+          l4="$dir/l4-$tag-linux-x64/l4"
+          [ -f "$l4" ] || { echo "::error::l4-$tag-linux-x64.tar.gz has no l4-$tag-linux-x64/l4"; exit 1; }
+          chmod +x "$l4"
+          echo "Newest unstable release of l4: $tag, published $published"
+          "$l4" --version
+          echo "L4_UNSTABLE=$l4" >> "$GITHUB_ENV"
+
+      - name: Run the tests
+        shell: bash
+        run: .claude/skills/encoding-a-subject/tests/run-tests.sh
