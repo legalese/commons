@@ -1,5 +1,18 @@
 # Fair Work Regulations 2009 — baseline-2026-11: the regulations a person bringing an employment claim meets
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fwr-claims.l4` | `fwr-claims-law.l4` | 13 |
+| `fwr-fixed-term.l4` | `fwr-fixed-term-law.l4` | 6 |
+| `fwr-pay.l4` | `fwr-pay-law.l4` | 7 |
+| `fwr-threshold.l4` | `fwr-threshold-law.l4` | 8 |
+
+- **The 34 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 178 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were. (6) One edit to a rule: in `fwr-claims-law.l4` the redundant keyword `EXACTLY` was dropped, which build 122 warns is being retired; the meaning is unchanged and the cases pass.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
@@ -41,6 +54,8 @@ deactivation) are marked in the `§` headings.
   Defence Regulations 2026.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fwr-claims-cases.l4` 81 of 81, `fwr-fixed-term-cases.l4` 35 of 35, `fwr-pay-cases.l4` 35 of 35, `fwr-threshold-cases.l4` 27 of 27: **178 of 178 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 With the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset (7 November 2026):
 
