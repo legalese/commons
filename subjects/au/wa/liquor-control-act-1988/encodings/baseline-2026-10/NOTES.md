@@ -1,5 +1,16 @@
 # Liquor Control Act 1988 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `lca-juveniles.l4` | `lca-juveniles-law.l4` | 25 |
+| `lca-qa.l4` | `lca-qa-law.l4` | 45 |
+
+- **The 70 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 337 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules`
@@ -24,6 +35,8 @@ Every decision is exported for Legalese Cloud with `@export`, and each input has
     modified penalty is answered on the assumption that a notice is given.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `lca-cases-juveniles.l4` 45 of 45, `lca-qa-cases.l4` 292 of 292: **337 of 337 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 - One module (`lca-juveniles.l4`) and one case file (`lca-cases-juveniles.l4`).
 - **45 assertions satisfied, 0 errors, 0 warnings**, with the stable `l4` from VS
