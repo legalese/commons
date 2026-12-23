@@ -1,5 +1,15 @@
 # A New Tax System (Family Assistance) Act 1999 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`fa-families.l4`, `fa-families-formulas.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `fa-families-seat.l4`, which asks their rules in the words of the parent or carer who claims family tax benefit or child care subsidy (17 questions, each with an `@export` and a `@desc`, in 6 `§` groups), and its cases `fa-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat file takes plain inputs and builds the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. Dollar figures that the law indexes are the person's own inputs, as in the law modules. A group that arises only in a situation the person may not be in says so in its heading's comment.
+
+| file | satisfied |
+|---|---|
+| `fa-cases-families-formulas.l4` | 8 |
+| `fa-cases-families.l4` | 50 |
+| `fa-cases-seat.l4` | 75 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4 run` on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged. The new cases were written by hand from the Act before the file was run.
+
 **Method: naive.** Written straight from the deposited text, following the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.
