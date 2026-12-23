@@ -38,12 +38,14 @@ Which seats a law needs, how their questions are put and where to record them ar
 
 - **Check with the newest main release of `l4`.** Commons wants encodings that the newest `l4-ide-build-*` release of [`legalese/l4-ide`](https://github.com/legalese/l4-ide/releases) reads.
   That is the `l4` in the current L4 VS Code extension; choose **Install L4 CLI** from its L4 menu to put it on your `PATH`.
-  [`assets/fetch-main-l4.sh`](assets/fetch-main-l4.sh) fetches the same binary, and `check.sh` (step 7) runs every module with it.
-  Its release name, such as `l4-ide-build-119`, is the encoding's `target` in `encoding.json`; `check.sh` prints it.
+  [`check.sh`](check.sh) (step 7) says when yours is not the newest.
+  Its release name, such as `l4-ide-build-121`, is the encoding's `target` in `encoding.json`.
 - **Look things up rather than guess.** Read the L4 documentation for any construct you are unsure of before you write it.
   An `l4` older than the newest release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
 - **Leave `JL4_LIBRARY_PATH` unset.** The standard library is compiled into the binary and always matches it; pointing the variable elsewhere produces a cascade of `could not find a definition` errors.
 - **Work in a checkout of this repository**, or of your fork of it if you are not in the Legalese GitHub organisation (step 10), and read the [encoding guide](../../../ENCODING-GUIDE.md) first.
+- **Turn on the commit hook**, once in each clone: `git config core.hooksPath .githooks`. It refuses a commit that puts a script in `subjects/`.
+- **Keep your scripts out of the repository.** If you write one to convert a source or to generate L4, commit what it made, and say how in `NOTES.md` or in the source's `.meta.json`. To check an encoding there is one script, [`check.sh`](check.sh): run it from here, and never copy it or write another.
 
 ### 1. Gather the sources, with provenance
 
@@ -95,7 +97,7 @@ The rules that decide whether a reviewer can trust the result:
 
 - **Isomorphic.** Someone holding the source beside your module can check it provision by provision.
   One source provision → one recognisable place in the L4, with the source's numbering and an `@ref` citation on every rule.
-  If you keep the source as a text file, quote it and put source locators on the `@ref`, so that a script can check the quotation and the citation against the file: [`references/source-locators.md`](references/source-locators.md).
+  If you keep the source as a text file, quote it and put source locators on the `@ref`, so that `check.sh` can check the quotation and the citation against the file: [`references/source-locators.md`](references/source-locators.md).
 - **One leaf for each alternative the source lists**, including a list inside one phrase ("threatening, abusive or insulting words or behaviour"), in inert style, with the facts in a record so that a leaf reads as a path (`accused's intent's alarm`).
   This is the resolution to encode at; [`references/splitting-lists.md`](references/splitting-lists.md) says how, and what it changes.
   A name that still contains " or " needs a reason: the source defines the span, or it is a doublet that names one thing.
@@ -129,31 +131,19 @@ Write a tests module whose expected values come **from the source**: worked exam
 
 ### 7. The self-check loop — read the diagnostics
 
-**Read the diagnostics, not only the exit code.**
-`l4 run` exits 1 when an `#ASSERT` fails, but it exits 0 when one refuses, and no exit code says which assertion failed or how many ran.
-The outcome is printed in one of three shapes, and only the first is on the `Message:` line itself:
-
-- `Message:  assertion failed`, at `DiagnosticSeverity_Error`;
-- `Message:`, then on the next line `assertion failed: expected a refusal, but the expression produced a value`, also at Error, from an `#ASSERT REFUSED` whose expression answered;
-- `Message:`, then on the next line `assertion refused: …`, at **Warning**, from an `#ASSERT` whose expression refused. It is never an error, so a check that counts errors passes it.
-
-Copy [`assets/check.sh`](assets/check.sh) into the encoding directory, with [`assets/fetch-main-l4.sh`](assets/fetch-main-l4.sh) beside it.
-It runs every module and prints, per module, errors, assertions satisfied, failed and refused, reading the line after every `Message:` so that all three shapes are counted.
-It exits non-zero on any error that is not an expected failed assertion, on any refused assertion, and when a module's failures differ from the count its `expected_failed` table gives (zero, unless you list a module that is meant to fail):
+Run [`check.sh`](check.sh) on the encoding's folder after every unit you land:
 
 ```bash
-L4=/path/to/l4 ./check.sh
+.claude/skills/encoding-a-subject/check.sh subjects/<jurisdiction>/<slug>/encodings/<name>
 ```
 
-Run it after every unit you land. Report the numbers it prints, never "it's green".
+It checks that the files the guide asks for are there, that `encoding.json` and `subject.json` have their fields, that every quotation is in the deposited text, and that every `.l4` file runs with the newest main release.
+For each file it prints the errors, the warnings, and the assertions satisfied, failed and refused. It ends with `PASSED`, or with the number of things to fix.
 
-**It also checks with the newest main release.**
-`check.sh` runs every module with the newest main release as well as with your `l4`, and compares the four counts; `fetch-main-l4.sh` fetches that release and caches it.
-A line that ends `reads differently on main` is a module the newest main release cannot read as it stands: look up what it rejects in the L4 documentation, and write that instead.
-A module the main release does not finish within `L4_MAIN_TIMEOUT` seconds (300 unless you set it) is red as well.
-Exit status 2 means the main step did not run (no main build for your platform, no network, no `fetch-main-l4.sh`), and that is not a pass.
-Every module is run twice, with your environment (a module that fetches over the network or reads `ENV` does that twice), and the comparison is of counts, not of which assertion fails.
-The check counts error diagnostics and assertion lines and nothing else, so it does not see a different `#TRACE` outcome: if the `l4` you write with is not the newest main release, run each file that has a `#TRACE` with both and compare the traces yourself.
+- **Report the numbers it prints, never "it's green".** `l4 run` on its own exits 0 when an assertion refuses to answer.
+- **Fix what it reports in the encoding,** never by changing `check.sh`. If it is wrong, or does not check something that this law needs, tell the person you work for.
+- **A test that is meant to fail is declared** in `expected_red` in `encoding.json`: the file, how many assertions fail or refuse, and why ([the fields](../../../ENCODING-GUIDE.md#the-fields-in-encodingjson)).
+- **It does not compare `#TRACE` output, or tell whether the encoding is right.** That is what step 8 and the human review are for.
 
 ### 8. The independent test pass
 
@@ -173,7 +163,7 @@ A reviewer reads this first. It carries:
    A fork resolved by a court or the regulator says who settled it. "No ambiguities found" is a claim a reviewer will not believe; if you found none, say where you looked.
    Splitting a list opens forks that a long name hides: whether a list used twice must match (the harm caused being one of those intended), whether separate lists may be satisfied by different acts, and whether a noun is implied by its qualities. Register each.
 4. **An answer table** where the subject has one — the fee for each service in each vintage, the threshold for each grade — with the provision cited per cell.
-5. **What `check.sh` prints**, main columns included, the `l4 --version` line and the release name of the main release it compared with, and which failing assertions are expected, and why.
+5. **What `check.sh` prints**, and which assertions are meant to fail or refuse, and why.
 6. **Open questions** for a domain expert.
 7. **Copied modules**, if any (step 5): for each module copied from another encoding, the folder it came from, the commit it was copied at, and its `sha256`.
 
@@ -185,7 +175,7 @@ Members of the Legalese GitHub organisation commit to `main`; anyone else is wel
 
 ### 11. Hand it over
 
-Mark the encoding `draft` in `encoding.json`, set its `target` to the release name `check.sh` printed (such as `l4-ide-build-119`), and say, in its `not_reviewed` note, that no domain expert has read it against the source yet.
+Mark the encoding `draft` in `encoding.json`, set its `target` to the release you checked it with (such as `l4-ide-build-121`), and say, in its `not_reviewed` note, that no domain expert has read it against the source yet.
 The review that turns `draft` into `reviewed` is a human who knows the law reading the modules section by section against the source — the guide calls it HG1 — and nothing automated substitutes for it.
 
 ## The failures seen most often
@@ -204,4 +194,4 @@ Each of these is a way for an encoding to look finished and not be:
 | an expected value edited until the test passed               | a failing assertion is a finding (step 6)                |
 | "all green" over a run with failed or refused assertions     | `check.sh`, not the exit code (step 7)                   |
 | valid-looking syntax rejected by an old binary               | the newest main release (step 0)                         |
-| an encoding the newest main release cannot read              | the main check in `check.sh` (step 7)                    |
+| an encoding the newest main release cannot read              | `check.sh` (step 7)                                      |

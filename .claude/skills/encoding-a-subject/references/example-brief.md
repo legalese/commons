@@ -61,8 +61,8 @@ example beneath it), transcribed and run.
 3. `NOTES.md`: what is encoded, what is not, a **fork register** (every ambiguity you met,
    the readings you saw, the one you took and why), and a table of the fee for each service
    under each vintage as YOU read the sources, with the regulation cited per cell.
-4. `check.sh` that runs every module with the pinned binary and prints per-module error
-   counts and assertion tallies.
+4. The output of the `encoding-a-subject` skill's `check.sh`, pasted into `NOTES.md`.
+   No scripts in the deposit.
 
 ## Rules that matter
 

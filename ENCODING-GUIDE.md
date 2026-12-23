@@ -17,7 +17,7 @@ Older briefs and notes cite these rules as `CLAUDE.md` (now `AGENTS.md`) or `doc
      /plugin marketplace add legalese/l4-ide
      /plugin install l4-computational-law@legalese
      ```
-2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, whose **L4: Install L4 CLI** command puts it on your `PATH`. The skill's `check.sh` runs every module with it. `l4 --version` names the build, with `main` in the brackets; a build that does not say `main` is a pre-release. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Write the release's name in `encoding.json` as `target`, such as `"target": "l4-ide-build-119"` for `1.7.119 (main, …)`; `check.sh` prints it. Leave `JL4_LIBRARY_PATH` unset.
+2. **Check with the newest main release of `l4`.** That is the one in the current L4 VS Code extension, whose **L4: Install L4 CLI** command puts it on your `PATH`. The skill's [`check.sh`](.claude/skills/encoding-a-subject/check.sh) checks an encoding with it. `l4 --version` names the build, with `main` in the brackets; a build that does not say `main` is a pre-release. Legalese Cloud runs main releases, so an encoding that only a pre-release `l4` accepts cannot be deployed or used on the website. Write the release's name in `encoding.json` as `target`, such as `"target": "l4-ide-build-121"` for `1.7.121 (main, …)`. Leave `JL4_LIBRARY_PATH` unset.
 3. **Find out what already exists.** Before you write anything for an Act, look in `subjects/<jurisdiction>/<slug>/encodings/`. A second encoding of a law sits beside the others as an equal; it never replaces one.
 4. **Take your work from the priorities and the ledger** (sections 6 and 7), not from whatever looks interesting.
 
@@ -102,7 +102,7 @@ In practice:
 ## 5. Writing L4 that the stable binary accepts
 
 - **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
-  An encoding that uses them runs `check.sh` with `L4_MAIN_BUILD=109` (and no `L4_MAIN`) as well as with the newest `main`, and says in `NOTES.md` that it needs build 109 or later. Its `target` still names the release it was checked with, such as `l4-ide-build-119`.
+  An encoding that uses them says in `NOTES.md` that it needs build 109 or later. Its `target` still names the release it was checked with, such as `l4-ide-build-121`.
   An encoding that must run on an earlier build returns an explicit "not covered" value instead, either a constructor or `NOTHING`, and asserts it.
 - **Parenthesise every `NOT`.** `NOT a AND b` parses as `NOT (a AND b)`.
 - **A label after `NOT` goes in one bracket with what it labels:** `` NOT ("(3)" ... x's `…`) ``, never `NOT "(3)" ... x`. On `unstable` since legalese/l4-ide's SET-OPERATORS-SPEC §18.4.2 (ruled 2026-12-20), `NOT` binds tightly, so without the bracket it negates the label alone, and the checker refuses the spelling (`check/not-label-needs-bracket`). The bracketed form means the same on every build. Every labelled `NOT` in this repository was bracketed on 2026-12-20 (aae615a8d).
@@ -210,6 +210,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
   A note that changes one section's answer can sit under another (an election that changes 5 U.S.C. § 8415(i) is in a note under § 3307), so follow the amending laws' numbers.
   Deposit the notes you rely on as a separate file beside the section text, and say in `NOTES.md` which sections' notes you read.
 - **Never alter a deposited text.** A correction or a newer version goes beside it as a new file. A formula that was lost in conversion is transcribed into a `<source-id>.formulas.md` sidecar, citing the authorised rendering it came from.
+- **A text with markup, such as a wiki page, needs a plain-text copy beside it,** named `<source-id>.plain.txt`, with every line on the same line number. Quote that copy. Links show their text, notes read `[note: …]`, and markup that has no text of its own stays, in `⟦ ⟧`.
 - **When fetching:**
   - use the User-Agent `legalese-commons-source-fetcher/1.0 (+https://github.com/legalese/commons)`, and never put an email address in it;
   - obey robots.txt and each site's rate limits. The Federal Register of Legislation refuses after about 23 requests in a window, so send at most 20 per batch, at least 20 seconds apart;
@@ -254,9 +255,12 @@ subjects/<jurisdiction>/<slug>/          the subject
       NOTES.md                           what it covers and what it found
       SOURCE-LICENSE.md                  a copy of the one above
       *.l4                               the rules, and the case files that test them
-      check.sh                           optional: a script that re-runs the checks
-      fetch-main-l4.sh                   optional: check.sh uses it to download the stable l4
 ```
+
+**No scripts in `subjects/`.** There is one script to check an encoding, the skill's [`check.sh`](.claude/skills/encoding-a-subject/check.sh). Run it on the encoding's folder; do not copy it or write another.
+A script that converted a source or generated L4 stays out of the repository: commit what it made.
+The commit hook refuses scripts; turn it on once in each clone with `git config core.hooksPath .githooks`.
+Notes from before 23 December 2026 name scripts that stood in the encoding's own folder (`check.sh`, `srcrefs.py` and others). They are in the git history.
 
 - `<jurisdiction>` is the lowercase two-letter ISO 3166 code for whoever made the law, such as `sg`, `uk` or `eu`.
   A state or province goes one level further down, as in `au/wa` or `us/ca`.
@@ -312,6 +316,7 @@ This is a complete one:
 | `corpus_modules`, `projections`, `encoding_version` | for a new subject, copy the values in the example |
 | `status` | `draft` |
 
+If the text of the law may not be put in this repository, add `"text_deposited": false`, and give its address, its `sha256` and how you read it in `SOURCE-LICENSE.md`.
 Where they help, you can add `extent` (where the law applies), `authority` (who made it, if the folder path does not say) and `title_native` (the title in its own language).
 
 For a contract, leave out `jurisdiction` and `citation`, and add these two fields:
@@ -342,9 +347,10 @@ Every new encoding has one.
 | `edition_encoded` | which version of the legal text you encoded (some files call this `edition`) |
 | `seat` or `seats` | whose seat the encoding is written from (section 2) |
 | `checks` | what you ran to check it, and what came out |
-| `target` | the main release it was checked with, by its release name, such as `l4-ide-build-119` (`check.sh` prints it); `unstable` marks an encoding that only pre-release builds read |
+| `target` | the main release it was checked with, by its release name, such as `l4-ide-build-121`; `unstable` marks an encoding that only pre-release builds read |
 | `not_reviewed` | who has, and has not, read the encoding against the legal text |
-| `expected_red` | only if some tests are meant to fail: which file, and how many |
+| `expected_red` | only if some assertions are meant to fail or to refuse: for each file, how many, and why, as in `{"tests-red.l4": {"failed": 3, "why": "three readings the encoding rejects"}}`; for assertions that refuse to answer, `refused` |
+| `quoted_subjects` | only if a file, such as a module copied from another encoding, quotes the text of another law: the folder of that law, as in `["subjects/sg/interpretation-act"]` |
 
 You will see other fields in existing files.
 They are optional.
@@ -365,7 +371,8 @@ gh repo fork legalese/commons --clone -- --filter=blob:none --sparse
 cd commons
 
 # 2. Fetch the folders you will work in, and start a branch.
-git sparse-checkout add .claude docs subjects/<jurisdiction>/<slug>
+git sparse-checkout add .claude .githooks docs subjects/<jurisdiction>/<slug>
+git config core.hooksPath .githooks
 git switch -c <jurisdiction>-<slug>
 
 # 3. Write your files, then commit them.
