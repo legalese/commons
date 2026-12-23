@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Tests for what check.sh does with an encoding whose target is unstable, and for newest-unstable.sh.
+#
+#   L4_MAIN=/path/to/main/l4 L4_UNSTABLE=/path/to/unstable/l4 .claude/skills/encoding-a-subject/tests/run-tests.sh
+#
+# It makes a folder shaped like subjects/xx/test/encodings/fixture/ under $TMPDIR, copies the files of tests/fixtures/ into it,
+# and runs check.sh there; it removes the folder at the end, unless KEEP is set. Nothing in the repository is written.
+# Exit status: 0 every case passed; 1 a case failed; 2 a case was skipped because a binary is missing (and none failed).
+#
+# Case (a) needs one construct that the main release rejects and the unstable release reads: tests/fixtures/unstable-only.l4
+# uses TYPICALLY on a field of a record. When a main release reads that too, case (a) and case (d) fail, with a line that says
+# so: pick another construct from the table in writing-l4-rules/references/dialects.md, and change that file.
+# The check against the newest main release asks GitHub which build is the newest; with no network that gives a note and no
+# failure, so the failures that cases (b) and (d) look for are the errors in the files and never that.
+set -u -o pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL="$(cd "$HERE/.." && pwd)"
+FIX="$HERE/fixtures"
+CHECK="$SKILL/check.sh"
+passed=0 failed=0 skipped=0
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/check-tests.XXXXXX")" || { echo "run-tests.sh: a temporary folder could not be made" >&2; exit 2; }
+if [ -n "${KEEP:-}" ]; then echo "KEEP is set: the folders and what check.sh printed (a.out, b.out, ...) stay in $WORK"; else trap 'rm -rf "$WORK"' EXIT; fi
+
+pass() { passed=$((passed + 1)); printf 'PASS  %s\n' "$1"; }
+fail() { failed=$((failed + 1)); printf 'FAIL  %s\n' "$1"; shift; for line in "$@"; do printf '        %s\n' "$line"; done; }
+skip() { skipped=$((skipped + 1)); printf 'SKIPPED  %s\n' "$*"; }
+
+# tree NAME TARGET MODULE: a folder shaped like an encoding in Commons, whose one module is the fixture MODULE; prints its path.
+tree() {
+  local dir="$WORK/$1/subjects/xx/test/encodings/fixture"
+  mkdir -p "$dir"
+  cp "$FIX/subject.json" "$WORK/$1/subjects/xx/test/subject.json"
+  cp "$FIX/NOTES.md" "$FIX/SOURCE-LICENSE.md" "$dir/"
+  sed "s/@TARGET@/$2/" "$FIX/encoding.json.in" > "$dir/encoding.json"
+  cp "$FIX/$3" "$dir/rule.l4"
+  echo "$dir"
+}
+
+# check NAME FOLDER [VAR=VALUE ...]: run check.sh on FOLDER with the environment as given (L4 and L4_UNSTABLE are unset first);
+# the output is in $WORK/NAME.out and the exit status in $status.
+check() {
+  local name="$1" folder="$2"; shift 2
+  status=0
+  env -u L4 -u L4_UNSTABLE -u JL4_LIBRARY_PATH "$@" "$CHECK" "$folder" > "$WORK/$name.out" 2>&1 || status=$?
+}
+
+# verdict CASE WANTED_STATUS PATTERN...: PASS when the exit status is the wanted one and the output has a line for each PATTERN
+# (an extended regular expression). A pattern that begins with ! must not match. CASE is "(x) what it shows": its letter names
+# the output file.
+verdict() {
+  local title="$1" want="$2" out pattern bad=()
+  out="$WORK/$(echo "$1" | sed -n 's/^(\(.\)).*/\1/p').out"
+  shift 2
+  [ "$status" -eq "$want" ] || bad+=("exit status $status, not $want")
+  for pattern in "$@"; do
+    case "$pattern" in
+      '!'*) ! grep -Eq -- "${pattern#!}" "$out" || bad+=("the output has: ${pattern#!}") ;;
+      *) grep -Eq -- "$pattern" "$out" || bad+=("the output does not have: $pattern") ;;
+    esac
+  done
+  if [ "${#bad[@]}" -eq 0 ]; then pass "$title"; else
+    fail "$title" "${bad[@]}" "check.sh printed:" "$(sed 's/^/          | /' "$out")"
+  fi
+}
+
+# --- (f) newest-unstable.sh: the newest by publication date, not by name or by place in the list -------------------------------
+
+f="(f) newest-unstable.sh chooses by published_at: not a draft, not another tag, not the name, not the place in the list"
+if ! command -v jq >/dev/null 2>&1; then skip "$f: jq is not installed"
+else
+  want=unstable-20261223-3428b30
+  got="$("$SKILL/newest-unstable.sh" "$FIX/releases.json" 2> "$WORK/f.err")" || true
+  # What `gh api --paginate` prints: the pages one after the other, as separate arrays.
+  { jq -c '.[0:1]' "$FIX/releases.json"; jq -c '.[1:]' "$FIX/releases.json"; } > "$WORK/pages.json"
+  got_pages="$("$SKILL/newest-unstable.sh" "$WORK/pages.json" 2>> "$WORK/f.err")" || true
+  if [ "$got" = "$want" ] && [ "$got_pages" = "$want" ]; then pass "$f"
+  else fail "$f" "one array: got '$got'; pages one after the other: got '$got_pages'; wanted '$want'" "$(cat "$WORK/f.err")"; fi
+fi
+
+# --- the two binaries ----------------------------------------------------------------------------------------------------------
+
+L4_MAIN="${L4_MAIN:-}" L4_UNSTABLE="${L4_UNSTABLE:-}"
+version_main=""
+if [ -z "$L4_MAIN" ] || [ -z "$L4_UNSTABLE" ] || [ ! -x "$L4_MAIN" ] || [ ! -x "$L4_UNSTABLE" ]; then
+  skip "(a) to (e) and (g) need L4_MAIN and L4_UNSTABLE, the paths of a main release of l4 and of an unstable build (L4_MAIN='${L4_MAIN}', L4_UNSTABLE='${L4_UNSTABLE}')"
+else
+  version_main="$("$L4_MAIN" --version 2>/dev/null)"
+  case "$version_main" in
+    [0-9]*"(main,"*) ;;
+    *) skip "(a) to (e) and (g): L4_MAIN says '$version_main', which is not a main release"; version_main="" ;;
+  esac
+fi
+
+if [ -n "$version_main" ]; then
+  build="${version_main%% *}"; build="${build##*.}"
+  echo "main:     $version_main"
+  echo "unstable: $("$L4_UNSTABLE" --version 2>/dev/null)"
+
+  # (a) a construct that main rejects and unstable reads, target unstable: it passes, and the log says main reads it differently
+  dir="$(tree a unstable unstable-only.l4)"
+  check a "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict "(a) an encoding that only the unstable release reads passes with target unstable, and says main reads it differently" 0 \
+    'checked with: .*\(unstable\)' 'note  main does not read this encoding the same way \(as its target says\)' '^PASSED$'
+  grep -q 'main reads this encoding as the unstable release does' "$WORK/a.out" &&
+    echo "        (main $version_main now reads TYPICALLY on a field: see the head of run-tests.sh)"
+
+  # (b) the same, with one type error: a really broken unstable encoding still fails
+  dir="$(tree b unstable unstable-only-with-error.l4)"
+  check b "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict "(b) a type error in an encoding with target unstable still fails" 1 \
+    'FAIL  rule.l4: error at rule.l4:[0-9]+' '^FAILED: ' 'checked with: .*\(unstable\)'
+
+  # (c) both binaries read it in the same way: it passes, and the log says the target can name the build
+  dir="$(tree c unstable both-read.l4)"
+  check c "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict "(c) an encoding that both read alike passes, with a note and not a failure that its target can be l4-ide-build-$build" 0 \
+    "note  main reads this encoding as the unstable release does: its target can be l4-ide-build-$build" '^PASSED$' '!FAIL'
+
+  # (d) the encoding of (a) with the build of the main release as its target: as strict as ever, and it fails on the errors
+  dir="$(tree d "l4-ide-build-$build" unstable-only.l4)"
+  check d "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict "(d) an encoding with target l4-ide-build-$build that main cannot read fails, on its errors" 1 \
+    'FAIL  rule.l4: error at rule.l4:[0-9]+' '^FAILED: ' '!checked with:' '!target is'
+
+  # (e) target unstable, no L4_UNSTABLE, and L4 is a main release: it says so, and does not run the files
+  dir="$(tree e unstable unstable-only.l4)"
+  check e "$dir" L4="$L4_MAIN"
+  verdict "(e) target unstable with L4 a main release and no L4_UNSTABLE fails, and says this l4 is a main release" 1 \
+    'FAIL  encoding.json: target is unstable, and this l4 is a main release' '^FAILED: 1 to fix' '!TOTAL'
+
+  # (g) target unstable with no main release at hand: the encoding is checked, and the log says the main check was not made
+  dir="$(tree g unstable both-read.l4)"
+  check g "$dir" L4="$L4_UNSTABLE"
+  verdict "(g) target unstable without a main release passes, and says that the check against main was not made" 0 \
+    'note  the check against the main release was not made' '^PASSED$' '!FAIL'
+fi
+
+echo
+echo "$passed passed, $failed failed, $skipped skipped"
+[ "$failed" -eq 0 ] || exit 1
+[ "$skipped" -eq 0 ] || exit 2
+exit 0

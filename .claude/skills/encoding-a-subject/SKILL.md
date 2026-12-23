@@ -41,6 +41,9 @@ Which seats a law needs, how their questions are put and where to record them ar
   That is the `l4` in the current L4 VS Code extension; choose **Install L4 CLI** from its L4 menu to put it on your `PATH`.
   [`check.sh`](check.sh) (step 7) says when yours is not the newest.
   Its release name, such as `l4-ide-build-121`, is the encoding's `target` in `encoding.json`.
+  An encoding whose `target` is `unstable` is checked with the newest unstable release of `l4` from [`legalese/prereleases`](https://github.com/legalese/prereleases/releases) (CI fetches it; on your machine, point `L4_UNSTABLE` at one and leave the main release in `L4`), and the log of `check.sh` says which build did the checking.
+  That check is as strict as one for a main target: no error, no warning, and as many failed and refused assertions as `expected_red` says.
+  When the main release reads the encoding the same way as the unstable one, the log says so in a note and the target can name that main build, and a note is all it is: it never makes the check fail.
 - **Look things up rather than guess.** Read the L4 documentation for any construct you are unsure of before you write it.
   An `l4` older than the newest release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
 - **Leave `JL4_LIBRARY_PATH` unset.** The standard library is compiled into the binary and always matches it; pointing the variable elsewhere produces a cascade of `could not find a definition` errors.

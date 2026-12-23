@@ -10,18 +10,24 @@
 #   records    encoding.json and subject.json fit the schemas in schemas/; `modules` and `cases` list exactly the .l4 files
 #              in the folder; no .l4 file has the name of a library that ships with l4
 #   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
-#   l4         every .l4 file runs with the newest main release: no error, no warning, and as many failed and refused
-#              assertions as `expected_red` in encoding.json says (none, for a file it does not name)
+#   l4         every .l4 file runs with the newest main release, or with the newest unstable release when encoding.json says the
+#              target is `unstable`: no error, no warning, and as many failed and refused assertions as `expected_red` in
+#              encoding.json says (none, for a file it does not name). Both targets are checked as strictly.
 # It cannot tell whether the encoding is right: that takes the independent test pass and a person who knows the law.
 #
 # It needs l4 (from PATH, or set L4=/path/to/l4), curl, and the usual awk, grep and sed. On Windows, run it in Git Bash.
+# An encoding whose target is `unstable` needs an unstable build too: set L4_UNSTABLE=/path/to/l4 (the main release stays in
+# L4, and is used only to say whether main reads the encoding the same way). Builds: https://github.com/legalese/prereleases/releases
 # Exit status: 0 nothing to fix; 1 something to fix; 2 the check could not be made.
 set -u -o pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 L4="${L4:-l4}"
 INSTALL="curl -fsSL https://legalese.com/l4/install.sh | sh"
+SHELF="https://github.com/legalese/prereleases/releases"
 failures=0
+MAIN=""      # the main release, when the target is unstable and L4_UNSTABLE says which l4 runs the encoding
+NO_RUN=""    # set when the target is unstable and the l4 that was to run it is a main release
 
 fail() { failures=$((failures + 1)); printf '  FAIL  %s\n' "$*"; }
 note() { printf '  note  %s\n' "$*"; }
@@ -273,14 +279,29 @@ outcomes() {
     }'
 }
 
+# kind_of VERSION_LINE: what `l4 --version` printed is a main release, an unstable build, `dev` (a build from a working tree), or other.
+kind_of() {
+  case "$1" in
+    *"(unstable,"*) echo unstable ;;
+    [0-9]*"(main,"*) echo main ;;
+    dev) echo dev ;;
+    *) echo other ;;
+  esac
+}
+
 check_release() { # the target encoding.json names
   local version build newest
   version="$("$L4" --version 2>/dev/null)"
-  echo "  l4 $version"
   if [ "$1" = unstable ]; then
-    note "target is unstable: no main release reads this encoding, so it cannot be deployed or used on the website"
+    case "$(kind_of "$version")" in
+      main) fail "encoding.json: target is unstable, and this l4 is a main release (set L4_UNSTABLE to an unstable build, from $SHELF)"; return ;;
+      dev) echo "  checked with: $version (unstable)"; note "this l4 says dev, so it cannot be told from an unstable build; the shelf build is what CI uses" ;;
+      other) echo "  checked with: ${version:-no version} (unstable)"; note "this l4 says '${version:-nothing}', so it cannot be told from an unstable build; the shelf build is what CI uses" ;;
+      *) echo "  checked with: $version (unstable)" ;;
+    esac
     return
   fi
+  echo "  l4 $version"
   case "$version" in
     [0-9]*"(main,"*) build="${version%% *}"; build="${build##*.}" ;;
     *) fail "this l4 is not a main release. Install the newest: $INSTALL"; return ;;
@@ -294,14 +315,18 @@ check_release() { # the target encoding.json names
   [ -z "$1" ] || [ "$1" = "l4-ide-build-$build" ] || fail "encoding.json: target is $1, and this check is with l4-ide-build-$build"
 }
 
-run_all() { # FLATTENED_RECORD: run every .l4 file, print the table, report what differs from expected_red
-  local f line counts want_failed want_refused key total="0 0 0 0 0"
-  ls ./*.l4 | sed 's|^\./||' | env -u JL4_LIBRARY_PATH L4="$L4" OUT="$TMP" xargs -P 4 -I '{}' sh -c '"$L4" run "$1" > "$OUT/$1.out" 2>&1' _ '{}'
+run_files() { # L4_BINARY OUT_FOLDER: run every .l4 file, and keep what each printed in OUT_FOLDER/<file>.out
+  ls ./*.l4 | sed 's|^\./||' | env -u JL4_LIBRARY_PATH L4="$1" OUT="$2" xargs -P 4 -I '{}' sh -c '"$L4" run "$1" > "$OUT/$1.out" 2>&1' _ '{}'
+}
+
+run_all() { # L4_BINARY OUT_FOLDER: run every .l4 file, print the table, report what differs from expected_red
+  local f line counts want_failed want_refused key total="0 0 0 0 0" out="$2"
+  run_files "$1" "$out"
   printf '  %-44s %7s %8s %9s %7s %7s\n' "" errors warnings satisfied failed refused
   : > "$TMP/problems"
   for f in *.l4; do
     counts=""
-    outcomes "$f" < "$TMP/$f.out" > "$TMP/outcomes" # a file, because bash 3.2 keeps every <( ) in a loop open
+    outcomes "$f" < "$out/$f.out" > "$TMP/outcomes" # a file, because bash 3.2 keeps every <( ) in a loop open
     while IFS= read -r line; do
       case "$line" in "= "*) counts="${line#= }" ;; *) echo "$f: $line" >> "$TMP/problems" ;; esac
     done < "$TMP/outcomes"
@@ -318,6 +343,29 @@ run_all() { # FLATTENED_RECORD: run every .l4 file, print the table, report what
 }
 
 # --- the check ------------------------------------------------------------------------------------------------------------
+
+# main_reads_alike: for an unstable target, say whether the main release reads the encoding as the unstable build did. It only
+# says; it never adds to `failures`, whatever it finds. "As the unstable build did" is the same count of errors, warnings,
+# satisfied, failed and refused assertions in every file, and no error and no warning with main.
+main_reads_alike() {
+  local version build f mine theirs alike=1
+  [ -n "$MAIN" ] && command -v "$MAIN" >/dev/null 2>&1 && version="$("$MAIN" --version 2>/dev/null)" && [ "$(kind_of "$version")" = main ] ||
+    { note "the check against the main release was not made"; return; }
+  build="${version%% *}"; build="${build##*.}"
+  mkdir "$TMP/main"
+  run_files "$MAIN" "$TMP/main"
+  for f in *.l4; do
+    mine="$(outcomes "$f" < "$TMP/$f.out" | tail -n 1)"
+    theirs="$(outcomes "$f" < "$TMP/main/$f.out" | tail -n 1)"
+    set -- $theirs
+    [ "$mine" = "$theirs" ] && [ "${2:-x}" = 0 ] && [ "${3:-x}" = 0 ] || alike=0
+  done
+  if [ "$alike" -eq 1 ]; then
+    note "main reads this encoding as the unstable release does: its target can be l4-ide-build-$build"
+  else
+    note "main does not read this encoding the same way (as its target says)"
+  fi
+}
 
 check_record() { # FILE SCHEMA OUT: is the JSON file there, and does it fit?
   if [ ! -f "$1" ]; then
@@ -373,10 +421,18 @@ main() {
   cd "$folder" 2>/dev/null || stop "there is no folder $folder"
   case "$PWD" in */subjects/*/encodings*) ;; *) stop "$PWD is not in subjects/<jurisdiction>/<slug>/encodings/" ;; esac
   ls ./*.l4 >/dev/null 2>&1 || stop "there are no .l4 files in $PWD"
-  command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. Install the newest main release: $INSTALL"
   SUBJECT="${PWD%%/encodings*}"
   TMP="$(mktemp -d)" || stop "a temporary folder could not be made"
   trap 'rm -rf "$TMP"' EXIT
+  # The target is read first, because it says which l4 runs the encoding: an unstable one cannot be read by a main release.
+  local target=""
+  if [ -f encoding.json ] && flatten < encoding.json > "$TMP/peek" 2> /dev/null; then target="$(json_get "$TMP/peek" '"target"')"; fi
+  if [ "$target" = unstable ]; then
+    if [ -n "${L4_UNSTABLE:-}" ]; then MAIN="$L4"; L4="$L4_UNSTABLE"; fi
+    command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. This encoding's target is unstable: install an unstable build from $SHELF, and set L4_UNSTABLE to it"
+  else
+    command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. Install the newest main release: $INSTALL"
+  fi
   echo "$PWD"
 
   check_record encoding.json encoding.schema.json "$TMP/record"
@@ -391,10 +447,13 @@ main() {
   [ -s "$TMP/texts" ] || [ -n "$UNDEPOSITED" ] || [ -n "$(json_get "$TMP/record" '"quoted_subjects",0')" ] ||
     fail "the subject has no text in registers/source-bundle/"
   check_lists
-  check_libraries
+  # A main release cannot read an unstable encoding, so it is not run over one: check_release says so, and nothing else runs.
+  [ "$target" != unstable ] || [ "$(kind_of "$("$L4" --version 2>/dev/null)")" != main ] || NO_RUN=1
+  [ -n "$NO_RUN" ] || check_libraries
   check_quotes
-  check_release "$(json_get "$TMP/record" '"target"')"
-  run_all
+  check_release "$target"
+  [ -n "$NO_RUN" ] || run_all "$L4" "$TMP"
+  [ -n "$NO_RUN" ] || [ "$target" != unstable ] || main_reads_alike
 
   if [ "$failures" -eq 0 ]; then echo "PASSED"; else echo "FAILED: $failures to fix"; exit 1; fi
 }
