@@ -46,11 +46,14 @@ Name anything deliberately left out, and why.⟩
 
 1. `.l4` modules with ASCII filenames. Decompose as you see fit, but put the shared nouns (the entities, their fields, the enumerations) in one module that the others import.
    ⟨If the source language is not English, say which language the identifiers are in.⟩
-2. A tests module that asserts, for each scenario, what the SOURCE says the answer is.
+   They say what the law says, in its own words, and have no `@export`.
+2. **A seat file for each seat** named above: `⟨prefix⟩-seat.l4` for the individual, `⟨prefix⟩-seat-⟨party⟩.l4` for each other party, with that person's questions as `@export`s. ⟨List the questions each seat must be able to ask.⟩
+   Each has its own case file.
+3. A tests module that asserts, for each scenario, what the SOURCE says the answer is.
    ⟨Name any scenario set the tests must cover: worked examples printed in the source, a regulator's published examples, a table of cases.⟩
-3. `NOTES.md`: what is encoded, what is not, a **coverage table** (every provision in scope, with its disposition), a **fork register** (every ambiguity you met, the readings you saw, the one you took and why), and ⟨any answer table the reader will want — e.g. the fee for each service in each vintage, with the regulation cited per cell⟩.
-4. `encoding.json` and `SOURCE-LICENSE.md`, as section 9 of the Commons encoding guide describes them.
-5. The output of the `encoding-a-subject` skill's `check.sh`, run on `DEPOSIT` and pasted into `NOTES.md`.
+4. `NOTES.md`: what is encoded, what is not, a **coverage table** (every provision in scope, with its disposition), a **fork register** (every ambiguity you met, the readings you saw, the one you took and why), and ⟨any answer table the reader will want — e.g. the fee for each service in each vintage, with the regulation cited per cell⟩.
+5. `encoding.json` and `SOURCE-LICENSE.md`, as section 9 of the Commons encoding guide describes them.
+6. The output of the `encoding-a-subject` skill's `check.sh`, run on `DEPOSIT` and pasted into `NOTES.md`.
 
 No scripts: do not copy `check.sh` into `DEPOSIT`, do not write another, and keep any script you use to make a file out of the repository.
 
@@ -59,6 +62,8 @@ No scripts: do not copy `check.sh` into `DEPOSIT`, do not write another, and kee
 - **Encode isomorphically.** A reader holding the source beside your module checks it line by line.
   Cite the section or regulation on every rule with an `@ref` line.
   ⟨If the source is kept as a plain-text file, add: "Quote it on `-- src:N | text` lines and put source locators on the `@ref`, as `references/source-locators.md` in the `encoding-a-subject` skill describes; `check.sh` checks them."⟩
+- **Keep the law's own words.** Rules and facts are named with the words of the source, with its actor, verb, negatives and exceptions. Nothing is reworded to suit a question.
+- **A seat file is an adapter.** It takes the person's facts, calls the law modules and returns their answer. It holds no rule, number or date of its own: see `references/seat-files.md` in the `encoding-a-subject` skill.
 - **One leaf for each alternative the source lists**, even inside one phrase (a span the source defines stays whole), in inert style, with the facts in a record: see `references/splitting-lists.md` in the `encoding-a-subject` skill.
   Test each leaf for the difference it makes, and register the readings the split exposes.
 - **Another law's encoding is copied in, never referenced.** Where a provision depends on another law that has its own encoding ⟨name it, e.g. "the Interpretation Act's rules for counting time, in `⟨its folder⟩`"⟩, copy that module into `DEPOSIT` byte for byte and `IMPORT` it by name; never import it from the other folder by path or through `JL4_LIBRARY_PATH`. Never edit the copy. Record its source folder, commit and `sha256` in `NOTES.md`. If it does not check with the newest main release, or does not answer your question, do not copy it: take its effect as a named input, or write your own, and say why in the fork register.

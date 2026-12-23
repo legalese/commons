@@ -23,22 +23,24 @@ Older briefs and notes cite these rules as `CLAUDE.md` (now `AGENTS.md`) or `doc
 
 ## 2. Whose seat
 
-An encoding answers the questions that one kind of person asks about the law that applies to them. That person's position is the **seat**.
+An encoding answers the questions that people ask about the law that applies to them. The position of the person who asks is a **seat**.
+
+**The law itself is encoded from no seat (ruled 2026-12-23).** The law modules keep the law's own words, and each seat is a file of its own on top of them (section 3). The rules below are about the seat files.
 
 This is the rule of 2026-10-18:
 
-**Every encoding is written from the seat of the individual to whom the law is applied** — the employee, the vehicle owner, the accused, the heir, the applicant — never the regulator, the court, the insurer or the department.
+**Every encoding answers from the seat of the individual to whom the law is applied** — the employee, the vehicle owner, the accused, the heir, the applicant — never the regulator, the court, the insurer or the department.
 Decisions are phrased as that person would ask them ("Must I …?", "Am I …?", "What can I be made to pay?"), and the facts are ones that person could state.
 In the individual's seat, where a provision addresses only an official, encode what it means for the individual: what may be done to them, what they must be given, by when.
 Record the seat in the encoding's NOTES.md.
 
 That individual may also be, for example, the tenant, the driver or the pensioner, and may ask "Am I entitled to …?", "How much … do I get?" or "What is the most I can be fined?".
 
-**More than one seat (ruled 2026-10-21).** The individual's seat comes first and is required. Further seat layers are welcome for any other party the text puts duties or liabilities on — the employer, the landlord, the seller, the business — each as its own module beside the first (`<prefix>-seat-<party>.l4`), drawing on the same longer modules so the seats cannot disagree about the law.
-That includes an official or a public body (ruled 2026-12-18): a regulator, a court, the police, a department, a minister, or a State under a treaty may have a seat layer like any other party.
-Each seat layer keeps its own names (two layers must never define the same one) and records its seat in NOTES.md. The first example is `subjects/sg/employment-act-1968/encodings/naive-2026-10/` (employee and employer).
+**More than one seat (ruled 2026-10-21).** The individual's seat comes first and is required. Further seats are welcome for any other party the text puts duties or liabilities on — the employer, the landlord, the seller, the business. Every seat that is named has its own file (`<prefix>-seat-<party>.l4`), drawing on the same law modules so the seats cannot disagree about the law.
+That includes an official or a public body (ruled 2026-12-18): a regulator, a court, the police, a department, a minister, or a State under a treaty may have a seat file like any other party.
+The first example is `subjects/sg/employment-act-1968/encodings/naive-2026-10/` (employee and employer).
 
-The "never" in the rule of 2026-10-18 limits only the first, required seat: each party it names may have a further seat layer (rulings of 2026-10-21 and 2026-12-18).
+The "never" in the rule of 2026-10-18 limits only the first, required seat: each party it names may have a further seat (rulings of 2026-10-21 and 2026-12-18).
 
 Typical cases of a further seat:
 - the employer, under employment law;
@@ -50,32 +52,33 @@ A small business owner or a company is fine.
 
 Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` section) and in `encoding.json` (`"seat"`, or `"seats": [...]`).
 
-## 3. Longer encodings and seat layers
+## 3. Law modules and seat files
 
-**Never delete or replace an existing encoding to add a seat.**
-These are the rules of 2026-10-21:
+**Every new encoding has both (ruled 2026-12-23):**
 
-**A seat encoding never replaces a longer one.** Where an Act already has a longer encoding (a whole-Act or multi-module encoding, a first pass, a named encoding), keep it.
-Meet the seat rule by adding a **seat layer** in the same encoding folder: a `<prefix>-seat.l4` module that IMPORTs the longer modules and asks the individual's questions, with `@export` and `@desc` on each, as the Employment Act, Road Traffic Act and Penal Code encodings in `subjects/sg/` do.
-A layer has to live in the same folder, because the stable `l4` resolves IMPORT only within the importing file's folder and the libraries.
-Write a separate shorter baseline (`encodings/baseline-<date>/`) only where no longer encoding exists. Where both already exist, both stay: neither deletes the other.
-Legalese Commons' Interact form needs seat questions with `@export`/`@desc`, from a baseline or a seat layer.
+- **Law modules** say what the law says, as close to its own words as L4 allows: its terms, its actor, its "must", "may" and "must not", its exceptions, its order. They have no `@export`.
+- **A seat file for each seat** adapts them to one person: `<prefix>-seat.l4` for the individual, `<prefix>-seat-<party>.l4` for another party.
 
-A seat layer is one module, `<prefix>-seat.l4` for the individual or `<prefix>-seat-<party>.l4` for another party. It:
-- IMPORTs the longer modules and calls their rules, never copying or restating a rule;
+They live in one folder, because `l4` finds an IMPORT only in the importing file's folder and the libraries.
+
+**Encodings made before this rule stay as they are.** Many put the person's questions straight into the law. They are not wrong, and nobody has to split them. Never delete or replace one to add a seat (ruled 2026-10-21): add a seat file beside its modules.
+
+A seat file:
+- IMPORTs the law modules and calls their rules, never copying or restating a rule, a number or a date;
+- passes on what they answer, a refusal or a `NOTHING` included;
 - asks the seat's questions, each with `@export` and `@desc`;
 - takes **plain inputs**, one per fact the person can state (yes/no, a number, a date, a choice from a list), each with a `@desc` worded from that seat:
   - employee: "How many complete months have you worked for this employer?"
   - employer: "How many complete months has this employee worked for you?"
 
-  It builds the longer encoding's records internally from those inputs. A record field that no rule reads gets a fixed placeholder, with a comment saying so.
-- keeps its own names: two seat layers in one folder must never define the same name;
+  It builds the law modules' records internally from those inputs. A record field that no rule reads gets a fixed placeholder, with a comment saying so.
+- keeps its own names: two seat files in one folder must never define the same name;
 - uses the Act's own figures where the law lets a minister substitute one. The person cannot state "the s 29 proportion". Say in NOTES.md that a substitution would change the answers.
 - groups its questions under `§` headings in the encoding's natural order. The website uses them for grouping and order. Where a group only arises in a situation the person may not be in (dismissal, maternity, being stopped by police), say so in the heading's comment, so the form can ask "Has this happened to you?" before showing the group.
 
-Each seat layer gets its own case file. Where an Act has two seats, include **mirror cases**: the same facts asked from both seats, with answers that agree.
+Each seat file gets its own case file. Where an Act has two seats, include **mirror cases**: the same facts asked from both seats, with answers that agree.
 
-The worked example of two seats over one long encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
+The worked example of two seats over one encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
 
 ## 4. The other design defaults
 
@@ -111,7 +114,7 @@ In practice:
 - **`IMPORT` finds only modules in the importing file's own folder** (and the libraries). One encoding cannot import another from a different subject, and a file in a `cases/` subfolder cannot reach the modules above it. A name defined in two imported modules cannot be used at all. Cross-encoding links go in `docs/au-baseline-links.md` style registers, not code, until the language allows them.
 - **Dates: write `Date day month year`, and never define a `YMD` of your own.** `Date` (from `IMPORT daydate`) is in every build. Unstable builds have had a year-first `YMD` in daydate since 29 July 2026, and it reached the stable line on 4 November 2026 (legalese/l4-ide#768, merged into `main`; the tagged extension builds from 109 on have it in `daydate.l4`); a file that imports daydate and also defines `YMD` then fails with "There are multiple definitions for the identifier YMD", and so does every file that imports it. Earlier encodings followed this guide's old advice to add a `YMD` shim; on 29 October 2026 the shim was renamed `YearMonthDay` in the 50 files that define it and the 809 others that call it, so that the collision no longer stops them (checked on 29 October 2026 over those files and every file that imports them: no file that checked before fails after, on stable 1.6.98, on unstable-20261028-5e95b5a, or with the daydate of #768). Keep `YearMonthDay` where an encoding already uses it, and do not start a new encoding with it. `Date` and the shim roll an impossible date forward (`Date 29 2 2023` is 1 March 2023); daydate's `YMD` refuses it. The stable line has had `YMD` since 4 November 2026, so the shims are now to be deleted and `YearMonthDay` renamed back; that has not been done (checked 6 December 2026 on `main`: 50 files still define it).
   Renaming back is not behaviour-neutral for an impossible date, whether written out or built from a variable: `YMD` refuses it, where a shim built on `Date` rolls it forward and one built on `DATE_FROM_DMY` reports an error. **Smaller gaps:** `WAIT UNTIL` is spelled `WAITUNTIL`. `TYPICALLY` on a record field is not accepted.
-- **`@export` and `@desc` on every question** in a seat or baseline. Legalese Cloud publishes those, and the website's Interact form asks them.
+- **`@export` and `@desc` on every question** in a seat file, and no `@export` in a law module. Legalese Cloud publishes the exports of a file and of the files it imports, and the website's Interact form asks them.
 - **Expected values are hand-written from the text,** never copied from the encoding's own output.
 - **Checks before committing:** `l4 run` on every file shows no `DiagnosticSeverity_Error` or `_Warning`, and every case file has assertions written equal to assertions satisfied. A test that fails on purpose is allowed only where NOTES.md records it as a finding, as the HVAC worked example does.
 
@@ -448,7 +451,7 @@ Keep the vocabularies apart: a pipeline status is a function of bytes on disk, w
 
 ## 10. Using it: Legalese Cloud and the website
 
-- **What gets deployed:** an encoding's seat or baseline module is deployed to Legalese Cloud, for example `sg-employment-act-1968-employee` (deployment names are at most 36 characters). The website's "Ask your questions" form for that Act then asks its questions.
+- **What gets deployed:** each of an encoding's seat files is deployed to Legalese Cloud, for example `sg-employment-act-1968-employee` (deployment names are at most 36 characters). The website's "Ask your questions" form for that Act then asks its questions.
 - **What the form needs:**
   - clear `@export` questions and seat-worded `@desc` inputs;
   - the encoding's natural order;

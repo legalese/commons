@@ -11,8 +11,8 @@ Hand it the brief, the sources and the encoding directory, with this prompt:
 > You are an INDEPENDENT TEST AUTHOR. An L4 encoding of this subject is in `ENCODING_DIR`.
 > Read the brief at `BRIEF` and the SOURCES in `INPUTS_DIR` first, and decide, from the sources alone, what the answers to a set of scenarios should be.
 > Write those answers down before you open the encoding.
-> Only then open the encoding, to learn its exported names, and write `ENCODING_DIR/tests-independent.l4` asserting the answers you decided.
-> Cover: every cell of the answer table the brief asks for, in every vintage; every threshold on both sides; every date edge on both sides; at least one scenario per route through each schedule or list of conditions; commencement.
+> Only then open the encoding, to learn its names, and write `ENCODING_DIR/tests-independent.l4` asserting the answers you decided.
+> Cover: every cell of the answer table the brief asks for, in every vintage; every threshold on both sides; every date edge on both sides; at least one scenario per route through each schedule or list of conditions; commencement; and every question in every seat file.
 > An assertion that FAILS is a finding: leave it failing and list it, with the provision you read it from.
 > Do not edit any other file.
 > Run the file and report the numbers `check.sh` prints for it.
@@ -39,6 +39,7 @@ Lenses:
 - **The answer table.** For every cell the brief asks for, in each vintage, read the source cell yourself and probe the encoding for the same cell. A number that matches for the wrong reason — the wrong provision cited, the wrong thing it attaches to — is a finding.
 - **The law and its dates.** Check every provision in scope line by line: thresholds, routes through each schedule, validity and renewal, commencement and transitional dates. Probe boundary values — a threshold exactly at the limit, a date exactly on the edge. Every earlier-of or later-of deserves a probe on each side.
 - **The lists.** For every list in the source, inside a phrase too: is each alternative its own leaf? For a list used twice, is the way the formula combines them the reading the source supports? Does a noun exist only through its qualities? Does any `@desc`, caption or finding state a narrower reading than the formula?
+- **The seat files.** Does any of them hold a rule, number or date of its own, or change an answer it was given? Is a question worded so that the person would read the answer wrongly?
 - **Refusals, defaults and scope.** Find every place the encoding answers something the sources do not: a default supplied where the text is silent, a vintage borrowing a number from another, a `FALSE` or `0` where the encoding should have said it cannot answer. Check the reverse too: a "cannot answer" (`REFUSE`, `NOTHING`) where the source does answer.
 
 Then a repair session — or you — takes each finding, verifies it against the source, and either fixes the encoding and adds an assertion that would have caught it, or records why it does not hold.
