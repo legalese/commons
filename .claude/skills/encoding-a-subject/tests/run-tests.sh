@@ -107,7 +107,7 @@ if [ -n "$version_main" ]; then
   dir="$(tree a unstable unstable-only.l4)"
   check a "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
   verdict a "(a) an encoding that only the unstable release reads passes with target unstable, and says main reads it differently" 0 \
-    'checked with: .*\(unstable\)' 'note  main does not read this encoding the same way \(as its target says\)' '^PASSED$'
+    'checked with: .*\(unstable\)' 'note  main does not read this encoding \(as its target says\), so it cannot be deployed or used on the website' '^PASSED$'
   grep -q 'main reads this encoding as the unstable release does' "$WORK/a.out" &&
     echo "        (main $version_main now reads TYPICALLY on a field: see the head of run-tests.sh)"
 
@@ -140,6 +140,19 @@ if [ -n "$version_main" ]; then
   check g "$dir" L4="$L4_UNSTABLE"
   verdict g "(g) target unstable without a main release passes, and says that the check against main was not made" 0 \
     'note  the check against the main release was not made' '^PASSED$' '!FAIL'
+
+  # (o) two declared warnings that main prints too, with the same table: main reads it alike, and nothing says it cannot be deployed
+  dir="$(tree o unstable two-warnings.l4 ',"expected_warnings": {"rule.l4": {"warnings": 2, "why": "two lone language tags, kept for the test"}}')"
+  check o "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict o "(o) declared warnings that main prints too: the note says its target can be l4-ide-build-$build, not that main cannot read it" 0 \
+    "note  main reads this encoding as the unstable release does: its target can be l4-ide-build-$build" '^PASSED$' '!FAIL' '!cannot be deployed'
+
+  # (p) a declared ASSUME warning that only the unstable build gives: main reads it without an error, and the note says only that
+  # its warnings differ. (It needs a main release that does not warn about ASSUME; main 1.7.119 does not.)
+  dir="$(tree p unstable assume.l4 ',"expected_warnings": {"rule.l4": {"warnings": 1, "why": "a stop kept as ASSUME, for the test"}}')"
+  check p "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict p "(p) a declared warning that main does not give: main reads it without an error, and the note does not say it cannot be deployed" 0 \
+    "note  main reads this encoding without an error, but its warnings or assertions differ from the unstable release's" '^PASSED$' '!FAIL' '!cannot be deployed'
 
   # expected_warnings. two-warnings.l4 has two warnings that every build prints (lint/lone-lang-tag), so the table's warnings
   # column says 2 with the main release and with the unstable one. Each case runs with target unstable (the unstable build runs the

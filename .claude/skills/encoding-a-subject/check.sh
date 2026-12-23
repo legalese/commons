@@ -363,11 +363,13 @@ run_all() { # L4_BINARY OUT_FOLDER: run every .l4 file, print the table, report 
 
 # --- the check ------------------------------------------------------------------------------------------------------------
 
-# main_reads_alike: for an unstable target, say whether the main release reads the encoding as the unstable build did. It only
-# says; it never adds to `failures`, whatever it finds. "As the unstable build did" is the same count of errors, warnings,
-# satisfied, failed and refused assertions in every file, and no error and no warning with main.
+# main_reads_alike: for an unstable target, say what the main release makes of the encoding: run the same files with it, and count
+# as the table does. It only says; it never adds to `failures`, whatever it finds.
+# Main "reads" the encoding when it gives no error in any file (it may warn, as an entry of expected_warnings allows), and reads it
+# "alike" when, in every file, the counts of errors, warnings, satisfied, failed and refused assertions are the unstable build's.
+# Only an error says that main cannot read it, so only an error says that it cannot be deployed or used on the website.
 main_reads_alike() {
-  local version build f mine theirs alike=1
+  local version build f mine theirs alike=1 reads=1
   [ -n "$MAIN" ] && command -v "$MAIN" >/dev/null 2>&1 && version="$("$MAIN" --version 2>/dev/null)" && [ "$(kind_of "$version")" = main ] ||
     { note "the check against the main release was not made"; return; }
   build="${version%% *}"; build="${build##*.}"
@@ -377,12 +379,15 @@ main_reads_alike() {
     mine="$(outcomes "$f" < "$TMP/$f.out" | tail -n 1)"
     theirs="$(outcomes "$f" < "$TMP/main/$f.out" | tail -n 1)"
     set -- $theirs
-    [ "$mine" = "$theirs" ] && [ "${2:-x}" = 0 ] && [ "${3:-x}" = 0 ] || alike=0
+    [ "${2:-x}" = 0 ] || reads=0
+    [ "$mine" = "$theirs" ] || alike=0
   done
-  if [ "$alike" -eq 1 ]; then
+  if [ "$reads" -eq 0 ]; then
+    note "main does not read this encoding (as its target says), so it cannot be deployed or used on the website"
+  elif [ "$alike" -eq 1 ]; then
     note "main reads this encoding as the unstable release does: its target can be l4-ide-build-$build"
   else
-    note "main does not read this encoding the same way (as its target says)"
+    note "main reads this encoding without an error, but its warnings or assertions differ from the unstable release's"
   fi
 }
 
