@@ -544,7 +544,10 @@ Reading A (ours, the default; the table of "The year-by-year schedules" above): 
 Reading B: a person first insured in 2009 needs the figure and the first addition is on 1/1/2010, so that every row moves one year later ((b) reaches 5,400 in 2017, (c) 3,960 in 2012, (d) 4,320 in 2016, (e) 4,680 in 2015).
 Reading C: the figure of one person climbs with each new calendar year until the claim.
 Reading A is the more natural: on B item (2) gives a person first insured in 2009 the same figure as item (1), and the break at 31/12/2008 would do nothing; on C the words "sigortalı sayılanlar" would not matter.
-The answers do not name this fork: they are plain grants on A (assumed, not ruled).
+The answer names A and B for a person first insured from 2009-01-01 where the verdicts differ: A refuses and B grants for days from B's figure up to A's (the figure of a person first insured in a year is, on B, the figure that A gives for the year before), and A grants and B does not for a person first insured on 2009-01-01 or later who claims before 2025-01-15 and has item (d) or (e), because on B the figure is the one of item (1), which Law No. 7538 changed and which we have not read (F13).
+B is computed as the answer for the same person with a first insured date of 31 December of the year before (2008-12-31 for 2009).
+Reading C is not computed, and the answer does not name it: on C the figure climbs with each calendar year until the claim, so it is never below the figure of A, and a person who is refused on A is refused on C too, while a person who is granted on A may be refused on C.
+Reading A is applied (assumed, not ruled).
 The contributor says that a circular prints the schedule of item (b) as A gives it (4,600 for 2008, 4,700 for 2009, 5,300 for 2015, 5,400 from 2016); we have not read it, and nothing is said of items (c) to (e).
 
 **F13 — Law No. 7538, Articles 14 and 15: from which day the new figures apply.**
