@@ -27,7 +27,7 @@ The rules quote 29 lines: 25 of `tr-6100-tr.txt` (the contributor's) and 4 of th
    Before 11 April 2015, Article 109(2) barred partial claims (*kısmi dava*) when the amount of the claim was undisputed or clearly determined ("açıkça belirli", H:11).
    Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21; Gazette of 11 April 2015, H:18).
    After the repeal, divisible claims may be brought partially regardless of determinability.
-   The encoding takes the repeal to apply at once to every suit not yet decided, whenever it was filed, and has no rule that tests a filing date against 11 April 2015; the other reading, that Art. 448(1) spares the filing of the suit as a completed act, would keep the bar (Fork F4).
+   The encoding takes the repeal to apply at once to every proceeding still pending on 11 April 2015, including one pending on appeal, whenever the suit was filed, and has no rule that tests a filing date against 11 April 2015; the other reading, that Art. 448(1) spares the filing of the suit as a completed act, would keep the bar (Fork F4).
 2. **Law No. 7251 (`2020-07-28`) — Article 177(2) post-remand *ıslah*.**
    Before 28 July 2020 the encoding reads Article 177(1) alone ("Islah, tahkikatın sona ermesine kadar yapılabilir", T:30): an amendment (*ıslah*) is barred once the first-instance investigation phase has ended.
    The contributor's earlier note added that this was "settled by Court of Cassation Unification of Case-Law decisions"; those decisions are not in the deposit and were not checked.
@@ -138,7 +138,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
 | 109(1) | H:10 | encoded | The same words as T:10-11. |
-| 109(2) | H:11 | inert (quoted, not applied) | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. The rule quotes and cites it (`src:tr-6100-historical-tr:11`), but no input stands for it and no branch tests it: Law No. 6644 Art. 4 repealed it (H:19), in force on publication (H:21), 11 April 2015 (H:18), and the encoding takes the repeal to apply at once to a suit filed before that day that is not yet decided; Art. 448(1) spares completed acts (H:15), which is the words for the other reading (Fork F4). The input `amount was undisputed or clearly determined` (Fork F7) was removed. |
+| 109(2) | H:11 | inert (quoted, not applied) | "Talep konusunun miktarı, taraflar arasında tartışmasız veya açıkça belirli ise kısmi dava açılamaz": no partial suit if the amount is undisputed or clearly determined. The rule quotes and cites it (`src:tr-6100-historical-tr:11`), but no input stands for it and no branch tests it: Law No. 6644 Art. 4 repealed it (H:19), in force on publication (H:21), 11 April 2015 (H:18), and the encoding takes the repeal to apply at once to a suit filed before that day that was still pending on 11 April 2015, including on appeal; Art. 448(1) spares completed acts (H:15), which is the words for the other reading (Fork F4). The input `amount was undisputed or clearly determined` (Fork F7) was removed. |
 | 109(3) | H:12 | encoded | The same words as T:14-16. |
 
 #### Art. 448
@@ -151,7 +151,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 
 | Provision | Lines | Disposition | Notes |
 |---|---|---|---|
-| Art. 4 | H:19 | encoded (as a reading) | Repeals Art. 109(2): taken to apply at once to every suit not yet decided, so no rule tests its date (Fork F4). |
+| Art. 4 | H:19 | encoded (as a reading) | Repeals Art. 109(2): taken to apply at once to every proceeding still pending on 11 April 2015, including one pending on appeal, so no rule tests its date (Fork F4). |
 | Art. 5 | H:21 | encoded (as a reading) | In force on publication, 11 April 2015 (the Gazette date, H:18). No rule tests that date; the assertions for a filing on 1 January 2014, on 10 April 2015 and on 11 April 2015 give the same answer (Fork F4). |
 
 ### Law No. 7251 (`tr-6100-historical-tr.txt`, H:23-27)
@@ -185,7 +185,7 @@ The rows for the original Arts. 93(1), 107(1), 109(2) and 448(1) are quoted, and
 
 ## Fork register
 
-Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exceptions are F7, whose default is the deposited words, the contributor's wording being its other reading, and F4, whose default became, after the contributor's comment on pull request #125 of 2026-12-22, the reading that the repeal applies at once to suits not yet decided; the former default is its other reading.
+Every default below is the contributor's reading, kept because the deposited text does not settle the point; the exceptions are F7, whose default is the deposited words, the contributor's wording being its other reading, and F4, whose default became, after the contributor's comment on pull request #125 of 2026-12-22, the reading that the repeal applies at once to proceedings still pending on 11 April 2015, including those pending on appeal; the former default is its other reading.
 Where the contributor commented on a fork, its entry has a bullet "The contributor's view" with the sources they name; the decisions they cite were not read by us.
 F1, F2 and F3 are readings the contributor took without registering them; F4, F5 and F6 were found while writing the coverage table; F7 was found by comparing the input for Art. 109(2) with the deposited words.
 For each, the other reading is the one a lawyer might prefer, with the words that license it.
@@ -246,7 +246,8 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Law No. 6644 Art. 4 repeals it (H:19) and Art. 5 puts the law into force on publication (H:21; Gazette of 11 April 2015, H:18).
   Art. 448(1) (H:15): "Bu Kanun hükümleri, tamamlanmış işlemleri etkilememek kaydıyla derhâl uygulanır": the Code's provisions apply at once, without affecting completed acts.
   The deposit holds only Arts. 4 and 5 of Law No. 6644, so it does not show whether that law has a transitional article.
-- **Reading taken now (on the contributor's advice, citing Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24; decisions not read by us):** the repeal applies at once to every suit not yet decided, so a partial claim filed before 11 April 2015 is not barred by the repealed Art. 109(2), whatever its amount.
+  The contributor says that the full text of Law No. 6644 in the Official Gazette of 11 April 2015 (https://www.resmigazete.gov.tr/eskiler/2015/04/20150411-2.htm) has six articles and no transitional provision, and that Art. 4 repealed Art. 109(2) and Art. 5 brought the law into force on publication; we have not read that text.
+- **Reading taken now (on the contributor's advice, citing Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24; decisions not read by us; the contributor has since given links, below):** the repeal applies at once to every proceeding still pending on 11 April 2015, including one pending on appeal, so a partial claim filed before 11 April 2015 is not barred by the repealed Art. 109(2), whatever its amount.
   The question is taken to be asked after 11 April 2015; it has no date of evaluation and no input for the bar (decided by Claude 2026-12-22, pending Meng's review).
   It does not ask whether the suit had been decided by that day; a suit decided before it gets the same answer, which this reading does not cover (decided by Claude 2026-12-22, pending Meng's review).
   Tested: filed 1 January 2014, 10 April 2015 and 11 April 2015, with an amount that is undisputed or clearly determined, all give the plain admissible answer, and so do the two filings of April 2015 with an increase requested on 1 August 2026, with and without a waiver (the answers of Forks F1 and F2); filed 10 April 2015 gave `inadmissible` until the bar was removed.
@@ -258,7 +259,7 @@ Every probe quoted below was run on `l4` main 1.7.119 and on the unstable prerel
   Here and at Fork F1 the defaults treat a suit pending on the day as subject to the new text (the repeal here, Art. 109(4) there), and the other readings treat the filing as a completed act.
   The encoding does not carry it any more: the input for it, `amount was undisputed or clearly determined`, was removed with the bar (decided by Claude 2026-12-22, pending Meng's review).
   Before the input was removed a filing on 10 April 2015 with that input TRUE gave `inadmissible` OF "pre-2015 Article 109(2) barred partial claims where the claim amount was undisputed or clearly determined (açıkça belirli)".
-- **Where they differ:** a suit filed before 11 April 2015 with an amount that is undisputed or clearly determined and still pending: the encoding says it is not barred; on the other reading it is barred.
+- **Where they differ:** a suit filed before 11 April 2015 with an amount that is undisputed or clearly determined and still pending on 11 April 2015, including on appeal: the encoding says it is not barred; on the other reading it is barred.
   The answer does not say which reading it applied, because the question no longer takes the fact that tells the readings apart; the description of `filing date` says that the repealed bar is not applied (decided by Claude 2026-12-22, pending Meng's review).
 - **The contributor's view (their comment on pull request #125, 2026-12-22):** the repeal of Art. 109(2) applies at once to pending actions, citing Yargitay HGK 02.03.2016, E. 2014/19-732, K. 2016/227 and Yargitay HGK 08.07.2020, E. 2017/258, K. 2020/543, para. 24; they suggest separating the filing date from the date of evaluation, with immediate application the default.
   We have not read the decisions they cite (Open question 12).
@@ -490,6 +491,15 @@ We have not read the decisions they cite.
    Pointed out: each party has one amendment right independently, and the shared-right reading can be removed.
    Recorded: their view in the entry, and Open question 11.
    No answer, input or description changed.
+
+**Their reply on pull request #169 (2026-12-22).**
+They agree with the revised default of Fork F4 and with the nine-input design, and found nothing to change in the five corrections merged in pull request #163.
+They give the judgments on the portal of the Ministry of Justice, which we have not read: HGK 2 March 2016, E. 2014/732, K. 2016/227 (https://mevzuat.adalet.gov.tr/ictihat/232611800; the official database lists it without the "19-" that these notes carried) and HGK 8 July 2020, E. 2017/258, K. 2020/543 (https://mevzuat.adalet.gov.tr/ictihat/607578300; they say its paragraph 20 names Law No. 6444 where Law No. 6644 is meant).
+As a qualification they name HGK 2 March 2016, E. 2014/439, K. 2016/207 (https://mevzuat.adalet.gov.tr/ictihat/185748100), which treated the former wording as applicable but allowed the partial claim because the amount was disputed; they still take immediate application to be the better-supported reading.
+They ask that the phrase "not yet decided" be written "proceedings still pending on 11 April 2015, including those pending on appeal", so that it cannot be read as leaving out an appeal, and that two test comments and one assertion be changed.
+We changed: that phrase, in these notes, in the description of `filing date`, in the comments of the rules and in the comments of the tests; the two comments of `tr-6100-tests-review.l4` for a filing on 10 April 2015 and on 1 January 2014, which no longer say that the amount is undisputed or clearly determined; and the assertion for 10 April 2015 in that module, which now passes TRUE for the Art. 107(1) input (a partial claim ignores it) and expects the answer it expected before.
+No answer, input or default changed.
+They accept that an evaluation as of a date before 11 April 2015 stays documented future work.
 
 ## Open work pointed out by the contributor
 
