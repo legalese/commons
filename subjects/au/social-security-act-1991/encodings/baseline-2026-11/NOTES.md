@@ -1,5 +1,15 @@
 # Social Security Act 1991: social security debts (Chapter 5), baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ssa-debts.l4` | `ssa-debts-law.l4` | 31 |
+
+- **The 31 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 126 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
 individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No `REFUSE`, no `BECAUSE` except
 `LEST BREACH ... BECAUSE`. No pipeline, no coverage table, no independent test pass, no human gate. Not for public use as
@@ -210,3 +220,7 @@ s 1230C(2) "only if", s 1231(1A) "if", s 1231(1AA) "must not", s 1237AAB(5) "mus
   Acts Interpretation Act 1901 (s 36, periods of time), and the s 1229E(2) and s 1237AAB(6) instruments.
 - Encode the special debt heads of Part 5.2 and s 1237AAE, if a scenario needs them.
 - An independent test pass and the human gates.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `ssa-cases-debts.l4` 126 of 126: **126 of 126 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
