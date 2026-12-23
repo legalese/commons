@@ -232,7 +232,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
   - what is in and out of scope;
   - numbered findings ("What the Act turns out to say");
   - what would need doing before the encoding is worth relying on.
-- **One encoding per commit,** with its ledger line. The message starts `<jurisdiction>/<slug>: …` and ends with the co-author line your session's instructions give. Members of the `legalese` organisation commit to `main`; others fork and open a pull request.
+- **One encoding per commit,** with its ledger line. The message starts `<jurisdiction>/<slug>: …` and ends with the co-author line your session's instructions give. `main` takes changes only through a pull request: members of the `legalese` organisation open it from a branch, others from a fork.
 - **When talking to Michael,** name the encoding (for example "the Employment Act's employer seat"); don't call it a "row".
 
 ### The folder tree

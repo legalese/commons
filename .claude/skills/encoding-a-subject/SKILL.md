@@ -171,7 +171,7 @@ A reviewer reads this first. It carries:
 
 What a contribution must look like is in the [encoding guide](../../../ENCODING-GUIDE.md); [`references/commons-deposit.md`](references/commons-deposit.md) has the commands.
 In short: `subjects/<jurisdiction>/<slug>/` for the law, with its text in `registers/source-bundle/`, and `encodings/<name>/` for your encoding of it.
-Members of the Legalese GitHub organisation commit to `main`; anyone else is welcome through a fork and a pull request.
+Send it as a pull request: from a branch if you are a member of the Legalese GitHub organisation, and from a fork if you are not.
 
 ### 11. Hand it over
 
