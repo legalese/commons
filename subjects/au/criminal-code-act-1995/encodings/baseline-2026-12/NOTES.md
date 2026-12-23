@@ -1,5 +1,15 @@
 # Criminal Code Act 1995 (Cth), Division 70 — baseline-2026-12
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `cc-foreign-bribery.l4` | `cc-foreign-bribery-law.l4` | 7 |
+
+- **The 7 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 24 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +27,8 @@ Compilation No. 176, compilation date 6 December 2026 (C2026C00550), deposited o
 - `cc-foreign-bribery.l4`: SEATS: the company (its board and compliance team): "Is this person our associate? Could we commit the failure to prevent offence, and do adequate procedures answer it? Does the facilitation payments defence apply? What is the most we could be fined, and over what turnover period?".
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `cc-foreign-bribery-cases.l4` 24 of 24: **24 of 24 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 
