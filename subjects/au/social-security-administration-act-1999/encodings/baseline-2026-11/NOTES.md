@@ -1,5 +1,15 @@
 # Social Security (Administration) Act 1999 — baseline encoding: overpayment, information notices and offences
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ssaa-overpayment.l4` | `ssaa-overpayment-law.l4` | 18 |
+
+- **The 18 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 99 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline, added beside an existing one.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -30,6 +40,8 @@ Compilation No. 163, compilation date 5 December 2025, includes amendments up to
 Borrowed, not deposited here, and not computed: the Acts Interpretation Act 1901 s 36(1) (a period "after" a day excludes that day; used for "14 days after" and "13 weeks after") and s 36(2) (a last day on a weekend or holiday rolls forward; not applied); ss 28A and 29 (service of notices other than decisions); the Criminal Code's fault elements (s 5.4 recklessness, asked as a fact) and its Divisions 137 and 145; the Crimes Act 1914 s 4B (a fine instead of imprisonment); the Administrative Review Tribunal Act 2024 s 31.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ssaa-cases-overpayment.l4` 99 of 99: **99 of 99 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
