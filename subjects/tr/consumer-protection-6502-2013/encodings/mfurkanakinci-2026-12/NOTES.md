@@ -1,10 +1,10 @@
 # Notes — Turkish Law on the Protection of the Consumer (Law No. 6502 / TKHK)
 
-Commons' review of this encoding was made with the help of Claude, an AI model, and no Turkish lawyer has read it.
+Commons' review of this encoding was made with the help of Claude, an AI model, and nobody has reviewed it as a whole.
 Every reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 The encoding is a draft (`encoding.json`: `status` is `draft`; the review gates HG1 and HG2 are not sought) and is not legal advice.
 On 2026-12-22 Commons made fixes on top of the contributor's commit, each as its own commit; "Changes made on review" below lists them.
-Later corrections are under "Corrected after the contributor's second comment", and points that need more work are under "Open work pointed out by the contributor".
+Later corrections are under "Corrected after the contributor's second comment", the readings that the same comment bears on are under "Readings after the contributor's second comment", and points that need more work are under "Open work pointed out by the contributor".
 
 ## What is encoded, and what is not
 
@@ -27,7 +27,7 @@ The earlier scope line listed Art. 8(1) as encoded; it is not.
 - Consumer seat: `tr-6502-seat.l4`, the exported question `check consumer rights under Law 6502` (defect presumption, elective rights, limitation, withdrawal).
 - Seller and provider seat: `tr-6502-seat-seller.l4`, the exported question `check seller compliance under Law 6502` (distance delivery limit, warranty, written form of an off-premises contract).
 
-Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (140 assertions added by Commons, with expected values taken from the words of the articles).
+Modules: `tr-6502-domain.l4` (types), `tr-6502-rules.l4` (one function per rule), the two seats, `tr-6502-tests.l4` (the contributor's 31 assertions) and `tr-6502-tests-review.l4` (150 assertions added by Commons, with expected values taken from the words of the articles).
 
 ## Source text
 
@@ -64,7 +64,7 @@ Line numbers are those of the deposit.
 | 11(5) | 62-64 | On rescission or price reduction the whole price paid, or the amount of the reduction, is refunded at once. | encoded | As the text of the two answers ("seller must refund ... immediately"); "derhâl" (at once) is not timed or computed. |
 | 11(6) | 65-68 | The costs of using the elective rights are borne by the party that performs the chosen right; the consumer may also claim damages under Law No. 6098. | out-of-scope | No input or answer concerns costs or damages: the encoding answers which right is open and in time, not who pays or how much. |
 | 12(1) | 72 | Unless a longer period is fixed by law or by the contract, liability for a defective good is subject to a limitation period of two years from delivery, even if the defect appears later; five years for a residential or holiday immovable. | encoded | `Article 12: check limitation on one reading of Article 12(2)`. A longer period fixed by a contract is the input `contractual liability years`; a longer period fixed by another law has no input of its own (none is encoded). |
-| 12(2) | 73 | Subject to Art. 10(3), the seller's liability in a second-hand sale cannot be less than one year (three for a residential or holiday immovable). | encoded | Fork F1: two readings, both answered. The reservation of Art. 10(3) ("saklı olmak üzere") is not applied: no input says whether a defect label was given (open question Q7). |
+| 12(2) | 73 | Subject to Art. 10(3), the seller's liability in a second-hand sale cannot be less than one year (three for a residential or holiday immovable). | encoded | Fork F1: two readings, both answered, and the longer is the one applied (since 2026-12-22). The reservation of Art. 10(3) ("saklı olmak üzere") is not applied: no input says whether a defect label was given (open question Q7). |
 | 12(3) | 74 | The limitation rules do not apply where the defect was concealed by gross fault or fraud. | encoded | The input `concealed by fraud or gross fault`. |
 | 18(1) | 78-79 | Seven days to withdraw, without reason or penalty, from an instalment sale. | encoded | `Articles 18, 47, 48: assess right of withdrawal`, channel `installment sale (Article 18)`. |
 | 18(2) | 80-82 | A notice of withdrawal sent to the seller or provider within the period suffices; the seller or provider must prove the consumer was informed of the right. | encoded | Sentence 1 only: the rule compares the date the notice was sent with the end of the period (lines 80-81 are quoted in the rule, whose `@ref` names 18(1)-(4); the same sentence stands in 47(5) and 48(4) and is treated the same way). Sentence 2 is out-of-scope: the instalment channel has no input about information, and for the other two channels information is an input, not a burden. |
@@ -93,7 +93,10 @@ Line numbers are those of the deposit.
 ## Fork register
 
 A fork is a question on which the words of the deposited articles allow more than one reading.
-Neither reading below is settled here: the contributor's reading is the default because it is the one the contributor encoded, not because it is thought right.
+Neither reading below is settled here.
+Each fork says which reading the answers apply.
+Where that is the reading of the contributor's first commit, it is the default because the contributor encoded it, not because it is thought right.
+For F1 the default changed on 2026-12-22; see that fork.
 No case law or commentary has been read for any of them.
 
 ### F1. The limitation period of a second-hand sale where the contract sets no term (Art. 12(1)-(2))
@@ -103,22 +106,27 @@ The words (deposit lines 72-73):
 - Art. 12(1): "Kanunlarda veya taraflar arasındaki sözleşmede daha uzun bir süre belirlenmediği takdirde, ayıplı maldan sorumluluk, ayıp daha sonra ortaya çıkmış olsa bile, malın tüketiciye teslim tarihinden itibaren iki yıllık zamanaşımına tabidir. Bu süre konut veya tatil amaçlı taşınmaz mallarda taşınmazın teslim tarihinden itibaren beş yıldır."
 - Art. 12(2): "Bu Kanunun 10 uncu maddesinin üçüncü fıkrası saklı olmak üzere ikinci el satışlarda satıcının ayıplı maldan sorumluluğu bir yıldan, konut veya tatil amaçlı taşınmaz mallarda ise üç yıldan az olamaz."
 
-Reading A, the default (the contributor's): Art. 12(2) is the period for a second-hand sale where the contract sets none: one year, three for a residential or holiday immovable; a contract may lengthen it.
+Reading A, the shorter reading (the reading of the contributor's first commit, applied until 2026-12-22, and now the other reading): Art. 12(2) is the period for a second-hand sale where the contract sets none: one year, three for a residential or holiday immovable; a contract may lengthen it.
 The case for it, from the words: 12(2) is written about second-hand sales alone and states figures (one and three years) that differ from those of 12(1) (two and five), and 12(1) itself yields to a longer period fixed "taraflar arasındaki sözleşmede".
 The contributor gave no reason in the notes; this case is ours.
 
-Reading B: Art. 12(1) gives two years (five) for every sale, second-hand included, unless a longer period is fixed; Art. 12(2) is the least that a contract may shorten that period to in a second-hand sale: one year (three).
+Reading B, the longer reading, the default since 2026-12-22 (decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice): Art. 12(1) gives two years (five) for every sale, second-hand included, unless a longer period is fixed; Art. 12(2) is the least that a contract may shorten that period to in a second-hand sale: one year (three).
 The case for it, from the words: 12(1) says "ayıplı maldan sorumluluk" without an exception for second-hand sales, and 12(2) is worded as a floor ("az olamaz", cannot be less than), which fits a rule that the period may be shortened but not below the floor.
+The contributor's advice, in their comment on pull request #123 (2026-12-22): they say that this reading has strong doctrinal support, citing Ahmet Türkmen, p. 3404 nn. 42-43; Atamer/Baş, p. 60; and the Ministry of Justice Specialized Mediation in Consumer Law manual, pp. 38-39 (as they write the citations).
+They say that a shorter reading also exists in the commentary, citing Gümüş (2014), p. 126, and Aydoğdu (2015), p. 189, and they ask that it stay recorded as the alternative; it is reading A here and in the answer.
+We have not read these works; they are recorded as the contributor gives them.
+The figures they give match the deposited words (two years and five in Art. 12(1), one year and three in Art. 12(2); deposit lines 72-73).
 A Turkish consumer lawyer should confirm which reading holds.
 
 Where they differ: only for a second-hand sale where the contract sets no term (the input `contractual liability years` is 0).
 A used car, 18 months after delivery, with no term in the contract is time-barred on A (period 1) and in time on B (period 2).
 Where they agree, the answer is plain: a contract term (both readings give the longer of the term and the one-year or three-year least), fraud or gross fault (Art. 12(3)), an invalid input, and every new sale.
-What the answer says: `answer depends on how Article 12(2) is read for a second-hand sale (two readings; neither is settled here)`, holding the reading applied (A), its answer, the other reading (B) and its answer.
-The answer names the readings by what they say, the shorter reading (A: one year, three for a residential or holiday immovable) and the longer reading (B: two years, five), not by who proposed them.
-The consumer seat then refuses the remedy only where the claim is barred on A, and says whether B agrees.
+What the answer says: `answer depends on how Article 12(2) is read for a second-hand sale (two readings; neither is settled here)`, holding the reading applied (B, the longer), its answer, the other reading (A, the shorter) and its answer.
+Until 2026-12-22 the reading applied was A and B came second; the order is now the other way round and nothing else about the answer's shape changed.
+The answer names the readings by what they say, the longer reading (B: two years, five for a residential or holiday immovable) and the shorter reading (A: one year, three), not by who proposed them.
+The consumer seat then refuses the remedy only where the claim is barred on B, which is then barred on A too; a claim barred on A alone is answered like any claim in time, and the limitation status beside it names both readings (decision D5).
 Shape: an answer constructor, not an extra input (decision D3).
-Tests: `tr-6502-tests-review.l4`, section "the period of a second-hand sale where the contract sets no term (two readings)"; one contributor's test changed (see "Changes made on review").
+Tests: `tr-6502-tests-review.l4`, section "the period of a second-hand sale where the contract sets no term (two readings)"; one contributor's test changed (see "Changes made on review" and "Readings after the contributor's second comment").
 
 ### F2. Disproportion is measured for the seller, but the input closes repair and replacement against everyone (Art. 11(3), 11(2))
 
@@ -160,6 +168,15 @@ Only reading A is encoded: the one input `disproportionate difficulty` covers "r
 What the answer says: the reason of `remedy unavailable; consumer may switch to rescission or price reduction` ends with the reading applied (the constant `Article 11(3): the reading the answer applies`), and the description of the seat's input says that TRUE closes both.
 Tests: the 8 rows with disproportion in section 1 of `tr-6502-tests-review.l4` and the 4 in its second table are derived on reading A only; one contributor's test changed (see "Changes made on review").
 
+The contributor's view (their comment on pull request #123, 2026-12-22): they prefer reading B, citing the parliamentary drafting rationale of Art. 11 ("TBMM Bill Rationale, p. 16", as they write it).
+They say that where a single screw of a washing machine is defective, replacing the entire machine may be disproportionate while free repair remains appropriate, and they suggest two inputs, one for repair and one for replacement (see "Open work pointed out by the contributor").
+A check of their citations on 2026-12-22 read the rationale of Art. 11 as printed on a secondary page (app.e-uyar.com, `gerekce/index/35d8664d-6840-4f53-b55c-d3d40ec162da`, the third paragraph), which gives no page number, so "p. 16" is unchecked.
+As that check reports it, the same paragraph gives two examples: in one, replacement of the machine is disproportionate and repair is proper; in the other, the part is better replaced than repaired.
+In each, one remedy is closed and the other stays open, which appears to support reading B.
+We have not read the parliamentary document, so the default is unchanged for now.
+Whether the rationale means that each remedy is tested alone is open question Q11.
+No answer changed: the default stays reading A (decision D6).
+
 ## Answer table
 
 Which elective rights stay open against the seller (Art. 11(1)(a)-(ç) and 11(3)); the function `Article 11: elective rights open against the seller`.
@@ -180,7 +197,7 @@ Periods and limits:
 |---|---|---|
 | Repair or replacement must be done within | 30 business days (60 for a residential or holiday immovable) of the demand | 11(4) |
 | Limitation of a claim for a defect, new sale, no longer period | 2 years from delivery (5 for a residential or holiday immovable) | 12(1) |
-| Limitation, second-hand sale, no contract term | 1 year (3) on reading A, 2 years (5) on reading B | 12(1)-(2), F1 |
+| Limitation, second-hand sale, no contract term | 2 years (5) on reading B, which the answer applies; 1 year (3) on reading A, the other reading | 12(1)-(2), F1 |
 | Limitation, second-hand sale, a contract term | the longer of the term and 1 year (3) | 12(1)-(2) |
 | Withdrawal, instalment sale | 7 days | 18(1) |
 | Withdrawal, off-premises or distance contract | 14 days; if the consumer was not properly informed (off-premises: or the seller breached its duties), until one year after the 14 days end | 47(5)-(6), 48(4) |
@@ -206,7 +223,7 @@ Each reads: decided by Claude 2026-12-22, pending Meng's review.
 - **D2.** The reason of the answer for disproportion (Art. 11(3)) says which conditions apply: for repair, disproportionate difficulty alone, or excessive expense (Art. 11(1)(c)) as well; for replacement, disproportionate difficulty alone, or the impossibility of a replacement (Art. 11(1)(ç)) as well. It says "repair or replacement entails disproportionate difficulty" because the input does not say which of the two does (fork F4). This changed one contributor's test, the replacement with disproportion, whose expected reason had read "replacement is impossible or entails disproportionate difficulty" although a replacement was possible.
 - **D3.** The two readings of F1 are carried by an answer constructor, not by an extra input, because an extra input would change every positional call of the consumer seat and of the contributor's tests. The Penal Code 5237 encoding (#124) uses the same shape for its readings.
 - **D4.** The answer names both readings wherever the two periods differ, including where both say "within time" (for example six months after delivery), because the period the answer states differs.
-- **D5.** Where the limitation answer names two readings, the consumer seat's remedy answer says `not actionable against respondent` only where the claim is barred on the default reading, and says whether the other reading agrees; where it is in time on both it passes the remedy through. This keeps the contributor's rule that a time-barred claim does not get "seller must refund".
+- **D5.** Where the limitation answer names two readings, the consumer seat's remedy answer says `not actionable against respondent` only where the claim is barred on the reading applied (the longer reading since 2026-12-22; before, the shorter), and then it is barred on both readings; where it is in time on the reading applied it passes the remedy through, even if the other reading would bar it, and the limitation status says what each reading gives. This keeps the contributor's rule that a time-barred claim does not get "seller must refund". The words from "since 2026-12-22" were decided by Claude 2026-12-22, pending Meng's review.
 - **D6.** Fork F4 is answered on reading A and the reading is stated in the reason of the answer, not by a second answer: reading B needs to know which of repair and replacement is disproportionate, and the one input does not say. Splitting it into two inputs would change every positional call of the consumer seat and of the contributor's tests (as in D3).
 
 ## Checks
@@ -219,11 +236,11 @@ L4=<build of the next unstable> L4_MAIN=<main l4 1.7.119> L4_MAIN_TIMEOUT=0 bash
 python3 -I <commons>/.claude/skills/encoding-a-subject/assets/srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6502-tr.txt *.l4
 ```
 
-Measured 2026-12-22:
+Measured 2026-12-22, and again after the change of F1 (181 satisfied, where 171 were before it):
 
 | Build | `l4 --version` | Result |
 |---|---|---|
-| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 171 satisfied (31 + 140); 0 failed; 0 refused; 0 warnings |
+| main | `1.7.119 (main, 48f25ea, 2026-12-20)` | 6 modules; 0 errors; 181 satisfied (31 + 150); 0 failed; 0 refused; 0 warnings |
 | unstable | `dev` (the file is dated 18 December) | the same counts; `check.sh` exit 0, every main column `same` |
 | build of the next unstable | `dev` (the file is dated 22 December) | the same counts; `check.sh` exit 0, every main column `same` |
 
@@ -231,6 +248,9 @@ Measured 2026-12-22:
 At the start the contributor's claim was 5 modules, 31 assertions, 69 src: lines, 7 runs, 7 locators; it was reproduced on all three builds at the start.
 The answers to 14 of the new questions were printed with `#EVAL` on the three builds and compared: identical.
 The 8 answers with disproportion (4 for repair, 4 for replacement) and the two readings of Art. 12(2) were also printed and compared the same way: identical.
+For the change of F1, 22 questions were printed with `#EVAL` on this folder as it was on main and as it is now, on the unstable build, and the three builds printed the same for the folder as it is now.
+The 14 that changed all concern a second-hand sale with no contract term: in 7 the remedy answer changed from a refusal to the answer the rules give for the remedy asked, and in 7 only the order of the two readings changed.
+The other 8 are identical; they include a new sale, a contract term, fraud, an invalid input and the answers for Art. 11(3).
 The contributor's `checks.command` ran one binary twice (`L4=l4 L4_MAIN=l4`), which is not a comparison with the main release; `encoding.json` now says what was run.
 No assertion is expected to fail.
 
@@ -238,7 +258,7 @@ No assertion is expected to fail.
 
 For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 
-- **Q1 (F1).** In a second-hand sale where the contract sets no term, is the period one year (three) or two years (five)?
+- **Q1 (F1).** In a second-hand sale where the contract sets no term, is the period one year (three) or two years (five)? The answers apply two years (five), on the contributor's advice, and name one year (three) as the other reading.
 - **Q2 (F2).** Does the seller's disproportionate difficulty close a claim for repair or replacement against the producer or importer?
 - **Q3 (F3).** Can rescission or price reduction be claimed from the producer or importer?
 - **Q4.** What starts the seven and fourteen days of withdrawal? Arts. 18(1), 47(5) and 48(4) say "içinde" (within) with no starting event, and the encoding takes the start date as an input. It also counts the day of the start as day zero: a notice sent seven days after the start is in time (the contributor's instalment-sale assertion: start 1 May 2025, notice 8 May 2025, permitted). A notice dated before the start date is answered as a notice in time (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment").
@@ -248,7 +268,7 @@ For a Turkish consumer lawyer, or for whoever deposits the missing texts.
 - **Q8.** Art. 47/A (direct sales): a report, not from a deposited text, gives them a 30-day withdrawal period; the text is not in the deposit. Should it be deposited and a channel added?
 - **Q9.** Art. 48(3) gives its 30-day ceiling to "mal satışlarında" (sales of goods) other than goods made to the consumer's wishes. Does it reach a contract for goods and services together? The seller seat asks what the contract is for. For such a contract it answers from the promised period alone where the ceiling could not change the answer (a promise of 1 to 30 days, or goods made to order), and answers `depends: ...` where it could (no promise, or a promise over 30 days, and goods not made to order). It applies the ceiling to a sale of goods only, and not to services.
 - **Q10.** The answer text for an excluded contract names "Distance Contracts Regulation withdrawal exemption (e.g. custom-made or perishable goods)". Art. 48(7) says only that a regulation sets the contracts outside scope; the examples are not in the deposit.
-- **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well?
+- **Q11 (F4).** Where only the repair (or only the replacement) would bring disproportionate difficulties for the seller, does Art. 11(3) close the other remedy as well? The contributor prefers that each remedy be tested alone, citing the drafting rationale of Art. 11, whose two examples, as a check reports them from a secondary page, each close one remedy and leave the other open (see fork F4); as reported, the examples point the way the contributor prefers. Does the rationale, read in the parliamentary document, mean that each remedy is tested alone? The answers still apply the reading that closes both together.
 - **Q12.** An overdue repair or replacement (Art. 11(4)): the answer now lists the rights of Art. 11(1) that the same facts leave open, and not any other right (decided by Claude 2026-12-22, pending Meng's review; see "Corrected after the contributor's second comment"). The words give the consumer "diğer seçimlik haklarını" (the other elective rights) without naming them, and Art. 11(1)(c) and (ç) open repair and replacement only on their conditions. The seller's seat answer for Art. 56(3) is not changed (see "Open work pointed out by the contributor").
 
 ## Changes made on review (2026-12-22)
@@ -422,6 +442,72 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - Pointed out by the contributor: yes, in the comment of 2026-12-22 (Art. 48(6) "lists seven subclauses (including Turkish ç)").
 - Only this file changed; no rule, test or count changed.
 
+## Readings after the contributor's second comment
+
+The contributor's comment of 2026-12-22 on pull request #123 also bears on two forks of the register.
+The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
+For F1 the reading the answers apply changed; for F4 only the register and the open question changed.
+
+### The longer reading of Art. 12(2) is now the one applied to a second-hand sale with no contract term (fork F1)
+
+- Before: where the contract of a second-hand sale set no term, the answer named two readings and applied the shorter, one year (three for a residential or holiday immovable), with the longer, two years (five), beside it.
+  A used movable good 18 months after delivery was answered `answer depends on how Article 12(2) is read for a second-hand sale (two readings; neither is settled here)` with the shorter reading barred (period 1) and the longer in time (period 2), and the consumer seat refused the remedy: `not actionable against respondent` OF "defective-good claim is time-barred under Article 12 on the shorter reading of Article 12(2) for a second-hand sale; on the longer reading it is not (see the limitation status)".
+- Now: the answer has the same shape and applies the longer reading, with the shorter beside it.
+  The same good is answered with the longer reading in time (period 2) and the shorter barred (period 1), and the consumer seat passes the remedy through, here `remedy enforceable against respondent` OF "seller must refund the full price paid immediately (Article 11(5))" for a demand for rescission.
+  The seat refuses only where the claim is barred on the longer reading, and then it is barred on both: `not actionable against respondent` OF "defective-good claim is time-barred under Article 12 on both readings of Article 12(2) for a second-hand sale".
+  The limitation status in the same summary still names both readings, the one applied first, and what each gives.
+  Examples for a second-hand movable good with no term: half a year, a year, 18 months and two years after delivery are in time on the longer reading, and two and a half years is barred on both.
+  For a residential or holiday immovable, five years after delivery is in time on the longer reading and barred on the shorter, and six years is barred on both.
+- The words: deposit lines 72-73 (fork F1); the words allow both readings, so the choice is the one made on the contributor's advice and is not forced by them.
+- Who wrote it: the contributor's first commit (`3dbb212a3`) took the one-year and three-year figures as the period of a second-hand sale and had no other reading.
+  Commons' review added the longer reading and the answer that names both, with the shorter reading as the one applied (commit `766280d75`).
+- Pointed out by the contributor: yes, in their comment on pull request #123, 2026-12-22 (point 3: to make the longer reading the default and keep the shorter recorded as the alternative).
+- Their other point on the same article, that limitation is a defence the respondent must raise (Art. 161 of the Code of Obligations), is not part of this change; see "Open work pointed out by the contributor".
+- Callers: no input and no exported question changed its inputs, and the answer type and its constructor are unchanged.
+  A caller that reads the fields `reading applied` or `answer on the reading applied` and expects the shorter reading now gets the longer one, and one that matches the two answers by their order sees them swapped; neither gets an error.
+  No file of the repository outside this folder names the answer (a search on 2026-12-22 found none); inside it, the rules and the consumer seat build and match it, and the two test files name it.
+  A caller of the exported question that read `remedy status` as a refusal for a claim between the shorter and the longer period now gets the remedy.
+- Files changed: `tr-6502-rules.l4` (the two constants swapped their texts and the two calls of the check on one reading swapped their flags), `tr-6502-seat.l4` (the refusal, and the descriptions of two inputs), `tr-6502-tests.l4` (one assertion and its comment), `tr-6502-tests-review.l4` (nine assertions swapped, one changed, ten added), this file and `encoding.json`.
+  The assertions were changed first and failed on the previous rules (19 in `tr-6502-tests-review.l4` and 1 in `tr-6502-tests.l4`); the counts are now 181 (31 and 150).
+
+Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
+
+- Passing through a claim that is barred on the shorter reading alone, without a note in the remedy answer itself; the note is the limitation status beside it.
+- Keeping the names of the two constants (`reading applied by default`, `the other reading`), of the answer and of its fields, so that no caller changes its call.
+- Dropping the refusal for a claim "barred on the reading applied only", which cannot arise now that the reading applied is the longer period.
+- Keeping the labels A and B of the register as they were, so that A is the shorter reading and B the longer.
+
+### The contributor's view on Art. 11(3) and the drafting rationale (fork F4)
+
+- Before: fork F4 recorded both readings and applied reading A (disproportion of repair or replacement closes both), with no source from the contributor.
+- Now: the register records the contributor's view, that each remedy be tested alone (reading B), with the source they give and what a check reports of the rationale as printed on a secondary page; open question Q11 asks whether the rationale, read in the parliamentary document, means that each remedy is tested alone.
+  No answer, input, rule or test changed, and the default stays reading A (decision D6).
+- What is recorded is the contributor's view and their source ("TBMM Bill Rationale, p. 16", as they write it); we have not read the parliamentary document, and "p. 16" is unchecked.
+- Who wrote it: Commons' review made F4 a fork and recorded reading A as the default (commit `39dc4a82b`); the rule that closes both was in the contributor's first commit.
+- Pointed out by the contributor: yes, in their comment on pull request #123, 2026-12-22 (point 2).
+- Only this file changed for F4.
+
+### Their reply on pull request #168 (2026-12-22)
+
+They say they are happy with the change to fork F1 in this pull request.
+We have not read the sources they give, and nothing in the rules or the tests changed for this reply: this entry records what they say.
+
+- **Fork F1 and Q1 (Art. 12(2)).**
+  They would apply two years for movable goods and five years for residential or holiday immovables where a second-hand consumer sale sets no limitation period, so Reading B as the default and Reading A as the alternative, as in this pull request.
+  Their reasoning: Art. 12(1) supplies the general period, including for second-hand sales; Art. 12(2) lets the parties shorten it by agreement to not less than one and three years ("az olamaz"); and Art. 7(1) of Directive 1999/44/EC let Member States allow the parties to a second-hand sale to agree a shorter period of not less than one year, and did not shorten the period by itself.
+  Sources they give: Ahmet Türkmen, pp. 3404-3405, especially nn. 41-43 (https://dergipark.org.tr/tr/download/article-file/756170#page=16), where footnote 43 records the competing interpretation; Baki İlkay Engin, Sorumluluk Hukuku Sempozyumu (2022), pp. 93-116, especially pp. 109 and 111-113 (https://avesis.istanbul.edu.tr/yayin/bb40f135-0321-414b-9c69-fe2fefe0a318/sorumluluk-hukuku-sempozyumu/document.pdf#page=18), which names the authors of the opposing view at p. 111, n. 36; and the Ministry of Justice, Tüketici Hukukunda Uzman Arabuluculuk (2021), chapter 3, printed pp. 38-39 (https://adb.adalet.gov.tr/Resimler/SayfaDokuman/1832021210432T%C3%BCketici.pdf#page=56), which does not discuss a contract that is silent.
+  They qualify their earlier citation of Atamer and Baş (https://www.ius.uzh.ch/dam/jcr:ef136309-543b-43b9-9fae-73dbf1c5a14a/Atamer_Bas.pdf): the final paragraph of p. 60 on contractual shortening concerns the Directive, and their account of Turkish law at p. 28, n. 21 and p. 60 uses the shorter period, so they rely primarily on Türkmen and Engin for Reading B.
+  Their example, which the consumer seat is consistent with: a claim about a second-hand movable good made 18 months after delivery, with no agreed limitation period, passes the limitation check on Reading B, and the answer still shows the different result on Reading A.
+  Whether the respondent has raised the limitation defence stays open, as recorded.
+- **Fork F4 and Q11 (Art. 11(3)).**
+  They favour Reading B: each remedy is assessed separately, so a disproportionate repair does not by itself exclude replacement, and a disproportionate replacement does not by itself exclude repair, subject in each case to the other statutory conditions.
+  The official source is TBMM, 24th Legislative Term, 3rd Legislative Year, Bill No. 1/787, Sıra Sayısı 490, pp. 18-19 (https://cdn.tbmm.gov.tr/KKBSPublicFile/D24/Y3/T1/DosyaKomisyonRaporunuVerdi/39d9de20-a44a-4c98-8e04-df863c3d37ba.pdf#page=18); they say this corrects the page reference of their earlier comment.
+  They say the explanation of the third paragraph of Art. 11 begins on p. 18 (a consumer may not insist on repair where repair would be much more expensive than replacement) and gives two examples on p. 19: where the threads of a purchased screw are defective, replacing the screw is more appropriate than repairing it; where one screw of a washing machine is defective, a demand for another machine would meet the defence of disproportionality, and the appropriate solution is to replace the screw, which in substance repairs the machine.
+  They read the examples as working in opposite directions, one remedy remaining available in each while the other is disproportionate, and say that Atamer and Baş, p. 39, illustrate the same distinction with a defective screw and a computer with a defective key.
+  For services, they say the rationale of Art. 15(2) (p. 20 of the same document) is more explicit, and that the same page says Art. 15 was drafted in parallel with Art. 11; they treat it as supporting material only.
+  They understand the single-input constraint recorded in D6 and would keep the change to two separate inputs as follow-up work; when those inputs are introduced, the lists of remaining remedies under Art. 11(4) should take them into account.
+  Not changed here: the default of F4 stays reading A (decision D6) and Q11 stays open; the inputs are a follow-up, not part of this pull request.
+
 ## Open work pointed out by the contributor
 
 These points come from the comment of 2026-12-22 by the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), except where a point says that it is Commons' own.
@@ -437,6 +523,6 @@ Most of the sources they name are not in the deposit; the points are listed so t
 
 ## Before trusting this encoding
 
-- No Turkish lawyer has read it or the review (HG1 not sought).
+- Nobody has reviewed this encoding or the review as a whole (HG1 not sought).
 - The regulations the articles refer to (after-sales services, distance contracts, off-premises contracts) are not deposited; the exemptions and lists they set are inputs, not encoded.
 - The business days, the years since delivery and the date the withdrawal period starts are counted by the caller.

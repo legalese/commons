@@ -4,7 +4,7 @@
 Draft, not legal advice.
 The encoding was written by the contributor, `mfurkanakinci`.
 Commons reviewed it on 2026-12-22 with the help of Claude, an AI model, and made the changes listed under "Changes made on review (2026-12-22)" below, as separate commits on top of the contributor's own commit.
-No Turkish lawyer has read the encoding or the review, so every reading of Turkish law in this file is a question for one.
+Nobody has reviewed the encoding or the review as a whole, so every reading of Turkish law in this file is a question for a Turkish lawyer.
 A ruling that Claude made on review reads "decided by Claude 2026-12-22, pending Meng's review".
 
 ## Scope
@@ -310,7 +310,7 @@ Counts below are for each commit as a whole, read on all three builds.
 
 - **Inputs that contradict each other were not refused when the controller had not answered.**
   The Art. 14 rule in `tr-6698-rules.l4` took `controller responded` FALSE together with `controller responded within 30 days` TRUE, or together with `response unsatisfactory or rejected` TRUE, and ignored the second input: the answer was the same as with that input FALSE (for example `TRUE 40 FALSE TRUE 0 FALSE` gave `eligible to file complaint with KVKK Board`).
-  The contributor, a faculty member in IT law at Boğaziçi University, by their own account, pointed this out in a comment on pull request #120 on 2026-12-22.
+  The contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), pointed this out in a comment on pull request #120 on 2026-12-22.
   Changed: the rule now answers `invalid chronology: contradictory application, response, or timeliness dates` for those two combinations, after the question whether the person applied to the controller first (a person who has not applied is told so first) and before the 60-day limit (so that such an input asked on day 61, which was answered `not eligible` for exceeding the 60 days, is now `invalid chronology`, as the other contradictions are); the descriptions of the two inputs in `tr-6698-seat.l4` say to answer FALSE when the controller has not answered; nine assertions in `tr-6698-tests-review.l4` (section "Article 13(3)") cover the six refused inputs (two of them on day 61) and the three that stay as they were.
   The place of the check, after the question about the application and before the 60-day limit, is decided by Claude 2026-12-22, pending Meng's review (assumed, not ruled).
   The ground is Art. 13(3) (`src:96-97`): a refusal is part of the controller's answer, so there is no refusal without an answer.
@@ -351,7 +351,7 @@ Added on review:
 
 - Board Decision 2019/9 is not deposited and was not checked on review.
 - The contributor's second note names articles that are not deposited, so the deposit cannot check what it says of them, and none of it was checked on review.
-- The encoding has had no review by a Turkish lawyer (HG1 not sought), and neither has Commons' review.
+- Nobody has reviewed the encoding as a whole (HG1 not sought), and that includes Commons' review.
 
 ## Deposit artefacts
 
