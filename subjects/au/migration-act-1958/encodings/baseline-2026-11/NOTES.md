@@ -1,5 +1,15 @@
 # Migration Act 1958 — baseline encoding, the asylum seeker's seat (protection visas)
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `mig-protection.l4` | `mig-protection-law.l4` | 29 |
+
+- **The 29 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 233 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the `writing-l4-rules` skill.
@@ -38,6 +48,8 @@ The case file asserts, through a helper `ends fulfilled` (a `CONSIDER … WHEN F
 - **Not deposited or not read, so inputs:** the regulations prescribing safe third countries and prescribed connections (s 91D), the classes excluded from Subdivision AI (s 91C(1)(c)), the excluded maritime arrival classes (s 5AA(3)(c)), the temporary visas prescribed for s 46A(1)(b)(ii) and the visas and requirements prescribed for s 46A(1A); "member of the same family unit" (reg 1.12, not read); the international instruments prescribed for s 5H(2)(a); the current indexed ART fee (regs 4.31BA, 4.31BB).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `mig-cases-protection.l4` 233 of 233: **233 of 233 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
