@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** two case files, 109 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person losing mental capacity, or whoever decides for them.** The rules decide whether capacity is lacking, who may decide what, and when acts are protected or offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **34 of the 527 Singapore Acts** deposited here cite it (s 4 by 9). It is the Act a

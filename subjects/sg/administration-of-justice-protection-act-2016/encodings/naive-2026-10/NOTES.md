@@ -11,6 +11,10 @@ of 2024 wef 28/01/2025.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of contempt of court.** The rules decide whether publishing, suing, disobeying or recording is contempt, and the maximum punishment. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0050**: Tier 2 of the remaining Singapore Acts, ordered by

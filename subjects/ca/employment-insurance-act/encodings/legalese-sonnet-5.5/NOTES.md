@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person who has lost work, or cannot work because of sickness, pregnancy, caring for a child or a family member, or who is self-employed or a fisher, asking whether they qualify for Employment Insurance benefits, how many hours or weeks they need, how much they would receive and for how long, and what they must do or tell the Commission.
+
 ## What this folder is
 
 It encodes the whole text of the Employment Insurance Act and the Employment Insurance Regulations that is deposited in `../../registers/source-bundle/`: the Act and the Regulations, as two text files.

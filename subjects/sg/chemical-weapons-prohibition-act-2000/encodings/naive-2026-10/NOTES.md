@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business that makes, holds or trades chemicals.** The rules decide whether a purpose is permitted, whether a licence is needed, and whether they commit an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0088** in `subjects/sg/requirements.jsonl`. It sits in Tier 2 of the

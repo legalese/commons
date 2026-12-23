@@ -12,6 +12,10 @@ Health.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The researcher or clinician handling human embryos, eggs or sperm.** The rules decide whether placing, developing, moving or paying for them is prohibited. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0026** in `subjects/sg/requirements.jsonl`: Tier 2 of the

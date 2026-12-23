@@ -13,6 +13,10 @@ one row out of step with the body; this row follows the body's numbering.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors.
 
+## Seat
+
+**The smoker or the manager of a no-smoking place.** The rules decide where smoking is permitted, when the smoker or manager commits an offence, and what officers may do. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides where a person in Singapore

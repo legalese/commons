@@ -5,6 +5,10 @@ Machine-readable subject facts live in `subject.json`; the CLI-surface pin in `p
 measured negative controls in `known-defects.json`. When a fact below stops being true, fix it
 here in the same change that moved it.
 
+## Seat
+
+**The family member sorting out a deceased person's estate.** The rules decide who inherits without a will, whether a will is valid, and who may administer the estate. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What this subject is
 
 Three Singapore Acts, encoded as **one** subject rather than three:

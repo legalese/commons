@@ -15,6 +15,10 @@ row follows the body.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of an offence against an aircraft or airport.** The rules decide whether their conduct is hijacking or another offence, and whether Singapore law reaches it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is **REQ-0123** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

@@ -2,6 +2,10 @@
 
 Row `legalese-aswathy`. Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-10-01 (section 9): it found three encoding errors, now fixed, and left two assertions failing on purpose (F15, F16).
 
+## Seat
+
+**The party to a court case, including an accused person.** The rules decide what may be proved or asked, how documents are proved, and who bears the burden. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The Evidence Act 1893 as printed in Singapore Statutes Online's PDF, current version as at 01 Oct 2026: Parts 1 to 4, section 177 and the First and Second Schedules. **Not encoded: ss 117 to 119 (estoppel)** — a gap in coverage, not a judgement that they are irrelevant. The Act has no single "goal per section"; the rules are organised by the evidentiary question they answer.

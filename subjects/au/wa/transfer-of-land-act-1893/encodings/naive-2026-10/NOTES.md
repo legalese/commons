@@ -17,6 +17,10 @@ s 492(2). None of them is shown or encoded.
 **Checks:** one module (`tla-title.l4`) and one case file (`tla-cases-title.l4`):
 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The registered owner or buyer of land.** The rules decide which interests bind their title, what a mortgage does, and when they can recover land or damages. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers requirement **au/wa:REQ-0007** (priority 1). The three Western

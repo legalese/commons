@@ -12,6 +12,10 @@ where setting aside is s 24 and arbitrator liability s 25.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to an international arbitration.** The rules decide which regime applies, whether court proceedings are stayed, and whether an award can be set aside or refused enforcement. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the questions

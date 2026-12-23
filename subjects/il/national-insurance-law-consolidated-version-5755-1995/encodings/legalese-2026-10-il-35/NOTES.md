@@ -5,6 +5,10 @@ No domain expert has read this encoding against the source.
 This row is data plus the rules that choose which readings a Law takes.
 The data (`cpi-il35-published-figures.l4`) is the Central Bureau of Statistics' series and is not law; the module says so on its face.
 
+## Seat
+
+**The taxpayer or insured person whose amounts follow the price index.** The rules decide how much the consumer price index rose, which changes tax and insurance amounts. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The readings.**

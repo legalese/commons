@@ -9,6 +9,10 @@ of 2026 (in force 30 September 2026) and S 255/2023 shown.
 
 **Checks:** one case file, 37 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who knows of a death.** The rules decide whether it is reportable, whether failing to report is an offence, and whether an inquiry follows. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes reportable

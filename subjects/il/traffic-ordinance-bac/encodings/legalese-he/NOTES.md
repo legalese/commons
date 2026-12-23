@@ -16,6 +16,10 @@
 
 **Status: `draft`, not reviewed by a human.** Deposited 2026-09-22 on the drafts shelf, together with its English oracle.
 
+## Seat
+
+**The driver.** The rules decide whether their alcohol reading makes them intoxicated and whether they commit an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is
 
 The **same two modules** as `../legalese`, the same declarations, rules and 30 assertions, with every identifier, record field, enum constructor, `§` title and `@nlg` herald in Hebrew, and every statute-quoting comment quoting the Hebrew original rather than a translation.

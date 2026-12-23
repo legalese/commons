@@ -15,6 +15,10 @@ numbering is followed.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The uniformed Home Affairs officer in the INVEST savings plan.** The rules decide whether benefits can be refused, reduced, stopped, attached or restored, and whether an appeal is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0173** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

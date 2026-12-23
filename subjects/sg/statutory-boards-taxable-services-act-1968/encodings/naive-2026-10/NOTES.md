@@ -11,6 +11,10 @@ amendment annotated is Act 4 of 2008, marked "wef 01/04/2024" on s 3(2A) and s 4
 
 **Checks:** one case file, 45 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person paying tax on a statutory board's services.** The rules decide whether the service is taxable, what they must pay, and whether late charges can be recovered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0150**: tier 2 of the remaining Singapore Acts, ordered by

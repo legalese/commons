@@ -12,6 +12,10 @@ and G.N. No. S (N.S.) 179/1959, apart from the 1970, 1985 and 2020 Revised Editi
 
 **Checks:** one case file, 47 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with or claiming against the Malaysian lands corporation in Singapore.** The rules decide whether it has power for the dealing, whether deeds are valid, and whether rights passed to it. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0233** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

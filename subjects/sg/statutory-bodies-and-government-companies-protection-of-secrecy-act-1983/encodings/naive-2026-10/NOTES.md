@@ -13,6 +13,10 @@ establishing Act by item number and order of appearance.
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The current or former employee of a protected statutory body or company.** The rules decide whether their disclosure is covered, excepted or an offence, and what sentence follows. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0219** in `subjects/sg/requirements.jsonl`: Tier 3 of the

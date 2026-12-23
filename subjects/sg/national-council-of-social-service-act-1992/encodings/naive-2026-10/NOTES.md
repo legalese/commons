@@ -13,6 +13,10 @@ Chest" and leaves 14 and 14A blank); this row follows the body.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The organisation or volunteer seeking membership of the Council or Community Chest.** The rules decide whether they are eligible, can appeal a decision and may serve or resign. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0189** in `subjects/sg/requirements.jsonl`: tier 3 of the

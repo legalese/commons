@@ -5,6 +5,10 @@ This encoding's idiosyncrasies, and the traps it paid for. No script reads this 
 Where a claim here is a measurement, it says when it was measured. Where it is a reading of
 the law, it is a reading and not a holding.
 
+## Seat
+
+**The family member of a person who has died.** The rules decide who inherits, who is guardian of a child, what guardians can receive, and what law applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why four Acts are one subject, and one ontology
 
 They are four views of one event — a death in a family — and they share their nouns. The same

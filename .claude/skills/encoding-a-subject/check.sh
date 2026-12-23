@@ -1,0 +1,425 @@
+#!/usr/bin/env bash
+# Check that an encoding has what ENCODING-GUIDE.md asks for. Run it from this folder; never copy it into an encoding.
+#
+#   check.sh [FOLDER]                check the encoding in FOLDER (default: the current folder)
+#   check.sh quote FILE FROM [TO]    print lines FROM to TO of a source text as quote lines, ready to paste
+#
+# What it checks:
+#   files      NOTES.md (with a `## Seat` or `## Seats` section), SOURCE-LICENSE.md, encoding.json, and the subject's
+#              subject.json and deposited text
+#   records    encoding.json and subject.json fit the schemas in schemas/; `modules` and `cases` list exactly the .l4 files
+#              in the folder; no .l4 file has the name of a library that ships with l4
+#   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
+#   l4         every .l4 file runs with the newest main release: no error, no warning, and as many failed and refused
+#              assertions as `expected_red` in encoding.json says (none, for a file it does not name)
+# It cannot tell whether the encoding is right: that takes the independent test pass and a person who knows the law.
+#
+# It needs l4 (from PATH, or set L4=/path/to/l4), curl, and the usual awk, grep and sed. On Windows, run it in Git Bash.
+# Exit status: 0 nothing to fix; 1 something to fix; 2 the check could not be made.
+set -u -o pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+L4="${L4:-l4}"
+INSTALL="curl -fsSL https://legalese.com/l4/install.sh | sh"
+failures=0
+
+fail() { failures=$((failures + 1)); printf '  FAIL  %s\n' "$*"; }
+note() { printf '  note  %s\n' "$*"; }
+stop() { printf 'check.sh: %s\n' "$*" >&2; exit 2; }
+# Report each line of the input as a failure.
+fail_lines() { local line; while IFS= read -r line; do [ -z "$line" ] || fail "$line"; done; }
+
+# --- JSON -------------------------------------------------------------------------------------------------------------
+# flatten: JSON on stdin to lines of `"path","to",0<TAB>value`, with `{` or `[` as the value of an object or array.
+# Trimmed from JSON.sh, https://github.com/dominictarr/JSON.sh; its licence is at the end of this file.
+
+json_throw() { echo "$*" >&2; exit 1; }
+
+json_tokens() {
+  local char='[^[:cntrl:]"\\]' escape='(\\[^u[:cntrl:]]|\\u[0-9a-fA-F]{4})'
+  LC_ALL=C grep -aoE "\"$char*($escape$char*)*\"|-?(0|[1-9][0-9]*)([.][0-9]*)?([eE][+-]?[0-9]*)?|null|false|true|[[:space:]]+|." |
+    LC_ALL=C grep -avE '^[[:space:]]+$'
+}
+
+json_value() { # PATH
+  local index=0 key
+  case "$token" in
+    '{')
+      printf '%s\t{\n' "$1"
+      read -r token
+      [ "$token" = '}' ] && return
+      while :; do
+        case "$token" in '"'*'"') key=$token ;; *) json_throw "expected a name, not ${token:-the end}" ;; esac
+        read -r token; [ "$token" = ':' ] || json_throw "expected : after $key, not ${token:-the end}"
+        read -r token; json_value "${1:+$1,}$key"
+        read -r token
+        case "$token" in '}') return ;; ',') read -r token ;; *) json_throw "expected , or } after $key, not ${token:-the end}" ;; esac
+      done ;;
+    '[')
+      printf '%s\t[\n' "$1"
+      read -r token
+      [ "$token" = ']' ] && return
+      while :; do
+        json_value "${1:+$1,}$index"; index=$((index + 1))
+        read -r token
+        case "$token" in ']') return ;; ',') read -r token ;; *) json_throw "expected , or ], not ${token:-the end}" ;; esac
+      done ;;
+    ''|[!0-9]) json_throw "expected a value, not ${token:-the end}" ;;
+    *) printf '%s\t%s\n' "$1" "$token" ;;
+  esac
+}
+
+flatten() {
+  json_tokens | {
+    read -r token; json_value ""
+    read -r token; [ -z "$token" ] || json_throw "expected the end, not $token"
+  }
+}
+
+# json_get FILE PATH_REGEX: the values at the paths that match, without their quotes.
+json_get() { LC_ALL=C awk -F '\t' -v path="^$2\$" '$1 ~ path { v = $2; gsub(/^"|"$/, "", v); print v }' "$1"; }
+
+# fits SCHEMA FLATTENED NAME: a line for each place the record does not fit. It knows these words of JSON Schema: type,
+# enum, pattern (written for awk), required, properties, additionalProperties, items, and anyOf over `required` alone.
+fits() {
+  flatten < "$1" | LC_ALL=C awk -F '\t' -v name="$3" '
+    function at(path, key) { return path == "" ? key : path "," key }
+    function say(path, what) { gsub(/"/, "", path); gsub(/,/, ".", path); print name ": " (path == "" ? "" : path " ") what }
+    function kind(v) {
+      return v == "{" ? "object" : v == "[" ? "array" : v ~ /^"/ ? "string" : v ~ /^[tf]/ ? "boolean" : v == "null" ? "null" : v ~ /[.eE]/ ? "number" : "integer"
+    }
+    function plain(v) { gsub(/^"|"$/, "", v); return v }
+    # The values of the schema array at `path`, joined for a message; `want` is looked for among them (found is set).
+    function among(path, want,   i, all) {
+      found = 0
+      for (i = 0; at(path, i) in S; i++) { all = all (i ? " or " : "") plain(S[at(path, i)]); if (S[at(path, i)] == want) found = 1 }
+      return all
+    }
+    function has_all(path, d,   i) {
+      for (i = 0; at(path, i) in S; i++) if (!(at(d, S[at(path, i)]) in D)) return 0
+      return 1
+    }
+    function check(s, d,   v, i, p, all, key, sub_s) {
+      v = D[d]
+      p = at(s, "\"type\"")
+      if (p in S) {
+        if (S[p] == "[") all = among(p, "\"" kind(v) "\""); else { all = plain(S[p]); found = all == kind(v) }
+        if (!found) { say(d, "must be of type " all ", not " kind(v)); return }
+      }
+      p = at(s, "\"enum\""); if (p in S) { all = among(p, v); if (!found) say(d, "must be " all ", not " v) }
+      p = at(s, "\"pattern\""); if (p in S && plain(v) !~ plain(S[p])) say(d, "is " v ", which does not have the form " plain(S[p]))
+      p = at(s, "\"required\"")
+      for (i = 0; at(p, i) in S; i++) if (!(at(d, S[at(p, i)]) in D)) say(d, "has no " plain(S[at(p, i)]))
+      p = at(s, "\"anyOf\"")
+      if (p in S) {
+        found = 0; all = ""
+        for (i = 0; at(p, i) in S; i++) if (has_all(at(at(p, i), "\"required\""), d)) found = 1
+        if (!found) {
+          for (i = 0; at(p, i) in S; i++) all = all (i ? ", or " : "") list(at(at(p, i), "\"required\""))
+          say(d, "has no " all)
+        }
+      }
+      for (i = 0; i < children[d]; i++) {
+        key = child[d, i]
+        sub_s = kind(v) == "array" ? at(s, "\"items\"") : at(at(s, "\"properties\""), key)
+        if (!(sub_s in S) && kind(v) == "object") sub_s = at(s, "\"additionalProperties\"")
+        if (sub_s in S) check(sub_s, at(d, key))
+      }
+    }
+    function list(path,   i, all) { for (i = 0; at(path, i) in S; i++) all = all (i ? " and " : "") plain(S[at(path, i)]); return all }
+    NR == FNR { S[$1] = $2; next }
+    { D[$1] = $2
+      if ($1 != "" && match($1, /("([^"\\]|\\.)*"|[0-9]+)$/)) {
+        parent = substr($1, 1, RSTART - 1); sub(/,$/, "", parent)
+        child[parent, children[parent]++] = substr($1, RSTART)
+      }
+    }
+    END { check("", "") }
+  ' - "$2"
+}
+
+# --- quotes -------------------------------------------------------------------------------------------------------------
+# A quote line is a comment that copies lines of a deposited text: `-- src:N | text`, `-- src:N-M | text`, and with a
+# second text `-- src:ID:N | text`. Which text a file quotes is found by looking: the one that its quotes fit best.
+
+quote_lines() { # FILE FROM [TO]
+  [ -f "$1" ] || stop "there is no file $1"
+  LC_ALL=C awk -v from="$2" -v to="${3:-$2}" '
+    NR >= from && NR <= to { gsub(/[ \t\r]+/, " "); sub(/^ /, ""); sub(/ $/, ""); if ($0 != "") print "-- src:" NR " | " $0 }' "$1"
+}
+
+quotes() { # the deposited texts and the .l4 files
+  LC_ALL=C awk '
+    # One space for each run of white space, of whatever width; marks that show nothing are left out.
+    function squeeze(s) {
+      if (s ~ /[\302\342\343\357]/) {
+        gsub(/\302\240|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", s)
+        gsub(/\342\200[\213\216\217\252-\256]|\342\201[\246-\251]|\357\273\277/, "", s)
+      }
+      gsub(/[ \t\r]+/, " ", s); sub(/^ /, "", s); sub(/ $/, "", s); return s
+    }
+    function base(path) { sub(/.*\//, "", path); return path }
+    # Split "src:ID:N-M" into id, from and to.
+    function locate(s,   n) {
+      sub(/^src:/, "", s); id = ""
+      if (match(s, /^[A-Za-z][A-Za-z0-9_.-]*:/)) { id = substr(s, 1, RLENGTH - 1); s = substr(s, RLENGTH + 1) }
+      n = index(s, "-"); from = (n ? substr(s, 1, n - 1) : s) + 0; to = (n ? substr(s, n + 1) : s) + 0
+    }
+    # Is `part` in `whole`, without cutting a word or a number at either end? After a cut mark (...) the end may be anywhere.
+    function holds(whole, part, cut,   i, before, after) {
+      while (i = index(whole, part)) {
+        before = substr(whole, i - 1, i > 1) substr(part, 1, 1)
+        after = substr(part, length(part)) substr(whole, i + length(part), 1)
+        if (before !~ /^[A-Za-z0-9][A-Za-z0-9]$/ && (cut || after !~ /^[A-Za-z0-9][A-Za-z0-9]$/)) return 1
+        whole = substr(whole, i + 1)
+      }
+      return 0
+    }
+    # Does quote q fit this text? An excerpt is cited by the line numbers of the whole page, so there only the words count.
+    function fits(q, text,   i, all, words, cut) {
+      words = Words[q]; cut = sub(/ *(\.\.\.|…)$/, "", words)
+      if (words == "") return 0
+      if (base(text) ~ /excerpt/) return holds(Whole[text], words, cut)
+      if (From[q] < 1 || From[q] > To[q] || To[q] > Lines[text]) return 0
+      for (i = From[q]; i <= To[q]; i++) all = all " " Text[text, i]
+      return holds(squeeze(all), words, cut)
+    }
+    function misfits(g, text, most,   i, n) {
+      for (i = 1; i <= Size[g] && n < most; i++) n += !fits(Member[g, i], text)
+      return n + 0
+    }
+    FILENAME !~ /\.l4$/ {
+      if (FNR == 1) texts[++ntexts] = FILENAME
+      Text[FILENAME, FNR] = squeeze($0); Lines[FILENAME] = FNR
+      if (base(FILENAME) ~ /excerpt/) Whole[FILENAME] = Whole[FILENAME] " " squeeze($0)
+      next
+    }
+    match($0, /--[ \t]*src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]+(-[0-9]+)?[ \t]*\|/) {
+      q++; mark = substr($0, RSTART, RLENGTH); Words[q] = squeeze(substr($0, RSTART + RLENGTH))
+      gsub(/^--[ \t]*|[ \t]*\|$/, "", mark); locate(mark)
+      File[q] = FILENAME; Line[q] = FNR; Mark[q] = mark; From[q] = from; To[q] = to
+      g = FILENAME SUBSEP id
+      if (!(g in Size)) { groups[++ngroups] = g; Id[g] = id }
+      Member[g, ++Size[g]] = q
+      for (i = from; i <= to && i < from + 5000; i++) Quoted[g, i] = 1
+      next
+    }
+    /@ref[^-]/ && !/^[ \t]*--/ {
+      rest = $0
+      while (match(rest, /src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]+(-[0-9]+)?/)) {
+        r++; Ref[r] = substr(rest, RSTART, RLENGTH); RefFile[r] = FILENAME; RefLine[r] = FNR
+        rest = substr(rest, RSTART + RLENGTH)
+      }
+    }
+    END {
+      for (k = 1; k <= ngroups; k++) {
+        g = groups[k]; best = ""; fewest = Size[g]
+        for (round = 1; round <= 3 && fewest; round++)          # the text its ID names, one an earlier file quotes, any
+          for (t = 1; t <= ntexts && fewest; t++) {
+            named = Id[g] != "" && index(base(texts[t]), Id[g] ".") == 1
+            if ((round == 1) != named || (round == 2) != (!named && texts[t] in Used)) continue
+            n = misfits(g, texts[t], fewest); if (n < fewest) { fewest = n; best = texts[t] }
+          }
+        split(g, part, SUBSEP)
+        if (best == "" || (2 * fewest > Size[g] && !(Id[g] != "" && index(base(best), Id[g] ".") == 1))) {
+          print base(part[1]) ": no deposited text holds what it quotes" (Id[g] == "" ? "" : " as " Id[g]) "; if it is the text of another law, name that subject in quoted_subjects"
+          continue
+        }
+        Used[best] = 1
+        for (i = 1; i <= Size[g] && fewest; i++) {
+          m = Member[g, i]
+          if (!fits(m, best)) print base(File[m]) ":" Line[m] ": " Mark[m] " is not what " base(best) " says there"
+        }
+      }
+      for (k = 1; k <= r; k++) {
+        locate(Ref[k]); g = RefFile[k] SUBSEP id
+        if (from > to || !((g, from) in Quoted) || !((g, to) in Quoted))
+          print base(RefFile[k]) ":" RefLine[k] ": the @ref cites " Ref[k] ", which the file does not quote"
+      }
+      print "=" q + 0
+    }' "$@"
+}
+
+# --- l4 ------------------------------------------------------------------------------------------------------------------
+
+# outcomes FILE_NAME: count what `l4 run` printed on stdin: "= errors warnings satisfied failed refused", and before that a
+# line for each error and warning in the file itself.
+outcomes() {
+  LC_ALL=C awk -v name="$1" '
+    function flush() {
+      if (code == "") return
+      if (code == "eval/assertion-passed") satisfied++
+      else if (message ~ /assertion refused/) refused++
+      else if (code == "eval/assertion-failed" || message ~ /assertion could not be evaluated/) failed++
+      else if (severity == "Error") { errors++; if (file == name) show("error") }
+      else if (severity == "Warning" && code != "eval/refused" && file == name) { warnings++; show("warning") }
+      code = ""
+    }
+    function show(what) { if (++shown[what] <= 3) print what " at " file ":" line ": " substr(message, 1, 160) }
+    { sub(/\r$/, "") }
+    /^File: / { flush(); file = $2; sub(/.*[\/\\]/, "", file); inside = 0 }
+    /^  Range: / { split($2, r, ":"); line = r[1] }
+    /^  Severity: DiagnosticSeverity_/ { severity = $2; sub(/.*_/, "", severity) }
+    /^  Code: / { code = $2 }
+    /^  Message:/ { inside = 1; message = ""; sub(/^  Message:/, "") }
+    /^Evaluation\[/ { inside = 0 }
+    inside { gsub(/^ +| +$/, ""); if ($0 != "") message = message (message == "" ? "" : " ") $0 }
+    /^(Checking succeeded|File: |Evaluation\[)/ { seen = 1 }
+    END {
+      flush()
+      if (!seen) { errors++; print "l4 stopped without a result: " substr($0, 1, 160) }
+      for (what in shown) if (shown[what] > 3) print shown[what] - 3 " more " what "s; `l4 run " name "` lists them"
+      print "=", errors + 0, warnings + 0, satisfied + 0, failed + 0, refused + 0
+    }'
+}
+
+check_release() { # the target encoding.json names
+  local version build newest
+  version="$("$L4" --version 2>/dev/null)"
+  echo "  l4 $version"
+  if [ "$1" = unstable ]; then
+    note "target is unstable: no main release reads this encoding, so it cannot be deployed or used on the website"
+    return
+  fi
+  case "$version" in
+    [0-9]*"(main,"*) build="${version%% *}"; build="${build##*.}" ;;
+    *) fail "this l4 is not a main release. Install the newest: $INSTALL"; return ;;
+  esac
+  newest="$(curl -sI --max-time 20 https://github.com/legalese/l4-ide/releases/latest | tr -d '\r' | sed -n 's/^[Ll]ocation:.*l4-ide-build-\([0-9]*\)$/\1/p')"
+  if [ -z "$newest" ]; then
+    note "GitHub could not be asked which main release is the newest"
+  elif [ "$build" -lt "$newest" ]; then
+    fail "this is build $build, and the newest main release is build $newest. Install it: $INSTALL"
+  fi
+  [ -z "$1" ] || [ "$1" = "l4-ide-build-$build" ] || fail "encoding.json: target is $1, and this check is with l4-ide-build-$build"
+}
+
+run_all() { # FLATTENED_RECORD: run every .l4 file, print the table, report what differs from expected_red
+  local f line counts want_failed want_refused key total="0 0 0 0 0"
+  ls ./*.l4 | sed 's|^\./||' | env -u JL4_LIBRARY_PATH L4="$L4" OUT="$TMP" xargs -P 4 -I '{}' sh -c '"$L4" run "$1" > "$OUT/$1.out" 2>&1' _ '{}'
+  printf '  %-44s %7s %8s %9s %7s %7s\n' "" errors warnings satisfied failed refused
+  : > "$TMP/problems"
+  for f in *.l4; do
+    counts=""
+    outcomes "$f" < "$TMP/$f.out" > "$TMP/outcomes" # a file, because bash 3.2 keeps every <( ) in a loop open
+    while IFS= read -r line; do
+      case "$line" in "= "*) counts="${line#= }" ;; *) echo "$f: $line" >> "$TMP/problems" ;; esac
+    done < "$TMP/outcomes"
+    set -- $counts $total
+    total="$(($1 + $6)) $(($2 + $7)) $(($3 + $8)) $(($4 + $9)) $(($5 + ${10}))"
+    printf '  %-44s %7d %8d %9d %7d %7d\n' "$f" "$1" "$2" "$3" "$4" "$5"
+    key="\"expected_red\",\"$f\""
+    want_failed="$(json_get "$TMP/record" "$key,\"failed\"")"; want_refused="$(json_get "$TMP/record" "$key,\"refused\"")"
+    [ "$4" -eq "${want_failed:-0}" ] || echo "$f: $4 assertions failed, and expected_red says ${want_failed:-0}" >> "$TMP/problems"
+    [ "$5" -eq "${want_refused:-0}" ] || echo "$f: $5 assertions refused, and expected_red says ${want_refused:-0}" >> "$TMP/problems"
+  done
+  printf '  %-44s %7d %8d %9d %7d %7d\n' TOTAL $total
+  fail_lines < "$TMP/problems"
+}
+
+# --- the check ------------------------------------------------------------------------------------------------------------
+
+check_record() { # FILE SCHEMA OUT: is the JSON file there, and does it fit?
+  if [ ! -f "$1" ]; then
+    fail "$(basename "$1") is missing"; : > "$3"
+  elif ! flatten < "$1" > "$3" 2> "$TMP/error"; then
+    fail "$(basename "$1") is not JSON: $(cat "$TMP/error")"; : > "$3"
+  else
+    fail_lines < <(fits "$HERE/schemas/$2" "$3" "$(basename "$1")")
+  fi
+}
+
+check_lists() { # do modules and cases list the .l4 files, all of them, and nothing else?
+  json_get "$TMP/record" '"(modules|cases)",[0-9]+' | sort -u > "$TMP/listed"
+  ls ./*.l4 | sed 's|^\./||' | sort > "$TMP/present"
+  fail_lines < <(comm -23 "$TMP/listed" "$TMP/present" | sed 's/$/ is listed in encoding.json, and is not in the folder/')
+  fail_lines < <(comm -13 "$TMP/listed" "$TMP/present" | sed 's/$/ is in neither modules nor cases of encoding.json/')
+}
+
+check_libraries() { # l4 can import a module from an empty folder only when it ships with l4
+  mkdir "$TMP/empty"
+  sed 's/\.l4$//; s/.*/IMPORT `&`/' "$TMP/present" > "$TMP/empty/probe.l4"
+  (cd "$TMP/empty" && env -u JL4_LIBRARY_PATH "$L4" check probe.l4 2>&1) | tr -d '\r' |
+    sed -n 's/.*could not find a module with this name: //p' | sort > "$TMP/unshipped"
+  fail_lines < <(sed 's/\.l4$//' "$TMP/present" | sort | comm -23 - "$TMP/unshipped" | sed 's/.*/&.l4 is a library that ships with l4: delete the copy/')
+}
+
+texts_of() { # SUBJECT_FOLDER: its deposited texts
+  find "$1/registers" "$1/source" -type f \( -name '*.txt' -o -name '*.wiki' -o -name '*.md' \) ! -name README.md 2>/dev/null | sort
+}
+
+check_quotes() {
+  local text line other
+  while IFS= read -r other; do
+    texts_of "${SUBJECT%%/subjects/*}/$other" > "$TMP/other"
+    [ -s "$TMP/other" ] || fail "encoding.json: quoted_subjects names $other, which has no text here"
+    cat "$TMP/other" >> "$TMP/texts"
+  done < <(json_get "$TMP/record" '"quoted_subjects",[0-9]+')
+  set --
+  while IFS= read -r text; do set -- "$@" "$text"; done < "$TMP/texts"
+  grep -lE 'src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]' "$PWD"/*.l4 > "$TMP/quoting" || return
+  if [ "$#" -eq 0 ]; then
+    [ -z "$UNDEPOSITED" ] || note "the quotes were not checked, because the text of this law is not deposited"
+    return
+  fi
+  while IFS= read -r text; do set -- "$@" "$text"; done < "$TMP/quoting"
+  while IFS= read -r line; do
+    case "$line" in "="*) echo "  ${line#=} quote lines" ;; *) fail "$line" ;; esac
+  done < <(quotes "$@")
+}
+
+main() {
+  local folder="${1:-.}"
+  cd "$folder" 2>/dev/null || stop "there is no folder $folder"
+  case "$PWD" in */subjects/*/encodings*) ;; *) stop "$PWD is not in subjects/<jurisdiction>/<slug>/encodings/" ;; esac
+  ls ./*.l4 >/dev/null 2>&1 || stop "there are no .l4 files in $PWD"
+  command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. Install the newest main release: $INSTALL"
+  SUBJECT="${PWD%%/encodings*}"
+  TMP="$(mktemp -d)" || stop "a temporary folder could not be made"
+  trap 'rm -rf "$TMP"' EXIT
+  echo "$PWD"
+
+  check_record encoding.json encoding.schema.json "$TMP/record"
+  check_record "$SUBJECT/subject.json" subject.schema.json "$TMP/subject"
+  local id; id="$(json_get "$TMP/record" '"id"')"
+  [ -z "$id" ] || [ "$id" = "$(basename "$PWD")" ] || fail "encoding.json: id is $id, and the folder is $(basename "$PWD")"
+  if [ ! -f NOTES.md ]; then fail "NOTES.md is missing"
+  elif ! grep -qiE '^##+ .*seats?([^a-z]|$)' NOTES.md; then fail 'NOTES.md has no "## Seat" or "## Seats" section'; fi
+  [ -f SOURCE-LICENSE.md ] || fail "SOURCE-LICENSE.md is missing"
+  UNDEPOSITED=""; [ "$(json_get "$TMP/subject" '"text_deposited"')" != false ] || UNDEPOSITED=1
+  texts_of "$SUBJECT" > "$TMP/texts"
+  [ -s "$TMP/texts" ] || [ -n "$UNDEPOSITED" ] || [ -n "$(json_get "$TMP/record" '"quoted_subjects",0')" ] ||
+    fail "the subject has no text in registers/source-bundle/"
+  check_lists
+  check_libraries
+  check_quotes
+  check_release "$(json_get "$TMP/record" '"target"')"
+  run_all
+
+  if [ "$failures" -eq 0 ]; then echo "PASSED"; else echo "FAILED: $failures to fix"; exit 1; fi
+}
+
+case "${1:-}" in
+  -h|--help) sed -n '2,/^set /{/^set /d;s/^# \{0,1\}//;p;}' "$0" ;;
+  quote) [ $# -ge 3 ] || stop "usage: check.sh quote FILE FROM [TO]"; shift; quote_lines "$@" ;;
+  -*) stop "there is no option $1; see check.sh --help" ;;
+  *) main "$@" ;;
+esac
+exit $?
+
+# JSON.sh is used under the MIT licence (it is also offered under Apache 2):
+#
+# Copyright (c) 2011 Dominic Tarr
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+# documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+# rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+# persons to whom the Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+# Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+# WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+# COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+# OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

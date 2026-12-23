@@ -11,6 +11,10 @@ in the deposit lists no amendment after the 1985 Revised Edition.
 
 **Checks:** one case file, 33 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The expatriate officer claiming a pension.** The rules decide whether they are an officer and whether Singapore pension law is switched off for them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0197** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

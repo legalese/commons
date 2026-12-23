@@ -10,6 +10,10 @@ shown.
 
 **Checks:** one case file, 117 assertions satisfied, 0 errors.
 
+## Seat
+
+**The landowner or occupier affected by railway or road-tunnel works.** The rules decide whether they can claim compensation, what counts, the deadlines, and what officers may do. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up

@@ -11,10 +11,20 @@ formulas that the Register prints as images. The formulas in ss 93-5(1),
 140-25(1), 140-26(2) and 154-25(2) are missing from the .txt.
 
 **Checks:** one module (`hesa-help.l4`) and one case file (`hesa-cases-help.l4`),
-57 assertions satisfied, 0 errors, 0 warnings. One deliberately wrong expected value
+63 assertions satisfied, 0 errors, 0 warnings (57 before 2026-12-23, six added then, see the correction below). One deliberately wrong expected value
 was run as a check, and it failed as it should. Added 2026-10-24: `hesa-help-formulas.l4`
-with `hesa-cases-help-formulas.l4` (11 assertions): 68 satisfied in all, 0 errors, 0 warnings
+with `hesa-cases-help-formulas.l4` (11 assertions): 74 satisfied in all, 0 errors, 0 warnings
 in every file.
+
+**Correction, 2026-12-23: amended assessments in the former accumulated HELP debt (s 140-5(1), steps 5 and 6).**
+An amount by which a compulsory repayment amount is increased by an amended assessment was being added, and an amount by which it is reduced was being subtracted, which is the opposite of the Act.
+Now an increase is subtracted (step 5), a reduction is added (step 6), and the sum is written with one operator on each line so that the steps are taken in the Act's order.
+No case had an amendment before, so the tests did not cover steps 5 and 6; six cases with values worked by hand from the Act's steps now do.
+A person with no amended assessment gets the same figure as before.
+
+## Seat
+
+**The student with a study loan.** The rules decide whether they get a supported place and a loan, when a debt is incurred, and when they must repay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
 
 ## Why this Act, and why scoped
 

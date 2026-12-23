@@ -5,6 +5,10 @@ No domain expert has read this against the source.
 Every reading below says where it comes from: a page image of the official instrument, the Hebrew Wikisource consolidation (UNOFFICIAL), or the text layer of the PDF.
 Where nothing was read, the row says `not read`.
 
+## Seat
+
+The individual to whom the Law is applied: the individual debtor whose total debt is compared with the figure in s 7א2, and the employee whose claim for unpaid wages is limited by the figure in s 76(ג). The row asks no question from the seat because it records references.
+
 ## 1. Scope
 
 This row does not encode the Insolvency and Economic Rehabilitation Law, and it does not encode the Execution Law.

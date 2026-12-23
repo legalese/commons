@@ -1,5 +1,9 @@
 # Income Tax Act 1947 — notes for a reviewer
 
+## Seat
+
+**The individual taxpayer.** The rules decide whether income is taxed or exempt, what is deductible, and how to file, pay and claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 The **Income Tax Act 1947** as printed in SSO's PDF "Current version as at 06 Oct 2026" (`../source/ITA1947.txt`, 1,118 pages, 354 sections in the arrangement), organised under one top-level goal and ten goals, with every section given a disposition in the coverage table (section 4).

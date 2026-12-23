@@ -12,6 +12,10 @@ annexes in the Schedule (Annex II now ends with Y49, electrical and electronic w
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader or carrier who ships hazardous waste.** The rules decide whether the waste is covered, whether a shipment is an offence or barred, and who else is guilty. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0082** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining Singapore

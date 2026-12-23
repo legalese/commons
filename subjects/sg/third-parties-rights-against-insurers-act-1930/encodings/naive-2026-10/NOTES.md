@@ -15,6 +15,10 @@ the top of the deposit is out of step with the headings; the body's numbering
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The injured person claiming against an insolvent wrongdoer's insurer.** The rules decide whether they take over the insured's rights, and what information they can get. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0038**: Tier 2 of the remaining Singapore Acts, ordered by

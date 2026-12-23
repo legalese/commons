@@ -12,6 +12,10 @@ Act No. 75, 2025 (register id C2026C00227), as deposited at
 **Checks:** one module (`pa-privacy.l4`), one case file (`pa-cases-privacy.l4`), 50
 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The individual whose personal or credit information is held.** The rules decide whether a business may market to them, collect or disclose their credit information, and how long it stays. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0009** in `subjects/au/requirements.jsonl`, priority 1, raised **7

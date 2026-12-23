@@ -14,6 +14,10 @@ step with its headings, so this row follows the section numbers in the body.
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person contracting with or suing the Society of Saint Maur.** The rules decide whether the officeholder is qualified, whether a deed is duly sealed, and in what name to sue. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0251** in `subjects/sg/requirements.jsonl`: Tier 4 of

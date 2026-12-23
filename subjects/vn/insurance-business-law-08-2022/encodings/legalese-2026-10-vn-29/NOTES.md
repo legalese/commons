@@ -4,6 +4,10 @@ Row `legalese-2026-10-vn-29`, run `VN-29-20261010`, encoder `enc-vn-29` (one age
 Status: **draft**, version **0.1.0**. Nothing here is legal advice. No Vietnamese-qualified lawyer has read it; gate HG1 has not been sought.
 The authoritative texts are the three gazette files (`law08-2022-qh15.txt`, `law08-2022-qh15-577-578.txt`, `law139-2025-qh15.txt`). No consolidated text was used. **The applied text of V2 and V3 is the encoder's own application of the amending Law to V1**: where a module has a V2 or V3 arm, the arm cites the source lines of the amending Law that supply it (`src:law139-2025-qh15:N`) and the V1 arm cites the lines of the Law as made.
 
+## Seat
+
+**The person buying or claiming under an insurance policy.** The rules decide what the insurance law requires in each vintage for insurance contracts and businesses. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Build and run
 
 - `l4`: the build that `~/.local/bin/l4` pointed to on 2026-10-10 (a symlink to `~/.cabal/bin/l4`, cabal store `jl4-0.1-a76e8866`), sha256 `db2c66fda1d2e30a5182fd3d60add141bd0e40cf09b14f6eb68772ce947797d7`; a copy of that binary was put first on `PATH` for the run so that it could not change under it, and the lead re-ran `./check.sh` and `vnsrc.py check` with it after the run and got the same totals. `JL4_LIBRARY_PATH` unset. `l4` has no `--version` flag.

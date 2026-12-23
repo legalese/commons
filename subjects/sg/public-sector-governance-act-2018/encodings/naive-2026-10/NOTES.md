@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** three case files, 404 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The officer or employee of a public body.** The rules decide whether directions bind the body, information offences and defences, disclosures and meetings. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 A citation count across the 527 Singapore Acts deposited in this repository found

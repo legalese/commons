@@ -13,6 +13,10 @@ deposit is one place out of step.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The passenger or shipper claiming against the airline.** The rules decide whether the Convention applies, whether the carrier is liable, and whether their complaint or claim is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0101**: tier 2 of the remaining Singapore Acts, ordered by

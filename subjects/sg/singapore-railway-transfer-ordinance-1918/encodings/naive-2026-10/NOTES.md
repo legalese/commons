@@ -14,6 +14,10 @@ body; the encoding follows the body (s 1 short title to s 10 private Act).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose land or rights are affected by the railway transfer.** The rules decide whether land vests, what is paid on taking back, and whether there is a right to compensation. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0254** in `subjects/sg/requirements.jsonl`: Tier 4 of the

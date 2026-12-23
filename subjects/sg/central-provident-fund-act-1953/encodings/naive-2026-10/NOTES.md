@@ -14,6 +14,10 @@ pass, no human gate.
 35 for REQ-0002 and REQ-0003, and 46 for REQ-0268; on 12 October 2026 a further 46 were added for REQ-0268 from the
 Self-Employed Persons Regulations, and 46 for REQ-0265 from the current Exemption Order.
 
+## Seat
+
+**The CPF member.** The rules decide how contributions are allocated, what can be withdrawn, what goes to nominees, and who is exempt. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Scope — read this first
 
 The CPF Act is about **911,000 characters**. This encodes **s 7, s 15(1)–(6),

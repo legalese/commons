@@ -13,6 +13,10 @@ not show what those provisions said before.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The offender facing probation or discharge.** The rules decide whether probation is available, its lawful length and conditions, amendments and breaches. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1), not by citation count. Probation

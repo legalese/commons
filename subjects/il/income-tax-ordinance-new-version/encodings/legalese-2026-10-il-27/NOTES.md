@@ -4,6 +4,10 @@ Income Tax Ordinance ss 39A, 39B, 40A to 40F, 41, 44, 45, 46 to 46C, 47A; s 35(e
 Run `IL-27-20261008`, agent `enc-il-27`, 2026-10-08 to 2026-10-09, one session, no sub-agents.
 Status: draft. No domain expert has read this encoding against the source (HG1 not sought). No independent test pass has been run yet. Every expected value in the tests was worked by hand from the Hebrew by the session that wrote the rules.
 
+## Seat
+
+**The individual taxpayer claiming personal credits or deductions.** The rules decide which credit points they get for service, study and family circumstances, and which deductions apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Conventions
 
 Identifiers are English backtick names (the default language, so no `@lang` line).

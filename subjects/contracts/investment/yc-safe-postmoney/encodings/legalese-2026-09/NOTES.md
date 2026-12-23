@@ -5,6 +5,10 @@ Written 2026-09-04, the day the row was started. The spec this row implements is
 writing); its §6 describes the modules, §7 the acceptance cases, §11 the rulings. This file
 says what the row is, what it does not have, and where it deviates from the sidecar shape.
 
+## Seat
+
+**The investor holding the SAFE.** The rules decide how the investment converts into shares, what it pays on a liquidity event, and when it ends. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What it is
 
 Three modules, one case file, one golden:

@@ -13,6 +13,10 @@ body by one. This row follows the body's numbers.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The manufacturer of specified goods.** The rules decide whether they must register, when manufacturing is an offence, and when registration is refused or revoked. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0097**: Tier 2 of the remaining Singapore Acts, ordered by

@@ -13,6 +13,10 @@ Procedure Code 2010, in force 2 January 2011). The s 36 table is column-shifted 
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The traveller or trader taking goods through a Malaysian customs station in Singapore.** The rules decide what they must declare and pay, when refunds apply, and when goods are sold or forfeited. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0256** in the ledger: tier 4 of the remaining Singapore Acts,

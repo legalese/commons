@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The home owner, occupier or builder doing building works.** The rules decide whether works need approval, whether occupation is lawful, and when they commit an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **33 of the 527 Singapore Acts** deposited here cite it (s 2 by 11). Most of its

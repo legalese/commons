@@ -9,6 +9,10 @@ The Wikisource text of the Law (revision 2947808, 10 July 2025) is unofficial; t
 Nothing is claimed verified against the gazette beyond what the encoders and the PLAN (section (f), trap T41) say they checked.
 The numbers in this file were produced by `check.sh` (see "What check.sh prints") against the `l4` binary named there.
 
+## Seat
+
+**The refrigeration or air-conditioning worker who holds or wants a licence.** The rules decide whether they get a licence, what fees they pay, and when it may be suspended or restricted. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded, and what is not
 
 **Encoded.**

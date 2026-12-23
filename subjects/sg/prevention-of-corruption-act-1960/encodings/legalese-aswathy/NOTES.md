@@ -2,6 +2,10 @@
 
 Source: Singapore Statutes Online, 2020 Revised Edition, current version as at 01 Oct 2026 (`../source/PCA1960.pdf`; `PCA1960.txt` is the reading copy whose line numbers the modules cite). An unofficial consolidation (SSO Terms of Use cl.8). One vintage.
 
+## Seat
+
+**The person accused of a corruption offence.** The rules decide whether an offence is made out, penalties, evidence, and arrest and search powers. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The Act's Parts 1 and 3 to 6 in full, and ss 3 and 4 of Part 2, organised by the question a prosecutor asks:

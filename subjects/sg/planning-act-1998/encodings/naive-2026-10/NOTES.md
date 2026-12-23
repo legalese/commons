@@ -9,6 +9,10 @@ of 2023, Act 25 of 2024 and Act 5 of 2025).
 
 **Checks:** two case files, 84 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The property owner or occupier.** The rules decide whether work or letting is development, offences, lapsed permission, appeals and enforcement notices. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **46 of the 527 Singapore Acts** deposited here cite it, most often s 5 (the

@@ -11,6 +11,10 @@ annotated in the body is Act 25 of 2021, with effect from 1 April 2022 (s 21(12)
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business that takes a loan, guarantee or incentive from the Board.** The rules decide when repayment can be demanded, management taken over, or an order appealed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0169** in `subjects/sg/requirements.jsonl`: tier 3

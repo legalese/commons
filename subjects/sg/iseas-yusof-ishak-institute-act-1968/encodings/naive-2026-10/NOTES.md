@@ -12,6 +12,10 @@ of 2018 (Public Sector (Governance) Act 2018, in force 1 April 2018).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The donor, outsider or committee member dealing with the Institute.** The rules decide whether members are personally liable, how gifts are recorded and used, and who may inspect records or decide. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **requirement REQ-0179** in `subjects/sg/requirements.jsonl`: Tier 3 of the

@@ -12,6 +12,10 @@ Revised Edition; no amending Act is annotated.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party bringing or defending a claim governed by foreign law.** The rules decide which limitation law applies and whether the claim is out of time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0046**: Tier 2 of the remaining Singapore Acts, ordered by

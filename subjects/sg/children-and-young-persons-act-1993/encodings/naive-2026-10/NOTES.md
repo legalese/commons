@@ -11,6 +11,10 @@ force from 30 December 2025.
 **Checks:** two case files, 85 assertions satisfied (40 in `cyp-cases-protection.l4`, 45 in
 `cyp-cases-youth-court.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The parent or carer of a child.** The rules decide whether the child needs protection, when they commit an offence against the child, and what court orders follow. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **16 of the 527 Singapore Acts** deposited here cite it. This row takes the protective

@@ -9,6 +9,10 @@ of 2022 (in force 1 July 2022) shown on s 14.
 
 **Checks:** one case file, 98 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of hostage-taking or holding information about it.** The rules decide whether it is an offence, whether they must disclose or produce information, and what protects them. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. The Act has 14 sections, so

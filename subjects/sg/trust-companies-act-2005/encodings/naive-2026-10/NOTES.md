@@ -11,6 +11,10 @@ by Act 12 of 2024 (in force 24 January 2025).
 
 **Checks:** one case file, 111 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trust company, its directors or shareholders.** The rules decide whether a licence or approval is needed, who is a controller, and what penalties apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **14 of the 527 Singapore Acts** deposited here cite it. This row covers the rules a

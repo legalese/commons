@@ -12,6 +12,10 @@ card penalties, 17 August 2026 for the new ss 14E, 37 and 39).
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of a public order or nuisance offence.** The rules decide whether their conduct is an offence, what is presumed against them and what penalty applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. It is a grab-bag of

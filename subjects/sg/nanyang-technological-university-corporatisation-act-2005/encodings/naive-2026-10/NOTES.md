@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person contracting with or transferred to Nanyang Technological University.** The rules decide whether acts need Minister's consent, contracts and proceedings continue, and staff terms and leave carry over. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0187** in `subjects/sg/requirements.jsonl`: Tier 3 of the

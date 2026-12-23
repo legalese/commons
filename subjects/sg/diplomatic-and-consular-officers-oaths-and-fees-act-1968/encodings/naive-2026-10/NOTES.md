@@ -11,6 +11,10 @@ amendment is annotated.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person abroad needing a document sworn or notarised by a Singapore mission.** The rules decide whether an officer may administer the oath, take a fee, and whether the document holds good in Singapore. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0168** in `subjects/sg/requirements.jsonl`: Tier 3 of

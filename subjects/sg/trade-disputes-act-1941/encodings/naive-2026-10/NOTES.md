@@ -12,6 +12,10 @@ Act 10 of 2025 (s 15(4A), wef 15 September 2026).
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employee or platform worker taking industrial action.** The rules decide whether a strike or picket is lawful, when it is an offence, and whether refusers are protected. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**, not by citation count: it decides when an

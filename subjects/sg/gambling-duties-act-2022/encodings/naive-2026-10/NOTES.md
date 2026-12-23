@@ -10,6 +10,10 @@ as at 01 Oct 2026". The only amendment annotation in the body is Act 14 of 2022
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The gambling operator or licensee who must pay duty.** The rules decide whether duty is owed, when assessments and objections are in time, and what offences arise. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what is

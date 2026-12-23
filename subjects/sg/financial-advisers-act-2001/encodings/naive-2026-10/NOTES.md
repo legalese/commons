@@ -10,6 +10,10 @@ the deposit carries the old numbers in brackets.
 
 **Checks:** one case file, 32 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The client of a financial adviser.** The rules decide whether they can claim damages for bad statements or advice, and whether contracts stay enforceable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **15 of the 527 Singapore Acts** deposited here cite it. This row takes the conduct rules

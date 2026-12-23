@@ -4,6 +4,10 @@ Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against the deposited text or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+**The individual buying or selling a dwelling.** The rules cover purchase tax and advances on buying, and the exemptions and appreciation tax on selling. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. Source
 
 The working text is the Hebrew Wikisource consolidation, revision 3085765, last edited 2026-09-30, deposited at `../../registers/source-bundle/real-estate-taxation-law-5723-1963.he.wiki.txt`.

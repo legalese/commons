@@ -12,6 +12,10 @@ unions and platform work associations.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors.
 
+## Seat
+
+**The trade union member or officer.** The rules decide who may join or hold office, when a strike is lawful, and when the union is unlawful. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes what a union,

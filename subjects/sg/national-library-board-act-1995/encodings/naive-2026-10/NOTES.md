@@ -12,6 +12,10 @@ in force 1 December 2023 (s 15(3), oaths by live video link), which is not encod
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The publisher, recording producer or person using public records.** The rules decide whether they must deposit copies, what they may inspect or reproduce and when they commit offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0191** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

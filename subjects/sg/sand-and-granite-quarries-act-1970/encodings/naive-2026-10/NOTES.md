@@ -12,6 +12,10 @@ on the Licensing Officer (ss 2, 3).
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The quarry operator or licensee.** The rules decide whether quarrying needs a licence, grant and suspension, breaches, expenses and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0118**: Tier 2 of the remaining Singapore Acts, ordered by

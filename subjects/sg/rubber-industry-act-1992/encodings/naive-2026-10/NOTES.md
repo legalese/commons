@@ -13,6 +13,10 @@ the body; the encoding follows the body.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The rubber trader.** The rules decide whether a licence is needed, renewal, Board sanctions, appeals and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0117**: Tier 2 of the remaining Singapore Acts, ordered by

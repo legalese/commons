@@ -13,6 +13,10 @@ The Ordinance is dated 13 November 1891.
 **Checks:** one module (`meo-corporation.l4`), one case file
 (`meo-cases-corporation.l4`), 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Missions Étrangères corporation.** The rules decide who may act for it, whether a deed is duly sealed and whether their rights are saved. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0239** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

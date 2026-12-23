@@ -19,6 +19,10 @@ and Surrogacy Act 2025, Pt. 17 Div. 1.
 scratchpad script `gen_administration-act-1903.py`, and its expected values were
 written by hand from the text.
 
+## Seat
+
+**The next of kin or executor of a dead person.** The rules decide who inherits without a will, who may administer the estate, and when a bank may pay out. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers requirement **au/wa:REQ-0002** in `subjects/au/wa/requirements.jsonl`

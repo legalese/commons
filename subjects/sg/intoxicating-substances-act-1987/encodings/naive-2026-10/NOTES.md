@@ -10,6 +10,10 @@ the deposit is out of step with the body from s 16 on; the body's numbers are us
 
 **Checks:** one case file, 109 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who misuses or supplies an intoxicating substance.** The rules decide whether an offence is committed, what tests they must give and whether supervision or detention may be ordered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. This row takes what an

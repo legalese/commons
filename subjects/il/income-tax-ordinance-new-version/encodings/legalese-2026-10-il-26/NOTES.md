@@ -5,6 +5,10 @@ No domain expert has read this against the source.
 An independent test pass has not yet been run.
 Every expected value in `ito-il26-tests.l4` was worked by hand from the text before it was run.
 
+## Seat
+
+**The employee whose salary has tax deducted.** The rules decide how much the employer deducts from their pay, at what rate, and what they may claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Toolchain
 
 `l4` is `~/.local/bin/l4`, the cabal store build `jl4-0.1-6df1397b`, sha256 `f0759b2ef2f1d1b2a577c68f059c54f487de9d913553fc9f0d9bf0f7f5dab0d8`, the same before and after the final `check.sh` run (2026-10-08T22:49:59Z).

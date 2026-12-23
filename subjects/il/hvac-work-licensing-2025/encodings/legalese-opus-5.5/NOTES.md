@@ -5,6 +5,10 @@ Status **draft**: no domain expert has read this encoding against the source.
 Made on 2026-10-13 by a single Opus 5.5 agent working alone from the brief, with no subagents and no other encoding of this subject in view.
 Later the same day, the same agent corrected the row's date logic against s. 10 of the Interpretation Law (§11). For that pass only, it read the Interpretation Law row, a different subject, and vendored its time module.
 
+## Seat
+
+**The refrigeration or air-conditioning worker applying for a licence.** The rules decide which work needs a licence, whether one must be granted, and what fees they pay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded, and what is not
 
 The subject is חוק הסדרת העיסוק בעבודה במערכת קירור או מיזוג אוויר, התשפ״ה–2025 (Sefer HaChukim 3349, 14 January 2025, p. 182), together with the Fees Regulations made under its ss. 59-60.

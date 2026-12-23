@@ -14,6 +14,10 @@ places: it lists "Meaning of 'food business'" against 4, but the body numbers it
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who sells or brings in food.** The rules decide whether they need a licence, whether food is unsafe or private, and which defences apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen because ordinary people in Singapore meet it in everyday life: anyone

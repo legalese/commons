@@ -12,6 +12,10 @@ up to Act No. 16, 2025 (register id C2026C00260, in two volumes), as deposited a
 **Checks:** one module (`cea-elections.l4`), one case file
 (`cea-cases-elections.l4`): 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The elector.** The rules decide whether they may or must enrol and vote, what happens if they do not, and whether they may stand. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0003** in `subjects/au/requirements.jsonl`, priority 1, raised

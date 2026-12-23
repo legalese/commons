@@ -14,6 +14,10 @@ version as at 1 October 2026.
 
 **Checks:** one module, one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person working for or with the government technology agency.** The rules decide what secrecy binds them, when they are protected or guilty, and whether directions or audits apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0171** in `subjects/sg/requirements.jsonl`: tier 3 of the remaining

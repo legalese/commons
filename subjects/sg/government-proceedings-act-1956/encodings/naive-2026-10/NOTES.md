@@ -9,6 +9,10 @@ of 2026 (wef 29 May 2026, s 7) and Act 25 of 2021 (wef 1 April 2022) shown.
 
 **Checks:** one case file, 85 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim against the Government.** The rules decide whether the claim lies, whom to name, what relief is available, and which debts rank first. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. This row takes what a

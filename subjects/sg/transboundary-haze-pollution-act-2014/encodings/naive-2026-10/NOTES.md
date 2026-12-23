@@ -12,6 +12,10 @@ in the body is Act 31 of 2022 (wef 1 November 2022) on s 17, which is not encode
 **Checks:** one module (`thpa-haze.l4`), one case file (`thpa-cases-haze.l4`), 57
 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The company or other entity causing or condoning haze pollution.** The rules decide whether it is guilty or civilly liable, what is presumed against it, and what defences apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0080**: Tier 2 of the remaining Singapore Acts, ordered by

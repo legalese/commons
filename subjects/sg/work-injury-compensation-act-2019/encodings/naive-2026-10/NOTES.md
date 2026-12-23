@@ -11,6 +11,10 @@ figures, in force 1 November 2025.
 **Checks:** `l4 run wica-cases.l4` and `l4 run wica-liability-cases.l4` —
 102 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The injured employee.** The rules decide whether the accident or disease is compensable, whether the employer must pay, and how much. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Scope
 
 s 7 and First Schedule paragraphs 1–3, out of 8 Parts and about 333,000

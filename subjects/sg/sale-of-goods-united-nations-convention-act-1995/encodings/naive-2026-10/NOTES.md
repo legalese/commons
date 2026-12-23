@@ -14,6 +14,10 @@ amendments up to and including 1 December 2021" and came into operation on
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings. A deliberate
 wrong value was caught (52 of 53) before the file was finalised.
 
+## Seat
+
+**The business buying or selling goods internationally.** The rules decide whether the Convention governs, contract formation, breach, avoidance and buyer remedies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0103**: tier 2 of the remaining Singapore Acts, ordered by

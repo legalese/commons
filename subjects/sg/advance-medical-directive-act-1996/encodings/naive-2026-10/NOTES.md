@@ -12,6 +12,10 @@ Everything below is an observation made while encoding, not a checked finding.
 assertions satisfied, 0 errors, 0 warnings. `l4 run` exits 0 on a failing assertion, so the diagnostics were
 read rather than the exit code.
 
+## Seat
+
+**The patient who makes an advance medical directive.** The rules decide whether they may make one, when doctors must act on it, and what offences protect it. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 **ss 2–21 — the whole Act** except s 22, the regulation power, which confers a

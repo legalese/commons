@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person who claims or receives Universal Credit, alone or as one of a couple, asking whether they are entitled to it, how much, and what they must do or tell the Secretary of State.
+
 ## What this folder is
 
 It encodes the whole text of the Universal Credit Regulations 2013 that is deposited in `../../registers/source-bundle/`.

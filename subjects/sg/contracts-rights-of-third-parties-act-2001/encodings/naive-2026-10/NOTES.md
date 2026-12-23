@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The third party named in or benefiting from a contract.** The rules decide whether they may enforce a term and whether the parties may vary or cancel it without consent. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for its **everyday-life relevance** to ordinary people in Singapore,

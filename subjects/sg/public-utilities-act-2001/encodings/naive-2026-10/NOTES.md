@@ -9,6 +9,10 @@ of 2026 (in force 29 May 2026) shown.
 
 **Checks:** one case file, 92 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or occupier of premises, plumber or contractor.** The rules cover water offences and defences, who may do water works, controller notices and debt recovery. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. Most of the Act constitutes

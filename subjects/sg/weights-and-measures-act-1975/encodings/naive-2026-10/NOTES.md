@@ -16,6 +16,10 @@ but the body numbers it s 19, and s 35 cites it as s 19.
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader selling goods by weight or measure.** The rules decide which units and instruments are lawful, when short weight is an offence, and what defences apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for **everyday-life relevance**, not citation count. Every market

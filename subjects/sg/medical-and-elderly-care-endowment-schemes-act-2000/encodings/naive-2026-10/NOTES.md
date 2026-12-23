@@ -11,6 +11,10 @@ annotated in the body is Act 19 of 2025 (deleting s 25(1)(c), wef 05/12/2025).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The patient who needs help with medical or step-down care costs.** The rules decide whether they are eligible for Medifund, who may apply and what providers may do. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0074**: Tier 2 of the remaining Singapore Acts, ordered

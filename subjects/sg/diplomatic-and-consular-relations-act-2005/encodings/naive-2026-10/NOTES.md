@@ -14,6 +14,10 @@ force 1 January 2015) as the last amending Act.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim or case against a member of a foreign mission.** The rules decide whether the member is immune, can be arrested or made to give evidence, and whether judgment can be enforced. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0141** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

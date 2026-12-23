@@ -14,6 +14,10 @@ step with the body; the body's numbering (ss 1-9) is followed.
 
 **Checks:** one module, one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim against the Bank, or working for it.** The rules decide whether they can sue or seize Bank property, and whether immunity or tax exemption applies. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0157** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

@@ -10,6 +10,10 @@ consolidation in force from 14/4/2026. The latest amendment annotated is Act 5 o
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The vehicle owner or driver.** The rules cover duty to stop, searches, forfeiture and owner relief, and identifying the driver. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0094** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining Singapore

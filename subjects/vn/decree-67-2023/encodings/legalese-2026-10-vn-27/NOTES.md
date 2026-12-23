@@ -6,6 +6,10 @@ Encoded in L4 by one agent, `enc-vn-27`, in one session (run `VN-27-20261007`, 2
 Status: **draft**.
 No domain expert has read it against the source; HG1 has not been sought.
 
+## Seat
+
+**The person harmed in a road accident.** The rules decide when the insurance fund gives support, how much and when, plus insurers' contributions and duties. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Build and run
 
 Run on 2026-10-07 with `~/.local/bin/l4`, `JL4_LIBRARY_PATH` unset.

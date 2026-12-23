@@ -12,6 +12,10 @@ body: sale to under-18s is s 19, composition is s 19A.
 
 **Checks:** one case file, 95 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The seller or keeper of poisons.** The rules decide whether a licence is needed, how sales and records must be made, and storage offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes what a

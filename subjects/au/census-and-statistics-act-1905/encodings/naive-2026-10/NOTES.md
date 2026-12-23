@@ -13,6 +13,10 @@ current compilation).
 **Checks:** one module (`csa-census.l4`), one case file (`csa-cases-census.l4`),
 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person asked to complete the census or a statistical survey.** The rules decide whether they commit an offence by not answering or lying, the fines, and what protects their form. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0021** in `subjects/au/requirements.jsonl` (priority 1), raised

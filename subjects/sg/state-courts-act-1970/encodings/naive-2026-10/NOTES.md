@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 37 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person bringing or defending a civil claim in a State Court.** The rules decide which State Court can hear the action, whether excess can be sued later, and whether a claim is split. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **23 of the 527 Singapore Acts** deposited here cite it. This row takes the civil

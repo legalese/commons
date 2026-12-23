@@ -17,6 +17,10 @@ Development Association (Amendment) Act 2022 (Act 34 of 2022, in force 23 Decemb
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim against the Association or working for it.** The rules decide whether they can sue, seize property, or claim immunity and tax relief as personnel. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0177** in `subjects/sg/requirements.jsonl`: Tier 3 of the

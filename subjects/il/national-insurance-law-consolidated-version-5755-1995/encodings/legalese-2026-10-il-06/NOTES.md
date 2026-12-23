@@ -5,6 +5,10 @@ Status: **draft, version 0.4.0** (SHRUG on the remaining ambiguities, BACKLOG IL
 An independent test pass was run on 2026-10-06 (`INDEPENDENT-FINDINGS.md`); after 0.4.0 none of its assertions fails, and seven are declined by name where Meng's ruling made the reading they rest on one of two (forks F6, F7, F14).
 No domain expert has read it against the source; HG1 has not been sought.
 
+## Seat
+
+**The parent claiming child allowance.** The rules decide whether they are entitled, how many children count, and how much is paid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.4.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-51)
 
 Made by `shrug-il-51` (the agent of IL-18 and IL-40, under a new claim), from the SHRUG-2 brief of 2026-10-08 and the repair brief it points to.

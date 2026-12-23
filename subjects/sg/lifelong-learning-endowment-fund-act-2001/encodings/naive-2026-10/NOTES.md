@@ -13,6 +13,10 @@ version as at 01 Oct 2026".
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The learner, training provider or donor dealing with the Fund.** The rules decide whether assistance may be paid, how gifts are treated and when false information is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0181** in `subjects/sg/requirements.jsonl`: Tier 3 of the

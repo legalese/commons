@@ -3,6 +3,10 @@
 Read this before relying on any module or any cell of `CENSUS.md`.
 The brief the encoding was written to is `BRIEF.md`.
 
+## Seat
+
+**The provider or publisher of AI-generated content.** The rules decide whether they must mark or disclose it in the EU, Washington and California, and whether the marking suffices. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded, and what is not
 
 Three regimes answer one question about one piece of content: must it be marked or disclosed, by whom, and is the marking it carries enough?

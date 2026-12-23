@@ -13,6 +13,10 @@ out of step with the body; the body's numbering is followed.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business or person applying for money from the Fund.** The rules decide what support may be given, what information must be produced and when conduct is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0192** in `subjects/sg/requirements.jsonl`: Tier 3 of the

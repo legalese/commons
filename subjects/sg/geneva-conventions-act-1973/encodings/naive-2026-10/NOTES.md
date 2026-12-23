@@ -11,6 +11,10 @@ deposit "as having had its effect".
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of a war crime or of misusing the red cross.** The rules decide whether the act is an offence, what trial safeguards apply, and when the emblem is banned. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0127** in `subjects/sg/requirements.jsonl`: Tier 2 of the

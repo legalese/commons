@@ -10,6 +10,10 @@ is as inserted by Act 26 of 2025, in force 29 September 2026.
 
 **Checks:** one case file, 88 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The importer or exporter.** The rules decide what counts as import or export, offences, fines, certificates, permits and costs. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. The Act is mostly a shell:

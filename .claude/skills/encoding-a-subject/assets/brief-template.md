@@ -49,14 +49,16 @@ Name anything deliberately left out, and why.⟩
 2. A tests module that asserts, for each scenario, what the SOURCE says the answer is.
    ⟨Name any scenario set the tests must cover: worked examples printed in the source, a regulator's published examples, a table of cases.⟩
 3. `NOTES.md`: what is encoded, what is not, a **coverage table** (every provision in scope, with its disposition), a **fork register** (every ambiguity you met, the readings you saw, the one you took and why), and ⟨any answer table the reader will want — e.g. the fee for each service in each vintage, with the regulation cited per cell⟩.
-4. `check.sh`, with `fetch-main-l4.sh` beside it, from the `encoding-a-subject` skill's `assets/`. It runs every module with your `l4` and with the newest main release, and prints per-module error counts and assertion tallies for both.
-   Paste its output, main columns included, into `NOTES.md`.
+4. `encoding.json` and `SOURCE-LICENSE.md`, as section 9 of the Commons encoding guide describes them.
+5. The output of the `encoding-a-subject` skill's `check.sh`, run on `DEPOSIT` and pasted into `NOTES.md`.
+
+No scripts: do not copy `check.sh` into `DEPOSIT`, do not write another, and keep any script you use to make a file out of the repository.
 
 ## Rules that matter
 
 - **Encode isomorphically.** A reader holding the source beside your module checks it line by line.
   Cite the section or regulation on every rule with an `@ref` line.
-  ⟨If the source is kept as a plain-text file, add: "Quote it on `-- src:N | text` lines and put source locators on the `@ref`, as `references/source-locators.md` in the `encoding-a-subject` skill describes; `assets/srcrefs.py` checks them."⟩
+  ⟨If the source is kept as a plain-text file, add: "Quote it on `-- src:N | text` lines and put source locators on the `@ref`, as `references/source-locators.md` in the `encoding-a-subject` skill describes; `check.sh` checks them."⟩
 - **One leaf for each alternative the source lists**, even inside one phrase (a span the source defines stays whole), in inert style, with the facts in a record: see `references/splitting-lists.md` in the `encoding-a-subject` skill.
   Test each leaf for the difference it makes, and register the readings the split exposes.
 - **Another law's encoding is copied in, never referenced.** Where a provision depends on another law that has its own encoding ⟨name it, e.g. "the Interpretation Act's rules for counting time, in `⟨its folder⟩`"⟩, copy that module into `DEPOSIT` byte for byte and `IMPORT` it by name; never import it from the other folder by path or through `JL4_LIBRARY_PATH`. Never edit the copy. Record its source folder, commit and `sha256` in `NOTES.md`. If it does not check with the newest main release, or does not answer your question, do not copy it: take its effect as a named input, or write your own, and say why in the fork register.
@@ -69,8 +71,7 @@ Name anything deliberately left out, and why.⟩
 ## Toolchain
 
 The binary is `L4_BIN`: the newest main release of `l4` (an `l4-ide-build-*` release of `legalese/l4-ide`, or the `l4` in the current L4 VS Code extension).
-Write only what it reads; `check.sh` runs every module with that release and marks a module that reads differently on it red.
-Its release name, such as `l4-ide-build-119`, goes in `encoding.json` as `target`; `check.sh` prints it.
+Write only what it reads. Its release name, such as `l4-ide-build-121`, goes in `encoding.json` as `target`.
 Leave `JL4_LIBRARY_PATH` unset: the standard library is compiled into the binary and always matches it.
 `L4_BIN check FILE` typechecks; `L4_BIN run FILE` also evaluates every `#EVAL` and `#ASSERT`.
 The L4 authoring skill `writing-l4-rules` is yours to read and use; look up any construct you are unsure of in the L4 documentation it points to.

@@ -10,6 +10,10 @@ shown.
 
 **Checks:** one case file, 100 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The pet owner or person running an animal-related business.** The rules decide whether they breach the duty of care or commit cruelty, and what penalties or losses follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. Most of the Act is

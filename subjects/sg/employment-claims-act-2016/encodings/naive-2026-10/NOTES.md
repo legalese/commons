@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** `l4 run eca-cases.l4` — 134 assertions satisfied, 0 errors,
 0 warnings.
 
+## Seat
+
+**The employee or former employee with a claim against an employer.** The rules decide whether the tribunal can hear the claim, what time limits and caps apply, and what defeats it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act and not another
 
 The `employment-act-1968` row in this repository encodes Parts 2 to 12 of the

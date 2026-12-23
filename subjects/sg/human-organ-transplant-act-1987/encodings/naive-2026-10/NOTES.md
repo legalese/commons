@@ -15,6 +15,10 @@ inference.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose organ may be donated or removed.** The rules decide whether removal or living donation is lawful, their priority as recipient, and which payments are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

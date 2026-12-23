@@ -11,6 +11,10 @@ body's numbering: s 18 reserve fund, s 18A bad debts, s 19 dividends, s 20 balan
 
 **Checks:** one case file, 121 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The finance company and its officers.** The rules decide whether they may carry on business, meet capital and lending limits, and when officers are guilty. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **15 of the 527 Singapore Acts** deposited here cite it. This row covers the rules

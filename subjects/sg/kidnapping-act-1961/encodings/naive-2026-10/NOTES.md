@@ -9,6 +9,10 @@ of sections runs one ahead of the body from s 7; the encoding follows the body.
 
 **Checks:** one case file, 23 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who knows of or pays for a kidnapping.** The rules decide whether paying ransom or staying silent is an offence and whether assets can be frozen. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 **14 of the 527 Singapore Acts** deposited here cite it. It is short, so this row takes

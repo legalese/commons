@@ -2,9 +2,8 @@
 
 **Status: UNDETERMINED, as for the earlier row of this subject.**
 No document is vendored here.
-`registers/source-bundle.json` pins each of the 30 by URL and sha256, and `source/fetch.sh` fetches them from their publishers (one from the Internet Archive) and refuses any whose digest differs.
-`source/raw/` is ignored by git.
-Four were web pages whose bytes change on every request (the Standard Chartered promotion terms and retail exclusions, two Trust Bank pages) and one is a help-centre article (HeyMax); each is pinned by the digest of the clause text between two marker lines, which `fetch.sh` extracts.
+`registers/source-bundle.json` pins each of the 30 by URL and sha256 (one of them at the Internet Archive).
+Four were web pages whose bytes change on every request (the Standard Chartered promotion terms and retail exclusions, two Trust Bank pages) and one is a help-centre article (HeyMax); each is pinned by the digest of the clause text between two marker lines.
 The thirtieth, added on 2026-12-05, is the Trust Freedom Miles page as it stood on 21 October 2026, fetched from a Wayback Machine capture and pinned the same way.
 
 Nothing was checked for a copyright notice or a licence in this run.

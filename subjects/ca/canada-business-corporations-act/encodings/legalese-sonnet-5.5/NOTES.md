@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person who incorporates, directs or holds shares in a corporation under the Canada Business Corporations Act (an incorporator, a director or officer, or a shareholder, including a minority shareholder), asking what the Act lets them do, what it requires of them, what they may require of the corporation, and what can be done to them.
+
 ## What this folder is
 
 It encodes the whole text of the Canada Business Corporations Act that is deposited in `../../registers/source-bundle/`.

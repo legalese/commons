@@ -12,6 +12,10 @@ ss 3(4)(b) and 32(1)(c).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person using or encroaching on State land.** The rules decide whether land is State land, when they commit an offence, and how encroachment notices work. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0070** in `subjects/sg/requirements.jsonl`: Tier 2 of

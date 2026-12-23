@@ -13,6 +13,10 @@ at the top of the deposit is out of step with the body; the body's numbers are u
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The judgment creditor or debtor under a foreign judgment.** The rules decide whether it can be registered, set aside, sued on or treated as conclusive. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **Requirement REQ-0045** in `subjects/sg/requirements.jsonl`: Tier 2 of the

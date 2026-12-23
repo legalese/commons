@@ -5,6 +5,10 @@ No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
 The Hebrew typed from a page image is not machine-checked against the image: only the Sefer HaChukim lines are checked, and only word by word against a text layer (section 2).
 
+## Seat
+
+The individual to whom the Law is applied: the individual about whom personal information is held in a database. The row asks no question from the seat because it records references.
+
 ## 1. Scope
 
 This row is not an encoding of the Privacy Protection Law, 5741-1981, and not an encoding of any regulation made under it.

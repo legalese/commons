@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** `l4 run spam-cases.l4` and `l4 run spam-civil-action-cases.l4` —
 163 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The sender of commercial electronic messages.** The rules decide whether the Act applies to their messages, whether they breach it, and what damages a claimant may get. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Scope
 
 The Act is about 30,000 characters and this encodes ss 2–15 and both Schedules.

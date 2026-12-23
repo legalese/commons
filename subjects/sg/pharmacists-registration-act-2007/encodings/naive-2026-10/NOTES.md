@@ -13,6 +13,10 @@ runs one behind from s 21.
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The pharmacist or would-be pharmacist.** The rules decide who may practise, registration eligibility, offences, deadlines and removal from the register. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0019**: tier 2 of the remaining Singapore Acts,

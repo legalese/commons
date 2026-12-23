@@ -1,5 +1,9 @@
 # NOTES: the Charities (Jersey) Law 2014 (L.41/2014), the whole Law, in L4
 
+## Seat
+
+**The charity or body applying to register as one.** The rules decide whether it can be registered, what it must provide, and what names and conduct are restricted. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Status, and how to read this file
 
 Status: draft.

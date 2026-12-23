@@ -5,7 +5,7 @@
 The contributor `mfurkanakinci` made this encoding.
 It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **nobody has reviewed the encoding or the review as a whole**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
-Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
+Where the text does not settle a reading, one reading is the default and the other is recorded in the fork register (the default of Fork F1 is the one that the contributor advised in their comment on pull request #121, 2026-12-22); the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 Decisions the review made are marked "decided by Claude 2026-12-22, pending Meng's review".
 
@@ -26,7 +26,7 @@ Decisions the review made are marked "decided by Claude 2026-12-22, pending Meng
 ## Scope
 
 **Encoded:** the paragraphs that the coverage table below marks `encoded`.
-That is Article 88(2) (contract interest at most the statutory rate plus 50%); Article 120(2) (default interest at most the statutory rate plus 100%); Article 342(1) (a deposit of at most three months' rent); Article 344(1) (an agreed rent increase on renewal at most the CPI change), 344(3) as a pointer to the court once five years have passed, with two readings (Fork F1), and 344(4) (rent in foreign currency); Article 346 (what a tenant may be made to pay, and the void penalty and acceleration clauses); Articles 444 and 445(1) (post-employment non-compete); and Temporary Articles 1 and 2 (the 25% cap on dwelling rent increases, renewals from 11 June 2022 to 1 July 2024).
+That is Article 88(2) (contract interest at most the statutory rate plus 50%); Article 120(2) (default interest at most the statutory rate plus 100%); Article 342(1) (a deposit of at most three months' rent); Article 344(1) (an agreed rent increase on renewal at most the CPI change), 344(3) once five years have passed (for a rent not in foreign currency, the verdict of the reading that the ceiling still binds an agreed increase, with the court reading named as the other: Fork F1; for a rent in foreign currency, a pointer to the court), and 344(4) (rent in foreign currency); Article 346 (what a tenant may be made to pay, and the void penalty and acceleration clauses); Articles 444 and 445(1) (post-employment non-compete); and Temporary Articles 1 and 2 (the 25% cap on dwelling rent increases, renewals from 11 June 2022 to 1 July 2024).
 No question takes a rent or another amount of money: the rent questions take percentages.
 
 **Not encoded:** the paragraphs marked `deferred` or `out-of-scope` in the coverage table, each with its reason: the rate that applies when none is agreed (88(1), 120(1)), the contract rate as default rate (120(3)), how a deposit is held and returned (342(2)-(3)), what the court fixes when the parties made no agreement (344(2)), and the court's limiting of an excessive non-compete (445(2)).
@@ -74,7 +74,7 @@ No row is left undecided; the four `deferred` rows (120(3), 342(2), 342(3), 344(
 |---|---|---|---|
 | 344(1) | TR 30-33 | encoded | An agreement on the rent of a renewed period is valid if it does not exceed the change in the twelve-month-average CPI of the previous rent year; the second sentence (also for leases longer than one year) is carried by the question taking no lease length. The caller enters the CPI figure. Renewals before 1 January 2019 are refused as out of scope, because Law 7161 replaced the producer price index with the CPI from that date (H 2, H 6). What follows when the agreed increase is above the ceiling ("excess is void") is Fork F2. |
 | 344(2) | TR 34-37 | deferred | If the parties made no agreement, the judge fixes the rent, at most the CPI change, with regard to the condition of the property. The question asks about an agreed increase, so it does not answer for a rent the court fixes. Temporary Arts. 1 and 2 bind the judge under this paragraph too (TR 74-75, 86-87); that is not encoded either. |
-| 344(3) | TR 38-43 | encoded (as a pointer, with Fork F1) | First sentence: for a lease longer than five years or renewed after five years, and at the end of each five years after, the judge fixes the rent for the new year whether or not the parties made an agreement ("bakılmaksızın", TR 38). The answer points to the court and, for a rent not in foreign currency, names two readings of whether an agreed figure is still capped (Fork F1); what the court would fix is not computed. Second sentence (TR 42-43, the rent so fixed may be changed in each later year under the principles of the earlier paragraphs): used only as the meaning of the input `years since lease start or last 5-year court fix`, which the contributor resets to 0 at a court fix, so that the ceiling of 344(1) applies in the years after it (the contributor's test with 1 year since the last fix). Exactly five years is treated as "after five years" (open question 2). |
+| 344(3) | TR 38-43 | encoded (a pointer to the court for a rent in foreign currency; for any other rent, the verdict of the default reading, with Fork F1) | First sentence: for a lease longer than five years or renewed after five years, and at the end of each five years after, the judge fixes the rent for the new year whether or not the parties made an agreement ("bakılmaksızın", TR 38). For a rent in foreign currency the answer points to the court (decision R2); for any other rent the answer applies the reading that the ceiling still binds an agreed increase when nobody asks the court, gives the ceiling and the verdict of that reading, and names the court reading as the other (Fork F1); what the court would fix is not computed. Second sentence (TR 42-43, the rent so fixed may be changed in each later year under the principles of the earlier paragraphs): used only as the meaning of the input `years since lease start or last 5-year court fix`, which the contributor resets to 0 at a court fix, so that the ceiling of 344(1) applies in the years after it (the contributor's test with 1 year since the last fix). Exactly five years is treated as "after five years" (open question 2). |
 | 344(4) | TR 44-49 | encoded | A rent agreed in foreign currency cannot change for five years, subject to Law 1567 and Art. 138; after five years the third paragraph applies. Answers: freeze, hardship adaptation reserved (an input says Art. 138 is invoked), valid at 0; from five years on, the plain pointer to the court (no readings: decision R2). Law 1567 and Art. 138 are not deposited; the encoding only says they are reserved. |
 
 ### Art. 346 — Ban on arrangements against the tenant
@@ -128,7 +128,8 @@ The figures the encoding applies, each with the words that fix it.
 | Rent increase on renewal, dwellings, 11 June 2022 to 1 July 2023 inclusive | at most 25%, or the CPI change if below 25% | Temp. Art. 1, TR 68-72 |
 | Rent increase on renewal, dwellings, 2 July 2023 to 1 July 2024 inclusive | the same | Temp. Art. 2, TR 80-84 |
 | Rent in foreign currency | no change for five years, Law 1567 and Art. 138 reserved | Art. 344(4), TR 44-47 |
-| Court fixes the rent | from five years after the start (or after the last fix) | Art. 344(3), TR 38-40 |
+| Rent not in foreign currency, five years or more, nobody asks the court (Fork F1, the reading applied) | the ceiling of the rows above still binds an agreed increase | Art. 344(1), TR 30-32; Temp. Arts. 1 and 2, TR 68-72, 80-84 |
+| Court fixes the rent (the other reading of Fork F1; the plain pointer for a rent in foreign currency) | from five years after the start (or after the last fix) | Art. 344(3), TR 38-40 |
 | Renewals under the CPI | from 1 January 2019; earlier renewals are refused | Law 7161 Art. 69(b), H 6 |
 | Non-compete duration | at most 2 years unless special circumstances | Art. 445(1), TR 62 |
 
@@ -140,18 +141,29 @@ The figures the encoding applies, each with the words that fix it.
   Art. 344(2) uses the same words as a limit on the judge: *"… değişim oranını geçmemek koşuluyla hâkim tarafından … belirlenir"* (TR 34-37).
   Art. 344(3): *"Taraflarca bu konuda bir anlaşma yapılıp yapılmadığına bakılmaksızın, beş yıldan uzun süreli veya beş yıldan sonra yenilenen kira sözleşmelerinde ve bundan sonraki her beş yılın sonunda, yeni kira yılında uygulanacak kira bedeli, hâkim tarafından … hakkaniyete uygun biçimde belirlenir."* (TR 38-42).
   Temporary Arts. 1 and 2: the agreements of renewed periods are valid *"yüzde yirmi beşini geçmemek koşuluyla"*, also for leases longer than one year, and *"Bu fıkra hükmü, 344 üncü maddenin ikinci fıkrası uyarınca hâkim tarafından verilecek kararlar bakımından da uygulanır"* (TR 68-75 and TR 80-87).
-- **Reading A (the default; the contributor's).** Once five years have passed since the start of the lease ("beş yıldan sonra yenilenen", TR 39), and at the end of each five years after ("bundan sonraki her beş yılın sonunda", TR 39-40), the rent for the new year is the one the court fixes, whether or not the parties made an agreement ("bakılmaksızın", TR 38), so the answer is a pointer to the court and states no ceiling on an agreed figure.
+- **Reading A (the other since 2026-12-22, and the default before; the reading of the contributor's first commit, whose test at that point expected the plain pointer).** Once five years have passed since the start of the lease ("beş yıldan sonra yenilenen", TR 39), and at the end of each five years after ("bundan sonraki her beş yılın sonunda", TR 39-40), the rent for the new year is the one the court fixes, whether or not the parties made an agreement ("bakılmaksızın", TR 38), so the answer is a pointer to the court and states no ceiling on an agreed figure.
   What licenses it: the words of 344(3) quoted above, which make the agreement beside the point; in 344(3) the CPI change, the condition of the property and comparable rents are things the judge takes into account ("göz önünde tutularak", TR 40-42), where 344(2) uses "geçmemek koşuluyla" for the CPI change (TR 36), so the third paragraph names no ceiling; and the last sentence of Temp. Arts. 1 and 2 extends the 25% to the judge under 344(2) and names no other paragraph.
-- **Reading B (the other; Commons', decided by Claude 2026-12-22, pending Meng's review).** Where nobody asks the court to fix the rent, an agreed increase is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25% or the CPI change if that is lower (Temp. Art. 1, TR 70-72; Temp. Art. 2, TR 82-84).
+  The contributor's comment on pull request #121 (2026-12-22) agrees with this reading for the case where a court is asked: in a rent-determination suit the court sets an equitable rent under 344(3) and is bound by neither the ceiling of 344(1) nor the 25%.
+  The contributor cites Yargıtay 6. HD E. 2014/4518 K. 2015/27, Yargıtay 3. HD E. 2026/1213 K. 2026/1751 and Ankara BAM 15. HD E. 2024/2448 K. 2024/2670; decisions not read by us.
+- **Reading B (the default since 2026-12-22, decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137; decisions not read by us).** Where nobody asks the court to fix the rent, an agreed increase is still capped by Art. 344(1) and, for a dwelling renewed inside the windows of Temp. Arts. 1 and 2, by the 25% or the CPI change if that is lower (Temp. Art. 1, TR 70-72; Temp. Art. 2, TR 82-84).
   What licenses it: 344(1) and the Temporary Articles say that agreements on the rent of renewed periods are valid only up to the ceiling, and say that this also applies to leases longer than one year, and the words of neither name an exception for a lease past its fifth year; 344(3) speaks of what the judge fixes and does not say that an agreement made without the court loses the ceiling.
+  The contributor's view (their comment on pull request #121, 2026-12-22): completing five years does not by itself lift the statutory cap on a contractual renewal rate; where no rent-determination suit is brought, the ceiling still caps the agreed increase; and for a question that asks whether an agreed increase is valid when no court case has been filed, this reading is the better default.
+  The decision they cite is Yargıtay 3. HD E. 2017/6550 K. 2018/7137; their reply on pull request #170 gives its official text, which we have not read (see "Their reply on pull request #170 (2026-12-22)").
+  Law No. 7161 replaced the producer price index with the CPI from 1 January 2019 (H 2, H 6), and the 25% of Temporary Arts. 1 and 2 applies from 11 June 2022; open question 1 asks whether the ceiling binds in the same way there, and the contributor answers it in their reply on pull request #170 (see "Their reply on pull request #170 (2026-12-22)").
 - **Words that bear on both.** The second sentence of 344(3), *"Her beş yıldan sonraki kira yılında bu biçimde belirlenen kira bedeli, önceki fıkralarda yer alan ilkelere göre değiştirilebilir"* (TR 42-43): the rent so fixed may be changed under the principles of the earlier paragraphs.
   The contributor reads it so that the ceiling applies again in the years after a court fix (the contributor's test with 1 year since the last fix); it says nothing directly about the time after five years when no court has fixed the rent.
-- **Where the two readings give different answers.** For a rent not in foreign currency, at five years or more since the lease began or since the last court fix: Reading A says only that the court fixes the rent; Reading B gives the ceiling (the CPI figure, or 25 for a dwelling renewed from 11 June 2022 to 1 July 2024 when CPI is above 25) and says whether the agreed figure is above it.
-  Example: a dwelling renewed on 1 March 2023, 6 years since the start, no court case, agreed 60%, CPI 70%: Reading A, the court fixes the rent; Reading B, the ceiling is 25% and 60% is above it.
-- **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer carries both: the constructor `at 5-year cycle court determines equitable rent under Article 344(3), and whether an agreed increase is still capped depends on the reading` has the reading applied, the other reading, the ceiling in percent on the other reading and whether the agreed increase is above it.
+- **Where the two readings give different answers.** For a rent not in foreign currency, at five years or more since the lease began or since the last court fix: Reading B (applied) gives the ceiling (the CPI figure, or 25 for a dwelling renewed from 11 June 2022 to 1 July 2024 when CPI is above 25) and says whether the agreed figure is above it; Reading A (named as the other) says only that the court fixes the rent and states no ceiling on an agreed figure.
+  Example: a dwelling renewed on 1 March 2023, 6 years since the start, no court case, agreed 60%, CPI 70%: Reading B (applied), the ceiling is 25% and 60% is above it; Reading A (the other), the court fixes the rent.
+- **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer carries both: the constructor `at 5 years or more the answer depends on the reading of Article 344(3): the ceiling still binds an agreed increase, or the court fixes the rent` has the reading applied, the other reading, the ceiling in percent on the reading applied and whether the agreed increase is above it.
+  The text of the reading applied opens with a plain sentence, "If nobody has gone to court, the yearly cap still applies after five years, on the reading this encoding uses.", and then with the label "Ceiling reading" for Reading B; the other text opens with the label "Court reading" for Reading A.
+  The constructor was renamed when the default changed, because its old name led with the court reading, which had become the other reading; the new name fits both (decided by Claude 2026-12-22, pending Meng's review; see R6).
   An extra input would have changed the exported question's signature and every call of it, including the contributor's tests.
-  The default is the contributor's reading.
-- **Not settled.** No Turkish court decision or commentary was checked for this fork, and nobody has reviewed it as a whole.
+  The default is Reading B since 2026-12-22 (decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice); before that it was Reading A.
+  The change made the two texts change places and renamed the two fields that hold the ceiling and the verdict, from "on the other reading" to "on the reading applied".
+  The inputs of the question are the same, so a call still works, but the answer is not the same: both texts changed, and the ceiling and the verdict now belong to the reading applied.
+  A caller that reads the two fields by name gets an error; a caller that reads them by position (a `CONSIDER ... WHEN` pattern, as the two helpers in `tr-6098-tests-review.l4` do) gets the changed meaning with no error.
+- **Not settled.** The default follows the contributor's advice; the decisions that they cite under either reading were not read by us; whether a roofed workplace differs from a dwelling is open question 1, which the contributor answers in their reply on pull request #170: the temporary 25% covered dwellings only, and a roofed workplace stays under the ordinary CPI ceiling.
+  The contributor found no published decision on the exact combination of a residential renewal after five years, no determination action and the temporary 25% ceiling, and would keep that qualification in these notes (see "Their reply on pull request #170 (2026-12-22)").
 - **Looked in for other forks.** Each deposited paragraph (the coverage table), a reading of Arts. 88, 120, 342, 344, 346, 444-445 and Temp. Arts. 1 and 2 made from the deposit alone, and the contributor's tests.
   Two readings were found, F1 and F2.
   No other reading of the deposited text was found, apart from the point held (open question 4); the remaining points on this law concern the labels and gaps of the encoding, not a reading of the text, and are in Limits and Open questions.
@@ -170,17 +182,26 @@ The figures the encoding applies, each with the words that fix it.
   The answer `exceeds statutory rent cap: excess is void` OF ceiling is Reading A there.
   For a dwelling renewed inside the windows the Temporary Articles say that only the excess is void, so there is no fork.
 - **Shape (decided by Claude 2026-12-22, pending Meng's review).** The answer label is the contributor's and was not changed; the `@desc` of the input `agreed increase percent` says that "the excess is void" is the Temporary Articles' consequence for a dwelling in their windows and, for any other renewal, the contributor's reading of 344(1).
+  From five years on, for a rent not in foreign currency, the answer is the one of Fork F1: it applies the ceiling and says whether the agreed figure is above it, and it states no consequence, so no "excess is void" sentence is given there and Fork F2 does not show in the answer.
   A nested answer like Fork F1's would name the reading in the answer itself; the only assertion outside the windows that would change is one added on review (the 4-year case in `tr-6098-tests-review.l4`).
+- **The contributor's view (their comment on pull request #121, 2026-12-22).** They describe Reading A, that only the excess is void and the rent rises up to the ceiling, as settled under Art. 27(2) of the Code and the case law of the Court of Cassation, and hold that Reading B should not be weighted equally.
+  They cite Art. 27(2) of the Code, Yargıtay 3. HD E. 2017/4999 K. 2019/307, Yargıtay 3. HD E. 2024/1083 K. 2025/1439, Yargıtay 12. HD E. 2024/5987 K. 2024/7709, and Yargıtay Hukuk Genel Kurulu E. 2025/502 K. 2026/15 (cited for the public-order character of the cap); decisions not read by us.
+  The default already is Reading A, so no answer was changed.
+  Facts for the reader: Art. 27(2) is not deposited and was not read by us; and the deposited Art. 344(1) has no sentence that says that only the excess is void (that sentence is in the Temporary Articles, TR 73-74 and 85-86, which is what licenses Reading A above).
 - **Not settled.** No Turkish court decision or commentary was checked for this fork, and nobody has reviewed it as a whole.
 
 ## Decisions made on review (decided by Claude 2026-12-22, pending Meng's review)
 
-- **R1. Shape of Fork F1:** one new answer constructor carrying both readings (above), with the contributor's reading as the default.
+- **R1. Shape of Fork F1:** one new answer constructor carrying both readings (above); Reading A was its default until 2026-12-22 and Reading B is since (R6).
 - **R2. Fork F1 is not shown for a rent in foreign currency.** Past five years such a rent keeps the plain pointer to the court: Art. 344(4) says only that the third paragraph applies (TR 48-49), and whether any CPI ceiling bears on a rent in foreign currency is a different question (open question 3).
   Fork F1 is shown for both lease kinds (dwelling and roofed workplace), because the words that license each reading (344(1) and 344(3)) are not limited to dwellings; the 25% applies to dwellings only, as the Temporary Articles say.
 - **R3. The coverage dispositions** above (which paragraphs are `deferred` and which `out-of-scope`).
 - **R4. One contributor test edited:** see "Changes made on review", item 1.
 - **R5. Shape of Fork F2:** the register and a sentence in the `@desc` of `agreed increase percent`; the contributor's answer label is unchanged.
+- **R6. Default of Fork F1:** Reading B, that the ceiling still binds an agreed increase when nobody asks the court, on the contributor's advice (their comment on pull request #121, 2026-12-22); Reading A stays in the register and is named in the answer as the other reading.
+  The answer constructor was renamed from `at 5-year cycle court determines equitable rent under Article 344(3), and whether an agreed increase is still capped depends on the reading` to `at 5 years or more the answer depends on the reading of Article 344(3): the ceiling still binds an agreed increase, or the court fixes the rent`, because the old name led with the reading that is no longer the default and the answer carries both texts (decided by Claude 2026-12-22, pending Meng's review).
+  A caller that matches on the old name gets an error; the plain pointer for a rent in foreign currency keeps its name.
+- **R7. Fork F2:** no change of default; the contributor's view and sources are recorded in the register.
 
 ## Checks
 
@@ -188,9 +209,9 @@ Measured on 2026-12-22 on the final tree, with `check.sh` as deposited in this f
 The figures below were measured again on 2026-12-22, on the tree that holds the corrections listed under "Corrected after the contributor's second comment".
 Three builds of `l4` ran the modules: an unstable build (`l4 --version` prints `dev`; the binary file is dated 18 December 2026), an unmerged build of the next unstable (also `dev`; its file is dated 22 December 2026), and the main release `1.7.119 (main, 48f25ea, 2026-12-20)`, which `check.sh` uses as the comparison.
 
-- Unstable build against main 1.7.119: **5 modules; 0 errors; 72 assertions satisfied (35 in `tr-6098-tests.l4`, 37 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
+- Unstable build against main 1.7.119: **5 modules; 0 errors; 82 assertions satisfied (35 in `tr-6098-tests.l4`, 47 in `tr-6098-tests-review.l4`), 0 failed, 0 refused; every module has the same four counts on main; exit 0.**
 - The unmerged next-unstable build against main 1.7.119: the same counts, exit 0.
-- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 20 added since are asserted on all three builds by `check.sh`, with the same counts.
+- The answers to the first 17 questions of `tr-6098-tests-review.l4`, printed with `#EVAL` on the three builds, were identical when they were added; the 30 added since are asserted on all three builds by `check.sh`, with the same counts.
 - `srcrefs.py check --strict --refs ../../registers/source-bundle/tr-6098-tr.txt *.l4`, and the same without `--strict`: 62 `src:` lines, 12 runs, 6 locators, 0 problems (it was 36 lines and 6 runs before the review and 56 lines and 11 runs before the corrections to the points the contributor commented on; the new lines quote Art. 344(4) above the assertions added then).
   `srcrefs.py` is not in this folder; the copy under `.claude/skills/encoding-a-subject/assets/` was used.
 - `expected_failed` in `check.sh` is empty: no assertion is meant to fail.
@@ -207,7 +228,8 @@ The changes are commits on top of the contributor's commit (`303303fd6`); `git l
    New: the same pointer, as the constructor with the reading applied, the other reading, the ceiling 25 and "above it" (TRUE).
    A rent in foreign currency past five years still gets the plain pointer.
    Contributor's test edited: `tr-6098-tests.l4`, the assertion for a dwelling renewed on 1 January 2025 with 5 years, agreed 40, CPI 50, expected the plain pointer; it now expects the pointer with the two readings (ceiling 50, not above it).
-   The default is still the contributor's reading; the answer adds the other reading and its ceiling.
+   The default was still the contributor's reading at that point; the answer added the other reading and its ceiling.
+   The default changed on 2026-12-22 after the contributor's second comment: see item 7 of "Corrected after the contributor's second comment".
    New: `tr-6098-tests-review.l4` (17 assertions; 12 failed before the change, 5 passed before and after as controls), the `@desc` of the `years` input in the seat, and the answer constructor in the domain module.
 2. *`NOTES.md` and `encoding.json`.*
    `NOTES.md` has one row for each paragraph in the coverage table, the method, the answer table, the fork register, the decisions, one `Checks` section, the limits and the open questions.
@@ -243,6 +265,7 @@ This section lists what was corrected because of that comment: what each text sa
 The contributor commented on the points listed here; nobody has reviewed the encoding as a whole, and it is not legal advice.
 Nothing here says that the contributor has approved these files.
 The choices marked "decided by Claude 2026-12-22, pending Meng's review" are Commons' own.
+Items 7 and 8 are the two forks of the fork register on which the comment advised.
 Commit subjects begin `tr/obligations-code-6098-2011: `.
 
 1. **A negative CPI figure was refused for a rent in foreign currency.**
@@ -292,6 +315,7 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Only the wording of the notes changed.
    Who wrote it: the contributor's own list, in the notes of their first commit (`303303fd6`), kept as written when the review wrote the notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 5).
+   Their reply on pull request #170 later gave the official pages for these decisions; we have not read them (see "Their reply on pull request #170 (2026-12-22)").
 
 6. **The coverage row for Law 7161 Art. 69 named only Art. 56 for limb (b).**
    Old: the row said that limb (b) puts Art. 56 in force from 1 January 2019.
@@ -299,6 +323,56 @@ Commit subjects begin `tr/obligations-code-6098-2011: `.
    Nothing in the encoding changed: the date 2019-01-01 is the one that H 6 gives, and the answers do not read Art. 59.
    Who wrote it: Commons' notes (`62988b4de`).
    Pointed out by the contributor: yes (their point 4 names Arts. 59 and 69(b) of Law 7161 for the date of 1 January 2019).
+
+7. **Fork F1: the default reading is now that the ceiling still binds an agreed increase when nobody asks the court.**
+   Old: for a rent not in foreign currency, from five years on, the answer applied the reading that the court fixes the rent (Reading A) and named the reading that the ceiling still binds as the other one, with the ceiling and the verdict of that other reading.
+   New: it applies the reading that the ceiling still binds (Reading B) and names the court reading as the other one; the two texts changed places, and the ceiling and the verdict now belong to the reading applied.
+   Example: a dwelling renewed on 1 January 2025, 5 years since the start, agreed 40, CPI 50: the ceiling is 50 and the agreed 40 is not above it, as before; the answer now says that this is the reading applied (the text opens "If nobody has gone to court, the yearly cap still applies after five years, on the reading this encoding uses. Ceiling reading").
+   The two fields that hold the ceiling and the verdict were renamed from "on the other reading" to "on the reading applied".
+   The inputs of the question are the same, so a call with the old number of inputs still works, but for a rent not in foreign currency at five years or more the answer is not the same: both texts changed, and the ceiling and the verdict now belong to the reading applied.
+   A caller that reads the two fields by name gets an error; a caller that reads them by position (a `CONSIDER ... WHEN` pattern, as the two helpers in `tr-6098-tests-review.l4` do) gets the changed meaning with no error.
+   A rent in foreign currency still gets the plain pointer to the court, and a rent under five years the plain verdict.
+   The choice is decided by Claude 2026-12-22, pending Meng's review, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137; decisions not read by us.
+   Who wrote the earlier text: the default was the reading of the contributor's first commit (its test expected the plain pointer), kept as the default by the first review of this folder (commit `33210fd66`, which added the two readings).
+   Pointed out by the contributor: yes (their comment on pull request #121, 2026-12-22, point 1): they separate a rent-determination suit, where the court sets the rent under Art. 344(3) and neither ceiling binds it, from an ordinary renewal with no suit, where the ceiling still binds an agreed increase, and they advise the second as the default for a question about an agreed increase.
+   Changed: the default and the texts of the answer.
+   Recorded: both readings, their sources and their view in Fork F1 of the fork register; their further suggestion, a separate question or an input for a court's determination, is under "Open work pointed out by the contributor" and is not built.
+
+8. **Fork F2: recorded, not changed.**
+   The answer `exceeds statutory rent cap: excess is void` OF ceiling is Reading A, the default, and the contributor's view agrees with it; no answer, input, test or count changed.
+   Who wrote the earlier text: the label is the contributor's first commit (`303303fd6`); the fork register entry is from the first review of this folder (commit `259572d6c`).
+   Pointed out by the contributor: yes (their comment on pull request #121, 2026-12-22, point 2): that only the excess is void, as settled under Art. 27(2) of the Code and the case law, and that Reading B should not be weighted equally.
+   Recorded: their view, the provisions and decisions they cite (decisions not read by us) and two facts about the text, in Fork F2 of the fork register; decision R7; and a question for them in open question 6.
+
+### Their reply on pull request #170 (2026-12-22)
+
+They agree with Reading B as the default of F1, including for residential renewals inside both 25% windows, and say they have no objection to the pull request being merged as it stands.
+We have not read the decisions or the provisions they give, and nothing in the rules or the tests changed for this reply: this entry records what they say.
+
+- **The five-year question (F1).**
+  For a Turkish lira lease with an existing contractual increase clause, completing five years does not by itself release the clause from the statutory ceiling; if neither party seeks a judicial determination of the rent under Art. 344(3), the contractual increase stays within the ceiling that applies.
+  The same holds for the two temporary residential provisions: Temporary Article 1 (Law No. 7409, Arts. 4 and 5; renewals from 11 June 2022 to 1 July 2023 inclusive) and Temporary Article 2 (Law No. 7456, Art. 23; renewals from 2 July 2023 to 1 July 2024 inclusive).
+  Their links: Law No. 7409, Arts. 4 and 5, in the Official Gazette (https://www.resmigazete.gov.tr/eskiler/2022/06/20220611-1.htm); Law No. 7456, Art. 23, in the Official Gazette (https://www.resmigazete.gov.tr/eskiler/2023/07/20230715-2.htm); and the text of Law No. 6098 for Art. 345 (https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf).
+  They say both invalidate only the excess and keep the lower CPI figure where the twelve-month average CPI change is below 25%, and neither makes an exception for a lease that has completed five years.
+  Their final sentences extend the ceiling to a judicial determination under Art. 344(2) and not to one under Art. 344(3); a court under Art. 344(3) weighs CPI, the condition of the property and comparable rents, and neither the ordinary CPI ceiling nor the temporary 25% ceiling limits it; Art. 345 says when the figure takes effect.
+  For roofed workplaces the same distinction applies, but the temporary 25% provisions covered residential leases only.
+  They agree with the example of a dwelling renewed on 1 March 2023, six years after commencement, with an agreed increase of 60% and a CPI figure of 70%: the ceiling is 25% and the agreed increase exceeds it.
+  Whether the ceiling also governs a separate rent agreement made later in the lease is debated in the literature (Özen, pp. 2038-2040), and they keep that question apart.
+  Recorded here, because they suggest it: from five years on the answer gives the ceiling and does not say what follows if it is exceeded; on Reading B the consequence is the same as before five years, that only the excess is void.
+- **Decisions they give for it** (all on the portal of the Ministry of Justice): 3rd Civil Chamber, E. 2017/6550, K. 2018/7137 (https://mevzuat.adalet.gov.tr/ictihat/430108600), which directed that rent be calculated under the contractual clause subject to the ceiling of Art. 344 for periods after 1 July 2012, all after the fifth year, with no determination action brought, and applied the former producer price index ceiling without discussing the five-year point; 12th Civil Chamber, E. 2022/12967, K. 2023/521, 26 January 2023 (https://mevzuat.adalet.gov.tr/ictihat/887379500); 3rd Civil Chamber, E. 2024/1143, K. 2024/2911, 9 October 2024 (https://mevzuat.adalet.gov.tr/ictihat/1091640200), a residential lease from 29 August 2017 whose sixth year began inside the first 25% window, which treated the clause as binding subject to the CPI limit, did not mention Temporary Article 1 and was quashed in the interest of the law, so they cite it for the survival of the ceiling after five years and not for the 25% figure; and the General Assembly of Civil Chambers, E. 2025/502, K. 2026/15, 21 January 2026, by majority (https://mevzuat.adalet.gov.tr/ictihat/1225412500), which describes Temporary Articles 1 and 2 as replacing the CPI limit with a fixed 25% limit for residential renewals.
+  They found no published decision on the exact combination of a residential renewal after five years, no determination action and the temporary 25% ceiling; their answer on it follows from the wording and the distinction above, and they would keep that qualification in these notes.
+- **F2 and open question 6.**
+  They would keep Reading A as the default, on 3rd Civil Chamber, E. 2024/1083, K. 2025/1439, 10 March 2025 (https://mevzuat.adalet.gov.tr/ictihat/1155501400), and E. 2017/4999, K. 2019/307, 21 January 2019 (https://mevzuat.adalet.gov.tr/ictihat/483408800), with E. 2026/1213, K. 2026/1751, 30 March 2026 (https://mevzuat.adalet.gov.tr/ictihat/1219023400) and the 12th Civil Chamber, E. 2024/5987, K. 2024/7709, 25 September 2024 (https://mevzuat.adalet.gov.tr/ictihat/1106875800) as illustrations.
+  They caution that the 2025 and 2026 decisions describe the CPI limit while explaining when a court may go beyond it, and that none says an agreed increase is free of the ceiling after five years if no action is brought.
+  Their account of the reasoning: the statute limits the enforceable extent of the agreed increase, and the literature calls the result modified partial invalidity, the statutory maximum taking the place of the excessive rate by operation of law (Burak Özen, https://dergipark.org.tr/en/download/article-file/372918, pp. 2037-2038 and 2041).
+- **The corrections in #160.**
+  They confirm the six, and add for the last that Law No. 7161, Arts. 56, 59 and 69(b) (https://resmigazete.gov.tr/eskiler/2019/01/20190118-1.htm) confirm the effective date of 1 January 2019, and that Art. 59 added a paragraph to Provisional Article 2 of Law No. 6217, which makes the CPI provision apply on renewal to the workplace leases covered by the earlier postponement as well as to other existing leases.
+  For the fifth correction (Decree No. 32 in these notes) they give the official pages.
+  Decision No. 32 was adopted by the Council of Ministers under Decision No. 89/14391 of 7 August 1989 (https://mevzuat.gov.tr/MevzuatMetin/20.5.8914391.pdf).
+  Presidential Decision No. 85 of 12 September 2018 added Art. 4(g) and Provisional Art. 8 (https://www.resmigazete.gov.tr/eskiler/2018/09/20180913-7.pdf).
+  Communiqué No. 2018-32/52 amended Art. 8 of Communiqué No. 2008-32/34 (https://resmigazete.gov.tr/eskiler/2018/11/20181116-8.htm).
+  We have not read these pages.
+  They say that if the point held in open question 4 concerns merchant and legal-person tenants, Provisional Article 2 is probably the text to deposit; it is not deposited here.
 
 ## Open work pointed out by the contributor
 
@@ -308,7 +382,7 @@ The contributor commented on the points listed here; nobody has reviewed the enc
 
 - **A court's determination as a question of its own.**
   The contributor suggests that a court's determination of the rent under Art. 344(3) be modelled as a separate question or as an explicit input, apart from the question about an agreed increase (their point 1, last sentence).
-  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding points to the court and names the two readings (Fork F1).
+  Not built: an input would be a new parameter of the exported rent question and would change every call of it, and a separate question is new scope; the encoding applies the ceiling and names the court reading as the other reading in the answer (Fork F1), except for a rent in foreign currency, which gets the plain pointer to the court.
   Pointed out by the contributor.
 - **The source of the rates in Arts. 88(1) and 120(1).**
   The contributor writes that, for debts that are not commercial, the statutory and default rates which those paragraphs refer to come from Law No. 3095 Arts. 1-2 (their point 3).
@@ -354,8 +428,11 @@ The coverage table has one row for each.
 
 Questions about how the encoding is built, for someone who knows Turkish obligations law or maintains this encoding; the readings of the law are in the fork register.
 
-1. **Fork F1.** Once five years have passed, does the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still bind an agreed increase when nobody asks the court?
+1. **Fork F1.** The default applies the reading that, once five years have passed, the ceiling of Art. 344(1) (and the 25% of the Temporary Articles) still binds an agreed increase when nobody asks the court, on the contributor's advice, citing Yargıtay 3. HD E. 2017/6550 K. 2018/7137, which we have not read.
+   Does the ceiling bind in the same way for a dwelling renewed inside the 25% windows of 2022 to 2024?
    Is the answer different for a roofed workplace and for a dwelling?
+   Answered by the contributor in their reply on pull request #170 (2026-12-22): they agree that the ceiling binds in the same way for a dwelling renewed inside both 25% windows, and say that the temporary 25% covered residential leases only, so a roofed workplace stayed under the ordinary CPI ceiling during those windows.
+   They found no published decision on the exact combination; see "Their reply on pull request #170 (2026-12-22)".
 2. **Exactly five years.** The encoding treats a lease with exactly five years since the start as "beş yıldan sonra yenilenen" (344(3)): the rule is `AT LEAST 5` and the contributor's test asserts it; the contributor's notes do not discuss the edge.
 3. **Foreign-currency rent after five years.** The answer is the plain pointer to the court under 344(4); does the ceiling of 344(1) or the 25% bear on an agreed figure there, and in which currency would a CPI figure be entered?
 4. **A point held.** The review found a point about a tenant's status under a transitional law; it is not encoded and nothing about it is stated here, because its text is not in the deposit.
@@ -363,6 +440,10 @@ Questions about how the encoding is built, for someone who knows Turkish obligat
 5. **Gaps marked `deferred`:** 120(3), 342(2), 342(3) and 344(2).
    Which of them should be encoded before the encoding is used?
 6. **Fork F2.** When an agreed increase is above the ceiling of Art. 344(1) outside the Temporary Articles' windows, is only the excess void, or the whole agreement?
+   The contributor holds that only the excess is void, citing Art. 27(2) and four decisions that we have not read.
+   Which of those decisions states that where Art. 344(1) alone is the ground, outside the Temporary Articles' windows, and on what reasoning does the rent then rise to the ceiling and not fall to what the court fixes?
+   Answered by the contributor in their reply on pull request #170 (2026-12-22): they give 3rd Civil Chamber E. 2024/1083, K. 2025/1439, which states the rule, and E. 2017/4999, K. 2019/307, which applies it, as the direct authorities, and for the reasoning the account of modified partial invalidity in Özen, pp. 2037-2038 and 2041.
+   We have not read them; see "Their reply on pull request #170 (2026-12-22)".
 
 ## Before trusting this encoding
 
@@ -370,5 +451,6 @@ Nobody has reviewed the encoding or this review as a whole (HG1 and HG2 are not 
 The contributor's own list of what an independent practitioner review would need, kept as written except that the word "Presidential" before "Decree No. 32" is dropped (see "Corrected after the contributor's second comment", item 5): independent Turkish civil/obligations practitioner review (HG1), commercial-rate exceptions (Turkish Commercial Code Art. 8), general limitation periods (Arts. 146-147), and Decree No. 32 FX lease restrictions under Law No. 1567.
 The Commercial Code, Arts. 146-147 and Decree No. 32 are not deposited and were not checked on review.
 The contributor writes that Decree No. 32 is a Council of Ministers Decree, amended by Presidential Decree No. 85; we have not checked this on an official page.
+Their reply on pull request #170 gives the official pages (see "Their reply on pull request #170 (2026-12-22)"), which we have not read.
 
 The contributor's note on renewals, kept: renewals before `2019-01-01` were governed by the 12-month PPI (*ÜFE*) index prior to Law No. 7161 and are explicitly refused as out of scope.

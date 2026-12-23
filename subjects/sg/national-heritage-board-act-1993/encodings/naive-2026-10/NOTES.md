@@ -13,6 +13,10 @@ amendments up to and including 1 December 2021" and came into operation on
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The landowner, donor or member of the public dealing with the Heritage Board.** The rules decide whether the Board may enter or keep objects, what happens to gifts and what is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0190** in the Singapore requirement ledger: Tier 3 of the

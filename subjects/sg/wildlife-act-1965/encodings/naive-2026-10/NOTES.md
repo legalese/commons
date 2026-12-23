@@ -10,6 +10,10 @@ of 2026 (wef 1 July 2026) shown.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person who handles or encounters wild animals.** The rules decide what counts as wildlife, which acts are offences, when defence of property applies, and arrest or forfeiture. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what an

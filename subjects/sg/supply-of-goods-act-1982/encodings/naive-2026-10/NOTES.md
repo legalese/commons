@@ -13,6 +13,10 @@ Singapore from 12 November 1993 by the Application of English Law Act 1993.
 
 **Checks:** one module, one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person receiving goods by hire, barter or with work done.** The rules decide what title and quality terms they get and whether those terms are breached. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen because it matters in everyday life, not because other Acts cite it

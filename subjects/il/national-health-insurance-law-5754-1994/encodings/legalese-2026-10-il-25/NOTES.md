@@ -4,6 +4,10 @@ Version 0.1.0, 2026-10-09, run IL-25-20261008, agent enc-il-25.
 Status: draft.
 No domain expert has read this against the Hebrew (gate HG1 not sought).
 
+## Seat
+
+**The insured person who pays health insurance contributions.** The rules decide who pays their monthly contribution, at what rate, and whether they are exempt. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded, and what the Law says
 
 The Law makes every resident insured and makes the insured pay a health insurance contribution to the National Insurance Institute, which collects it as it collects National Insurance contributions (s 15(a), (b)).

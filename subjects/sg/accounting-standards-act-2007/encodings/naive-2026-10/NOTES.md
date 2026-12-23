@@ -9,6 +9,10 @@ of 2026 (in force 1 July 2026) shown.
 
 **Checks:** one case file, 61 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only how the standards committee is made up and which bodies its standards reach, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act:

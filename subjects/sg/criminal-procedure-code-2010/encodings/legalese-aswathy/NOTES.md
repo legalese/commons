@@ -2,6 +2,10 @@
 
 Row `legalese-aswathy`. Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-10-01 (section 9): 872 of 873 assertions satisfied, one left failing on purpose (F11), and no mismatch between the printed First Schedule and the 478 stored rows.
 
+## Seat
+
+**The accused person.** The rules decide whether the offence is arrestable or bailable, whether warrant or summons issues, and which court tries it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 **Scope, by the requester's instructions of 2026-10-01: the First Schedule, then the Second Schedule**, with the provisions that read them. The Schedule is "Tabular statement of offences under the Penal Code 1871", as printed in Singapore Statutes Online's PDF, current version as at 01 Oct 2026. It is a procedural cross-reference for Penal Code offences: for each Penal Code section it says whether the police may ordinarily arrest without warrant, whether a warrant or a summons ordinarily issues, whether the offence is bailable of right, the maximum punishment, and which court tries it besides the General Division of the High Court. It is **not** a list of all Singapore criminal offences, and it is **not** a statement of the elements of the offences (Explanatory Note 1 says so); the elements are in the Penal Code (`sg/penal-code-1871`).
