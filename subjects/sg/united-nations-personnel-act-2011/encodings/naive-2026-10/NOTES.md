@@ -16,6 +16,10 @@ matched to section numbers by order of appearance.
 **Checks:** one case file, `unpa-cases-offences.l4`, 56 assertions satisfied, 0
 errors, 0 warnings.
 
+## Seat
+
+**The person accused of attacking or threatening United Nations personnel.** The rules decide whether the victim and operation are protected, and whether the act or threat is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0126**: Tier 2 of the remaining Singapore Acts, ordered by

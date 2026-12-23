@@ -12,6 +12,10 @@ Act 5 of 2018 are also shown.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The examination candidate.** The rules decide which examinations are national, what late charges may be imposed, and whether claims against the Board or its officers are barred. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0209** in `subjects/sg/requirements.jsonl`: tier 3 of the remaining

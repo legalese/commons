@@ -11,6 +11,10 @@ annotated wef 1 October 2022.
 
 **Checks:** one case file, 110 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The organisation handling personal data.** The rules decide whether it may collect, use or disclose data, must delete or notify, and marketing duties. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes the duties an

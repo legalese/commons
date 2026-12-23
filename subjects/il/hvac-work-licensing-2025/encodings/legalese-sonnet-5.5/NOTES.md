@@ -7,6 +7,10 @@ Sections 1 to 9 describe the encoding as corrected on 2026-10-13 (section 11); e
 The numbers of the as-run state, before the correction, are in section 10, which the launching session wrote and which is not regenerated.
 I have added, committed and pushed nothing: the as-run state was committed by the launching session (section 10), and the correction of section 11 is a change in the working tree that I have not committed.
 
+## Seat
+
+**The refrigeration or air-conditioning worker applying for a licence.** The rules decide which work needs a licence, whether one must be granted, and what fees they pay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The subject is the Regulation of Engagement in Work on Refrigeration or Air-Conditioning Systems Law 5785-2025 (Sefer HaChukim 3349, p. 182, issue dated 14 January 2025) and the Fees Regulations made under its ss 59-60, in three vintages: the draft shown in the SimpLEX screenshot (Figure 4 of Schwartz, Bar-Siman-Tov and Gelbard 2025), the regulations as made (Kovetz HaTakanot 11951, 9 July 2025) and the regulations as amended (Kovetz HaTakanot 12383, 4 May 2026).

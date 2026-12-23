@@ -16,6 +16,10 @@ extraction; section numbers here follow the body.
 **Checks:** one module (`rfo-corporation.l4`), one case file
 (`rfo-cases-corporation.l4`), 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Redemptorist Fathers Corporation.** The rules decide who holds the office, who may seal, and whether deeds are properly executed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0245** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

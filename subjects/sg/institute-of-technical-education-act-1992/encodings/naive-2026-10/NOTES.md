@@ -12,6 +12,10 @@ amendment annotated is Act 17 of 2026 (Skills and Workforce Development Agency A
 **Checks:** one module (`itea-public.l4`), one case file (`itea-cases-public.l4`),
 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business using the Institute's symbol or dealing with the Institute.** The rules decide whether using its symbol or titles is an offence, what charges they can dispute and what returns or insurance they owe. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0175** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

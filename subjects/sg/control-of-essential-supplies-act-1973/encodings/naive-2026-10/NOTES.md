@@ -12,6 +12,10 @@ December 2021. The last amendment its Legislative History annotates is Act 15 of
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader or buyer of controlled articles.** The rules decide whether articles are controlled, when selling, buying, storing or possessing is an offence, and appeals. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0096** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

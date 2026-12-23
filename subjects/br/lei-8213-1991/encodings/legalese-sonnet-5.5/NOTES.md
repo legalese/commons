@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person insured under Brazil's General Social Security Regime, or a dependant of one, asking whether they qualify for a social security benefit (such as a retirement, disability, sickness, maternity or death benefit), how much it is, from when and for how long, and what they must do or declare.
+
 ## What this folder is
 
 It encodes the whole text of the Social Security Benefits Plans Law (Lei nº 8.213/1991, Planos de Benefícios da Previdência Social) that is deposited in `../../registers/source-bundle/`.

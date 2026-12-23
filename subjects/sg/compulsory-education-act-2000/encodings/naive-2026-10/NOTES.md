@@ -12,6 +12,10 @@ the top of the deposit is one out of step with the body; the body's numbering is
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The parent of a Singapore citizen child.** The rules decide whether the child must attend primary school and whether the parent commits an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the Act that makes primary school

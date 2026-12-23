@@ -12,6 +12,10 @@ The Ordinance is dated 23 November 1949.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Canossian Institute Corporation over property.** The rules decide who may act for the Corporation, whether deeds are validly executed, and whether their rights are affected. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0231** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

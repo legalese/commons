@@ -13,6 +13,10 @@ s 2(1), "[15/1954; S(NS) 177/59]" under s 4(1) and "[7/97]" under s 6.
 **Checks:** one module (`melbo-corporation.l4`), one case file
 (`melbo-cases-corporation.l4`), 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person buying or leasing the Methodist location board's land.** The rules decide who may act for the board, whether a deed is duly executed and whether their rights are affected. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0238** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

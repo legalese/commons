@@ -16,6 +16,10 @@ followed.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who draws, signs or holds a cheque or bill.** The rules decide whether they are liable, take free of defects, or are discharged, and when the bank answers to them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0034**: Tier 2 of the remaining Singapore Acts, ordered by

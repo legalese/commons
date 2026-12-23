@@ -9,6 +9,10 @@ of 2025).
 
 **Checks:** one case file, 38 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The public accountant or accounting firm.** The rules decide which work is reserved to them, when they may be disciplined, and whether they can recover fees. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **35 of the 527 Singapore Acts** deposited here cite it, thinly, mostly to say who

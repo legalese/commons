@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 118 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The land surveyor or surveying firm.** The rules decide who may survey, certify and recover fees, whether registration is available and when conduct is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what a

@@ -9,6 +9,10 @@ pass, no human gate.
 **Checks:** two case files, 85 assertions satisfied (35 in `pwa-cases-coverage.l4`, 50 in
 `pwa-cpf-contributions-cases.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The delivery or ride-hail platform worker.** The rules decide whether they count as platform workers, void terms, strike ballots and offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **21 of the 527 Singapore Acts** deposited here cite it, 10 to 14 times each for ss 3,

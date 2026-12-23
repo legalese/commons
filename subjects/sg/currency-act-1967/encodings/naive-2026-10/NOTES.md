@@ -11,6 +11,10 @@ version as at 1 October 2026.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person paying, being paid or handling money.** The rules decide whether money is legal tender, whether payment is valid, and whether handling or picturing it offends. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0072** in `subjects/sg/requirements.jsonl`. It sits in Tier 2 of the remaining

@@ -12,6 +12,10 @@ deposited at `../../registers/source-bundle/C2004A04633.txt`.
 **Checks:** one module (`sis-members.l4`), one case file
 (`sis-cases-members.l4`), 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The super fund member.** The rules decide who counts as their dependant, who receives the death benefit, and whether insurance cover applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0007** in `subjects/au/requirements.jsonl` (priority 1), raised

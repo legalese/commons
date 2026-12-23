@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A worker, self-employed person, survivor, child or person with a disability who contributes to or may claim from the Canada Pension Plan, asking whether and how much they must contribute, whether they qualify for a retirement pension or a disability, survivor's or children's benefit, how much, and what they must do or tell the Minister.
+
 ## What this folder is
 
 It encodes the whole text of the Canada Pension Plan Act and the Canada Pension Plan Regulations that is deposited in `../../registers/source-bundle/`: the Act and the Regulations, as two text files.

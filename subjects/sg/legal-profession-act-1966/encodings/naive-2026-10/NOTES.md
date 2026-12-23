@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** two case files, 96 assertions satisfied (lp-cases-clients.l4 52, lp-cases-admission.l4 44), 0 errors, 0 warnings.
 
+## Seat
+
+**The lawyer, would-be lawyer or unqualified person doing legal work.** The rules decide whether they may be admitted or practise, and what an unauthorised person may not do. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **36 of the 527 Singapore Acts** deposited here cite it, mostly s 2 (22). The Act is

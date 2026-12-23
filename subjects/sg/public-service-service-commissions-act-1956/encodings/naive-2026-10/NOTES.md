@@ -14,6 +14,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with a Public Service Commission.** The rules decide whether lying, influencing or disclosing is an offence, and what stays privileged. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0200** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

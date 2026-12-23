@@ -9,6 +9,10 @@ of 2026 (in force 30 September 2026) shown.
 
 **Checks:** one case file, 100 assertions satisfied, 0 errors.
 
+## Seat
+
+**The member of the public or building owner affected by civil defence powers.** The rules decide what powers may be used on them, what compensation they get, their duties, and when they offend. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. Most of the Act governs the

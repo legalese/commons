@@ -11,6 +11,10 @@ body is Act 25 of 2021 (s 8(5), wef 1 April 2022).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The plant importer, grower or landowner.** The rules decide whether they need a licence or permit, when pesticide use or notices breach, and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

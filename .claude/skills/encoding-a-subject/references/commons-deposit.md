@@ -22,10 +22,9 @@ For a `NOTES.md` and an `encoding.json` laid out as the guide asks, read `subjec
 
 ## Recording the check
 
-`NOTES.md` carries the output of `check.sh`, main columns included, and the `l4 --version` line of the main release it compared with.
-Put the same result in the `checks` field of `encoding.json`, and the release name `check.sh` printed, such as `l4-ide-build-119`, in its `target` field.
-If you copy `check.sh` into the encoding's folder, copy `fetch-main-l4.sh` beside it.
-Nothing in Commons re-runs your tests after you push, so those numbers are a record of one run: say which `l4` produced them.
+`NOTES.md` carries the output of [`check.sh`](../check.sh).
+Put the same result in the `checks` field of `encoding.json`, and the release you checked with, such as `l4-ide-build-121`, in its `target` field.
+A pull request runs `check.sh` again on each encoding it changes. Nothing re-runs your tests after the merge, so those numbers are a record of one run.
 
 ## The commands
 
@@ -38,23 +37,33 @@ These go in the same commit as the encoding:
 - for a new subject, its row in `subjects/README.md` and its attribution in `NOTICE`;
 - if the encoding closes an entry in a requirement ledger, that ledger ([guide, section 7](../../../../ENCODING-GUIDE.md#7-the-requirement-ledgers-and-running-scenarios)): remove the `# ` from the ledger line below.
 
-Members of the `legalese` GitHub organisation commit straight to `main`:
+Turn on the commit hook once in each clone, with `git config core.hooksPath .githooks`. It refuses scripts in `subjects/`.
+
+`main` takes changes only through a pull request.
+Change only `subjects/` and `NOTICE` in it, or it is closed automatically; for anything else, file an issue.
+
+Members of the `legalese` GitHub organisation push a branch:
 
 ```bash
 git -C <commons> switch main && git -C <commons> pull --ff-only
+git -C <commons> switch -c <jurisdiction>-<slug>
 git -C <commons> add subjects/<jurisdiction>/<slug> subjects/README.md NOTICE
 # git -C <commons> add subjects/<jurisdiction>/requirements.jsonl
 git -C <commons> commit -m "<jurisdiction>/<slug>: <what this encodes, in a line>"
-git -C <commons> push origin main
+git -C <commons> push -u origin HEAD
+(cd <commons> && gh pr create --base main \
+  --title "<jurisdiction>/<slug>: <what this encodes, in a line>" \
+  --body "<the l4 build you checked with, and what you did not cover>")
 ```
 
-Everyone else is welcome through a fork and a pull request.
+Everyone else is welcome through a fork.
 Keep `.claude` in the sparse checkout: this skill lives there.
 
 ```bash
 gh repo fork legalese/commons --clone -- --filter=blob:none --sparse
 cd commons
-git sparse-checkout add .claude docs subjects/<jurisdiction>/<slug>
+git sparse-checkout add .claude .githooks docs subjects/<jurisdiction>/<slug>
+git config core.hooksPath .githooks
 git switch -c <jurisdiction>-<slug>
 # write your files, then:
 git add subjects/<jurisdiction>/<slug> subjects/README.md NOTICE

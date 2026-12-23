@@ -10,6 +10,10 @@ of 2021, with effect from 1 April 2022 (s 5(2), (3)).
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person with a claim against a ship or aircraft.** The rules decide whether the court has jurisdiction and whether they may proceed against the vessel or owner. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes the decisions a

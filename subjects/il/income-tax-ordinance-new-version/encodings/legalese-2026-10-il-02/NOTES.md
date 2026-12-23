@@ -6,6 +6,10 @@ No domain expert has read this against the source; HG1 has not been sought.
 No independent test pass was run (the run was instructed to work alone, without sub-agents); see section 8.
 (0.2.0, 02-W1: true of the encoding run, stale since. An independent test pass was run after deposit by fid-il-02, commit 240a478: `DECIDED-ANSWERS.md`, `tests-independent.l4`, `INDEPENDENT-FINDINGS.md`. Its V-4 is repaired in 0.2.0 and its E-4 is recorded as fork F19; from 0.3.0, with F19 ruled, all 103 of its assertions hold.)
 
+## Seat
+
+**The married taxpayer or their spouse.** The rules decide whether their incomes may be taxed separately, where each income goes, and which credit points follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.4.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-47)
 
 Agent shrug-il-47 (the session of IL-15 and IL-38; one Claude session, Opus 5.5), 2026-10-08 UTC, under the lead's SHRUG-2 brief and the repair brief with its addendum.

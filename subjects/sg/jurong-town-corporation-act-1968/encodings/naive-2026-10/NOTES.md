@@ -10,6 +10,10 @@ amending Act annotated in it is 27/2019.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with or working for Jurong Town Corporation.** The rules decide whether an offence is committed, whether liability for goods is excluded and whether officers are protected. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act,

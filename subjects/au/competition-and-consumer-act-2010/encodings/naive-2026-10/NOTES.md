@@ -14,6 +14,10 @@ fetched, so amendments from that date may be missing.
 **Checks:** one module (`cca-acl-mergers.l4`), one case file
 (`cca-cases-acl-mergers.l4`), 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The consumer.** The rules decide whether consumer guarantees apply, what remedies they have for faulty goods, and whether a contract term is void. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0018** in `subjects/au/requirements.jsonl` (priority 1), raised

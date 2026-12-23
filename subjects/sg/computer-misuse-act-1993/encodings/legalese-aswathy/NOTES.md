@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The person accused of a computer offence.** The rules decide whether their conduct is reached, whether the offence is made out, and the maximum punishment. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act, ss 1–20 and both Schedules**, as printed by SSO, "Current version as at 07 Oct 2026". That is the 2020 Revised Edition, amended by Act 16 of 2023 (in force 8 February 2024) and Act 21 of 2025 (in force 30 December 2025).

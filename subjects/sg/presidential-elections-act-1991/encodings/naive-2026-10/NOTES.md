@@ -11,6 +11,10 @@ and S 612/2023 shown. The deposit's metadata calls it "Current version as at 01 
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors.
 
+## Seat
+
+**The presidential election candidate.** The rules decide whether they get a certificate, nomination, deposit forfeiture, spending limits and disqualification. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

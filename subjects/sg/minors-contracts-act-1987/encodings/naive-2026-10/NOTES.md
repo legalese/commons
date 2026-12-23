@@ -12,6 +12,10 @@ what that amendment changed.
 
 **Checks:** one case file, 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who contracted with a minor or guaranteed the minor's contract.** The rules decide whether the guarantor is still bound and whether property can be ordered returned. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for **everyday-life relevance** (Tier 1), not by citation count: it decides

@@ -13,6 +13,10 @@ is one line out of step with the body; the body's numbering is followed.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The spouse or child seeking maintenance from a deceased person's estate.** The rules decide whether they are a dependant, apply in time, and how much may be ordered and for how long. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1 of the remaining Acts), not by

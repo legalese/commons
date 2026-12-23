@@ -11,6 +11,10 @@ Act 7 of 2022 (wef 26 May 2022) and Act 23 of 2019 (wef 10 June 2022, s 52).
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The plant breeder, nursery or grower.** The rules decide whether a variety is protected, what infringes, exceptions and available remedies. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0084**: Tier 2 of the remaining Singapore Acts, ordered by

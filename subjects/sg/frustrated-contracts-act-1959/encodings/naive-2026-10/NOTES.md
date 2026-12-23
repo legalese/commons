@@ -11,6 +11,10 @@ latest amending Act in its legislative history is Act 7 of 1997 (in force 1 Octo
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to a contract that has become impossible to perform.** The rules decide what money or benefit can be recovered or kept, and how much the court may award. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for its **everyday-life relevance**. When a wedding venue closes, a

@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 65 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The public officer or pensioner.** The rules decide whether the officer is covered, may get and keep a pension, and creditor claims. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **29 of the 527 Singapore Acts** deposited here cite it. This row covers nearly the whole

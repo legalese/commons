@@ -9,6 +9,10 @@ of 2021 (in force 1 April 2022) shown.
 
 **Checks:** one case file, 98 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The commodity broker, adviser, pool operator or spot trader.** The rules decide whether they need a licence, when acting is an offence, and what they must do before taking clients. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes the parts a

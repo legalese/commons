@@ -5,6 +5,10 @@ website. HDB can change any condition or figure here by announcement, without a
 Bill or gazetted instrument. The pages carry no revision date, so every figure
 is "as published on 12 October 2026" unless a page gives its own date.
 
+## Seat
+
+**The person applying to buy an HDB flat.** The rules decide whether they qualify for a scheme or grant, and when the minimum occupation period ends. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Method
 
 **Naive and as published.** One pass from the pages listed below, in the style

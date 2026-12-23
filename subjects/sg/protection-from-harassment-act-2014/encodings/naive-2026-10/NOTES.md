@@ -13,6 +13,10 @@ from 29 June 2026, which added "humiliation" to the harm formula in ss 3, 4 and
 assertions satisfied, 0 errors, 0 warnings. **One of those assertions records a
 disagreement with the Act's own Illustration**; see finding 4.
 
+## Seat
+
+**The person accused of harassment.** The rules decide whether an offence or tort is made out, defences, penalties and protection orders. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Scope
 
 The Act is about 172,000 characters. This encodes:

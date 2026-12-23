@@ -13,6 +13,10 @@ out of step with the body; the body's numbering (ss 1 to 8) is followed.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person displaying a foreign flag or emblem.** The rules decide whether the display is banned, excepted or exempt, and whether police may arrest or search. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0131** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

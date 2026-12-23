@@ -11,6 +11,10 @@ amendment annotated is to s 17, "[Act 25 of 2021 wef 01/04/2022]".
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The Sikh who registers, votes or stands for the Gurdwara Board.** The rules decide whether they may be on the register, vote, stand or stay in office, and when Board decisions pass. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0145**: Tier 2 of the remaining Singapore Acts, ordered

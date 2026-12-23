@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** two case files, 61 assertions satisfied (26 in `cpa-cases-uses.l4`, 35 in `cpa-cases-ownership.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The person who creates or uses a copyright work.** The rules decide who owns it, whether contracts exclude a use, and whether copying is permitted. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes duration and the

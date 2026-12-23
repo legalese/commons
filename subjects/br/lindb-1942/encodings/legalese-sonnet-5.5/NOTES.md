@@ -3,6 +3,10 @@
 Status: draft, 2026-10-21. `not_reviewed`: no domain expert has read this encoding against the statute.
 Method: a single Sonnet 5.5 agent working alone from `BRIEF.md`, with no other encoding of this law consulted.
 
+## Seat
+
+**The person who has a time limit to meet under Brazilian law, or whose case turns on which country's law applies.** The rules decide when an enactment starts to bind, how periods are counted and which law applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Read this first
 
 - **Target: `unstable`.** The encoding uses `@lang en`, `REFUSE`, `#ASSERT REFUSED ... BECAUSE` and `YMD`, which a `main` build does not read, so `check.sh` was run with `L4_TARGET=unstable` and its main step was skipped. Nothing here claims to read on `main`.

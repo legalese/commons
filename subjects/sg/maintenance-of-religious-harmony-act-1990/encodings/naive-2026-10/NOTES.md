@@ -13,6 +13,10 @@ Harmony established by the Maintenance of Racial Harmony Act 2025.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The religious group, its officer or a religious speaker.** The rules decide whether donations must be reported, who may serve, and whether speech is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0056** in `subjects/sg/requirements.jsonl`: Tier 2 of the

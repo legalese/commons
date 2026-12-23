@@ -5,6 +5,10 @@ No domain expert has read this against the source.
 This row is a targeted record of cross-references and one waiting period, not an encoding of the Law.
 Every claim below was checked against the deposited text or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+**The foreign resident charged with an offence whose vehicle was seized.** The rules decide which provisions the seizure and related sections point to, including references that are defective. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. Source
 
 The working text is the Hebrew Wikisource consolidation of the Entry into Israel Law, revision 3037272, last edited 2026-07-31T08:30:21Z, deposited at `../../registers/source-bundle/entry-into-israel-law-5712-1952.he.wiki.txt`.

@@ -9,6 +9,10 @@ shown (including the 4 July 2025 change to seller's duty).
 
 **Checks:** two case files, 73 assertions satisfied (35 at first encoding; 11 added on 11 Oct 2026 for REQ-0008; 27 for REQ-0009 in `sda-absd-spouses-cases.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The buyer, seller or tenant who must pay stamp duty.** The rules decide their buyer's profile, what duty applies to property, shares or leases, and whether spouses get remission. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes First Schedule

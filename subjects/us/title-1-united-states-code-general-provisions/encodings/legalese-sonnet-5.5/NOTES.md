@@ -37,6 +37,10 @@ The target is not changed here.
 Nothing here is verified against the official text.
 Every `-- src:N | ...` line in the modules is a verbatim slice of line N of that file, and `srcrefs.py check --strict` checks it (result in section 5).
 
+## Seat
+
+**The person who needs to know what the words of an Act of Congress cover.** The rules decide how words and provisions of federal Acts are read; the text has no time-counting rules. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 ### The finding that shapes the row

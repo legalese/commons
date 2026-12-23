@@ -11,6 +11,10 @@ body is [44/96] (s 7(3A), (4)).
 
 **Checks:** one case file, 41 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The consumer or contracting party facing an exemption clause.** The rules decide whether the Act reaches the clause and whether it can be relied on against them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the controls

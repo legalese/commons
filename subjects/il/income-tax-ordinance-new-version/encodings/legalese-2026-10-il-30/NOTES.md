@@ -5,6 +5,10 @@ This file is what a reviewer reads first.
 It was written after the modules and their tests were green, and every number in it is copied from the `check.sh` output in section 6 or from a test named here.
 Claims about the sources cite the source line in the deposited file; a line number with no file name is a line of the Ordinance file, and the Order and RE Tax Law files are named where they are meant.
 
+## Seat
+
+**The individual taxpayer.** The rules decide the special tax rates on particular income and gains, and how amounts are rounded. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 Encoded, in L4, from the Hebrew text:

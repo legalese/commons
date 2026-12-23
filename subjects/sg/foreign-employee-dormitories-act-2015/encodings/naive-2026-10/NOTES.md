@@ -14,6 +14,10 @@ definitions of "foreigner" (wef 31/12/2024) and "permanent resident of Singapore
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The operator of a foreign worker dormitory.** The rules decide whether a licence is needed, how it is renewed or suspended, and what offences and orders apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it governs the large dormitories where

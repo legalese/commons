@@ -12,6 +12,10 @@ force 1 October 1997, per the Legislative History).
 
 **Checks:** one case file, 42 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person buying from, leasing from or lending to the Masonic corporation.** The rules decide whether the corporation may make the dealing, and whether its deed and receipt are good. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0232** in `subjects/sg/requirements.jsonl`: Tier 4 of the remaining

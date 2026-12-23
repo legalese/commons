@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021 and came into operation on
 
 **Checks:** one case file, 30 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person contracting with or for a body corporate.** The rules decide whether the contract, variation or discharge is effective and who is bound. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0116**: Tier 2 of the remaining Singapore Acts, ordered by

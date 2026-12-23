@@ -10,6 +10,10 @@ The latest amendment annotated is Act 9 of 2025 (in force 15/09/2026).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person in Singapore asserting constitutional rights or citizenship.** The rules decide their rights on arrest and trial, against discrimination, to stand for Parliament, and citizenship. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore, not by

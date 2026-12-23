@@ -10,6 +10,10 @@ amendments by Act 18 of 2023 (in force 15 October 2024) to ss 4(2), 4(3), 22 and
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors.
 
+## Seat
+
+**The executor or administrator of a deceased person's estate.** The rules decide who may take a grant, oaths, security, small estates and payment of debts. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes the rules with

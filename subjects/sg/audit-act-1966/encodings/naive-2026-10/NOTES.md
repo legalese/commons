@@ -14,6 +14,10 @@ November 2017). The source metadata records the version as current at 1 October 
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business audited by the Auditor-General.** The rules decide whether they are audited, what fee they pay, what they must answer, and whether answers can be used against them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0159** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

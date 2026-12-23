@@ -15,6 +15,10 @@ number or compilation date. Its compilation table ends with the Electoral Amendm
 **Checks:** one module (`ea-voting.l4`), one case file (`ea-cases-voting.l4`),
 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The State elector.** The rules decide whether they may enrol and vote, whether they must vote, and what happens if they do not. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0013** (priority 1), raised **3 times** by the Western

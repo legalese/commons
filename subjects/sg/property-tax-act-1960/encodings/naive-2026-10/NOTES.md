@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** two case files, 74 assertions satisfied, 0 errors, 0 warnings. 37 date from the first encoding; on 11 Oct 2026, 22 were added for REQ-0010 and 15 for REQ-0264, all in `ptx-owner-occupier-cases.l4`.
 
+## Seat
+
+**The property owner.** The rules cover exemptions, owner-occupier rates, continuing liability after sale, objections and refunds. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **36 of the 527 Singapore Acts** deposited here cite it, 24 of them for s 10 (the

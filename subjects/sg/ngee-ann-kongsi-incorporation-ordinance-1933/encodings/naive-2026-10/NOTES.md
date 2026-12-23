@@ -12,6 +12,10 @@ the latest amendment annotated in the body is Act 25 of 2021 wef 01/04/2022
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The applicant or member of Ngee Ann Kongsi.** The rules decide whether they are eligible to join or hold office, how meetings are called and when land dealings need approval. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0240** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

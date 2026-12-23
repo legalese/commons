@@ -16,6 +16,10 @@ compared as a single ordered number (`yyyymmdd`). That is enough here, because
 every rule in s 6(2) is about *calendar components* rather than elapsed time —
 but it would not be enough for an Act that counted days.
 
+## Seat
+
+**The older Singapore citizen receiving or claiming Silver Support.** The rules decide whether they are eligible, what can be recovered, and related offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## The one thing to know before using this
 
 **This Act decides almost nothing about who gets Silver Support.** s 6(1) has

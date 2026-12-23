@@ -13,6 +13,10 @@ Co-location) Act 2026). Section 77 is annotated as repealed by Act 3 of 2021 wef
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The landowner or occupier near the railway, or station user.** The rules decide when entry needs notice, when land acquisition can be required, and what conduct is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0093** in `subjects/sg/requirements.jsonl`: Tier 2 of

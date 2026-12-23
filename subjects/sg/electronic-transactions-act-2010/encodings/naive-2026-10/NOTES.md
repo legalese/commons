@@ -10,6 +10,10 @@ Schedule).
 
 **Checks:** three case files, 273 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person signing or contracting electronically.** The rules decide whether electronic signatures, records and contracts count, and whether a mistaken entry can be withdrawn. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 **33 of the 527 Singapore Acts** deposited in this repository cite it. It decides

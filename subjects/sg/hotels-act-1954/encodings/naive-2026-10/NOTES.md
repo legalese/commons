@@ -13,6 +13,10 @@ deposit is out of step by one with the body; the body's numbers are used through
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who runs a hotel or lets short stays.** The rules decide whether premises are a hotel, whether registration and licence are granted or cancelled, and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0061**: Tier 2 of the remaining Singapore Acts, ordered by

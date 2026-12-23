@@ -15,6 +15,10 @@ legislative history. SSO's metadata calls it the "Current version as at 01 Oct 2
 **Checks:** two modules, two case files, 102 assertions satisfied (50 in `cll-cases-careshield.l4`, 52 in
 `cll-assessment-cases.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The person insured under CareShield Life or their caregiver.** The rules decide whether they are covered, whether they are severely disabled, and whether they get the insured sum. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: CareShield Life is the compulsory

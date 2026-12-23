@@ -13,6 +13,10 @@ annotations is Act 47 of 2017 (Travel Agents (Amendment) Act 2017, commenced
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The travel agent.** The rules decide whether they need a licence, what penalties and suspensions apply, whom to tell, and when to appeal. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**, not its citation count. Anyone in

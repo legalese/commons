@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from and transcribes the four formulas the PDF prints as images.
 
+## Seat
+
+**The working parent of a child.** The rules decide what paid leave and Government payments they get, and what the employer may claim back. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1–4 and the First and Second Schedules), as printed by SSO, "Current version as at 07 Oct 2026". That is the 2020 Revised Edition, amended up to Act 46 of 2024, which came into force on 1 April 2025.

@@ -10,6 +10,10 @@ retrieval record says "Current version as at 01 Oct 2026". No amendment is annot
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only how much the Government may spend under each head, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0222** in `subjects/sg/requirements.jsonl`: tier 3 of the remaining

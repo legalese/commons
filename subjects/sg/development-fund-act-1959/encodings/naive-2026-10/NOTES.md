@@ -17,6 +17,10 @@ second and third readings were on 15 October 2025 and commencement was 5 Decembe
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only how the Government may spend and transfer the money in the Fund, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0166** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

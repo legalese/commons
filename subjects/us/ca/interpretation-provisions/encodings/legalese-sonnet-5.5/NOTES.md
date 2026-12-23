@@ -24,6 +24,10 @@ The terms of the source are in `SOURCE-LICENSE.md`.
 "Findings" are numbered.
 "What `check.sh` prints" and "What to do before relying on this encoding" close the file.
 
+## Seat
+
+**The person who has a time limit to meet under California law, or needs to know when it takes effect.** The rules decide how to count time, when statutes take effect, which days are holidays, and what repeal does. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 **Scope.**

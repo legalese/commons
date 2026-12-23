@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The person who measures, or is given a measurement, in some unit.** The rules decide whether a unit has legal force, how it converts and whether past acts can be challenged. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act, ss 1–7 and the First to Fourth Schedules**, as printed by SSO, current version as at 07 Oct 2026, text identical to 05 Oct 2026 (2020 Revised Edition; the 1985 edition's Schedules A–D renumbered).

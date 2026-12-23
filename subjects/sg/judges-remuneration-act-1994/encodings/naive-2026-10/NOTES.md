@@ -15,6 +15,10 @@ October 2026.
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The judge or the judge's dependants.** The rules decide what salary and allowances accrue, whether a gratuity may be granted and whether creditors can reach it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0180** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

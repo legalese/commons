@@ -14,6 +14,10 @@ ss 18 to 22 repealed, exemption s 23, regulations s 24, Turf Club trust s 25).
 
 **Checks:** one module, one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The punter or racegoer.** The rules decide what dividend is paid out, and when a turf club may charge admission or an officer remove them. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0147**: Tier 2 of the remaining Singapore Acts, ordered by

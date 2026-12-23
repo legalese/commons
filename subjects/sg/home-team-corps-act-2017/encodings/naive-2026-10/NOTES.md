@@ -12,6 +12,10 @@ resident".
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The cadet or officer in a uniformed cadet corps.** The rules decide whether they are eligible or a member, how they are disciplined or dismissed, and possible compensation. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0134**: Tier 2 of the remaining Singapore Acts, ordered by

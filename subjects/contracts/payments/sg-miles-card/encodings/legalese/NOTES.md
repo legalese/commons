@@ -1,3 +1,7 @@
+## Seat
+
+**The cardholder.** The rules decide how many points or miles a purchase earns on each card, and on what conditions. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Filing note: why one leaf holds eight issuers' instruments
 
 This encoding was produced in `legalese/l4-ide` (the L4 tooling monorepo), at

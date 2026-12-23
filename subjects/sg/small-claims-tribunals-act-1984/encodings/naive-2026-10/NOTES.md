@@ -10,6 +10,10 @@ in force from 1 October 2025.
 **Checks:** `l4 run scta-cases.l4` — 116 assertions satisfied, 0 errors,
 0 warnings.
 
+## Seat
+
+**The person bringing or facing a small claim.** The rules decide whether the tribunal can hear the claim, whether other courts are barred, and what orders are available. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Scope
 
 - **ss 2, 5 to 10 and the Schedule** — what the tribunal can hear, the two money

@@ -10,6 +10,10 @@ definitions, Part 3 and all of Parts 3A and 3B.
 
 **Checks:** one case file, 121 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who smokes, vapes or sells tobacco.** The rules decide their age status, which supplies, possession or imports are offences, and when prison is mandatory. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

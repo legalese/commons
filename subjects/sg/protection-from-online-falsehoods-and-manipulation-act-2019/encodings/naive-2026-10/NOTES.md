@@ -12,6 +12,10 @@ The latest amendment annotated in the body is [40/2019]. Deposited at
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person who posts or shares online statements.** The rules decide whether an offence is committed, directions to correct or stop, and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone in Singapore who posts, forwards or

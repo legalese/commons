@@ -16,6 +16,10 @@ and two case files (`ssa-cases-payments.l4`, 49 assertions; `ssa-cases-payments-
 14 assertions): 63 assertions satisfied, 0 errors, 0 warnings in every file, with the stable
 `l4` of VS Code extension 1.6.98 (2026-10-24).
 
+## Seat
+
+**The person claiming a social security payment.** The rules decide whether they qualify for the age pension, disability support, a seniors card or jobseeker payment. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0005** in `subjects/au/requirements.jsonl` (priority 1). The

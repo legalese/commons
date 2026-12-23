@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** two case files, 92 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The doctor or person treating patients.** The rules decide whether they may practise and recover fees, and what a disciplinary tribunal may order against them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **48 of the 527 Singapore Acts** deposited here name it, mostly without citing a

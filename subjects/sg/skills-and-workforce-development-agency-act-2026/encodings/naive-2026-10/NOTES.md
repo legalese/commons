@@ -11,6 +11,10 @@ leaves commencement to a Gazette notification whose date the deposit does not gi
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trainee or training provider in a funded training course.** The rules decide whether a funding arrangement is abusive, when offences are committed, when refunds are directed, and how to appeal. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0218** in `subjects/sg/requirements.jsonl`. That is Tier 3 of the

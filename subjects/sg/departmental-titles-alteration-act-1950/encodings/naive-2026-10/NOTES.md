@@ -13,6 +13,10 @@ deposit on its pages 7 and 8, so those entries were matched by order of appearan
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person reading an old office title in a law or document.** The rules decide which current office an old title now means. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0262** in `subjects/sg/requirements.jsonl`: Tier 4 of the

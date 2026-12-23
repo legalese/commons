@@ -2,6 +2,10 @@
 
 Free prose for humans. **No script reads this file.**
 
+## Seat
+
+**The person claiming British citizenship by birth or adoption.** The rules decide whether they are a British citizen or are entitled to be registered as one. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Where this row came from
 
 Deposited on 2026-09-23 from `legalese/l4-ide`, byte-identical to `jl4/examples/legal/bna/` at l4-ide `7df7a3ca6`.

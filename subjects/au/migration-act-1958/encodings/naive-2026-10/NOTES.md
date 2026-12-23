@@ -11,6 +11,10 @@ Act No. 75, 2025"; register id C2026C00232), as deposited at
 **Checks:** one module (`mig-visas.l4`) and one case file (`mig-cases-visas.l4`),
 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The visa applicant or visa holder.** The rules decide whether they are lawfully present, which visa they hold or may get, and whether their relationship qualifies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **Requirement REQ-0020** in `subjects/au/requirements.jsonl`: priority 1, raised 3

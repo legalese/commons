@@ -9,6 +9,10 @@ of 2022 (in force 1 November 2024) shown.
 
 **Checks:** one case file, 102 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The landowner or contractor whose works or activity affect a public street.** The rules decide whether approval is needed, when they offend, and when they can require the land be acquired. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. This row takes what a

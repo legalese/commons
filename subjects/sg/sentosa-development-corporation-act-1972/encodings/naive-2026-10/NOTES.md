@@ -12,6 +12,10 @@ touching s 2 and s 6. The deposit's metadata gives it as the current version as 
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The Sentosa property owner or boat user.** The rules cover works and navigation offences, maintenance contributions, charges, sale and discharge. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0204** in `subjects/sg/requirements.jsonl`: Tier 3 of the

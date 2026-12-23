@@ -5,6 +5,10 @@ Encoded in L4 by one agent, `enc-vn-10`, in one session (run `VN-10-20261006`, 2
 Status: **draft**.
 No domain expert has read it against the source; HG1 has not been sought.
 
+## Seat
+
+**The motor vehicle owner who must hold compulsory liability insurance.** The rules decide what premium they pay, what cover and limits apply, and what compensation and advances follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Build and run
 
 Run on 2026-10-06 with `~/.local/bin/l4`, `JL4_LIBRARY_PATH` unset.

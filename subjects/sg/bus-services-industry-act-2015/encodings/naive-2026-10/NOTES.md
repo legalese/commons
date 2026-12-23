@@ -9,6 +9,10 @@ of 2025 (in force 23 September 2026) shown. Deposit: `../../registers/source-bun
 
 **Checks:** one case file, 116 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who operates or invests in a bus service.** The rules decide whether operating is an offence, when share approval is needed, and what conduct on buses offends. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes the rules an

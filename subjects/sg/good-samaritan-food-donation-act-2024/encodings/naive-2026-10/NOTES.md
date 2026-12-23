@@ -11,6 +11,10 @@ The deposit does not give the date on which the Act, or s 4, came into operation
 
 **Checks:** one case file, 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business donating food.** The rules decide whether they are a food donor and whether the law protects them from liability for harm. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance: anyone who gives surplus food to a food bank,

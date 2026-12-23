@@ -11,6 +11,10 @@ annotated is Act 15 of 2025 (wef 1 July 2025).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The buyer of a new private home from a developer.** The rules decide whether the developer needs a licence, whether their money is protected, and what developers must publish. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone who buys a new private home from

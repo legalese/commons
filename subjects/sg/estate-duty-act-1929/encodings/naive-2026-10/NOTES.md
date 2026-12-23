@@ -9,6 +9,10 @@ of 2025 (in force 9 March 2025) shown.
 
 **Checks:** one case file, 97 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The executor of an old estate.** The rules decide whether duty applies, which property and reliefs count, and what late penalties and waivers arise. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes the

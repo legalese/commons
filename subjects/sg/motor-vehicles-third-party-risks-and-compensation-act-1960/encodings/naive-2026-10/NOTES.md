@@ -12,6 +12,10 @@ pass, no human gate. Observations below, not checked findings.
 **Checks:** `l4 run mv-cases.l4` and `l4 run mv-third-parties-cases.l4` — 82
 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The driver or owner of a motor vehicle.** The rules decide whether use is lawfully insured, when they are disqualified and what injured third parties can recover. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 **ss 2 to 16.** `mv-act.l4` is the spine: it is unlawful to use a vehicle

@@ -4,6 +4,10 @@ Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+None: the row records printed facts and asks no question from a seat.
+
 ## 1. Scope
 
 This row is not an encoding of the Companies Law, 5759-1999, and not an encoding of the Companies (Fees) Regulations, 5761-2001, or of the Companies (Motion for Compromise or Arrangement) Regulations, 5762-2002.

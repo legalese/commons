@@ -12,6 +12,10 @@ force 1 July 2026).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person challenging or suing a statutory board.** The rules decide whether the Attorney-General may represent the board against them and whether a fee may be charged. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0158** in `subjects/sg/requirements.jsonl`: tier 3 of the

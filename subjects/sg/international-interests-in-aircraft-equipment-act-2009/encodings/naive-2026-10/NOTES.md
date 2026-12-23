@@ -11,6 +11,10 @@ December 2021". The latest amendment annotated in the body is 40/2019 (s 5).
 
 **Checks:** one module, one case file, 59 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The creditor or debtor with an interest in an aircraft or engine.** The rules decide whether their interest is protected, who has priority, and what the creditor may do on default. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0104**: Tier 2 of the remaining Singapore Acts, ordered by

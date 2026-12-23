@@ -13,6 +13,10 @@ body (it numbers "Short title" as 2); this row follows the body.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of a radioactive or nuclear material offence.** The rules decide whether their conduct, threat or attempt is an offence, what punishment follows, and where it is tried. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0122** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

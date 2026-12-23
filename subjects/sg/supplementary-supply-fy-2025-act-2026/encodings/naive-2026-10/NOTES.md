@@ -10,6 +10,10 @@ test pass, no human gate. NOT for public use.
 
 **Checks:** one case file, 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only how much more the Government may spend under each head, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **Requirement REQ-0221** in `subjects/sg/requirements.jsonl`: Tier 3 of the

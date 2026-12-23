@@ -4,6 +4,10 @@ Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+For part one, a widow who has remarried and whose husband's income is tested against a twelfth of the amount in item 1 of Schedule B (regulation 2 of the survivors-pension regulations); for part two, a person entitled to a nursing benefit who asks to receive it in cash (regulation 1(א) of the care regulations). The row asks no question from the seat because it records references.
+
 ## 1. Scope
 
 This row is not an encoding of the National Insurance Law [Consolidated Version], 5755-1995, and not an encoding of any regulation made under it.

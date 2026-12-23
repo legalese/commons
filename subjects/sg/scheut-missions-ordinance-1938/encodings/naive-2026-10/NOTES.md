@@ -17,6 +17,10 @@ followed.
 (`smo-cases-corporation.l4`), 50 assertions satisfied, 0 errors, 0 warnings. One
 deliberate mutation (the Municipal Commissioners' total changed by 0.1 m2) was caught.
 
+## Seat
+
+**The person dealing with the Scheut Missions Corporation.** The rules decide who is qualified, what land it holds, and whether deeds are properly sealed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0249** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

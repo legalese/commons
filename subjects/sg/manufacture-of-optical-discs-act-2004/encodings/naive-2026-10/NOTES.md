@@ -12,6 +12,10 @@ s 20. The deposit's metadata records it as the current version as at 1 October 2
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The optical disc manufacturer.** The rules decide whether a licence or code is needed, when it may be suspended and what offences and forfeiture follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0085**: Tier 2 of the remaining Singapore Acts, ordered by

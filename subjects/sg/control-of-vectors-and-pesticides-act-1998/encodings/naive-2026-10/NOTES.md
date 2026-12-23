@@ -10,6 +10,10 @@ pass, no human gate.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors.
 
+## Seat
+
+**The householder, landowner, pesticide seller or pest control operator.** The rules decide whether products or work need registration, when conditions or acts offend, and when appeals suspend decisions. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what a

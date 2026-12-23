@@ -13,6 +13,10 @@ against s 22(1).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The land owner who has fallen into arrears of land revenue.** The rules decide whether their land can be sold, how the sale can be stopped or annulled, and what the buyer takes. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0152** in `subjects/sg/requirements.jsonl`: tier 2 of the

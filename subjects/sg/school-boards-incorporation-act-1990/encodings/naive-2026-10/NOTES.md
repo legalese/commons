@@ -12,6 +12,10 @@ Revised Editions only. No amending Act is annotated.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of a school's governing board.** The rules cover board establishment and powers, seal, governors' liability, discontinuance and takeover. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0202** in `subjects/sg/requirements.jsonl`: Tier 3 of the

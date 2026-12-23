@@ -12,6 +12,10 @@ the body is Act 25 of 2021 (wef 01/04/2022), on ss 5–8, 10, 12 and 16–19.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who publishes or is the subject of a defamatory statement.** The rules decide whether special damage must be proved, which defences apply, and whether an offer of amends works. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone in Singapore who speaks, posts,

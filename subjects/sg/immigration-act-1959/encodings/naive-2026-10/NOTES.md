@@ -9,6 +9,10 @@ of 2023, Act 5 of 2025 and Act 16 of 2026).
 
 **Checks:** three case files, 190 assertions satisfied, 0 errors, 0 warnings (90 + 59 + 41).
 
+## Seat
+
+**The non-citizen entering or staying in Singapore.** The rules decide whether they may enter or stay, which offences and caning apply, and how status is lost. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **48 of the 527 Singapore Acts** deposited here cite it, mostly for s 2

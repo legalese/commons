@@ -12,6 +12,10 @@ of the deposit is one row out of step with the body; the body's numbering is fol
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The company applying for or holding a tax incentive.** The rules decide whether approval can be given, how long relief and rates run, and when benefits are clawed back. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is **REQ-0078** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

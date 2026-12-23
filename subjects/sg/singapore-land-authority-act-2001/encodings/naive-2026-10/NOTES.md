@@ -13,6 +13,10 @@ s 18 investment, s 19 grants, s 20 borrowing, s 20A shares, s 21 financial year.
 
 **Checks:** one case file, 104 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person required to give the Singapore Land Authority land information.** The rules decide when ignoring a request is an offence, what State land is, and what officers may enforce. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act

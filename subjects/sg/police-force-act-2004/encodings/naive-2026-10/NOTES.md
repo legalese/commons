@@ -10,6 +10,10 @@ the provisions differently from the body; the encoding follows the body.
 
 **Checks:** two case files, 135 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the public dealing with police.** The rules cover police stop, arrest, search, freezing and property powers, offences and injury claims. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **64 of the 527 Singapore Acts** deposited here cite it; the most cited section

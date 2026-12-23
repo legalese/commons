@@ -16,6 +16,10 @@ former authority throughout, is annotated section by section. Deposited at
 **Checks:** one case file, 60 assertions satisfied, 0 errors, 0 warnings
 (`l4 run bata-cases-approvals.l4`).
 
+## Seat
+
+**The person who possesses, produces, imports or transfers a biological agent or toxin.** The rules decide whether they need an approval or permit, and whether possession, production or transfer is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0086** in `../../../requirements.jsonl`: tier 2 of the remaining

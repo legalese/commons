@@ -11,6 +11,10 @@ identity is s 39, composition s 44).
 
 **Checks:** one case file, 92 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The rapid transit passenger.** The rules cover security searches, things left behind, endangering and damage offences, and compensation. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. Most of the Act is the

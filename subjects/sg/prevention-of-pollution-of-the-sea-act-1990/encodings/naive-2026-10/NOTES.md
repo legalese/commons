@@ -13,6 +13,10 @@ Pollution of the Sea (Amendment) Act 2017, in force 8 September 2017).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The ship's master, owner or agent.** The rules decide whether a discharge is an offence or excused, reporting duties, and removal costs. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0110**: tier 2 of the remaining Singapore Acts, ordered by

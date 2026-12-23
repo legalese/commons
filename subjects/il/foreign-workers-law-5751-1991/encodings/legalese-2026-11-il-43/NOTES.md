@@ -4,6 +4,10 @@ Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+The employer to whom s 1יג applies; for s 1יג(ד), an individual who has reached the retirement age and applies for a permit to employ a foreign worker in the nursing sector other than in the course of their business. The row asks no question from the seat because it records references.
+
 ## 1. Scope
 
 This row is not an encoding of the Foreign Workers Law, 5751-1991.

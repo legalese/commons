@@ -13,6 +13,10 @@ numbering is followed.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose land or water is used for military manoeuvres.** The rules decide whether troops may enter or take water, what notice is owed and when to claim compensation. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0136**: tier 2 of the remaining Singapore Acts, ordered by

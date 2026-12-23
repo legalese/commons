@@ -13,6 +13,10 @@ Services Act 2020.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The pregnant woman seeking a termination.** The rules decide whether she is eligible, how late and where it may be done, and whether coercion or disclosure offends. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides whether, where, by whom and

@@ -13,6 +13,10 @@ body's numbering is followed.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The borrower who gives a bill of sale over goods, or the lender.** The rules decide whether the bill is void, when goods may be seized and sold, and who has priority. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0035**: Tier 2 of the remaining Singapore Acts, ordered by

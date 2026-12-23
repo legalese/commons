@@ -4,6 +4,10 @@ Version 0.1.0, 2026-10-08.
 Row IL-31, run id `IL-31-20261008`, agent `enc-il-31`, one session (Claude Sonnet 5.5), no sub-agents, from `BRIEF.md`.
 Status `draft`: no domain expert has read this against the sources.
 
+## Seat
+
+**The parent claiming tax credit points for children.** The rules decide how many credit points each child gives in each year, and the extra tax on high incomes. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. The short answer
 
 Read this first.

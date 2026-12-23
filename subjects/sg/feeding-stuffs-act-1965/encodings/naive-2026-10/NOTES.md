@@ -14,6 +14,10 @@ follows the section numbers in the body.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The seller or manufacturer of animal feed.** The rules decide whether a licence, statement or warranty is needed, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0089**: tier 2 of the remaining Singapore Acts, ordered by

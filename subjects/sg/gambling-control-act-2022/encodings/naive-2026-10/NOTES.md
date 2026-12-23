@@ -10,6 +10,10 @@ session). No pipeline, no coverage table, no independent test pass, no human gat
 
 **Checks:** one case file, 114 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who gambles or hosts a social game.** The rules decide whether the game is lawful, what minimum age applies, and which offences they commit. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes what an

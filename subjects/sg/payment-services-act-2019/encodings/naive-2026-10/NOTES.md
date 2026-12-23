@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 23 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person carrying on a payment service business.** The rules decide whether they are in such a business and need a licence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **16 of the 527 Singapore Acts** deposited here cite it. This row takes only the

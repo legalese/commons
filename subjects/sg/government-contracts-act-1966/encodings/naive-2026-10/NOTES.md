@@ -13,6 +13,10 @@ The latest amendment annotated in the body is [5/2018] (s 2(3), by the Public Se
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person contracting with the Government.** The rules decide whether the contract binds the Government, and whether the officer can be sued personally. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0115** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

@@ -12,6 +12,10 @@ operation on 31 December 2021". The latest amendment annotated in the body is [A
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The investor with an investment arbitration award for or against it.** The rules decide whether the award can be registered and enforced, challenged or annulled, and whether deadlines are met. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0143** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

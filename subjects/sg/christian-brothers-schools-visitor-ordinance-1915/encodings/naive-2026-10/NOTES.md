@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and comes into operation on 31 De
 
 **Checks:** one case file, 46 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Christian Brothers' Schools Visitor's Corporation over property.** The rules decide who may sign and witness, whether deeds are duly sealed, and whether their rights are affected. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0230** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

@@ -11,6 +11,10 @@ provisional-permission dates in ss 8(3) and 26(2)).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The land owner or developer liable for land betterment charge.** The rules decide whether a charge is payable, how it is valued, and when it can be deferred or revised. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0069** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

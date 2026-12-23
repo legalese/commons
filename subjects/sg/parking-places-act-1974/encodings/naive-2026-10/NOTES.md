@@ -11,6 +11,10 @@ Act 12 of 2021 (s 13(3)).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors.
 
+## Seat
+
+**The vehicle owner or driver.** The rules cover parking offences and liability, charges, clamping or removal, and heavy vehicle licensing. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what a driver,

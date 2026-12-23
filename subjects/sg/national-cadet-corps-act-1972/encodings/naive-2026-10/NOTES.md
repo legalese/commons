@@ -13,6 +13,10 @@ the body's numbers are used.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The cadet or volunteer officer in the National Cadet Corps.** The rules decide whether they may join or be disciplined or discharged, and whether injuries lead to compensation or claims. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0135**: Tier 2 of the remaining Singapore Acts, ordered by
