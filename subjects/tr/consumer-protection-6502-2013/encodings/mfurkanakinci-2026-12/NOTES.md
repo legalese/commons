@@ -487,6 +487,27 @@ Choices of ours, decided by Claude 2026-12-22, pending Meng's review:
 - Pointed out by the contributor: yes, in their comment on pull request #123, 2026-12-22 (point 2).
 - Only this file changed for F4.
 
+### Their reply on pull request #168 (2026-12-22)
+
+They say they are happy with the change to fork F1 in this pull request.
+We have not read the sources they give, and nothing in the rules or the tests changed for this reply: this entry records what they say.
+
+- **Fork F1 and Q1 (Art. 12(2)).**
+  They would apply two years for movable goods and five years for residential or holiday immovables where a second-hand consumer sale sets no limitation period, so Reading B as the default and Reading A as the alternative, as in this pull request.
+  Their reasoning: Art. 12(1) supplies the general period, including for second-hand sales; Art. 12(2) lets the parties shorten it by agreement to not less than one and three years ("az olamaz"); and Art. 7(1) of Directive 1999/44/EC let Member States allow the parties to a second-hand sale to agree a shorter period of not less than one year, and did not shorten the period by itself.
+  Sources they give: Ahmet Türkmen, pp. 3404-3405, especially nn. 41-43 (https://dergipark.org.tr/tr/download/article-file/756170#page=16), where footnote 43 records the competing interpretation; Baki İlkay Engin, Sorumluluk Hukuku Sempozyumu (2022), pp. 93-116, especially pp. 109 and 111-113 (https://avesis.istanbul.edu.tr/yayin/bb40f135-0321-414b-9c69-fe2fefe0a318/sorumluluk-hukuku-sempozyumu/document.pdf#page=18), which names the authors of the opposing view at p. 111, n. 36; and the Ministry of Justice, Tüketici Hukukunda Uzman Arabuluculuk (2021), chapter 3, printed pp. 38-39 (https://adb.adalet.gov.tr/Resimler/SayfaDokuman/1832021210432T%C3%BCketici.pdf#page=56), which does not discuss a contract that is silent.
+  They qualify their earlier citation of Atamer and Baş (https://www.ius.uzh.ch/dam/jcr:ef136309-543b-43b9-9fae-73dbf1c5a14a/Atamer_Bas.pdf): the final paragraph of p. 60 on contractual shortening concerns the Directive, and their account of Turkish law at p. 28, n. 21 and p. 60 uses the shorter period, so they rely primarily on Türkmen and Engin for Reading B.
+  Their example, which the consumer seat is consistent with: a claim about a second-hand movable good made 18 months after delivery, with no agreed limitation period, passes the limitation check on Reading B, and the answer still shows the different result on Reading A.
+  Whether the respondent has raised the limitation defence stays open, as recorded.
+- **Fork F4 and Q11 (Art. 11(3)).**
+  They favour Reading B: each remedy is assessed separately, so a disproportionate repair does not by itself exclude replacement, and a disproportionate replacement does not by itself exclude repair, subject in each case to the other statutory conditions.
+  The official source is TBMM, 24th Legislative Term, 3rd Legislative Year, Bill No. 1/787, Sıra Sayısı 490, pp. 18-19 (https://cdn.tbmm.gov.tr/KKBSPublicFile/D24/Y3/T1/DosyaKomisyonRaporunuVerdi/39d9de20-a44a-4c98-8e04-df863c3d37ba.pdf#page=18); they say this corrects the page reference of their earlier comment.
+  They say the explanation of the third paragraph of Art. 11 begins on p. 18 (a consumer may not insist on repair where repair would be much more expensive than replacement) and gives two examples on p. 19: where the threads of a purchased screw are defective, replacing the screw is more appropriate than repairing it; where one screw of a washing machine is defective, a demand for another machine would meet the defence of disproportionality, and the appropriate solution is to replace the screw, which in substance repairs the machine.
+  They read the examples as working in opposite directions, one remedy remaining available in each while the other is disproportionate, and say that Atamer and Baş, p. 39, illustrate the same distinction with a defective screw and a computer with a defective key.
+  For services, they say the rationale of Art. 15(2) (p. 20 of the same document) is more explicit, and that the same page says Art. 15 was drafted in parallel with Art. 11; they treat it as supporting material only.
+  They understand the single-input constraint recorded in D6 and would keep the change to two separate inputs as follow-up work; when those inputs are introduced, the lists of remaining remedies under Art. 11(4) should take them into account.
+  Not changed here: the default of F4 stays reading A (decision D6) and Q11 stays open; the inputs are a follow-up, not part of this pull request.
+
 ## Open work pointed out by the contributor
 
 These points come from the comment of 2026-12-22 by the contributor, a faculty member in IT law at Boğaziçi University, by their own account (in their comment on pull request #119), except where a point says that it is Commons' own.
