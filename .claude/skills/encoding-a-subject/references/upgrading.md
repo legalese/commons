@@ -2,6 +2,7 @@
 
 Many encodings are older than the split into [law modules and seat files](../../../../ENCODING-GUIDE.md#3-law-modules-and-seat-files).
 Bring them up to it one at a time, in their own folder, one encoding for each pull request.
+A worked example is [pull request #184](https://github.com/legalese/commons/pull/184), on the Fair Work Act.
 
 ## What to do depends on what it has
 
