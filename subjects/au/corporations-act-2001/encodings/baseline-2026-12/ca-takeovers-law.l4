@@ -1,0 +1,168 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Corporations Act 2001 (Cth), Chapters 6 and 6C -- the acquirer of shares in a listed (or widely held) company.
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file ca-takeovers.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- PROVISIONS COVERED: s 606(1) (the 20% prohibition); s 611 items 7 and 9 as modelled exceptions, the other items as one
+-- input; s 9 (substantial holding, paragraph (a), at 5%; business day); ss 671B(1)(a), (c), (d), 671BA(1), (2), 671BK(1)(a)
+-- (substantial holding notices, as in force from 4 December 2026); s 624(1), (2) (offer period). Out, with reasons, in
+-- NOTES.md.
+--
+-- Edition: Compilation No. 151, in force from 4 December 2026 (register id C2026C00553), deposited beside the older text as
+-- ../../registers/source-bundle/C2026C00553.txt. Chapter 6C as amended by the substantial holding reforms that commenced
+-- on 4 December 2026.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Corporations Act 2001: the acquirer of voting shares`
+
+§§ `Section 606 -- the 20% rule`
+
+DECLARE `The purchase` HAS
+    `the company is listed, or unlisted with more than 50 members` IS A BOOLEAN
+    `my voting power before, in percent` IS A NUMBER
+    `my voting power after, in percent` IS A NUMBER
+    `my lowest voting power throughout the last 6 months, in percent` IS A NUMBER
+    `my voting power 6 months ago, in percent` IS A NUMBER
+    `approved by an item 7 resolution with no votes from me, the seller or associates, and full disclosure` IS A BOOLEAN
+    `another item of the s 611 table applies` IS A BOOLEAN
+
+DECLARE `Is my purchase allowed` IS ONE OF
+    `yes: section 606 does not reach it (unlisted with 50 or fewer members)`
+    `yes: it does not take my voting power across the 20% line or increase it between 20% and 90%`
+    `yes: approved by the members under item 7 of s 611`
+    `yes: within the 3% creep allowance in item 9 of s 611`
+    `yes: another exception in s 611 applies`
+    `no: it contravenes s 606(1) unless made under a takeover bid or another exception`
+
+-- s 606(1): a person must not acquire a relevant interest in voting shares in "(i) a listed company; or (ii) an unlisted
+-- company with more than 50 members" through a transaction if "that person's or someone else's voting power in the company
+-- increases: (i) from 20% or below to more than 20%; or (ii) from a starting point that is above 20% and below 90%". The
+-- person's own voting power is modelled; someone else's (an associate's or the target's controller's) is not. s 611 item
+-- 7: approval by resolution with no votes from the acquirer, the seller and associates, and full disclosure. Item 9: "(a)
+-- throughout the 6 months before the acquisition that person ... has had voting power in the company of at least 19%; and
+-- (b) as a result of the acquisition, none of the persons ... would have voting power in the company more than 3
+-- percentage points higher than they had 6 months before the acquisition."
+GIVEN p IS A `The purchase`
+GIVETH AN `Is my purchase allowed`
+`the purchase is allowed` p MEANS
+    BRANCH
+        IF NOT (p's `the company is listed, or unlisted with more than 50 members`)
+            THEN `yes: section 606 does not reach it (unlisted with 50 or fewer members)`
+        IF NOT `caught`
+            THEN `yes: it does not take my voting power across the 20% line or increase it between 20% and 90%`
+        IF p's `approved by an item 7 resolution with no votes from me, the seller or associates, and full disclosure`
+            THEN `yes: approved by the members under item 7 of s 611`
+        IF p's `my lowest voting power throughout the last 6 months, in percent` AT LEAST 19 AND p's `my voting power after, in percent` AT MOST (p's `my voting power 6 months ago, in percent` PLUS 3)
+            THEN `yes: within the 3% creep allowance in item 9 of s 611`
+        IF p's `another item of the s 611 table applies`
+            THEN `yes: another exception in s 611 applies`
+        OTHERWISE `no: it contravenes s 606(1) unless made under a takeover bid or another exception`
+    WHERE
+        `before` MEANS p's `my voting power before, in percent`
+        `after` MEANS p's `my voting power after, in percent`
+        `caught` MEANS
+                (`before` AT MOST 20 AND `after` GREATER THAN 20)
+            OR  (`before` GREATER THAN 20 AND `before` LESS THAN 90 AND `after` GREATER THAN `before`)
+
+§§ `Sections 671B and 671BA -- substantial holding notices`
+
+-- s 9: "business day means a day that is not a Saturday, a Sunday or a public holiday or bank holiday in the place
+-- concerned".
+GIVEN n IS A NUMBER, d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A DATE
+`the business day` n `after` d `given` holidays MEANS
+    IF n AT MOST 0 THEN d
+    ELSE IF `next is a business day`
+         THEN `the business day` (n MINUS 1) `after` (d PLUS 1) `given` holidays
+         ELSE `the business day` n `after` (d PLUS 1) `given` holidays
+    WHERE
+        `weekday` MEANS DATE_SERIAL (d PLUS 1) MODULO 7
+        `next is a business day` MEANS (NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)) AND (NOT (elem (d PLUS 1) holidays))
+
+DECLARE `My holding` HAS
+    `the body is a Chapter 6C body` IS A BOOLEAN
+    `percentage last disclosed (0 if never)` IS A NUMBER
+    `percentage now` IS A NUMBER
+    `I have just started a takeover bid for the body` IS A BOOLEAN
+
+DECLARE `Must I give a substantial holding notice` IS ONE OF
+    `no notice is needed`
+    `yes: you have begun to have a substantial holding (5% or more)`
+    `yes: you have ceased to have a substantial holding`
+    `yes: a movement of 1 percentage point or more since your last disclosure`
+    `yes: the bid period for your takeover bid has started`
+
+-- s 9 "substantial holding": paragraph (a), votes in which the person and associates have relevant interests are "5% or
+-- more of the total number of votes"; (b) a bidder during the bid period. s 671B(1): "(a) a person begins to have, or
+-- ceases to have, a substantial holding ...; (c) a person has a substantial holding ... and there is a disclosable
+-- movement in the person's holding; (d) a person is the bidder for a takeover bid ... and the bid period for the bid
+-- starts." s 671BK(1)(a): a disclosable movement when the holding percentage "increases or decreases by 1 or more
+-- percentage points from the percentage the person last disclosed". The holding percentage of s 671BL is treated here as
+-- the same figure as the s 9 votes test (finding 1). The derivative-based percentages in s 671BK(1)(b), (c) and the
+-- s 671B(1)(b) case are not modelled.
+GIVEN h IS A `My holding`
+GIVETH A `Must I give a substantial holding notice`
+`a substantial holding notice must be given` h MEANS
+    BRANCH
+        IF NOT (h's `the body is a Chapter 6C body`)
+            THEN `no notice is needed`
+        IF h's `I have just started a takeover bid for the body`
+            THEN `yes: the bid period for your takeover bid has started`
+        IF `had` AND (NOT `has`)
+            THEN `yes: you have ceased to have a substantial holding`
+        IF `has` AND (NOT `had`)
+            THEN `yes: you have begun to have a substantial holding (5% or more)`
+        IF `has` AND (`moved by` AT LEAST 1)
+            THEN `yes: a movement of 1 percentage point or more since your last disclosure`
+        OTHERWISE `no notice is needed`
+    WHERE
+        `had` MEANS h's `percentage last disclosed (0 if never)` AT LEAST 5
+        `has` MEANS h's `percentage now` AT LEAST 5
+        `moved by` MEANS
+            IF h's `percentage now` AT LEAST h's `percentage last disclosed (0 if never)`
+            THEN h's `percentage now` MINUS h's `percentage last disclosed (0 if never)`
+            ELSE h's `percentage last disclosed (0 if never)` MINUS h's `percentage now`
+
+-- s 671BA(1): the information must be given "(a) ... within 2 business days after the person becomes aware of the
+-- situation; or (b) by 9.30 am on the next trading day of the relevant financial market after the person becomes aware of
+-- the situation, if: (i) the bid period for a takeover bid for voting securities in the Chapter 6C body starts; and (ii)
+-- the person becomes aware of the situation during the bid period". (2): one who "ought reasonably to be aware" is taken to
+-- be aware. Trading days are an input list; read (fork F5) as the day after awareness or later.
+GIVEN `the day I became aware` IS A DATE
+      `during a takeover bid period` IS A BOOLEAN
+      holidays IS A LIST OF DATE
+      `trading days` IS A LIST OF DATE
+GIVETH A DATE
+`when the notice is due` `the day I became aware` `during a takeover bid period` holidays `trading days` MEANS
+    IF `during a takeover bid period`
+    THEN `the first trading day after` `the day I became aware` `trading days`
+    ELSE `the business day` 2 `after` `the day I became aware` `given` holidays
+
+GIVEN d IS A DATE, days IS A LIST OF DATE
+GIVETH A DATE
+`the first trading day after` d days MEANS
+    CONSIDER days
+    WHEN EMPTY THEN d PLUS 1
+    WHEN x FOLLOWED BY rest THEN IF x GREATER THAN d THEN x ELSE `the first trading day after` d rest
+
+§§ `Section 624 -- the offer period`
+
+-- s 624(1): the offer period must "last for at least 1 month, and not more than 12 months". (2): "If, within the last 7
+-- days of the offer period: (a) for an off-market bid -- the offers under the bid are varied to improve the consideration
+-- offered; or (b) in any case -- the bidder's voting power in the target increases to more than 50%; the offer period is
+-- extended so that it ends 14 days after the event". Read (fork F6) "within the last 7 days" as on the end day or one of
+-- the 6 days before it; voluntary extensions under ss 649C, 650C are not modelled.
+GIVEN `the offer period ends` IS A DATE
+      `the day of the event` IS A DATE
+GIVETH A DATE
+`when the offer period ends` `the offer period ends` `the day of the event` MEANS
+    IF `the day of the event` GREATER THAN (`the offer period ends` MINUS 7) AND `the day of the event` AT MOST `the offer period ends`
+    THEN `the day of the event` PLUS 14
+    ELSE `the offer period ends`
