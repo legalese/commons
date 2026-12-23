@@ -44,6 +44,7 @@ Added by Commons on 2026-12-23; nobody has reviewed this section or the selectio
   The four decisions are E. 2023/81 (K. 2023/184), E. 2023/36 (K. 2023/142), E. 2025/39 (K. 2025/35) and E. 2024/189 (K. 2025/83).
   They are the files as the server sent them, byte for byte: the Gazette's printed pages, with its layout and running header.
   The words of the decisions are an image, so the files have no text to search.
+  A fifth decision, E. 2022/48 (K. 2022/93, Official Gazette No. 31926, 17 August 2022), was added on 2026-12-24 in the same way, as the file the server sent, byte for byte, with its `.meta.json` beside it.
   Each file has a `.meta.json` beside it with the address, the time it was retrieved, its size and its SHA-256.
 - **Basis relied on.**
   The basis is Article 31 of Law No. 5846, quoted above.
@@ -61,13 +62,13 @@ Added by Commons on 2026-12-23; nobody has reviewed this section or the selectio
   So what is deposited is what the Official Gazette printed, its words in the extracts and its pages in the PDFs: no page of either site, no banner or menu, and no wording that either site wrote itself.
 - **What stays a link.**
   The Law No. 4577 Art. 9 text (`https://www.resmigazete.gov.tr/arsiv/24080.pdf`) is the whole Gazette issue No. 24080, 7.3 MB, with other items beside it; the contributor's comment on pull request #181 dates it 15 June 2000 and gives page 5 for the text.
-  The Constitutional Court decision E. 2022/48 (K. 2022/93, `https://www.resmigazete.gov.tr/eskiler/2022/08/20220817-3.pdf`) could not be retrieved on 2026-12-23: the server did not answer.
   The Presidency's consolidated PDF of Law No. 2577 (`https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf`) is a compilation of the Presidency; extracts of the consolidated text are already deposited.
   The decision of the Ministry of Justice on the date on which the regional courts begin work nationwide (`https://www.resmigazete.gov.tr/eskiler/2015/11/20151107-3.pdf`) stays a link: Article 31 as quoted does not name a ministry decision, so its terms are unclear to us.
   That page prints no Gazette date or number; "7 November 2015" comes from the address of the file and "No. 29525" from the contributor's comment, and the date it gives, 20 July 2016, was read from the image of the page by Claude, an AI model.
 - **Persons.**
-  The four Constitutional Court files were screened for the name of a private person or a personal identifier on 2026-12-23 (each `.meta.json` says how); none was found.
+  The four Constitutional Court files were screened for the name of a private person or a personal identifier on 2026-12-23, and the fifth, E. 2022/48, on 2026-12-24 (each `.meta.json` says how); no party to a case and no personal identifier was found in any of them.
   The only personal names are the members of the Court, in the signature block and in the list of the judges at the sitting, and the rapporteur judge of each decision, as the Gazette prints them.
+  The fifth decision also cites earlier individual-application decisions of the Court by their case names, as the Court prints them; those are citations of published decisions.
 
 ## Encoding terms
 
