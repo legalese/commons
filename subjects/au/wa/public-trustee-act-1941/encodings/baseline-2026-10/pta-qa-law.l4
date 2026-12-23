@@ -1,0 +1,515 @@
+IMPORT prelude
+IMPORT `pta-small-estates`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file pta-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Public Trustee Act 1941 (WA) -- the Q&A layer: the questions people ask about the Public Trustee and an estate, with
+-- the seat and the situation as parameters.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's question form never asks those inputs and drops the question.
+--
+-- ROLES. The Act speaks almost entirely to the Public Trustee and the Court; the baseline (pta-small-estates.l4) asked
+-- its questions from the seat of the next of kin of a person who has died leaving a small estate, and, for ss 7-8, of
+-- the will-maker. Here four people ask:
+--   - the next of kin of a person who has died: the baseline's main seat (all 17 of its questions);
+--   - a person making a will, or who has made one: ss 2(c), 7(1), 8 and 47A (the baseline's will-maker seat);
+--   - a beneficiary of an estate or trust the Public Trustee administers: a client under s 2(a), (e), who asks about
+--     fees (ss 9, 38A, 38B, 62) and unclaimed money (s 45);
+--   - a creditor of the person who died, whom s 11 sets against the Public Trustee.
+-- The Public Trustee and the Court are never seats: what they may or must do appears as what it means for the person
+-- asking.
+--
+-- SITUATIONS (design D8 of the Graffiti Vandalism Act encoding). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and answers `does not arise for you` when the
+-- situation does not hold, without reading anything else. The questions of one situation share one input, with the
+-- same name, type and @desc, so the form asks it once. There is one, for the next of kin:
+--   - `the Public Trustee's part in the estate` (`The Public Trustee's part`): none yet; a small-estate election filed
+--     (s 14); administering under an order, a grant or as executor. s 14(4) and (5) speak "after filing such election",
+--     so their two questions arise only for the election; the child's share (s 18, "administration has been granted to
+--     the Public Trustee", which s 14(2) deems the election to be), the fees (ss 9, 38A, 38B, 62) and the unclaimed
+--     balance (s 45, sums "held by the Public Trustee") arise only once the Public Trustee has the estate, by either
+--     route. The questions of whether the Public Trustee may take the estate on (ss 10, 11, 12, 14(1), 10(4), 8) arise in
+--     every situation and take no situation input. Since s 18 arises only once the Public Trustee holds the grant (or the
+--     election deemed one), the layer passes the baseline's `the Public Trustee holds the grant` as TRUE instead of
+--     asking it again.
+-- The will-maker, the beneficiary (whose role already says the Public Trustee administers) and the creditor have no
+-- situation input.
+--
+-- The rules are in pta-small-estates.l4. This module calls them and restates none; for the next of kin and the
+-- will-maker each answer is the baseline export's own answer, wrapped. No exported question takes a DEONTIC or EVENT
+-- input.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Public Trustee Act 1941 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am next of kin of someone who has died`
+    `I am making a will, or have made one`
+    `I am a beneficiary of an estate or trust the Public Trustee administers`
+    `I am owed money by someone who has died`
+
+DECLARE `The Public Trustee's part` IS ONE OF
+    `none yet`
+    `it has filed a small-estate election (s 14)`
+    `it administers the estate under an order to administer, a grant, or as executor`
+
+-- The estate and the family, as the next of kin is asked them (fix of 6 November 2026; NOTES.md QA-5). The site's form
+-- drops a question for a role it is not about only by trying every combination of its open yes/no and choice inputs, at
+-- most 1,024 of them. With the baseline's `The estate`, `The family` and `What the Court thinks` the s 10(1) and s 14(1)
+-- questions had 12 yes/no facts, 4,096 combinations. Five of them say one thing, whether there is a will and who will
+-- act on it: `the deceased left a will`, `an executor named in the will is willing, capable and resident in WA`, `the
+-- person first entitled to administration is willing, capable and resident in WA` (s 10(1)(ab), an intestacy), `the
+-- executor renounced and everyone first entitled declined in writing filed in Court` (s 10(1)(b), a will) and `the will
+-- expressly prohibits the executor authorising the Public Trustee` (s 12(2), a will). The layer asks them as one choice
+-- of eight, `The will and who will act`, and builds the baseline's records from it; the facts the baseline's rules do
+-- not read in a value (the executor with no will; the person first entitled with a will) are given fixed values that
+-- change no answer. The questions now have 1,024 combinations at most.
+DECLARE `The will and who will act` IS ONE OF
+    `no will; the person first entitled to administration is willing, capable and resident in WA`
+    `no will; the person first entitled to administration is unwilling, incapable or not resident in WA`
+    `a will, with an executor willing, capable and resident in WA`
+    `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee`
+    `a will, with no executor willing, capable and resident in WA`
+    `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee`
+    `a will whose executor renounced probate, those first entitled having declined in writing filed in Court`
+    `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee`
+
+DECLARE `The estate, as the next of kin knows it` HAS
+    `the person who died left property in Western Australia` IS A BOOLEAN
+    `they left property outside Western Australia` IS A BOOLEAN
+    `the gross value in WA, as the Public Trustee estimates it` IS A NUMBER
+    `probate or administration has been taken out in WA` IS A BOOLEAN
+    `days since they died` IS A NUMBER
+    `full months since they died` IS A NUMBER
+    `the will and who will act` IS A `The will and who will act`
+
+DECLARE `What the family is doing` HAS
+    `the estate is unprotected or liable to waste, and the family absent or not found` IS A BOOLEAN
+    `the estate is perishable, or in danger of being lost or destroyed` IS A BOOLEAN
+    `how many persons are entitled to obtain administration` IS A NUMBER
+    `how many of them have authorised the Public Trustee to apply` IS A NUMBER
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Ground answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the ground` IS A `Ground for the Public Trustee`
+
+§§ `Helpers`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+-- The situation helpers list every value and have no OTHERWISE (graffiti finding 31: a CONSIDER with OTHERWISE takes
+-- the OTHERWISE branch for an ASSUMEd value instead of failing, so a case could not show the value was not read).
+GIVEN `the part` IS A `The Public Trustee's part`
+GIVETH A BOOLEAN
+DECIDE `the Public Trustee has not filed an election` IF
+    CONSIDER `the part`
+    WHEN `none yet` THEN TRUE
+    WHEN `it has filed a small-estate election (s 14)` THEN FALSE
+    WHEN `it administers the estate under an order to administer, a grant, or as executor` THEN TRUE
+
+GIVEN `the part` IS A `The Public Trustee's part`
+GIVETH A BOOLEAN
+DECIDE `the Public Trustee has no part in the estate` IF
+    CONSIDER `the part`
+    WHEN `none yet` THEN TRUE
+    WHEN `it has filed a small-estate election (s 14)` THEN FALSE
+    WHEN `it administers the estate under an order to administer, a grant, or as executor` THEN FALSE
+
+-- What each value of `The will and who will act` says, for the baseline's records. Every value is listed, with no
+-- OTHERWISE (graffiti finding 31).
+GIVEN `the will` IS A `The will and who will act`
+GIVETH A BOOLEAN
+DECIDE `there is a will` IF
+    CONSIDER `the will`
+    WHEN `no will; the person first entitled to administration is willing, capable and resident in WA` THEN FALSE
+    WHEN `no will; the person first entitled to administration is unwilling, incapable or not resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA` THEN TRUE
+    WHEN `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee` THEN TRUE
+
+GIVEN `the will` IS A `The will and who will act`
+GIVETH A BOOLEAN
+DECIDE `an executor is willing, capable and resident in WA` IF
+    CONSIDER `the will`
+    WHEN `no will; the person first entitled to administration is willing, capable and resident in WA` THEN FALSE
+    WHEN `no will; the person first entitled to administration is unwilling, incapable or not resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA` THEN TRUE
+    WHEN `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA` THEN FALSE
+    WHEN `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN FALSE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court` THEN FALSE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee` THEN FALSE
+
+GIVEN `the will` IS A `The will and who will act`
+GIVETH A BOOLEAN
+DECIDE `the person first entitled is willing, capable and resident in WA` IF
+    CONSIDER `the will`
+    WHEN `no will; the person first entitled to administration is willing, capable and resident in WA` THEN TRUE
+    WHEN `no will; the person first entitled to administration is unwilling, incapable or not resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA` THEN TRUE
+    WHEN `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee` THEN TRUE
+
+GIVEN `the will` IS A `The will and who will act`
+GIVETH A BOOLEAN
+DECIDE `the executor renounced and those first entitled declined` IF
+    CONSIDER `the will`
+    WHEN `no will; the person first entitled to administration is willing, capable and resident in WA` THEN FALSE
+    WHEN `no will; the person first entitled to administration is unwilling, incapable or not resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN FALSE
+    WHEN `a will, with no executor willing, capable and resident in WA` THEN FALSE
+    WHEN `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN FALSE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee` THEN TRUE
+
+GIVEN `the will` IS A `The will and who will act`
+GIVETH A BOOLEAN
+DECIDE `the will forbids the executor to authorise the Public Trustee` IF
+    CONSIDER `the will`
+    WHEN `no will; the person first entitled to administration is willing, capable and resident in WA` THEN FALSE
+    WHEN `no will; the person first entitled to administration is unwilling, incapable or not resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA` THEN FALSE
+    WHEN `a will, with an executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will, with no executor willing, capable and resident in WA` THEN FALSE
+    WHEN `a will, with no executor willing, capable and resident in WA, that forbids the executor to authorise the Public Trustee` THEN TRUE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court` THEN FALSE
+    WHEN `a will whose executor renounced probate, those first entitled having declined in writing filed in Court, that forbids the executor to authorise the Public Trustee` THEN TRUE
+
+GIVEN `the estate` IS A `The estate, as the next of kin knows it`
+GIVETH AN `The estate`
+`the estate as the Act puts it` `the estate` MEANS
+    `The estate` WITH
+        `left property in Western Australia`                                   IS `the estate`'s `the person who died left property in Western Australia`
+        `left property outside Western Australia`                              IS `the estate`'s `they left property outside Western Australia`
+        `gross value in Western Australia as estimated by the Public Trustee`  IS `the estate`'s `the gross value in WA, as the Public Trustee estimates it`
+        `the deceased left a will`                                             IS `there is a will` (`the estate`'s `the will and who will act`)
+        `someone has taken out probate or administration in Western Australia` IS `the estate`'s `probate or administration has been taken out in WA`
+        `days since the death`                                                 IS `the estate`'s `days since they died`
+        `full months since the death`                                          IS `the estate`'s `full months since they died`
+
+GIVEN `the estate` IS A `The estate, as the next of kin knows it`
+      `the family` IS A `What the family is doing`
+GIVETH A `The family`
+`the family as the Act puts it` `the estate` `the family` MEANS
+    `The family` WITH
+        `an executor named in the will is willing, capable and resident in WA`                 IS `an executor is willing, capable and resident in WA` (`the estate`'s `the will and who will act`)
+        `the person first entitled to administration is willing, capable and resident in WA`   IS `the person first entitled is willing, capable and resident in WA` (`the estate`'s `the will and who will act`)
+        `the executor renounced and everyone first entitled declined in writing filed in Court` IS `the executor renounced and those first entitled declined` (`the estate`'s `the will and who will act`)
+        `the estate is unprotected or liable to waste and the family is absent or not found`   IS `the family`'s `the estate is unprotected or liable to waste, and the family absent or not found`
+        `the estate is perishable or in danger of being lost or destroyed`                     IS `the family`'s `the estate is perishable, or in danger of being lost or destroyed`
+        `persons entitled to obtain administration`                                            IS `the family`'s `how many persons are entitled to obtain administration`
+        `of them, persons who have authorised the Public Trustee to apply`                     IS `the family`'s `how many of them have authorised the Public Trustee to apply`
+        `the will expressly prohibits the executor authorising the Public Trustee`             IS `the will forbids the executor to authorise the Public Trustee` (`the estate`'s `the will and who will act`)
+
+-- s 47A(1)-(2), for the will-maker: the charge the baseline's enumeration names, from whether a legal practitioner
+-- directs and controls the preparation.
+GIVEN `a legal practitioner directs it` IS A BOOLEAN
+GIVETH A `What the charge is for`
+`the will preparation charge` `a legal practitioner directs it` MEANS
+    IF `a legal practitioner directs it`
+    THEN `a will prepared under a legal practitioner's direction and control`
+    ELSE `a will prepared without a legal practitioner's direction and control`
+
+§§ `For the next of kin of someone who has died`
+
+§§§ `ss 10(1), 11, 12 -- may the Public Trustee take the estate on`
+
+GIVEN `my role` IS A Role
+      `the estate` IS AN `The estate, as the next of kin knows it`
+      `the family` IS A `What the family is doing`
+GIVETH A `Yes or no`
+`the Public Trustee may be authorised to apply, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee has been authorised to apply` (`the estate as the Act puts it` `the estate`) (`the family as the Act puts it` `the estate` `the family`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the estate` IS AN `The estate, as the next of kin knows it`
+      `the family` IS A `What the family is doing`
+      `the Court` IS A `What the Court thinks`
+GIVETH A `Ground answer`
+`the ground on which the Public Trustee may apply, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `the answer is` (`the ground on which the Public Trustee may apply as set` (`the estate as the Act puts it` `the estate`) (`the family as the Act puts it` `the estate` `the family`) `the Court`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the estate` IS AN `The estate, as the next of kin knows it`
+      `the family` IS A `What the family is doing`
+      `the Court` IS A `What the Court thinks`
+GIVETH A `Yes or no`
+`the Public Trustee may apply for an order to administer, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee may apply for an order to administer as set` (`the estate as the Act puts it` `the estate`) (`the family as the Act puts it` `the estate` `the family`) `the Court`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I live in Western Australia` IS A BOOLEAN
+      `I would otherwise be entitled to administration` IS A BOOLEAN
+      `I have applied for administration` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Court may grant administration to the applicant instead, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Court may grant administration to the applicant instead as set` `I live in Western Australia` `I would otherwise be entitled to administration` `I have applied for administration`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the creditor proves to the Court it would be more beneficial` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee is preferred to a creditor, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee is preferred to a creditor as set` `the creditor proves to the Court it would be more beneficial`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 10(4), 14 -- the small-estate election, without any grant`
+
+GIVEN `my role` IS A Role
+      `the estate` IS AN `The estate, as the next of kin knows it`
+      `the family` IS A `What the family is doing`
+      `the Court` IS A `What the Court thinks`
+GIVETH A `Yes or no`
+`the Public Trustee may administer without a grant, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee may administer without a grant as set` (`the estate as the Act puts it` `the estate`) (`the family as the Act puts it` `the estate` `the family`) `the Court`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the gross value found` IS A NUMBER
+      `property outside WA has been found` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee must seek an order after all, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has not filed an election` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Public Trustee must seek an order after all as set` `the gross value found` `property outside WA has been found`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the election treated the deceased as intestate` IS A BOOLEAN
+      `a will has been found` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the election must be revoked and accounts filed, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has not filed an election` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the election must be revoked and accounts filed as set` `the election treated the deceased as intestate` `a will has been found`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `every grantee has died` IS A BOOLEAN
+      `gross value left unadministered` IS A NUMBER
+      `a grant de bonis non has been taken out` IS A BOOLEAN
+      `the Public Trustee is entitled to apply` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee may finish the estate by election, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee may finish the estate by election as set` `every grantee has died` `gross value left unadministered` `a grant de bonis non has been taken out` `the Public Trustee is entitled to apply`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 2, 7, 8 -- the Public Trustee as executor, and who is a client`
+
+GIVEN `my role` IS A Role
+      `the will or a codicil names the Public Trustee as executor` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee may act as executor of a relative's will` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the Public Trustee may act as executor as set` `the will or a codicil names the Public Trustee as executor`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my dealing` IS A `My dealing with the Public Trustee`
+GIVETH A `Yes or no`
+`the person is a client of the Public Trustee, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN `yes if` (`the person is a client of the Public Trustee as set` `my dealing`)
+    WHEN `I am making a will, or have made one` THEN `yes if` (`the person is a client of the Public Trustee as set` `my dealing`)
+    WHEN `I am a beneficiary of an estate or trust the Public Trustee administers` THEN `yes if` (`the person is a client of the Public Trustee as set` `my dealing`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 18 -- a child's small share`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the net amount payable to the child` IS A NUMBER
+      `I am a parent or have care or custody` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee may pay a child's share to the person, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Public Trustee may pay a child's share as set` TRUE `the net amount payable to the child` `I am a parent or have care or custody`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 9, 38A, 38B, 47A, 62 -- what the Public Trustee may charge`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the charge` IS A `What the charge is for`
+GIVETH A `Yes or no`
+`the Public Trustee may charge for this, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Public Trustee may charge for this as set` `the charge`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the fees` IS A `The fee facts`
+GIVETH AN `Amount`
+`the most the Public Trustee may charge, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE amount (`the most the Public Trustee may charge as set` `the fees`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the fee is for administering the estate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the fees are paid out of the estate, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the fees are paid out of the estate as set` `the fee is for administering the estate`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 45 -- an unclaimed balance and the State`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `the sum` IS A NUMBER
+GIVETH A `Yes or no`
+`the Public Trustee must advertise the unclaimed sum, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Public Trustee must advertise the unclaimed sum as set` `the sum`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Public Trustee's part in the estate` IS A `The Public Trustee's part`
+      `years the sum has been held` IS A NUMBER
+      `the Public Trustee knows of someone entitled or claiming` IS A BOOLEAN
+      `the sum` IS A NUMBER
+      `it has been advertised twice 14 days apart` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the sum may go to the Consolidated Account, as the family asks` MEANS
+    CONSIDER `my role`
+    WHEN `I am next of kin of someone who has died` THEN
+        IF `the Public Trustee has no part in the estate` `the Public Trustee's part in the estate`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the sum may go to the Consolidated Account as set` `years the sum has been held` `the Public Trustee knows of someone entitled or claiming` `the sum` `it has been advertised twice 14 days apart`)
+    OTHERWISE `does not arise for you`
+
+§§ `For a person making a will, or who has made one`
+
+§§§ `ss 7, 8 -- naming the Public Trustee as executor`
+
+GIVEN `my role` IS A Role
+      `my will names the Public Trustee as executor` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee may act as executor of a will made by the person` MEANS
+    CONSIDER `my role`
+    WHEN `I am making a will, or have made one` THEN `yes if` (`the Public Trustee may act as executor as set` `my will names the Public Trustee as executor`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 47A -- a fee for preparing my will`
+
+GIVEN `my role` IS A Role
+      `a legal practitioner directs and controls the preparation` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Public Trustee may charge for preparing a will` MEANS
+    CONSIDER `my role`
+    WHEN `I am making a will, or have made one` THEN `yes if` (`the Public Trustee may charge for this as set` (`the will preparation charge` `a legal practitioner directs and controls the preparation`))
+    OTHERWISE `does not arise for you`
+
+§§ `For a beneficiary of an estate or trust the Public Trustee administers`
+
+§§§ `ss 9, 38A, 38B, 62 -- fees`
+
+GIVEN `my role` IS A Role
+      `the charge` IS A `What the charge is for`
+GIVETH A `Yes or no`
+`the Public Trustee may charge the estate for this as a beneficiary` MEANS
+    CONSIDER `my role`
+    WHEN `I am a beneficiary of an estate or trust the Public Trustee administers` THEN `yes if` (`the Public Trustee may charge for this as set` `the charge`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the fees` IS A `The fee facts`
+GIVETH AN `Amount`
+`the most the Public Trustee may take from the estate as a beneficiary` MEANS
+    CONSIDER `my role`
+    WHEN `I am a beneficiary of an estate or trust the Public Trustee administers` THEN amount (`the most the Public Trustee may charge as set` `the fees`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the fee is for administering the estate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the fees are paid out of the estate as a beneficiary` MEANS
+    CONSIDER `my role`
+    WHEN `I am a beneficiary of an estate or trust the Public Trustee administers` THEN `yes if` (`the fees are paid out of the estate as set` `the fee is for administering the estate`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 45 -- money held for me and not claimed`
+
+GIVEN `my role` IS A Role
+      `years the sum has been held` IS A NUMBER
+      `the Public Trustee knows of someone entitled or claiming` IS A BOOLEAN
+      `the sum` IS A NUMBER
+      `it has been advertised twice 14 days apart` IS A BOOLEAN
+GIVETH A `Yes or no`
+`money held may go to the Consolidated Account as a beneficiary` MEANS
+    CONSIDER `my role`
+    WHEN `I am a beneficiary of an estate or trust the Public Trustee administers` THEN `yes if` (`the sum may go to the Consolidated Account as set` `years the sum has been held` `the Public Trustee knows of someone entitled or claiming` `the sum` `it has been advertised twice 14 days apart`)
+    OTHERWISE `does not arise for you`
+
+§§ `For a person owed money by someone who has died`
+
+§§§ `s 11 -- a creditor against the Public Trustee`
+
+GIVEN `my role` IS A Role
+      `the creditor proves to the Court it would be more beneficial` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a creditor may be preferred to the Public Trustee` MEANS
+    CONSIDER `my role`
+    WHEN `I am owed money by someone who has died` THEN `yes if` (NOT (`the Public Trustee is preferred to a creditor as set` `the creditor proves to the Court it would be more beneficial`))
+    OTHERWISE `does not arise for you`
