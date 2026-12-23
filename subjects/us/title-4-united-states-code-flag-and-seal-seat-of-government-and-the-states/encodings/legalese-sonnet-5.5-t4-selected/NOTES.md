@@ -457,6 +457,7 @@ exit status 0
 ```
 
 **`proofs/prove.sh`** (`unstable-20261218-06ddf83`, z3 4.16.0), verbatim except that each long line is cut at 200 characters, keeping at the end of a proved line the tool's count of the points where the premises held:
+Run again on 2026-12-23 with an `l4` built from `unstable` at c25b9c9da5 (the commit of the prerelease `unstable-20261223-c25b9c9`; its `l4 --version` prints `dev`) and z3 4.16.0, `l4 prove` gives the same verdict at every line and the same `coverage:` line.
 
 ```
 l4: unstable-20261218-06ddf83 (unstable, 06ddf83, 2026-12-18)

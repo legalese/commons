@@ -234,6 +234,7 @@ Mutations: the tests, the cases and the independent tests were run against a cop
 
 `proofs/prove.sh` copies the modules and `proofs/c520441-proofs.l4` into a fresh directory and runs `l4 prove` there.
 The proofs target `unstable`; the verdicts below are from `unstable-20261218-06ddf83` with z3 4.16.0.
+Run again on 2026-12-23 with an `l4` built from `unstable` at c25b9c9da5 (the commit of the prerelease `unstable-20261223-c25b9c9`; its `l4 --version` prints `dev`) and z3 4.16.0, `l4 prove` gives the same verdict at every line and the same `coverage:` line.
 Output:
 
 ```
