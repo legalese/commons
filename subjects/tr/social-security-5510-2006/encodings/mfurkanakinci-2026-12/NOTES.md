@@ -158,6 +158,9 @@ The questions about these routes are questions 12 to 24 of the section "Open que
   Lettered paragraph (b) of the new Article 108 names, as coming into force "30/4/2008 tarihinde" (on 30/4/2008): Articles 72 and 73; Temporary Article 6, seventh paragraph, item (b); the last paragraph of Temporary Article 7; Temporary Article 9, "bir ilâ dördüncü fıkraları" (the first to the fourth paragraphs); Temporary Article 17; and the twelfth paragraph of Temporary Article 20.
   Its lettered paragraph (c) gives 1/7/2008 to a list of provisions that includes Temporary Articles 1, 3, 6 (fourth paragraph), 11 (second paragraph) and 12, and does not include the seventh paragraph of Temporary Article 6.
   Its lettered paragraph (d) reads "Diğer hükümleri 2008 yılı Ekim ayı başında" (the other provisions: at the beginning of October 2008), and then "yürürlüğe girer" (come into force); it names no day of October.
+  Article 69 of Law No. 5754, read on the same page, gives items (b) to (e) of Temporary Article 6, seventh paragraph, their text of 2008.
+  Items (d)(1) and (e)(1) then read "Bu Kanunun yürürlüğe girdiği tarih ile 31/12/2008 tarihleri arasında sigortalı sayılanlar için" (for those counted as insured between the day this Law came into force and 31/12/2008): 3,700 and 4,100 days.
+  Of the items, the consolidated page marks only (d)(1) and (e)(1) as changed again, by Law No. 7538, Article 14.
   Later amendments of Article 108 were not checked beyond Laws No. 7438 and 7538: the deposited text of Law No. 7438 and the Gazette text of Law No. 7538 hold no amendment of it (the one "108" in the text of Law No. 7538 is a new Temporary Article 108), and the consolidated Article 108 is not held.
 - **Not read:** the consolidated text of Article 108 of Law No. 5510; Articles 25, 38 and 53 (of Law No. 506) that the temporary articles refer to; the footnotes above; the circulars and the regulation that the contributor cites.
 
@@ -172,7 +175,8 @@ The questions about these routes are questions 12 to 24 of the section "Open que
   Temporary Article 9, first to fourth paragraphs, came into force on 30 April 2008 (Article 108, lettered paragraph (b), read on the Gazette page of 8 May 2008, not deposited), as the contributor's comment on pull request #194 says: the grant of the first paragraph (T4) holds for a claim from 2008-04-30, and before that day the claim is "not decided" (decided by Claude 2026-12-24, pending Meng's review; change 81).
 - **D2, the day Articles 14 and 15 of Law No. 7538 came into force: 2025-01-15 (fork F13).**
   Whether the new figures of items (d)(1) and (e)(1) apply to claims made from that day, or to rights that arose from it, is not in the text; the encoding takes the claim date (the input `pension claim date`), assumed, not ruled.
-  For a person first insured up to 2008-12-31 who claims before 2025-01-15 the figures that Article 14 replaced are not known to us (we have not read them): the answer is `not decided: a figure of the temporary articles that the text we hold does not give`, unless the rest of the assessment already grants.
+  Article 14 kept the figures, 3,700 and 4,100, and changed who is in the items: before it, those first insured from the commencement to 2008-12-31; since it, everyone first insured up to 2008-12-31.
+  So for a person first insured from the commencement the figure is the same for a claim before and after 2025-01-15, and for a person first insured before the commencement who claims before that day the items set none: the answer is `not decided: items (d) and (e) of Temporary Article 6(7) do not reach the person, and the rules on a loss of work capacity that did are not encoded`, unless the rest of the assessment already grants.
   A grant under Article 28(5) to an Article 4(1)(a) insured first insured before the commencement does not count as such a grant: before 2025-01-15 it is "not decided" (F8, F13).
 
 ### The routes
@@ -185,7 +189,7 @@ The branch is the input `branch`; the first insured date decides whether the per
 
 | Route | Provision | Who | What the Law's words ask | Answer constructor |
 |---|---|---|---|---|
-| T1 | Temporary Article 6, seventh paragraph, items (d) and (e), with Article 28(5) | Article 4(1)(a), first insured at any time up to 2008-12-31 (item (1)) or from 2009-01-01 (item (2)) | a loss of 50% to 59% with 16 years insured and the days of item (d), or 40% to 49% with 18 years and the days of item (e); no age; for a first insured date up to 2008-12-31, a claim date of 2025-01-15 or later | `eligible under Article 28(5), with the days of Temporary Article 6, seventh paragraph, items (d) and (e)` (years, days) |
+| T1 | Temporary Article 6, seventh paragraph, items (d) and (e), with Article 28(5) | Article 4(1)(a), first insured at any time up to 2008-12-31 (item (1)) or from 2009-01-01 (item (2)) | a loss of 50% to 59% with 16 years insured and the days of item (d), or 40% to 49% with 18 years and the days of item (e); no age; for a first insured date before the commencement, a claim date of 2025-01-15 or later | `eligible under Article 28(5), with the days of Temporary Article 6, seventh paragraph, items (d) and (e)` (years, days) |
 | T2 | the same, item (c), with Article 28(4) | Article 4(1)(a), first insured from the commencement | the disability of Article 28(4), 15 years insured and the days of item (c); no age | `eligible under Article 28(4), with the days of Temporary Article 6, seventh paragraph, item (c)` (years, days) |
 | T3 | the same, item (b), with Article 28(3) | Article 4(1)(a), first insured from 2008-05-01 (fork F11 for 2008-04-30) | the days of item (b) in place of 5,400, at the age limit of Article 28(3) | `eligible under Article 28(3), with the days of Temporary Article 6, seventh paragraph, item (b)` (age, days) |
 | T4 | Temporary Article 9, first paragraph | Article 4(1)(a), first insured from 1999-09-08 to 2008-04-30 | a woman at 58 or a man at 60, with 7,000 days; or at that age, 25 years since first insured and 4,500 days | `eligible under Temporary Article 9, first paragraph` (age, years, days) |
@@ -200,7 +204,8 @@ The routes are computed on each reading of F10, then of F15 and F16, one inside 
 **T1.**
 Items (d)(1) and (e)(1) give 3,700 days for Article 28(5)(a) and 4,100 days for Article 28(5)(b) to a person counted as insured before 31/12/2008, "dahil" (inclusive); item (2) gives, from 1/1/2009, 3,700 and 4,100 plus 100 days for each calendar year, not above 4,320 and 4,680 (fork F12).
 The years (16 and 18) and the bands are those of Article 28(5); the items add no age.
-The grant is plain for a person first insured before 2008-05-01 too: the items cover everyone first insured up to 2008-12-31 with no lower limit, and they presuppose that paragraph 5 reaches an Article 4(1)(a) insured first insured then, so the wording "may not reach a person first insured before this Law" (F8) is not used.
+The figures of item (1) are those of Law No. 5754, Article 69, for a person first insured from the commencement (read on the Gazette page of 8 May 2008, not deposited), so that person has the grant for a claim before 2025-01-15 as well (change 83).
+For a claim from 2025-01-15 the grant is plain for a person first insured before 2008-05-01 too: the items then cover everyone first insured up to 2008-12-31 with no lower limit, and they presuppose that paragraph 5 reaches an Article 4(1)(a) insured first insured then, so the wording "may not reach a person first insured before this Law" (F8) is not used.
 The days are fewer than the ordinary 4,320 and 4,680, so every person who had a grant of paragraph 5 has one for a claim from 2025-01-15; for a claim before that day see F8.
 Before: the contributor's case 1 (first insured 2008-07-01, loss 55%, 17 years, 3,700 days) was "not decided" (R6); it is now the grant with 16 years and 3,700 days.
 
@@ -282,7 +287,7 @@ The contributor's table (the comment on pull request #181, and the figures of th
 The Law's words add these conditions, and each is a test, an input, or a proxy that is marked as one; so that the contributor can object quickly, here they all are:
 
 1. **Case 1 (Temporary Article 6(7)(d): 16 years, 3,700 days).**
-   For a person first insured up to 2008-12-31 the claim date must be 2025-01-15 or later (Article 23 of Law No. 7538); the existing input `pension claim date` carries it.
+   For a person first insured before the commencement the claim date must be 2025-01-15 or later (Article 23 of Law No. 7538); the existing input `pension claim date` carries it.
    The 55% is a loss found by the Institution's Health Board, as the existing input has it.
 2. **Case 2 (Temporary Article 10(1): 15 years, 3,600 days).**
    The person must be an Article 4(1)(a) insured first insured before the commencement, as one first insured on 2008-07-01 is (F10).
@@ -616,7 +621,7 @@ Reading B: a person first insured in 2009 needs the figure and the first additio
 Reading C: the figure of one person climbs with each new calendar year until the claim.
 Reading A is the more natural: on B item (2) gives a person first insured in 2009 the same figure as item (1), and the break at 31/12/2008 would do nothing; on C the words "sigortalı sayılanlar" would not matter.
 The answer names A and B for a person first insured from 2009-01-01 where the verdicts differ: A refuses and B grants for days from B's figure up to A's (the figure of a person first insured in a year is, on B, the figure that A gives for the year before).
-For a person first insured in 2009 that figure is the base that item (d)(2) and item (e)(2) state themselves, 3,700 and 4,100 days, whatever the claim date: Law No. 7538 changed items (d)(1) and (e)(1) only, so the unread figure of item (1) before 2025-01-15 does not enter (decided by Claude 2026-12-23, pending Meng's review).
+For a person first insured in 2009 that figure is the base that item (d)(2) and item (e)(2) state themselves, 3,700 and 4,100 days, whatever the claim date: Law No. 7538 changed items (d)(1) and (e)(1) only, so item (1) does not enter (decided by Claude 2026-12-23, pending Meng's review).
 A woman first insured on 2009-01-01 with a loss of 55%, 16 years and a claim on 2025-01-14 therefore has, with 3,700 to 3,799 days, the answer that names F12 with the grant of 3,700 days on B, and with 3,800 to 4,319 days the plain grant of item (d)(2); item (e) is the same, with 4,100 and 4,200 days.
 The schedules rise with the year, so the figure of B is never above that of A.
 B is computed as the answer for the same person with a first insured date of 31 December of the year before (2008-12-31 for 2009).
@@ -626,8 +631,9 @@ The contributor says that a circular prints the schedule of item (b) as A gives 
 
 **F13 — Law No. 7538, Articles 14 and 15: from which day the new figures apply.**
 Text: Article 23 of Law No. 7538 puts Articles 14 and 15 in force on the date of publication, 2025-01-15 (the sentence was read from its structure and digits: the Turkish letters of our copy of the Gazette page are garbled).
-Reading A (ours, the default): the figures of items (d)(1) and (e)(1) apply to claims made from 2025-01-15 (the input `pension claim date`), and for a claim before that day, by a person first insured up to 2008-12-31, the figure that Article 14 replaced is not known to us: the answer is "not decided" with that reason, unless the rest of the assessment already grants.
-Where it does, the answer is that grant: a person first insured on or after 2008-10-01 with a loss of 50% to 59% and 4,320 days, who claims on 2025-01-14, has the plain grant of Article 28(5)(a), which assumes that the earlier figure of item (d)(1), which we have not read, was not above 4,320 days (assumed, not ruled).
+Reading A (ours, the default): the figures of items (d)(1) and (e)(1) apply to claims made from 2025-01-15 (the input `pension claim date`) by a person first insured before the commencement; for an earlier claim by such a person the items set no figure, and the answer is "not decided" with that reason, unless the rest of the assessment already grants.
+A person first insured from the commencement to 2008-12-31 had the same figures before Article 14, from Law No. 5754, Article 69 (read on the Gazette page of 8 May 2008, not deposited), so this fork does not touch that person (change 83).
+Where it does, the answer is that grant: a person first insured on or after 2008-10-01 with a loss of 50% to 59% and 4,320 days, who claims on 2025-01-14, has the plain grant of Article 28(5)(a), whose 4,320 days are more than the 3,700 of item (d)(1).
 For an Article 4(1)(a) insured first insured before the commencement the grant of Article 28(5) is no such grant, and the answer is "not decided" (F8).
 Reading B: they apply to rights that arose from that day, that is to a person who met the conditions from that day.
 Reading C: they apply from the pension start.
@@ -1386,6 +1392,17 @@ Decided by Claude 2026-12-24, pending Meng's review.
    Tests: 12 rows added, at 2008-10-30, 2008-10-31 and 2008-11-01 for the first insured date and the claim date, and for the limits of the wrapper.
    The tree after this commit had 873 assertions: 22, 321 and 530.
 
+83. *The days of items (d)(1) and (e)(1) before Law No. 7538 (T1, F13).*
+   Commit subject: `tr-5510: the figures of Temporary Article 6, seventh paragraph, items (d) and (e) were 3,700 and 4,100 days for those first insured from the commencement to 31 December 2008 (Law No. 5754 Article 69)`.
+   Old: for a person first insured up to 2008-12-31 who claimed before 2025-01-15 the figure was one that we had not read, and the answer was "not decided".
+   New: a person first insured from the commencement to 2008-12-31 has 3,700 and 4,100 days for every claim date; a person first insured before the commencement who claims before 2025-01-15 is still "not decided", with a reason that says the items set no figure for that person.
+   What it rests on: Law No. 5754, Article 69, read on the Gazette page of 8 May 2008, not deposited.
+   Kind K2: it gives a grant where the answer was "not decided".
+   Old assertions changed: 1 (first insured 2008-12-31, a claim on 2025-01-14, 3,700 days); five other rows have the new name of the answer and the new reason.
+   The answer `not decided: a figure of the temporary articles that the text we hold does not give` is renamed `not decided: items (d) and (e) of Temporary Article 6(7) do not reach the person, and the rules on a loss of work capacity that did are not encoded`, because no figure is missing any more.
+   Tests: 9 rows added.
+   The tree after this commit had 882 assertions: 22, 321 and 539.
+
 ## The contributor's comment on pull request #194: what was taken and what waits
 
 One row for each point of the comment, by its own sections 1 to 7, the numbers of our open questions (Q) that it answers, and the seven items of its suggested scope.
@@ -1406,23 +1423,23 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 | 2, Q12 and F10 | The rest is in force from the beginning of October 2008 | TAKEN NOW (kind K2) | Commit `tr-5510: the Law's other provisions came into force at the beginning of October 2008 (Law No. 5754 Article 74, new Article 108(d))` (change 82); Article 108, lettered paragraph (d), read on the Gazette page of 8 May 2008, not deposited |
 | 2 | A narrow fork for 1 to 14 October 2008, for an Article 4(1)(a) or (c) insured paid on the 15th | WAITS | Law No. 5510, Article 3(14), PDF p. 2; Circular 2018/38, PDF pp. 169 and 183. The page names the month and no day, so the fork is over October 2008 and for every category (F10) |
 | 2 | The words "in force on no reading" for a claim up to 30 April 2008 need correcting; "not decided" may stay | TAKEN NOW | Corrected here, in the rules, the seat, the tests and `encoding.json`; a claim on that day has the grant of Temporary Article 9, first paragraph, where its facts are met (change 81) |
-| 3, Q13 and F13 | For a person first insured from the commencement to 31 December 2008 the figures were 3,700 and 4,100 before Law No. 7538 as well | WAITS | Law No. 5754, Article 69. The answer stays "not decided: a figure of the temporary articles that the text we hold does not give" |
-| 3, F13 | For an earlier Article 4(1)(a) insured who claims from 15 January 2025 the amended figures apply (the claim-date reading) | ALREADY SO | `tr-5510-rules.l4:708` and `:790`; Circular 2018/38, PDF pp. 66, 68 and 73 to 74, is the contributor's account; not read by us |
+| 3, Q13 and F13 | For a person first insured from the commencement to 31 December 2008 the figures were 3,700 and 4,100 before Law No. 7538 as well | TAKEN NOW (kind K2) | Commit `tr-5510: the figures of Temporary Article 6, seventh paragraph, items (d) and (e) were 3,700 and 4,100 days for those first insured from the commencement to 31 December 2008 (Law No. 5754 Article 69)` (change 83); Law No. 5754, Article 69, read on the Gazette page of 8 May 2008, not deposited |
+| 3, F13 | For an earlier Article 4(1)(a) insured who claims from 15 January 2025 the amended figures apply (the claim-date reading) | ALREADY SO | `tr-5510-rules.l4:711` and `:793`; Circular 2018/38, PDF pp. 66, 68 and 73 to 74, is the contributor's account; not read by us |
 | 3 | For an earlier Article 4(1)(a) insured who claims before 15 January 2025, no grant under Article 28(5) | TAKEN NOW (kind K1) | Commit `tr-5510: no grant under Article 28(5) before 15 January 2025 for an earlier Article 4(1)(a) entrant (review of #194, item 4)` (change 75) |
 | 4, Q16 and F14 | Temporary Article 10, first paragraph, is "not decided" until the test of the former Article 53 is a fact | TAKEN NOW (kind K1) | Commit `tr-5510: Temporary Article 10, first paragraph answers not decided until the former Article 53 test is a fact (review of #194, item 6)` (change 77). The two thirds and the 60% (Law No. 4958, Article 33; Law No. 506, PDF pp. 20 to 21; Law No. 5510, Article 25, PDF p. 26) are the contributor's account; not read by us |
 | 4 | A separate input for the test of Article 53 and the bar to the invalidity pension | LATER | A new input; the comment gives it as the alternative to "not decided" |
-| 4 | 15 insured years and 3,600 days, no age | ALREADY SO | `tr-5510-rules.l4:711-712` |
+| 4 | 15 insured years and 3,600 days, no age | ALREADY SO | `tr-5510-rules.l4:714-715` |
 | 4 | The insured period counts from the age of 18, but for registrations under Law No. 506 before 1 April 1981: the description should ask for the legal duration | TAKEN NOW (description only) | Commit `tr-5510: NOTES records which points of the review were taken and which wait for texts we do not hold; two adjacent tests for 8 and 9 September 1999; the insurance-period description`. Temporary Article 6, first paragraph, was read on the official page; Article 38, PDF p. 37, and Circular 2018/38, PDF pp. 15 to 16, were not read |
-| 5 | The figures 5,400, 5,760 and 6,480 | ALREADY SO | `tr-5510-rules.l4:743-745` |
+| 5 | The figures 5,400, 5,760 and 6,480 | ALREADY SO | `tr-5510-rules.l4:746-748` |
 | 5, Q17 and Q22 | Temporary Article 4, seventh paragraph, is "not decided" until earlier participation under Law No. 5434 is a fact | TAKEN NOW (kind K1) | Commit `tr-5510: Temporary Article 4, seventh paragraph answers not decided until earlier Law No. 5434 participation is a fact (review of #194, item 7)` (change 78) |
 | 5 | An input for earlier participation under Law No. 5434 | LATER | A new input |
-| 5, F15 | The paragraph replaces paragraphs 4 and 5 of Article 28 for the earlier Law No. 5434 group | ALREADY SO, as the reading applied | `tr-5510-rules.l4:848-859`; the other reading stays named, because Circular 2018/38, PDF p. 66, has not been read |
-| 5, Q17 | The category on the claim date is asked for the second sentence too | ALREADY SO | `tr-5510-rules.l4:741`; the comment gives it as its own reading |
-| 5, Q17 | A disability from before starting work, not congenital and with no report, does not give the 5,400 days; a bare percentage does not show when the loss arose | ALREADY SO for the 5,400 days; LATER for the rest | `tr-5510-rules.l4:743` asks for the report or a congenital disability; when the loss arose needs a new input |
+| 5, F15 | The paragraph replaces paragraphs 4 and 5 of Article 28 for the earlier Law No. 5434 group | ALREADY SO, as the reading applied | `tr-5510-rules.l4:851-862`; the other reading stays named, because Circular 2018/38, PDF p. 66, has not been read |
+| 5, Q17 | The category on the claim date is asked for the second sentence too | ALREADY SO | `tr-5510-rules.l4:744`; the comment gives it as its own reading |
+| 5, Q17 | A disability from before starting work, not congenital and with no report, does not give the 5,400 days; a bare percentage does not show when the loss arose | ALREADY SO for the 5,400 days; LATER for the rest | `tr-5510-rules.l4:746` asks for the report or a congenital disability; when the loss arose needs a new input |
 | 6, Q18 and Q22 | Temporary Article 9, fifth paragraph, item (a), grants only where the underground work began before the commencement | TAKEN NOW (kind K1) | Commit `tr-5510: Temporary Article 9, fifth paragraph (a) grants only where the underground work is shown to have begun before the commencement (review of #194, item 5)` (change 76). That both an earlier insurance and an earlier start are asked (Circular 2018/38, PDF pp. 72 to 73) is the contributor's account; not read by us |
 | 6 | The last two rows of the table of the circular do not agree with its note | WAITS | Circular 2018/38, PDF p. 73; recorded under T7 |
 | 6 | An input for insurance under Law No. 506 | LATER | The assumption stays recorded (question 22) |
-| 6, F16 | The 20 years are a duration and not 20 years of paid service | ALREADY SO, as the reading applied | `tr-5510-rules.l4:721`; the other reading stays named (F16), because the table of the circular has not been read; what interrupts the work stays question 18 |
+| 6, F16 | The 20 years are a duration and not 20 years of paid service | ALREADY SO, as the reading applied | `tr-5510-rules.l4:724`; the other reading stays named (F16), because the table of the circular has not been read; what interrupts the work stays question 18 |
 | 6, Q18 | The workplaces are those the Ministry has identified | ALREADY SO | `tr-5510-seat.l4:58` |
 | 6, Q18 | The quarter of the sixth paragraph does not count toward the 5,000 days | ALREADY SO | It is not encoded, so it adds to nothing (section "Read and not encoded"); that at least 1,800 days are needed for it is recorded for when it is |
 | 6 | A review of Article 28(6) for work begun after the commencement | LATER | Circular 2018/38, PDF p. 68, the contributor's account; not read by us |
@@ -1430,7 +1447,7 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 | 7, Q10 and Q23 | A grant on every reading and a grant on some readings should be told apart, through F1, F2 and F8 | LATER | The comment puts it in a later pull request and calls it a question of design |
 | 7, Q11 | For a birth on 29 February and an application on 28 February the pension starts on 1 March | LATER | Circular 2018/38, section 3.1, PDF p. 20, the contributor's account; not read by us; there is no input or answer for the start of the pension |
 | 7, Q14 and F12 | The first 100 days are added for 2009, and the year of first insurance decides; the table of figures | ALREADY SO, as the reading applied | `tr-5510-rules.l4:557-562`; every figure of the comment's table is the one of "The year-by-year schedules"; Circular 2018/38, PDF pp. 65, 67 and 68, is the contributor's account; not read by us |
-| 7, Q15 and F11 | 30 April 2008 is with the earlier arrangements, and the later ones start on 1 May | ALREADY SO, as the reading applied | `tr-5510-rules.l4:945` and what follows; Circular 2018/38, PDF pp. 64 to 65, is the contributor's account; not read by us |
+| 7, Q15 and F11 | 30 April 2008 is with the earlier arrangements, and the later ones start on 1 May | ALREADY SO, as the reading applied | `tr-5510-rules.l4:948` and what follows; Circular 2018/38, PDF pp. 64 to 65, is the contributor's account; not read by us |
 | 7, Q19 | For an Article 4(1)(a) insured, 9 September 1999 to 30 April 2008, both days included | WAITS for the first day; ALREADY SO for the last | The first day is the first row of this table; the last is `tr-5510-rules.l4:31` |
 | 7, Q19 | The credit of Article 28(8) lowers the 58 of Temporary Article 9, first paragraph; only days after the commencement count | ALREADY SO | `tr-5510-rules.l4:242`; the days after the commencement are the caller's input (F4); Circular 2018/38, PDF pp. 19 and 22, is the contributor's account; not read by us |
 | 7, Q20 | Which category grants the pension for a person with more than one; one input for the category already determined is reasonable | LATER | Law No. 5510, Temporary Article 2, PDF p. 147, and Article 53, PDF p. 59; Circular 2018/38, PDF pp. 169 and 173, the contributor's account; not read by us; the encoding keeps one input |
@@ -1438,7 +1455,7 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 | 7, Q24 | Article 28(7) keeps 5,400 days and does not follow item (b) | ALREADY SO | `tr-5510-rules.l4:276-285`; Circular 2018/38, section 2.2.1.4, PDF p. 69, is the contributor's account; not read by us |
 | Scope item 1 | Temporary Article 9, first paragraph, from 9 September 1999 | WAITS | As section 1 |
 | Scope item 2 | Commencement dates by provision | TAKEN NOW (kind K2), but for the fork of 1 to 14 October, which WAITS | Changes 81 and 82 |
-| Scope item 3 | 3,700 and 4,100 days whatever the claim date | WAITS | As section 3 |
+| Scope item 3 | 3,700 and 4,100 days whatever the claim date | TAKEN NOW (kind K2) | Change 83 |
 | Scope item 4 | "Not decided" in place of the grant under Article 28(5) before 15 January 2025 | TAKEN NOW (kind K1) | Change 75 |
 | Scope item 5 | Temporary Article 9, fifth paragraph, item (a), only where the start of the work is shown | TAKEN NOW (kind K1) | Change 76 |
 | Scope item 6 | Temporary Article 10, first paragraph, "not decided" in the meantime | TAKEN NOW (kind K1) | Change 77 |
@@ -1471,7 +1488,7 @@ Which points were taken and which wait was decided by Claude 2026-12-24, pending
 ## Checks
 
 - **What was run.** `l4 run` on every module with two builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`) and the unstable prerelease of 2026-12-18 (prints `dev`); then `check.sh` with `main` 1.7.119 (2026-12-23, after the last change): 65 quote lines, 6 modules, and exactly two FAIL lines, about the installed build number (119, the newest main release being 122) and the target of `encoding.json` (`l4-ide-build-122`, the check being with build 119).
-- **Result.** 6 modules; 0 errors; 873 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 530 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-24). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
+- **Result.** 6 modules; 0 errors; 882 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 539 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-24). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
 - **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 466 answers of the tree of entry 74 are identical on both builds (compared 2026-12-23); the later rows are satisfied on both.
 - **Source references.** `check.sh` reads the quotation under each `src:` locator against the deposit: 65 quote lines, no failure about them (2026-12-23, after the last change). The routes of the temporary articles have no `src:` locator, because their text is not deposited; their `@ref` lines name the article and this file.
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
@@ -1564,8 +1581,7 @@ For a Turkish social-security lawyer, in rough order of weight.
    Has a later law changed Article 108?
 13. **Law No. 7538, Articles 14 and 15 (F13; the contributor's comment on pull request #194 speaks to it).**
    Do the new figures of items (d)(1) and (e)(1) of Temporary Article 6, seventh paragraph, apply to claims made from 2025-01-15, or to rights that arose from that day?
-   What were the figures before, so that a claim before that day can be answered and not "not decided"?
-   Was the earlier figure of item (d)(1) above 4,320 days for anyone, so that a plain grant of Article 28(5)(a) before 2025-01-15 would be wrong?
+   Before that day the items were for those first insured from the commencement of the Law (Law No. 5754, Article 69, read on the Gazette page of 8 May 2008, not deposited): what days did a person first insured earlier need for a claim before 2025-01-15?
 14. **The schedules of items (b) to (e) (F12; the contributor's comment on pull request #194 speaks to it).**
    Is the first addition of 100 days on 1/1/2009, and is the figure fixed by the year of first insurance and not by the year of the claim?
    The contributor says that a circular prints the schedule of item (b) as the encoding has it; is it the same for items (c) to (e)?
