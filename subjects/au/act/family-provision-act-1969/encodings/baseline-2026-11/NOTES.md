@@ -1,5 +1,16 @@
 # Family Provision Act 1969 (ACT) -- baseline encoding, the family member claiming provision and the beneficiary answering the claim
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fpa-beneficiary.l4` | `fpa-beneficiary-law.l4` | 5 |
+| `fpa-claimant.l4` | `fpa-claimant-law.l4` | 17 |
+
+- **The 22 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 115 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its `references/regulative.md`),
@@ -34,6 +45,8 @@ Six files:
   time (Legislation Act 2001 s 151 and following). Each is asked as a fact.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fpa-cases-beneficiary.l4` 24 of 24, `fpa-cases-claimant.l4` 91 of 91: **115 of 115 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this
 folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read. A
