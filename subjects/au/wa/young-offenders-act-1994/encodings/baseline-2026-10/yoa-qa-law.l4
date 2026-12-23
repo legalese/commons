@@ -1,0 +1,815 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `yoa-diversion`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file yoa-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Young Offenders Act 1994 (WA) -- the questions people ask, for four seats in one layer (the Q&A layer).
+--
+-- ROLES. The seat is a parameter: every exported question takes `my role` first ("Which of these describes you"):
+--   - the young person dealt with by police for an offence (the baseline's seat, Jake at 15, and at 40 asking about
+--     his record);
+--   - the parent or other responsible adult (s 3): the team must give a responsible adult notice and can proceed only
+--     with one present and agreeing (s 30), and must tell them its determination (s 32(1a)(a));
+--   - the victim (s 31): the team must let the victim take part, cannot dispose of the matter without a present
+--     victim's agreement, and must tell the victim its determination (s 32(1a)(b));
+--   - a person who would publish or pass on information about someone else's matter: s 40 (no report identifying a
+--     young person dealt with by a team) and s 190(2) (no disclosure of a conviction that has stopped counting) bind
+--     "a person".
+-- A question about another role answers `does not arise for you` without reading any other input. Police, the team,
+-- the chief executive officer and the court are never seats: what they may or must do appears as what it means for the
+-- person asking.
+--
+-- SITUATIONS (design D8 of the graffiti encoding). Within a role, a question that arises only in a situation takes that
+-- situation's fact straight after `my role` and answers `does not arise for you` when it does not hold, reading nothing
+-- else. The questions of one situation share one input, character for character:
+--   - `the matter was referred to a juvenile justice team` (young person, parent, victim): Part 5 Division 2's team
+--     questions (ss 26, 30-33, 37A, 40, 62). FALSE gives does not arise;
+--   - `I was cautioned` (young person): the caution certificate (s 23A). FALSE gives does not arise;
+--   - `how it ended` (young person): s 55(4) arises only after a finding of guilt without a conviction recorded; s 189
+--     and s 190(2) only after a conviction recorded. The other values give does not arise. It is an ordinary input of s
+--     14 and of "Is there a conviction from my matter to spend", which arise however the matter ended.
+-- A question that arises in every situation of its role takes no situation input.
+--
+-- CONTENT. For the young person, every exported question of the baseline (yoa-diversion.l4) is asked by calling its
+-- function; the records the baseline takes (the matter, the team meeting, the conviction) are taken apart into plain
+-- inputs, and a field a function does not read is passed a fixed value and not asked (NOTES.md, Q&A layer). For the
+-- other roles the questions are those the Act's text gives them, by the baseline's functions where it has them, and
+-- by helpers here where it does not (s 30(2), s 31, s 32(1a), s 34, s 40(2)(b)).
+--
+-- No exported question takes a DEONTIC or EVENT input. Edition, scope and findings: NOTES.md.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md.
+
+§ `Young Offenders Act 1994 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am, or was, a young person dealt with by police for an offence`
+    `I am a parent or other responsible adult of a young person dealt with for an offence`
+    `I am the victim of an offence by a young person`
+    `I would publish or pass on information about someone else's matter`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Months` IS ONE OF
+    `does not arise for you`
+    `imprisonment for up to` HAS `months` IS A NUMBER
+
+DECLARE `At the team` IS ONE OF
+    `does not arise for you`
+    `at the team` HAS `team result` IS A `Team result`
+
+DECLARE `In court` IS ONE OF
+    `does not arise for you`
+    `in court` HAS `court outcome` IS A `Court outcome`
+
+DECLARE `To spend` IS ONE OF
+    `does not arise for you`
+    `there is` HAS `what there is to spend` IS A `What there is to spend`
+
+§§ `Building the baseline's inputs`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+-- The situation helpers over `How my matter ended` list every value and have no OTHERWISE: on the stable l4 a CONSIDER
+-- with OTHERWISE takes the OTHERWISE branch for an ASSUMEd value instead of failing (graffiti finding 31).
+GIVEN `how it ended` IS A `How my matter ended`
+GIVETH A BOOLEAN
+DECIDE `there was no finding of guilt without a conviction` IF
+    CONSIDER `how it ended`
+    WHEN `police took no action` THEN TRUE
+    WHEN `a caution` THEN TRUE
+    WHEN `a juvenile justice team, terms completed` THEN TRUE
+    WHEN `a charge dismissed under s 33(2)` THEN TRUE
+    WHEN `a finding of guilt without a conviction recorded` THEN FALSE
+    WHEN `a finding of guilt with a conviction recorded` THEN TRUE
+
+GIVEN `how it ended` IS A `How my matter ended`
+GIVETH A BOOLEAN
+DECIDE `no conviction was recorded` IF
+    CONSIDER `how it ended`
+    WHEN `police took no action` THEN TRUE
+    WHEN `a caution` THEN TRUE
+    WHEN `a juvenile justice team, terms completed` THEN TRUE
+    WHEN `a charge dismissed under s 33(2)` THEN TRUE
+    WHEN `a finding of guilt without a conviction recorded` THEN TRUE
+    WHEN `a finding of guilt with a conviction recorded` THEN FALSE
+
+-- The matter, field by field. `I have been cautioned or been to a team before` is read by nothing (the baseline says so,
+-- s 29(2)) and is passed FALSE.
+GIVEN `the date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `the schedule` IS A `Schedule status`
+      `a Weapons Act offence` IS A BOOLEAN
+      `enough evidence` IS A BOOLEAN
+      `previous offences make a caution inappropriate` IS A BOOLEAN
+      `an infringement notice can be given` IS A BOOLEAN
+      `an infringement notice is inappropriate` IS A BOOLEAN
+      `responsibility accepted` IS A BOOLEAN
+      `a team agreed to` IS A BOOLEAN
+      `every participant agrees` IS A BOOLEAN
+      `previously offended` IS A BOOLEAN
+GIVETH A `My matter`
+`the matter built from` MEANS
+    `My matter` WITH
+        `my date of birth` IS `the date of birth`
+        `the date of the offence` IS `the date of the offence`
+        `where the offence sits in the Schedules` IS `the schedule`
+        `it is a Weapons Act 1999 s 6(1), 6A(1) or (2) or 6B(1) or (2) offence` IS `a Weapons Act offence`
+        `there is enough evidence to charge me` IS `enough evidence`
+        `the officer judges my previous offences make a caution alone inappropriate` IS `previous offences make a caution inappropriate`
+        `an infringement notice can be given for it` IS `an infringement notice can be given`
+        `the officer judges an infringement notice inappropriate here` IS `an infringement notice is inappropriate`
+        `I accept responsibility for what I did` IS `responsibility accepted`
+        `I agree to a team rather than a court` IS `a team agreed to`
+        `every potential participant agrees to a team` IS `every participant agrees`
+        `I have previously offended, not counting cautions, infringement notices or team matters` IS `previously offended`
+        `I have been cautioned or been to a team before` IS FALSE
+
+GIVEN `the date of the meeting` IS A DATE
+      `a responsible adult takes part` IS A BOOLEAN
+      `a substitute was appointed` IS A BOOLEAN
+      `the team considers the young person independent` IS A BOOLEAN
+      `the responsible adult agrees to the disposal` IS A BOOLEAN
+      `a victim present` IS A BOOLEAN
+      `the victim agrees` IS A BOOLEAN
+      `the young person is present or has a good reason` IS A BOOLEAN
+      `the young person agrees to the terms` IS A BOOLEAN
+      `the team is unanimous` IS A BOOLEAN
+      `the team prefers a caution or a court` IS A BOOLEAN
+GIVETH A `My team meeting`
+`the meeting built from` MEANS
+    `My team meeting` WITH
+        `the date of the meeting` IS `the date of the meeting`
+        `a responsible adult was notified, is present and agrees to take part` IS `a responsible adult takes part`
+        `the team appointed an adult in place of a responsible adult` IS `a substitute was appointed`
+        `the team considers I live independently with sufficient maturity` IS `the team considers the young person independent`
+        `the responsible adult present agrees to the way of disposal` IS `the responsible adult agrees to the disposal`
+        `a victim is present` IS `a victim present`
+        `the victim agrees to the team and to the way of disposal` IS `the victim agrees`
+        `I am present or have a good reason not to be` IS `the young person is present or has a good reason`
+        `I agree to the terms the team specifies` IS `the young person agrees to the terms`
+        `the team members are unanimous` IS `the team is unanimous`
+        `the team thinks a caution or a court is the right course` IS `the team prefers a caution or a court`
+
+GIVEN `murder or manslaughter` IS A BOOLEAN
+      `the date of conviction` IS A DATE
+      `a sentence to discharge` IS A BOOLEAN
+      `the date discharged` IS A DATE
+      `a youth community based order` IS A BOOLEAN
+      `dealt with again` IS A BOOLEAN
+      `special circumstances` IS A BOOLEAN
+GIVETH A `My conviction`
+`the conviction built from` MEANS
+    `My conviction` WITH
+        `it is for murder, attempted murder or manslaughter` IS `murder or manslaughter`
+        `the date of conviction` IS `the date of conviction`
+        `a sentence had to be discharged` IS `a sentence to discharge`
+        `the date every sentence was discharged` IS `the date discharged`
+        `a youth community based order was made` IS `a youth community based order`
+        `I was later dealt with again for that offence` IS `dealt with again`
+        `the court declared special circumstances under s 189(3)` IS `special circumstances`
+
+-- Fixed values for fields a function does not read (passed so that the record can be built; never asked).
+`a date not read` MEANS DATE_FROM_DMY 1 1 2000
+
+§§ `For the young person dealt with by police`
+
+§§§ `Am I a young person (ss 3, 4)`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+GIVETH A `Yes or no`
+`the person is a young person for the offence as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`the person is a young person for the offence` `my date of birth` `the date of the offence`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the day asked about` IS A DATE
+      `I am mature enough to live independently and I do` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is independent` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`the person is an independent young person` `my date of birth` `the day asked about` `I am mature enough to live independently and I do`)
+    OTHERWISE `does not arise for you`
+
+§§§ `What police may do (ss 22-23A, 25-29, 41)`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+GIVETH A `Yes or no`
+`police must consider no action or a caution first` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`police must consider no action or a caution before charging` (`the matter built from` `my date of birth` `the date of the offence` `in neither Schedule` FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the option` IS A `Police option`
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` IS A BOOLEAN
+      `there is enough evidence to charge me` IS A BOOLEAN
+      `I accept responsibility for what I did` IS A BOOLEAN
+      `I agree to a team rather than a court` IS A BOOLEAN
+      `every potential participant agrees to a team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the option is open to police as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`the option is open to police` `the option` (`the matter built from` `my date of birth` `the date of the offence` `where the offence sits in the Schedules` `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` `there is enough evidence to charge me` FALSE FALSE FALSE `I accept responsibility for what I did` `I agree to a team rather than a court` `every potential participant agrees to a team` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` IS A BOOLEAN
+      `there is enough evidence to charge me` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police may caution as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`police may caution instead of charging` (`the matter built from` `my date of birth` `the date of the offence` `where the offence sits in the Schedules` `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` `there is enough evidence to charge me` FALSE FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` IS A BOOLEAN
+      `there is enough evidence to charge me` IS A BOOLEAN
+      `the officer judges my previous offences make a caution alone inappropriate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police should caution as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`police should caution rather than charge` (`the matter built from` `my date of birth` `the date of the offence` `where the offence sits in the Schedules` `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` `there is enough evidence to charge me` `the officer judges my previous offences make a caution alone inappropriate` FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was cautioned` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a caution certificate must be given as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `I was cautioned`
+        THEN `does not arise for you`
+        ELSE `yes if` (`a caution certificate must be given` `I was cautioned`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what I said` IS A `What I said`
+GIVETH A `Yes or no`
+`what was said can be used against the young person` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`what was said can be used as evidence` `what I said`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `there is enough evidence to charge me` IS A BOOLEAN
+      `I accept responsibility for what I did` IS A BOOLEAN
+      `I agree to a team rather than a court` IS A BOOLEAN
+      `every potential participant agrees to a team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police may refer the young person to a team as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`police may refer the young person to a juvenile justice team` (`the matter built from` `my date of birth` `the date of the offence` `where the offence sits in the Schedules` FALSE `there is enough evidence to charge me` FALSE FALSE FALSE `I accept responsibility for what I did` `I agree to a team rather than a court` `every potential participant agrees to a team` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `an infringement notice can be given for it` IS A BOOLEAN
+      `the officer judges an infringement notice inappropriate here` IS A BOOLEAN
+GIVETH A `Yes or no`
+`an infringement notice should be given as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`an infringement notice should be given rather than a team` (`the matter built from` `a date not read` `a date not read` `in neither Schedule` FALSE FALSE FALSE `an infringement notice can be given for it` `the officer judges an infringement notice inappropriate here` FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `there is enough evidence to charge me` IS A BOOLEAN
+      `I accept responsibility for what I did` IS A BOOLEAN
+      `I agree to a team rather than a court` IS A BOOLEAN
+      `every potential participant agrees to a team` IS A BOOLEAN
+      `I have previously offended, not counting cautions, infringement notices or team matters` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police must favour a team for the young person` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`police must favour sending the young person to a team` (`the matter built from` `my date of birth` `the date of the offence` `where the offence sits in the Schedules` FALSE `there is enough evidence to charge me` FALSE FALSE FALSE `I accept responsibility for what I did` `I agree to a team rather than a court` `every potential participant agrees to a team` `I have previously offended, not counting cautions, infringement notices or team matters`))
+    OTHERWISE `does not arise for you`
+
+§§§ `If my matter goes to a juvenile justice team (ss 26, 30-33, 37A, 40, 62)`
+
+-- s 26 is about an arrest when the matter is referred, so the referral is its situation and the baseline's
+-- `my matter was referred to a team` is TRUE by it.
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `I was arrested` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the young person must be released when sent to a team` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the young person must be released as soon as practicable` `I was arrested` TRUE)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `my date of birth` IS A DATE
+      `the date of the meeting` IS A DATE
+      `a responsible adult was notified, is present and agrees to take part` IS A BOOLEAN
+      `the team appointed an adult in place of a responsible adult` IS A BOOLEAN
+      `the team considers I live independently with sufficient maturity` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team can go ahead as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team can go ahead with the young person` `my date of birth` (`the meeting built from` `the date of the meeting` `a responsible adult was notified, is present and agrees to take part` `the team appointed an adult in place of a responsible adult` `the team considers I live independently with sufficient maturity` FALSE FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+-- s 38 (a decision not unanimous goes back) and s 32(6) (the team thinks a caution or a court is right) are asked as one
+-- yes/no, `the team members all agree to deal with the matter themselves`, passed as the baseline's unanimity with "a
+-- caution or a court is the right course" FALSE: the baseline reads the two only as (NOT unanimous) OR (caution or court),
+-- which is NOT of the one input. So the question has ten yes/no inputs once the role is answered (1,024 combinations),
+-- within what the site's form tries when it drops a question for a role it is not about (NOTES.md, fix of 7 Nov 2026).
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `my date of birth` IS A DATE
+      `the date of the meeting` IS A DATE
+      `a responsible adult was notified, is present and agrees to take part` IS A BOOLEAN
+      `the team appointed an adult in place of a responsible adult` IS A BOOLEAN
+      `the team considers I live independently with sufficient maturity` IS A BOOLEAN
+      `the responsible adult present agrees to the way of disposal` IS A BOOLEAN
+      `a victim is present` IS A BOOLEAN
+      `the victim agrees to the team and to the way of disposal` IS A BOOLEAN
+      `I am present or have a good reason not to be` IS A BOOLEAN
+      `I agree to the terms the team specifies` IS A BOOLEAN
+      `the team members all agree to deal with the matter themselves` IS A BOOLEAN
+GIVETH AN `At the team`
+`what happens at the team as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `at the team` (`what happens to the matter at the team` `my date of birth` (`the meeting built from` `the date of the meeting` `a responsible adult was notified, is present and agrees to take part` `the team appointed an adult in place of a responsible adult` `the team considers I live independently with sufficient maturity` `the responsible adult present agrees to the way of disposal` `a victim is present` `the victim agrees to the team and to the way of disposal` `I am present or have a good reason not to be` `I agree to the terms the team specifies` `the team members all agree to deal with the matter themselves` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `the term` IS A `Team term`
+GIVETH A `Yes or no`
+`the team's terms may include it` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team's terms may include this` `the term`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a lawyer may represent the young person at the team as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `a lawyer may represent the young person at the team`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most a publisher who identifies the young person can be fined, for the young person` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE amount `the most a publisher who identifies the young person can be fined`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `I am lawfully in paid employment` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the young person is a Crown worker doing the team's work` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the young person is a Crown worker while doing the team's work` `I am lawfully in paid employment`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the young person can still be charged after the team` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `the young person can still be charged after a team referral`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `I complied with the team's terms` IS A BOOLEAN
+      `I took steps towards complying` IS A BOOLEAN
+GIVETH AN `In court`
+`what a court must do after the team` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `in court` (`what a court must do with a later charge` `I complied with the team's terms` `I took steps towards complying`)
+    OTHERWISE `does not arise for you`
+
+§§§ `What is recorded, and convictions (ss 14, 55, 71, 189, 190)`
+
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+GIVETH A `Yes or no`
+`the Department keeps a record as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`the Department keeps a record of the matter` `how it ended`)
+    OTHERWISE `does not arise for you`
+
+-- Asked before or after a finding of guilt ("if I am found guilty"), so it takes no situation.
+GIVEN `my role` IS A Role
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `the sentence` IS A `Sentence`
+      `the court finds exceptional reasons` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a conviction will be recorded as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `yes if` (`a conviction will be recorded` `where the offence sits in the Schedules` `the sentence` `the court finds exceptional reasons`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the most that can be fined as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN amount `the most that can be fined instead of imprisonment`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+      `the purpose` IS A `Purpose`
+GIVETH A `Yes or no`
+`the young person is treated as convicted` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF `there was no finding of guilt without a conviction` `how it ended`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the young person is treated as convicted for this purpose` `the purpose`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+      `it is for murder, attempted murder or manslaughter` IS A BOOLEAN
+      `the date of conviction` IS A DATE
+      `a sentence had to be discharged` IS A BOOLEAN
+      `the date every sentence was discharged` IS A DATE
+      `a youth community based order was made` IS A BOOLEAN
+      `I was later dealt with again for that offence` IS A BOOLEAN
+      `the court declared special circumstances under s 189(3)` IS A BOOLEAN
+      `the day it is asked` IS A DATE
+GIVETH A `Yes or no`
+`the conviction has stopped counting as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF `no conviction was recorded` `how it ended`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the youth conviction has stopped counting` (`the conviction built from` `it is for murder, attempted murder or manslaughter` `the date of conviction` `a sentence had to be discharged` `the date every sentence was discharged` `a youth community based order was made` `I was later dealt with again for that offence` `the court declared special circumstances under s 189(3)`) `the day it is asked`)
+    OTHERWISE `does not arise for you`
+
+-- Arises however the matter ended: for any ending but a conviction recorded the baseline answers "nothing" on that
+-- input alone.
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+      `it is for murder, attempted murder or manslaughter` IS A BOOLEAN
+      `the date of conviction` IS A DATE
+      `a sentence had to be discharged` IS A BOOLEAN
+      `the date every sentence was discharged` IS A DATE
+      `a youth community based order was made` IS A BOOLEAN
+      `I was later dealt with again for that offence` IS A BOOLEAN
+      `the court declared special circumstances under s 189(3)` IS A BOOLEAN
+      `the day it is asked` IS A DATE
+GIVETH A `To spend`
+`there is a conviction to spend` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        `there is` (`there is a conviction from the matter to spend` `how it ended` (`the conviction built from` `it is for murder, attempted murder or manslaughter` `the date of conviction` `a sentence had to be discharged` `the date every sentence was discharged` `a youth community based order was made` `I was later dealt with again for that offence` `the court declared special circumstances under s 189(3)`) `the day it is asked`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+      `it has stopped counting under s 189` IS A BOOLEAN
+      `the disclosure is for this Act or a court of law` IS A BOOLEAN
+GIVETH A `Yes or no`
+`someone else may disclose the conviction` MEANS
+    CONSIDER `my role`
+    WHEN `I am, or was, a young person dealt with by police for an offence` THEN
+        IF `no conviction was recorded` `how it ended`
+        THEN `does not arise for you`
+        ELSE `yes if` (`someone else may disclose the youth conviction` `it has stopped counting under s 189` `the disclosure is for this Act or a court of law`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the parent or other responsible adult`
+
+§§§ `What police may do with my child (ss 3, 4, 22, 25, 27)`
+
+GIVEN `my role` IS A Role
+      `my child's date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+GIVETH A `Yes or no`
+`the child is a young person for the offence` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        `yes if` (`the person is a young person for the offence` `my child's date of birth` `the date of the offence`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my child's date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` IS A BOOLEAN
+      `there is enough evidence to charge my child` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police may caution the child` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        `yes if` (`police may caution instead of charging` (`the matter built from` `my child's date of birth` `the date of the offence` `where the offence sits in the Schedules` `it is a Weapons Act 1999 s 6(1), 6A or 6B offence` `there is enough evidence to charge my child` FALSE FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my child's date of birth` IS A DATE
+      `the date of the offence` IS A DATE
+      `where the offence sits in the Schedules` IS A `Schedule status`
+      `there is enough evidence to charge my child` IS A BOOLEAN
+      `my child accepts responsibility` IS A BOOLEAN
+      `my child agrees to a team rather than a court` IS A BOOLEAN
+      `every potential participant agrees to a team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`police may refer the child to a team` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        `yes if` (`police may refer the young person to a juvenile justice team` (`the matter built from` `my child's date of birth` `the date of the offence` `where the offence sits in the Schedules` FALSE `there is enough evidence to charge my child` FALSE FALSE FALSE `my child accepts responsibility` `my child agrees to a team rather than a court` `every potential participant agrees to a team` FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how it ended` IS A `How my matter ended`
+GIVETH A `Yes or no`
+`the Department keeps a record of the child's matter` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        `yes if` (`the Department keeps a record of the matter` `how it ended`)
+    OTHERWISE `does not arise for you`
+
+§§§ `At the juvenile justice team (ss 30, 32, 37A)`
+
+-- s 30(1): the team "can only proceed if a responsible adult is present and has indicated agreement ..."; (3) unless
+-- it considers the young person independent; (4) a substitute adult may be appointed. The baseline's s 30 function,
+-- asked with my presence and agreement as the responsible adult's.
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `my child's date of birth` IS A DATE
+      `the date of the meeting` IS A DATE
+      `the team appointed an adult in place of a responsible adult` IS A BOOLEAN
+      `the team considers my child lives independently with sufficient maturity` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team can go ahead without the responsible adult` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team can go ahead with the young person` `my child's date of birth` (`the meeting built from` `the date of the meeting` FALSE `the team appointed an adult in place of a responsible adult` `the team considers my child lives independently with sufficient maturity` FALSE FALSE FALSE FALSE FALSE FALSE FALSE))
+    OTHERWISE `does not arise for you`
+
+-- s 30(2): "If a responsible adult is present at the proceedings, a matter can only be disposed of by the team in a
+-- way to which the responsible adult agrees."
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `I am present at the team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team must have the responsible adult's agreement to how it deals with the matter` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `I am present at the team`
+    OTHERWISE `does not arise for you`
+
+-- s 32(1a)(a): the team is to give "the responsible adult, if any, who was given notice of the matter under section 30"
+-- notice of its determination.
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `the team gave me notice of the matter under s 30` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team must tell the responsible adult its determination` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `the team gave me notice of the matter under s 30`
+    OTHERWISE `does not arise for you`
+
+-- s 32(2), (3): if "a party withdraws his or her agreement", the team is to send the matter back; a responsible adult
+-- given notice under s 30 is a party. The baseline's team function answers it with that adult no longer agreeing.
+-- With the adult taking part, s 30 lets the team go ahead whatever the young person's age, so the dates are not read and
+-- not asked (fixed values; fix of 7 Nov 2026).
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH AN `At the team`
+`what happens if the agreement is withdrawn` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `at the team` (`what happens to the matter at the team` `a date not read` (`the meeting built from` `a date not read` TRUE FALSE FALSE FALSE FALSE FALSE TRUE TRUE TRUE FALSE))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a lawyer may represent the responsible adult at the child's team` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent or other responsible adult of a young person dealt with for an offence` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `a lawyer may represent the young person at the team`
+    OTHERWISE `does not arise for you`
+
+§§ `For the victim`
+
+-- s 31(1): "Unless it is impracticable to do so, the juvenile justice team ... is to give any person it considers to
+-- have primarily suffered as a consequence of the offence (a victim) the opportunity to make submissions or otherwise
+-- participate in the proceedings as it sees fit."
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `the team considers me to have primarily suffered from the offence` IS A BOOLEAN
+      `it is impracticable for me to take part` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team must let the victim take part` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team considers me to have primarily suffered from the offence` AND (NOT `it is impracticable for me to take part`))
+    OTHERWISE `does not arise for you`
+
+-- s 31(2): if a victim is present, the matter "can only be disposed of by the team if the victim agrees". The
+-- baseline's team function, with every other party agreeing and me present and not agreeing, sends the matter back.
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team can deal with the matter without the victim's agreement` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`what happens to the matter at the team` `a date not read` (`the meeting built from` `a date not read` TRUE FALSE FALSE TRUE TRUE FALSE TRUE TRUE TRUE FALSE) EQUALS `the team settles the terms and invites me to comply`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `the team considers me to have primarily suffered from the offence` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team must tell the victim its determination` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `the team considers me to have primarily suffered from the offence`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the team can order restitution to the victim` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team's terms may include this` `an order that I pay restitution or compensation`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the young person can undertake restitution to the victim` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the team's terms may include this` `restitution or compensation I undertake to make`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a lawyer may represent the victim at the team` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `yes if` `a lawyer may represent the young person at the team`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the matter was referred to a juvenile justice team` IS A BOOLEAN
+      `the young person complied with the team's terms` IS A BOOLEAN
+      `the young person took steps towards complying` IS A BOOLEAN
+GIVETH AN `In court`
+`what happens to a later charge as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN
+        IF NOT `the matter was referred to a juvenile justice team`
+        THEN `does not arise for you`
+        ELSE `in court` (`what a court must do with a later charge` `the young person complied with the team's terms` `the young person took steps towards complying`)
+    OTHERWISE `does not arise for you`
+
+-- s 34: "Nothing in this Division affects any civil liability incurred in respect of an act or omission that
+-- constitutes an offence." It holds whether the young person was cautioned, sent to a team or neither, so it takes no
+-- situation.
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`diversion takes away the right to sue` MEANS
+    CONSIDER `my role`
+    WHEN `I am the victim of an offence by a young person` THEN no
+    OTHERWISE `does not arise for you`
+
+§§ `For a person who would publish or pass on information about someone else's matter`
+
+-- s 40(1): "A person is not to publish in any newspaper or other printed medium, or broadcast or televise, any report of
+-- the proceedings of a juvenile justice team or any information likely to identify any young person as a person dealt
+-- with by a juvenile justice team."
+GIVEN `my role` IS A Role
+      `it is a report of team proceedings or likely to identify a young person dealt with by a team` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the publication is allowed` MEANS
+    CONSIDER `my role`
+    WHEN `I would publish or pass on information about someone else's matter` THEN
+        `yes if` (NOT `it is a report of team proceedings or likely to identify a young person dealt with by a team`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the most that can be fined for publishing` MEANS
+    CONSIDER `my role`
+    WHEN `I would publish or pass on information about someone else's matter` THEN amount `the most a publisher who identifies the young person can be fined`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Months`
+`the longest imprisonment for publishing` MEANS
+    CONSIDER `my role`
+    WHEN `I would publish or pass on information about someone else's matter` THEN `imprisonment for up to` 12
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `it has stopped counting under s 189` IS A BOOLEAN
+      `the disclosure is for this Act or a court of law` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person's conviction may be disclosed` MEANS
+    CONSIDER `my role`
+    WHEN `I would publish or pass on information about someone else's matter` THEN
+        `yes if` (`someone else may disclose the youth conviction` `it has stopped counting under s 189` `the disclosure is for this Act or a court of law`)
+    OTHERWISE `does not arise for you`
