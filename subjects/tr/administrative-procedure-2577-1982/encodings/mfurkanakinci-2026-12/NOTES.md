@@ -98,7 +98,7 @@ Where an entry is a choice of ours, it is marked "decided by Claude 2026-12-22, 
 
 These points of the contributor's second comment are not built, except the first, which the third part of the follow-up of 2026-12-23 built.
 Each is something they pointed out, credited to them here, and we have not checked any of them.
-Of what they cite, Temp. Art. 1 of Law No. 7524 is deposited (lines 43 and 45 of the extract of Law No. 7524) and four Constitutional Court decisions are deposited as images that we have not read in full ("Source text"); the Council of State decisions, the communiqués and the parliamentary archive are not deposited.
+Of what they cite, Temp. Art. 1 of Law No. 7524 is deposited (lines 43 and 45 of the extract of Law No. 7524) and five Constitutional Court decisions are deposited as images ("Source text"), of which E. 2022/48 has been read on its page images and the other four have not been read in full; the Council of State decisions, the communiqués and the parliamentary archive are not deposited.
 
 - A transitional article of Law No. 7524, on regional court decisions given in the weeks before 2 August 2024, should be deposited (point 1).
   Built in the third part of the follow-up of 2026-12-23 from the Official Gazette's page of 2 August 2024, read that day (Temp. Art. 1(1) and (2), deposited since in the extract of Law No. 7524, lines 43 and 45): a regional court decision given from 13 July to 1 August 2024 has the cassation limit of 920,000 TL and the thirty days from 2 August 2024 where it was served before that day.
@@ -110,7 +110,7 @@ Of what they cite, Temp. Art. 1 of Law No. 7524 is deposited (lines 43 and 45 of
 - A new administrative act, independent of the refused petition, which the contributor says would change the example of fork F4 (point 2).
   Not built: no input says that the authority issued one.
 - Two further Constitutional Court decisions that the contributor asks to be modelled with the Art. 45(6) point, for our Q5 (point 3).
-  Not built here: we have not checked them, and this file does not name them, so it does not say whether either is one of the four Constitutional Court decisions deposited as images ("Source text"); the Art. 45(6) point itself is built ("The annulment of the first sentence of Art. 45(6)").
+  Not built here: we have not checked them, and this file does not name them, so it does not say whether either is one of the five Constitutional Court decisions deposited as images ("Source text"); the Art. 45(6) point itself is built ("The annulment of the first sentence of Art. 45(6)").
 - The enacting body of Law No. 2577: the contributor says that it can be named and that the TBMM parliamentary archive shows it (point 5).
   Not built: this file stopped naming it because the deposit gives the date of adoption and the Gazette issue and not the body (item 7 of "Changes made on review"); we have not checked the archive.
 - The contributor says that where an administrative act does not state a shorter special filing period the general period applies, and cites a decision of the Council of State for it (point 6, on our Q3, which asks a different question).
@@ -135,7 +135,7 @@ Not encoded: how the count of days starts (Art. 7(2)-(4)), which acts bring the 
 
 Deposited in `../../registers/source-bundle/tr-2577-tr.txt` (Mevzuat Bilgi Sistemi consolidated extract of Articles 7, 10, 11, 20/A, 45 and 46; 202 lines) and `tr-2577-historical-tr.txt` (84 lines).
 Exempt from copyright under Article 31 of Law No. 5846 (FSEK); see `SOURCE-LICENSE.md`.
-Since 2026-12-23 the same folder also holds six extracts of Official Gazette prints and four Constitutional Court decisions, deposited by Commons (see `../../SOURCE-LICENSE.md`, section "Official Gazette texts added on 2026-12-23").
+Since 2026-12-23 the same folder also holds six extracts of Official Gazette prints and four Constitutional Court decisions, deposited by Commons (see `../../SOURCE-LICENSE.md`, section "Official Gazette texts added on 2026-12-23"), and, since 2026-12-24, a fifth decision, E. 2022/48.
 Each extract begins with one line added by Commons (`--- EXTRACT, NOT THE WHOLE LAW ... ---`), which is not Gazette text, and has `[...]` on a line of its own where articles are left out.
 Below, "the extract of Law No. N" is the file of that law in this list, and its line numbers count the line added by Commons as line 1.
 
@@ -146,11 +146,35 @@ Below, "the extract of Law No. N" is the file of that law in this list, and its 
 - `tr-law-7550-og-32920m-extract-tr.txt` (31 lines): Law No. 7550, Arts. 7, 21 and 22.
 - `tr-law-7589-og-33326-extract-tr.txt` (101 lines): Law No. 7589, Arts. 5, 6, Temp. Art. 1, and Arts. 26 and 27.
 - Four Constitutional Court decisions, each as an image of the Gazette pages with no text to search, which we have not read in full: `tr-aym-e2023-36-k2023-142-og-32338-tr.pdf`, `tr-aym-e2023-81-k2023-184-og-32406-tr.pdf`, `tr-aym-e2025-39-k2025-35-og-32833-tr.pdf` and `tr-aym-e2024-189-k2025-83-og-32938-tr.pdf`.
+- A fifth Constitutional Court decision, added on 2026-12-24 in the same way, as an image of the Gazette pages with no text to search: `tr-aym-e2022-48-k2022-93-og-31926-tr.pdf` (14 pages; Official Gazette No. 31926 of 17 August 2022).
 
 The decision of the Ministry of Justice in the Gazette of 7 November 2015 on the date from which the regional courts work in the whole country is a link and not a deposit (`https://www.resmigazete.gov.tr/eskiler/2015/11/20151107-3.pdf`).
 Its date, 20 July 2016, was read from the image of its page, which prints no Gazette date or number.
-Still not deposited: Art. 8, Art. 13, Art. 17, Art. 27 and Art. 48 of Law No. 2577 (the extract of Law No. 6545 holds its Art. 21 at lines 121-123, which changes words in paragraphs 2 to 6 of Art. 48 and replaces paragraph 7, and its Art. 16 at line 21, which changes a word in paragraph 2 of Art. 17); the footnote on Art. 45(6) and its amendment table; Law No. 4577 Art. 9; the Constitutional Court decision E. 2022/48, K. 2022/93; the communiqués; and the texts of Arts. 45 and 46 in force between Law No. 6545 (2014) and Law No. 7524 (2024) beyond what the extracts of Laws No. 6545 and No. 7035 show.
+Still not deposited: Art. 8, Art. 13, Art. 17, Art. 27 and Art. 48 of Law No. 2577 (the extract of Law No. 6545 holds its Art. 21 at lines 121-123, which changes words in paragraphs 2 to 6 of Art. 48 and replaces paragraph 7, and its Art. 16 at line 21, which changes a word in paragraph 2 of Art. 17); the footnote on Art. 45(6) and its amendment table; Law No. 4577 Art. 9; the communiqués; and the texts of Arts. 45 and 46 in force between Law No. 6545 (2014) and Law No. 7524 (2024) beyond what the extracts of Laws No. 6545 and No. 7035 show.
 A sentence below that says that a text is "not deposited" is about a text outside this list or about what these extracts do not hold.
+
+What the deposited decision E. 2022/48 (K. 2022/93, dated 20 July 2022) says, read on 2026-12-24 from its 14 page images by Claude, an AI model, and then by a second reader of the same kind:
+
+- Who asked and what.
+  The Erzurum Regional Administrative Court, 4th Administrative Case Chamber, was hearing an istinaf appeal against the dismissal of an action to annul a disciplinary penalty (page 1).
+  It asked the Constitutional Court to annul the first sentence of Art. 45(2) and the first sentence of Art. 45(6) of Law No. 2577, as Law No. 6545 Art. 19 wrote them, and, in Art. 48(7) as Law No. 3622 Art. 17 and Law No. 6545 Art. 21 wrote it, the words that say that the decisions mentioned in paragraphs 2 and 6 are given finally ("kesin olarak") by the Council of State chamber or board to which the file was sent.
+  The two sentences of Art. 45 were put as regards that part of Art. 48(7) (page 1; paragraph 19, page 7).
+- What the Court did at the first examination (21 April 2022, unanimous; paragraphs 1 and 19, pages 4 and 7).
+  Art. 45(2), first sentence: the merits were to be examined, as regards that part of Art. 48(7) and only for the case of an istinaf made after the legal period (paragraphs 9 to 11).
+  Art. 45(6), first sentence: the application was rejected "Mahkemenin yetkisizliği nedeniyle", because the sentence cannot be applied in the case before the referring court (paragraphs 12 and 13).
+  The words "...2..." of Art. 48(7): rejected on the same ground (paragraphs 15 and 16).
+  The rest of that part of Art. 48(7): the merits were to be examined for the words "...ve 6 ncı..." only, and for the same case (paragraphs 17 and 18).
+- What was annulled (IV. HÜKÜM, page 11).
+  The first sentence of Art. 45(2) (as Law No. 6545 Art. 19 changed it) and the words "...ve 6 ncı..." in Art. 48(7) are contrary to the Constitution and annulled "istinafın kanuni süre geçtikten sonra yapılması hâli yönünden", that is, as regards the case of an istinaf made after the legal period.
+  Nothing else is annulled by the operative part: the first sentence of Art. 45(6) and the words "...2..." were not examined on the merits, and the rest of Art. 48(7) is not annulled.
+  The ground is Arts. 36 and 40 of the Constitution (paragraphs 39 and 40); the Court did not examine Arts. 2, 13 and 155 (page 11).
+- Vote, date and effect.
+  The decision was taken by majority on 20 July 2022; four members dissent, named in the operative part and at the foot of their opinion (pages 11 to 14).
+  The operative part names no date from which the annulment takes effect, and we found no such statement on the 14 pages.
+- What we have not done.
+  We have not compared the encoding with it: no answer, test or comment in the nine modules or in `encoding.json` cites E. 2022/48 or K. 2022/93 (searched on 2026-12-24), and the encoding does not encode Art. 48(7).
+  The contributor's list describes the decision as annulling the first sentence of Art. 45(2) and the words ve 6 ncı in Art. 48(7) only as regards istinaf applications filed out of time, and that is what the operative part says.
+  The Turkish words quoted above were read from the page images and have not been checked against a text.
 The words of the answers that wrap a limit entered for a date before 2 August 2024 said that "the text of Arts. 45 and 46 then in force is not deposited" and that the answer "cannot be checked against the Law" (the constants named under "The answer says that a limit entered for a date before 2 August 2024 is the caller's").
 They now say that it "is deposited only in part" and that the answer "cannot be fully checked against the Law", because the extracts hold Arts. 45 and 46 as Law No. 6545 enacted them (its Arts. 19 and 20), Art. 6 of Law No. 7035 and Arts. 52 to 54 of Law No. 7524 (lines 23-39 of its extract), and the yearly figures and the rest of the text of those years are not deposited.
 Art. 20 of Law No. 6545 has not been compared with the encoding.
@@ -921,7 +945,7 @@ Not read at all, and so cited only as the contributor's account (no web page, PD
 The contributor's comment on pull request #181 answers four of the questions that we asked on pull request #179: question 2 (caller-entered cassation limits for a date before 2 August 2024), question 3 (which official texts to deposit), question 7 (which article of Law No. 7589 holds its Temp. Art. 1) and question 9 (the wording of Art. 45(5) before Law No. 7589).
 It gives the Official Gazette's page of each law and says what the page contains.
 The pages that we read on 2026-12-23, the extracts deposited since and what is still not deposited are listed under "Law used beyond the consolidated text"; the encoding cites each text by number and article and quotes only the words that this file names.
-We have not read in full any judgment that the comment names, including E. 2024/189, K. 2025/83 (four Constitutional Court decisions are deposited as images: "Source text").
+We have not read in full any judgment that the comment names, including E. 2024/189, K. 2025/83, except E. 2022/48, K. 2022/93, which was read on its page images on 2026-12-24 (five Constitutional Court decisions are deposited as images: "Source text").
 The contributor's comment led us to find two defects in the encoding: a wrong answer for a regional court decision served in July 2024, and a missing guard for a decision given on or before 20 July 2016.
 Each entry says what the encoding said, what the words give, what changed and what was checked; the sections named in it hold the current reading.
 Where a choice is marked "decided by Claude 2026-12-23, pending Meng's review", no one with authority over this subject has ruled on it.
@@ -1026,7 +1050,7 @@ Later on 2026-12-23 three more commits changed the cassation limit of Temp. Art.
   Both are in the deposited Art. 45 (line 93 and line 139 of `tr-2577-tr.txt`).
   The article does not touch Art. 45(3), Art. 45(5) or Art. 46, as the contributor says.
 - Law No. 6545 Art. 19 (Art. 45 of Law No. 2577 as enacted in 2014) and Art. 28 (Additional Art. 1) were read on the page (lines 69-87 and 175 of the extract of Law No. 6545); Art. 20, which the contributor says has the 2014 text of Art. 46, was not read then, and is deposited since (lines 89-119 of the extract; it has not been compared with the encoding); the contributor's statement that they found no amendment of Art. 46 between Law No. 6545 and Law No. 7524 is theirs (Q17).
-- The Constitutional Court judgments in the contributor's list (E. 2022/48, E. 2023/36, E. 2023/81, E. 2025/39, E. 2024/189) and Law No. 4577 Art. 9 were not opened; since then E. 2023/36, E. 2023/81, E. 2025/39 and E. 2024/189 are deposited as image PDFs that we have not read in full, and E. 2022/48 and Law No. 4577 Art. 9 are not deposited.
+- The Constitutional Court judgments in the contributor's list (E. 2022/48, E. 2023/36, E. 2023/81, E. 2025/39, E. 2024/189) and Law No. 4577 Art. 9 were not opened; since then E. 2023/36, E. 2023/81, E. 2025/39 and E. 2024/189 are deposited as image PDFs that we have not read in full, and, since 2026-12-24, E. 2022/48 is deposited too (see "Source text"); Law No. 4577 Art. 9 is not deposited.
 - The contributor suggests depositing the Official Gazette texts alongside the consolidated text; no text was deposited in this part; the extracts and decisions listed under "Source text" were deposited by Commons on the same day.
 
 ### Q7: the place of Temp. Art. 1 of Law No. 7589
@@ -1058,7 +1082,7 @@ Later on 2026-12-23 three more commits changed the cassation limit of Temp. Art.
 
 Read on 2026-12-23: the pages named above (the page of Law No. 7524 only for its Temp. Art. 1 and Art. 60, whose Arts. 52 to 54 are in the historical file), the deposited Arts. 45 and 46 where this entry cites them, and the contributor's comment.
 Not read: the Constitutional Court's judgments named in the contributor's list, including E. 2024/189, K. 2025/83 and its paragraph 19 and Part I; Art. 20 of Law No. 6545; Law No. 4577 Art. 9; the other pages of the Ministry's decision.
-Since then Art. 20 of Law No. 6545 and four of those judgments are deposited ("Source text"): Art. 20 has not been compared with the encoding, and the judgments have not been read in full; Law No. 4577 Art. 9 and the Ministry's decision are not deposited.
+Since then Art. 20 of Law No. 6545 and five of those judgments are deposited ("Source text"): Art. 20 has not been compared with the encoding, E. 2022/48 was read on its page images on 2026-12-24 and the other four have not been read in full; Law No. 4577 Art. 9 and the Ministry's decision are not deposited.
 
 ## Checks
 
