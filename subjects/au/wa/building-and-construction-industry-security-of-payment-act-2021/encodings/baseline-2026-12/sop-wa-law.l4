@@ -1,0 +1,210 @@
+IMPORT prelude
+IMPORT daydate
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file sop-wa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Building and Construction Industry (Security of Payment) Act 2021 (WA) -- progress payments and adjudication.
+--
+-- SEATS: (1) a claimant (head contractor or subcontractor) chasing a progress payment: "When is it due? The schedule did
+-- not come -- what now? By when must I apply for adjudication?"; (2) a respondent (principal or head contractor): "By
+-- when must I give a payment schedule? If I miss it, what do I owe?".
+--
+-- PROVISIONS COVERED: s 4 (business day); s 9(1) and s 10(1) (application); s 20(1)-(3) (due date); s 25(1) (payment
+-- schedule); s 26 (claimed amount payable if no schedule); s 27(1), (2) (debt or adjudication); s 28(1), (2), (4) (when
+-- to apply); s 34(1) (adjudication response); s 37(2), (3) (time for determination). Out, with reasons, in NOTES.md.
+--
+-- Edition: as retrieved from the WA Legislation site on 7 September 2026 (mrdoc_46833),
+-- ../../registers/source-bundle/mrdoc_46833.txt. Currency since then not rechecked.
+--
+-- Sourced from the Western Australian Legislation website, State of Western Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Building and Construction Industry (Security of Payment) Act 2021 (WA)`
+
+§§ `Section 4 -- business days`
+
+-- s 4: "business day means a day other than -- (a) a Saturday, Sunday or public holiday; or (b) any other day that falls
+-- between 22 December in any year and 10 January in the following year (inclusive)". Public holidays are an input list.
+GIVEN d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A BOOLEAN
+DECIDE `is a WA SOP business day` d holidays IF
+        NOT (`weekday` EQUALS 0 OR `weekday` EQUALS 6)
+    AND NOT (elem d holidays)
+    AND NOT ((DATE_MONTH d EQUALS 12 AND DATE_DAY d AT LEAST 22) OR (DATE_MONTH d EQUALS 1 AND DATE_DAY d AT MOST 10))
+    WHERE
+        `weekday` MEANS DATE_SERIAL d MODULO 7
+
+GIVEN n IS A NUMBER, d IS A DATE, holidays IS A LIST OF DATE
+GIVETH A DATE
+`the business day` n `after` d `given` holidays MEANS
+    IF n AT MOST 0 THEN d
+    ELSE IF `is a WA SOP business day` (d PLUS 1) holidays
+         THEN `the business day` (n MINUS 1) `after` (d PLUS 1) `given` holidays
+         ELSE `the business day` n `after` (d PLUS 1) `given` holidays
+
+GIVEN a IS A DATE, b IS A DATE
+GIVETH A DATE
+`the earlier of` a `and` b MEANS IF a AT MOST b THEN a ELSE b
+
+§§ `Sections 9 and 10 -- does the Act apply`
+
+-- s 9(1): "A provision of this Act applies to construction contracts entered into after the provision comes into
+-- operation"; earlier contracts stay under the Construction Contracts (Former Provisions) Act 2004. s 10(1): the Act does
+-- not apply to a contract for home building work if "(a) the principal is an individual; and (b) the work is not carried
+-- out in relation to multiple dwellings or for the purposes of a residential development business of the principal; and
+-- (c) the value of the contract does not exceed $500 000 (or any greater amount prescribed ...); and (d) the contract is
+-- not between a head contractor and a subcontractor, and not between 2 subcontractors". The other carve-outs in s 10(2)-(6)
+-- (employment, finance, non-monetary consideration, work outside WA) are one input.
+GIVEN `entered into after Part 3 commenced` IS A BOOLEAN
+      `home building work for an individual principal, not multiple dwellings or a development business` IS A BOOLEAN
+      `contract value in dollars` IS A NUMBER
+      `between head contractor and subcontractor, or two subcontractors` IS A BOOLEAN
+      `another carve-out in s 10(2)-(6) covers the whole contract` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the Act applies to the construction contract` `entered into after Part 3 commenced` `home building work for an individual principal, not multiple dwellings or a development business` `contract value in dollars` `between head contractor and subcontractor, or two subcontractors` `another carve-out in s 10(2)-(6) covers the whole contract` IF
+        `entered into after Part 3 commenced`
+    AND (NOT (`home building work for an individual principal, not multiple dwellings or a development business` AND `contract value in dollars` AT MOST 500000 AND (NOT `between head contractor and subcontractor, or two subcontractors`)))
+    AND (NOT `another carve-out in s 10(2)-(6) covers the whole contract`)
+
+§§ `Section 20 -- due date`
+
+DECLARE `Who pays whom` IS ONE OF
+    `a principal pays a head contractor`
+    `a payment to a subcontractor (or by a principal with no head contractor)`
+    `home building work`
+
+-- s 20(1): "(a) ... by a principal to a head contractor -- on the date that is 20 business days after a payment claim is
+-- made ...; or (b) ... to a subcontractor -- on the date that is 25 business days after a payment claim is made". (2): "if
+-- the construction contract provides that the progress payment becomes payable on an earlier date ..., the progress
+-- payment becomes payable on that earlier date." (3): for home building work, the contract date, or 10 business days
+-- after the claim if the contract does not provide. Section 14(2): a pay when paid provision has no effect.
+GIVEN `who pays whom` IS A `Who pays whom`
+      `the day the payment claim was made` IS A DATE
+      `the contract's date` IS A MAYBE DATE
+      holidays IS A LIST OF DATE
+GIVETH A DATE
+`the day the progress payment becomes payable` `who pays whom` `the day the payment claim was made` `the contract's date` holidays MEANS
+    CONSIDER `who pays whom`
+    WHEN `a principal pays a head contractor` THEN `the statutory date or an earlier contract date` 20
+    WHEN `a payment to a subcontractor (or by a principal with no head contractor)` THEN `the statutory date or an earlier contract date` 25
+    WHEN `home building work` THEN
+        CONSIDER `the contract's date`
+        WHEN JUST d THEN d
+        WHEN NOTHING THEN `the business day` 10 `after` `the day the payment claim was made` `given` holidays
+    WHERE
+        `the statutory date or an earlier contract date` n MEANS
+            CONSIDER `the contract's date`
+            WHEN JUST d THEN `the earlier of` d `and` (`the business day` n `after` `the day the payment claim was made` `given` holidays)
+            WHEN NOTHING THEN `the business day` n `after` `the day the payment claim was made` `given` holidays
+
+§§ `Section 25 -- the payment schedule`
+
+-- s 25(1): the respondent may give a payment schedule "before the earlier of the following -- (a) the time required by the
+-- construction contract; (b) 15 business days after the payment claim is made." Read (fork F1) as: on or before the 15th
+-- business day after the day the claim is made, or the contract's earlier day.
+GIVEN `the day the payment claim was made` IS A DATE
+      `the contract's deadline` IS A MAYBE DATE
+      holidays IS A LIST OF DATE
+GIVETH A DATE
+`the last day to give a payment schedule` `the day the payment claim was made` `the contract's deadline` holidays MEANS
+    CONSIDER `the contract's deadline`
+    WHEN JUST d THEN `the earlier of` d `and` `fifteen`
+    WHEN NOTHING THEN `fifteen`
+    WHERE
+        `fifteen` MEANS `the business day` 15 `after` `the day the payment claim was made` `given` holidays
+
+§§ `Sections 26 to 28 -- what the claimant may do`
+
+DECLARE `My options` IS ONE OF
+    `nothing yet: the due date has not passed and the schedule (if any) proposes the full amount`
+    `paid in full: nothing to pursue`
+    `the claimed amount is owed: sue for it as a debt (no cross-claims or contract defences), or adjudicate after the s 28(2) notice -- not both`
+    `the scheduled amount is owed: sue for it as a debt, or adjudicate the whole claim -- not both`
+    `adjudicate: the schedule proposes less than you claimed (or nothing)`
+
+-- s 26: with no payment schedule in time, "The respondent becomes liable to pay the claimed amount ... on the due date".
+-- s 27(2): if the "claimed or scheduled amount owed" is not paid in full by the due date, the claimant "may do either but
+-- not both" of recovering it as a debt, or making an adjudication application; (3) no cross-claim or contract defence in
+-- the debt proceedings. s 28(1): adjudication is available if "(a) the respondent has not paid the claimed or scheduled
+-- amount owed ... in full on or before the due date"; or "(b) the scheduled amount is less than the claimed amount or no
+-- payment is proposed". s 28(2): with no schedule, adjudication needs a notice "within 20 business days after the due
+-- date" and a further 5 business days for the respondent to give a schedule. s 27 note 2: if no payment is proposed, no
+-- debt proceedings.
+GIVEN `a payment schedule was given in time` IS A BOOLEAN
+      `the claimed amount` IS A NUMBER
+      `the scheduled amount` IS A NUMBER
+      `the amount paid` IS A NUMBER
+      `the due date has passed` IS A BOOLEAN
+GIVETH A `My options`
+`what the claimant may do about the payment claim` `a payment schedule was given in time` `the claimed amount` `the scheduled amount` `the amount paid` `the due date has passed` MEANS
+    BRANCH
+        IF `the amount paid` AT LEAST `the claimed amount`
+            THEN `paid in full: nothing to pursue`
+        IF (NOT `a payment schedule was given in time`) AND `the due date has passed`
+            THEN `the claimed amount is owed: sue for it as a debt (no cross-claims or contract defences), or adjudicate after the s 28(2) notice -- not both`
+        IF `a payment schedule was given in time` AND `the due date has passed` AND `the scheduled amount` GREATER THAN 0 AND `the amount paid` LESS THAN `the scheduled amount`
+            THEN `the scheduled amount is owed: sue for it as a debt, or adjudicate the whole claim -- not both`
+        IF `a payment schedule was given in time` AND `the scheduled amount` LESS THAN `the claimed amount`
+            THEN `adjudicate: the schedule proposes less than you claimed (or nothing)`
+        OTHERWISE `nothing yet: the due date has not passed and the schedule (if any) proposes the full amount`
+
+DECLARE `Adjudication dates` HAS
+    `last day to give notice of intention to apply (no schedule)` IS A MAYBE DATE
+    `last day to apply for adjudication` IS A DATE
+
+-- s 28(4): "An adjudication application must be made within 20 business days after the claimant first becomes entitled to
+-- make the application." Read (fork F2) the claimant as first entitled, and the 20 business days counted from the end of:
+-- (a) with a schedule proposing less, the day the schedule is received (or the due date, if earlier); (b) otherwise, the
+-- due date, if unpaid; (c) with no schedule, the 5th business day after the respondent received the s 28(2) notice.
+GIVEN `a payment schedule was given in time` IS A BOOLEAN
+      `it proposes less than I claimed` IS A BOOLEAN
+      `the day I received the schedule` IS A DATE
+      `the due date` IS A DATE
+      `the day the respondent received my notice` IS A DATE
+      holidays IS A LIST OF DATE
+GIVETH AN `Adjudication dates`
+`the adjudication application dates` `a payment schedule was given in time` `it proposes less than I claimed` `the day I received the schedule` `the due date` `the day the respondent received my notice` holidays MEANS
+    `Adjudication dates` WITH
+        `last day to give notice of intention to apply (no schedule)` IS
+            IF `a payment schedule was given in time` THEN NOTHING ELSE JUST (`the business day` 20 `after` `the due date` `given` holidays)
+        `last day to apply for adjudication` IS `the business day` 20 `after` `entitled from the end of` `given` holidays
+    WHERE
+        `entitled from the end of` MEANS
+            BRANCH
+                IF NOT `a payment schedule was given in time`
+                    THEN `the business day` 5 `after` `the day the respondent received my notice` `given` holidays
+                IF `it proposes less than I claimed`
+                    THEN `the earlier of` `the day I received the schedule` `and` `the due date`
+                OTHERWISE `the due date`
+
+§§ `Sections 34 and 37 -- the adjudication`
+
+-- s 34(1): a respondent who gave a schedule in time "may give the adjudicator a response ... within 10 business days after
+-- receiving a copy of the adjudication application". s 37(2): the adjudicator "must determine an adjudication application
+-- within 10 business days after" the response, or the last day for it, or (no right to respond) appointment; (3): the
+-- parties may agree extensions totalling no more than 20 business days. A late determination is not invalid (s 37(4)).
+GIVEN `the respondent may respond` IS A BOOLEAN
+      `the day the respondent received the application` IS A DATE
+      `the day the response was given` IS A MAYBE DATE
+      `the day the adjudicator was appointed` IS A DATE
+      `agreed extension in business days` IS A NUMBER
+      holidays IS A LIST OF DATE
+GIVETH A LIST OF DATE
+`the adjudication timetable for the respondent and the adjudicator` `the respondent may respond` `the day the respondent received the application` `the day the response was given` `the day the adjudicator was appointed` `agreed extension in business days` holidays MEANS
+    LIST `last response day`, `the business day` (10 PLUS `allowed extension`) `after` `start` `given` holidays
+    WHERE
+        `last response day` MEANS
+            IF `the respondent may respond`
+            THEN `the business day` 10 `after` `the day the respondent received the application` `given` holidays
+            ELSE `the day the adjudicator was appointed`
+        `allowed extension` MEANS IF `agreed extension in business days` AT MOST 20 THEN `agreed extension in business days` ELSE 20
+        `start` MEANS
+            IF NOT `the respondent may respond`
+            THEN `the day the adjudicator was appointed`
+            ELSE
+                CONSIDER `the day the response was given`
+                WHEN JUST r THEN IF r AT MOST `last response day` THEN r ELSE `last response day`
+                WHEN NOTHING THEN `last response day`

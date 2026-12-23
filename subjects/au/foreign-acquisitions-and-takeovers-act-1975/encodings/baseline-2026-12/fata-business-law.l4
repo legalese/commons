@@ -1,0 +1,209 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Foreign Acquisitions and Takeovers Act 1975 (Cth) and Regulation 2015 -- acquiring shares in an Australian entity.
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file fata-business.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- PROVISIONS COVERED: Act s 4 (foreign person, substantial interest, aggregate substantial interest), s 17(1), (2)
+-- (interest of a percentage), s 40(2)(b), (3), (4)(a), (6), (7)(a) (significant action, securities), s 47(2)(b), (3),
+-- (4), (5) (notifiable action, substantial interest), s 51 items 2, 2A (threshold value), s 54(2)-(4) (change in control,
+-- read through its "taken to control" rule), s 55B(1)(b), (c) (notifiable national security action, as inputs), s 77(6)
+-- item 1, (8)(a), s 77A (decision period), s 81(1), s 82(2) (no completion before); Regulation ss 16, 17(1)(a), (b) (direct
+-- interest, foreign government investor), s 51(1), (2) (threshold values), s 56(1)(a), (3) (foreign government investors),
+-- s 58 (indexation, as an input). Out, with reasons, in NOTES.md.
+--
+-- Edition: Act Compilation No. 35 (C2025C00672), in force from 5 December 2025, still the latest on 20 December 2026;
+-- Regulation Compilation No. 20 (F2025C01038), in force from 1 November 2025, still the latest.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Foreign Acquisitions and Takeovers Act 1975: the acquirer of an Australian entity`
+
+§§ `Section 4 -- foreign person`
+
+DECLARE `Who I am` IS ONE OF
+    `an individual ordinarily resident in Australia`
+    `an individual not ordinarily resident in Australia`
+    `a foreign government or separate government entity`
+    `a corporation or trustee`
+
+DECLARE `My holders` HAS
+    `largest holding of any one foreign individual, foreign corporation or foreign government, in percent` IS A NUMBER
+    `total of all such holdings, in percent` IS A NUMBER
+    `largest holding of any one foreign government or government entity, in percent` IS A NUMBER
+    `total of holdings of foreign governments of more than one country, in percent` IS A NUMBER
+
+-- s 4: "foreign person means: (a) an individual not ordinarily resident in Australia; or (b) a corporation in which an
+-- individual not ordinarily resident in Australia, a foreign corporation or a foreign government holds a substantial
+-- interest; or (c) a corporation in which 2 or more persons, each of whom is [such a person], hold an aggregate substantial
+-- interest; or (d), (e) the trustee of a trust" on the same tests; "(f) a foreign government". Substantial interest: "at
+-- least 20%"; aggregate substantial interest: "at least 40%". The holdings are taken as already traced and aggregated
+-- with associates (ss 17-19). Item (g) (prescribed persons) is not modelled.
+GIVEN `who I am` IS A `Who I am`
+      h IS A `My holders`
+GIVETH A BOOLEAN
+DECIDE `the person is a foreign person` `who I am` h IF
+    CONSIDER `who I am`
+    WHEN `an individual ordinarily resident in Australia` THEN FALSE
+    WHEN `an individual not ordinarily resident in Australia` THEN TRUE
+    WHEN `a foreign government or separate government entity` THEN TRUE
+    WHEN `a corporation or trustee` THEN
+            h's `largest holding of any one foreign individual, foreign corporation or foreign government, in percent` AT LEAST 20
+        OR  h's `total of all such holdings, in percent` AT LEAST 40
+
+-- Regulation s 17(1): a foreign government investor is "(a) a foreign government or separate government entity; or (b) a
+-- corporation in which: (i) a foreign government or separate government entity holds a substantial interest; or (ii)
+-- foreign governments or separate government entities of more than one foreign country ... hold an aggregate substantial
+-- interest", and (c) the same for trustees. The (1)(e) look-through and the (2) passive-fund carve-out are inputs folded
+-- into the holdings; the carve-out is not modelled (NOTES.md).
+GIVEN `who I am` IS A `Who I am`
+      h IS A `My holders`
+GIVETH A BOOLEAN
+DECIDE `the person is a foreign government investor` `who I am` h IF
+    CONSIDER `who I am`
+    WHEN `a foreign government or separate government entity` THEN TRUE
+    WHEN `a corporation or trustee` THEN
+            h's `largest holding of any one foreign government or government entity, in percent` AT LEAST 20
+        OR  h's `total of holdings of foreign governments of more than one country, in percent` AT LEAST 40
+    OTHERWISE FALSE
+
+§§ `Section 51 and Regulation section 51 -- the threshold`
+
+DECLARE `Indexed thresholds for the year` HAS
+    `general threshold, in dollars` IS A NUMBER
+    `agreement country or region investor threshold, in dollars` IS A NUMBER
+    `India services threshold, in dollars` IS A NUMBER
+
+-- Regulation s 51(1): $1,192 million for "an agreement country or region investor where the action relates to ... an
+-- entity ... that is not carrying on a sensitive business"; $275 million for "any foreign person in any other
+-- circumstances"; (2): $500 million for an enterprise or national of India (not a foreign government investor) acquiring an
+-- entity that supplies a service through a commercial presence in Australia, under the conditions in (2)(a)-(c), an input.
+-- s 58: each value "is to be indexed each calendar year" by the GDP implicit price deflator, rounded to the nearest
+-- $1 million, and never down. The formula in s 58(2) is an embedded image in the deposited text, and the deflator values
+-- are not deposited, so the indexed values for the year are an input (finding 1). These are the values as made.
+`the thresholds as made` MEANS
+    `Indexed thresholds for the year` WITH
+        `general threshold, in dollars` IS 275000000
+        `agreement country or region investor threshold, in dollars` IS 1192000000
+        `India services threshold, in dollars` IS 500000000
+
+DECLARE `My investor class` IS ONE OF
+    `an agreement country or region investor (not a foreign government investor)`
+    `an Indian enterprise or national meeting Regulation s 51(2)`
+    `any other foreign person`
+
+-- Act s 51, items 2 and 2A: the value is "The higher of the following: (a) the total asset value for the entity; (b) the
+-- total issued securities value for the entity", and the test is met if that value "is more than the value prescribed".
+-- A sensitive business takes the agreement country investor to the general threshold.
+GIVEN `investor class` IS A `My investor class`
+      `the target carries on a sensitive business` IS A BOOLEAN
+      `total asset value of the target` IS A NUMBER
+      `total issued securities value of the target` IS A NUMBER
+      thresholds IS AN `Indexed thresholds for the year`
+GIVETH A BOOLEAN
+DECIDE `the monetary threshold is met` `investor class` `the target carries on a sensitive business` `total asset value of the target` `total issued securities value of the target` thresholds IF
+    `the value` GREATER THAN `the threshold`
+    WHERE
+        `the value` MEANS
+            IF `total asset value of the target` AT LEAST `total issued securities value of the target`
+            THEN `total asset value of the target`
+            ELSE `total issued securities value of the target`
+        `the threshold` MEANS
+            IF `the target carries on a sensitive business`
+            THEN thresholds's `general threshold, in dollars`
+            ELSE
+                CONSIDER `investor class`
+                WHEN `an agreement country or region investor (not a foreign government investor)` THEN thresholds's `agreement country or region investor threshold, in dollars`
+                WHEN `an Indian enterprise or national meeting Regulation s 51(2)` THEN thresholds's `India services threshold, in dollars`
+                WHEN `any other foreign person` THEN thresholds's `general threshold, in dollars`
+
+§§ `Sections 40, 47 and 55B, Regulation section 56 -- must I notify`
+
+DECLARE `The acquisition` HAS
+    `the target is an Australian corporation carrying on an Australian business, an Australian unit trust, or the holding entity of one` IS A BOOLEAN
+    `my interest before, in percent` IS A NUMBER
+    `my interest after, in percent` IS A NUMBER
+    `I have a legal arrangement relating to our businesses` IS A BOOLEAN
+    `I will be in a position to influence management or policy` IS A BOOLEAN
+    `another foreign person already controls the target` IS A BOOLEAN
+    `the target carries on a national security business` IS A BOOLEAN
+    `a foreign government investor exception in Regulation s 56(3)-(6) applies` IS A BOOLEAN
+
+DECLARE `Must I notify the Treasurer` IS ONE OF
+    `no: you are not a foreign person`
+    `yes: a notifiable action (Act s 47), and a significant action; notify before you act (s 81), and do not complete until the Treasurer clears it or the period ends (s 82)`
+    `yes: a foreign government investor acquiring a direct interest (Regulation s 56); notify before you act (s 81)`
+    `yes: a notifiable national security action (Act s 55B); notify before you act (s 81)`
+    `not compulsory, but it is a significant action: you may notify voluntarily, and the Treasurer may make orders if you do not (s 40)`
+    `no: neither a notifiable action nor a significant action on these facts`
+
+-- Regulation s 16: a direct interest is "(a) an interest of at least 10%"; "(b) an interest of at least 5%" with "a legal
+-- arrangement relating to the businesses of the person and the entity"; or "(c) an interest of any percentage" with a
+-- position "to influence or participate in the central management and control" or to influence the policy.
+GIVEN a IS A `The acquisition`
+GIVETH A BOOLEAN
+DECIDE `I acquire a direct interest` a IF
+        a's `my interest after, in percent` AT LEAST 10
+    OR  (a's `my interest after, in percent` AT LEAST 5 AND a's `I have a legal arrangement relating to our businesses`)
+    OR  (a's `my interest after, in percent` GREATER THAN 0 AND a's `I will be in a position to influence management or policy`)
+
+-- Act s 47(2)(b): "to acquire a substantial interest in an Australian entity"; (3) threshold; (4) the kinds of entity; (5)
+-- "the action is or is to be taken by a foreign person". Acquiring a substantial interest is read (fork F1) as going from
+-- below 20% to 20% or more; s 20's fuller meaning (increasing an existing substantial interest is also an acquisition)
+-- is noted in NOTES.md and not modelled. s 40(2)(b), (6): acquiring interests in securities is a significant action if
+-- the threshold is met and there "would be ... a change in control"; s 54(4)(b) takes a holder of a substantial interest
+-- to control, and (2) "One or more foreign persons would begin ... to control". s 40(7)(a): no change in control is needed
+-- where the acquirer already controls. Section 54(5) (the Treasurer satisfied that a 20% holder does not control) is not
+-- modelled. Section 55B(1)(b), (c): a foreign person acquiring a direct interest in a national security business, or an
+-- entity carrying one on, is notifiable whatever the value. Regulation s 56(1)(a): a foreign government investor
+-- acquiring a direct interest in an Australian entity is a significant and notifiable action whatever the value, subject
+-- to the exceptions in (3)-(6), an input.
+GIVEN `who I am` IS A `Who I am`
+      h IS A `My holders`
+      a IS A `The acquisition`
+      `investor class` IS A `My investor class`
+      `the target carries on a sensitive business` IS A BOOLEAN
+      `total asset value of the target` IS A NUMBER
+      `total issued securities value of the target` IS A NUMBER
+      thresholds IS AN `Indexed thresholds for the year`
+GIVETH A `Must I notify the Treasurer`
+`notification to the Treasurer is required` `who I am` h a `investor class` `the target carries on a sensitive business` `total asset value of the target` `total issued securities value of the target` thresholds MEANS
+    BRANCH
+        IF NOT `the person is a foreign person` `who I am` h
+            THEN `no: you are not a foreign person`
+        IF `a substantial interest is acquired` AND `entity kind` AND `threshold`
+            THEN `yes: a notifiable action (Act s 47), and a significant action; notify before you act (s 81), and do not complete until the Treasurer clears it or the period ends (s 82)`
+        IF `the person is a foreign government investor` `who I am` h AND `I acquire a direct interest` a AND (NOT (a's `a foreign government investor exception in Regulation s 56(3)-(6) applies`))
+            THEN `yes: a foreign government investor acquiring a direct interest (Regulation s 56); notify before you act (s 81)`
+        IF a's `the target carries on a national security business` AND `I acquire a direct interest` a
+            THEN `yes: a notifiable national security action (Act s 55B); notify before you act (s 81)`
+        IF `entity kind` AND `threshold` AND (`I begin to control` OR `I already control` OR `control changes hands among foreign persons`)
+            THEN `not compulsory, but it is a significant action: you may notify voluntarily, and the Treasurer may make orders if you do not (s 40)`
+        OTHERWISE `no: neither a notifiable action nor a significant action on these facts`
+    WHERE
+        `a substantial interest is acquired` MEANS a's `my interest before, in percent` LESS THAN 20 AND a's `my interest after, in percent` AT LEAST 20
+        `entity kind` MEANS a's `the target is an Australian corporation carrying on an Australian business, an Australian unit trust, or the holding entity of one`
+        `threshold` MEANS `the monetary threshold is met` `investor class` `the target carries on a sensitive business` `total asset value of the target` `total issued securities value of the target` thresholds
+        `I begin to control` MEANS `a substantial interest is acquired`
+        `I already control` MEANS a's `my interest before, in percent` AT LEAST 20 AND a's `my interest after, in percent` GREATER THAN a's `my interest before, in percent`
+        `control changes hands among foreign persons` MEANS a's `another foreign person already controls the target` AND a's `my interest after, in percent` AT LEAST 20
+
+§§ `Sections 77 and 82 -- when may I complete`
+
+-- s 77(6) item 1, (8)(a): the decision period is "the period of 30 days after the day" the Treasurer receives the notice;
+-- s 77 note 1: where a fee is payable the notice is not given until it is paid or waived (s 114); (8)(b), (c) and s 77A:
+-- extended at the notifier's request, or by the Treasurer by up to 90 days in total. s 82(2): "The foreign person must not
+-- take the action before the earliest of the following: (a) the day that is 10 days after the end of the decision period;
+-- (b) if an interim order is made -- the end of the period specified in the order; (c) the day a no objection
+-- notification is given". Read (fork F2) as: the decision period ends on the 30th day after the day of receipt; the action
+-- may be taken on the 10th day after that. Days under s 77(7) (information notices) are added as extension days.
+GIVEN `the day the notice was received with the fee paid` IS A DATE
+      `extension days` IS A NUMBER
+GIVETH A DATE
+`the earliest day the acquirer may complete` `the day the notice was received with the fee paid` `extension days` MEANS
+    `the day the notice was received with the fee paid` PLUS 30 PLUS `extension days` PLUS 10

@@ -1,5 +1,15 @@
 # Privacy Act 1988 (Cth) — baseline-2026-12
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `pa-ndb-entity.l4` | `pa-ndb-entity-law.l4` | 7 |
+
+- **The 7 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 40 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +27,8 @@ Compilation No. 104, compilation date 4 June 2026, deposited at ../../registers/
 - `pa-ndb-entity.l4`: SEAT: the APP entity, credit reporting body, credit provider or tax file number recipient whose information was accessed, disclosed or lost: "Is this an eligible data breach?", "Do I have to assess it, and by when?", "Must I tell the Commissioner and the people affected, and how?", "Does an exception let me off?". The seat of the person whose information it is, is in baseline-2026-10 beside this folder, which is unchanged.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `pa-ndb-entity-cases.l4` 40 of 40: **40 of 40 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 
