@@ -1,0 +1,346 @@
+IMPORT prelude
+
+-- Banking Act 1959 (Commonwealth of Australia) -- are my deposits protected if my bank fails, and what happens to money I
+-- leave untouched: s 5(1) ("account-holder", "declared ADI") and s 5(4)-(7) ("protected account"); Part II Division 2AA, the
+-- Financial Claims Scheme -- s 16AD (the Minister's declaration that switches the scheme on for one ADI, and that it cannot be
+-- revoked), s 16AF (the entitlement: balance plus accrued interest, the equal shares of a joint account), s 16AG (the limit per
+-- account-holder per ADI), s 16AH (how I am paid; an account opened for me without my consent), s 16AHA (the annual statement
+-- within 14 days after the financial year), s 16AI (APRA takes my place as creditor to the extent of my entitlement), s 16AIC(3)
+-- (entitlement reduced to nil once a transferred liabilities determination takes effect); and s 69 (unclaimed moneys: 7 years
+-- untouched, the children's account exclusion, the yearly payment to the Commonwealth, and getting the money back).
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file ba-depositor.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Edition: Banking Act 1959, compilation register id C2026C00104, retrieved 13 October 2026, as deposited at
+-- ../../registers/source-bundle/C1959A00006.txt. The Banking Regulation 2016 is NOT deposited. It sets the s 16AG limit, the
+-- s 16AF clearance adjustment, the accounts prescribed for s 5(4)(a) and 5(7), and the s 69 variations; each is an INPUT here.
+-- The lives use a limit of $250,000, an input value taken from the encoding plan, not from any deposited text.
+--
+-- NOT ENCODED: s 16AE (advice to the Minister), ss 16AIA-16AIB (how APRA works out a transferred liabilities determination: only
+-- its effect on me, s 16AIC(3), is encoded), Subdivision D (administration, ss 16AJ-16AO), Subdivision E (my residual claim in
+-- the winding up: ss 16AQ-16AS address the liquidator; only s 16AR's same-kind account rule is noted, not encoded), Subdivision F
+-- (disclosure on new accounts, s 16AT), Subdivision G (competition law exceptions); the pooled trust rule of s 16AF(3) (the
+-- trustee is the single account-holder, which the joint-share rule already gives); covered financial products other than
+-- accounts beyond s 5(6); everything else in the Act (authorisation, prudential supervision, statutory management, the ADI's
+-- offences under s 69(3AA), (5A), (7A)), which is addressed to ADIs and APRA and sets nothing a depositor is entitled to. The
+-- set-off under Corporations Act s 553C is not modelled.
+--
+-- Borrowed terms asked as facts: whether my bank is an ADI or a foreign ADI (s 5(1) defines them by reference to authorisation
+-- under s 9, a matter of record); "net credit balance"; "children's account" is worked out from the s 69(12) facts.
+--
+-- BASELINE ENCODING. Written with the writing-l4-rules skill, from the seat of the individual to whom the law is applied, with
+-- the design defaults ruled on 2026-10-18. No pipeline, no coverage table, no independent test pass, no human gate. Not for
+-- public use as advice. See NOTES.md.
+
+§ `Banking Act 1959 -- the depositor`
+
+§§ `Domain`
+
+-- One account the depositor keeps with one ADI, as the depositor could describe it.
+DECLARE Account HAS
+    `kept with an ADI`                                   IS A BOOLEAN
+    `bank must repay the balance on demand or at an agreed time` IS A BOOLEAN
+    `prescribed by the regulations as a protected account` IS A BOOLEAN
+    `prescribed by the regulations as not protected`     IS A BOOLEAN
+    `recorded in Australian currency`                    IS A BOOLEAN
+    `is a covered financial product that is not an account` IS A BOOLEAN
+    `net credit balance at the declaration time`         IS A NUMBER
+    `interest accrued but not credited`                  IS A NUMBER
+    `clearance adjustment under the regulations`         IS A NUMBER
+    `number of account-holders`                          IS A NUMBER
+
+-- The facts about the bank and the scheme on the day the depositor asks.
+DECLARE Bank HAS
+    `is an ADI`                                          IS A BOOLEAN
+    `is a foreign ADI`                                   IS A BOOLEAN
+    `APRA has applied under s 16AAA for it to be wound up` IS A BOOLEAN
+    `a Banking Act statutory manager is in control`      IS A BOOLEAN
+    `the Minister has declared it under s 16AD`          IS A BOOLEAN
+    `the declaration time is on or after 12 October 2011` IS A BOOLEAN
+    `was a declared ADI on 12 October 2011`              IS A BOOLEAN
+    `a transfer certificate under a transferred liabilities determination has issued` IS A BOOLEAN
+
+-- What the depositor gets from APRA under Subdivision C.
+DECLARE Outcome IS ONE OF
+    `Paid by APRA` HAS `amount` IS A NUMBER
+    `Nothing: the scheme has not been switched on for my bank`
+    `Nothing: I have no protected account in credit with my bank`
+    `Nothing from APRA: my protected accounts went to a receiving body`
+
+-- s 16AH(1): the ways an entitlement may be met.
+DECLARE `Way of payment` IS ONE OF
+    `paid to me as a single amount or in instalments`
+    `applied for my benefit, for example by opening an account for me with another ADI`
+    `partly paid to me and the rest applied for my benefit`
+
+§§ `s 5(1) -- account-holder`
+
+-- s 5(1): "account-holder means an entity ... that holds in its name, or keeps in its name, (either alone or jointly with another
+-- entity) an account or covered financial product with an ADI." (Gloss: the person whose name the account is in. A signatory
+-- whose name the account is not in is not, on these words, an account-holder -- an INFERENCE from "in its name".)
+GIVEN `the account is in my name` IS A BOOLEAN
+      `kept with an ADI` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the person is an account-holder` IF
+    `the account is in my name` AND `kept with an ADI`
+
+§§ `s 5(4)-(7) -- protected account`
+
+-- s 5(4): "a protected account is an account ... kept by an account-holder ... with an ADI and either: (a) is an account that is
+-- prescribed by the regulations ...; or (b) is an account ... kept under an agreement ... requiring the ADI to pay the
+-- account-holder, on demand ... or at a time agreed by them, the net credit balance". s 5(5): "An account is not a protected
+-- account on and after 12 October 2011 unless: (a) it is recorded in Australian currency; or (b) it is kept with an ADI that is
+-- a declared ADI on 12 October 2011." s 5(6): a covered financial product that is not an account is not protected "if APRA
+-- applies under section 16AAA for an order that the ADI be wound up". s 5(7): not protected if "prescribed by the regulations".
+-- (Gloss: an ordinary savings, cheque or term deposit account in dollars is protected; what the regulations add or take away is
+-- asked as a fact.)
+GIVEN `a` IS AN Account
+      `b` IS A Bank
+GIVETH A BOOLEAN
+DECIDE `the account is protected` IF
+        `a`'s `kept with an ADI`
+    AND (    `a`'s `prescribed by the regulations as a protected account`
+          OR `a`'s `bank must repay the balance on demand or at an agreed time`)
+    AND (    (NOT `b`'s `the declaration time is on or after 12 October 2011`)
+          OR `a`'s `recorded in Australian currency`
+          OR `b`'s `was a declared ADI on 12 October 2011`)
+    AND (NOT (`a`'s `is a covered financial product that is not an account` AND `b`'s `APRA has applied under s 16AAA for it to be wound up`))
+    AND (NOT `a`'s `prescribed by the regulations as not protected`)
+
+§§ `s 16AD -- when the scheme is switched on`
+
+-- s 16AD(1): "The Minister may declare that Subdivision C applies in relation to a specified ADI if any of the following
+-- requirements are satisfied: (a) APRA has applied under section 16AAA for the ADI to be wound up; (b) a Banking Act statutory
+-- manager is in control of the ADI's business." Note: "The Minister cannot make a declaration ... in relation to a foreign ADI
+-- (see section 11E)." (Gloss: the scheme is not automatic. It is switched on, bank by bank, by the Minister, and only once the
+-- bank is failing in one of these two ways. Whether the Minister does so is the Minister's choice -- asked as a fact below.)
+GIVEN `b` IS A Bank
+GIVETH A BOOLEAN
+DECIDE `the scheme can be switched on for the bank` IF
+        `b`'s `is an ADI`
+    AND (NOT `b`'s `is a foreign ADI`)
+    AND (    `b`'s `APRA has applied under s 16AAA for it to be wound up`
+          OR `b`'s `a Banking Act statutory manager is in control`)
+
+-- s 5(1): "declared ADI means an ADI specified in a declaration under section 16AD". (Gloss: a declaration the Minister had no
+-- power to make is not counted.)
+GIVEN `b` IS A Bank
+GIVETH A BOOLEAN
+DECIDE `the bank is a declared ADI` IF
+    `the scheme can be switched on for the bank` `b` AND `b`'s `the Minister has declared it under s 16AD`
+
+-- s 16AD(5): "The Minister cannot revoke a declaration made under subsection (1)."
+GIVETH A BOOLEAN
+DECIDE `the declaration can be revoked` IF FALSE
+
+§§ `s 16AF -- what I am entitled to for each account`
+
+-- s 16AF(1): "An account-holder who has a protected account with a net credit balance with a declared ADI at the declaration
+-- time is entitled to be paid by APRA an amount equal to the sum of: (a) that balance; and (b) the interest (if any) accrued by,
+-- but not credited to, the account-holder ... before the declaration time; increased or decreased in accordance with the
+-- regulations to take account of clearance ... of transactions". s 16AF(2): if the account "is held jointly by 2 or more
+-- account-holders ..., that subsection entitles each of the account-holders to an equal share of the amount".
+GIVEN `a` IS AN Account
+      `b` IS A Bank
+GIVETH A BOOLEAN
+DECIDE `the account carries an entitlement` IF
+        `the bank is a declared ADI` `b`
+    AND `the account is protected` `a` `b`
+    AND `a`'s `net credit balance at the declaration time` GREATER THAN 0
+
+GIVEN `a` IS AN Account
+      `b` IS A Bank
+GIVETH A NUMBER
+DECIDE `the share of the account before the limit` IS
+    IF `the account carries an entitlement` `a` `b`
+    THEN (  `a`'s `net credit balance at the declaration time`
+          PLUS `a`'s `interest accrued but not credited`
+          PLUS `a`'s `clearance adjustment under the regulations`)
+         DIVIDED BY (max 1 (`a`'s `number of account-holders`))
+    ELSE 0
+
+§§ `s 16AG -- the limit`
+
+-- s 16AG(1): "an account-holder is not entitled ... to be paid, in connection with the protected account or protected accounts
+-- the account-holder has with a particular declared ADI at a particular time, one or more amounts totalling more than the limit
+-- prescribed by, or worked out under, the regulations." (Gloss: one cap per person per bank, across all their accounts there,
+-- their share of joint accounts included. The cap is in the Banking Regulation 2016, not deposited, so it is an INPUT.)
+GIVEN `the limit set by the regulations` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the most that can be paid at the bank` IS `the limit set by the regulations`
+
+§§ `ss 16AF, 16AG, 16AIC -- what APRA pays me`
+
+-- s 16AIC(3): once a certificate of transfer under a transferred liabilities determination has issued, "An account-holder's
+-- entitlement under this Subdivision to be paid an amount in respect of a protected account kept with the declared ADI is reduced
+-- to nil." (Gloss: the accounts move to a receiving body instead of being paid out by APRA.)
+GIVEN `my accounts` IS A LIST OF Account
+      `b` IS A Bank
+      `the limit set by the regulations` IS A NUMBER
+GIVETH AN Outcome
+DECIDE `how much APRA pays` IS
+    BRANCH
+        IF (NOT (`the bank is a declared ADI` `b`))
+            THEN `Nothing: the scheme has not been switched on for my bank`
+        IF (NOT (any (GIVEN `a` YIELD `the account carries an entitlement` `a` `b`) `my accounts`))
+            THEN `Nothing: I have no protected account in credit with my bank`
+        IF `b`'s `a transfer certificate under a transferred liabilities determination has issued`
+            THEN `Nothing from APRA: my protected accounts went to a receiving body`
+        OTHERWISE `Paid by APRA` (min (`total before the limit`) (`the most that can be paid at the bank` `the limit set by the regulations`))
+    WHERE
+        `total before the limit` MEANS
+            sum (map (GIVEN `a` YIELD `the share of the account before the limit` `a` `b`) `my accounts`)
+
+GIVEN `my accounts` IS A LIST OF Account
+      `b` IS A Bank
+      `the limit set by the regulations` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `all the protected money is covered` IF
+    sum (map (GIVEN `a` YIELD `the share of the account before the limit` `a` `b`) `my accounts`)
+        AT MOST `the limit set by the regulations`
+
+§§ `s 16AI -- what is left of my claim against the bank`
+
+-- s 16AI(1): when the ADI becomes a declared ADI, my right to be paid by the ADI "(a) is reduced to the extent of the
+-- account-holder's entitlement under this Subdivision ...; and (b) to the extent of the reduction, becomes a right of APRA."
+-- (Gloss: for whatever the scheme pays me, APRA stands in my shoes against the bank; anything above the limit I still claim
+-- myself, in the winding up. Worked out here across all my protected accounts at the bank together, since s 16AG(3) leaves the
+-- split between accounts to APRA's determination. Set-off under Corporations Act s 553C is not modelled.)
+GIVEN `my accounts` IS A LIST OF Account
+      `b` IS A Bank
+      `the limit set by the regulations` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `how much can still be claimed from the bank` IS
+    max 0 (`owed` MINUS `paid`)
+    WHERE
+        `owed` MEANS sum (map (GIVEN `a` YIELD `the share of the account before the limit` `a` `b`) `my accounts`)
+        `paid` MEANS
+            CONSIDER `how much APRA pays` `my accounts` `b` `the limit set by the regulations`
+            WHEN `Paid by APRA` `n` THEN `n`
+            OTHERWISE 0
+
+§§ `s 16AH -- how I am paid`
+
+-- s 16AH(1): the entitlement "may be met: (a) by paying the amount to the account-holder as a single amount or in instalments
+-- ...; or (b) by applying the amount ... for the account-holder's benefit, by establishing an account with an ADI on behalf of
+-- the account-holder or in another way; or (c) by paying part ... and applying the rest". (Gloss: APRA chooses; I may be given
+-- money, or a new account at another bank.)
+GIVETH A LIST OF `Way of payment`
+DECIDE `how the payment may be made` IS
+    LIST `paid to me as a single amount or in instalments`,
+         `applied for my benefit, for example by opening an account for me with another ADI`,
+         `partly paid to me and the rest applied for my benefit`
+
+-- s 16AH(3)-(4): APRA "may establish, on behalf of an account-holder ..., an account with an ADI (except a declared ADI)", and
+-- this has effect "(a) whether or not the account-holder consents".
+GIVEN `the new bank is itself a declared ADI` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `APRA can open an account without consent` IF
+    (NOT `the new bank is itself a declared ADI`)
+
+-- s 16AH(5): "If an account-holder has an entitlement ... connected with a protected account of a kind prescribed by the
+-- regulations for the purposes of this subsection, APRA must establish an account of the same kind on behalf of the
+-- account-holder". (Gloss: which kinds are prescribed is in the regulations, not deposited -- asked as a fact.)
+GIVEN `I have an entitlement for the account` IS A BOOLEAN
+      `the account is of a kind prescribed for s 16AH(5)` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `APRA must open an account of the same kind` IF
+    `I have an entitlement for the account` AND `the account is of a kind prescribed for s 16AH(5)`
+
+-- s 16AHA(2): "Within 14 days after the end of the financial year, APRA must give each of those account-holders a statement
+-- about the amounts paid". (Gloss: the Australian financial year ends on 30 June, so the statement is due by 14 July -- the
+-- 30 June end is borrowed, not stated in this Act.)
+GIVETH A NUMBER
+DECIDE `the days after year end for the statement` IS 14
+
+GIVEN `amount paid or applied for me in the year` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `APRA must send a statement` IF
+    `amount paid or applied for me in the year` GREATER THAN 0
+
+§§ `s 69 -- unclaimed moneys`
+
+-- s 69(12): "children's account means an account: (a) whose terms and conditions require it to be held by, or for the benefit
+-- of, a person under 18; and (b) that is opened: (i) in the name of a person who is under 18 at the time; or (ii) by the trustee
+-- of a trust for the benefit of a person who is under 18 at the time."
+GIVEN `terms require it to be held by or for a person under 18` IS A BOOLEAN
+      `opened in the name of a person then under 18` IS A BOOLEAN
+      `opened by a trustee for a person then under 18` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the account is a children's account` IF
+        `terms require it to be held by or for a person under 18`
+    AND (`opened in the name of a person then under 18` OR `opened by a trustee for a person then under 18`)
+
+-- s 69(1): "unclaimed moneys means all ... sums of money legally payable by an ADI but in respect of which the time within which
+-- proceedings may be taken for the recovery thereof has expired, and includes moneys to the credit of an account that has not
+-- been operated on either by deposit or withdrawal for a period of not less than: (a) 7 years; or (b) if a greater number of years
+-- is specified in the regulations -- that greater number of years". s 69(2): "the debiting of a fee ... shall be deemed not to be
+-- a withdrawal and the crediting ... of interest ... shall be deemed not to be a deposit." s 69(1A): "the following are not
+-- unclaimed moneys: (a) money in an account that is denominated in a currency other than Australian currency; (b) money in a
+-- children's account; (c) farm management deposits". s 69(1B)-(1E): accounts and deposits specified in the regulations are
+-- in or out on the regulations' conditions (asked as facts).
+GIVEN `greater number of years specified in the regulations` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the years untouched before money is unclaimed` IS
+    max 7 `greater number of years specified in the regulations`
+
+GIVEN `years since my last deposit or withdrawal` IS A NUMBER
+      `greater number of years specified in the regulations` IS A NUMBER
+      `time to sue for it has expired` IS A BOOLEAN
+      `is a children's account` IS A BOOLEAN
+      `denominated in a foreign currency` IS A BOOLEAN
+      `is a farm management deposit` IS A BOOLEAN
+      `the regulations take the account out of s 69(1)` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the money is unclaimed` IF
+        (    `time to sue for it has expired`
+          OR `years since my last deposit or withdrawal` AT LEAST `the years untouched before money is unclaimed` `greater number of years specified in the regulations`)
+    AND (NOT `is a children's account`)
+    AND (NOT `denominated in a foreign currency`)
+    AND (NOT `is a farm management deposit`)
+    AND (NOT `the regulations take the account out of s 69(1)`)
+
+-- s 69(3): the ADI must, "within 3 months after the 31 December in each year, deliver to the Treasurer a statement ... of all
+-- sums of unclaimed moneys of not less than $100 (or such other amount as is prescribed) as at the end of the year, other than
+-- unclaimed moneys: (a) held in RSAs ...; (c) held in accounts ... that are operated on ... between the end of the year and the
+-- day the statement is delivered ...; or (d) held in an account ... in respect of which the holder ... has notified the ADI,
+-- between the end of the year and the day the statement is delivered ..., that the holder wishes to treat the account as
+-- active." s 69(5): the ADI "must, at the time of the delivery of the statement, pay the Commonwealth" that total. (Gloss: what
+-- this means for me -- my money goes to the Commonwealth by the end of March after the year, unless I use the account or tell
+-- the bank to treat it as active in the meantime.)
+GIVEN `my money is unclaimed at 31 December` IS A BOOLEAN
+      `amount` IS A NUMBER
+      `threshold amount prescribed` IS A NUMBER
+      `held in an RSA` IS A BOOLEAN
+      `I used the account after 31 December` IS A BOOLEAN
+      `I told the bank to treat it as active` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the money will go to the Commonwealth` IF
+        `my money is unclaimed at 31 December`
+    AND `amount` AT LEAST `threshold amount prescribed`
+    AND (NOT `held in an RSA`)
+    AND (NOT `I used the account after 31 December`)
+    AND (NOT `I told the bank to treat it as active`)
+
+GIVETH A NUMBER
+DECIDE `the months after 31 December for the handover` IS 3
+
+-- s 69(7): where unclaimed moneys have been paid to the Commonwealth "and the Treasurer or an authorized officer is satisfied
+-- that, but for subsection (6), a person would be paid those unclaimed moneys by the ADI ..., those unclaimed moneys shall be paid
+-- to that ADI and the ADI shall thereupon pay those moneys to that person." s 69(7AA): if paid on or after 1 July 2013, "the
+-- Commonwealth must also pay to the ADI the amount of interest (if any) worked out in accordance with the regulations; and (b)
+-- the ADI must pay that amount to the person." (Gloss: the money is never lost; I get it back, with interest set by regulations
+-- not deposited, if the Treasury is satisfied it is mine.)
+GIVEN `amount paid to the Commonwealth` IS A NUMBER
+      `the Treasurer is satisfied the bank would pay me but for s 69(6)` IS A BOOLEAN
+      `repaid on or after 1 July 2013` IS A BOOLEAN
+      `interest worked out under the regulations` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `how much is received back` IS
+    IF `the Treasurer is satisfied the bank would pay me but for s 69(6)`
+    THEN `amount paid to the Commonwealth`
+         PLUS (IF `repaid on or after 1 July 2013` THEN `interest worked out under the regulations` ELSE 0)
+    ELSE 0
