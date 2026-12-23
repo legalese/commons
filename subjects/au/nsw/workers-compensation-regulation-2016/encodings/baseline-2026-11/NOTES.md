@@ -1,5 +1,17 @@
 # Workers Compensation Regulation 2016 (NSW) -- baseline encoding, the injured worker
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `wcr-claims.l4` | `wcr-claims-law.l4` | 14 |
+| `wcr-disease.l4` | `wcr-disease-law.l4` | 7 |
+| `wcr-earnings.l4` | `wcr-earnings-law.l4` | 22 |
+
+- **The 43 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 241 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 > **Warning.** The text encoded here is taken from the Open Australian Legal Corpus, collected on 10 March 2025 (corpus
 > document dated 24 July 2024). It is unofficial and may be out of date: amendments after that version, and any
 > indexation since, are missing. Check legislation.nsw.gov.au before relying on anything here.
@@ -34,6 +46,8 @@ cl 42). This encoding takes the rest of what a claimant meets in the Regulation.
   of a penalty unit.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `wcr-cases-claims.l4` 82 of 82, `wcr-cases-disease.l4` 59 of 59, `wcr-cases-earnings.l4` 100 of 100: **241 of 241 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this
 folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read.
