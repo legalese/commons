@@ -13,7 +13,7 @@ That comment cites circulars of the Social Security Institution (SGK) and a regu
 The section "Changes made on 2026-12-23" lists the changes.
 The contributor's comment on pull request #181, also of 2026-12-23, asked for further changes; the ones made are in the same section: the answers for a person first insured from May 2008 on (R6, change 36) and the date deciding before May 2008 as well (R4, change 37).
 Later on 2026-12-23 the seven routes of the temporary articles that those comments name were encoded (T1 to T7), after the articles were read on the official page.
-The section "Routes of the temporary articles" says what the Law's words give, what we added to the contributor's table and what stays open (questions 12 to 21), and changes 42 to 51 list the commits.
+The section "Routes of the temporary articles" says what the Law's words give, what we added to the contributor's table and what stays open (questions 12 to 22), and changes 42 to 61 list the commits.
 
 ## Method
 
@@ -25,8 +25,9 @@ The section "Routes of the temporary articles" says what the Law's words give, w
 - **Structure (the contributor's).** A domain module of nouns, one rules module, one seat (the insured worker) and a tests module; the review added two more test modules (`tr-5510-tests-review.l4` and `tr-5510-tests-temporary-articles.l4`).
   Each rule carries an `@ref` with a `src:` locator and the quoted lines, checked by `srcrefs.py`.
 - **How the review worked.** Read every file against the deposit; ran every module on `main` 1.7.119 and on the unstable prerelease of 2026-12-18; for each point, wrote the test from the words of the article first and kept the failing run; then made the smallest change, in its own commit.
-  Tests added on review are in `tr-5510-tests-review.l4`, and those of the routes of the temporary articles in `tr-5510-tests-temporary-articles.l4`; a contributor's test was edited only where the fix changed what it must call or what it asserted as settled, and each edit is listed below.
+  Tests added on review are in `tr-5510-tests-review.l4`, and those of the routes of the temporary articles in `tr-5510-tests-temporary-articles.l4`; a contributor's test was edited only where the fix changed what it must call or what it expects, and each edit is listed below.
 - **How the routes of the temporary articles were added (2026-12-23).** Read the articles on the official page; for each route, wrote the tests from the Law's words with the arithmetic beside each, ran them on the code before the route and kept the count that failed, then added the route in its own commit; ran every module on both builds after each commit (changes 42 to 50).
+- **Thanks.** We thank the contributor: their table of four cases and an example, in the comment on pull request #181, led us to read the temporary articles, and the routes of this encoding (T1 to T7) exist because of it; the cases they gave are tests, and where the Law's words gave another answer the change is listed below.
 - **Dialect.** The target is `main` (`encoding.json`): the files read the same on `main` 1.7.119 and on the unstable builds, and use no `REFUSE`.
 
 ## Scope
@@ -123,7 +124,7 @@ What the table leaves out is conditions, and each of them is an input or a test 
 The comments also cite circulars of the Social Security Institution and a regulation; we have not read them, and what the comments say about them is the contributor's statement.
 Nobody has reviewed the encoding as a whole, and it is not legal advice: every reading of Turkish law here is a question for a lawyer.
 Our choices read "decided by Claude 2026-12-23, pending Meng's review"; the cheap ones, easy to undo, read "assumed, not ruled".
-The questions that stay open are ours and new, and have not yet been put to the contributor: they are questions 12 to 21 of the section "Open questions".
+The questions that stay open are ours and new, and have not yet been put to the contributor: they are questions 12 to 22 of the section "Open questions".
 
 ### Where the words come from
 
@@ -155,7 +156,9 @@ The questions that stay open are ours and new, and have not yet been put to the 
 ### The routes
 
 Each route is a plain grant with its own answer constructor, where the Law's words fix every condition; where a reading is open the answer names it (the fork register, F10 to F16).
-Where the facts fail a route, the answer is the one the encoding gave before the route.
+Where the facts fail a route, the answer is the one the encoding gave before the route, with two exceptions.
+For T3 (item (b)) the encoding gave a notice before the route, and it now gives the grant or the refusal of the schedule (entry 44).
+For T6 an Article 4(1)(c) insured first insured before the commencement who does not have the days of the paragraph had the grant of paragraph 4 or 5 that names who Article 28 reaches (F8), and now has the answer that names the two readings of the paragraph (F15), or "not decided" where the paragraph is read as replacing paragraphs 4 and 5 (entry 47).
 The branch is the input `branch`; the first insured date decides whether the person is before the commencement (R4), whatever the caller says to "first insured under this Law".
 
 | Route | Provision | Who | What the Law's words ask | Answer constructor |
@@ -241,7 +244,7 @@ The edges are tested on both sides: 2008-12-31 and 2009-01-01, and the year befo
 ### What we added to the contributor's table
 
 The contributor's table (the comment on pull request #181, and the figures of the comment on pull request #128) says what each temporary article gives to a person in each of four cases and an example.
-The Law's words add these conditions, and each is a test or an input; so that the contributor can object quickly, here they all are:
+The Law's words add these conditions, and each is a test, an input, or a proxy that is marked as one; so that the contributor can object quickly, here they all are:
 
 1. **Case 1 (Temporary Article 6(7)(d): 16 years, 3,700 days).**
    For a person first insured up to 2008-12-31 the claim date must be 2025-01-15 or later (Article 23 of Law No. 7538); the existing input `pension claim date` carries it.
@@ -250,17 +253,22 @@ The Law's words add these conditions, and each is a test or an input; so that th
    The person must be an Article 4(1)(a) insured first insured before the commencement, which for 2008-07-01 turns on the day of commencement (F10).
    The disability is one of the degree of Article 53 of Law No. 506, and the person must be unable for that reason to draw the invalidity pension (F14).
 3. **Case 3 (Temporary Article 9(5)(a): 5,000 days, no age).**
-   The work must be continuous, the 5,000 days must be paid in the underground work and not in all, and the 20 years run "since" the work began.
+   The work must be continuous, in the underground workplaces of the mines that the Ministry has listed ("Bakanlıkça tespit edilen"), the 5,000 days must be paid in the underground work and not in all, and the 20 years run "since" the work began.
+   The listing of the mine is the caller's statement, carried by the input of continuity: no test looks at a list.
+   The pension is granted at the person's written request ("yazılı talepleri halinde"): the input for the written claim and the separation or declaration of Article 28(9) carries it, and a person who has not met it gets the procedural bar, as for every pension.
    Three new inputs carry them: `underground work was continuous (Temporary Article 9(5)(a))`, `premium days in that underground work (Temporary Article 9(5)(a))` and `calendar years since the underground work began (Temporary Article 9(5)(a))`.
    The person must also be insured under Law No. 506 before the commencement.
+   The encoding has no input for the old law: it takes an Article 4(1)(a) insured with a first insured date before the commencement as that person (a proxy; assumed, not ruled; question 22).
 4. **Case 4 (Temporary Article 4: 5,760 days).**
    The report of the disability must have been obtained before starting work (or the disability be congenital) for the 5,400 days: a new input, `disability of 40% or more shown before starting work, or congenital`.
    The person must be an Article 4(1)(c) insured on the claim date (the input `branch`).
-   The person must have started work under Law No. 5434 before the commencement (first insured date before it).
+   The person must have started work under Law No. 5434 before the commencement.
+   The encoding has no input for the old law: it takes an Article 4(1)(c) insured with a first insured date before the commencement as that person (a proxy; assumed, not ruled; question 22).
 5. **The example (Temporary Article 9(1): a woman of 59, 7,000 days).**
    The person must be an Article 4(1)(a) insured, first insured from 8/9/1999 to 30/4/2008.
 
-The seat's function now has 24 inputs: the four new ones are the Boolean of case 4 and the three of case 3; a caller that does not know them passes FALSE, FALSE and 0, 0 and gets the answer given before the routes.
+The seat's function now has 24 inputs: the four new ones are the Boolean of case 4 and the three of case 3; a caller that does not know them passes FALSE, FALSE, 0, 0 and gets no grant under T7 or the first sentence of T6.
+T1 to T5 and the second sentence of T6 use none of the new inputs, so such a caller can still get an answer other than the one given before the routes (the contributor's cases 1, 2 and 4 and the example of Temporary Article 9, first paragraph, are examples).
 
 ### Read and not encoded
 
@@ -399,7 +407,7 @@ Not run: persons under the other provisions of part (c), and other facts than th
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
-Every fork is named in the description of the input it concerns (`tr-5510-seat.l4`), and F1, F2, F7 (for the 55 of paragraph 7), F8, F9, F10, F11, F15 and F16 are named in the answer too, where the two readings give a different verdict.
+Every fork is named in the description of the input it concerns (`tr-5510-seat.l4`; the first insured date names F6, F8, F10, F11 and F12, the claim date F5, F10 and F13, the pre-entry disability F14, the disability of Temporary Article 4 F15, and the underground inputs F16), and F1, F2, F7 (for the 55 of paragraph 7), F8, F9, F10, F11, F12, F15 and F16 are named in the answer too, where the two readings give a different verdict; F13 is named in the reason of the answer "not decided".
 
 **F1 — Article 28(7): which are "the other conditions" (the answer names the reading).**
 Text: "55 yaşını dolduran ve erken yaşlanmış olduğu tespit edilen sigortalılar, yaş dışındaki diğer şartları taşımaları halinde yaşlılık aylığından yararlanırlar" (lines 47-48): those who have completed 55 and are found prematurely aged benefit if they meet the other conditions except age.
@@ -519,7 +527,7 @@ The words we hold put the day after 2008-04-30 (Temporary Article 7, ninth parag
 Temporary Article 7 also speaks of "1/10/2008 tarihinden önceki yurt dışı borçlanma süreleri" (periods of purchased service abroad before 1/10/2008) and "2008 yılı Eylül ayında yürürlükte bulunan gelir tablosu" (the income table in force in September 2008), which fits 1 October 2008 and does not state it.
 Reading A (the contributor's, the default): the Law came into force on 2008-10-01; the comments on pull requests #128 and #181 give the start of October 2008, and the one on #181 cites Article 108(1)(d) (the constant `Article 28 first day`).
 Reading B: the Law came into force on the other side of the person's first insured date, on a day from 2008-05-01 to 2008-12-30.
-They differ for the routes that turn on being "before the commencement" (T2, T5, T6, T7) and only for a first insured date from 2008-05-01 to 2008-12-30: a person first insured up to 2008-04-30 is before the commencement and a person first insured on 2008-12-31 or later is not, on every reading.
+They differ for the routes that turn on being "before the commencement" (T2, T5, T6, T7; and, without naming it, Article 28(6), see below) and only for a first insured date from 2008-05-01 to 2008-12-30: a person first insured up to 2008-04-30 is before the commencement and a person first insured on 2008-12-31 or later is not, on every reading.
 The date of the claim turns on it too: the Law has to be in force when the claim is made.
 A claim made up to 2008-04-30 is under no reading of the Law, and the answer is `not decided: the claim was made before the day the Law came into force`; a claim from 2008-12-31 is under the Law on every reading; for a claim from 2008-05-01 to 2008-12-30 the answer names both readings where the verdict turns on it: on reading A the Law is in force for a claim on or after 2008-10-01, and the other reading takes the other side of the claim date (measured 2026-12-23: a person first insured in 1985 with a disability from before first working, 15 years and 3,600 days, has the plain grant of Temporary Article 10 for a claim on 2008-12-31, the answer that names both readings for a claim from 2008-05-01 to 2008-12-30, and "not decided" for a claim on 2008-04-30).
 The same wrapper covers every answer, the ordinary grants and the refusals of the ordinary assessment as well as the routes of the temporary articles.
@@ -552,7 +560,8 @@ The contributor says that a circular prints the schedule of item (b) as A gives 
 
 **F13 — Law No. 7538, Articles 14 and 15: from which day the new figures apply.**
 Text: Article 23 of Law No. 7538 puts Articles 14 and 15 in force on the date of publication, 2025-01-15 (the sentence was read from its structure and digits: the Turkish letters of our copy of the Gazette page are garbled).
-Reading A (ours, the default): the figures of items (d)(1) and (e)(1) apply to claims made from 2025-01-15 (the input `pension claim date`), and for a claim before that day, by a person first insured up to 2008-12-31, the figure that Article 14 replaced is not known to us: the answer is "not decided" with that reason.
+Reading A (ours, the default): the figures of items (d)(1) and (e)(1) apply to claims made from 2025-01-15 (the input `pension claim date`), and for a claim before that day, by a person first insured up to 2008-12-31, the figure that Article 14 replaced is not known to us: the answer is "not decided" with that reason, unless the rest of the assessment already grants.
+Where it does, the answer is that grant: a person first insured on or after 2008-10-01 with a loss of 50% to 59% and 4,320 days, who claims on 2025-01-14, has the plain grant of Article 28(5)(a), which assumes that the earlier figure of item (d)(1), which we have not read, was not above 4,320 days (assumed, not ruled).
 Reading B: they apply to rights that arose from that day, that is to a person who met the conditions from that day.
 Reading C: they apply from the pension start.
 The text does not say which; the answers do not name this fork.
@@ -673,7 +682,7 @@ Each entry gives the subject of its commit.
    Commit subject: `tr/social-security-5510-2006: name the two readings of "the other conditions" in the answer of Article 28(7)`.
    Old: a certified person of 55 with 5,400 days up to 7,199 (8,999 for the self-employed and civil servants) got "eligible under Article 28(7) premature aging pathway (age 55, 5400 days)".
    New: the same verdict inside the constructor that names both readings (F1).
-   Contributor's test (`tr-5510-tests.l4`, a man of 55 with 5,400 days): the expected value is now the new constructor with the same verdict, and its comment "NOT 7,200/9,000" is replaced, because the comment asserted one reading as settled.
+   Contributor's test (`tr-5510-tests.l4`, a man of 55 with 5,400 days): the expected value is now the new constructor with the same verdict, and its comment "NOT 7,200/9,000" is replaced, because the comment gave one reading as the only one.
 
 4. *Edge tests of every route.*
    Commit subject: `tr/social-security-5510-2006: test the edges of each route of Article 28(2) to (6), (8) and (9)-(10), and of the age bands of Article 28(2)(b)`.
@@ -930,6 +939,7 @@ Each entry gives the subject of its commit.
 ### Changes made on 2026-12-23, after the contributor's comments on pull requests #128 and #181: the routes of the temporary articles
 
 Entries 42 to 51 are commits on top of those above; each gives its subject.
+Entries 52 to 61 are the commits of a second pass, made on 2026-12-23, that compared the routes with the Law's words again; each gives the start of its subject, and an earlier entry is corrected or extended where a later one says so.
 The articles were read on the official page (section "Routes of the temporary articles"); nothing from the page is deposited.
 Every expected value of the new tests comes from the words of the articles, with the arithmetic beside it.
 Each new test was run on the code before its commit, and the count of those that failed is given; every assertion was run on main 1.7.119 and on the unstable prerelease of 2026-12-18 with the same result.
@@ -960,7 +970,9 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
    Commit subject: `tr-5510: T3, Temporary Article 6(7)(b) with Article 28(3): the days of the schedule, in place of the notice`.
    Old (measured 2026-12-23 on main 1.7.119, a woman born 1974-01-01, claim date 2035-06-01, an Article 4(1)(a) insured with 25 years): for a first insured date from 2008-05-01 to 2015-12-31 and 4,600 to 5,399 days, the notice that the encoding does not decide the cohort, whatever the year (a person first insured in 2010 with 4,800 days, who has the days of the schedule, got the notice); with 4,599 days "not yet eligible" (limits 58, 7,200 and 61); for a first insured date of 2008-04-29 or 2008-04-30 "not decided" for every day count from 4,599 to 5,400; from 2016-01-01 "not yet eligible" with 4,599 to 5,399 days and the plain grant of paragraph 3 with 5,400.
    New: the grant of Article 28(3) with the days of the schedule (4,600 to 2008-12-31, then 100 more for each calendar year, 5,400 from 2016), at the age limit of Article 28(3) on either reading of fork F2; a person first insured on 2008-04-30 has the answer that names the two readings of that day where they differ (F11); the notice, its constructor, the end date 2015-12-31 and the cohort binding are removed.
-   Old assertions changed: the rows with the notice for 2010, 2008-04-30, 2015-12-31 and 2010 with 4,600 days, and one row of the contributor's test file.
+   Old assertions changed: 13 rows of `tr-5510-tests-review.l4` and one row of the contributor's test file.
+   The 13 are the rows with the notice for a first insured date of 2010-01-01 (four rows: 5,000 days twice, 4,600 days and 5,399 days), 2008-04-29 (one), 2008-04-30 (two), 2008-05-01 (two), 2008-07-01 (three, one of them with 14 years) and 2015-12-31 (one).
+   Two of them had their facts changed as well as their answer: the row for 2015-12-31 now has 5,300 days and not 5,000, and the row for 2010-01-01 with 4,600 days now has 4,800, because the days of the schedule for those years are 5,300 and 4,800.
    Contributor's tests: one edited, the row for a woman first insured on 2008-05-01 of 61 with 4,600 days, whose expected answer was the notice: it is now "not yet eligible" with the limits 58, 7,200 and 62 (Article 28(2)(b): 59 for 2036 to 2037, plus 3 is 62; the arithmetic is beside it), and a second row at 64 has the grant of item (b); the comment above it is rewritten.
    Tests: 163 assertions in the new file at this commit; 36 failed on the code before.
    The tree after this commit had 500 assertions: 22, 315 and 163.
@@ -1019,6 +1031,86 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
    This commit adds the section "Routes of the temporary articles", the forks F10 to F16, questions 12 to 21 and part (d) as measured; it brings the older sentences that said that these provisions were not read or not encoded up to date; the comments of the rules and the descriptions of three inputs of the seat that said so are corrected (no code changes); `encoding.json` has the target `l4-ide-build-122` and the counts.
    No rule, test or answer changes: the same 22, 321 and 339 assertions give the same results on both builds (compared as `#EVAL` of the left side of each assertion, 2026-12-23).
 
+52. *The input that was named for the 5,400th day is the date of the days that apply to the person, and the contributor's row is restored.*
+   Commit subject (start): `tr-5510: the input that was named for the 5,400th day is the date of the days that apply to the person, and the contributor's row is restored`.
+   Old: the seat input `reduced 5400-day completion date` (field `reduced 5400-day completion date (Art. 28(3))`), whose name fixed the number of days although item (b) of Temporary Article 6, seventh paragraph, lowers the figure to 4,600 or more for some people; the contributor's row for a woman of 61 with 4,600 days (entry 44) had been given the date of the 5,400th day, 2037-06-01, and expected "not yet eligible" with the limit 62.
+   New: the input is `date the days required by Article 28(3) were completed` (the record field has the suffix `(Art. 28(3))`), in the domain, rules, seat, tests and this file, with a description that says that it is the date on which the days that apply to this person (5,400, or the lower figure of item (b)) were completed; the code does not change.
+   The contributor's row is given the date on which the 4,600 days were completed, 2035-05-01, with the arithmetic beside it, and expects what the Law's words give: the grant of item (b) at 61 on the contributor's reading of F2 with the other reading named, and the plain grant at 64.
+   This corrects what entry 44 says of that row.
+   Old assertions changed: 1, the contributor's row above; it passes on the code before the commit as well, as only the name, the description and the row's date changed.
+   Tests: 5 rows through the seat, on both sides of 2036-01-01; none failed before.
+   The tree after this commit had 687 assertions: 22, 321 and 344.
+
+53. *A person first insured on 2008-04-30 with 5,400 days or more (F11).*
+   Commit subject (start): `tr-5510: a person first insured on 2008-04-30 with 5,400 days or more has the grant of paragraph 3 on the other reading, and both readings granting is tested`.
+   Old: the answer named the two readings of the day 2008-04-30 only where the other reading gave the grant of item (b), which is for fewer than 5,400 days; a woman of 61 with 5,400 to 6,999 days was "not decided" while one with 5,399 had the answer that names both readings.
+   New: the other reading is looked at for any grant of paragraph 2 or 3 (and item (b)), and the text of F11 says so; where both readings grant, no reading is named (a woman of 61 with 27 years since first insured and 5,000 days has the plain grant of Temporary Article 9, first paragraph).
+   Old assertions changed: 1, a woman born 1974-01-01 first insured on 2008-04-30 with 5,400 days and 20 years, from "not decided" to the answer that names both readings.
+   Tests: 12 rows; 3 failed before (5,400 and 6,999 days for the woman, 5,400 days for a man).
+   The tree after this commit had 699 assertions: 22, 321 and 356.
+
+54. *Routes are tried before an answer that names a reading of F1 or F2 is kept.*
+   Commit subject (start): `tr-5510: a route that grants on every reading is tried before an answer that names a reading of fork F1 or F2 is kept`.
+   Old: a woman of 61 first insured on 2008-07-01 with a loss of 55%, 17 years and 4,700 days had item (b) of Temporary Article 6, seventh paragraph, on the contributor's reading of F2 and not on the other, so the ordinary assessment gave the answer that names F2 and the routes were never looked at, though item (d) gives her the pension at any age on every reading; the answer said "not yet eligible" on the other reading, and at 60 she had the plain grant.
+   New: the routes are tried before such an answer is kept and kept if no route grants (R5); this is why the answer for a person who meets a route does not name F1 or F2.
+   Old assertions changed: 1, a woman born 1975-01-01 first insured on 2008-07-01 with a disability from before first working, 20 years and 5,400 days, from the answer that names both age bands to the plain grant of Temporary Article 10, first paragraph, which asks no age.
+   Tests: 8 rows; 5 failed before (items (d) and (e), Temporary Article 10, Temporary Article 9(5)(a) and Temporary Article 4(7), each for the woman of 61).
+   The tree after this commit had 707 assertions: 22, 321 and 364.
+
+55. *The date of the claim against the day the Law came into force (F10).*
+   Commit subject (start): `tr-5510: a claim made before the Law was in force is "not decided", and a claim in the range of its day of commencement names both readings`.
+   Old: the plain grants of Temporary Articles 4, 9 and 10 were given for a claim made in 2004, 2007 or on 2008-04-30, when the Law was in force on no reading.
+   New: a claim up to 2008-04-30 is `not decided: the claim was made before the day the Law came into force`; a claim from 2008-12-31 is as before; a claim from 2008-05-01 to 2008-12-30 is under the Law or not according to the day of commencement, on the contributor's date from 2008-10-01, and the answer names both readings where the verdict turns on it.
+   Old assertions changed: none (every old row has a claim date from 2009 on).
+   Tests: 17 rows; 12 failed before.
+   The tree after this commit had 724 assertions: 22, 321 and 381.
+
+56. *The reading of Temporary Article 4 is named for a first insured date in the range of the commencement, and a refusal that dropped a reported loss is "not decided".*
+   Commit subject (start): `tr-5510: a person insured under Article 4(1)(c) first insured in the range of the commencement has the reading of Temporary Article 4 named, and a refusal that dropped a reported loss is the same "not decided" as the others`.
+   Old: an Article 4(1)(c) insured first insured from 2008-10-01 to 2008-12-30 with a loss of 55%, 17 years and 4,320 days had the answer that names the two readings of the commencement and not the reading of Temporary Article 4 (F15) on which the refusal depends; and the answer for an Article 4(1)(c) insured first insured on 2008-09-30 with a disability from before first working and 15 years was "not decided" with 3,959 days and "not yet eligible" with 3,960, because the answer where paragraph 4 is replaced dropped the report.
+   New: a fork is named where the verdicts of its two answers differ on any reading that they name (the helpers `grants on some reading` and `grants on every reading`), and the answer where paragraph 4 or 5 is replaced and its days are not met is put through the rule of R6, so that both give the "not decided" of a person who reports a disability.
+   Old assertions changed: 6: one row of a first insured date of 2008-10-01 (now names F15), and the contributor's case 4 with FALSE and with TRUE in both test files and its sibling with a loss of 40% (the refusal on the contributor's date is "not decided" and no longer "not yet eligible").
+   Tests: 6 rows; 4 failed before.
+   The tree after this commit had 730 assertions: 22, 321 and 387.
+
+57. *The claim date and the day 2008-04-30 are named where the answer applied grants on one reading only; which route is named when T1 and T5 are both met.*
+   Commit subject (start): `tr-5510: the claim date and the day 2008-04-30 are named where the answer applied grants on one reading only`.
+   Old: the wrapper on the claim date and the one on the day 2008-04-30 were named only where the answer did not grant on its first reading.
+   New: they are named where the answer applied does not grant on every reading.
+   Old assertions changed: none.
+   Tests: 5 rows; 4 failed before; the fifth fixes that a woman of 61 first insured on 2008-07-01 with a loss of 55%, 16 years, 3,700 days and a disability from before first working, who meets T1 and T5, has the answer of T1 (the first route in the order of the rules), and passes on the code before.
+   The wrappers on the readings of the age of 55 and of how the age is counted, and on the day of commencement, compare the first reading of each answer, as before; no case where that hides a reading was found, and none is claimed absent.
+   The tree after this commit had 735 assertions: 22, 321 and 392.
+
+58. *A negative number in the underground work of Temporary Article 9, fifth paragraph, is invalid input; the descriptions of the inputs name the forks.*
+   Commit subject (start): `tr-5510: a negative number in the underground work of Temporary Article 9, fifth paragraph, item (a), is invalid input, and the input descriptions name the forks they decide`.
+   Old: a negative number of days or of calendar years in that work gave "not decided" and not invalid input; the descriptions of the first insured date, the claim date, the Article 4(1)(c) disability input and the two underground inputs did not name F10 to F13, F15 and F16 or say what the claim date decides.
+   New: the seat calls it invalid input, and the descriptions name the forks (the section "Fork register" says which input names which).
+   Old assertions changed: none.
+   Tests: 4 rows; 3 failed before.
+   The tree after this commit had 739 assertions: 22, 321 and 396.
+
+59. *Test rows with facts that the dates do not allow are repaired by moving the dates.*
+   Commit subject (start): `tr-5510: test rows whose facts the dates do not allow are repaired by moving the dates, and not the expectations`.
+   Old: 78 rows gave more years of insurance than the time from the first insured date to the claim date allows, or a first insured date before the date of birth.
+   New: in 71 of them the date of birth and the claim date are moved later by the same number of years (the age at the claim and the first insured date are the same), 4 are repaired by hand (the claim date before 2025-01-15 stays before it; the first insured date of one row is moved to 1999-01-01; one row has 7 years and not 8), and the 3 rows of the claim date of entry 55 are given the facts of a person first insured in 1990.
+   Not repaired: two rows of item (e) of Temporary Article 6, seventh paragraph, for a claim before 2025-01-15 (a person first insured from 2008-05-01 has 18 years only from 2026-05-01; a comment on each says so); a row of the review file with a claim before the date of birth, which is meant to be impossible; and four rows of the contributor's file, which give 20 or 24 years where the dates give 19 or 23, and which we have left alone.
+   Old assertions changed: none (the expectations are the same).
+   The tree after this commit had 739 assertions: 22, 321 and 396.
+
+60. *The first 100 days of the schedule of Temporary Article 6, seventh paragraph (F12).*
+   Commit subject (start): `tr-5510: a person first insured from 2009 who is short of the schedule on the first reading and has the days on the second has the answer that names both readings of the first 100 days`.
+   Old: F12 was disclosed in this file and not named in any answer, so a woman of 61 first insured on 2009-06-01 with 4,650 days was "not yet eligible" and not told that on the other reading she has the 4,600 days of item (b).
+   New: the answer is the constructor that depends on a reading, with the first reading applied and the other reading (the answer for the same person with a first insured date of 31 December of the year before) beside it, where the verdicts differ; reading C is not computed.
+   Old assertions changed: 32: thirty-one rows of the schedules, each a row one day short of the figure of the first reading for a person first insured from 2009 (the refusal of the first reading now has the grant of the second beside it), one of them a claim on 2025-01-14 (the grant of the first reading, and "not decided" on the second, whose figure is the unread one of item (1)), and one row of the review file with a first insured date of 2016-01-01 and 5,399 days.
+   Tests: 8 rows; 3 failed before.
+   The tree after this commit had 747 assertions: 22, 321 and 404.
+
+61. *NOTES, `encoding.json` and comments of the second pass.*
+   This commit corrects the sentences that the second reading found wrong or incomplete: what a caller gets who passes FALSE, FALSE, 0, 0; the two exceptions to "the answer where the facts fail a route is the earlier one"; the list of what we added to the contributor's table (the Ministry's list, the written request, the two proxies and question 22); the list of old assertions changed in entry 44; the assumption about the earlier figure in F13 (and a question about it); the words of the section "About this review"; and a sentence that thanks the contributor.
+   The comments and the names of the sections of the test files no longer carry the short labels of the second reading, and the counts and the scope of `encoding.json` are brought up to date.
+   No rule, test or answer changes: the same 22, 321 and 404 assertions give the same results on both builds (compared as `#EVAL` of the left side of each assertion, 2026-12-23).
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `date the days required by Article 28(3) were completed` says so, and the seat does not check it.
@@ -1037,8 +1129,8 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
 ## Checks
 
 - **What was run.** `l4 run` on every module with two builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`) and the unstable prerelease of 2026-12-18 (prints `dev`); then `check.sh` with `main` 1.7.119 (2026-12-23, after the last change): 65 quote lines, 6 modules, and exactly two FAIL lines, about the installed build number (119, the newest main release being 122) and the target of `encoding.json` (`l4-ide-build-122`, the check being with build 119).
-- **Result.** 6 modules; 0 errors; 682 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 339 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-23). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
-- **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 339 answers are identical on both builds (compared 2026-12-23).
+- **Result.** 6 modules; 0 errors; 747 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 404 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-23). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
+- **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 404 answers are identical on both builds (compared 2026-12-23).
 - **Source references.** `check.sh` reads the quotation under each `src:` locator against the deposit: 65 quote lines, no failure about them (2026-12-23, after the last change). The routes of the temporary articles have no `src:` locator, because their text is not deposited; their `@ref` lines name the article and this file.
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
@@ -1126,10 +1218,11 @@ For a Turkish social-security lawyer, in rough order of weight.
    We ask the contributor: for a person born on 29 February in the group the passage names, should the answer on 28 February be the plain "not yet eligible", and what should the answer say about 1 March for another branch of insurance (the passage, as given, is about private-sector employees)?
 12. **The day of commencement (F10; ours and new).**
    Is the commencement of Law No. 5510 the start of October 2008 for every route of the temporary articles, or are the articles in force from different days?
-   If it is, the answers that name the two readings of the commencement (for a first insured date from 2008-05-01 to 2008-12-30) become plain.
+   If it is, the answers that name the two readings of the commencement (for a first insured date, or a claim date, from 2008-05-01 to 2008-12-30) become plain.
 13. **Law No. 7538, Articles 14 and 15 (F13; ours and new).**
    Do the new figures of items (d)(1) and (e)(1) of Temporary Article 6, seventh paragraph, apply to claims made from 2025-01-15, or to rights that arose from that day?
    What were the figures before, so that a claim before that day can be answered and not "not decided"?
+   Was the earlier figure of item (d)(1) above 4,320 days for anyone, so that a plain grant of Article 28(5)(a) before 2025-01-15 would be wrong?
 14. **The schedules of items (b) to (e) (F12; ours and new).**
    Is the first addition of 100 days on 1/1/2009, and is the figure fixed by the year of first insurance and not by the year of the claim?
    The contributor says that a circular prints the schedule of item (b) as the encoding has it; is it the same for items (c) to (e)?
@@ -1159,3 +1252,6 @@ For a Turkish social-security lawyer, in rough order of weight.
    The section "Routes of the temporary articles" lists them ("Read and not encoded").
    Which of them can give a pension that the encoding now refuses or leaves "not decided"?
    In particular: the paragraph of Temporary Article 4 on 25 service years of those retired for lack of a post; items (b) and (c) of Temporary Article 9, fifth paragraph; the second to fourth paragraphs of Temporary Article 9; and the third paragraph of Temporary Article 10 as changed by Law No. 7538.
+22. **"Insured under Law No. 506" and "started work under Law No. 5434" (T7 and T6; ours and new).**
+   The encoding takes an Article 4(1)(a) insured with a first insured date before the commencement as insured under Law No. 506, and an Article 4(1)(c) insured with a first insured date before the commencement as having started work under Law No. 5434 (assumed, not ruled).
+   Is that right for a person who was under another old law (Law No. 1479 or Law No. 2925) or who changed from one to another, and is there a date that the paragraph asks for?
