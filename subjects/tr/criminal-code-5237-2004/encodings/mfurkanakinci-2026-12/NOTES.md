@@ -67,7 +67,7 @@ Dispositions: `encoded`, `inert` (quoted, nothing asked), `out-of-scope` (with t
 ## Fork register
 
 Each fork: the reading taken (the contributor's, kept as the default; in F6 their advice replaced it), the other reading, the words that license each.
-F2 is a settled point: its other reading was dropped on 2026-12-23, and only the reading taken is described there.
+F2 is a settled point: its other reading was dropped on 2026-12-23, and F2 describes the reading taken, names the other reading in one sentence with the reason it was dropped, and says what the drop changed in the answers.
 For F1 and F6, where the two readings give different answers, the answer of the question that the seat asks says which reading it applies and gives both answers (constructors `answer depends on how ... is read` in `tr-5237-domain.l4`; the wording of the readings is in `tr-5237-rules.l4`), so that no answer reads one reading as settled law.
 For F3 to F5 the answer does not name the reading: it is stated here and, where the `@desc` of the question mentions it, there.
 Nothing in the deposit settles any of these: no commentary and no decision is deposited.
@@ -221,7 +221,9 @@ Recorded, not edited: a deposit stays exactly as fetched.
 ## Changes made on review (2026-12-22)
 
 Each change is one commit on top of the contributor's commit; the old answer is what the contributor's encoding returned, the new is what it returned when the commit was made.
-Items 4, 7, 8, 10 and 11 describe the answer that named two readings of "altmışbeş yaşını bitirmiş" at exactly age 65; that answer was removed on 2026-12-23 (fork F2), and the encoding no longer returns the answers that they call new.
+Items 4, 7, 8, 10 and 11 describe the answer that named two readings of "altmışbeş yaşını bitirmiş" at exactly age 65; that answer was removed on 2026-12-23 (fork F2).
+Of the answers that these items call new, only item 4's (the two readings named in one answer) is no longer returned.
+The plain refusals that items 7 and 8 call new are still returned: only the answer that named two readings was removed from those two items.
 
 1. `do not let a fraction of a year slip past the 30-day rule of Article 50(3)`.
    Old: a first-time offender aged 40 given 0.08 years: "discretionary conversion to alternative sanction (Article 50(1))", while the same sentence as 29 days gave "mandatory conversion"; half a year at age 17: "mandatory conversion"; 1.5 years: "not eligible for Article 50 conversion".
