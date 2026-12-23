@@ -583,7 +583,8 @@ Other words fit it: Temporary Article 7 speaks of "1/10/2008 tarihinden önceki 
 Reading A (the contributor's, the default): the Law came into force on 2008-10-01, the first day of the month (the constant `Article 28 first day`).
 Reading B: it came into force on a later day of October 2008.
 They differ for the routes that turn on being "before the commencement" (T2, T5, T6, T7), and only for a first insured date from 2008-10-01 to 2008-10-30: a person first insured before 2008-10-01 is before the commencement, and a person first insured on 2008-10-31 or later is not, on both readings.
-2008-10-31 itself has a plain answer: the Law was in force by the last day of October on every reading (the constant `Law 5510 commencement: latest day`).
+The page says the beginning of October and names no day, so the fork covers the whole month (our choice, on the safe side): a person first insured from 2008-10-01 to 2008-10-30 is before the commencement if it fell later in the month.
+2008-10-31 itself has a plain answer, because nobody first insured on that day is before the commencement on any reading: the Law was in force by the last day of October on every reading (the constant `Law 5510 commencement: latest day`).
 The contributor's comment on pull request #194 asks for a fork over 1 to 14 October only, and only for an Article 4(1)(a) or (c) insured who is paid on the 15th, on Article 3(14) of this Law (PDF p. 2) and Circular 2018/38 (PDF pp. 169 and 183): the contributor's account; not read by us; so the fork stays over the month and for every category until Article 3(14) is read.
 Until 2026-12-24 the range was 2008-05-01 to 2008-12-30, from the words of Temporary Article 6 and 7 alone, because Article 108 had not been read (change 82).
 The date of the claim turns on it too: the Law has to be in force when the claim is made.
@@ -1409,6 +1410,10 @@ Decided by Claude 2026-12-24, pending Meng's review.
 84. *What the Gazette page of 8 May 2008 settles.*
    Commit subject: `tr-5510: NOTES records what the Gazette page of 8 May 2008 settled and what it did not`.
    Text only: the section "What the Gazette page of Law No. 5754 settles", below.
+
+85. *Why the fork on the commencement covers 1 to 30 October 2008 (F10).*
+   Commit subject: `tr-5510: NOTES says why the fork on the commencement covers 1 to 30 October 2008`.
+   Text only: the reason is added to F10, for the range that change 82 set.
 
 ## The contributor's comment on pull request #194: what was taken and what waits
 
