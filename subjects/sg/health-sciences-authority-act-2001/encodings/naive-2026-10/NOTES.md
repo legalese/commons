@@ -11,6 +11,10 @@ in the text is Act 5 of 2018.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with or working for the Health Sciences Authority.** The rules decide whether they can sue, what counts as a health or tobacco product, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act:

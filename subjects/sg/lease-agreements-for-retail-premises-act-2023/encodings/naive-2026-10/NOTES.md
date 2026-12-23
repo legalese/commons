@@ -13,6 +13,10 @@ is an input, not a fact, in this encoding.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The tenant or landlord of retail premises.** The rules decide whether the lease is covered, whether terms comply and how a complaint is adjudicated. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: anyone who rents a shop, salon, clinic,

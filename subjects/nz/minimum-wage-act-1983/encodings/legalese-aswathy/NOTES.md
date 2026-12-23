@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The worker.** The rules decide which minimum rate applies, what they must be paid, and how much they can recover. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (ss 1-14, Schedules 1AA and 1), as in the PCO's version 38 as at 20 December 2023, and the two transitional provisions reprinted with it (Minimum Wage Amendment Act 2007 s 6; Minimum Wage (Starting-out Wage) Amendment Act 2013 s 7). It is encoded from the PDF the user supplied; the text is deposited and the PDF is not.

@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1993_91.txt`, the PCO's version as at 24 January 2026, converted from its XML on 2026-10-13 (`act_public_1993_91.meta.json` beside it).
 
+## Seat
+
+**The consumer.** The rules decide whether the Act gives redress and what remedies they have against the supplier or manufacturer. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**: ss 1-56. Sections 48-55 amend other Acts and have no operative text here.

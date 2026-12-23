@@ -13,6 +13,10 @@ compilation is in seven volumes; the deposit joins them.
 **Checks:** one module (`ca-jarrah.l4`), one case file (`ca-cases-jarrah.l4`), 57
 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The company director or shareholder.** The rules decide their duties and offences, whether share issues need disclosure, and when the company may buy back shares. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0011** in `subjects/au/requirements.jsonl`, priority 1, raised **7

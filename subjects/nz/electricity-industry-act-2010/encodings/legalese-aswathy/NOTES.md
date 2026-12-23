@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The electricity distributor.** The rules decide whether it must keep supplying a place, join the dispute scheme, and face penalties for breaches. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The consumer-facing and enforcement rules that the Electricity Industry Act 2010 itself makes computable (version as at 30 March 2025, from the text converted from the PCO XML). They sit under one top-level goal, `the distributor position for` (`eia-goal.l4`), which gives, for a distributor, a place and a Code breach: whether the supply obligation continues or is suspended, whether the s 105(4) offence is committed, whether the distributor must be in the dispute resolution scheme, whether the Authority may still act on the breach, and the most pecuniary penalty. Three goals sit under it:

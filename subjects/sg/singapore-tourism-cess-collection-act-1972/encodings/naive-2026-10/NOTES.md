@@ -11,6 +11,10 @@ is Act 25 of 2021 (s 14(1), with effect from 1 April 2022).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business liable to pay tourism cess.** The rules decide whether cess is payable, what it must report and pay, when refunds apply, and what offences it risks. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is **REQ-0149** in `subjects/sg/requirements.jsonl`. It sits in tier 2 of the remaining Singapore Acts,

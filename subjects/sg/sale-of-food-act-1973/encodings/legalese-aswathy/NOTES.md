@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The person who sells or handles food.** The rules decide whether the Act reaches the food, offences, defences, liability and maximum penalties. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1–7; the Act has no Schedule), as printed in SSO's informal consolidation of the version in force from 1 May 2026. The source is the text already deposited in this repository: no PDF was supplied, and none is needed.

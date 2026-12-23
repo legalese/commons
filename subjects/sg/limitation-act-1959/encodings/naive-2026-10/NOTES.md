@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 38 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a civil claim or facing one.** The rules decide whether the claim is out of time and whether any extension or exception saves it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 **20 of the 527 Singapore Acts** deposited here cite it, and it sets the time limit

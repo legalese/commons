@@ -12,6 +12,10 @@ matched to items by order of appearance.
 
 **Checks:** one case file, 99 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The serviceman or national serviceman.** The rules decide whether military law applies, offences, summary trial, court martial and time limits. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **18 of the 527 Singapore Acts** deposited here cite it. It is a 200-section code of

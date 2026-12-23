@@ -13,6 +13,10 @@ post-2005 changes are annotated [47/2018].
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The contractor or supplier claiming progress payment, or the party who must pay.** The rules decide whether the Act applies, when adjudication is open, which objections survive, and when work may be suspended. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0030** in `subjects/sg/requirements.jsonl`: Tier 2 of

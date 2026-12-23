@@ -12,6 +12,10 @@ annotated.
 **Checks:** two case files, 92 assertions satisfied (54 in `pta-cases-trusts.l4`, 38 in
 `pta-cases-small-estates.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The trustee, executor or beneficiary using the Public Trustee.** The rules decide whether the Public Trustee accepts or must refuse a trust or small estate. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the rules with

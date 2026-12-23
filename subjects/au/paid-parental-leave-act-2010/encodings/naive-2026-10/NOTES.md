@@ -12,6 +12,10 @@ amendments up to Act No. 57, 2025), register id C2026C00294, deposited at
 55 assertions satisfied, 0 errors, 0 warnings.
 Added 2026-10-24: `ppl-leave-formulas.l4` and `ppl-cases-leave-formulas.l4` (16 assertions): 71 satisfied in all, 0 errors, 0 warnings in every file.
 
+## Seat
+
+**The parent claiming parental leave pay.** The rules decide whether they are eligible, which days they may be paid for, and whether the claim is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0010** in `subjects/au/requirements.jsonl` (priority 1). The three

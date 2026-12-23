@@ -1,5 +1,9 @@
 # Work Injury Compensation Act 2019 — notes for a reviewer
 
+## Seat
+
+**The injured employee.** The rules decide whether they are covered, who is liable, how much is paid, how to claim, and what bars compensation. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**, ss 1-83 with the Part 3A platform-worker provisions (ss 34A-34P), ss 11A, 35A, 35B and Division 2A of Part 4 (ss 47A-47I), and the First to Sixth Schedules, as printed in SSO's PDF "Current version as at 06 Oct 2026" (`../source/WICA2019.txt`).

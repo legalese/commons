@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The worker.** The rules decide whether deductions and the way wages were paid were lawful, and what may be recovered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (ss 1-19 and the Schedule), as in the PCO's version 25 as at 27 November 2025. It is encoded from the PDF the user supplied; the text is deposited and the PDF is not.

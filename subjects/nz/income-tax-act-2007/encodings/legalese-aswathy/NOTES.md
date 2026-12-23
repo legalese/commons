@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer or tax adviser has reviewed this encoding against the Act.**
 
+## Seat
+
+**The individual taxpayer.** The rules decide their residence, taxable income, tax liability, credits, and final tax to pay or refund. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The personal income tax calculation for a natural person under the Income Tax Act 2007 (version as at 4 September 2026, from the text converted from the PCO XML). It sits under one top-level goal, `the tax position for` (`it-goal.l4`). For a person and a tax year it answers: whether they are resident, their annual gross income, net income or net loss, taxable income, income tax liability, independent earner tax credit, and how their credits are used (terminal tax, refund, credits extinguished or left over). Four goals sit under it:

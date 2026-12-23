@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1986_121.txt`, the PCO's version as at 1 July 2026, converted from its XML on 2026-10-13 (`act_public_1986_121.meta.json` beside it).
 
+## Seat
+
+**The person in trade whose conduct is in question.** The rules decide whether the conduct contravenes the Act, what fine or order follows, and consumer sale rules. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**, at the level its rules can be computed: which provision a piece of conduct contravenes and with what consequence, and every rule in the Act with a number, a date or a period in it. Most of Part 1 turns on whether conduct is misleading, deceptive, unconscionable, false, harassing or unfair; that quality is an input (`the conduct has the quality the provision describes`), and the encoding applies the limits the Act puts around it (in trade, the Crown, news media, ss 12A(3) and 12D) and its consequences (offence, fine, infringement offence, s 43 orders, time limits).

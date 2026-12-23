@@ -14,6 +14,10 @@ commenced by 1 August 2026, but this is an inference.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The veterinarian or other person treating animals.** The rules decide who is a qualified veterinarian, which acts or titles are offences, and when certificates survive. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0023**: Tier 2 of the remaining Singapore Acts, ordered by

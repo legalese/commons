@@ -9,6 +9,10 @@ of 2026 shown (provisions in force 27 February, 4 May and 1 June 2026).
 
 **Checks:** one case file, 135 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The cyclist or personal mobility device rider.** The rules decide which paths they may ride on, the offences and penalties, and duties after an accident. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

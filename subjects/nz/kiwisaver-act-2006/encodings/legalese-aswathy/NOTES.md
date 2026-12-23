@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2006_40.txt`, the PCO's version as at 1 April 2026, converted from its XML on 2026-10-13 (`act_public_2006_40.meta.json` beside it).
 
+## Seat
+
+**The employee saving through KiwiSaver.** The rules decide whether they are enrolled, may opt out, what is deducted and contributed, and what they can withdraw. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **Parts 1-3 and Schedule 1** — who the Act applies to, membership, contributions, and the scheme rules on withdrawals — are encoded as rules. **Parts 4 and 5** (governance of schemes, default providers, complying superannuation funds, exempt employers, administration) set duties on providers, the FMA and the Commissioner rather than answers for a member or an employer; they are carried as text, with the periods in Part 3 that touch them (the 62-day holding period, s 75).

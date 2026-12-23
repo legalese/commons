@@ -11,6 +11,10 @@ of 2021, with effect from 1 April 2022 (ss 5(1) and 20).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The tenant whose goods may be seized for unpaid rent.** The rules decide which goods may be seized or released, how the sale can be stopped, and when possession passes. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0032** in `subjects/sg/requirements.jsonl`: Tier 2 of the

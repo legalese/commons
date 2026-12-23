@@ -15,6 +15,10 @@ as the current version as at 1 October 2026.
 (`pmo-cases-corporation.l4`), 50 assertions satisfied, 0 errors, 0 warnings. One
 deliberate mutation (the total rent changed by one cent) was caught.
 
+## Seat
+
+**The person dealing with the Portuguese Missions Corporation.** The rules decide who is its qualified agent, what property it holds, and whether deeds are duly sealed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0241** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

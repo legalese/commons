@@ -10,6 +10,10 @@ pass, no human gate.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors.
 
+## Seat
+
+None. The rules decide only what goes into the Fund, what may be paid out of it and who covers a shortfall, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. It is a short institutional

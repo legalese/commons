@@ -12,6 +12,10 @@ Revised Edition.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose work or dealings fall on a public holiday.** The rules decide which days are public holidays and whether things done on them remain valid. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it is the

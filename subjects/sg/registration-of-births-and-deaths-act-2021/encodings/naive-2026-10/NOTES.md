@@ -12,6 +12,10 @@ pass, no human gate.
 **Checks:** two case files, 162 assertions satisfied (108 in `rbda-cases-reporting.l4`, 54 in
 `rbda-cases-father-particulars.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The parent or family member reporting a birth or death.** The rules decide who must report, birth particulars duties, and naming or altering a child's name. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what an

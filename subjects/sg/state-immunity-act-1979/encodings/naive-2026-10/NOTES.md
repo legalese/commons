@@ -13,6 +13,10 @@ not contest" wording).
 **Checks:** one module (`sia-immunity.l4`), one case file (`sia-cases-immunity.l4`),
 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim against a foreign State.** The rules decide whether the State is immune, how it must be served, and what can be enforced against it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 The Act is **REQ-0140** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

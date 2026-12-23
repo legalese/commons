@@ -9,6 +9,10 @@ be used. Law stated as at **7 September 2026**, from the corpus commit recorded 
 
 ---
 
+## Seat
+
+**The teacher.** The rules decide their monthly pay, and whether they may be promoted to the next rank. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is
 
 Israeli teachers are paid under **Ofek Hadash** (אופק חדש, "New Horizon"), a reform agreed

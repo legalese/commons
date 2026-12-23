@@ -13,6 +13,10 @@ The Ordinance is dated 29 December 1899.
 **Checks:** one module (`tpc-corporation.l4`), one case file
 (`tpc-cases-corporation.l4`), 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the church's Treasurer over property.** The rules decide who is the Corporation, whether a deed is properly executed, and on what trusts land is held. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0244** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

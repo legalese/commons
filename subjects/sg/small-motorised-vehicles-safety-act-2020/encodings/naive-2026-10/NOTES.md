@@ -11,6 +11,10 @@ Act 5 of 2026 wef 01/06/2026, which added Part 2A (keeping unsafe devices).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or rider of an e-scooter or e-bike.** The rules decide what their device is, when importing or keeping it is an offence, and what penalties and searches follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**, not for how often other Acts cite it:

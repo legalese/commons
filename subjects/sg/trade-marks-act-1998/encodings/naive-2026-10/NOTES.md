@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 42 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader using or owning a trade mark.** The rules decide whether a use infringes, whether a mark can be revoked, and what remedy or defence applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **23 of the 527 Singapore Acts** deposited here cite it. This row takes what a

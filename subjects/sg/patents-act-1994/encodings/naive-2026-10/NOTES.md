@@ -10,6 +10,10 @@ are annotated in the text, the latest seen being Act 5 of 2025 (wef 9 March 2025
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The inventor, patent owner or business accused of infringing.** The rules decide whether an invention is patentable, who owns it, and whether dealings infringe. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the rules an

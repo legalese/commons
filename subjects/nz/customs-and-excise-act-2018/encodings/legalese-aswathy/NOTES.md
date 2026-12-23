@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer or customs broker has reviewed this encoding against the Act.**
 
+## Seat
+
+**The person importing goods.** The rules decide the customs value, the duty, when it is due, late penalties and refunds. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Customs and Excise Act 2018 (version as at 4 September 2026, from the text converted from the PCO XML) on the Customs value of imported goods, the duty and its payment, late payment penalties, and refunds. They sit under one top-level goal, `the import position for` (`cea-goal.l4`), which gives the Customs value, the duty at the Tariff rates, the last day for payment and the late payment penalties accrued. Four goals sit under it:

@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand employment lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The dismissed employee.** The rules decide whether they can bring a grievance, the time limits, and what remedies and lost pay they get. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Employment Relations Act 2000 (version as at 10 July 2026, from the text converted from the PCO XML) on whether a dismissed employee may bring a personal grievance, its time limits, and the limits on remedies. They sit under one top-level goal, `the grievance position for` (`era-goal.l4`). For an employment, a grievance and the remedy facts, it answers whether a trial provision or the high-earner threshold bars the grievance, whether it was raised in time, the last days to raise it and to commence proceedings, whether reinstatement and compensation are available, and the reimbursement the Authority must order. Three goals sit under it:

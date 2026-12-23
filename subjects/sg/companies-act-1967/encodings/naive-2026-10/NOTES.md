@@ -9,6 +9,10 @@ Act 24 of 2025 in force from 6 May 2026.
 
 **Checks:** five case files, 400 assertions satisfied, 0 errors, 0 warnings (335 in the four original files, 65 in `coa-cases-formation-shares-buyback.l4`).
 
+## Seat
+
+**The director or shareholder of a company.** The rules decide how company status, subsidiaries, control, interests and solvency statements are determined. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this part of this Act
 
 A citation count across the 527 Singapore Acts deposited in this repository found

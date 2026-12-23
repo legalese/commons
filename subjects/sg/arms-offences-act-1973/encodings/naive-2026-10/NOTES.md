@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 103 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of an arms offence.** The rules decide whether their possession, use or carrying of a gun is an offence, and the punishment they face. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. The Act is short, so this

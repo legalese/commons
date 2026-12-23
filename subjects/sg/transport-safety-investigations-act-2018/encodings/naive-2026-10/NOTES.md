@@ -13,6 +13,10 @@ labelled a 2020 Revised Edition.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors.
 
+## Seat
+
+**The operator, crew member or witness involved in a transport accident.** The rules decide whether they must report, when investigation follows, when refusing is an offence, and whether answers are admissible. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what an

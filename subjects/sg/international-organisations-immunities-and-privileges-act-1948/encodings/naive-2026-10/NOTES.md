@@ -11,6 +11,10 @@ Schedule.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim against an international organisation or its staff.** The rules decide whether the organisation or person is immune from suit and what privileges its staff and families get. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0142** in `subjects/sg/requirements.jsonl`. That is Tier 2

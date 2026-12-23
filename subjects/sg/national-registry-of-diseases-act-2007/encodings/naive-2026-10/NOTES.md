@@ -14,6 +14,10 @@ deposit's metadata says "Current version as at 03 Oct 2026".
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The patient or healthcare provider handling a reportable disease.** The rules decide what must be notified, who may see identifiable information and when an offence is committed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0027** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

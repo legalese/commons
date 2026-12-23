@@ -11,6 +11,10 @@ pass, no human gate. NOT for public use.
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The private education provider.** The rules decide whether registration is needed, offences, fee suits, suspension, notice and refunds. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1 of the remaining Acts), not by

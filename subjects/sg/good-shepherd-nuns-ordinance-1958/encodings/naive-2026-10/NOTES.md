@@ -15,6 +15,10 @@ deposit is shifted by one line in extraction; section numbers here follow the bo
 **Checks:** one module (`gsn-corporation.l4`), one case file
 (`gsn-cases-corporation.l4`), 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person buying from, leasing from or lending to the Good Shepherd corporation.** The rules decide whether it has the power, and whether its deed was properly executed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0235** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

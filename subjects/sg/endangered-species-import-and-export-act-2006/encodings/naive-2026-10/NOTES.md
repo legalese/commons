@@ -12,6 +12,10 @@ and s 8A), and in the Schedule it is S 88/2026 (wef 5 March 2026).
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person importing, exporting, carrying or selling protected animals or plants.** The rules decide whether the item is protected, what is an offence, and when it can be seized or forfeited. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **Requirement REQ-0081** in `subjects/sg/requirements.jsonl`: Tier 2 of the

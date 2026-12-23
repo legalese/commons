@@ -13,6 +13,10 @@ sections at the top of the deposit is out of step with the body (for example, it
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The seafarer.** The rules decide whether they may work, their hours, notice, leave and repatriation, and when employing them is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0107**: Tier 2 of the remaining Singapore Acts,

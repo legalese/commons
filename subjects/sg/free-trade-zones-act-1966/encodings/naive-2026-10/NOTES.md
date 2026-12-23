@@ -12,6 +12,10 @@ Act 24 of 2024 (wef 14 November 2024). The latest date annotated is 25/11/2024.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader or operator handling goods in a free trade zone.** The rules decide what goods may enter or be handled, when permission is needed, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

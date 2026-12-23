@@ -13,6 +13,10 @@ version as at 1 October 2026.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The Singaporean claiming Pioneer or Merdeka Generation status.** The rules decide whether they qualify, lose the status, or can apply for verification and reconsideration. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0075** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

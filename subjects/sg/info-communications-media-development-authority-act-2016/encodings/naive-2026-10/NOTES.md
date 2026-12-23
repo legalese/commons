@@ -12,6 +12,10 @@ is listed as s 73 in the arrangement.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The media company or person seeking to control it.** The rules decide whether agreements, market conduct or acquisitions are allowed, plus who may sit on the Authority. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. It is mostly an

@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The person applying for a main benefit.** The rules decide whether they are entitled, the weekly rate after the income test, and when it starts. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 Entitlement to, rates of, and commencement of the three main benefits for adults under the Social Security Act 2018 (version as at 26 September 2026, from the text converted from the PCO XML). They sit under one top-level goal, `the benefit position for` (`ss-goal.l4`). For a person applying for jobseeker support, sole parent support or the supported living payment, it answers whether they are entitled, the weekly rate after the income test, and the day the benefit commences. Three goals sit under it:

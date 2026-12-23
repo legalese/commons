@@ -14,6 +14,10 @@ Read with it: `RECONCILE.md` (how the rows' nouns were reconciled, and the chang
 **Version 0.2.0 (2026-10-07)** integrates row IL-08 (backlog row IL-10, encoder `enc-il-10`): section 11. **Version 0.2.1 (2026-10-07)** follows row IL-04's own Schedule J switch (backlog row IL-11): section 11.14.
 Sections 0 to 10 describe version 0.1.0; where 0.2.0 changed what they say, the text is kept and marked "(0.2.0: …)" in place.
 
+## Seat
+
+**The employed parent.** The rules decide their monthly net income after income tax and national insurance, plus child allowance. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. What `check.sh` prints
 
 (0.2.0: the run below is version 0.1.0's, with 12 modules and 36 vendored; version 0.2.0's, with 16 modules and 50 vendored, is in section 11.1.)

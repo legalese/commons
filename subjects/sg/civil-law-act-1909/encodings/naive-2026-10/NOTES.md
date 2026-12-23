@@ -9,6 +9,10 @@ of sections is out of step with the body; the encoding follows the body.
 
 **Checks:** one case file, 66 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a claim or who has contracted.** The rules decide whether a contract is enforceable, whether contribution or damages can be claimed, and if in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **18 of the 527 Singapore Acts** deposited here cite it (s 5 by 6, s 20 by 4). It is a

@@ -16,6 +16,10 @@ at the top of the deposit is one number out of step in Part 20 (it lists
 deliberately wrong copy of one assertion was run and reported as failing, to
 confirm the runner sees failures.
 
+## Seat
+
+**The individual debtor facing bankruptcy.** The rules decide whether they can be made bankrupt, what creditors take, whether transfers unwind and when they are discharged. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the law under which an

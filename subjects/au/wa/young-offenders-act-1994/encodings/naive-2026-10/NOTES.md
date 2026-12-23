@@ -16,6 +16,10 @@ proclaimed); it is not shown in the deposit and not encoded.
 **Checks:** one module (`yoa-diversion.l4`), one case file
 (`yoa-cases-diversion.l4`), 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The young person accused of an offence.** The rules decide whether police may caution or refer them instead of charging, and whether a conviction is recorded. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0010** (priority 1), raised **4 times**, all by Jake Harding's

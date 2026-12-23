@@ -11,6 +11,10 @@ is Act 11 of 2023 (in force 1 May 2023), against s 9(2).
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business using the Red Cross emblem or name.** The rules decide whether the use is an offence and what sentence follows, plus membership and Society governance points. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0214** in `subjects/sg/requirements.jsonl`: Tier 3 of the

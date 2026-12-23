@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The end-user of a copper phone service.** The rules decide whether the service may be withdrawn, plus dispute appeals and late levy interest. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The consumer-facing rules that the Telecommunications Act 2001 itself makes computable (version as at 4 September 2026, from the text converted from the PCO XML). They sit under one top-level goal, `the telecommunications position for` (`tel-goal.l4`), which gives: whether Chorus may stop supplying an end-user's copper service, whether a party may appeal a dispute determination, and the interest on late levy. Three goals sit under it:

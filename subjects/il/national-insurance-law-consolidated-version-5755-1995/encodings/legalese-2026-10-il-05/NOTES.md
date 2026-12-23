@@ -9,6 +9,10 @@ No domain expert has read it against the source; HG1 has not been sought.
 The row depends on row IL-04 (s 1, s 334, s 337, Schedule J), whose modules it could not import (section 8).
 Correction of 2026-11-09 (no version bump): the claim in this file that the Law's s 342(e)(3)-(4) say "column E" of Schedule J was wrong; the official text says column D, and it is the deposited consolidation that prints column E; see "Correction 2026-11-09" below.
 
+## Seat
+
+**The insured person who pays national insurance contributions.** The rules decide who is liable to pay, what the employer deducts, and the maximum and minimum income charged. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Correction 2026-11-09: s 342(e)(3)-(4) say column D in the official text; the consolidation prints column E
 
 Status: **resolved 2026-11-09**, by a correction pass (`ringe-defects-2026-11`) that read the pages named below as images of the Knesset's PDFs in `registers/source-bundle/amending-laws/`, and composed the official text of the passage from them by script.

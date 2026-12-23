@@ -3,6 +3,10 @@
 Free prose for humans. **No script reads this file.**
 Facts about the regulation are in `../../subject.json`, and facts about this encoding are in `encoding.json`.
 
+## Seat
+
+**The company raising money through Regulation Crowdfunding.** The rules decide whether it can raise, how much, what it must file and report, plus investor limits and resale. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Where this row came from, and what did not come with it
 
 Deposited on 2026-09-23 from `legalese/l4-ide`, byte-identical to `jl4/examples/legal/regcf/` at l4-ide `7df7a3ca6`: `regcf.l4`, `regcf-wizard.l4`, their eight goldens under `tests/`, and `fork-register.json`, which is now `registers/fork-register.json`.

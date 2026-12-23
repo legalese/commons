@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The airline passenger whose flight was delayed.** The rules decide whether the carrier is liable for the delay, the most it pays, and the time to sue. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The rules on passenger compensation for delay in domestic air carriage, in the domestic carriage subpart of Part 5 of the Civil Aviation Act 2023 (version as at 23 September 2026, from the text converted from the PCO XML). They sit under one top-level goal, `the delay position for` (`caa-goal.l4`). For a passenger's claim it answers whether the subpart applies, whether this carrier answers for the delay, the most it must pay, the last day to bring the action, and whether the action is in time. Three goals sit under it (all in `caa-liability.l4`):

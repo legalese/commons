@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The individual who supplies, or plans to supply, goods or services in a business.** The rules decide whether GST is charged, whether they must register, what they may claim, and what penalties apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1-12 and the First to Tenth Schedules), as printed in SSO's informal consolidation of the version in force from 11 September 2026. It is encoded from the text already deposited in this repository.

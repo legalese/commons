@@ -14,6 +14,10 @@ the body (s 18 financial year, s 19 estimates, s 20 funds ... s 25 investment).
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who uses the College's name or symbol, or works for it.** The rules decide whether using names or disclosing information is an offence, whether suits are barred, and pension claims. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0162** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

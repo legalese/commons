@@ -11,6 +11,10 @@ amendments up to 1 December 2021. Later amendments shown in it run to Act 17 of 
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The public transport passenger.** The rules cover fare evasion, invalid tickets, identity refusal, arrest and repeat offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the parts a

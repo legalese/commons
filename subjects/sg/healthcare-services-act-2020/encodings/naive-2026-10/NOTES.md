@@ -11,6 +11,10 @@ informal consolidation, with amendments by Act 11 of 2023 (in force 1 May and
 
 **Checks:** one case file, 93 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person providing or advertising healthcare services.** The rules decide whether a licence is needed, when licences lapse, and which provision or naming is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what a

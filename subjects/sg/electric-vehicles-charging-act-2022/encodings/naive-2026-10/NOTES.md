@@ -10,6 +10,10 @@ October 2026. Amendment annotations seen: S 795/2023 (wef 8 December 2023), Act 
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who owns or runs an electric vehicle charger.** The rules decide whether a licence or registration is needed, and which charging, tampering and labelling acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1 of the remaining Acts): anyone who

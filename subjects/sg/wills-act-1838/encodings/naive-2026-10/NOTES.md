@@ -12,6 +12,10 @@ the deposit is one place out of step.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person making a will or claiming under it.** The rules decide who may make a will, whether it is validly signed or revoked, and whether gifts fail. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: nearly every adult who makes a will in

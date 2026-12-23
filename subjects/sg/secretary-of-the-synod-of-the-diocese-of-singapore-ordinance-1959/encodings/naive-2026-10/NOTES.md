@@ -13,6 +13,10 @@ The Ordinance is dated 26 March 1959.
 **Checks:** one module (`ssd-corporation.l4`), one case file
 (`ssd-cases-corporation.l4`), 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Synod Secretary's Corporation.** The rules decide who is Secretary, how deeds are executed, and which church land it holds. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0250** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

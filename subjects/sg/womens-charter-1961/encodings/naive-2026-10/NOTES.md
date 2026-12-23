@@ -10,6 +10,10 @@ annotated in the deposit is Act 21 of 2025 wef 17/08/2026.
 
 **Checks:** three case files, 149 assertions satisfied, 0 errors, 0 warnings (54 at first encoding; 23 added on 11 Oct 2026 for requirements REQ-0005 and REQ-0006; 42 in `wc-cases-maintenance-enforcement.l4` for REQ-0269 and 30 in `wc-cases-divorce-assets.l4` for REQ-0270, also 11 Oct 2026).
 
+## Seat
+
+**The person marrying, divorcing or seeking maintenance or protection within a family.** The rules decide whether a marriage is void, when to file for divorce, and who may get maintenance or protection. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it

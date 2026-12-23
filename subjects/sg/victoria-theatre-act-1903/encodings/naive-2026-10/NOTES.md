@@ -11,6 +11,10 @@ annotates no later amendment.
 
 **Checks:** one case file, 32 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or company wanting to use the Victoria Theatre.** The rules decide whether the use is permitted, and whether the Government may refuse the application. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0253** in `subjects/sg/requirements.jsonl`: tier 4 of the

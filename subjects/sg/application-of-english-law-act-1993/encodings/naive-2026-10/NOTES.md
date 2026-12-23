@@ -12,6 +12,10 @@ The latest amendment annotated in the text is [4/2021].
 **Checks:** one case file (`aela-cases-english-law.l4`), 50 assertions satisfied, 0 errors,
 0 warnings.
 
+## Seat
+
+**The person whose contract or claim turns on English law.** The rules decide which English statutes and common law apply to them, and whether they can sue on a promise. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0043**: Tier 2 of the remaining Singapore Acts, ordered by

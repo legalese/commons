@@ -9,6 +9,10 @@ of 2025 (in force 9 March 2025) shown.
 
 **Checks:** one case file, 108 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to an arbitration agreement.** The rules decide whether they can stay court proceedings, challenge an arbitrator or award, and whether they are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes what a party

@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer or tax adviser has reviewed this encoding against the Act.**
 
+## Seat
+
+**The taxpayer.** The rules decide whether they must file, by when, which penalties apply, and how long assessments can be changed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Tax Administration Act 1994 (version as at 4 September 2026, from the text converted from the PCO XML) on reporting PAYE income, filing returns and penalties. They sit under one top-level goal, `the administration position for` (`taa-goal.l4`). For a taxpayer and a tax year it answers: whether they must file, the due date and the latest date to which a tax agent's extension may run, the late filing penalty, the late payment penalty accrued by a date, the shortfall penalty, and the last day the Commissioner may increase the assessment. Four goals sit under it:

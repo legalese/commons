@@ -12,6 +12,10 @@ Restructuring and Dissolution Act 2018, s 509, in force 30 July 2020), at s 7(2)
 
 **Checks:** one case file, 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Singapore Institute of Technology.** The rules decide whether a deal needing Minister's consent is void, and when refusing to give information is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0210** in `subjects/sg/requirements.jsonl`: tier 3 of the

@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** two case files, 112 assertions satisfied (64 in ml-cases-borrowers.l4, 48 in
 ml-rules-interest-and-fees-cases.l4), 0 errors, 0 warnings.
 
+## Seat
+
+**The borrower from a moneylender.** The rules decide whether the lender is unlicensed, whether the loan and fees can be enforced and what harassment is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **18 of the 527 Singapore Acts** deposited here cite it. This row takes the borrower's

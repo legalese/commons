@@ -14,6 +14,10 @@ Reform Act 2021, per the Legislative History); the only other is "[7/97]" under 
 **Checks:** one module (`sao-corporation.l4`), one case file
 (`sao-cases-corporation.l4`), 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Salvation Army Corporation.** The rules decide who is General or attorney, property vesting, and whether deeds are properly executed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0248** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

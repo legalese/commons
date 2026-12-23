@@ -10,6 +10,10 @@ amendments to Act No. 60, 2025; register id C2025C00643), as deposited at
 
 **Checks:** one module, one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The passport applicant, including a child and the child's parents.** The rules decide whether consent is in place, whether the passport may or must be refused, and whether refusal can be reviewed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0014** in `subjects/au/requirements.jsonl`: priority 1, raised

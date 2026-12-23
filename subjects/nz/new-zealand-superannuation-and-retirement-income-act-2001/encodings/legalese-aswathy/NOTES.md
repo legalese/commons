@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2001_84.txt`, the PCO's version as at 10 July 2026, converted from its XML on 2026-10-13.
 
+## Seat
+
+**The person claiming New Zealand superannuation.** The rules decide whether they are entitled, from when, at what weekly rate, and what happens while overseas. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **Part 1 (entitlement)** is encoded as rules, with the computable parts of Part 2 (the Fund's contributions and withdrawals, s 71 reviews) and s 16 (the bounds on the rates). The rest of Part 2 (the Guardians' constitution, investment, reporting), Part 3 (political commitment, transitional) and Part 4 (the Retirement Commissioner) set up bodies and duties, and are carried as text.

@@ -12,6 +12,10 @@ S 589/2026 (wef 11 September 2026). Part 5A was inserted by Act 11 of 2024 (wef
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person or business that receives a government scheme grant.** The rules decide whether the grant can be recovered, which offences arise, and when arrest or detention is allowed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up a

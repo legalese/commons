@@ -15,6 +15,10 @@ cases were built by a generator (scratchpad
 `gen_superannuation-guarantee-administration-act-1992.py`). The expected values
 were written by hand.
 
+## Seat
+
+**The employee.** The rules decide whether they count as an employee, which pay attracts super, and whether contributions arrived in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0012** in `subjects/au/requirements.jsonl` (priority 1).

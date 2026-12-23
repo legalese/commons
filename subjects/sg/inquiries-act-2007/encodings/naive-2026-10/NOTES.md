@@ -11,6 +11,10 @@ force from 1/4/2022"; the latest amendment annotated in the text is Act 25 of 20
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person caught up in a public inquiry as witness or implicated party.** The rules decide whether their conduct is contempt or an offence, whether their evidence can be used against them, and legal representation. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. The Act is short and mostly

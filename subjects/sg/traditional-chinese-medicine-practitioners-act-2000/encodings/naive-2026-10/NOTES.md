@@ -14,6 +14,10 @@ deposit: only its heading survived extraction.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The traditional Chinese medicine practitioner.** The rules decide whether they may practise, when fees are recoverable, what they must notify, and what discipline follows. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0022** in `subjects/sg/requirements.jsonl`: Tier 2 of

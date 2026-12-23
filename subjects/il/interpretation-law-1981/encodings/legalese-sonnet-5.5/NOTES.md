@@ -11,6 +11,10 @@ No domain expert has read any of it against the statute.
 They are Hebrew Wikisource consolidations (section 0).
 Nothing here is "verified against the official text"; the one comparison with an official PDF is in section 7.
 
+## Seat
+
+**The person who has a time limit to meet under an Israeli enactment, or needs to know when it takes effect.** The rules decide when periods end, when enactments take effect, and how legal texts are read. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Re-disposition audit
 
 Written before any pass-2 L4 and kept current as the work landed.

@@ -24,6 +24,10 @@ sh check.sh
 **Status: `draft`, not reviewed.**
 This row is the Hebrew-canonical twin of [`../legalese`](../legalese), deposited 2026-09-21.
 
+## Seat
+
+**The refrigeration or air-conditioning worker applying for a licence.** The rules decide whether a licence must be granted, which grade covers which system, and what fees they pay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is, and what it is not
 
 The **same five modules** as `../legalese`, the same rules, the same assertions, with every identifier, record field, enum constructor, `§` title and default rendering in Hebrew.

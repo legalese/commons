@@ -13,6 +13,10 @@ section numbers.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person in politics who takes donations or has foreign ties.** The rules decide whether donations must be refused or reported, declarations made, and which conduct is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0059** in `subjects/sg/requirements.jsonl`. That requirement is

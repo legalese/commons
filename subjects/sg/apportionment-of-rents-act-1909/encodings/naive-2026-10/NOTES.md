@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and comes into operation on 31 De
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The lessee or grantee of land held from the Government.** The rules decide whether they must notify the Collector, whether the apportionment binds them, and when rent is payable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0040** in `subjects/sg/requirements.jsonl`. It is in

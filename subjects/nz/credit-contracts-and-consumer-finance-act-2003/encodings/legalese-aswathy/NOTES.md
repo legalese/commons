@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The borrower.** The rules decide whether they can cancel, seek hardship relief, what interest and damages apply, and if lending was allowed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Credit Contracts and Consumer Finance Act 2003 (version as at 1 July 2026, from the text converted from the PCO XML) on cancellation, continuing disclosure periods, interest, high-cost credit, hardship applications and statutory damages. They sit under one top-level goal, `the credit position for` (`cccfa-goal.l4`). For a contract it answers whether it is high-cost and may be entered into, the further costs of borrowing recoverable, whether a cancellation is effective and the last day to cancel, and the statutory damages for simultaneous breaches. Four goals sit under it:

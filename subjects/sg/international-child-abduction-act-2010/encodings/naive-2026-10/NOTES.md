@@ -11,6 +11,10 @@ s 8(4), "[Act 25 of 2021 wef 01/04/2022]".
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The parent whose child has been taken across a border, or who took them.** The rules decide whether the removal is wrongful, whether return must be ordered and whether they get legal aid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: a parent who takes a child across a

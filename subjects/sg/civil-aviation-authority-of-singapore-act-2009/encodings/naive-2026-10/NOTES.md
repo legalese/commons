@@ -13,6 +13,10 @@ lien offence at s 94).
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The airport operator, licensee controller or aircraft owner.** The rules decide whether operating or controlling is an offence, when levy is payable, and when aircraft may be seized. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. Most of the Act is about

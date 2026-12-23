@@ -11,6 +11,10 @@ wef 1 April 2022 (ss 6(6), 20(4), 23(4)).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The meat or fish trader.** The rules decide when they may import, export, slaughter or sell, what defences apply, and whether appeals are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what a

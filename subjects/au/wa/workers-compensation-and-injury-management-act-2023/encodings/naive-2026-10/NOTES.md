@@ -15,6 +15,10 @@ operation on 1 July 2024.
 **Checks:** one module (`wcima-compensation.l4`), one case file
 (`wcima-cases-compensation.l4`), 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The injured worker.** The rules decide whether they count as a worker, what compensation the employer owes, and when they may sue for damages. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0011** (priority 1), raised **4 times** by the Western

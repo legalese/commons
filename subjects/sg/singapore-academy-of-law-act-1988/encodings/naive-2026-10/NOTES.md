@@ -13,6 +13,10 @@ Act 37 of 2023, in force 17 April 2025, which brought in lawyers (NP).
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The lawyer who is an Academy member.** The rules cover membership, Fellowship, suspension, interest on subscriptions, termination and Senate appointment. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0206** in `subjects/sg/requirements.jsonl`. It sits in Tier 3

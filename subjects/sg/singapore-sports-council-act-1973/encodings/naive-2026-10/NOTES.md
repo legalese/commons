@@ -12,6 +12,10 @@ top of the deposit is out of step with the body for Part 5; the body was followe
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of the Singapore Sports Council.** The rules decide their term and office, quorum and voting, whether they may be paid, and whether claims against them are barred. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0215** in the Singapore requirement ledger: Tier 3 of

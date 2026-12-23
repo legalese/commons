@@ -12,6 +12,10 @@ provisions encoded here carry the annotation Act 22 of 2023 (wef 1 July 2024).
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The elderly parent claiming maintenance or the child asked to pay.** The rules decide whether maintenance may be claimed or reduced, the steps required and how orders are challenged. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the Act under which an elderly

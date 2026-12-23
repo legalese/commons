@@ -10,6 +10,10 @@ pass, no human gate.
 
 **Checks:** one case file, 76 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person running a digital token business or facing a prohibition order.** The rules decide whether a licence is needed, whether they can be banned, and when they can appeal. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **20 of the 527 Singapore Acts** deposited here cite it. Most of the Act is MAS's

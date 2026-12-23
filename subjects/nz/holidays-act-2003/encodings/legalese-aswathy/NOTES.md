@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2003_129.txt`, the PCO's version as at 20 December 2023, converted from its XML on 2026-10-13 (sha256 `45dffd4b…`; `act_public_2003_129.meta.json` beside it).
 
+## Seat
+
+**The employee.** The rules decide whether they are entitled to holidays or leave, how much they are paid, and when. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**: ss 1-91, Schedule 1AA, and Schedules 1-3 (which carry no operative text in this version).

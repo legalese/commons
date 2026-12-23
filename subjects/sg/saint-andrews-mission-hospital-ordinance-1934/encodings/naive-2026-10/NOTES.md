@@ -12,6 +12,10 @@ force 2 January 2021, per the Legislative History).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member or subscriber of the hospital corporation.** The rules cover membership eligibility, Board elections, meetings, rule changes and winding up. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0247** in `subjects/sg/requirements.jsonl`: Tier 4 of the remaining

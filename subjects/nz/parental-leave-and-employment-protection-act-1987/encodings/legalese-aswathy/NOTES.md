@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1987_129.txt`, the PCO's version as at 1 July 2026, converted from its XML on 2026-10-13 (sha256 `e1f5f5ce…`; `act_public_1987_129.meta.json` beside it).
 
+## Seat
+
+**The parent taking parental leave.** The rules decide which leave they may take and for how long, and what payments they get. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**: ss 1-77, Schedule 1AA and Schedule 1. Repealed sections (2AB, 18, 19A-19B, 24, 25, 30, Part 3B, 39A, 60-63, 67, 69, 71H, 71LA, 71OA, 71V, 73A, 75) have no text in this version.

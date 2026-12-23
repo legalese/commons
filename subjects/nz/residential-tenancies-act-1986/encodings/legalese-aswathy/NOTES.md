@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The tenant or landlord.** The rules decide whether a notice, rent increase, bond demand or entry is lawful, and its key date. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Residential Tenancies Act 1986 (version as at 1 December 2025, from the text converted from the PCO XML) for the steps a landlord or tenant takes in a tenancy. They sit under one top-level goal, `the tenancy step answer for` (`rta-goal.l4`). For one step (a notice to terminate, a rent increase, a bond demand, a demand for rent in advance, an entry on notice, a boarding house termination, or an application about an unlawful act), it answers whether the Act applies, whether the step is lawful, and the key date: the earliest date to vacate, the earliest date a rent increase may take effect, or the last day to apply. Five goals sit under it:

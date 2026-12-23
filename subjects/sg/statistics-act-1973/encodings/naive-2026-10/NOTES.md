@@ -13,6 +13,10 @@ title"); the encoding follows the body.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors.
 
+## Seat
+
+**The person required to supply information for official statistics.** The rules decide whether they must answer a requisition, who may see the data, and what offences apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes what a

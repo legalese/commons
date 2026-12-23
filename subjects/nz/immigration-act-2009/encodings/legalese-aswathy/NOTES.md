@@ -2,6 +2,10 @@
 
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
+## Seat
+
+**The non-citizen.** The rules decide whether they are barred from a visa, unlawfully present, barred from work, or liable for deportation. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 The computable rules of the Immigration Act 2009 (version as at 10 July 2026, from the text converted from the PCO XML) on eligibility for a visa, unlawful status and work, the deportation liability of residence class visa holders for offending, and the employer offence. They sit under one top-level goal, `the immigration position for` (`imm-goal.l4`). For a non-citizen on a day, it answers whether they are barred from a visa, whether they are unlawfully in New Zealand and so barred from working, since when, the last day for a humanitarian appeal, and whether they are liable for deportation under s 161. Four goals sit under it:

@@ -9,6 +9,10 @@ Justice Reform Act 2023.
 
 **Checks:** one case file, 33 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to family court proceedings.** The rules decide whether hearings are private, filings can be restricted, and permission to appeal is needed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **24 of the 527 Singapore Acts** deposited here cite it, 16 of them for s 46, the

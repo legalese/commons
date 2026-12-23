@@ -2,6 +2,10 @@
 
 Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-09-30 (section 6).
 
+## Seat
+
+**The passenger, or sender of baggage or cargo, claiming against the air carrier.** The rules decide whether the carrier is liable, how much can be recovered, and whether the claim is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The whole Act as printed in Singapore Statutes Online's PDF, "Current version as at 30 Sep 2026": ss 1 to 13 and the three Schedules, which set out the Warsaw Convention in three texts that s 3 gives the force of law:

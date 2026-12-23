@@ -6,6 +6,10 @@ should go after. No script reads it.
 
 ---
 
+## Seat
+
+**The contracting party who made a mistake.** The rules decide whether they are relieved of the contract, and whether a good faith buyer keeps what was bought. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. Why this row is under `doctrine/`, and not under `sg/`
 
 `docs/directory-conventions.md` gives two grammars. §2 files **enacted law by the authority that

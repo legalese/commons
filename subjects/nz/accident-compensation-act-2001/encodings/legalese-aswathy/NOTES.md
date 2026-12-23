@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The injured person.** The rules decide whether the injury is covered, who pays, what weekly compensation follows, and whether reviews are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act** (Parts 1–11 and Schedules 1AA, 1–8), as in the PCO's version 249 as at 10 July 2026. It is encoded from the PDF the user supplied; the text is deposited and the PDF is not.

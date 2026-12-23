@@ -11,6 +11,10 @@ to and including 1 December 2021". The latest amending Act annotated is Act 21 o
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The present or former Member of Parliament or political office-holder.** The rules decide whether a pension is granted and payable, lump sum options, assignment and loss. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0196** in `subjects/sg/requirements.jsonl`. It is in Tier 3

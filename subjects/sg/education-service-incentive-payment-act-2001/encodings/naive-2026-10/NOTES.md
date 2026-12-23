@@ -12,6 +12,10 @@ of 2018 (Insolvency, Restructuring and Dissolution Act 2018, s 472, in force
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The teacher in a Government or aided school.** The rules decide whether the plan covers them, and when their award can be withheld, reduced, recovered or attached. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0170** in `subjects/sg/requirements.jsonl`: Tier 3 of the

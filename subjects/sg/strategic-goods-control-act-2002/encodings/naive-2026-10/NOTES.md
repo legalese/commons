@@ -12,6 +12,10 @@ and Weapons Control Act 2021, commenced 1 July 2025), which repealed s 3.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader, freight forwarder or broker moving strategic goods.** The rules decide whether a movement or deal is controlled or an offence, and whether a decision can be appealed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0087**: Tier 2 of the remaining Singapore Acts, ordered by

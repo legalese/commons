@@ -12,6 +12,10 @@ purposes in s 2.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The investor holding the loan securities.** The rules decide whether the loan is validly raised and spent, early redemption and transfers. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0205** in the requirement ledger: Tier 3 of the remaining

@@ -4,6 +4,10 @@ Status: draft.
 No domain expert has read this against the source.
 The text is the unofficial Wikisource consolidation deposited at `../../registers/source-bundle/minimum-wage-law-5747-1987.he.wiki.txt` (sha256 `d74633b3e230f83e486642c2815a81fe98b3259450ee85f01bc6f1b972ef78f5`, amendments to 5778).
 
+## Seat
+
+**The employee.** The rules decide the minimum monthly, daily or hourly wage they must be paid, and which pay counts towards it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 Encoded, from the Hebrew text: the three minimum wages of s 1 (monthly as 47.5 percent of the average wage, daily as a 25th or a 21 2/3rd, hourly as a 186th), the right of s 2(a) by pay basis, the part-time proportion of s 2(b), the reduction for absence of s 2(c), the pay components that count in s 3, the non-reduction rule of s 5, and the two amounts printed in s 21 (reached by the dated lookup since v0.1.1).

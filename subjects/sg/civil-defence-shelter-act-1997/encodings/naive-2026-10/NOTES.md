@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and comes into operation on 31 De
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or occupier of a building with or needing a civil defence shelter.** The rules decide whether a shelter is required, their upkeep duties, entry and refuge rules, and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0138** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

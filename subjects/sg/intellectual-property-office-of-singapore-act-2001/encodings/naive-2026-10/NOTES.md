@@ -12,6 +12,10 @@ Schedule item 5); the deposit's metadata records it as current as at 3 October 2
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business using intellectual property services or the Office's information.** The rules decide whether they count as an agent or adviser, when conduct is an offence and when the Office is shielded. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0176** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

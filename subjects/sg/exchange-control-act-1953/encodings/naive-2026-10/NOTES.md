@@ -11,6 +11,10 @@ Act 25 of 2021 wef 01/04/2022 (Fourth Schedule para 3).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person holding, paying or carrying money or gold across borders.** The rules decide whether dealing, paying, importing or exporting needs permission, and whether gold must be surrendered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0071**: Tier 2 of the remaining Singapore Acts, ordered by everyday-life

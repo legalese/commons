@@ -13,6 +13,10 @@ the body numbers it 49. The body was followed.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The business that provides cybersecurity services.** The rules decide whether they need a licence, renewal and appeals, fee suits, and when information may be withheld. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0065**: Tier 2 of the remaining Singapore Acts, ordered by

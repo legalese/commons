@@ -13,6 +13,10 @@ up to Act No. 4, 2026), register id C2026C00129, as deposited at
 scratchpad script (`gen_marriage-act-1961.py`); its expected values were written by
 hand from the text.
 
+## Seat
+
+**The person getting married.** The rules decide whether they may marry, what consent and notice are needed, who may solemnise it, and whether it is valid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0013** in `subjects/au/requirements.jsonl` (priority 1), raised **6

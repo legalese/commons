@@ -11,6 +11,10 @@ annotated in the text is Act 25 of 2021 (wef 01/04/2022), in ss 14, 15, 16 and 2
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who designs, copies or sells integrated circuit layout designs.** The rules decide whether a design is protected, whether their copying or selling infringes and what relief they may get. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0083** in `subjects/sg/requirements.jsonl`: Tier 2 of the
