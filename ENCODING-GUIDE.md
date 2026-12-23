@@ -51,17 +51,20 @@ Typical cases of a further seat:
 A small business owner or a company is fine.
 
 Record every seat in the encoding's `NOTES.md` (a `## Seat` or `## Seats` section) and in `encoding.json` (`"seat"`, or `"seats": [...]`).
+Name it with the law's own word for that person, in the law's language, with the English in brackets if it is not English: `"seat": "najemca (the tenant)"`.
 
 ## 3. Law modules and seat files
 
 **Every new encoding has both (ruled 2026-12-23):**
 
-- **Law modules** say what the law says, as close to its own words as L4 allows: its terms, its actor, its "must", "may" and "must not", its exceptions, its order. They have no `@export`.
-- **A seat file for each seat** adapts them to one person: `<prefix>-seat.l4` for the individual, `<prefix>-seat-<party>.l4` for another party.
+- **Law modules** say what the law says, as close to its own words as L4 allows: its terms, its actor, its "must", "may" and "must not", its exceptions, its order, and its language: a Hebrew law gets Hebrew names. They have no `@export`.
+- **A seat file for each seat** adapts them to one person: `<prefix>-seat.l4` for the individual, `<prefix>-seat-<party>.l4` for another party. Its names, questions and `@desc` are in the law's language too.
 
-They live in one folder, because `l4` finds an IMPORT only in the importing file's folder and the libraries.
+A law with several official languages is encoded in the language of the text you encode from. File names stay ASCII.
 
-**Encodings made before this rule stay as they are.** Many put the person's questions straight into the law. They are not wrong, and nobody has to split them. Never delete or replace one to add a seat (ruled 2026-10-21): add a seat file beside its modules.
+The files live in one folder, because `l4` finds an IMPORT only in the importing file's folder and the libraries.
+
+**Encodings made before this rule are brought up to it one at a time,** in their own folder: [how](.claude/skills/encoding-a-subject/references/upgrading.md). Many put the person's questions straight into the law; they are not wrong in the meantime. Never delete one, or replace it with a new encoding, to add a seat (ruled 2026-10-21).
 
 A seat file:
 - IMPORTs the law modules and calls their rules, never copying or restating a rule, a number or a date;

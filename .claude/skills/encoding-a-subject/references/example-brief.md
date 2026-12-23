@@ -10,7 +10,7 @@ Things worth copying from it:
 - **Deliverables that a reviewer can check** — an answer table "with the regulation cited per cell" is what makes two encodings of the same law comparable.
 - **Rules stated as prohibitions with reasons**: a stated gap over a default, a failing assertion as a finding, diagnostics over exit codes.
 
-It is older than seat files, so it does not ask for them. Yours names the seats and asks for a seat file for each, as the template does.
+It is older than two rules, so do not copy it there: it asks for no seat files, and it wants English names for a Hebrew law. Follow the template for both.
 
 The last section, the **cleanroom rule**, is for a second encoding of a subject that already has one, whose value is that it did not look at the first.
 Leave it out otherwise.

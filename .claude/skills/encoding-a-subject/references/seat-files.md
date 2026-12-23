@@ -77,6 +77,13 @@ IMPORT `ta-seat-landlord`
 - **The question combines several provisions** ("How much will I be paid?"). Call each rule and combine the results only the way the law does. If the law says how they combine, that is a rule: put it in a law module.
 - **The rule is a duty** (`PARTY … MUST …`). A duty cannot be exported yet. Give its condition, deadline or amount a name in the law module, use that name in the duty, and let the seat ask for it: "Must I …?", "By when must I …?".
 - **The law's record has a field that this rule never reads.** Fill it with a fixed value, with a comment saying so.
+- **The law is not in English.** Names, questions and every `@desc` are in the law's language, and the file starts with `@lang`, such as `@lang de`:
+
+  ```l4
+  @export Kann mein Vermieter verlangen, dass ich ausziehe (§ 4 Abs. 1)?
+  GIVEN `ich wurde schriftlich benachrichtigt` IS A BOOLEAN @desc Hat dein Vermieter dir schriftlich gekündigt?
+        `Tage, die ich bekam` IS A NUMBER @desc Wie viele Tage vorher hat dein Vermieter dir gekündigt?
+  ```
 - **The person cannot know a fact** (what the Commissioner decided). Ask it as a condition: "Is the Commissioner satisfied that …?".
 
 A full-size example is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`, with an employee's and an employer's seat file over ten law modules.

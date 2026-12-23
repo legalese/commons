@@ -1,6 +1,6 @@
 ---
 name: encoding-a-subject
-description: Encodes a whole body of law — an Act, a set of regulations, a fee schedule, a standard-form contract — into L4 from its source text, and deposits the result in legalese/commons. Covers the work around the L4 itself — gathering the sources, writing the brief, a coverage table so nothing is silently skipped, nouns before rules, the law in its own words, a seat file with exported questions for each party, tests taken from the source, a self-check that reads diagnostics rather than exit codes, an independent test pass, NOTES.md, and the Commons layout. Use when the user asks to encode, formalise or translate an entire statute, regulation or contract into L4, to "do an encoding" of something for Commons, or to write a brief for one. For L4 syntax and drafting idioms it hands off to `writing-l4-rules`.
+description: Encodes a whole body of law — an Act, a set of regulations, a fee schedule, a standard-form contract — into L4 from its source text, and deposits the result in legalese/commons. Covers the work around the L4 itself — gathering the sources, writing the brief, a coverage table so nothing is silently skipped, nouns before rules, the law in its own words, a seat file with exported questions for each party, tests taken from the source, a self-check that reads diagnostics rather than exit codes, an independent test pass, NOTES.md, and the Commons layout. Use when the user asks to encode, formalise or translate an entire statute, regulation or contract into L4, to "do an encoding" of something for Commons, to bring an older encoding up to date, or to write a brief for one. For L4 syntax and drafting idioms it hands off to `writing-l4-rules`.
 ---
 
 # Encoding a body of law in L4
@@ -31,11 +31,13 @@ An encoding has two layers:
 - the **law modules** say what the law says, in its own words and from nobody's side (step 5);
 - a **seat file** for each seat asks what that person would ask, and gets every answer from the law modules (step 6).
 
-A **seat** is the position of a person who asks about the law that applies to them.
+A **seat** is the position of a person who asks about the law that applies to them. Name it with the law's own word for that person, in the law's language.
 There is always the seat of the individual the law is applied to (the tenant, under a tenancy law), and there may be others beside it, for other parties the law puts duties on (the landlord).
 So a request to encode an Act "from the seat of the landlord" asks for that seat, and the tenant's is still required.
 Settle the seats before you write the brief, and name them there.
 Which seats a law needs, how their questions are put and where to record them are in the guide, under [Whose seat](../../../ENCODING-GUIDE.md#2-whose-seat).
+
+To bring an encoding that is already here up to these rules, follow [`references/upgrading.md`](references/upgrading.md) instead of the workflow below.
 
 ## The workflow
 
@@ -102,6 +104,7 @@ The rules that decide whether a reviewer can trust the result:
 
 - **In the law's own words.** Name each rule and each fact with the words of the source, and keep its actor, its verb ("must", "may", "must not"), its negatives, its exceptions and its order.
   Section 4(1), "the landlord may require the tenant to leave if …", becomes `` `the landlord may require the tenant to leave` ``: not `` `eviction is lawful` ``, which is your word, and not `` `Can my landlord make me leave` ``, which is a seat's question.
+  This includes its language: a Hebrew law gets Hebrew names, in the law modules and in the seat files, and each file starts with `@lang he`. File names stay ASCII.
   Do not merge, simplify or turn round a provision so that it answers a question better. Law modules have no `@export`: `l4` also publishes the exports of imported files, so they would appear in every seat.
 - **Isomorphic.** Someone holding the source beside your module can check it provision by provision.
   One source provision → one recognisable place in the L4, with the source's numbering and an `@ref` citation on every rule.
@@ -135,7 +138,7 @@ It is an **adapter**: it imports the law modules, takes the facts as that person
 [`references/seat-files.md`](references/seat-files.md) has a small example; the rules are in the guide, under [Law modules and seat files](../../../ENCODING-GUIDE.md#3-law-modules-and-seat-files).
 
 - **No law in it.** No threshold, date, list or exception from the source. If a question needs a rule that the law modules do not have, add the rule there, from the source, and call it.
-- **Every question has `@export`,** and every input a `@desc` worded for that person.
+- **Every question has `@export`,** and every input a `@desc` worded for that person, all in the law's language.
 - **An answer is passed on as it is.** A refusal or a `NOTHING` stays one; it never becomes `FALSE`.
 - **Ask what this person needs to know,** not one question for each section: what they must do and by when, what they are owed, what can be done to them.
 - **Where the law has no individual's seat** (a Supply Act), record `none` with the reason, and write no seat file.

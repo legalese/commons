@@ -19,7 +19,7 @@ Read it fully before opening any source.
 ⟨One paragraph: what this law does, who it applies to, and which instrument it is made under.
 If it is subsidiary legislation, name the parent Act and the empowering section, and say that the parent is a source too.⟩
 
-**Seats** (whose questions the encoding answers): ⟨the individual the law is applied to, always, e.g. the tenant; then any other party that needs a seat, e.g. the landlord⟩.
+**Seats** (whose questions the encoding answers): ⟨the individual the law is applied to, always, e.g. the tenant; then any other party that needs a seat, e.g. the landlord; each named with the law's own word, in the law's language⟩.
 
 <!--
 If the law exists in more than one version that matters (a draft and the text as made,
@@ -45,7 +45,7 @@ Name anything deliberately left out, and why.⟩
 ## Deliverables, all under `DEPOSIT`
 
 1. `.l4` modules with ASCII filenames. Decompose as you see fit, but put the shared nouns (the entities, their fields, the enumerations) in one module that the others import.
-   ⟨If the source language is not English, say which language the identifiers are in.⟩
+   All names are in the language of the law. ⟨If that is not English: each file starts with `@lang ⟨he⟩`.⟩
    They say what the law says, in its own words, and have no `@export`.
 2. **A seat file for each seat** named above: `⟨prefix⟩-seat.l4` for the individual, `⟨prefix⟩-seat-⟨party⟩.l4` for each other party, with that person's questions as `@export`s. ⟨List the questions each seat must be able to ask.⟩
    Each has its own case file.
