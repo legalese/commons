@@ -1,5 +1,17 @@
 # Income Tax Assessment Act 1936 (Cth), Division 7A — baseline-2026-12
 
+**Brought up to date on 23 December 2026** ([#184](https://github.com/legalese/commons/pull/184) is the model). The rules are in a **law module**, `itaa36-div7a-law.l4`, which has no `@export`. The 7 questions, which were in one file `itaa36-div7a.l4` for two seats, are now one **seat file for each seat**:
+
+| seat file | seat | questions |
+|---|---|---|
+| `itaa36-div7a-seat-company.l4` | the private company (maximum term, complying loan agreement, remaining term, minimum yearly repayment) | 4 |
+| `itaa36-div7a-seat-borrower.l4` | the shareholder or associate who borrowed (is the loan a dividend, the deemed dividend, the shortfall dividend) | 3 |
+
+- **The 7 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split.
+- **The cases file is changed in one line only:** `IMPORT itaa36-div7a` is now an import of the two seat files, because `itaa36-div7a.l4` no longer exists. Its 29 assertions are unchanged and pass.
+- **The law functions have new names**, written from no seat, so that no name is defined in two files.
+- **Not done in this pass.** (1) The law module's inputs still carry the seat's wording. (2) The rules were moved, not redrafted into the Act's own words. (3) No mirror cases between the company and the borrower. (4) `check.sh` was not run: only the unstable `l4` (`l4-unstable-20261012-708c40f`) was installed.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +29,8 @@ Compilation No. 192 (C2026C00333), ../../registers/source-bundle/C1936A00027.txt
 - `itaa36-div7a.l4`: SEATS: the private company (its directors and tax adviser) and the shareholder or associate who borrowed: "Is this loan taken to be a dividend? Does the loan agreement keep it out? What is the minimum yearly repayment, and what happens if it is not made?".
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `itaa36-div7a-cases.l4` **29 of 29 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 
