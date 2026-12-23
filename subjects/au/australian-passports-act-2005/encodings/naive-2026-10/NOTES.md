@@ -1,5 +1,14 @@
 # Australian Passports Act 2005 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`apa-passports.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `apa-seat.l4`, which asks their rules in the words of the person who applies for an Australian passport, or a parent applying for a child (12 questions, each with an `@export` and a `@desc`, in 5 `§` groups), and its cases `apa-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. 
+
+| file | satisfied |
+|---|---|
+| `apa-cases-passports.l4` | 54 |
+| `apa-cases-seat.l4` | 54 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions of the example encodings and nothing else. No pipeline, no coverage
 table, no independent test pass, no human gate. Not for public use.
