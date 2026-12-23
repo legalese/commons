@@ -1,5 +1,15 @@
 # Foreign Acquisitions and Takeovers Act 1975 (Cth) and Regulation 2015 — baseline-2026-12
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fata-business.l4` | `fata-business-law.l4` | 5 |
+
+- **The 5 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 30 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +27,8 @@ Act Compilation No. 35 (C2025C00672), in force from 5 December 2025, ../../regis
 - `fata-business.l4`: SEAT: an investor proposing to buy shares (or units) in an Australian company or unit trust: "Am I a foreign person? Must I notify the Treasurer before I complete? If I may notify voluntarily, should I expect a review? When may I complete if the Treasurer says nothing?".
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fata-business-cases.l4` 30 of 30: **30 of 30 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 
