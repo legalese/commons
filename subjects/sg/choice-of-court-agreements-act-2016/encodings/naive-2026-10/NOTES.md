@@ -12,6 +12,10 @@ Judicature (Amendment) Act 2019, in force 2 January 2021).
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The party to a cross-border agreement choosing a court.** The rules decide whether the clause is exclusive, whether courts must hear or stay the case, and enforcement of judgments. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0044**: tier 2 of the remaining Singapore Acts, ordered by

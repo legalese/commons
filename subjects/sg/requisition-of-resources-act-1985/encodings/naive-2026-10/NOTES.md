@@ -11,6 +11,10 @@ force from 9/3/2025"; the latest amendment annotated is Act 5 of 2025 (in force
 
 **Checks:** one module, one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or worker whose property or services are requisitioned.** The rules decide what may be taken, directions to work, compensation, offers, appeals and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0095**: tier 2 of the remaining Singapore Acts, ordered by

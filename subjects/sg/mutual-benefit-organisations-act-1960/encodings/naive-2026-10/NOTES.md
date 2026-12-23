@@ -15,6 +15,10 @@ body's numbers are used throughout.
 
 **Checks:** one module, one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member, officer or organiser of a mutual benefit society.** The rules decide whether it is lawful, who may hold office and whether a nomination or death benefit is valid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0146** in `subjects/sg/requirements.jsonl`: tier 2 of the

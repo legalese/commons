@@ -11,6 +11,10 @@ Maximum DI Coverage is annotated S 706/2023 wef 1 April 2024.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The depositor or policy owner.** The rules decide whether their bank, deposit or policy is covered and whether compensation may be paid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: nearly everyone in Singapore has a bank

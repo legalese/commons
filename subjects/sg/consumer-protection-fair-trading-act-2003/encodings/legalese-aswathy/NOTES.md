@@ -2,6 +2,10 @@
 
 Row `legalese-aswathy`. Status `draft`. **No domain expert has read this against the source, and no independent test pass has been run** (section 6).
 
+## Seat
+
+**The consumer.** The rules decide whether there was an unfair practice or non-conforming goods, and what redress and enforcement follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The whole Act as printed in Singapore Statutes Online's PDF, "Current version as at 30 Sep 2026": ss 1 to 44 and the First, Second, Fourth and Fifth Schedules (the Third is repealed). Eight modules and seven test modules; the shared nouns are in `cpfta-types.l4` (DECLARE only), which every other module imports.

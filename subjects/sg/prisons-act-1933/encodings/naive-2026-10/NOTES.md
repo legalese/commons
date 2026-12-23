@@ -11,6 +11,10 @@ body's numbering is followed (unauthorised articles is s 66 in the body).
 
 **Checks:** one case file, 109 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The prisoner.** The rules cover remission, its conditions and breaches, and eligibility for home detention. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **19 of the 527 Singapore Acts** deposited here cite it. This row takes what a

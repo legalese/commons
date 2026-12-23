@@ -15,6 +15,10 @@ Technology and Surrogacy Act 2025 Pt 17 Div 15.
 **Checks:** one module (`wills-making.l4`) and one case file
 (`wills-cases-making.l4`): 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person making a will.** The rules decide whether the will is validly made, altered or revoked, and whether a gift in it survives. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0003** (priority 1) in `subjects/au/wa/requirements.jsonl`.

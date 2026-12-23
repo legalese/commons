@@ -12,6 +12,10 @@ s 20), commenced 1 May 2018.
 
 **Checks:** one case file, 47 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The car park owner or operator.** The rules decide whether the surcharge applies, when it is due, refunds, and default offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**, not by citation count. Anyone who owns or

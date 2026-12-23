@@ -14,6 +14,10 @@ The Legislative History, which says it "is not part of the Act", gives Act 4 of 
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The Council member of Ngee Ann Polytechnic.** The rules decide whether they hold or lose office, how the Council votes and whether documents are duly sealed. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **REQ-0195** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining Singapore

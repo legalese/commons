@@ -1,5 +1,9 @@
 # Carbon Pricing Act 2018 — notes for a reviewer
 
+## Seat
+
+**The person with operational control of a business facility.** The rules decide whether the facility is covered, what they must report and pay, assessments, appeals and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act**, ss 1-79, and all five Schedules, as printed in SSO's PDF "Current version as at 06 Oct 2026" (`../source/CPA2018.txt`): the 2020 Revised Edition with the Carbon Pricing (Amendment) Act 2022 (Act 37 of 2022, in force 1 January 2024) and later orders.

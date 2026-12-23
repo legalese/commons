@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021" and came into operation on
 **Checks:** one module (`ecpoja-assistance.l4`), one case file
 (`ecpoja-cases-assistance.l4`), 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person ordered to give evidence for a foreign lawsuit.** The rules decide whether they can be compelled, what the order can require, and which privileges they may claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0047**: tier 2 of the remaining Singapore Acts, ordered by everyday-life

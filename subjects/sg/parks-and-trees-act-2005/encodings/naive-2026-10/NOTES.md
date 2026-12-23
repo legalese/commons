@@ -10,6 +10,10 @@ Act 42 of 2022 (wef 1 November 2024) and Act 23 of 2023 (wef 18 December 2023, s
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The landowner or developer.** The rules decide when cutting trees needs approval, related offences, owner liability, notices and appeals. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes what a

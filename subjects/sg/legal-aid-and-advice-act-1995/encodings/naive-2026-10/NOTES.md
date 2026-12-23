@@ -12,6 +12,10 @@ in force 1 December 2025).
 
 **Checks:** one module, one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person seeking legal aid or legal advice.** The rules decide whether aid or advice may be granted, what proceedings are stayed and when an offence is committed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance to ordinary people in Singapore, not by

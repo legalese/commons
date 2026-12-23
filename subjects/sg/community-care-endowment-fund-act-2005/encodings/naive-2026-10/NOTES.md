@@ -12,6 +12,10 @@ version as at 01 Oct 2026".
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person seeking help from the Fund or donating to it.** The rules decide who may be helped, how gifts are treated, and what offences and audit duties apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 The Act is requirement **REQ-0164** in `subjects/sg/requirements.jsonl`: Tier 3 of

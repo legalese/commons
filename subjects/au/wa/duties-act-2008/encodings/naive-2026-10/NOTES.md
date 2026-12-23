@@ -14,6 +14,10 @@ operation 1 Sep 2026. The last numbered reprint it names is Reprint 3, as at 13 
 **Checks:** two case files, 54 assertions satisfied (45 in `da-cases-property.l4`, 9 in
 `da-cases-vehicles.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The buyer of a home, car or shares.** The rules decide whether duty is payable, whether first home concessions apply, and whether foreign or landholder duty is triggered. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **au/wa:REQ-0004**: priority 1, raised 9 times by the three Western Australian

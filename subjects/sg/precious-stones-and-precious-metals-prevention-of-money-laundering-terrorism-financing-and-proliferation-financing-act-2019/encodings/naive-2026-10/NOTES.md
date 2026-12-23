@@ -12,6 +12,10 @@ deposit's metadata records it as the current version as at 1 October 2026.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The precious stones or metals dealer.** The rules decide whether they must register, when registration is refused or lapses, penalties and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0073** in `subjects/sg/requirements.jsonl`: Tier 2 of the

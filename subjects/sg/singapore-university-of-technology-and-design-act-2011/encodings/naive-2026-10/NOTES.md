@@ -13,6 +13,10 @@ date is given as [18 October 2011].
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Singapore University of Technology and Design.** The rules decide whether a deal without the Minister's consent is unenforceable, and when withholding information is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0217** in `subjects/sg/requirements.jsonl`: tier 3 of the

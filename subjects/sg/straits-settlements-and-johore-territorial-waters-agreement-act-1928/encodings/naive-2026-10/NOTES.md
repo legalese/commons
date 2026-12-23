@@ -18,6 +18,10 @@ Agreement is not in the deposit.
 
 **Checks:** one case file, 28 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only where the boundary with Johore runs and whose waters and islets are whose, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0255** in `subjects/sg/requirements.jsonl`: Tier 4 of the

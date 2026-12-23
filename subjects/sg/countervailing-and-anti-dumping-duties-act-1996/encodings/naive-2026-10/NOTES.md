@@ -13,6 +13,10 @@ The legislative history lists Act 21 of 2008 (Mental Health (Care and Treatment)
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The importer, foreign exporter or Singapore producer of the goods.** The rules decide whether they are interested parties, whether goods are dumped, and what duty applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0098**: Tier 2 of the remaining Singapore Acts, ordered

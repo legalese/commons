@@ -10,6 +10,10 @@ sections is out of step with the body; the encoding follows the body.
 
 **Checks:** one case file, 40 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner of a lot in a strata development.** The rules decide whether they must remedy works, what arrears cause, and whether they may serve on council. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **17 of the 527 Singapore Acts** deposited here cite it. It pairs with the Land Titles

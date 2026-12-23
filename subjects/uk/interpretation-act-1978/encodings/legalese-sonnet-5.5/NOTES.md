@@ -2,6 +2,10 @@
 
 Status: draft, version 0.2.0 (pass 2, the completion pass to "whole", 2026-10-29; pass 1 is version 0.1.0). Written by a single Sonnet 5.5 agent working alone from `BRIEF.md` in each pass; no domain expert has read it against the statute (see `encoding.json`, `not_reviewed`).
 
+## Seat
+
+**The person who has a time limit to meet under an Act of Parliament, or needs to know when or how it applies to them.** The rules decide how to read an Act: commencement, time, service by post and the effect of repeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## The source is a converter rendering, not the official text
 
 The only source is `../../registers/source-bundle/ukpga-1978-30.txt`: a plain-text rendering made by a converter script from https://www.legislation.gov.uk/ukpga/1978/30/data.xml (version of 2026-01-01).

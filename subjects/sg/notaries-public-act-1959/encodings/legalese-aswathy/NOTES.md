@@ -2,6 +2,10 @@
 
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
+## Seat
+
+**The advocate and solicitor who is or wants to be a notary public.** The rules decide whether they qualify and when their appointment must or may be revoked. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded
 
 **The whole Act, ss 1–8**, as printed by SSO, current version as at 05 Oct 2026 (2020 Revised Edition).

@@ -12,6 +12,10 @@ Act 2004, in force 12 October 2004); the Schedule is annotated [24/2004].
 
 **Checks:** one case file, 48 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The local forces member suffering financial hardship through service.** The rules decide whether their service qualifies and whether they are entitled to relief. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0183** in `subjects/sg/requirements.jsonl`: Tier 3 of the

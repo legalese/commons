@@ -13,6 +13,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 **Checks:** one module (`hpba-board.l4`), one case file (`hpba-cases-board.l4`),
 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person served by or working for the Health Promotion Board.** The rules decide whether services can be enforced, the Board sued, and which disclosures or symbol uses are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0172** in `subjects/sg/requirements.jsonl`: Tier 3 of the

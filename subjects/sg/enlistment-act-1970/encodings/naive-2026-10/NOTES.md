@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 29 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person liable to national service.** The rules decide whether they are subject to the Act, their reinstatement and dismissal rights, and when parents offend. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes the liabilities

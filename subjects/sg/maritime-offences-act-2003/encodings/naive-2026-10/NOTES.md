@@ -11,6 +11,10 @@ annotated against s 15.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of hijacking, damaging or endangering a ship.** The rules decide whether an offence is committed, the maximum penalty and when a master may hand over a suspect. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. The Act is short (15

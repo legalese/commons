@@ -13,6 +13,10 @@ from 1/4/2022". The latest amendment annotated is Act 25 of 2021, wef 1 April 20
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The buyer of goods.** The rules cover implied quality terms, rejection and damages, when property and risk pass, and title. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: every purchase of goods in Singapore is a

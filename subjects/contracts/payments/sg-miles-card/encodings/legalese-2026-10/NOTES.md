@@ -6,6 +6,10 @@ Revised 2026-12-05 by a third session, which brought the row up to new editions 
 Nothing here has been reviewed by a person (`encoding.json` says `draft`, with `not_reviewed`).
 The sentences below say what was checked and how; where a statement could not be checked it says so.
 
+## Seat
+
+The cardholder: the person who holds the cards and asks what a purchase earns.
+
 ## 0. What this row is
 
 A second encoding row of the subject, beside `legalese` (2026-09-21), which is left as it was.

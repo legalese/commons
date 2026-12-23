@@ -16,6 +16,10 @@ only the Act's own s 182(3) and s 208.
 (`sea-cases-schooling.l4`): 56 assertions written, 56 satisfied, 0 errors,
 0 warnings. A deliberately wrong expectation was confirmed to fail.
 
+## Seat
+
+**The parent of a school-age child.** The rules decide when the child must attend school, when they may leave, and when the parent is in breach. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **au/wa:REQ-0005**, priority 1, raised 8 times by the three

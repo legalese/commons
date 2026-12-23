@@ -11,6 +11,10 @@ annotated is Act 5 of 2025 (wef 09/03/2025), to s 18.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who makes, keeps, imports or supplies publications.** The rules decide whether a publication is obscene or objectionable, which dealings offend, and whether they must hand it in. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0055**: Tier 2 of the remaining Singapore Acts, ordered

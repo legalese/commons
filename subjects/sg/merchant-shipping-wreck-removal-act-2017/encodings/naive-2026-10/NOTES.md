@@ -13,6 +13,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or insurer of a wrecked ship.** The rules decide whether the object is a wreck, who must report it, who pays removal costs and whether claims are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0108**: tier 2 of the remaining Singapore Acts, ordered by

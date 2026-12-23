@@ -12,6 +12,10 @@ deposit is out of step with the body for Part 3A; the encoding follows the body.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who guides tourists in Singapore.** The rules decide whether they need a guide licence, what offences and sanctions they face, and whether an appeal is in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up the

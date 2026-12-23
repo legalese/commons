@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** two case files, 99 assertions satisfied (52 market conduct + 47 offers and exemptions), 0 errors, 0 warnings.
 
+## Seat
+
+**The investor or other person trading securities.** The rules decide whether conduct is market misconduct or insider dealing, and prosecution or civil penalty. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **36 of the 527 Singapore Acts** deposited here cite it, the most of any Act not yet

@@ -12,6 +12,10 @@ was substituted by Act 17 of 2022 (wef 1 July 2022) or Act 31 of 2022 (wef 1 Nov
 
 **Checks:** one case file, 78 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person whose extradition is sought.** The rules decide whether the offence is extraditable, which bars apply, and what time limits run. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **12 of the 527 Singapore Acts** deposited here cite it. This row takes the questions a

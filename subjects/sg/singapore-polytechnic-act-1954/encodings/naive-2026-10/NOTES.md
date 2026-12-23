@@ -12,6 +12,10 @@ amendment annotated is Act 4 of 2008 (Statutes (Miscellaneous Amendments) Act 20
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The student or fee-payer of Singapore Polytechnic.** The rules decide how admission and discipline rules are made, whether late charges are valid, and who sits on the Board. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0213** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

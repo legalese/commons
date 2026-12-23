@@ -10,6 +10,10 @@ of 2024 shown (parts in force 30 October 2024 and 21 September 2026).
 **Checks:** two case files, 66 assertions satisfied (25 in `cca-cases-patrons.l4`, 41 in
 `cca-family-exclusion-cases.l4`), 0 errors, 0 warnings.
 
+## Seat
+
+**The casino patron or the patron's family member.** The rules decide whether a family exclusion or visit limit order may be applied for and made. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes what a patron

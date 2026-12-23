@@ -13,6 +13,10 @@ annotated.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The applicant for or recipient of research funding.** The rules decide what counts as research, whether funding may be given and when disclosure or false statements are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0193** in `subjects/sg/requirements.jsonl`: Tier 3 of the

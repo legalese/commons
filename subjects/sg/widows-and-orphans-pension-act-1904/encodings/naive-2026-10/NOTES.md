@@ -12,6 +12,10 @@ Pension Fund Act 1995), and the Legislative History ends there.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The widow or child of a contributing public officer.** The rules decide whether a child or widow gets a pension, when it ceases, and whether abatement continues. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0226** in `subjects/sg/requirements.jsonl`: Tier 3

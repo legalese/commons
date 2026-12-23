@@ -2,6 +2,10 @@
 
 **Status: `draft`.** Deposited 2026-09-22 on the drafts shelf. **Verified**: `check.sh` exit 0 on legalese/prereleases `unstable-20260907-9d6536a` (linux-x64); the output is pasted in section 10. Not reviewed by anyone who knows Israeli traffic law (HG1 not sought).
 
+## Seat
+
+**The driver.** The rules decide whether their alcohol reading makes them intoxicated and whether they commit an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What this is
 
 The drink-driving alcohol thresholds of Israeli law, put on L4's **rule-effective-time axis** so that one rule, asked under two vintages of the text, gives two answers. Two instruments, one encoding row:

@@ -10,6 +10,10 @@ S 583/2026 (in force 3 September 2026, the Schedule) and Act 19 of 2025 (in forc
 
 **Checks:** one case file, 117 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The dentist or oral health therapist.** The rules decide whether they may practise, charge and use titles, and when they face offences or discipline. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes what a

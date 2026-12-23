@@ -6,6 +6,10 @@ about the subject: that the instrument is synthetic and was never law, that the 
 modified (the benefits section excised, the age threshold moved), that there is no insuring clause,
 and how the blind protocol worked. None of that is repeated here.
 
+## Seat
+
+**The policyholder claiming a hospital cash benefit.** The rules decide whether a benefit is payable on their claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this row exists
 
 It is the **second, independent encoding** of the same policy — a different agent, a different house

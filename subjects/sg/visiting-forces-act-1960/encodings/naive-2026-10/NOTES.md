@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021 and came into operation on
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member of a visiting military force, or their dependant.** The rules decide whether they are subject to service courts, when Singapore may prosecute or hold them, and barred claims. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes the rules

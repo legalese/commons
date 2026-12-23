@@ -11,6 +11,10 @@ of 2024 (in force 1 July 2025 and 1 September 2025) shown.
 the count is three per-offence tables (maximum fine, maximum imprisonment, daily
 fine) across 17 offences.
 
+## Seat
+
+**The owner or occupier of premises supplied with electricity.** The rules decide what electrical work they may do, when a licence is needed, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes what an

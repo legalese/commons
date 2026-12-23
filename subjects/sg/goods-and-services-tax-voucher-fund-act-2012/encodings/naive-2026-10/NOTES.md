@@ -11,6 +11,10 @@ Act 5 of 2025 wef 09/03/2025 (s 8(2), (2A)).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person applying for or receiving GST Voucher support.** The rules decide whether they may be helped, have any right to it, must repay, or commit an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0076**: Tier 2 of the remaining Singapore Acts, ordered by

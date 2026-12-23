@@ -11,6 +11,10 @@ amendments up to and including 1 December 2021" and came into operation on
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner of goods entrusted to an agent.** The rules decide whether the agent's sale or pledge binds them, and when they can take the goods back. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0036** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

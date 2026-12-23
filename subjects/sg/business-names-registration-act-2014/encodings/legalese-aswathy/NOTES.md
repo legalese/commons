@@ -2,6 +2,10 @@
 
 Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-09-30 (section 6).
 
+## Seat
+
+**The individual who carries on business as a sole proprietor or partner.** The rules decide whether they must register, what they must notify, and what offences they commit. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The whole Act as printed in Singapore Statutes Online's PDF, "Current version as at 30 Sep 2026": ss 1 to 45. The Act has no Schedules. Five rule modules and five test modules over one nouns module, `bnra-types.l4` (DECLARE only), which every other module imports.

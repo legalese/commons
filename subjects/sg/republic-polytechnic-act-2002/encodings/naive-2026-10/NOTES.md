@@ -13,6 +13,10 @@ history. Section numbers follow the body of the Act, not the arrangement at the 
 
 **Checks:** one case file, 57 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The polytechnic student or person dealing with the Polytechnic.** The rules cover fee charges, diplomas, loans, board membership, motions and sealing of documents. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0201** in `subjects/sg/requirements.jsonl`: Tier 3 of the remaining

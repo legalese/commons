@@ -13,6 +13,10 @@ line out of step with the body; this row follows the body.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The child born to unmarried parents.** The rules decide whether they become legitimate and what they or their parents inherit. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides whether a child born before

@@ -9,6 +9,10 @@ of 2025 (in force 1 February 2026) shown.
 
 **Checks:** one case file, 109 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipowner, agent or master using Singapore's port.** The rules decide whether clearance or a pilot is required, when offences are committed and who is liable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **15 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up the

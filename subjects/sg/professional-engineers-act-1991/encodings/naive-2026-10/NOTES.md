@@ -10,6 +10,10 @@ of 2026 (s 21(2A), (2B), in force 1 January 2026) and Act 25 of 2024 (in force
 
 **Checks:** one case file, 138 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The professional engineer.** The rules decide who may do, sign and offer engineering work, use the title, and resulting offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what an

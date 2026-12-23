@@ -6,6 +6,10 @@ were wired into one import graph and run together. Everything here was measured 
 
 ---
 
+## Seat
+
+**The teacher.** The rules decide their monthly pay under the agreement, and whether they get a jubilee grant. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. Status
 
 | module | lines | `#ASSERT` | satisfied | failed | not evaluated | errors |

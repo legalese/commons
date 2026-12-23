@@ -6,6 +6,10 @@ No domain expert has read this against the source, and no independent test pass 
 Every expected value in the tests was worked by hand from the Hebrew before the run; a failing assertion would have been a finding.
 None failed.
 
+## Seat
+
+**The insured person.** The rules decide their insured status, which branches they pay into, and whether they reached retirement age. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 The row exists because the capstone `employed-parent-monthly-net` (version 0.4.0) and rows IL-06 and IL-08 take as inputs the statuses s 335 and ss 65-66 read, and a set of surrounding provisions.

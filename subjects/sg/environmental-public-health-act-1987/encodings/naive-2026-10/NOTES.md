@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** two case files, 75 assertions satisfied (littering 34, cleaning wages 41), 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of littering or illegal dumping.** The rules decide whether they committed an offence, are presumed the litterer, or face corrective work or vehicle forfeiture. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **14 of the 527 Singapore Acts** deposited here cite it. This row takes the Part 3

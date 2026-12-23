@@ -18,6 +18,10 @@ amendments up to Act No. 79, 2026 (register id C2026C00400, 12 volumes), as depo
 | `itaa-super.l4` | `itaa-cases-super.l4` | 15 |
 | `itaa-formulas.l4` (imports `itaa-income.l4`, `itaa-super.l4`) | `itaa-cases-formulas.l4` | 10 |
 
+## Seat
+
+**The individual taxpayer.** The rules decide what counts as income or a deduction, and which capital gains tax discounts, exemptions and concessions apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0001** in `subjects/au/requirements.jsonl` (priority 1). The three

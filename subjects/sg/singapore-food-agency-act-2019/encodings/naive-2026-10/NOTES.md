@@ -11,6 +11,10 @@ calls it the current version as at 1 October 2026.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The member, officer or employee of the Singapore Food Agency.** The rules decide whether they may hold or lose office, when disclosure is an offence, and whether they are protected from liability. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act.

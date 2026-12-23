@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employee of the Defence Science and Technology Agency.** The rules decide whether quitting or striking is an offence, their immunity, secrecy duty, and director disqualification. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0165** in `subjects/sg/requirements.jsonl`: Tier 3 of the

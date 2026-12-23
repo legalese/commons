@@ -4,6 +4,10 @@ Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
 
+## Seat
+
+The employee to whom the Law is applied; for the Youth and Apprentices regulations, a worker under 18 or an apprentice. The row asks no question from the seat because it records references.
+
 ## 1. Scope
 
 This row is not an encoding of the Minimum Wage Law, 5747-1987, and not an encoding of the Minimum Wage (Working Youth and Apprentices) Regulations, 5748-1987.

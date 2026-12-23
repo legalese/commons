@@ -12,6 +12,10 @@ out of step with the body; the body's section numbers are used.
 **Checks:** one case file, 205 assertions satisfied, 0 errors, 0 warnings. Most of
 them (140) are a grid of seven refusal rules run over twenty requests.
 
+## Seat
+
+**The person in Singapore caught up in a foreign criminal investigation.** The rules decide whether assistance may be given or must be refused and whether a witness must answer. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **9 of the 527 Singapore Acts** deposited here cite it. This row takes the

@@ -13,6 +13,10 @@ last entry for this Act is the 2014 Revised Edition.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person dealing with the Minister for Finance's corporation.** The rules decide whom to sue, whether a deed is duly executed and who holds property or liability after vesting. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0185** in `subjects/sg/requirements.jsonl`: Tier 3 of the

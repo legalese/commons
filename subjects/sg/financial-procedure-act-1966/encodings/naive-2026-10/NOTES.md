@@ -9,6 +9,10 @@ of 2024 (in force 26 February 2024) shown.
 
 **Checks:** one case file, 81 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The public officer who handles government money.** The rules decide whether accounts, investments, advances, virements and guarantees are authorised. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **32 of the 527 Singapore Acts** deposited here cite it. It is a government-finance

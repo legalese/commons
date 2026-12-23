@@ -10,6 +10,10 @@ S 738/2024 (in force 25 September 2024) shown. The deposit annotates s 8(5) and 
 
 **Checks:** one case file, 133 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who owns broadcasting equipment or provides a broadcasting or online service.** The rules decide whether they need a licence or approval, and whether their equipment, decoder or service is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **17 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

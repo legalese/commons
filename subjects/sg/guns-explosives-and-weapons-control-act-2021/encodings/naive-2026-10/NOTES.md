@@ -14,6 +14,10 @@ legislative history and does not say when s 29 came into operation.
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who holds a gun, explosive or weapon.** The rules decide whether the item is controlled, whether possession is an offence, and when to report or surrender it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0053** in `subjects/sg/requirements.jsonl`: Tier 2

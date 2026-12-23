@@ -14,6 +14,10 @@ lists 19A, 19B and 20 against the wrong headings); the body's numbering is follo
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The energy consumer or supplier who may be charged or penalised.** The rules decide whether they can be made to pay a cost-recovery rate, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act,

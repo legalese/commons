@@ -13,6 +13,10 @@ one file).
 **Checks:** one module (`taa-tfn-payg.l4`) and one case file
 (`taa-cases-tfn-payg.l4`): 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The taxpayer having tax withheld or paying instalments.** The rules decide whether tax must be withheld, whether instalments are due, and which tax file number acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0015** in `subjects/au/requirements.jsonl` (priority 1). The three

@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 81 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The litigant appealing a civil court decision.** The rules decide whether an appeal lies, whether permission is needed, and which court hears it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **38 of the 527 Singapore Acts** deposited here cite it: s 80 (the Rules of Court

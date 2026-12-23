@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 34 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The partner in a limited partnership.** The rules decide when they are liable without limit, what they may safely do and what must be refunded. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **18 of the 527 Singapore Acts** deposited here cite it. This row covers nearly the whole

@@ -11,6 +11,10 @@ in force 2 January 2011).
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shopkeeper or seller of price-controlled goods.** The rules decide whether selling, displaying or refusing to sell is an offence, and resulting penalties. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it is the Act under which the state can

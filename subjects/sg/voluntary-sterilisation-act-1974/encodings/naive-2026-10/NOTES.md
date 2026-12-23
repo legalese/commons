@@ -14,6 +14,10 @@ the body.
 
 **Checks:** one module, one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person seeking sexual sterilisation.** The rules decide whose consent or court order is needed, where it may be done, and what conduct is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore (Tier 1),

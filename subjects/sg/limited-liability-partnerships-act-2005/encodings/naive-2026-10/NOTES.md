@@ -9,6 +9,10 @@ of 2024 and Act 30 of 2024).
 
 **Checks:** two case files, 117 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The partner in a limited liability partnership.** The rules decide what they are entitled to, what they owe the partnership and when they remain personally liable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **115 of the 527 Singapore Acts** deposited here cite it, second only to the

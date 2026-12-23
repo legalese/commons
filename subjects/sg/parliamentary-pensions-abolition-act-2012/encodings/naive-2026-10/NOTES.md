@@ -11,6 +11,10 @@ Legislative History lists only Act 21 of 2012 itself (Bill 18/2012, passed 10 Se
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The present or former Member of Parliament or political office-holder.** The rules decide whether a pension is granted, stopped, assigned, attached, reduced or withheld. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0260** in `subjects/sg/requirements.jsonl`: Tier 4 of the remaining

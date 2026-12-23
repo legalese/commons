@@ -11,6 +11,10 @@ operation on 31 December 2021. The latest amendment annotated in the text is Act
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who drinks, sells or supplies liquor.** The rules decide whether drinking, drunkenness or supply is an offence and whether a banning notice or zone direction binds them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for its **everyday-life relevance**: it decides where and when a person

@@ -11,6 +11,10 @@ annotated is Act 10 of 2026 (wef 1 July 2026).
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who imports or sells regulated appliances and goods.** The rules decide whether supplying or importing them is prohibited or an offence, and when registration and appeals apply. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is requirement **REQ-0067**: Tier 2 of the remaining Singapore Acts,

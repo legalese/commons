@@ -13,6 +13,10 @@ amendments up to and including 1 December 2021 and comes into operation on
 **Checks:** one module (`pco-sale.l4`), one case file (`pco-cases-sale.l4`),
 44 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The purchaser of the church land.** The rules decide who may sell it, whether their receipt discharges the buyer, and use of proceeds. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0243** in `subjects/sg/requirements.jsonl`: tier 4 of the remaining

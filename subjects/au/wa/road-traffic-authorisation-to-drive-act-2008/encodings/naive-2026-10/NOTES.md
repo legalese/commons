@@ -16,6 +16,10 @@ encoded.
 **Checks:** one module (`rtad-drivers.l4`), one case file (`rtad-cases-drivers.l4`),
 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The learner or licensed driver.** The rules decide whether their permit or licence is in force, how demerit points apply, and when they lose it. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **au/wa:REQ-0008** (priority 1), raised **5 times** by the three Western

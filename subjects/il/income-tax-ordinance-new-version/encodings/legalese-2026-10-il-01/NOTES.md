@@ -8,6 +8,10 @@ An independent test pass was run on 2026-10-06 (commons `6343ef6`) and a compari
 Read this file first.
 The brief is `BRIEF.md`; the self-check is `check.sh`; `render_source.py` renders source lines and checks every Hebrew quotation in the modules against the deposited text.
 
+## Seat
+
+**The Israeli resident taxpayer.** The rules decide how many basic, travel and woman's tax credit points they get and what these are worth. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.3.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-46)
 
 Agent `shrug-il-46` (the session that made 0.2.0 as `rep-il-14`), one session, no sub-agents, under the lead's SHRUG-2 brief.

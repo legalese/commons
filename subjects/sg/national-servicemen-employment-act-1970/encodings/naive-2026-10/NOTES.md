@@ -11,6 +11,10 @@ and 1985 Revised Editions: no amending Act is annotated.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employer who may only hire from the register of national servicemen.** The rules decide whether a hiring breaches an order, whether they can appeal and when offences are committed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** to ordinary people in Singapore: it is

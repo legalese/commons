@@ -12,6 +12,10 @@ PDF (`SA2026.pdf`), not the deposited `.txt`; see finding 2.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only how much the Government may spend under each head, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0223** in the requirement ledger: Tier 3 of the remaining Singapore

@@ -13,6 +13,10 @@ follows the body's numbering, which agrees with the Act's own cross-references.
 
 **Checks:** one case file, 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The trader using or claiming a geographical indication.** The rules decide whether the use is actionable or excepted, who may register or sue, and which acts are offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **5 of the 527 Singapore Acts** deposited here cite it. This row takes what a

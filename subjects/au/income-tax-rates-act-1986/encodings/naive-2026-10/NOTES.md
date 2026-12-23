@@ -20,6 +20,10 @@ The case file (`itra-cases-rates.l4`) has 92 assertions written and 92 satisfied
 Before the 2023-24 arm it had 75: the first pass's 66, and 9 that assert a
 `not covered` answer.
 
+## Seat
+
+**The individual taxpayer.** The rules decide the rates of tax on their income, including the lower rate for a small company they run. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0019** (priority 1), raised 3 times by the Western

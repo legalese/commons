@@ -11,6 +11,10 @@ retrieved 2026-10-01). The latest amendment annotated is S 723/2023 wef 01/12/20
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person or business carrying on debt collection.** The rules decide whether they need a licence or class licence, when collecting is an offence, and appeals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for **everyday-life relevance**: anyone chased for a debt by an agency, a

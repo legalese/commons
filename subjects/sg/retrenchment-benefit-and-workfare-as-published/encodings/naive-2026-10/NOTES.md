@@ -4,6 +4,10 @@
 norm is a tripartite guideline; the Workfare Income Supplement (WIS) is a Government scheme whose figures change by
 announcement. Every figure here carries the date of the page it came from.
 
+## Seat
+
+**The retrenched employee or lower-wage worker.** The rules cover eligibility and amount of retrenchment benefit, claim timing, and Workfare eligibility. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Method
 
 **Naive and as published.** One pass from official pages read on 12 October 2026, with the `writing-l4-rules`

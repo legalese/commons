@@ -10,6 +10,10 @@ amendment annotated is First Schedule item 19A, "[Act 10 of 2025 wef 15/09/2026]
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who posts online content or runs an account or app.** The rules decide whether a direction may be issued to them, how to challenge it and when non-compliance is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance** (Tier 1 of the remaining Acts), not by

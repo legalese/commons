@@ -12,6 +12,10 @@ Section 2 is unchanged since then.
 The re-disposition audit (after section 3) was written BEFORE any new L4 in pass 2; sections 0, 1, 3, 4, 5.5, 5.6, 7, 8 and 9 onward were written or refreshed after the new modules landed.
 Where a later section disagrees with an earlier one, the later section says so out loud (see 2.3).
 
+## Seat
+
+None. These notes say below why this encoding has no individual-seat layer.
+
 ## 0. Reading guide
 
 - The one thing most readers want: section 6 (the answers to the worked cases) and section 5 (the forks that decide them).

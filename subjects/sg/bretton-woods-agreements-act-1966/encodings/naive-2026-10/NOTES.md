@@ -14,6 +14,10 @@ numbers follow the body: the arrangement at the top of the deposit is out of ste
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+None. The rules decide only the Government's dealings with the International Monetary Fund and the World Bank, so there is no individual whose questions they answer. The author recorded no seat; this was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0160**: tier 3 of the remaining Singapore Acts, ordered by

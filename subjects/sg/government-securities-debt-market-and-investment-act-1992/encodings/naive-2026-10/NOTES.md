@@ -12,6 +12,10 @@ metadata records it as the current version as at 1 October 2026.
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The holder of Government securities.** The rules decide whether they may transfer, pledge or redeem, when interest runs, and whose claim has priority. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0113** in `subjects/sg/requirements.jsonl`: tier 2 of the remaining

@@ -5,6 +5,10 @@ deposit* on the `mengwong/drafts` branch, not a finished encoding job. It exists
 work has a home with a path and a licence note instead of sitting untracked in a checkout
 that is being retired.
 
+## Seat
+
+**The organisation that suffered a data breach.** The rules decide whether the breach is notifiable and whether to notify the Commission and affected individuals. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Provenance
 
 `pdpa-dbno.l4` was found untracked (dated 2026-06-11) in `~/src/legalese-l4-ide`, an old

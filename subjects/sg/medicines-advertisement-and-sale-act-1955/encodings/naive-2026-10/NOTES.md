@@ -14,6 +14,10 @@ substituted). The retrieval record says "Current version as at 01 Oct 2026".
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who advertises or sells medicines.** The rules decide whether an advertisement or label is an offence and which defences are available. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This Act is **REQ-0024** in `subjects/sg/requirements.jsonl`: Tier 2 of the

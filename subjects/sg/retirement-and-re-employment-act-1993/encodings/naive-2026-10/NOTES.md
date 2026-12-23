@@ -10,6 +10,10 @@ amendment annotated is Act 38 of 2021, with effect from 1 July 2022.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employee at or near retirement age.** The rules decide whether dismissal for age is allowed, re-employment eligibility, offers, payments and deadlines. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for its **everyday-life relevance**, not for how often other Acts cite

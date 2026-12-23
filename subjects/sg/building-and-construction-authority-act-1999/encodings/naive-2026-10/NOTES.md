@@ -10,6 +10,10 @@ s 29 carries Act 25 of 2021 (in force 1 April 2022).
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The importer or supplier of essential construction materials.** The rules decide whether they need a licence or permit, when they offend, and when permission is refused or revoked. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **4 of the 527 Singapore Acts** deposited here cite it. Most of the Act sets up and

@@ -2,6 +2,10 @@
 
 Source: Singapore Statutes Online, 2020 Revised Edition, current version as at 01 Oct 2026 (`../source/MDA1973.pdf`; `MDA1973.txt` is the reading copy whose line numbers the modules cite). An unofficial consolidation (SSO Terms of Use cl.8). One vintage. The text carries marginal amendments after the 2021 edition; those that are in force at 01 Oct 2026 are in the text, and the amendments commencing on 1 June 2024 (Misuse of Drugs (Amendment) Act 2023: psychoactive substances) are read as in force.
 
+## Seat
+
+**The person suspected of, or charged with, a drug offence.** The rules decide whether an offence is made out, what is presumed against them and what officers may do. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 1. What is encoded and what is not
 
 By the question a prosecutor asks:

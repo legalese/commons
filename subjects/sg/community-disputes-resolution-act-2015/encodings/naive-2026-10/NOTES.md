@@ -13,6 +13,10 @@ Act 43 of 2024 (wef 24 March 2025, and wef 1 September 2026 for ss 12A, 17, 17A,
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The resident in a dispute with a neighbour.** The rules decide whether someone is a neighbour, whether the tort is made out, and what orders and penalties follow. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It was chosen for its **everyday-life relevance**: it governs disputes between

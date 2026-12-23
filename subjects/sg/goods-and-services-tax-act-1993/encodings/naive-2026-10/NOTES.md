@@ -9,6 +9,10 @@ of 2022 and S 109/2023 shown in force.
 
 **Checks:** one case file, 40 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The individual who supplies, or plans to supply, goods or services in a business.** The rules decide whether GST is charged, whether the supply is exempt, and whether they must register. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **20 of the 527 Singapore Acts** deposited here cite it. This row takes the charge

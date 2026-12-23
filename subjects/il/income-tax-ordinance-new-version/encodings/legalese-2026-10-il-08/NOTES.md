@@ -7,6 +7,10 @@ No domain expert has read it; HG1 has not been sought; no independent test pass 
 
 The National Insurance Law half (Schedule A1 Part D, ss 72 and 335, and the dispositions of NII ss 65 and 67A) is the companion row, `../../../national-insurance-law-consolidated-version-5755-1995/encodings/legalese-2026-10-il-08/`.
 
+## Seat
+
+**The individual taxpayer.** The rules decide their residence, income sources, family and pension credits and deductions, and how spouses' income is combined. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.5.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-52)
 
 Agent `shrug-il-52` (the session that made versions 0.2.0 to 0.4.0), on version 0.4.0 (commons commit `c08f8e6c`), one session, no sub-agents, under the lead's SHRUG-2 brief and the repair brief it points to.

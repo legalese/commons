@@ -18,6 +18,10 @@ used throughout.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who buys marine insurance.** The rules decide whether the policy is valid, whether the insurer can avoid it and whether a loss is paid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0039**: Tier 2 of the remaining Singapore Acts, ordered by

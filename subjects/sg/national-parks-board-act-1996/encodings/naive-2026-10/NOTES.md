@@ -10,6 +10,10 @@ Act 10 of 2019.
 
 **Checks:** one case file, 91 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The officer, delegate or member of the public dealing with the Parks Board.** The rules decide whether delegation and documents are valid, who is liable and whether using the symbol is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act

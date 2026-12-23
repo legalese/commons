@@ -10,6 +10,10 @@ of 2021 (in force 1 July 2025) and Act 26 of 2022 (s 79 repealed, in force 12 Ju
 
 **Checks:** one case file, 113 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of a security, subversion or banned publication offence.** The rules decide the maximum penalty, whether bail is available, which defences succeed and whether they may object. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **11 of the 527 Singapore Acts** deposited here cite it. This row takes the offences

@@ -10,6 +10,10 @@ Act 31 of 2023 (wef 01/12/2025) and, the latest, S 247/2026 (wef 01/05/2026).
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The accused person seeking criminal legal aid.** The rules decide whether their offence is covered, means and merits limits, and grant of aid. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its **everyday-life relevance**: it decides whether a person of limited

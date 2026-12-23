@@ -12,6 +12,10 @@ Shipping (Miscellaneous Amendments) Act 2019, ss 18 and 19, commenced 24 July
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipowner or claimant after a collision at sea.** The rules decide how fault and liability are shared, what the master must do and whether claims are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is **REQ-0109** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

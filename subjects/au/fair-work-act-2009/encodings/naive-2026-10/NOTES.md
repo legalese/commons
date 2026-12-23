@@ -10,6 +10,10 @@ Act No. 62, 2026; register id C2026C00355), as deposited at
 
 **Checks:** one case file (`fwa-cases-employment.l4`), 55 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The employee.** The rules decide their entitlement to flexible work, parental leave, holidays, notice, redundancy pay and unfair dismissal protection. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0002** in `subjects/au/requirements.jsonl` (priority 1). The three Western

@@ -12,6 +12,10 @@ Act 21 of 2025 wef 30 December 2025.
 
 **Checks:** one case file, 53 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who handles suspect money or property, or suspects it.** The rules decide whether they must report, when handling or moving money is an offence, and what protects them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **REQ-0052** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

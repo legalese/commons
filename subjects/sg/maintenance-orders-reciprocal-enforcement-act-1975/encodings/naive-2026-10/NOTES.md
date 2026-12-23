@@ -15,6 +15,10 @@ deleted s 8(2) and (3). The arrangement of sections at the top of the deposit om
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The payer or payee under a cross-border maintenance order.** The rules decide whether an order is enforceable abroad or here, when it can be varied and what arrears are recoverable. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Chosen for its everyday-life relevance (Tier 1), not by citation count: it is the

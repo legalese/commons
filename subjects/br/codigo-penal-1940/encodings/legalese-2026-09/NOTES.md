@@ -1,5 +1,9 @@
 # NOTES — br/codigo-penal-1940, encoding row `legalese-2026-09`
 
+## Seat
+
+**The person accused of a crime.** The rules decide whether Brazilian criminal law reaches the act, which penalty applies, and how participants in a crime are treated. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## 0. Verification status, 2026-10-11
 
 **Status: `draft`, `not_reviewed`.**

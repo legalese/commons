@@ -12,6 +12,10 @@ amendments up to and including 1 December 2021" and came into operation on
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who needs a public document accepted in Singapore or abroad.** The rules decide whether legalisation may be demanded, what proves origin, and whether an apostille must be refused. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0048**: Tier 2 of the remaining Singapore Acts, ordered by

@@ -1,5 +1,9 @@
 # NOTES — il/hvac-work-licensing-2025, encoding row `legalese`
 
+## Seat
+
+**The refrigeration or air-conditioning worker applying for a licence.** The rules decide whether a licence must be granted, which grade covers which system, and what fees they pay. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Verification status, 2026-10-13 (after the date-logic correction; see section 9)
 
 Run with the `l4` at `~/.cabal/store/ghc-9.10.3-fe9c/jl4-0.1-41dd7a67/bin/l4` (built 2026-10-13 16:13 from l4-ide `unstable`, sha256 `2e3d6bd3a154e6b4080a445af6cc189dbc4ac087d8221682d09509212f1ce187`), `JL4_LIBRARY_PATH` unset.

@@ -9,6 +9,10 @@ of 2024 (latest annotated in force 1 September 2025) shown.
 
 **Checks:** one case file, 138 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner or occupier of premises supplied with piped gas.** The rules decide who may do gas work, when licences or notices are needed, and which damage or tampering is an offence. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **8 of the 527 Singapore Acts** deposited here cite it. This row takes the rules a

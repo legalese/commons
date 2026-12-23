@@ -9,6 +9,10 @@ S 103/2021).
 
 **Checks:** one case file, 23 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The seller or advertiser of health products.** The rules decide whether a transfer is supply, whether it is an offence, and which defences apply. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes the offences a

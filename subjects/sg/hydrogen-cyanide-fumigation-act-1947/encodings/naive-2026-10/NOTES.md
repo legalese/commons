@@ -13,6 +13,10 @@ only amendment annotated in the body is [40/2019], against s 4.
 **Checks:** one module (`hcfa-fumigation.l4`), one case file, 54 assertions
 satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who has a place fumigated with hydrogen cyanide.** The rules decide whether the rules apply, whether an accident must be reported, and what fines follow. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0090**: Tier 2 of the remaining Singapore Acts, ordered by

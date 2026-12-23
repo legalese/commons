@@ -12,6 +12,10 @@ Schedule) are also shown.
 
 **Checks:** one case file, 56 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The optician or optometrist.** The rules decide what eye-care work they may do, their deadlines, appeals and disciplinary measures. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is requirement **REQ-0021**: Tier 2 of the remaining Singapore Acts, ordered by

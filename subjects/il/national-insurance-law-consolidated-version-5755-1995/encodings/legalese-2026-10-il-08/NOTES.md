@@ -7,6 +7,10 @@ No domain expert has read it; HG1 has not been sought; no independent test pass 
 
 The Income Tax Ordinance half, whose `NOTES.md` carries the parts common to both (the binary, the semi-cleanroom record, what was read), is `../../../income-tax-ordinance-new-version/encodings/legalese-2026-10-il-08/`.
 
+## Seat
+
+**The insured person, including a parent receiving child allowance.** The rules decide which insurance branches they pay into, which months allowance is paid, and a woman's qualifying age. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Version 0.4.0 (2026-10-08): SHRUG on the remaining ambiguities (BACKLOG IL-53)
 
 Agent `shrug-il-53` (the session that did IL-20 and IL-41), one session, no sub-agents, on 2026-10-08, from BACKLOG IL-53 and the lead's SHRUG-2 brief.

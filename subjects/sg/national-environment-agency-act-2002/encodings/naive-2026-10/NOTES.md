@@ -9,6 +9,10 @@ pass, no human gate.
 
 **Checks:** one case file, 91 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The landowner or person dealing with the National Environment Agency.** The rules decide whether conduct is an offence, when compensation is due and whether officers may enter land. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. It is an institutional Act:

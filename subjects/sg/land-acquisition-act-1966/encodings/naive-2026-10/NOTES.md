@@ -8,6 +8,10 @@ pass, no human gate.
 
 **Checks:** one case file, 17 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The owner whose land is compulsorily acquired.** The rules decide what may be taken into account in fixing their compensation. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **13 of the 527 Singapore Acts** deposited here cite it. This row takes only the

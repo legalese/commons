@@ -10,6 +10,10 @@ pass, no human gate.
 **Checks:** `l4 run ec-cases.l4` and `l4 run ec-death-and-transfer-cases.l4`
 — 83 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The buyer or owner of an executive condominium.** The rules decide whether they may buy, when a transfer is void, and when the flat can be compulsorily acquired. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## What is encoded
 
 **ss 3 to 13 — the whole Act** except s 1 (short title), s 2 (interpretation)

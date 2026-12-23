@@ -10,6 +10,10 @@ Act No. 73, 2025 (register id C2026C00331). It is deposited at
 
 **Checks:** two modules (`fa-families.l4`, and `fa-families-formulas.l4` added 2026-10-24) and two case files (`fa-cases-families.l4`, 50 assertions; `fa-cases-families-formulas.l4`, 8 assertions). 58 assertions satisfied, 0 errors, 0 warnings in every file, with the stable `l4` of VS Code extension 1.6.98 (2026-10-24).
 
+## Seat
+
+**The parent claiming family payments.** The rules decide whether the child counts, what family tax benefit, childcare subsidy and newborn payments apply, and when immunisation reduces them. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This encoding answers **REQ-0004** in `subjects/au/requirements.jsonl` (priority 1). The three

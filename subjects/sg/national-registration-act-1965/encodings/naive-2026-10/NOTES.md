@@ -11,6 +11,10 @@ follows the body.
 
 **Checks:** two case files, 243 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who holds or must hold an identity card.** The rules decide what they must report or hand over, what officers may demand and when conduct is an offence. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act
 
 **37 of the 527 Singapore Acts** deposited here name it, and **21 of those cite

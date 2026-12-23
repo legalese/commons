@@ -10,6 +10,10 @@ Act 16 of 2024 (in force 1 January 2025, s 7).
 
 **Checks:** one case file, 59 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person with a mental disorder who is apprehended or detained.** The rules decide whether they may be detained, for how long, who may sign or discharge and how they are protected. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **6 of the 527 Singapore Acts** deposited here cite it. This row takes what a police

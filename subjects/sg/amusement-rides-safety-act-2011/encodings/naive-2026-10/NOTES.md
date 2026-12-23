@@ -12,6 +12,10 @@ steps in ss 6 and 24. Those steps are not encoded.
 
 **Checks:** one case file, 51 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The operator or person responsible for an amusement ride.** The rules decide whether their ride may lawfully run, when the permit lapses, and what they must report. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This is **requirement REQ-0063**: Tier 2 of the remaining Singapore Acts, ordered by

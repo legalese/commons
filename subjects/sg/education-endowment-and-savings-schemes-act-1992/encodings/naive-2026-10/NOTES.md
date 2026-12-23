@@ -9,6 +9,10 @@ pass, no human gate.
 **Checks:** one case file, 27 assertions satisfied, 0 errors, 0 warnings. The first cases are
 requirement REQ-0014's own.
 
+## Seat
+
+**The young person with a Post-Secondary Education Account.** The rules decide whether money may be withdrawn, for what, by whom, and whether creditors can reach it. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0014** in `subjects/sg/requirements.jsonl`, raised by the

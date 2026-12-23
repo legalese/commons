@@ -15,6 +15,10 @@ Revised Edition (Chapter 392). No amending Act is annotated.
 
 **Checks:** one case file, 49 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The assignee of a life insurance policy.** The rules decide whether they may sue, who has priority, and what notice and assignment form require. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is **REQ-0037** in `subjects/sg/requirements.jsonl`: Tier 2 of the remaining

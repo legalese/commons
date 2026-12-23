@@ -13,6 +13,10 @@ including 1 December 2021". The latest amendment annotated is Act 25 of 2021 "we
 
 **Checks:** one case file, 58 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipowner liable for, or person harmed by, a bunker oil spill.** The rules decide whether the owner is liable, whether liability is limited, what is recoverable and whether claims are in time. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers **REQ-0105** in `subjects/sg/requirements.jsonl`: Tier 2 of the

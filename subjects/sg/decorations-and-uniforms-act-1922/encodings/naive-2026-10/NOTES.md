@@ -13,6 +13,10 @@ everything since is a revised edition.
 
 **Checks:** one case file, 50 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person who wears, uses or supplies medals, uniforms or titles.** The rules decide whether wearing, claiming or supplying them is an offence and whether an exception applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 It is requirement **REQ-0132**: tier 2 of the remaining Singapore Acts, ordered by

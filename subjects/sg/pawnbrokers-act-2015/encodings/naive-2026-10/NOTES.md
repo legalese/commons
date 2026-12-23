@@ -11,6 +11,10 @@ later amendments annotated to Act 32 of 2024 (wef 25 November 2024). S 986/2022 
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The pawnbroker.** The rules decide whether dealing needs a licence, profit and fee limits, redemption, lost pledges and offences. Another seat would be reasonable too. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **7 of the 527 Singapore Acts** deposited here cite it. This row takes what happens

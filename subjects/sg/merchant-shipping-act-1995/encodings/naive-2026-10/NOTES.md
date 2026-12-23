@@ -11,6 +11,10 @@ the arrangement of sections at its top has its numbers shifted against the title
 
 **Checks:** one case file, 97 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The shipowner, master or claimant against a ship.** The rules decide whether liability can be limited or excluded, what the master must do and when offences are committed. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **17 of the 527 Singapore Acts** deposited here cite it. It is a large Act (eleven

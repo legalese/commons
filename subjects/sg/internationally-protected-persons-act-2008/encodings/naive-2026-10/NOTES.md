@@ -14,6 +14,10 @@ deposit; its arrangement of sections is one out of step.
 
 **Checks:** one case file, 54 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of an offence against an internationally protected person.** The rules decide whether their act or threat is an offence and whether they had to report what they knew. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 Requirement **REQ-0125** in `subjects/sg/requirements.jsonl`: Tier 2 of the

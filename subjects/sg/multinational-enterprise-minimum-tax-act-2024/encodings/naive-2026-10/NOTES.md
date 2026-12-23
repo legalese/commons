@@ -14,6 +14,10 @@ reading of each is stated at the rule.
 
 **Checks:** one case file, 52 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The multinational group liable for minimum tax.** The rules decide whether the Act applies, who is chargeable, what must be filed and what penalty applies. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 This row answers requirement **REQ-0077**: Tier 2 of the remaining Singapore Acts,

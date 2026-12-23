@@ -10,6 +10,10 @@ Schedule, S 560/2026 (in force 17 August 2026) shown.
 
 **Checks:** one case file, 111 assertions satisfied, 0 errors, 0 warnings.
 
+## Seat
+
+**The person accused of an organised crime offence.** The rules decide whether a group is criminal, whether membership or recruiting is an offence, and enhanced sentences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
+
 ## Why this Act, and why scoped
 
 **10 of the 527 Singapore Acts** deposited here cite it. This row takes what a
