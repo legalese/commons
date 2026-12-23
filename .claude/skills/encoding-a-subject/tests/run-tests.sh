@@ -1,0 +1,225 @@
+#!/usr/bin/env bash
+# Tests for what check.sh does with an encoding whose target is unstable, and for newest-unstable.sh.
+#
+#   L4_MAIN=/path/to/main/l4 L4_UNSTABLE=/path/to/unstable/l4 .claude/skills/encoding-a-subject/tests/run-tests.sh
+#
+# It makes a folder shaped like subjects/xx/test/encodings/fixture/ under $TMPDIR, copies the files of tests/fixtures/ into it,
+# and runs check.sh there; it removes the folder at the end, unless KEEP is set. Nothing in the repository is written.
+# Exit status: 0 every case passed; 1 a case failed; 2 a case was skipped because a binary is missing (and none failed).
+#
+# Cases (h) to (m) need a file with warnings that the main release and the unstable build both print: tests/fixtures/two-warnings.l4
+# has two rules with a wording in one language each (lint/lone-lang-tag), which gives two warnings on every build tried.
+# Case (a) needs one construct that the main release rejects and the unstable release reads: tests/fixtures/unstable-only.l4
+# uses TYPICALLY on a field of a record. When a main release reads that too, case (a) and case (d) fail, with a line that says
+# so: pick another construct from the table in writing-l4-rules/references/dialects.md, and change that file.
+# check.sh asks GitHub which main release is the newest, and fails when L4_MAIN is an older one. This suite does not depend on that,
+# or on the network: check() puts a curl that fails first on PATH, so that check.sh prints a note that GitHub could not be asked.
+# The failures that the cases look for are therefore the ones in the files, and never that one.
+set -u -o pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL="$(cd "$HERE/.." && pwd)"
+FIX="$HERE/fixtures"
+CHECK="$SKILL/check.sh"
+passed=0 failed=0 skipped=0
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/check-tests.XXXXXX")" || { echo "run-tests.sh: a temporary folder could not be made" >&2; exit 2; }
+mkdir "$WORK/no-network" && printf '#!/bin/sh\nexit 6\n' > "$WORK/no-network/curl" && chmod +x "$WORK/no-network/curl"
+if [ -n "${KEEP:-}" ]; then echo "KEEP is set: the folders and what check.sh printed (a.out, b.out, ...) stay in $WORK"; else trap 'rm -rf "$WORK"' EXIT; fi
+
+pass() { passed=$((passed + 1)); printf 'PASS  %s\n' "$1"; }
+fail() { failed=$((failed + 1)); printf 'FAIL  %s\n' "$1"; shift; for line in "$@"; do printf '        %s\n' "$line"; done; }
+skip() { skipped=$((skipped + 1)); printf 'SKIPPED  %s\n' "$*"; }
+
+# tree NAME TARGET MODULE [EXTRA]: a folder shaped like an encoding in Commons, whose one module is the fixture MODULE, and
+# whose encoding.json has the text EXTRA (more fields, each after a comma) at its end; prints its path.
+tree() {
+  local dir="$WORK/$1/subjects/xx/test/encodings/fixture" json
+  mkdir -p "$dir"
+  cp "$FIX/subject.json" "$WORK/$1/subjects/xx/test/subject.json"
+  cp "$FIX/NOTES.md" "$FIX/SOURCE-LICENSE.md" "$dir/"
+  json="$(cat "$FIX/encoding.json.in")"; json="${json//@TARGET@/$2}"; json="${json//@EXTRA@/${4:-}}"
+  printf '%s\n' "$json" > "$dir/encoding.json"
+  cp "$FIX/$3" "$dir/rule.l4"
+  echo "$dir"
+}
+
+# check NAME FOLDER [VAR=VALUE ...]: run check.sh on FOLDER with the environment as given (L4 and L4_UNSTABLE are unset first);
+# the output is in $WORK/NAME.out and the exit status in $status.
+check() {
+  local name="$1" folder="$2"; shift 2
+  status=0
+  env -u L4 -u L4_UNSTABLE -u JL4_LIBRARY_PATH PATH="$WORK/no-network:$PATH" "$@" "$CHECK" "$folder" > "$WORK/$name.out" 2>&1 || status=$?
+}
+
+# verdict NAME TITLE WANTED_STATUS PATTERN...: PASS when the exit status of the last check NAME is the wanted one (or WANTED_STATUS is
+# any) and its output
+# has a line for each PATTERN (an extended regular expression). A pattern that begins with ! must not match.
+verdict() {
+  local out="$WORK/$1.out" title="$2" want="$3" pattern bad=()
+  shift 3
+  [ "$want" = any ] || [ "$status" -eq "$want" ] || bad+=("exit status $status, not $want")
+  for pattern in "$@"; do
+    case "$pattern" in
+      '!'*) ! grep -Eq -- "${pattern#!}" "$out" || bad+=("the output has: ${pattern#!}") ;;
+      *) grep -Eq -- "$pattern" "$out" || bad+=("the output does not have: $pattern") ;;
+    esac
+  done
+  if [ "${#bad[@]}" -eq 0 ]; then pass "$title"; else
+    fail "$title" "${bad[@]}" "check.sh printed:" "$(sed 's/^/          | /' "$out")"
+  fi
+}
+
+# --- (f) newest-unstable.sh: the newest by publication date, not by name or by place in the list -------------------------------
+
+f="(f) newest-unstable.sh chooses by published_at: not a draft, not another tag, not the name, not the place in the list"
+if ! command -v jq >/dev/null 2>&1; then skip "$f: jq is not installed"
+else
+  want=unstable-20261223-3428b30
+  got="$("$SKILL/newest-unstable.sh" "$FIX/releases.json" 2> "$WORK/f.err")" || true
+  # What `gh api --paginate` prints: the pages one after the other, as separate arrays.
+  { jq -c '.[0:1]' "$FIX/releases.json"; jq -c '.[1:]' "$FIX/releases.json"; } > "$WORK/pages.json"
+  got_pages="$("$SKILL/newest-unstable.sh" "$WORK/pages.json" 2>> "$WORK/f.err")" || true
+  if [ "$got" = "$want" ] && [ "$got_pages" = "$want" ]; then pass "$f"
+  else fail "$f" "one array: got '$got'; pages one after the other: got '$got_pages'; wanted '$want'" "$(cat "$WORK/f.err")"; fi
+fi
+
+# --- the two binaries ----------------------------------------------------------------------------------------------------------
+
+L4_MAIN="${L4_MAIN:-}" L4_UNSTABLE="${L4_UNSTABLE:-}"
+version_main=""
+if [ -z "$L4_MAIN" ] || [ -z "$L4_UNSTABLE" ] || [ ! -x "$L4_MAIN" ] || [ ! -x "$L4_UNSTABLE" ]; then
+  skip "(a) to (e) and (g) need L4_MAIN and L4_UNSTABLE, the paths of a main release of l4 and of an unstable build (L4_MAIN='${L4_MAIN}', L4_UNSTABLE='${L4_UNSTABLE}')"
+else
+  version_main="$("$L4_MAIN" --version 2>/dev/null)"
+  case "$version_main" in
+    [0-9]*"(main,"*) ;;
+    *) skip "(a) to (e) and (g): L4_MAIN says '$version_main', which is not a main release"; version_main="" ;;
+  esac
+fi
+
+if [ -n "$version_main" ]; then
+  build="${version_main%% *}"; build="${build##*.}"
+  echo "main:     $version_main"
+  echo "unstable: $("$L4_UNSTABLE" --version 2>/dev/null)"
+
+  # (a) a construct that main rejects and unstable reads, target unstable: it passes, and the log says main reads it differently
+  dir="$(tree a unstable unstable-only.l4)"
+  check a "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict a "(a) an encoding that only the unstable release reads passes with target unstable, and says main reads it differently" 0 \
+    'checked with: .*\(unstable\)' 'note  main does not read this encoding \(as its target says\), so it cannot be deployed or used on the website' '^PASSED$'
+  grep -q 'main reads this encoding as the unstable release does' "$WORK/a.out" &&
+    echo "        (main $version_main now reads TYPICALLY on a field: see the head of run-tests.sh)"
+
+  # (b) the same, with one type error: a really broken unstable encoding still fails
+  dir="$(tree b unstable unstable-only-with-error.l4)"
+  check b "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict b "(b) a type error in an encoding with target unstable still fails" 1 \
+    'FAIL  rule.l4: error at rule.l4:[0-9]+' '^FAILED: ' 'checked with: .*\(unstable\)'
+
+  # (c) both binaries read it in the same way: it passes, and the log says the target can name the build
+  dir="$(tree c unstable both-read.l4)"
+  check c "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict c "(c) an encoding that both read alike passes, with a note and not a failure that its target can be l4-ide-build-$build" 0 \
+    "note  main reads this encoding as the unstable release does: its target can be l4-ide-build-$build" '^PASSED$' '!FAIL'
+
+  # (d) the encoding of (a) with the build of the main release as its target: as strict as ever, and it fails on the errors
+  dir="$(tree d "l4-ide-build-$build" unstable-only.l4)"
+  check d "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict d "(d) an encoding with target l4-ide-build-$build that main cannot read fails, on its errors" 1 \
+    'FAIL  rule.l4: error at rule.l4:[0-9]+' '^FAILED: ' '!checked with:' '!target is'
+
+  # (e) target unstable, no L4_UNSTABLE, and L4 is a main release: it says so, and does not run the files
+  dir="$(tree e unstable unstable-only.l4)"
+  check e "$dir" L4="$L4_MAIN"
+  verdict e "(e) target unstable with L4 a main release and no L4_UNSTABLE fails, and says this l4 is a main release" 1 \
+    'FAIL  encoding.json: target is unstable, and this l4 is a main release' '^FAILED: 1 to fix' '!TOTAL'
+
+  # (g) target unstable with no main release at hand: the encoding is checked, and the log says the main check was not made
+  dir="$(tree g unstable both-read.l4)"
+  check g "$dir" L4="$L4_UNSTABLE"
+  verdict g "(g) target unstable without a main release passes, and says that the check against main was not made" 0 \
+    'note  the check against the main release was not made' '^PASSED$' '!FAIL'
+
+  # (o) two declared warnings that main prints too, with the same table: main reads it alike, and nothing says it cannot be deployed
+  dir="$(tree o unstable two-warnings.l4 ',"expected_warnings": {"rule.l4": {"warnings": 2, "why": "two lone language tags, kept for the test"}}')"
+  check o "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict o "(o) declared warnings that main prints too: the note says its target can be l4-ide-build-$build, not that main cannot read it" 0 \
+    "note  main reads this encoding as the unstable release does: its target can be l4-ide-build-$build" '^PASSED$' '!FAIL' '!cannot be deployed'
+
+  # (p) a declared ASSUME warning that only the unstable build gives: main reads it without an error, and the note says only that
+  # its warnings differ. (It needs a main release that does not warn about ASSUME; main 1.7.119 does not.)
+  dir="$(tree p unstable assume.l4 ',"expected_warnings": {"rule.l4": {"warnings": 1, "why": "a stop kept as ASSUME, for the test"}}')"
+  check p "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict p "(p) a declared warning that main does not give: main reads it without an error, and the note does not say it cannot be deployed" 0 \
+    "note  main reads this encoding without an error, but its warnings or assertions differ from the unstable release's" '^PASSED$' '!FAIL' '!cannot be deployed'
+
+  # expected_warnings. two-warnings.l4 has two warnings that every build prints (lint/lone-lang-tag), so the table's warnings
+  # column says 2 with the main release and with the unstable one. Each case runs with target unstable (the unstable build runs the
+  # files, main only compares) and with the main release as the target (main runs them): the same code path, the same answers.
+  why="two lone language tags, kept for the test"
+  for t in unstable "l4-ide-build-$build"; do
+    sfx="$(echo "$t" | sed 's/^l4-ide-build-.*/main/')"
+    run() { # NAME ENTRY_FOR_RULE_L4_OR_EMPTY
+      local extra=""
+      [ -z "$2" ] || extra=",\"expected_warnings\": {\"rule.l4\": $2}"
+      dir="$(tree "$1-$sfx" "$t" two-warnings.l4 "$extra")"
+      check "$1-$sfx" "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+    }
+    # (h) an entry that says what the table counts: no failure, one note in place of the two warning lines
+    run h "{\"warnings\": 2, \"why\": \"$why\"}"
+    verdict "h-$sfx" "(h) expected_warnings equal to the count passes, with one note and no warning line (target $sfx)" 0 \
+      "note  rule.l4: 2 warnings, as expected_warnings says: $why" '^PASSED$' '!FAIL' '!warning at'
+    # (i) an entry one lower than the count fails, and the warnings are shown
+    run i "{\"warnings\": 1, \"why\": \"$why\"}"
+    verdict "i-$sfx" "(i) expected_warnings one lower than the count fails, and the warnings stay (target $sfx)" 1 \
+      'FAIL  rule.l4: 2 warnings, and expected_warnings says 1' 'FAIL  rule.l4: warning at rule.l4:' '^FAILED: 3 to fix' '!as expected_warnings says'
+    # (j) an entry one higher than the count fails too
+    run j "{\"warnings\": 3, \"why\": \"$why\"}"
+    verdict "j-$sfx" "(j) expected_warnings one higher than the count fails, and the warnings stay (target $sfx)" 1 \
+      'FAIL  rule.l4: 2 warnings, and expected_warnings says 3' 'FAIL  rule.l4: warning at rule.l4:' '^FAILED: 3 to fix' '!as expected_warnings says'
+    # (m) no entry: every warning is a failure, as it was
+    run m ""
+    verdict "m-$sfx" "(m) without expected_warnings each warning fails (target $sfx)" 1 \
+      'FAIL  rule.l4: warning at rule.l4:' '^FAILED: 2 to fix' '!expected_warnings'
+    # (l) an entry for a file that is not in the folder
+    dir="$(tree "l-$sfx" "$t" two-warnings.l4 ",\"expected_warnings\": {\"rule.l4\": {\"warnings\": 2, \"why\": \"$why\"}, \"gone.l4\": {\"warnings\": 1, \"why\": \"$why\"}}")"
+    check "l-$sfx" "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+    verdict "l-$sfx" "(l) an entry for a file that is not in the folder fails (target $sfx)" 1 \
+      'FAIL  expected_warnings names gone.l4, which is not a .l4 file of this folder' '^FAILED: 1 to fix'
+    # (n) a matching entry never hides an error: the file has the two warnings and a type error
+    dir="$(tree "n-$sfx" "$t" two-warnings-with-error.l4 ",\"expected_warnings\": {\"rule.l4\": {\"warnings\": 2, \"why\": \"$why\"}}")"
+    check "n-$sfx" "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+    verdict "n-$sfx" "(n) a type error in a file whose two warnings match its entry still fails (target $sfx)" 1 \
+      'FAIL  rule.l4: error at rule.l4:[0-9]+' "note  rule.l4: 2 warnings, as expected_warnings says" '^FAILED: 1 to fix'
+  done
+
+  # (k) a malformed entry fails the record check, whatever else it says
+  k=0
+  for entry in "{\"warnings\": 2}" "{\"warnings\": 0, \"why\": \"$why\"}" "{\"warnings\": \"2\", \"why\": \"$why\"}"; do
+    k=$((k + 1))
+    case "$k" in 1) says='FAIL  encoding.json: expected_warnings.rule.l4 has no why' ;;
+      2) says='FAIL  encoding.json: expected_warnings.rule.l4.warnings is 0, which is less than 1' ;;
+      3) says='FAIL  encoding.json: expected_warnings.rule.l4.warnings must be of type integer, not string' ;; esac
+    dir="$(tree "k$k" unstable two-warnings.l4 ",\"expected_warnings\": {\"rule.l4\": $entry}")"
+    check "k$k" "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+    verdict "k$k" "(k) a malformed expected_warnings entry fails the record check: $entry" 1 "$says"
+  done
+
+  # (q) names are looked up as strings: a.b.l4 and a-b.l4 differ only where one has a dot, and each has its own entry.
+  # The exit status is not asked: the library probe of check.sh reads a.b as the module a, and says that a.b.l4 ships with l4
+  # (a fault of its own, which origin/main has too), so this case looks at what is said about the warnings.
+  dir="$(tree q unstable two-warnings.l4 ",\"expected_warnings\": {\"a.b.l4\": {\"warnings\": 2, \"why\": \"$why\"}, \"a-b.l4\": {\"warnings\": 1, \"why\": \"$why\"}}")"
+  mv "$dir/rule.l4" "$dir/a.b.l4"; cp "$FIX/one-warning.l4" "$dir/a-b.l4"
+  sed 's/"modules": \["rule.l4"\]/"modules": ["a.b.l4", "a-b.l4"]/' "$dir/encoding.json" > "$dir/encoding.json.new" && mv "$dir/encoding.json.new" "$dir/encoding.json"
+  check q "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE"
+  verdict q "(q) two names that differ only where one has a dot each get their own entry" any \
+    "note  a.b.l4: 2 warnings, as expected_warnings says" "note  a-b.l4: 1 warnings, as expected_warnings says" \
+    '!and expected_warnings says' '!FAIL  a-b.l4' '!FAIL  a.b.l4: [0-9]+ warnings' '!FAIL  a.b.l4: warning at'
+fi
+
+echo
+echo "$passed passed, $failed failed, $skipped skipped"
+[ "$failed" -eq 0 ] || exit 1
+[ "$skipped" -eq 0 ] || exit 2
+exit 0
