@@ -3,11 +3,14 @@
 ## About this review (2026-12-22)
 
 The contributor `mfurkanakinci` made this encoding.
-It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and **no Turkish lawyer has read the review**: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
+It was reviewed for Commons on 2026-12-22 with the help of Claude, an AI model, and nobody has reviewed the encoding as a whole, and it is not legal advice: every reading of Turkish law in the fork register and in the changes below is a question for a lawyer, not a ruling.
 The fixes sit on top of the contributor's own commit as separate commits, so that their commit and authorship stay.
 Where the text does not settle a reading, the contributor's reading stays the default and the other reading is recorded in the fork register; the section "Changes made on review" lists each change with its old and new answer.
 The deposited statute text is the contributor's, exactly as fetched; nothing under `../../registers/` was changed.
 New rulings below read "decided by Claude 2026-12-22, pending Meng's review".
+On 2026-12-23 two results were changed after the contributor's comment on pull request #128: how the age is counted (R2, fork F9) and the 55 of Article 28(7) (fork F7).
+That comment cites circulars of the Social Security Institution (SGK) and a regulation: the circulars have not been read for this encoding, so what it says about them is the contributor's statement, cited by the section and page the comment gives.
+The section "Changes made on 2026-12-23" lists the changes.
 
 ## Method
 
@@ -52,7 +55,7 @@ Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and 
 | 28(1)(a) | 6-7 | inert | The list of rights names the old-age pension (`yaşlılık aylığı`), whose conditions are in paragraphs 2 to 10; there is nothing to compute in the line itself. |
 | 28(1)(b) | 8 | out-of-scope | The lump-sum payment (`toptan ödeme`): the deposit says only that it is a right and holds no condition for it, so there is nothing to compute from the deposit. |
 | 28(2), opening words | 9-10 | encoded | "İlk defa bu Kanuna göre sigortalı sayılanlara": the input `first insured under this Law`; for anyone else an answer that rests on paragraph 2, 3 or 6 is "not decided" (R3, R4). TRUE with a first insured date before 2006-05-31, the day the Law was accepted (line 2), is refused as invalid input (R4). |
-| 28(2)(a) | 11-14 | encoded | 58 (woman) or 60 (man) completed, and 9,000 days; 7,200 days for a person insured under Article 4(1)(a). The age is counted from the date of birth on the claim date (R1, R2). |
+| 28(2)(a) | 11-14 | encoded | 58 (woman) or 60 (man) completed, and 9,000 days; 7,200 days for a person insured under Article 4(1)(a). The age is counted from the date of birth on the claim date, by subtraction field by field (R1, R2, F9). |
 | 28(2)(b) | 15-24 | encoded | The seven age bands by the date the days of (a) were completed, and the last sentence that the limits of that date apply. The date is an input; F2 is about which days. |
 | 28(3) | 25-27 | encoded | The age limits of paragraph 2 plus three years, never above 65, with 5,400 days. It changes paragraph 2's limits, so it reaches the people paragraph 2 reaches (R3). Fork F2. |
 | 28(4) | 28-32 | encoded | Two conditions on the person, then 15 years insured and 3,960 days, no age. Kept for a person first insured before this Law, with the reading named (F8). The two conditions: an illness or disability, before first working, of the degree that Article 25(2) counts as invalid; and, for that reason, unable to draw the invalidity pension ("ve bu nedenle malûllük aylığından yararlanamayan", lines 29-30). Article 25 is not deposited, so both are one yes or no input, `pre-entry severe disability`, which the caller gives only if both hold (the contributor's input asked only for the first). |
@@ -62,7 +65,7 @@ Every row marked `encoded` is reached by an `@ref` locator in the L4 files, and 
 | 28(5), closing words | 41-42 | encoded | The age conditions of paragraph 2(a) are not required on these two routes. |
 | 28(5), last sentence | 42-43 | out-of-scope | Control examination under Article 94, which is not deposited; no output depends on it. |
 | 28(6) | 44-46 | encoded | 20 years in underground mining work: the age of paragraph 2 is 50. The text changes the age only, so the days of paragraph 2 are still needed (the contributor's reading, which is kept). It changes paragraph 2's age, so it reaches the people paragraph 2 reaches (R3). |
-| 28(7) | 47-48 | encoded | Age 55 and a finding of premature ageing, with "the other conditions except age". Fork F1: the answer names the reading. Kept for a person first insured before this Law, with the reading named (F8). |
+| 28(7) | 47-48 | encoded | Age 55 completed (the age attained; the credit of paragraph 8 does not lower it, F7) and a finding of premature ageing, with "the other conditions except age". Forks F1 and F7: the answer names the reading. Kept for a person first insured before this Law, with the reading named (F8). |
 | 28(8) | 49-53 | encoded | For the woman with a severely disabled child needing constant care: a quarter of the premium days after entry into force is added to the days and taken off the age limits. Forks F3, F4, F7. |
 | 28(9) | 54-59 | encoded | The written claim after leaving work (4(1)(a)), after declaring whether activity stops (4(1)(b)), or after approval for retirement (4(1)(c)). One yes or no input stands for all three. |
 | 28(10) | 60-63 | encoded | The self-employed insured (4(1)(b)) must owe no premium debt, health premium included, on the date of the written claim. The bar is theirs alone. |
@@ -98,7 +101,7 @@ The figures of Article 28, with the lines that state them.
 | 28(5)(a), loss 50% to 59% | none | 4,320 | 16 | 37-38 |
 | 28(5)(b), loss 40% to 49% | none | 4,680 | 18 | 39-40 |
 | 28(6) | 50, with 20 years in underground work | as 28(2)(a) | | 44-46 |
-| 28(7) | 55, with the finding | F1: 5,400 (default) or as 28(2)(a) | | 47-48 |
+| 28(7) | 55 completed (the age attained, which the credit of 28(8) does not lower: F7), with the finding | F1: 5,400 (default) or as 28(2)(a) | | 47-48 |
 
 The age limits of Article 28(2)(b), lines 16-22: from 1/1/2036 to 31/12/2037, 59 (woman) and 61 (man); to 31/12/2039, 60 and 62; to 31/12/2041, 61 and 63; to 31/12/2043, 62 and 64; to 31/12/2045, 63 and 65; to 31/12/2047, 64 and 65; from 1/1/2048, 65 for both.
 Before 1/1/2036 the limits are 58 and 60 (line 11).
@@ -110,7 +113,7 @@ A checker read it on 2026-12-22, in several runs between 14:50Z and 14:54Z; the 
 The page is not the deposit.
 Nothing from it was added to `../../registers/source-bundle/`, no `src:` locator points to it and the coverage table does not count it; it is cited here by its address and the date it was read.
 The Turkish below is the checker's copy of what the page prints, with the page's line breaks collapsed to single spaces.
-Nobody on this review has compared it with the Official Gazette, and no Turkish lawyer has read this section.
+Nobody has compared it with the Official Gazette, and nobody has reviewed this section as a whole.
 
 ### (a) Article 28 and Temporary Article 95, as deposited
 
@@ -198,12 +201,14 @@ Not run: persons under the other provisions of part (c), and other facts than th
 ## Fork register
 
 Each fork lists the reading taken (the default), the other reading, and the words that license each.
-Every fork is named in the description of the input it concerns (`tr-5510-seat.l4`), and F1, F2 and F8 are named in the answer too, where the two readings give a different verdict.
+Every fork is named in the description of the input it concerns (`tr-5510-seat.l4`), and F1, F2, F7 (for the 55 of paragraph 7), F8 and F9 are named in the answer too, where the two readings give a different verdict.
 
 **F1 — Article 28(7): which are "the other conditions" (the answer names the reading).**
 Text: "55 yaşını dolduran ve erken yaşlanmış olduğu tespit edilen sigortalılar, yaş dışındaki diğer şartları taşımaları halinde yaşlılık aylığından yararlanırlar" (lines 47-48): those who have completed 55 and are found prematurely aged benefit if they meet the other conditions except age.
 Reading A (the contributor's, the default): the other condition is 5,400 days.
 It rests on SGK Circular 2018/38, as the contributor cites it; the circular is not in the deposit and no deposited text sets the figure.
+The contributor's comment on pull request #128 answers this fork: the circular restates Article 28(7) as three conditions, a finding of premature ageing, completion of age 55 and at least 5,400 days (Part 2, Chapter 3, section 2.2.1.4; the comment gives the pages of four copies), and SGK's public guidance says the same; the comment adds that a 2021 article (Çalışma ve Toplum 2021/3, pp. 1800-1801) reports 5,400 days as the majority view and cites two authors for 7,200 or 9,000.
+The comment keeps 5,400 as the default and the other reading as a minority view, and so does the encoding.
 The nearest deposited figure is the 5,400 days of Article 28(3) (lines 26-27), the lowest day count in paragraphs 2 and 3.
 Reading B: "yaş dışındaki diğer şartları" means every condition of paragraph 2 other than age, so the days of Article 28(2)(a): 7,200 under Article 4(1)(a), 9,000 for the others (lines 11-14).
 That is how the neighbouring paragraphs change an age and leave the rest: paragraph 6 changes only the age of paragraph 2 to 50 (lines 45-46), and paragraph 5 lifts only "the age conditions of paragraph 2(a)" (lines 41-42).
@@ -227,7 +232,8 @@ The limit on the other reading is not checked against the order of the two dates
 Text: the added periods "emeklilik yaş hadlerinden de indirilir" are taken off the age limits (lines 52-53); the article gives no conversion from days to years.
 Reading A (the contributor's, the default): 360 days a year, 30 days a month; 1,500 credited days are 4 years and 2 months.
 Reading B: 365 days a year (or calendar years): 1,500 days are about 4.11 years, against 4.17 years on A, so the age limit is about 20 days later.
-The age is now counted on the same convention (R2).
+The age is now counted on the same convention (R2, F9).
+The contributor's comment on pull request #128 says that SGK Circular 2018/38, section 3.2.3, confirms the 360-day year (1,000 care days give a credit of 250 days, stated as 8 months and 10 days).
 
 **F4 — Article 28(8): which days are counted (the description names the reading).**
 Text: "bu Kanunun yürürlüğe girdiği tarihten sonra geçen prim ödeme gün sayılarının dörtte biri" (lines 51-52): a quarter of the premium days that passed after this Law came into force.
@@ -248,11 +254,20 @@ Reading A (the contributor's, the default): the cut-off is exact.
 Reading B: no date test; the caller's answer about the four earlier provisions and their other conditions decides, because those provisions are what the article names (lines 71-74).
 The earlier provisions are not deposited, so neither reading can be checked here.
 
-**F7 — Article 28(8): the credit comes off every age limit (recorded, not changed).**
-Text: "emeklilik yaş hadlerinden de indirilir" (line 53): the plural, "the retirement age limits".
-Reading A (the contributor's, the default): off every limit the encoding tests, including the 50 of paragraph 6, the 55 of paragraph 7 and the limits of paragraph 3.
-Reading B: only the limits of paragraph 2 and, through it, paragraph 3.
-They differ for a miner or a person certified prematurely aged who is also a woman with the child.
+**F7 — Article 28(8): which age limits the credit comes off (the answer names the reading for the 55 of paragraph 7).**
+Text: "emeklilik yaş hadlerinden de indirilir" (line 53): the plural, "the retirement age limits"; Article 28(7) gives the pension to those "55 yaşını dolduran" (who have completed 55) and found prematurely aged (lines 47-48).
+Part 1, the limits of paragraphs 2, 3 and 6 (recorded, not changed).
+Reading A (the contributor's, the default): the credit comes off the limits of paragraphs 2 and 3 and the 50 of paragraph 6.
+Reading B: it comes off the limits of paragraph 2 and, through it, paragraph 3 only.
+They differ for a miner who is also a woman with the child.
+Part 2, the 55 of paragraph 7 (changed 2026-12-23).
+Reading A (the contributor's, the default): the 55 is the age the person has attained on the claim date, counted from the date of birth (F9), and the credit does not lower it.
+The contributor's comment on pull request #128 gives the reason: Article 8(1) of the Regulation on the Determination of Invalidity and Loss of Work Capacity (Official Gazette 28/9/2021, No. 31612; the comment links its page on the Ministry's site) makes completion of 55 a condition of the finding itself.
+A few words of that article were read on the Ministry's page on 2026-12-23: it applies the finding to insured persons who have completed 55 ("55 yaşını dolduran sigortalılardan"); the Regulation is not deposited, and the comment says that it found no source that addresses a credit combined with the 55.
+Reading B (the encoding's until 2026-12-23): the 55 is one of the "emeklilik yaş hadleri", so the credit lowers it, and a woman of 54 with 5,400 days, 1,440 of them care days (a credit of 360 days, one year), is eligible under paragraph 7 if the certificate input is TRUE.
+They differ only for a woman with the credit who is certified prematurely aged and has not completed 55, with the other conditions of paragraph 7 met on the credit reading.
+For her the answer is the constructor `the answer depends on a reading that the text does not settle`: the reading applied (the 55 on the attained age), what it rests on, its answer, the other reading and its answer (the F1 constructor of paragraph 7).
+Elsewhere the answer is the one it was: a man, a woman without the credit, a woman who has completed 55 and a person without the finding are answered as before.
 
 **F8 — Article 28(4), (5) and (7): do they reach a person first insured before this Law (the answer names the reading).**
 Text: paragraph 2 opens "İlk defa bu Kanuna göre sigortalı sayılanlara" (lines 9-10): to those first treated as insured under this Law.
@@ -268,10 +283,32 @@ For a person first insured under this Law the answer is the contributor's, uncha
 For paragraph 7 the answer for a person first insured before this Law says that the other conditions hold "on every reading of them" only with the days of Article 28(2)(a) or more; with 5,400 days and fewer, at the age limit of Article 28(3) or above too, it is the F1 text (the other conditions read as 5,400 days, and on the other reading the days of paragraph 2(a) are needed), because Article 28(3), which makes the two readings of F1 agree for a person first insured under this Law, is "not decided" for a person first insured before it.
 Paragraphs 3 and 6 are not part of this fork: their words change the age limit of paragraph 2 (lines 25-27 and 45-46), so they reach the people paragraph 2 reaches, and for others the answer is "not decided" (R3); that too is a reading, and the one the words support most closely.
 
+**F9 — Article 28(2)(a): how the age is counted (the answer names the reading).**
+Text: "yaşını doldurmuş olmaları" (has completed the age, line 11); the Law does not say how an age is counted in months and days.
+Reading A (the contributor's, the default): the date of birth is subtracted from the claim date field by field and a month of 30 days is borrowed when a field is short; the result in years, months and days is taken in months of 30 days and years of 360 days.
+The contributor's comment on pull request #128 says that SGK Circular 2018/38, section 3.1, Example 1, counts so (the comment links the circular's pages): born 25 June 1951, claim date 19 March 2009, 57 years, 8 months and 24 days.
+The circular has not been read for this encoding; the arithmetic of that example is right.
+Reading B (the encoding's until 2026-12-23): the completed calendar months since the date of birth, times 30, plus the real days since the last completed month (at most 29): the example gives 22 days, because February 2009 has 28.
+They differ by a few days whenever the month borrowed does not have 30 days, and for a person born on 29 February: by the subtraction she is 58 on 1 March 2038 (born 1980-02-29) and, on B, on 28 February.
+The answers differ only for a person on the edge: the woman born 1977-06-25 who claims on 2035-03-19 with 7,200 days, 384 of them care days (a credit of 96 days, 3 months and 6 days), is exactly at her limit of 57 years, 8 months and 24 days on A and 2 days short on B.
+For her the answer is the constructor `the answer depends on a reading that the text does not settle`: the reading applied, what it rests on, its answer (eligible under Article 28(2)), the other reading and its answer (not yet eligible, with the limits 58, 7,200 and 61).
+Elsewhere the answer is the one it was.
+A difference of 30 days (born on the 1st, claim date the 31st) is counted as 29 on A, so that no age is complete before its birthday (assumed, not ruled: the circular's way for that case is not known).
+The same comment adds that the next page of the circular exempts from refusal a claimant who completes the age within one month of the claim; no deposited text says so and the encoding does not encode it.
+
 ## Decisions made on review
 
 - **R1 — the age is measured on the claim date** (the input `pension claim date`, which the seat already asked for), not on today's date and not on the date the days were completed. The text says "yaşını doldurmuş olmaları" (has completed the age, line 11) and does not say when. Decided by Claude 2026-12-22, pending Meng's review.
-- **R2 — the age is counted in 30-day months and a 360-day year.** Completed calendar months since the date of birth, times 30, plus the days since the last completed month (at most 29), over 360; the credit comes off in the same unit (F3). So a person is exactly 58 on the 58th birthday and the day before is short of it. A person born on 29 February reaches an age on 28 February of a year that has no 29 February (measured 2026-12-22: born 1980-02-29, 57.997 years on 2038-02-27 and exactly 58 on 2038-02-28); no deposited text says so. Decided by Claude 2026-12-22, pending Meng's review.
+- **R2 — the age is counted in 30-day months and a 360-day year, by subtracting the date of birth from the claim date field by field.**
+  The days of the date of birth are taken from those of the claim date, then the months, then the years, and a month of 30 days is borrowed when a field is short; the credit comes off in the same unit (F3).
+  So a person is exactly 58 on the 58th birthday and the day before is short of it.
+  A difference of 30 days (born on the 1st, claim date the 31st) is counted as 29, so that no age is complete before its birthday (assumed, not ruled).
+  A person born on 29 February reaches an age on 1 March of a year that has no 29 February (born 1980-02-29: 57 years, 11 months and 29 days on 2038-02-28, 58 years and 2 days on 2038-03-01); on the other reading (F9) it is 28 February.
+  No deposited text says so.
+  Until 2026-12-23 R2 counted the real days after the last completed month; the contributor's comment on pull request #128 says that SGK Circular 2018/38, section 3.1, Example 1, subtracts field by field with a month of 30 days, and that this also confirms R1.
+  The circular has not been read for this encoding.
+  The way of counting stayed a reading the text does not settle and is fork F9.
+  Decided by Claude 2026-12-22, changed 2026-12-23, pending Meng's review.
 - **R3 — for a person not first insured under this Law, an answer that rests on paragraph 2, 3 or 6 is "not decided"; a grant under paragraph 4, 5 or 7 stays, with the reading named (F8).** Paragraph 2 opens "İlk defa bu Kanuna göre sigortalı sayılanlara" (lines 9-10), and paragraphs 3 and 6 work by changing its age limit, so they reach the people it reaches. The deposit does not say what governs anyone else, so for them the seat gives neither a refusal nor a grant on paragraph 2, 3 or 6, and says that it is not decided. Paragraphs 4 and 5 state their own conditions and paragraph 7 states its own by reference to those of paragraph 2 or 3 (F8); none mentions first insurance, so the contributor's grants stay and the answer says what that reading rests on and gives the other reading (F8). The seat's own invalid-input checks, the invalid-input check of the Article 28 assessment and the procedural bars of paragraphs 9 and 10 apply to everyone, so a loss of 150% is invalid input whoever the person is. A miner who is also certified prematurely aged has paragraph 6's answer in the rules, which comes first; for a person not first insured under this Law the wrapper gives paragraph 7's grant, which paragraph 7 gives on the contributor's reading. Decided by Claude 2026-12-22, pending Meng's review.
 - **R4 — the seat asks whether the person was first insured under this Law; it does not work it out from the date of first insurance.** The date from which this Law applies is not in the deposit (the only 2008 in it is in three amendment notes, lines 9, 49 and 54). The deposit does give the day the Law was accepted, 2006-05-31 (line 2), and nobody can have been first insured under a Law before it was accepted: TRUE with an earlier first insured date is refused as invalid input, and from that day on the caller's answer is taken as it is. That is a lower bound, not the date from which the Law applies, so the seat still accepts a TRUE with a date between the acceptance and that date. Decided by Claude 2026-12-22, pending Meng's review.
 - **R5 — the answers of F1 and F2 name the readings only where they differ.** A constructor that announced a fork where both readings give "eligible" would tell the person something that is not so. Decided by Claude 2026-12-22, pending Meng's review.
@@ -445,6 +482,27 @@ Each entry gives the subject of its commit.
    They record how the encoding answers: "not decided" where only the temporary article's own condition could give a grant, and the grant of paragraph 4 or 5 with the reading named where the facts also meet that paragraph.
    The counts in the section "Checks" and in `encoding.json` are those of the tree after this commit: 186 assertions, 21 and 165.
 
+### Changes made on 2026-12-23, after the contributor's comment on pull request #128
+
+32. *The age is counted by subtracting the date of birth from the claim date field by field, with a month of 30 days (R2, fork F9).*
+   Commit subject: `tr/social-security-5510-2006: count the age by subtracting the date of birth field by field with a month of 30 days, as the contributor says SGK Circular 2018/38 does, and name the other reading where the verdict differs (fork F9)`.
+   Old: the age was the completed calendar months times 30 plus the real days after the last completed month; born 1951-06-25 with a claim date of 2009-03-19 it was 20,782 days of 360 (22 days after the last month, February 2009 having 28), and a woman born 1977-06-25 who claims on 2035-03-19 with 7,200 days, 384 of them care days, was "not yet eligible" (limits 58, 7,200 and 61).
+   New: 20,784 days of 360 (57 years, 8 months, 24 days) for the first, and for the woman the constructor `the answer depends on a reading that the text does not settle`: the reading applied (the subtraction), what it rests on, its answer (eligible under Article 28(2), 58 and 7,200), the other reading (the real days) and its answer (not yet eligible).
+   The constructor is used only where the two readings differ in whether the pension is granted (R5); a person on a birthday, or a person for whom the two ages fall on the same side of every limit, is answered as before.
+   Contributor's tests: none edited.
+   One test of the encoding's own, which asserted 30 days for 31 January to 28 February on the function that is now the subtraction, now names the function of the other reading, which gives the same value.
+   Tests: sixteen assertions in `tr-5510-tests-review.l4`; seven of them failed on the code before the change (the age function on the 1951 example, on 31 January to 28 February and on 31 January to 1 March; the woman's claim dates of 19 and 20 March 2035; one claim date in a month borrowed from a month of 31 days; and the 29 February birth), and the others are guards.
+   The age function agreed with a reference model on 120 random pairs of dates on all three builds, and a model of it reached each of the ages 50, 55, 58, 60, 61 and 65 on the birthday and not before, for 144,000 pairs of a date of birth and a claim date within three days of that birthday (a person born on 29 February: 1 March in a year without one).
+   The inputs of the exported function are unchanged.
+
+33. *The 55 of Article 28(7) is the attained age, and the answer names the reading where the credit would lower it (fork F7).*
+   Commit subject: `tr/social-security-5510-2006: require the 55 of Article 28(7) on the attained age, and name the other reading, on which the credit of Article 28(8) lowers it, where the verdict differs (fork F7)`.
+   Old: a woman of 54 with 5,400 days, 1,440 of them care days (a credit of 360 days), certified prematurely aged, was "eligible under Article 28(7)" in the F1 constructor, because the credit was added to the age before the comparison with 55.
+   New: the constructor `the answer depends on a reading that the text does not settle`, with the reading applied (the 55 on the attained age: not yet eligible under Article 28, limits 58, 7,200 and 61), what it rests on (Article 8(1) of the Regulation, as the contributor says), the other reading and its answer (the F1 constructor).
+   A woman who has completed 55, a man, a woman without the credit and a person without the finding are answered as before; the credit still lowers the other limits, including the 50 of paragraph 6.
+   Tests: six assertions in `tr-5510-tests-review.l4`; two failed on the code before the change (the woman of 54 and the woman one day short of 55), and four are guards.
+   The inputs of the exported function are unchanged.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `reduced 5400-day completion date` says so, and the seat does not check it.
@@ -455,9 +513,9 @@ Each entry gives the subject of its commit.
 ## Checks
 
 - **What was run.** `l4 run` on every module with three builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`), the unstable prerelease of 2026-12-18 (prints `dev`) and an unmerged build of the next unstable (prints `dev`); then `check.sh` with the unstable build and with the merged build, each against `main` 1.7.119.
-- **Result.** 5 modules; 0 errors; 186 assertions satisfied (21 in `tr-5510-tests.l4`, 165 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-22, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions.
-- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 165 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-22).
-- **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 9 locators, 0 problems (59, 4, 4 in the contributor's commit: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
+- **Result.** 5 modules; 0 errors; 207 assertions satisfied (21 in `tr-5510-tests.l4`, 186 in `tr-5510-tests-review.l4`), 0 failed, 0 refused; every main column `same`; `check.sh` exit 0 with both builds (2026-12-23, `L4_MAIN` set, nothing downloaded). The contributor's commit had 4 modules and 21 assertions, and the tree after the first review had 186.
+- **Answers.** With every `#ASSERT` of both test files run as an `#EVAL` of its left side, the 186 answers of `tr-5510-tests-review.l4` and the 21 of `tr-5510-tests.l4` are identical on all three builds (compared 2026-12-23).
+- **Source references.** `srcrefs.py check --strict ../../registers/source-bundle/tr-5510-tr.txt *.l4`: 65 `src:` lines, 8 runs, 10 locators, 0 problems (2026-12-23; 59, 4, 4 in the contributor's commit: the added lines quote lines 9-10, 11 and 2 again, and lines 1 and 6 of the Law No. 7438 file).
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
 ## Open questions
@@ -494,7 +552,12 @@ For a Turkish social-security lawyer, in rough order of weight.
    - **The other three figures.**
      Items (c) to (e) of the same paragraph do the same, by the checker's account, for the 3,960-, 4,320- and 4,680-day periods of Article 28(4) and (5); the checker did not quote them, and the encoding gives no notice and applies none of them for those routes.
    Only item (b) of the seventh paragraph is quoted here; the other paragraphs and items of Temporary Article 6 are not quoted, and what stays held is in question 1.
-5. **The 29 February birth and the 30-day month (R2).** No deposited text says how a person born on 29 February reaches an age, or how many days a month has when a credit is taken off an age.
+5a. **The other points of the contributor's comment on pull request #128, not taken up here.**
+   The comment also says: that the circular supports the default of F2 for Article 4(1)(a) entrants and leaves it open for 4(1)(b) and (c), and that the name of the input `reduced 5400-day completion date` should not fix the number of days; that the description of the care-days input should not suggest that the need for care must continue on the claim date (F4); a table of what paragraphs 4, 5 and 7 give each category of person first insured before October 2008 (F8), with three of the encoding's answers that it says are wrong in both directions, for which it suggests "not decided" until they are encoded; a certified band in place of a percentage for the work-capacity loss (question 8); and, for Temporary Article 95, that a Law No. 5434 participant who petitioned on 1 March 2023 and was released from service on 16 March 2023 should be tested on the date of release, and that the input should ask for the legally effective start of insurance.
+   For the F8 table the encoding gives, on 2026-12-23, the answers that the comment lists as current (a 4(1)(a) entrant of 1 October 2008 with 17 years and 3,700 days and a qualifying disability before entry: "not yet eligible"; the same with a work-capacity loss of 55%: "not yet eligible"; a Law No. 5434 participant with a loss of 55%, 17 years and 4,320 days: the grant of paragraph 5(a) that may not reach a person first insured before this Law); whether the rules the comment gives for them are right has not been checked against Temporary Articles 4, 6 and 10 and the circulars.
+   For Temporary Article 95 the encoding answers "ineligible" for a claim date of 2023-03-01 (the petition) and "eligible" for 2023-03-16 (the release), so the date entered decides; the seat does not ask for the date of release.
+   None of these was changed.
+5. **The 29 February birth and the 30-day month (R2, F9).** No deposited text says how a person born on 29 February reaches an age, how an age is counted in months and days, or how many days a month has when a credit is taken off an age; the circular that the contributor cites for the subtraction has not been read for this encoding.
 6. **Article 28(9) as one input.** The three kinds of insured person have three different steps (leaving work, a declaration, an approval); the encoding takes one yes or no for all of them.
 7. **The name of the credit input.** `qualifying post-2008 care-period premium days` carries the contributor's "2008"; the deposit says "after this Law came into force" and gives no year.
 8. **A work-capacity loss that is not a whole percentage.** Article 28(5) names "% 50 ilâ %59" and "% 40 ilâ %49" (lines 37 and 39), and the encoding takes any number: a loss of 59.5% or 49.5% is on neither route and is answered "not yet eligible" with no notice (measured 2026-12-22 on main 1.7.119: 59.5 and 49.5 refused, 59, 50 and 49 granted). The words give whole percentages, so the question is whether a finding can be anything else.
