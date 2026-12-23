@@ -1,0 +1,112 @@
+# Closes a pull request that touches what an encoding must leave alone, with a
+# comment that says what to take out and suggests filing an issue instead.
+#
+#   - An encoding changes only subjects/ and NOTICE. A pull request that leaves
+#     subjects/ alone is not an encoding, and is fine from anyone who can write
+#     to this repository.
+#   - subjects/ holds no scripts (the same list as in .githooks/pre-commit).
+#   - A deposited text, and an encoding that is already here, stay as they are.
+#     A new one goes beside them.
+#
+# A maintainer overrules the check by reopening the pull request; it is then
+# left alone.
+#
+# pull_request_target gives this job a token that can close pull requests from
+# forks. So it only reads the list of files, and never checks out or runs
+# anything from the pull request. Keep it that way.
+
+name: encoding-pr
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: encoding-pr-${{ github.event.number }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check which files it touches
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.number }}
+        run: |
+          api="repos/$REPO"
+
+          # A failed request stops the job and leaves the pull request open.
+          can_write() {
+            local role
+            role=$(gh api "$api/collaborators/$1/permission" --jq .permission) || exit 1
+            [ "$role" = admin ] || [ "$role" = write ]
+          }
+
+          info=$(gh api "$api/pulls/$PR" --jq '[.state, .user.login, .changed_files] | @tsv')
+          IFS=$'\t' read -r state author count <<< "$info"
+          [ "$state" = open ] || exit 0
+
+          reopened=$(gh api --paginate "$api/issues/$PR/events?per_page=100" \
+            --jq '.[] | select(.event == "reopened") | .actor.login')
+          for who in $(sort -u <<< "$reopened"); do
+            if can_write "$who"; then echo "Reopened by a maintainer, so left alone."; exit 0; fi
+          done
+
+          if [ "$count" -gt 3000 ]; then
+            echo "::error::GitHub lists only the first 3,000 files of a pull request, and this one has $count. Check it by hand."
+            exit 1
+          fi
+          files=$(gh api --paginate "$api/pulls/$PR/files?per_page=100" \
+            --jq '.[] | [.status, .filename, .previous_filename // .filename] | @tsv')
+
+          # Prints "<kind><tab><path>" for each file that should not be touched.
+          found=$(awk -F'\t' '
+            $1 == "copied" { $3 = $2 }
+            $2 ~ /^subjects\// || $3 ~ /^subjects\// { print "encoding\t" }
+            $2 !~ /^subjects\// && $2 != "NOTICE" { print "outside\t" $2 }
+            $3 != $2 && $3 !~ /^subjects\// && $3 != "NOTICE" { print "outside\t" $3 }
+            $1 != "removed" && $2 ~ /^subjects\// &&
+              tolower($2) ~ /\.(sh|bash|zsh|py|js|mjs|cjs|ts|rb|pl|ps1|bat|cmd|awk)$/ { print "script\t" $2 }
+            $1 != "added" && $1 != "copied" &&
+              $3 ~ /\/registers\/source-bundle\// && $3 !~ /\.(json|md)$/ { print "existing\t" $3 }
+            ($1 == "removed" || $1 == "renamed") &&
+              $3 ~ /\/encodings\/[^\/]+\/encoding\.json$/ { print "existing\t" $3 }
+          ' <<< "$files")
+
+          if ! grep -q '^encoding' <<< "$found" && can_write "$author"; then
+            echo "Not an encoding, and from someone who can write here."; exit 0
+          fi
+
+          section() { # kind, heading
+            local list
+            list=$(sed -n "s/^$1	//p" <<< "$found" | tr '`' "'" | sort -u)
+            [ -n "$list" ] || return 0
+            printf '\n**%s**\n\n```\n' "$2"
+            sed -n 1,20p <<< "$list"
+            printf '```\n'
+            [ "$(wc -l <<< "$list")" -le 20 ] || echo "and $(($(wc -l <<< "$list") - 20)) more."
+          }
+          problems=$(
+            section outside "Files outside \`subjects/\` (only \`NOTICE\` may change with an encoding)"
+            section script "Scripts in \`subjects/\`, which holds none"
+            section existing "Deposited texts or encodings that were already here (a new one goes beside them)"
+          )
+          if [ -z "$problems" ]; then echo "Touches only what an encoding may touch."; exit 0; fi
+
+          site="https://github.com/$REPO"
+          comment="Thank you for this pull request. It was closed automatically, because it touches files that an encoding must leave alone.
+          $problems
+
+          **To send your encoding,** take these changes out and open a new pull request. The [encoding guide]($site/blob/main/ENCODING-GUIDE.md#contributing-from-outside-legalese-fork-and-pull-request) says what goes in it.
+
+          **If you think one of these files should change,** please [file an issue]($site/issues/new) that says what and why."
+
+          gh api "$api/issues/$PR/comments" -f body="$comment" --silent
+          gh api -X PATCH "$api/pulls/$PR" -f state=closed --silent
+          echo "Closed, with a comment."

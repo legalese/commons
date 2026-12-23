@@ -392,6 +392,10 @@ gh pr create --repo legalese/commons --base main \
 If you are adding a new subject, also add a row for it to the table in [`subjects/README.md`](subjects/README.md) and its attribution to [`NOTICE`](NOTICE), in the same commit.
 In the pull request, say which `l4` build you checked with (`l4 --version` prints it) and what you did not cover.
 
+**Change only `subjects/` and `NOTICE`.**
+A pull request is closed automatically if it also changes other files, adds a script to `subjects/`, or changes a deposited text or removes an encoding that is already here.
+If you think one of those should change, [file an issue](https://github.com/legalese/commons/issues/new) instead.
+
 **Check the source's licence before you send its text.**
 A pull request is public as soon as you open it.
 Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.

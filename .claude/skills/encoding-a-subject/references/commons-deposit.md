@@ -24,7 +24,7 @@ For a `NOTES.md` and an `encoding.json` laid out as the guide asks, read `subjec
 
 `NOTES.md` carries the output of [`check.sh`](../check.sh).
 Put the same result in the `checks` field of `encoding.json`, and the release you checked with, such as `l4-ide-build-121`, in its `target` field.
-Nothing in Commons re-runs your tests after you push, so those numbers are a record of one run.
+A pull request runs `check.sh` again on each encoding it changes. Nothing re-runs your tests after a push to `main`, so those numbers are a record of one run.
 
 ## The commands
 
@@ -50,6 +50,7 @@ git -C <commons> push origin main
 ```
 
 Everyone else is welcome through a fork and a pull request.
+Change only `subjects/` and `NOTICE` in it, or it is closed automatically; for anything else, file an issue.
 Keep `.claude` in the sparse checkout: this skill lives there.
 
 ```bash
