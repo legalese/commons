@@ -465,6 +465,19 @@ The contributor also advised on three readings in the same comment; entries 3 to
 7. *Part-time workers (open work, not built).*
    The contributor pointed out in their comment on pull request #119, 2026-12-22, that Article 8 of the overtime regulation (*Fazla Çalışma Yönetmeliği*, not deposited) separately bars the hours between a contract shorter than 45 and 45 (*fazla sürelerle çalışma*) for part-time workers, and the encoding has no input for part-time work.
 
+**Their reply on pull request #172 (2026-12-22).**
+They agree with the revised defaults of F5 and F7 and with keeping the default of F8, and call the wording suggestions below non-blocking.
+Open question 4 (F7, completed years of service): they say the provision is Article 9, first paragraph, of the Annual Paid Leave Regulation (Official Gazette of 3 March 2004, No. 25391; https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5451&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5), read with Article 54(3) and (4) of Law No. 4857: the length of leave is fixed by the length of service on the date the entitlement arose.
+They say that neither text tells the reader in terms to round down, that the completed-year calculation follows from the annual accrual cycle and the date on which the length is fixed, that Article 54 has five paragraphs in the official text, and that the sentence beginning "Şu kadar ki" belongs to the first.
+We have not read these texts in the official text.
+F5 (overtime worked without consent, open question 2): HGK 30 October 2013, E. 2013/208, K. 2013/1502 (https://mevzuat.adalet.gov.tr/ictihat/77594600).
+They say it states that overtime pay is due where a worker was made to work beyond the limits of Articles 41 and following, but that the case was mainly about evidence (electronic entry and exit records) and did not decide a dispute about consent under Article 41(7), so it supports F5 through its general statement.
+They add the 9th Civil Chamber, 25 February 2020, E. 2016/14314, K. 2020/2998 (https://mevzuat.adalet.gov.tr/ictihat/579531900) on the annual 270-hour limit, Article 102(c) of Law No. 4857, which lists failure to obtain consent as employer misconduct subject to an administrative fine and contains no provision that ends the wage entitlement, and Article 9 of the Overtime Regulation (https://mevzuat.adalet.gov.tr/mevzuat/113435), which requires written consent and allows its withdrawal on 30 days' written notice.
+F8 (employer representatives and bad-faith termination, open question 5): 9th Civil Chamber, 17 April 2017, E. 2017/4155, K. 2017/6723 (https://mevzuat.adalet.gov.tr/ictihat/326584600).
+They say its section E, paragraph 2, lists being an employer representative among the situations in which a worker outside job security can claim the bad-faith indemnity if the dismissal is found to be in bad faith; the claimant was a workshop supervisor and the Chamber reversed because the lower court had not first established whether the claimant had job security; it did not discuss the reference to Article 18(1) in Article 17(6).
+They take the question to be whether the representative actually falls within the exclusion of Article 18(5), a managerial title alone being insufficient, and would leave a separate input for that to a later change.
+We changed: the comment above the comparison of the two counts in `tr-4857-rules.l4`, in the words they suggest, and the description of `tenure years`, which now says that someone who enters 5.5 describes their present position during the sixth year while the entitlement arose at five completed years; no answer, input or default changed.
+
 ## Limits
 
 - **The annual-cap flag and the hours between a contract shorter than 45 and 45.** The flag `within 270-hour annual cap` only compares the annual total that the user enters with 270, and does not decide whether the hours between a contract shorter than 45 and 45 count towards it.
