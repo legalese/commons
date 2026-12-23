@@ -244,6 +244,7 @@ Each is checked against the deposit lines named.
   The deposited paragraph requires consent and does not make pay depend on it.
   The contributor advised this in their comment on pull request #119, 2026-12-22, citing Article 102(c) of the Law (not deposited) and a decision of the General Assembly of Civil Chambers of the Court of Cassation (30.10.2013, K. 2013/1502, no E. number given); decisions not read by us.
   Two searches of public sources did not find the decision.
+  Their reply on pull request #172 gives the E. number, E. 2013/208, and the official text (https://mevzuat.adalet.gov.tr/ictihat/77594600), which we have not read.
   Article 102(c), read through a summarising tool on the official page, names not paying the Art. 41 overtime wage and not obtaining the worker's consent as alternative conducts, each fined per affected worker, and does not say whether the fines stack.
 - **Other reading:** pay is lost, or not owed, for hours worked without consent.
   No deposited paragraph supports it and no source for it is known; it is recorded because the text says only that consent must be obtained and is silent on pay.
@@ -282,6 +283,7 @@ Each is checked against the deposit lines named.
   The contributor advised this in their comment on pull request #119, 2026-12-22, citing Article 54 of the Law and Article 9 of the Annual Paid Leave Regulation (*Yıllık Ücretli İzin Yönetmeliği*); neither is deposited.
   The deposited tiers, with "beş yıl dahil" (five years included) in the 14-day tier, are consistent with this reading and do not require it.
   What we have read: Article 9 of the regulation on a secondary copy, through a summarising tool, which gives the length of leave by the service period on the date the worker earns the right (*"iznini hak ettiği tarihteki hizmet süresi"*), and Article 54 of the Law through a summarising tool on the official page; we have read neither in the official text, and question 4 under "Before trusting this encoding" asks which paragraph settles the point.
+  Their reply on pull request #172 answers question 4: Article 9, first paragraph, of the regulation, read with Article 54(3) and (4) of the Law; we have not read these in the official text.
 - **Other reading:** a part-year always counts, so that more than 5 and under 6 years is "more than five years" (20 days), and a part-month always counts, so that 36 months and 10 days is "more than three years" (8 weeks).
   What licenses it: the words "fazla" (more than) and "az" (less than) in the text above.
 - **What the encoding does:**
@@ -316,6 +318,7 @@ Each is checked against the deposit lines named.
   `tr-4857-tests-review.l4` pins the default with the Article 18 answer for the excluded representative and the employer-seat figure.
 - **The contributor's advice:** in their comment on pull request #119, 2026-12-22, they advised that the default is supported by a decision of the 9th Civil Chamber of the Court of Cassation (E. 2017/4155, K. 2017/6723) on the bad-faith indemnity for employer representatives outside job security; decision not read by us.
   A search of public sources did not find it.
+  Their reply on pull request #172 gives the official text (https://mevzuat.adalet.gov.tr/ictihat/326584600), which we have not read.
   Nothing in the encoding changed for this: the default was already this reading, and the answer still does not name its reading.
 - **Not known:** which reading Turkish courts take; neither the deposit nor this review says, and we have not read the decision the contributor cites.
 
@@ -462,11 +465,13 @@ The contributor also advised on three readings in the same comment; entries 3 to
    Only the register changed: it records the source, and question 5 under "Before trusting this encoding" asks where the decision can be read; no answer, input or test changed.
 6. *Daily hours of night work (open work, not built).*
    The contributor pointed out in their comment on pull request #119, 2026-12-22, that both weekly readings of Art. 41(6) leave out a daily limit: under Art. 69(3) and case law of the Court of Cassation, neither deposited and the case law not read by us, night work above 7.5 hours a day is overtime even where the week stays at or under 45 hours, and the encoding takes no daily hours as input.
+   Their reply on pull request #172 adds that the 9th Civil Chamber decision of 25 February 2020 (E. 2016/14314, K. 2020/2998) bears on this too, because they say it treats night work beyond 7.5 hours a day as payable overtime even when the weekly total stays within 45 hours; we have not read it.
 7. *Part-time workers (open work, not built).*
    The contributor pointed out in their comment on pull request #119, 2026-12-22, that Article 8 of the overtime regulation (*Fazla Çalışma Yönetmeliği*, not deposited) separately bars the hours between a contract shorter than 45 and 45 (*fazla sürelerle çalışma*) for part-time workers, and the encoding has no input for part-time work.
 
 **Their reply on pull request #172 (2026-12-22).**
 They agree with the revised defaults of F5 and F7 and with keeping the default of F8, and call the wording suggestions below non-blocking.
+In this entry "open question" N is item N under "Before trusting this encoding", the numbering their comment uses.
 Open question 4 (F7, completed years of service): they say the provision is Article 9, first paragraph, of the Annual Paid Leave Regulation (Official Gazette of 3 March 2004, No. 25391; https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5451&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5), read with Article 54(3) and (4) of Law No. 4857: the length of leave is fixed by the length of service on the date the entitlement arose.
 They say that neither text tells the reader in terms to round down, that the completed-year calculation follows from the annual accrual cycle and the date on which the length is fixed, that Article 54 has five paragraphs in the official text, and that the sentence beginning "Şu kadar ki" belongs to the first.
 We have not read these texts in the official text.
@@ -476,6 +481,9 @@ They add the 9th Civil Chamber, 25 February 2020, E. 2016/14314, K. 2020/2998 (h
 F8 (employer representatives and bad-faith termination, open question 5): 9th Civil Chamber, 17 April 2017, E. 2017/4155, K. 2017/6723 (https://mevzuat.adalet.gov.tr/ictihat/326584600).
 They say its section E, paragraph 2, lists being an employer representative among the situations in which a worker outside job security can claim the bad-faith indemnity if the dismissal is found to be in bad faith; the claimant was a workshop supervisor and the Chamber reversed because the lower court had not first established whether the claimant had job security; it did not discuss the reference to Article 18(1) in Article 17(6).
 They take the question to be whether the representative actually falls within the exclusion of Article 18(5), a managerial title alone being insufficient, and would leave a separate input for that to a later change.
+On pay for the hours barred by Article 41(6), they agree with the scope of the sentence on pay in this pull request, which speaks of the hours not barred only, and say that pay for the barred hours is a separate legal question.
+They say the 9th Civil Chamber decision of 25 February 2020 (above) is relevant to that question too, because it treats night work beyond 7.5 hours a day as payable overtime even when the weekly total stays within 45 hours.
+They say this fits best with the open work on daily night hours listed in these notes (item 6 under "Pointed out by the contributor").
 We changed: the comment above the comparison of the two counts in `tr-4857-rules.l4`, in the words they suggest, and the description of `tenure years`, which now says that someone who enters 5.5 describes their present position during the sixth year while the entitlement arose at five completed years; no answer, input or default changed.
 
 ## Limits
@@ -524,9 +532,12 @@ The open questions for one:
 
 1. Does Art. 41(6) bar the hours between a contract shorter than 45 and 45 (Fork F4), does Art. 41(9) bar them for miners, from which weekly limit, and what does the regulation named in Art. 41's last paragraph say?
 2. Is pay owed for overtime worked without consent (Fork F5)? The answers apply the reading that it is, on the contributor's advice, citing Article 102(c) and the General Assembly decision of 30.10.2013, K. 2013/1502, which we have not read: where can that decision be read?
+   Answered by the contributor in their reply on pull request #172 (2026-12-22): it is E. 2013/208, K. 2013/1502, with the official text at https://mevzuat.adalet.gov.tr/ictihat/77594600; we have not read it.
 3. Is a worker with exactly 18 months in bracket (b) or (c) of Art. 17(2) (Fork F6)?
 4. Does a part-year of service count for leave (Fork F7)? The answer applies the reading that only completed years count, on the contributor's advice, citing Article 54 and Article 9 of the Annual Paid Leave Regulation, which we have not read in the official text: which paragraph fixes the length by the completed years on the date the right is earned?
+   Answered by the contributor in their reply on pull request #172 (2026-12-22): Article 9, first paragraph, of the Annual Paid Leave Regulation, read with Article 54(3) and (4) of Law No. 4857; we have not read these in the official text.
 5. Does Art. 17(6) reach an employer representative excluded by Art. 18(5) (Fork F8)? The default is that it does, and the contributor cites the 9th Civil Chamber decision E. 2017/4155, K. 2017/6723, which we have not read: where can it be read?
+   Answered by the contributor in their reply on pull request #172 (2026-12-22): the official text is at https://mevzuat.adalet.gov.tr/ictihat/326584600; we have not read it.
 6. Is a pre-school child capped at 2 and 10 in the school holidays (Fork F9)?
 7. Does the art, culture and advertising exception reach a 14-year-old who is not past the compulsory primary-education age (Fork F10)?
 8. When does the compulsory primary-education age end, and what do the regulations of Art. 71(3) and (6) list?
