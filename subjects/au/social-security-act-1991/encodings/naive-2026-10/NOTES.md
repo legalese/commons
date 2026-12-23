@@ -1,5 +1,15 @@
 # Social Security Act 1991 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`ssa-payments.l4`, `ssa-payments-formulas.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `ssa-seat.l4`, which asks their rules in the words of the person who claims or receives a social security payment (36 questions, each with an `@export` and a `@desc`, in 7 `§` groups), and its cases `ssa-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat file takes plain inputs and builds the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. Dollar figures that the law indexes are the person's own inputs, as in the law modules. A group that arises only in a situation the person may not be in says so in its heading's comment. Dates are asked as a number written yyyymmdd, as in the law modules. The seat file builds the law modules' records (Senior, Means, CardClaimant, DSPClaimant, Jobseeker, Student, Carer) from plain inputs; each question asks only the fields its rule reads and gives the rest a fixed placeholder (FALSE or 0). The two taper fields of Means are overridden by the Act's own tapers in the questions that say so. On the first run three of the author's expected values in the seat cases failed, all in the disability support pension questions: two were arguments given in the wrong order and one misread what a reviewed 2008-2011 starter does under paragraph 94(2)(aa). The Act's rule as encoded was right in each, so the expected values were corrected, not the encoding.
+
+| file | satisfied |
+|---|---|
+| `ssa-cases-payments-formulas.l4` | 14 |
+| `ssa-cases-payments.l4` | 49 |
+| `ssa-cases-seat.l4` | 145 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4 run` on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged. The new cases were written by hand from the Act before the file was run.
+
 **Method: naive.** Straight from the deposited text. The `writing-l4-rules`
 skill was not available in this session, so the encoding follows the conventions
 of the finished naive encodings instead. No pipeline, no coverage table, no
