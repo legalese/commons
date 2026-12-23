@@ -152,6 +152,7 @@ The questions that stay open are ours and new, and have not yet been put to the 
 - **D2, the day Articles 14 and 15 of Law No. 7538 came into force: 2025-01-15 (fork F13).**
   Whether the new figures of items (d)(1) and (e)(1) apply to claims made from that day, or to rights that arose from it, is not in the text; the encoding takes the claim date (the input `pension claim date`), assumed, not ruled.
   For a person first insured up to 2008-12-31 who claims before 2025-01-15 the figures that Article 14 replaced are not known to us (we have not read them): the answer is `not decided: a figure of the temporary articles that the text we hold does not give`, unless the rest of the assessment already grants.
+  A grant under Article 28(5) to an Article 4(1)(a) insured first insured before the commencement does not count as such a grant: before 2025-01-15 it is "not decided" (F8, F13).
 
 ### The routes
 
@@ -179,7 +180,7 @@ The routes are computed on each reading of F10, then of F15 and F16, one inside 
 Items (d)(1) and (e)(1) give 3,700 days for Article 28(5)(a) and 4,100 days for Article 28(5)(b) to a person counted as insured before 31/12/2008, "dahil" (inclusive); item (2) gives, from 1/1/2009, 3,700 and 4,100 plus 100 days for each calendar year, not above 4,320 and 4,680 (fork F12).
 The years (16 and 18) and the bands are those of Article 28(5); the items add no age.
 The grant is plain for a person first insured before 2008-05-01 too: the items cover everyone first insured up to 2008-12-31 with no lower limit, and they presuppose that paragraph 5 reaches an Article 4(1)(a) insured first insured then, so the wording "may not reach a person first insured before this Law" (F8) is not used.
-The days are fewer than the ordinary 4,320 and 4,680, so every person who had a grant of paragraph 5 still has one.
+The days are fewer than the ordinary 4,320 and 4,680, so every person who had a grant of paragraph 5 has one for a claim from 2025-01-15; for a claim before that day see F8.
 Before: the contributor's case 1 (first insured 2008-07-01, loss 55%, 17 years, 3,700 days) was "not decided" (R6); it is now the grant with 16 years and 3,700 days.
 
 **T2.**
@@ -504,6 +505,12 @@ Paragraphs 3 and 6 are not part of this fork: their words change the age limit o
 From 2008-05-01 to 2008-09-30 the same wording is given for a grant under paragraph 4, 5 or 7 to a person first insured under an earlier law who meets neither paragraph 2 nor paragraph 3, whatever the caller says about this Law (R6): the contributor's comment on pull request #181 says that Temporary Article 7, ninth paragraph, extends only paragraphs 2 and 3 of Article 28, so that for these entrants paragraphs 4, 5 and 7 stay under the transitional rules of Temporary Articles 4, 6, 9 and 10; we have since read Temporary Articles 4, 6 (seventh paragraph), 9 and 10 on the official page (section "Routes of the temporary articles"), and the routes T1 to T7 give their plain grants where their words are met.
 Paragraph 6 is "not decided" for them, unless they meet paragraph 2 or 3: the comment says that Circular 2018/38, sections 2.2.1 and 2.2.1.3 (KAYSIS PDF p. 68, as the comment gives it; not read here), ties it to underground work from October 2008, and that Temporary Article 9 has separate rules for earlier miners (item (a) of its fifth paragraph is T7, which is not a route for paragraph 6).
 Since 2026-12-23 an Article 4(1)(a) insured who meets the words of T1, T2 or T5 has that route's plain grant, and the wording of this fork stays for paragraph 7 and for paragraphs 4 and 5 where no route applies (an Article 4(1)(b) insured, and an Article 4(1)(c) insured, in the readings of F15).
+Since 2026-12-24 a grant under paragraph 5 to an Article 4(1)(a) insured first insured before the commencement who claims before 2025-01-15 is `not decided: Article 28(5) is not shown to have applied to an Article 4(1)(a) insured first insured before the Law came into force who claims before 2025-01-15, and the earlier rules of Law No. 506 on the disability tax reduction are not encoded` (decided by Claude 2026-12-24, pending Meng's review; change 75).
+What we hold for it: Law No. 7538, in force on that day, repealed Temporary Article 87 of Law No. 506 and the second paragraph of Temporary Article 10 of this Law, and the third paragraph of Temporary Article 10, as that Law changed it, keeps in payment the pensions granted through the disability tax reduction and applies Article 28(5) to them.
+That the Institution did not apply Article 28(5) to this group before that day is the contributor's account (the contributor's comment on pull request #194, which gives Circular 2018/38, PDF pp. 66, 68 and 73 to 74, incorporating Circular 2025/4); not read by us.
+Only the grant of paragraph 5 is replaced: the person is assessed again without the loss, so a grant under another paragraph (paragraph 7, for a person of 55 found prematurely aged) is still the answer.
+An Article 4(1)(b) or (c) insured keeps the wording of this fork.
+A person first insured from 2008-10-01 to 2008-12-30 keeps the plain grant of paragraph 5 for such a claim, and the answer does not say that she is before the commencement if the Law came into force after her first insured date (F10; a test row).
 
 **F9 — Article 28(2)(a): how the age is counted (the answer names the reading).**
 Text: "yaşını doldurmuş olmaları" (has completed the age, line 11); the Law does not say how an age is counted in months and days.
@@ -582,6 +589,7 @@ The contributor says that a circular prints the schedule of item (b) as A gives 
 Text: Article 23 of Law No. 7538 puts Articles 14 and 15 in force on the date of publication, 2025-01-15 (the sentence was read from its structure and digits: the Turkish letters of our copy of the Gazette page are garbled).
 Reading A (ours, the default): the figures of items (d)(1) and (e)(1) apply to claims made from 2025-01-15 (the input `pension claim date`), and for a claim before that day, by a person first insured up to 2008-12-31, the figure that Article 14 replaced is not known to us: the answer is "not decided" with that reason, unless the rest of the assessment already grants.
 Where it does, the answer is that grant: a person first insured on or after 2008-10-01 with a loss of 50% to 59% and 4,320 days, who claims on 2025-01-14, has the plain grant of Article 28(5)(a), which assumes that the earlier figure of item (d)(1), which we have not read, was not above 4,320 days (assumed, not ruled).
+For an Article 4(1)(a) insured first insured before the commencement the grant of Article 28(5) is no such grant, and the answer is "not decided" (F8).
 Reading B: they apply to rights that arose from that day, that is to a person who met the conditions from that day.
 Reading C: they apply from the pension start.
 The text does not say which; the answers do not name this fork.
@@ -1251,6 +1259,20 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
    The range of the open questions (12 to 24) and of the entries (42 to 74) is corrected, and the counts of NOTES and of `encoding.json` are brought up to date: 809 assertions, 22, 321 and 466.
    No rule, test or answer changes: NOTES and `encoding.json` are the only files of this commit.
 
+### Changes made on 2026-12-24, after the contributor's comment on pull request #194
+
+An entry of kind K1 only turns a grant into "not decided": it creates no grant and no refusal that was not there, and another provision that grants the pension still does.
+Decided by Claude 2026-12-24, pending Meng's review.
+
+75. *No grant under Article 28(5) before 2025-01-15 for an earlier Article 4(1)(a) entrant (F8, F13).*
+   Commit subject: `tr-5510: no grant under Article 28(5) before 15 January 2025 for an earlier Article 4(1)(a) entrant (review of #194, item 4)`.
+   Old: an Article 4(1)(a) insured first insured on 2005-01-01 with a loss of 55%, 20 years and 4,320 days who claims on 2025-01-14 had the grant of Article 28(5)(a) that names who Article 28 reaches (F8), and with 4,319 days "not decided".
+   New: "not decided" with 4,320 days too, with a reason of its own; from 2025-01-15 both have the grant of item (d) (T1).
+   Kind K1: it only turns a grant into "not decided".
+   Old assertions changed: 1 (first insured 2008-07-01, claim 2025-01-14, 4,320 days: the grant is now on the other reading of the commencement only).
+   Tests: 9 rows added, in the section of T1.
+   The tree after this commit had 818 assertions: 22, 321 and 475.
+
 ## Limits
 
 - **The other reading of F2 takes the two dates in their natural order.** The limit on the other reading comes from the date of the 7,200 or 9,000 days, which cannot be earlier than the date of the 5,400 days; the description of the input `date the days required by Article 28(3) were completed` says so, and the seat does not check it.
@@ -1278,8 +1300,8 @@ Decided by Claude 2026-12-23, pending Meng's review, for every entry.
 ## Checks
 
 - **What was run.** `l4 run` on every module with two builds: `main` 1.7.119 (`1.7.119 (main, 48f25ea, 2026-12-20)`) and the unstable prerelease of 2026-12-18 (prints `dev`); then `check.sh` with `main` 1.7.119 (2026-12-23, after the last change): 65 quote lines, 6 modules, and exactly two FAIL lines, about the installed build number (119, the newest main release being 122) and the target of `encoding.json` (`l4-ide-build-122`, the check being with build 119).
-- **Result.** 6 modules; 0 errors; 809 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 466 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-23). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
-- **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 466 answers are identical on both builds (compared 2026-12-23).
+- **Result.** 6 modules; 0 errors; 818 assertions satisfied (22 in `tr-5510-tests.l4`, 321 in `tr-5510-tests-review.l4`, 475 in `tr-5510-tests-temporary-articles.l4`), 0 failed, 0 refused, 0 warnings, on `main` 1.7.119 and the unstable prerelease of 2026-12-18 (2026-12-24). The contributor's commit had 4 modules and 21 assertions, the tree after the first review had 186, and the tree before the routes 336 (21 and 315).
+- **Answers.** With every `#ASSERT` of the three test files run as an `#EVAL` of its left side, the 22, 321 and 466 answers of the tree of entry 74 are identical on both builds (compared 2026-12-23); the later rows are satisfied on both.
 - **Source references.** `check.sh` reads the quotation under each `src:` locator against the deposit: 65 quote lines, no failure about them (2026-12-23, after the last change). The routes of the temporary articles have no `src:` locator, because their text is not deposited; their `@ref` lines name the article and this file.
 - **Not run:** `jl4-service` or the website form: how the new constructors are shown there is not known.
 
