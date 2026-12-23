@@ -344,7 +344,7 @@ Every new encoding has one.
 | `modules` | the list of the `.l4` files that hold your rules, in the order to read them |
 | `cases` | the list of the `.l4` files that test those rules |
 | `scope` | which provisions are encoded, and which are not |
-| `edition_encoded` | which version of the legal text you encoded (some files call this `edition`) |
+| `edition_encoded` | which version of the legal text you encoded |
 | `seat` or `seats` | whose seat the encoding is written from (section 2) |
 | `checks` | what you ran to check it, and what came out |
 | `target` | the main release it was checked with, by its release name, such as `l4-ide-build-121`; `unstable` marks an encoding that only pre-release builds read |
