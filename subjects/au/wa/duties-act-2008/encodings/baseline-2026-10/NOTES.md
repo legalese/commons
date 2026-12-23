@@ -1,5 +1,17 @@
 # Duties Act 2008 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `da-property.l4` | `da-property-law.l4` | 18 |
+| `da-qa.l4` | `da-qa-law.l4` | 20 |
+| `da-vehicles.l4` | `da-vehicles-law.l4` | 2 |
+
+- **The 40 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 186 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual the law is applied to. It follows the design defaults ruled on 2026-10-18. It uses no REFUSE. It was checked with the stable `l4` from VS Code extension 1.6.98.
@@ -32,6 +44,8 @@ The compilation of the Duties Act 2008 (No. 11 of 2008) deposited at `../../regi
 - **Formulas lost from the `.txt` deposit, recovered.** R in s 236(2)(b) (an image) and X, Y, Z, A and B in s 266L(2), (3), (3A), (5) and (6) (Word equations) did not survive conversion. They, and the other formulas of the Act, are transcribed by hand from the authorised Word rendering of the same document (mrdoc 49812, fetched 2026-10-21) in `../../registers/source-bundle/mrdoc_49812.formulas.md`, and R and the s 266L formulas are encoded.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `da-cases-property.l4` 63 of 63, `da-cases-vehicles.l4` 11 of 11, `da-qa-cases.l4` 112 of 112: **186 of 186 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Two case files, **74 assertions satisfied** (63 in `da-cases-property.l4`, 11 in `da-cases-vehicles.l4`), 0 errors, 0 warnings, with the stable `l4` (VS Code extension 1.6.98).
 
