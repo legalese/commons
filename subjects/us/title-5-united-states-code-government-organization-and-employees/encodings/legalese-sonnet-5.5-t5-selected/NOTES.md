@@ -323,6 +323,7 @@ At 62 with 20 years of service, retiring entitled under 8412 and in none of the 
 12. **`l4 prove` did not read `REFUSE` on `unstable-20261218-06ddf83`; on `unstable` at c25b9c9da5 it reads one as a point at which a claim is not decided.**
     On the first build a rule with a refusal anywhere in it was "unknown (out of fragment: this kind of expression)" even for inputs that do not reach the refusal, so each unit has a pure core that is proved and a wrapper that refuses; the wrapper is tested with `#ASSERT REFUSED`.
     On the newer build, measured 2026-12-23, a claim that keeps away from the refusal is decided: further check B, which was unknown on the first build, is proved there once its months of service are whole, and without that premise it is refuted at 2.5 months, the part of a month that the function drops.
+    The comments in `t5-s5303a.l4`, `t5-s6303a.l4`, `t5-s8331e.l4` and `t5-s8415a.l4` that say `l4 prove` does not read the refusals are as they were written for the first build, and are left as they are, because the `checked_with` rows in `encoding.json` record a hash of the modules.
     `l4 prove --help` on `unstable-20261218-06ddf83` says it refuses `STRING`, `LIST` and `MAYBE` by name, and that it reads `DATE`; a calendar year is a number here because the text's unit is the calendar year (F21).
 13. **A subsection named for a class of person can send the annuity back to (a)** (found by the reviewer).
     8415(b) (line 16481) says the annuity of a Member "is computed under subsection (a), except that if the individual has had at least 5 years of service as a Member or Congressional employee" the 1.7 percent part applies; (c) (line 16482) is the same for a Congressional employee, (f) (line 16487) for an air traffic controller with at least 5 years, (h)(2)(A) (line 16500) exempts an employee or Member retiring under 8412(g) or 8413(b) who would meet the age and service requirements, (i)(2) (line 16507) does not apply to eight categories, and (n) (line 16535) is for "at least 2 months of credit".
@@ -384,7 +385,7 @@ The verdict lines are printed under "What the checks print", below.
 | A (extra) | 5303(a): where the ECI rose by 0.5 or more, the increase is within 0.05 of the rise less 0.5, whatever the tie rule and the meaning of "(if at all)" | proved |
 | B (extra) | 8415(a): the individual's function with no fact bearing on another subsection and valid inputs, with whole months of service, gives the same annuity | proved (unknown on `unstable-20261218-06ddf83`, which did not read the refusal that the function contains; refuted at 2.5 months without the whole-months premise) |
 
-What obligation 3 leaves unchecked: that the individual's function returns the pure rule where nothing takes over (further check B proves it for valid inputs with whole months of service and every one of the 26 facts of 8415 unset; for any other combination of facts it is tested on examples and read, not proved), and that the module's 8411(a)(1) reading is the text's (the "scope" row restates it).
+What obligation 3 leaves unchecked: that the individual's function returns the pure rule where nothing takes over (further check B proves it for valid inputs with whole months of service and the 26 facts of 8415 that the proofs' `facts of` takes unset, and the five facts from the statutory notes set to none; for any other combination of facts it is tested on examples and read, not proved), and that the module's 8411(a)(1) reading is the text's (the "scope" row restates it).
 The brief's premise "where no other subsection applies" is carried by the structure: the individual's function calls the pure rule only where the function that decides which subsection takes over says none.
 Apart from the one marked "decided by evaluation", every verdict above was sent to the solver (z3).
 An assertion that restated the rule in the same shape would have been "decided by evaluation, not re-proved" and was written in a different shape.
@@ -484,7 +485,6 @@ srcrefs check: 191 src: lines, 59 runs, 76 locators, 0 problems
 **`l4 prove`** (run 2026-12-23 in an empty temporary directory holding the encoding's modules and `proofs/t5-proofs.l4`, which is what `prove.sh` did and is no longer in the repository; the exit status is 2 because of the three refuted assertions):
 
 ```
-dev (built from unstable at c25b9c9da5, the commit of the prerelease unstable-20261223-c25b9c9)
 l4 prove: t5-proofs.l4
   proved   t5-proofs.l4:94:1-186  #ASSERT (earlier GREATER THAN 0 AND later AT LEAST earlier) IMPLIES ((`the increase from the two levels` OF later, earlier, tie, reading) AT MOST (`the rise from the two levels` OF later, earlier))  (the evaluator agreed at 64 sample points, 40 of them where the premises hold)
   proved   t5-proofs.l4:99:1-206  #ASSERT (y1 AT LEAST 0 AND y1 AT MOST y2) IMPLIES ((`6303(a) days of annual leave for full biweekly pay periods` OF y1, 26, TRUE) AT MOST (`6303(a) days of annual leave for full biweekly pay periods` OF y2, 26, TRUE))  (the evaluator agreed at 64 sample points, 45 of them where the premises hold)
@@ -512,8 +512,9 @@ l4 prove: t5-proofs.l4
 coverage: 16 #ASSERT: 1 decided by evaluation, not re-proved; 15 obligations: 12 proved, 3 refuted, 0 unknown
 not attempted: (the line lists the imported rules `l4 prove` followed without its safety check; omitted here)
 solver: Z3 version 4.16.0 - 64 bit
-l4 prove exited 2 (non-zero is expected: obligation 5 and scopes B and D of obligation 2 are refuted on purpose)
 ```
+
+The exit status was 2: three assertions are refuted, and obligation 5 and scopes B and D of obligation 2 are refuted on purpose.
 
 ## Failures, sorted into loud and silent
 
