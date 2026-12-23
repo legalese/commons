@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is the raw MediaWiki source of an unofficial Hebrew Wikisource consolidation, not the official text of Sefer HaChukim, and has not been checked against the official text. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person who founds, directs or holds shares in a company under the Companies Law (a founder, a director or officer, a shareholder including a minority shareholder), asking what the Law lets them do, what it requires of them, what they may require of the company, and what can be done to them.
+
 ## What this folder is
 
 It encodes the whole text of the Israeli Companies Law, 5759-1999 (חוק החברות, התשנ״ט–1999) that is deposited in `../../registers/source-bundle/`.

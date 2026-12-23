@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A person who is 65 or older, or approaching it, asking whether they qualify for the Old Age Security pension, the Guaranteed Income Supplement or an Allowance, how much they would receive, and what they must do or tell the Minister.
+
 ## What this folder is
 
 It encodes the whole text of the Old Age Security Act and the Old Age Security Regulations that is deposited in `../../registers/source-bundle/`.

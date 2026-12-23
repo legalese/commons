@@ -3,6 +3,10 @@
 Status: draft.
 No domain expert has read this encoding against the text. The text is a plain-text rendering, not the official text, and has not been checked against it. The tests' expected values were written by the encoders from the text, not by an independent author.
 
+## Seat
+
+A shareholder (acionista), including a minority shareholder, of a company (sociedade anônima), asking what the Law gives them, what it requires of them, and what the company, its managers and its controlling shareholder may do in relation to them.
+
 ## What this folder is
 
 It encodes the whole text of the Lei das Sociedades por Ações (Lei nº 6.404, de 15 de dezembro de 1976) that is deposited in `../../registers/source-bundle/`.

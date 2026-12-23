@@ -7,6 +7,10 @@ No result says that a merger is lawful or unlawful, and none should be read as w
 
 **Seat:** the merging firms, and anyone advising them or affected by the merger, asking what the Agencies will presume, examine or credit. The Agencies are never the seat; their positions appear only as what they mean for the merger.
 
+## Seat
+
+The merging firms, and anyone advising them or affected by the merger, asking what the Agencies will presume, examine or credit; the Agencies are never the seat.
+
 ## 1. Status and what was checked
 
 Status: `draft`, version 0.1.0, written 2026-11-25 by a single builder session from the deposited text alone.
