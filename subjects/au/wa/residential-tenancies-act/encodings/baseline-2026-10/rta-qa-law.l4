@@ -1,0 +1,945 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `rta-renting`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file rta-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Residential Tenancies Act 1987 (WA) -- the Q&A layer: the questions people ask, with the seat and the situation as
+-- parameters.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's question form never asks those inputs and drops the question.
+--
+-- ROLES. The Act's operative provisions are addressed to the lessor or the property manager (ss 27-29, 27B, 27C, 30,
+-- 31, 61-64, 80, 81C) and give the tenant rights and deadlines (ss 26B, 27C(2), 64(3), 67-70A). Two people ask it
+-- questions:
+--   - the tenant: the baseline's seat (rta-renting.l4). Each answer is the baseline export's own answer, wrapped in
+--     this layer's answer types;
+--   - the lessor, or the property manager acting for the lessor (ss 27B, 27C, 29(4) and 81C(5) put the same duty on
+--     both): the same rules seen from the other side -- what I may ask for, by when I must do things, whether my
+--     notice works, and the fine if I do not keep a rule. The answers that the baseline words for the tenant are
+--     reworded for the lessor, value for value.
+-- The bond administrator, the Commissioner and the court are never a seat: what they must or may do appears as what
+-- it means for the person asking.
+--
+-- SITUATIONS (design D8 of the Graffiti Vandalism Act encoding). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and answers `does not arise for you` when it is
+-- FALSE, without reading anything else. The questions of one situation share one input, with the same name, type and
+--
+--   - `the lessor has given a notice of termination`: what the notice does (both roles), and the tenant's time to ask a
+--     court to extend a no-grounds notice and the most extra time (s 64(3), (4)), for both roles;
+--   - `the tenant has given a notice of termination`: the lessor's question whether the tenant's notice is valid;
+--   - `the tenancy is for a fixed term`: the three s 70A questions (last day to give notice for the expiry day, what
+--     happens at expiry, which possession day counts), for both roles;
+--   - `the tenancy has ended`: the final condition report (s 27C(4)), for both roles;
+--   - `the tenant has been given the condition report`: the tenant's 7 days to return a marked copy and whether the
+--     tenant is taken to accept it (s 27C(2), (3));
+--   - `a rent increase notice has been given or is proposed`: whether the increase takes effect (ss 30, 99);
+--   - `a bond increase has been proposed`: whether the bond may rise as proposed (s 31);
+--   - `a bond release application has been made`: what happens to it (ss 81I, 81K).
+-- The situations are those the Act ties the rule to: a notice of termination given (s 61 onwards), a fixed term (s 70A),
+-- the termination of the tenancy (s 27C(4)), copies of the report given (s 27C(2)), a notice of increase (s 30(1)), a
+-- bond notice (s 31(1A)), an application (s 81C). Questions that arise in every situation of their role (what I may be
+-- asked to pay, the bond limit, the earliest rent rise, how much notice a ground needs, may I end by notice) take none.
+--
+-- The rules are in rta-renting.l4. This module calls them and restates none. Its own helpers only reword answers or
+-- give the fines the Act sets (ss 27, 27B, 27C, 28, 29, 80, 81C). No exported question takes a DEONTIC or EVENT input.
+-- The lessor's questions take the baseline's records (`My arrangement`, `My tenancy, for a rent increase`, `My lessor's
+-- notice`, ...), whose items are worded as the tenant would answer them; their
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Residential Tenancies Act 1987 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am the tenant: I rent the home`
+    `I am the lessor, or the property manager acting for the lessor`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Date answer` IS ONE OF
+    `does not arise for you`
+    `by` HAS `the last day` IS A DATE
+    `on` HAS `the day` IS A DATE
+
+DECLARE `Days` IS ONE OF
+    `does not arise for you`
+    `at least` HAS `days` IS A NUMBER
+    `up to` HAS `days` IS A NUMBER
+
+-- The baseline's own answer types, with `does not arise for you`.
+DECLARE `Where the bond must go, if it arises` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the answer` IS A `Where my bond must go`
+
+DECLARE `What becomes of my rent increase, if it arises` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the answer` IS A `What becomes of my rent increase`
+
+DECLARE `What my lessor's notice does, if it arises` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the answer` IS A `What my lessor's notice does`
+
+DECLARE `What happens at the end of the fixed term, if it arises` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the answer` IS A `What happens at the end of my fixed term`
+
+DECLARE `What happens to the bond release application, if it arises` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the answer` IS A `What happens to my bond release application`
+
+-- The lessor's answers: the baseline's tenant-worded answers, value for value, from the lessor's side.
+DECLARE `What becomes of the rent increase I give` IS ONE OF
+    `does not arise for you`
+    `the new rent is payable from the day in your notice`
+    `the increase is not covered: the rent is calculated by the tenant's income, so section 31A governs`
+    `the increase is not covered: regulation 5B takes the agreement out of section 30(1)`
+    `the increase is not covered: section 99 keeps the former section 30 for the current fixed term`
+    `the increase has no effect: the notice is not in writing in the approved form stating the new rent and its day`
+    `the increase has no effect: the fixed term does not set out the increase or how to work it out`
+    `the increase has no effect: the agreement excludes or limits this increase`
+    `the increase has no effect: the new rent starts less than 60 days after the notice`
+    `the increase has no effect: the new rent starts less than 12 months after the tenancy began or the rent last rose`
+
+DECLARE `What my notice of termination does` IS ONE OF
+    `does not arise for you`
+    `your notice is valid: if the tenant has not left by the day it names, you must apply to a court`
+    `your notice is valid as an immediate rent notice: if the tenant pays all rent owing before the day it names, you may not apply to a court`
+    `your notice is ineffectual: not in the form section 61 requires`
+    `your notice is ineffectual: this ground cannot end the fixed term during its currency`
+    `your notice is ineffectual: there is no fixed term to end`
+    `your notice is ineffectual: the possession day is earlier than the expiry day`
+    `your notice is ineffectual: excessive-rent proceedings or an order (section 65)`
+    `your notice is ineffectual: no notice to remedy was given at least 14 days before`
+    `your notice is ineffectual: too little notice`
+
+-- The rules the Act backs with a fine that a lessor or property manager most often meets.
+DECLARE `A rule the Act puts on me` IS ONE OF
+    `not to ask for or take any amount but rent and a security bond (s 27(1))`
+    `to give the tenant the prescribed information (s 27B)`
+    `to give the tenant the condition report at the start (s 27C(1))`
+    `to give the tenant the final condition report (s 27C(4))`
+    `not to ask for more than 2 weeks rent in advance (s 28)`
+    `not to ask for more than one bond, or a bond above the limit (s 29(1))`
+    `to give a bond receipt and pay the bond to the bond administrator within 14 days (s 29(4))`
+    `not to enter to recover possession without a court order (s 80)`
+    `not to ask the tenant to sign a bond release application before it may be made, or without the amounts (s 81C(5))`
+
+§§ `Helpers`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+-- The rewordings and the fines list every value and have no OTHERWISE (graffiti finding 31: a CONSIDER with OTHERWISE
+-- takes the OTHERWISE branch for an ASSUMEd value instead of failing, so a case could not show the value was not read).
+GIVEN `the answer` IS A `What becomes of my rent increase`
+GIVETH A `What becomes of the rent increase I give`
+`for the lessor, the rent answer` `the answer` MEANS
+    CONSIDER `the answer`
+    WHEN `the new rent is payable from the day in the notice` THEN `the new rent is payable from the day in your notice`
+    WHEN `not covered: my rent is calculated by my income, so section 31A governs` THEN `the increase is not covered: the rent is calculated by the tenant's income, so section 31A governs`
+    WHEN `not covered: regulation 5B takes my agreement out of section 30(1)` THEN `the increase is not covered: regulation 5B takes the agreement out of section 30(1)`
+    WHEN `not covered: section 99 keeps the former section 30 for my current fixed term` THEN `the increase is not covered: section 99 keeps the former section 30 for the current fixed term`
+    WHEN `no effect: the notice is not in writing in the approved form stating the new rent and its day` THEN `the increase has no effect: the notice is not in writing in the approved form stating the new rent and its day`
+    WHEN `no effect: my fixed term does not set out the increase or how to work it out` THEN `the increase has no effect: the fixed term does not set out the increase or how to work it out`
+    WHEN `no effect: my agreement excludes or limits this increase` THEN `the increase has no effect: the agreement excludes or limits this increase`
+    WHEN `no effect: the new rent starts less than 60 days after the notice` THEN `the increase has no effect: the new rent starts less than 60 days after the notice`
+    WHEN `no effect: the new rent starts less than 12 months after my tenancy began or the rent last rose` THEN `the increase has no effect: the new rent starts less than 12 months after the tenancy began or the rent last rose`
+
+GIVEN `the answer` IS A `What my lessor's notice does`
+GIVETH A `What my notice of termination does`
+`for the lessor, the notice answer` `the answer` MEANS
+    CONSIDER `the answer`
+    WHEN `valid: if I have not left by the day it names, my lessor must apply to a court` THEN `your notice is valid: if the tenant has not left by the day it names, you must apply to a court`
+    WHEN `valid as an immediate rent notice: if I pay all rent owing before the day it names, my lessor may not apply to a court` THEN `your notice is valid as an immediate rent notice: if the tenant pays all rent owing before the day it names, you may not apply to a court`
+    WHEN `ineffectual: not in the form section 61 requires` THEN `your notice is ineffectual: not in the form section 61 requires`
+    WHEN `ineffectual: this ground cannot end my fixed term during its currency` THEN `your notice is ineffectual: this ground cannot end the fixed term during its currency`
+    WHEN `ineffectual: there is no fixed term to end` THEN `your notice is ineffectual: there is no fixed term to end`
+    WHEN `ineffectual: the possession day is earlier than the expiry day` THEN `your notice is ineffectual: the possession day is earlier than the expiry day`
+    WHEN `ineffectual: excessive-rent proceedings or an order (section 65)` THEN `your notice is ineffectual: excessive-rent proceedings or an order (section 65)`
+    WHEN `ineffectual: no notice to remedy was given at least 14 days before` THEN `your notice is ineffectual: no notice to remedy was given at least 14 days before`
+    WHEN `ineffectual: too little notice` THEN `your notice is ineffectual: too little notice`
+
+-- The fines: "Penalty: a fine of $5 000" (ss 27(1), 27B, 27C(1), 27C(4), 28(1), 29(1), 81C(5)); "a fine of $20 000"
+-- (ss 29(4), 80).
+GIVEN `the rule` IS A `A rule the Act puts on me`
+GIVETH A NUMBER
+`the fine for breaking` `the rule` MEANS
+    CONSIDER `the rule`
+    WHEN `not to ask for or take any amount but rent and a security bond (s 27(1))` THEN 5000
+    WHEN `to give the tenant the prescribed information (s 27B)` THEN 5000
+    WHEN `to give the tenant the condition report at the start (s 27C(1))` THEN 5000
+    WHEN `to give the tenant the final condition report (s 27C(4))` THEN 5000
+    WHEN `not to ask for more than 2 weeks rent in advance (s 28)` THEN 5000
+    WHEN `not to ask for more than one bond, or a bond above the limit (s 29(1))` THEN 5000
+    WHEN `to give a bond receipt and pay the bond to the bond administrator within 14 days (s 29(4))` THEN 20000
+    WHEN `not to enter to recover possession without a court order (s 80)` THEN 20000
+    WHEN `not to ask the tenant to sign a bond release application before it may be made, or without the amounts (s 81C(5))` THEN 5000
+
+§§ `For the tenant`
+
+§§§ `5 -- does the Act cover my tenancy`
+
+GIVEN `my role` IS A Role
+      `my arrangement` IS A `My arrangement`
+GIVETH A `Yes or no`
+`the Residential Tenancies Act covers the tenancy` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the Act applies to the tenancy` `my arrangement`)
+    OTHERWISE `does not arise for you`
+
+§§§ `27B, 27C -- what I must be given at the start and the end`
+
+GIVEN `my role` IS A Role
+      `the agreement is a renewal or extension` IS A BOOLEAN
+      `the parties have changed` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lessor must give the prescribed tenancy information` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the prescribed tenancy information must be given` `the agreement is a renewal or extension` `the parties have changed`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the agreement is in writing` IS A BOOLEAN
+      `the day the agreement was entered into` IS A DATE
+      `the day the tenant took possession` IS A DATE
+GIVETH A `Date answer`
+`the day by which the prescribed tenancy information must be given` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `by` (`the day by which the prescribed tenancy information must be given as asked` `the agreement is in writing` `the day the agreement was entered into` `the day the tenant took possession`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the day the tenant moved in` IS A DATE
+GIVETH A `Date answer`
+`the day by which the condition report must be given` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `by` (`the day by which the property condition report must be given` `the day the tenant moved in`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenant has been given the condition report` IS A BOOLEAN
+      `the day the tenant received the copies` IS A DATE
+GIVETH A `Date answer`
+`the day by which the marked copy of the condition report must be returned` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenant has been given the condition report`
+        THEN `does not arise for you`
+        ELSE `by` (`the day by which the marked copy of the report must be returned` `the day the tenant received the copies`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenant has been given the condition report` IS A BOOLEAN
+      `the day the tenant received the copies` IS A DATE
+      `a marked copy was given back` IS A BOOLEAN
+      `the day it was given back` IS A DATE
+GIVETH A `Yes or no`
+`the tenant is taken to have accepted the condition report` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenant has been given the condition report`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the condition report is taken to be accepted` `the day the tenant received the copies` `a marked copy was given back` `the day it was given back`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy has ended` IS A BOOLEAN
+      `the day the tenancy ended` IS A DATE
+GIVETH A `Date answer`
+`the day by which the final condition report must be given` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenancy has ended`
+        THEN `does not arise for you`
+        ELSE `by` (`the day by which the final condition report must be given as asked` `the day the tenancy ended`)
+    OTHERWISE `does not arise for you`
+
+§§§ `27, 28 -- what I can be asked to pay`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the home is south of the 26th parallel` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that can be charged for an option to rent` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN amount (`the most an option fee may be as set` `the weekly rent` `the home is south of the 26th parallel`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the payment` IS A `A payment asked of me`
+      `the amount` IS A NUMBER
+      `the weekly rent` IS A NUMBER
+      `the home is south of the 26th parallel` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lessor may ask for the payment` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the person may be asked to pay the amount` `the payment` `the amount` `the weekly rent` `the home is south of the 26th parallel`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+GIVETH AN `Amount`
+`the most rent that may be asked to be paid up front` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN amount (`the most rent that can be asked to be paid in advance` `the weekly rent`)
+    OTHERWISE `does not arise for you`
+
+§§§ `29 -- my security bond, and where it must go`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the tenant is permitted to keep a pet` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most security bond that may be asked for` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN amount (`the most security bond that can be asked for` `the weekly rent` `the tenant is permitted to keep a pet`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+GIVETH A `Yes or no`
+`the limit on the bond applies to the tenancy` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the bond limit applies` `the weekly rent`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the tenant is permitted to keep a pet` IS A BOOLEAN
+      `the bond asked` IS A NUMBER
+      `the number of separate bonds asked` IS A NUMBER
+GIVETH A `Yes or no`
+`the bond asked for is lawful` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the bond is within the law` `the weekly rent` `the tenant is permitted to keep a pet` `the bond asked` `the number of separate bonds asked`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the day the bond was received` IS A DATE
+GIVETH A `Date answer`
+`the day by which the bond must reach the bond administrator` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `by` (`the day by which the bond must be paid to the bond administrator as asked` `the day the bond was received`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the receipt` IS A `My bond receipt`
+GIVETH A `Yes or no`
+`the bond receipt shows what the Act requires` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the bond receipt states what it must` `the receipt`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a property manager manages the premises` IS A BOOLEAN
+      `the tenant lacks an exclusive mobile, exclusive email, internet access, competence with them, or sound English` IS A BOOLEAN
+      `the bond administrator agreed to another way` IS A BOOLEAN
+GIVETH A `Where the bond must go, if it arises`
+`how the bond must reach the bond administrator` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `the answer is` (`where the bond must go` `a property manager manages the premises` `the tenant lacks an exclusive mobile, exclusive email, internet access, competence with them, or sound English` `the bond administrator agreed to another way`)
+    OTHERWISE `does not arise for you`
+
+§§§ `30, 31, 31B, 99 -- my rent and my bond rising`
+
+GIVEN `my role` IS A Role
+      `the day the notice is given` IS A DATE
+      `the day the tenancy commenced or the rent last rose` IS A DATE
+GIVETH A `Date answer`
+`the earliest day from which the rent can go up` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `on` (`the earliest day the rent can go up` `the day the notice is given` `the day the tenancy commenced or the rent last rose`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a rent increase notice has been given or is proposed` IS A BOOLEAN
+      `the rent increase notice` IS A `My rent increase notice`
+      `the tenancy, for a rent increase` IS A `My tenancy, for a rent increase`
+GIVETH A `What becomes of my rent increase, if it arises`
+`the rent increase given takes effect` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `a rent increase notice has been given or is proposed`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`the rent increase is valid` `the rent increase notice` `the tenancy, for a rent increase`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor is the same` IS A BOOLEAN
+      `at least one tenant is the same` IS A BOOLEAN
+      `the premises are the same` IS A BOOLEAN
+      `it starts immediately after the old term ends` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the new agreement is a continuation of the old one for rent increases` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the new agreement is a continuation of the old one` `the lessor is the same` `at least one tenant is the same` `the premises are the same` `it starts immediately after the old term ends`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a bond increase has been proposed` IS A BOOLEAN
+      `the increase` IS A `My bond increase`
+GIVETH A `Yes or no`
+`the lessor may increase the bond as proposed` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `a bond increase has been proposed`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the bond may be increased this way` `the increase`)
+    OTHERWISE `does not arise for you`
+
+§§§ `26B, 60-65, 80 -- retaliation, and how my lessor may end my tenancy`
+
+GIVEN `my role` IS A Role
+      `the lessor gave a breach notice (not for rent), raised the rent, moved to end the tenancy, or refused a new agreement` IS A BOOLEAN
+      `the tenant had enforced their rights, complained to a government entity, or a court order is in force` IS A BOOLEAN
+      `the tenant reasonably believes the action was motivated by that` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a court may be asked for relief from the lessor's retaliation` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`relief may be applied for from retaliatory action` `the lessor gave a breach notice (not for rent), raised the rent, moved to end the tenancy, or refused a new agreement` `the tenant had enforced their rights, complained to a government entity, or a court order is in force` `the tenant reasonably believes the action was motivated by that`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a court has ordered possession` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lessor may enter and take the home back` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the lessor may enter to recover possession` `a court has ordered possession`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the ground` IS A `My lessor's ground`
+GIVETH A `Days`
+`the days of notice the lessor must give on the ground` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `at least` (`how many days notice the lessor must give` `the ground`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+      `the ground` IS A `My lessor's ground`
+      `the notice` IS A `My lessor's notice`
+      `the tenancy` IS A `My tenancy, for a notice`
+GIVETH A `What my lessor's notice does, if it arises`
+`what the notice of termination given does` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what the lessor's notice does` `the ground` `the notice` `the tenancy`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+      `the day the tenant received the no-grounds notice` IS A DATE
+GIVETH A `Date answer`
+`the day by which a court may be asked to extend a no-grounds notice` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `by` (`the day by which an application to extend a no-grounds notice must be made` `the day the tenant received the no-grounds notice`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+GIVETH A `Days`
+`the extra time a court may give on a no-grounds notice` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `up to` `the most extra days a court may give on a no-grounds notice`
+    OTHERWISE `does not arise for you`
+
+§§§ `67-70A, 76C -- how I may end my tenancy, and the end of a fixed term`
+
+GIVEN `my role` IS A Role
+      `my ground` IS A `My ground for ending`
+      `the fixed term is still running` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenancy can be ended by notice on the ground` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the tenancy may be ended by notice on the ground` `my ground` `the fixed term is still running`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my ground` IS A `My ground for ending`
+GIVETH A `Days`
+`the days of notice that must be given to end the tenancy` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `at least` (`how many days notice must be given` `my ground`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my ground` IS A `My ground for ending`
+      `the fixed term is still running` IS A BOOLEAN
+      `the tenant's notice is in writing, signed, and names the premises and the day of leaving` IS A BOOLEAN
+      `the day the tenant gives notice` IS A DATE
+      `the day the tenant will leave` IS A DATE
+      `the expiry day` IS A DATE
+GIVETH A `Yes or no`
+`the notice ending the tenancy is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the notice to end the tenancy is valid` `my ground` `the fixed term is still running` `the tenant's notice is in writing, signed, and names the premises and the day of leaving` `the day the tenant gives notice` `the day the tenant will leave` `the expiry day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `the expiry day` IS A DATE
+GIVETH A `Date answer`
+`the last day to give notice ending the fixed term on its expiry day as covered` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `by` (`the last day to give notice ending the term on its expiry day` `the expiry day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `a notice under section 70A was given` IS A BOOLEAN
+      `the expiry day` IS A DATE
+      `the possession day` IS A DATE
+GIVETH A `What happens at the end of the fixed term, if it arises`
+`what happens to the tenancy when the fixed term expires` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what happens when the fixed term expires` `a notice under section 70A was given` `the expiry day` `the possession day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `the tenant's possession day` IS A DATE
+      `the lessor's possession day` IS A DATE
+GIVETH A `Date answer`
+`if the lessor and tenant both give notice ending the fixed term, which possession day counts` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `on` (`the possession day that counts` `the tenant's possession day` `the lessor's possession day`)
+    OTHERWISE `does not arise for you`
+
+§§§ `81C-81K -- getting my bond back`
+
+GIVEN `my role` IS A Role
+      `the claim` IS A `A claim on my bond`
+      `the bond includes the pet amount` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lessor is entitled to this from the bond under the Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the lessor is entitled to this from the bond` `the claim` `the bond includes the pet amount`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the agreement has terminated` IS A BOOLEAN
+      `all tenants have given vacant possession and the parties agreed in writing to end it` IS A BOOLEAN
+      `the rent was reduced or the pet bond is no longer needed, and this is a partial release` IS A BOOLEAN
+      `the application states how much goes to the lessor and to each tenant` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenant may be asked to sign the bond release application` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN `yes if` (`the person may be asked to sign a bond release application` `the agreement has terminated` `all tenants have given vacant possession and the parties agreed in writing to end it` `the rent was reduced or the pet bond is no longer needed, and this is a partial release` `the application states how much goes to the lessor and to each tenant`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a bond release application has been made` IS A BOOLEAN
+      `every known party applied, agreed or withdrew their dispute` IS A BOOLEAN
+      `a party has disputed it` IS A BOOLEAN
+      `the notice period has ended` IS A BOOLEAN
+GIVETH A `What happens to the bond release application, if it arises`
+`what will happen to the bond release application` MEANS
+    CONSIDER `my role`
+    WHEN `I am the tenant: I rent the home` THEN
+        IF NOT `a bond release application has been made`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what happens to the bond application` `every known party applied, agreed or withdrew their dispute` `a party has disputed it` `the notice period has ended`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the lessor, or the property manager acting for the lessor`
+
+§§§ `5 -- does the Act cover the tenancy`
+
+GIVEN `my role` IS A Role
+      `the tenant's arrangement` IS A `My arrangement`
+GIVETH A `Yes or no`
+`the Residential Tenancies Act covers the tenancy granted` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the Act applies to the tenancy` `the tenant's arrangement`)
+    OTHERWISE `does not arise for you`
+
+§§§ `27B, 27C -- what I must give the tenant at the start and the end`
+
+GIVEN `my role` IS A Role
+      `the agreement is a renewal or extension` IS A BOOLEAN
+      `the parties have changed` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the prescribed tenancy information must be given to the tenant` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the prescribed tenancy information must be given` `the agreement is a renewal or extension` `the parties have changed`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the agreement is in writing` IS A BOOLEAN
+      `the day the agreement was entered into` IS A DATE
+      `the day the tenant took possession` IS A DATE
+GIVETH A `Date answer`
+`the day by which the prescribed tenancy information must be given to the tenant` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `by` (`the day by which the prescribed tenancy information must be given as asked` `the agreement is in writing` `the day the agreement was entered into` `the day the tenant took possession`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the day the tenant moved in` IS A DATE
+GIVETH A `Date answer`
+`the day by which the condition report must be given to the tenant` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `by` (`the day by which the property condition report must be given` `the day the tenant moved in`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenant has been given the condition report` IS A BOOLEAN
+      `the day the tenant received the copies` IS A DATE
+      `a marked copy was given back` IS A BOOLEAN
+      `the day it was given back` IS A DATE
+GIVETH A `Yes or no`
+`the tenant is taken to have accepted the lessor's condition report` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenant has been given the condition report`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the condition report is taken to be accepted` `the day the tenant received the copies` `a marked copy was given back` `the day it was given back`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy has ended` IS A BOOLEAN
+      `the day the tenancy ended` IS A DATE
+GIVETH A `Date answer`
+`the day by which the final condition report must be given to the tenant` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenancy has ended`
+        THEN `does not arise for you`
+        ELSE `by` (`the day by which the final condition report must be given as asked` `the day the tenancy ended`)
+    OTHERWISE `does not arise for you`
+
+§§§ `27, 28 -- what I may ask the tenant to pay`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the home is south of the 26th parallel` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that may be charged for an option to rent` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN amount (`the most an option fee may be as set` `the weekly rent` `the home is south of the 26th parallel`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the payment` IS A `A payment asked of me`
+      `the amount` IS A NUMBER
+      `the weekly rent` IS A NUMBER
+      `the home is south of the 26th parallel` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenant may be asked to pay the amount` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the person may be asked to pay the amount` `the payment` `the amount` `the weekly rent` `the home is south of the 26th parallel`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+GIVETH AN `Amount`
+`the most rent the tenant may be asked to pay up front` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN amount (`the most rent that can be asked to be paid in advance` `the weekly rent`)
+    OTHERWISE `does not arise for you`
+
+§§§ `29 -- the security bond, and where I must pay it`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the tenant is permitted to keep a pet` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most security bond the tenant may be asked for` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN amount (`the most security bond that can be asked for` `the weekly rent` `the tenant is permitted to keep a pet`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+GIVETH A `Yes or no`
+`the limit on the bond applies to the tenancy granted` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the bond limit applies` `the weekly rent`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the weekly rent` IS A NUMBER
+      `the tenant is permitted to keep a pet` IS A BOOLEAN
+      `the bond asked` IS A NUMBER
+      `the number of separate bonds asked` IS A NUMBER
+GIVETH A `Yes or no`
+`the bond asked for is lawful as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the bond is within the law` `the weekly rent` `the tenant is permitted to keep a pet` `the bond asked` `the number of separate bonds asked`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the day the bond was received` IS A DATE
+GIVETH A `Date answer`
+`the day by which the bond must be paid to the bond administrator` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `by` (`the day by which the bond must be paid to the bond administrator as asked` `the day the bond was received`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the receipt` IS A `My bond receipt`
+GIVETH A `Yes or no`
+`the bond receipt given states what it must` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the bond receipt states what it must` `the receipt`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a property manager manages the premises` IS A BOOLEAN
+      `the tenant lacks an exclusive mobile, exclusive email, internet access, competence with them, or sound English` IS A BOOLEAN
+      `the bond administrator agreed to another way` IS A BOOLEAN
+GIVETH A `Where the bond must go, if it arises`
+`how the bond must be paid to the bond administrator` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `the answer is` (`where the bond must go` `a property manager manages the premises` `the tenant lacks an exclusive mobile, exclusive email, internet access, competence with them, or sound English` `the bond administrator agreed to another way`)
+    OTHERWISE `does not arise for you`
+
+§§§ `30, 31, 31B, 99 -- raising the rent and the bond`
+
+GIVEN `my role` IS A Role
+      `the day the notice is given` IS A DATE
+      `the day the tenancy commenced or the rent last rose` IS A DATE
+GIVETH A `Date answer`
+`the earliest day the rent can be raised` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `on` (`the earliest day the rent can go up` `the day the notice is given` `the day the tenancy commenced or the rent last rose`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a rent increase notice has been given or is proposed` IS A BOOLEAN
+      `the rent increase notice` IS A `My rent increase notice`
+      `the tenancy, for a rent increase` IS A `My tenancy, for a rent increase`
+GIVETH A `What becomes of the rent increase I give`
+`the rent increase given takes effect as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `a rent increase notice has been given or is proposed`
+        THEN `does not arise for you`
+        ELSE `for the lessor, the rent answer` (`the rent increase is valid` `the rent increase notice` `the tenancy, for a rent increase`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor is the same` IS A BOOLEAN
+      `at least one tenant is the same` IS A BOOLEAN
+      `the premises are the same` IS A BOOLEAN
+      `it starts immediately after the old term ends` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a new agreement with the same tenant counts as a continuation` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the new agreement is a continuation of the old one` `the lessor is the same` `at least one tenant is the same` `the premises are the same` `it starts immediately after the old term ends`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a bond increase has been proposed` IS A BOOLEAN
+      `the increase` IS A `My bond increase`
+GIVETH A `Yes or no`
+`the bond may be increased as proposed` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `a bond increase has been proposed`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the bond may be increased this way` `the increase`)
+    OTHERWISE `does not arise for you`
+
+§§§ `26B, 60-65, 80 -- retaliation, and ending the tenancy`
+
+GIVEN `my role` IS A Role
+      `the lessor gave a breach notice (not for rent), raised the rent, moved to end the tenancy, or refused a new agreement` IS A BOOLEAN
+      `the tenant had enforced their rights, complained to a government entity, or a court order is in force` IS A BOOLEAN
+      `the tenant reasonably believes the action was motivated by that` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenant could ask a court for relief, saying the lessor retaliated` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`relief may be applied for from retaliatory action` `the lessor gave a breach notice (not for rent), raised the rent, moved to end the tenancy, or refused a new agreement` `the tenant had enforced their rights, complained to a government entity, or a court order is in force` `the tenant reasonably believes the action was motivated by that`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a court has ordered possession` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lessor may enter the home and take it back` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the lessor may enter to recover possession` `a court has ordered possession`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the ground` IS A `My lessor's ground`
+GIVETH A `Days`
+`the days of notice the lessor must give the tenant on the ground` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `at least` (`how many days notice the lessor must give` `the ground`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+      `the ground` IS A `My lessor's ground`
+      `the notice` IS A `My lessor's notice`
+      `the tenancy` IS A `My tenancy, for a notice`
+GIVETH A `What my notice of termination does`
+`what the lessor's notice of termination does` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `for the lessor, the notice answer` (`what the lessor's notice does` `the ground` `the notice` `the tenancy`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+      `the day the tenant received the no-grounds notice` IS A DATE
+GIVETH A `Date answer`
+`the day by which the tenant may ask a court to extend the no-grounds notice` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `by` (`the day by which an application to extend a no-grounds notice must be made` `the day the tenant received the no-grounds notice`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the lessor has given a notice of termination` IS A BOOLEAN
+GIVETH A `Days`
+`the extra time a court may give the tenant on the no-grounds notice` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the lessor has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `up to` `the most extra days a court may give on a no-grounds notice`
+    OTHERWISE `does not arise for you`
+
+§§§ `67-70A, 76C -- the tenant's notice, and the end of a fixed term`
+
+GIVEN `my role` IS A Role
+      `the tenant has given a notice of termination` IS A BOOLEAN
+      `the tenant's ground` IS A `My ground for ending`
+      `the fixed term is still running` IS A BOOLEAN
+      `the tenant's notice is in writing, signed, and names the premises and the day of leaving` IS A BOOLEAN
+      `the day the tenant gives notice` IS A DATE
+      `the day the tenant will leave` IS A DATE
+      `the expiry day` IS A DATE
+GIVETH A `Yes or no`
+`the tenant's notice ending the tenancy is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenant has given a notice of termination`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the notice to end the tenancy is valid` `the tenant's ground` `the fixed term is still running` `the tenant's notice is in writing, signed, and names the premises and the day of leaving` `the day the tenant gives notice` `the day the tenant will leave` `the expiry day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `the expiry day` IS A DATE
+GIVETH A `Date answer`
+`the last day the lessor can give notice ending the fixed term on its expiry day` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `by` (`the last day to give notice ending the term on its expiry day` `the expiry day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `a notice under section 70A was given` IS A BOOLEAN
+      `the expiry day` IS A DATE
+      `the possession day` IS A DATE
+GIVETH A `What happens at the end of the fixed term, if it arises`
+`what happens to the tenancy granted when the fixed term expires` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what happens when the fixed term expires` `a notice under section 70A was given` `the expiry day` `the possession day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the tenancy is for a fixed term` IS A BOOLEAN
+      `the tenant's possession day` IS A DATE
+      `the lessor's possession day` IS A DATE
+GIVETH A `Date answer`
+`if the tenant and the lessor both give notice ending the fixed term, which possession day counts as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `the tenancy is for a fixed term`
+        THEN `does not arise for you`
+        ELSE `on` (`the possession day that counts` `the tenant's possession day` `the lessor's possession day`)
+    OTHERWISE `does not arise for you`
+
+§§§ `81C-81K -- the bond at the end`
+
+GIVEN `my role` IS A Role
+      `the claim` IS A `A claim on my bond`
+      `the bond includes the pet amount` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Act entitles the lessor to this from the bond` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the lessor is entitled to this from the bond` `the claim` `the bond includes the pet amount`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the agreement has terminated` IS A BOOLEAN
+      `all tenants have given vacant possession and the parties agreed in writing to end it` IS A BOOLEAN
+      `the rent was reduced or the pet bond is no longer needed, and this is a partial release` IS A BOOLEAN
+      `the application states how much goes to the lessor and to each tenant` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenant may be asked to sign a bond release application as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN `yes if` (`the person may be asked to sign a bond release application` `the agreement has terminated` `all tenants have given vacant possession and the parties agreed in writing to end it` `the rent was reduced or the pet bond is no longer needed, and this is a partial release` `the application states how much goes to the lessor and to each tenant`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a bond release application has been made` IS A BOOLEAN
+      `every known party applied, agreed or withdrew their dispute` IS A BOOLEAN
+      `a party has disputed it` IS A BOOLEAN
+      `the notice period has ended` IS A BOOLEAN
+GIVETH A `What happens to the bond release application, if it arises`
+`what will happen to the bond release application the lessor is party to` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN
+        IF NOT `a bond release application has been made`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what happens to the bond application` `every known party applied, agreed or withdrew their dispute` `a party has disputed it` `the notice period has ended`)
+    OTHERWISE `does not arise for you`
+
+§§§ `The fines`
+
+GIVEN `my role` IS A Role
+      `the rule` IS A `A rule the Act puts on me`
+GIVETH AN `Amount`
+`the most that can be fined for breaking the rule` MEANS
+    CONSIDER `my role`
+    WHEN `I am the lessor, or the property manager acting for the lessor` THEN amount (`the fine for breaking` `the rule`)
+    OTHERWISE `does not arise for you`
