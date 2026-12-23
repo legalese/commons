@@ -1,5 +1,16 @@
 # Motor Vehicle and Workplace Accidents (Catastrophic Injuries) Act 2016 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `mvwaci-ciss.l4` | `mvwaci-ciss-law.l4` | 25 |
+| `mvwaci-qa.l4` | `mvwaci-qa-law.l4` | 34 |
+
+- **The 59 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 284 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the law is applied, with the design
 defaults ruled on 2026-10-18. No REFUSE. Checked with the stable `l4` of VS Code
@@ -233,3 +244,7 @@ The helpers that read these enumerations, and the new `What kind of need it is`,
 - The site's form engine (`interact-engine.ts`), run against a local jl4-service with 100 random completions per question in each role-and-situation state, found no issue after the fix (818 before): the carer keeps 6 questions and is asked 9 inputs, the provider 6 and 4; for the injured person `how I was injured` drops the s 5A or the s 4, s 5 and s 3FB questions as it should, and each place in the scheme drops its questions.
 - A parameter script (`check_params.py`, session scratchpad) listed all 33 exports. It found `my role` first everywhere, every shared input identical in type and `@desc`, each situation read in the first check after the role, and no DEONTIC or EVENT input. After the fix a second script (`check.py`, session scratchpad) found the same for all 34, no two exports here or in the baseline whose names share their first 60 sanitised characters, and no question with more than 1,024 combinations of yes/no and choice inputs (the largest, s 5, has 960).
 - Negative controls on a scratch copy each failed: an ASSUMEd place in the scheme for a participant's question; a wrong payment answer; ASSUMEd work facts where s 5(3) excludes the motor vehicle injury.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `mvwaci-cases-ciss.l4` 45 of 45, `mvwaci-qa-cases.l4` 239 of 239: **284 of 284 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
