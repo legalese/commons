@@ -7,7 +7,7 @@
 
 The Bill sets up Selection Committees for 15 named diplomatic posts, bars recent members of any Australian legislature from those posts, and limits appointments of people with other political ties. This report gives 30 findings: **23 OPEN** and **7 checked and found sound**. Of the OPEN findings, 8 are medium, 4 low-medium and 11 low. None is high.
 
-The full prose of each finding is in `INCIDENTS.md`. The machine-readable register is `incidents.json`. The console scheme (`scheme.js`, id `dipl-appointments-lqa`) replays every finding. Quotations from the Bill, the explanatory memorandum (EM) and Hansard are held for internal analysis only and are kept to a few words here.
+The full prose of each finding is in `INCIDENTS.md`. The machine-readable register is `incidents.json`. Quotations from the Bill, the explanatory memorandum (EM) and Hansard are held for internal analysis only and are kept to a few words here.
 
 ---
 
