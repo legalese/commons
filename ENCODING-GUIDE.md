@@ -273,7 +273,7 @@ Notes from before 23 December 2026 name scripts that stood in the encoding's own
 
 - [`subjects/il/hvac-work-licensing-2025/encodings/legalese/`](subjects/il/hvac-work-licensing-2025/encodings/legalese/): a Law and its fee regulations in three vintages, with a scope statement, a fork register, a table of every fee in each vintage, and a test file that is meant to fail and says how many times.
 - [`subjects/sg/child-support/`](subjects/sg/child-support/): a subject whose primary source is an announcement rather than a statute, and says so.
-Some older folders are laid out differently, with the source texts in `source/`, or with an encoding's files directly in `encodings/`.
+Some older folders are laid out differently, with the source texts in `source/`.
 Use the tree above for anything new.
 Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the like), `report/` and `gates/` (the human review signatures).
 
