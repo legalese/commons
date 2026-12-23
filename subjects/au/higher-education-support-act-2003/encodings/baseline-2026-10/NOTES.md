@@ -27,10 +27,16 @@ Register prints as images: ss 93-5(1), 140-25(1), 140-26(2) and 154-25(2). They 
 from the Word rendering of the same compilation (fetched 2026-10-21) in
 `../../registers/source-bundle/C2004A01234.formulas.md`, and encoded.
 
-**Checks:** one module (`hesa-help.l4`) and one case file (`hesa-cases-help.l4`). 70
-assertions satisfied, 0 errors, 0 warnings (re-run 2026-10-21 after the formulas were encoded). A deliberately wrong expected value ($676 for
+**Checks:** one module (`hesa-help.l4`) and one case file (`hesa-cases-help.l4`). 76
+assertions satisfied, 0 errors, 0 warnings (70 re-run 2026-10-21 after the formulas were encoded, six added 2026-12-23, see the correction below). A deliberately wrong expected value ($676 for
 $675) was run as a check, and it failed as it should. Added 2026-10-24: `hesa-formulas.l4` with `hesa-cases-formulas.l4`
-(21 assertions, written by hand): 91 satisfied in all, 0 errors, 0 warnings in every file.
+(21 assertions, written by hand): 97 satisfied in all, 0 errors, 0 warnings in every file.
+
+**Correction, 2026-12-23: amended assessments in the former accumulated HELP debt (s 140-5(1), steps 5 and 6).**
+An amount by which a compulsory repayment amount is increased by an amended assessment was being added, and an amount by which it is reduced was being subtracted, which is the opposite of the Act.
+Now an increase is subtracted (step 5), a reduction is added (step 6), and the sum is written with one operator on each line so that the steps are taken in the Act's order.
+No case had an amendment before, so the tests did not cover steps 5 and 6; six cases with values worked by hand from the Act's steps now do.
+A person with no amended assessment gets the same figure as before.
 
 ## Seat
 

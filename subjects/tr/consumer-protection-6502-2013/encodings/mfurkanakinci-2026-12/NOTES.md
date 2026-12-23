@@ -1,6 +1,6 @@
 # Notes — Turkish Law on the Protection of the Consumer (Law No. 6502 / TKHK)
 
-Commons' review of this encoding was made with the help of Claude, an AI model, and no Turkish lawyer has read it.
+Commons' review of this encoding was made with the help of Claude, an AI model, and nobody has reviewed it as a whole.
 Every reading of Turkish law in this file is a question for a Turkish lawyer, not a ruling.
 The encoding is a draft (`encoding.json`: `status` is `draft`; the review gates HG1 and HG2 are not sought) and is not legal advice.
 On 2026-12-22 Commons made fixes on top of the contributor's commit, each as its own commit; "Changes made on review" below lists them.
@@ -523,6 +523,6 @@ Most of the sources they name are not in the deposit; the points are listed so t
 
 ## Before trusting this encoding
 
-- No Turkish lawyer has read it or the review (HG1 not sought).
+- Nobody has reviewed this encoding or the review as a whole (HG1 not sought).
 - The regulations the articles refer to (after-sales services, distance contracts, off-premises contracts) are not deposited; the exemptions and lists they set are inputs, not encoded.
 - The business days, the years since delivery and the date the withdrawal period starts are counted by the caller.
