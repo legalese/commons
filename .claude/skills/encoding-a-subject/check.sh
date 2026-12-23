@@ -301,9 +301,10 @@ run_all() { # FLATTENED_RECORD: run every .l4 file, print the table, report what
   : > "$TMP/problems"
   for f in *.l4; do
     counts=""
+    outcomes "$f" < "$TMP/$f.out" > "$TMP/outcomes" # a file, because bash 3.2 keeps every <( ) in a loop open
     while IFS= read -r line; do
       case "$line" in "= "*) counts="${line#= }" ;; *) echo "$f: $line" >> "$TMP/problems" ;; esac
-    done < <(outcomes "$f" < "$TMP/$f.out")
+    done < "$TMP/outcomes"
     set -- $counts $total
     total="$(($1 + $6)) $(($2 + $7)) $(($3 + $8)) $(($4 + $9)) $(($5 + ${10}))"
     printf '  %-44s %7d %8d %9d %7d %7d\n' "$f" "$1" "$2" "$3" "$4" "$5"
