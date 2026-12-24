@@ -186,6 +186,8 @@ No row is deferred.
 | F10 | Fifth Schedule para 5(1)(b) caps medical expenses "per accident per employee" | a drafting carry-over for platform workers, or a cap that does not apply | per platform worker |
 | F12 | s 83(1): the repealed Act applies to a disease "if the date of the accident ... is before 1 September 2020" | which date, when no s 11(2) date exists yet | the s 11(2) date of accident; with no incapacity, death or certification yet, the date the disease was contracted |
 | F11 | s 3(3), s 34J: the Commissioner or court "may" treat an illegal contract as valid | — | reported as not covered, with the reason; the saving is a discretion outside the encoding |
+| F13 | s 7(1), s 34D(1): the accident must arise "out of and in the course of" the work; s 7(4), s 34D(4) deem it to have arisen out of the work, "in the absence of evidence to the contrary" | (a) the presumption is the only way to "out of", so evidence to the contrary defeats the worker; (b) the link can also be shown directly | (b): a separate fact for the link shown without the presumption; "in the course of" is needed either way |
+| F14 | s 8(3)(c), s 34F(2)(a): the accident "would have been taken to have arisen out of and in the course of" the work, had the worker not been acting against the rules | "taken" covers the presumption in s 7(4) and s 34D(4) and the deeming in s 8(1), (2) and s 34F(1) applied to the accident as it would have been, or it covers proof only | it covers all of them: the input is worded as the Act is, and the caller answers it with the presumption and the deeming applied |
 
 The PDF prints **two subsections (2) in s 39**: the newer (notification of assessment) contains the older text; the encoding reads them together as one s 39(2).
 
@@ -237,17 +239,17 @@ Composition (s 76(1)): the lower of half the maximum fine and $5,000.
 
 ## 8. Checks
 
-`L4=~/.local/bin/l4 ./check.sh`, run 2026-10-06 after the fixes in section 9:
+`L4=~/.local/bin/l4 ./check.sh`, run 2026-12-24 with `l4` 1.7.119 (main) after the fixes in section 9 and the fork F13 and F14 changes:
 
 | module | errors | satisfied | failed |
 |---|---|---|---|
-| `wica-tests-liability.l4` | 0 | 89 | 0 |
+| `wica-tests-liability.l4` | 0 | 93 | 0 |
 | `wica-tests-compensation.l4` | 0 | 95 | 0 |
 | `wica-tests-payment-process.l4` | 0 | 111 | 0 |
 | `wica-tests-insurance-offences.l4` | 0 | 116 | 0 |
 | `tests-independent.l4` | 0 | 426 | 0 |
 | the eight rule modules | 0 | — | — |
-| **total, 13 modules** | **0** | **837** | **0** |
+| **total, 13 modules** | **0** | **841** | **0** |
 
 No assertion is expected to fail. `#ASSERT REFUSED` lines count as satisfied when the rule refuses.
 
@@ -293,4 +295,4 @@ It was flat in this Act's `encodings/` folder before it left; it now has its own
 
 `BRIEF.md`, `INDEPENDENT-TEST-REPORT.md`, `independent-expectations.md` and the sections above still say "refuse" where the encoding now answers "outside this encoding" or NOTHING; read them that way.
 
-**Checks** (the l4 shipped in the l4-vscode 1.6.98 extension (JL4_LIBRARY_PATH unset), `l4 run` on every .l4 and runcases.py on every file with #ASSERTs): 13 modules, 0 errors; 837 assertions written, 837 satisfied (wica-tests-liability 89, wica-tests-compensation 95, wica-tests-payment-process 111, wica-tests-insurance-offences 116, tests-independent 426) — the same 837 as under the pre-release `l4`.
+**Checks** (the l4 shipped in the l4-vscode 1.6.98 extension (JL4_LIBRARY_PATH unset), `l4 run` on every .l4 and runcases.py on every file with #ASSERTs): 13 modules, 0 errors; 837 assertions written, 837 satisfied at the return to commons, the same 837 as under the pre-release `l4`; 841 satisfied on 2026-12-24 after the later change in forks F13 and F14 (wica-tests-liability 89 then and 93 now; wica-tests-compensation 95, wica-tests-payment-process 111, wica-tests-insurance-offences 116 and tests-independent 426, unchanged).
