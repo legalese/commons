@@ -25,9 +25,9 @@ amendments. Tables A and B are taken from
 `../../registers/source-bundle/WICA2019.first-schedule-tables.txt`, deposited
 beside the main text.
 
-**Checks:** with the stable `l4` of VS Code extension 1.6.98,
-`l4 run wica-cases-liability.l4` (37 assertions) and
-`l4 run wica-cases-compensation.l4` (23 assertions): 60 assertions satisfied,
+**Checks:** with `l4` 1.7.119 (main),
+`l4 run wica-cases-liability.l4` (41 assertions) and
+`l4 run wica-cases-compensation.l4` (23 assertions): 64 assertions satisfied,
 0 errors, 0 warnings. Both modules also run clean on their own.
 
 | file | what it holds |
@@ -132,7 +132,16 @@ out.
 5. **Disobedience does not defeat a claim; acting for oneself does.** s 8(3)
    saves an accident while acting against orders or without instructions, if the
    act was "for the purposes of and in connection with the employer's trade or
-   business". Asserted both ways.
+   business". Asserted both ways. Limb (c) asks whether the accident "would have
+   been **taken** to have arisen out of and in the course of" the employment, so
+   the s 7(4) presumption and the deeming in s 8(1) and (2) are in play; the input
+   is worded that way, and the caller applies them to the accident as it would
+   have been.
+
+   **The s 7(4) presumption is one way to "out of", not the only one.** A worker
+   who can show the link directly keeps it where the employer has some evidence to
+   the contrary, so the accident has a separate fact for the link shown without the
+   presumption. "In the course of" is needed either way. Asserted both ways.
 
 6. **The open-ended disease limb is limited to chemical and biological agents,
    and has a one-year tail.** s 10(1)(c) covers an unlisted disease only if

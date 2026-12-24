@@ -7,7 +7,7 @@ pass, no human gate.
 **Edition:** 2020 Revised Edition, informal consolidation in force from
 1 August 2026.
 
-**Checks:** three case files, 411 assertions satisfied, 0 errors, 0 warnings.
+**Checks:** three case files, 414 assertions satisfied, 0 errors, 0 warnings.
 
 ## Seat
 
@@ -172,6 +172,18 @@ appointed "in contravention of subsection (2)" (the Minister's prior approval; f
 Commission's prior concurrence). An appointment made by someone other than the public body breaks
 s 15(1), and the Act gives the Minister no s 15(3) direction for that alone. Asserted, with the
 Minister's approval and the Commission's concurrence given, and again with them missing.
+
+**s 16(2)(a) lifts s 16(1) only for a direction the Minister could give.** "A direction
+is given by a responsible Minister under section 15(3)" is read as a direction under
+s 15(3), which exists only for an appointment in contravention of s 15(2). A direction
+given for an appointment that complied with s 15(2), broke s 15(1) alone, or was made
+before 1 April 2018 (s 45(2): s 15 does not apply to it) does not lift s 16(1), and the
+removal still needs what s 16(1) asks for: the Minister's approval and, for Group 1,
+the Commission's concurrence. *Assumed, not ruled:* the Act does not say what a direction without the
+power does to s 16(1); the encoding takes the Act's own words, "under section 15(3)",
+as the limit. The test fixture for a removal by direction, which had a chief executive
+who met every approval, now has one whose appointment broke s 15(2); the fixture with
+every approval and a direction is asserted not to comply.
 
 **s 45(2) and (3):** s 15 does not apply to a chief executive already in office on
 1 April 2018, but ss 16 and 18 do. Asserted.

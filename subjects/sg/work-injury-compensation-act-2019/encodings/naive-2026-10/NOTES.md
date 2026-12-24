@@ -9,7 +9,7 @@ pass, no human gate.
 figures, in force 1 November 2025.
 
 **Checks:** `l4 run wica-cases.l4` and `l4 run wica-liability-cases.l4` —
-106 assertions satisfied, 0 errors, 0 warnings.
+127 assertions satisfied, 0 errors, 0 warnings.
 
 ## Seat
 
@@ -138,6 +138,27 @@ does.** s 8(3) preserves the claim even where the employee broke the law, the
 regulations or the employer's own orders, provided the act "was done for the
 purposes of and in connection with the employer's trade or business". That last
 limb, not the disobedience, is what decides it.
+
+Limb (c) asks whether the accident "would have been **taken** to have arisen out of
+and in the course of" the employment, so the presumption in s 7(4) applies to the
+accident as it would have been without the disobedience, and so does the deeming in
+s 8(1) and (2). The encoding takes four facts for it (it would have arisen in the
+course of the employment; there would have been evidence that it did not arise out
+of it; it would have been shown to arise out of it without the presumption; s 8(1)
+or (2) would have deemed it) and runs the first three through the same rule as
+s 7(4). Asserted, including that the presumption goes where there is evidence to
+the contrary, that showing "out of" does not supply "in the course of", and the
+passenger on the works lorry who broke a rule on the way.
+
+**Two liability rules, on purpose.** `the employer is liable to pay compensation`
+(wica-compensation.l4) is s 7 alone: the two limbs of s 7(1) and the exclusions in
+s 7(2). `the employer is liable to pay compensation, counting section 8`
+(wica-liability.l4) adds the three deeming rules of s 8, takes the s 8 facts as
+inputs, and keeps s 7(2) for the accidents s 8 deems. With none of the s 8 facts
+made out the two give the same answer, asserted on an accident in the course of
+the work and one outside it. No earlier assertion changed its answer: the first
+rule is as it was, and the old inputs of the s 8(3) fixture map to the new ones
+with no evidence to the contrary and nothing shown directly.
 
 **3. s 10(1)(c) is much narrower than it reads.** The open-ended limb for
 unscheduled diseases requires the disease to be "directly attributable to an
