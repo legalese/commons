@@ -1,0 +1,114 @@
+IMPORT prelude
+IMPORT `futa-employer`
+IMPORT `futa-employment`
+IMPORT `futa-wages`
+IMPORT `futa-tax`
+IMPORT `futa-choices`
+
+-- Seat: the employer. An adapter only: it takes facts the person can state and asks the law modules.
+-- Credits under section 3302 are not encoded: every tax amount here is BEFORE credits.
+
+§ `Am I a FUTA employer`
+
+@export Am I an employer for FUTA this year, for this sort of work (s 3306(a))?
+GIVEN sort IS A `The sort of service` @desc What sort of work are you asking about?
+      thisPay IS A NUMBER @desc Most you paid in wages in any calendar quarter this year, leaving out household work (general and farm together).
+      lastPay IS A NUMBER @desc The same for last year.
+      thisWeeks IS A NUMBER @desc Different calendar weeks this year on some day of which you employed at least one person, leaving out household workers.
+      lastWeeks IS A NUMBER @desc The same for last year.
+      farmPay IS A NUMBER @desc Most you paid in wages for farm labor in any calendar quarter this year.
+      farmPayLast IS A NUMBER @desc The same for last year.
+      farmWeeks IS A NUMBER @desc Different weeks this year in which you employed 10 or more in farm labor on some day.
+      farmWeeksLast IS A NUMBER @desc The same for last year.
+      homeCash IS A NUMBER @desc Most cash you paid for household work in any calendar quarter this year.
+      homeCashLast IS A NUMBER @desc The same for last year.
+GIVETH A BOOLEAN
+`am I an employer` sort thisPay lastPay thisWeeks lastWeeks farmPay farmPayLast farmWeeks farmWeeksLast homeCash homeCashLast MEANS
+    `an employer with respect to` (`a payroll of` thisPay lastPay thisWeeks lastWeeks farmPay farmPayLast farmWeeks farmWeeksLast homeCash homeCashLast 0 0 0 0) sort
+
+§ `Is the work employment`
+
+@export Is this work left out of FUTA employment because of who it is for or what it is (s 3306(c))?
+GIVEN kind IS A `The kind of work` @desc Which of these describes the work?
+GIVETH A BOOLEAN
+`is this work left out` kind MEANS
+    any (GIVEN f IS A `A fact about the service` YIELD `this fact excepts the service` (`a payroll of` 0 0 0 0 0 0 0 0 0 0 0 0 0 0) f) (`facts of the work` kind)
+
+@export Is the farm work I pay for employment (s 3306(c)(1))?
+GIVEN cashThis IS A NUMBER @desc Most CASH you paid to farm workers in any calendar quarter this year, counting workers on H-2A visas.
+      cashLast IS A NUMBER @desc The same for last year.
+      weeksThis IS A NUMBER @desc Weeks this year in which you had 10 or more farm workers on some day, counting H-2A workers.
+      weeksLast IS A NUMBER @desc The same for last year.
+      alien IS A BOOLEAN @desc Is the worker an alien admitted to do farm work under an H-2A visa?
+GIVETH A BOOLEAN
+`is my farm work employment` cashThis cashLast weeksThis weeksLast alien MEANS
+    NOT `this fact excepts the service` (`a payroll of` 0 0 0 0 0 0 0 0 0 0 cashThis cashLast weeksThis weeksLast) (`it is agricultural labor` alien)
+
+@export Is casual work outside my trade or business employment (s 3306(c)(3))?
+GIVEN cash IS A NUMBER @desc Cash you paid this worker for that work in the calendar quarter.
+      days IS A NUMBER @desc Days in the quarter on which the worker did that work for you.
+      before IS A BOOLEAN @desc Did the worker do it on 24 or more days in the preceding quarter?
+GIVETH A BOOLEAN
+`is this casual work employment` cash days before MEANS
+    NOT `this fact excepts the service` (`a payroll of` 0 0 0 0 0 0 0 0 0 0 0 0 0 0) (`not in the course of the employer's trade or business` cash days before)
+
+@export Is work my child does for me left out (s 3306(c)(5))?
+GIVEN age IS A NUMBER @desc The child's age.
+GIVETH A BOOLEAN
+`is my child's work for me left out` age MEANS
+    `this fact excepts the service` (`a payroll of` 0 0 0 0 0 0 0 0 0 0 0 0 0 0) (`by a child in the employ of a father or mother` age)
+
+§ `Where the work is done`
+-- Has this happened to you? Work abroad or on a ship or aircraft.
+
+@export Does FUTA reach work done here (s 3306(c))?
+GIVEN place IS A `The place of work` @desc Where is the work done?
+      contract IS A BOOLEAN @desc For a vessel or aircraft: was the contract made in the United States, or does it touch a United States port while the worker is on it?
+      citizen IS A BOOLEAN @desc For work abroad: is the worker a United States citizen (including a citizen of Puerto Rico or the Virgin Islands)?
+      employer IS A `A person as employer` @desc For work abroad: what kind of employer is it?
+GIVETH A BOOLEAN
+`does FUTA reach the work I pay for` place contract citizen employer MEANS
+    `the place is within the definition` (`the place in the law's terms` place contract citizen employer)
+
+§ `Wages and the tax`
+
+@export How much of this payment is FUTA wages (s 3306(b))?
+GIVEN kind IS A `The kind of pay` @desc What kind of payment is it?
+      amount IS A NUMBER @desc Amount of the payment, in dollars (cash value if not cash).
+      before IS A NUMBER @desc Wages you already paid this employee this calendar year, not counting excluded payments.
+      predecessorPay IS A NUMBER @desc If you bought the business: wages the previous owner paid this employee this year before you took over. Otherwise 0.
+      bought IS A BOOLEAN @desc Did you acquire substantially all the property of the business, or of a separate unit of it?
+      workedThere IS A BOOLEAN @desc Was the employee working in that business immediately before?
+      keptOn IS A BOOLEAN @desc Did you employ them immediately after?
+GIVETH A NUMBER
+`wages in this payment to my employee` kind amount before predecessorPay bought workedThere keptOn MEANS
+    `the wages in the payment` amount (before PLUS `predecessor pay counted` predecessorPay bought workedThere keptOn) (`facts of the pay` kind)
+
+@export How much FUTA tax do I owe for the year, before credits (s 3301)?
+GIVEN isEmployer IS A BOOLEAN @desc Are you a FUTA employer this year?
+      total IS A NUMBER @desc Total FUTA wages you paid this year to all employees (at most $7,000 each).
+GIVETH A NUMBER
+`FUTA tax I owe before credits` isEmployer total MEANS
+    `the tax before credits` isEmployer total
+
+§ `Farm crews and pay periods`
+-- Has this happened to you? A crew leader supplies your workers, or someone does both kinds of work in a pay period.
+
+@export Who is the employer of a worker a crew leader supplies (s 3306(o))?
+GIVEN isLeader IS A BOOLEAN @desc Does that person furnish and pay the workers, with no written agreement making them your employee?
+      registered IS A BOOLEAN @desc Does the crew leader hold a farm labor contractor certificate of registration?
+      equipment IS A BOOLEAN @desc Do substantially all the crew run mechanized equipment the crew leader provides?
+      yours IS A BOOLEAN @desc Is the worker your own employee under the usual rules?
+GIVETH A `Who employs a crew member`
+`who employs the crew member` isLeader registered equipment yours MEANS
+    `the employer of a crew member` isLeader registered equipment yours
+
+@export Does a mixed pay period count as employment (s 3306(d))?
+GIVEN length IS A NUMBER @desc Days in the pay period.
+      covered IS A NUMBER @desc Time in the period on work that is employment.
+      other IS A NUMBER @desc Time on work that is not.
+      railroad IS A BOOLEAN @desc Is any of it railroad work covered by the Railroad Unemployment Insurance Act?
+GIVETH A `The pay period result`
+`how a mixed pay period counts` length covered other railroad MEANS
+    `the pay period rule` length covered other railroad
+
