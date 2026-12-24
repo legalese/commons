@@ -48,3 +48,8 @@ to anything copied from it.
 
 `registers/source-bundle/quran-pickthall-1930-s4-11-12.txt` is two verses of Marmaduke Pickthall's *The Meaning of the Glorious Koran* (1930),
 in the public domain (the translator died in 1936), transcribed at Wikisource from the 1930 printing; retrieved 2026-12-24.
+
+## The Minhaj et Talibin passages
+
+`registers/source-bundle/minhaj-et-talibin-howard-1914-wills.txt` is passages of E. C. Howard's 1914 English translation of Nawawi's *Minhaj et
+Talibin*, in the public domain, typed from the Internet Archive's scan of a University of Toronto copy; 2026-12-24.
