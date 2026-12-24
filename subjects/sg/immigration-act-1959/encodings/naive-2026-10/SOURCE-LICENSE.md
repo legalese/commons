@@ -35,3 +35,9 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 SSO reproduces an **unofficial** consolidation. It is not the authoritative text
 of Singapore legislation, and s 48 of the Interpretation Act 1965 does not apply
 to anything copied from it.
+
+## The Immigration Regulations
+
+`registers/source-bundle/IA1959-RG1.txt` is the Immigration Regulations (Rg 1), also from Singapore Statutes Online
+(https://sso.agc.gov.sg/SL/IA1959-RG1), retrieved 2026-10-13, and reproduced on the same grant, attribution and
+conditions as the Act above.
