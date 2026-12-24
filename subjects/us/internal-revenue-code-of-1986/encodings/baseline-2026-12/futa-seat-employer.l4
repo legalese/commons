@@ -4,9 +4,12 @@ IMPORT `futa-employment`
 IMPORT `futa-wages`
 IMPORT `futa-tax`
 IMPORT `futa-choices`
+IMPORT `futa-credits`
+IMPORT `futa-reduction`
 
 -- Seat: the employer. An adapter only: it takes facts the person can state and asks the law modules.
--- Credits under section 3302 are not encoded: every tax amount here is BEFORE credits.
+-- The questions under "Credits" apply section 3302 for ONE State: all the FUTA wages are attributable to it.
+-- Rates are entered as fractions: 0.003 is 0.3 percent.
 
 § `Am I a FUTA employer`
 
@@ -112,3 +115,81 @@ GIVETH A `The pay period result`
 `how a mixed pay period counts` length covered other railroad MEANS
     `the pay period rule` length covered other railroad
 
+§ `Credits`
+
+@export What additional credit do I get for a low experience rate (s 3302(b))?
+GIVEN certified IS A BOOLEAN @desc Is your State's law (or the provision) certified under section 3303 for the 12 months ending October 31?
+      statePay IS A NUMBER @desc Your pay subject to the State unemployment law this year.
+      highest IS A NUMBER @desc The highest rate the State applied to any employer in that period, as a fraction.
+      required IS A NUMBER @desc State contributions you were required to pay for this year.
+GIVETH A NUMBER
+`my additional credit` certified statePay highest required MEANS
+    `the additional credit` certified statePay highest required
+
+@export Am I entitled to the credits a business I took over would have had (s 3302(e))?
+GIVEN acquired IS A BOOLEAN @desc Did you acquire substantially all the property of the business, or of a separate unit of it, this year?
+      kept IS A BOOLEAN @desc Right after, did you employ someone who worked there immediately before?
+      theyAreEmployer IS A BOOLEAN @desc Is the previous owner itself a FUTA employer for this year?
+      theirs IS A NUMBER @desc The credits the previous owner would have had on its pay to those people.
+GIVETH A NUMBER
+`my successor credit` acquired kept theyAreEmployer theirs MEANS
+    `the successor credit` acquired kept theyAreEmployer theirs
+
+@export How much is the credit reduced in my State (s 3302(c)(2)-(3))?
+GIVEN januaries IS A NUMBER @desc Consecutive January 1s, up to this year's, on which your State still owed federal unemployment advances (leave out years the law says not to count; 0 if none).
+      stillOwed IS A BOOLEAN @desc Did the State still owe advances at the beginning of November 10 this year?
+      repaid IS A BOOLEAN @desc Has the Secretary of Labor determined that the State's repayments meet section 3302(g)(2)?
+      certifiedAddOn IS A NUMBER @desc The percentage certified for your State under (c)(2)(B) or (C), as a fraction (0 if none).
+      limited IS A BOOLEAN @desc Has the State met the conditions of section 3302(f)(2) this year?
+      lastYear IS A NUMBER @desc The reduction that applied in your State last year, as a fraction.
+      partialA IS A BOOLEAN @desc Does the partial limitation of section 3302(f)(8)(A) apply?
+      partialB IS A BOOLEAN @desc Does the partial limitation of section 3302(f)(8)(B) apply?
+      tradeFailed IS A BOOLEAN @desc Has the Secretary of Labor determined that the State did not enter into or keep its Trade Act agreement?
+GIVETH A NUMBER
+`the credit reduction rate in my State` januaries stillOwed repaid certifiedAddOn limited lastYear partialA partialB tradeFailed MEANS
+    (IF `(c)(2) applies to the year` stillOwed repaid
+     THEN `the reduction after (f)(8)`
+              (`the reduction after (f)(1)`
+                   (`the reduction under (A)` januaries PLUS (IF januaries AT LEAST 3 THEN certifiedAddOn ELSE 0))
+                   limited lastYear)
+              partialA partialB lastYear
+     ELSE 0)
+    PLUS `the reduction under (c)(3)` TRUE (NOT tradeFailed)
+
+@export How much credit can I take against FUTA tax (s 3302)?
+GIVEN wages IS A NUMBER @desc Your total FUTA wages for the year (at most $7,000 for each employee).
+      onTime IS A NUMBER @desc State contributions for this year paid on or before the date your return was due.
+      late IS A NUMBER @desc State contributions for this year paid after that date.
+      trustee IS A BOOLEAN @desc Were the wages paid by the trustee of a bankruptcy estate under title 11?
+      noFault IS A BOOLEAN @desc If so, was the late payment without the trustee's fault?
+      certified IS A BOOLEAN @desc Was your State's law certified under section 3304, and its fund maintained, for the year?
+      additional IS A NUMBER @desc Your additional credit under section 3302(b).
+      successor IS A NUMBER @desc Your successor credit under section 3302(e), or 0.
+      reduction IS A NUMBER @desc The credit reduction in your State, as a fraction (0 if none).
+GIVETH A NUMBER
+`my credit against FUTA tax` wages onTime late trustee noFault certified additional successor reduction MEANS
+    max 0 (`the total credits before reductions`
+               (`contributions that count` onTime certified certified TRUE)
+               (`contributions that count` late certified certified TRUE)
+               (`share of the credit for late contributions` trustee noFault)
+               (additional PLUS successor)
+               wages
+           MINUS reduction TIMES wages)
+
+@export How much FUTA tax do I owe after credits (ss 3301, 3302)?
+GIVEN isEmployer IS A BOOLEAN @desc Are you a FUTA employer this year?
+      wages IS A NUMBER @desc Your total FUTA wages for the year (at most $7,000 for each employee).
+      onTime IS A NUMBER @desc State contributions for this year paid on or before the date your return was due.
+      late IS A NUMBER @desc State contributions for this year paid after that date.
+      trustee IS A BOOLEAN @desc Were the wages paid by the trustee of a bankruptcy estate under title 11?
+      noFault IS A BOOLEAN @desc If so, was the late payment without the trustee's fault?
+      certified IS A BOOLEAN @desc Was your State's law certified under section 3304, and its fund maintained, for the year?
+      additional IS A NUMBER @desc Your additional credit under section 3302(b).
+      successor IS A NUMBER @desc Your successor credit under section 3302(e), or 0.
+      reduction IS A NUMBER @desc The credit reduction in your State, as a fraction (0 if none).
+GIVETH A NUMBER
+`FUTA tax I owe after credits` isEmployer wages onTime late trustee noFault certified additional successor reduction MEANS
+    IF isEmployer
+    THEN `the tax before credits` TRUE wages
+         MINUS `my credit against FUTA tax` wages onTime late trustee noFault certified additional successor reduction
+    ELSE 0
