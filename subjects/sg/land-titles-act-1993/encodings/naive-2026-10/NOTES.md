@@ -7,7 +7,7 @@ pass, no human gate.
 **Edition:** 2020 Revised Edition, informal consolidation in force from
 23 September 2026.
 
-**Checks:** `l4 run lta-cases.l4` — 113 assertions satisfied, 0 errors,
+**Checks:** `l4 run lta-cases.l4` — 123 assertions satisfied, 0 errors,
 0 warnings.
 
 ## Seat
@@ -107,6 +107,28 @@ the forger for the proceeds of sale, has for the purposes of s 155 lost nothing
 and without an available action against the forger, and only the second gives a
 fund claim.
 
+s 155(1) and s 155(4) use different words, and the encoding keeps them as two
+inputs. s 155(4) asks whether the claimant **may bring** an action for the
+recovery; s 155(1) asks whether the claimant is **barred by this Act** from
+bringing any such action. A claimant who cannot sue for a reason outside the Act
+(a release they gave, say) is not barred by this Act, so
+s 155(1) does not let them in, and s 155(4) does not deem them to have lost
+nothing either. Asserted: the Registry error, the time and the notice as in the
+good claim, with the claimant unable to sue but not barred by this Act, gives no
+fund claim; with the bar stated, it gives one; and with the claimant both able to
+sue and barred by the Act, s 155(4) alone defeats the claim. The usual fixtures set
+one input from the other, so that a claimant who may not sue is taken to be barred
+by the Act (the bars the row has in view are ss 154(1) and 157(1), with s 46,
+indefeasibility, behind them).
+
+**Open: the owner who has sued the forger and lost.** Whether that owner is "barred
+by this Act from bringing any action for the recovery", as s 155(1) asks, depends on
+how "any action" is read. Against the registered proprietor the owner is usually
+barred (ss 154(1), 157(1)); against the forger the owner has had the action and lost.
+s 158(2) expects a fund claim from someone who has already sued "any person". The
+fixtures take that owner as barred, and the answers asserted for that owner (out of
+time) do not depend on the reading.
+
 ### 4. And the extension in section 158(2) names only one of the ways that action can fail
 
 > **s 158(1)** No action under section 155 shall lie unless such action is
@@ -119,12 +141,13 @@ fund claim.
 > discontinuance of the former action**, even though the period of 12 years may
 > have expired.
 
-Put findings 3 and 4 together and the structure is this. s 155(4) obliges the
-claimant to exhaust the action against the fraudster before the fund claim exists
-at all. s 158(2) then gives them a fresh year only if that action is
-**discontinued**. A claimant who fights it to judgment and loses, or whose action
-is dismissed, or whose defendant is wound up with nothing in it, gets no extra
-year — and the twelve years will usually have gone.
+Put findings 3 and 4 together and the structure is this. s 155(4) withholds the
+fund claim while the claimant may still bring an action for the recovery, so the
+claimant is pushed to bring the action against the fraudster first. s 158(2) then
+gives them a fresh year only if that action is **discontinued**. A claimant who
+fights it to judgment and loses, or whose action is dismissed, or whose defendant
+is wound up with nothing in it, gets no extra year — and the twelve years will
+usually have gone.
 
 Asserted: discontinuance last year (in time), discontinuance three years ago
 (out), and losing the action against the forger at year thirteen (out).
