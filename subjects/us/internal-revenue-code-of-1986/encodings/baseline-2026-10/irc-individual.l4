@@ -1,4 +1,5 @@
 IMPORT prelude
+IMPORT `s68`
 
 -- Internal Revenue Code of 1986 (26 U.S.C.) -- the individual's federal income tax, taxable year 2026. Seat-neutral core.
 --
@@ -31,6 +32,8 @@ DECLARE `Why not covered` IS ONE OF
     `net capital gain and qualified dividends are taxed under s 1(h), which is not encoded`
     -- s 1(g): the tax on a child's unearned income.
     `the s 1(g) tax on a child's unearned income is not encoded`
+    -- s 68(a)(2): deductions above both income and the start of the 37 percent bracket.
+    `the s 68 reduction depends on how taxable income below zero is read`
     -- s 55: screened with an upper bound on alternative minimum taxable income; above the screen it is not encoded.
     `the alternative minimum tax under s 55 may apply, and it is not encoded beyond a screen`
     -- s 6017: the return a self-employed individual must make; not deposited.
@@ -880,12 +883,49 @@ GIVEN ty IS A `Taxable year`
 GIVETH A NUMBER
 `the deduction under s 151` ty MEANS `the deduction for seniors under s 151(d)(5)(C)` ty
 
+-- s 68(a)(2): where the 37 percent bracket begins for the taxpayer, the last row of each 2026 table below.
+GIVEN s IS A `Filing status`
+GIVETH A NUMBER
+`the 2026 start of the 37 percent bracket for` s MEANS
+    BRANCH IF `a joint return or a surviving spouse` s THEN 768700
+           IF s EQUALS `married filing separately` THEN 384350
+           OTHERWISE 640600
+
+-- s 68(a)(2): taxable income without s 68. Not floored here: see `the gap in`.
+GIVEN ty IS A `Taxable year`
+GIVETH A NUMBER
+`taxable income without s 68` ty MEANS
+          `adjusted gross income` ty
+    MINUS ty's `income`'s `itemized deductions`
+    MINUS `the deduction under s 151` ty
+    MINUS ty's `income`'s `other deductions allowed to a non-itemizer`
+
+-- s 68: the reduction in itemized deductions (the rule is in s68.l4). `itemized deductions` is the figure before it.
+GIVEN ty IS A `Taxable year`
+GIVETH A NUMBER
+`the s 68 reduction in itemized deductions` ty MEANS
+    IF ty's `income`'s `the taxpayer elects to itemize`
+    THEN `the reduction` TRUE (ty's `income`'s `itemized deductions`)
+             (`the positive part of` (`taxable income without s 68` ty))
+             (`the 2026 start of the 37 percent bracket for` (`the filing status` ty))
+    ELSE 0
+
+-- Taxable income below zero may be read into s 68(a)(2) as it stands or as zero. This is true where that changes the reduction.
+GIVEN ty IS A `Taxable year`
+GIVETH A BOOLEAN
+`the s 68 reduction turns on negative taxable income` ty MEANS
+        ty's `income`'s `the taxpayer elects to itemize`
+    AND NOT (`the reduction` TRUE (ty's `income`'s `itemized deductions`)
+                 (`taxable income without s 68` ty)
+                 (`the 2026 start of the 37 percent bracket for` (`the filing status` ty))
+             EQUALS `the s 68 reduction in itemized deductions` ty)
+
 -- s 63(b), (e): the deduction taken from adjusted gross income: the standard deduction, or (if elected) itemized deductions.
 GIVEN ty IS A `Taxable year`
 GIVETH A NUMBER
 `the standard or itemized deduction` ty MEANS
     IF ty's `income`'s `the taxpayer elects to itemize`
-    THEN ty's `income`'s `itemized deductions`
+    THEN ty's `income`'s `itemized deductions` MINUS `the s 68 reduction in itemized deductions` ty
     ELSE `the standard deduction` ty
 
 -- s 63(a), (b): taxable income (not below zero).
@@ -1205,6 +1245,8 @@ GIVETH A MAYBE `Why not covered`
                THEN JUST `net capital gain and qualified dividends are taxed under s 1(h), which is not encoded`
            IF ty's `the taxpayer is a dependent of another taxpayer` AND (`gross income` ty MINUS `earned income` ty) GREATER THAN 2700
                THEN JUST `the s 1(g) tax on a child's unearned income is not encoded`
+           IF `the s 68 reduction turns on negative taxable income` ty
+               THEN JUST `the s 68 reduction depends on how taxable income below zero is read`
            IF (NOT `the alternative minimum tax is screened out` ty)
                THEN JUST `the alternative minimum tax under s 55 may apply, and it is not encoded beyond a screen`
            OTHERWISE NOTHING
