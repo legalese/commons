@@ -1,0 +1,107 @@
+IMPORT prelude
+
+-- A Muslim's will leaving part of the estate to a charity, and the Syariah Court's certificate (REQ-0282, 24 December 2026).
+-- THE LAW MODULE: no @export; the questions are in the seat file wasiat.l4.
+--
+-- Administration of Muslim Law Act 1966 (../../registers/source-bundle/AMLA1966.txt):
+-- s 111(1): no Muslim domiciled in Singapore may, after 1 July 1968, dispose of property by will except "in accordance with
+-- the provisions of and subject to the restrictions imposed by the school of Muslim law professed by him or her".
+-- s 111(2)(a): nothing in the section affects the Wills Act 1838 "other than section 3" (so its formalities apply).
+-- s 112(2): s 112 applies where a person dies partly intestate.
+-- s 114(1)(c): "Minhaj et Talibin by Nawawi, translated by E. C. Howard" may be accepted as proof of the Muslim law.
+--
+-- Howard, Book 29 (../../registers/source-bundle/minhaj-et-talibin-howard-1914-wills.txt), the Shafi'i school:
+-- p 259: "Testamentary dispositions for the public benefit must have some lawful object"
+-- p 260: "A legacy in favour of a legitimate heir is valid only if unanimously approved by the coinheritors, after the
+-- succession has been opened."
+-- p 260-261: "Testamentary dispositions may not exceed a third of the estate ; and those made in contravention of this
+-- precept of the law, may be reduced to the portion which may be disposed of, upon the application of the legitimate heir.
+-- If the heir declares his approval of the disposition, it is effective, whatever its amount may be"
+--
+-- NOT ENCODED: other schools; gifts made in the last illness, which count towards the third; reduction among several
+-- legacies; acceptance and lapse; revocation; whether the charity's object is lawful (asked as a fact).
+--
+-- BASELINE ENCODING. No pipeline, no coverage table, no independent test pass, no human gate. Not advice.
+
+§ `A Muslim's will`
+
+DECLARE `The school` IS ONE OF
+    `Shafi'i`
+    `another school`
+
+DECLARE `The will` HAS
+    `the testator is a Muslim domiciled in Singapore`        IS A BOOLEAN
+    `the school professed`                                   IS A `The school`
+    `the testator was adult and sane when making it`         IS A BOOLEAN  -- p 259
+    `it is in writing and executed as the Wills Act requires` IS A BOOLEAN -- s 111(2)(a)
+    `the estate after debts`                                 IS A NUMBER
+    `the gift to the charity`                                IS A NUMBER
+    `the charity's object is lawful under Muslim law`        IS A BOOLEAN
+    `the heirs approve the gift after the death`             IS A BOOLEAN
+    `an heir applies to have the excess reduced`             IS A BOOLEAN
+
+DECLARE `Effect of the gift` IS ONE OF
+    `takes effect` HAS `value` IS A NUMBER
+    `over a third: stands unless an heir applies to reduce it` HAS `value` IS A NUMBER
+    `no effect: no capacity`
+    `no effect: not executed as the Wills Act requires`
+    `no effect: the object is not lawful`
+    `not covered: not a Muslim domiciled in Singapore`
+    `not covered: a school other than Shafi'i`
+
+GIVEN w IS A `The will`
+GIVETH A NUMBER
+`the third` MEANS w's `the estate after debts` DIVIDED BY 3
+
+GIVEN w IS A `The will`
+GIVETH AN `Effect of the gift`
+`the effect of the gift to the charity` MEANS
+    BRANCH
+        IF NOT w's `the testator is a Muslim domiciled in Singapore` THEN `not covered: not a Muslim domiciled in Singapore`
+        IF w's `the school professed` EQUALS `another school` THEN `not covered: a school other than Shafi'i`
+        IF NOT w's `the testator was adult and sane when making it` THEN `no effect: no capacity`
+        IF NOT w's `it is in writing and executed as the Wills Act requires` THEN `no effect: not executed as the Wills Act requires`
+        IF NOT w's `the charity's object is lawful under Muslim law` THEN `no effect: the object is not lawful`
+        IF w's `the gift to the charity` AT MOST `the third` w THEN `takes effect` (w's `the gift to the charity`)
+        IF w's `the heirs approve the gift after the death` THEN `takes effect` (w's `the gift to the charity`)
+        IF w's `an heir applies to have the excess reduced` THEN `takes effect` (`the third` w)
+        OTHERWISE `over a third: stands unless an heir applies to reduce it` (w's `the gift to the charity`)
+
+-- The two rules below are the school's, so they give NOTHING for anyone outside this module's scope.
+GIVEN w IS A `The will`
+GIVETH A BOOLEAN
+`these Shafi'i rules apply` MEANS
+        w's `the testator is a Muslim domiciled in Singapore`
+    AND w's `the school professed` EQUALS `Shafi'i`
+
+GIVEN w IS A `The will`
+GIVETH A MAYBE NUMBER
+`the most that needs no approval` MEANS
+    IF `these Shafi'i rules apply` w THEN JUST (`the third` w) ELSE NOTHING
+
+-- p 260: a gift to an heir is valid only with the other heirs' approval, given after the death.
+GIVEN w IS A `The will`
+      approved IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the gift to an heir is valid` MEANS
+    IF `these Shafi'i rules apply` w THEN JUST approved ELSE NOTHING
+
+§§ `s 115 -- the certificate`
+
+-- s 115(1): "If, in the course of any proceedings relating to the administration or distribution of the estate of a
+-- deceased person whose estate is to be distributed according to the Muslim law, any court or authority is under the duty
+-- of determining the persons entitled to share in such estate or the shares ..., the Syariah Court may, on a request by
+-- the court or authority or on the application of any person claiming to be a beneficiary and on payment of the prescribed
+-- fee, certify ... its opinion". "may": the Act does not require a certificate before an estate is distributed.
+DECLARE `A request for a certificate` HAS
+    `there are proceedings on the estate in which a court or authority must determine the heirs or shares` IS A BOOLEAN
+    `the court or authority asks`                IS A BOOLEAN
+    `a person claiming to be a beneficiary applies` IS A BOOLEAN
+    `the prescribed fee is paid`                 IS A BOOLEAN
+
+GIVEN r IS A `A request for a certificate`
+GIVETH A BOOLEAN
+DECIDE `the Syariah Court may certify` IF
+        r's `there are proceedings on the estate in which a court or authority must determine the heirs or shares`
+    AND (    r's `the court or authority asks`
+         OR  (r's `a person claiming to be a beneficiary applies` AND r's `the prescribed fee is paid`))
