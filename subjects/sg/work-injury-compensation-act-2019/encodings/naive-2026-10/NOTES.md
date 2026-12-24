@@ -9,7 +9,7 @@ pass, no human gate.
 figures, in force 1 November 2025.
 
 **Checks:** `l4 run wica-cases.l4` and `l4 run wica-liability-cases.l4` —
-102 assertions satisfied, 0 errors, 0 warnings.
+106 assertions satisfied, 0 errors, 0 warnings.
 
 ## Seat
 
@@ -76,7 +76,11 @@ s 7(4) deems an accident arising **in the course of** employment to have arisen
 **out of** it, "in the absence of evidence to the contrary". So the two limbs of
 s 7(1) are not independent in practice: an employee proves the second and the
 first follows unless the employer displaces it. The encoding models the
-rebuttal as its own fact so that the burden is visible.
+rebuttal as its own fact so that the burden is visible. The presumption is one
+way to the "out of" limb and not the only one: an employee who proves the link
+directly still has it where the employer has evidence against it, so the
+encoding takes the direct proof as a separate fact. Asserted, and asserted that
+proof of "out of" does not supply "in the course of".
 
 ## What would need doing before this is worth anything
 
