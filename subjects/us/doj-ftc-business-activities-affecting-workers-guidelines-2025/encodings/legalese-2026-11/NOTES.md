@@ -1,5 +1,7 @@
 # DOJ/FTC Antitrust Guidelines for Business Activities Affecting Workers (2025): notes for a reviewer
 
+**Seat file added on 25 December 2026.** `wk-seat.l4` is an adapter for a business, or its counsel, asking what the guidelines say of an agreement with another business about workers, an exchange of information about workers, a term in its own employment contracts, or a claim it makes about workers' earnings: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `wk-cases-seat.l4` repeats 64 assertions of the original cases through the seat file. Not asked (6 rules whose inputs or answer a form cannot take): `1: what section 1 says of the agreement`, `2: what section 2 says of the agreement`, `3: what section 3 says of the exchange`, `6: what section 6 says of the agreement`, `General principles: what the text says of whether the agreement's effects matter`, `Overview: what the list says of the practice`.
+
 **AGENCY ENFORCEMENT POLICY, NOT LAW.**
 These guidelines say how the Department of Justice's Antitrust Division and the Federal Trade Commission identify and assess business practices affecting workers.
 They do not say what a court must hold, and nothing in this encoding does either.
