@@ -291,7 +291,7 @@ Each text's days and amendments are tested at both sides of every edge in `je54-
 
 A fork is a place where the Law's words allow more than one reading and the encoding takes one.
 Each fork below is an enum input with the default stated, and each alternative is callable and tested.
-On an exported function the reading is a `MAYBE`: a caller that leaves it out gets the default, which a small rule in `je54-seat.l4` states for each fork (for I1, `the reading at fork I1, or the usual one`), and a caller that states a reading passes `JUST` that reading.
+On an exported function the reading is a `MAYBE`: a caller that leaves it out gets the default, which the export states where it reads the input (`CONSIDER reading WHEN NOTHING THEN <the default> WHEN JUST x THEN x`, in `je54-seat.l4`), and a caller that states a reading passes `JUST` that reading.
 The rule modules take the reading itself, and a call to one of them passes it.
 The defaults of I1 and I2 are the brief's, which marks them "assumed, not ruled"; the defaults of I3 to I6 are my choices, also assumed, not ruled.
 
