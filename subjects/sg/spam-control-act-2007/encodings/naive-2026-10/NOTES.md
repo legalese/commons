@@ -1,5 +1,7 @@
 # Spam Control Act 2007 — naive encoding
 
+**Seat file added on 25 December 2026.** `spam-seat.l4` is an adapter for the sender of commercial electronic messages: 39 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `spam-cases-seat.l4` repeats 155 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `section 15 lets the court order the claimant to pay the defendant's costs`, `the thresholds in section 6(1) as enacted`, `this Act is the last word on the defendant's liability`, `wilfulness is required for the contravention`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
