@@ -1,5 +1,7 @@
 # Electronic Transactions Act 2010 — naive encoding
 
+**Seat file added on 25 December 2026.** `eta-seat.l4` is an adapter for the person signing or contracting electronically: 42 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `eta-cases-seat.l4` repeats 271 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `section 16 lets the person rescind the whole contract`, `the Act defines network service provider`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
