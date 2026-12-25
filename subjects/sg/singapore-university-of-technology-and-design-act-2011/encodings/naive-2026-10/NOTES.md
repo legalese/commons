@@ -1,5 +1,7 @@
 # Singapore University of Technology and Design Act 2011 — naive encoding
 
+**Seat file added on 25 December 2026.** `sutda-seat.l4` is an adapter for the person dealing with the Singapore University of Technology and Design: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `sutda-cases-seat.l4` repeats 47 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `s 9(4) maximum fine`, `s 9(4) provides imprisonment`.
+
 **Method: naive.** Straight from the deposited text, following the conventions of the
 finished naive rows. The `writing-l4-rules` skill was not available in the session
 that wrote this row, although `encoding.json` carries the standard method line that
