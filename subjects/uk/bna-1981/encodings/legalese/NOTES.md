@@ -1,5 +1,7 @@
 # uk/bna-1981 — `legalese` row
 
+**Seat file added on 25 December 2026.** `bna-seat.l4` is an adapter for the person claiming British citizenship by birth or adoption: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. It has no case file: no existing assertion could be carried over, so its answers are type-checked but not tested. Not asked (12 rules whose inputs or answer a form cannot take): `Peter`, `Peter with the subsection (3) limbs satisfied`, `TIMEZONE`, `a Gibraltar adoption order case`, `a pre-appointed-day Gibraltar order case`, `an adoption of a person already a British citizen`, `the applicant of bad character`, `the child of visitors`, `the forces child`, `the foundling`, `the rebutted foundling`, `the ten-year lead case`.
+
 Free prose for humans. **No script reads this file.**
 
 ## Seat
