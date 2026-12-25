@@ -1,5 +1,7 @@
 # Immigration Act 1959 — baseline encoding
 
+**Seat file added on 25 December 2026.** `imm-seat.l4` is an adapter for the non-citizen who comes to, stays in or is sent away from Singapore (and the individual who houses, employs or marries one): 36 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `imm-cases-seat.l4` repeats 60 assertions of the original cases through the seat file. Not asked (8 rules whose inputs or answer a form cannot take): `How many days can I be held before it is decided whether to remove me`, `Must I apply for a re-entry permit while abroad`, `Must I be heard before a decision about me`, `Must I be told of a no-boarding directive against me`, `What can I be sentenced to for an offence with no special penalty`, `What can I be sentenced to for breaching an entry ban`, `What can I be sentenced to for coming back after removal`, `What is the most I can be asked to pay to compound an offence`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the Act is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`; a case the
