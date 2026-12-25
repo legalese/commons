@@ -1,5 +1,7 @@
 # הערות — `legalese-he`, הקידוד העברי
 
+**Split into law modules and seat files on 25 December 2026.** `hvac-fees-he-law.l4`, `hvac-law-he-law.l4` now hold the rules, with no `@export`; `hvac-fees-he.l4`, `hvac-law-he.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **אימות, 22 בספטמבר 2026 — חלקי.** הורץ עם `l4` מהדורת `unstable-20260907-9d6536a` (linux-x64), בלי `JL4_LIBRARY_PATH`, כך שהבינארי משתמש בספריית התקן המוטמעת בו. **אומת:** כל חמשת המודולים — 27, 18, 63 ו־343 קביעות מתקיימות, אפס שגיאות, והקובץ האדום נכשל בדיוק בשלוש; וסעיף 4 של `check.sh`, ההשוואה לשורה האנגלית, עובר — כל בלוקי ה־`Result:` זהים, ו־`check.sh` מסתיים ב־0. **לא אומת:** הבינארי קודם ל־PR #432 של l4-ide (19 בספטמבר 2026), ולכן אינו מכיר `@lang` ו־`@nlg:en`; ההרצה נעשתה על עותק חד־פעמי שבו ההערות הללו סומנו כהערה. לפיכך התרגומים (`projections/`) ובדיקת הלשון שבסעיף 3 של `check.sh` **לא אומתו**. ראו את הבאנר בראש [`../legalese/NOTES.md`](../legalese/NOTES.md).
 
 **מצב: טיוטה. לא נבדק.**
