@@ -1,5 +1,7 @@
 # Foreign Recruiting Act 1875 — naive encoding
 
+**Seat file added on 25 December 2026.** `fra-seat.l4` is an adapter for the person who joins, or recruits others into, a foreign State's service: 10 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `fra-cases-seat.l4` repeats 46 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the Act states a maximum fine`, `the maximum imprisonment in years`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
