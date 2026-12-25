@@ -1,5 +1,7 @@
 # People's Association Act 1960 — naive encoding
 
+**Seat file added on 25 December 2026.** `paa-seat.l4` is an adapter for the member of the People's Association or its Board: 17 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `paa-cases-seat.l4` repeats 47 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `imprisonment is available for misusing a symbol`, `the maximum fine for misusing a symbol`, `the number of member organisations in the Schedule`, `the number of members of the Board`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
