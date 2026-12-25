@@ -1,5 +1,7 @@
 # Regulation W (12 CFR Part 223) — covered transactions, limits, collateral and exemptions
 
+**Seat file added on 25 December 2026.** `regw-seat.l4` is an adapter for The member bank to which Regulation W is applied (a company): may I enter into this transaction with this company, and what does it count for?: 49 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `regw-cases-seat.l4` repeats 485 assertions of the original cases through the seat file. Not asked (12 rules whose inputs or answer a form cannot take): `amount of the transaction secured by collateral`, `assessment of a proposed transaction`, `collateral requirement is met`, `exempt part of a credit transaction secured by cash or government securities`, `is a covered transaction`, `is a person`, `is a subsidiary of`, `names a financial subsidiary`, `purchase of a low-quality asset is prohibited`, `value of a credit transaction after the exemption for cash or government securities`, `would breach the all-affiliates limit`, `would breach the single-affiliate limit`.
+
 Status, 2026-11-21: **in progress.** The rows marked `done` below are encoded and their tests pass; the rest are `not started`.
 This file is updated after each section lands; a row moves only when its tests pass.
 No domain expert has read this against the source.
