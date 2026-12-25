@@ -1,5 +1,7 @@
 # NOTES: the Electricity Industry Act 2010 (New Zealand), row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `eia-dates-law.l4`, `eia-disputes-law.l4`, `eia-enforcement-law.l4`, `eia-goal-law.l4`, `eia-supply-law.l4` now hold the rules, with no `@export`; `eia-dates.l4`, `eia-disputes.l4`, `eia-enforcement.l4`, `eia-goal.l4`, `eia-supply.l4` keep the 5 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat
