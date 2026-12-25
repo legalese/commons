@@ -1,5 +1,7 @@
 # Row il-46: three groups of citations around the National Health Insurance Law, 5754-1994
 
+**Seat file added on 25 December 2026.** `il46-seat.l4` is an adapter for the insured person and the person who pays the contributions for them; the row asks no question from the seat because it records references: 6 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `il46-cases-seat.l4` repeats 19 assertions of the original cases through the seat file. Not asked (11 rules whose inputs or answer a form cannot take): `change: the Law's definition of the National Insurance Law moved from the 1968 version to the 1995 version`, `date pair: the instruction gives 14 Adar 5761 and 1 March 2001 for one day`, `date pair: the instruction replaces 13 Adar 5759 and 1 March 1999, which name one day`, `reference: reg 1 of the Special Provisions Regulations to NII chapter ג׳, the injury allowance`, `reference: reg 1(4)(ב) of the Exemption Regulations to NII chapter ו2, the disability pension`, `reference: reg 1(א) of the Reduced Rates Regulations to s 1 of the 1999 Order, the reduced amount`, `reference: s 1 of the 1999 Order to NII Schedule י״א, the quarter`, `reference: s 14(ב)(2)(א) to NII chapter ה׳, the injury allowance`, `reference: s 14(ב)(2)(ג) to NII chapter ג׳, the maternity benefits`, `reference: s 14(ו1) to NII s 341, the reduced amount determined under that section`, `reference: s 14(ז) to NII s 351(ז1), a person determined to be missing`.
+
 Status: draft.
 Target compiler: main.
 No domain expert has read this against the source.
@@ -214,3 +216,7 @@ Whether any later instrument changed the three regulations after the pages read;
 Whether an order under s 341 was made after 2025; none was read.
 Whether any of the three later amendments of s 58 listed in the consolidation changed the definition of an absence year; none was read.
 The official pages for the controls C1 and C2 and for the National Insurance Law targets were not read; those limbs are the consolidations only.
+
+## Seat
+
+The insured person and the person who pays the contributions for them; the row asks no question from the seat because it records references (`il46-seat.l4`).
