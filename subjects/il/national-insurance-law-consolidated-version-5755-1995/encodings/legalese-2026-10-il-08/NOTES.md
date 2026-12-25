@@ -1,5 +1,7 @@
 # NOTES — il/national-insurance-law-consolidated-version-5755-1995, encoding row `legalese-2026-10-il-08`
 
+**Split into law modules and seat files on 25 December 2026.** `nii-s335-branches-law.l4`, `nii-s72-period-of-allowance-law.l4`, `nii-schedule-a1-part-d-law.l4` now hold the rules, with no `@export`; `nii-s335-branches.l4`, `nii-s72-period-of-allowance.l4`, `nii-schedule-a1-part-d.l4` keep the 3 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 The National Insurance Law half of row IL-08, the extension of the Israel tier: Schedule A1 Part D, s 72 and s 335, and the dispositions of ss 65 and 67A, taken in the order row IL-07's `GAPS.md` needs them.
 One agent, one session, no sub-agents (run `IL-08-20261007`, encoder `enc-il-08`, 2026-10-07).
 Status: **draft**, version 0.4.0 (2026-10-08: SHRUG on the remaining ambiguities, fork N2 a switch, BACKLOG IL-53; below), after 0.3.0 (2026-10-08: fork N4 as a switch, Meng's SHRUG ruling, BACKLOG IL-41; below), after 0.2.0 (2026-10-08: repairs of BACKLOG IL-20, below).
