@@ -1,5 +1,7 @@
 # NOTES: the Employment Relations Act 2000 (New Zealand), dismissal and personal grievances, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `era-access-law.l4`, `era-dates-law.l4`, `era-goal-law.l4`, `era-grievance-law.l4` now hold the rules, with no `@export`; `era-access.l4`, `era-dates.l4`, `era-goal.l4`, `era-grievance.l4` keep the 5 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand employment lawyer has reviewed this encoding against the Act.**
 
 ## Seat
