@@ -1,5 +1,7 @@
 # Holidays Act 1998 — naive encoding
 
+**Seat file added on 25 December 2026.** `ha-seat.l4` is an adapter for the person whose work or dealings fall on a public holiday: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ha-cases-seat.l4` repeats 24 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `the day numbered is a public holiday, given Schedule days and gazetted days`, `the day s 4(2) adds for in a year with and gazetted days`, `the number of days in the Schedule`, `two Schedule days fall on the same day among`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.
