@@ -1,5 +1,7 @@
 # Japan, AI Promotion Act (Act No. 53 of 2025), row `solo-2026-10`
 
+**Split into law modules and seat files on 25 December 2026.** `jp-ai-baseline-law.l4` now holds the rules, with no `@export`; `jp-ai-baseline.l4` keeps the 12 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Not for use as advice.**
 This is a draft encoding.
 No domain expert and no lawyer qualified in Japan has read it against the source.
