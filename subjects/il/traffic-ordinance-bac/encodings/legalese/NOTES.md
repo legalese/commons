@@ -1,5 +1,7 @@
 # NOTES — il/traffic-ordinance-bac, encoding row `legalese`
 
+**Split into law modules and seat files on 25 December 2026.** `drink-driving-law.l4` now holds the rules, with no `@export`; `drink-driving.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: `draft`.** Deposited 2026-09-22 on the drafts shelf. **Verified**: `check.sh` exit 0 on legalese/prereleases `unstable-20260907-9d6536a` (linux-x64); the output is pasted in section 10. Not reviewed by anyone who knows Israeli traffic law (HG1 not sought).
 
 ## Seat
