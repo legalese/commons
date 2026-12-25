@@ -1,5 +1,7 @@
 # National Registration Act 1965 — naive encoding
 
+**Seat file added on 25 December 2026.** `nra-seat.l4` is an adapter for the person who holds or must hold an identity card: 34 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `nra-cases-seat.l4` repeats 240 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the Act provides an appeal against cancellation`, `the most that can be collected on composition`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
