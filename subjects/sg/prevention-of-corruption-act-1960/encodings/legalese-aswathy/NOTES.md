@@ -1,5 +1,7 @@
 # Prevention of Corruption Act 1960 — encoding notes
 
+**Seat file added on 25 December 2026.** `pca-seat.l4` is an adapter for the person accused of a corruption offence: 63 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pca-cases-seat.l4` repeats 674 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `a District Court may try any offence under the Act and award the full punishment for it`, `every offence under the Act is deemed an arrestable offence`, `the Penal Code sections named in sections 17(1)(a) and 28(a)`, `the Penal Code sections named in sections 20, 21, 22, 24 and 35`, `the Prevention of Corruption Act 1960's statement about its offences`.
+
 Source: Singapore Statutes Online, 2020 Revised Edition, current version as at 01 Oct 2026 (`../source/PCA1960.pdf`; `PCA1960.txt` is the reading copy whose line numbers the modules cite). An unofficial consolidation (SSO Terms of Use cl.8). One vintage.
 
 ## Seat
