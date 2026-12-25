@@ -1,5 +1,7 @@
 # Voluntary Sterilisation Act 1974 — naive encoding
 
+**Seat file added on 25 December 2026.** `vsa-seat.l4` is an adapter for the person seeking sexual sterilisation: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `vsa-cases-seat.l4` repeats 55 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the example naive rows (the `writing-l4-rules` skill was not available to this
 session, although `encoding.json` carries the standard method line). No pipeline,
