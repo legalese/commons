@@ -1,5 +1,7 @@
 # Foreign Interference (Countermeasures) Act 2021 — naive encoding
 
+**Seat file added on 25 December 2026.** `fica-seat.l4` is an adapter for the person in politics who takes donations or has foreign ties: 20 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `fica-cases-seat.l4` repeats 55 assertions of the original cases through the seat file.
+
 **Method: naive.** Written straight from the deposited text, using the `writing-l4-rules`
 skill and nothing else. There was no pipeline, no coverage table, no independent test
 pass and no human gate. NOT for public use.
