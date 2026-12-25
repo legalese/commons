@@ -1,5 +1,7 @@
 # Employment of Foreign Manpower Act 1990 — baseline encoding
 
+**Seat file added on 25 December 2026.** `efma-seat.l4` is an adapter for the foreign employee (a foreigner who works, or seeks or is offered work, in Singapore for an employer; for ss 10 and 11, the foreigner who works on his or her own account): 35 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `efma-cases-seat.l4` repeats 59 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `Can I be represented by a lawyer or paid agent before the Controller`, `my duty to report a lost work pass`, `my employer's duty to end my employment after revocation`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the foreign employee, with the design
 defaults ruled on 2026-10-18. No pipeline, no coverage table, no independent
