@@ -1,5 +1,7 @@
 # DOJ/FTC Antitrust Guidelines for International Enforcement and Cooperation (2017): notes for a reviewer
 
+**Seat file added on 25 December 2026.** `intl-seat.l4` is an adapter for a business or person engaged in international activities, with counsel, asking what the agencies say they will do with its conduct; for chapter 5, also the person who produced information to the agencies. No seat layer is written (deferred): 49 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `intl-cases-seat.l4` repeats 349 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `3.2: the effects exception`, `3.2: what the text says of a private damages claim`, `3: what the agencies do`, `n.80: the showing of a substantial and intended effect`.
+
 **AGENCY ENFORCEMENT POLICY, NOT LAW.**
 These guidelines say how the Department of Justice and the Federal Trade Commission will exercise their enforcement discretion in matters with an international dimension.
 They do not say what a court must hold, and nothing in this encoding does either.
@@ -583,3 +585,7 @@ Its eight findings, and what was done:
    Section 12 now records the third commit's 10 added boundary-test lines.
 
 The fixes are in the commits "fixes from the independent test pass and the adversarial review" and "an export-only effect is NOTHING for the agencies' own claim", and in the commit that carries this section.
+
+## Seat
+
+A business or person engaged in international activities, with counsel, asking what the agencies say they will do with its conduct; for chapter 5, also the person who produced information to the agencies. No seat layer is written (deferred) (`intl-seat.l4`).
