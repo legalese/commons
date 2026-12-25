@@ -1,5 +1,7 @@
 # Housing Act 1988 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `ha88-damages-law.l4`, `ha88-goal-law.l4`, `ha88-possession-law.l4` now hold the rules, with no `@export`; `ha88-damages.l4`, `ha88-goal.l4`, `ha88-possession.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded
