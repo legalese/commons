@@ -1,5 +1,7 @@
 # Ofek Hadash — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `ofek-catala-law.l4`, `ofek-pay-law.l4`, `ofek-placement-law.l4` now hold the rules, with no `@export`; `ofek-catala.l4`, `ofek-pay.l4`, `ofek-placement.l4` keep the 3 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: draft, not reviewed.** No Israeli labour lawyer, and no payroll officer at the
 Ministry of Education, has read this against the agreements. Every figure in it was checked
 against the source documents mechanically and several were checked by hand, but that is a
