@@ -115,7 +115,7 @@ Every rule of the three rule modules has an `@ref`. The rules that decide an out
 
 ## 2. Fork register
 
-The record is `Interpretation of Articles 8 to 10` (`g3-nouns`); its thirteen fields map one-to-one to the thirteen forks below, each `TYPICALLY` the reading taken.
+The record is `Interpretation of Articles 8 to 10` (`g3-nouns`); its thirteen fields map one-to-one to the thirteen forks below; `the favoured interpretation of Articles 8 to 10` (`g3-fixtures`) is the reading taken at each (a `TYPICALLY` on each field said so until 2026-12-26, and is deleted because `TYPICALLY` is deprecated).
 Every public decision that depends on a reading takes the record as an ordinary `GIVEN` named `interp` and delegates by `CONSIDER` to one function per reading.
 The test fixtures `the favoured interpretation of Articles 8 to 10` and one `interpretation F3.n reading X` per other reading are in `g3-fixtures` (generated, and each differs from the favoured in exactly one field, except the two combined ones the tests name).
 "Reading A" is always the reading taken.
@@ -323,7 +323,7 @@ Read as fields, not as separate `GIVEN`s: `is an organized religious charity` of
 
 ### 5.2 Every `@export` of G3 (generated from the deposited modules)
 
-42 exports. `interp` is `Interpretation of Articles 8 to 10`: a caller may give it partly (any field left out takes the favoured reading) but not as `{}`, which the boundary refuses as "not known".
+42 exports. `interp` is `Interpretation of Articles 8 to 10`: until 2026-12-26 a caller could give it partly (any field left out took the favoured reading) but not as `{}`, which the boundary refuses as "not known"; the `TYPICALLY` clauses are deleted because `TYPICALLY` is deprecated, and a caller now gives every field.
 
 | module | function | `GIVEN`s | gives | what it answers |
 | --- | --- | --- | --- | --- |
@@ -548,7 +548,7 @@ check.sh (G3): GREEN
 - 52 `#TRACE`s, each guarded by an `EXPECT` comment; a STANDING expectation also names the modal (`MUST`, `MAY`, `MUST NOT`) and the act, because without a deadline a `MUST` and a `MAY` stand identically and only the printed residual tells them apart.
 - `srcrefs.py check --refs`: 168 quote lines, 69 runs, 77 locators, 0 problems. Every public rule of the three rule modules quotes the source mechanically (the quote lines come from `srcrefs.py quote`, never retyped) and carries a locator.
 - All 42 `@export`s have a sentence saying what they answer and a `@desc` on every `GIVEN` (checked by a script, 0 missing). Three were run through `l4 batch` against JSON (a record, a DEONTIC, an entity with a list): they evaluate.
-  `l4 batch` refuses `interp` given as `{}` ("not known"); a partial record works, and the fields left out take the favoured reading.
+  `l4 batch` refuses `interp` given as `{}` ("not known"); a partial record worked until 2026-12-26, the fields left out taking the favoured reading, and is now refused, because the `TYPICALLY` clauses are deleted.
 - The binary is the fleet's (sha256 `18bd5a72...`).
 
 ### 9.3 Mutation testing (a measure of the tests; not a gate)

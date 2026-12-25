@@ -186,7 +186,7 @@ Where the module column names a module for an out-of-scope row, the module holds
 
 ## 2. The fork register
 
-All the fork points of the group are the eight fields of one record, `Interpretation of Articles 1 and 2`, in `g1-interpretation.l4`, each `TYPICALLY` the reading taken.
+All the fork points of the group are the eight fields of one record, `Interpretation of Articles 1 and 2`, in `g1-interpretation.l4`; `the favoured interpretation of Articles 1 and 2` in the same file is the reading taken at each (a `TYPICALLY` on each field said so until 2026-12-26, and is deleted because `TYPICALLY` is deprecated).
 Every public decision that depends on a fork takes the record as an ordinary `GIVEN` and delegates by `CONSIDER` to one private implementation per reading; each reading has its own test.
 The other reading of each fork, with every other fork left at the reading taken, is the value `the interpretation of Articles 1 and 2 with F1.n read the other way`; `the favoured interpretation of Articles 1 and 2` is the reading taken at every fork.
 F1.1 to F1.5 are the survey's candidates; F1.6 to F1.8 are new.
