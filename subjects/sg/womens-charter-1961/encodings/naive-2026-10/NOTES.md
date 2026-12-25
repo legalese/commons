@@ -1,5 +1,7 @@
 # Women's Charter 1961 — naive encoding
 
+**Seat file added on 25 December 2026.** `wc-seat.l4` is an adapter for the person marrying, divorcing or seeking maintenance or protection within a family: 38 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `wc-cases-seat.l4` repeats 135 assertions of the original cases through the seat file. Not asked (12 rules whose inputs or answer a form cannot take): `the applicant's share of the pool`, `the earliest solemnisation, in days after the notice`, `the forms of division order under section 112(5)`, `the longest banker's guarantee in months`, `the matters the court must have regard to under section 112(2)`, `the maximum fine for disobeying an attachment of earnings order`, `the maximum imprisonment for disobeying an attachment of earnings order in months`, `the most community service hours`, `the number of jointly held assets`, `the number of matrimonial assets`, `the section 112 outcome`, `the value of the matrimonial pool`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
