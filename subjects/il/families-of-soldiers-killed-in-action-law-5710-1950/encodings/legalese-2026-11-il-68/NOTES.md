@@ -1,5 +1,7 @@
 # Row il-68: Families of Soldiers Killed in Action (Benefits and Rehabilitation) Law, 5710-1950, a targeted record of three references
 
+**Seat file added on 25 December 2026.** `fk68-seat.l4` is an adapter for the family member of a fallen soldier: 8 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `fk68-cases-seat.l4` repeats 31 assertions of the original cases through the seat file. Not asked (21 rules whose inputs or answer a form cannot take): `citation: section 14(2) names section 7(a)`, `citation: section 26(a) names section 7`, `citation: section 30(1) names section 7`, `reference: I1 control, section 26(a) to section 7`, `reference: I1 control, section 30(1) to section 7`, `reference: I1, section 14(2) to section 7(a)`, `reference: I2 control, section 1C(a) to section 10(a)`, `reference: I2 control, section 1C(a) to section 13B(1)`, `reference: I2 control, section 1C(a) to section 9C`, `reference: I2, section 29A(a) to section 1C(a)`, `reference: I2, section 29C to section 1C(a)`, `reference: I3 control, the 2023 instruction and the order's section 3`, `reference: I3, the 2023 instruction to section 13B(1)`, `section 7 as item 1 of Amendment 19 prints it`, `the percentage printed by Amendment 30`, `the percentage printed in section 3 of the order`, `the percentage the 2023 instruction quotes`, `the pointer sentence in section 29A(a)`, `the pointer sentence in section 29C`, `the provisions section 1C(a) names, as SH 3072 printed them`, `the provisions section 1C(a) names, as SH 3493 item 2 extended them`.
+
 Status on 2026-11-10: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a page image named beside it or against the deposited consolidation excerpt; where it was not, it says so.
@@ -167,3 +169,7 @@ Mutation control: five deliberate faults in a scratch copy (section 7 given a su
 - The order of the words within each `img:` line and every numeral were checked by eye against the crop, not by a tool.
 - The percentage in the consolidation's section 7 line differs from the percentage on the page of Amendment 19, item 1; the row records only the shape of section 7 and does not read why.
 - Open for a domain expert: whether any instrument after SH 106 touched section 14; what the sentence added to sections 29A(a) and 29C does in the Law; what section 13B(1) says today.
+
+## Seat
+
+The family member of a fallen soldier (`fk68-seat.l4`).
