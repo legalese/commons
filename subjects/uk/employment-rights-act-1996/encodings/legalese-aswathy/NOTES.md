@@ -1,5 +1,7 @@
 # Employment Rights Act 1996 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `era-goal-law.l4`, `era-notice-law.l4`, `era-redundancy-law.l4`, `era-unfair-dismissal-law.l4` now hold the rules, with no `@export`; `era-goal.l4`, `era-notice.l4`, `era-redundancy.l4`, `era-unfair-dismissal.l4` keep the 12 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded
