@@ -1,5 +1,7 @@
 # Ofek Hadash — the Hebrew re-voicing, notes
 
+**Split into law modules and seat files on 25 December 2026.** `ofek-pay-law.l4`, `ofek-placement-law.l4` now hold the rules, with no `@export`; `ofek-pay.l4`, `ofek-placement.l4` keep the 2 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: draft, not reviewed — and in two distinct senses, which must not be collapsed.**
 
 1. The **law** here is not reviewed. No Israeli labour lawyer and no Ministry of Education
@@ -435,3 +437,7 @@ terms and its ten open questions, and say which of them a payroll officer or a u
 representative would actually recognise. That review has not happened, and until it does the
 Hebrew here is *checkable* — it runs, and it computes the right numbers — without yet being
 *checked*.
+
+## Seat
+
+The individual to whom the law is applied.
