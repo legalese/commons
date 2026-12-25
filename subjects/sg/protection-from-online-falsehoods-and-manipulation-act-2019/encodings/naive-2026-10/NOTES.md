@@ -1,5 +1,7 @@
 # Protection from Online Falsehoods and Manipulation Act 2019 — naive encoding
 
+**Seat file added on 25 December 2026.** `pofma-seat.l4` is an adapter for the person who posts or shares online statements: 17 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pofma-cases-seat.l4` repeats 52 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else (the skill itself was not loadable in this session, so
 the finished example rows were followed). No pipeline, no coverage table, no
