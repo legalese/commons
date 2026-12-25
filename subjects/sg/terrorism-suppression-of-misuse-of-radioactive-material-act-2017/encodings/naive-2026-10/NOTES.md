@@ -1,5 +1,7 @@
 # Terrorism (Suppression of Misuse of Radioactive Material) Act 2017 — naive encoding
 
+**Seat file added on 25 December 2026.** `tsmrma-seat.l4` is an adapter for the person accused of a radioactive or nuclear material offence: 13 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `tsmrma-cases-seat.l4` repeats 51 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the conventions of the
 `writing-l4-rules` example rows and nothing else. No pipeline, no coverage table, no
 independent test pass, no human gate. NOT for public use.
