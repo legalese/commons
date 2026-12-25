@@ -1,5 +1,7 @@
 # Fair Trading Act 1986 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `fta-conduct-law.l4`, `fta-enforcement-law.l4`, `fta-goal-law.l4`, `fta-transactions-law.l4` now hold the rules, with no `@export`; `fta-conduct.l4`, `fta-enforcement.l4`, `fta-goal.l4`, `fta-transactions.l4` keep the 9 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1986_121.txt`, the PCO's version as at 1 July 2026, converted from its XML on 2026-10-13 (`act_public_1986_121.meta.json` beside it).
 
 ## Seat
