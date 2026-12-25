@@ -1,5 +1,7 @@
 # Building (Strata Management) Act 2004 (Singapore) — encoding notes
 
+**Seat file added on 25 December 2026.** `bsma-seat.l4` is an adapter for the subsidiary proprietor of a lot in a strata development: 95 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bsma-cases-seat.l4` repeats 407 assertions of the original cases through the seat file. Not asked (9 rules whose inputs or answer a form cannot take): `board and general provisions carried as text`, `corporation provisions carried as text`, `council provisions carried as text`, `developer provisions carried as text`, `meeting provisions carried as text`, `the council member's office is vacated by`, `the matter is validly decided: , on`, `the resolution needed for`, `the strata position for`.
+
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
 ## Seat
