@@ -1,5 +1,7 @@
 # Georgia unemployment insurance claimant duties (Rules 300-2-4): baseline, October 2026
 
+**Split into law modules and seat files on 25 December 2026.** `ga-ui-claimant-law.l4` now holds the rules, with no `@export`; `ga-ui-claimant.l4` keeps the 9 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 This baseline was written straight from the deposited rules, from the seat of the claimant, with the design defaults ruled on 2026-10-18. It was checked with the stable `l4` from VS Code extension 1.6.98, with `JL4_LIBRARY_PATH` unset. There was no pipeline, no coverage table, no independent test pass and no human gate.
