@@ -1,5 +1,7 @@
 # Bishop of Singapore Ordinance 1911 — naive encoding
 
+**Seat file added on 25 December 2026.** `bso-seat.l4` is an adapter for the person dealing with the Bishop's Corporation over property: 7 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bso-cases-seat.l4` repeats 48 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. NOT for public use.
