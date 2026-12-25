@@ -1,5 +1,7 @@
 # Appraisers Act 1906 — naive encoding
 
+**Seat file added on 25 December 2026.** `apa-seat.l4` is an adapter for the valuer of immovable property: 11 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `apa-cases-seat.l4` repeats 47 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `the Comptroller needs a ground to refuse an application`, `the last renewal day in December`, `the maximum fine in dollars`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
