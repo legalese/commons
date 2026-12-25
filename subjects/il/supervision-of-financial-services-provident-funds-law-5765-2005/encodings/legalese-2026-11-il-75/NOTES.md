@@ -1,5 +1,7 @@
 # Row il-75: Supervision of Financial Services (Provident Funds) Law, 5765-2005, a targeted record of two references
 
+**Seat file added on 25 December 2026.** `pf75-seat.l4` is an adapter for a reader of the Law's printed text: 8 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pf75-cases-seat.l4` repeats 20 assertions of the original cases through the seat file. Not asked (41 rules whose inputs or answer a form cannot take): `KT 10016`, `SH 2507`, `SH 2932`, `every citation of the section names a letter the section prints`, `item 13A as printed in SH 2507`, `item 13A of Part B of the First Schedule`, `item I1: item 13A cites section 24A(bet)(8), and section 24A prints an end date in subsection (he)`, `item I2: the definition cites section 34Vav(dalet), and section 34Vav prints the subsections Alef, Bet and Gimel`, `paragraph 24A(bet)(8)`, `paragraph 24B(alef)(11)`, `section 11 of SH 2507`, `section 23 of SH 2507`, `section 24A`, `section 31 of SH 2932`, `section 34Bet`, `section 34Vav`, `section 34Vav as printed in SH 2932`, `section 34Zayin`, `section 4 of SH 2932`, `subsection (gimel) of section 34Vav as printed in SH 2932`, `subsection (he) of section 24A as printed in SH 2507`, `subsection 34Vav(gimel)`, `the citation of 34Vav(dalet) in the definition`, `the citation of 34Vav(gimel) in the order`, `the commencement names the place`, `the commencement of SH 2932 as printed in its section 31`, `the commencement of section 24A and of item 13A as worded in sections 11 and 23 of SH 2507`, `the date printed in subsection (gimel) of section 34Vav`, `the date printed in the definition`, `the date printed in the order`, `the date printed under the order`, `the definition of the determining date as printed in SH 2932`, `the end date printed in 24A(he)`, `the end dates printed in the Law, as deposited here`, `the first pointer of item 13A`, `the heading of section 24A as printed in SH 2507`, `the insertion point of item 13A`, `the qualification section 31 of SH 2932 prints`, `the second pointer of item 13A`, `the section prints a subsection that ends it on a stated date`, `the section the pointer names prints no subsection that ends it on a stated date`.
+
 Status on 2026-11-11: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a deposited page image or the deposited excerpt named beside it, or against a page that was viewed and is not deposited; where it was not, it says so.
@@ -242,3 +244,7 @@ Mutation control: two deliberate faults in a scratch copy (the letter Dalet adde
 - The completeness of the consolidation's header box and tags is CONSOLIDATION-ONLY.
 - The other pages of the three issues, among them printed pages 53 to 55 of SH 2932, and the cover pages, were not viewed.
 - The row makes no statement about how either reference is applied.
+
+## Seat
+
+A reader of the Law's printed text (`pf75-seat.l4`).
