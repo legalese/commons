@@ -1,5 +1,7 @@
 # FinMont-demo — encoding notes
 
+**Seat file added on 25 December 2026.** `chapter-seat.l4` is an adapter for the individual to whom the law is applied: 28 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. It has no case file: no existing assertion could be carried over, so its answers are type-checked but not tested. Not asked (7 rules whose inputs or answer a form cannot take): `article 10 transaction history window days`, `article 18 exemption threshold values in euro`, `date EBA was to review the annex fraud rates by`, `fraud rate rolling window days`, `minimum audit frequency in years for article 18 users`, `the article 30(3) and (5) obligations are in application`, `weeks of advance information required for the article 76(3) exclusion`.
+
 This subject's idiosyncrasies, in prose, for humans. No script reads this file.
 
 Read §3 before anyone relies on the refund or liability modules.
@@ -204,3 +206,7 @@ Recorded here rather than by forking the template, per the repository README.
   instrument because the orchestration module and the scenario cases are firm-specific.
   The five law modules are firm-neutral and could be lifted into a `psd2-sca-rts` subject
   of their own unchanged if the corpus ever wants one.
+
+## Seat
+
+The individual to whom the law is applied (`chapter-seat.l4`).
