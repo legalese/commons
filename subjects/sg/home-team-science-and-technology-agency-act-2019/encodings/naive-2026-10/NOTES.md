@@ -1,5 +1,7 @@
 # Home Team Science and Technology Agency Act 2019 — naive encoding
 
+**Seat file added on 25 December 2026.** `htsta-seat.l4` is an adapter for the board member or staff of the Home Team technology agency: 21 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `htsta-cases-seat.l4` repeats 50 assertions of the original cases through the seat file. Not asked (1 rule whose inputs or answer a form cannot take): `the member is entitled to compensation for leaving office`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
