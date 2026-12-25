@@ -1,5 +1,7 @@
 # Penal Code 1871 — baseline encoding
 
+**Seat file added on 25 December 2026.** `pc-seat.l4` is an adapter for the accused person: 17 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pc-cases-seat.l4` repeats 58 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `Can I be caned under`, `What fine can I be made to pay under`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the law is applied, with the design defaults
 ruled on 2026-10-18. No `REFUSE` (the stable binary rejects it). No pipeline, no coverage
