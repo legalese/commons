@@ -1,5 +1,7 @@
 # Gas Act 2001 — baseline encoding
 
+**Seat file added on 25 December 2026.** `gas-seat.l4` is an adapter for the gas consumer (the owner or occupier of premises supplied with piped gas), and any member of the public who engages gas work, digs near a gas pipe or handles a meter: 29 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `gas-cases-seat.l4` repeats 54 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `What is the most I can be punished with`, `my duty to notify after safety earthworks`, `up to`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the Act is applied, with the design defaults
 ruled on 2026-10-18. No pipeline, no coverage table, no independent test pass, no human gate.
