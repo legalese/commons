@@ -1,5 +1,20 @@
 # Fair Work Act 2009 — baseline-2026-11: underpayment, sham arrangements, the general protections, unfair dismissal remedies, bullying and sexual harassment
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each of the four question modules is now two files, a **law module** with no `@export` and a **seat file** that holds the questions. All four seat files are the employee's seat; `fwa2-common.l4` is unchanged.
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fwa2-pay.l4` | `fwa2-pay-law.l4` | 13 |
+| `fwa2-protections.l4` | `fwa2-protections-law.l4` | 14 |
+| `fwa2-orders.l4` | `fwa2-orders-law.l4` | 22 |
+| `fwa2-remedies.l4` | `fwa2-remedies-law.l4` | 7 |
+
+- **The 56 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split, with one exception (next point). The 220 assertions in the four old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **One output type is renamed.** The question "Who can the FWC order to reinstate me (s 391(1), (1A))?" (`Who can be ordered to reinstate me`) shared its name with its answer type. The type is now `who may be ordered to reinstate the person`, so that the law module and the seat file can both exist. The answers (the two choices) are the same.
+- **The law functions have new names** (for example `the FWC may order reinstatement`), written from no seat, so that no name is defined in two files.
+- **New:** `fwa2-law-cases.l4`, 6 assertions on the law modules asked directly. It imports all four law modules and all four seat files, which shows that no name is defined twice.
+- **Not done in this pass.** (1) The law modules' *inputs* still carry the wording of the employee seat ("I", "my"): the old cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words; the quoted lines beside each rule are as before. (3) There is no seat for the employer, the harasser or the manager, although the Act puts duties on them (ss 62, 323-327A, 527D, 550): that is a further seat each, for later. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the

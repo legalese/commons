@@ -1,5 +1,19 @@
 # Fair Work Act 2009 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each of the three employee modules is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) |
+|---|---|
+| `fwa-employee.l4` (the employee, or the employee-like worker): 42 questions | `fwa-employment-law.l4` |
+| `fwa-day-one.l4` (the employee on day one): 12 questions | `fwa-day-one-law.l4` |
+| `fwa-general-protections.l4` (the dismissed employee): 16 questions | `fwa-general-protections-law.l4` |
+| `fwa-seat-employer.l4` (the employer, as before): 12 questions | the same law modules |
+
+- **The 70 employee questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 221 assertions in the four old case files are unchanged and pass. Each seat question is a one-line call to the law module; where a rule already existed as a helper (the three information statements), the question calls the helper directly.
+- **The law functions have new names** (for example `the employee is a junior employee`, `weeks of minimum notice of termination`), written from no seat, so that no name is defined in two files. The employer seat now calls the law modules, not the employee's seat file.
+- **New:** `fwa-cases-law.l4`, 19 assertions on the law modules asked directly. It imports all three law modules and all four seat files, which shows that no name is defined twice.
+- **Not done in this pass.** (1) The law modules' *inputs* and the record fields `PlatformWork`, `MyTermination` and `PaySlip` still carry the wording of the employee seat ("I am casual", "my employer"): the old cases build those records by field name, so renaming them would change cases that must pass unchanged. (2) The rules were moved, not redrafted: the Act's lines are quoted beside them as before, but no rule was rewritten to follow the Act's words more closely. (3) Where the old seat functions held the whole rule, the law function is that rule as it was. (4) The `§` groups of the seat files are the old sections' headings; none has yet been marked as arising only in a situation the person may not be in (dismissal, maternity, a stoppage), so the form cannot yet ask "Has this happened to you?". (5) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
@@ -61,6 +75,8 @@ and redundancy figures, the 45-year-old pair, the jury service sum, the leave ac
   Security Services and Cleaning Services Awards.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `fwa-cases-employee.l4` 70 of 70, `fwa-cases-day-one.l4` 41 of 41, `fwa-cases-employer.l4` 33 of 33, `fwa-cases-general-protections.l4` 77 of 77, `fwa-cases-law.l4` 19 of 19: **240 of 240 satisfied, 0 failed, 0 refused.** The section below is the check made on 22 October to 7 November 2026, before the split.
 
 With the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset (22 October 2026):
 
