@@ -8,7 +8,7 @@
 - **Status**: unofficial consolidation (SSO Terms of Use cl.8). Not authoritative.
 - **In force as at**: 7 Oct 2026 (the banner). 2020 Revised Edition (in operation 31 December 2021), with later amendments marked in the text: Act 16 of 2023 (Computer Misuse (Amendment) Act 2023) wef 8 Feb 2024, which added ss 8A-8B and the First Schedule; and Act 21 of 2025 (Criminal Law (Miscellaneous Amendments) Act 2025) wef 30 Dec 2025, which added scam offences (Second Schedule) and caning.
 - **How it was retrieved**: downloaded by hand from SSO by the user (2026-10-07).
-- **Earlier deposit**: `../registers/source-bundle/CMA1993.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the encoding cites.
+- **Earlier deposit**: `../registers/source-bundle/CMA1993.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the `legalese-aswathy` encoding cites; the `baseline-2026-10` encoding cites the bulk copy.
 
 ## Extraction notes
 

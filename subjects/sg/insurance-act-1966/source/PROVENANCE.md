@@ -8,7 +8,7 @@
 - **Status**: unofficial consolidation (SSO Terms of Use cl.8). Not authoritative.
 - **In force as at**: 7 Oct 2026 (the banner). 2020 Revised Edition (in operation 31 December 2021), with later amendments marked in the text, among them Act 18 of 2022 (Financial Services and Markets Act 2022, in stages to 31 July 2024), Act 12 of 2024 (investigation powers, Part 3 Division 2A, wef 24 Jan 2025), Act 37 of 2024 (s 33A, wef 18 Nov 2024) and Act 5 of 2025 (s 137(2A), wef 9 Mar 2025).
 - **How it was retrieved**: downloaded by hand from SSO by the user (2026-10-07).
-- **Earlier deposit**: `../registers/source-bundle/IA1966.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the encoding cites.
+- **Earlier deposit**: `../registers/source-bundle/IA1966.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the `legalese-aswathy` encoding cites; the `baseline-2026-10` encoding cites the bulk copy.
 
 ## The formulas the text layer does not carry
 
