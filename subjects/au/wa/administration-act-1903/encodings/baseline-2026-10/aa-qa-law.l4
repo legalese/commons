@@ -1,0 +1,611 @@
+IMPORT prelude
+IMPORT `aa-estates`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file aa-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Administration Act 1903 (WA) -- the Q&A layer: the questions people ask about an estate, with the seat and the
+-- situation as parameters.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's question form never asks those inputs and drops the question.
+--
+-- ROLES. The baseline (aa-estates.l4) was written from one seat with two faces: the heir or next of kin, and the
+-- executor or would-be administrator. Here they are two roles, and two more people the Act gives rights to are added:
+--   - a member of the family of someone who has died: the heir's half of the baseline's seat (ss 12A, 13(1a), 14, 15,
+--     25(1)(b), 71, 139, Part V, Fourth Schedule);
+--   - the executor of a will, or a person who wants to be granted administration: the executor's half (ss 6-8, 25,
+--     32, 33, 36, 37, 44, 55, 71, Part V);
+--   - a person given something by a will (a beneficiary): s 42 (an order to hand over the gift) and s 143A (interest
+--     on a legacy), which the baseline already encodes from that person's seat;
+--   - a person owed money by someone who has died (a creditor): s 25(1)(b) (administration to "any other person,
+--     whether a creditor or not") and s 37 (administration with the will annexed "upon the application of ... any
+--     creditor of the testator").
+-- The Court, the Principal Registrar, the Public Trustee as an office and the bank are never seats: what they may or
+-- must do appears as what it means for the person asking.
+--
+-- SITUATIONS (design D8 of the Graffiti Vandalism Act encoding). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and answers `does not arise for you` when the
+-- situation does not hold, without reading anything else. The questions of one situation share one input, with the
+-- same name, type and @desc, so the form asks it once. There are three:
+--   - `what the person who died left` (`What the person who died left`): no will; a will that leaves some property
+--     undisposed of; a will that disposes of all their property. The Act ties s 14 and s 15 to "the property as to which
+--     they die intestate" (s 14(1)), so every question of the Table, s 12A, s 13(1a), s 14(4) and the Fourth Schedule
+--     does not arise for a will that disposes of everything. s 25 is about "the estate of a person dying intestate", so
+--     its three questions arise only for no will. s 71 and s 37 are about a will, so their questions do not arise for
+--     no will.
+--   - `I am named as executor in the will` (BOOLEAN): ss 32 and 37 are about "an executor"; FALSE, does not arise.
+--   - `a grant has been made to me` (BOOLEAN): s 44 follows s 43's duty of "every person to whom probate or
+--     administration is granted"; FALSE, does not arise.
+-- A question that arises in every situation of its role (how much is left for the Table, which grant, what a grant
+-- vests, s 55, s 139, Part V, and the beneficiary's two) takes no situation input.
+--
+-- The rules are in aa-estates.l4. This module calls them and restates none; for the family member and the executor
+-- each answer is the baseline export's own answer, wrapped. No exported question takes a DEONTIC or EVENT input (the
+-- baseline's s 43(1)(b) duty is a DEONTIC and is not asked; s 44, what follows, is).
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Administration Act 1903 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am a member of the family of someone who has died`
+    `I am the executor of a will, or want to be granted administration of an estate`
+    `I am given something by a will`
+    `I am owed money by someone who has died`
+
+-- The situation of the whole estate: whether there is a will, and whether it disposes of everything (s 14(1)).
+DECLARE `What the person who died left` IS ONE OF
+    `no will`
+    `a will that leaves some of their property undisposed of`
+    `a will that disposes of all their property`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Fraction` IS ONE OF
+    `does not arise for you`
+    `a fraction of` HAS `the part` IS A NUMBER
+
+DECLARE `Rate` IS ONE OF
+    `does not arise for you`
+    `a yearly rate of` HAS `the yearly rate` IS A NUMBER
+
+DECLARE `Table item answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the item` IS A `Table item`
+
+DECLARE `Grant answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the grant` IS A `Grant`
+
+DECLARE `Home answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `my right` IS A `My right to take the home`
+
+DECLARE `Registrar answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `what follows` IS A `What s 44 does to me`
+
+-- The facts about the home, for the Fourth Schedule question. The baseline's `The home` asks whether the intestate
+-- property includes an interest in the house and whether the partner ordinarily lived there at the death as two facts;
+-- cl 1 needs both, and the baseline's rule reads them only together (either one false: `I may not elect`). They are one
+-- fact here, so that the question has at most 1,024 combinations of yes/no and choice inputs and the site's form can
+-- drop it for the roles it is not about (fix of 6 November 2026; NOTES.md QA-6). `the home as the Act puts it` builds the
+-- baseline's record, the one fact given to both of its fields.
+DECLARE `My home` HAS
+    `the intestate property includes an interest in the house, and I ordinarily lived there at the death` IS A BOOLEAN
+    `the house is held on a tenancy that would end, or the landlord could end, within 2 years`              IS A BOOLEAN
+    `the house is part of a building, farm, hotel or lodging house, or partly not domestic`                IS A BOOLEAN
+    `months since administration was first granted`                                                         IS A NUMBER
+
+§§ `Helpers`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+-- The situation helpers list every value and have no OTHERWISE (graffiti finding 31: a CONSIDER with OTHERWISE takes
+-- the OTHERWISE branch for an ASSUMEd value instead of failing, so a case could not show the value was not read).
+GIVEN `what was left` IS A `What the person who died left`
+GIVETH A BOOLEAN
+DECIDE `nothing is left to intestacy` IF
+    CONSIDER `what was left`
+    WHEN `no will` THEN FALSE
+    WHEN `a will that leaves some of their property undisposed of` THEN FALSE
+    WHEN `a will that disposes of all their property` THEN TRUE
+
+GIVEN `what was left` IS A `What the person who died left`
+GIVETH A BOOLEAN
+DECIDE `there is a will` IF
+    CONSIDER `what was left`
+    WHEN `no will` THEN FALSE
+    WHEN `a will that leaves some of their property undisposed of` THEN TRUE
+    WHEN `a will that disposes of all their property` THEN TRUE
+
+-- s 25(1)(b), read again (finding QA-1 in NOTES.md): administration may go to "any other person ... if there be no such
+-- person entitled as aforesaid resident within the jurisdiction and fit to be so entrusted, or if the person entitled as
+-- aforesaid fails, when duly cited, to appear and apply". The baseline's `May an outsider be granted administration`
+-- wrote this on one line as NOT a OR b, which the stable l4 reads as NOT (a OR b), and so answered no when the entitled
+-- person was cited and failed to appear. The baseline now brackets the NOT, as this helper does, and the two agree on
+-- every input. The family member's s 25(1)(b) question still uses this helper.
+GIVEN `someone entitled is resident in WA and fit` IS A BOOLEAN
+      `the entitled person failed to appear when cited` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `someone not entitled may be granted administration` IF
+    (NOT (`someone entitled is resident in WA and fit`)) OR `the entitled person failed to appear when cited`
+
+GIVEN `the home` IS A `My home`
+GIVETH A `The home`
+`the home as the Act puts it` `the home` MEANS
+    `The home` WITH
+        `the intestate property includes an interest in the house`                       IS `the home`'s `the intestate property includes an interest in the house, and I ordinarily lived there at the death`
+        `I ordinarily lived there at the death`                                           IS `the home`'s `the intestate property includes an interest in the house, and I ordinarily lived there at the death`
+        `it is a tenancy that would end, or the landlord could end, within 2 years`       IS `the home`'s `the house is held on a tenancy that would end, or the landlord could end, within 2 years`
+        `it is part of a building, farm, hotel or lodging house, or partly not domestic`  IS `the home`'s `the house is part of a building, farm, hotel or lodging house, or partly not domestic`
+        `months since the first grant of administration`                                  IS `the home`'s `months since administration was first granted`
+
+§§ `For a member of the family of someone who has died`
+
+§§§ `s 14(1) -- the intestate property`
+
+GIVEN `my role` IS A Role
+      `the net estate` IS A NUMBER
+      `the value the will disposes of` IS A NUMBER
+GIVETH AN `Amount`
+`how much of the relative's estate is left for the Table` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN amount (`the amount left to be divided under the Table` `the net estate` `the value the will disposes of`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 14(1) Table, s 15 -- who takes, and how much`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+GIVETH A `Table item answer`
+`which item of the Table divides the relative's property` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`the item of the Table that applies` `the family`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+GIVETH A `Yes or no`
+`the relative's property passes to the Crown` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the property passes to the Crown` `the family`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `who I am` IS A `My place in the family`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+GIVETH AN `Amount`
+`how much of the relative's property is taken` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`how much is taken` `who I am` `the family` `the sums` `the net value`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `who I am` IS A `My place in the family`
+      `the family` IS A `The family left behind`
+GIVETH A `Fraction`
+`what fraction of the household chattels is taken` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `a fraction of` (`what share of the household chattels is taken` `who I am` `the family`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+GIVETH A `Yes or no`
+`the relative's de facto partner takes` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`a de facto partner takes` `the family`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+GIVETH A `Fraction`
+`what fraction goes to the relative's de facto partner` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `a fraction of` (`the fraction taken by a de facto partner` `the family`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+GIVETH A `Yes or no`
+`anyone takes as the relative's partner` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`a partner takes` `the family`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 14(1) Table, s 14(2b), (3), (3a) -- how the property is divided between the groups`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+GIVETH AN `Amount`
+`how much goes to the relative's partner side` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`the entitlement of a partner` `the family` `the sums` `the net value`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+GIVETH AN `Amount`
+`how much goes to the relative's issue` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`the share of the issue` `the family` `the sums` `the net value`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+GIVETH AN `Amount`
+`how much goes to the relative's parents` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`the share of the parents` `the family` `the sums` `the net value`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+GIVETH AN `Amount`
+`how much goes to the relative's brothers and sisters` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`the share of the brothers and sisters` `the family` `the sums` `the net value`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 14(4) -- interest on the partner's statutory legacy`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the sum unpaid` IS A NUMBER
+      `years from the death to payment` IS A NUMBER
+GIVETH AN `Amount`
+`how much interest is owed on the statutory legacy` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE amount (`how much interest is owed on the legacy` `the sum unpaid` `years from the death to payment`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 12A, s 13(1a) -- the relationship, and land held for two or more`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `my parents are or have been married to each other` IS A BOOLEAN
+      `established under the Artificial Conception Act` IS A BOOLEAN
+      `parentage admitted or established in the parent's lifetime` IS A BOOLEAN
+      `I am the parent claiming from the child` IS A BOOLEAN
+      `parentage admitted or established in the child's lifetime` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the relationship with the relative is recognised` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the relationship is recognised` `my parents are or have been married to each other` `established under the Artificial Conception Act` `parentage admitted or established in the parent's lifetime` `I am the parent claiming from the child` `parentage admitted or established in the child's lifetime`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the persons entitled to the land` IS A NUMBER
+GIVETH A `Yes or no`
+`the relative's land is held as tenants in common` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the land is held as tenants in common` `the persons entitled to the land`)
+    OTHERWISE `does not arise for you`
+
+§§§ `Fourth Schedule cll 1-3 -- the surviving partner's election to take the home`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `who I am` IS A `My place in the family`
+      `the family` IS A `The family left behind`
+      `the sums` IS A `Legacy sums`
+      `the net value` IS A NUMBER
+      `the home` IS A `My home`
+GIVETH A `Home answer`
+`the relative's home may be elected to be taken` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `nothing is left to intestacy` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `the answer is` (`the home may be elected to be taken` `who I am` `the family` `the sums` `the net value` (`the home as the Act puts it` `the home`))
+    OTHERWISE `does not arise for you`
+
+§§§ `s 25(1)(b) -- an outsider as administrator`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `someone entitled is resident in WA and fit` IS A BOOLEAN
+      `the entitled person failed to appear when cited` IS A BOOLEAN
+GIVETH A `Yes or no`
+`someone not entitled may be granted administration of the relative's estate` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`someone not entitled may be granted administration` `someone entitled is resident in WA and fit` `the entitled person failed to appear when cited`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 139 -- a bank deposit paid without a grant`
+
+GIVEN `my role` IS A Role
+      `the balance` IS A NUMBER
+      `the proclaimed ceiling` IS A NUMBER
+      `a month has passed since the death` IS A BOOLEAN
+      `a grant was produced to the bank within the month` IS A BOOLEAN
+      `notice of a will or an application was given within the month` IS A BOOLEAN
+      `my relation` IS A `My relation to the account holder`
+GIVETH A `Yes or no`
+`the bank may pay the relative's deposit without a grant` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        `yes if` (`the bank may pay without a grant` `the balance` `the proclaimed ceiling` `a month has passed since the death` `a grant was produced to the bank within the month` `notice of a will or an application was given within the month` `my relation`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 71, Part V -- the will in evidence, and no death duty`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the proceeding` IS A `Proceeding`
+      `a grant has issued` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the relative's will can be put in evidence` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `yes if` (`the will is admissible in evidence` `the proceeding` `a grant has issued`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the relative's estate must pay death duty` MEANS
+    CONSIDER `my role`
+    WHEN `I am a member of the family of someone who has died` THEN `yes if` `the estate must pay death duty under this Act`
+    OTHERWISE `does not arise for you`
+
+§§ `For the executor of a will, or a person who wants to be granted administration`
+
+§§§ `ss 6, 7, 25, 33, 36 -- which grant`
+
+GIVEN `my role` IS A Role
+      `the death` IS A `The death`
+GIVETH A `Grant answer`
+`which grant must be applied for` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN `the answer is` (`which grant the estate needs` `the death`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 6, 8 -- what the grant carries`
+
+GIVEN `my role` IS A Role
+      `the asset is in Western Australia` IS A BOOLEAN
+      `the asset passed outside the estate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the grant vests the asset in the executor or administrator` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN `yes if` (`the grant vests the asset in the person` `the asset is in Western Australia` `the asset passed outside the estate`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 25 -- administration on intestacy`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `my age` IS A NUMBER
+      `I am entitled in distribution` IS A BOOLEAN
+      `someone entitled is resident in WA and fit` IS A BOOLEAN
+      `the entitled person failed to appear when cited` IS A BOOLEAN
+GIVETH A `Yes or no`
+`administration of the estate may be granted` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`administration may be granted to the person` `my age` `I am entitled in distribution` `someone entitled is resident in WA and fit` `the entitled person failed to appear when cited`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 32, 37 -- losing the executor's place`
+
+GIVEN `my role` IS A Role
+      `I am named as executor in the will` IS A BOOLEAN
+      `I renounced probate` IS A BOOLEAN
+      `I was personally cited and did not appear` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the right to the executorship has been lost` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN
+        IF NOT (`I am named as executor in the will`)
+        THEN `does not arise for you`
+        ELSE `yes if` (`the right to be executor has been lost` `I renounced probate` `I was personally cited and did not appear`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am named as executor in the will` IS A BOOLEAN
+      `I have obtained or renounced probate` IS A BOOLEAN
+      `I was under 18 at the death` IS A BOOLEAN
+      `whole months since the death` IS A NUMBER
+      `whole months since I turned 18` IS A NUMBER
+GIVETH A `Yes or no`
+`the Court can give administration to someone else because of delay` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN
+        IF NOT (`I am named as executor in the will`)
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Court can give administration to someone else for the delay` `I have obtained or renounced probate` `I was under 18 at the death` `whole months since the death` `whole months since I turned 18`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 43(1)(b), 44 -- inventory and accounts`
+
+GIVEN `my role` IS A Role
+      `a grant has been made to me` IS A BOOLEAN
+      `I have filed the inventory and passed the accounts` IS A BOOLEAN
+      `whole months since the period fixed by the rules ended` IS A NUMBER
+GIVETH A `Registrar answer`
+`what the Principal Registrar must do about the accounts` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN
+        IF NOT (`a grant has been made to me`)
+        THEN `does not arise for you`
+        ELSE `the answer is` (`what happens if the accounts have not been filed` `I have filed the inventory and passed the accounts` `whole months since the period fixed by the rules ended`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 55 -- small estates`
+
+GIVEN `my role` IS A Role
+      `the value of the property` IS A NUMBER
+GIVETH A `Yes or no`
+`an application may be made directly to the Principal Registrar for the grant` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN `yes if` (`an application may be made directly to the Principal Registrar` `the value of the property`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 71, Part V -- the will in evidence, and no death duty`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the proceeding` IS A `Proceeding`
+      `a grant has issued` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the will to be proved can be put in evidence` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `yes if` (`the will is admissible in evidence` `the proceeding` `a grant has issued`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the estate administered must pay death duty` MEANS
+    CONSIDER `my role`
+    WHEN `I am the executor of a will, or want to be granted administration of an estate` THEN `yes if` `the estate must pay death duty under this Act`
+    OTHERWISE `does not arise for you`
+
+§§ `For a person given something by a will`
+
+§§§ `s 42 -- a gift held back`
+
+GIVEN `my role` IS A Role
+      `the executor has probate or is administrator with the will annexed` IS A BOOLEAN
+      `I asked in writing` IS A BOOLEAN
+      `they neglected or refused` IS A BOOLEAN
+GIVETH A `Yes or no`
+`an application may be made for an order for the gift` MEANS
+    CONSIDER `my role`
+    WHEN `I am given something by a will` THEN `yes if` (`an application may be made for an order to get the gift` `the executor has probate or is administrator with the will annexed` `I asked in writing` `they neglected or refused`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 143A -- interest on a legacy`
+
+GIVEN `my role` IS A Role
+      `the rate the will or the Court directs` IS A MAYBE NUMBER
+GIVETH A `Rate`
+`the rate at which interest on the legacy is computed` MEANS
+    CONSIDER `my role`
+    WHEN `I am given something by a will` THEN `a yearly rate of` (`the rate of interest on the legacy` `the rate the will or the Court directs`)
+    OTHERWISE `does not arise for you`
+
+§§ `For a person owed money by someone who has died`
+
+§§§ `s 25(1)(b) -- administration to a creditor`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `my age` IS A NUMBER
+      `someone entitled is resident in WA and fit` IS A BOOLEAN
+      `the entitled person failed to appear when cited` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a creditor may be granted administration` MEANS
+    CONSIDER `my role`
+    WHEN `I am owed money by someone who has died` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `does not arise for you`
+        ELSE `yes if` (`administration may be granted to the person` `my age` FALSE `someone entitled is resident in WA and fit` `the entitled person failed to appear when cited`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 37 -- administration with the will annexed when the executor delays`
+
+GIVEN `my role` IS A Role
+      `what the person who died left` IS A `What the person who died left`
+      `the executor has obtained or renounced probate` IS A BOOLEAN
+      `the executor was under 18 at the death` IS A BOOLEAN
+      `whole months since the death` IS A NUMBER
+      `whole months since the executor turned 18` IS A NUMBER
+GIVETH A `Yes or no`
+`a creditor may be granted administration with the will annexed` MEANS
+    CONSIDER `my role`
+    WHEN `I am owed money by someone who has died` THEN
+        IF `there is a will` `what the person who died left`
+        THEN `yes if` (`the Court can give administration to someone else for the delay` `the executor has obtained or renounced probate` `the executor was under 18 at the death` `whole months since the death` `whole months since the executor turned 18`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`

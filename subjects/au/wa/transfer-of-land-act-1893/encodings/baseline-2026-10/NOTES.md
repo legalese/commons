@@ -1,5 +1,16 @@
 # Transfer of Land Act 1893 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `tla-qa.l4` | `tla-qa-law.l4` | 53 |
+| `tla-title.l4` | `tla-title-law.l4` | 37 |
+
+- **The 90 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 508 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
@@ -30,6 +41,8 @@ The plan names no regulations that set this Act's numbers. The Transfer of Land 
 fees) and the approved forms are not deposited. "A way ... prescribed by the regulations" is asked as a fact.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `tla-cases-title.l4` 70 of 70, `tla-qa-cases.l4` 438 of 438: **508 of 508 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 One module (`tla-title.l4`) and one case file (`tla-cases-title.l4`), checked with the stable `l4` from VS Code extension
 1.6.98:

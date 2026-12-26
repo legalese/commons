@@ -1,0 +1,622 @@
+IMPORT prelude
+IMPORT `rtva-licensing`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file rtva-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Road Traffic (Vehicles) Act 2012 (WA), Part 2 -- the Q&A layer: the questions people ask, with the seat and the
+-- situation as parameters, over the baseline's rules in rtva-licensing.l4.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's form never asks those inputs and drops the question.
+--
+-- ROLES (type `Role`):
+--   * `I own a vehicle` -- the baseline's seat as the licence holder and "responsible person": must it be licensed, the
+--     s 4(2) offence, what it costs, CTP;
+--   * `I am selling, or have sold, a licensed vehicle` -- the baseline's seat as the seller (s 10(1), r 51,
+--     Administration Act s 6(2));
+--   * `I am buying, or have bought, a licensed vehicle` -- the baseline's seat as the buyer (s 5, s 7(2), s 10(2), (6),
+--     (7), r 21, r 100, Administration Act s 6(2)(b), (3), MVTPI s 20(1));
+--   * `I drive or ride a vehicle that is not mine` -- new: s 4(2) makes "each person who uses the vehicle on a road" liable
+--     as well as its responsible person.
+-- The CEO, the court and the Insurance Commission are never a seat; what they may or must do appears as what it means for
+-- the person asking.
+--
+-- SITUATIONS (graffiti design D8). Within a role, a question that arises only in a situation takes that situation's
+-- fact straight after `my role`, and answers `does not arise for you` when it does not hold, without reading anything
+-- else. The questions of one situation share one input, the same name, type and @desc:
+--   * `what the vehicle is` (`Kind of vehicle`): the e-bike question (owner and user) arises only for an e-bike; the
+--     licensing questions take it as an ordinary input (the four offence questions take the vehicle in a smaller form,
+--     `the vehicle, as the licensing rules see it`, so that the form can drop them: NOTES, QA1);
+--   * `my vehicle has been used on a road` (owner): the s 4(2) offence and the s 4(6) bar;
+--   * `I have used the vehicle on a road` (user): the same two questions, for the user;
+--   * `the CEO has issued me a notice to apply for transfer` (buyer): s 10(6) and s 10(7).
+-- The seller's questions arise for every seller, and the penalties, charges and CTP for every owner, user or buyer they
+-- are about, so they take no situation input.
+--
+-- Every helper here that reads a situation enumeration lists every value with no OTHERWISE (graffiti finding 31).
+--
+-- The rules are the baseline's; this module builds its records from plain answers and calls its functions, restating
+-- none. A record field that no rule reads on the path a question takes gets a fixed placeholder, with a comment. No
+-- exported question takes a DEONTIC or EVENT input. BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer
+-- (seat and situations as parameters)".
+
+§ `Road Traffic (Vehicles) Act 2012 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I own a vehicle`
+    `I am selling, or have sold, a licensed vehicle`
+    `I am buying, or have bought, a licensed vehicle`
+    `I drive or ride a vehicle that is not mine`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Days` IS ONE OF
+    `does not arise for you`
+    `within` HAS `days` IS A NUMBER
+
+DECLARE `What the law says about licensing it` IS ONE OF
+    `does not arise for you`
+    `it needs a vehicle licence: it is a motor vehicle or trailer (r 15(1))`
+    `it needs no licence: an agricultural implement towed by a licensed or permitted vehicle (r 15(2)(a))`
+    `it needs no licence: towed by a licensed or permitted tow truck (r 15(2)(b))`
+    `it needs no licence: a motor vehicle designed not to exceed 10 km/h (r 15(2)(c))`
+    `it needs no licence: a declared electric personal transporter (r 15(2)(d))`
+    `it needs no licence: a motorised scooter or electric rideable device (r 15(2)(e))`
+    `it needs no licence: a power assisted pedal cycle is a bicycle, not a motor vehicle (encoder's reading)`
+    `it needs no licence: it is not a motor vehicle or trailer`
+
+DECLARE `CTP cover` IS ONE OF
+    `does not arise for you`
+    `insured: the CTP policy goes with the vehicle licence, and with the vehicle to each new owner`
+    `uninsured: the vehicle has no CTP cover`
+    `not decided here: a suspended, cancelled or void licence (see the MVTPI Act baseline)`
+
+§§ `Building the baseline's inputs`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+GIVEN `what it is` IS A `Kind of vehicle`
+      `cannot exceed 10 km/h` IS A BOOLEAN
+      `agricultural implement towed` IS A BOOLEAN
+      `towed by a tow truck` IS A BOOLEAN
+      `pedal-driven` IS A BOOLEAN
+      `pedalec` IS A BOOLEAN
+      `watts` IS A NUMBER
+      `GVM` IS A NUMBER
+GIVETH A `My vehicle`
+`the vehicle from` `what it is` `cannot exceed 10 km/h` `agricultural implement towed` `towed by a tow truck` `pedal-driven` `pedalec` `watts` `GVM` MEANS
+    `My vehicle` WITH
+        `what it is` IS `what it is`
+        `it is designed so that it cannot go faster than 10 km/h` IS `cannot exceed 10 km/h`
+        `it is an agricultural implement towed by a licensed or permitted vehicle` IS `agricultural implement towed`
+        `it is being towed by a licensed or permitted tow truck` IS `towed by a tow truck`
+        `it is designed to be propelled by human power through its pedals` IS `pedal-driven`
+        `it is a pedalec meeting EN 15194` IS `pedalec`
+        `combined maximum output of its motors in watts` IS `watts`
+        `its GVM in kg` IS `GVM`
+
+-- For the e-bike question: only the pedals, the EN 15194 standard and the output are read (Administration Act s 4,
+-- Administration Regulations r 4). The other fields are fixed placeholders, which no rule on that path reads.
+GIVEN `pedal-driven` IS A BOOLEAN
+      `pedalec` IS A BOOLEAN
+      `watts` IS A NUMBER
+GIVETH A `My vehicle`
+`the e-bike from` `pedal-driven` `pedalec` `watts` MEANS
+    `the vehicle from` `a bicycle with an auxiliary motor (an e-bike)` FALSE FALSE FALSE `pedal-driven` `pedalec` `watts` 0
+
+-- For the infringement question: only the GVM is read (s 3(1) "light vehicle", Administration Regulations r 22). The
+-- other fields are fixed placeholders, which no rule on that path reads.
+GIVEN `GVM` IS A NUMBER
+GIVETH A `My vehicle`
+`a vehicle of GVM` `GVM` MEANS
+    `the vehicle from` `a self-propelled motor vehicle such as a car, motor cycle, bus or truck` FALSE FALSE FALSE FALSE FALSE 0 `GVM`
+
+GIVEN `the state of the licence` IS A `Licence status`
+      `days since expiry` IS A NUMBER
+      `permit` IS A BOOLEAN
+      `trade plates` IS A BOOLEAN
+      `interstate` IS A BOOLEAN
+      `resident` IS A BOOLEAN
+GIVETH A `The use`
+`a use on a road with` `the state of the licence` `days since expiry` `permit` `trade plates` `interstate` `resident` MEANS
+    `The use` WITH
+        `it was used on a road, and I am its responsible person or I used it` IS TRUE
+        `the licence` IS `the state of the licence`
+        `days since the licence expired` IS `days since expiry`
+        `it was used under and in accordance with a s 13(1) permit` IS `permit`
+        `it was used with s 13(2) number plates and their requirements` IS `trade plates`
+        `its use is authorised under the law of another jurisdiction` IS `interstate`
+        `a responsible person for it is ordinarily resident in WA` IS `resident`
+
+GIVEN `the answer` IS A `Licensing answer`
+GIVETH A `What the law says about licensing it`
+`the licensing answer` `the answer` MEANS
+    CONSIDER `the answer`
+    WHEN `a vehicle licence is required: it is a motor vehicle or trailer (r 15(1))` THEN `it needs a vehicle licence: it is a motor vehicle or trailer (r 15(1))`
+    WHEN `no licence: an agricultural implement towed by a licensed or permitted vehicle (r 15(2)(a))` THEN `it needs no licence: an agricultural implement towed by a licensed or permitted vehicle (r 15(2)(a))`
+    WHEN `no licence: towed by a licensed or permitted tow truck (r 15(2)(b))` THEN `it needs no licence: towed by a licensed or permitted tow truck (r 15(2)(b))`
+    WHEN `no licence: a motor vehicle designed not to exceed 10 km/h (r 15(2)(c))` THEN `it needs no licence: a motor vehicle designed not to exceed 10 km/h (r 15(2)(c))`
+    WHEN `no licence: a declared electric personal transporter (r 15(2)(d))` THEN `it needs no licence: a declared electric personal transporter (r 15(2)(d))`
+    WHEN `no licence: a motorised scooter or electric rideable device (r 15(2)(e))` THEN `it needs no licence: a motorised scooter or electric rideable device (r 15(2)(e))`
+    WHEN `no licence: a power assisted pedal cycle is a bicycle, not a motor vehicle (encoder's reading)` THEN `it needs no licence: a power assisted pedal cycle is a bicycle, not a motor vehicle (encoder's reading)`
+    WHEN `no licence: not a motor vehicle or trailer` THEN `it needs no licence: it is not a motor vehicle or trailer`
+
+GIVEN `the answer` IS A `CTP answer`
+GIVETH A `CTP cover`
+`the CTP answer` `the answer` MEANS
+    CONSIDER `the answer`
+    WHEN `insured: the CTP policy goes with the vehicle licence` THEN `insured: the CTP policy goes with the vehicle licence, and with the vehicle to each new owner`
+    WHEN `uninsured` THEN `uninsured: the vehicle has no CTP cover`
+    WHEN `not decided here: a suspended, cancelled or void licence (see the MVTPI Act baseline)` THEN `not decided here: a suspended, cancelled or void licence (see the MVTPI Act baseline)`
+
+-- The vehicle, for the four s 4(2) offence questions only (NOTES, Q&A layer, QA1). The baseline's `Must my vehicle be
+-- licensed` reads the kind; for a trailer, the agricultural-implement fact and the tow truck; for a self-propelled vehicle
+-- or e-bike, whether it is a power assisted pedal cycle (pedals, EN 15194, output), the tow truck and the 10 km/h design.
+-- Any vehicle towed by a licensed or permitted tow truck needs no licence, whatever it is (r 15(2)(b), or because it is
+-- not a motor vehicle or trailer at all), and so does a self-propelled vehicle or e-bike built not to exceed 10 km/h
+-- (r 15(2)(c), or as a power assisted pedal cycle). So each value gives the baseline the answer it gives every vehicle
+-- the value describes.
+DECLARE `The vehicle, as the licensing rules see it` IS ONE OF
+    `a car, motor cycle, bus, truck or other self-propelled motor vehicle`
+    `a motor vehicle or e-bike built so that it cannot go faster than 10 km/h`
+    `a trailer that is an agricultural implement towed by a licensed or permitted vehicle`
+    `any other trailer`
+    `an e-bike driven by its pedals that is a pedalec meeting EN 15194`
+    `any other e-bike driven by its pedals`
+    `an e-bike not driven by its pedals`
+    `a bicycle without a motor`
+    `an electric rideable device`
+    `a motorised scooter`
+    `a vehicle declared an electric personal transporter under Code r 230B`
+    `any vehicle being towed by a licensed or permitted tow truck`
+
+-- Every value is listed, with no OTHERWISE (graffiti finding 31). The GVM is a fixed placeholder 0 (r 15 does not read it).
+GIVEN `the vehicle` IS A `The vehicle, as the licensing rules see it`
+      `watts` IS A NUMBER
+GIVETH A `My vehicle`
+`the offence vehicle from` `the vehicle` `watts` MEANS
+    CONSIDER `the vehicle`
+    WHEN `a car, motor cycle, bus, truck or other self-propelled motor vehicle` THEN `the vehicle from` `a self-propelled motor vehicle such as a car, motor cycle, bus or truck` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `a motor vehicle or e-bike built so that it cannot go faster than 10 km/h` THEN `the vehicle from` `a self-propelled motor vehicle such as a car, motor cycle, bus or truck` TRUE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `a trailer that is an agricultural implement towed by a licensed or permitted vehicle` THEN `the vehicle from` `a trailer` FALSE TRUE FALSE FALSE FALSE `watts` 0
+    WHEN `any other trailer` THEN `the vehicle from` `a trailer` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `an e-bike driven by its pedals that is a pedalec meeting EN 15194` THEN `the vehicle from` `a bicycle with an auxiliary motor (an e-bike)` FALSE FALSE FALSE TRUE TRUE `watts` 0
+    WHEN `any other e-bike driven by its pedals` THEN `the vehicle from` `a bicycle with an auxiliary motor (an e-bike)` FALSE FALSE FALSE TRUE FALSE `watts` 0
+    WHEN `an e-bike not driven by its pedals` THEN `the vehicle from` `a bicycle with an auxiliary motor (an e-bike)` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `a bicycle without a motor` THEN `the vehicle from` `a bicycle without a motor` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `an electric rideable device` THEN `the vehicle from` `an electric rideable device` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `a motorised scooter` THEN `the vehicle from` `a motorised scooter` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `a vehicle declared an electric personal transporter under Code r 230B` THEN `the vehicle from` `a vehicle declared an electric personal transporter under Code r 230B` FALSE FALSE FALSE FALSE FALSE `watts` 0
+    WHEN `any vehicle being towed by a licensed or permitted tow truck` THEN `the vehicle from` `a self-propelled motor vehicle such as a car, motor cycle, bus or truck` FALSE FALSE TRUE FALSE FALSE `watts` 0
+
+-- The use, for the same four questions. s 4(4) is read only as "neither a permit nor trade plates", and s 4(5) only as
+-- "authorised interstate and no responsible person ordinarily resident in WA", so each pair is asked as one fact: the
+-- permit and the plates both take the one answer; interstate authority with no WA resident is authorised (TRUE) and not
+-- resident (FALSE), and anything else is not authorised (FALSE), which the baseline reads as it reads every other case.
+GIVEN `the state of the licence` IS A `Licence status`
+      `days since expiry` IS A NUMBER
+      `permit or plates` IS A BOOLEAN
+      `interstate, no WA resident` IS A BOOLEAN
+GIVETH A `The use`
+`the offence use from` `the state of the licence` `days since expiry` `permit or plates` `interstate, no WA resident` MEANS
+    `a use on a road with` `the state of the licence` `days since expiry` `permit or plates` `permit or plates` `interstate, no WA resident` FALSE
+
+§§ `The situations a question arises in`
+
+-- The e-bike question arises only for an e-bike. Every value is listed, with no OTHERWISE (graffiti finding 31).
+GIVEN `what the vehicle is` IS A `Kind of vehicle`
+GIVETH A BOOLEAN
+DECIDE `the vehicle is an e-bike` IF
+    CONSIDER `what the vehicle is`
+    WHEN `a self-propelled motor vehicle such as a car, motor cycle, bus or truck` THEN FALSE
+    WHEN `a trailer` THEN FALSE
+    WHEN `a bicycle with an auxiliary motor (an e-bike)` THEN TRUE
+    WHEN `a bicycle without a motor` THEN FALSE
+    WHEN `an electric rideable device` THEN FALSE
+    WHEN `a motorised scooter` THEN FALSE
+    WHEN `a vehicle declared an electric personal transporter under Code r 230B` THEN FALSE
+
+§§ `For the owner of a vehicle, and for someone driving or riding a vehicle that is not theirs`
+
+§§§ `s 4(1); Vehicles Regulations r 15; Administration Act s 4; Administration Regulations r 4 -- must it be licensed`
+
+GIVEN `my role` IS A Role
+      `what the vehicle is` IS A `Kind of vehicle`
+      `it is designed to be propelled by human power through its pedals` IS A BOOLEAN
+      `it is a pedalec meeting EN 15194` IS A BOOLEAN
+      `combined maximum output of its motors in watts` IS A NUMBER
+GIVETH A `Yes or no`
+`the e-bike is a power assisted pedal cycle, for the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN
+        IF `the vehicle is an e-bike` `what the vehicle is`
+        THEN `yes if` (`the e-bike is a power assisted pedal cycle` (`the e-bike from` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts`))
+        ELSE `does not arise for you`
+    WHEN `I drive or ride a vehicle that is not mine` THEN
+        IF `the vehicle is an e-bike` `what the vehicle is`
+        THEN `yes if` (`the e-bike is a power assisted pedal cycle` (`the e-bike from` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the vehicle is` IS A `Kind of vehicle`
+      `it is designed so that it cannot go faster than 10 km/h` IS A BOOLEAN
+      `it is an agricultural implement towed by a licensed or permitted vehicle` IS A BOOLEAN
+      `it is being towed by a licensed or permitted tow truck` IS A BOOLEAN
+      `it is designed to be propelled by human power through its pedals` IS A BOOLEAN
+      `it is a pedalec meeting EN 15194` IS A BOOLEAN
+      `combined maximum output of its motors in watts` IS A NUMBER
+GIVETH A `What the law says about licensing it`
+`what the law says about licensing the vehicle, for the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN `the licensing answer` (`what the law says about licensing the vehicle` (`the vehicle from` `what the vehicle is` `it is designed so that it cannot go faster than 10 km/h` `it is an agricultural implement towed by a licensed or permitted vehicle` `it is being towed by a licensed or permitted tow truck` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts` 0))
+    WHEN `I drive or ride a vehicle that is not mine` THEN `the licensing answer` (`what the law says about licensing the vehicle` (`the vehicle from` `what the vehicle is` `it is designed so that it cannot go faster than 10 km/h` `it is an agricultural implement towed by a licensed or permitted vehicle` `it is being towed by a licensed or permitted tow truck` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts` 0))
+    OTHERWISE `does not arise for you`
+
+-- The GVM is not read by r 15, so it is a fixed placeholder 0 here and in the next question.
+GIVEN `my role` IS A Role
+      `what the vehicle is` IS A `Kind of vehicle`
+      `it is designed so that it cannot go faster than 10 km/h` IS A BOOLEAN
+      `it is an agricultural implement towed by a licensed or permitted vehicle` IS A BOOLEAN
+      `it is being towed by a licensed or permitted tow truck` IS A BOOLEAN
+      `it is designed to be propelled by human power through its pedals` IS A BOOLEAN
+      `it is a pedalec meeting EN 15194` IS A BOOLEAN
+      `combined maximum output of its motors in watts` IS A NUMBER
+GIVETH A `Yes or no`
+`the vehicle must be licensed, for the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN `yes if` (`the vehicle must be licensed` (`the vehicle from` `what the vehicle is` `it is designed so that it cannot go faster than 10 km/h` `it is an agricultural implement towed by a licensed or permitted vehicle` `it is being towed by a licensed or permitted tow truck` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts` 0))
+    WHEN `I drive or ride a vehicle that is not mine` THEN `yes if` (`the vehicle must be licensed` (`the vehicle from` `what the vehicle is` `it is designed so that it cannot go faster than 10 km/h` `it is an agricultural implement towed by a licensed or permitted vehicle` `it is being towed by a licensed or permitted tow truck` `it is designed to be propelled by human power through its pedals` `it is a pedalec meeting EN 15194` `combined maximum output of its motors in watts` 0))
+    OTHERWISE `does not arise for you`
+
+§§§ `s 4(2)-(6) -- the offence of using an unlicensed vehicle`
+
+-- The use situation is the record's first field (used on a road, by or for its responsible person), TRUE by the
+-- situation's own terms. The GVM is not read by s 4(2)-(5), so it is a fixed placeholder 0. These four questions take
+-- the vehicle and the use in the smaller form declared above (NOTES, Q&A layer, decision QA1), so that the site's form
+-- can try every combination of their yes/no and choice inputs (at most 768) and drop them for the roles they are not
+-- about. The answers are the baseline's for every input: `the offence vehicle from` and `the offence use from` build
+-- the baseline's records, and each group folded into one answer is one the baseline reads only as a whole.
+
+GIVEN `my role` IS A Role
+      `my vehicle has been used on a road` IS A BOOLEAN
+      `the vehicle, as the licensing rules see it` IS A `The vehicle, as the licensing rules see it`
+      `combined maximum output of its motors in watts` IS A NUMBER
+      `the state of the vehicle's licence` IS A `Licence status`
+      `days since the licence expired` IS A NUMBER
+      `it was used under a s 13(1) permit or with s 13(2) number plates` IS A BOOLEAN
+      `its use is authorised interstate and no responsible person lives in WA` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the owner commits the unlicensed-vehicle offence` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN
+        IF `my vehicle has been used on a road`
+        THEN `yes if` (`the offence of using an unlicensed vehicle is committed` (`the offence vehicle from` `the vehicle, as the licensing rules see it` `combined maximum output of its motors in watts`) (`the offence use from` `the state of the vehicle's licence` `days since the licence expired` `it was used under a s 13(1) permit or with s 13(2) number plates` `its use is authorised interstate and no responsible person lives in WA`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my vehicle has been used on a road` IS A BOOLEAN
+      `the vehicle, as the licensing rules see it` IS A `The vehicle, as the licensing rules see it`
+      `combined maximum output of its motors in watts` IS A NUMBER
+      `the state of the vehicle's licence` IS A `Licence status`
+      `days since the licence expired` IS A NUMBER
+      `it was used under a s 13(1) permit or with s 13(2) number plates` IS A BOOLEAN
+      `its use is authorised interstate and no responsible person lives in WA` IS A BOOLEAN
+      `I have already been convicted or acquitted of the uninsured-vehicle offence for the same use` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the owner can be convicted of the unlicensed-vehicle offence` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN
+        IF `my vehicle has been used on a road`
+        THEN `yes if` (`the person can be convicted of using an unlicensed vehicle` (`the offence vehicle from` `the vehicle, as the licensing rules see it` `combined maximum output of its motors in watts`) (`the offence use from` `the state of the vehicle's licence` `days since the licence expired` `it was used under a s 13(1) permit or with s 13(2) number plates` `its use is authorised interstate and no responsible person lives in WA`) `I have already been convicted or acquitted of the uninsured-vehicle offence for the same use`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have used the vehicle on a road` IS A BOOLEAN
+      `the vehicle, as the licensing rules see it` IS A `The vehicle, as the licensing rules see it`
+      `combined maximum output of its motors in watts` IS A NUMBER
+      `the state of the vehicle's licence` IS A `Licence status`
+      `days since the licence expired` IS A NUMBER
+      `it was used under a s 13(1) permit or with s 13(2) number plates` IS A BOOLEAN
+      `its use is authorised interstate and no responsible person lives in WA` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the user commits the unlicensed-vehicle offence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive or ride a vehicle that is not mine` THEN
+        IF `I have used the vehicle on a road`
+        THEN `yes if` (`the offence of using an unlicensed vehicle is committed` (`the offence vehicle from` `the vehicle, as the licensing rules see it` `combined maximum output of its motors in watts`) (`the offence use from` `the state of the vehicle's licence` `days since the licence expired` `it was used under a s 13(1) permit or with s 13(2) number plates` `its use is authorised interstate and no responsible person lives in WA`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have used the vehicle on a road` IS A BOOLEAN
+      `the vehicle, as the licensing rules see it` IS A `The vehicle, as the licensing rules see it`
+      `combined maximum output of its motors in watts` IS A NUMBER
+      `the state of the vehicle's licence` IS A `Licence status`
+      `days since the licence expired` IS A NUMBER
+      `it was used under a s 13(1) permit or with s 13(2) number plates` IS A BOOLEAN
+      `its use is authorised interstate and no responsible person lives in WA` IS A BOOLEAN
+      `I have already been convicted or acquitted of the uninsured-vehicle offence for the same use` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the user can be convicted of the unlicensed-vehicle offence` MEANS
+    CONSIDER `my role`
+    WHEN `I drive or ride a vehicle that is not mine` THEN
+        IF `I have used the vehicle on a road`
+        THEN `yes if` (`the person can be convicted of using an unlicensed vehicle` (`the offence vehicle from` `the vehicle, as the licensing rules see it` `combined maximum output of its motors in watts`) (`the offence use from` `the state of the vehicle's licence` `days since the licence expired` `it was used under a s 13(1) permit or with s 13(2) number plates` `its use is authorised interstate and no responsible person lives in WA`) `I have already been convicted or acquitted of the uninsured-vehicle offence for the same use`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `s 4(2) penalty; Administration Regulations r 22 -- what the offence can cost`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the fine for using an unlicensed vehicle` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount `the fine set for using an unlicensed vehicle`
+    WHEN `I drive or ride a vehicle that is not mine` THEN amount `the fine set for using an unlicensed vehicle`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the annual vehicle licence charge` IS A NUMBER
+GIVETH AN `Amount`
+`the further penalty that goes with the fine` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount (`the further penalty the court must order` `the annual vehicle licence charge`)
+    WHEN `I drive or ride a vehicle that is not mine` THEN amount (`the further penalty the court must order` `the annual vehicle licence charge`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `tare in kg` IS A NUMBER
+GIVETH AN `Amount`
+`what can be made to be paid for using an unlicensed car` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount (`what a court can make the person pay for using an unlicensed car` `tare in kg`)
+    WHEN `I drive or ride a vehicle that is not mine` THEN amount (`what a court can make the person pay for using an unlicensed car` `tare in kg`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `its GVM in kg` IS A NUMBER
+GIVETH A `Yes or no`
+`the offence can be dealt with by infringement notice as covered` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN `yes if` (`the offence can be dealt with by infringement notice` (`a vehicle of GVM` `its GVM in kg`))
+    WHEN `I drive or ride a vehicle that is not mine` THEN `yes if` (`the offence can be dealt with by infringement notice` (`a vehicle of GVM` `its GVM in kg`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the infringement penalty for an unlicensed vehicle` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount `the infringement penalty for an unlicensed light vehicle`
+    WHEN `I drive or ride a vehicle that is not mine` THEN amount `the infringement penalty for an unlicensed light vehicle`
+    OTHERWISE `does not arise for you`
+
+§§ `For the owner of a vehicle: what licensing it costs`
+
+§§§ `r 31(1), r 54, r 54A, r 57, r 99(1) -- the charges`
+
+GIVEN `my role` IS A Role
+      `tare in kg` IS A NUMBER
+GIVETH AN `Amount`
+`the yearly licence charge for the car` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount (`the annual vehicle licence charge for the car` `tare in kg`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `tare in kg` IS A NUMBER
+      `the period` IS A `Licence period`
+GIVETH AN `Amount`
+`the licence charge for the car for the period` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount (`the vehicle licence charge for the car for the period` `tare in kg` `the period`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `tare in kg` IS A NUMBER
+      `the period` IS A `Licence period`
+      `the CTP premium for the period` IS A NUMBER
+GIVETH AN `Amount`
+`what licensing the car will cost` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN amount (`what must be paid to license the car` `tare in kg` `the period` `the CTP premium for the period`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the owner, the buyer and the user: compulsory third party insurance`
+
+§§§ `Motor Vehicle (Third Party Insurance) Act 1943 s 4(8A), s 20(1), s 21`
+
+GIVEN `my role` IS A Role
+      `the state of the vehicle's licence` IS A `Licence status`
+      `it was renewed within 15 days after it expired` IS A BOOLEAN
+GIVETH A `CTP cover`
+`the vehicle is covered by CTP, for the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I own a vehicle` THEN `the CTP answer` (`the vehicle is covered by CTP` `the state of the vehicle's licence` `it was renewed within 15 days after it expired`)
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `the CTP answer` (`the vehicle is covered by CTP` `the state of the vehicle's licence` `it was renewed within 15 days after it expired`)
+    WHEN `I drive or ride a vehicle that is not mine` THEN `the CTP answer` (`the vehicle is covered by CTP` `the state of the vehicle's licence` `it was renewed within 15 days after it expired`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the seller of a licensed vehicle`
+
+§§§ `s 10(1); r 51; Administration Act s 6 -- what I must do when I sell, and by when`
+
+GIVEN `my role` IS A Role
+GIVETH A `Days`
+`how long there is to notify the CEO of a sale` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN `within` (`the days within which the CEO must be notified` `I sold it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days after the sale when I notified, or days so far if I have not` IS A NUMBER
+GIVETH A `Yes or no`
+`the sale has been notified too late` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN `yes if` (`the person failed to notify the CEO in time` `I sold it` `days after the sale when I notified, or days so far if I have not`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the licence was free or reduced` IS A BOOLEAN
+      `the full charge or difference has been paid` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the licence document and plates must be handed back` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN `yes if` (`the licence document and plates must be returned` `the licence was free or reduced` `the full charge or difference has been paid`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the state of the vehicle's licence` IS A `Licence status`
+      `it expired within the 3 months before the sale` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the licence document must be given to the buyer as covered` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN `yes if` (`the licence document must be handed to the buyer` `the state of the vehicle's licence` `it expired within the 3 months before the sale`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have given the CEO the s 10(1) notice` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the seller is still responsible for the vehicle after selling it` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN `yes if` (`the seller is still responsible for the vehicle sold` `I have given the CEO the s 10(1) notice`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the infringement penalty for notifying late` MEANS
+    CONSIDER `my role`
+    WHEN `I am selling, or have sold, a licensed vehicle` THEN amount `the infringement penalty for a late sale notice`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN amount `the infringement penalty for a late sale notice`
+    OTHERWISE `does not arise for you`
+
+§§ `For the buyer of a licensed vehicle`
+
+§§§ `s 10(2); Administration Act s 6 -- my notice, and when the vehicle becomes my responsibility`
+
+GIVEN `my role` IS A Role
+GIVETH A `Days`
+`how long there is to notify the CEO of a purchase` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `within` (`the days within which the CEO must be notified` `I bought it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days after the purchase when I notified, or days so far if I have not` IS A NUMBER
+GIVETH A `Yes or no`
+`the purchase has been notified too late` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `yes if` (`the person failed to notify the CEO in time` `I bought it` `days after the purchase when I notified, or days so far if I have not`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the seller has notified the CEO naming me` IS A BOOLEAN
+      `I did not agree to become the owner and have told the CEO in writing` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the buyer is now responsible for the vehicle bought` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `yes if` (`the buyer is responsible for the vehicle bought` `the seller has notified the CEO naming me` `I did not agree to become the owner and have told the CEO in writing`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 5(1), (3), s 7(2); r 21, r 100 -- having the licence transferred to me`
+
+GIVEN `my role` IS A Role
+      `my age in years` IS A NUMBER
+      `it is a heavy vehicle` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is old enough to have the licence transferred` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `yes if` (`the person is old enough to apply for a vehicle licence` `my age in years` `it is a heavy vehicle`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my age in years` IS A NUMBER
+      `it is a heavy vehicle` IS A BOOLEAN
+      `I have given the proof of age and identity the CEO requires` IS A BOOLEAN
+      `I have paid the transfer fee and the duty` IS A BOOLEAN
+      `the vehicle meets the prescribed standards` IS A BOOLEAN
+      `I have complied with the Duties Act 2008 on the transfer` IS A BOOLEAN
+      `the CEO is satisfied the vehicle is kept primarily in WA or in no jurisdiction` IS A BOOLEAN
+      `another jurisdiction's law would prevent me holding a licence for it` IS A BOOLEAN
+      `a fines enforcement order, immobilisation or plate removal affects the vehicle` IS A BOOLEAN
+      `a licence warning notice is in force for the vehicle` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the licence must be transferred to the buyer` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN `yes if` (`the CEO must transfer the licence` (`My transfer application` WITH
+        `my age in years` IS `my age in years`
+        `it is a heavy vehicle` IS `it is a heavy vehicle`
+        `I have given the proof of age and identity the CEO requires` IS `I have given the proof of age and identity the CEO requires`
+        `I have paid the transfer fee and the duty` IS `I have paid the transfer fee and the duty`
+        `the vehicle meets the prescribed standards and is fit for its purpose, or is a prescribed exception` IS `the vehicle meets the prescribed standards`
+        `I have complied with the Duties Act 2008 on the transfer` IS `I have complied with the Duties Act 2008 on the transfer`
+        `the CEO is satisfied the vehicle is kept primarily in WA or in no jurisdiction` IS `the CEO is satisfied the vehicle is kept primarily in WA or in no jurisdiction`
+        `another jurisdiction's law would prevent me holding a licence for it` IS `another jurisdiction's law would prevent me holding a licence for it`
+        `a fines enforcement order, immobilisation or plate removal affects the vehicle` IS `a fines enforcement order, immobilisation or plate removal affects the vehicle`
+        `a licence warning notice is in force for the vehicle` IS `a licence warning notice is in force for the vehicle`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the duty on the transfer` IS A NUMBER
+GIVETH AN `Amount`
+`what the transfer costs` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN amount (`what must be paid to transfer the licence` `the duty on the transfer`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 10(3)(b), (6), (7) -- the CEO's notice to apply for transfer`
+
+-- The notice is the situation, and is also the record's first field: TRUE by the situation's own terms.
+GIVEN `my role` IS A Role
+      `the CEO has issued me a notice to apply for transfer` IS A BOOLEAN
+      `days since the notice was issued` IS A NUMBER
+      `further days the CEO allowed beyond 28` IS A NUMBER
+      `I have applied for the transfer` IS A BOOLEAN
+      `I did not agree to become an owner and told the CEO in writing` IS A BOOLEAN
+      `another person has been nominated as owner` IS A BOOLEAN
+      `the court accepts there was good reason for not applying` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person failed to apply for the transfer in time` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN
+        IF `the CEO has issued me a notice to apply for transfer`
+        THEN `yes if` (`the person failed to apply for transfer after the CEO's notice` (`The CEO's transfer notice` WITH
+                 `the CEO has issued me a notice to apply for transfer` IS TRUE
+                 `days since the notice was issued` IS `days since the notice was issued`
+                 `further days the CEO allowed beyond 28` IS `further days the CEO allowed beyond 28`
+                 `I have applied for the transfer` IS `I have applied for the transfer`
+                 `I did not agree to become an owner and told the CEO in writing` IS `I did not agree to become an owner and told the CEO in writing`
+                 `another person has been nominated as owner` IS `another person has been nominated as owner`
+                 `the court accepts there was good reason for not applying` IS `the court accepts there was good reason for not applying`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the CEO has issued me a notice to apply for transfer` IS A BOOLEAN
+      `the duty on the transfer` IS A NUMBER
+GIVETH AN `Amount`
+`what can be made to be paid for not applying for the transfer` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying, or have bought, a licensed vehicle` THEN
+        IF `the CEO has issued me a notice to apply for transfer`
+        THEN amount (`the most a court can make the person pay for not applying for transfer` `the duty on the transfer`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`

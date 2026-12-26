@@ -1,5 +1,18 @@
 # Guardianship Act 1987 (NSW) -- baseline encoding, the person with a disability
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ga-core.l4` | `ga-core-law.l4` | 4 |
+| `ga-enduring.l4` | `ga-enduring-law.l4` | 13 |
+| `ga-orders.l4` | `ga-orders-law.l4` | 25 |
+| `ga-treatment.l4` | `ga-treatment-law.l4` | 11 |
+
+- **The 53 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 331 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 > **Warning.** The text encoded here is taken from the Open Australian Legal Corpus, collected on 10 March 2025 (corpus
 > document dated 27 March 2021). It is unofficial and may be out of date: amendments after that version are missing.
 > Check legislation.nsw.gov.au before relying on anything here.
@@ -32,6 +45,8 @@ the Act bars, preserves or punishes.
   (penalty unit). What they decide is asked as a fact.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ga-cases-enduring.l4` 100 of 100, `ga-cases-orders.l4` 140 of 140, `ga-cases-treatment.l4` 91 of 91: **331 of 331 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this
 folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read.

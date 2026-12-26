@@ -1,0 +1,286 @@
+IMPORT prelude
+IMPORT daydate
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file ca-insolvency-counterparty.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Corporations Act 2001 (Cth), Chapter 5 -- the creditor or counterparty of a company in external administration.
+--
+-- SEATS: (1) a creditor who was paid before the winding up: "Can the liquidator claw this back? By when must the
+-- liquidator sue? Have I a defence?"; (2) a counterparty to a contract: "The company has gone into administration (or
+-- receivership, or a rescue scheme). Can I terminate?"; (3) a creditor who also owes the company: "What can I prove for
+-- after set-off?".
+--
+-- PROVISIONS COVERED: ss 588FA(1)-(3), 588FB(1), 588FC, 588FE(1)-(6A) but not (2A)-(2D) or (6B), 588FF(3), 588FG(2); the
+-- stays on ipso facto rights in ss 415D(1), (2), (4)-(6), 434J(1), (2), (4), (5), (7) and 451E(1), (2), (4), (5), (7);
+-- s 553C. Out, with reasons, in NOTES.md.
+--
+-- Edition: Compilation No. 151, in force from 4 December 2026 (register id C2026C00553), deposited beside the older text as
+-- ../../registers/source-bundle/C2026C00553.txt.
+--
+-- Sourced from the Federal Register of Legislation, Commonwealth of Australia, CC BY 4.0 (SOURCE-LICENSE.md).
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+§ `Corporations Act 2001: the creditor and the counterparty`
+
+§§ `Counting months`
+
+-- The same day a number of calendar months later (or earlier, for a negative number), or the last day of that month if
+-- it has no such day.
+GIVEN n IS A NUMBER, d IS A DATE
+GIVETH A DATE
+`the same day` n `months after` d MEANS
+    Date `the day` `the month` `the year`
+    WHERE
+        `the count` MEANS (DATE_YEAR d TIMES 12) PLUS (DATE_MONTH d MINUS 1) PLUS n
+        `the month index` MEANS `the count` MODULO 12
+        `the month` MEANS `the month index` PLUS 1
+        `the year` MEANS (`the count` MINUS `the month index`) DIVIDED BY 12
+        `a leap year` MEANS (`the year` MODULO 4 EQUALS 0) AND ((NOT (`the year` MODULO 100 EQUALS 0)) OR `the year` MODULO 400 EQUALS 0)
+        `the last day` MEANS
+            BRANCH
+                IF `the month` EQUALS 2 AND `a leap year` THEN 29
+                IF `the month` EQUALS 2 THEN 28
+                IF `the month` EQUALS 4 OR `the month` EQUALS 6 OR `the month` EQUALS 9 OR `the month` EQUALS 11 THEN 30
+                OTHERWISE 31
+        `the day` MEANS IF DATE_DAY d GREATER THAN `the last day` THEN `the last day` ELSE DATE_DAY d
+
+-- "during the n months ending on" day e: after the same day n months before e, and on or before e (fork F3).
+GIVEN t IS A DATE, n IS A NUMBER, e IS A DATE
+GIVETH A BOOLEAN
+DECIDE t `falls in the` n `months ending on` e IF
+    t GREATER THAN (`the same day` (0 MINUS n) `months after` e) AND t AT MOST e
+
+§§ `Sections 588FA to 588FC -- unfair preferences, uncommercial and insolvent transactions`
+
+-- s 588FA(2): "a secured debt is taken to be unsecured to the extent of so much of it (if any) as is not reflected in the
+-- value of the security."
+GIVEN `the debt` IS A NUMBER
+      `the value of my security` IS A NUMBER
+GIVETH A NUMBER
+`the unsecured part of the debt` `the debt` `the value of my security` MEANS
+    IF `the debt` GREATER THAN `the value of my security` THEN `the debt` MINUS `the value of my security` ELSE 0
+
+-- s 588FA(1): an unfair preference "if, and only if: (a) the company and the creditor are parties to the transaction ...;
+-- and (b) the transaction results in the creditor receiving from the company, in respect of an unsecured debt that the
+-- company owes to the creditor, more than the creditor would receive from the company in respect of the debt if the
+-- transaction were set aside and the creditor were to prove for the debt in a winding up". (3): where the transaction is
+-- "an integral part of a continuing business relationship (for example, a running account)" in which the net
+-- indebtedness rises and falls, (1) applies to all the transactions in the relationship as a single transaction, and the
+-- one transaction is a preference only if the single transaction is.
+@ref Corporations Act 2001 s 588FA(1), (3)
+GIVEN `the company and I are parties` IS A BOOLEAN, `part of a continuing business relationship such as a running account` IS A BOOLEAN, `this payment gives me more than I would get proving` IS A BOOLEAN, `the relationship as a whole gives me more than I would get proving` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `it is an unfair preference` `the company and I are parties` `part of a continuing business relationship such as a running account` `this payment gives me more than I would get proving` `the relationship as a whole gives me more than I would get proving` IF
+        `the company and I are parties`
+    AND (IF `part of a continuing business relationship such as a running account`
+         THEN `the relationship as a whole gives me more than I would get proving`
+         ELSE `this payment gives me more than I would get proving`)
+
+-- s 588FC: an insolvent transaction is an unfair preference or an uncommercial transaction (s 588FB: a reasonable person
+-- in the company's circumstances would not have entered into it), and (a) it is entered into, or an act is done to give
+-- effect to it, at a time when the company is insolvent, or (b) the company becomes insolvent because of it.
+@ref Corporations Act 2001 ss 588FB(1), 588FC
+GIVEN `unfair preference` IS A BOOLEAN, `uncommercial transaction` IS A BOOLEAN, `insolvent when entered or given effect` IS A BOOLEAN, `became insolvent because of it` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `it is an insolvent transaction` `unfair preference` `uncommercial transaction` `insolvent when entered or given effect` `became insolvent because of it` IF
+    (`unfair preference` OR `uncommercial transaction`) AND (`insolvent when entered or given effect` OR `became insolvent because of it`)
+
+§§ `Section 588FE -- voidable transactions`
+
+DECLARE `The transaction` HAS
+    `the company is being wound up` IS A BOOLEAN
+    `it is an unfair preference` IS A BOOLEAN
+    `it is an uncommercial transaction` IS A BOOLEAN
+    `the company was insolvent when it was entered into or given effect, or became insolvent because of it` IS A BOOLEAN
+    `a related entity of the company is a party` IS A BOOLEAN
+    `the company entered into it to defeat, delay or interfere with creditors' rights on a winding up` IS A BOOLEAN
+    `it is an unfair loan to the company` IS A BOOLEAN
+    `it is an unreasonable director-related transaction` IS A BOOLEAN
+    `the date it was entered into, or an act was done to give effect to it` IS A DATE
+    `the relation-back day` IS A DATE
+    `the day the winding up began` IS A DATE
+
+DECLARE `Voidable under` HAS
+    `s 588FE(2): insolvent transaction, 6 months before the relation-back day or after it` IS A BOOLEAN
+    `s 588FE(3): insolvent and uncommercial, 2 years before the relation-back day` IS A BOOLEAN
+    `s 588FE(4): insolvent, related entity a party, 4 years before the relation-back day` IS A BOOLEAN
+    `s 588FE(5): insolvent, to defeat creditors, 10 years before the relation-back day` IS A BOOLEAN
+    `s 588FE(6): unfair loan, any time up to the winding up` IS A BOOLEAN
+    `s 588FE(6A): unreasonable director-related transaction, 4 years before the relation-back day or after it` IS A BOOLEAN
+
+-- s 588FE(1): voidable only "If a company is being wound up". (2): an insolvent transaction entered into, or given effect,
+-- "(i) during the 6 months ending on the relation-back day; or (ii) after that day but on or before the day when the
+-- winding up began". (3): insolvent and uncommercial, "during the 2 years ending on the relation-back day". (4): insolvent,
+-- a related entity a party, "during the 4 years ending on the relation-back day". (5): insolvent, for the purpose of
+-- "defeating, delaying, or interfering with, the rights of any or all of its creditors on a winding up", "during the 10
+-- years ending on the relation-back day". (6): an unfair loan "made at any time on or before the day when the winding up
+-- began". (6A): an unreasonable director-related transaction "(i) during the 4 years ending on the relation-back day; or
+-- (ii) after that day but on or before the day when the winding up began". The relation-back day (s 91) and the day the
+-- winding up began (ss 513A-513C) are inputs. Subsections (2A)-(2D) and (6B) are not modelled (NOTES.md).
+GIVEN t IS A `The transaction`
+GIVETH A `Voidable under`
+`the grounds that make it voidable` t MEANS
+    `Voidable under` WITH
+        `s 588FE(2): insolvent transaction, 6 months before the relation-back day or after it` IS
+            `wound up` AND `insolvent` AND (`in the last` 6 OR `after the relation-back day`)
+        `s 588FE(3): insolvent and uncommercial, 2 years before the relation-back day` IS
+            `wound up` AND `insolvent` AND t's `it is an uncommercial transaction` AND `in the last` 24
+        `s 588FE(4): insolvent, related entity a party, 4 years before the relation-back day` IS
+            `wound up` AND `insolvent` AND t's `a related entity of the company is a party` AND `in the last` 48
+        `s 588FE(5): insolvent, to defeat creditors, 10 years before the relation-back day` IS
+            `wound up` AND `insolvent` AND t's `the company entered into it to defeat, delay or interfere with creditors' rights on a winding up` AND `in the last` 120
+        `s 588FE(6): unfair loan, any time up to the winding up` IS
+            `wound up` AND t's `it is an unfair loan to the company` AND `the date` AT MOST t's `the day the winding up began`
+        `s 588FE(6A): unreasonable director-related transaction, 4 years before the relation-back day or after it` IS
+            `wound up` AND t's `it is an unreasonable director-related transaction` AND (`in the last` 48 OR `after the relation-back day`)
+    WHERE
+        `wound up` MEANS t's `the company is being wound up`
+        `the date` MEANS t's `the date it was entered into, or an act was done to give effect to it`
+        `insolvent` MEANS `it is an insolvent transaction` (t's `it is an unfair preference`) (t's `it is an uncommercial transaction`) (t's `the company was insolvent when it was entered into or given effect, or became insolvent because of it`) FALSE
+        `in the last` n MEANS `the date` `falls in the` n `months ending on` (t's `the relation-back day`)
+        `after the relation-back day` MEANS
+            `the date` GREATER THAN t's `the relation-back day` AND `the date` AT MOST t's `the day the winding up began`
+
+GIVEN t IS A `The transaction`
+GIVETH A BOOLEAN
+DECIDE `the transaction is voidable` t IF
+        v's `s 588FE(2): insolvent transaction, 6 months before the relation-back day or after it`
+    OR  v's `s 588FE(3): insolvent and uncommercial, 2 years before the relation-back day`
+    OR  v's `s 588FE(4): insolvent, related entity a party, 4 years before the relation-back day`
+    OR  v's `s 588FE(5): insolvent, to defeat creditors, 10 years before the relation-back day`
+    OR  v's `s 588FE(6): unfair loan, any time up to the winding up`
+    OR  v's `s 588FE(6A): unreasonable director-related transaction, 4 years before the relation-back day or after it`
+    WHERE
+        v MEANS `the grounds that make it voidable` t
+
+§§ `Section 588FF(3) -- the liquidator's time limit`
+
+-- s 588FF(3): an application "may only be made: (a) during the period beginning on the relation-back day and ending: (i) 3
+-- years after the relation-back day; or (ii) 12 months after the first appointment of a liquidator in relation to the
+-- winding up of the company; whichever is the later; or (b) within such longer period as the Court orders on an
+-- application ... made by the liquidator during the paragraph (a) period." Read (fork F4) "3 years after" and "12 months
+-- after" as ending on the same day 36 or 12 months later.
+GIVEN `the relation-back day` IS A DATE
+      `the first appointment of a liquidator` IS A DATE
+GIVETH A DATE
+`the last day the liquidator may sue` `the relation-back day` `the first appointment of a liquidator` MEANS
+    IF `three years` AT LEAST `twelve months` THEN `three years` ELSE `twelve months`
+    WHERE
+        `three years` MEANS `the same day` 36 `months after` `the relation-back day`
+        `twelve months` MEANS `the same day` 12 `months after` `the first appointment of a liquidator`
+
+§§ `Section 588FG(2) -- the good faith defence`
+
+-- s 588FG(2): no order "materially prejudicing a right or interest of a person if the transaction is not an unfair loan to
+-- the company, or an unreasonable director-related transaction of the company, and it is proved that: (a) the person
+-- became a party to the transaction in good faith; and (b) at the time ...: (i) the person had no reasonable grounds for
+-- suspecting that the company was insolvent ...; and (ii) a reasonable person in the person's circumstances would have had
+-- no such grounds ...; and (c) the person has provided valuable consideration under the transaction or has changed his,
+-- her or its position in reliance on the transaction." (3), (5): paying tax counts as valuable consideration from the
+-- revenue authority.
+GIVEN `an unfair loan or an unreasonable director-related transaction` IS A BOOLEAN
+      `I became a party in good faith` IS A BOOLEAN
+      `I had no reasonable grounds to suspect insolvency` IS A BOOLEAN
+      `a reasonable person in my position would have had none` IS A BOOLEAN
+      `I gave valuable consideration or changed my position in reliance` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the good faith defence is open` `an unfair loan or an unreasonable director-related transaction` `I became a party in good faith` `I had no reasonable grounds to suspect insolvency` `a reasonable person in my position would have had none` `I gave valuable consideration or changed my position in reliance` IF
+        (NOT `an unfair loan or an unreasonable director-related transaction`)
+    AND `I became a party in good faith`
+    AND `I had no reasonable grounds to suspect insolvency`
+    AND `a reasonable person in my position would have had none`
+    AND `I gave valuable consideration or changed my position in reliance`
+
+§§ `Sections 415D, 434J and 451E -- the stays on ipso facto rights`
+
+DECLARE `The event` IS ONE OF
+    `a scheme of arrangement to avoid an insolvent winding up (s 415D)`
+    `a managing controller of all or substantially all the property (s 434J)`
+    `voluntary administration (s 451E)`
+
+DECLARE `My right` HAS
+    `the right arises by express provision of the contract for the event or the company's financial position` IS A BOOLEAN
+    `the stay provisions apply to the contract under the amending Act's application rule` IS A BOOLEAN
+    `the contract was entered into after the event` IS A BOOLEAN
+    `the right or contract is excluded by the regulations or a Ministerial declaration` IS A BOOLEAN
+    `the administrator or managing controller has consented in writing` IS A BOOLEAN
+    `the scheme application states it is made to avoid an insolvent winding up` IS A BOOLEAN
+    `the stay period has ended` IS A BOOLEAN
+    `my reason concerns only circumstances arising after the stay period ended` IS A BOOLEAN
+
+DECLARE `Can I enforce` IS ONE OF
+    `yes: the stay does not reach this right`
+    `yes: the administrator or managing controller has consented in writing`
+    `no, not while the stay period runs`
+    `no, not ever for this reason: after the stay it stays unenforceable for reasons from before its end`
+    `yes: the stay period has ended and your reason is a new one`
+
+-- ss 415D(1), 434J(1), 451E(1): "A right cannot be enforced against" the body "for" the event, its financial position
+-- during it, a prescribed reason, or "a reason that, in substance, is contrary to this subsection", "if the right arises
+-- for that reason by express provision (however described) of a contract, agreement or arrangement". (2): the stay
+-- period. (4): "unenforceable ... indefinitely after the end of the stay period to the extent that a reason for seeking to
+-- enforce the right" is the financial position, or the event, before the end of the stay period. Exceptions: 415D(6),
+-- 434J(5), 451E(5): contracts entered into after the event (for s 415D, after the order approving the scheme takes
+-- effect), and kinds prescribed or declared; 434J(7) and 451E(7): written consent of the managing controller, or of the
+-- administrator (or a later liquidator); 415D(5): no stay if the scheme application fails to state it is made to avoid
+-- an insolvent winding up. The stays reach only contracts covered by the amending Act's application rule, an input here
+-- (finding 3). Court orders lifting the stay (ss 415E, 434K, 451F) and the secured-creditor exceptions are not modelled.
+GIVEN `the event` IS A `The event`
+      r IS A `My right`
+GIVETH A `Can I enforce`
+`the right can be enforced` `the event` r MEANS
+    BRANCH
+        IF NOT `the stay reaches it`
+            THEN `yes: the stay does not reach this right`
+        IF `consent given`
+            THEN `yes: the administrator or managing controller has consented in writing`
+        IF NOT (r's `the stay period has ended`)
+            THEN `no, not while the stay period runs`
+        IF r's `my reason concerns only circumstances arising after the stay period ended`
+            THEN `yes: the stay period has ended and your reason is a new one`
+        OTHERWISE `no, not ever for this reason: after the stay it stays unenforceable for reasons from before its end`
+    WHERE
+        `the stay reaches it` MEANS
+                r's `the right arises by express provision of the contract for the event or the company's financial position`
+            AND r's `the stay provisions apply to the contract under the amending Act's application rule`
+            AND (NOT (r's `the contract was entered into after the event`))
+            AND (NOT (r's `the right or contract is excluded by the regulations or a Ministerial declaration`))
+            AND (NOT (`is a scheme` AND (NOT (r's `the scheme application states it is made to avoid an insolvent winding up`))))
+        `is a scheme` MEANS
+            CONSIDER `the event`
+            WHEN `a scheme of arrangement to avoid an insolvent winding up (s 415D)` THEN TRUE
+            OTHERWISE FALSE
+        `consent given` MEANS
+            (NOT `is a scheme`) AND r's `the administrator or managing controller has consented in writing`
+
+§§ `Section 553C -- set-off in a winding up`
+
+DECLARE `After set-off` HAS
+    `I may prove for` IS A NUMBER
+    `I must pay the company` IS A NUMBER
+
+-- s 553C(1): where "there have been mutual credits, mutual debts or other mutual dealings between an insolvent company
+-- that is being wound up and a person who wants to have a debt or claim admitted", an account is taken, the sums are set
+-- off, and "only the balance of the account is admissible to proof against the company, or is payable to the company".
+-- (2): no set-off "if, at the time of giving credit to the company, or at the time of receiving credit from the company,
+-- the person had notice of the fact that the company was insolvent".
+GIVEN `the company owes me` IS A NUMBER
+      `I owe the company` IS A NUMBER
+      `I had notice the company was insolvent when credit was given or received` IS A BOOLEAN
+GIVETH AN `After set-off`
+`the amount left after set-off` `the company owes me` `I owe the company` `I had notice the company was insolvent when credit was given or received` MEANS
+    BRANCH
+        IF `I had notice the company was insolvent when credit was given or received`
+            THEN `After set-off` WITH
+                    `I may prove for` IS `the company owes me`
+                    `I must pay the company` IS `I owe the company`
+        IF `the company owes me` AT LEAST `I owe the company`
+            THEN `After set-off` WITH
+                    `I may prove for` IS `the company owes me` MINUS `I owe the company`
+                    `I must pay the company` IS 0
+        OTHERWISE `After set-off` WITH
+                    `I may prove for` IS 0
+                    `I must pay the company` IS `I owe the company` MINUS `the company owes me`

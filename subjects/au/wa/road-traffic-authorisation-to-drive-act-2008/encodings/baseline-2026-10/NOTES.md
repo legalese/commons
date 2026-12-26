@@ -1,5 +1,16 @@
 # Road Traffic (Authorisation to Drive) Act 2008 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `rtad-drivers.l4` | `rtad-drivers-law.l4` | 35 |
+| `rtad-qa.l4` | `rtad-qa-law.l4` | 43 |
+
+- **The 78 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 287 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No REFUSE. No pipeline, no
@@ -319,3 +330,7 @@ penalties of r 49 (1 PU). A youth driver education course instructor's own condi
   `daydate`). The stable l4 1.6.98 gives 0 errors, and the baseline's rules may not be changed by this layer. The
   verifier deployed with the stable `daydate.l4` bundled, which is the fix on the service side.
 - Assertions: 217 in `rtad-qa-cases.l4` (was 216), 287 with the baseline's 70, all satisfied; 0 errors, 0 warnings.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `rtad-cases-drivers.l4` 70 of 70, `rtad-qa-cases.l4` 217 of 217: **287 of 287 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

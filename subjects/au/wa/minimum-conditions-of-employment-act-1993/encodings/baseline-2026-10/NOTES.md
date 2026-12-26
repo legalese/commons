@@ -1,5 +1,16 @@
 # Minimum Conditions of Employment Act 1993 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `mce-employee.l4` | `mce-employee-law.l4` | 22 |
+| `mce-qa.l4` | `mce-qa-law.l4` | 37 |
+
+- **The 59 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 227 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the law is applied, with the design
 defaults ruled on 2026-10-18. No REFUSE. No pipeline, no coverage table, no independent
@@ -205,3 +216,7 @@ of one deployment, a fault other Acts' layers met too. With the two files merged
 kept or dropped correctly for both roles (none dropped that arises, none kept that never does); 9 questions still failed in
 some completions on "`min`/`max` is not in scope", a prelude lookup the service gets wrong. Both are the service's faults;
 stable l4 1.6.98 runs every file cleanly, and the layer is unchanged by them.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `mce-cases-employee.l4` 43 of 43, `mce-qa-cases.l4` 184 of 184: **227 of 227 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

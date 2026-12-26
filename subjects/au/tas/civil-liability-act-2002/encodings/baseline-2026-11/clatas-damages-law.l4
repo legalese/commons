@@ -1,0 +1,429 @@
+IMPORT prelude
+IMPORT `clatas-dates`
+IMPORT `clatas-common`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file clatas-damages.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Civil Liability Act 2002 (Tas) -- the damages a claimant meets: Part 2 (intoxication), Part 3 (recovery by
+-- criminals), Part 5 (structured settlements), Part 5A (provisional damages for dust-related diseases) and Part 7
+-- (assessment of damages for personal injury or death, ss 25 to 28E). Asked from the seat of the person bringing the
+-- claim: the injured person, or for s 26 a dependant claiming under the Fatal Accidents Act 1934.
+--
+-- Every question takes plain facts. What the court must be "satisfied" of, or "determines", is asked as a fact ("if the
+-- court is satisfied that ..."), never decided here. Every "may" of the court is answered "can", never "will".
+-- Negatives (ruled 2026-11-04/05): JUST FALSE where the text says no in its own words ("not to award", "may not recover
+-- ... unless", "is not to include", "is not liable", "abolished"); NOTHING where the Act is silent, does not apply, or
+-- the case is outside its scope.
+--
+-- The figures are the Act's own: 25% (s 5(2)), 6 months' imprisonment (s 6(3)), 3 times adult average weekly earnings
+-- (s 26), Amount A of $4 000 indexed to the Hobart CPI and rounded to $500, Amount B = 5 x Amount A, the 1.25 multiplier
+-- (s 27), 5% (s 28A), 6 hours a week and 6 consecutive months, one-fortieth of adult average weekly earnings (ss 28B,
+-- 28BA). Figures set outside the Act are inputs: adult average weekly earnings (ABS catalogue 6302.0, s 3), the Hobart
+-- CPI (s 27(8)), the superannuation guarantee percentage (s 25(2)), any prescribed discount rate (s 28A(b): no
+-- regulation is deposited) and the maximum penalty of the claimant's offence (s 6(3)).
+--
+-- Copyright (c) State of Tasmania. Quoted from an unofficial plain-text copy under CC BY 4.0 (SOURCE-LICENSE.md).
+-- Based on material from the Tasmanian Legislation website at 6 November 2026.
+-- BASELINE ENCODING. Not for public use as advice. See NOTES.md.
+
+-- Parts 2, 3, 4, 5 and 5A take no accrual date from s 4 (s 4(1), (2), (2A)): where their questions pass a date to
+-- `the provision applies to my claim`, it is a placeholder (1 January 2000) that no rule reads.
+
+§ `Part 2 -- Intoxication (s 5)`
+
+-- s 5(1): "If it is established that the person whose death, injury or damage is the subject of proceedings for the
+-- recovery of damages was, at the time of the act or omission that caused the death, injury or damage, intoxicated to
+-- the extent that the person's capacity to exercise due care and skill was impaired, it is to be presumed that the
+-- person was contributorily negligent unless the court is satisfied that the person's intoxication did not contribute in
+-- any way to the cause of the death, injury or damage." (2): damages "are to be reduced on account of contributory
+-- negligence by 25% or a greater or lesser percentage determined by the court to be appropriate". (3): the onus of a
+-- percentage below 25% is on the person. (4): "This section does not apply in a case where the court is satisfied that
+-- the intoxication was not self-induced." (5): "intoxicated" means under the influence of alcohol or a drug. (6): a
+-- person who took a drug for a medicinal purpose is not intoxicated "if the person satisfies the court that he or she
+-- was not aware of the effect of the drug taken".
+
+GIVEN `I was under the influence of alcohol or a drug` IS A BOOLEAN,
+      `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `I was intoxicated (s 5(5), (6))` `I was under the influence of alcohol or a drug` `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect` IF
+        `I was under the influence of alcohol or a drug`
+    AND (NOT `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect`)
+
+-- The percentage of the reduction, as a number of percent: 25 unless the court determines another.
+GIVEN k IS A `The kind of claim`
+      `it accrued before the Act commenced` IS A BOOLEAN
+      `I was under the influence of alcohol or a drug` IS A BOOLEAN
+      `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect` IS A BOOLEAN
+      `my capacity to take care was impaired` IS A BOOLEAN
+      `the court is satisfied the intoxication was not self-induced` IS A BOOLEAN
+      `the court is satisfied my intoxication did not contribute` IS A BOOLEAN
+      `the court determined another percentage` IS A BOOLEAN
+      `that percentage` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the amount by which the damages are reduced for intoxication` k `it accrued before the Act commenced` `I was under the influence of alcohol or a drug` `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect` `my capacity to take care was impaired` `the court is satisfied the intoxication was not self-induced` `the court is satisfied my intoxication did not contribute` `the court determined another percentage` `that percentage` MEANS
+    IF      (NOT (`the provision applies to my claim` `Part 2 (intoxication)` k (`the calendar date` 1 1 2000) `it accrued before the Act commenced`))
+         OR `the court is satisfied the intoxication was not self-induced`
+    THEN NOTHING
+    ELSE IF     `I was intoxicated (s 5(5), (6))` `I was under the influence of alcohol or a drug` `I took the drug for a medicinal purpose and satisfied the court I was not aware of its effect`
+            AND `my capacity to take care was impaired`
+            AND (NOT `the court is satisfied my intoxication did not contribute`)
+         THEN IF `the court determined another percentage`
+              THEN JUST `that percentage`
+              ELSE JUST 25
+         ELSE NOTHING
+
+GIVEN `my damages without contributory negligence` IS A NUMBER
+      `the reduction` IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`the damages after the intoxication reduction` `my damages without contributory negligence` `the reduction` MEANS
+    CONSIDER `the reduction`
+    WHEN JUST p THEN JUST (`my damages without contributory negligence` MINUS (`my damages without contributory negligence` TIMES p DIVIDED BY 100))
+    WHEN NOTHING THEN NOTHING
+
+§ `Part 3 -- Recovery by criminals (s 6)`
+
+-- s 6(1): "A court is not to award damages if the court is satisfied that -- (a) the person whose death, injury or
+-- damage is the subject of the proceedings was, at the time of the incident that resulted in the death, injury or
+-- damage, engaged in conduct that (on the balance of probabilities) constitutes a serious offence; and (b) the conduct
+-- contributed materially to the risk of the death, injury or damage that was suffered." (2): whether or not anyone is
+-- or could be prosecuted. (3): "serious offence means an offence punishable by imprisonment for a term greater than 6
+-- months."
+
+GIVEN `the most imprisonment for the offence, in months` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `it is a serious offence (s 6(3))` `the most imprisonment for the offence, in months` IF
+    `the most imprisonment for the offence, in months` GREATER THAN 6
+
+GIVEN k IS A `The kind of claim`
+      `it accrued before the Act commenced` IS A BOOLEAN
+      `the court is satisfied my conduct was an offence` IS A BOOLEAN
+      `the most imprisonment for the offence, in months` IS A NUMBER
+      `the court is satisfied my conduct contributed materially` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`damages can be awarded despite the offence` k `it accrued before the Act commenced` `the court is satisfied my conduct was an offence` `the most imprisonment for the offence, in months` `the court is satisfied my conduct contributed materially` MEANS
+    IF          `the provision applies to my claim` `Part 3 (recovery by criminals)` k (`the calendar date` 1 1 2000) `it accrued before the Act commenced`
+            AND `the court is satisfied my conduct was an offence`
+            AND `it is a serious offence (s 6(3))` `the most imprisonment for the offence, in months`
+            AND `the court is satisfied my conduct contributed materially`
+    THEN JUST FALSE
+    ELSE NOTHING
+
+§ `Part 5 -- Structured settlements (s 8)`
+
+-- s 8(1): "A court may, on the application of the parties to a claim for damages for personal injury or death of a
+-- person, make an order approving of, or in the terms of, a structured settlement even though the payment of damages is
+-- not in the form of a lump sum award of damages." (2): "structured settlement is an agreement that provides for the
+-- payment of all or part of an award of damages in the form of periodic payments funded by an annuity or other agreed
+-- means." Part 5 reaches a cause of action accrued at any time (s 4(2)).
+
+GIVEN k IS A `The kind of claim`
+      `the parties applied together` IS A BOOLEAN
+      `the agreement pays periodically from an annuity or other agreed means` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the court can approve the structured settlement` k `the parties applied together` `the agreement pays periodically from an annuity or other agreed means` MEANS
+    IF          `the provision applies to my claim` `Part 5 (structured settlements)` k (`the calendar date` 1 1 2000) FALSE
+            AND `the parties applied together`
+            AND `the agreement pays periodically from an annuity or other agreed means`
+    THEN JUST TRUE
+    ELSE NOTHING
+
+§ `Part 5A -- Provisional damages for dust-related diseases (s 8B)`
+
+-- s 8B(2): "dust-related disease means -- (a) any of the following diseases: (i) aluminosis; (ii) asbestosis; (iii)
+-- asbestos-induced carcinoma; (iv) asbestos-related pleural diseases; (v) bagassosis; (vi) berylliosis; (vii)
+-- byssinosis; (viii) coal dust pneumoconiosis; (ix) farmers' lung; (x) hard metal pneumoconiosis; (xi) mesothelioma;
+-- (xii) silicosis; (xiii) silico-tuberculosis; (xiv) talcosis; or (b) any other pathological condition of the lung,
+-- pleura or peritoneum that is attributable to dust."
+DECLARE `My condition` IS ONE OF
+    aluminosis
+    asbestosis
+    `asbestos-induced carcinoma`
+    `asbestos-related pleural disease`
+    bagassosis
+    berylliosis
+    byssinosis
+    `coal dust pneumoconiosis`
+    `farmers' lung`
+    `hard metal pneumoconiosis`
+    mesothelioma
+    silicosis
+    `silico-tuberculosis`
+    talcosis
+    `another condition of the lung, pleura or peritoneum attributable to dust`
+    `another condition`
+
+GIVEN c IS A `My condition`
+GIVETH A MAYBE BOOLEAN
+`the condition is a dust-related disease` c MEANS
+    CONSIDER c
+    WHEN `another condition` THEN JUST FALSE
+    OTHERWISE JUST TRUE
+
+-- s 8B(1): "If it is proved or admitted in an action for damages in respect of a dust-related disease (the first
+-- disease) of a person that the person may, at some definite or indefinite time in the future, develop another
+-- dust-related disease wholly or partly as a result of the act or omission giving rise to the cause of action, the court
+-- may -- (a) award, in the first instance, damages (provisional damages) for the first disease, assessed on the
+-- assumption that the person will not develop another dust-related disease; and (b) award damages at a future date if
+-- the person does develop another dust-related disease." s 4(2A): Part 5A applies to a cause of action accrued, and an
+-- action commenced, before or after s 7 of the Civil Liability Amendment Act 2013 commenced (1 March 2014, history
+-- note). s 4(2B): "However, Part 5A does not apply to an action commenced before" then if before then (a) the hearing had
+-- commenced, (b) damages had been awarded, or (c) a settlement had been reached, "other than a settlement that only
+-- relates to damages that, if they had been awarded by a court, would be provisional damages".
+-- s 8B(1) is "If ... the court may", with no "only if" and no words of refusal: where the condition is not met (the
+-- first disease is not dust-related, or another dust-related disease is not proved or admitted) the Act is silent, so
+-- the answer is NOTHING, as for s 8.
+GIVEN k IS A `The kind of claim`
+      c IS A `My condition`
+      `it is proved or admitted I may develop another dust-related disease` IS A BOOLEAN
+      `my action was commenced before 1 March 2014` IS A BOOLEAN
+      `before 1 March 2014 the hearing began, damages were awarded or a settlement was reached` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`the court can award provisional damages` k c `it is proved or admitted I may develop another dust-related disease` `my action was commenced before 1 March 2014` `before 1 March 2014 the hearing began, damages were awarded or a settlement was reached` MEANS
+    IF      (NOT (`the provision applies to my claim` `Part 5A (provisional damages)` k (`the calendar date` 1 1 2000) FALSE))
+         OR (`my action was commenced before 1 March 2014` AND `before 1 March 2014 the hearing began, damages were awarded or a settlement was reached`)
+    THEN NOTHING
+    ELSE IF     `the condition is a dust-related disease` c EQUALS JUST TRUE
+            AND `it is proved or admitted I may develop another dust-related disease`
+         THEN JUST TRUE
+         ELSE NOTHING
+
+§ `Part 7 -- Assessment of damages for personal injury or death (ss 24 to 28E)`
+
+-- s 24: Part 7 applies "in relation to an award of damages for personal injury or death resulting from a breach of
+-- duty", except as s 3B excludes. Every Part 7 question assumes such a claim.
+
+GIVEN k IS A `The kind of claim`, `the accrual` IS A DATE
+GIVETH A BOOLEAN
+DECIDE `Part 7 applies` k `the accrual` IF
+    `the provision applies to my claim` `Part 7 (assessment of damages), other than ss 28A to 28D and 28BA` k `the accrual` FALSE
+
+GIVEN `a` IS A NUMBER, `b` IS A NUMBER
+GIVETH A NUMBER
+`the smaller of` `a` `b` MEANS IF `a` AT MOST `b` THEN `a` ELSE `b`
+
+-- s 25(1): "The maximum amount of damages that may be awarded for economic loss due to the loss of employer
+-- superannuation contributions is the relevant percentage of damages payable for the deprivation or impairment of the
+-- earning capacity on which the entitlement to those contributions is based." (2): "relevant percentage means the
+-- percentage of earnings that is the minimum percentage required by law to be paid as employer superannuation
+-- contributions."
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `my damages for lost earning capacity` IS A NUMBER
+      `the minimum employer contribution percentage` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the most that can be awarded for lost superannuation as set` k `the day my cause of action accrued` `my damages for lost earning capacity` `the minimum employer contribution percentage` MEANS
+    IF `Part 7 applies` k `the day my cause of action accrued`
+    THEN JUST (`my damages for lost earning capacity` TIMES `the minimum employer contribution percentage` DIVIDED BY 100)
+    ELSE NOTHING
+
+-- s 26(1): "Where a person is entitled to damages in respect of loss of earning capacity or where a claim for damages is
+-- made pursuant to the Fatal Accidents Act 1934, a court must not award those damages on the basis the person was, or
+-- may have been capable of, earning income at greater than 3 times the adult average weekly earnings as last published
+-- by the Australian Bureau of Statistics before damages are awarded."
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `the weekly earnings claimed` IS A NUMBER
+      `adult average weekly earnings` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the weekly earnings on which the damages can be based` k `the day my cause of action accrued` `the weekly earnings claimed` `adult average weekly earnings` MEANS
+    IF `Part 7 applies` k `the day my cause of action accrued`
+    THEN JUST (`the smaller of` `the weekly earnings claimed` (3 TIMES `adult average weekly earnings`))
+    ELSE NOTHING
+
+-- s 27(4)(a): "Amount A" is "(i) for the financial year ending on 30 June 2004, $4 000; and (ii) for the financial year
+-- commencing on 1 July 2004 and for each subsequent financial year, calculated in accordance with the following formula
+-- and rounded off in accordance with subsection (5): A = Ao x C / D" (transcribed from the image civil2.gif), where Ao
+-- is $4 000, "C is the value of the CPI figure for Hobart for the March quarter immediately preceding the financial year
+-- in which the threshold amount is to apply" and "D is the value of the CPI figure for Hobart for the March quarter
+-- 2003". (b): "Amount B is five times Amount A." (5): "If the value of Amount A ... is not a multiple of $500, the amount
+-- is to be rounded off to the nearest multiple of $500, with an amount that is $250 more than a multiple of $500 being
+-- rounded off to the next highest multiple of $500." (7): the Gazette notice is "for public information only".
+
+GIVEN x IS A NUMBER
+GIVETH A NUMBER
+`rounded to $500 (s 27(5))` x MEANS
+    IF x MINUS `the multiple below` AT LEAST 250
+    THEN `the multiple below` PLUS 500
+    ELSE `the multiple below`
+    WHERE
+        `the multiple below` MEANS (TRUNC (x DIVIDED BY 500) 0) TIMES 500
+
+-- The financial year is named by the calendar year it begins in (2003 for 1 July 2003 to 30 June 2004).
+GIVEN `the year the financial year begins` IS A NUMBER, `CPI C` IS A NUMBER, `CPI D` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`Amount A (s 27(4)(a))` `the year the financial year begins` `CPI C` `CPI D` MEANS
+    IF `the year the financial year begins` EQUALS 2003
+    THEN JUST 4000
+    ELSE IF `the year the financial year begins` GREATER THAN 2003
+         THEN JUST (`rounded to $500 (s 27(5))` (4000 TIMES `CPI C` DIVIDED BY `CPI D`))
+         ELSE NOTHING
+
+GIVEN `the year the financial year begins` IS A NUMBER
+      `the Hobart CPI for the March quarter before that financial year` IS A NUMBER
+      `the Hobart CPI for the March quarter 2003` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the figure known as Amount A` `the year the financial year begins` `the Hobart CPI for the March quarter before that financial year` `the Hobart CPI for the March quarter 2003` MEANS
+    `Amount A (s 27(4)(a))` `the year the financial year begins` `the Hobart CPI for the March quarter before that financial year` `the Hobart CPI for the March quarter 2003`
+
+-- s 27(1): "If the amount of non-economic loss is assessed to be not more than Amount A, no damages are to be awarded for
+-- non-economic loss." (2): "If ... more than Amount A but not more than Amount B, damages awarded for non-economic loss
+-- are calculated as follows: Amount awarded = 1.25 x (amount assessed minus Amount A)" (transcribed from the image
+-- civil1.gif). (3): "If ... more than Amount B, damages awarded for non-economic loss are an amount equal to the amount
+-- assessed." Which financial year's Amount A a claim takes is not said (finding 2): it is an input.
+GIVEN `the amount assessed` IS A NUMBER, `Amount A` IS A NUMBER
+GIVETH A NUMBER
+`the award for non-economic loss (s 27(1)-(3))` `the amount assessed` `Amount A` MEANS
+    IF `the amount assessed` AT MOST `Amount A`
+    THEN 0
+    ELSE IF `the amount assessed` AT MOST (5 TIMES `Amount A`)
+         THEN 1.25 TIMES (`the amount assessed` MINUS `Amount A`)
+         ELSE `the amount assessed`
+
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `the amount assessed` IS A NUMBER
+      `the year the financial year begins` IS A NUMBER
+      `the Hobart CPI for the March quarter before that financial year` IS A NUMBER
+      `the Hobart CPI for the March quarter 2003` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the amount awarded for non-economic loss` k `the day my cause of action accrued` `the amount assessed` `the year the financial year begins` `the Hobart CPI for the March quarter before that financial year` `the Hobart CPI for the March quarter 2003` MEANS
+    IF `Part 7 applies` k `the day my cause of action accrued`
+    THEN CONSIDER `Amount A (s 27(4)(a))` `the year the financial year begins` `the Hobart CPI for the March quarter before that financial year` `the Hobart CPI for the March quarter 2003`
+         WHEN JUST a THEN JUST (`the award for non-economic loss (s 27(1)-(3))` `the amount assessed` a)
+         WHEN NOTHING THEN NOTHING
+    ELSE NOTHING
+
+-- s 28A: "If an award of damages is to include any component assessed as a lump sum for future loss, the present value
+-- of that future loss is to be qualified by adopting -- (a) a discount rate of 5 per cent; or (b) if another discount
+-- rate is prescribed, that other discount rate." No regulation is deposited: whether one prescribes a rate is an input.
+-- s 4(3A): not to a cause of action accrued before the Civil Liability Amendment Act 2005 commenced.
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `my award includes a lump sum for future loss` IS A BOOLEAN
+      `another rate is prescribed` IS A BOOLEAN
+      `the prescribed rate` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the discount rate that applies to the future loss as set` k `the day my cause of action accrued` `my award includes a lump sum for future loss` `another rate is prescribed` `the prescribed rate` MEANS
+    IF      `the provision applies to my claim` `ss 28A to 28D (discount rate, gratuitous services, motor accidents, consortium)` k `the day my cause of action accrued` FALSE
+        AND `my award includes a lump sum for future loss`
+    THEN IF `another rate is prescribed`
+         THEN JUST `the prescribed rate`
+         ELSE JUST 5
+    ELSE NOTHING
+
+GIVEN k IS A `The kind of claim`
+GIVETH A BOOLEAN
+DECIDE `my injury is one Part III of the Motor Accidents Act applies to` k IF
+    CONSIDER k
+    WHEN `an injury Part III of the Motor Accidents (Liabilities and Compensation) Act 1973 applies to (s 3B(2))` THEN TRUE
+    OTHERWISE FALSE
+
+GIVEN `hours a week` IS A NUMBER, `consecutive months` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `more than 6 hours a week and more than 6 consecutive months` `hours a week` `consecutive months` IF
+    `hours a week` GREATER THAN 6 AND `consecutive months` GREATER THAN 6
+
+-- s 28B(1): "Damages for gratuitous services may be awarded in respect of gratuitous services required by the person as
+-- a result of injuries to that person caused by the negligence of another person." (2): "A person may not recover
+-- damages for gratuitous services unless the services have been provided, or are likely to be provided, to that person
+-- for more than 6 hours per week and for more than 6 consecutive months." s 3: "gratuitous services means services of a
+-- domestic nature or services relating to nursing or attendance provided to a person for which that person does not pay
+-- or is not liable to pay". s 28C: an award for an injury to which Part III of the Motor Accidents (Liabilities and
+-- Compensation) Act 1973 applies "is not to include compensation for gratuitous services".
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `I need the services because of injuries caused by another's negligence` IS A BOOLEAN
+      `hours a week` IS A NUMBER
+      `consecutive months` IS A NUMBER
+GIVETH A MAYBE BOOLEAN
+`damages can be recovered for gratuitous services` k `the day my cause of action accrued` `I need the services because of injuries caused by another's negligence` `hours a week` `consecutive months` MEANS
+    IF NOT (`the provision applies to my claim` `ss 28A to 28D (discount rate, gratuitous services, motor accidents, consortium)` k `the day my cause of action accrued` FALSE)
+    THEN NOTHING
+    ELSE IF `my injury is one Part III of the Motor Accidents Act applies to` k
+         THEN JUST FALSE
+         ELSE IF (NOT `I need the services because of injuries caused by another's negligence`)
+              THEN NOTHING
+              ELSE IF `more than 6 hours a week and more than 6 consecutive months` `hours a week` `consecutive months`
+                   THEN JUST TRUE
+                   ELSE JUST FALSE
+
+-- s 28B(3) and s 28BA(3): "(a) the hourly rate is not to exceed one-fortieth of adult average weekly earnings; and (b)
+-- the weekly rate is not to exceed adult average weekly earnings."
+GIVEN `hours a week` IS A NUMBER, `the hourly rate claimed` IS A NUMBER, `adult average weekly earnings` IS A NUMBER
+GIVETH A NUMBER
+`the capped weekly amount (ss 28B(3), 28BA(3))` `hours a week` `the hourly rate claimed` `adult average weekly earnings` MEANS
+    `the smaller of` (`hours a week` TIMES (`the smaller of` `the hourly rate claimed` (`adult average weekly earnings` DIVIDED BY 40))) `adult average weekly earnings`
+
+GIVEN `hours a week` IS A NUMBER
+      `the hourly rate claimed` IS A NUMBER
+      `adult average weekly earnings` IS A NUMBER
+GIVETH A NUMBER
+`the most a week for gratuitous services` `hours a week` `the hourly rate claimed` `adult average weekly earnings` MEANS
+    `the capped weekly amount (ss 28B(3), 28BA(3))` `hours a week` `the hourly rate claimed` `adult average weekly earnings`
+
+-- s 28BA(2): "A person (the claimant) may recover ... damages for the loss of capacity to provide gratuitous services to
+-- another person only if -- (a) either -- (i) the claimant was, before the loss of capacity occurred, providing the
+-- services to the other person for more than 6 hours per week and more than 6 consecutive months and it was necessary
+-- for the services to be provided to the other person; or (ii) the other person was, before the injury occurred, an
+-- unborn child of the person; and (b) the other person -- (i) is a person who would have been entitled to recover for
+-- loss of the claimant's services if the claimant had been killed rather than injured; or (ii) would have been, if he or
+-- she had been born before the injury occurred, [so] entitled ...; and (c) there is a reasonable expectation that, but
+-- for the loss of capacity, the claimant would have provided those services to the other person, after the injury, for
+-- more than 6 hours per week and more than 6 consecutive months; and (d) the other person will need the services for
+-- more than 6 hours per week and more than 6 consecutive months and the need is reasonable in all the circumstances."
+-- s 28C: no such damages for a Part III motor accidents injury. s 4(3B): not before 1 March 2014 (history note).
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      `the person was my unborn child before the injury` IS A BOOLEAN
+      `hours a week I was providing` IS A NUMBER
+      `consecutive months I was providing` IS A NUMBER
+      `the services were necessary` IS A BOOLEAN
+      `the person could claim for my services had I been killed` IS A BOOLEAN
+      `I would reasonably have kept providing them at that level` IS A BOOLEAN
+      `the person will reasonably need them at that level` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+`damages can be recovered for the lost capacity to care for another` k `the day my cause of action accrued` `the person was my unborn child before the injury` `hours a week I was providing` `consecutive months I was providing` `the services were necessary` `the person could claim for my services had I been killed` `I would reasonably have kept providing them at that level` `the person will reasonably need them at that level` MEANS
+    IF NOT (`the provision applies to my claim` `s 28BA (loss of capacity to provide gratuitous services)` k `the day my cause of action accrued` FALSE)
+    THEN NOTHING
+    ELSE IF `my injury is one Part III of the Motor Accidents Act applies to` k
+         THEN JUST FALSE
+         ELSE IF     (    (`more than 6 hours a week and more than 6 consecutive months` `hours a week I was providing` `consecutive months I was providing` AND `the services were necessary`)
+                       OR `the person was my unborn child before the injury`)
+                 AND `the person could claim for my services had I been killed`
+                 AND `I would reasonably have kept providing them at that level`
+                 AND `the person will reasonably need them at that level`
+              THEN JUST TRUE
+              ELSE JUST FALSE
+
+-- s 28D: "A person is not liable for damages in tort on the ground that the negligence, or other act or omission, of the
+-- person caused loss or impairment of the consortium of spouses or of persons in a significant relationship". s 28E:
+-- "The following actions at common law are abolished: (a) seduction; (b) enticement; (ba) maintenance; (bb) champerty;
+-- (c) harbouring." s 4(3A) dates s 28D. s 28E has no date of its own in s 4, but it sits in Part 7, which s 4(3) keeps
+-- from causes of action accrued before 4 July 2003 (finding 6, fork F10).
+DECLARE `The action` IS ONE OF
+    `loss or impairment of the consortium of my spouse or significant partner`
+    seduction
+    enticement
+    maintenance
+    champerty
+    harbouring
+    `another action`
+
+GIVEN k IS A `The kind of claim`
+      `the day my cause of action accrued` IS A DATE
+      a IS A `The action`
+GIVETH A MAYBE BOOLEAN
+`the action can be brought` k `the day my cause of action accrued` a MEANS
+    CONSIDER a
+    WHEN `loss or impairment of the consortium of my spouse or significant partner` THEN
+        IF `the provision applies to my claim` `ss 28A to 28D (discount rate, gratuitous services, motor accidents, consortium)` k `the day my cause of action accrued` FALSE
+        THEN JUST FALSE
+        ELSE NOTHING
+    WHEN `another action` THEN NOTHING
+    OTHERWISE
+        IF `Part 7 applies` k `the day my cause of action accrued`
+        THEN JUST FALSE
+        ELSE NOTHING

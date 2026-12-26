@@ -1,0 +1,706 @@
+IMPORT prelude
+IMPORT `bdm-registration`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file bdm-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Births, Deaths and Marriages Registration Act 1998 (WA) -- the Q&A layer: the questions people ask, with the seat and the
+-- situation as parameters, for one deployment that serves every seat.
+--
+-- ROLES (the seat as a parameter). Every exported question takes `my role` first ("Which of these describes you"). A question
+-- about another role answers `does not arise for you` without reading any other input, so the form never asks those inputs.
+--   - `I am a parent registering my child's birth` -- the baseline's first seat (Part 3: ss 12-23).
+--   - `I am marrying, or have married` -- the baseline's seat for Part 6 (ss 37-39).
+--   - `I am family, or the executor, of a person who has died` -- the baseline's seat for Part 7 (ss 40-48).
+--   - `I am a funeral director, or I arrange the disposal of a person's remains` -- new: the person ss 42, 45, 46 and 47 put
+--     their duties on. The baseline encodes those duties as what the family is owed; this role asks them as its own.
+-- The Registrar, the coroner, the courts and the hospital's chief executive are never a seat: what they must or may do appears
+-- only as what it means for the person asking. The doctor (ss 12, 44) is not a role in this layer (see NOTES.md).
+-- The certificate and fee questions (ss 55, 57, 70; Regulations r 4) and s 2 arise for the parent, the couple and the family.
+--
+-- SITUATIONS (the graffiti design D8). Within a role, a question that arises only in a situation takes that situation's fact
+-- straight after `my role`, and answers `does not arise for you` without reading anything else when the situation does not
+-- hold. The questions of one situation share one input, with the same name, type and @desc:
+--   - `my child was born in Western Australia` (BOOLEAN; parent): the three s 12 questions arise only for a birth in the State
+--     (s 12(2) "When a child is born in the State"), so FALSE gives `does not arise for you`; the s 13(3)-(6) question arises
+--     only for a birth outside it (a birth in the State must be registered, s 13(1)), so TRUE does. "Must my child's birth be
+--     registered" takes it as an ordinary input, since it arises either way.
+--   - `where the person died` (`Where the person died`; family and funeral director): s 42 applies "If a person dies in the
+--     State", so the four questions of s 42 and the two of s 44 (whose certificate goes to "the person who is responsible under
+--     section 42") arise only for `in Western Australia`; the s 40(4)-(6) question only for the other three values. "Must the
+--     death be registered" takes it as an ordinary input.
+--   - `what has been done with the remains` (`What is done with the remains`, the baseline's own type; family and funeral
+--     director): the s 45/46(a) questions arise only once there has been a disposal (not for `kept, not yet disposed of` or
+--     `removal of cremated remains from the State`, which the baseline counts as no disposal); s 46(b) only for
+--     `removal of the uncremated remains from the State`; s 47 only for `kept, not yet disposed of`. The s 4 question takes it
+--     as an ordinary input.
+--
+-- The rules are the baseline's (`bdm-registration.l4`); this layer calls them and restates none. Where the baseline's seat asks
+-- a question here, the answer is the baseline export's answer wrapped in the answer type. No exported question takes a DEONTIC
+-- or EVENT input. Dates are written YYYYMMDD as numbers, as the baseline writes them.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md.
+
+§ `Births, Deaths and Marriages Registration Act 1998 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am a parent registering my child's birth`
+    `I am marrying, or have married`
+    `I am family, or the executor, of a person who has died`
+    `I am a funeral director, or I arrange the disposal of a person's remains`
+
+DECLARE `Where the person died` IS ONE OF
+    `in Western Australia`
+    `in an aircraft or on a vessel on its way to Western Australia`
+    `elsewhere in Australia`
+    `outside Australia`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Number of days` IS ONE OF
+    `does not arise for you`
+    `days` HAS `how many` IS A NUMBER
+
+-- Dates are YYYYMMDD numbers, as in the baseline (not the DATE of the graffiti layer).
+DECLARE `Date answer` IS ONE OF
+    `does not arise for you`
+    `by` HAS `the last day, written YYYYMMDD` IS A NUMBER
+
+DECLARE `Who notifies the birth` IS ONE OF
+    `does not arise for you`
+    `the birth is notified by` HAS `the notifier` IS A `Birth notifier`
+
+DECLARE `Who registers the birth` IS ONE OF
+    `does not arise for you`
+    `the birth is registered by` HAS `the registrant` IS A `Birth registrant`
+
+DECLARE `Who settles the name answer` IS ONE OF
+    `does not arise for you`
+    `the name` HAS `who settles it` IS A `Who settles the name`
+
+DECLARE `What is lodged` IS ONE OF
+    `does not arise for you`
+    `lodge` HAS `the document` IS A `Marriage document`
+
+DECLARE `Who notifies the death` IS ONE OF
+    `does not arise for you`
+    `the death is notified by` HAS `the death notifier` IS A `Death notifier`
+
+DECLARE `Who certifies the death` IS ONE OF
+    `does not arise for you`
+    `the cause of death is certified by` HAS `the doctor` IS A `Certifying doctor`
+
+DECLARE `Who registers the death answer` IS ONE OF
+    `does not arise for you`
+    `the death is registered by` HAS `the registering person` IS A `Who registers`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+§§ `The situations a question arises in`
+
+-- Each helper lists every value of its situation and has no OTHERWISE: on the stable l4 a CONSIDER with OTHERWISE takes the
+-- OTHERWISE branch for an ASSUMEd value instead of failing (graffiti finding 31), so the cases could not show the input unread.
+GIVEN `where the person died` IS A `Where the person died`
+GIVETH A BOOLEAN
+DECIDE `the death was not in the State` IF
+    CONSIDER `where the person died`
+    WHEN `in Western Australia` THEN FALSE
+    WHEN `in an aircraft or on a vessel on its way to Western Australia` THEN TRUE
+    WHEN `elsewhere in Australia` THEN TRUE
+    WHEN `outside Australia` THEN TRUE
+
+GIVEN `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A BOOLEAN
+DECIDE `there has been no disposal to notify` IF
+    CONSIDER `what has been done with the remains`
+    WHEN `cremation` THEN FALSE
+    WHEN `burial` THEN FALSE
+    WHEN `burial at sea` THEN FALSE
+    WHEN `placing in a mausoleum or other permanent resting place` THEN FALSE
+    WHEN `removal of the uncremated remains from the State` THEN FALSE
+    WHEN `removal of cremated remains from the State` THEN TRUE
+    WHEN `kept, not yet disposed of` THEN TRUE
+
+GIVEN `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A BOOLEAN
+DECIDE `the remains were not removed uncremated` IF
+    CONSIDER `what has been done with the remains`
+    WHEN `cremation` THEN TRUE
+    WHEN `burial` THEN TRUE
+    WHEN `burial at sea` THEN TRUE
+    WHEN `placing in a mausoleum or other permanent resting place` THEN TRUE
+    WHEN `removal of the uncremated remains from the State` THEN FALSE
+    WHEN `removal of cremated remains from the State` THEN TRUE
+    WHEN `kept, not yet disposed of` THEN TRUE
+
+GIVEN `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A BOOLEAN
+DECIDE `the remains have been disposed of` IF
+    CONSIDER `what has been done with the remains`
+    WHEN `cremation` THEN TRUE
+    WHEN `burial` THEN TRUE
+    WHEN `burial at sea` THEN TRUE
+    WHEN `placing in a mausoleum or other permanent resting place` THEN TRUE
+    WHEN `removal of the uncremated remains from the State` THEN TRUE
+    WHEN `removal of cremated remains from the State` THEN TRUE
+    WHEN `kept, not yet disposed of` THEN FALSE
+
+§§ `For the parent, the couple and the family`
+
+§§§ `s 2 -- does this Act govern the event`
+
+GIVEN `my role` IS A Role
+      `the date of the event` IS A NUMBER
+GIVETH A `Yes or no`
+`this Act governs the registration of an event on the date` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`this Act governs the event` `the date of the event`)
+    WHEN `I am marrying, or have married` THEN `yes if` (`this Act governs the event` `the date of the event`)
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` (`this Act governs the event` `the date of the event`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 55, 57, 70 and Regulations r 4 -- certificates and fees`
+
+GIVEN `my role` IS A Role
+      `I stated my reason for wanting it` IS A BOOLEAN
+      `the Registrar accepts my reason as adequate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a certified copy of the registration can be given` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`a certificate can be given` `I stated my reason for wanting it` `the Registrar accepts my reason as adequate`)
+    WHEN `I am marrying, or have married` THEN `yes if` (`a certificate can be given` `I stated my reason for wanting it` `the Registrar accepts my reason as adequate`)
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` (`a certificate can be given` `I stated my reason for wanting it` `the Registrar accepts my reason as adequate`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the service` IS A `Registry service`
+GIVETH AN `Amount`
+`the prescribed fee for the Registry service` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN amount (`the fee` `the service`)
+    WHEN `I am marrying, or have married` THEN amount (`the fee` `the service`)
+    WHEN `I am family, or the executor, of a person who has died` THEN amount (`the fee` `the service`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the service` IS A `Registry service`
+      `with priority processing` IS A BOOLEAN
+      `the amount the Registrar remits` IS A NUMBER
+GIVETH AN `Amount`
+`what will be paid for the Registry service` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN amount (`what will be paid` `the service` `with priority processing` `the amount the Registrar remits`)
+    WHEN `I am marrying, or have married` THEN amount (`what will be paid` `the service` `with priority processing` `the amount the Registrar remits`)
+    WHEN `I am family, or the executor, of a person who has died` THEN amount (`what will be paid` `the service` `with priority processing` `the amount the Registrar remits`)
+    OTHERWISE `does not arise for you`
+
+§§§ `Penalties -- ss 12, 16, 42, 44-47`
+
+GIVEN `my role` IS A Role
+      `the offence` IS AN Offence
+GIVETH AN `Amount`
+`the most the person responsible can be fined for the offence` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN amount (`the most that can be fined as asked` `the offence`)
+    WHEN `I am family, or the executor, of a person who has died` THEN amount (`the most that can be fined as asked` `the offence`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN amount (`the most that can be fined as asked` `the offence`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the parent registering a child's birth`
+
+§§§ `s 12 -- the hospital or attendant notifies the birth`
+
+GIVEN `my role` IS A Role
+      `my child was born in Western Australia` IS A BOOLEAN
+      `the hospital involved` IS A Hospital
+      `the child was stillborn` IS A BOOLEAN
+      `a doctor or midwife attended` IS A BOOLEAN
+GIVETH A `Who notifies the birth`
+`who must notify the Registrar of the child's birth` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN
+        IF NOT `my child was born in Western Australia`
+        THEN `does not arise for you`
+        ELSE `the birth is notified by` (`who must notify the child's birth` `the hospital involved` `the child was stillborn` `a doctor or midwife attended`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my child was born in Western Australia` IS A BOOLEAN
+      `the date of birth` IS A NUMBER
+GIVETH A `Date answer`
+`the date by which the child's birth must be notified to the Registrar` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN
+        IF NOT `my child was born in Western Australia`
+        THEN `does not arise for you`
+        ELSE `by` (`the date by which the birth must be notified` `the date of birth`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my child was born in Western Australia` IS A BOOLEAN
+      `the date of birth` IS A NUMBER
+      `the date of the notice` IS A NUMBER
+GIVETH A `Yes or no`
+`the child's birth was notified to the Registrar in time` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN
+        IF NOT `my child was born in Western Australia`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the birth was notified in time` `the date of birth` `the date of the notice`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 13 -- must my child's birth be registered here`
+
+-- Arises for every birth, so the place of birth is an ordinary input here (the same name, type and
+GIVEN `my role` IS A Role
+      `my child was born in Western Australia` IS A BOOLEAN
+      `a State court ordered registration here` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the child's birth must be registered under this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the child's birth must be registered as asked` `my child was born in Western Australia` `a State court ordered registration here`)
+    OTHERWISE `does not arise for you`
+
+-- A birth in the State must be registered (s 13(1)), so whether it may be is asked only of a birth outside it. The flight or
+-- voyage and the birth abroad are both outside the State, so the baseline's inputs are kept as they are.
+GIVEN `my role` IS A Role
+      `my child was born in Western Australia` IS A BOOLEAN
+      `another court determined it should be registered here` IS A BOOLEAN
+      `the Registrar considers it appropriate` IS A BOOLEAN
+      `born on a flight or voyage to Western Australia` IS A BOOLEAN
+      `born abroad and to become a resident` IS A BOOLEAN
+      `already registered in another State` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the child's birth may be registered here although it need not be` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN
+        IF `my child was born in Western Australia`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the child's birth may be registered here as asked` `another court determined it should be registered here` `the Registrar considers it appropriate` `born on a flight or voyage to Western Australia` `born abroad and to become a resident` `already registered in another State`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 15, 16 -- who registers the birth, and by when`
+
+GIVEN `my role` IS A Role
+      `the child is a foundling` IS A BOOLEAN
+GIVETH A `Who registers the birth`
+`who is responsible for having the child's birth registered` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `the birth is registered by` (`the person who must have the birth registered` `the child is a foundling`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the reason` IS A `Reason the other parent does not sign`
+      `the Registrar is satisfied it is impracticable` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the birth registration statement may be signed alone` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the statement may be signed alone` `the reason` `the Registrar is satisfied it is impracticable`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Number of days`
+`the days after the birth to lodge the birth registration statement` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `days` `the days to register the birth`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days after the birth` IS A NUMBER
+GIVETH A `Yes or no`
+`the birth registration statement is in time` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the statement is in time` `days after the birth`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days after the birth` IS A NUMBER
+GIVETH A `Yes or no`
+`the Registrar must still accept the birth registration statement if it is late` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the Registrar must accept the statement` `days after the birth`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days after the birth` IS A NUMBER
+GIVETH AN `Amount`
+`the most that can be fined for not lodging within 60 days` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN amount (`the most that can be fined for registering late` `days after the birth`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 18 -- will both parents be named`
+
+GIVEN `my role` IS A Role
+      `the application` IS A `How the parents apply`
+      `the Registrar is satisfied the other does not dispute it` IS A BOOLEAN
+      `a State court ordered it or found the parentage` IS A BOOLEAN
+      `another court so determined and the Registrar thinks it appropriate` IS A BOOLEAN
+      `a law lets the Registrar presume the parent` IS A BOOLEAN
+GIVETH A `Yes or no`
+`both parents will be named in the Register` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`both parents will be named as asked` `the application` `the Registrar is satisfied the other does not dispute it` `a State court ordered it or found the parentage` `another court so determined and the Registrar thinks it appropriate` `a law lets the Registrar presume the parent`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 19, 22, 23 -- the child's name`
+
+GIVEN `my role` IS A Role
+      `both parents apply` IS A BOOLEAN
+      `the other parent has died` IS A BOOLEAN
+      `the other parent is missing and siblings bear the surname` IS A BOOLEAN
+      `the Registrar thinks the surname prohibited` IS A BOOLEAN
+      `the child's age` IS A NUMBER
+      `the child consents or cannot understand` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Registrar may change the child's surname on application` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the child's surname may be changed` `both parents apply` `the other parent has died` `the other parent is missing and siblings bear the surname` `the Registrar thinks the surname prohibited` `the child's age` `the child consents or cannot understand`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the child was stillborn` IS A BOOLEAN
+      `the child died within 28 days of birth` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a name must be given to the child in the birth registration statement` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the child must be named` `the child was stillborn` `the child died within 28 days of birth`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the child's surname must be the same as a parent's` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` `the surname must be a parent's`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the child's name must have both a surname and a given name` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` `the name must have a surname and a given name`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Registrar thinks the name prohibited` IS A BOOLEAN
+      `we lodged together and cannot agree` IS A BOOLEAN
+      `the Family Court resolved the dispute` IS A BOOLEAN
+GIVETH A `Who settles the name answer`
+`the Registrar can give the child a name the parents did not choose` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `the name` (`who settles the child's name` `the Registrar thinks the name prohibited` `we lodged together and cannot agree` `the Family Court resolved the dispute`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `who signed` IS A `Who signed the statement`
+      `who applies` IS A `Who applies`
+      `one parent has since died` IS A BOOLEAN
+      `neither parent can act` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is the right person to apply to change the child's given names` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the person is the right person to apply under s 23` `who signed` `who applies` `one parent has since died` `neither parent can act`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the date of birth` IS A NUMBER
+      `the date of the application` IS A NUMBER
+      `the right person applies` IS A BOOLEAN
+      `applied under s 23 before` IS A BOOLEAN
+      `the Registrar thinks a name prohibited` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the child's given names may be changed within the first year` MEANS
+    CONSIDER `my role`
+    WHEN `I am a parent registering my child's birth` THEN `yes if` (`the child's given names may be changed as asked` `the date of birth` `the date of the application` `the right person applies` `applied under s 23 before` `the Registrar thinks a name prohibited`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the couple marrying`
+
+§§§ `Part 6 -- ss 37-39, registering the marriage`
+
+GIVEN `my role` IS A Role
+      `solemnized in Western Australia` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the marriage must be registered under this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am marrying, or have married` THEN `yes if` (`the marriage must be registered as asked` `solemnized in Western Australia`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `solemnized before the Marriage Act 1961 commenced` IS A BOOLEAN
+GIVETH A `What is lodged`
+`what is lodged to register the marriage under this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am marrying, or have married` THEN `lodge` (`what is lodged to register the marriage` `solemnized before the Marriage Act 1961 commenced`)
+    OTHERWISE `does not arise for you`
+
+-- Added (new for this role): s 38 says "A person may have a marriage registered by lodging" the certificate, a permission, and
+-- its note places the lodging on the celebrant (Marriage Act 1961 (Cth) s 50(4)). Part 6 puts no duty or time limit on the
+-- couple, so the answer is no.
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the marriage certificate must be lodged by the parties themselves` MEANS
+    CONSIDER `my role`
+    WHEN `I am marrying, or have married` THEN no
+    OTHERWISE `does not arise for you`
+
+§§ `For the family, or the executor, of a person who has died`
+
+§§§ `s 40 -- must the death be registered here`
+
+-- Arises wherever the person died, so the place is an ordinary input here (the same name, type and
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `a State court or coroner ordered registration` IS A BOOLEAN
+      `a stillborn child` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the death must be registered under this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` (`the death must be registered as asked` (NOT (`the death was not in the State` `where the person died`)) `a State court or coroner ordered registration` `a stillborn child`)
+    OTHERWISE `does not arise for you`
+
+-- A death in the State must be registered (s 40(1)), so whether a death elsewhere may be is asked only of the other three
+-- places. A death elsewhere in Australia is neither s 40(4) nor s 40(5), so the answer is no.
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `the person was domiciled or resident here, or left property here` IS A BOOLEAN
+      `the Registrar refuses because it is registered elsewhere` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a death outside Western Australia may be registered here` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        CONSIDER `where the person died`
+        WHEN `in Western Australia` THEN `does not arise for you`
+        WHEN `in an aircraft or on a vessel on its way to Western Australia` THEN `yes if` (`the death may be registered here` TRUE FALSE `the Registrar refuses because it is registered elsewhere`)
+        WHEN `elsewhere in Australia` THEN no
+        WHEN `outside Australia` THEN `yes if` (`the death may be registered here` FALSE `the person was domiciled or resident here, or left property here` `the Registrar refuses because it is registered elsewhere`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 48 -- the Registrar registers the death`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`before the coroner finds the cause of death, the death may be registered` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` `the death may be registered before the coroner finds the cause`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `a coronial investigation is incomplete` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the death certificate will be marked as issued before the coronial investigation ended` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` (`the certificate will be endorsed` `a coronial investigation is incomplete`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the family and the funeral director`
+
+§§§ `ss 42, 43 -- who notifies the Registrar of the death, and by when`
+
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `the body was placed for medical education or research` IS A BOOLEAN
+      `a coroner found a suspected death established` IS A BOOLEAN
+GIVETH A `Who notifies the death`
+`the person who must notify the Registrar of the death` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `the death is notified by` (`the person who must notify the death` `the body was placed for medical education or research` `a coroner found a suspected death established`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `the death is notified by` (`the person who must notify the death` `the body was placed for medical education or research` `a coroner found a suspected death established`)
+    OTHERWISE `does not arise for you`
+
+-- New for the funeral director: the s 42(a) duty is theirs unless the body is placed with an institution (s 42(b)) or a coroner
+-- is the notifying person (s 43).
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `the body was placed for medical education or research` IS A BOOLEAN
+      `a coroner found a suspected death established` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person must notify the Registrar of the death` MEANS
+    CONSIDER `my role`
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE CONSIDER `the person who must notify the death` `the body was placed for medical education or research` `a coroner found a suspected death established`
+             WHEN `the funeral director or other person arranging disposal` THEN yes
+             WHEN `the person in charge of the institution` THEN no
+             WHEN `the coroner` THEN no
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+GIVETH A `Number of days`
+`the days within which the death registration statement must be lodged` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `days` `the days to notify the death`
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `days` `the days to notify the death`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `days after the death, finding or placement` IS A NUMBER
+GIVETH A `Yes or no`
+`the death was notified to the Registrar in time` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the death was notified in time` `days after the death, finding or placement`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the death was notified in time` `days after the death, finding or placement`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 44 -- the doctor's certificate of cause of death`
+
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `the kind of death` IS A `Kind of death`
+      `the death must be reported to a coroner` IS A BOOLEAN
+GIVETH A `Who certifies the death`
+`the doctor who must certify the cause of the death` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `the cause of death is certified by` (`which doctor must certify the cause of death as asked` `the kind of death` `the death must be reported to a coroner`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `the cause of death is certified by` (`which doctor must certify the cause of death as asked` `the kind of death` `the death must be reported to a coroner`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `where the person died` IS A `Where the person died`
+      `the death must be reported to a coroner` IS A BOOLEAN
+      `hours after the death` IS A NUMBER
+      `another doctor gave the certificate` IS A BOOLEAN
+      `the doctor had reasonable cause` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the doctor is in breach of the 48-hour duty to certify` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the doctor is in breach of s 44` `the death must be reported to a coroner` `hours after the death` `another doctor gave the certificate` `the doctor had reasonable cause`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the death was not in the State` `where the person died`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the doctor is in breach of s 44` `the death must be reported to a coroner` `hours after the death` `another doctor gave the certificate` `the doctor had reasonable cause`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 4, 45-47 -- disposal of the remains`
+
+-- Arises whatever has been done, so the remains are an ordinary input here (the same name, type and
+GIVEN `my role` IS A Role
+      `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A `Yes or no`
+`what has been done with the remains is a disposal` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN `yes if` (`the act is a disposal` `what has been done with the remains`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN `yes if` (`the act is a disposal` `what has been done with the remains`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A `Number of days`
+`the days within which the Registrar must be given notice of the disposal` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `there has been no disposal to notify` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `days` (`the days to notify the disposal` `what has been done with the remains`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `there has been no disposal to notify` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `days` (`the days to notify the disposal` `what has been done with the remains`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what has been done with the remains` IS A `What is done with the remains`
+      `days after the disposal` IS A NUMBER
+GIVETH A `Yes or no`
+`the disposal was notified to the Registrar in time` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `there has been no disposal to notify` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the disposal was notified in time` `what has been done with the remains` `days after the disposal`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `there has been no disposal to notify` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the disposal was notified in time` `what has been done with the remains` `days after the disposal`)
+    OTHERWISE `does not arise for you`
+
+-- s 46(b): "within 28 days after the remains are disposed of outside the State give the Registrar notice". The baseline does not
+-- encode (b); it is a helper here.
+GIVETH A NUMBER
+`s 46(b) -- days to notify the disposal outside the State` MEANS 28
+
+GIVEN `my role` IS A Role
+      `what has been done with the remains` IS A `What is done with the remains`
+GIVETH A `Number of days`
+`the days of the disposal outside the State within which the Registrar must be told` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the remains were not removed uncremated` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `days` `s 46(b) -- days to notify the disposal outside the State`
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the remains were not removed uncremated` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `days` `s 46(b) -- days to notify the disposal outside the State`
+    OTHERWISE `does not arise for you`
+
+-- s 47 arises only while the remains have not been disposed of; the baseline's `disposed of` is then FALSE by the situation.
+GIVEN `my role` IS A Role
+      `what has been done with the remains` IS A `What is done with the remains`
+      `days since the death` IS A NUMBER
+GIVETH A `Yes or no`
+`the Registrar must be told that the remains have not been disposed of` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN
+        IF `the remains have been disposed of` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Registrar must be told the remains are not disposed of` FALSE `days since the death`)
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN
+        IF `the remains have been disposed of` `what has been done with the remains`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Registrar must be told the remains are not disposed of` FALSE `days since the death`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 48 -- who registers the death`
+
+GIVEN `my role` IS A Role
+GIVETH A `Who registers the death answer`
+`the person who registers the death in the Register` MEANS
+    CONSIDER `my role`
+    WHEN `I am family, or the executor, of a person who has died` THEN `the death is registered by` `who registers the death as asked`
+    WHEN `I am a funeral director, or I arrange the disposal of a person's remains` THEN `the death is registered by` `who registers the death as asked`
+    OTHERWISE `does not arise for you`

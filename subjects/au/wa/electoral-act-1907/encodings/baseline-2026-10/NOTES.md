@@ -1,5 +1,16 @@
 # Electoral Act 1907 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ea-elector.l4` | `ea-elector-law.l4` | 31 |
+| `ea-qa.l4` | `ea-qa-law.l4` | 42 |
+
+- **The 73 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 320 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
 No REFUSE, no BECAUSE.
 No pipeline, no coverage table, no independent test pass, no human gate.
@@ -133,3 +144,7 @@ The other questions arise in every situation of their role and take none. Entitl
 **Cases** (`ea-qa-cases.l4`, 254): 128 for the elector (39 of them asking the baseline export on the same facts, or the baseline's own answer that the layer wraps; 17 added with Q9); 7 for the employer, mirror cases included; 19 for the candidate; 84 asking each of the 42 questions for the two roles it is not about, every other input ASSUMEd; 16 asking each question with a situation input with that situation FALSE, every later input ASSUMEd. A negative control (an ASSUMEd input read in an employer case) failed as it should.
 
 **Checks** (stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset): `l4 run` gives 0 errors and 0 warnings for `ea-elector.l4`, `ea-cases-elector.l4` (66 of 66, unchanged), `ea-qa.l4` and `ea-qa-cases.l4` (254 of 254); `l4 check ea-qa.l4` succeeds. A parameter script (scratchpad `check_params.py`) lists the 42 exports with their inputs and confirms that `my role` is first everywhere, that each situation input is second wherever it appears, that every input name has one type and one `@desc` across the file, and that no input is DEONTIC or EVENT.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ea-cases-elector.l4` 66 of 66, `ea-qa-cases.l4` 254 of 254: **320 of 320 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

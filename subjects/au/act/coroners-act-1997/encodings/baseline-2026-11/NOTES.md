@@ -1,5 +1,17 @@
 # Coroners Act 1997 (ACT) — baseline encoding: the family's, the witness's and the owner's seats
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `coroners-family.l4` | `coroners-family-law.l4` | 29 |
+| `coroners-owner.l4` | `coroners-owner-law.l4` | 7 |
+| `coroners-witness.l4` | `coroners-witness-law.l4` | 15 |
+
+- **The 51 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 236 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the `writing-l4-rules` skill.
@@ -29,6 +41,8 @@ The three seat modules import only the date module, so their names never meet. E
 Republication No 51 (R51), effective 5 September 2026, retrieved from the ACT Legislation Register on 6 November 2026, as deposited at `../../registers/source-bundle/A1997-57.txt` (converted from the register's DOCX, which the register marks as an unauthorised version). No instrument is brought in: the regulation that s 68A(2) would prescribe (information for the family), the Court Procedures Rules 2006 schedule 4 (witness expenses, s 98) and the Legislation Act 2001 (penalty units s 133, counting time s 151, domestic partner s 169, client legal privilege s 171) are not deposited. Amounts of money are therefore not computed: penalties are given in penalty units, and witness expenses are a discretion with no amount.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `coroners-cases-family.l4` 151 of 151, `coroners-cases-owner.l4` 24 of 24, `coroners-cases-witness.l4` 61 of 61: **236 of 236 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|

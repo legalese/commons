@@ -1,5 +1,18 @@
 # Taxation Administration Act 1953 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `taa-instalments-formulas.l4` | `taa-instalments-formulas-law.l4` | 8 |
+| `taa-instalments.l4` | `taa-instalments-law.l4` | 14 |
+| `taa-review-penalties.l4` | `taa-review-penalties-law.l4` | 14 |
+| `taa-withholding.l4` | `taa-withholding-law.l4` | 13 |
+
+- **The 49 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 99 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -30,6 +43,8 @@ Dates are now calendar dates rather than YYYYMMDD numbers.
 - **Not deposited:** the withholding schedules made under Sch 1 s 15-25 (the amount withheld from wages is an input), and the Taxation Administration (Private Ancillary Fund) Guidelines 2019 (not encoded).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `taa-cases-instalments-formulas.l4` 29 of 29, `taa-cases-instalments.l4` 20 of 20, `taa-cases-review-penalties.l4` 22 of 22, `taa-cases-withholding.l4` 28 of 28: **99 of 99 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Four modules and four case files: 99 assertions satisfied (instalments 20, review and penalties 22, withholding 28, instalment formulas 29), 0 errors, 0 warnings in every file (2026-10-24; 70 before `taa-instalments-formulas.l4`; re-run 2026-10-21 after the first formulas were encoded, when two redundant instalment cases gave way to the new ones).
 

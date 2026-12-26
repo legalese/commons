@@ -1,5 +1,18 @@
 # Legal Profession Uniform Law (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `lpul-costs.l4` | `lpul-costs-law.l4` | 18 |
+| `lpul-practice.l4` | `lpul-practice-law.l4` | 12 |
+| `lpul-qa.l4` | `lpul-qa-law.l4` | 60 |
+| `lpul-trust.l4` | `lpul-trust-law.l4` | 6 |
+
+- **The 96 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 379 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
 individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No REFUSE: a case the encoding does not
 cover returns a value that says so. No pipeline, no coverage table, no independent test pass, no human gate. Not for public
@@ -372,3 +385,7 @@ and have no OTHERWISE, as do its helpers over `Transport or traffic offence` and
   - no DEONTIC or EVENT input.
 - A negative control failed as it should. It gave one case a wrong expected value, and another an ASSUMEd value for a
   situation input that its question reads.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `lpul-cases-costs.l4` 29 of 29, `lpul-cases-practice.l4` 25 of 25, `lpul-cases-trust.l4` 15 of 15, `lpul-qa-cases.l4` 310 of 310: **379 of 379 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

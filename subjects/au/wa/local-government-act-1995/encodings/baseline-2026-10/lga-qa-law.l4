@@ -1,0 +1,793 @@
+IMPORT prelude
+IMPORT `lga-rates`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file lga-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Local Government Act 1995 (WA), Part 6 Division 6 (rates and service charges) -- the Q&A layer: the questions people
+-- ask, with the seat and the situation as parameters, for the site's question form.
+--
+-- PURPOSE. One deployment serves every seat. Every exported question takes `my role` first ("Which of these describes
+-- you"). A question about another role answers `does not arise for you` without reading any other input, so the form
+-- never asks those inputs and drops the question.
+--
+-- ROLES. (1) `I own land in a local government district`: the baseline's seat, the ratepayer, the owner for the time
+-- being who is liable for the rates (s 6.44(1)). (2) `I rent or occupy land that someone else owns`: the lessee or
+-- occupier, on whom the Act puts its own duties and liabilities: to pay rent to the local government on a s 6.60 notice,
+-- to disclose the owner on request (s 6.61), and a service charge may be imposed on occupiers (s 6.38(1)(b)). The local
+-- government, the Minister and the State Administrative Tribunal are never seats; what they may or must do appears as what
+-- it means for the person asking.
+--
+-- SITUATIONS (as in the Graffiti Vandalism Act layer, design D8). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and answers `does not arise for you` without reading
+-- anything else when it does not hold. The questions of one situation share one input, character for character.
+-- The owner's situations: my land became rateable during the year (s 6.53); I became the owner part way through the
+-- period (s 6.52); my local government imposes differential general rates (s 6.33(3)); my rates have been reassessed
+-- (s 6.40(3)); I pay by instalments (ss 6.41(2)(b), 6.45, 6.50(3)); my unpaid rates (none overdue, some overdue, or the
+-- land taken into possession: ss 6.51, 6.56, 6.64, 6.67, 6.69); my objection to the rate record (none, undecided,
+-- decided: ss 6.77, 6.81). The tenant's or occupier's: a s 6.60 notice given to me (s 6.60(2)-(6)); a request from the
+-- local government under s 6.61 (s 6.61(1), (2)).
+--
+-- The rules are in lga-rates.l4. For the owner this module calls them and restates none; each answer equals the
+-- baseline export's wherever the role and situation hold. The tenant's questions use the baseline's rules where they
+-- exist (ss 1.4 and 6.44(1), s 6.60(2), s 6.61) and small helpers below from the deposited text where they do not.
+-- No exported question takes a DEONTIC or EVENT input.
+--
+-- Conventions, as in the baseline: a day is the number YYYYMMDD; money in dollars; a rate in the dollar a decimal; an
+-- interest rate a percentage a year.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Local Government Act 1995 (WA) -- rates: the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I own land in a local government district`
+    `I rent or occupy land that someone else owns`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Days` IS ONE OF
+    `does not arise for you`
+    `a number of days` HAS `how many days` IS A NUMBER
+
+DECLARE `Interest rate` IS ONE OF
+    `does not arise for you`
+    `a rate of interest` HAS `percent a year` IS A NUMBER
+
+DECLARE `Text answer` IS ONE OF
+    `does not arise for you`
+    `the answer is` HAS `the text` IS A STRING
+
+-- The baseline's own answer types, each carried inside an answer that can also say `does not arise for you`.
+DECLARE `Valuation answer` IS ONE OF
+    `does not arise for you`
+    `rated on` HAS `the basis of valuation` IS A `Valuation basis`
+
+DECLARE `Which valuation answer` IS ONE OF
+    `does not arise for you`
+    `worked out on` HAS `the valuation used` IS A `Which valuation`
+
+DECLARE `Overpayment answer` IS ONE OF
+    `does not arise for you`
+    `for the overpayment` HAS `what happens to it` IS A `What happens to an overpayment`
+
+-- The buyer's s 6.52 share: a period of no days cannot be apportioned "from day to day" (and the baseline would divide by
+-- zero), so that answer is said, not worked out.
+DECLARE `Share answer` IS ONE OF
+    `does not arise for you`
+    `my share is` HAS dollars IS A NUMBER
+    `not worked out: the period the rates are for must have at least one day`
+
+-- The length of the financial year for s 6.53, asked as a choice (365 or 366 days), never as a number that could be 0.
+DECLARE `Days in the financial year` IS ONE OF
+    `365 days`
+    `366 days, as it includes 29 February`
+
+GIVEN `the financial year has` IS A `Days in the financial year`
+GIVETH A NUMBER
+`the number of days in` `the financial year has` MEANS
+    CONSIDER `the financial year has`
+    WHEN `365 days` THEN 365
+    WHEN `366 days, as it includes 29 February` THEN 366
+
+DECLARE `Paying answer` IS ONE OF
+    `does not arise for you`
+    `I may pay by` HAS `the ways to pay` IS A `How I may pay`
+
+DECLARE `Stopping the sale answer` IS ONE OF
+    `does not arise for you`
+    `as to stopping the sale` HAS `what I can do` IS A `Can I stop the sale`
+
+DECLARE `Complaint answer` IS ONE OF
+    `does not arise for you`
+    `the complaint goes to` HAS `the route` IS A `Where my complaint goes`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+§§ `The situations a question arises in`
+
+-- The owner's unpaid-rates situation. Interest (s 6.51), suing (s 6.56), possession (s 6.64(1)) and the caveat
+-- (s 6.64(3)) arise once rates are unpaid after becoming due; giving the land back (s 6.67) and stopping a sale (s 6.69)
+-- only once the local government has taken possession under s 6.64(1).
+DECLARE `My unpaid rates` IS ONE OF
+    `none of my rates is unpaid after its due date`
+    `some of my rates are unpaid after their due date`
+    `the local government has taken possession of my land for unpaid rates`
+
+-- The owner's objection situation: review in the Tribunal (s 6.77) follows a decision on the objection; s 6.81 speaks
+-- of liability "pending determination of the objection".
+DECLARE `My objection` IS ONE OF
+    `I have not objected to the rate record`
+    `I have objected, and my objection has not yet been decided`
+    `the local government has decided my objection`
+
+-- These helpers list every value and have no OTHERWISE: on the stable l4 a CONSIDER with OTHERWISE quietly takes the
+-- OTHERWISE branch for an ASSUMEd value (Graffiti Vandalism Act layer, finding 31), so a case could not show that an
+-- ASSUMEd situation is never read; without OTHERWISE it fails if it is.
+GIVEN `my unpaid rates` IS A `My unpaid rates`
+GIVETH A BOOLEAN
+DECIDE `none of my rates is overdue` IF
+    CONSIDER `my unpaid rates`
+    WHEN `none of my rates is unpaid after its due date` THEN TRUE
+    WHEN `some of my rates are unpaid after their due date` THEN FALSE
+    WHEN `the local government has taken possession of my land for unpaid rates` THEN FALSE
+
+GIVEN `my unpaid rates` IS A `My unpaid rates`
+GIVETH A BOOLEAN
+DECIDE `the local government has not taken possession of my land` IF
+    CONSIDER `my unpaid rates`
+    WHEN `none of my rates is unpaid after its due date` THEN TRUE
+    WHEN `some of my rates are unpaid after their due date` THEN TRUE
+    WHEN `the local government has taken possession of my land for unpaid rates` THEN FALSE
+
+GIVEN `my objection` IS A `My objection`
+GIVETH A BOOLEAN
+DECIDE `my objection has not been decided` IF
+    CONSIDER `my objection`
+    WHEN `I have not objected to the rate record` THEN TRUE
+    WHEN `I have objected, and my objection has not yet been decided` THEN TRUE
+    WHEN `the local government has decided my objection` THEN FALSE
+
+GIVEN `my objection` IS A `My objection`
+GIVETH A BOOLEAN
+DECIDE `no objection of mine is waiting to be decided` IF
+    CONSIDER `my objection`
+    WHEN `I have not objected to the rate record` THEN TRUE
+    WHEN `I have objected, and my objection has not yet been decided` THEN FALSE
+    WHEN `the local government has decided my objection` THEN TRUE
+
+§§ `For the owner of land (the ratepayer)`
+
+§§§ `s 6.26, s 6.53 -- is my land rateable`
+
+GIVEN `my role` IS A Role
+      `my land` IS A `What my land is`
+GIVETH A `Yes or no`
+`the land is rateable` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the land is rateable as asked` `my land`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my land became rateable during the financial year` IS A BOOLEAN
+      `the rates for a full year` IS A NUMBER
+      `days in the year the land is rateable` IS A NUMBER
+      `the financial year has` IS A `Days in the financial year`
+GIVETH AN `Amount`
+`how much of the year's rates must be paid now the land has become rateable` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `my land became rateable during the financial year`
+        THEN amount (`how much of the year's rates must be paid for land that became rateable` `the rates for a full year` `days in the year the land is rateable` (`the number of days in` `the financial year has`))
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `ss 6.32, 6.43, 6.44, 6.52, 6.55 -- who levies the rates, and who must pay them`
+
+GIVEN `my role` IS A Role
+GIVETH A `Text answer`
+`who levies the rates on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `the answer is` `who levies rates on the home`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am the owner for the time being` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is liable to pay the rates on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the person is liable to pay the rates as asked` `I am the owner for the time being`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `number of owners` IS A NUMBER
+GIVETH A `Yes or no`
+`the person can be made to pay all the rates on jointly owned land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the person can be made to pay all the rates on land owned with others` `number of owners`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the rates are a charge on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` `unpaid rates are a charge on the land`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was the owner when the rate record was compiled` IS A BOOLEAN
+      `I became the owner while the rates were unpaid` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the local government can recover the rates on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the rates can be recovered from the person` `I was the owner when the rate record was compiled` `I became the owner while the rates were unpaid`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I became the owner part way through the period the rates are for` IS A BOOLEAN
+      `the rates for the period` IS A NUMBER
+      `days in the period` IS A NUMBER
+      `days I own the land in the period` IS A NUMBER
+GIVETH A `Share answer`
+`the share of the rates between the buyer and the seller` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `I became the owner part way through the period the rates are for`
+        THEN IF `days in the period` AT MOST 0
+             THEN `not worked out: the period the rates are for must have at least one day`
+             ELSE `my share is` (`the share of the year's rates that is the buyer's` `the rates for the period` `days in the period` `days I own the land in the period`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I became the owner part way through the period the rates are for` IS A BOOLEAN
+GIVETH A `Yes or no`
+`sharing the rates with the seller changes what can be required to be paid` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `I became the owner part way through the period the rates are for`
+        THEN `yes if` `apportionment changes what the council can recover`
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `s 6.28 -- the valuation my rates are worked out on`
+
+GIVEN `my role` IS A Role
+      `the determination` IS A `The Minister's determination for my land`
+      `used predominantly for rural purposes` IS A BOOLEAN
+GIVETH A `Valuation answer`
+`the land is rated on gross rental value or unimproved value` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `rated on` (`on what valuation the land is rated` `the determination` `used predominantly for rural purposes`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `an interim, amended or new valuation was made during the year` IS A BOOLEAN
+GIVETH A `Which valuation answer`
+`which valuation this year's rates are worked out on` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `worked out on` (`which valuation the rates are worked out on` `an interim, amended or new valuation was made during the year`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `ss 6.32, 6.33, 6.35, 6.36 -- how much are my rates`
+
+GIVEN `my role` IS A Role
+      `the valuation` IS A NUMBER
+      `the rate in the dollar` IS A NUMBER
+      `the minimum payment` IS A NUMBER
+GIVETH AN `Amount`
+`the general rates on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN amount (`the general rates as asked` `the valuation` `the rate in the dollar` `the minimum payment`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the valuation` IS A NUMBER
+      `the rate in the dollar` IS A NUMBER
+      `the minimum payment` IS A NUMBER
+GIVETH A `Yes or no`
+`the minimum payment is being paid rather than the rate in the dollar` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the minimum payment is being paid` `the valuation` `the rate in the dollar` `the minimum payment`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the valuation` IS A NUMBER
+      `the rate in the dollar` IS A NUMBER
+      `the minimum payment` IS A NUMBER
+      `specified area rate` IS A NUMBER
+      `service charges` IS A NUMBER
+GIVETH AN `Amount`
+`the total of the rates and service charges on the notice` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN amount (`the total of the rates and service charges` `the valuation` `the rate in the dollar` `the minimum payment` `specified area rate` `service charges`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my local government imposes differential general rates` IS A BOOLEAN
+      `my differential rate` IS A NUMBER
+      `the lowest differential rate` IS A NUMBER
+      `the Minister approved` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the differential general rate is within the limit` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `my local government imposes differential general rates`
+        THEN `yes if` (`the differential rate is within the limit` `my differential rate` `the lowest differential rate` `the Minister approved`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days specified in the notice` IS A NUMBER
+GIVETH A `Days`
+`the time allowed to make a submission on proposed rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `a number of days` (`how many days there are to make a submission` `days specified in the notice`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `ss 6.33(4), 6.39-6.41 -- my rate notice, and changes during the year`
+
+GIVEN `my role` IS A Role
+      `I consented to email` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the rate notice can be sent by email` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the rate notice can be emailed` `I consented to email`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `delivered to the address in the rate record` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the rate notice has been served` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the rate notice is served` `delivered to the address in the rate record`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the rateable value changed` IS A BOOLEAN
+      `the rateability changed` IS A BOOLEAN
+      `the rate imposed on it changed` IS A BOOLEAN
+      `only the land's differential rating characteristics changed` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the rates must be reassessed` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the rates must be reassessed as asked` `the rateable value changed` `the rateability changed` `the rate imposed on it changed` `only the land's differential rating characteristics changed`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my rates for this year have been reassessed` IS A BOOLEAN
+      `the amount paid` IS A NUMBER
+      `the reassessed rates` IS A NUMBER
+      `I asked for a refund` IS A BOOLEAN
+GIVETH AN `Overpayment answer`
+`a refund is due on overpayment after the reassessment` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `my rates for this year have been reassessed`
+        THEN `for the overpayment` (`a refund of overpaid rates is due` `the amount paid` `the reassessed rates` `I asked for a refund`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `ss 6.45, 6.46, 6.50 -- when my rates are due, and paying by instalments`
+
+GIVEN `my role` IS A Role
+GIVETH A `Days`
+`how soon after the rate notice was issued the rates can fall due` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `a number of days` `the fewest days after the notice that the rates can fall due`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the issue date` IS A NUMBER
+      `the due date` IS A NUMBER
+GIVETH A `Yes or no`
+`the due date on the rate notice is lawful` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the due date is lawful` `the issue date` `the due date`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+-- Asked of every owner; the reassessment is an ordinary input here (the same input as the s 6.40(3) situation), since an
+-- owner whose rates were not reassessed still asks how they may pay.
+GIVEN `my role` IS A Role
+      `my rates for this year have been reassessed` IS A BOOLEAN
+GIVETH A `Paying answer`
+`how the rates can be paid` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `I may pay by` (`how the rates may be paid` `my rates for this year have been reassessed`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I pay my rates by instalments` IS A BOOLEAN
+      `the rates and service charges` IS A NUMBER
+      `the instalment charge` IS A NUMBER
+      `I am entitled to a rebate or deferment` IS A BOOLEAN
+GIVETH AN `Amount`
+`the amount of each of the 4 instalments` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `I pay my rates by instalments`
+        THEN amount (`the amount of each instalment` `the rates and service charges` `the instalment charge` `I am entitled to a rebate or deferment`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I pay my rates by instalments` IS A BOOLEAN
+      `the previous instalment's due date` IS A NUMBER
+      `this instalment's due date` IS A NUMBER
+GIVETH A `Yes or no`
+`the due date of the instalment is lawful` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `I pay my rates by instalments`
+        THEN `yes if` (`the instalment due date is lawful` `the previous instalment's due date` `this instalment's due date`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I pay my rates by instalments` IS A BOOLEAN
+      `the day the notice was given` IS A NUMBER
+      `the instalment's due date` IS A NUMBER
+GIVETH A `Yes or no`
+`the instalment notice was given early enough` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `I pay my rates by instalments`
+        THEN `yes if` (`the instalment notice was early enough` `the day the notice was given` `the instalment's due date`)
+        ELSE `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the local government resolved a discount when imposing the rates` IS A BOOLEAN
+      `I paid by the discount date` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a discount is given for paying the rates early` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`an early payment discount is given` `the local government resolved a discount when imposing the rates` `I paid by the discount date`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `s 6.51 -- interest on late rates, and the rebates connection`
+
+-- In the situation the rates are unpaid after the due date, so the baseline's own input of that fact is TRUE by the
+-- situation's terms and is not asked again.
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `the local government resolved to charge interest when imposing the rates` IS A BOOLEAN
+      `I am entitled to a rebate or deferment` IS A BOOLEAN
+GIVETH A `Yes or no`
+`interest runs on the rates not paid` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `yes if` (`interest runs on overdue rates` `the local government resolved to charge interest when imposing the rates` TRUE `I am entitled to a rebate or deferment`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `the rate in the budget` IS A NUMBER
+      `the prescribed maximum` IS A NUMBER
+GIVETH AN `Interest rate`
+`the highest rate of interest that can be charged on overdue rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `a rate of interest` (`the highest interest rate that can be charged` `the rate in the budget` `the prescribed maximum`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `the amount overdue` IS A NUMBER
+      `the rate in the budget` IS A NUMBER
+      `the prescribed maximum` IS A NUMBER
+      `the due date` IS A NUMBER
+      `the day I pay` IS A NUMBER
+      `the local government resolved to charge interest when imposing the rates` IS A BOOLEAN
+      `I am entitled to a rebate or deferment` IS A BOOLEAN
+GIVETH AN `Amount`
+`about how much interest will be charged on overdue rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE amount (`about how much interest will be charged` `the amount overdue` `the rate in the budget` `the prescribed maximum` `the due date` `the day I pay` `the local government resolved to charge interest when imposing the rates` `I am entitled to a rebate or deferment`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Text answer`
+`where the pensioner and seniors rebates and deferments are found` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `the answer is` `where the pensioner and seniors rebates and deferments are`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `Subdivision 5 -- recovery of unpaid rates`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+GIVETH A `Yes or no`
+`the local government can sue for unpaid rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the local government can sue for the rates` TRUE)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the payment is applied to the oldest rates first` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` `the payment is applied to the oldest rates first as asked`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `Subdivision 6 -- what can be done to my land if rates stay unpaid`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `years the oldest unpaid rates have been unpaid` IS A NUMBER
+GIVETH A `Yes or no`
+`the local government can take possession of the land for unpaid rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the local government can take possession of the land` `years the oldest unpaid rates have been unpaid`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+GIVETH A `Yes or no`
+`the local government can lodge a caveat over the land for unpaid rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `none of my rates is overdue` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the local government can lodge a caveat over the land` TRUE)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `years since possession was taken` IS A NUMBER
+      `the land has been sold or transferred` IS A BOOLEAN
+GIVETH A `Yes or no`
+`if all the arrears are paid, the local government must give the land back` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `the local government has not taken possession of my land` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the local government must give the land back` `years since possession was taken` `the land has been sold or transferred`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my unpaid rates` IS A `My unpaid rates`
+      `days before the sale` IS A NUMBER
+GIVETH A `Stopping the sale answer`
+`the sale of the land can be stopped by paying the arrears` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `the local government has not taken possession of my land` `my unpaid rates`
+        THEN `does not arise for you`
+        ELSE `as to stopping the sale` (`the sale can be stopped by paying` `days before the sale`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§§ `Subdivision 7 -- objecting to my rates`
+
+-- Asked of every owner; whether the local government imposes differential general rates is an ordinary input here,
+-- read only for a complaint about the rating category (the same input as the s 6.33(3) situation).
+GIVEN `my role` IS A Role
+      `my complaint` IS A `My complaint`
+      `my local government imposes differential general rates` IS A BOOLEAN
+GIVETH A `Complaint answer`
+`where a complaint about the rates goes` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `the complaint goes to` (`where the complaint goes` `my complaint` `my local government imposes differential general rates`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `days since the rate notice was served` IS A NUMBER
+      `the local government extended the time` IS A BOOLEAN
+      `in writing, identifying the land, with full and detailed grounds` IS A BOOLEAN
+      `I am the owner named in the rate record, or their agent or attorney` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the objection to the rate record is validly made` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `yes if` (`the objection is validly made` `days since the rate notice was served` `the local government extended the time` `in writing, identifying the land, with full and detailed grounds` `I am the owner named in the rate record, or their agent or attorney`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my objection to the rate record` IS A `My objection`
+      `days since notice of the decision was served` IS A NUMBER
+      `the Tribunal allowed a further period` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is in time to ask the State Administrative Tribunal for a review` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `my objection has not been decided` `my objection to the rate record`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person is in time to apply for a review` `days since notice of the decision was served` `the Tribunal allowed a further period`)
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my objection to the rate record` IS A `My objection`
+GIVETH A `Yes or no`
+`the rates must still be paid while the objection is decided` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN
+        IF `no objection of mine is waiting to be decided` `my objection to the rate record`
+        THEN `does not arise for you`
+        ELSE `yes if` `the rates must still be paid while the objection is decided as asked`
+    WHEN `I rent or occupy land that someone else owns` THEN `does not arise for you`
+
+§§ `For the tenant or occupier of land someone else owns`
+
+-- The baseline asked two of these from the owner's seat (s 6.60(2) "As a tenant, must I pay my rent to the local
+-- government", and the s 6.61 fine); here they belong to the tenant's role, and call the same baseline functions.
+
+-- Helpers from the deposited text where the baseline has no rule.
+--
+-- s 6.38(1): "A local government may impose on -- (a) owners; or (b) occupiers, of land within the district or a defined
+-- part of the district a service charge for a financial year to meet the cost to the local government in the provision
+-- of a prescribed work, service or facility in relation to the land."
+`s 6.38(1)(b) -- a service charge may be imposed on occupiers` MEANS TRUE
+
+-- s 6.60(4): "The local government may recover the amount of the rate or service charge as a debt from the lessee if
+-- rent is not paid in accordance with the notice."
+GIVEN `I paid my rent to the local government as the notice requires` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `s 6.60(4) -- the rates may be recovered from the lessee as a debt` IF
+    NOT `I paid my rent to the local government as the notice requires`
+
+-- s 6.60(5): "Where an amount is paid under this section to the local government -- (a) the payment discharges the payer
+-- from any liability to any person to pay that amount as rent; and (b) where as between a lessor and lessee the lessor is
+-- liable to pay the rate or service charge, the amount paid may be set off by the lessee against the rent payable to the
+-- lessor; and (c) if the amount exceeds the rent due, or if there is no rent due, the amount may be set off by the lessee
+-- against accruing rent, or the balance recovered from the lessor in a court of competent jurisdiction."
+-- (6): "To the extent that an agreement purports to preclude a lessee from setting off or recovering payments made to a
+-- local government under this section, the agreement is of no effect."
+`s 6.60(5)(a) -- the payment discharges the lessee from paying that amount as rent` MEANS TRUE
+
+GIVEN `as between me and my landlord, my landlord is liable for the rates` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `s 6.60(5)(b) -- the lessee may set off the payment against the rent` IF
+    `as between me and my landlord, my landlord is liable for the rates`
+
+`s 6.60(5)(c) -- an excess may be set off against accruing rent or recovered from the lessor` MEANS TRUE
+
+`s 6.60(6) -- an agreement cannot preclude the set off or recovery` MEANS TRUE
+
+-- s 6.61(1): "On the request of a local government -- (a) the occupier of property, or an agent of the owner of
+-- property, is required to disclose to the local government the name and address of the owner or of the person receiving
+-- or authorised to receive the rent of the property".
+`s 6.61(1)(a) -- the occupier must disclose the owner on request` MEANS TRUE
+
+§§§ `ss 1.4, 6.38, 6.44 -- what I may be charged`
+
+-- s 1.4, "owner" (a)(ii): "a Crown lessee or a lessee or tenant under a lease or tenancy agreement of the land which in
+-- the hands of the lessor is not rateable land under this Act, but which in the hands of the lessee or tenant is by reason
+-- of the lease or tenancy rateable land". Such a tenant is the owner, and liable under s 6.44(1); any other tenant is not.
+GIVEN `my role` IS A Role
+      `the land is rateable only because of my lease` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is liable to pay the rates on rented land` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `yes if` (`the person is liable to pay the rates as asked` `the land is rateable only because of my lease`)
+
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`a service charge can be charged to the occupier` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN `yes if` `s 6.38(1)(b) -- a service charge may be imposed on occupiers`
+
+§§§ `s 6.60 -- a notice to pay my rent to the local government`
+
+-- In the notice situation the baseline's own input "I was given a notice under s 6.60" is TRUE by the situation's terms
+-- and is not asked again.
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+      `the landlord's rates are due and payable` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the rent must be paid to the local government instead of the landlord` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` (`the rent must be paid to the local government` `the landlord's rates are due and payable` TRUE)
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+      `I paid my rent to the local government as the notice requires` IS A BOOLEAN
+GIVETH A `Yes or no`
+`if the rent is not paid to the local government as the notice requires, it can recover the rates` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` (`s 6.60(4) -- the rates may be recovered from the lessee as a debt` `I paid my rent to the local government as the notice requires`)
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+GIVETH A `Yes or no`
+`paying the rent to the local government counts as paying it to the landlord` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` `s 6.60(5)(a) -- the payment discharges the lessee from paying that amount as rent`
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+      `as between me and my landlord, my landlord is liable for the rates` IS A BOOLEAN
+GIVETH A `Yes or no`
+`what was paid to the local government can be set off against the rent owed to the landlord` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` (`s 6.60(5)(b) -- the lessee may set off the payment against the rent` `as between me and my landlord, my landlord is liable for the rates`)
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+GIVETH A `Yes or no`
+`if more than the rent then due was paid to the local government, the balance can be got back` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` `s 6.60(5)(c) -- an excess may be set off against accruing rent or recovered from the lessor`
+        ELSE `does not arise for you`
+
+-- The answer is no whatever the lease says: s 6.60(6) makes such a term of no effect.
+GIVEN `my role` IS A Role
+      `I was given a notice to pay my rent to the local government` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lease can stop the set-off or recovery of what was paid to the local government` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `I was given a notice to pay my rent to the local government`
+        THEN `yes if` (NOT `s 6.60(6) -- an agreement cannot preclude the set off or recovery`)
+        ELSE `does not arise for you`
+
+§§§ `s 6.61 -- telling the local government who owns the property`
+
+GIVEN `my role` IS A Role
+      `the local government has asked me who owns the property` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the local government must be told who owns the property` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `the local government has asked me who owns the property`
+        THEN `yes if` `s 6.61(1)(a) -- the occupier must disclose the owner on request`
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the local government has asked me who owns the property` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that can be fined for not telling the local government who owns the property` MEANS
+    CONSIDER `my role`
+    WHEN `I own land in a local government district` THEN `does not arise for you`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF `the local government has asked me who owns the property`
+        THEN amount `the most that can be fined for not naming the owner`
+        ELSE `does not arise for you`

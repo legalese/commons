@@ -1,5 +1,16 @@
 # Emergency Services Levy Act 2002 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `esl-levy.l4` | `esl-levy-law.l4` | 29 |
+| `esl-qa.l4` | `esl-qa-law.l4` | 32 |
+
+- **The 61 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 222 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual the law is applied to. It follows the design defaults ruled on 2026-10-18. It uses no REFUSE. It was checked with the stable `l4` from VS Code extension 1.6.98.
@@ -44,6 +55,8 @@ So this baseline is, in substance, a baseline of FES Act Part 6A from the owner'
 - **Not deposited.** The annual Gazette determination (rates, minimum, maximum, by ESL category area and purpose of use), the regulations that prescribe ESL categories (s 36F(1)) and exemptions (s 36D), and the Gazette interest rates (s 36S(2)). All are inputs or facts. The figures used in the cases (1.2 cents in the dollar, minimum $90, maximum $450, gross rental value $25,000) are **illustrative**, not the real determination.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `esl-cases-levy.l4` 39 of 39, `esl-qa-cases.l4` 183 of 183: **222 of 222 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 One case file: **39 assertions satisfied**, 0 errors, 0 warnings, with the stable `l4` (VS Code extension 1.6.98). `l4 run esl-levy.l4` reports "Checking succeeded" with no diagnostics.
 

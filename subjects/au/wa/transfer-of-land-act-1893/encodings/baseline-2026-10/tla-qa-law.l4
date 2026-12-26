@@ -1,0 +1,927 @@
+IMPORT prelude
+IMPORT `tla-title`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file tla-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Transfer of Land Act 1893 (WA) -- the Q&A layer: the questions people ask, with the seat and the situation as
+-- parameters, over the baseline's rules in tla-title.l4.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's form never asks those inputs and drops the question.
+--
+-- ROLES (type `Seat`; the baseline already declares a type `Role`, the capacity in which someone claims a deceased's
+-- land, and a second `Role` cannot be declared beside it, so the seat's type is named `Seat`; the parameter is still
+-- `my role`):
+--   * `I own registered land, or a share in it` -- the baseline's seat: the registered proprietor, a joint tenant or
+--     tenant in common, the mortgagor;
+--   * `I am buying registered land` -- the baseline's seat: the buyer about to become the proprietor;
+--   * `I am the survivor, executor or a beneficiary of someone registered for land who has died` -- the baseline's seat
+--     as it meets a death (c087, c096, d093): the surviving joint proprietor, the executor or administrator, the devisee;
+--   * `I lent money on a mortgage of someone's land` -- new: the mortgagee, which the Act gives the notice, sale and
+--     foreclosure powers (ss 105AA, 106-109, 113, 121-123);
+--   * `I claim an interest in someone's land and have lodged a caveat` -- new: the caveator (ss 137-142).
+-- The Registrar, the Commissioner and the Supreme Court are never a seat; what they may or must do appears as what it
+-- means for the person asking.
+--
+-- SITUATIONS (graffiti design D8). Within a role, a question that arises only in a situation takes that situation's
+-- fact straight after `my role` (a second situation straight after the first), and answers `does not arise for you`
+-- when it does not hold, without reading anything else. The questions of one situation share one input, the same name,
+-- type and @desc. They are, by the provision the Act ties the rule to:
+--   * owner: `there is a mortgage over my land` (ss 58, 88-131 -- the twelve mortgage questions), and within it
+--     `I am in default under my mortgage` (ss 106-108, 109, 121, 122 -- the six that follow a default);
+--     `a caveat has been lodged against my land` (ss 138-142 -- five); `I own the land with someone else` (ss 60, 61 --
+--     three); `I have lost my land, or an interest in it, through fraud, error, misdescription or someone else's
+--     registration` (ss 201, 211 -- two);
+--   * owner and buyer: `someone holds or claims a lease of the land` (s 68(1A) -- the two lease questions);
+--   * buyer: `I take the land subject to a mortgage that stays on the title` (s 88); `I am buying at a sale by a lender
+--     under its power of sale` (s 110);
+--   * survivor, executor or beneficiary: `my capacity` (the baseline's `Role`: s 227 for the survivor, s 187 for the
+--     executor or administrator, s 220 for the devisee); the route question takes it as an ordinary input;
+--   * lender: `the owner is in default under my mortgage` (ss 106-109, 121, 122 -- six);
+--   * caveator: `I have been served with notice that the owner has applied to register a dealing` (s 138(3));
+--     `the Registrar has served me with a notice that my caveat will lapse in 21 days` (s 138B); `my earlier caveat over
+--     this land has come to an end` (s 138D).
+-- A question that arises in every situation of its role takes no situation input.
+--
+-- Every helper here that reads a situation enumeration lists every value with no OTHERWISE (graffiti finding 31), so
+-- an ASSUMEd value read in the cases fails instead of passing silently.
+--
+-- The rules are the baseline's; this module calls them and restates none. No exported question takes a DEONTIC or EVENT
+-- input. BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Transfer of Land Act 1893 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Seat IS ONE OF
+    `I own registered land, or a share in it`
+    `I am buying registered land`
+    `I am the survivor, executor or a beneficiary of someone registered for land who has died`
+    `I lent money on a mortgage of someone's land`
+    `I claim an interest in someone's land and have lodged a caveat`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Months` IS ONE OF
+    `does not arise for you`
+    `months` HAS `the number of months` IS A NUMBER
+
+DECLARE `Whether I am bound` IS ONE OF
+    `does not arise for you`
+    `bound: section 68 does not free you from it`
+    `free: section 68 frees you from it`
+    `unprotected: your title is a case of fraud, and section 68 frees you from nothing`
+    `this Act does not say: whether such levies are unpaid rates is for the strata or community titles legislation`
+
+DECLARE `My route onto the register` IS ONE OF
+    `does not arise for you`
+    `you may apply as survivor under section 227; no probate is needed`
+    `you may apply as executor or administrator under section 187, on the probate or letters`
+    `you may apply as devisee under section 219, producing the will or probate`
+    `section 227 is the survivor's route; whether the deceased's estate keeps any interest is general law, not this Act`
+    `this Act gives you no route onto the register for this land in that capacity`
+    `the land is not under this Act, which says nothing about it`
+
+DECLARE `What my mortgage does` IS ONE OF
+    `does not arise for you`
+    `it is a security over your land; you remain the proprietor and the land is not transferred`
+
+§§ `Building the answers from the baseline's`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+GIVEN `the answer` IS A Bound
+GIVETH A `Whether I am bound`
+`the s 68 answer` `the answer` MEANS
+    CONSIDER `the answer`
+    WHEN `bound: section 68 does not free me from it` THEN `bound: section 68 does not free you from it`
+    WHEN `free: section 68 frees me from it` THEN `free: section 68 frees you from it`
+    WHEN `unprotected: my title is a case of fraud, and section 68 frees me from nothing` THEN `unprotected: your title is a case of fraud, and section 68 frees you from nothing`
+    WHEN `this Act does not say: whether such levies are unpaid rates is for the strata or community titles legislation` THEN `this Act does not say: whether such levies are unpaid rates is for the strata or community titles legislation`
+
+GIVEN `the route` IS A Route
+GIVETH A `My route onto the register`
+`the route answer` `the route` MEANS
+    CONSIDER `the route`
+    WHEN `I may apply as survivor under section 227; no probate is needed` THEN `you may apply as survivor under section 227; no probate is needed`
+    WHEN `I may apply as executor or administrator under section 187, on the probate or letters` THEN `you may apply as executor or administrator under section 187, on the probate or letters`
+    WHEN `I may apply as devisee under section 219, producing the will or probate` THEN `you may apply as devisee under section 219, producing the will or probate`
+    WHEN `section 227 is the survivor's route; whether the deceased's estate keeps any interest is general law, not this Act` THEN `section 227 is the survivor's route; whether the deceased's estate keeps any interest is general law, not this Act`
+    WHEN `this Act gives me no route onto the register for this land in that capacity` THEN `this Act gives you no route onto the register for this land in that capacity`
+    WHEN `the land is not under this Act, which says nothing about it` THEN `the land is not under this Act, which says nothing about it`
+
+-- The baseline's mortgage record, from four plain answers.
+GIVEN `is registered` IS A BOOLEAN
+      `lender signed` IS A BOOLEAN
+      `owner signed` IS A BOOLEAN
+      `owner signed before registration` IS A BOOLEAN
+GIVETH A Mortgage
+`the mortgage from` `is registered` `lender signed` `owner signed` `owner signed before registration` MEANS
+    Mortgage WITH
+        `registered` IS `is registered`
+        `a lodged counterpart is signed by the lender` IS `lender signed`
+        `a lodged counterpart is signed by me` IS `owner signed`
+        `I signed a counterpart before registration` IS `owner signed before registration`
+
+§§ `The situations a question arises in`
+
+-- The death situation: the capacity in which I claim (the baseline's `Role`). Each helper lists every value, with no
+-- OTHERWISE (graffiti finding 31).
+GIVEN `my capacity` IS A Role
+GIVETH A BOOLEAN
+DECIDE `I claim as the survivor` IF
+    CONSIDER `my capacity`
+    WHEN `the surviving joint proprietor` THEN TRUE
+    WHEN `the executor or administrator` THEN FALSE
+    WHEN `a devisee under the will` THEN FALSE
+    WHEN `someone else` THEN FALSE
+
+GIVEN `my capacity` IS A Role
+GIVETH A BOOLEAN
+DECIDE `I claim as executor or administrator` IF
+    CONSIDER `my capacity`
+    WHEN `the surviving joint proprietor` THEN FALSE
+    WHEN `the executor or administrator` THEN TRUE
+    WHEN `a devisee under the will` THEN FALSE
+    WHEN `someone else` THEN FALSE
+
+GIVEN `my capacity` IS A Role
+GIVETH A BOOLEAN
+DECIDE `I claim as devisee` IF
+    CONSIDER `my capacity`
+    WHEN `the surviving joint proprietor` THEN FALSE
+    WHEN `the executor or administrator` THEN FALSE
+    WHEN `a devisee under the will` THEN TRUE
+    WHEN `someone else` THEN FALSE
+
+§§ `For the owner of registered land, or of a share in it`
+
+§§§ `ss 53, 68, 134 -- what my registered title is free of, and who comes first`
+
+GIVEN `my role` IS A Seat
+      `the time my instrument was registered` IS A NUMBER
+      `the time the other instrument was registered` IS A NUMBER
+GIVETH A `Yes or no`
+`the registered instrument comes first` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN `yes if` (`the instrument has priority` `the time my instrument was registered` `the time the other instrument was registered`)
+    WHEN `I am buying registered land` THEN `yes if` (`the instrument has priority` `the time my instrument was registered` `the time the other instrument was registered`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the interest` IS AN Interest
+      `my title is a case of fraud` IS A BOOLEAN
+GIVETH A `Whether I am bound`
+`the interest binds the registered title` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN `the s 68 answer` (`the person is bound by the interest` `the interest` `my title is a case of fraud`)
+    WHEN `I am buying registered land` THEN `the s 68 answer` (`the person is bound by the interest` `the interest` `my title is a case of fraud`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `someone holds or claims a lease of the land` IS A BOOLEAN
+      `the lease is registered` IS A BOOLEAN
+      `the lease came before my interest` IS A BOOLEAN
+      `term of the lease in years` IS A NUMBER
+      `the tenant is in actual possession` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land is held subject to the lease` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `someone holds or claims a lease of the land`
+        THEN `yes if` (`the person takes subject to the lease` `the lease is registered` `the lease came before my interest` `term of the lease in years` `the tenant is in actual possession`)
+        ELSE `does not arise for you`
+    WHEN `I am buying registered land` THEN
+        IF `someone holds or claims a lease of the land`
+        THEN `yes if` (`the person takes subject to the lease` `the lease is registered` `the lease came before my interest` `term of the lease in years` `the tenant is in actual possession`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `someone holds or claims a lease of the land` IS A BOOLEAN
+      `the lease is registered` IS A BOOLEAN
+      `the lease is protected by caveat` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the tenant's option is valid against the registered proprietor` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `someone holds or claims a lease of the land`
+        THEN `yes if` (`the option is valid against the person` `the lease is registered` `the lease is protected by caveat`)
+        ELSE `does not arise for you`
+    WHEN `I am buying registered land` THEN
+        IF `someone holds or claims a lease of the land`
+        THEN `yes if` (`the option is valid against the person` `the lease is registered` `the lease is protected by caveat`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 199, 201, 202, 211, 214A -- who can take the land from me, and who pays when it is lost`
+
+-- Every owner can be met by a claim, so this question takes no situation input.
+GIVEN `my role` IS A Seat
+      `the claim` IS A Claim
+GIVETH A `Yes or no`
+`the claimant can take the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN `yes if` (`the person can recover the land from the proprietor` `the claim`)
+    OTHERWISE `does not arise for you`
+
+-- s 201: the situation is the deprivation itself, so the baseline's first input is TRUE by the situation's own terms.
+GIVEN `my role` IS A Seat
+      `I have lost my land, or an interest in it, through fraud, error, misdescription or someone else's registration` IS A BOOLEAN
+      `the person liable is dead` IS A BOOLEAN
+      `the person liable is bankrupt` IS A BOOLEAN
+      `the person liable cannot be found in the jurisdiction` IS A BOOLEAN
+      `the person liable's liability is capped by a bona fide transfer for value` IS A BOOLEAN
+GIVETH A `Yes or no`
+`damages can be recovered from the State for the lost land` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `I have lost my land, or an interest in it, through fraud, error, misdescription or someone else's registration`
+        THEN `yes if` (`damages can be recovered from the State as asked` TRUE `the person liable is dead` `the person liable is bankrupt` `the person liable cannot be found in the jurisdiction` `the person liable's liability is capped by a bona fide transfer for value`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I have lost my land, or an interest in it, through fraud, error, misdescription or someone else's registration` IS A BOOLEAN
+      `months since I was deprived` IS A NUMBER
+      `I was under a disability when deprived` IS A BOOLEAN
+      `months since the disability ceased` IS A NUMBER
+GIVETH A `Yes or no`
+`there is still time to sue for the lost land` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `I have lost my land, or an interest in it, through fraud, error, misdescription or someone else's registration`
+        THEN `yes if` (`there is still time to sue for the land` `months since I was deprived` `I was under a disability when deprived` `months since the disability ceased`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `it was procured by fraud in a section 214 circumstance` IS A BOOLEAN
+      `I was party to the fraud` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the fraudulent title is void against the proprietor` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN `yes if` (`the title is void against the proprietor` `it was procured by fraud in a section 214 circumstance` `I was party to the fraud`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 60, 61 -- owning with someone else`
+
+GIVEN `my role` IS A Seat
+      `I own the land with someone else` IS A BOOLEAN
+      `how we are registered` IS A Holding
+      `number registered` IS A NUMBER
+GIVETH A `Yes or no`
+`the co-owners are joint tenants` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `I own the land with someone else`
+        THEN `yes if` (`the owners are joint tenants as asked` `how we are registered` `number registered`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I own the land with someone else` IS A BOOLEAN
+      `how we are registered` IS A Holding
+GIVETH A `Yes or no`
+`each may take a certificate for their share` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `I own the land with someone else`
+        THEN `yes if` (`the owners may take separate certificates for their shares` `how we are registered`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+-- s 61(3) bars only "persons other than the proprietors registered". The person in this role is a registered
+-- proprietor, so the baseline's `I am a registered proprietor` is TRUE by the role's own terms, and the answer is yes
+-- once "no survivorship" is known: the words do not stop the registered owners dealing.
+GIVEN `my role` IS A Seat
+      `I own the land with someone else` IS A BOOLEAN
+      `"no survivorship" has been signed by the Registrar` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land may be dealt with despite no survivorship` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `I own the land with someone else`
+        THEN `yes if` (`the property may be dealt with` `"no survivorship" has been signed by the Registrar` TRUE FALSE)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 58, 105, 105AA, 106(1), 113, 123, 131 -- my mortgage`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `the mortgage is registered` IS A BOOLEAN
+      `a lodged counterpart is signed by the lender` IS A BOOLEAN
+      `a lodged counterpart is signed by me` IS A BOOLEAN
+      `I signed a counterpart before registration` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the proprietor is bound by the mortgage over the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN `yes if` (`the mortgage binds the mortgagor` (`the mortgage from` `the mortgage is registered` `a lodged counterpart is signed by the lender` `a lodged counterpart is signed by me` `I signed a counterpart before registration`))
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `the lender has signed the mortgage` IS A BOOLEAN
+      `the lender holds a counterpart I signed` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the mortgage may be lodged electronically` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN `yes if` (`the lender may lodge the mortgage electronically` `the lender has signed the mortgage` `the lender holds a counterpart I signed`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+GIVETH A `What my mortgage does`
+`what the mortgage does to the title` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN CONSIDER `what the registered mortgage does`
+             WHEN `a security over my land; I remain the proprietor and the land is not transferred` THEN `it is a security over your land; you remain the proprietor and the land is not transferred`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `the covenant` IS A Covenant
+      `the mortgage negatives or modifies it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the proprietor must do this under the mortgage` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN `yes if` (`the mortgage binds the mortgagor to this` `the covenant` `the mortgage negatives or modifies it`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `the lender signed a witnessed discharge` IS A BOOLEAN
+      `the Registrar has entered the discharge` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land is free of the mortgage` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN `yes if` (`the land is freed from the mortgage as asked` `the lender signed a witnessed discharge` `the Registrar has entered the discharge`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `months fixed by the mortgage for notice` IS A NUMBER
+GIVETH A `Months`
+`how long the default must last before a notice to pay` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN `months` (`the number of months before a notice to pay` `months fixed by the mortgage for notice`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 106-110, 121, 122 -- my default, the notice, sale and foreclosure`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `the mortgage is registered` IS A BOOLEAN
+      `months my default has continued` IS A NUMBER
+      `months fixed by the mortgage for notice` IS A NUMBER
+GIVETH A `Yes or no`
+`a notice to pay may be served on the proprietor` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN `yes if` (`the lender may serve a notice to pay` `the mortgage is registered` `months my default has continued` `months fixed by the mortgage for notice`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `how the notice was sent` IS A Service
+GIVETH A `Yes or no`
+`the notice to pay was properly served on the proprietor` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN `yes if` (`the notice was properly served` `how the notice was sent`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `the money is payable on demand` IS A BOOLEAN
+      `a written demand was made under the mortgage` IS A BOOLEAN
+      `a notice to pay was served` IS A BOOLEAN
+      `how the notice was sent` IS A Service
+      `months the default continued after the notice or demand` IS A NUMBER
+      `months fixed by the mortgage for sale` IS A NUMBER
+GIVETH A `Yes or no`
+`the land may be sold by the lender` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN `yes if` (`the lender may sell the land` `the money is payable on demand` `a written demand was made under the mortgage` `a notice to pay was served` `how the notice was sent` `months the default continued after the notice or demand` `months fixed by the mortgage for sale`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `the sale price` IS A NUMBER
+      `the expenses of the sale and default` IS A NUMBER
+      `what is owing on the mortgage` IS A NUMBER
+      `what is owing on later mortgages and charges` IS A NUMBER
+GIVETH AN `Amount`
+`how much of the sale money belongs to the proprietor` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN amount (`how much of the sale money comes to the mortgagor` `the sale price` `the expenses of the sale and default` `what is owing on the mortgage` `what is owing on later mortgages and charges`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `months the default has continued after the time for payment` IS A NUMBER
+      `the land was offered at public auction after a properly served notice to pay` IS A BOOLEAN
+      `the auction raised too little or drew no bid` IS A BOOLEAN
+      `notice of intention to foreclose was served on the mortgagor` IS A BOOLEAN
+      `notice was served on every later registered interest` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lender may seek foreclosure` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN `yes if` (`the lender may apply to foreclose` `months the default has continued after the time for payment` `the land was offered at public auction after a properly served notice to pay` `the auction raised too little or drew no bid` `notice of intention to foreclose was served on the mortgagor` `notice was served on every later registered interest`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `there is a mortgage over my land` IS A BOOLEAN
+      `I am in default under my mortgage` IS A BOOLEAN
+      `the Commissioner directed the advertisements` IS A BOOLEAN
+      `months since the first advertisement` IS A NUMBER
+      `the time the Commissioner appointed has come` IS A BOOLEAN
+      `a sale in the interval raised enough` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land can be foreclosed now` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `there is a mortgage over my land`
+        THEN IF `I am in default under my mortgage`
+             THEN `yes if` (`a foreclosure order can issue` `the Commissioner directed the advertisements` `months since the first advertisement` `the time the Commissioner appointed has come` `a sale in the interval raised enough`)
+             ELSE `does not arise for you`
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 138-142 -- a caveat against my land`
+
+GIVEN `my role` IS A Seat
+      `a caveat has been lodged against my land` IS A BOOLEAN
+      `the caveat is in force and forbids the dealing` IS A BOOLEAN
+      `it was lodged after my instrument was presented` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `the Commissioner thinks the will or settlement authorises my dealing` IS A BOOLEAN
+      `the caveator consents` IS A BOOLEAN
+      `days since the caveator was served with notice` IS A NUMBER
+      `the caveator protested in writing in time` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveat blocks the dealing` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `a caveat has been lodged against my land`
+        THEN `yes if` (`the caveat stops the dealing` `the caveat is in force and forbids the dealing` `it was lodged after my instrument was presented` `the kind of caveat` `the Commissioner thinks the will or settlement authorises my dealing` `the caveator consents` `days since the caveator was served with notice` `the caveator protested in writing in time`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `a caveat has been lodged against my land` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `I applied to register a transfer or dealing and have not withdrawn` IS A BOOLEAN
+      `days since the caveator was served with notice of the application` IS A NUMBER
+      `a judge has ordered a further delay` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveat has lapsed on the proprietor's application` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `a caveat has been lodged against my land`
+        THEN `yes if` (`the caveat has lapsed on the dealing` `the kind of caveat` `I applied to register a transfer or dealing and have not withdrawn` `days since the caveator was served with notice of the application` `a judge has ordered a further delay`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `a caveat has been lodged against my land` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `the Registrar served the caveator with my notice` IS A BOOLEAN
+      `days since the 21-day notice was served` IS A NUMBER
+      `the caveator lodged a Supreme Court extension order` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveat has lapsed on the 21-day notice` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `a caveat has been lodged against my land`
+        THEN `yes if` (`the caveat has lapsed on the notice` `the kind of caveat` `the Registrar served the caveator with my notice` `days since the 21-day notice was served` `the caveator lodged a Supreme Court extension order`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `a caveat has been lodged against my land` IS A BOOLEAN
+      `how the caveat ended` IS A CaveatEnd
+      `the owner's consent is endorsed on the new caveat` IS A BOOLEAN
+      `the Supreme Court gave leave` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator may caveat the land again` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `a caveat has been lodged against my land`
+        THEN `yes if` (`the caveator may lodge another caveat` `how the caveat ended` `the owner's consent is endorsed on the new caveat` `the Supreme Court gave leave`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `a caveat has been lodged against my land` IS A BOOLEAN
+      `the caveat was lodged without reasonable cause` IS A BOOLEAN
+      `the owner suffered damage from it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`compensation can be had for a caveat on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own registered land, or a share in it` THEN
+        IF `a caveat has been lodged against my land`
+        THEN `yes if` (`compensation can be had for the caveat` `the caveat was lodged without reasonable cause` `the owner suffered damage from it`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§ `For the buyer of registered land`
+
+§§§ `ss 52(2), 58, 146-149 -- when the land passes to me`
+
+GIVEN `my role` IS A Seat
+      `a memorandum of my transfer is entered in the Register on the certificate` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land is the buyer's yet` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying registered land` THEN `yes if` (`the land has passed to the buyer` `a memorandum of my transfer is entered in the Register on the certificate`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I am dealing for value with the proprietor` IS A BOOLEAN
+      `the proprietor consented in writing to the stay` IS A BOOLEAN
+      `the search showed the proprietor free to deal` IS A BOOLEAN
+      `hours from the search certificate time to my lodging` IS A NUMBER
+      `my transfer was properly perfected` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the stay gives the transfer priority` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying registered land` THEN `yes if` (`the transfer takes priority under the stay` `I am dealing for value with the proprietor` `the proprietor consented in writing to the stay` `the search showed the proprietor free to deal` `hours from the search certificate time to my lodging` `my transfer was properly perfected`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 88, 110, 131 -- buying land under a mortgage, or from a lender`
+
+-- s 88: the situation is the mortgage staying on the title, so the baseline's first input is TRUE by its own terms.
+GIVEN `my role` IS A Seat
+      `I take the land subject to a mortgage that stays on the title` IS A BOOLEAN
+      `the transfer negatives or modifies the covenant` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the buyer must indemnify the seller against the mortgage` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying registered land` THEN
+        IF `I take the land subject to a mortgage that stays on the title`
+        THEN `yes if` (`the buyer must indemnify the seller as asked` TRUE `the transfer negatives or modifies the covenant`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I am buying at a sale by a lender under its power of sale` IS A BOOLEAN
+      `it is the mortgage under which the land was sold` IS A BOOLEAN
+      `it was registered after that mortgage` IS A BOOLEAN
+      `it is a lease or easement the lender consented to in writing` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the buyer buys free of the encumbrance` MEANS
+    CONSIDER `my role`
+    WHEN `I am buying registered land` THEN
+        IF `I am buying at a sale by a lender under its power of sale`
+        THEN `yes if` (`the buyer takes free of it` `it is the mortgage under which the land was sold` `it was registered after that mortgage` `it is a lease or easement the lender consented to in writing`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§ `For the survivor, executor or beneficiary of someone registered for land who has died`
+
+§§§ `ss 187, 219, 220, 227 -- onto the register after a death`
+
+-- The route arises in every capacity, so it takes `my capacity` as an ordinary input, after the facts the baseline
+-- reads first; the other four take it straight after the role, as their situation.
+GIVEN `my role` IS A Seat
+      `the land is under this Act` IS A BOOLEAN
+      `how the deceased held it` IS A Holding
+      `my capacity` IS A Role
+GIVETH A `My route onto the register`
+`the route onto the register after the death` MEANS
+    CONSIDER `my role`
+    WHEN `I am the survivor, executor or a beneficiary of someone registered for land who has died` THEN `the route answer` (`how the person gets onto the register after the death` `the land is under this Act` `how the deceased held it` `my capacity`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `my capacity` IS A Role
+      `the deceased was registered with me as joint proprietor` IS A BOOLEAN
+      `I am the person entitled` IS A BOOLEAN
+      `the death is proved to the Commissioner's satisfaction` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person may be registered as the survivor` MEANS
+    CONSIDER `my role`
+    WHEN `I am the survivor, executor or a beneficiary of someone registered for land who has died` THEN
+        IF `I claim as the survivor` `my capacity`
+        THEN `yes if` (`the person may be registered as survivor` `the deceased was registered with me as joint proprietor` `I am the person entitled` `the death is proved to the Commissioner's satisfaction`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `my capacity` IS A Role
+      `the Registrar has an office copy of the probate or letters` IS A BOOLEAN
+      `I applied in writing to be registered` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person must be registered as executor` MEANS
+    CONSIDER `my role`
+    WHEN `I am the survivor, executor or a beneficiary of someone registered for land who has died` THEN
+        IF `I claim as executor or administrator` `my capacity`
+        THEN `yes if` (`the Registrar must register the person as executor` `the Registrar has an office copy of the probate or letters` `I applied in writing to be registered`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `my capacity` IS A Role
+      `number granted probate or administration` IS A NUMBER
+      `number joining in the dealing` IS A NUMBER
+GIVETH A `Yes or no`
+`the executors may deal with the land` MEANS
+    CONSIDER `my role`
+    WHEN `I am the survivor, executor or a beneficiary of someone registered for land who has died` THEN
+        IF `I claim as executor or administrator` `my capacity`
+        THEN `yes if` (`the executors may deal with the deceased's land` `number granted probate or administration` `number joining in the dealing`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `my capacity` IS A Role
+      `the Commissioner directed notice of my application` IS A BOOLEAN
+      `days the Commissioner appointed` IS A NUMBER
+      `days since the first advertisement` IS A NUMBER
+      `a caveat forbids my registration` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person may be registered as the devisee` MEANS
+    CONSIDER `my role`
+    WHEN `I am the survivor, executor or a beneficiary of someone registered for land who has died` THEN
+        IF `I claim as devisee` `my capacity`
+        THEN `yes if` (`the person may be registered as devisee` `the Commissioner directed notice of my application` `days the Commissioner appointed` `days since the first advertisement` `a caveat forbids my registration`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§ `For the lender on a mortgage`
+
+§§§ `ss 58, 105, 105AA, 113, 123, 131 -- my mortgage`
+
+GIVEN `my role` IS A Seat
+      `the mortgage is registered` IS A BOOLEAN
+      `a lodged counterpart is signed by the lender` IS A BOOLEAN
+      `a lodged counterpart is signed by the owner` IS A BOOLEAN
+      `the owner signed a counterpart before registration` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the mortgage binds the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN `yes if` (`the mortgage binds the mortgagor` (`the mortgage from` `the mortgage is registered` `a lodged counterpart is signed by the lender` `a lodged counterpart is signed by the owner` `the owner signed a counterpart before registration`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I have signed the mortgage` IS A BOOLEAN
+      `I hold a counterpart the owner signed` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the mortgagee may lodge the mortgage electronically` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN `yes if` (`the lender may lodge the mortgage electronically` `I have signed the mortgage` `I hold a counterpart the owner signed`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `what the owner may be bound to` IS A Covenant
+      `the mortgage negatives or modifies it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the owner must do this under the mortgage` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN `yes if` (`the mortgage binds the mortgagor to this` `what the owner may be bound to` `the mortgage negatives or modifies it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `I signed a witnessed discharge` IS A BOOLEAN
+      `the Registrar has entered the discharge` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land is freed from the mortgage` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN `yes if` (`the land is freed from the mortgage as asked` `I signed a witnessed discharge` `the Registrar has entered the discharge`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `months fixed by the mortgage for notice` IS A NUMBER
+GIVETH A `Months`
+`how long the default must last before the mortgagee serves a notice` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN `months` (`the number of months before a notice to pay` `months fixed by the mortgage for notice`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 106-109, 121, 122 -- the owner's default: notice, sale and foreclosure`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `the mortgage is registered` IS A BOOLEAN
+      `months the owner's default has continued` IS A NUMBER
+      `months fixed by the mortgage for notice` IS A NUMBER
+GIVETH A `Yes or no`
+`the mortgagee may serve a notice to pay` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN `yes if` (`the lender may serve a notice to pay` `the mortgage is registered` `months the owner's default has continued` `months fixed by the mortgage for notice`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `how the notice was sent` IS A Service
+GIVETH A `Yes or no`
+`the mortgagee's notice to pay is properly served` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN `yes if` (`the notice was properly served` `how the notice was sent`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `the money is payable on demand` IS A BOOLEAN
+      `a written demand was made under the mortgage` IS A BOOLEAN
+      `a notice to pay was served` IS A BOOLEAN
+      `how the notice was sent` IS A Service
+      `months the default continued after the notice or demand` IS A NUMBER
+      `months fixed by the mortgage for sale` IS A NUMBER
+GIVETH A `Yes or no`
+`the mortgagee may sell the mortgaged land` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN `yes if` (`the lender may sell the land` `the money is payable on demand` `a written demand was made under the mortgage` `a notice to pay was served` `how the notice was sent` `months the default continued after the notice or demand` `months fixed by the mortgage for sale`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `the sale price` IS A NUMBER
+      `the expenses of the sale and default` IS A NUMBER
+      `what is owing on the mortgage` IS A NUMBER
+      `what is owing on later mortgages and charges` IS A NUMBER
+GIVETH AN `Amount`
+`how much of the sale money the mortgagee must pay the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN amount (`how much of the sale money comes to the mortgagor` `the sale price` `the expenses of the sale and default` `what is owing on the mortgage` `what is owing on later mortgages and charges`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `months the default has continued after the time for payment` IS A NUMBER
+      `the land was offered at public auction after a properly served notice to pay` IS A BOOLEAN
+      `the auction raised too little or drew no bid` IS A BOOLEAN
+      `notice of intention to foreclose was served on the mortgagor` IS A BOOLEAN
+      `notice was served on every later registered interest` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the mortgagee may apply to foreclose` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN `yes if` (`the lender may apply to foreclose` `months the default has continued after the time for payment` `the land was offered at public auction after a properly served notice to pay` `the auction raised too little or drew no bid` `notice of intention to foreclose was served on the mortgagor` `notice was served on every later registered interest`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the owner is in default under my mortgage` IS A BOOLEAN
+      `the Commissioner directed the advertisements` IS A BOOLEAN
+      `months since the first advertisement` IS A NUMBER
+      `the time the Commissioner appointed has come` IS A BOOLEAN
+      `a sale in the interval raised enough` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a foreclosure order may issue to the mortgagee` MEANS
+    CONSIDER `my role`
+    WHEN `I lent money on a mortgage of someone's land` THEN
+        IF `the owner is in default under my mortgage`
+        THEN `yes if` (`a foreclosure order can issue` `the Commissioner directed the advertisements` `months since the first advertisement` `the time the Commissioner appointed has come` `a sale in the interval raised enough`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+§§ `For the caveator`
+
+§§§ `ss 138-142 -- my caveat`
+
+-- s 139 meets every caveator whose caveat is met by a dealing, so this question takes no situation input.
+GIVEN `my role` IS A Seat
+      `the caveat is in force and forbids the dealing` IS A BOOLEAN
+      `it was lodged after the instrument was presented` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `the Commissioner thinks the will or settlement authorises the dealing` IS A BOOLEAN
+      `I consent to the registration` IS A BOOLEAN
+      `days since I was served with notice of the dealing` IS A NUMBER
+      `I protested in writing within 14 days` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator's caveat blocks the dealing` MEANS
+    CONSIDER `my role`
+    WHEN `I claim an interest in someone's land and have lodged a caveat` THEN `yes if` (`the caveat stops the dealing` `the caveat is in force and forbids the dealing` `it was lodged after the instrument was presented` `the kind of caveat` `the Commissioner thinks the will or settlement authorises the dealing` `I consent to the registration` `days since I was served with notice of the dealing` `I protested in writing within 14 days`)
+    OTHERWISE `does not arise for you`
+
+-- s 138(3): the 14 days run from the notice served on the caveator, so that notice is the situation. The application
+-- standing is the baseline's own input, asked as "has not been withdrawn".
+GIVEN `my role` IS A Seat
+      `I have been served with notice that the owner has applied to register a dealing` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `the owner's application has not been withdrawn` IS A BOOLEAN
+      `days since the caveator was served with notice of the application` IS A NUMBER
+      `a judge has ordered a further delay` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator's caveat has lapsed on the owner's application` MEANS
+    CONSIDER `my role`
+    WHEN `I claim an interest in someone's land and have lodged a caveat` THEN
+        IF `I have been served with notice that the owner has applied to register a dealing`
+        THEN `yes if` (`the caveat has lapsed on the dealing` `the kind of caveat` `the owner's application has not been withdrawn` `days since the caveator was served with notice of the application` `a judge has ordered a further delay`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+-- s 138B: the notice served on the caveator is the situation, so the baseline's `the Registrar served the caveator with
+-- my notice` is TRUE by the situation's own terms.
+GIVEN `my role` IS A Seat
+      `the Registrar has served me with a notice that my caveat will lapse in 21 days` IS A BOOLEAN
+      `the kind of caveat` IS A CaveatKind
+      `days since the 21-day notice was served` IS A NUMBER
+      `the caveator lodged a Supreme Court extension order` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator's caveat has lapsed on the 21-day notice` MEANS
+    CONSIDER `my role`
+    WHEN `I claim an interest in someone's land and have lodged a caveat` THEN
+        IF `the Registrar has served me with a notice that my caveat will lapse in 21 days`
+        THEN `yes if` (`the caveat has lapsed on the notice` `the kind of caveat` TRUE `days since the 21-day notice was served` `the caveator lodged a Supreme Court extension order`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `my earlier caveat over this land has come to an end` IS A BOOLEAN
+      `how the caveat ended` IS A CaveatEnd
+      `the owner's consent is endorsed on the new caveat` IS A BOOLEAN
+      `the Supreme Court gave leave` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator may caveat the land again as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I claim an interest in someone's land and have lodged a caveat` THEN
+        IF `my earlier caveat over this land has come to an end`
+        THEN `yes if` (`the caveator may lodge another caveat` `how the caveat ended` `the owner's consent is endorsed on the new caveat` `the Supreme Court gave leave`)
+        ELSE `does not arise for you`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Seat
+      `the caveat was lodged without reasonable cause` IS A BOOLEAN
+      `someone suffered damage from my caveat` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the caveator can be made to pay compensation for the caveat` MEANS
+    CONSIDER `my role`
+    WHEN `I claim an interest in someone's land and have lodged a caveat` THEN `yes if` (`compensation can be had for the caveat` `the caveat was lodged without reasonable cause` `someone suffered damage from my caveat`)
+    OTHERWISE `does not arise for you`

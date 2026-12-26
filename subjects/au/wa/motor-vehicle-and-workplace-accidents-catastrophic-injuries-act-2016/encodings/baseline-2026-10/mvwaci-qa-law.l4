@@ -1,0 +1,999 @@
+IMPORT prelude
+IMPORT `mvwaci-ciss`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file mvwaci-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Motor Vehicle and Workplace Accidents (Catastrophic Injuries) Act 2016 (WA), with Civil Liability Act 2002 s 13A and
+-- Motor Vehicle (Third Party Insurance) Act 1943 ss 3EA, 3FB -- the Q&A layer: the questions people ask about the
+-- catastrophic injuries support scheme (CISS), with the seat and the situation as parameters, for the site's question form.
+--
+-- PURPOSE. One deployment serves every seat. Every exported question takes `my role` first ("Which of these describes
+-- you"). A question about another role answers `does not arise for you` without reading any other input, so the form
+-- never asks those inputs and drops the question. The baseline's questions take records (`The accident`, `The work
+-- injury`, `My case`, `The expense`); here the inputs are plain facts, and the records are built inside L4. To keep every
+-- question within the 1,024 combinations of yes/no and choice inputs the form can try, some facts the baseline reads only
+-- together are asked together, and the questions after s 5 take the answer of an earlier question (whether the Act applies
+-- as a motor vehicle injury; how the Act takes the injury; whether s 18 covers an expense) in place of the facts it is
+-- worked out from (see "Building the baseline's records from plain answers" below).
+--
+-- ROLES. (1) `I was injured in a motor vehicle accident or at work`: the baseline's seat, the person who may be
+-- catastrophically injured. (2) `I act for, or care for, someone who was injured`: a person with lawful authority to act
+-- for the injured person (s 3(2): an application by, or a notice to, the injured person includes one by or to that person),
+-- or a family member who gives care free (s 19(2)(a), (3); Civil Liability Act s 13A(3)). (3) `I provide treatment, care
+-- or support to people in the scheme`: a provider, who may need to be registered (ss 19(2)(d), 23) and whose fees the
+-- regulations may cap (s 20). The Insurance Commission, hospitals, insurers, WorkCover WA and the District Court are never
+-- seats; what they may or must do appears as what it means for the person asking. The two offences (ss 31, 32) bind
+-- everyone, and are asked of every role.
+--
+-- SITUATIONS (as in the Graffiti Vandalism Act layer, design D8). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role` and answers `does not arise for you` without reading
+-- anything else when it does not hold; the questions of one situation share one input. The injured person's: how I was
+-- injured (a motor vehicle, as a worker, or both: ss 4, 5, 5A, 30A(5), MVTPI s 3FB); my place in the scheme (never
+-- accepted, an interim or lifetime participant, a former participant: ss 9-19). The carer's: the injured person's place
+-- in the scheme (s 19). The provider's: I am a registered provider (s 23(6), (7)).
+--
+-- The rules are in mvwaci-ciss.l4. For the injured person this module calls them and restates none; each answer equals
+-- the baseline export's wherever the role and situation hold. The other roles use the baseline's rules where they exist
+-- (ss 18-19, CLA s 13A, ss 31, 32) and helpers below, quoted from the deposit, where they do not (ss 3(2), 20, 23).
+-- No exported question takes a DEONTIC or EVENT input.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Catastrophic injuries support scheme -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I was injured in a motor vehicle accident or at work`
+    `I act for, or care for, someone who was injured`
+    `I provide treatment, care or support to people in the scheme`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Days` IS ONE OF
+    `does not arise for you`
+    `a number of days` HAS `how many days` IS A NUMBER
+
+-- The baseline's own answer types, each carried inside an answer that can also say `does not arise for you`.
+DECLARE `How the Act takes it answer` IS ONE OF
+    `does not arise for you`
+    `the Act takes my injury` HAS `how it is taken` IS A `How the Act takes my injury`
+
+DECLARE `Time limit answer` IS ONE OF
+    `does not arise for you`
+    `as to the time for applying` HAS `the time limit` IS A `The time limit for applying`
+
+DECLARE `Acceptance answer` IS ONE OF
+    `does not arise for you`
+    `the Commission must accept me as` HAS `my acceptance` IS A `My participation`
+
+DECLARE `Payment answer` IS ONE OF
+    `does not arise for you`
+    `as to payment` HAS `the payment position` IS A `The answer on payment`
+
+DECLARE `Appeal answer` IS ONE OF
+    `does not arise for you`
+    `the appeal open to me is` HAS `the appeal` IS A `My appeal`
+
+DECLARE `Care funding answer` IS ONE OF
+    `does not arise for you`
+    `my care is paid from` HAS `the source` IS A `Where my care is paid from`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+§§ `The situations a question arises in`
+
+-- The injured person's first situation: how I was injured. The s 4 and s 5 questions and MVTPI s 3FB arise only where a
+-- motor vehicle was involved; the s 5A questions and the worker's s 30A(5) duty only for a worker. The questions that take
+-- both kinds of injury (how the Act takes it, eligibility, applying, acceptance, where care is paid from) take it as an
+-- ordinary input, and build from it the baseline's records: with no motor vehicle the accident is one the Act cannot take
+-- (`none of these`), and for someone not injured as a worker the work injury is one it cannot take; the facts of the
+-- other kind are then not read. "As a worker" is a worker under the Workers Compensation and Injury Management Act 2023
+-- (s 3(1), borrowed): that fact is TRUE by the situation's terms.
+DECLARE `How I was injured` IS ONE OF
+    `in an incident involving a motor vehicle, and not as a worker`
+    `as a worker, in an incident not involving a motor vehicle`
+    `as a worker, in an incident involving a motor vehicle`
+
+-- The injured person's second situation: my place in the scheme. It serves as the baseline's `My participation`
+-- (ss 10-12) and `My standing in the scheme` (CLA s 13A), so the form asks it once.
+DECLARE `My place in the scheme` IS ONE OF
+    `I have not been accepted into the scheme`
+    `I am an interim participant`
+    `I am a lifetime participant`
+    `my interim participation has ended, and I was not made a lifetime participant`
+    `I was a lifetime participant until notified that I am no longer eligible`
+
+-- The carer's situation, the same in the third person.
+DECLARE `Their place in the scheme` IS ONE OF
+    `they have not been accepted into the scheme`
+    `they are an interim or lifetime participant`
+    `they were an interim participant and were not made a lifetime participant`
+    `they were a lifetime participant and were notified they are no longer eligible`
+
+DECLARE `When I give the care` IS ONE OF
+    `before they became a participant`
+    `while they are, or were, a participant`
+    `after their participation ended`
+    `in future`
+
+-- Every helper below that reads one of these enumerations lists every value and has no OTHERWISE: on the stable l4 a
+-- CONSIDER with OTHERWISE quietly takes the OTHERWISE branch for an ASSUMEd value (Graffiti Vandalism Act layer, finding
+-- 31), so the cases could not show that an ASSUMEd situation is never read.
+GIVEN `how I was injured` IS A `How I was injured`
+GIVETH A BOOLEAN
+DECIDE `no motor vehicle was involved` IF
+    CONSIDER `how I was injured`
+    WHEN `in an incident involving a motor vehicle, and not as a worker` THEN FALSE
+    WHEN `as a worker, in an incident not involving a motor vehicle` THEN TRUE
+    WHEN `as a worker, in an incident involving a motor vehicle` THEN FALSE
+
+GIVEN `how I was injured` IS A `How I was injured`
+GIVETH A BOOLEAN
+DECIDE `I was not injured as a worker` IF
+    CONSIDER `how I was injured`
+    WHEN `in an incident involving a motor vehicle, and not as a worker` THEN TRUE
+    WHEN `as a worker, in an incident not involving a motor vehicle` THEN FALSE
+    WHEN `as a worker, in an incident involving a motor vehicle` THEN FALSE
+
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A BOOLEAN
+DECIDE `I am not in the scheme now` IF
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN TRUE
+    WHEN `I am an interim participant` THEN FALSE
+    WHEN `I am a lifetime participant` THEN FALSE
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN TRUE
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN TRUE
+
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A BOOLEAN
+DECIDE `I am in the scheme now` IF
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN FALSE
+    WHEN `I am an interim participant` THEN TRUE
+    WHEN `I am a lifetime participant` THEN TRUE
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN FALSE
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN FALSE
+
+-- s 11(3), s 13: arises for an interim participant (whose interim period will end) and a former interim participant.
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A BOOLEAN
+DECIDE `I am not, and was not, an interim participant` IF
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN TRUE
+    WHEN `I am an interim participant` THEN FALSE
+    WHEN `I am a lifetime participant` THEN TRUE
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN FALSE
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN TRUE
+
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A BOOLEAN
+DECIDE `I have never been accepted into the scheme` IF
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN TRUE
+    WHEN `I am an interim participant` THEN FALSE
+    WHEN `I am a lifetime participant` THEN FALSE
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN FALSE
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN FALSE
+
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `My participation`
+`the baseline's participation for` `my place in the scheme` MEANS
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN `not a participant`
+    WHEN `I am an interim participant` THEN `an interim participant`
+    WHEN `I am a lifetime participant` THEN `a lifetime participant`
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN `not a participant`
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN `not a participant`
+
+GIVEN `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `My standing in the scheme`
+`the baseline's standing for` `my place in the scheme` MEANS
+    CONSIDER `my place in the scheme`
+    WHEN `I have not been accepted into the scheme` THEN `I have never been a participant`
+    WHEN `I am an interim participant` THEN `I am an interim or lifetime participant`
+    WHEN `I am a lifetime participant` THEN `I am an interim or lifetime participant`
+    WHEN `my interim participation has ended, and I was not made a lifetime participant` THEN `I was an interim participant and was not made a lifetime participant`
+    WHEN `I was a lifetime participant until notified that I am no longer eligible` THEN `I was a lifetime participant and was notified I am no longer eligible`
+
+GIVEN `their place in the scheme` IS A `Their place in the scheme`
+GIVETH A BOOLEAN
+DECIDE `they have never been accepted into the scheme` IF
+    CONSIDER `their place in the scheme`
+    WHEN `they have not been accepted into the scheme` THEN TRUE
+    WHEN `they are an interim or lifetime participant` THEN FALSE
+    WHEN `they were an interim participant and were not made a lifetime participant` THEN FALSE
+    WHEN `they were a lifetime participant and were notified they are no longer eligible` THEN FALSE
+
+GIVEN `their place in the scheme` IS A `Their place in the scheme`
+GIVETH A `My standing in the scheme`
+`the baseline's standing for their place` `their place in the scheme` MEANS
+    CONSIDER `their place in the scheme`
+    WHEN `they have not been accepted into the scheme` THEN `I have never been a participant`
+    WHEN `they are an interim or lifetime participant` THEN `I am an interim or lifetime participant`
+    WHEN `they were an interim participant and were not made a lifetime participant` THEN `I was an interim participant and was not made a lifetime participant`
+    WHEN `they were a lifetime participant and were notified they are no longer eligible` THEN `I was a lifetime participant and was notified I am no longer eligible`
+
+GIVEN `when I give the care` IS A `When I give the care`
+GIVETH A `When the care need arises`
+`the baseline's time for` `when I give the care` MEANS
+    CONSIDER `when I give the care`
+    WHEN `before they became a participant` THEN `before I became a participant`
+    WHEN `while they are, or were, a participant` THEN `while I was a participant`
+    WHEN `after their participation ended` THEN `after my participation ended`
+    WHEN `in future` THEN `in future`
+
+§§ `Building the baseline's records from plain answers`
+
+-- WHY THE INJURED PERSON'S INPUTS ARE SHAPED AS THEY ARE (fix after verification, 6 November 2026). The site's form drops a
+-- question for a role it is not about only when it can try every combination of the question's open yes/no and choice
+-- inputs, at most 1,024 (the form engine's PROBE_CAP and ENUMERATION_CAP). Built from every fact of the baseline's
+-- `My case` and `The expense`, eight of the injured person's questions and the carer's free-care question had from 3,840
+-- to nearly ten million combinations, so a carer or a provider was asked the injured person's facts. So:
+-- (1) s 5 asks two pairs of facts as one yes/no each, because the baseline reads each pair only together: the WA or
+--     interstate compulsory cover (s 5(4)(a) or (b)), and a motor sports event or a terrorist act (s 5(5)(a) or (b));
+-- (2) the questions after s 5 take the answer of an earlier question in place of the facts it is worked out from: s 5A and
+--     how the Act takes the injury take `the Act applies to my injury as a motor vehicle injury` (the s 5 answer), and
+--     eligibility, applying, acceptance and where care is paid from take `how the Act takes my injury` (as the s 14
+--     question already did), because the baseline reads the accident and the work injury there only through those
+--     answers, and, in s 9 and where care is paid from, through how the incident happened and the driver's negligence,
+--     which are asked;
+-- (3) the expense question is split in two: whether s 18 covers the expense (with the kind of need as the three kinds the
+--     baseline's s 6 rule tells apart), and whether the Commission must pay it, which takes that answer, the suspension,
+--     the five s 19(2) grounds as one yes/no (the baseline reads them only together) and the s 19(3) election. The carer's
+--     free-care question takes the same three kinds, the two regulation exclusions as one yes/no, and the participation
+--     and suspension at the time as one choice.
+-- Each question builds, from those answers, records for which the baseline's own rules give the same answers, and calls
+-- the baseline on them; the cases compare with the baseline export on the baseline's own records.
+
+-- The kind of need as the baseline's s 6 rule tells kinds apart: each listed kind is a need unless the regulations
+-- exclude it; something else is a need only if the Commission approved it.
+DECLARE `What kind of need it is` IS ONE OF
+    `one of the kinds the Act lists (s 6(1)(a)-(k))`
+    `something else the Commission has approved`
+    `something else, not approved by the Commission`
+
+GIVEN `what kind` IS A `What kind of need it is`
+GIVETH A `The kind of need`
+`a need of the kind` `what kind` MEANS
+    CONSIDER `what kind`
+    WHEN `one of the kinds the Act lists (s 6(1)(a)-(k))` THEN `attendant care services`
+    WHEN `something else the Commission has approved` THEN `something else the Commission has approved`
+    WHEN `something else, not approved by the Commission` THEN `something else, not approved by the Commission`
+
+-- The carer's: whether, when the care was given, the injured person was a participant, and if so whether suspended.
+DECLARE `Their participation when I gave the care` IS ONE OF
+    `they were a participant, and not suspended`
+    `they were a participant, but suspended`
+    `they were not a participant`
+
+GIVEN `their participation when I gave the care` IS A `Their participation when I gave the care`
+GIVETH A BOOLEAN
+DECIDE `they were a participant then` IF
+    CONSIDER `their participation when I gave the care`
+    WHEN `they were a participant, and not suspended` THEN TRUE
+    WHEN `they were a participant, but suspended` THEN TRUE
+    WHEN `they were not a participant` THEN FALSE
+
+GIVEN `their participation when I gave the care` IS A `Their participation when I gave the care`
+GIVETH A BOOLEAN
+DECIDE `their participation was suspended then` IF
+    CONSIDER `their participation when I gave the care`
+    WHEN `they were a participant, and not suspended` THEN FALSE
+    WHEN `they were a participant, but suspended` THEN TRUE
+    WHEN `they were not a participant` THEN FALSE
+
+-- With no motor vehicle involved, an accident the Act cannot take as one (s 4(2)): no other field is read.
+`an accident without a motor vehicle` MEANS `The accident` WITH
+    `how it happened` IS `none of these`
+    `it happened in Western Australia` IS FALSE
+    `it happened on or after 1 July 2016` IS FALSE
+    `an owner or driver is liable in negligence for my injury` IS FALSE
+    `it happened on private land` IS FALSE
+    `a vehicle involved had WA compulsory third party insurance` IS FALSE
+    `a vehicle involved was licensed interstate and under that place's compulsory scheme` IS FALSE
+    `a vehicle involved was in a motor sports event` IS FALSE
+    `it resulted from a terrorist act` IS FALSE
+
+-- An accident, as it happened, to which every limb of s 5 holds: the Act applies to it when s 4 does (the incident is
+-- one of the s 4(2) kinds).
+GIVEN `how the incident happened` IS A `How it happened`
+GIVETH A `The accident`
+`an accident the Act applies to, that happened by` MEANS `The accident` WITH
+    `how it happened` IS `how the incident happened`
+    `it happened in Western Australia` IS TRUE
+    `it happened on or after 1 July 2016` IS TRUE
+    `an owner or driver is liable in negligence for my injury` IS FALSE
+    `it happened on private land` IS FALSE
+    `a vehicle involved had WA compulsory third party insurance` IS TRUE
+    `a vehicle involved was licensed interstate and under that place's compulsory scheme` IS FALSE
+    `a vehicle involved was in a motor sports event` IS FALSE
+    `it resulted from a terrorist act` IS FALSE
+
+-- An accident, as it happened and with the driver's negligence as it is, that the Act does not apply to (outside WA).
+GIVEN `how the incident happened` IS A `How it happened`
+      `an owner or driver is liable` IS A BOOLEAN
+GIVETH A `The accident`
+`an accident the Act does not apply to, that happened by` MEANS `The accident` WITH
+    `how it happened` IS `how the incident happened`
+    `it happened in Western Australia` IS FALSE
+    `it happened on or after 1 July 2016` IS TRUE
+    `an owner or driver is liable in negligence for my injury` IS `an owner or driver is liable`
+    `it happened on private land` IS FALSE
+    `a vehicle involved had WA compulsory third party insurance` IS TRUE
+    `a vehicle involved was licensed interstate and under that place's compulsory scheme` IS FALSE
+    `a vehicle involved was in a motor sports event` IS FALSE
+    `it resulted from a terrorist act` IS FALSE
+
+-- For someone not injured as a worker, a work injury the Act cannot take (s 5A): no other field is read.
+`an injury not suffered as a worker` MEANS `The work injury` WITH
+    `I am a worker under the Workers Compensation and Injury Management Act 2023` IS FALSE
+    `workers' compensation is payable for my injury` IS FALSE
+    `it happened on or after 1 July 2024` IS FALSE
+    `I have claimed workers' compensation for it` IS FALSE
+    `liability was accepted, taken to be accepted, or decided by an arbitrator` IS FALSE
+
+-- A work injury the Act applies to unless it is a motor vehicle injury it applies to (s 5A(2)-(4)).
+`a work injury with liability accepted` MEANS `The work injury` WITH
+    `I am a worker under the Workers Compensation and Injury Management Act 2023` IS TRUE
+    `workers' compensation is payable for my injury` IS TRUE
+    `it happened on or after 1 July 2024` IS TRUE
+    `I have claimed workers' compensation for it` IS TRUE
+    `liability was accepted, taken to be accepted, or decided by an arbitrator` IS TRUE
+
+-- The s 5 accident from plain answers; each merged pair goes in the first field of the pair, the second FALSE.
+GIVEN `how I was injured` IS A `How I was injured`
+      `how the incident happened` IS A `How it happened`
+      `the accident happened in Western Australia` IS A BOOLEAN
+      `the accident happened on or after 1 July 2016` IS A BOOLEAN
+      `an owner or driver of a motor vehicle is liable in negligence for my injury` IS A BOOLEAN
+      `the accident happened on private land` IS A BOOLEAN
+      `a vehicle involved had WA compulsory third party insurance, or interstate compulsory cover` IS A BOOLEAN
+      `a vehicle involved was in a motor sports event, or the injury resulted from a terrorist act` IS A BOOLEAN
+GIVETH A `The accident`
+`the accident from my answers` MEANS
+    IF `no motor vehicle was involved` `how I was injured`
+    THEN `an accident without a motor vehicle`
+    ELSE `The accident` WITH
+        `how it happened` IS `how the incident happened`
+        `it happened in Western Australia` IS `the accident happened in Western Australia`
+        `it happened on or after 1 July 2016` IS `the accident happened on or after 1 July 2016`
+        `an owner or driver is liable in negligence for my injury` IS `an owner or driver of a motor vehicle is liable in negligence for my injury`
+        `it happened on private land` IS `the accident happened on private land`
+        `a vehicle involved had WA compulsory third party insurance` IS `a vehicle involved had WA compulsory third party insurance, or interstate compulsory cover`
+        `a vehicle involved was licensed interstate and under that place's compulsory scheme` IS FALSE
+        `a vehicle involved was in a motor sports event` IS `a vehicle involved was in a motor sports event, or the injury resulted from a terrorist act`
+        `it resulted from a terrorist act` IS FALSE
+
+-- The accident as s 5A and s 5A(4) read it: only whether the Act applies to it as a motor vehicle injury.
+GIVEN `how I was injured` IS A `How I was injured`
+      `the Act applies to my injury as a motor vehicle injury` IS A BOOLEAN
+GIVETH A `The accident`
+`the accident as the Act applies to it` MEANS
+    IF `no motor vehicle was involved` `how I was injured`
+    THEN `an accident without a motor vehicle`
+    ELSE IF `the Act applies to my injury as a motor vehicle injury`
+         THEN `an accident the Act applies to, that happened by` `the driving of a motor vehicle`
+         ELSE `an accident without a motor vehicle`
+
+GIVEN `how I was injured` IS A `How I was injured`
+      `workers' compensation is payable for my injury` IS A BOOLEAN
+      `my work injury happened on or after 1 July 2024` IS A BOOLEAN
+      `I have claimed workers' compensation for my injury` IS A BOOLEAN
+      `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator` IS A BOOLEAN
+GIVETH A `The work injury`
+`the work injury from my answers` MEANS
+    IF `I was not injured as a worker` `how I was injured`
+    THEN `an injury not suffered as a worker`
+    ELSE `The work injury` WITH
+        `I am a worker under the Workers Compensation and Injury Management Act 2023` IS TRUE
+        `workers' compensation is payable for my injury` IS `workers' compensation is payable for my injury`
+        `it happened on or after 1 July 2024` IS `my work injury happened on or after 1 July 2024`
+        `I have claimed workers' compensation for it` IS `I have claimed workers' compensation for my injury`
+        `liability was accepted, taken to be accepted, or decided by an arbitrator` IS `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator`
+
+-- My case, for an injury the Act takes as given (ss 5, 5A): the accident is one the Act applies to only when it takes the
+-- injury as a motor vehicle injury; otherwise it happened as it did, with the driver's negligence as it is, but outside
+-- the Act; the work injury is one the Act applies to only when it takes the injury as a workplace injury.
+GIVEN `how the Act takes my injury` IS A `How the Act takes my injury`
+      `how the incident happened` IS A `How it happened`
+      `an owner or driver is liable` IS A BOOLEAN
+      `catastrophic` IS A BOOLEAN
+      `lifetime` IS A BOOLEAN
+      `damages awarded` IS A BOOLEAN
+      `resides in Australia` IS A BOOLEAN
+GIVETH A `My case`
+`my case as the Act takes it` MEANS `My case` WITH
+    `the accident` IS
+        CONSIDER `how the Act takes my injury`
+        WHEN `as a motor vehicle injury` THEN `an accident the Act applies to, that happened by` `how the incident happened`
+        WHEN `as a workplace injury` THEN `an accident the Act does not apply to, that happened by` `how the incident happened` `an owner or driver is liable`
+        WHEN `not at all` THEN `an accident the Act does not apply to, that happened by` `how the incident happened` `an owner or driver is liable`
+    `the work injury` IS
+        CONSIDER `how the Act takes my injury`
+        WHEN `as a motor vehicle injury` THEN `an injury not suffered as a worker`
+        WHEN `as a workplace injury` THEN `a work injury with liability accepted`
+        WHEN `not at all` THEN `an injury not suffered as a worker`
+    `my injury meets the prescribed criteria for a catastrophic injury` IS `catastrophic`
+    `I meet the prescribed criteria for lifetime participation` IS `lifetime`
+    `I have been awarded damages for my future care by final judgment or binding settlement` IS `damages awarded`
+    `I reside in Australia` IS `resides in Australia`
+
+-- The expense, from plain answers (the baseline's `The expense` record).
+GIVEN `need` IS A `The kind of need`
+      `excluded kind` IS A BOOLEAN
+      `assessed` IS A BOOLEAN
+      `necessary and reasonable` IS A BOOLEAN
+      `while a participant` IS A BOOLEAN
+      `while suspended` IS A BOOLEAN
+      `free` IS A BOOLEAN
+      `abroad` IS A BOOLEAN
+      `a child's ordinary cost` IS A BOOLEAN
+      `not from a registered provider as required` IS A BOOLEAN
+      `in breach of the regulations` IS A BOOLEAN
+      `excluded from payment` IS A BOOLEAN
+      `the Commission elects` IS A BOOLEAN
+GIVETH A `The expense`
+`the expense from my answers` MEANS `The expense` WITH
+    `the kind of need` IS `need`
+    `it is of a kind the regulations exclude` IS `excluded kind`
+    `the Commission assessed it as a necessary and reasonable need related to my injury` IS `assessed`
+    `the expense is necessary and reasonable` IS `necessary and reasonable`
+    `I was a participant when it was incurred` IS `while a participant`
+    `my participation was suspended at the time` IS `while suspended`
+    `it was given to me free` IS `free`
+    `it was given while I was outside Australia` IS `abroad`
+    `I am a child and it is an ordinary cost of raising a child` IS `a child's ordinary cost`
+    `it had to come from a registered provider and did not` IS `not from a registered provider as required`
+    `it was provided in breach of the regulations` IS `in breach of the regulations`
+    `the regulations exclude it from payment` IS `excluded from payment`
+    `the Commission elects to pay it anyway` IS `the Commission elects`
+
+§§ `For the person injured in a motor vehicle accident or at work`
+
+§§§ `ss 4, 5, 5A -- does the Act apply to my injury`
+
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `how the incident happened` IS A `How it happened`
+GIVETH A `Yes or no`
+`the person was injured in a motor vehicle accident under the Act` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `no motor vehicle was involved` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person was injured in a motor vehicle accident` `how the incident happened`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `how the incident happened` IS A `How it happened`
+      `the accident happened in Western Australia` IS A BOOLEAN
+      `the accident happened on or after 1 July 2016` IS A BOOLEAN
+      `an owner or driver of a motor vehicle is liable in negligence for my injury` IS A BOOLEAN
+      `the accident happened on private land` IS A BOOLEAN
+      `a vehicle involved had WA compulsory third party insurance, or interstate compulsory cover` IS A BOOLEAN
+      `a vehicle involved was in a motor sports event, or the injury resulted from a terrorist act` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Act applies to the injury in a motor vehicle accident` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `no motor vehicle was involved` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Act applies to the motor vehicle injury` (`the accident from my answers` `how I was injured` `how the incident happened` `the accident happened in Western Australia` `the accident happened on or after 1 July 2016` `an owner or driver of a motor vehicle is liable in negligence for my injury` `the accident happened on private land` `a vehicle involved had WA compulsory third party insurance, or interstate compulsory cover` `a vehicle involved was in a motor sports event, or the injury resulted from a terrorist act`))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- s 5A(4) reads the accident only as whether the Act applies to it as a motor vehicle injury: that answer is asked.
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `workers' compensation is payable for my injury` IS A BOOLEAN
+      `my work injury happened on or after 1 July 2024` IS A BOOLEAN
+      `I have claimed workers' compensation for my injury` IS A BOOLEAN
+      `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator` IS A BOOLEAN
+      `the Act applies to my injury as a motor vehicle injury` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Act applies to the injury as a workplace injury` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I was not injured as a worker` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Act applies to the workplace injury` (`the work injury from my answers` `how I was injured` `workers' compensation is payable for my injury` `my work injury happened on or after 1 July 2024` `I have claimed workers' compensation for my injury` `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator`) (`the accident as the Act applies to it` `how I was injured` `the Act applies to my injury as a motor vehicle injury`))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- Asked of every injured person; how I was injured is an ordinary input here (the same input as the situation above).
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `the Act applies to my injury as a motor vehicle injury` IS A BOOLEAN
+      `workers' compensation is payable for my injury` IS A BOOLEAN
+      `my work injury happened on or after 1 July 2024` IS A BOOLEAN
+      `I have claimed workers' compensation for my injury` IS A BOOLEAN
+      `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator` IS A BOOLEAN
+GIVETH A `How the Act takes it answer`
+`the Act takes the injury as a motor vehicle injury, a workplace injury, or not at all` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `the Act takes my injury` (`how the Act takes the injury` (`the accident as the Act applies to it` `how I was injured` `the Act applies to my injury as a motor vehicle injury`) (`the work injury from my answers` `how I was injured` `workers' compensation is payable for my injury` `my work injury happened on or after 1 July 2024` `I have claimed workers' compensation for my injury` `liability for my claim was accepted, taken to be accepted, or decided by an arbitrator`))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `ss 3, 8, 9, 34(2)(a) -- am I eligible, and may I apply`
+
+-- s 8 reads the accident and the work injury only as how the Act takes the injury (ss 5, 5A), which is asked; it
+-- reads neither the lifetime criteria nor residence, which get the fixed placeholder FALSE.
+GIVEN `my role` IS A Role
+      `how the Act takes my injury` IS A `How the Act takes my injury`
+      `my injury meets the prescribed criteria for a catastrophic injury` IS A BOOLEAN
+      `I have been awarded damages for my future care by final judgment or binding settlement` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is eligible to be a participant in the scheme` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `yes if` (`the person is eligible to participate in the CISS` (`my case as the Act takes it` `how the Act takes my injury` `the driving of a motor vehicle` FALSE `my injury meets the prescribed criteria for a catastrophic injury` FALSE `I have been awarded damages for my future care by final judgment or binding settlement` FALSE))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- s 9 reads whether the incident was a motor vehicle accident (s 4: how it happened), how the Act takes the injury
+-- and residence.
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `how the Act takes my injury` IS A `How the Act takes my injury`
+      `how the incident happened` IS A `How it happened`
+      `I reside in Australia` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person may apply to the Insurance Commission to join the scheme` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person may apply to join the CISS` (`my case as the Act takes it` `how the Act takes my injury` `how the incident happened` FALSE FALSE FALSE FALSE `I reside in Australia`))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `Time limit answer`
+`the day by which the application to join the scheme must be made` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `as to the time for applying` `the day by which the application must be made`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `ss 10-14 -- acceptance, interim and lifetime participation, and suspension`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `how the Act takes my injury` IS A `How the Act takes my injury`
+      `the Commission is satisfied I am eligible` IS A BOOLEAN
+      `my application was duly made` IS A BOOLEAN
+      `my injury meets the prescribed criteria for a catastrophic injury` IS A BOOLEAN
+      `I meet the prescribed criteria for lifetime participation` IS A BOOLEAN
+      `I have been awarded damages for my future care by final judgment or binding settlement` IS A BOOLEAN
+GIVETH AN `Acceptance answer`
+`what the Commission must accept the applicant as` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `the Commission must accept me as` (`what the Commission must accept the person as` (`my case as the Act takes it` `how the Act takes my injury` `the driving of a motor vehicle` FALSE `my injury meets the prescribed criteria for a catastrophic injury` `I meet the prescribed criteria for lifetime participation` `I have been awarded damages for my future care by final judgment or binding settlement` FALSE) `the Commission is satisfied I am eligible` `my application was duly made`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `my interim period under the regulations has ended` IS A BOOLEAN
+      `I have been notified that I am no longer eligible` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is still a participant in the scheme` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person is still a participant` (`the baseline's participation for` `my place in the scheme`) `my interim period under the regulations has ended` `I have been notified that I am no longer eligible`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `Yes or no`
+`the person may apply again when interim participation ends` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not, and was not, an interim participant` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` `a further application may be made after interim participation ends`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `how the Act takes my injury` IS A `How the Act takes my injury`
+      `I am absent from Australia` IS A BOOLEAN
+      `the Commission considers it appropriate to suspend me while I am away` IS A BOOLEAN
+      `the Commission has suspended me in circumstances the regulations prescribe` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the participation in the scheme is suspended` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the participation is suspended` `how the Act takes my injury` `I am absent from Australia` `the Commission considers it appropriate to suspend me while I am away` `the Commission has suspended me in circumstances the regulations prescribe`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `ss 6, 15, 17, 18, 19 -- what the Commission must pay for`
+
+GIVEN `my role` IS A Role
+      `the kind of need` IS A `The kind of need`
+      `it is of a kind the regulations exclude` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the item is one of the treatment, care and support needs as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `yes if` (`the item is one of the treatment, care and support needs` `the kind of need` `it is of a kind the regulations exclude`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `Yes or no`
+`the assessment of needs and its reasons must be told` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` `the assessment and its reasons must be given`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+GIVETH A `Yes or no`
+`the Commission will pay the lawyer for the needs assessment` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` `the Commission will pay the legal costs for the assessment`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- Arises for anyone who is or was a participant: an expense incurred while one may be asked about afterwards. The
+-- baseline's s 18 rule (`s 18 covers the expense`) reads the kind of need only through s 6, and none of the s 19 facts.
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `what kind of need it is` IS A `What kind of need it is`
+      `it is of a kind the regulations exclude` IS A BOOLEAN
+      `the Commission assessed it as a necessary and reasonable need related to my injury` IS A BOOLEAN
+      `the expense is necessary and reasonable` IS A BOOLEAN
+      `I was a participant when it was incurred` IS A BOOLEAN
+      `the regulations exclude it from payment` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the expense is within what the Commission must pay for` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I have never been accepted into the scheme` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` (`s 18 covers the expense` (`the expense from my answers` (`a need of the kind` `what kind of need it is`) `it is of a kind the regulations exclude` `the Commission assessed it as a necessary and reasonable need related to my injury` `the expense is necessary and reasonable` `I was a participant when it was incurred` FALSE FALSE FALSE FALSE FALSE FALSE `the regulations exclude it from payment` FALSE))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- The baseline's payment rule reads s 18 only as whether it covers the expense (the answer above, asked), and the five
+-- s 19(2) grounds only together (one yes/no, carried as the first ground). The expense built here is covered by s 18
+-- exactly when that answer is yes.
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `the expense is within what the Commission must pay for` IS A BOOLEAN
+      `my participation was suspended at the time` IS A BOOLEAN
+      `a ground in s 19(2) applies to it` IS A BOOLEAN
+      `the Commission elects to pay it anyway` IS A BOOLEAN
+GIVETH A `Payment answer`
+`the Insurance Commission must pay the expense` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I have never been accepted into the scheme` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `as to payment` (`the Commission must pay the expense` (`the expense from my answers` (`a need of the kind` (IF `the expense is within what the Commission must pay for` THEN `one of the kinds the Act lists (s 6(1)(a)-(k))` ELSE `something else, not approved by the Commission`)) FALSE `the expense is within what the Commission must pay for` `the expense is within what the Commission must pay for` `the expense is within what the Commission must pay for` `my participation was suspended at the time` `a ground in s 19(2) applies to it` FALSE FALSE FALSE FALSE FALSE `the Commission elects to pay it anyway`))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `I have agreed this with the Commission` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commission may pay a sum for a fixed period instead` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I am not in the scheme now` `my place in the scheme`
+        THEN `does not arise for you`
+        ELSE `yes if` (`a sum may be paid for a fixed period` `I have agreed this with the Commission`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `ss 24-27 -- challenging the Commission's decisions`
+
+GIVEN `my role` IS A Role
+      `the decision` IS A `The decision`
+GIVETH A `Yes or no`
+`the Commission can be asked to review the decision` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `yes if` (`the decision can be reviewed by the Commission` `the decision`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the decision` IS A `The decision`
+GIVETH AN `Appeal answer`
+`after the review, an appeal can be made to the District Court` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `the appeal open to me is` (`what appeal there is to the District Court` `the decision`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `s 30A(5) -- what I must do as an injured worker`
+
+-- In the worker's situation the baseline's "I am a worker whose injury is catastrophic" is the worker (TRUE by the
+-- situation) and the prescribed criteria (asked).
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `my injury meets the prescribed criteria for a catastrophic injury` IS A BOOLEAN
+      `I have elected to keep my right to seek damages` IS A BOOLEAN
+      `I have received or settled damages that include future care` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the injured worker must notify the Commission` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I was not injured as a worker` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the Commission must be notified` `my injury meets the prescribed criteria for a catastrophic injury` `I have elected to keep my right to seek damages` `I have received or settled damages that include future care`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+GIVETH A `Days`
+`the days the injured worker has to notify the Commission` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `I was not injured as a worker` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `a number of days` `the days within which the Commission must be notified`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `The scheme and my common-law claim (ss 5, 5A, 8; Civil Liability Act s 13A; MVTPI Act ss 3EA, 3FB)`
+
+-- The baseline reads the accident and work injury here as how the Act takes the injury, whether the incident was a motor
+-- vehicle accident (how it happened) and the driver's negligence.
+GIVEN `my role` IS A Role
+      `how the Act takes my injury` IS A `How the Act takes my injury`
+      `my injury meets the prescribed criteria for a catastrophic injury` IS A BOOLEAN
+      `I have been awarded damages for my future care by final judgment or binding settlement` IS A BOOLEAN
+      `how the incident happened` IS A `How it happened`
+      `an owner or driver of a motor vehicle is liable in negligence for my injury` IS A BOOLEAN
+GIVETH A `Care funding answer`
+`the care will be paid by the scheme, or damages must be claimed` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `my care is paid from` (`where the care is paid from` (`my case as the Act takes it` `how the Act takes my injury` `how the incident happened` `an owner or driver of a motor vehicle is liable in negligence for my injury` `my injury meets the prescribed criteria for a catastrophic injury` FALSE `I have been awarded damages for my future care by final judgment or binding settlement` FALSE))
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- Asked of every injured person: CLA s 13A answers for a participant, a former one and someone never accepted.
+GIVEN `my role` IS A Role
+      `my place in the scheme` IS A `My place in the scheme`
+      `when it arises` IS A `When the care need arises`
+GIVETH A `Yes or no`
+`a court can award damages for the care need` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `yes if` (`damages can be awarded for the care need` (`the baseline's standing for` `my place in the scheme`) `when it arises`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `how I was injured` IS A `How I was injured`
+      `my injury is catastrophic and was caused by the driving of a motor vehicle` IS A BOOLEAN
+      `the damages are for my treatment, care and support needs` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the damages can be reduced because the person was partly to blame` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN
+        IF `no motor vehicle was involved` `how I was injured`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the damages can be reduced for the person's own fault` `my injury is catastrophic and was caused by the driving of a motor vehicle` `the damages are for my treatment, care and support needs`)
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§ `For the person who acts for, or cares for, someone who was injured`
+
+-- Helpers from the deposited text where the baseline has no rule.
+--
+-- s 3(2): "A reference in this Act to an injured person or a participant in the CISS (the relevant person), in relation to
+-- the making of an application by, or the giving of a notice or other document to, the relevant person, includes a
+-- reference to another person with lawful authority to act on the relevant person's behalf."
+GIVEN `I have lawful authority to act for them` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `s 3(2) -- a person with lawful authority may apply, and be given notices, for the injured person` IF
+    `I have lawful authority to act for them`
+
+§§§ `ss 3(2), 9 -- acting for the injured person`
+
+GIVEN `my role` IS A Role
+      `I have lawful authority to act for them` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the application may be made for the injured person` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `yes if` (`s 3(2) -- a person with lawful authority may apply, and be given notices, for the injured person` `I have lawful authority to act for them`)
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have lawful authority to act for them` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commission may give its notices about the injured person to the carer` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `yes if` (`s 3(2) -- a person with lawful authority may apply, and be given notices, for the injured person` `I have lawful authority to act for them`)
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§§ `s 19(2)(a), (3); Civil Liability Act s 13A(3) -- care I give free`
+
+-- The care is given free, so s 19(2)(a) holds and the other s 19(2) items cannot change the answer: they are fixed FALSE.
+-- The s 18 limbs (a need, assessed, necessary and reasonable, while a participant, not excluded) and s 19(5)
+-- (suspension) still decide whether the Commission could be liable at all. The baseline reads the two regulation
+-- exclusions only together (s 6(2) with s 18(3)(c)): one yes/no, carried as the payment exclusion, the kind exclusion
+-- FALSE.
+GIVEN `my role` IS A Role
+      `the injured person's place in the scheme` IS A `Their place in the scheme`
+      `what kind of care I give` IS A `What kind of need it is`
+      `the regulations exclude the care, as a kind or from payment` IS A BOOLEAN
+      `the Commission assessed the care as a necessary and reasonable need` IS A BOOLEAN
+      `the care is necessary and reasonable` IS A BOOLEAN
+      `their participation when I gave the care` IS A `Their participation when I gave the care`
+      `the Commission elects to pay for the care anyway` IS A BOOLEAN
+GIVETH A `Payment answer`
+`the Commission must pay for the care given free` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN
+        IF `they have never been accepted into the scheme` `the injured person's place in the scheme`
+        THEN `does not arise for you`
+        ELSE `as to payment` (`the Commission must pay the expense` (`the expense from my answers` (`a need of the kind` `what kind of care I give`) FALSE `the Commission assessed the care as a necessary and reasonable need` `the care is necessary and reasonable` (`they were a participant then` `their participation when I gave the care`) (`their participation was suspended then` `their participation when I gave the care`) TRUE FALSE FALSE FALSE FALSE `the regulations exclude the care, as a kind or from payment` `the Commission elects to pay for the care anyway`))
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+-- CLA s 13A(3): the treatment, care and support needs "include" gratuitous domestic, nursing and attendance services by a
+-- member of the household or family; so the same s 13A(5)-(8) answer as for any other care need.
+GIVEN `my role` IS A Role
+      `the injured person's place in the scheme` IS A `Their place in the scheme`
+      `when I give the care` IS A `When I give the care`
+GIVETH A `Yes or no`
+`a court can award damages for the care given free` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `yes if` (`damages can be awarded for the care need` (`the baseline's standing for their place` `the injured person's place in the scheme`) (`the baseline's time for` `when I give the care`))
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `does not arise for you`
+
+§§ `For the provider of treatment, care or support`
+
+-- s 23(1): the Commission "may register specified persons, or persons of a specified class, to provide the treatment,
+-- care, support or services under the CISS that are identified under the regulations as treatment, care, support or
+-- services to be provided by a registered provider." s 19(2)(d): the Commission is not required to pay for something
+-- "required by the regulations to be provided by a registered provider" that was not. (6): "A registered provider must
+-- not, without reasonable excuse, contravene a condition of its registration. Penalty for this subsection: a fine of
+-- $10 000." (7): the Commission "may, in accordance with the regulations -- (a) vary, add to or cancel any conditions of
+-- a registration; or (b) revoke a registration."
+`s 23(6) -- the maximum fine for contravening a condition of registration` MEANS 10000
+
+`s 23(7) -- the Commission may vary the conditions of a registration, or revoke it` MEANS TRUE
+
+-- s 20(2): the section "applies to a fee payable for any of the following treatment or services provided to a participant
+-- -- (a) medical treatment; (b) dental treatment; (c) rehabilitation services; (d) attendant care services." (3): "also
+-- applies to a fee payable to a private hospital for any treatment provided to a participant". (4): "does not apply to a
+-- fee payable for treatment or services referred to in subsection (2) if -- (a) the treatment or services are provided
+-- ... at a public hospital ...; and (b) the fee is payable to the public hospital and not to the provider". (5): "The
+-- regulations may fix the maximum amount for which the Commission is liable in respect of any claim for a fee to which
+-- this section applies." The regulations are not deposited.
+DECLARE `Kind of service` IS ONE OF
+    `medical treatment`
+    `dental treatment`
+    `rehabilitation services`
+    `attendant care services`
+    `treatment at a private hospital, for a fee payable to the hospital`
+    `another kind of treatment, care or support`
+
+GIVEN `the kind of service I provide` IS A `Kind of service`
+      `I provide it at a public hospital, and the fee is payable to the hospital, not to me` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `s 20 -- the regulations may cap the fee` IF
+    CONSIDER `the kind of service I provide`
+    WHEN `medical treatment` THEN NOT `I provide it at a public hospital, and the fee is payable to the hospital, not to me`
+    WHEN `dental treatment` THEN NOT `I provide it at a public hospital, and the fee is payable to the hospital, not to me`
+    WHEN `rehabilitation services` THEN NOT `I provide it at a public hospital, and the fee is payable to the hospital, not to me`
+    WHEN `attendant care services` THEN NOT `I provide it at a public hospital, and the fee is payable to the hospital, not to me`
+    WHEN `treatment at a private hospital, for a fee payable to the hospital` THEN TRUE
+    WHEN `another kind of treatment, care or support` THEN FALSE
+
+§§§ `ss 19(2)(d), 23 -- registration`
+
+-- The baseline's s 19(2) rule, over an expense whose only s 19(2) fact is (d); the other fields are not read by that rule
+-- and get fixed placeholders.
+GIVEN `my role` IS A Role
+      `the regulations say my kind of service must come from a registered provider` IS A BOOLEAN
+      `I am a registered provider` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commission can refuse to pay for services because the provider is not registered` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `yes if` (`s 19(2) lets the Commission decline it` (`the expense from my answers` `something else, not approved by the Commission` FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE (`the regulations say my kind of service must come from a registered provider` AND (NOT `I am a registered provider`)) FALSE FALSE FALSE))
+
+GIVEN `my role` IS A Role
+      `I am a registered provider` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that can be fined for contravening a condition of registration` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN
+        IF `I am a registered provider`
+        THEN amount `s 23(6) -- the maximum fine for contravening a condition of registration`
+        ELSE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am a registered provider` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commission can change the conditions of registration, or revoke it` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN
+        IF `I am a registered provider`
+        THEN `yes if` `s 23(7) -- the Commission may vary the conditions of a registration, or revoke it`
+        ELSE `does not arise for you`
+
+§§§ `s 20 -- fees`
+
+GIVEN `my role` IS A Role
+      `the kind of service I provide` IS A `Kind of service`
+      `I provide it at a public hospital, and the fee is payable to the hospital, not to me` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the regulations can cap what the Commission pays on a fee` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN `does not arise for you`
+    WHEN `I act for, or care for, someone who was injured` THEN `does not arise for you`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN `yes if` (`s 20 -- the regulations may cap the fee` `the kind of service I provide` `I provide it at a public hospital, and the fee is payable to the hospital, not to me`)
+
+§§ `For everyone: the offences (ss 31, 32)`
+
+-- s 31(1) binds "a person" who provides false or misleading information under the Act, and s 32(2) "a person who
+-- obstructs or hinders" a Commission officer: every role meets them, so no role answers `does not arise for you`.
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the most that can be fined for giving the Commission false or misleading information` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN amount `the most that can be fined for false or misleading information`
+    WHEN `I act for, or care for, someone who was injured` THEN amount `the most that can be fined for false or misleading information`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN amount `the most that can be fined for false or misleading information`
+
+GIVEN `my role` IS A Role
+GIVETH AN `Amount`
+`the most that can be fined for obstructing a Commission officer` MEANS
+    CONSIDER `my role`
+    WHEN `I was injured in a motor vehicle accident or at work` THEN amount `the most that can be fined for obstruction`
+    WHEN `I act for, or care for, someone who was injured` THEN amount `the most that can be fined for obstruction`
+    WHEN `I provide treatment, care or support to people in the scheme` THEN amount `the most that can be fined for obstruction`

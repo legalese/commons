@@ -1,0 +1,618 @@
+IMPORT prelude
+IMPORT `mce-employee`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file mce-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Minimum Conditions of Employment Act 1993 (WA) -- the Q&A layer: the questions the employee and the employer ask, with the
+-- seat and the situation as parameters, for one deployment that serves both.
+--
+-- ROLES (the seat as a parameter). Every exported question takes `my role` first ("Which of these describes you"). A question
+-- about the other role answers `does not arise for you` without reading any other input, so the form never asks its inputs.
+--   - `I am an employee` -- the baseline's seat.
+--   - `I am an employer` -- new: s 5(1) binds "all employees and employers", and every minimum condition is a duty on the
+--     employer (to pay, to give leave, not to refuse it, not to require the hours, to inform and consult).
+-- The Western Australian Industrial Relations Commission is not a seat; its State Wage order and casual loading order appear
+-- as figures the person supplies.
+--
+-- SITUATIONS (the graffiti design D8). Within a role, a question that arises only in a situation takes that situation's fact
+-- straight after `my role`, and answers `does not arise for you` without reading anything else when the situation does not
+-- hold. The questions of one situation share one input, with the same name, type and @desc:
+--   - `the employer is a national system employer` (BOOLEAN; both roles): the Fair Work Act 2009 (Cth) s 26 excludes this Act
+--     for a national system employer and its employees (baseline finding 1), so TRUE gives `does not arise for you` for every
+--     minimum condition. The two "does this Act apply" questions take it as an ordinary input and answer no.
+--   - `the employment has ended` (BOOLEAN; both roles): s 26 pays out untaken leave "when the employee's employment ends", so
+--     FALSE gives `does not arise for you` for the pay-out questions. It comes third, after the national system input.
+--
+-- The rules are the baseline's (`mce-employee.l4`); this layer calls them and restates none. For the employee the answer is
+-- the baseline export's, wrapped in the answer type, wherever the employer is not a national system employer. For the employer
+-- the same rules are asked from the other side. No exported question takes a DEONTIC or EVENT input.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md.
+
+§ `Minimum Conditions of Employment Act 1993 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am an employee`
+    `I am an employer`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Hours` IS ONE OF
+    `does not arise for you`
+    `hours` HAS `how many` IS A NUMBER
+
+DECLARE `Number of days` IS ONE OF
+    `does not arise for you`
+    `days` HAS `how many` IS A NUMBER
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+-- The baseline's MyWork record, built from plain answers; the national system fact is the situation input.
+GIVEN `works for hire or reward` IS A BOOLEAN
+      `in substance the relationship is employment, not contracting` IS A BOOLEAN
+      `a police officer` IS A BOOLEAN
+      `the employer is a national system employer` IS A BOOLEAN
+GIVETH A MyWork
+`the work` MEANS MyWork WITH
+    `I work for someone for hire or reward` IS `works for hire or reward`
+    `in substance the relationship is employment, not contracting` IS `in substance the relationship is employment, not contracting`
+    `I am a police officer` IS `a police officer`
+    `my employer is a national system employer` IS `the employer is a national system employer`
+
+§§ `For the employee`
+
+§§§ `ss 3, 5, 6A -- does this Act apply to me`
+
+GIVEN `my role` IS A Role
+      `I work for someone for hire or reward` IS A BOOLEAN
+      `in substance the relationship is employment, not contracting` IS A BOOLEAN
+      `I am a police officer` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is an employee for the purposes of this Act` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN `yes if` (`the person is an employee for this Act` (`the work` `I work for someone for hire or reward` `in substance the relationship is employment, not contracting` `I am a police officer` FALSE))
+    OTHERWISE `does not arise for you`
+
+-- Arises either way, so the national system fact is an ordinary input here (the same name, type and
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `I work for someone for hire or reward` IS A BOOLEAN
+      `in substance the relationship is employment, not contracting` IS A BOOLEAN
+      `I am a police officer` IS A BOOLEAN
+GIVETH A `Yes or no`
+`this Act gives the employee its minimum conditions of employment` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN `yes if` (`this Act gives the minimum conditions` (`the work` `I work for someone for hire or reward` `in substance the relationship is employment, not contracting` `I am a police officer` `the employer is a national system employer`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the term is less favourable than a minimum condition` IS A BOOLEAN
+      `the term is a valid agreement to cash out annual leave under s 8` IS A BOOLEAN
+GIVETH A `Yes or no`
+`a term that gives less than a minimum condition binds the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the term binds the employee` `the term is less favourable than a minimum condition` `the term is a valid agreement to cash out annual leave under s 8`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 8, 9A -- cashing out leave, and maximum hours`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the year of service is complete` IS A BOOLEAN
+      `hours forgone under all agreements for that year` IS A NUMBER
+      `hours of annual leave earned in that year` IS A NUMBER
+      `the employee is paid at least what the leave would have paid` IS A BOOLEAN
+      `it is in writing signed by employer and employee` IS A BOOLEAN
+      `the job offer was conditional on agreeing` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the agreement to cash out annual leave is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the cash-out agreement is valid as asked` `the year of service is complete` `hours forgone under all agreements for that year` `hours of annual leave earned in that year` `the employee is paid at least what the leave would have paid` `it is in writing signed by employer and employee` `the job offer was conditional on agreeing`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `an award or agreement sets the ordinary hours` IS A BOOLEAN
+      `the ordinary hours it sets` IS A NUMBER
+GIVETH AN `Hours`
+`the ordinary weekly hours under the maximum-hours rule` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the ordinary weekly hours` `an award or agreement sets the ordinary hours` `the ordinary hours it sets`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `hours this week, counting authorised leave` IS A NUMBER
+      `the ordinary weekly hours` IS A NUMBER
+      `if the extra hours are reasonable under s 9B` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employee can be required or asked to work these hours this week` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee can be asked to work these hours` `hours this week, counting authorised leave` `the ordinary weekly hours` `if the extra hours are reasonable under s 9B`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 10-14 -- minimum rates of pay`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee's age` IS A NUMBER
+      `the employee is an apprentice` IS A BOOLEAN
+      `the State Wage adult rate` IS A NUMBER
+      `the State Wage apprentice rate` IS A NUMBER
+GIVETH AN `Amount`
+`the minimum weekly rate of pay` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE amount (`the minimum weekly rate` `the employee's age` `the employee is an apprentice` `the State Wage adult rate` `the State Wage apprentice rate`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the minimum weekly rate` IS A NUMBER
+      `the employee is casual` IS A BOOLEAN
+      `a higher casual loading set by order, if any` IS A NUMBER
+GIVETH AN `Amount`
+`the minimum hourly rate of pay` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE amount (`the minimum hourly rate` `the minimum weekly rate` `the employee is casual` `a higher casual loading set by order, if any`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 19-21 -- personal leave`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the hours ordinarily worked each week` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of paid personal leave earned each year` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of personal leave a year` `the employee is casual` `the hours ordinarily worked each week`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `I cannot work because of illness, injury or a family emergency` IS A BOOLEAN
+      `it is my own illness or injury caused by my serious and wilful misconduct or gross and wilful neglect at work` IS A BOOLEAN
+      `I have enough accrued personal leave` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the absence is paid as personal leave` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the personal leave is paid` `I cannot work because of illness, injury or a family emergency` `it is my own illness or injury caused by my serious and wilful misconduct or gross and wilful neglect at work` `I have enough accrued personal leave`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `it is a family or household member's illness, injury or emergency` IS A BOOLEAN
+      `I cannot take paid personal leave` IS A BOOLEAN
+GIVETH A `Number of days`
+`the days of unpaid personal leave for the occasion` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `days` (`the days of unpaid personal leave` `it is a family or household member's illness, injury or emergency` `I cannot take paid personal leave`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 23-26 -- paid annual leave`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the hours ordinarily worked each week` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of paid annual leave earned each year` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of annual leave a year` `the employee is casual` `the hours ordinarily worked each week`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the hours ordinarily worked each week` IS A NUMBER
+      `weeks of service, not counting unpaid leave` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of annual leave accrued so far` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of annual leave accrued` `the employee is casual` `the hours ordinarily worked each week` `weeks of service, not counting unpaid leave`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `employer and employee have agreed when the leave is taken` IS A BOOLEAN
+      `months since the employee became entitled to it` IS A NUMBER
+      `weeks of notice the employee gives` IS A NUMBER
+GIVETH A `Yes or no`
+`the employee can insist on taking annual leave when it suits` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee can insist on the annual leave` `employer and employee have agreed when the leave is taken` `months since the employee became entitled to it` `weeks of notice the employee gives`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee asked in writing to be paid in advance` IS A BOOLEAN
+GIVETH A `Yes or no`
+`annual leave must be paid for before it starts` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the leave must be paid before it starts` `the employee asked in writing to be paid in advance`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employment has ended` IS A BOOLEAN
+      `how it ended` IS A HowItEnded
+      `untaken hours from completed years` IS A NUMBER
+      `untaken hours from the part-year` IS A NUMBER
+      `untaken hours from years completed after the misconduct` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of untaken annual leave that must be paid out` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE IF NOT `the employment has ended`
+             THEN `does not arise for you`
+             ELSE `hours` (`the hours of annual leave that must be paid out` `how it ended` `untaken hours from completed years` `untaken hours from the part-year` `untaken hours from years completed after the misconduct`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 27, 30, 31, 39B, 39C -- bereavement leave, public holidays, family and domestic violence leave`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `who died` IS A WhoDied
+GIVETH A `Number of days`
+`the days of paid bereavement leave` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `days` (`the days of bereavement leave` `who died`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `if the request is reasonable` IS A BOOLEAN
+      `if the refusal is reasonable` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employee may refuse a request to work on a public holiday` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee may refuse to work the public holiday` `if the request is reasonable` `if the refusal is reasonable`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the employee would ordinarily work that day` IS A BOOLEAN
+      `the employee is on unpaid leave that day` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employee is paid for a public holiday taken off` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee is paid for the public holiday` `the employee is casual` `the employee would ordinarily work that day` `the employee is on unpaid leave that day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `I am experiencing family and domestic violence` IS A BOOLEAN
+      `I need to do something to deal with its impact` IS A BOOLEAN
+      `I cannot practically do it outside my ordinary hours` IS A BOOLEAN
+      `days already taken in this 12-month period` IS A NUMBER
+GIVETH A `Number of days`
+`the days of unpaid family and domestic violence leave that can be taken now` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `days` (`the days of family violence leave that can be taken` `I am experiencing family and domestic violence` `I need to do something to deal with its impact` `I cannot practically do it outside my ordinary hours` `days already taken in this 12-month period`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 40, 41, 43 -- redundancy`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual or an apprentice` IS A BOOLEAN
+      `the employer has decided no one will do the job` IS A BOOLEAN
+      `the employer has decided on a change with a significant effect on the employee` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employee is entitled to be told of the redundancy and to discuss it` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee is entitled to be told and consulted` `the employee is casual or an apprentice` `the employer has decided no one will do the job` `the employer has decided on a change with a significant effect on the employee`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual or an apprentice` IS A BOOLEAN
+      `the employee is a seasonal worker` IS A BOOLEAN
+      `the employee has been told they are or will be made redundant` IS A BOOLEAN
+GIVETH AN `Hours`
+`the hours of paid job interview leave that can be taken` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employee` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of job interview leave` `the employee is casual or an apprentice` `the employee is a seasonal worker` `the employee has been told they are or will be made redundant`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the employer`
+
+§§§ `ss 3, 5 -- does this Act bind me`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the person works for me for hire or reward` IS A BOOLEAN
+      `in substance the relationship is employment, not contracting` IS A BOOLEAN
+GIVETH A `Yes or no`
+`this Act binds the employer in employing the person` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN `yes if` (`this Act gives the minimum conditions` (`the work` `the person works for me for hire or reward` `in substance the relationship is employment, not contracting` FALSE `the employer is a national system employer`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the year of service is complete` IS A BOOLEAN
+      `hours forgone under all agreements for that year` IS A NUMBER
+      `hours of annual leave earned in that year` IS A NUMBER
+      `the employee is paid at least what the leave would have paid` IS A BOOLEAN
+      `it is in writing signed by employer and employee` IS A BOOLEAN
+      `the job offer was conditional on agreeing` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer's agreement with the employee to cash out annual leave is valid` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the cash-out agreement is valid as asked` `the year of service is complete` `hours forgone under all agreements for that year` `hours of annual leave earned in that year` `the employee is paid at least what the leave would have paid` `it is in writing signed by employer and employee` `the job offer was conditional on agreeing`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 9A, 10-14 -- hours and pay`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `hours this week, counting authorised leave` IS A NUMBER
+      `the ordinary weekly hours` IS A NUMBER
+      `if the extra hours are reasonable under s 9B` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer may require the employee to work these hours this week` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee can be asked to work these hours` `hours this week, counting authorised leave` `the ordinary weekly hours` `if the extra hours are reasonable under s 9B`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee's age` IS A NUMBER
+      `the employee is an apprentice` IS A BOOLEAN
+      `the State Wage adult rate` IS A NUMBER
+      `the State Wage apprentice rate` IS A NUMBER
+GIVETH AN `Amount`
+`the least the employer must pay the employee each week` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE amount (`the minimum weekly rate` `the employee's age` `the employee is an apprentice` `the State Wage adult rate` `the State Wage apprentice rate`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the minimum weekly rate` IS A NUMBER
+      `the employee is casual` IS A BOOLEAN
+      `a higher casual loading set by order, if any` IS A NUMBER
+GIVETH AN `Amount`
+`the least the employer must pay the employee for each hour` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE amount (`the minimum hourly rate` `the minimum weekly rate` `the employee is casual` `a higher casual loading set by order, if any`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 20, 23, 24, 26 -- personal and annual leave`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the hours ordinarily worked each week` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of paid personal leave the employer must give the employee each year` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of personal leave a year` `the employee is casual` `the hours ordinarily worked each week`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the hours ordinarily worked each week` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of paid annual leave the employer must give the employee each year` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of annual leave a year` `the employee is casual` `the hours ordinarily worked each week`)
+    OTHERWISE `does not arise for you`
+
+-- s 24(1): "the employer must not refuse the employee taking, at a time suitable to the employee," leave the employee became
+-- entitled to more than 12 months before. So the employer may refuse exactly when the employee cannot insist.
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `employer and employee have agreed when the leave is taken` IS A BOOLEAN
+      `months since the employee became entitled to it` IS A NUMBER
+      `weeks of notice the employee gives` IS A NUMBER
+GIVETH A `Yes or no`
+`the employer may refuse to let the employee take annual leave when they want` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (NOT (`the employee can insist on the annual leave` `employer and employee have agreed when the leave is taken` `months since the employee became entitled to it` `weeks of notice the employee gives`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employment has ended` IS A BOOLEAN
+      `how it ended` IS A HowItEnded
+      `untaken hours from completed years` IS A NUMBER
+      `untaken hours from the part-year` IS A NUMBER
+      `untaken hours from years completed after the misconduct` IS A NUMBER
+GIVETH AN `Hours`
+`the hours of untaken annual leave the employer must pay out to the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE IF NOT `the employment has ended`
+             THEN `does not arise for you`
+             ELSE `hours` (`the hours of annual leave that must be paid out` `how it ended` `untaken hours from completed years` `untaken hours from the part-year` `untaken hours from years completed after the misconduct`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 27, 30, 31, 39B, 39C -- bereavement leave, public holidays, family and domestic violence leave`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `who died` IS A WhoDied
+GIVETH A `Number of days`
+`the days of paid bereavement leave the employer must give the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `days` (`the days of bereavement leave` `who died`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `if the request is reasonable` IS A BOOLEAN
+      `if the refusal is reasonable` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employee may refuse the employer's request to work on a public holiday` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee may refuse to work the public holiday` `if the request is reasonable` `if the refusal is reasonable`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual` IS A BOOLEAN
+      `the employee would ordinarily work that day` IS A BOOLEAN
+      `the employee is on unpaid leave that day` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer must pay the employee for a public holiday taken off` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee is paid for the public holiday` `the employee is casual` `the employee would ordinarily work that day` `the employee is on unpaid leave that day`)
+    OTHERWISE `does not arise for you`
+
+-- s 39C: the conditions are the employee's; the employer may ask for evidence (s 39D, not encoded). Asked from the employer's
+-- side with the employee's facts.
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is experiencing family and domestic violence` IS A BOOLEAN
+      `the employee needs to do something to deal with its impact` IS A BOOLEAN
+      `the employee cannot practically do it outside ordinary hours` IS A BOOLEAN
+      `days already taken in this 12-month period` IS A NUMBER
+GIVETH A `Number of days`
+`the days of unpaid family and domestic violence leave the employer must allow` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `days` (`the days of family violence leave that can be taken` `the employee is experiencing family and domestic violence` `the employee needs to do something to deal with its impact` `the employee cannot practically do it outside ordinary hours` `days already taken in this 12-month period`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 40, 41, 43 -- redundancy`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual or an apprentice` IS A BOOLEAN
+      `the employer has decided no one will do the job` IS A BOOLEAN
+      `the employer has decided on a change with a significant effect on the employee` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the employer must tell the employee of the redundancy and discuss it` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the employee is entitled to be told and consulted` `the employee is casual or an apprentice` `the employer has decided no one will do the job` `the employer has decided on a change with a significant effect on the employee`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the employer is a national system employer` IS A BOOLEAN
+      `the employee is casual or an apprentice` IS A BOOLEAN
+      `the employee is a seasonal worker` IS A BOOLEAN
+      `the employee has been told they are or will be made redundant` IS A BOOLEAN
+GIVETH AN `Hours`
+`the hours of paid job interview leave the employer must give the employee` MEANS
+    CONSIDER `my role`
+    WHEN `I am an employer` THEN
+        IF `the employer is a national system employer`
+        THEN `does not arise for you`
+        ELSE `hours` (`the hours of job interview leave` `the employee is casual or an apprentice` `the employee is a seasonal worker` `the employee has been told they are or will be made redundant`)
+    OTHERWISE `does not arise for you`

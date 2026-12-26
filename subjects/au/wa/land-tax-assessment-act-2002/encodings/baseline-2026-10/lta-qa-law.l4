@@ -1,0 +1,631 @@
+IMPORT prelude
+IMPORT `lta-landtax`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file lta-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Land Tax Assessment Act 2002 (WA), with the Land Tax Act 2002 s 5 Table 11 -- the questions people ask, with the
+-- seat and the situation as parameters (the Q&A layer).
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every question takes `my role`
+-- first ("Which of these describes you"); a question about another role answers `does not arise for you` without
+-- reading any other input. The rules are the baseline's (lta-landtax.l4): this layer builds the baseline's records
+-- from plain answers and calls its functions. The rules the baseline does not have, for the two new roles (ss 9, 43,
+-- 45), are added here as helpers. As in the baseline, a day is the number YYYYMMDD and a financial year is named by the
+-- calendar year in which it ends (2029/30 is 2030).
+--
+-- ROLES. The owner of the land or home (the baseline's seat); the person who holds land for someone else, as agent,
+-- trustee, or executor or administrator of a dead owner's estate (s 9 makes them liable as if owner, within limits;
+-- s 23 gives the estate its exemption); and the person who rents or occupies land someone else owns (s 43 makes them
+-- answer the Commissioner; s 45 says a lease cannot shift the tax as against the Commissioner). The Commissioner, the
+-- Minister and the Valuer-General are never a seat.
+--
+-- SITUATIONS (design D8 of the Graffiti Vandalism Act layer). Within a role, a question that arises only in a
+-- situation takes that situation's fact straight after `my role`, and when it does not hold answers `does not arise
+-- for you` without reading anything else. The situations, each a BOOLEAN that gives `does not arise for you` when
+-- FALSE: for the owner, the land owned jointly (ss 7(4), 12(3)); a new home being built (ss 24, 24A); two homes owned
+-- at the taxing date while moving (s 27); being in full-time care at the taxing date (s 26B); a disabled person living
+-- there (s 26A); an assessment notice given (ss 6, 9A, and the holder's s 9(2)); an exemption or concession refused or
+-- revoked (s 20(4), (5)); an event that may affect an exemption (s 20A). For the holder, the owner having died with me
+-- as executor or administrator (s 23), and my having paid tax for the owner (s 9(3)). For the occupier, a lease that
+-- puts the tax on me (s 45), and a request from the Commissioner (s 43). The calendar, liability, s 21, taxable value
+-- and rate questions arise for every owner and take none.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `Land Tax Assessment Act 2002 (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I own the land, or the home I live in`
+    `I hold land for someone else, as their agent, a trustee, or an executor or administrator`
+    `I rent or occupy land that someone else owns`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Day answer` IS ONE OF
+    `does not arise for you`
+    `the day` HAS `as YYYYMMDD` IS A NUMBER
+
+DECLARE `Year answer` IS ONE OF
+    `does not arise for you`
+    `the financial year ending 30 June` HAS `of the year` IS A NUMBER
+
+DECLARE `Days` IS ONE OF
+    `does not arise for you`
+    `days` HAS `number of days` IS A NUMBER
+
+DECLARE `Percentage` IS ONE OF
+    `does not arise for you`
+    `per cent` HAS `percentage` IS A NUMBER
+
+DECLARE `Exemption answer` IS ONE OF
+    `does not arise for you`
+    `the home is` HAS `how far exempt` IS AN `Exemption`
+
+§§ `Building the baseline's inputs, and the rules for the new roles`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+GIVEN `owner` IS A BOOLEAN
+      `sale` IS A BOOLEAN
+      `seller` IS A BOOLEAN
+      `buyer` IS A BOOLEAN
+      `possession` IS A BOOLEAN
+GIVETH A `My position at the taxing date`
+`the position built from` MEANS
+    `My position at the taxing date` WITH
+        `I was the owner` IS `owner`
+        `there was an agreement for the sale of the land` IS `sale`
+        `I was the seller under the agreement` IS `seller`
+        `I was the buyer under the agreement` IS `buyer`
+        `the buyer had obtained possession` IS `possession`
+
+GIVEN `residence` IS A BOOLEAN
+      `hotel` IS A BOOLEAN
+      `trust` IS A BOOLEAN
+      `owners` IS A `Who owns it`
+      `lives there` IS A BOOLEAN
+      `guarantors only` IS A BOOLEAN
+      `share` IS A NUMBER
+GIVETH A `My home at the taxing date`
+`the home built from` MEANS
+    `My home at the taxing date` WITH
+        `has a building occupied or fit and intended to be occupied as a residence` IS `residence`
+        `the building is a hotel, motel, hostel, lodging or boarding house or ordinarily holiday accommodation` IS `hotel`
+        `is held in trust` IS `trust`
+        `owned by` IS `owners`
+        `an owner uses it as their primary residence` IS `lives there`
+        `every owner who does not live there is an owner only as a guarantor a lender required` IS `guarantors only`
+        `percentage owned by the owners who live there` IS `share`
+
+GIVEN `trust` IS A BOOLEAN
+      `owned from` IS A NUMBER
+      `commenced` IS A NUMBER
+      `completed` IS A NUMBER
+      `first occupant` IS A BOOLEAN
+      `lives there` IS A BOOLEAN
+      `income` IS A BOOLEAN
+      `another exempt` IS A BOOLEAN
+GIVETH A `My new home being built`
+`the build built from` MEANS
+    `My new home being built` WITH
+        `is held in trust` IS `trust`
+        `day I became owner of the land` IS `owned from`
+        `commencement day` IS `commenced`
+        `completion day` IS `completed`
+        `I am the first occupant` IS `first occupant`
+        `I use it as my primary residence in the year it is completed` IS `lives there`
+        `income was derived from the property before I first occupied it` IS `income`
+        `another home of mine is exempt as my primary residence for the year` IS `another exempt`
+
+GIVEN `exempt home` IS A BOOLEAN
+      `would have been` IS A BOOLEAN
+      `second acquired` IS A BOOLEAN
+      `lived in other` IS A BOOLEAN
+      `sold first` IS A BOOLEAN
+      `income` IS A BOOLEAN
+GIVETH A `My two homes`
+`the two homes built from` MEANS
+    `My two homes` WITH
+        `I owned both at the taxing date` IS TRUE
+        `the home I lived in at the taxing date is exempt for the year` IS `exempt home`
+        `the other home would have been exempt had I lived there instead` IS `would have been`
+        `I acquired the second home in the previous financial year` IS `second acquired`
+        `I lived in the other home before the previous one in that year or after it in the assessment year` IS `lived in other`
+        `I sold and handed over the home I acquired first during the assessment year` IS `sold first`
+        `income was derived from the home not lived in while I owned both` IS `income`
+
+GIVEN `trust` IS A BOOLEAN
+      `owned so` IS A BOOLEAN
+      `before care` IS A BOOLEAN
+      `income` IS A BOOLEAN
+      `another exempt` IS A BOOLEAN
+GIVETH A `My home while I am in care`
+`the care home built from` MEANS
+    `My home while I am in care` WITH
+        `is held in trust` IS `trust`
+        `owned at the taxing date by me alone, with my spouse or partner, or with guarantors only` IS `owned so`
+        `I am in full-time care at the taxing date` IS TRUE
+        `just before my care began I so owned it and lived in it as my primary residence` IS `before care`
+        `income was derived from it in the relevant period` IS `income`
+        `another property of mine is exempt as my primary residence` IS `another exempt`
+
+GIVEN `year of death` IS A NUMBER
+      `gave exemption` IS A BOOLEAN
+      `executor owns` IS A BOOLEAN
+      `income` IS A BOOLEAN
+GIVETH A `My home after my death`
+`the estate home built from` MEANS
+    `My home after my death` WITH
+        `the financial year of my death` IS `year of death`
+        `my ownership and use gave or would have given a s 21 or s 26B exemption that year` IS `gave exemption`
+        `my executor owns it at midnight on 30 June of the year of death` IS `executor owns`
+        `my estate derives rent or income from it before the end of the assessment year` IS `income`
+
+-- s 9(1): "An agent of an owner of taxable land, or a trustee in whom the legal estate of taxable land is vested ... is
+-- liable for the taxes payable on the land as if the agent or trustee were the beneficial owner of the land." (2): "However,
+-- the agent or trustee is not personally liable for the taxes to any greater extent than to the amount of any funds or
+-- securities for money of the principal or beneficiary, that the agent or trustee holds, or of which the agent or trustee has
+-- the controlling power, after receiving an assessment notice for the taxes." An executor or administrator holds the legal
+-- estate as trustee of the estate (INFERENCE).
+GIVEN `the taxes on the land` IS A NUMBER
+      `the funds held` IS A NUMBER
+GIVETH A NUMBER
+`s 9(2) -- the most the agent or trustee is personally liable for` MEANS
+    `the lesser of` `the taxes on the land` `the funds held`
+
+§§ `For the owner of the land or home`
+
+§§§ `ss 7, 8 -- when the tax is fixed, and whether I am the one liable`
+
+GIVEN `my role` IS A Role
+      `the day` IS A NUMBER
+GIVETH A `Year answer`
+`which financial year the day is in` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `the financial year ending 30 June` (`the financial year the day falls in` `the day`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the assessment year` IS A NUMBER
+GIVETH A `Day answer`
+`the day on which the land tax is fixed` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `the day` (`the day at midnight on which the land tax is fixed` `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I was the owner at the taxing date` IS A BOOLEAN
+      `the land was under an agreement for sale at the taxing date` IS A BOOLEAN
+      `I was the seller under that agreement` IS A BOOLEAN
+      `I was the buyer under that agreement` IS A BOOLEAN
+      `the buyer had possession by the taxing date` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person is the one liable for the land tax` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `yes if` (`the person is liable for the land tax on the land` (`the position built from` `I was the owner at the taxing date` `the land was under an agreement for sale at the taxing date` `I was the seller under that agreement` `I was the buyer under that agreement` `the buyer had possession by the taxing date`))
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 7(4), 12(3) -- land I own jointly (situation: joint ownership)`
+
+-- The baseline's s 7(4) question takes joint ownership as its one input; here it is the situation, so within it the
+-- answer is the baseline's with that input TRUE.
+GIVEN `my role` IS A Role
+      `I own the land jointly or in common with others` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the person can be made to pay all the tax on the joint land` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I own the land jointly or in common with others` THEN `does not arise for you`
+        ELSE `yes if` (`the person can be made to pay all the land tax on jointly owned land` TRUE)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I own the land jointly or in common with others` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the joint land is assessed with the land owned alone` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I own the land jointly or in common with others` THEN `does not arise for you`
+        ELSE `yes if` `the joint land is assessed with the person's own land`
+    OTHERWISE `does not arise for you`
+
+§§§ `s 21 and the Glossary -- is my home exempt as my primary residence`
+
+-- The baseline rule reads only the building facts; the ownership fields get fixed placeholders it never reads.
+GIVEN `my role` IS A Role
+      `there is a building on it occupied, or fit and intended to be occupied, as a residence` IS A BOOLEAN
+      `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lot is private residential property` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `yes if` (`the land is private residential property` (`the home built from` `there is a building on it occupied, or fit and intended to be occupied, as a residence` `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` FALSE `one individual` FALSE FALSE 0))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `there is a building on it occupied, or fit and intended to be occupied, as a residence` IS A BOOLEAN
+      `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` IS A BOOLEAN
+      `the home is held in trust` IS A BOOLEAN
+      `who owns the home` IS A `Who owns it`
+      `an owner lives there as their primary residence` IS A BOOLEAN
+      `every owner who does not live there is on the title only as a guarantor for a lender` IS A BOOLEAN
+      `the share owned by the owners who live there, in per cent` IS A NUMBER
+GIVETH AN `Exemption answer`
+`how far the home is exempt as the primary residence` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `the home is` (`the home is exempt as the primary residence` (`the home built from` `there is a building on it occupied, or fit and intended to be occupied, as a residence` `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` `the home is held in trust` `who owns the home` `an owner lives there as their primary residence` `every owner who does not live there is on the title only as a guarantor for a lender` `the share owned by the owners who live there, in per cent`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `there is a building on it occupied, or fit and intended to be occupied, as a residence` IS A BOOLEAN
+      `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` IS A BOOLEAN
+      `the home is held in trust` IS A BOOLEAN
+      `who owns the home` IS A `Who owns it`
+      `an owner lives there as their primary residence` IS A BOOLEAN
+      `every owner who does not live there is on the title only as a guarantor for a lender` IS A BOOLEAN
+      `the share owned by the owners who live there, in per cent` IS A NUMBER
+GIVETH A `Percentage`
+`the share of the home that is exempt` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `per cent` (`the percentage of the home that is exempt` (`the home built from` `there is a building on it occupied, or fit and intended to be occupied, as a residence` `the building is a hotel, motel, hostel, lodging or boarding house, or holiday accommodation` `the home is held in trust` `who owns the home` `an owner lives there as their primary residence` `every owner who does not live there is on the title only as a guarantor for a lender` `the share owned by the owners who live there, in per cent`))
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 24, 24A -- building a new home (situation: a new home being built)`
+
+GIVEN `my role` IS A Role
+      `I am building, or have built, a new home on the land` IS A BOOLEAN
+      `the land is held in trust` IS A BOOLEAN
+      `the day I became owner of the land` IS A NUMBER
+      `the commencement day` IS A NUMBER
+      `the completion day` IS A NUMBER
+      `I am its first occupant` IS A BOOLEAN
+      `I live in it as my primary residence in the year it is completed` IS A BOOLEAN
+      `income was derived from it before I first lived there` IS A BOOLEAN
+      `another home of mine is exempt as my primary residence for the year` IS A BOOLEAN
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`the land is exempt this year under the one year building exemption` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I am building, or have built, a new home on the land` THEN `does not arise for you`
+        ELSE `yes if` (`the land is exempt under the one year building exemption` (`the build built from` `the land is held in trust` `the day I became owner of the land` `the commencement day` `the completion day` `I am its first occupant` `I live in it as my primary residence in the year it is completed` `income was derived from it before I first lived there` `another home of mine is exempt as my primary residence for the year`) `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am building, or have built, a new home on the land` IS A BOOLEAN
+      `the land is held in trust` IS A BOOLEAN
+      `the day I became owner of the land` IS A NUMBER
+      `the commencement day` IS A NUMBER
+      `the completion day` IS A NUMBER
+      `I am its first occupant` IS A BOOLEAN
+      `I live in it as my primary residence in the year it is completed` IS A BOOLEAN
+      `income was derived from it before I first lived there` IS A BOOLEAN
+      `another home of mine is exempt as my primary residence for the year` IS A BOOLEAN
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`the land is exempt this year under the two year building exemption` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I am building, or have built, a new home on the land` THEN `does not arise for you`
+        ELSE `yes if` (`the land is exempt under the two year building exemption` (`the build built from` `the land is held in trust` `the day I became owner of the land` `the commencement day` `the completion day` `I am its first occupant` `I live in it as my primary residence in the year it is completed` `income was derived from it before I first lived there` `another home of mine is exempt as my primary residence for the year`) `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I am building, or have built, a new home on the land` IS A BOOLEAN
+      `the land is held in trust` IS A BOOLEAN
+      `the day I became owner of the land` IS A NUMBER
+      `the commencement day` IS A NUMBER
+      `the completion day` IS A NUMBER
+      `I am its first occupant` IS A BOOLEAN
+      `I live in it as my primary residence in the year it is completed` IS A BOOLEAN
+      `income was derived from it before I first lived there` IS A BOOLEAN
+      `another home of mine is exempt as my primary residence for the year` IS A BOOLEAN
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`the land is exempt this year while the home is built` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I am building, or have built, a new home on the land` THEN `does not arise for you`
+        ELSE `yes if` (`the land is exempt while the new home is built` (`the build built from` `the land is held in trust` `the day I became owner of the land` `the commencement day` `the completion day` `I am its first occupant` `I live in it as my primary residence in the year it is completed` `income was derived from it before I first lived there` `another home of mine is exempt as my primary residence for the year`) `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 27 -- moving between 2 homes (situation: two homes owned at the taxing date)`
+
+-- The situation is the baseline's first condition, "I owned both at the taxing date", so within it that field is TRUE.
+GIVEN `my role` IS A Role
+      `I owned two homes at the taxing date, and am moving from one to the other` IS A BOOLEAN
+      `the home I lived in at the taxing date is exempt for the year` IS A BOOLEAN
+      `the other home would have been exempt had I lived there instead` IS A BOOLEAN
+      `I acquired the second of them in the previous financial year` IS A BOOLEAN
+      `I lived in the other home before the first in that year, or after it in the assessment year` IS A BOOLEAN
+      `I sold and handed over the home I acquired first during the assessment year` IS A BOOLEAN
+      `income was derived from the home not lived in while I owned both` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the other home is exempt while the owner moves house` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I owned two homes at the taxing date, and am moving from one to the other` THEN `does not arise for you`
+        ELSE `yes if` (`the other home is exempt while the owner moves` (`the two homes built from` `the home I lived in at the taxing date is exempt for the year` `the other home would have been exempt had I lived there instead` `I acquired the second of them in the previous financial year` `I lived in the other home before the first in that year, or after it in the assessment year` `I sold and handed over the home I acquired first during the assessment year` `income was derived from the home not lived in while I owned both`))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I owned two homes at the taxing date, and am moving from one to the other` IS A BOOLEAN
+      `I rely on the moving exemption` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commissioner must be told when the first home is handed over as covered` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I owned two homes at the taxing date, and am moving from one to the other` THEN `does not arise for you`
+        ELSE `yes if` (`the Commissioner must be told when the first home is handed over` `I rely on the moving exemption`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 26B, 26A -- care, and a disabled relative at home (situations: in care; a disabled person living there)`
+
+-- The situation is the baseline's "in full-time care at the taxing date", so within it that field is TRUE.
+GIVEN `my role` IS A Role
+      `I was in full-time care at the taxing date` IS A BOOLEAN
+      `the home is held in trust` IS A BOOLEAN
+      `I owned it then alone, with my spouse or partner, or with guarantors only` IS A BOOLEAN
+      `just before my care began I so owned it and lived in it` IS A BOOLEAN
+      `income was derived from it in the relevant period` IS A BOOLEAN
+      `another property of mine is exempt as my primary residence` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the home is exempt while the owner is in full-time care` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I was in full-time care at the taxing date` THEN `does not arise for you`
+        ELSE `yes if` (`the home is exempt while the owner is in care` (`the care home built from` `the home is held in trust` `I owned it then alone, with my spouse or partner, or with guarantors only` `just before my care began I so owned it and lived in it` `income was derived from it in the relevant period` `another property of mine is exempt as my primary residence`))
+    OTHERWISE `does not arise for you`
+
+-- The situation is the baseline's first input, so within it that input is TRUE.
+GIVEN `my role` IS A Role
+      `a disabled person lives on the land as their primary residence` IS A BOOLEAN
+      `an owner is the disabled person's parent, grandparent, brother, sister or child` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the home is exempt because a disabled relative lives in it` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `a disabled person lives on the land as their primary residence` THEN `does not arise for you`
+        ELSE `yes if` (`the home is exempt because a disabled relative lives there` TRUE `an owner is the disabled person's parent, grandparent, brother, sister or child`)
+    OTHERWISE `does not arise for you`
+
+§§§ `s 23 -- the year after I die`
+
+-- Asked by an owner planning ahead, so it takes no situation input; the executor's own question is below.
+GIVEN `my role` IS A Role
+      `the financial year of my death` IS A NUMBER
+      `my ownership and use gave or would have given a s 21 or s 26B exemption that year` IS A BOOLEAN
+      `my executor owns it at midnight on 30 June of that year` IS A BOOLEAN
+      `my estate derives rent or income from it before the end of the assessment year` IS A BOOLEAN
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`the home will still be exempt for the estate after the owner dies` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `yes if` (`the home is exempt for the estate after the owner's death` (`the estate home built from` `the financial year of my death` `my ownership and use gave or would have given a s 21 or s 26B exemption that year` `my executor owns it at midnight on 30 June of that year` `my estate derives rent or income from it before the end of the assessment year`) `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+§§§ `Glossary clause 6; Land Tax Act 2002 s 5 Table 11; ss 10, 11, 40 -- how much I pay`
+
+GIVEN `my role` IS A Role
+      `the unimproved value` IS A NUMBER
+      `last year's taxable value` IS A NUMBER
+      `the prescribed percentage` IS A NUMBER
+      `the lot was created by a subdivision last year` IS A BOOLEAN
+GIVETH AN `Amount`
+`the land's taxable value` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN amount (`the taxable value of the land` `the unimproved value` `last year's taxable value` `the prescribed percentage` `the lot was created by a subdivision last year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`Table 11 sets the rate for this year as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN `yes if` (`Table 11 sets the rate for the year` `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the taxable value` IS A NUMBER
+GIVETH AN `Amount`
+`the land tax charged on the taxable value` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN amount (`the land tax charged on the value` `the taxable value`)
+    OTHERWISE `does not arise for you`
+
+-- The lots are the baseline's own record list (each lot's taxable value and the percentage exempt): one assessment is
+-- a list of lots, which no fixed set of plain inputs can hold.
+GIVEN `my role` IS A Role
+      `my lots` IS A LIST OF `Lot`
+      `I am a war widow or widower, or a veteran's widowed mother on the pension` IS A BOOLEAN
+GIVETH AN `Amount`
+`the land tax payable on the land` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN amount (`the land tax payable` `my lots` `I am a war widow or widower, or a veteran's widowed mother on the pension`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 6, 9A -- my assessment notice (situation: a notice given)`
+
+GIVEN `my role` IS A Role
+      `I have been given a land tax assessment notice` IS A BOOLEAN
+      `it is an original assessment` IS A BOOLEAN
+GIVETH A `Days`
+`the day after the notice on which the land tax is due as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I have been given a land tax assessment notice` THEN `does not arise for you`
+        ELSE days (`the day after the notice on which the land tax is due` `it is an original assessment`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have been given a land tax assessment notice` IS A BOOLEAN
+      `the notice gives a due date` IS A BOOLEAN
+      `days from the notice to the due date it gives` IS A NUMBER
+GIVETH A `Days`
+`the days within which an error in the notice must be reported as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I have been given a land tax assessment notice` THEN `does not arise for you`
+        ELSE days (`the days within which an error in the notice must be reported as asked` `the notice gives a due date` `days from the notice to the due date it gives`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have been given a land tax assessment notice` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that may be fined for not reporting an error` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `I have been given a land tax assessment notice` THEN `does not arise for you`
+        ELSE amount `the most that can be fined for not reporting an error`
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 20, 20A -- a refused exemption, and events affecting it (situations: refusal; an event)`
+
+GIVEN `my role` IS A Role
+      `the Commissioner has refused or revoked an exemption or concession for my land` IS A BOOLEAN
+GIVETH A `Days`
+`the days within which an appeal may be made to the Minister as asked` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `the Commissioner has refused or revoked an exemption or concession for my land` THEN `does not arise for you`
+        ELSE days `the days within which an appeal may be made to the Minister as asked`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Commissioner has refused or revoked an exemption or concession for my land` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land tax must still be paid while the appeal to the Minister is made` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `the Commissioner has refused or revoked an exemption or concession for my land` THEN `does not arise for you`
+        ELSE `yes if` `the land tax must still be paid while an appeal is pending`
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `an event has happened that may affect my land's exemption or concession` IS A BOOLEAN
+      `the day of the event` IS A NUMBER
+GIVETH A `Day answer`
+`the day by which an event affecting the exemption must be reported` MEANS
+    CONSIDER `my role`
+    WHEN `I own the land, or the home I live in` THEN
+        IF NOT `an event has happened that may affect my land's exemption or concession` THEN `does not arise for you`
+        ELSE `the day` (`the latest day by which an event affecting the exemption must be reported` `the day of the event`)
+    OTHERWISE `does not arise for you`
+
+§§ `For the person who holds land for someone else: agent, trustee, executor or administrator (ss 9, 23)`
+
+-- The executor's s 23 question is the baseline's s 23 rule, asked of the dead owner's home in the executor's hands.
+GIVEN `my role` IS A Role
+      `the owner has died, and I am the executor or administrator of their estate` IS A BOOLEAN
+      `the financial year of their death` IS A NUMBER
+      `their ownership and use gave or would have given a s 21 or s 26B exemption that year` IS A BOOLEAN
+      `I owned it as executor at midnight on 30 June of that year` IS A BOOLEAN
+      `the estate derives rent or income from it before the end of the assessment year` IS A BOOLEAN
+      `the assessment year` IS A NUMBER
+GIVETH A `Yes or no`
+`the dead owner's home is still exempt in the representative's hands` MEANS
+    CONSIDER `my role`
+    WHEN `I hold land for someone else, as their agent, a trustee, or an executor or administrator` THEN
+        IF NOT `the owner has died, and I am the executor or administrator of their estate` THEN `does not arise for you`
+        ELSE `yes if` (`the home is exempt for the estate after the owner's death` (`the estate home built from` `the financial year of their death` `their ownership and use gave or would have given a s 21 or s 26B exemption that year` `I owned it as executor at midnight on 30 June of that year` `the estate derives rent or income from it before the end of the assessment year`) `the assessment year`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `I have been given a land tax assessment notice` IS A BOOLEAN
+      `the land tax and other amounts payable on the land` IS A NUMBER
+      `the funds of the owner or beneficiary I hold or control after the notice` IS A NUMBER
+GIVETH AN `Amount`
+`up to how much of the land tax the person is personally liable for` MEANS
+    CONSIDER `my role`
+    WHEN `I hold land for someone else, as their agent, a trustee, or an executor or administrator` THEN
+        IF NOT `I have been given a land tax assessment notice` THEN `does not arise for you`
+        ELSE amount (`s 9(2) -- the most the agent or trustee is personally liable for` `the land tax and other amounts payable on the land` `the funds of the owner or beneficiary I hold or control after the notice`)
+    OTHERWISE `does not arise for you`
+
+-- s 9(3): "If an agent or trustee is required to pay, and has paid, an amount of taxes on behalf of the principal or the
+-- beneficiary, the agent or trustee is entitled -- (a) to recover an equal amount from the principal or beneficiary; or
+-- (b) to retain an equal amount from any money that the agent or trustee receives in that capacity".
+GIVEN `my role` IS A Role
+      `I have paid land tax I was required to pay for the owner or beneficiary` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land tax paid for the owner may be recovered` MEANS
+    CONSIDER `my role`
+    WHEN `I hold land for someone else, as their agent, a trustee, or an executor or administrator` THEN
+        IF NOT `I have paid land tax I was required to pay for the owner or beneficiary` THEN `does not arise for you`
+        ELSE yes
+    OTHERWISE `does not arise for you`
+
+-- s 9(4): "The agent or trustee is answerable for the doing of anything under a land tax Act that would be required to
+-- be done by the owner." (5): "... subject to the same penalties or liability for any neglect, refusal, or default ... as
+-- the principal or beneficiary would be." The answer is fixed for the role.
+GIVEN `my role` IS A Role
+GIVETH A `Yes or no`
+`the person must do what the owner must do` MEANS
+    CONSIDER `my role`
+    WHEN `I hold land for someone else, as their agent, a trustee, or an executor or administrator` THEN yes
+    OTHERWISE `does not arise for you`
+
+§§ `For the person who rents or occupies land someone else owns (ss 43, 45)`
+
+-- s 45(1): "A contract, agreement or understanding that has or purports to have or might have the effect of ... in any
+-- way affecting the incidence of an assessment or land tax ... is wholly void and inoperative as against the
+-- Commissioner". (3): "Except as provided in subsection (1), that subsection does not prejudice the validity of the
+-- contract". So a lease term that puts the land tax on the tenant cannot make the tenant liable to the Commissioner,
+-- but still binds the tenant and the owner between themselves. Both answers are fixed within the situation.
+GIVEN `my role` IS A Role
+      `my lease or agreement says I am to pay the land tax, or pay it back to the owner` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the lease can make the person liable to the Commissioner for the land tax` MEANS
+    CONSIDER `my role`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF NOT `my lease or agreement says I am to pay the land tax, or pay it back to the owner` THEN `does not arise for you`
+        ELSE no
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my lease or agreement says I am to pay the land tax, or pay it back to the owner` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the land tax term binds the lessee and the owner` MEANS
+    CONSIDER `my role`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF NOT `my lease or agreement says I am to pay the land tax, or pay it back to the owner` THEN `does not arise for you`
+        ELSE yes
+    OTHERWISE `does not arise for you`
+
+-- s 43(1): the Commissioner or an investigator "may request an occupier of land or a person in possession of land to --
+-- (a) disclose the name of the owner of the land or of the person entitled to receive the rents and profits of the land;
+-- and (b) give any other information in the possession or control of the occupier or person that is required for the
+-- purposes of a land tax Act." (2): "A person who does not comply with a request commits an offence. Penalty: $5 000."
+GIVEN `my role` IS A Role
+      `the Commissioner or an investigator has asked me for information about the land` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the Commissioner must be answered about the land` MEANS
+    CONSIDER `my role`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF NOT `the Commissioner or an investigator has asked me for information about the land` THEN `does not arise for you`
+        ELSE yes
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `the Commissioner or an investigator has asked me for information about the land` IS A BOOLEAN
+GIVETH AN `Amount`
+`the most that may be fined for not answering the Commissioner` MEANS
+    CONSIDER `my role`
+    WHEN `I rent or occupy land that someone else owns` THEN
+        IF NOT `the Commissioner or an investigator has asked me for information about the land` THEN `does not arise for you`
+        ELSE amount 5000
+    OTHERWISE `does not arise for you`

@@ -1,5 +1,16 @@
 # Health Services Act 2016 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `hsa-charges.l4` | `hsa-charges-law.l4` | 22 |
+| `hsa-qa.l4` | `hsa-qa-law.l4` | 29 |
+
+- **The 51 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 343 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
 No REFUSE. Checked with the stable `l4` of VS Code extension 1.6.98.
 No pipeline, no coverage table, no independent test pass, no human gate. Not for public use as advice.
@@ -128,3 +139,7 @@ Every helper over an enumeration (`my class is an out-patient class`, `my class 
 - The site's form engine (`interact-engine.ts`), run against a local jl4-service with 100 random completions per question in each role-and-situation state, found no issue after the fix (1069 before): the family member keeps 2 questions and is asked 5 inputs, the payer 4 and 6, the holder 2 and 4; for the patient an out-patient class drops the per-day and whole-stay charges, and every other class but cl 6A drops the out-patient service and medicine charges.
 - A parameter script (`check_params.py`, session scratchpad) listed all 29 exports. It found `my role` first everywhere, every shared input identical in type and `@desc`, each situation read in the first check after the role, and no DEONTIC or EVENT input. After the fix a second script (`check.py`, session scratchpad) also found no two exports, here or in the baseline, whose names share their first 60 sanitised characters, and no question with more than 1,024 combinations of yes/no and choice inputs.
 - Negative controls on a scratch copy each failed: an ASSUMEd attendance for the per-day charge; a wrong total for k090 as a private patient; an ASSUMEd payment for the s 53B question when a payment is received.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `hsa-cases-charges.l4` 69 of 69, `hsa-qa-cases.l4` 274 of 274: **343 of 343 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

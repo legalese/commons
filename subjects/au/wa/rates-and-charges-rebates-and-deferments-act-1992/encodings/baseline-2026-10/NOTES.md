@@ -1,5 +1,16 @@
 # Rates and Charges (Rebates and Deferments) Act 1992 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `rcrd-qa.l4` | `rcrd-qa-law.l4` | 37 |
+| `rcrd-rebates.l4` | `rcrd-rebates-law.l4` | 27 |
+
+- **The 64 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 307 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual the law is applied to. It follows the design defaults ruled on 2026-10-18. It uses no REFUSE. It was checked with the stable `l4` from VS Code extension 1.6.98.
@@ -25,6 +36,8 @@ Conventions: a rating year runs 1 July to 30 June and is named by the calendar y
 - The charges used in the cases (council rates of $1,800, a levy of $90, a water supply charge of $250) are **illustrative**.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `rcrd-cases-rebates.l4` 43 of 43, `rcrd-qa-cases.l4` 264 of 264: **307 of 307 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 One case file: **43 assertions satisfied**, 0 errors, 0 warnings (re-run 2026-10-21 after encoding the recovered s 40(5)–(7) equations), with the stable `l4` (VS Code extension 1.6.98). `l4 run rcrd-rebates.l4` reports "Checking succeeded" with no diagnostics.
 
