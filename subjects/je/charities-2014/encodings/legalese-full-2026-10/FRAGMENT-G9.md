@@ -8,7 +8,7 @@ Every statement below was checked against the modules and the check script's out
 
 | file | what it holds |
 | --- | --- |
-| `g9-interpretation.l4` | the eighteen fork enumerations (F9.13 uses `Unit of a term of imprisonment` from `domain.l4`), the record `Interpretation of Schedules 1 and 2` (one field per fork, each `TYPICALLY` the favoured reading), `the favoured interpretation` and twenty named variants |
+| `g9-interpretation.l4` | the eighteen fork enumerations (F9.13 uses `Unit of a term of imprisonment` from `domain.l4`), the record `Interpretation of Schedules 1 and 2` (one field per fork; reading A of each is the favoured reading), `the favoured interpretation` and twenty named variants |
 | `g9-common.l4` | what the two Schedules share: the counting of every period under each reading (one public decision per period, delegating by `CONSIDER` to one function per reading), the periods of service, and the Dormant Bank Accounts words by vintage. No Schedule's figure is in it |
 | `g9-sched1-commissioner.l4` | Schedule 1 paragraphs 1 to 4 |
 | `g9-sched2-tribunal.l4` | Schedule 2 paragraphs 1 to 4 |
@@ -162,7 +162,7 @@ Inert provisions are definitions of the form `` `Sch 1 para 1(4) the terms of th
 
 ## 2. Fork register
 
-One record carries every fork: `Interpretation of Schedules 1 and 2` (in `g9-interpretation.l4`), nineteen fields, one per fork, each typed by its own enumeration with one constructor per reading and each `TYPICALLY` reading A.
+One record carries every fork: `Interpretation of Schedules 1 and 2` (in `g9-interpretation.l4`), nineteen fields, one per fork, each typed by its own enumeration with one constructor per reading and reading A of each is the favoured one (a `TYPICALLY` on each field said so until 2026-12-26, and is deleted because `TYPICALLY` is deprecated).
 Every public decision that depends on a fork takes the record as an ordinary `GIVEN` (`interp`) and delegates by `CONSIDER` to one function per reading; every such function is named `F9.n reading A: ...`, `F9.n reading B: ...` (and `C` for F9.3) and is called directly, by name, in a test (checked mechanically: of the 45 definitions whose name begins `F9.`, 44 are reading functions called by name in a test module; the 45th, `F9.9: the cost must be met out of the annual income of the States`, is the wrapper shared by 2(4)(a) and 4(7) that every F9.9 test reaches through the public rules).
 The favoured interpretation, and a variant that reads exactly one fork as B (or C), are named values in `g9-interpretation.l4` (`` `the favoured interpretation, but F9.n is read as B` ``).
 `g9-tests-red.l4` asserts the discriminating case of every fork with the answer of the other reading against the favoured interpretation, so its 19 assertions fail by design (section 9).
@@ -712,7 +712,7 @@ Counts: 5,025 lines in 9 modules; 68 exports (33 in Schedule 1, 35 in Schedule 2
 
 1. **Wiring.** The only group-to-group wires are IP1, IP2, IP27, IP35 and IP28 (section 5).
    `interp` is one record: pass the same value everywhere in G9.
-   `TYPICALLY` is metadata in this release, so the record is not defaulted by the language: use the named value `the favoured interpretation` (in `g9-interpretation.l4`) as the default, and set the field `the unit of the cap on imprisonment` equal to the units of F6.16, F7.8 and F8.8.
+   The fields carry no defaults, so the language does not default the record: use the named value `the favoured interpretation` (in `g9-interpretation.l4`) as the default, and set the field `the unit of the cap on imprisonment` equal to the units of F6.16, F7.8 and F8.8.
    Every `@export` has a sentence and a `@desc` on every `GIVEN` (checked mechanically over all 68).
 2. **Commencement is the integrator's wrapper**: G9 does not gate itself.
    Schedules 1 and 2 are in force from 21 November 2014 (the Table of Legislation History, src:876 and src:877), so the wrapper for any G9 export asks for the unit `a Schedule to the Law` with `schedule number` 1 or 2.

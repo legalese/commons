@@ -257,7 +257,7 @@ Group G7 registers the oddities of that Table (fork F7.3, F7.9); the gate takes 
 
 `Readings of the fleet` (`int-readings`) holds one `Interpretation of ...` record per group.
 Two of its readings are shared by several groups and are set once for all of them: the meaning of "year" for the annual return (IP33, groups G3 and G5) and the unit of a term of imprisonment (IP35, groups G6, G7, G8 and G9).
-`Int the favoured readings of the fleet` gives the readings every group marks TYPICALLY; `Int the readings of the fleet are consistent` is the check that the shared readings are one value; a function per group replaces one field when a caller wants the other reading of a fork.
+`Int the favoured readings of the fleet` gives the readings every group takes; `Int the readings of the fleet are consistent` is the check that the shared readings are one value; a function per group replaces one field when a caller wants the other reading of a fork.
 
 The text of the Law on a day is `Endnotes: the vintage of the text on` (group G7).
 For 27 February 2024 it refuses, and `Int the answer under every text of the Law in force on` (`int-vintage`) answers a question about that day only if the two texts give the same answer, with a named refusal otherwise.
@@ -335,7 +335,7 @@ G2 gave `Facts about a purpose under Article 6` a tenth field (the object of imp
 G7 made a Part's stages come from every Article the Part held (Part 9 now has three stages) and added `the entity` as the first input of four rules of Article 21, with a guard on every Article 21 and 23 rule whose text names an entity.
 What the integrator rewired:
 
-- `int-readings.l4` (generated from the interpretation records) now sets the thirteenth field of the G2 reading, from the reading G2 marks TYPICALLY; `int-tests-fixtures.l4` (generated) now sets the tenth field of the shared Article 6 facts to NOTHING.
+- `int-readings.l4` (generated from the interpretation records) now sets the thirteenth field of the G2 reading, from the reading G2 takes; `int-tests-fixtures.l4` (generated) now sets the tenth field of the shared Article 6 facts to NOTHING.
 - No other `int-` module changed.
   None of them calls a rule whose signature changed: headline (a) reaches G2 through `Art 5`, `Art 5(3)` and `Art 6 ... advancement of religion`, whose inputs are unchanged, and it passes G1's derived `kinds of entity`, so a body with none is refused as a non-entity without further wiring.
 - The new input of headline (a) comes from the caller, inside the record `Purpose with the facts Article 6 reads` of each purpose of the body in the case (default NOTHING); a purpose of head (i) without it is refused by name (`int-tests-repairs.l4`, R1).
@@ -349,13 +349,13 @@ Group G2 added a fourteenth fork, F2.14: whether Article 6(2)(e) ("paragraph (1)
 The label of the default is "default ruled by the owner (Meng), 2026-10-27; the widening reading stays callable".
 Reading A (the default) is declaratory: relief given by accommodation or care is within head (n) only as relief of those in need.
 Reading B widens: the provision of accommodation or care is within head (n) without more, and B stays callable as `the interpretation of Articles 3 to 7 with F2.14 read as B`.
-G2 gave `Facts about a purpose under Article 6` an eleventh field, `the purpose is the provision of accommodation or care` (a BOOLEAN, TYPICALLY FALSE), gave `Interpretation of Articles 3 to 7` a fourteenth, `how Article 6(2)(e) is read`, and added `interp` as the last input of `Art 6(2)(e) paragraph (1)(n) includes the purpose, as relief given by accommodation or care` and of `Art 6(2) a clarification brings the purpose within a head`.
+G2 gave `Facts about a purpose under Article 6` an eleventh field, `the purpose is the provision of accommodation or care` (a BOOLEAN, which was TYPICALLY FALSE until 2026-12-26), gave `Interpretation of Articles 3 to 7` a fourteenth, `how Article 6(2)(e) is read`, and added `interp` as the last input of `Art 6(2)(e) paragraph (1)(n) includes the purpose, as relief given by accommodation or care` and of `Art 6(2) a clarification brings the purpose within a head`.
 What the integrator rewired:
 
-- `int-readings.l4` (generated) now sets the fourteenth field of the G2 reading from the reading G2 marks TYPICALLY; `int-tests-fixtures.l4` (generated) now sets the eleventh field of the shared Article 6 facts to FALSE.
+- `int-readings.l4` (generated) now sets the fourteenth field of the G2 reading from the reading G2 takes; `int-tests-fixtures.l4` (generated) now sets the eleventh field of the shared Article 6 facts to FALSE.
 - No other `int-` module needed a change.
   No `int-` rule calls `Art 6(2)` or `Art 6(2)(e)` directly (checked by searching the `int-` modules): headline (a) reaches Article 6 through `Art 5 the entity meets the charity test` and `Art 6 the entity has a purpose within the advancement of religion` (`int-wiring.l4`), whose inputs did not change, with the reading taken from `Readings of the fleet`.
-- The new fact comes from the caller, inside the record `Purpose with the facts Article 6 reads` of each purpose of the body in the case, as the tenth field does; the default of the record is FALSE, not NOTHING, because G2 declares it a plain BOOLEAN, so a row that leaves it out takes FALSE and reading B then agrees with reading A.
+- The new fact comes from the caller, inside the record `Purpose with the facts Article 6 reads` of each purpose of the body in the case, as the tenth field does; the field was TYPICALLY FALSE, not NOTHING, because G2 declares it a plain BOOLEAN, so until 2026-12-26 a row that left it out took FALSE and reading B then agreed with reading A; the clause is deleted because TYPICALLY is deprecated, and a row now gives the field.
   The integrator did not derive it from anything.
 - The one test module that built the facts record by hand, `int-tests-repairs.l4` (R1), gained the field set to FALSE, and an import of `g2-art6-purposes` for the purpose-level assertions of R7 (an `int-` module may import across groups).
 - `int-tests-repairs.l4` has a seventh scenario, R7 (18 assertions, section 10.8), run at the purpose level (`Art 6(1) the purpose is a charitable purpose`) and through headline (a); the expected values were decided from the text of Articles 5(1)(b), 6(1)(n), 6(2)(e) and 7(3)(a) before the module was run.
@@ -479,7 +479,7 @@ Rows whose disposition differs from the survey's: 17.
 
 ## 5. Fork index
 
-A fork is a place where the Law's words allow more than one reading and the encoding takes one, marks it `TYPICALLY` in a field of its group's `Interpretation of ...` record, and keeps the others callable with a test.
+A fork is a place where the Law's words allow more than one reading and the encoding takes one, gives it a field of its group's `Interpretation of ...` record (a `TYPICALLY` on the field named the reading taken until 2026-12-26; the reading is now a named value), and keeps the others callable with a test.
 The index below is generated by a script (`forkindex.py`, in the integrator's working directory) from the nine fragments' fork registers and the nine interpretation records.
 There are 137 forks: G1 8, G2 14, G3 13, G4 12, G5 14, G6 24, G7 14, G8 19, G9 19.
 The thirteenth fork of G2, F2.13, was added on 2026-10-27 after the independent testing.
@@ -487,7 +487,7 @@ The fourteenth, F2.14 (does Article 6(2)(e) add an operand to head (n), or only 
 Each fork is carried by exactly one field of its group's record, and no field is without a fork (checked by the script).
 The question column is the text of the fork's heading in the group's fragment; G7 writes its headings without text, so for its rows the question is the phrase that names the field of its record in the fork's section (`Field and constructors`), put as an indirect question in the form of the G6 rows, and for the five forks whose field is a noun phrase (F7.3, F7.5, F7.6, F7.7, F7.8) the script holds the question and stops if the fragment's phrase changes.
 The script also stops, naming the fork and the column, on an empty cell in any row; the table as deposited after the second pass had fourteen empty question cells (every G7 row), and a reader found them.
-The reading taken is the constructor the field is marked `TYPICALLY`, which is what `Int the favoured readings of the fleet` uses.
+The reading taken is the constructor that the group's named value (`the favoured interpretation ...`) gives the field, which is what `Int the favoured readings of the fleet` uses.
 Each fork's discriminating case, the text that licenses each reading, and the reasons for the choice are in the group's fragment, section "Fork register" (section 2 of each fragment, in G6 section (2)), under the heading with the fork's id.
 
 | id | group | the question | the reading taken |
@@ -636,7 +636,7 @@ Total: 137 forks.
 
 This register lists the questions that two or more groups answered, and where they answered them differently or by a different convention.
 Nothing is silently harmonised.
-Where two answers differ, both are recorded here, the fleet default of the brief is wired (each group's `TYPICALLY` reading, collected by `Int the favoured readings of the fleet`), and the other reading is a callable function with a test.
+Where two answers differ, both are recorded here, the fleet default of the brief is wired (each group's reading taken, collected by `Int the favoured readings of the fleet`), and the other reading is a callable function with a test.
 The tests are `int-tests-counting.l4`, `int-tests-consistency.l4`, `int-tests-vintage-matrix.l4`, `int-tests-wiring.l4`, `int-tests-decisions.l4` and `int-tests-red.l4`.
 Each expected value was decided by hand from the Law before the module was run.
 Items 6.1 to 6.4 and 6.9 hold seams that remain open; 6.5 to 6.8 and 6.10 to 6.14 are cases where the groups agree or where the integrator records which group decides.
@@ -1524,6 +1524,39 @@ The deposit, the fleet's `inputs` and `bin` were copied side by side into a fres
 The copy was made after the last module, test and checker had changed, and before `NOTES.md` and `encoding.json` received their final figures, neither of which `check.sh` reads; every other file of the deposit is byte-identical to the copy.
 It ended GREEN in 4 minutes 22 seconds, and its output is identical line for line to the output of section 11.1 from the module table to the last line (only the path on the first two lines differs): 164 modules, 8,141 assertions satisfied, 157 failed (expected 157), 10 refused (expected 10), 10 warnings, `srcrefs` 0 problems, 996 traces guarded and as expected.
 
+### 11.9 Warnings the checker reports, and what was done about them (2026-12-26)
+
+With the `TYPICALLY` clauses removed, `check.sh` run with the `unstable` release of 2026-12-26 printed 348 warnings in this encoding that `encoding.json` did not expect.
+Two kinds, and nothing else: 315 of code `lint/renamed-builtin` and 33 of code `lint/lest-without-deadline`.
+
+**315 of code `lint/renamed-builtin`.**
+`WAIT UNTIL` was renamed `WAITUNTIL`, and the compiler says the old spelling means the same thing.
+The 315 uses are all in the 29 test modules, and each is now spelled `WAITUNTIL` (one commit, nothing else changed on those lines).
+
+**33 of code `lint/lest-without-deadline`.**
+A rule with `MUST` or `MAY` and no `WITHIN` or `BEFORE` waits for its action however long it takes, so its `LEST` can never be reached.
+Each of the 33 was read against the deposited text of the Law, and the result was read again by an independent reader (decided by Claude 2026-12-26, pending review by a person who knows the Law).
+
+- **26 are mended: the unreachable `LEST` is removed.**
+  For each of them the Law states no time for the act, and a `LEST BREACH` or `LEST FULFILLED` after a duty or permission with no time cannot be taken by any trace.
+  Removing it changes no assertion, no check and no exit code of any module; the obligation that an existing trace prints as its residual no longer shows the removed `LEST` clause.
+  The encoding's own pattern for a duty with no time is to write no `WITHIN`, so that the duty stands until it is performed (`writing-l4-rules`, source-patterns entry 5.9), and the tests now show that for each mended rule by a trace that waits until the clock stands at 4000 and prints the duty or permission still standing (`EXPECT: STANDING`).
+  The rules, by file: `g3-art8-register` Art 8(1), Art 8(2), Art 8(3), Art 8(5); `g3-art9-restricted-section` Art 9(7)(a); `g3-art10-public-access` Art 10(1); `g9-sched1-commissioner` Sch 1 para 1(1), Sch 1 para 1(6), Sch 1 para 2(4)(b), Sch 1 para 3(1)(a), Sch 1 para 3(2), Sch 1 para 4(1), Sch 1 para 4(4), Sch 1 para 4(6), Sch 1 para 4(11); `g9-sched2-tribunal` Sch 2 para 1(1), Sch 2 para 1(6), Sch 2 para 1(7), Sch 2 para 1(8), Sch 2 para 2(1)(a), Sch 2 para 2(2), Sch 2 para 3(1), Sch 2 para 3(2), Sch 2 para 4(2), Sch 2 para 4(3), Sch 2 para 4(3)(f).
+  The `BECAUSE` text of each removed `LEST BREACH` was the encoder's gloss of a consequence that the deposited text does not state for that duty.
+- **7 are not plain, so they are declared and not mended: `expected_warnings` in `encoding.json` names them.**
+  Each has words in the Law that arguably bear on when the act is due, and what a Jersey court would make of them is not for the encoding to settle.
+  - Schedule 1 paragraph 1(5) and Schedule 2 paragraph 1(5): "When appointing a person … the Minister must determine the period of the appointment, being not more than 6 years".
+    The act is due at the appointment; whether it still stands after an appointment made without a period, or is then too late, is arguable.
+  - Schedule 1 paragraph 1(7): "all reasonable steps to ensure that at all times the office of the Commissioner is filled".
+    A standard of reasonableness over a continuing state, with no number of days.
+  - Schedule 1 paragraph 4(8) and Schedule 2 paragraph 3(3): "prepare … a report on the activities … in each calendar year".
+    "In each calendar year" can attach to the act, and the next sub-paragraph (4(9), 3(4)) bounds the providing of the report to 4 months after the end of the year.
+    FRAGMENT-G9.md records "calendar year" as the period reported on, not as a time for the act.
+  - The `WHEN NOTHING` branch of Schedule 1 paragraph 4(10) and of Schedule 2 paragraph 3(5): the Minister must lay a copy of the report before the States "as soon as practicable" after receiving it.
+    Fork F9.10 reads "as soon as practicable" as a judgement supplied as an input (reading A, taken), so the Law fixes no last day and in that branch the duty has no deadline; under reading B a day is counted and the `WHEN JUST` branch carries `BEFORE`.
+    Reading A is taken and no Jersey lawyer has ruled on it.
+  The warning in each case is the compiler's accurate statement that, as written, the `LEST` cannot be taken by the passing of time.
+
 ## 12. Independent tests
 
 Three independent test authors, `ind-a`, `ind-b` and `ind-c`, each decided a set of scenarios from the Law alone, before opening any module of the deposit, any fragment, `domain.l4` or the plan, and then wrote them as L4 tests.
@@ -1637,7 +1670,7 @@ Line numbers in this section are those of the files as deposited, after both ada
 
 - **G: the eleventh field of the facts of Article 6.**
   Every construction `Facts about a purpose under Article 6` WITH ... got a line `the purpose is the provision of accommodation or care` IS FALSE, and the one-line constructions inside `#ASSERT` lines got the same field in the same position.
-  FALSE and not TRUE because the field is a plain BOOLEAN whose declared default is FALSE (`g2-nouns.l4`), and because G2 states that reading B of F2.14 is reading A or this field: with the field FALSE the two readings agree on every input, so the adaptation cannot change an answer under either reading.
+  FALSE and not TRUE because the field is a plain BOOLEAN which `g2-nouns.l4` declared TYPICALLY FALSE until 2026-12-26, and because G2 states that reading B of F2.14 is reading A or this field: with the field FALSE the two readings agree on every input, so the adaptation cannot change an answer under either reading.
   The authors' frozen rows on Article 6(2)(e) (ind-a S6.1-14, ind-b E6-2e, ind-c A6-27) are each "relief of elderly people in need" by providing accommodation or care, so they state the need element and none states the provision of accommodation or care without it; the need-qualified field (the seventh) is left as each author wrote it.
   Lines inserted: ind-a-tests-art3-7: 28, 44; ind-a-tests-readings: 54; ind-b-tests-fixtures-g2: 28, 209, 226, 245, 259, 279; ind-c-tests-art5-7: 30.
   Lines edited in place (the field appended inside an `#ASSERT` line): ind-a-tests-readings: 153, 154; ind-b-tests-art5-7: 244, 245.
@@ -1783,7 +1816,7 @@ The integrator ran them and recorded their counts in `check.sh`; it did not revi
   `Art 2(9)(a) the person exercises the general control and management on behalf of another person who has it in that other person's own right` and `Art 2(9) the relation of the person under the constitution` (group G1, `g1-art2-9a-persons.l4`) are not exported, and the headlines still take the relation of `Facts about a person's role in an entity` from the caller.
 - **The `Party` that stands for the entity in a statement** (`the entity as a party`, Articles 21 to 23) is the caller's fact in headline (d) and is not derived from the `Body in the case`, and the integrator does not check that it carries the entity's registered name and number, as G7 assumes (section 6.14).
   A caller who gives the maker of a statement the entity itself made a `Party` that differs from the one it gives the entity changes the answer: the maker is then another person than the entity.
-- **The new eleventh field of the facts of Article 6** (`the purpose is the provision of accommodation or care`, fork F2.14) likewise comes from the caller inside `Purpose with the facts Article 6 reads`, with the default FALSE; headline (a) does not derive it, and F2.14 is not wired from any other group.
+- **The new eleventh field of the facts of Article 6** (`the purpose is the provision of accommodation or care`, fork F2.14) likewise comes from the caller inside `Purpose with the facts Article 6 reads`, with FALSE as the default until 2026-12-26 (a row now gives it); headline (a) does not derive it, and F2.14 is not wired from any other group.
 - **The text before 1 January 2019** is not reconstructed from the amending instruments (section 13.2).
 
 ## 15. Provenance of this run

@@ -129,12 +129,13 @@ Where the PLAN named a module, the module column here is the module that holds t
 ## 2. The fork register
 
 The record is `Interpretation of Articles 11 and 12` (module `g4-interpretation`).
-It has twelve fields, one per fork point, each an enumeration with one constructor per reading and each `TYPICALLY` the reading taken.
+It has twelve fields, one per fork point, each an enumeration with one constructor per reading; `the default reading` (`g4-tests-fixtures`) is the reading taken at each (a `TYPICALLY` on each field said so until 2026-12-26, and is deleted because `TYPICALLY` is deprecated).
 Register entries map 1:1 to the fields: the field name is the entry's second line.
 Every public decision that depends on a fork takes the record as an ordinary `GIVEN` named `interp` and dispatches by `CONSIDER` to one function per reading; those functions are named `F4.n reading X: ...` and are the ones the fork tests call directly.
 F4.1 to F4.5 are the survey's forks (F4.3 gained a third reading); F4.6 to F4.12 are new, found while encoding.
 
 A note on the record at the boundary.
+The next four lines describe the file as it stood until 2026-12-26, when the `TYPICALLY` clauses were deleted because `TYPICALLY` is deprecated; a row now gives every field of `interp`.
 `TYPICALLY` fills in only what a caller leaves out of a record that the caller supplies; it does not make the whole record optional.
 Measured with `l4 batch` on this binary: a row that omits `interp` altogether is an error (`Missing required field 'interp'`), a row with `"interp": {}` is an error (`the value is not known: supply a value`), and a row with one field of `interp` set takes the defaults of the other eleven and lists the ones it used under `presumed`.
 So a caller who wants every default must send one field of `interp` explicitly.
