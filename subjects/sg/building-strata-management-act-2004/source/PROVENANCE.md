@@ -2,7 +2,7 @@
 
 | file | what it is | sha256 |
 | --- | --- | --- |
-| `BSMA2004.txt` | a copy of `../registers/source-bundle/BSMA2004.txt`, the text of SSO's informal consolidation PDF ("version in force from 1/10/2026") fetched by the bulk ingestion on 2026-09-22 and deposited in this repository; layout-mode text, 10,572 lines. The encoding's line references are to this file | `f7201904534931335b3712ca1ab4a2169f4bc01c8acb7573063c8be06c9835ad` |
+| `BSMA2004.txt` | a copy of `../registers/source-bundle/BSMA2004.txt`, the text of SSO's informal consolidation PDF ("version in force from 1/10/2026") fetched by the bulk ingestion on or before 2026-10-03 and deposited in this repository on 2026-10-03; layout-mode text, 10,572 lines. The encoding's line references are to this file | `f7201904534931335b3712ca1ab4a2169f4bc01c8acb7573063c8be06c9835ad` |
 
 - **Status**: unofficial consolidation (SSO Terms of Use cl.8). Not authoritative.
 - **In force as at**: 1 October 2026 (the consolidation's banner). 2020 Revised Edition, with later amendments marked in the text, the latest Act 15 of 2026 (commencing 1 July and 1 October 2026).
