@@ -23,3 +23,10 @@ terms.
 Statute text deposited 2026-09-22: `registers/source-bundle/C1901A00006.txt`, converted to plain text from
 https://api.prod.legislation.gov.au/v1/Documents/Find(titleid='C1901A00006',asatspecification='Current',type='Primary',format='Word',uniquetypenumber=0,volumenumber=1..5,rectificationspecification='Latest')
 (compilation register id: C2026C00378). sha256 of the download: `14d30f06f5781f1c33d032a84615b5904548edfd0b228f8de5e2a2d6510f065a`.
+
+## The Customs By-laws for Schedule 4 item 15
+
+`registers/source-bundle/F2018L00072.txt` (Customs By-law No. 1700571) and `F2018L00073.txt` (No. 1700581) are from the
+[Federal Register of Legislation](https://www.legislation.gov.au/), Commonwealth of Australia, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), retrieved 2026-12-24. Coats of arms, logos and trade marks are excluded.
+Attribution: Based on content from the Federal Register of Legislation at 2026-12-24.
