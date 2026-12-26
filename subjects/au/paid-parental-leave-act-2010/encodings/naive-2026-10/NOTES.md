@@ -1,5 +1,16 @@
 # Paid Parental Leave Act 2010 (Cth) — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`ppl-leave-formulas.l4`, `ppl-leave.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `ppl-seat.l4` (the parent or carer who claims Parental Leave Pay: 30 questions, 15 `§` groups; its cases `ppl-cases-seat.l4`); `ppl-seat-employer.l4` (the employer who may have to pay Parental Leave Pay to an employee: 5 questions, 2 `§` groups; its cases `ppl-cases-seat-employer.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. The arithmetic helpers (`the lesser of`, `the greater of`, `in weeks of five week days`, `the year of the last 1 July on or before`) are not rules of the Act, and the CPI rules that take a list of index numbers (`the item at`, `the highest of the first`, `the limit indexed through` and the two PPL income limits from the CPI) are not asked by a form; none of them is a question. Their assertions stay in the original cases files.
+
+| file | satisfied |
+|---|---|
+| `ppl-cases-leave-formulas.l4` | 16 |
+| `ppl-cases-leave.l4` | 55 |
+| `ppl-cases-seat-employer.l4` | 8 |
+| `ppl-cases-seat.l4` | 52 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Written straight from the deposited text using the
 `writing-l4-rules` conventions and nothing else. No pipeline, no coverage table,
 no independent test pass, no human gate. Not for public use.

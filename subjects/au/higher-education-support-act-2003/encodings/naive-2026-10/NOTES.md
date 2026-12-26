@@ -1,5 +1,16 @@
 # Higher Education Support Act 2003 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`hesa-help-formulas.l4`, `hesa-help.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `hesa-seat.l4` (the student who is, or may become, a Commonwealth supported student or a HELP debtor: 29 questions, 9 `§` groups; its cases `hesa-cases-seat.l4`); `hesa-seat-provider.l4` (the higher education provider that enrols and advises students: 3 questions, 1 `§` groups; its cases `hesa-cases-seat-provider.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. The arithmetic helpers (`the lesser of`, `the greater of`) are not rules of the Act, so they are not questions.
+
+| file | satisfied |
+|---|---|
+| `hesa-cases-help-formulas.l4` | 11 |
+| `hesa-cases-help.l4` | 63 |
+| `hesa-cases-seat-provider.l4` | 2 |
+| `hesa-cases-seat.l4` | 72 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.
