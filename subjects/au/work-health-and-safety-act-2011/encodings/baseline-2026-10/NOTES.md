@@ -1,5 +1,21 @@
 # Work Health and Safety Act 2011 (Cth) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `whs-worker.l4` (the worker) | `whs-worker-law.l4` | 13 |
+| `whs-regulations.l4` (the worker, with the Regulations) | `whs-regulations-law.l4` | 5 |
+| `whs-penalty-indexation.l4` (the worker, Schedule 4 indexed) | `whs-penalty-indexation-law.l4` | 3 |
+| `whs-seat-pcbu.l4` (the person conducting the business or undertaking) | `whs-pcbu-law.l4` | 6 + 1 |
+
+- **The 28 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before. The 172 assertions in the four old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **One question moved.** "What is the most my business, or I as its owner or officer, can be fined or imprisoned for ..., with the fine indexed ..." was in `whs-penalty-indexation.l4` but is the PCBU's question; it is now in `whs-seat-pcbu.l4`, so that each seat's questions are in that seat's file. Its name, inputs and answers are the same, but a deployment of the penalty file will no longer carry it.
+- **`whs-seat-pcbu.l4` held law as well as questions** (ss 38, 38(7), 39, 87: the PCBU's own duties). That law is now `whs-pcbu-law.l4`.
+- **The law functions have new names** (for example `the incident is a notifiable incident`), written from no seat, so that no name is defined in two files.
+- **New:** `whs-cases-law.l4`, 1 assertion on a law module asked directly. It imports all four law modules and all four seat files, which shows that no name is defined twice.
+- **Not done in this pass.** (1) The law modules' inputs still carry the wording of the seat they were written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (4) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the `writing-l4-rules` skill, with a second seat layer for the person conducting the business or undertaking.
@@ -17,6 +33,8 @@ Compilation No. 16, compilation date 1 July 2024, includes amendments up to Act 
 Nothing else is brought in. The Work Health and Safety Regulations 2011 (which add to or exclude from the notifiable incidents, prescribe the default issue procedure, the HSR training, the transitional periods of licensees and the "prescribed purposes" of s 88) are not deposited; where an answer turns on them it is an input or a comment.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `whs-cases-worker.l4` 44 of 44, `whs-cases-pcbu.l4` 24 of 24, `whs-cases-regulations.l4` 20 of 20, `whs-cases-penalty-indexation.l4` 84 of 84, `whs-cases-law.l4` 1 of 1: **173 of 173 satisfied, 0 failed, 0 refused.** The table below is the check made in October 2026, before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|
