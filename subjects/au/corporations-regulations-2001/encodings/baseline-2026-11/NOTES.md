@@ -1,5 +1,15 @@
 # Corporations Regulations 2001 (Cth) — cooling-off, complaints, compensation and National Guarantee Fund claims: baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `cr-client.l4` | `cr-client-law.l4` | 21 |
+
+- **The 21 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 139 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -17,6 +27,8 @@ The Regulations hang on the Corporations Act 2001 and cannot be read without it.
 - **Not deposited or not used:** the Acts Interpretation Act 1901 as applied by s 5C of the Act (computing periods, a last day on a weekend or holiday); the SIS Regulations (meaning of preserved and restricted non-preserved benefits); the Insurance Contracts Act 1984 (interim contracts, investment-linked products); ASIC's dispute resolution standards (RG 271); the SEGC's determinations and the market operating rules.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `cr-cases-client.l4` 139 of 139: **139 of 139 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Three files: `cr-dates.l4` (the only daydate import), `cr-client.l4` (the questions), `cr-cases-client.l4` (the cases).
 

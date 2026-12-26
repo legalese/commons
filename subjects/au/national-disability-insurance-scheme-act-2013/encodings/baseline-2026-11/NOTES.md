@@ -1,5 +1,15 @@
 # National Disability Insurance Scheme Act 2013 (Cth) — compensation: baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ndis-compensation.l4` | `ndis-compensation-law.l4` | 23 |
+
+- **The 23 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 122 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -17,6 +27,8 @@ That one covers becoming and ceasing to be a participant; this one adds the comp
 - The Health and Other Services (Compensation) Acts 1995 and Part 3.14 of the Social Security Act 1991 are not encoded here: what they take from the compensation is asked as one dollar figure.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ndis-cases-compensation.l4` 122 of 122: **122 of 122 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Three files: `ndis-comp-dates.l4` (the only daydate import), `ndis-compensation.l4` (the questions), `ndis-cases-compensation.l4` (the cases).
 
