@@ -9,7 +9,8 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   grant in [SSO's Terms of Use](https://sso.agc.gov.sg/Terms-of-Use) cl.13,
   subject to the conditions reproduced below. AGC may modify or revoke that
   permission at any time without notice (cl.14).
-- **Retrieved**: 2026-09-22, from https://sso.agc.gov.sg/Act/CPFTA2003
+- **Retrieved**: indexed 2026-09-22 from https://sso.agc.gov.sg/Act/CPFTA2003; the deposited text in `source/` is from a PDF created 2026-09-30
+  ("Current version as at 30 Sep 2026"), supplied by the user on 2026-09-30 (see `source/PROVENANCE.md`; how it was obtained is not established, see the extraction window below).
 - **Excluded from the grant**: graphics and images on SSO, which may not be
   reproduced without AGC's prior written permission (cl.6).
 
