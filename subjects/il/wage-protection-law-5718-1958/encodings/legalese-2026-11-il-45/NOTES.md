@@ -1,5 +1,7 @@
 # Row il-45: Wage Protection Law, 5718-1958, a targeted record of cross-references
 
+**Seat file added on 25 December 2026.** `wp45-seat.l4` is an adapter for an employee, or a former employee, whose wage is paid or owed: 6 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `wp45-cases-seat.l4` repeats 44 assertions of the original cases through the seat file. Not asked (16 rules whose inputs or answer a form cannot take): `commencement: Amendment 11 begins on 21 Tevet 5787`, `reference: C1, section 2(b) to section 2 of the Cash Law`, `reference: C1, section 2(b) to section 4 of the Cash Law`, `reference: C2, section 1 (postal bank) to section 88YA of the Postal Law`, `reference: C3, section 25B to section 61 of the Penal Law`, `reference: C4, section 19(a) to section 182 of the 1995 version`, `reference: C6, section 1 (provident fund) to section 14 of the Severance Pay Law`, `reference: P1, section 26C(a) to the Monetary Sanction Law`, `reference: P3, section 1 (the determining day) to the farm-work subchapter`, `reference: P3, section 28(a)(3) to the farm-work subchapter`, `reference: P3, section 6(b) to the farm-work subchapter`, `reference: P4, section 19A(f) to section 185 of the 1968 version`, `reference: P5, section 42(1) of Amendment 11 to section 6(a)`, `reference: P5, section 42(2) of Amendment 11 to section 8(f)`, `reference: P5, section 42(3) of Amendment 11 to item 8(3) of the Schedule`, `reference: P6, section 1 (provident fund) to section 47 of the Ordinance`.
+
 Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against the deposited text or a page image named beside it; where it was not, it says so.
@@ -189,3 +191,7 @@ Mutation control: four deliberate faults in a scratch copy (a control's target c
 - The three page images whose text layer is out of order (SH 2208, SH 2326, SH 2708) were compared with the consolidation by eye, not by a tool.
 - The deposits' revision ids, other than the Law's, were not recorded.
 - Open for a domain expert: would a court read P1, P3, P4 and P6 through s 25 of the Interpretation Law; does any of the three P3 places have a live application; what section 185 of the 1968 version said and which section of the 1995 version now answers it; whether a later instrument removes section 42 of Amendment 11 before 31 December 2026.
+
+## Seat
+
+An employee, or a former employee, whose wage is paid or owed (`wp45-seat.l4`).

@@ -1,5 +1,7 @@
 # Rev. & Tax. Code Part 10 (California personal income tax, 2025) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `ca-income-tax-law.l4` now holds the rules, with no `@export`; `ca-income-tax.l4` keeps the 4 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited Code and the Franchise Tax Board's deposited 2025 figures, from the seat of the individual taxpayer, with the design defaults ruled on 2026-10-18.

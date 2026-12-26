@@ -1,5 +1,7 @@
 # NOTES: the Telecommunications Act 2001 (New Zealand), consumer matters, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `tel-consumer-law.l4`, `tel-dates-law.l4`, `tel-goal-law.l4`, `tel-levy-law.l4` now hold the rules, with no `@export`; `tel-consumer.l4`, `tel-dates.l4`, `tel-goal.l4`, `tel-levy.l4` keep the 5 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat

@@ -1,5 +1,7 @@
 # NOTES: the Residential Tenancies Act 1986 (New Zealand), row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `rta-application-law.l4`, `rta-dates-law.l4`, `rta-entry-law.l4`, `rta-goal-law.l4`, `rta-money-law.l4`, `rta-termination-law.l4`, `rta-tribunal-law.l4` now hold the rules, with no `@export`; `rta-application.l4`, `rta-dates.l4`, `rta-entry.l4`, `rta-goal.l4`, `rta-money.l4`, `rta-termination.l4`, `rta-tribunal.l4` keep the 22 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat

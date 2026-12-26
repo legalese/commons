@@ -1,5 +1,7 @@
 # A.R.S. Title 46, Chapter 2, Article 5 (TANF cash assistance) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `az-cash-assistance-law.l4` now holds the rules, with no `@export`; `az-cash-assistance.l4` keeps the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the applicant (the parent or nonparent relative applying for a dependent child), with the design defaults ruled on 2026-10-18.

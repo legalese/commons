@@ -1,5 +1,7 @@
 # New Zealand Superannuation and Retirement Income Act 2001 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `nzs-entitlement-law.l4`, `nzs-fund-law.l4`, `nzs-goal-law.l4`, `nzs-overseas-law.l4` now hold the rules, with no `@export`; `nzs-entitlement.l4`, `nzs-fund.l4`, `nzs-goal.l4`, `nzs-overseas.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2001_84.txt`, the PCO's version as at 10 July 2026, converted from its XML on 2026-10-13.
 
 ## Seat

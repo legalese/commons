@@ -1,5 +1,7 @@
 # Wages Protection Act 1983 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `wpa-deductions-law.l4`, `wpa-enforcement-law.l4`, `wpa-goal-law.l4`, `wpa-payment-law.l4` now hold the rules, with no `@export`; `wpa-deductions.l4`, `wpa-enforcement.l4`, `wpa-goal.l4`, `wpa-payment.l4` keep the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
 ## Seat

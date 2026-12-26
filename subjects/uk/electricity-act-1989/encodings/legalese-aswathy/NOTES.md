@@ -1,5 +1,7 @@
 # Electricity Act 1989 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `ea89-connection-law.l4`, `ea89-days-law.l4`, `ea89-goal-law.l4`, `ea89-nonpayment-law.l4`, `ea89-redress-law.l4` now hold the rules, with no `@export`; `ea89-connection.l4`, `ea89-days.l4`, `ea89-goal.l4`, `ea89-nonpayment.l4`, `ea89-redress.l4` keep the 15 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

@@ -1,5 +1,7 @@
 # Human Tissue and Transplant Act 1982 (WA) — naive encoding
 
+**Seat file added on 25 December 2026.** `htta-seat.l4` is an adapter for the potential tissue donor or their next of kin: 3 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `htta-cases-seat.l4` repeats 8 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `the designated officer may authorise the removal`, `the ground for the authority`, `the priority of the relative`, `the senior available next of kin's priority`, `the tissue may be removed under the authority`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.

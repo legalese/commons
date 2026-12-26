@@ -1,5 +1,7 @@
 # IL-01: Income Tax Ordinance ss 33A, 34, 36, 36A (credit points) — notes
 
+**Split into law modules and seat files on 25 December 2026.** `ito-s34-s36-s36a-credits-law.l4` now holds the rules, with no `@export`; `ito-s34-s36-s36a-credits.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Row `legalese-2026-10-il-01`, run `IL-01-20261006`, encoder `enc-il-01` (one session, no sub-agents).
 Status: **draft, version 0.3.0** (SHRUG on the remaining ambiguities, 2026-10-08, BACKLOG IL-46; repairs of the same day, BACKLOG IL-14, in 0.2.0).
 No domain expert has read it against the source; HG1 not sought.

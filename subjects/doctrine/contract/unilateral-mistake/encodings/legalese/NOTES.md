@@ -1,5 +1,7 @@
 # NOTES — what this row is, what it is not, and what to attack first
 
+**Split into law modules and seat files on 25 December 2026.** `au-unilateral-mistake-law.l4`, `ew-unilateral-mistake-law.l4`, `mistake-comparison-law.l4`, `sg-unilateral-mistake-law.l4`, `us-unilateral-mistake-law.l4` now hold the rules, with no `@export`; `au-unilateral-mistake.l4`, `ew-unilateral-mistake.l4`, `mistake-comparison.l4`, `sg-unilateral-mistake.l4`, `us-unilateral-mistake.l4` keep the 5 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read [README.md](README.md) for the doctrine and the findings. This file is the row's
 idiosyncrasies: the decisions taken, the ones that are contestable, and the things a reviewer
 should go after. No script reads it.

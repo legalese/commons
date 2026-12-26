@@ -1,5 +1,7 @@
 # Ustawa o pomocy państwa w ponoszeniu wydatków mieszkaniowych w pierwszych latach najmu mieszkania (the rent-support Act, Poland, 2018) in L4
 
+**Split into law modules and seat files on 25 December 2026.** `dop-dochod-law.l4`, `dop-mieszkanie-law.l4`, `dop-okres-law.l4`, `dop-prawo-law.l4`, `dop-warunki-law.l4`, `dop-weryfikacja-law.l4`, `dop-wniosek-law.l4`, `dop-wstrzymanie-law.l4`, `dop-wyplata-law.l4`, `dop-wysokosc-law.l4` now hold the rules, with no `@export`; `dop-dochod.l4`, `dop-mieszkanie.l4`, `dop-okres.l4`, `dop-prawo.l4`, `dop-warunki.l4`, `dop-weryfikacja.l4`, `dop-wniosek.l4`, `dop-wstrzymanie.l4`, `dop-wyplata.l4`, `dop-wysokosc.l4` keep the 55 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Draft, 2026-12-17.
 Written by Claude Sonnet 5.5 (one session, with the `encoding-a-subject` and `writing-l4-rules` skills).
 No lawyer and no Polish speaker has read it.

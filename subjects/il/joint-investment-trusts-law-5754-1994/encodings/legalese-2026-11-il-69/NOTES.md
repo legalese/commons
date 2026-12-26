@@ -1,5 +1,7 @@
 # Row il-69: Joint Investment Trusts Law, 5754-1994, a targeted record of two references
 
+**Seat file added on 25 December 2026.** `jt69-seat.l4` is an adapter for the individual who serves as a director or holds a post in the manager of a joint investment trust, and the individual who invests in a foreign fund: 11 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `jt69-cases-seat.l4` repeats 21 assertions of the original cases through the seat file. Not asked (24 rules whose inputs or answer a form cannot take): `SH 2463 item 12`, `SH 2654 item 27`, `SH 3232 item 13`, `SH 3232 item 14`, `SH 3579 item 3 paragraph (10)`, `SH 3579 item 3 paragraph (11)`, `a later instrument read touches the paragraph of the item`, `a later instrument read touches the paragraph of the reference`, `control to I2: section 113d(a)(2) cites section 42`, `item I1: section 124(a)(4) cites section 23(b)`, `item I1: the consolidation text`, `item I1: the instruction of 2011`, `item I1: the paragraph as first enacted`, `item I2: section 113d(a)(1) cites section 41`, `repeal of section 41 by SH 2243 section 9`, `section 23(a)`, `section 23(b)`, `section 41`, `section 42`, `the bound is later than a year after the printed date of every alternative`, `the day the change to the provision took effect`, `the provisions item I1 can cite`, `the provisions the words cite`, `the words cite no repealed provision`.
+
 Status on 2026-11-10: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a deposited page image or the deposited excerpt named beside it; where it was not, it says so.
@@ -272,3 +274,7 @@ So the tests can fail, and the red ones can turn.
 - The Hebrew of SH 3232 item 14, of SH 3579 item 3 paragraph (11) and of the sub-items of SH 3232 item 13 and SH 3579 item 3 paragraph (10) is not quoted: the text layers print their numbers and brackets out of order, and the paragraph labels typed were read from the crops.
 - The opening of section 124 as first enacted, the words of item (8)(a) and the other instructions on the crops were not typed.
 - Open for a domain expert: how each of the two references is applied in practice as written, and how; this row does not say.
+
+## Seat
+
+The individual who serves as a director or holds a post in the manager of a joint investment trust, and the individual who invests in a foreign fund (`jt69-seat.l4`).

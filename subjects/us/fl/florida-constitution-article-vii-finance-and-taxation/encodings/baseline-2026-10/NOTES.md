@@ -1,5 +1,7 @@
 # Florida Constitution art. VII s 5(a): no personal income tax — short baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `fl-income-tax-limit-law.l4` now holds the rules, with no `@export`; `fl-income-tax-limit.l4` keeps the 2 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline, short.** The personal income tax half of Florida's "tax and benefits" sample: Florida levies no tax on the income of natural persons, and this encoding states why, from the deposited Constitution, from the seat of the individual. Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset. No pipeline, no independent test pass, no human gate. **Not for public use as advice.**

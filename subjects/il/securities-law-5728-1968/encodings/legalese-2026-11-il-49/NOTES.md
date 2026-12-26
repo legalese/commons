@@ -1,5 +1,7 @@
 # Row il-49: two cross-references in the Securities Law, 5728-1968, that name a repealed section (two defects, two controls)
 
+**Seat file added on 25 December 2026.** `sec49-seat.l4` is an adapter for the person to whom the Law is applied: a corporation to which the Law's duties apply, or an interested party or senior officer of one. The row asks no question from the seat because it records references: 4 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `sec49-cases-seat.l4` repeats 18 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `instruction: Amendment 50 s 27(1), Fifth Schedule item (3)(א)`, `instruction: Amendment 50 s 28, Seventh Schedule Part B item (7)`, `reference: Seventh Schedule Part C item (2) to s 35ד(ב)(2)`, `reference: s 56(ב) to s 14א`, `reference: s 56(ב) to s 38, a section on a court order`.
+
 Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
@@ -188,3 +190,7 @@ So the tests can fail; the check does not see a difference that no assertion exe
 - What does the amendment tag `תשע״א־2` on the Seventh Schedule's heading line stand for in the consolidation's own header (fork F6)?
 
 No domain expert has read this against the source.
+
+## Seat
+
+The person to whom the Law is applied: a corporation to which the Law's duties apply, or an interested party or senior officer of one. The row asks no question from the seat because it records references (`sec49-seat.l4`).

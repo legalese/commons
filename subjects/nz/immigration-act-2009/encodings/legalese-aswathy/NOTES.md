@@ -1,5 +1,7 @@
 # NOTES: the Immigration Act 2009 (New Zealand), eligibility, unlawful status, work and deportation, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `imm-deportation-law.l4`, `imm-employers-law.l4`, `imm-goal-law.l4`, `imm-status-law.l4` now hold the rules, with no `@export`; `imm-deportation.l4`, `imm-employers.l4`, `imm-goal.l4`, `imm-status.l4` keep the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat

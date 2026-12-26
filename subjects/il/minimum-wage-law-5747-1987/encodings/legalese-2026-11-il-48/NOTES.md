@@ -1,5 +1,7 @@
 # Row il-48: four citations in the Minimum Wage Law, 5747-1987, and its Youth and Apprentices Regulations, and one printed figure (two defects, two controls, one figure)
 
+**Seat file added on 25 December 2026.** `il48-seat.l4` is an adapter for the employee to whom the Law is applied; for the Youth and Apprentices regulations, a worker under 18 or an apprentice. The row asks no question from the seat because it records references: 5 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `il48-cases-seat.l4` repeats 19 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `printed figure: the number in the definition of the hourly minimum wage`, `reference: definition of the average wage to NII 1968 s 1`, `reference: s 14א(א) to s 6א(א)(1) to (3), the three conditions`, `reference: youth regulation 7 to s 3(ב)(3), a fixed addition`, `reference: youth regulation 7 to s 3(ג), the premium rule`.
+
 Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.

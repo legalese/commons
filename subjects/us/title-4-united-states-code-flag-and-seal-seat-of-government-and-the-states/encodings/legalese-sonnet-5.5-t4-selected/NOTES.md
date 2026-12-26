@@ -1,5 +1,7 @@
 # NOTES: selected sections of Title 4 of the United States Code, row `legalese-sonnet-5.5-t4-selected`
 
+**Split into law modules and seat files on 25 December 2026.** `t4-federal-areas-law.l4`, `t4-flag-in-dc-law.l4`, `t4-flag-stars-law.l4`, `t4-mobile-sourcing-law.l4`, `t4-retirement-income-law.l4` now hold the rules, with no `@export`; `t4-federal-areas.l4`, `t4-flag-in-dc.l4`, `t4-flag-stars.l4`, `t4-mobile-sourcing.l4`, `t4-retirement-income.l4` keep the 15 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 STATUS: draft. No domain expert has read this encoding against the statute.
 Three checks by other hands have run against it, and section 13 says what each changed: an independent test pass (`t4-test-independent.l4`, written by another session before it read the encoding), an adversarial review of the encoding (13 findings), and a second reader of the changes that answered them.
 This text describes the encoding after the changes of 2026-12-17 that answered both; every reading taken in them is decided by Claude 2026-12-17, pending Meng's review.

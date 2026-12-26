@@ -1,5 +1,7 @@
 # הערות — `legalese-he`, הקידוד העברי
 
+**Split into law modules and seat files on 25 December 2026.** `drink-driving-he-law.l4` now holds the rules, with no `@export`; `drink-driving-he.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **מצב: טיוטה. לא נבדק בידי אדם.**
 זהו התאום העברי של [`../legalese`](../legalese): אותם שני מודולים, אותם כללים, אותן 30 קביעות (assertions), כשכל מזהה, כל כותרת `§` וכל כותרת־תרגום (`@nlg`) הם בעברית, וההערות המצטטות את החיקוק מצטטות את המקור העברי.
 **האורקל הוא הקידוד האנגלי.** דבר לא נגזר כאן מחדש. אם נתון כלשהו כאן חולק על הקידוד האנגלי – הטעות כאן, לא שם.

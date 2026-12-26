@@ -1,5 +1,7 @@
 # Parental Leave and Employment Protection Act 1987 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `pl-eligibility-law.l4`, `pl-goal-law.l4`, `pl-leave-law.l4`, `pl-payments-law.l4`, `pl-protection-law.l4` now hold the rules, with no `@export`; `pl-eligibility.l4`, `pl-goal.l4`, `pl-leave.l4`, `pl-payments.l4`, `pl-protection.l4` keep the 12 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1987_129.txt`, the PCO's version as at 1 July 2026, converted from its XML on 2026-10-13 (sha256 `e1f5f5ce…`; `act_public_1987_129.meta.json` beside it).
 
 ## Seat

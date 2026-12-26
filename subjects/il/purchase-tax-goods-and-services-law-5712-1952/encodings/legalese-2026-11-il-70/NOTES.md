@@ -1,5 +1,7 @@
 # Row il-70: Purchase Tax (Goods and Services) Law, 5712-1952, a targeted record of two cross-references
 
+**Seat file added on 25 December 2026.** `pc70-seat.l4` is an adapter for the dealer or importer to whom the list of Customs Ordinance provisions (I1) or of Value Added Tax Law provisions (I2) is applied for the purchase tax; the row asks that individual no question, because it records references: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pc70-cases-seat.l4` repeats 19 assertions of the original cases through the seat file. Not asked (23 rules whose inputs or answer a form cannot take): `Customs Ordinance section 128`, `Customs Ordinance section 170`, `Customs Ordinance section 171`, `Customs Ordinance section 239A`, `Customs Ordinance section 239B`, `Purchase Tax Law section 29C`, `Purchase Tax Law section 29D`, `Value Added Tax Law section 144A`, `how many provisions the row checked in the list are repealed`, `item I1: section 29C cites sections 128, 170 and 171 of the Customs Ordinance`, `item I1: the replay step of the 1995 instruction`, `item I2: replay step 1, the 1987 instruction`, `item I2: replay step 2, the 2002 instruction`, `item I2: replay step 3, the 2014 instruction`, `item I2: section 29D cites section 144A of the Value Added Tax Law`, `no provision the row checked in the list is repealed`, `the 1986 list of section 29C as SH 1195 prints it`, `the 1986 list of section 29D as SH 1195 prints it`, `the 1987 instruction on section 29D`, `the 1995 instruction on section 29C`, `the 2002 instruction on section 29D`, `the 2014 instruction on section 29D`, `the tokens of the list of section 29D as first printed`.
+
 Status on 2026-11-10: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a deposited page image or the deposited excerpt named beside it; where it was not, it says so.
@@ -233,3 +235,7 @@ Mutation control, on scratch copies of the modules run with the main build: givi
 - No day of effect is typed for any repeal; no commencement item for item 21(2), item 17 or paragraph (15) of item 11 was found on the pages read, as section 6 says.
 - Whether item 7 of SH 1223 is printed as intended in its opening line is not for the row to say (fork F1); the row records the printed words.
 - Open for a domain expert: how a reader supplies separators in the lists, what the Law's text of each list now is, and how each citation is applied in practice; this row does not say.
+
+## Seat
+
+The dealer or importer to whom the list of Customs Ordinance provisions (I1) or of Value Added Tax Law provisions (I2) is applied for the purchase tax; the row asks that individual no question, because it records references (`pc70-seat.l4`).

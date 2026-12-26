@@ -1,5 +1,7 @@
 # Notes: Minimum Wage Law 5747-1987 (row IL-32, run IL-32-20261008, agent enc-il-32)
 
+**Seat file added on 25 December 2026.** `mw-seat.l4` is an adapter for the employee: 11 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `mw-cases-seat.l4` repeats 66 assertions of the original cases through the seat file. Not asked (7 rules whose inputs or answer a form cannot take): `the average wage from 1 January 2026, as published`, `the hours in a month that the hourly minimum wage assumes`, `the monthly minimum wage for an employee aged 18 or over from 1 April 2026, as published`, `the monthly minimum wage that section 21(a)(1) fixes for 1 April 1987`, `the monthly minimum wage that section 21(a)(2) fixes for 1 October 1987`, `the pay meets the minimum wage: read and against`, `the pay that counts for read and`.
+
 Status: draft.
 No domain expert has read this against the source.
 The text is the unofficial Wikisource consolidation deposited at `../../registers/source-bundle/minimum-wage-law-5747-1987.he.wiki.txt` (sha256 `d74633b3e230f83e486642c2815a81fe98b3259450ee85f01bc6f1b972ef78f5`, amendments to 5778).

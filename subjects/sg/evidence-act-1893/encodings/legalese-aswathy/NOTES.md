@@ -1,5 +1,7 @@
 # Evidence Act 1893 — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `ea-goals-law.l4` now holds the rules, with no `@export`; `ea-goals.l4` keeps the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Row `legalese-aswathy`. Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-10-01 (section 9): it found three encoding errors, now fixed, and left two assertions failing on purpose (F15, F16).
 
 ## Seat

@@ -1,5 +1,7 @@
 # SAFE AI Act discussion draft — encoding `legalese-2026-12`
 
+**Split into law modules and seat files on 25 December 2026.** `safe-ai-exports-law.l4` now holds the rules, with no `@export`; `safe-ai-exports.l4` keeps the 9 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: draft. A discussion draft is not law. This encoding has not been reviewed by a lawyer. Nothing here is legal advice, and nothing is deployed.**
 
 This folder encodes the *Safe and Accountable Federal Evaluations on Artificial Intelligence Act (SAFE AI Act)*: the 108-page House discussion draft that Reps. Don Beyer, Sara Jacobs and Celeste Maloy released in December 2026.
