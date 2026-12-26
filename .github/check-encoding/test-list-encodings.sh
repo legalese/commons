@@ -5,6 +5,7 @@
 #
 #   test-list-encodings.sh
 set -uo pipefail
+export LC_ALL=en_US.UTF-8   # the script sets its own; this makes the cases show it
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 script="$here/list-encodings.sh"
@@ -147,6 +148,10 @@ repo; git update-index --add --cacheinfo "100755,$(printf 'changed' | git hash-o
 repo; put_gitlink "$row1/SOURCE-LICENSE.md";                                    check "the note made a submodule entry runs the folder" "$L1" "$NONE"
 repo; put "subjects/xx/act/registers/$(printf 'a\tb.txt')";                     check "a tab in a name outside an encodings folder is ignored" "$NONE" "$NONE"
 repo; put "subjects/xx/act/registers/$(printf 'a\nb.txt')";                     check "a line break in a name outside an encodings folder is ignored" "$NONE" "$NONE"
+
+# A name that is not valid UTF-8, whatever the locale of the caller.
+repo; LC_ALL=en_US.UTF-8 put "subjects/xx/act/encodings/r$(printf '\377')z.l4"; check "an invalid UTF-8 .l4 name directly in encodings/ lists encodings/" "subjects/xx/act/encodings " "$NONE"
+repo; put "$row1/r$(printf '\377')z.l4";                                         check "an invalid UTF-8 name in a row lists the row" "$L1" "$NONE"
 
 # Many note-only folders at once (the cost must not grow with the folders times the tree).
 repo

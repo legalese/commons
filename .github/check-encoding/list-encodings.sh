@@ -32,6 +32,9 @@
 # name is ignored as it always was.
 set -euo pipefail
 
+# Bytes, not characters: a file name that is not valid UTF-8 must still match the patterns below.
+export LC_ALL=C
+
 [ $# -eq 2 ] || { echo "usage: list-encodings.sh <base> <head>" >&2; exit 2; }
 
 note="SOURCE-LICENSE.md"
@@ -75,14 +78,14 @@ while IFS= read -r -d '' p; do
   if [[ "$p" =~ $re_flat ]]; then printf 'A\t%s\n' "${BASH_REMATCH[1]}" >> "$tmp"; fi
 done < "$tmp.diff"
 
-LC_ALL=C awk -F'\t' '$1 == "A" { print $2 }' "$tmp" | LC_ALL=C sort -u > "$tmp.a"
-LC_ALL=C awk -F'\t' '$1 == "N" { print $2 }' "$tmp" | LC_ALL=C sort -u > "$tmp.n"
-LC_ALL=C comm -13 "$tmp.a" "$tmp.n" > "$tmp.only"
+awk -F'\t' '$1 == "A" { print $2 }' "$tmp" | sort -u > "$tmp.a"
+awk -F'\t' '$1 == "N" { print $2 }' "$tmp" | sort -u > "$tmp.n"
+comm -13 "$tmp.a" "$tmp.n" > "$tmp.only"
 
 # Each folder that could be note only is decided at once from the two trees, with two git calls in all.
 git ls-tree -r -z "$1" -- subjects | tr '\0' '\n' > "$tmp.t1"
 git ls-tree -r -z "$2" -- subjects | tr '\0' '\n' > "$tmp.t2"
-LC_ALL=C awk -F'\t' -v note="$note" '
+awk -F'\t' -v note="$note" '
   function regular(mode) { return mode == "100644" || mode == "100755" }
   FILENAME == ARGV[1] { split($1, m, " "); if (regular(m[1])) base[$2] = 1; next }
   FILENAME == ARGV[2] {
@@ -99,5 +102,5 @@ LC_ALL=C awk -F'\t' -v note="$note" '
     print (ok ? "NOTE" : "RUN") "\t" folder
   }' "$tmp.t1" "$tmp.t2" "$tmp.only" > "$tmp.decided"
 
-{ cat "$tmp.a"; LC_ALL=C awk -F'\t' '$1 == "RUN" { print $2 }' "$tmp.decided"; } | LC_ALL=C sort -u
-LC_ALL=C awk -F'\t' '$1 == "NOTE" { print "note only, not run: " $2 }' "$tmp.decided" >&2
+{ cat "$tmp.a"; awk -F'\t' '$1 == "RUN" { print $2 }' "$tmp.decided"; } | sort -u
+awk -F'\t' '$1 == "NOTE" { print "note only, not run: " $2 }' "$tmp.decided" >&2
