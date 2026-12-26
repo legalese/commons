@@ -176,3 +176,18 @@ The Immigration Regulations (the long-term visit pass class, its eligibility, co
 prescribed fees for passes and entry permits); the Minister's list of visa-exempt countries under s 9B(2); and ICA's
 published criteria for spouses of citizens (LTVP and PR), which are policy. No case law was searched; s 39A in any event
 excludes judicial review except on procedure.
+
+### 5. The Regulations (added 24 December 2026; REQ-0286 closed)
+
+The Immigration Regulations are now deposited, so findings 1 and the "not retrieved" statements above, written on
+12 October 2026, are overtaken as to the pass:
+
+- reg 8(1) lists seven classes of pass; "long-term visit pass" is not one. **Reading:** it is a visit pass; no text says so.
+- reg 11(1): a dependant's pass is for the spouse or child of a **work pass holder**, so not a citizen's spouse.
+- reg 12(1): a visit pass may be issued for a social, business or professional visit, as a tourist, or for employment;
+  reg 8(2): at the Controller's discretion. **Reading:** a spouse coming to live here falls under "social visit".
+- reg 12(7): no paid employment on a tourist or social visit pass without a work pass.
+- Sixth Schedule item 4: $45 to apply and $60 on issue, for a pass of 90 days or more.
+
+Permanent residence is unchanged (finding 2): discretionary, with no period. ICA's criteria are policy, in the
+`ica-spouse-residence-as-published` row. The workbench replay was not run.
