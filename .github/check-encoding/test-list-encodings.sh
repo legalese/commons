@@ -55,6 +55,9 @@ put() { # PATH [CONTENT]: add or change a file
 put_link() { # PATH TARGET: add or change a symbolic link
   git update-index --add --cacheinfo "120000,$(printf '%s' "$2" | git hash-object -w --stdin),$1"
 }
+put_gitlink() { # PATH: add or change a submodule entry
+  git update-index --add --cacheinfo "160000,$(printf 'x' | git hash-object -w --stdin),$1"
+}
 del() { # PATH: remove a file
   git update-index --force-remove -- "$1"
 }
@@ -89,8 +92,8 @@ refuses() {
 
 repo; put "$row1/SOURCE-LICENSE.md" changed;                                    check "the note alone is not run"            "$NONE" "$L1"
 repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row2/SOURCE-LICENSE.md" changed; check "two notes alone are not run"     "$NONE" "$L12"
-repo; del "$row1/SOURCE-LICENSE.md";                                            check "the note deleted alone is not run"    "$NONE" "$L1"
-repo; put "$row3/SOURCE-LICENSE.md";                                            check "a new folder with only a note is not run" "$NONE" "$row3 "
+repo; del "$row1/SOURCE-LICENSE.md";                                            check "the note deleted alone runs the folder (check.sh needs it)" "$L1" "$NONE"
+repo; put "$row3/SOURCE-LICENSE.md";                                            check "a new folder with only a note runs" "$row3 " "$NONE"
 repo; put "$row1/a.l4" changed;                                                 check "a .l4 file runs the folder"           "$L1" "$NONE"
 repo; put "$row1/NOTES.md" changed;                                             check "NOTES.md runs the folder"             "$L1" "$NONE"
 repo; put "$row1/encoding.json" changed;                                        check "encoding.json runs the folder"        "$L1" "$NONE"
@@ -136,6 +139,29 @@ stops "no arguments"
 shim diff;     PATH="$work/shim:$PATH" stops "git diff failing" HEAD~1 HEAD
 repo; put "$row1/SOURCE-LICENSE.md" changed; git commit -q -m change
 shim ls-tree;  PATH="$work/shim:$PATH" stops "git ls-tree failing" HEAD~1 HEAD
+
+
+# What check.sh needs of the note, and what a folder outside the encodings does not matter to.
+repo; put "$row1/SOURCE-LICENSE.md" "";                                         check "the note emptied is still only the note" "$NONE" "$L1"
+repo; git update-index --add --cacheinfo "100755,$(printf 'changed' | git hash-object -w --stdin),$row1/SOURCE-LICENSE.md"; check "the note made executable is still only the note" "$NONE" "$L1"
+repo; put_gitlink "$row1/SOURCE-LICENSE.md";                                    check "the note made a submodule entry runs the folder" "$L1" "$NONE"
+repo; put "subjects/xx/act/registers/$(printf 'a\tb.txt')";                     check "a tab in a name outside an encodings folder is ignored" "$NONE" "$NONE"
+repo; put "subjects/xx/act/registers/$(printf 'a\nb.txt')";                     check "a line break in a name outside an encodings folder is ignored" "$NONE" "$NONE"
+
+# Many note-only folders at once (the cost must not grow with the folders times the tree).
+repo
+many=600
+mkdir -p "$work/blobs"; blob="$(printf 'text' | git hash-object -w --stdin)"; blob2="$(printf 'changed' | git hash-object -w --stdin)"
+for ((i = 0; i < many; i++)); do
+  printf '100644 %s\t%s\n100644 %s\t%s\n' "$blob" "subjects/xx/many/encodings/r$i/SOURCE-LICENSE.md" "$blob" "subjects/xx/many/encodings/r$i/encoding.json"
+done | git update-index --add --index-info
+git commit -q -m many
+for ((i = 0; i < many; i++)); do printf '100644 %s\t%s\n' "$blob2" "subjects/xx/many/encodings/r$i/SOURCE-LICENSE.md"; done | git update-index --index-info
+total=$((total + 1))
+git commit -q -m "change"
+out="$("$script" HEAD~1 HEAD 2> "$work/err")"; status=$?
+noted="$(grep -c '^note only, not run: ' "$work/err")"
+if [ "$status" -eq 0 ] && [ -z "$out" ] && [ "$noted" -eq "$many" ]; then printf 'ok    %s note-only folders at once\n' "$many"; else failed=$((failed + 1)); printf 'FAIL  many folders (status %s, listed %s, noted %s)\n' "$status" "$(printf '%s' "$out" | grep -c .)" "$noted"; fi
 
 printf '%s of %s cases passed\n' "$((total - failed))" "$total"
 [ "$failed" -eq 0 ]
