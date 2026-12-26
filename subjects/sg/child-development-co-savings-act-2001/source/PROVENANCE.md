@@ -8,7 +8,7 @@
 - **Status**: unofficial consolidation (SSO Terms of Use cl.8). Not authoritative.
 - **In force as at**: 7 Oct 2026 (the banner). 2020 Revised Edition (in operation 31 December 2021), with later amendments marked in the text, the latest Act 30 of 2024 (Platform Workers Act 2024) wef 1 Jan 2025 and Act 46 of 2024 wef 1 Apr 2025 (shared parental leave for April 2025 Scheme children, ss 12DA-12DD and the Second Schedule; 4 weeks' paternity leave).
 - **How it was retrieved**: downloaded by hand from SSO by the user (2026-10-07).
-- **Earlier deposit**: `../registers/source-bundle/CDCSA2001.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the encoding cites.
+- **Earlier deposit**: `../registers/source-bundle/CDCSA2001.txt` was fetched by the bulk ingestion on an earlier date and is kept as it was; this `source/` copy is the one the `legalese-aswathy` encoding cites; the `baseline-2026-10` encoding cites the bulk copy.
 
 ## The formulas the text layer does not carry
 

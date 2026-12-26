@@ -28,7 +28,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
 - **Extraction window** (cl.13(d)(i)): not engaged. The PDF was downloaded by hand from SSO
-  through an ordinary browser session, not extracted through automated means, so the
+  (as the user stated on 2026-09-30), not extracted through automated means, so the
   3 a.m. to 7 a.m. condition does not apply to it.
 
 ## Status of the text (cl.8)
@@ -39,7 +39,8 @@ to anything copied from it.
 
 ## A second rendering of the same consolidation
 
-`registers/source-bundle/BNRA2014-2026-10-01.pdf` and `.txt` are the Revised Edition PDF of the same Act, retrieved from
+`registers/source-bundle/BNRA2014-2026-10-01.txt` is the text of the Revised Edition PDF of the same Act, retrieved from
 https://sso.agc.gov.sg/Act/BNRA2014 on 2026-10-01 by the bulk SSO fetch, with its metadata in
-`BNRA2014-2026-10-01.meta.json`. Same terms as above. They came from a duplicate subject folder,
-`business-names-registration-act-2014`, merged into this one on 2026-10-12; the encoding still cites `source/BNRA2014.txt`.
+`BNRA2014-2026-10-01.meta.json`; the PDF itself is not committed. Same terms as above. They came from a duplicate subject folder,
+`business-names-registration-act-2014`, merged into this one on 2026-10-12; the `baseline-2026-10` encoding cites this bulk text,
+and the `legalese-aswathy` encoding cites `source/BNRA2014.txt`.

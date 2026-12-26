@@ -41,8 +41,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   whether the file was placed by hand. Whether the condition was met is not shown
   either way. The PDF behind the text in `source/` was supplied by the user on
   2026-09-30; whether it was downloaded by hand or by an automated process has not
-  been established, and only the second engages the 3 a.m. to 7 a.m. condition. A
-  maintainer who knows should replace this line.
+  been established, and only the second engages the 3 a.m. to 7 a.m. condition (a maintainer who knows how the PDF was obtained should say so here).
 
 ## Status of the text (cl.8)
 

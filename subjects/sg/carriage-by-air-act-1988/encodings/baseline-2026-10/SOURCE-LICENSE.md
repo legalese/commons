@@ -39,7 +39,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   whether the 3 a.m. to 7 a.m. window was observed, whether the override was used, or
   whether the file was placed by hand. Whether the condition was met is not shown
   either way. For the PDF in `source/` the condition is not engaged: it was downloaded
-  by hand from SSO through an ordinary browser session, not extracted through
+  by hand from SSO (as the user stated on 2026-09-30), not extracted through
   automated means, so the 3 a.m. to 7 a.m. condition does not apply to it.
 
 ## Status of the text (cl.8)

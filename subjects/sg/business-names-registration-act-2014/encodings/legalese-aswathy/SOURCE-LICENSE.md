@@ -28,7 +28,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
 - **Extraction window** (cl.13(d)(i)): not engaged. The PDF was downloaded by hand from SSO
-  through an ordinary browser session, not extracted through automated means, so the
+  (as the user stated on 2026-09-30), not extracted through automated means, so the
   3 a.m. to 7 a.m. condition does not apply to it.
 
 ## Status of the text (cl.8)

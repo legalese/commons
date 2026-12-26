@@ -10,8 +10,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   subject to the conditions reproduced below. AGC may modify or revoke that
   permission at any time without notice (cl.14).
 - **Retrieved**: from https://sso.agc.gov.sg/Act/CMA1993. This encoding cites the bulk
-  copy, `registers/source-bundle/CMA1993.txt`, retrieved on 2026-10-01 (its record is
-  `registers/source-bundle/CMA1993.meta.json`). The folder's `source/` holds the text
+  copy, `registers/source-bundle/CMA1993.txt`, retrieved on 2026-10-01, as `registers/source-bundle/CMA1993.meta.json` records. The folder's `source/` holds the text
   of a PDF created 2026-10-07 ("Current version as at 07 Oct 2026"), downloaded by the
   user and supplied on 2026-10-07 (see `source/PROVENANCE.md`; the PDF itself is not
   deposited); the `legalese-aswathy` encoding cites that one.
@@ -32,8 +31,7 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): the automated extraction that produced
-  this file was run on 2026-10-01. The record does not show the time of day or
+- **Extraction window** (cl.13(d)(i)): the automated extraction that produced the bulk copy this encoding cites was run on 2026-10-01. The record does not show the time of day or
   the delay between requests.
 - **Revocation or change** (cl.16 and cl.17 of SSO's Terms of Use, as read
   on 2026-12-04): anyone who has reproduced Singapore legislation in
