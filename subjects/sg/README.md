@@ -17,10 +17,12 @@ Use (cl.13(d)(i)) set for automated extraction.
 
 ## Checking a recorded text hash
 
-The harvester (`tools/fetch-sso-corpus.py`, as committed at `9630815a7`; nothing records that this is the version that ran) writes into each `registers/source-bundle/<ID>.meta.json` a `text_sha256`, the sha256 of the bytes of the file `pdftotext` wrote, and a `char_count`, the length in characters of that text read back.
-Its records are the ones that carry a `retrieval_cost` key: 502 of them, all first committed by one author, 500 of them in `6234f5412` and `61808e435`.
-In all 502, `char_count` is the length of the committed text and `text_sha256` matches only the committed text with every line ending written CRLF; the committed files have LF line endings.
-So the file `pdftotext` wrote had CRLF line endings, as it does with `-eol dos` (the tool passes no `-eol`); which platform or option did that is not recorded.
+The harvester (`tools/fetch-sso-corpus.py`, as committed at `9630815a7`; nothing records that this is the version that ran) writes into each `registers/source-bundle/<ID>.meta.json` a `text_sha256`, the sha256 of the bytes of the file `pdftotext` wrote.
+503 records under `subjects/sg` carry the `retrieval_cost` key that the tool writes, and 502 of them hold a `text_sha256`.
+Nearly all of the 502 (500, counting each file at its present path) were first added in two commits, `6234f5412` and `61808e435`, and they carry six different `retrieved_date` values, so they come from more than one run.
+`PC1871`'s own record says its text was a manual SSO print, and 16 of the 503 carry `metadata_backfilled`; every one of these that holds a hash is in the group below as well.
+All 502 match only the committed text with every line ending written CRLF; the committed files have LF line endings.
+If the committed tool is what hashed them, the file `pdftotext` wrote had CRLF line endings, as it does with `-eol dos` (the tool passes no `-eol`); the platform or option that did so is not recorded.
 The text itself is unchanged by it.
 The other 177 Singapore records that hold a `text_sha256` have no `retrieval_cost` and were written by hand or by other tools: 175 match the committed file and 2 match neither.
 (Counted 2026-12-26 at `3feb7403b`, over the records with their text file beside them.)
