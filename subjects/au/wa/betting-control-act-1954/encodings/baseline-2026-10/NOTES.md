@@ -1,5 +1,16 @@
 # Betting Control Act 1954 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `bca-gambler.l4` | `bca-gambler-law.l4` | 17 |
+| `bca-qa.l4` | `bca-qa-law.l4` | 25 |
+
+- **The 42 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 170 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the
@@ -31,6 +42,8 @@ No regulations are deposited, so the following are asked as facts:
   Commission Act 1987, s 23(1)(e)).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `bca-cases-gambler.l4` 39 of 39, `bca-qa-cases.l4` 131 of 131: **170 of 170 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 One module (`bca-gambler.l4`, 17 exported questions) and one case file
 (`bca-cases-gambler.l4`). 39 assertions satisfied, 0 errors, 0 warnings, with

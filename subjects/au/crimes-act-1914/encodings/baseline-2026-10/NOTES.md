@@ -1,5 +1,17 @@
 # Crimes Act 1914 — baseline encoding, the accused's seat
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ca14-accused.l4` | `ca14-accused-law.l4` | 23 |
+| `ca14-penalty-unit.l4` | `ca14-penalty-unit-law.l4` | 3 |
+| `ca14-regulations.l4` | `ca14-regulations-law.l4` | 2 |
+
+- **The 28 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 120 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -23,6 +35,8 @@ The compilation registered as **C2026C00368** (Compilation No. 167, compilation 
 The Crimes Regulations 2019 are brought in by `ca14-regulations.l4` (see the section on them below).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ca14-cases-accused.l4` 90 of 90, `ca14-cases-penalty-unit.l4` 15 of 15, `ca14-cases-regulations.l4` 15 of 15: **120 of 120 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|

@@ -1,5 +1,15 @@
 # Privacy Act 1988 (Cth): the statutory tort, representative complaints and compensation (baseline encoding)
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `pa-tort.l4` | `pa-tort-law.l4` | 22 |
+
+- **The 22 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 137 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its
@@ -50,6 +60,8 @@ Nothing here is imported from, or restates a rule of, the other two folders.
     a fact.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `pa-tort-cases.l4` 137 of 137: **137 of 137 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 - Stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset. Commands: `l4 run pa-tort-dates.l4`,
   `l4 run pa-tort.l4`, `l4 run pa-tort-cases.l4`.

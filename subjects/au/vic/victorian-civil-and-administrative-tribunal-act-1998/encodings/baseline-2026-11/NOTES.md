@@ -1,5 +1,15 @@
 # Victorian Civil and Administrative Tribunal Act 1998 (Vic) -- baseline encoding, the party to a VCAT proceeding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `vcat-party.l4` | `vcat-party-law.l4` | 41 |
+
+- **The 41 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 192 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its `references/regulative.md`),
@@ -36,6 +46,8 @@ Opportunity Act 2010 (Pt 7) and domestic building work disputes (Pt 6 cl 12B).
   limits VCAT's rules set (s 120(2)) and the Supreme Court's rules that may displace s 148(2)(a) are not deposited.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `vcat-cases-party.l4` 192 of 192: **192 of 192 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this
 folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read

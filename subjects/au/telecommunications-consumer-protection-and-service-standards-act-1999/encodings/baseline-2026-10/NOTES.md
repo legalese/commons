@@ -1,5 +1,17 @@
 # Telecommunications (Consumer Protection and Service Standards) Act 1999 — customer baseline
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `tcpss-csg-standard.l4` | `tcpss-csg-standard-law.l4` | 8 |
+| `tcpss-customer.l4` | `tcpss-customer-law.l4` | 13 |
+| `tcpss-emergency-calls.l4` | `tcpss-emergency-calls-law.l4` | 7 |
+
+- **The 28 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 111 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -17,6 +29,8 @@ It satisfies `REQ-0076` in `subjects/au/requirements.jsonl`. There was no earlie
 No instrument is brought in. The Act hands most of the detail a customer wants to instruments that are not deposited: the ACMA's customer service guarantee standard and scale of damages (ss 115, 117), the Minister's USO performance standards and benchmarks (ss 12EB–12EE), the s 9(2D) and s 9(3) determinations, any s 8J declaration or s 12A determination, the ACMA's s 147 emergency call services determination, and the regulations under ss 6(1)(c) and 9E. Each is asked as a fact where a question needs it.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `tcpss-cases-csg-standard.l4` 39 of 39, `tcpss-cases-customer.l4` 49 of 49, `tcpss-cases-emergency-calls.l4` 23 of 23: **111 of 111 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|

@@ -1,5 +1,15 @@
 # Judiciary Act 1903 — baseline encoding, the claimant's seat
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `jc-claimant.l4` | `jc-claimant-law.l4` | 26 |
+
+- **The 26 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 121 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were. (6) One edit to a rule: in `jc-claimant-law.l4` the redundant keyword `EXACTLY` was dropped, which build 122 warns is being retired; the meaning is unchanged and the cases pass.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the `writing-l4-rules` skill (regulative rules for the duties the text puts on me, the court, the Registrar and the paying Minister or Treasurer).
@@ -30,6 +40,8 @@ The compilation registered as **C2024C00864** (Compilation No. 51, compilation d
 Nothing else is brought in. The Constitution (ss 75, 76, which settle the matters in which the High Court has or can be given original jurisdiction, and s 75(v)) is not deposited; those matters are asked as facts. The High Court Rules (the s 77N rate) are not deposited; the rate is not given. The National Security Information (Criminal and Civil Proceedings) Act 2004, which s 39B(3) borrows, is not read; the kind of decision is asked as a fact.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `jc-cases-claimant.l4` 121 of 121: **121 of 121 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|

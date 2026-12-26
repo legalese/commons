@@ -1,0 +1,546 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `cc-offences`
+
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file cc-qa.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- The Criminal Code (WA), Criminal Code Act Compilation Act 1913 -- the Q&A layer: the questions people ask, with the
+-- seat and the situation as parameters.
+--
+-- PURPOSE. One module whose exported questions serve every seat from one deployment. Every exported question takes
+-- `my role` first ("Which of these describes you"). A question about another role answers `does not arise for you`
+-- without reading any other input, so the site's question form never asks those inputs and drops the question.
+--
+-- ROLES. The baseline (cc-offences.l4) already has two seats, because its two events put Jake on opposite sides of the
+-- Code: the accused person (k021, stealing at 15) and the victim (k063, the threat and the damage at his door). Here they
+-- are the two roles, and each now asks about all three offences the baseline encodes:
+--   - the person accused of an offence, or who did the act: s 29 and s 7, stealing (ss 22, 370, 371, 378, 426, 426A, 5),
+--     and, new from this seat, the threat (ss 338, 338A, 338B) and the damage (ss 444, 445) they are accused of;
+--   - the person an offence was committed against: the threat, the damage and their aggravation (ss 221, 80I), as in the
+--     baseline, and, new from this seat, whether what was done with their thing was stealing (ss 370, 371).
+-- The police, the prosecutor and the court are never seats: what they must prove or may decide is asked as a fact.
+--
+-- SITUATION (design D8 of the Graffiti Vandalism Act encoding). One situation input, shared by both roles with one name,
+-- type and @desc, so the form asks it once: `what the offence is about` (`What the offence is about`: stealing, a threat,
+-- or damage to property). It is placed straight after `my role` in every question that arises for only some of its
+-- values, and the questions of the other values answer `does not arise for you` without reading anything else:
+--   - the stealing questions arise only for `a thing taken or kept (stealing)`;
+--   - the threat questions only for `a threat`; the damage questions only for `damage to property`;
+--   - the victim's s 221 aggravation question for a threat or damage (s 221 is in Part V, and s 444(1A) borrows it);
+--     not for stealing, whose aggravation is s 378's own.
+-- s 29 (age) and s 7 (principal offenders) arise whatever the offence, so they take no situation input.
+--
+-- The rules are in cc-offences.l4. This module calls them and restates none. Where a new question needs the baseline's
+-- records from the other side (the threat and the damage asked by the accused; stealing asked by the owner), a helper
+-- here builds the record from plain inputs in the asker's words. For the baseline's own questions, where the situation
+-- holds, each answer is the baseline export's own, wrapped in a type that can also say `does not arise for you`. No
+-- exported question takes a DEONTIC or EVENT input.
+--
+-- BASELINE. Not for public use as advice. See NOTES.md, "Q&A layer (seat and situations as parameters)".
+
+§ `The Criminal Code (WA) -- the questions people ask`
+
+§§ `Who is asking, and the shape of the answers`
+
+DECLARE Role IS ONE OF
+    `I am accused of an offence, or did the act`
+    `an offence was committed against me or my property`
+
+-- The situation: what the offence is about. Read only through the four helpers below, which list every value and have
+-- no OTHERWISE (graffiti finding 31).
+DECLARE `What the offence is about` IS ONE OF
+    `a thing taken or kept (stealing)`
+    `a threat`
+    `damage to property`
+
+DECLARE `Yes or no` IS ONE OF
+    yes
+    no
+    `does not arise for you`
+
+DECLARE `Years` IS ONE OF
+    `does not arise for you`
+    `imprisonment for` HAS `the number of years` IS A NUMBER
+
+DECLARE `Amount` IS ONE OF
+    `does not arise for you`
+    amount HAS dollars IS A NUMBER
+
+DECLARE `Age answer` IS ONE OF
+    `does not arise for you`
+    `under s 29 I am` HAS `how s 29 treats me` IS A `Responsibility at my age`
+
+DECLARE `Prison answer` IS ONE OF
+    `does not arise for you`
+    `the most is` HAS `the maximum term` IS A `Maximum imprisonment`
+
+DECLARE `Penalty answer` IS ONE OF
+    `does not arise for you`
+    `the summary penalty is` HAS `the summary penalty` IS A `Summary penalty`
+
+DECLARE `Threat answer` IS ONE OF
+    `does not arise for you`
+    `the threat offence is` HAS `the threat offence` IS A `Threat offence`
+
+DECLARE `Damage answer` IS ONE OF
+    `does not arise for you`
+    `the damage offence is` HAS `the damage offence` IS A `Damage offence`
+
+GIVEN `it holds` IS A BOOLEAN
+GIVETH A `Yes or no`
+`yes if` `it holds` MEANS
+    IF `it holds` THEN yes ELSE no
+
+§§ `The situations a question arises in`
+
+GIVEN `the offence` IS A `What the offence is about`
+GIVETH A BOOLEAN
+DECIDE `the stealing situation does not hold` IF
+    CONSIDER `the offence`
+    WHEN `a thing taken or kept (stealing)` THEN FALSE
+    WHEN `a threat` THEN TRUE
+    WHEN `damage to property` THEN TRUE
+
+GIVEN `the offence` IS A `What the offence is about`
+GIVETH A BOOLEAN
+DECIDE `the threat situation does not hold` IF
+    CONSIDER `the offence`
+    WHEN `a thing taken or kept (stealing)` THEN TRUE
+    WHEN `a threat` THEN FALSE
+    WHEN `damage to property` THEN TRUE
+
+GIVEN `the offence` IS A `What the offence is about`
+GIVETH A BOOLEAN
+DECIDE `the damage situation does not hold` IF
+    CONSIDER `the offence`
+    WHEN `a thing taken or kept (stealing)` THEN TRUE
+    WHEN `a threat` THEN TRUE
+    WHEN `damage to property` THEN FALSE
+
+-- s 221(1) defines "circumstances of aggravation" for Part V (threats among them), and s 444(1A) borrows it for criminal
+-- damage. Stealing's aggravation is s 378's own, so the question does not arise for it.
+GIVEN `the offence` IS A `What the offence is about`
+GIVETH A BOOLEAN
+DECIDE `the aggravation situation does not hold` IF
+    CONSIDER `the offence`
+    WHEN `a thing taken or kept (stealing)` THEN TRUE
+    WHEN `a threat` THEN FALSE
+    WHEN `damage to property` THEN FALSE
+
+§§ `Building the baseline's records from the other side`
+
+-- The baseline's `The circumstances` (s 221, s 80I) is written from the victim. From the accused, in the same field
+-- order: family relationship, child present, restraining order, victim 60 or over, offender a child, racial hostility.
+GIVEN `I am in a family relationship with the victim` IS A BOOLEAN
+      `a child was present` IS A BOOLEAN
+      `it breached a restraining order` IS A BOOLEAN
+      `the victim is 60 or older` IS A BOOLEAN
+      `I was a child at the time` IS A BOOLEAN
+      `I showed or was moved by hostility to the victim's racial group` IS A BOOLEAN
+GIVETH A `The circumstances`
+`the circumstances, as the accused states them` MEANS
+    `The circumstances` `I am in a family relationship with the victim` `a child was present` `it breached a restraining order` `the victim is 60 or older` `I was a child at the time` `I showed or was moved by hostility to the victim's racial group`
+
+-- The baseline's `The threat made to me`, from the person who made it.
+GIVEN `what my words or behaviour threatened` IS A `What it threatened`
+      `the threatened thing would be unlawful` IS A BOOLEAN
+      `I meant to gain a benefit for someone` IS A BOOLEAN
+      `I meant to cause someone a detriment` IS A BOOLEAN
+      `I meant to stop them doing something they are entitled to do` IS A BOOLEAN
+      `I meant to make them do something they are entitled not to do` IS A BOOLEAN
+      `the circumstances` IS A `The circumstances`
+GIVETH A `The threat made to me`
+`the threat, as the accused states it` MEANS
+    `The threat made to me` `what my words or behaviour threatened` `the threatened thing would be unlawful` `I meant to gain a benefit for someone` `I meant to cause someone a detriment` `I meant to stop them doing something they are entitled to do` `I meant to make them do something they are entitled not to do` `the circumstances`
+
+-- The baseline's `The damage done to my property`, from the person who did it.
+GIVEN `the property was destroyed or damaged` IS A BOOLEAN
+      `I did it wilfully` IS A BOOLEAN
+      `I did it unlawfully` IS A BOOLEAN
+      `the owner consented` IS A BOOLEAN
+      `I did it by fire` IS A BOOLEAN
+      `the amount of the injury in dollars` IS A NUMBER
+      `the circumstances` IS A `The circumstances`
+GIVETH A `The damage done to my property`
+`the damage, as the accused states it` MEANS
+    `The damage done to my property` `the property was destroyed or damaged` `I did it wilfully` `I did it unlawfully` `the owner consented` `I did it by fire` `the amount of the injury in dollars` `the circumstances`
+
+-- The baseline's `What I did with the thing` (ss 370, 371), from the owner of the thing. The thing belongs to the owner
+-- asking, so "the property of any person" is TRUE by the question's own terms. The six s 371(2) intents are asked as
+-- one (the first field carries it, the other five are FALSE): any one makes the taking fraudulent, and nothing else
+-- in the baseline tells them apart. s 22 (claim of right) is about responsibility, not whether there was stealing, and
+-- is not read by `Did I steal it`; it is passed as FALSE.
+GIVEN `the thing is inanimate and movable, or has been made movable` IS A BOOLEAN
+      `the thing is an animal s 370 makes capable of being stolen` IS A BOOLEAN
+      `they took it` IS A BOOLEAN
+      `they converted it to their own or someone else's use` IS A BOOLEAN
+      `they meant to keep it from me for good, or had another s 371(2) intent` IS A BOOLEAN
+      `a court finds it fraudulent on other grounds` IS A BOOLEAN
+      `I had lost it and they found it` IS A BOOLEAN
+      `they knew I was the owner` IS A BOOLEAN
+      `they believed on reasonable grounds that I could not be found` IS A BOOLEAN
+      `they moved it or physically dealt with it` IS A BOOLEAN
+GIVETH A `What I did with the thing`
+`what was done with my thing, as its owner states it` MEANS
+    `What I did with the thing` TRUE `the thing is inanimate and movable, or has been made movable` `the thing is an animal s 370 makes capable of being stolen` `they took it` `they converted it to their own or someone else's use` `they meant to keep it from me for good, or had another s 371(2) intent` FALSE FALSE FALSE FALSE FALSE `a court finds it fraudulent on other grounds` `I had lost it and they found it` `they knew I was the owner` `they believed on reasonable grounds that I could not be found` `they moved it or physically dealt with it` FALSE
+
+§§ `For the person accused of an offence, or who did the act`
+
+§§§ `ss 29, 7 -- my age, and my part in it`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the act` IS A DATE
+GIVETH AN `Age answer`
+`how s 29 treats the accused at the age they were` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN `under s 29 I am` (`how s 29 treats the person at the age` `my date of birth` `the date of the act`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my date of birth` IS A DATE
+      `the date of the act` IS A DATE
+      `it is proved I knew I ought not to do it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the accused can be criminally responsible at the age they were` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN `yes if` (`the person can be criminally responsible at the age` `my date of birth` `the date of the act` `it is proved I knew I ought not to do it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `my part` IS A `My part in it`
+GIVETH A `Yes or no`
+`the accused is taken to have committed the offence with the others` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN `yes if` (`the person is taken to have committed it` `my part`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 22, 370, 371, 378, 426, 426A, 5 -- stealing`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `what I did` IS A `What I did with the thing`
+GIVETH A `Yes or no`
+`the accused stole the thing` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person stole it` `what I did`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `what I did` IS A `What I did with the thing`
+      `my date of birth` IS A DATE
+      `the date of the act` IS A DATE
+      `it is proved I knew I ought not to do it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the accused can be guilty of stealing the thing` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person can be guilty of stealing it` `what I did` `my date of birth` `the date of the act` `it is proved I knew I ought not to do it`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `how` IS A `How I stole it`
+GIVETH A `Years`
+`the longest imprisonment faced for stealing` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `imprisonment for` (`the most imprisonment for the stealing in years` `how`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `how` IS A `How I stole it`
+GIVETH A `Penalty answer`
+`the summary conviction penalty for the stealing the accused is charged with` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the summary penalty is` (`the summary conviction penalty that applies to the stealing` `how`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `how` IS A `How I stole it`
+GIVETH AN `Amount`
+`the largest summary fine faced for stealing` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE amount (`the largest summary fine for the stealing` `how`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `how` IS A `How I stole it`
+GIVETH A `Yes or no`
+`imprisonment can be imposed on a summary conviction for stealing as charged` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`imprisonment can be imposed on a summary conviction for the stealing` `how`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `how` IS A `How I stole it`
+      `the court decided under s 5(3) to send it for trial on indictment` IS A BOOLEAN
+GIVETH A `Yes or no`
+`the stealing charge will be tried by a magistrate` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the stealing charge will be tried summarily` `how` `the court decided under s 5(3) to send it for trial on indictment`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 338, 338A, 338B, 221, 80I -- a threat I am accused of`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `what my words or behaviour threatened` IS A `What it threatened`
+      `the threatened thing would be unlawful` IS A BOOLEAN
+      `I meant to gain a benefit for someone` IS A BOOLEAN
+      `I meant to cause someone a detriment` IS A BOOLEAN
+      `I meant to stop them doing something they are entitled to do` IS A BOOLEAN
+      `I meant to make them do something they are entitled not to do` IS A BOOLEAN
+GIVETH A `Threat answer`
+`what threat offence the accused committed` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        -- The offence turns on the threat and the intent, not on the s 221 circumstances, which are not read: none is
+        -- passed (all FALSE).
+        ELSE `the threat offence is` (`what threat offence was committed` (`the threat, as the accused states it` `what my words or behaviour threatened` `the threatened thing would be unlawful` `I meant to gain a benefit for someone` `I meant to cause someone a detriment` `I meant to stop them doing something they are entitled to do` `I meant to make them do something they are entitled not to do` (`The circumstances` FALSE FALSE FALSE FALSE FALSE FALSE)))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `what my words or behaviour threatened` IS A `What it threatened`
+      `the threatened thing would be unlawful` IS A BOOLEAN
+      `I meant to gain a benefit for someone` IS A BOOLEAN
+      `I meant to cause someone a detriment` IS A BOOLEAN
+      `I meant to stop them doing something they are entitled to do` IS A BOOLEAN
+      `I meant to make them do something they are entitled not to do` IS A BOOLEAN
+      `I am in a family relationship with the victim` IS A BOOLEAN
+      `a child was present` IS A BOOLEAN
+      `it breached a restraining order` IS A BOOLEAN
+      `the victim is 60 or older` IS A BOOLEAN
+      `I was a child at the time` IS A BOOLEAN
+      `I showed or was moved by hostility to the victim's racial group` IS A BOOLEAN
+GIVETH A `Years`
+`the longest imprisonment faced for the threat` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `imprisonment for` (`the most imprisonment for the threat in years` (`the threat, as the accused states it` `what my words or behaviour threatened` `the threatened thing would be unlawful` `I meant to gain a benefit for someone` `I meant to cause someone a detriment` `I meant to stop them doing something they are entitled to do` `I meant to make them do something they are entitled not to do` (`the circumstances, as the accused states them` `I am in a family relationship with the victim` `a child was present` `it breached a restraining order` `the victim is 60 or older` `I was a child at the time` `I showed or was moved by hostility to the victim's racial group`)))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `what my words or behaviour threatened` IS A `What it threatened`
+      `the threatened thing would be unlawful` IS A BOOLEAN
+      `I meant to gain a benefit for someone` IS A BOOLEAN
+      `I meant to cause someone a detriment` IS A BOOLEAN
+      `I meant to stop them doing something they are entitled to do` IS A BOOLEAN
+      `I meant to make them do something they are entitled not to do` IS A BOOLEAN
+GIVETH A `Penalty answer`
+`the summary conviction penalty for the threat the accused is charged with` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        -- The s 338B summary penalty turns on the threat alone, not on aggravation: no circumstance is passed.
+        ELSE `the summary penalty is` (`the summary conviction penalty that applies to the threat` (`the threat, as the accused states it` `what my words or behaviour threatened` `the threatened thing would be unlawful` `I meant to gain a benefit for someone` `I meant to cause someone a detriment` `I meant to stop them doing something they are entitled to do` `I meant to make them do something they are entitled not to do` (`The circumstances` FALSE FALSE FALSE FALSE FALSE FALSE)))
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 444, 445, 221, 80I -- damage I am accused of`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the property was destroyed or damaged` IS A BOOLEAN
+      `I did it wilfully` IS A BOOLEAN
+      `I did it unlawfully` IS A BOOLEAN
+      `the owner consented` IS A BOOLEAN
+GIVETH A `Damage answer`
+`what damage offence the accused committed` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        -- The offence turns on damage, wilfulness, unlawfulness and consent; fire, the amount and the circumstances
+        -- are not read, and are passed as FALSE, 0 and none.
+        ELSE `the damage offence is` (`what damage offence was committed` (`the damage, as the accused states it` `the property was destroyed or damaged` `I did it wilfully` `I did it unlawfully` `the owner consented` FALSE 0 (`The circumstances` FALSE FALSE FALSE FALSE FALSE FALSE)))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the property was destroyed or damaged` IS A BOOLEAN
+      `I did it wilfully` IS A BOOLEAN
+      `I did it unlawfully` IS A BOOLEAN
+      `the owner consented` IS A BOOLEAN
+      `I did it by fire` IS A BOOLEAN
+      `I am in a family relationship with the victim` IS A BOOLEAN
+      `a child was present` IS A BOOLEAN
+      `it breached a restraining order` IS A BOOLEAN
+      `the victim is 60 or older` IS A BOOLEAN
+      `I was a child at the time` IS A BOOLEAN
+      `I showed or was moved by hostility to the victim's racial group` IS A BOOLEAN
+GIVETH A `Prison answer`
+`the longest imprisonment faced for the damage` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        -- The amount of the injury is read only by the summary penalty: it is passed as 0.
+        ELSE `the most is` (`the most imprisonment for the damage` (`the damage, as the accused states it` `the property was destroyed or damaged` `I did it wilfully` `I did it unlawfully` `the owner consented` `I did it by fire` 0 (`the circumstances, as the accused states them` `I am in a family relationship with the victim` `a child was present` `it breached a restraining order` `the victim is 60 or older` `I was a child at the time` `I showed or was moved by hostility to the victim's racial group`)))
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the property was destroyed or damaged` IS A BOOLEAN
+      `I did it wilfully` IS A BOOLEAN
+      `I did it unlawfully` IS A BOOLEAN
+      `the owner consented` IS A BOOLEAN
+      `I did it by fire` IS A BOOLEAN
+      `the amount of the injury in dollars` IS A NUMBER
+GIVETH A `Penalty answer`
+`the summary conviction penalty for the damage the accused is charged with` MEANS
+    CONSIDER `my role`
+    WHEN `I am accused of an offence, or did the act` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        -- The summary penalty does not turn on aggravation: no circumstance is passed.
+        ELSE `the summary penalty is` (`the summary conviction penalty that applies to the damage` (`the damage, as the accused states it` `the property was destroyed or damaged` `I did it wilfully` `I did it unlawfully` `the owner consented` `I did it by fire` `the amount of the injury in dollars` (`The circumstances` FALSE FALSE FALSE FALSE FALSE FALSE)))
+    OTHERWISE `does not arise for you`
+
+§§ `For the person an offence was committed against`
+
+§§§ `ss 370, 371 -- my thing taken`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the thing is inanimate and movable, or has been made movable` IS A BOOLEAN
+      `the thing is an animal s 370 makes capable of being stolen` IS A BOOLEAN
+      `they took it` IS A BOOLEAN
+      `they converted it to their own or someone else's use` IS A BOOLEAN
+      `they meant to keep it from me for good, or had another s 371(2) intent` IS A BOOLEAN
+      `a court finds it fraudulent on other grounds` IS A BOOLEAN
+      `I had lost it and they found it` IS A BOOLEAN
+      `they knew I was the owner` IS A BOOLEAN
+      `they believed on reasonable grounds that I could not be found` IS A BOOLEAN
+      `they moved it or physically dealt with it` IS A BOOLEAN
+GIVETH A `Yes or no`
+`what was done with the thing was stealing` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the stealing situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the person stole it` (`what was done with my thing, as its owner states it` `the thing is inanimate and movable, or has been made movable` `the thing is an animal s 370 makes capable of being stolen` `they took it` `they converted it to their own or someone else's use` `they meant to keep it from me for good, or had another s 371(2) intent` `a court finds it fraudulent on other grounds` `I had lost it and they found it` `they knew I was the owner` `they believed on reasonable grounds that I could not be found` `they moved it or physically dealt with it`))
+    OTHERWISE `does not arise for you`
+
+§§§ `s 221 -- aggravation`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `c` IS A `The circumstances`
+GIVETH A `Yes or no`
+`the offence against the complainant was aggravated` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the aggravation situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `yes if` (`the offence was aggravated` `c`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 338, 338A, 338B -- a threat made to me`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the threat` IS A `The threat made to me`
+GIVETH A `Threat answer`
+`what threat offence was committed against the complainant, if any` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the threat offence is` (`what threat offence was committed` `the threat`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the threat` IS A `The threat made to me`
+GIVETH A `Years`
+`the longest imprisonment the person who threatened the complainant faces` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `imprisonment for` (`the most imprisonment for the threat in years` `the threat`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the threat` IS A `The threat made to me`
+GIVETH A `Penalty answer`
+`the summary conviction penalty for the threat made to the complainant` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the threat situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the summary penalty is` (`the summary conviction penalty that applies to the threat` `the threat`)
+    OTHERWISE `does not arise for you`
+
+§§§ `ss 444, 445 -- damage to my property`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the damage` IS A `The damage done to my property`
+GIVETH A `Damage answer`
+`what damage offence was committed against the complainant, if any` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the damage offence is` (`what damage offence was committed` `the damage`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the damage` IS A `The damage done to my property`
+GIVETH A `Prison answer`
+`the longest imprisonment the person who damaged the complainant's property faces` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the most is` (`the most imprisonment for the damage` `the damage`)
+    OTHERWISE `does not arise for you`
+
+GIVEN `my role` IS A Role
+      `what the offence is about` IS A `What the offence is about`
+      `the damage` IS A `The damage done to my property`
+GIVETH A `Penalty answer`
+`the summary conviction penalty for the damage done to the complainant's property` MEANS
+    CONSIDER `my role`
+    WHEN `an offence was committed against me or my property` THEN
+        IF `the damage situation does not hold` `what the offence is about`
+        THEN `does not arise for you`
+        ELSE `the summary penalty is` (`the summary conviction penalty that applies to the damage` `the damage`)
+    OTHERWISE `does not arise for you`

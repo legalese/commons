@@ -1,5 +1,16 @@
 # Family Provision Act 1972 (WA) — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fp-claims.l4` | `fp-claims-law.l4` | 11 |
+| `fp-qa.l4` | `fp-qa-law.l4` | 15 |
+
+- **The 26 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 147 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
 No REFUSE, no BECAUSE.
 No pipeline, no coverage table, no independent test pass, no human gate.
@@ -182,3 +193,7 @@ among them there. The cause is in the baseline's rule file (or the service's lib
 the layer may not change the baseline's rules (layers are added, nothing is replaced). So the Q&A layer cannot be
 served on the site until the baseline is made to compile in the service (for example by comparing the day numbers
 through a NUMBER-typed helper) or the service's overloads are fixed. For Michael.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fp-cases-claims.l4` 44 of 44, `fp-qa-cases.l4` 103 of 103: **147 of 147 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
