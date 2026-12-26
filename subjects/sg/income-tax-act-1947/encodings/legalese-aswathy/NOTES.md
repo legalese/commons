@@ -1,5 +1,7 @@
 # Income Tax Act 1947 — notes for a reviewer
 
+**Seat file added on 25 December 2026.** `ita-seat.l4` is an adapter for the individual taxpayer: 115 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ita-cases-seat.l4` repeats 638 assertions of the original cases through the seat file. Not asked (8 rules whose inputs or answer a form cannot take): `the balancing adjustment, unallowed , sale moneys , allowances made`, `the basis of charge for YA on , resident:`, `the child reliefs for YA :`, `the courts that may try an offence under the Act`, `the income tax position for`, `the income tax position, where it is covered, for`, `the parent reliefs for YA :`, `the personal reliefs for YA , resident: :`.
+
 ## Seat
 
 **The individual taxpayer.** The rules decide whether income is taxed or exempt, what is deductible, and how to file, pay and claim. The author recorded no seat; this one was worked out from the rules on 23 December 2026.

@@ -1,5 +1,7 @@
 # Nanyang Polytechnic Act 1992 — naive encoding
 
+**Seat file added on 25 December 2026.** `npa-seat.l4` is an adapter for the student, donor or Board member of Nanyang Polytechnic: 13 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `npa-cases-seat.l4` repeats 50 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

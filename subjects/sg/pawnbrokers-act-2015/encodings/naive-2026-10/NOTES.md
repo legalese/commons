@@ -1,5 +1,7 @@
 # Pawnbrokers Act 2015 — naive encoding
 
+**Seat file added on 25 December 2026.** `pba-seat.l4` is an adapter for the pawnbroker: 19 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pba-cases-seat.l4` repeats 51 assertions of the original cases through the seat file. Not asked (8 rules whose inputs or answer a form cannot take): `cash transaction report deadline in business days`, `cash transaction report retention in years`, `general penalty maximum fine`, `general penalty maximum imprisonment in months`, `section 6 maximum fine`, `section 74A maximum imprisonment in months`, `the fee for a lost ticket application under section 66`, `the fee for an owner's notice under section 67`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

@@ -1,5 +1,7 @@
 # Protection from Harassment Act 2014 — naive encoding
 
+**Seat file added on 25 December 2026.** `pha-seat.l4` is an adapter for the person accused of harassment: 47 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pha-cases-seat.l4` repeats 160 assertions of the original cases through the seat file. Not asked (7 rules whose inputs or answer a form cannot take): `a bystander harassed by a section 3 contravention may obtain a protection order`, `a bystander harassed by a section 3 contravention may sue for damages`, `a maximum limit on enhanced damages has been prescribed`, `a public service worker abused at work may obtain a protection order`, `a public service worker abused at work may sue for damages under this Act`, `a public service worker abused at work may sue in the common law tort of harassment`, `the order affects the respondent's title to the residence`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

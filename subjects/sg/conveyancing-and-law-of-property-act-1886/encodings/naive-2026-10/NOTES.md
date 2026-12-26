@@ -1,5 +1,7 @@
 # Conveyancing and Law of Property Act 1886 — naive encoding
 
+**Seat file added on 25 December 2026.** `clpa-seat.l4` is an adapter for the mortgagor, mortgagee, landlord, tenant or property buyer: 28 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `clpa-cases-seat.l4` repeats 59 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the maximum fine under the conveyancing rules`, `the maximum imprisonment in years under the conveyancing rules`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions of the example rows and nothing else. No pipeline, no coverage table,
 no independent test pass, no human gate. NOT for public use.

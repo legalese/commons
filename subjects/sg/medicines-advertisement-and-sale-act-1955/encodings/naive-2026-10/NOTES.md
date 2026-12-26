@@ -1,5 +1,7 @@
 # Medicines (Advertisement and Sale) Act 1955 — naive encoding
 
+**Seat file added on 25 December 2026.** `masa-seat.l4` is an adapter for the person who advertises or sells medicines: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `masa-cases-seat.l4` repeats 54 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the `writing-l4-rules` skill as shown in the finished example rows (the skill
 itself could not be loaded in this session). No pipeline, no coverage table, no

@@ -1,5 +1,7 @@
 # Limited Liability Partnerships Act 2005 — naive encoding
 
+**Seat file added on 25 December 2026.** `llp-seat.l4` is an adapter for the partner in a limited liability partnership: 27 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `llp-cases-seat.l4` repeats 110 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `each partner's default share`, `each partner's share of capital where the agreement is silent`, `the number of partners`, `the total capital`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

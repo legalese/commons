@@ -1,5 +1,7 @@
 # Immigration Act 1959 — naive encoding
 
+**Seat file added on 25 December 2026.** `imm-seat.l4` is an adapter for the non-citizen entering or staying in Singapore: 41 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `imm-cases-seat.l4` repeats 181 assertions of the original cases through the seat file. Not asked (10 rules whose inputs or answer a form cannot take): `a pass lets the holder remain permanently`, `a visa is itself permission to enter`, `the instrument that creates a long-term visit pass`, `the instrument that empowers a grant of permanent residence`, `the instrument that empowers the cancellation of a pass`, `the instrument that sets the form of a permanent residence application`, `the minimum years of residence the Act requires for permanent residence`, `the most that can be collected on composition`, `the person must be told of the directive`, `the presumptive minimum years for breaching a ban`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

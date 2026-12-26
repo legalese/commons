@@ -1,5 +1,7 @@
 # Supplementary Supply (FY 2025) Act 2026 — naive encoding
 
+**Seat file added on 25 December 2026.** `ssfy-seat.l4` is an adapter for none; the rules decide only how much more the Government may spend under each head: 7 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ssfy-cases-seat.l4` repeats 41 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `the Consolidated Fund column total`, `the Development Fund column total`, `the grand total`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill conventions and nothing else. No pipeline, no coverage table, no independent
 test pass, no human gate. NOT for public use.

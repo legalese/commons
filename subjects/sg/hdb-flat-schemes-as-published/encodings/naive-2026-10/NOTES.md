@@ -1,5 +1,7 @@
 # HDB flat schemes as published -- naive encoding (as published)
 
+**Seat file added on 25 December 2026.** `hdb-seat.l4` is an adapter for the person applying to buy an HDB flat: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `hdb-cases-seat.l4` repeats 39 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the additional amount payable by singles for a new flat`, `the months allowed to solemnise the marriage`.
+
 **This is administrative policy as published, not law.** The source is HDB's
 website. HDB can change any condition or figure here by announcement, without a
 Bill or gazetted instrument. The pages carry no revision date, so every figure

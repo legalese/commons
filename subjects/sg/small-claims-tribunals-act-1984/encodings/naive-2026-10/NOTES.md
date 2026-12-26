@@ -1,5 +1,7 @@
 # Small Claims Tribunals Act 1984 — naive encoding
 
+**Seat file added on 25 December 2026.** `scta-seat.l4` is an adapter for the person bringing or facing a small claim: 32 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `scta-cases-seat.l4` repeats 113 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `a claimant may withdraw at any time`, `an appeal lies on a question of fact`, `the fourteen days in section 35(3) may be extended`, `the limits stated in section 2(1)`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

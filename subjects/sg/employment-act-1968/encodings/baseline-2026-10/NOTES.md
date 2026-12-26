@@ -1,5 +1,7 @@
 # Employment Act 1968 — baseline encoding
 
+**Seat file added on 25 December 2026.** `ea-seat.l4` is an adapter for the employee: 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ea-cases-seat.l4` repeats 53 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `How much maternity pay must my employer give me`, `What is the least I must be paid for my overtime`, `my employer's duty to pay my salary`, `the caps as the Act states them`, `the proportions as the Act states them`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the employee, with the design
 defaults ruled on 2026-10-18. No pipeline, no coverage table, no independent

@@ -1,5 +1,7 @@
 # Registration of Deeds Act 1988 — naive encoding
 
+**Seat file added on 25 December 2026.** `rda-seat.l4` is an adapter for the holder of an interest in unregistered-title land: 45 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `rda-cases-seat.l4` repeats 300 assertions of the original cases through the seat file. Not asked (12 rules whose inputs or answer a form cannot take): `an early determination right shortens the term counted`, `an unregistered assurance is void`, `section 26 states a maximum fine`, `the Act says what date of registration applies to residential property`, `the Registrar may refuse the caveat because notice was not served`, `the Registrar may refuse the caveat because the claim is unjustified`, `the absence of dead or departed parties prevents the correction`, `the maximum fine under section 27`, `the maximum imprisonment for the production offence`, `the maximum imprisonment for the section 26 offence`, `the maximum imprisonment under section 27, in years`, `the production offence carries a fine`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

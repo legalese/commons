@@ -1,5 +1,7 @@
 # Passports Act 2007 — naive encoding
 
+**Seat file added on 25 December 2026.** `pa-seat.l4` is an adapter for the passport holder or applicant: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pa-cases-seat.l4` repeats 54 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the longest ordinary passport validity in years`, `the temporary travel document validity in years`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

@@ -1,5 +1,7 @@
 # Merchant Shipping (Civil Liability and Compensation for Bunker Oil Pollution) Act 2008 — naive encoding
 
+**Seat file added on 25 December 2026.** `bopa-seat.l4` is an adapter for the shipowner liable for, or person harmed by, a bunker oil spill: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bopa-cases-seat.l4` repeats 57 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the insurer may limit liability`, `the maximum composition sum`.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the `writing-l4-rules` skill as shown in the finished naive rows (the skill itself was
 not loadable in this session). No pipeline, no coverage table, no independent test

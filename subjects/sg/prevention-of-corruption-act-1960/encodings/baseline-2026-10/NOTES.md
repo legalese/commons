@@ -1,5 +1,7 @@
 # Prevention of Corruption Act 1960 — baseline encoding
 
+**Seat file added on 25 December 2026.** `pca-seat.l4` is an adapter for the accused person (an individual whose dealings with a gratification, as giver, receiver, agent or public officer, are in question, or who is arrested or served with a notice under the Act): 20 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pca-cases-seat.l4` repeats 48 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `What is the most I can be punished with`, `What penalty must I pay on top of my sentence`, `my duty to comply with the Public Prosecutor's notice`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the law is applied, with the design defaults
 ruled on 2026-10-18. No `REFUSE` (the stable binary rejects it). No pipeline, no coverage

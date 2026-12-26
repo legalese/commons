@@ -1,5 +1,7 @@
 # Carbon Pricing Act 2018 — notes for a reviewer
 
+**Seat file added on 25 December 2026.** `cpa-seat.l4` is an adapter for the person with operational control of a business facility: 58 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cpa-cases-seat.l4` repeats 345 assertions of the original cases through the seat file. Not asked (14 rules whose inputs or answer a form cannot take): `provisions carried as text`, `the First Schedule row for`, `the applications Y must make on the transfer , Y already registered:`, `the applications required for the year , reckonable tCO2e , status , control ceasing:`, `the carbon pricing position for`, `the day service takes effect, sent on , email consented:`, `the emissions to report among`, `the first emissions threshold`, `the late payment penalty on unpaid after , as at`, `the person with operational control among`, `the reckonable tCO2e of`, `the refund of , account held: , not the Agency's error: , in`, `the reporting period in , control from until`, `the second emissions threshold`.
+
 ## Seat
 
 **The person with operational control of a business facility.** The rules decide whether the facility is covered, what they must report and pay, assessments, appeals and offences. The author recorded no seat; this one was worked out from the rules on 23 December 2026.

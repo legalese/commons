@@ -1,5 +1,7 @@
 # Society of Saint Maur Incorporation Ordinance 1923 — naive encoding
 
+**Seat file added on 25 December 2026.** `ssm-seat.l4` is an adapter for the person contracting with or suing the Society of Saint Maur: 12 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ssm-cases-seat.l4` repeats 46 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.
