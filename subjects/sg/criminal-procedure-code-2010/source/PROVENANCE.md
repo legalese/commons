@@ -3,7 +3,7 @@
 | file | what it is | sha256 |
 | --- | --- | --- |
 | `CPC2010.pdf` | Singapore Statutes Online PDF of the Criminal Procedure Code 2010, footer "Current version as at 01 Oct 2026 / PDF created date on: 01 Oct 2026"; 480 pages; supplied from the user's folder `SG Acts/Criminal Procedure Code 2010.pdf` on 2026-10-01 | `0d61a66c6943b146071797bf7033d983768097e7b4acb08dcfe11032d7b1a2ec` |
-| `CPC2010.txt` | `pdftotext -layout` of the PDF (23,233 lines), in a single-byte (Latin-1) encoding and **not UTF-8**: read it with that encoding. Line references in the modules' comments are to this file | `e848278a32ea10e20321fef9e819de0e754d122be4836d34759b26724b052597` |
+| `CPC2010.txt` | `pdftotext -layout` of the PDF (23,233 lines), in a single-byte (Latin-1) encoding and **not UTF-8**: read it with that encoding. Line references in the modules' comments are to this file | `bc1840171442f36303d957ce8fc6a71acda860fc940cd7174600f8cb8ff762f8` (first recorded as `e848278a32ea10e20321fef9e819de0e754d122be4836d34759b26724b052597`, which is the sha256 of this file with every line ending written CRLF; the file here has LF line endings) |
 
 - **Act**: Criminal Procedure Code 2010 (Act 15 of 2010), Singapore.
 - **URL**: https://sso.agc.gov.sg/Act/CPC2010

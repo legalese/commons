@@ -3,7 +3,7 @@
 | file | what it is | sha256 |
 | --- | --- | --- |
 | `MDA1973.pdf` | Singapore Statutes Online PDF of the Misuse of Drugs Act 1973, footer "Current version as at 01 Oct 2026 / PDF created date on: 01 Oct 2026"; 160 pages; supplied from the user's folder `SG Acts/Misuse of Drugs Act 1973.pdf` on 2026-10-01 | `2585dbce58874ed46f7f1a4929a642f5a917bf0413e32d2e603f3ca9d923d248` |
-| `MDA1973.txt` | a layout-preserving text extraction of the PDF (7,951 lines, ASCII only). The extraction tool is not recorded; the file is a reading aid and the PDF governs. Line references in the modules' comments are to this file | `2031d1c83a8cb0c474f5edf43a6928ffc48e025132c8d27fe0b0875ffb091508` |
+| `MDA1973.txt` | a layout-preserving text extraction of the PDF (7,951 lines, ASCII only). The extraction tool is not recorded; the file is a reading aid and the PDF governs. Line references in the modules' comments are to this file | `879b4ef668fb584d82ff553d84fdf2cb0504ca0ddcf93370e674737235695421` (first recorded as `2031d1c83a8cb0c474f5edf43a6928ffc48e025132c8d27fe0b0875ffb091508`, which is the sha256 of this file with every line ending written CRLF; the file here has LF line endings) |
 
 - **Act**: Misuse of Drugs Act 1973, Singapore.
 - **URL**: https://sso.agc.gov.sg/Act/MDA1973
