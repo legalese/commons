@@ -20,7 +20,7 @@ Use (cl.13(d)(i)) set for automated extraction.
 The harvester (`tools/fetch-sso-corpus.py`, as committed at `9630815a7`; nothing records that this is the version that ran) writes into each `registers/source-bundle/<ID>.meta.json` a `text_sha256`, the sha256 of the bytes of the file `pdftotext` wrote.
 503 records under `subjects/sg` carry the `retrieval_cost` key that the tool writes, and 502 of them hold a `text_sha256`.
 Nearly all of the 502 (500, counting each file at its present path) were first added in two commits, `6234f5412` and `61808e435`, and they carry six different `retrieved_date` values, so they come from more than one run.
-`PC1871`'s own record says its text was a manual SSO print, and 16 of the 503 carry `metadata_backfilled`; every one of these that holds a hash is in the group below as well.
+`PC1871`'s own record says its text was a manual SSO print, and 17 of the 503 carry `metadata_backfilled`; every one of these that holds a hash is in the group below as well.
 All 502 match only the committed text with every line ending written CRLF; the committed files have LF line endings.
 If the committed tool is what hashed them, the file `pdftotext` wrote had CRLF line endings, as it does with `-eol dos` (the tool passes no `-eol`); the platform or option that did so is not recorded.
 The text itself is unchanged by it.
