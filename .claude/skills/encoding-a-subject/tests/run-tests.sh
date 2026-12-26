@@ -10,7 +10,7 @@
 # Cases (h) to (m) need a file with warnings that the main release and the unstable build both print: tests/fixtures/two-warnings.l4
 # has two rules with a wording in one language each (lint/lone-lang-tag), which gives two warnings on every build tried.
 # Case (a) needs one construct that the main release rejects and the unstable release reads: tests/fixtures/unstable-only.l4
-# uses TYPICALLY on a field of a record. When a main release reads that too, case (a) and case (d) fail, with a line that says
+# uses SET OF to make a set. When a main release reads that too, case (a) and case (d) fail, with a line that says
 # so: pick another construct from the table in writing-l4-rules/references/dialects.md, and change that file.
 # check.sh asks GitHub which main release is the newest, and fails when L4_MAIN is an older one. This suite does not depend on that,
 # or on the network: check() puts a curl that fails first on PATH, so that check.sh prints a note that GitHub could not be asked.
@@ -109,7 +109,7 @@ if [ -n "$version_main" ]; then
   verdict a "(a) an encoding that only the unstable release reads passes with target unstable, and says main reads it differently" 0 \
     'checked with: .*\(unstable\)' 'note  main does not read this encoding \(as its target says\), so it cannot be deployed or used on the website' '^PASSED$'
   grep -q 'main reads this encoding as the unstable release does' "$WORK/a.out" &&
-    echo "        (main $version_main now reads TYPICALLY on a field: see the head of run-tests.sh)"
+    echo "        (main $version_main now reads SET OF: see the head of run-tests.sh)"
 
   # (b) the same, with one type error: a really broken unstable encoding still fails
   dir="$(tree b unstable unstable-only-with-error.l4)"
