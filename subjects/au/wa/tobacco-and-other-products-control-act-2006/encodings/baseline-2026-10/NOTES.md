@@ -259,3 +259,42 @@ warnings, and `l4 check topca-qa.l4` succeeds.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `topca-cases-minor.l4` 44 of 44, `topca-qa-cases.l4` 151 of 151: **195 of 195 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+
+## The 2023 text (24 December 2026, REQ-0037)
+
+Jake's event k031 is dated 2 June 2023, before the current edition. Version 02-k0-00 of the Act (then the Tobacco
+Products Control Act 2006; current 5 April 2023 to 24 September 2025 on the site's history page) is now deposited beside
+the current text, at `../../registers/source-bundle/mrdoc_45891.txt`. It is dispatched by the day.
+
+**Dated:** `Is my possession an offence` (and the fine for it), `Was the supply to me an offence`, and a new question,
+`Was selling me this look-alike on that day an offence` (s 106). **Everything else still answers under the current
+edition only**, whatever day the user has in mind: proof of age, seizure, the duty to give details (the 2023 fine under
+s 100 was $100, not $1 000), telling a parent, buying, the s 13 defence, the s 6 fine (in 2023, s 115: $10 000 / $20 000
+for an individual, $40 000 / $80 000 for a body corporate), the older `Was selling me a look-alike an offence`, and
+`Does the deposited edition of the Act answer for this day`, which still means the current edition.
+
+**k031:** possession of a vape was no offence under this Act; the sale was not an offence under s 6, because a vape is
+neither a "tobacco product" nor a "smoking implement" as encoded; selling it offended s 106 if it, or its packaging, was
+designed to resemble a tobacco product or package, which is asked as a fact. Nicotine in a poison form is left to the
+Medicines and Poisons Act 2014 (WA), which is not encoded (REQ-0065).
+
+The WA scenario replay named in the ledger entry's `closes_when` is in `legalese/workbench` and was not run.
+
+### Forks
+
+| Question | Taken | The other reading |
+|---|---|---|
+| Is a vape a "smoking implement" in the 2023 text? | No. The definition is a thing "designed to be used in the process of smoking a tobacco product or preparing a tobacco product for smoking", and a vape vaporises a liquid | A device designed to be used with tobacco would be one. The inputs do not describe the device that closely; if it is one, the sale to a 16-year-old offends s 6 |
+| Does a vape "resemble a tobacco product" (s 106(a), (b))? | Asked as a fact | A rule that e-cigarettes as a class do, or do not, would need case law; none was searched |
+
+### Not covered
+
+- Versions current from 25 September 2025 to 12 May 2026 are not deposited.
+- No case law or enforcement guidance was searched.
+
+### Checks
+
+With `l4-ide-build-122` (`check.sh` passed): `topca-cases-minor.l4` 61 of 61, `topca-qa-cases.l4` 151 of 151:
+**212 of 212 satisfied, 0 failed, 0 refused, 0 errors, 0 warnings.** Three earlier assertions that expected "not answered"
+for 2 June 2023 now expect the 2023 answers.
+
