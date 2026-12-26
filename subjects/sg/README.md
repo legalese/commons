@@ -17,18 +17,18 @@ Use (cl.13(d)(i)) set for automated extraction.
 
 ## Checking a recorded text hash
 
-A `registers/source-bundle/<ID>.meta.json` written by the harvester records `text_sha256`, the sha256 of the text file as `pdftotext` wrote it (`tools/fetch-sso-corpus.py` at `9630815a7` hashes `txt_p.read_bytes()` straight after the extraction).
-At `3feb7403b` (checked 2026-12-26), 679 Singapore records hold one and have their text file beside them.
-In 175 of them the hash is that of the committed file.
-In 502 it matches only when every line ending of the committed file is written CRLF: the committed files have LF line endings, and the recorded hash is of the same text with CRLF.
-Nearly all of the 502 (500) were committed by one author in two commits, `6234f5412` and `61808e435`.
-`pdftotext` writes the end of line its `-eol` option names, and its default depends on the platform the harvester ran on; that platform is not recorded, so this is the likely cause and not a measured one.
+The harvester (`tools/fetch-sso-corpus.py`, as committed at `9630815a7`; nothing records that this is the version that ran) writes into each `registers/source-bundle/<ID>.meta.json` a `text_sha256`, the sha256 of the bytes of the file `pdftotext` wrote, and a `char_count`, the length in characters of that text read back.
+Its records are the ones that carry a `retrieval_cost` key: 502 of them, all first committed by one author, 500 of them in `6234f5412` and `61808e435`.
+In all 502, `char_count` is the length of the committed text and `text_sha256` matches only the committed text with every line ending written CRLF; the committed files have LF line endings.
+So the file `pdftotext` wrote had CRLF line endings, as it does with `-eol dos` (the tool passes no `-eol`); which platform or option did that is not recorded.
 The text itself is unchanged by it.
+The other 177 Singapore records that hold a `text_sha256` have no `retrieval_cost` and were written by hand or by other tools: 175 match the committed file and 2 match neither.
+(Counted 2026-12-26 at `3feb7403b`, over the records with their text file beside them.)
 The hashes are machine-written and are left as they are.
 
 To check one, hash the committed file, and if that differs hash it with every LF written CRLF (`perl -pe 's/\n/\r\n/' <file> | shasum -a 256`).
 A match on the second means only the line endings differ.
 A hash that matches neither is worth a look at the file's history.
 Three records are of this kind: `CPFA1953-S61-2018` and `PTA1960-S691-2013` (Singapore subsidiary legislation extracted by hand with `pypdf`, text and record added in one commit) and `irs-rev-proc-2025-32` under `subjects/us/internal-revenue-code-of-1986/`.
-Counting the committed text with CRLF line endings, each record's character count (`char_count`, or `text_chars` for the IRS one) is 4, 4 and 12 characters less than the committed text holds.
-So each record was made from a text that differed from the committed one by a few characters as well as in its line endings; why is not recorded, and the PDFs are not in the repository to extract again.
+Their recorded character counts (`char_count`, and `text_chars` for the IRS one) are 157, 199 and 1,169 more than the committed text holds, or 4, 4 and 12 fewer than it holds with CRLF line endings.
+Why is not recorded, and the PDFs are not in the repository to extract again.
