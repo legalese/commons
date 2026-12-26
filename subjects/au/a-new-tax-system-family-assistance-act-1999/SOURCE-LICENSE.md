@@ -33,3 +33,16 @@ Historical compilation deposited 2026-10-22 beside it, from the same Register an
   `registers/source-bundle/C2004A00490.2006-07-01.formulas.md`.
 
 Formulas, symbols and pictures the text deposit lost are transcribed 2026-10-24 in `registers/source-bundle/C2004A00490.formulas.md`, from the Word rendering of the same compilation (C2026C00331) on the same Register and under the same licence (CC BY 4.0, as above): https://api.prod.legislation.gov.au/v1/Documents/Find(registerid='C2026C00331',type='Primary',format='Word',uniquetypenumber=0,volumenumber=0,rectificationspecification='Latest').
+
+## The Family Assistance Guide rate tables
+
+`registers/source-bundle/dss-family-assistance-guide-3.6.1.txt`, `3.6.3` and `3.6.4` are the text of pages of the
+Department of Social Services' Family Assistance Guide (historical rates), not of the Act.
+
+- **Copyright owner**: Commonwealth of Australia (Department of Social Services).
+- **License**: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), per the department's copyright notice for its
+  websites (www.dss.gov.au/node/2730, last modified 22 October 2025; read 2026-12-24).
+- **Excluded**: the Commonwealth Coat of Arms, the department's logo, third-party content, trade marks, images and
+  content otherwise marked.
+- **Attribution**: © Commonwealth of Australia 2025. Based on content from the Family Assistance Guide, Department of
+  Social Services (text extracted from the pages).
