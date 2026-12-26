@@ -1,5 +1,15 @@
 # Medicare Levy Act 1986 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `mla-levy.l4` | `mla-levy-law.l4` | 26 |
+
+- **The 26 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 97 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules`
@@ -52,6 +62,8 @@ here only for the meaning of "dependant" and "married" in s 3A(3). Those are ask
 as facts, so that Act is not encoded.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `mla-cases-levy.l4` 97 of 97: **97 of 97 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 - `mla-cases-levy.l4`: 97 assertions written, 97 satisfied, 0 errors, 0 warnings
   (75 before the dated arms for 2023-24 and 2024-25 were added on 2026-10-21; 68

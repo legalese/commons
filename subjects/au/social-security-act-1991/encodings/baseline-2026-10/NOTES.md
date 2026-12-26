@@ -1,5 +1,16 @@
 # Social Security Act 1991 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `ssa-claims.l4` | `ssa-claims-law.l4` | 34 |
+| `ssa-formulas.l4` | `ssa-formulas-law.l4` | 11 |
+
+- **The 45 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 104 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`, no
@@ -329,3 +340,7 @@ are not taken up here.
 - Use the 2014 compilation for d020.
 - Encode carer payment's own rate and means tests, and the rest of Part 3.14 if
   a life brings in periodic compensation.
+
+## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `ssa-cases-claims.l4` 74 of 74, `ssa-cases-formulas.l4` 30 of 30: **104 of 104 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.

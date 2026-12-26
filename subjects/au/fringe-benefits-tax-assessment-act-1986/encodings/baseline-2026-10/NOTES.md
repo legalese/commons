@@ -1,5 +1,17 @@
 # Fringe Benefits Tax Assessment Act 1986 — employee and employer baseline
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `fbtaa-employee.l4` | `fbtaa-law.l4` | 9 |
+| `fbtaa-formulas.l4` | `fbtaa-formulas-law.l4` | 9 |
+| `fbtaa-seat-employer.l4` | `fbtaa-employer-law.l4` | 7 |
+
+- **The 25 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 84 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18, and an employer seat layer under the ruling of 21 October 2026 on more than one seat.
@@ -21,6 +33,8 @@ It satisfies `REQ-0075` in `subjects/au/requirements.jsonl`. There was no earlie
 **Inputs, not deposited:** the benchmark interest rate (the Reserve Bank's published rate, s 136(1); REQ-0110 asks for it); the GST rate (the GST Act's); the employer's type 1 and type 2 aggregate amounts.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `fbtaa-cases-employee.l4` 42 of 42, `fbtaa-cases-employer.l4` 20 of 20, `fbtaa-cases-formulas.l4` 22 of 22: **84 of 84 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 | Module | Case file | Assertions |
 |---|---|---|

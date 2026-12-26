@@ -1,0 +1,616 @@
+IMPORT prelude
+IMPORT `ssa-debts-dates`
+
+-- Social Security Act 1991 (Cth), Chapter 5 (Parts 5.2, 5.3 and 5.4) -- the questions a person meets when the Commonwealth says
+-- they owe a social security debt: does the payment make a debt I owe (s 1223); is a 10% penalty added (s 1228B); am I liable for
+-- another person's debt (s 1224AB); must I be given a notice, and by when must I pay (s 1229); am I liable to interest charge, at
+-- what rate and how much (ss 1229A-1229F); how can the debt be recovered from me, and when (ss 1230C, 1231, 1233, 1234, 1234B); and
+-- can it be written off or waived (ss 1230D, 1236, 1237A, 1237AA, 1237AAA, 1237AAB, 1237AAC(4)-(5), 1237AAD).
+--
+-- THE LAW MODULE (23 December 2026). It says what the Act says, with the lines quoted beside each rule, and has no @export:
+-- the questions are asked in the seat file ssa-debts.l4, which calls the rules here and restates none.
+-- Some inputs below still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those
+-- names. NOTES.md lists this as work still to do.
+--
+-- Edition: Compilation No. 232, compilation date 1 July 2026 (register id C2026C00336), as deposited at
+-- ../../registers/source-bundle/C2004A04121.txt; the version in force from 20 September 2026 has no registered compilation in the
+-- deposit, so amendments commencing on or after that date may be missing. The s 1237AAB(6) formula, lost from the text deposit, is
+-- taken from ../../registers/source-bundle/C2004A04121.formulas.md.
+--
+-- INPUTS, because the deposit does not give the figure: the small debt amount in force (s 1237AAA, $250 immediately before 1 July
+-- 2026, indexed from that day by ss 1191-1194 with figures not in the text); the base interest rate (s 1229D(2), a Reserve Bank
+-- yield); the interest rate the Minister specifies for s 1237AAB(6) (a legislative instrument, not deposited).
+--
+-- NOT ENCODED (see NOTES.md for why): the special debt provisions (ss 1223(7)-(8), 1223A, 1223AA-1224EA, 1227-1228A; s 1224C needs
+-- the Data-matching Program (Assistance and Tax) Act 1990, not deposited); ss 1229(3), 1233(1)(f)-(g), 1234(2)-(3), 1236(2), 1237(1)-(2); the garnishee
+-- debtor's own liability (ss 1230, 1230A); deductions by consent and recovery from financial institutions (ss 1234A, 1234AA);
+-- s 1236A; the family payment waiver (s 1237AAC(1)-(3)); assurance of support debts (s 1237AAE); class waivers (s 1237AB); departure
+-- prohibition orders (Part 5.5); review and appeal (Social Security (Administration) Act 1999, not deposited).
+--
+-- BASELINE ENCODING. Written straight from the deposited text with the writing-l4-rules skill, from the seat of the individual to
+-- whom the law is applied, with the design defaults ruled on 2026-10-18. No pipeline, no coverage table, no independent test pass,
+-- no human gate. Not for public use as advice. See NOTES.md.
+
+§ `Social Security Act 1991 -- the debtor's questions`
+
+§§ `Arithmetic`
+
+
+GIVEN `x` IS A NUMBER
+GIVETH A NUMBER
+`to the nearest cent` `x` MEANS FLOOR ((`x` TIMES 100) PLUS 0.5) DIVIDED BY 100
+
+
+GIVEN `x` IS A NUMBER
+GIVETH A NUMBER
+`rounded down to 5 cents` `x` MEANS FLOOR (`x` TIMES 20) DIVIDED BY 20
+
+
+GIVEN `a` IS A NUMBER, `b` IS A NUMBER
+GIVETH A NUMBER
+`whichever is less of` `a` `b` MEANS IF `a` AT MOST `b` THEN `a` ELSE `b`
+
+
+GIVEN `d1` IS A DATE, `d2` IS A DATE
+GIVETH A DATE
+`whichever is later of` `d1` `d2` MEANS IF `d1` `is on or before` `d2` THEN `d2` ELSE `d1`
+
+§§ `Kinds of payment`
+
+-- The payment the debt is about. "Social security benefit" is the Act's own term (s 23(1)): youth allowance, austudy payment,
+-- jobseeker payment, special benefit, benefit PP (partnered), parenting allowance (other than non-benefit allowance).
+DECLARE PaymentKind IS ONE OF
+    `youth allowance`
+    `austudy payment`
+    `jobseeker payment`
+    `special benefit`
+    `benefit PP (partnered)`
+    `parenting allowance`
+    `disability support pension`
+    `pension PP (single)`
+    `age pension`
+    `carer payment`
+    `another social security payment`
+
+
+GIVEN `the payment` IS A PaymentKind
+GIVETH A BOOLEAN
+DECIDE `is a social security benefit` `the payment` IF
+    CONSIDER `the payment`
+    WHEN `youth allowance` THEN TRUE
+    WHEN `austudy payment` THEN TRUE
+    WHEN `jobseeker payment` THEN TRUE
+    WHEN `special benefit` THEN TRUE
+    WHEN `benefit PP (partnered)` THEN TRUE
+    WHEN `parenting allowance` THEN TRUE
+    OTHERWISE FALSE
+
+§ `Part 5.2 -- Does a debt arise`
+
+-- s 1223(1AB): the reasons for which a payment "should not have been made", each of which makes the person who obtained its benefit
+-- "taken not to have been entitled". One is chosen; "none of these" leaves entitlement to the person's own answer.
+DECLARE NotEntitledReason IS ONE OF
+    `made by mistake as a result of a computer error or an administrative error`
+    `the intended recipient was not qualified`
+    `the payment was not payable`
+    `made because of a contravention of the social security law, a false statement or a misrepresentation`
+    `made under a direction or authority that had been revoked or withdrawn`
+    `the intended recipient died before the payment was made`
+    `none of these reasons`
+
+
+GIVEN `the reason` IS A NotEntitledReason
+GIVETH A BOOLEAN
+DECIDE `is a subsection (1AB) reason` `the reason` IF
+    CONSIDER `the reason`
+    WHEN `none of these reasons` THEN FALSE
+    OTHERWISE TRUE
+
+
+GIVEN `the reason` IS A NotEntitledReason
+GIVETH A BOOLEAN
+DECIDE `is computer or administrative error` `the reason` IF
+    CONSIDER `the reason`
+    WHEN `made by mistake as a result of a computer error or an administrative error` THEN TRUE
+    OTHERWISE FALSE
+
+-- s 1223(1)(b) with (1AB): not entitled for any reason. (1AB) is "without limiting": any other reason the person was not entitled
+-- (a borrowed judgment -- whether the rate and qualification rules gave an entitlement) is asked as a fact.
+
+GIVEN `the reason` IS A NotEntitledReason, `entitled apart from those reasons` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `was not entitled to the benefit` `the reason` `entitled apart from those reasons` IF
+        `is a subsection (1AB) reason` `the reason`
+    OR  (NOT `entitled apart from those reasons`)
+
+GIVEN
+    `the reason` IS A NotEntitledReason
+    `entitled apart from those reasons` IS A BOOLEAN
+    `made under a determination in effect` IS A BOOLEAN
+    `unnotified change without a valid notification requirement` IS A BOOLEAN
+    `benefit obtained from a payment to the entitled person` IS A BOOLEAN
+    `because of that person's mistake in the direction` IS A BOOLEAN
+    `paid under section 47(2) or 51(2) of the Administration Act` IS A BOOLEAN
+    `released after the expected release day` IS A BOOLEAN
+    `carer payment overpaid because of the care receiver's income` IS A BOOLEAN
+    `it was reasonable for you to know` IS A BOOLEAN
+    `parenting payment overpaid only for the employment pathway plan` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+DECIDE `section 1223 makes the payment a debt` IS
+    BRANCH
+        IF NOT (`was not entitled to the benefit` `the reason` `entitled apart from those reasons`)
+            THEN JUST FALSE
+        IF `benefit obtained from a payment to the entitled person` AND (NOT `because of that person's mistake in the direction`)
+            THEN JUST FALSE
+        IF `paid under section 47(2) or 51(2) of the Administration Act` AND (NOT `released after the expected release day`)
+            THEN JUST FALSE
+        IF `carer payment overpaid because of the care receiver's income` AND (NOT `it was reasonable for you to know`)
+            THEN JUST FALSE
+        IF `parenting payment overpaid only for the employment pathway plan`
+            THEN JUST FALSE
+        IF      `is computer or administrative error` `the reason`
+            AND `made under a determination in effect`
+            AND `unnotified change without a valid notification requirement`
+            AND `entitled apart from those reasons`
+            THEN NOTHING
+        OTHERWISE JUST TRUE
+
+GIVEN
+    `the other person owes a debt for a contravention` IS A BOOLEAN
+    `you were convicted in relation to it` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the person is jointly liable for the other person's debt` IF
+        `the other person owes a debt for a contravention`
+    AND `you were convicted in relation to it`
+
+§§ `s 1228B -- the 10% penalty for not giving or misstating income from personal exertion`
+
+DECLARE IncomeInformationFailure IS ONE OF
+    `refused or failed to provide the information`
+    `knowingly or recklessly provided false or misleading information`
+    `no such failure`
+
+
+GIVEN
+    `the payment` IS A PaymentKind
+    `at least the minimum youth allowance age` IS A BOOLEAN
+    `under pension age` IS A BOOLEAN
+    `the failure` IS A IncomeInformationFailure
+    `reasonable excuse` IS A BOOLEAN
+    `an interest charge debt` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the 10% penalty applies` IF
+        `at least the minimum youth allowance age`
+    AND `under pension age`
+    AND (    `is a social security benefit` `the payment`
+         OR  `the payment` EQUALS `disability support pension`
+         OR  `the payment` EQUALS `pension PP (single)`)
+    AND (NOT (`the failure` EQUALS `no such failure`))
+    AND (NOT `reasonable excuse`)
+    AND (NOT `an interest charge debt`)
+
+GIVEN
+    `the payment` IS A PaymentKind
+    `at least the minimum youth allowance age` IS A BOOLEAN
+    `under pension age` IS A BOOLEAN
+    `the failure` IS A IncomeInformationFailure
+    `the part of the debt from the failure` IS A NUMBER
+    `reasonable excuse` IS A BOOLEAN
+    `an interest charge debt` IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE `the 10% penalty` IS
+    IF `the 10% penalty applies` `the payment` `at least the minimum youth allowance age` `under pension age` `the failure` `reasonable excuse` `an interest charge debt`
+    THEN `rounded down to 5 cents` (`the part of the debt from the failure` TIMES 0.1)
+    ELSE 0
+
+§ `s 1229 -- the debt notice and the day the debt is due`
+
+GIVEN
+    `wholly paid` IS A BOOLEAN
+    `an interest charge debt` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `a debt notice must be given` IF
+        (NOT `wholly paid`)
+    AND (NOT `an interest charge debt`)
+
+GIVEN `the date of the notice` IS A DATE
+GIVETH A DATE
+DECIDE `the day by which the debt must be paid` IS `the date` `the days to pay` `days after` `the date of the notice`
+
+§ `ss 1229A-1229F -- interest charge`
+
+DECLARE Party IS ONE OF `the debtor`
+DECLARE DebtAction IS ONE OF `pay the outstanding amount`
+
+-- s 1229(2) with s 1229A(1): the debtor must pay within 28 days of the notice's date (the due day is day 28, and a payment on the
+-- due day is in time); if the amount is unpaid at the end of the due day, interest charge runs from the next day (unless an
+-- arrangement under s 1234 is in effect or an exemption applies -- those are applied by the question below, not by the duty).
+
+GIVETH A NUMBER
+`the days to pay` MEANS 28
+
+
+GIVETH A DEONTIC Party DebtAction
+`the duty to pay the debt` MEANS
+    PARTY `the debtor`
+    MUST `pay the outstanding amount`
+    WITHIN `the days to pay`
+    HENCE FULFILLED
+    LEST BREACH BY `the debtor` BECAUSE "the debt was unpaid at the end of the due day (s 1229(2)): interest charge under s 1229A runs from the next day unless an arrangement under s 1234 is in effect or an exemption applies"
+
+
+GIVEN `the date of the notice` IS A DATE, `paid` IS A BOOLEAN, `the date paid` IS A DATE
+GIVETH A BOOLEAN
+DECIDE `was paid by the due day` `the date of the notice` `paid` `the date paid` IF
+    IF NOT `paid`
+    THEN FALSE
+    ELSE
+        CONSIDER EVALTRACE `the duty to pay the debt` (`the day number of` `the date of the notice`) (LIST (EVENT `the debtor` `pay the outstanding amount` (`the day number of` `the date paid`)))
+        WHEN FULFILLED THEN TRUE
+        OTHERWISE FALSE
+
+-- s 1234(1A): a payment due under an arrangement before the end of a day must be made before the end of that day.
+
+GIVETH A DEONTIC Party DebtAction
+`the duty to pay the instalment` MEANS
+    PARTY `the debtor`
+    MUST `pay the outstanding amount`
+    WITHIN 0
+    HENCE FULFILLED
+    LEST BREACH BY `the debtor` BECAUSE "an arrangement payment was not made by the end of its day (s 1234(1A)): interest charge under s 1229B runs from the next day unless an exemption applies"
+
+
+GIVEN `the instalment date` IS A DATE, `paid` IS A BOOLEAN, `the date paid` IS A DATE
+GIVETH A BOOLEAN
+DECIDE `was paid on time` `the instalment date` `paid` `the date paid` IF
+    IF NOT `paid`
+    THEN FALSE
+    ELSE
+        CONSIDER EVALTRACE `the duty to pay the instalment` (`the day number of` `the instalment date`) (LIST (EVENT `the debtor` `pay the outstanding amount` (`the day number of` `the date paid`)))
+        WHEN FULFILLED THEN TRUE
+        OTHERWISE FALSE
+
+-- s 1229E(1)(a)-(e): what the person was receiving on the day before the interest charge period would start.
+DECLARE ExemptingPayment IS ONE OF
+    `a social security payment`
+    `a pension, veteran payment or allowance under the Veterans' Entitlements Act`
+    `instalments of family tax benefit`
+    `ABSTUDY instalments including living allowance`
+    `Assistance for Isolated Children Scheme instalments`
+    `none of these`
+
+
+GIVEN
+    `receiving` IS A ExemptingPayment
+    `a ministerial exemption applies` IS A BOOLEAN
+    `a Secretary's determination applies` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `is exempt from interest charge` IF
+        (NOT (`receiving` EQUALS `none of these`))
+    OR  `a ministerial exemption applies`
+    OR  `a Secretary's determination applies`
+
+GIVEN
+    `the date of the notice` IS A DATE
+    `paid` IS A BOOLEAN
+    `the date paid` IS A DATE
+    `an arrangement was in effect` IS A BOOLEAN
+    `receiving` IS A ExemptingPayment
+    `a ministerial exemption applies` IS A BOOLEAN
+    `a Secretary's determination applies` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the person is liable to interest charge on the unpaid debt` IF
+        (NOT (`was paid by the due day` `the date of the notice` `paid` `the date paid`))
+    AND (NOT `an arrangement was in effect`)
+    AND (NOT (`is exempt from interest charge` `receiving` `a ministerial exemption applies` `a Secretary's determination applies`))
+
+GIVEN
+    `the instalment date` IS A DATE
+    `paid` IS A BOOLEAN
+    `the date paid` IS A DATE
+    `receiving` IS A ExemptingPayment
+    `a ministerial exemption applies` IS A BOOLEAN
+    `a Secretary's determination applies` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the person is liable to interest charge for a missed arrangement payment` IF
+        (NOT (`was paid on time` `the instalment date` `paid` `the date paid`))
+    AND (NOT (`is exempt from interest charge` `receiving` `a ministerial exemption applies` `a Secretary's determination applies`))
+
+GIVEN `the termination day` IS A DATE
+GIVETH A DATE
+DECIDE `the day by which the debt must be paid after the arrangement ends` IS `the date` 14 `days after` `the termination day`
+
+GIVEN `the day` IS A DATE
+GIVETH A STRING
+DECIDE `the month that sets the base interest rate` IS
+    BRANCH
+        IF `the month of` `the day` AT MOST 3 THEN CONCAT "November ", TOSTRING (`the year of` `the day` MINUS 1)
+        IF `the month of` `the day` AT MOST 6 THEN CONCAT "February ", TOSTRING (`the year of` `the day`)
+        IF `the month of` `the day` AT MOST 9 THEN CONCAT "May ", TOSTRING (`the year of` `the day`)
+        OTHERWISE CONCAT "August ", TOSTRING (`the year of` `the day`)
+
+
+GIVEN `the yield` IS A NUMBER
+GIVETH A NUMBER
+`the base interest rate from` `the yield` MEANS `to the nearest cent` `the yield`
+
+GIVEN
+    `the yield` IS A NUMBER
+    `the day` IS A DATE
+GIVETH A NUMBER
+DECIDE `the daily interest charge rate` IS
+    (`the base interest rate from` `the yield` PLUS 7) DIVIDED BY (`the number of days in the calendar year of` `the day`)
+
+
+GIVEN `the unpaid amount` IS A NUMBER, `the daily rate` IS A NUMBER, `days` IS A NUMBER
+GIVETH A NUMBER
+`the interest charge accrued` `the unpaid amount` `the daily rate` `days` MEANS
+    IF `days` AT MOST 0
+    THEN 0
+    ELSE `earlier` PLUS ((`the daily rate` DIVIDED BY 100) TIMES (`the unpaid amount` PLUS `earlier`))
+    WHERE
+        `earlier` MEANS `the interest charge accrued` `the unpaid amount` `the daily rate` (`days` MINUS 1)
+
+GIVEN
+    `the unpaid amount` IS A NUMBER
+    `the yield` IS A NUMBER
+    `the first day` IS A DATE
+    `days` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the interest charge that accrues` IS
+    `to the nearest cent` (`the interest charge accrued` `the unpaid amount` (`the daily interest charge rate` `the yield` `the first day`) `days`)
+
+§ `Part 5.3 -- How the debt can be recovered`
+
+GIVEN
+    `deductions or an arrangement were first sought` IS A BOOLEAN
+    `the Secretary determined those not appropriate` IS A BOOLEAN
+    `you failed to enter a reasonable arrangement` IS A BOOLEAN
+    `you missed an arrangement payment` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the debt may be recovered by court action or garnishee notice` IF
+        (    `deductions or an arrangement were first sought`
+         OR  `the Secretary determined those not appropriate`)
+    AND (    `you failed to enter a reasonable arrangement`
+         OR  `you missed an arrangement payment`)
+
+GIVEN
+    `receiving a social security payment` IS A BOOLEAN
+    `written off or waived` IS A BOOLEAN
+    `recovered another way` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the debt must be deducted from the payment` IF
+        `receiving a social security payment`
+    AND (NOT `written off or waived`)
+    AND (NOT `recovered another way`)
+
+DECLARE DeductedPayment IS ONE OF
+    `pension bonus`
+    `arrears of social security payments`
+    `an economic security strategy payment, essential medical equipment payment or training and learning bonus`
+    `a student start-up loan`
+    `another social security payment`
+
+GIVEN
+    `the payment` IS A DeductedPayment
+    `you consented to nil` IS A BOOLEAN
+    `you elected in writing` IS A BOOLEAN
+    `you asked for the deduction` IS A BOOLEAN
+    `severe financial hardship` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the payment may be reduced to nil` IF
+    CONSIDER `the payment`
+    WHEN `a student start-up loan` THEN FALSE
+    WHEN `pension bonus` THEN NOT `severe financial hardship`
+    WHEN `arrears of social security payments` THEN NOT `severe financial hardship`
+    WHEN `an economic security strategy payment, essential medical equipment payment or training and learning bonus` THEN
+            `you asked for the deduction`
+        AND (`you consented to nil` OR `you elected in writing`)
+        AND (NOT `severe financial hardship`)
+    OTHERWISE
+            (`you consented to nil` OR `you elected in writing`)
+        AND (NOT `severe financial hardship`)
+
+GIVEN
+    `the day the notice was given` IS A DATE
+    `the day the money is due or held` IS A DATE
+GIVETH A DATE
+DECIDE `the day a garnishee notice can first take money` IS
+    `whichever is later of` (`the date` 14 `days after` `the day the notice was given`) `the day the money is due or held`
+
+GIVEN
+    `the debt` IS A NUMBER
+    `the money due or held` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the most a garnishee notice can take` IS
+    IF `the debt` AT MOST `the money due or held` THEN `the debt` ELSE `the money due or held`
+
+GIVEN
+    `the day` IS A DATE
+    `you asked` IS A BOOLEAN
+    `notice was given` IS A BOOLEAN
+    `the day of the notice` IS A DATE
+    `undisclosed capacity to repay` IS A BOOLEAN
+GIVETH A MAYBE BOOLEAN
+DECIDE `the arrangement may be ended or changed` IS
+    IF `a ground applies` THEN JUST TRUE ELSE NOTHING
+    WHERE
+        `the notice has run` MEANS (`the date` 28 `days after` `the day of the notice`) `is on or before` `the day`
+        `a ground applies` MEANS
+                `you asked`
+            OR  `undisclosed capacity to repay`
+            OR  (`notice was given` AND `the notice has run`)
+
+GIVEN `years since the debt arose` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `there is a time limit on recovering the debt` IF FALSE
+
+§ `Part 5.4 -- Write-off and waiver`
+
+GIVEN
+    `no proof` IS A BOOLEAN
+    `discharged from bankruptcy` IS A BOOLEAN
+    `incurred before the bankruptcy` IS A BOOLEAN
+    `incurred by fraud` IS A BOOLEAN
+    `recoverable by deductions` IS A BOOLEAN
+    `severe financial hardship` IS A BOOLEAN
+    `no capacity to repay otherwise` IS A BOOLEAN
+    `not cost effective` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the debt may be written off` IF
+        `irrecoverable at law`
+    OR  `no capacity to repay`
+    OR  `not cost effective`
+    WHERE
+        `irrecoverable at law` MEANS
+                `no proof`
+            OR  (`discharged from bankruptcy` AND `incurred before the bankruptcy` AND (NOT `incurred by fraud`))
+        -- s 1236(1C): recoverable by deductions without severe financial hardship -> taken to have capacity. The "unless" only lifts
+        -- the deeming: with hardship, capacity is the open question it would be without deductions.
+        `deemed to have capacity` MEANS `recoverable by deductions` AND (NOT `severe financial hardship`)
+        `no capacity to repay` MEANS
+            IF `deemed to have capacity`
+            THEN FALSE
+            ELSE `no capacity to repay otherwise`
+
+GIVEN
+    `the part from the error` IS A NUMBER
+    `good faith` IS A BOOLEAN
+    `the first payment` IS A DATE
+    `from complying with a notification obligation` IS A BOOLEAN
+    `the end of the notification period` IS A DATE
+    `the day the debt was raised` IS A DATE
+GIVETH A NUMBER
+DECIDE `the amount waived for administrative error` IS
+    IF `good faith` AND (NOT (`the day the debt was raised` `is on or before` `the end of the 6 weeks`))
+    THEN `the part from the error`
+    ELSE 0
+    WHERE
+        `the end of the 6 weeks` MEANS
+            IF `from complying with a notification obligation`
+            THEN `whichever is later of` (`the date` 42 `days after` `the first payment`) (`the date` 42 `days after` `the end of the notification period`)
+            ELSE `the date` 42 `days after` `the first payment`
+
+GIVEN
+    `the part from the underestimate` IS A NUMBER
+    `good faith` IS A BOOLEAN
+    `not easily determined` IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE `the amount waived for an underestimate of property` IS
+    IF `good faith` AND `not easily determined`
+    THEN `the part from the underestimate`
+    ELSE 0
+
+GIVEN
+    `the part from the offence` IS A NUMBER
+    `convicted` IS A BOOLEAN
+    `longer sentence for not paying` IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE `the amount waived for a longer sentence` IS
+    IF `convicted` AND `longer sentence for not paying`
+    THEN `the part from the offence`
+    ELSE 0
+
+GIVEN
+    `the debt` IS A NUMBER
+    `the small debt amount` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `the small debt must be waived` IF `the debt` LESS THAN `the small debt amount`
+
+GIVEN
+    `the recorded amount` IS A NUMBER
+    `the small debt amount` IS A NUMBER
+GIVETH A MAYBE BOOLEAN
+DECIDE `a debt may be raised for the amount` IS
+    IF `the recorded amount` LESS THAN `the small debt amount`
+    THEN JUST FALSE
+    ELSE NOTHING
+
+GIVEN
+    `the debt` IS A NUMBER
+    `the settlement amount` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the amount waived on settlement` IS
+    IF `the settlement amount` LESS THAN `the debt`
+    THEN `the debt` MINUS `the settlement amount`
+    ELSE 0
+
+GIVEN
+    `the original debt` IS A NUMBER
+    `recovered` IS A NUMBER
+    `agreed in full satisfaction` IS A BOOLEAN
+    `cannot repay more` IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE `the amount waived after 80% is recovered` IS
+    IF      `recovered` AT LEAST (`the original debt` TIMES 0.8)
+        AND `recovered` LESS THAN `the original debt`
+        AND `agreed in full satisfaction`
+        AND `cannot repay more`
+    THEN `the original debt` MINUS `recovered`
+    ELSE 0
+
+GIVEN
+    `the unpaid amount` IS A NUMBER
+    `the annual repayment` IS A NUMBER
+    `the interest rate` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the present value of the unpaid amount` IS
+    `to nearest cent of`
+        ((`the annual repayment` DIVIDED BY `the interest rate`)
+            TIMES (1 MINUS (1 DIVIDED BY (EXPONENT (1 PLUS `the interest rate`) (`the unpaid amount` DIVIDED BY `the annual repayment`)))))
+    WHERE
+        `to nearest cent of` `y` MEANS `to the nearest cent` `y`
+
+GIVEN
+    `the unpaid amount` IS A NUMBER
+    `the agreed amount` IS A NUMBER
+    `the annual repayment` IS A NUMBER
+    `the interest rate` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `the part-payment offer may be accepted` IF
+    `the agreed amount` AT LEAST (`the present value of the unpaid amount` `the unpaid amount` `the annual repayment` `the interest rate`)
+
+GIVEN
+    `the unpaid amount` IS A NUMBER
+    `the agreed amount` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the amount waived under the part-payment agreement` IS
+    IF `the agreed amount` LESS THAN `the unpaid amount`
+    THEN `the unpaid amount` MINUS `the agreed amount`
+    ELSE 0
+
+GIVEN
+    `the debt` IS A NUMBER
+    `no knowing false statement or non-compliance` IS A BOOLEAN
+    `no claim was made` IS A BOOLEAN
+    `the notional parenting payment` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the amount waived for unclaimed parenting payment` IS
+    IF `no knowing false statement or non-compliance` AND `no claim was made`
+    THEN `whichever is less of` `the notional parenting payment` `the debt`
+    ELSE 0
+
+GIVEN
+    `you knowingly misstated or failed to comply` IS A BOOLEAN
+    `that was justified` IS A BOOLEAN
+    `another person knowingly misstated or failed to comply` IS A BOOLEAN
+    `you knew of it` IS A BOOLEAN
+    `you were justified in not correcting it` IS A BOOLEAN
+    `special circumstances` IS A BOOLEAN
+    `waiver more appropriate than write-off` IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE `the debt may be waived for special circumstances` IF
+        `paragraph (a) is met`
+    AND `special circumstances`
+    AND `waiver more appropriate than write-off`
+    WHERE
+        `paragraph (a) is met` MEANS
+                -- (i) no knowing misstatement or non-compliance by anyone
+                (    (NOT `you knowingly misstated or failed to comply`)
+                 AND (NOT `another person knowingly misstated or failed to comply`))
+                -- (ii) yours, but justified
+            OR  (`you knowingly misstated or failed to comply` AND `that was justified`)
+                -- (iii) another person's, without your knowledge
+            OR  (`another person knowingly misstated or failed to comply` AND (NOT `you knew of it`))
+                -- (iv) another person's, known to you, but you were justified in not correcting it
+            OR  (`another person knowingly misstated or failed to comply` AND `you knew of it` AND `you were justified in not correcting it`)

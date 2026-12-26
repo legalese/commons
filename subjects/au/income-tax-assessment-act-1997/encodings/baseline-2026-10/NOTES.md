@@ -1,5 +1,23 @@
 # Income Tax Assessment Act 1997 — baseline encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `itaa-business.l4` | `itaa-business-law.l4` | 7 |
+| `itaa-business-formulas.l4` | `itaa-business-formulas-law.l4` | 3 |
+| `itaa-cgt.l4` | `itaa-cgt-law.l4` | 8 |
+| `itaa-cgt-formulas.l4` | `itaa-cgt-formulas-law.l4` | 3 |
+| `itaa-cgt-indexation.l4` | `itaa-cgt-indexation-law.l4` | 3 |
+| `itaa-income.l4` | `itaa-income-law.l4` | 13 |
+| `itaa-income-formulas.l4` | `itaa-income-formulas-law.l4` | 6 |
+| `itaa-super.l4` | `itaa-super-law.l4` | 9 |
+| `itaa-super-formulas.l4` | `itaa-super-formulas-law.l4` | 12 |
+
+- **The 64 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 189 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` was not run: only an unstable `l4` (`l4-unstable-20261012-708c40f`) was installed, not a main release. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.
@@ -21,6 +39,8 @@ This baseline replaces the first-pass encoding `naive-2026-10`. It covers everyt
 - **The formulas (24 October 2026):** every formula image of the compilation, transcribed and checked against its image in `../../registers/source-bundle/C2004A05138.formulas.md` ("Further entries, recovered 2026-10-24"). Where the image and the Register's alt text differ, the image governs.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `itaa-cases-business-formulas.l4` 9 of 9, `itaa-cases-business.l4` 12 of 12, `itaa-cases-cgt-formulas.l4` 13 of 13, `itaa-cases-cgt-indexation.l4` 27 of 27, `itaa-cases-cgt.l4` 19 of 19, `itaa-cases-income-formulas.l4` 24 of 24, `itaa-cases-income.l4` 30 of 30, `itaa-cases-super-formulas.l4` 39 of 39, `itaa-cases-super.l4` 16 of 16: **189 of 189 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Nine modules and nine case files: 189 assertions written, 189 satisfied, 0 errors, 0 warnings in every file (104 before the four formula modules of 24 October 2026; 77 before the indexation module of 22 October 2026; 70 before the 2023-24 arm of the same day).
 
