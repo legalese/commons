@@ -29,7 +29,8 @@ Council of Presidential Advisers, the rest of the Legislature (including vacatio
 of seats under Art 46), the Judiciary, the Public Service, finance, Arts 10, 13,
 14 and 15, naturalisation (Art 127), the other deprivation grounds and the
 committee-of-inquiry procedure (Arts 129(2), (4)-(6), 130, 133-135), Part 12
-special powers, and the Schedules.
+special powers, and the Schedules other than the Second (the oath, added 24
+December 2026).
 
 ## What the Act turns out to say
 
@@ -117,3 +118,20 @@ the Government sets. Asserted.
   picture; the elected-President qualifications are a natural next scope.
 - Art 9(4)'s "unreasonable delay" and the Art 9(6) saving need a judgment-based
   treatment that a boolean cannot give.
+
+## The oath a registrant takes (24 December 2026, REQ-0291)
+
+Written for h049: may a citizen's foreign wife, a permanent resident for two years and married for nine, be registered,
+and what must she renounce?
+
+- **May she:** she may apply under Art 123(2) if she has resided continuously for 2 years, intends to reside permanently
+  and is of good character. Registration is discretionary ("may"), and needs the oath first (Art 126(1)).
+- **What she renounces:** by the Second Schedule, she swears not to exercise rights of any foreign nationality and
+  renounces all loyalty to any foreign Sovereign, State or Country.
+- **Giving up the citizenship:** the oath does not say so. Art 122(4) adds "divests himself of any foreign citizenship"
+  for citizens by descent; Art 126(1) does not. The ledger's expected "Malaysian citizenship renounced" is therefore not
+  confirmed as a requirement of the Constitution. ICA practice and Malaysian law were not consulted.
+- **After registration (not encoded):** Arts 134 and 135 let the Government deprive a citizen who keeps or acquires a
+  foreign citizenship, exercises its rights or uses its passport, on the conditions they state.
+
+The workbench replay was not run.
