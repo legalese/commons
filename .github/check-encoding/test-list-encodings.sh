@@ -16,6 +16,22 @@ row2=subjects/xx/act/encodings/row2
 row3=subjects/xx/act/encodings/row3
 failed=0
 total=0
+
+# stops: the script, run as given, must exit with a status other than 0 and print nothing on stdout.
+stops() { # NAME ARGS...
+  local name="$1" out status; shift
+  total=$((total + 1))
+  out="$("$script" "$@" 2> /dev/null)"; status=$?
+  if [ "$status" -ne 0 ] && [ -z "$out" ]; then printf 'ok    %s\n' "$name"; else failed=$((failed + 1)); printf 'FAIL  %s (status %s, stdout [%s])\n' "$name" "$status" "$out"; fi
+}
+
+shim() { # SUBCOMMAND: put a git on PATH that fails when asked for SUBCOMMAND and is the real git otherwise
+  local real; real="$(command -v git)"
+  mkdir -p "$work/shim"
+  printf '#!/bin/sh\nfor a in "$@"; do [ "$a" = "%s" ] && exit 3; done\nexec "%s" "$@"\n' "$1" "$real" > "$work/shim/git"
+  chmod +x "$work/shim/git"
+}
+
 L1="$row1 "; L2="$row2 "; L12="$row1 $row2 "; NONE=""
 
 # repo: a fresh repository with one encoding folder or two, one commit, and the working tree on it.
@@ -101,9 +117,25 @@ repo; put "$row1/encodings/inner/SOURCE-LICENSE.md";                            
 repo; put "subjects/xx/act/encodings/encodings/SOURCE-LICENSE.md";                  check "a note in a folder called encodings" "subjects/xx/act/encodings/encodings " "$NONE"
 repo; put "$row1/encodings/inner/m.l4";                                         check "a .l4 in a second folder called encodings" "$row1 $row1/encodings/inner " "$NONE"
 repo; del "$row1/b.l4";                                                         check "a deleted .l4 runs the folder"        "$L1" "$NONE"
-repo; put_link "$row1/SOURCE-LICENSE.md" a.l4;                                  check "the note made a link: still only the note" "$NONE" "$L1"
+repo; put_link "$row1/SOURCE-LICENSE.md" a.l4;                                  check "the note made a link runs the folder" "$L1" "$NONE"
 repo; put "$row1/$(printf 'a\nb.l4')";                                          refuses "a file name with a line break"
 repo; put "$row1/$(printf 'a\tb.l4')";                                          refuses "a file name with a tab"
+
+
+# A symbolic link in the encodings folder makes the note a possible module, so its folder runs.
+repo; put_link "$row1/b.l4" SOURCE-LICENSE.md; git commit -q -m link; put "$row1/SOURCE-LICENSE.md" changed; check "a .l4 that is a link to the note, the note changed" "$L1" "$NONE"
+repo; put_link "$row2/n.l4" ../row1/SOURCE-LICENSE.md; git commit -q -m link; put "$row1/SOURCE-LICENSE.md" changed; check "a link in another folder to the note, the note changed" "$L1" "$NONE"
+repo; put_link "$row1/b.l4" SOURCE-LICENSE.md; git commit -q -m link; del "$row1/SOURCE-LICENSE.md"; check "a link to the note, the note deleted" "$L1" "$NONE"
+repo; put_link "subjects/xx/act/registers/source-bundle/L.txt" X.txt; git commit -q -m link; put "$row1/SOURCE-LICENSE.md" changed; check "a link outside the encodings folder does not matter" "$NONE" "$L1"
+
+# When git fails the script stops: it does not report an empty list.
+repo; put "$row1/a.l4" changed; git commit -q -m change
+stops "a revision that does not exist (base)" nosuch HEAD
+stops "a revision that does not exist (head)" HEAD nosuch
+stops "no arguments"
+shim diff;     PATH="$work/shim:$PATH" stops "git diff failing" HEAD~1 HEAD
+repo; put "$row1/SOURCE-LICENSE.md" changed; git commit -q -m change
+shim ls-tree;  PATH="$work/shim:$PATH" stops "git ls-tree failing" HEAD~1 HEAD
 
 printf '%s of %s cases passed\n' "$((total - failed))" "$total"
 [ "$failed" -eq 0 ]
