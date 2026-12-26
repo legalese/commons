@@ -9,7 +9,12 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   grant in [SSO's Terms of Use](https://sso.agc.gov.sg/Terms-of-Use) cl.13,
   subject to the conditions reproduced below. AGC may modify or revoke that
   permission at any time without notice (cl.14).
-- **Retrieved**: PDF created 2026-09-30, downloaded by hand from https://sso.agc.gov.sg/Act/BNRA2014 (`source/BNRA2014.pdf`; see `source/PROVENANCE.md`).
+- **Retrieved**: from https://sso.agc.gov.sg/Act/BNRA2014. This encoding cites the
+  bulk copy, `registers/source-bundle/BNRA2014-2026-10-01.txt`, retrieved on
+  2026-10-01 (its record is `registers/source-bundle/BNRA2014-2026-10-01.meta.json`).
+  The folder's `source/` holds the text of a PDF created 2026-09-30, downloaded by
+  hand (`source/BNRA2014.pdf`; see `source/PROVENANCE.md`); the `legalese-aswathy`
+  encoding cites that one.
 - **Excluded from the grant**: graphics and images on SSO, which may not be
   reproduced without AGC's prior written permission (cl.6).
 
@@ -27,9 +32,12 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): not engaged. The PDF was downloaded by hand from SSO
-  through an ordinary browser session, not extracted through automated means, so the
-  3 a.m. to 7 a.m. condition does not apply to it.
+- **Extraction window** (cl.13(d)(i)): the automated extraction that produced the bulk
+  copy this encoding cites (`registers/source-bundle/BNRA2014-2026-10-01.txt`) was run
+  on 2026-10-01. The record does not show the time of day or the delay between
+  requests. For the PDF in `source/` the condition is not engaged: it was downloaded
+  by hand from SSO through an ordinary browser session, not extracted through
+  automated means, so the 3 a.m. to 7 a.m. condition does not apply to it.
 
 ## Status of the text (cl.8)
 

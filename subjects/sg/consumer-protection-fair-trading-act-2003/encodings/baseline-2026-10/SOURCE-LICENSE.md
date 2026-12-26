@@ -9,7 +9,13 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   grant in [SSO's Terms of Use](https://sso.agc.gov.sg/Terms-of-Use) cl.13,
   subject to the conditions reproduced below. AGC may modify or revoke that
   permission at any time without notice (cl.14).
-- **Retrieved**: 2026-09-22, from https://sso.agc.gov.sg/Act/CPFTA2003
+- **Retrieved**: indexed 2026-09-22 from https://sso.agc.gov.sg/Act/CPFTA2003. This
+  encoding cites the bulk copy, `registers/source-bundle/CPFTA2003.txt`, committed on
+  2026-10-03 and retrieved on or before that date; the record holds no more exact
+  date. The folder's `source/` holds the text of a PDF created 2026-09-30 ("Current
+  version as at 30 Sep 2026"), supplied by the user on 2026-09-30
+  (`source/CPFTA2003.pdf`; see `source/PROVENANCE.md`); the `legalese-aswathy`
+  encoding cites that one.
 - **Excluded from the grant**: graphics and images on SSO, which may not be
   reproduced without AGC's prior written permission (cl.6).
 
@@ -27,11 +33,16 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): **undetermined**. The PDF was supplied by
-  the user on 2026-09-30 (`source/CPFTA2003.pdf`, SSO footer "PDF created date on:
-  30 Sep 2026"). Whether it was downloaded by hand or by an automated process has
-  not been established, and only the second engages the 3 a.m. to 7 a.m. condition.
-  A maintainer who knows should replace this line.
+- **Extraction window** (cl.13(d)(i)): undetermined. The bulk copy that this encoding
+  cites was committed on 2026-10-03, in the commit that deposited a harvest of SSO's
+  text for 476 Acts. This Act's own record holds no retrieval time, digest or delay
+  for it, and the harvest manifest (`subjects/sg/fetch-manifest.json`) does not say
+  whether the 3 a.m. to 7 a.m. window was observed, whether the override was used, or
+  whether the file was placed by hand. Whether the condition was met is not shown
+  either way. The PDF behind the text in `source/` was supplied by the user on
+  2026-09-30; whether it was downloaded by hand or by an automated process has not
+  been established, and only the second engages the 3 a.m. to 7 a.m. condition. A
+  maintainer who knows should replace this line.
 
 ## Status of the text (cl.8)
 
