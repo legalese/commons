@@ -3,7 +3,7 @@
 | file | what it is | sha256 |
 | --- | --- | --- |
 | `PCA1960.pdf` | Singapore Statutes Online PDF of the Prevention of Corruption Act 1960, footer "Current version as at 01 Oct 2026 / PDF created date on: 01 Oct 2026"; 31 pages; supplied from the user's folder `SG Acts/Prevention of Corruption Act 1960.pdf` on 2026-10-01 | `55a61aed5e50f2dfff6cfbbbdf3be6691999b8b28b81654d3814f14e44d0fd5f` |
-| `PCA1960.txt` | a layout-preserving text extraction of the PDF (1,402 lines, ASCII only). The extraction tool is not recorded; the file is a reading aid and the PDF governs. Line references in the modules' comments are to this file | `4906fb95e4a16ee1e929b2be79816073bee97ed795d4ce96381de84949f6f155` |
+| `PCA1960.txt` | a layout-preserving text extraction of the PDF (1,402 lines, ASCII only). The extraction tool is not recorded; the file is a reading aid and the PDF governs. Line references in the modules' comments are to this file | `86784bdc48587216ed645e5eb8656728690493932301d275f0256dd6b20ce274` (first recorded as `4906fb95e4a16ee1e929b2be79816073bee97ed795d4ce96381de84949f6f155`, which is the sha256 of this file with every line ending written CRLF; the file here has LF line endings) |
 
 - **Act**: Prevention of Corruption Act 1960, Singapore.
 - **URL**: https://sso.agc.gov.sg/Act/PCA1960
