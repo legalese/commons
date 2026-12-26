@@ -2,9 +2,11 @@
 
 DRAFT. No Australian lawyer has read this encoding against the Act.
 
+**Brought up to date on 23 December 2026** ([#184](https://github.com/legalese/commons/pull/184) is the model). The rule is now in a **law module**, `fhss-rules-law.l4` (the `FHSS release` record, the commencement date and `the first home super saver tax payable for`), which has no `@export`. `fhss-rules.l4` is the seat file: it holds the one question, `my first home super saver tax for`, with its name, input, `@desc` and answer unchanged, and calls the law module. The 14 assertions in `fhss-tests.l4` (6) and `tests-independent.l4` (8) are unchanged and pass. Not done: the law module's input is still the record the seat file passes through; the rule was moved, not redrafted; `check.sh` was not run (only the unstable `l4`, `l4-unstable-20261012-708c40f`, was installed).
+
 ## What is encoded
 
-There is one goal, `my first home super saver tax for` (`fhss-rules.l4`). It gives the first home super saver tax: 20% of the assessable FHSS released amount. The whole operative Act is encoded: ss 2-4. The source is the Act as made (No. 133, 2017).
+There is one goal, `my first home super saver tax for` (the seat file `fhss-rules.l4`, which calls the rule in `fhss-rules-law.l4`). It gives the first home super saver tax: 20% of the assessable FHSS released amount. The whole operative Act is encoded: ss 2-4. The source is the Act as made (No. 133, 2017).
 
 ## Seat
 
