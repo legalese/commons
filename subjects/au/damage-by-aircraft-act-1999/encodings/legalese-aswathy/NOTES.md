@@ -1,5 +1,15 @@
 # Damage by Aircraft Act 1999 (Cth) — encoding notes (row `legalese-aswathy`)
 
+**Brought up to date on 24 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The module that held the questions is now two files, a **law module** with no `@export` and a **seat file**:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `dba-rules.l4` | `dba-rules-law.l4` | 4 |
+
+- **The 4 questions keep their names, inputs, `@desc`s and answer types.** The case files are unchanged, with 66 assertions satisfied. Each seat question is a one-line call to the law module.
+- **The law functions have new names**, so that no name is defined in two files.
+- **Not done in this pass.** (1) The law module's records, fields and comments still carry the wording of the seat ("I", "my"). (2) The rules were moved, not redrafted. (3) No cases were added against the law module's new names. (4) `check.sh` passed with `l4-ide-build-122`, so `target` is now that build. Any check recorded further down was made before the split.
+
 DRAFT. No Australian lawyer has read this encoding against the Act.
 
 ## What is encoded
