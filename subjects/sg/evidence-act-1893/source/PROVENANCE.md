@@ -3,7 +3,7 @@
 | file | what it is | sha256 |
 | --- | --- | --- |
 | `EA1893.pdf` | Singapore Statutes Online PDF of the Evidence Act 1893, footer "Current version as at 01 Oct 2026 / PDF created date on: 01 Oct 2026"; supplied from the user's folder `SG Acts/Evidence Act 1893.pdf` on 2026-10-01 | `c49f71d5b3e3d497a643cfa4c89f2f8cd64bb9048ecaf24b34b7801dcb7cf7a0` |
-| `EA1893.txt` | `pdftotext -layout` of the PDF (5,508 lines), in a single-byte (Latin-1) encoding and **not UTF-8**: read it with that encoding. Line references in the modules' comments are to this file | `25b13c324a9c91a79daa4f227d8664e91f4262499723f6c22e7b94840e2c0851` |
+| `EA1893.txt` | `pdftotext -layout` of the PDF (5,508 lines), in a single-byte (Latin-1) encoding and **not UTF-8**: read it with that encoding. Line references in the modules' comments are to this file | `94c13ea6ec563712def7cc10dfa69905c6c897d08af65c54262bf64997c6752b` (first recorded as `25b13c324a9c91a79daa4f227d8664e91f4262499723f6c22e7b94840e2c0851`, which is the sha256 of this file with every line ending written CRLF; the file here has LF line endings) |
 
 - **Act**: Evidence Act 1893, Singapore.
 - **URL**: https://sso.agc.gov.sg/Act/EA1893
