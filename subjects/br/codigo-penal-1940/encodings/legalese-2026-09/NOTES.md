@@ -235,7 +235,8 @@ Where the test author marked a case arguable, the encoding usually took the read
 `registers/fork-register.json` has 423 forks, counted by script.
 By kind: 316 statutory-wording, 40 encoding-placement, 34 vagueness, 33 fact-convention.
 By status: 365 resolved, 47 settled, 11 open.
-By how the choice is expressed (`taken.mechanism`): 354 `encoded` (one reading in the code), 65 `fact-supplied` (an input field carries the choice), 4 `TYPICALLY` (both readings run, one is the default).
+By how the choice is expressed (`taken.mechanism`): 354 `encoded` (one reading in the code), 69 `fact-supplied` (an input field carries the choice), 0 `TYPICALLY`.
+Until 2026-12-26 the counts were 65 and 4, the four being F-sweep-a-04 and F-g6b-18 to F-g6b-20, whose `TYPICALLY` clauses are deleted because `TYPICALLY` is deprecated; the reading taken is now a named value (F-sweep-a-04) or the reading used when an exported rule's `MAYBE` input is left out (F-g6b-18 to F-g6b-20).
 `resolved` means an encoder took one reading on argument; `settled` means an authority (a court ruling or súmula) settled it, named in `settled_by`; `open` means no reading of the law was taken.
 By the register's `divergence` field, 312 forks are `observable` (the readings give different answers on a test), 54 `none`, 42 `unassessed`, 5 `extensionally-equivalent`, and 10 have no value.
 By owner: 25 forks start `F-g0`, 23 `F-g1a`, 33 `F-g1b`, 30 `F-g1c`, 34 `F-g2a`, 21 `F-g2b`, 34 `F-g3`, 26 `F-g3b`, 25 `F-g4a`, 29 `F-g4b`, 34 `F-g5`, 24 `F-g6a`, 24 `F-g6b`, and 61 are `F-sweep-*` ids that the research reserved (19, 24 and 18 for its three parts).

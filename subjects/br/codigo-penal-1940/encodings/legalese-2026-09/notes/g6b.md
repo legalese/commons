@@ -97,9 +97,9 @@ Positive control: 43 single mutations over the four article modules (8, 10, 14 a
 | F-g6b-15 | 352 "o preso", without 351's "legalmente" | as written: legality not required |
 | F-g6b-16 | 354: how many make a motim? | two or more |
 | F-g6b-17 | 358: do the means qualify both figures? | only the second (the semicolon) |
-| F-g6b-18 | 359-C "dois últimos quadrimestres do último ano do mandato" | **interpretation field**, TYPICALLY 1 May–31 Dec of the last financial year within the term; the other: the eight months ending on the term's last day |
-| F-g6b-19 | 359-C's contrapartida clause | **interpretation field**, TYPICALLY: cash for the carried-over part takes the obligation out (the other reading leaves the clause idle) |
-| F-g6b-20 | 359-G "cento e oitenta dias anteriores ao final do mandato" | **interpretation field**, TYPICALLY the 180 days ending on the last day, included |
+| F-g6b-18 | 359-C "dois últimos quadrimestres do último ano do mandato" | **interpretation field**, by default 1 May–31 Dec of the last financial year within the term; the other: the eight months ending on the term's last day |
+| F-g6b-19 | 359-C's contrapartida clause | **interpretation field**, by default: cash for the carried-over part takes the obligation out (the other reading leaves the clause idle) |
+| F-g6b-20 | 359-G "cento e oitenta dias anteriores ao final do mandato" | **interpretation field**, by default the 180 days ending on the last day, included |
 | F-g6b-21 | 359-C, 359-G: whose term? | the fact supplier's (delegated) |
 | F-g6b-22 | 337-O's heading "por projetista" | adds no element; the three contracting contexts do the confining |
 | F-g6b-23 | 351: can the fugitive be the agent? | no: art. 351 is another's escape; the prisoner's own is art. 352's when violent (the other reading would punish a peaceful escape more than a violent one) |
@@ -172,6 +172,7 @@ The two vacatio counts are asserted in the tests: `(YMD 2019 9 5) PLUS 120` is 3
 - **Senado index error**: the Senado record indexes Lei 14.133/2021's insertion as "Art. 377-E" to "Art. 377-P" and omits 337-L (it should be 337-E to 337-P).
 - **cp-pena's `o último dia do prazo` is wrong for periods the Code counts in days**: it reads `dias 180` as six calendar months (asserted: from 5.7.2026 it gives 4.1.2027; 180 calendar days end on 31.12.2026). Correct for art. 10's months and years and for dosimetry; a trap for anyone counting a tipo's days with it. Cap. IV counts days by date arithmetic instead.
 - **`TYPICALLY` with a user enum constructor** is accepted on a `GIVEN` parameter and rejected on a record field ("must be a literal … could not find a definition"), on the 29 September binary. Phrasebook entry 1.5 says a constructor of your own `ONE OF` type is accepted; that held only for parameters then. The three interpretation fields are therefore parameters of the exported rules.
+  They carried a TYPICALLY until 2026-12-26; each is now a MAYBE parameter, and the exported rule in `cp-g6b-financas-publicas.l4` gives the reading taken where it reads the input (`CONSIDER <the input> WHEN NOTHING THEN <the reading taken> WHEN JUST x THEN x`), so the reading taken applies when it is left out.
   Re-probed 2026-10-12: the same construct on a record field (g1b's `cp-g1b-sonda-typically-enum.l4`) checks on `l4-1008` and on a reference-checkout build of 11 October; see `notes/g1b.md` section 8.
   The g6b fields were not rewritten as record fields, and nothing needs it.
 - **Art. 327 at art. 351, § 4º**: replaced at integration by g6a's owner rule (ruling F-g6a-23); nothing owed.
