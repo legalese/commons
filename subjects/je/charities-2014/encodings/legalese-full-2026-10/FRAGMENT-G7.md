@@ -173,7 +173,7 @@ No other disposition differs from PLAN's.
 ## 2. Fork register (the R4 shape)
 
 There is one record, `Interpretation of Articles 21 to 25, 37 to 43 and the endnotes`, declared in `g7-interpretation.l4`.
-It has fourteen fields, one per fork, each `TYPICALLY` the reading taken.
+It has fourteen fields, one per fork, the reading taken at each being `the favoured interpretation` (a `TYPICALLY` on each field said so until 2026-12-26, and is deleted because `TYPICALLY` is deprecated).
 A record has no update operator in L4, so the module also defines `the favoured interpretation` (the reading taken at every fork) and, for each fork, `the interpretation with the other reading of F7.n` (everything as taken except that fork).
 Each public decision that depends on a fork takes the record as its LAST `GIVEN` and delegates by `CONSIDER` to one branch per reading.
 The readings taken are assumed, not ruled.
