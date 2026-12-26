@@ -27,8 +27,15 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): not yet engaged. No text has been
-  deposited; the nightly harvest will fetch it inside the 3 a.m. to 7 a.m. window.
+- **Extraction window** (cl.13(d)(i)): undetermined. The text in the
+  subject's `registers/source-bundle/` came in the 2026-10-03 batch from the SSO
+  harvest. This Act's own record holds no retrieval time, digest or delay for
+  it, and the harvest manifest (`subjects/sg/fetch-manifest.json`) does not say
+  whether the 3 a.m. to 7 a.m. window was observed, whether the override was
+  used, or whether the file was placed by hand. The copy in `source/` was
+  downloaded by hand by the user, and whether the condition on automated
+  extraction applies to that is undetermined. Whether the condition was met is
+  not shown either way.
 
 ## Status of the text (cl.8)
 
