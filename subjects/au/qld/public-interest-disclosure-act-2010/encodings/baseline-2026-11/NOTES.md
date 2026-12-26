@@ -1,5 +1,15 @@
 # Public Interest Disclosure Act 2010 (Qld) — baseline encoding, the discloser's seat
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `pidq-discloser.l4` | `pidq-discloser-law.l4` | 19 |
+
+- **The 19 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 145 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its `references/regulative.md`), from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the 2026-11-04 and 2026-11-05 rulings on negatives (below).
@@ -48,6 +58,8 @@ s 30(3) (a review "within 28 days after receiving the written reasons") is the d
 - Not deposited, and so not encoded: the Acts Interpretation Act 1954 (how the periods are reckoned; fork F15, finding 9), the Penalties and Sentences Act 1992 (the value of a penalty unit; answers give units), the Crime and Corruption Act 2001 ("corrupt conduct", asked), the Anti-Discrimination Act 1991 (chapters 6 and 7, how a complaint is dealt with), the Industrial Relations Act 2016 and the Public Sector Act 2022 (the relocation appeal and the injunction procedure), the Limitation of Actions Act 1974 (the time limit for a s 42 claim, which this Act does not set; that Act has its own encoding in `subjects/au/qld/limitation-of-actions-act-1974/`, which IMPORT cannot reach).
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `pidq-cases-discloser.l4` 145 of 145: **145 of 145 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read. A deliberately wrong assertion was run once in a scratch file in this folder, since deleted, and showed as an error ("assertion failed").
 

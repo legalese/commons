@@ -1,5 +1,15 @@
 # Commercial Tenancy (Retail Shops) Agreements Act 1985 (WA) — baseline-2026-12
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `retail-shops-wa.l4` | `retail-shops-wa-law.l4` | 17 |
+
+- **The 17 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 53 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +27,8 @@ The WA Legislation consolidation 04-g0-00 (currency start 30 June 2021), deposit
 - `retail-shops-wa.l4`: SEATS: (1) the tenant (a small retailer): "Does the Act cover my lease? Can I walk away because I was not given the disclosure statement or tenant guide? Do I get a five-year term, and by when must I exercise the option? What must the landlord tell me before my lease ends?"; (2) the landlord: "By when must I answer, notify, or give statements? Which of my costs can I recover?".
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `retail-shops-wa-cases.l4` 53 of 53: **53 of 53 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 

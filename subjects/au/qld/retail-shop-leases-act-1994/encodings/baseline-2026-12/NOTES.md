@@ -1,5 +1,15 @@
 # Retail Shop Leases Act 1994 (Qld) — baseline-2026-12
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `retail-leases-qld.l4` | `retail-leases-qld-law.l4` | 18 |
+
+- **The 18 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 62 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 **Status: draft 0.1.0. Not reviewed by a lawyer. Not for public use as advice.**
 
 ## Method
@@ -17,6 +27,8 @@ The Queensland Legislation version in force from 1 August 2025, deposited on 22 
 - `retail-leases-qld.l4`: SEATS: (1) the lessee (a small retailer): "Does the Act cover my lease, and how much of it? Can I end the lease over the disclosure statement? Can the rent be reviewed again this year? When can I ask for the market rent before exercising my option? What must the lessor tell me, and by when, before my option date or the end of my lease? What happens if my business is relocated or the building demolished?"; (2) the lessor: "By when must I give the lease, the outgoings estimate and audited statement, and the option and renewal notices? Which of my costs can I recover?".
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `retail-leases-qld-cases.l4` 62 of 62: **62 of 62 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Checker: l4 1.6.99 (main build 6cc2c91 of 21 Oct 2026, from the VS Code extension legalese.l4-vscode-1.6.99). `l4 run` exits 0 even when an assertion fails, so the diagnostics are what was read. The newer main build 119 was not installed.
 

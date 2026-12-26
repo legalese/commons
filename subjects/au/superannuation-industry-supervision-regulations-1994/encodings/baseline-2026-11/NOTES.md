@@ -1,5 +1,15 @@
 # Superannuation Industry (Supervision) Regulations 1994 (Cth): early release, departing Australia, rollovers and a child's death benefit pension (baseline encoding)
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `sisr-claimant.l4` | `sisr-claimant-law.l4` | 19 |
+
+- **The 19 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 120 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual the law is applied to, with the design defaults ruled on 2026-10-18.
@@ -17,6 +27,8 @@ IMPORT cannot reach across subjects, so `the preservation age of a person born o
 - **Not deposited:** the Migration Act 1958 (what a temporary visa, a permanent visa and Subclasses 405 and 410 are), the Social Security Act 1991 (which payments count as income support), the superannuation data and payment standards under the Act s 34K(3), the Taxation Administration Act 1953 release authorities, and the Acts Interpretation Act 1901 (counting days and months, and business days). Each is taken as a fact or a borrowed reading, as stated below.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sisr-cases-claimant.l4` 120 of 120: **120 of 120 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Three files: `sisr-dates.l4` (date arithmetic using built-ins only, with no daydate import and no `YMD`), `sisr-claimant.l4` (the questions) and `sisr-cases-claimant.l4` (the cases).
 

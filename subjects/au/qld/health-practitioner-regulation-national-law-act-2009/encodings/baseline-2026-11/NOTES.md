@@ -1,5 +1,15 @@
 # Health Practitioner Regulation National Law Act 2009 (Qld) — baseline encoding, the complainant's seat
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). Each module that held questions is now two files, a **law module** with no `@export` and a **seat file** that holds the questions:
+
+| seat file (the questions) | law module (the rules) | questions |
+|---|---|---|
+| `hprnlq-complainant.l4` | `hprnlq-complainant-law.l4` | 16 |
+
+- **The 16 questions keep their names, inputs, `@desc`s and answers.** Checked on the seat files' text: every question's title, inputs and result type are the same as before the split. The 123 assertions in the old case files are unchanged and pass. Each seat question is a one-line call to the law module.
+- **The law functions have new names** (written from no seat), so that no name is defined in two files.
+- **Not done in this pass.** (1) The law modules' inputs and record fields still carry the wording of the seat they were first written for ("I", "my"): the cases call them by those names. (2) The rules were moved, not redrafted into the Act's own words. (3) No cases were added for the law modules asked directly. (4) `check.sh` passed with `l4-ide-build-122`, the newest main release, so `target` is now that build. (5) The `§` groups are as they were.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill (and its `references/regulative.md`), from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18 and the 2026-11-04 and 2026-11-05 rulings on negatives (below).
@@ -49,6 +59,8 @@ Each period is written once as a named deadline, and both the seat questions and
   - the Health Ombudsman Act 2013. It is deposited at `subjects/au/qld/health-ombudsman-act-2013/` but not encoded, and IMPORT could not reach it anyway. It is named in the answers.
 
 ## Checks
+
+On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `hprnlq-cases-complainant.l4` 123 of 123: **123 of 123 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
 
 Stable `l4` of VS Code extension 1.6.98 (`bin/win32-x64/l4.exe run <file>`), `JL4_LIBRARY_PATH` unset, run from this folder, at most two processes at a time. `l4 run` exits 0 even when an assertion fails, so the diagnostics were read. A deliberately wrong assertion was run once in a scratch file in this folder, since deleted, and showed as an error.
 
