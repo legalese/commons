@@ -43,3 +43,8 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 SSO reproduces an **unofficial** consolidation. It is not the authoritative text
 of Singapore legislation, and s 48 of the Interpretation Act 1965 does not apply
 to anything copied from it.
+
+## The Quran translation
+
+`registers/source-bundle/quran-pickthall-1930-s4-11-12.txt` is two verses of Marmaduke Pickthall's *The Meaning of the Glorious Koran* (1930),
+in the public domain (the translator died in 1936), transcribed at Wikisource from the 1930 printing; retrieved 2026-12-24.
