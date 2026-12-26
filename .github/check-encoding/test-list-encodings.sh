@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Tests list-encodings.sh on small repositories made for the purpose.
+# Each case sets up a change, then says which folders must be listed and which must be
+# named "note only, not run". It exits 1 if any case is wrong.
+#
+#   test-list-encodings.sh
+set -uo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script="$here/list-encodings.sh"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+row1=subjects/xx/act/encodings/row1
+row2=subjects/xx/act/encodings/row2
+row3=subjects/xx/act/encodings/row3
+failed=0
+total=0
+L1="$row1 "; L2="$row2 "; L12="$row1 $row2 "; NONE=""
+
+# repo: a fresh repository with one encoding folder or two, one commit, and the working tree on it.
+repo() {
+  rm -rf "$work/r"; mkdir -p "$work/r"; cd "$work/r" || exit 2
+  git init -q -b main .
+  git config user.name test; git config user.email test@example.com; git config commit.gpgsign false
+  mkdir -p "$row1" "$row2" subjects/xx/act/registers/source-bundle
+  for f in a.l4 b.l4 encoding.json NOTES.md SOURCE-LICENSE.md; do echo "$f" > "$row1/$f"; done
+  for f in c.l4 encoding.json SOURCE-LICENSE.md; do echo "$f" > "$row2/$f"; done
+  echo "licence" > subjects/xx/act/SOURCE-LICENSE.md
+  echo "text" > subjects/xx/act/registers/source-bundle/X.txt
+  git add -A; git commit -q -m base
+}
+
+# The changes are made in the index and not in the working tree, so that the cases do not depend on the
+# file system (a case-insensitive one would make "source-license.md" the same file as the note).
+put() { # PATH [CONTENT]: add or change a file
+  git update-index --add --cacheinfo "100644,$(printf '%s' "${2:-new}" | git hash-object -w --stdin),$1"
+}
+put_link() { # PATH TARGET: add or change a symbolic link
+  git update-index --add --cacheinfo "120000,$(printf '%s' "$2" | git hash-object -w --stdin),$1"
+}
+del() { # PATH: remove a file
+  git update-index --force-remove -- "$1"
+}
+
+# check NAME "listed folders" "note-only folders": commit what is in the index and run the script on that change.
+check() {
+  local name="$1" want_list="$2" want_note="$3" out err status
+  total=$((total + 1))
+  git commit -q -m change --allow-empty
+  out="$("$script" HEAD~1 HEAD 2> "$work/err")"; status=$?
+  err="$(sed -n 's/^note only, not run: //p' "$work/err" | sort | tr '\n' ' ')"
+  out="$(printf '%s' "$out" | sort | tr '\n' ' ')"
+  if [ "$status" -ne 0 ] || [ "$out" != "$want_list" ] || [ "$err" != "$want_note" ]; then
+    failed=$((failed + 1))
+    printf 'FAIL  %s\n      status %s\n      listed    [%s]\n      want      [%s]\n      note only [%s]\n      want      [%s]\n' "$name" "$status" "$out" "$want_list" "$err" "$want_note"
+  else
+    printf 'ok    %s\n' "$name"
+  fi
+}
+
+# refuses NAME: the change must make the script stop with status 1.
+refuses() {
+  local name="$1" status
+  total=$((total + 1))
+  git commit -q -m change --allow-empty
+  "$script" HEAD~1 HEAD > /dev/null 2>&1; status=$?
+  if [ "$status" -eq 1 ]; then printf 'ok    %s\n' "$name"; else failed=$((failed + 1)); printf 'FAIL  %s (status %s, wanted 1)\n' "$name" "$status"; fi
+}
+
+
+# The cases the rule is for.
+
+repo; put "$row1/SOURCE-LICENSE.md" changed;                                    check "the note alone is not run"            "$NONE" "$L1"
+repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row2/SOURCE-LICENSE.md" changed; check "two notes alone are not run"     "$NONE" "$L12"
+repo; del "$row1/SOURCE-LICENSE.md";                                            check "the note deleted alone is not run"    "$NONE" "$L1"
+repo; put "$row3/SOURCE-LICENSE.md";                                            check "a new folder with only a note is not run" "$NONE" "$row3 "
+repo; put "$row1/a.l4" changed;                                                 check "a .l4 file runs the folder"           "$L1" "$NONE"
+repo; put "$row1/NOTES.md" changed;                                             check "NOTES.md runs the folder"             "$L1" "$NONE"
+repo; put "$row1/encoding.json" changed;                                        check "encoding.json runs the folder"        "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row1/a.l4" changed;          check "the note and a .l4 run the folder"    "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row1/NOTES.md" changed;      check "the note and NOTES.md run the folder" "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row1/encoding.json" changed; check "the note and encoding.json run the folder" "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md" changed; put "$row2/c.l4" changed;          check "one folder note only, the other changed" "$L2" "$L1"
+
+# Changes that are not in an encoding folder are as they were: not listed, not named.
+repo; put "subjects/xx/act/SOURCE-LICENSE.md" changed;                          check "the subject's own note is no encoding" "$NONE" "$NONE"
+repo; put "subjects/xx/act/registers/source-bundle/X.txt" changed;              check "a deposited text is no encoding"       "$NONE" "$NONE"
+repo; put "subjects/xx/act/encodings/loose.l4";                                 check "a .l4 file directly in encodings/ lists encodings/" "subjects/xx/act/encodings " "$NONE"
+repo; put "subjects/xx/act/encodings/SOURCE-LICENSE.md";                        check "a note directly in encodings/ is nothing" "$NONE" "$NONE"
+
+# Ways to slip a change past the rule. Each must still run the folder.
+repo; del "$row1/a.l4"; del "$row1/SOURCE-LICENSE.md"; put "$row1/SOURCE-LICENSE.md" a.l4; check "a .l4 renamed to SOURCE-LICENSE.md" "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md.l4";                                         check "a file called SOURCE-LICENSE.md.l4"   "$L1" "$NONE"
+repo; put "$row1/source-license.md";                                            check "the note in another case"             "$L1" "$NONE"
+repo; put "$row1/SOURCE-LICENSE.md ";                                           check "the note with a space after it"       "$L1" "$NONE"
+repo; put "$row1/sub/SOURCE-LICENSE.md";                                        check "a note one folder deeper"             "$L1" "$NONE"
+repo; put "$row1/sub/m.l4";                                                     check "a .l4 file one folder deeper"         "$L1" "$NONE"
+repo; put "$row3/SOURCE-LICENSE.md/m.l4";                                       check "a folder called SOURCE-LICENSE.md holding a .l4" "$row3 " "$NONE"
+repo; put "$row1/encodings/inner/SOURCE-LICENSE.md";                            check "a note in a second folder called encodings" "$row1 $row1/encodings/inner " "$NONE"
+repo; put "subjects/xx/act/encodings/encodings/SOURCE-LICENSE.md";                  check "a note in a folder called encodings" "subjects/xx/act/encodings/encodings " "$NONE"
+repo; put "$row1/encodings/inner/m.l4";                                         check "a .l4 in a second folder called encodings" "$row1 $row1/encodings/inner " "$NONE"
+repo; del "$row1/b.l4";                                                         check "a deleted .l4 runs the folder"        "$L1" "$NONE"
+repo; put_link "$row1/SOURCE-LICENSE.md" a.l4;                                  check "the note made a link: still only the note" "$NONE" "$L1"
+repo; put "$row1/$(printf 'a\nb.l4')";                                          refuses "a file name with a line break"
+repo; put "$row1/$(printf 'a\tb.l4')";                                          refuses "a file name with a tab"
+
+printf '%s of %s cases passed\n' "$((total - failed))" "$total"
+[ "$failed" -eq 0 ]
