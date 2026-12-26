@@ -9,7 +9,9 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
   grant in [SSO's Terms of Use](https://sso.agc.gov.sg/Terms-of-Use) cl.13,
   subject to the conditions reproduced below. AGC may modify or revoke that
   permission at any time without notice (cl.14).
-- **Retrieved**: PDF created 2026-09-30, downloaded by hand from https://sso.agc.gov.sg/Act/CAA1988 (`source/CAA1988.pdf`; see `source/PROVENANCE.md`).
+- **Retrieved**: from https://sso.agc.gov.sg/Act/CAA1988. This encoding cites the earlier bulk copy,
+  `registers/source-bundle/CAA1988.txt`, committed on 2026-10-03 and retrieved on or before that date; the record holds no more exact date.
+  The folder's `source/` holds a later text, from a PDF created 2026-09-30, downloaded by hand (`source/CAA1988.pdf`; see `source/PROVENANCE.md`); the `legalese-aswathy` encoding cites that one.
 - **Excluded from the grant**: graphics and images on SSO, which may not be
   reproduced without AGC's prior written permission (cl.6).
 
@@ -27,7 +29,14 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 - **No suggestion of endorsement** (cl.13(c)(i)): nothing in this repository
   conveys that AGC or SSO is associated or affiliated with, or endorses, this
   work or its producers.
-- **Extraction window** (cl.13(d)(i)): not engaged. The PDF was downloaded by hand from SSO
+- **Extraction window** (cl.13(d)(i)): undetermined for the text this encoding cites.
+  The earlier bulk copy came in the
+  2026-10-03 batch from the SSO harvest. The record holds no retrieval time,
+  digest or delay for it, and the harvest manifest
+  (`subjects/sg/fetch-manifest.json`) does not say whether the 3 a.m. to 7 a.m.
+  window was observed, whether the override was used, or whether the file was
+  placed by hand. Whether the condition was met is not shown either way.
+  For the PDF in `source/` the condition is not engaged: it was downloaded by hand from SSO
   through an ordinary browser session, not extracted through automated means, so the
   3 a.m. to 7 a.m. condition does not apply to it.
 
