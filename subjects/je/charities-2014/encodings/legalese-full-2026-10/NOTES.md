@@ -1524,6 +1524,39 @@ The deposit, the fleet's `inputs` and `bin` were copied side by side into a fres
 The copy was made after the last module, test and checker had changed, and before `NOTES.md` and `encoding.json` received their final figures, neither of which `check.sh` reads; every other file of the deposit is byte-identical to the copy.
 It ended GREEN in 4 minutes 22 seconds, and its output is identical line for line to the output of section 11.1 from the module table to the last line (only the path on the first two lines differs): 164 modules, 8,141 assertions satisfied, 157 failed (expected 157), 10 refused (expected 10), 10 warnings, `srcrefs` 0 problems, 996 traces guarded and as expected.
 
+### 11.9 Warnings the checker reports, and what was done about them (2026-12-26)
+
+With the `TYPICALLY` clauses removed, `check.sh` run with the `unstable` release of 2026-12-26 printed 348 warnings in this encoding that `encoding.json` did not expect.
+Two kinds, and nothing else: 315 of code `lint/renamed-builtin` and 33 of code `lint/lest-without-deadline`.
+
+**315 of code `lint/renamed-builtin`.**
+`WAIT UNTIL` was renamed `WAITUNTIL`, and the compiler says the old spelling means the same thing.
+The 315 uses are all in the 29 test modules, and each is now spelled `WAITUNTIL` (one commit, nothing else changed on those lines).
+
+**33 of code `lint/lest-without-deadline`.**
+A rule with `MUST` or `MAY` and no `WITHIN` or `BEFORE` waits for its action however long it takes, so its `LEST` can never be reached.
+Each of the 33 was read against the deposited text of the Law, and the result was read again by an independent reader (decided by Claude 2026-12-26, pending review by a person who knows the Law).
+
+- **26 are mended: the unreachable `LEST` is removed.**
+  For each of them the Law states no time for the act, and a `LEST BREACH` or `LEST FULFILLED` after a duty or permission with no time cannot be taken by any trace.
+  Removing it changes no assertion, no check and no exit code of any module; the obligation that an existing trace prints as its residual no longer shows the removed `LEST` clause.
+  The encoding's own pattern for a duty with no time is to write no `WITHIN`, so that the duty stands until it is performed (`writing-l4-rules`, source-patterns entry 5.9), and the tests now show that for each mended rule by a trace that waits until the clock stands at 4000 and prints the duty or permission still standing (`EXPECT: STANDING`).
+  The rules, by file: `g3-art8-register` Art 8(1), Art 8(2), Art 8(3), Art 8(5); `g3-art9-restricted-section` Art 9(7)(a); `g3-art10-public-access` Art 10(1); `g9-sched1-commissioner` Sch 1 para 1(1), Sch 1 para 1(6), Sch 1 para 2(4)(b), Sch 1 para 3(1)(a), Sch 1 para 3(2), Sch 1 para 4(1), Sch 1 para 4(4), Sch 1 para 4(6), Sch 1 para 4(11); `g9-sched2-tribunal` Sch 2 para 1(1), Sch 2 para 1(6), Sch 2 para 1(7), Sch 2 para 1(8), Sch 2 para 2(1)(a), Sch 2 para 2(2), Sch 2 para 3(1), Sch 2 para 3(2), Sch 2 para 4(2), Sch 2 para 4(3), Sch 2 para 4(3)(f).
+  The `BECAUSE` text of each removed `LEST BREACH` was the encoder's gloss of a consequence that the deposited text does not state for that duty.
+- **7 are not plain, so they are declared and not mended: `expected_warnings` in `encoding.json` names them.**
+  Each has words in the Law that arguably bear on when the act is due, and what a Jersey court would make of them is not for the encoding to settle.
+  - Schedule 1 paragraph 1(5) and Schedule 2 paragraph 1(5): "When appointing a person … the Minister must determine the period of the appointment, being not more than 6 years".
+    The act is due at the appointment; whether it still stands after an appointment made without a period, or is then too late, is arguable.
+  - Schedule 1 paragraph 1(7): "all reasonable steps to ensure that at all times the office of the Commissioner is filled".
+    A standard of reasonableness over a continuing state, with no number of days.
+  - Schedule 1 paragraph 4(8) and Schedule 2 paragraph 3(3): "prepare … a report on the activities … in each calendar year".
+    "In each calendar year" can attach to the act, and the next sub-paragraph (4(9), 3(4)) bounds the providing of the report to 4 months after the end of the year.
+    FRAGMENT-G9.md records "calendar year" as the period reported on, not as a time for the act.
+  - The `WHEN NOTHING` branch of Schedule 1 paragraph 4(10) and of Schedule 2 paragraph 3(5): the Minister must lay a copy of the report before the States "as soon as practicable" after receiving it.
+    Fork F9.10 reads "as soon as practicable" as a judgement supplied as an input (reading A, taken), so the Law fixes no last day and in that branch the duty has no deadline; under reading B a day is counted and the `WHEN JUST` branch carries `BEFORE`.
+    Reading A is taken and no Jersey lawyer has ruled on it.
+  The warning in each case is the compiler's accurate statement that, as written, the `LEST` cannot be taken by the passing of time.
+
 ## 12. Independent tests
 
 Three independent test authors, `ind-a`, `ind-b` and `ind-c`, each decided a set of scenarios from the Law alone, before opening any module of the deposit, any fragment, `domain.l4` or the plan, and then wrote them as L4 tests.
