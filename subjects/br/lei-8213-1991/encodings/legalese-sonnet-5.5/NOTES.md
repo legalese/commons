@@ -65,3 +65,4 @@ They have not been reviewed one by one.
 - Some agents kept files of their own outside their deposit (scripts, templates, probes or check outputs), and none of them is in this repository: `pb2` (inputs/_work); `pb3` (a file one level above the run's scratchpad; pb3-fix in the run's scratchpad; pb3-probe in the run's scratchpad; pb3-src in the run's scratchpad).
   The list comes from the agents' sandboxes and from the paths their tool calls name; a path is a mention, not proof that anything was read or written there.
   Where an agent's `NOTES-<agent>.md` or `PROGRESS-<agent>.md` mentions such a file, the path is the run's own and does not exist here.
+

@@ -314,3 +314,4 @@ the rules agree.
 
 The constants were **not** replaced by the calls. They stay as the expected side, exactly as the
 original author's `מה נותר לחיווט` contract promised, so the printed evidence survives the wiring.
+

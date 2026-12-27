@@ -347,3 +347,4 @@ layer's answer equals the baseline export's on the same facts. A script (`check_
 folder) listed every export's parameters and confirmed: `my role` first everywhere in the layer (but see decision 10); each situation parameter identical
 in name, type and `@desc`, and second, wherever taken; every other shared parameter identical too; no DEONTIC or EVENT
 input.
+

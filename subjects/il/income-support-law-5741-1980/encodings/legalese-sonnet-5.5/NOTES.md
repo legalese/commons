@@ -999,3 +999,4 @@ Which of (i) and (i') is right is open (AMBIG, F21), and no lawyer has decided i
 **What stays open.**
 F20 (which day's basic amount) and F21 (whether the compensation sentence survives) are open for a lawyer.
 This encoding follows the text as amended; it does not say what applies to a death before the amendment's commencement.
+

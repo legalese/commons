@@ -132,3 +132,4 @@ The 2026 law that Sefer HaChukim 3513 prints and Sefer HaChukim 3525 amends was 
 The National Insurance Law's consolidation was not re-fetched; what is known of its revision is in `SOURCES.json`.
 Amendment 67's date of effect is a computation (fork D1), not a printed date.
 Whether any of the three defects has any effect on anyone was not examined.
+

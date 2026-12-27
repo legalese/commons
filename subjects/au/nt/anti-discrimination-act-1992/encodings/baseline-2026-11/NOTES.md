@@ -245,3 +245,4 @@ An independent verification found six minor issues; all were fixed:
   reckoning periods (F1); deposit the pre-27 July 2026 Part 6 if pending complaints matter.
 - Encode s 31(3), and a respondent's seat if wanted.
 - A lawyer's view on findings 1, 3, 5, 6, 8 and forks F2-F5, F10-F16; an independent test pass and a human gate.
+

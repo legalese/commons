@@ -105,3 +105,4 @@ everything else in the machinery. s 93(3) and (3B) are summarised in a comment, 
 - s 93(3) and (3B), s 97 (High Court bail), s 102 and s 103 (revocation and absconding) are not encoded.
 - No case law was read, in particular on the reasonableness of detention under s 68(1) or on inferences under s 261.
 - Nothing here has had an independent test pass or a domain expert's reading.
+

@@ -70,3 +70,4 @@ lender calling itself "Bank X" contravenes it whatever language it uses. Asserte
   case law, including on implied exceptions.
 - The deposit-insurance coverage limits are in the Deposit Insurance Act, not
   encoded.
+

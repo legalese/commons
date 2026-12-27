@@ -254,3 +254,4 @@ JUST FALSE ("out of time", "too late", "late") outside them under ruling (a).
 - The CPI numbers for each year (Schedule 4 s 4.4), and the regulator's notice of the indexed amounts (s 4.6), to check
   the penalty question against.
 - A lawyer's view on forks F3, F6, F7, F10, F12, F13 and F16 and findings 3-7; an independent test pass and a human gate.
+

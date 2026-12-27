@@ -300,3 +300,4 @@ Run on the final modules; the copies were deleted and the deposited modules are 
 - Check which Abschnitt SAZV § 19 governs, and whether the retroactive effect of Art. 5 No. 4 (finding 2) raises a question of its own.
 - Run the independent test pass (`encoding-a-subject` step 8): the tests here were written by the encoder.
 - Have a domain expert read the encoding against the German text (the pipeline's HG1).
+

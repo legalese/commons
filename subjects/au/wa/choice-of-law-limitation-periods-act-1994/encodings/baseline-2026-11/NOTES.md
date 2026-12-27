@@ -186,3 +186,4 @@ gives the court can help (see s 6)".
 - The proclamation(s) under s 2 and s 3(2), to settle whether the Act applies in relation to New Zealand (finding 2).
 - The Interpretation Act 1984 (WA) for "State" and "Territory", not deposited.
 - A lawyer's view on forks F2, F3, F7 and F8, and on finding 4; an independent test pass and a human gate.
+

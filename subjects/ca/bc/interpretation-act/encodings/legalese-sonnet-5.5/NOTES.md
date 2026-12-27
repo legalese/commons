@@ -1693,3 +1693,4 @@ Separately, the encoder added `bc-tests-alt-readings-2-expected-fail.l4`, five r
 Its tool calls show no read of any of them.
 
 **Check.** `check.sh` with `tests-independent.l4` in the folder, run with `L4_TARGET=unstable` (so not compared with a main build) and the pinned binary `l4-unstable-0528`: 26 modules, 1971 satisfied, 21 failed (the expected 21), 0 refused, run on 2026-10-29.
+

@@ -67,3 +67,4 @@ The facts it asks for are ones that person can state, or that come out in eviden
 ## Open questions for an Australian lawyer
 
 - **F1:** confirm that item 6 of Act No. 191, 2012, Schedule 1 inserted s 11A (and s 11B).
+

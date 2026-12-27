@@ -949,3 +949,4 @@ Each is a place where the text did not settle the matter and the encoder took a 
 | `SOURCE-LICENSE.md` | the terms of the sources, as in the subject folder |
 | `../../registers/source-bundle/` | the 32 sections and the Stand file, with `.meta.json` |
 
+

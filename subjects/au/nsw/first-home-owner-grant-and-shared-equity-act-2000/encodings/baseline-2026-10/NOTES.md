@@ -177,3 +177,4 @@ Cross-folder IMPORT does not work, so these are links only.
   - s 15 as a condition of payment (finding 19).
 - Encode, if historical claims matter: Schedule 1's transitional caps and the pre-October 2012 Part 2, s 43A, ss 6A-6D and 13(6), the objection and review deadlines (Part 2B), and the s 46 charge on the home.
 - Run an independent test pass.
+

@@ -337,3 +337,4 @@ In Compilation No. 62, s 16 "eligible pensioner" (c) reads "other than Part 2.11
 only Parts 2.11, 2.12 and 2.15. The `Payments in the year of income` record cannot
 mark a Part 3.15A payment. Such a payment in 2023-24 would count, wrongly, as making
 the person an eligible pensioner. That case is not modelled.
+

@@ -143,3 +143,4 @@ Every helper over an enumeration (`my class is an out-patient class`, `my class 
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `hsa-cases-charges.l4` 69 of 69, `hsa-qa-cases.l4` 274 of 274: **343 of 343 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

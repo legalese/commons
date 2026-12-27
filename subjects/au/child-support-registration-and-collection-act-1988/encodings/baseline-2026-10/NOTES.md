@@ -145,3 +145,4 @@ liabilities (ss 20-22) and lump sums and carer debts (ss 69A, 69B) are uncommon 
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `csrc-cases-collection.l4` 70 of 70: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

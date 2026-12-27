@@ -278,3 +278,4 @@ of VS Code extension 1.6.98 with `JL4_LIBRARY_PATH` unset. They are:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sea-cases-schooling.l4` 70 of 70, `sea-qa-cases.l4` 422 of 422: **492 of 492 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -47,3 +47,4 @@ The encoding is written from the seat of **the eligible pensioner, or the widow*
 ## Open questions for an Australian lawyer
 
 - **F3:** is the widow's share computed before or after the s 4(2) offset?
+

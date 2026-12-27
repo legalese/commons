@@ -146,3 +146,4 @@ Nothing. The Administrative Review Tribunal Rules (the s 18 period, fees, the s 
 - **The transitional Acts** (the Administrative Review Tribunal (Consequential and Transitional Provisions No. 1 and No. 2) Acts 2024, deposited beside this subject) for matters begun in the Administrative Appeals Tribunal.
 - **Case law.** No case was read. "Interests are affected", "question of law" and "reasonable in all the circumstances" are worked out by the courts; this encoding takes the text.
 - An independent test pass and a human review.
+

@@ -1693,3 +1693,4 @@ The rows for Acts 55 of 2004, 21 of 2005, 15 of 2010, 38 of 2022 and 4 of 2008, 
 Totals, amending Acts, Orders and notifications: 22 rows; encoded 22.
 
 No row, in the Act or among the instruments, is `deferred`.
+

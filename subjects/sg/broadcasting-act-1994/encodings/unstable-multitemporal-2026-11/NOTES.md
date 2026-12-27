@@ -363,3 +363,4 @@ Proposed, not landed: nothing below has happened, and the list says what in this
 | `findings/compare-builds.sh`, `findings/shelf-vs-dev.out` | every reproducer on the shelf build and on the dev build, and whether they print the same |
 | `check.sh`, `fetch-main-l4.sh`, `srcrefs.py` | copied from the `encoding-a-subject` skill |
 | `encoding.json`, `SOURCE-LICENSE.md`, `PROGRESS.md` | descriptor, licence note, progress |
+

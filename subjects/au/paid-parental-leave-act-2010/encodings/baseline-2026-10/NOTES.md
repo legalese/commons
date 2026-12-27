@@ -147,3 +147,4 @@ The CPI numbers in the cases are illustrative, not the published series, and the
 - **Coverage.** Adoption, exceptional circumstances and special claims, stillbirth, multiple births, instalment periods and paydays, funding amounts, employer notices and records (ss 81, 82, 102–105), arrears, review and debts.
 - **Open reading.** Whether a day paid to both parents counts once or twice toward the child's 130 is left to the input. A departmental guide or decision would settle it.
 - **Review.** An independent test pass and a human gate. No ART decision or Services Australia guidance was consulted.
+

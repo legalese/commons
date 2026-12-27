@@ -1078,3 +1078,4 @@ Of Axiom's 38 expected outputs, 31 match through our encoding, 2 diverge, and 5 
 - From the coverage map I also printed its top-level key names, the NII instrument's key names, `id` and `official_name`, and one `not_encoded` value that names s 337(a)(2) beside s 342(a).
 - In this repository: the headings (not bodies) of IL-04's `NOTES.md`, including the sub-headings of its "Comparison with Axiom's RuleSpec" section; its "Repair 2026-10-07" section, which I was allowed, refers by label to that comparison's items R1, R2, D11 and N3.
 - Not opened: Axiom's README, AGENTS.md, any other `docs/` file, any `composed/`, Income Tax Ordinance, s 1, s 334, s 337, Schedule J or ss 65-68 file, and anything under `l4-ide/specs/research/AXIOM-*`. No grep printed lines of any other Axiom file.
+

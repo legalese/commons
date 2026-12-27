@@ -832,3 +832,4 @@ Two read-throughs and a third fixing round were needed besides, because new code
 
 - s 215(3) (minor): the fork and the unit's notes say the s 215(4) steps "have their clocks in this module", but the s 215(3) chain does not call them and their gate needs a s 215(1) notice. So in this layer the s 215(3) acquisition has no clock of its own and is not chained into s 215(4). Decided by Claude 2026-11-27, assumed, not ruled.
 - s 78C(3)(c) (nit): the statement and the copy of the resolution are no longer lodged "together" in one act, since the act is the statement alone and the copy is the s 186 rule's; the fork does not say that the "together with" is no longer checked.
+

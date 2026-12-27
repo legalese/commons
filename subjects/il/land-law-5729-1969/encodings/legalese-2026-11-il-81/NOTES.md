@@ -366,3 +366,4 @@ A sweep of the whole subject folder for absolute paths on 2026-11-11 printed no 
 - The pages the row does not read are not read: the Courts Law's and the Evidence Ordinance's own sections 19 and 20, the instrument of siman 46, and the Bezeq Law's and the Communications Law's sections; the row types the six numbers the clause names NotChecked.
 - No day of effect is typed for any provision or instrument except the one section 102 of SH 1807 prints.
 - Open for a domain expert: what the references are read to mean in practice, and whether any later text changes what the cited words name; this row does not say.
+

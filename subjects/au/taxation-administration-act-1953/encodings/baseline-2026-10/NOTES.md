@@ -183,3 +183,4 @@ The Act runs to four volumes, about 2 million characters. This baseline keeps to
 - **Inputs from outside the Act.** Supply the indexed penalty unit and the published base interest rate, with sources.
 - **Earlier and later law.** d012 (2012) and c020 (2018) need the compilations then in force. d072 (2051) and d091 (2076) are read on the 2026 text.
 - **Wider sources.** No ATO ruling, guidance or case law was read.
+

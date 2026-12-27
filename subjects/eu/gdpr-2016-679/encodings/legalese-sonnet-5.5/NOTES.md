@@ -600,3 +600,4 @@ For a lawyer.
 
 `fetch-main-l4.sh` and `srcrefs.py` were given and are unchanged. `check.sh` was given; the closing pass added one line to its expected-failed table (4 for `tests-independent-open.l4`).
 `NEEDS-CORE.md` is not written: P1 is the keel, so no type is missing from it; K2 and later parts record their own needs.
+

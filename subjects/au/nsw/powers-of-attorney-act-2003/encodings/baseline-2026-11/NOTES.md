@@ -250,3 +250,4 @@ invalid` (s 36(3)(b)), `Can the tribunal remove the attorney or change the power
 
 Based on content from the New South Wales Legislation website (CC BY 4.0), as collected by the Open Australian Legal
 Corpus; see SOURCE-LICENSE.md.
+

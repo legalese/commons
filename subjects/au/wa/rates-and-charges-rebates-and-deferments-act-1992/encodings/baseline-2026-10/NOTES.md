@@ -214,3 +214,4 @@ input.
   evaluate with an input missing. Lowering the count would mean restating the baseline's records, which the layer does
   not do. The fix belongs in the engine (for example: when the combinations exceed the cap, evaluate one completion with
   a trace and settle the question when the trace reads no open input).
+

@@ -46,3 +46,4 @@ The encoding is written from the seat of **the transferred officer, or the widow
 ## Open questions for an Australian lawyer
 
 - **F3:** is the widow's allowance computed on her husband's pension rate, or on her own widow's pension?
+

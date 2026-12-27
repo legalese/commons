@@ -119,3 +119,4 @@ This row follows the corpus convention in `docs/ENCODING-GUIDE.md` section 5, "R
 - The Parts listed as out, especially Part III (dependants' claims for a death), Part XII (public authorities), Part IV (contribution), Part IIB (intoxication) and Part VBAA (prisoners).
 - The transitionals now assumed, if older claims matter.
 - A respondent or defendant seat for the Division 4 duties, drawing on the same rules.
+

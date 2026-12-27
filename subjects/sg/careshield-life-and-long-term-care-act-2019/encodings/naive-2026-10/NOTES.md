@@ -186,3 +186,4 @@ Needed for a full answer: MOH's disability assessment guidelines or the conditio
 under s 17(1), for how an assessor scores an activity done "sometimes" (none retrieved); and any decision or appeal
 practice on the Administrator's reading of "unable to perform". A search of the Act for "appeal" finds it only in
 the premium-recovery provisions, not against refusal of a claim; nothing on reconsideration was found in the deposit.
+

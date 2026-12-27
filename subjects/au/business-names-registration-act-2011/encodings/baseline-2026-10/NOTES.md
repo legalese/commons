@@ -229,3 +229,4 @@ Around that question, the encoding covers what an ordinary owner then meets:
   50-51) and review (Part 7), if the seat needs them.
 - Part 10, for partnerships, associations, trusts with several trustees and joint
   ventures: who carries the duties.
+

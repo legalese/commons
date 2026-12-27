@@ -47,3 +47,4 @@ The encoding is written from the seat of **the former member or office-holder, o
 ## Open questions for an Australian lawyer
 
 - None of substance. The Act is historical.
+

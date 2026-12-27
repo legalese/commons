@@ -112,3 +112,4 @@ inference) needs no consent. The Act does not apply to contempt committed before
   retrieved.
 - Whether the 2025 abuse limbs apply to proceedings begun before 28 January 2025 is
   not settled by the text.
+

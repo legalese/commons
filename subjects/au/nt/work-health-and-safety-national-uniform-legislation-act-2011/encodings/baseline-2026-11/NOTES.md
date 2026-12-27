@@ -293,3 +293,4 @@ Each line: the provision, the function, the answer taken, the other reading.
 - The claims an injured worker actually brings (workers' compensation under the Return to Work Act 1986, negligence
   under the common law and the Personal Injuries (Liabilities and Damages) Act 2003) are in other Acts and are not here.
 - Wider sources: no NT WorkSafe guidance or court decision was read.
+

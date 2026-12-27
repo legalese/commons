@@ -79,3 +79,4 @@ retrieved, so only the ceiling is encoded. Asserted.
 - Licence eligibility (s 32) is encoded as eligibility only. The grant stays at the
   Authority's discretion (ss 31(3), 32(2), (3)).
 - No case law was searched.
+

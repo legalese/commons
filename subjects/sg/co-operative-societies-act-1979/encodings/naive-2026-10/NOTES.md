@@ -76,3 +76,4 @@ Asserted.
 - The credit-society common bond (s 39(4)-(6)), by-law expulsion procedures (s 49(2))
   and the early bonus payouts of s 73(7), (7A) are not encoded.
 - No case law was searched.
+

@@ -430,3 +430,4 @@ Departed from:
 - **The State Administrative Tribunal Rules 2004,** which carry the s 92 extension power, are not deposited. The SAT extension answer is "you may ask", not "it will be granted".
 - **The procedure for an objection** under LG Act Part 9 and s 9.6 (s 22(3)), the Sentencing Act orders behind ss 8-10, and Criminal Code s 731 are cited, not encoded.
 - **Deployment** as one deployment for the three seats (D3) is done by a person with Legalese Cloud access.
+

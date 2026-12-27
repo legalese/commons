@@ -47,3 +47,4 @@ The encoding is written from the seat of **the person using the word "Anzac"**. 
 ## Open questions for an Australian lawyer
 
 - **F3:** what penalty do the current Protection of Word "Anzac" Regulations set?
+

@@ -273,3 +273,4 @@ deposit give `NOTHING`.
 - The employer's seat over the same core; the designers', manufacturers' and suppliers' duties; Part 3.5 rr 100-123 for
   specific plant; Part 4.4 Divisions 5-8 in full; the principal contractor's plan (rr 333-337).
 - A lawyer's view on findings 2, 3, 6 and 7 and on F2, F3, F4, F6 and F8; an independent test pass and a human gate.
+

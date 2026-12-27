@@ -257,3 +257,4 @@ no)", with the judge's power under s 27(6) to extend the 6 months, even after it
 - The amount prescribed for s 20A(1) of the Public Trustee Act 1930 (s 54(10)); the current law on distress for rent
   (finding 6).
 - A lawyer's view on forks F1, F4 to F6, F9, F10, F13 and F14; an independent test pass and a human gate.
+

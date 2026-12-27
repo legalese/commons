@@ -206,3 +206,4 @@ Not changed:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ja-cases-juror.l4` 70 of 70, `ja-qa-cases.l4` 200 of 200: **270 of 270 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

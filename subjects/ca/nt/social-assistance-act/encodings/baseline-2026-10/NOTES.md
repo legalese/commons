@@ -114,3 +114,4 @@ The right of appeal (Act s 8) is a permission. Because a permission cannot be br
 Cross-encoding links:
 - The NWT Income Tax Act encoding at `../../../income-tax-act/encodings/baseline-2026-10/`. The NWT Child Benefit and the Cost of Living Offset it computes are excluded from IA income (s 22(6)(a), (g)).
 - The federal Income Tax Act encoding (`subjects/ca/income-tax-act/`). Line 23600 and the Canada Child Benefit come from it.
+

@@ -106,3 +106,4 @@ The rulings of 2026-11-04 and 2026-11-05 recorded in `docs/ENCODING-GUIDE.md` §
 - A second seat for the business, if wanted, beside this module.
 - An independent test pass, and human review of the fork register.
 - Links to the State and Territory engineered stone bans, which cover most stone workers, and to the compensation Acts a silica disease claim is brought under.
+

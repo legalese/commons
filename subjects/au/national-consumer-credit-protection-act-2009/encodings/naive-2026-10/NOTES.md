@@ -143,3 +143,4 @@ the title is a question for the Transfer of Land Act 1893 (WA), not this Act. As
   discretionary.
 - The facts at assessment and at entry are taken to be the same (s 131 versus s 133).
 - No decided cases were searched.
+

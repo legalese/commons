@@ -104,3 +104,4 @@ in a factory or workshop or of a gazetted class (s 14). Asserted.
 - Whether a person may decline to deal with an officer who will not produce the s 7(2)
   letter of appointment is not said by the Act and is not encoded.
 - No case law was searched.
+

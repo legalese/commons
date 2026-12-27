@@ -120,3 +120,4 @@ international organisations (s 136(3), (4)) and pre-2021 commissions (s 135) are
 - Employment Act 1968 s 2(1), for "contract of service".
 - Case law on "in the course of" a contract of service, and on the employee/contractor line.
 - Nothing on subsistence (qualified persons, connecting factors) is encoded, so the encoding assumes copyright subsists.
+

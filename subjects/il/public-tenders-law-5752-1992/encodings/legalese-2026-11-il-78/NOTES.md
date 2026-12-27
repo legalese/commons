@@ -283,3 +283,4 @@ The pages of KT 7027, KT 7543 and KT 10771 were viewed as page images and are no
 KT 5653 has no text layer, so its words were compared with the images by eye only.
 Every statement about the consolidations rests on the deposited lines and is CONSOLIDATION-ONLY.
 The row states what the pages print; it does not state what any provision should read, whether any provision can be applied, or what a court would do.
+

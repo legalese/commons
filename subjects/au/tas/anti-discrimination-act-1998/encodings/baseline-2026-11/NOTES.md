@@ -239,3 +239,4 @@ grant or exception is limited by its own wording and the case falls outside it (
 - A respondent's seat (employers, service providers, clubs, schools), drawing on the same rules.
 - The Tasmanian Civil and Administrative Tribunal Act 2020, which now governs the Tribunal's procedure, withdrawals
   (s 98A(4)) and costs (ss 68(4)(c), 96).
+

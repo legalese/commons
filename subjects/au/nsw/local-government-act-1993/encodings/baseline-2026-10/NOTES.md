@@ -128,3 +128,4 @@ Cross-folder IMPORT does not work on the stable `l4`, so these links are recorde
 - Settle the readings in findings 3 to 7 against Office of Local Government guidance and council practice, especially the uncapped half of other rates and charges (finding 3) and the mid-year proportion (finding 4).
 - Encode the Commonwealth pensioner concession card (SSA Part 2A.1 and its VEA counterpart), MRCA s 234 and the SRDP, so that the cl 134 facts can be worked out rather than asked.
 - An independent test pass, and the human gates.
+

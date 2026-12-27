@@ -204,3 +204,4 @@ An independent verifier raised six issues. Each was checked against the deposite
 - The 2027 determinations when made (from 1 July 2027), and the earlier ones for earlier years.
 - Encode the out-of-scope parts a home owner may meet: the s 47 deferral without application; the revocation process (ss 50, 53-54, 55(3)-(4), 56, 58); s 46(6); a units plan registered mid-year (s 29(2)); a special disability trust as owner (ss 46(2)(b), 64(5)); and the Land Tax Act's corporation and trustee rules (ss 16, 27(5)), which a family trust owner would need.
 - The JACS copyright policy, which could not be read on 2026-10-20 (see `SOURCE-LICENSE.md`).
+

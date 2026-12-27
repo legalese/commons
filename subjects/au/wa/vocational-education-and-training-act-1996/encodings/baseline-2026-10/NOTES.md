@@ -172,3 +172,4 @@ Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` uns
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `vet-cases-training.l4` 69 of 69, `vet-qa-cases.l4` 310 of 310: **379 of 379 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

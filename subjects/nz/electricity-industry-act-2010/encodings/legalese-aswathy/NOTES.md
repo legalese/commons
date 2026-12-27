@@ -63,3 +63,4 @@ The independent pass (`INDEPENDENT-TEST-REPORT.md`) found 2 disagreements on s 1
 ## Open questions for a New Zealand lawyer
 
 1. F1: does "at least 6 months' notice" in s 107 count from the day of the notice or the day after?
+

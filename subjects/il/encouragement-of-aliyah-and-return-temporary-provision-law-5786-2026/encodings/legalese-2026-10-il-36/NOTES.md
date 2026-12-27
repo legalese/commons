@@ -228,3 +228,4 @@ What the capstone (row IL-07) holds, against what this encoding takes:
 HG1 (a domain expert reading the modules against the source) has not been sought.
 No independent test pass has been run; an independent tester is to write answers from the Hebrew without opening this encoding, and each disagreement is to be classified against the forks above.
 Nothing from the Axiom Foundation or any RuleSpec repository was read.
+

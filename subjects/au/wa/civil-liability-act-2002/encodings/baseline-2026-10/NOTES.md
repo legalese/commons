@@ -270,3 +270,4 @@ Added 6 November 2026, following the Graffiti Vandalism Act encoding's design (D
   - In practice the questions drop once the person answers `My claim` and the recreational facts, which the first questions ask anyway. s 5I is the exception: it only drops once the warning is answered too.
   - The fix belongs in the engine. One way: when the combinations are over the cap, evaluate one completion with a trace. If the trace reads only answered inputs (the role, and the situation), the answer holds for every completion. That is exact, and it is the promise this layer makes.
 - No file was changed for this finding.
+

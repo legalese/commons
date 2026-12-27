@@ -220,3 +220,4 @@ stable l4 1.6.98 runs every file cleanly, and the layer is unchanged by them.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `mce-cases-employee.l4` 43 of 43, `mce-qa-cases.l4` 184 of 184: **227 of 227 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

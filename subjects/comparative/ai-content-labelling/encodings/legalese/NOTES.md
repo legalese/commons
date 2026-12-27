@@ -209,3 +209,4 @@ The one failure is expected: `tests-independent.l4`, scenario P-19, fork F16.
 
 - One expected value in `tests-wa.l4` flipped (applying a filter, "not required" to "required"): `check.sh` reported 1 failed and went red.
 - One `#ASSERT REFUSED` over an expression that produces a value, and one `#ASSERT` over an expression that refuses, appended to `tests-wa.l4`: this row's `check.sh` reported `failed 1, refused 1` and went red; the skill's original `check.sh`, on the same files, reported `failed 0` for that module. It went red only because the first failure also raises an error. A refused assertion alone raises neither an error nor a counted failure, so by the original script's own exit test (zero errors and zero failed) it would pass; that is read from the script, not run separately.
+

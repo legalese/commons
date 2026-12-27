@@ -226,3 +226,4 @@ No domain expert has read any of this.
   SH 2405 (5 August 2013) p. 161, s 43(18)(ב), deleted "לפי סעיף 72ח" from the definition of "גרעון" in s 95(ג) and left it in s 95(א) (READ); the consolidation still prints it in s 95(ג) (deposit line 1628), which is an error of the consolidation and not of the Law.
   Effect found: none, because the sales-tax declaration can no longer be breached and the first limb of the offence in s 98(א) still covers the duties that remain.
   The current text of the four sections is CONSOLIDATION-ONLY.
+

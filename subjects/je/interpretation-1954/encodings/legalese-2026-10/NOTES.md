@@ -625,3 +625,4 @@ Its answers are one reader's; the triage above followed the convention of sectio
 - **What the checks do not show.**
   A green `check.sh` shows that the figures in section 9 are what `l4` printed for the modules as deposited, that every quotation is verbatim and every locator resolves, and that no module has a warning.
   It does not show that any reading is right, that an `@ref` names the paragraph it quotes (F2), or that the coverage table's module and rule names are current after a later edit (the table is a record).
+

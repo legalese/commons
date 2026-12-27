@@ -167,3 +167,4 @@ Mutation control: five deliberate faults in a scratch copy (section 7 given a su
 - The order of the words within each `img:` line and every numeral were checked by eye against the crop, not by a tool.
 - The percentage in the consolidation's section 7 line differs from the percentage on the page of Amendment 19, item 1; the row records only the shape of section 7 and does not read why.
 - Open for a domain expert: whether any instrument after SH 106 touched section 14; what the sentence added to sections 29A(a) and 29C does in the Law; what section 13B(1) says today.
+

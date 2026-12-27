@@ -94,3 +94,4 @@ The 2026-10-18 defaults:
 - **The Customs Tariff Regulations** listing the preference countries (s 12).
 - **The indexed alcohol, tobacco and fuel rates** (ss 19–19AD), which a traveller over the duty-free allowance meets.
 - **Customs rulings and case law** on classification were not read.
+

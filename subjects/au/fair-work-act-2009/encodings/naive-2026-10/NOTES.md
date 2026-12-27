@@ -226,3 +226,4 @@ The shortfall itself depends on the award's overtime rate, which is an input. As
 - Ask the scenario authors to correct c063 (s 72) and c061 (s 83 → s 84), and to treat the
   resignation notice questions (c056, c072, d042) as matters of contract or award.
 - No case law, FWC decision or Fair Work Ombudsman guidance was retrieved.
+

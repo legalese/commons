@@ -297,3 +297,4 @@ each of the baseline's questions, a case that the layer's answer equals the base
 script (`check_params.py`, in the session's scratch folder) listed every export's parameters and confirmed: `my role`
 first everywhere; each situation parameter identical in name, type and `@desc`, and second, wherever taken; every other
 shared parameter identical too; no DEONTIC or EVENT input.
+

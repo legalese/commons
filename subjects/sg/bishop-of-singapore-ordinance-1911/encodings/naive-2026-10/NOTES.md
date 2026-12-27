@@ -93,3 +93,4 @@ those claiming by, from or under them". Asserted.
   Corporation's identity under s 2(1) is unknown here.
 - The evidential effect of s 4(2) ("sufficient evidence") against contrary proof is
   not modelled.
+

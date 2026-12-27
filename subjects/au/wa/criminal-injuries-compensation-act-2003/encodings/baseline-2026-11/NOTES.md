@@ -118,3 +118,4 @@ Nothing. No ledger entry named this Act, and no scenario life cites it.
 - **The Interpretation Act 1984** rules on reckoning time and its definition of de facto partner.
 - **Case law** on "related" offences (s 33), "relationship or connection" (s 36), what a victim "ought reasonably to have done" (s 38), and on the assessment of compensation. None was read.
 - An independent test pass and a human review.
+

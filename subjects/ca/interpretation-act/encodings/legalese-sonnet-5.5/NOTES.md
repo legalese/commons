@@ -1477,3 +1477,4 @@ The reviewer of this row records that it saw one helper script, which shows how 
 The reconciliations above were decided by the lead from the text of the Act, not from those labels.
 
 **Check.** `check.sh` with `tests-independent.l4` in the folder: 25 modules, 1923 satisfied, 10 failed (the expected ten in `ca-tests-red.l4`), 0 refused, run on 2026-10-29.
+

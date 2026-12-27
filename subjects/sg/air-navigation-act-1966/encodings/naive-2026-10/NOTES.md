@@ -105,3 +105,4 @@ not retrieved. Asserted.
 - s 39(5) (10 years for reckless endangerment involving an unmanned aircraft) and
   the general offences in ss 37, 39 and 40 are not encoded.
 - No case law or CAAS guidance was searched.
+

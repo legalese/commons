@@ -187,3 +187,4 @@ Each line: the provision, the function, the answer taken, the other reading.
 - Check the text against the authorised PDF of reprint REPF002 and the register's version history (finding 7).
 - The Interpretation Act (NT) rule for reckoning periods (F1), and the meaning of "de facto partner" and "child".
 - A lawyer's view on findings 2, 3, 5 and 9 and forks F2-F4, F6-F9, F12; an independent test pass and a human gate.
+

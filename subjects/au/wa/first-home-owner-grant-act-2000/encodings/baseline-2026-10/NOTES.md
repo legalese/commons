@@ -196,3 +196,4 @@ Added 6 November 2026, following the Graffiti Vandalism Act encoding's design (D
   - The layer is right: both read the situation straight after `my role`, and the cases show it.
   - The cause is the engine's cap of 1 024 combinations of open yes/no and choice inputs (`PROBE_CAP` in `interact-engine.ts`). `Transaction` alone has 720 combinations (5 kinds, 2 sides of the 26th parallel, 9 classes, 3 yes/no items), so with `paid before completion` it is 1 440. `Applicant` has 16 yes/no items of its own and more in its history. The fix belongs in the engine (evaluate one completion with a trace, and settle when only answered inputs were read). Nothing in the layer changed for this.
 - **One @desc per input.** `me`, `the application` and `the transaction` had the same type everywhere but several @desc texts, so the form would show whichever came first. Each now has one @desc in every question.
+

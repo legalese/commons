@@ -477,3 +477,4 @@ What changed, in the order the lead set:
      T30, BT16, BT17: a sale before 1 January 2012 (A6).
    - Thin coverage the tester lists, taken as true: the day-count apportionments rest on one pairing of end days (the fork now covers three); the kibbutz tax is tested with a fixture scale; ss 8(c)(d), 48A(e) and 91(d) have no entry point; s 120B(a), (b) and (e) belong to IL-03; the surtax of s 121B is out.
    - Unfinished, as before: ITO s 8(c)(d) (death or winding-up before the period ends) and RE Tax Law s 48A(e) (spreading of land betterment).
+

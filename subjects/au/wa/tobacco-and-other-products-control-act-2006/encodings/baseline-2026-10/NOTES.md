@@ -259,3 +259,4 @@ warnings, and `l4 check topca-qa.l4` succeeds.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `topca-cases-minor.l4` 44 of 44, `topca-qa-cases.l4` 151 of 151: **195 of 195 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

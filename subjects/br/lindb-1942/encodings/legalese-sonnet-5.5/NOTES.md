@@ -330,3 +330,4 @@ Not claimed: that the 513 passing assertions test the statute. They test that th
 - Source: Planalto's compiled text of 2026-10-21, as a converter rendering; see `SOURCE-LICENSE.md` and `../../SOURCE-LICENSE.md`. `text_sha256` of the rendering: `817da9966e25ae0a485ad241a045e3f2b26b042b5c0f24521eb0ca39aebdbeb0` (from the `.meta.json` in the inputs; I did not recompute it).
 - Tools: `srcrefs.py` and `quote-lines.py` are in this directory.
 - Independence: I did not read `commons`, `commonswt`, `canon`, any other `interp-wave` run, or anything under `~/.claude/` except the two named skills.
+

@@ -211,3 +211,4 @@ and 0 warnings in all four files (`esl-levy.l4`; `esl-cases-levy.l4`, 39 satisfi
 shorten to the same first 60 characters. A script listed every `@export` with its inputs and checked `my role` first everywhere,
 the six situation inputs identical wherever they occur, each role branch reading its situation first, and no DEONTIC
 or EVENT input. Negative control: a case reading an ASSUMEd input fails.
+

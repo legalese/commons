@@ -368,3 +368,4 @@ require of the directors? Facts assumed for the cases: Haziq is the sole directo
    - any Ministerial declaration under s 79(2), or a s 76B(3) notification changing the 20%;
    - case law on directors' duties, which s 157(4) preserves, on "significant influence or control" (para 1(c)), and on
      whether s 76F(3) permits both penalties together.
+

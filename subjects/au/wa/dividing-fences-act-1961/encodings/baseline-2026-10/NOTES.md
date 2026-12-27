@@ -270,3 +270,4 @@ The parameter script (`check_params.py`, session scratchpad) checked all 27 ques
 - every shared parameter is identical in type and `@desc`;
 - each situation comes straight after the role;
 - no question takes a DEONTIC or EVENT input.
+

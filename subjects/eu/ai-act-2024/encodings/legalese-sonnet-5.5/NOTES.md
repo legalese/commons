@@ -360,3 +360,4 @@ The readers' GAP lists are in their triage files (`notes/independent/g1-triage.m
 ## Source not official
 
 The quoted text is a Publications Office consolidated version of the Regulation rendered to plain text by a script. It is not the Official Journal text, it has no legal effect, and nothing in this folder claims to be verified against the official text. See `SOURCE-LICENSE.md`.
+

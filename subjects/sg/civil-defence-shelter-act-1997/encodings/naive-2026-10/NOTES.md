@@ -94,3 +94,4 @@ affixing to the building 24 hours (s 19(3)). Asserted.
 - No s 27 exemption orders, compoundable-offence lists or cases were searched.
 - s 19(3)(d) newspaper service ("by noon on the day following") is not modelled.
 - "Every day or part of a day" is counted as whole days.
+

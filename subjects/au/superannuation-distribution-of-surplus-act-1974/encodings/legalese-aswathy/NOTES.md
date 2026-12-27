@@ -46,3 +46,4 @@ The encoding is written from the seat of **the contributor or pensioner** of the
 ## Open questions for an Australian lawyer
 
 - **F1:** whether an event on 1 July 1962 falls "after the commencement" of the period.
+

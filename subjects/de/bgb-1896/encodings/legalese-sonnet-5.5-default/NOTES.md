@@ -939,3 +939,4 @@ The copied modules are not edited; if one needs a fix it is fixed in the limitat
 | `registers/fork-register.json` | the fork register of section 5 |
 | `SOURCE-LICENSE.md` | the terms of the sources this row added |
 | `../../registers/source-bundle/` | the four sections this row added (`bgb-247`, `bgb-286`, `bgb-287`, `bgb-288`, each with a `.meta.json`), beside the limitation row's files |
+

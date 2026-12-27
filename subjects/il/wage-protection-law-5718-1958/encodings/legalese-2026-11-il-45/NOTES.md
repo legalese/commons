@@ -189,3 +189,4 @@ Mutation control: four deliberate faults in a scratch copy (a control's target c
 - The three page images whose text layer is out of order (SH 2208, SH 2326, SH 2708) were compared with the consolidation by eye, not by a tool.
 - The deposits' revision ids, other than the Law's, were not recorded.
 - Open for a domain expert: would a court read P1, P3, P4 and P6 through s 25 of the Interpretation Law; does any of the three P3 places have a live application; what section 185 of the 1968 version said and which section of the 1995 version now answers it; whether a later instrument removes section 42 of Amendment 11 before 31 December 2026.
+

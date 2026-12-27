@@ -219,3 +219,4 @@ Regulation 6(ב) was read to its first line only, and paragraphs of regulation 4
 The Courts Law was read only at section 83 of one revision, and its official text was not read.
 No annual notice later than KT 9099 was read, and no instrument that ended or extended the 2017 temporary regulations.
 The addresses of the whole issues were not re-fetched.
+

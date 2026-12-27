@@ -169,3 +169,4 @@ her return is assessed (s 18-15). Asserted.
   the no-ABN rate, any higher $50 threshold) were not retrieved.
 - d012 needs the compilation in force in October 2012.
 - No ATO ruling, guidance or case law was read.
+

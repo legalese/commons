@@ -681,3 +681,4 @@ Section 10 is unchanged by the correction.
 Every as-run assertion that was removed or edited was paired with its closest replacement and compared for polarity and expected value: exactly the five changes the encoder lists changed (the s.8 last day for grants on 15.2.2025 and 31.3.2025, item A2 on 16.7.2028 and the items open that day, and the s.9 one-year period ending 1.1.2028); the s.16 and s.17(c) expectations and every other one kept theirs.
 The encoder applied s.10(c) to periods of validity and to deadlines but not to commencements (its F31); this row's sibling `legalese` applies it to the one window in which an application is made and not to validity (its F7). Both are open readings, and neither is checked by anyone who knows the law.
 
+

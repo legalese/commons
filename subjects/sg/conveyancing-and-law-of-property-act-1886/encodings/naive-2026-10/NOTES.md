@@ -98,3 +98,4 @@ $50,000 or 3 years (s 73D(2)(h)). Asserted.
 - The Land Titles Act 1993 was not read alongside. (Inference, not from the deposit: it
   is likely to govern much of what Part 4 covers for registered land.)
 - No case law (for instance on s 18 relief or a mortgagee's duty on sale) was searched.
+

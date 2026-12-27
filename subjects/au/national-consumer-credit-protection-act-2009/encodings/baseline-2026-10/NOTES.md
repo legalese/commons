@@ -223,3 +223,4 @@ events turns on them.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `nccp-cases-borrower.l4` 69 of 69: **69 of 69 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

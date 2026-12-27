@@ -347,3 +347,4 @@ Source XML is the PCO drafting-system source, not a scrape: 134 provisions, 102,
 characters of extracted text, `bill.no="339"`, `stage="1"`, `year="2026"`. Fetched by
 appending `.xml` to the document URL, which the NZ Legislation website serves without an API
 key. Bulk retrieval would need a key from contact@pco.govt.nz.
+

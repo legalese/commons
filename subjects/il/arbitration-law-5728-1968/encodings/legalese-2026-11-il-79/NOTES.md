@@ -267,3 +267,4 @@ No page read prints a sentence that the Consolidated Version came in place of th
 The only instruction on the 1957 Law that the pages read print is SH 1110 section 3, for four sections; no page read prints that section 19 ended.
 The New Version's note is the only sentence of its kind that is deposited for the Registrars Ordinance.
 Open for a domain expert: how the references of section 38 are applied now, what the printed tables are used for, and whether a later instrument touches section 38 or section 1 of the Law; this row does not say.
+

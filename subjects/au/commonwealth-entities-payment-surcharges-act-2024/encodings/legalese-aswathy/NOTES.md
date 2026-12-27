@@ -53,3 +53,4 @@ The encoding is written from the seat of **the person making a payment to a Comm
 ## Open questions for an Australian lawyer
 
 - None of substance.
+

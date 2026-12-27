@@ -227,3 +227,4 @@ The check does not see a difference that no assertion exercises.
 - Did any instrument after KT 6074 or KT 6178 touch regulation 8 of the Fees Regulations or regulation 66 of the Compromise Regulations? The consolidations' headers list later instruments for the Fees Regulations that were not opened.
 
 No domain expert has read this against the source.
+

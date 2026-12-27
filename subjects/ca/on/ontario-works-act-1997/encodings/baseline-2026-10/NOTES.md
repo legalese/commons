@@ -92,3 +92,4 @@ Links: the Ontario Taxation Act encoding, `subjects/ca/on/taxation-act-2007/enco
 - **Assets and income itemised**: the s 39 exclusions and the s 52-54 exemptions, now described in the inputs, worked out from facts.
 - **The ODSP encoding**, for s 38 (2) and for comparison (`subjects/ca/on/ontario-disability-support-program-act-1997/`, not yet encoded).
 - **An independent test pass**, and a check of finding 3 against ministry policy directives (none was read).
+

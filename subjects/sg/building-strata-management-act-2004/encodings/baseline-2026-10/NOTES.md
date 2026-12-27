@@ -267,3 +267,4 @@ a figure.
   - the liability of a mortgagee in possession (s 40(5)).
 - **Untested duties.** The regulative rules for the s 40(10) and s 65(2) duties
   type-check but are not exercised by a `#TRACE`.
+

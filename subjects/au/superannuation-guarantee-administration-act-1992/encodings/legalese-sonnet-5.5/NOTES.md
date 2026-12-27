@@ -1228,3 +1228,4 @@ Dispositions:
 | 80 | section | 1349-1350 | machinery | power to make regulations; what the regulations provide is a plain input where a rule needs it (the 19B reduction; the penalty-unit limit in s 80 is encoded in sga-parts8-9.l4) |
 | 80(a) | paragraph | 1351 | machinery | power to make regulations; what the regulations provide is a plain input where a rule needs it (the 19B reduction; the penalty-unit limit in s 80 is encoded in sga-parts8-9.l4) |
 | 80(b) | paragraph | 1352-1353 | machinery | `sga-parts8-9.l4` power to make regulations; what the regulations provide is a plain input where a rule needs it (the 19B reduction; the penalty-unit limit in s 80 is encoded in sga-parts8-9.l4) |
+

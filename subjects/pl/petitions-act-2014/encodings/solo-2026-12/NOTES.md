@@ -431,3 +431,4 @@ It also notes that `l4 lts` prints the closed art. 5(3) branch as "the contract 
 - Art. 4(3): one consent flag for the petitioner's and the third party's data.
 - The day a summons is served is not checked against the day it was made: an input can serve it before it was sent.
 - `Bieg petycji` has one receipt day; a rule combining art. 6(2) with the summons would need one for each competent body.
+

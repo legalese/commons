@@ -236,3 +236,4 @@ Court run through the regulative rule by EVALTRACE, as the note on ruling (d) as
 - A lawyer's view on forks F1, F2, F5, F7, F9 and F13, and on findings 1 to 3; an independent test pass and a human gate.
 - A check of the NT register that no amendment post-dates REPC019 (finding 11).
 - The Coroners Regulations, if the family's notices or forms are to be encoded.
+

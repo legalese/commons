@@ -99,3 +99,4 @@ ride must be closed or cordoned off (s 35(1)(b)). Asserted.
 - The installation, modification and relocation regimes and the fire and rescue
   certificate (Parts 2, 4, 5 and 6) are encoded only through their penalties.
 - No case law was searched.
+

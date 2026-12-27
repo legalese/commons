@@ -780,3 +780,4 @@ It is broader in two places: it computes the five-year window and composes the s
 The one substantive disagreement is the tax year: Axiom answers every year with the current text, which the ITA circulars contradict for the children's figures before 2024; ours refuses at three rules and, per V-4, not at seven.
 This comparison found nothing in our encoding that Axiom shows to be wrong.
 The agreement is evidence about the ladders and the gates, not about the forks: Axiom is silent on 15 of F1-F18 and contradicts none.
+

@@ -68,3 +68,4 @@ The encoding is written from the seat of **the person whose domicile is in quest
 ## Open questions for an Australian lawyer
 
 - **F3:** where a child has 2 adoptive parents who live apart, does s 9(1) apply, or s 9(2)(a) (which leads to the same place)?
+

@@ -62,3 +62,4 @@ The encoding is written from the seat of **the master, person in charge or owner
 ## Open questions for an Australian lawyer
 
 - **F3:** may the sale happen on the corresponding day itself?
+

@@ -242,3 +242,4 @@ The stable `l4` cannot IMPORT across encoding folders, so these links are record
 - Encode s 104ZKA and s 104ZKB (exempt permanent residents and retirement visa holders), s 104ZB and s 104C's factor (from the Register of Land Values), ss 32B and 32C, s 74A (multiple occupancy) and s 273.
 - Settle the readings in findings 7, 8 and 15 against Revenue NSW rulings or decided cases. None was consulted.
 - An independent test pass, and a check against Revenue NSW's calculators.
+

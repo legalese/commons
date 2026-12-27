@@ -297,3 +297,4 @@ diagnostics on `rtva-licensing.l4` or `rtva-qa.l4`, and `rtva-cases-licensing.l4
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `rtva-cases-licensing.l4` 43 of 43, `rtva-qa-cases.l4` 252 of 252: **295 of 295 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

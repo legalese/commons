@@ -101,3 +101,4 @@ The seat question takes the holding period to be all the days the car was owned 
 - **The other benefit types** and the otherwise deductible rules (the cost basis for cars was added on 24 October 2026; the housing (s 26), car parking (ss 39DA to 39GB), otherwise deductible (ss 19, 24, 37, 44, 52), long service award (s 58Q), rebate (s 65J) and instalment (ss 111, 112B) formulas are in the sidecar, not yet encoded) — the bulk of the Act, left out by design.
 - **s 135Q and s 57A** for employees of charities, hospitals and ambulance services.
 - **ATO rulings and case law** were not read; findings 4 and 5 are interpretive.
+

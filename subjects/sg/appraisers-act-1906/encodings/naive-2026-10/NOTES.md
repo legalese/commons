@@ -74,3 +74,4 @@ the Act. Asserted.
 - The relationship between this Act and any other valuation or estate-agency
   regime was not examined; the 4 citing Acts were not read.
 - No case law was searched.
+

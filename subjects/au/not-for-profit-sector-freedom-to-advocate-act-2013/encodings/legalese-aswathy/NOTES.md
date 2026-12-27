@@ -54,3 +54,4 @@ The encoding is written from the seat of **the not-for-profit entity** that sign
 ## Open questions for an Australian lawyer
 
 - **F1:** whether a mixed clause survives in part.
+

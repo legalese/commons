@@ -90,3 +90,4 @@ Central Sikh Temple (s 17). Asserted.
   abstentions are not modelled. "2 persons" in s 14(2) is read as exactly two.
 - Whether s 17 excludes other methods of service, and whether loss of citizenship
   vacates office, were not researched. No case law was searched.
+

@@ -1029,3 +1029,4 @@ The 31 scenarios the encoding has no function for are the `GAP` lines in the tes
 **Known limits shown by the gaps.** The encoding answers whole days, not times of day (S6, S136, S211); it has no membership function for `means` entries (S302, S303, S331, S338, S340, S342, S344, S367); and it takes "clear days", "like consent" and the unless-the-contrary-is-proved limb of section 25 as inputs or not at all (S190, S238, S260). The others are one-line comments in the file.
 
 **Check.** `check.sh` with `tests-independent.l4` in the folder: 27 modules, 1684 satisfied, 8 failed (the expected eight in `tests-red-control.l4`), 0 refused, run on 2026-10-29 with the same binary as the other counts in this file.
+

@@ -129,3 +129,4 @@ permission limbs (ss 9(2), 11(2)) mirror the requirement limbs word for word, so
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `eta-cases-requirements.l4` 39 of 39: **39 of 39 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

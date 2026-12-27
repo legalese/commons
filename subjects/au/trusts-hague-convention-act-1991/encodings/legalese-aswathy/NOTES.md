@@ -69,3 +69,4 @@ The encoding is written from the seat of **the settlor, trustee or beneficiary o
 ## Open questions for an Australian lawyer
 
 - **F3:** how do Australian courts exercise the Article 13 discretion?
+

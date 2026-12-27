@@ -105,3 +105,4 @@ Nothing. No ledger entry named this Act, and no scenario life cites it.
 - **The Adoption Act 1994 and the Artificial Conception Act 1985**, for the relationships s 3(2) and s 6(3a) leave to them; and the uncommenced 2025 amendments.
 - **Case law** on what damages are "proportioned to the injury resulting from the death" (s 6(2)), on de facto relationships and on in loco parentis. None was read.
 - An independent test pass and a human review.
+

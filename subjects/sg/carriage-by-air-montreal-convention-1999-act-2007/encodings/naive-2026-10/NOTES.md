@@ -113,3 +113,4 @@ packing by the carrier is not (Art 18(2)). The Act does not reach occurrences be
 - Successive and actual carriers (codeshares) and servants and agents are not encoded.
 - No case law, no regulations under ss 10 and 12, and no list of States Parties were
   retrieved.
+

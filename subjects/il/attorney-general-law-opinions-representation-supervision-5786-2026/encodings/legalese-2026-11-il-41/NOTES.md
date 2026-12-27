@@ -157,3 +157,4 @@ No wider mutation check was run.
 - The notice in Yalkut HaPirsumim 5760 p. 4894 that the Wikisource consolidation of the Appointments Law records.
 - The explanatory notes of the bills and the committee's protocols.
 - The stage dates of the second and third reading document were read from its text layer, not from a page image.
+

@@ -297,3 +297,4 @@ or out of time.
   the right to negotiate.
 - Seats for the Government party and the grantee party under Subdivision P, with mirror cases on the notification day
   and the good faith duty.
+

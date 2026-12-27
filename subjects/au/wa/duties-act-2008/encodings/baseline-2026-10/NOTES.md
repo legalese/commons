@@ -234,3 +234,4 @@ hand-worked answers on the baseline's facts; and, for each of the baseline's que
 equals the baseline export's on the same facts. A script (`check_params.py`, in the session's scratch folder) listed
 every export's parameters and confirmed: `my role` first everywhere; each situation parameter identical in name, type and
 `@desc`, and second, wherever taken; every other shared parameter identical too; no DEONTIC or EVENT input.
+

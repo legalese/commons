@@ -81,3 +81,4 @@ Left out: limbs (b)-(g) of "foreign person"; entities, businesses, agribusiness,
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fata-cases-residential.l4` 50 of 50: **50 of 50 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -101,3 +101,4 @@ The size is kept to 43 assertions.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `tga-cases-vaping.l4` 43 of 43: **43 of 43 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

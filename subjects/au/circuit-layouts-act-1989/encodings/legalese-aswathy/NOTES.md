@@ -78,3 +78,4 @@ The encoding is written from the seat of **the person who copies a circuit layou
 ## Open questions for an Australian lawyer
 
 - **F5:** does the 6-year period end on the anniversary of the infringement, or the day before?
+

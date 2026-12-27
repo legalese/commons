@@ -250,3 +250,4 @@ How they fall here:
 - The common-law and workers' compensation claims an injured worker actually brings are in other Acts (the Safety,
   Rehabilitation and Compensation Act 1988 for Commonwealth workers) and are not here.
 - Wider sources: no Comcare guidance, Fair Work Commission or court decision was read.
+

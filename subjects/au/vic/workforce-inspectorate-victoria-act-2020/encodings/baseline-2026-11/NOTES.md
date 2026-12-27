@@ -241,3 +241,4 @@ while a repealed provision was in force (*outside the sources*).
   Act 1984 on the effect of a repeal; any regulations under ss 79 and 83; the penalty unit value; the Sentencing Act 1991.
 - A lawyer's view on findings 2, 3, 4 and 9 and forks F3, F4, F5, F7, F8; an independent test pass; a human gate.
 - A link from the Fair Work Act 2009 encodings for the general protections a dismissed worker has instead of s 69A.
+

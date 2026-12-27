@@ -269,3 +269,4 @@ It was written against a pre-release `l4` that had `REFUSE` and `#ASSERT REFUSED
 - **Two printed traces commented out.** cpfta-tests-part2-redress.l4 had two `#TRACE`s of a duty left undone until day 15, written with `WAIT UNTIL`, which the stable `l4` does not have. They were printed, not asserted (NOTES.md section 5 records their result); they are kept as comments. The two traces in which the duty is done still run.
 
 **Check results** (stable `l4` 1.6.98, `JL4_LIBRARY_PATH` unset; `l4 run` on every module, assertions counted from the output): every module 0 `DiagnosticSeverity_Error`; `cpfta-tests-part1.l4` 61/61; `cpfta-tests-part2-practices.l4` 127/127; `cpfta-tests-part2-redress.l4` 166/166; `cpfta-tests-part3-goods.l4` 70/70; `cpfta-tests-part3a-investigation.l4` 94/94; `cpfta-tests-part3b-offences.l4` 67/67; `cpfta-tests-part4-general.l4` 41/41; `tests-independent.l4` 651/651. Total 1277 assertions written, 1277 satisfied, 0 failed.
+

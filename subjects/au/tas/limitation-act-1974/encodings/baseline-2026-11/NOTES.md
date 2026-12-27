@@ -215,3 +215,4 @@ of claim outside the encoding.
   "infant", "minor" and "child" (F3).
 - Encode s 28 (war), s 4(6) penalties, Part IIIA, and the land and mortgage provisions if wanted.
 - A lawyer's view on findings 1, 2, 6, 8 and 10 and forks F4-F6, F9, F12, F13; an independent test pass and a human gate.
+

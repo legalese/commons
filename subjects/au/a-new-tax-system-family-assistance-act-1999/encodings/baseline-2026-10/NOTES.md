@@ -148,3 +148,4 @@ No computed value disagrees with an existing assertion.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `fa-cases-2006-indexation.l4` 10 of 10, `fa-cases-2006-maternity.l4` 24 of 24, `fa-cases-families.l4` 76 of 76, `fa-cases-formulas.l4` 27 of 27: **137 of 137 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

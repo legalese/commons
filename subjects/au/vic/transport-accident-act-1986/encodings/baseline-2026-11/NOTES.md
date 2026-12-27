@@ -132,3 +132,4 @@ The stable `l4` cannot IMPORT across encoding folders, so these links are record
 
 - **Workplace Injury Rehabilitation and Compensation Act 2013** (`../../../workplace-injury-rehabilitation-and-compensation-act-2013/encodings/baseline-2026-11/`): s 38A and s 37 here turn on entitlement under that Act (asked here as a fact). A road accident in the course of employment goes there first.
 - **Social Security Act 1991 (Cth)** (`subjects/au/social-security-act-1991/`): pension age (ss 53, 58(5)) and the compensation preclusion rules that the weekly payments and lump sums here meet.
+

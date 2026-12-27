@@ -105,3 +105,4 @@ Also read with `../../../canada-pension-plan/encodings/baseline-2026-10/` (CPP c
 - Encode the commencement and retroactivity rules (ss 8, 11(7)(a), 23; Regulations ss 10-12), the waiver of applications, and s 14(2)-(7) estimated income, which decide the months a person is actually paid.
 - Settle findings 4 and 5 against ESDC practice or a decision of the Social Security Tribunal.
 - Social security agreements (s 40) for people with under 10 years' residence.
+

@@ -434,3 +434,4 @@ Schedule contribution rates are a long table that crosses page breaks, and in
 that Act every such table in the deposited text was shifted by one row against
 its key. The CPF rates were *not* encoded partly for that reason: they should be
 recovered from the PDF and checked before anyone relies on them.
+

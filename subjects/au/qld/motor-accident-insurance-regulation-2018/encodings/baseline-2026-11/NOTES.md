@@ -125,3 +125,4 @@ Fork lines (case-by-case decisions under Meng's ruling of 2026-11-05, for the re
 - Have a lawyer check readings 3, 4, 6 and 7, findings 1 and 2, and the fork lines.
 - Transcribe the five formulas into a `sl-2018-0113.formulas.md` sidecar and add a registered-operator seat for ss 4-13.
 - An independent test pass, and the human gates.
+

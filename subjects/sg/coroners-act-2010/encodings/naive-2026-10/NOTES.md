@@ -56,3 +56,4 @@ likelihood that liability will be inferred. Asserted.
 - The 2026 amendment adding s 24(1)(e), (f) (certain deaths outside Singapore) was not
   read beyond its Schedule entry.
 - No coroner's findings or case law were searched.
+

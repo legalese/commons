@@ -219,3 +219,4 @@ The text-layer leg over each crop's band rectangle in the whole PDF pages printe
 - The whole-page look at about 100 dpi of each page was not done; page identity rests on the footer of each crop.
 - The row says nothing about which counting convention the Law's readers use for the 30 months (fork F1).
 - Open for a domain expert: how the period is read in practice, what the references of the Third Schedule are applied to, and whether a later instrument extends the period; this row does not say.
+

@@ -422,3 +422,4 @@ The other 35 are in 11 modules and have not been read.
 
 No projection leg is declared.
 `l4 export dmn` on `cp-g3-furto.l4` reports 38 blocking and 58 lossy gaps (the `REFUSE` convention and the partial functions have no DMN form), and `l4 export catala` refuses because `a pena cominada com as causas` (`cp-pena.l4`, line 740) is recursive.
+

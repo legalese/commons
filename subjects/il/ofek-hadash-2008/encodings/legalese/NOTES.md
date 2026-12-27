@@ -608,3 +608,4 @@ the same fact, and the one a reader is most likely to open. Until then, note tha
 would be the tree's first reachable cross-`IMPORT` section binder; the props spec's
 measurement that no file in `jl4/examples`, `jl4-core/libraries` or `doc/` reaches that
 configuration (2026-09-05) is scoped to `l4-ide` and is still true there.
+

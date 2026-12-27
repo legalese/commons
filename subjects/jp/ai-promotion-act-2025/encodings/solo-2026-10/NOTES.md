@@ -316,3 +316,4 @@ The absence answers have their own control, the synthetic row in `jp-ai-tests.l4
 - A reader qualified in Japanese law checks every row of `jp-ai-articles.l4` against the Japanese, especially the empty mechanism lists, and rules on forks F1, F5, F7, F8 and F11.
 - The Cabinet Order fixing the commencement of Chapters III and IV is deposited and its day replaces the input.
 - The Official Gazette text of the Supplementary Provisions is deposited, so that Articles 3 and 4 can be read in Japanese.
+

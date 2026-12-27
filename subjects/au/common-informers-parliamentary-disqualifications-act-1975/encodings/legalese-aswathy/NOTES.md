@@ -52,3 +52,4 @@ The encoding is written from the seat of **the senator or member sued**. This fo
 ## Open questions for an Australian lawyer
 
 - **F2:** does s 3(1)(a)'s $200 cover all sittings before service, however many, or one sitting?
+

@@ -141,3 +141,4 @@ The original text of the Law (Sefer HaChukim 5748 p. 128) was not read; section 
 The Interpretation Law's sections 22 and 23 are paraphrased and not applied.
 Looked at and not deposited or asserted: the two amounts that each of the notices of Kovetz HaTakanot 10454 and 11002 prints below its recital, read from the text layer of the page (2,508 and 999 in the first, 2,602 and 1,036 in the second), whose ratios are about 1.037 in both cases; and the text layer of the notice of Kovetz HaTakanot 12149, which prints the index of November 2025 against the index of November 2024.
 No test depends on those figures.
+

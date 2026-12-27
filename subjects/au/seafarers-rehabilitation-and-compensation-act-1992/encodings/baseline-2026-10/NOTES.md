@@ -77,3 +77,4 @@ The 2026-10-18 defaults:
 - **The indexed amounts** in force for the year asked: the ABS December-quarter CPI and WPI index numbers deposited, so `sea-formulas.l4`'s indexation question can produce them; and the Minister's rate per kilometre.
 - **Section 10** (diseases presumed for maritime employment) and the Minister's instrument, and **Part 3** (rehabilitation).
 - **Wider sources.** No Authority guidance, decision or case law was read.
+

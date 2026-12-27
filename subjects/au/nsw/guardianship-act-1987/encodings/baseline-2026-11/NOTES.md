@@ -257,3 +257,4 @@ From `docs/ENCODING-GUIDE.md` section 5, as ruled on 2026-11-04 and 2026-11-05, 
   corresponding laws and reviewable Public Guardian decisions can be worked out instead of asked.
 - Have a lawyer settle forks F4, F8, F10, F12 and F14, and findings 3, 4 and 5.
 - An independent test pass; seats for the guardian, manager and practitioner if wanted.
+

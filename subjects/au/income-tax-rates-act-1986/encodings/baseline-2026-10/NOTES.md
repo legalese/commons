@@ -288,3 +288,4 @@ A company of a kind left out gets `Not covered by this encoding`.
 - Model rounding to whole dollars, and the step from this Act's tax to tax payable
   after offsets (ITAA 1997 s 4-10).
 - Run an independent test pass and the human gates.
+

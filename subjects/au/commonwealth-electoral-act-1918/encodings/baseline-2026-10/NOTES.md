@@ -250,3 +250,4 @@ Left out:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `cea-cases-candidate.l4` 26 of 26, `cea-cases-elector.l4` 44 of 44: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

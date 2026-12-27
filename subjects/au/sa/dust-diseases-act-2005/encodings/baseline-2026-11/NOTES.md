@@ -210,3 +210,4 @@ Each is the provision, the function, the answer taken, and the other reading, fo
 Check the register for versions later than 1 January 2021 (Act) and 17 June 2021 (Regulations); have a lawyer review
 forks F1, F2, F4 and F7; encode the South Australian Employment Tribunal Act 2014's appeal and procedure provisions and
 the Magistrates Court's jurisdictional limits and link them; run an independent test pass.
+

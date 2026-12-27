@@ -100,3 +100,4 @@ encoding treats an independent contractor's contract for services as outside it 
   and "proportionate extent" (finding 6) are readings that case law may settle
   differently; none was searched.
 - No guidance on how courts actually fix the claimant's share was retrieved.
+

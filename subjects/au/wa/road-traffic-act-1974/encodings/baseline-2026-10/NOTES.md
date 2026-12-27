@@ -336,3 +336,4 @@ script checks. A negative control (a wrong expected fine, and an ASSUMEd input t
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `rta-cases-road.l4` 68 of 68, `rta-qa-cases.l4` 307 of 307: **375 of 375 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

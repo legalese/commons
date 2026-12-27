@@ -264,3 +264,4 @@ The images of Kovetz HaTakanot 6299 pp. 323 and 324 were looked at and are not q
 Of Kovetz HaTakanot 10637 and Yalkut HaPirsumim 15000 only the deposited crops were read.
 Whether any of the ten defects matters to a court, to a regulator or to anyone who relies on the text was not examined.
 No domain expert has read this against the source.
+

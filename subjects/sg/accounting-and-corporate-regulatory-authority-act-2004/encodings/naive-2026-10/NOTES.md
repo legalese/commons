@@ -106,3 +106,4 @@ that the chairperson counts as a director. Asserted on the inferred reading.
 - The 3-year bar in s 30D(8) is modelled in whole months. Day counting was not attempted.
 - Liability of officers and partners (s 40), enforcement powers beyond the s 39(6)
   offence, and the s 39(7) good-faith protection are not encoded.
+

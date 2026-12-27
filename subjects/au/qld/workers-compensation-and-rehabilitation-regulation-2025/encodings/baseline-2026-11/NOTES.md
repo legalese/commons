@@ -116,3 +116,4 @@ The schedule scales answer `NOTHING` outside their range under ruling (c). These
 - An independent test pass, and a check of every figure against the authorised PDF (the deposit is converted from HTML).
 - A reviewer's ruling on the readings in findings 4, 5, 7 and 8, and on the two fork lines.
 - If the Act's s 205 rounding is to apply to the schedule 2, 3, 4 and 7 amounts, apply it here as the Act's encoding does.
+

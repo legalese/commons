@@ -114,3 +114,4 @@ provides facilities is not itself licensable (Second Schedule). Asserted.
 - The exact six-year boundary in s 48A(3) and "part of a day" in the daily fines are not
   modelled; days are whole numbers.
 - No case law or Authority guidance was searched.
+

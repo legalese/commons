@@ -59,3 +59,4 @@ The facts it asks for are ones that person can state: which law creates the offe
 ## Open questions for an Australian lawyer
 
 - None of substance. The Act is short and its operation is plain on its face.
+

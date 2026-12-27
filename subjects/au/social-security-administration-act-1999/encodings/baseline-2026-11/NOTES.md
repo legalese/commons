@@ -141,3 +141,4 @@ Eight sites in this encoding are decided under the last of these rulings, or are
 - **The Acts Interpretation Act 1901 s 36(2) roll-over**, so that a last day falling on a weekend or public holiday moves forward.
 - **Finding 2** (computer decisions and review) for a lawyer.
 - **Wider sources.** No Social Security Guide, ruling or case was read; the Federal Court's orders and settlement on income-averaged debts, and the Royal Commission's report, would bear on how ss 192 and 196 notices were used, but this encoding is of the text alone.
+

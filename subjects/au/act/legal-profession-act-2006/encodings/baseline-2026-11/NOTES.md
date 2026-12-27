@@ -262,3 +262,4 @@ NOTHING answers. The rulings it follows:
   exceptions and the "substantial connection" rules; not deposited.
 - The Civil Law (Wrongs) Act 2002 parts 14.1, 14.2 and 15.4A, for the personal injury costs caps and claim farming.
 - A lawyer's view on forks F2, F3, F5, F7 and F10 and findings 1, 4 and 5; an independent test pass and a human gate.
+

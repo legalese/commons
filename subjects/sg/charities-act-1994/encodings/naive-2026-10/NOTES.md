@@ -168,3 +168,4 @@ Still needed for a full answer: the Income Tax Act 1947 ss 37 and 37AB (which do
 multiplier, the year of assessment); the Gazette designations of Sector Administrators and their sectors; the
 Commissioner's and Sector Administrators' IPC application guidance and their practice under reg 4(2); the reg 15 formula
 from the PDF; the Commissioner's directions under reg 15(2). No case law was searched.
+

@@ -344,3 +344,4 @@ are not taken up here.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `ssa-cases-claims.l4` 74 of 74, `ssa-cases-formulas.l4` 30 of 30: **104 of 104 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

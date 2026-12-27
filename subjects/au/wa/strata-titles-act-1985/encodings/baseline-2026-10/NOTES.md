@@ -422,3 +422,4 @@ questions; the seller's three s 156 questions; and the occupier's by-law, s 83 a
   Narrowing the inputs would mean asking s 46's validity facts under a second set of names, and the baseline needs
   all of them. The fix belongs in the engine, as noted for the Civil Liability Act: when the combinations are over the
   cap, evaluate one completion with a trace, and settle when only answered inputs were read.
+

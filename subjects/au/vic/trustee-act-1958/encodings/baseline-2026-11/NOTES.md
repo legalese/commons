@@ -239,3 +239,4 @@ interested or absolutely entitled unaddressed (*silent*: the lists are not close
   jurisdictional limit, neither deposited or encoded here.
 - A lawyer's view on findings 1, 2, 5 and 8 and forks F3, F6, F9, F10 and F12; a seat for the individual trustee; an
   independent test pass and a human gate.
+

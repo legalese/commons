@@ -110,3 +110,4 @@ a "specified period" of 12 months (child under 3) or 24 months (3 or older). Ass
 - Findings 1 and 2 are literal readings; no case law on s 5(2) was searched.
 - Sections 38 to 41 (meaning of ill-treatment, care or protection, emotional abuse)
   were read only in part.
+

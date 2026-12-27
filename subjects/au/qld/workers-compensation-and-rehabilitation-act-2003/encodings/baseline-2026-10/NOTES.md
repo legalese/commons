@@ -154,3 +154,4 @@ An independent verifier raised four minor issues. Each was checked against the d
 - Settle the s 205 reading in finding 4 against WorkCover's published figures, which are not deposited.
 - Chapter 4 (medical treatment) and s 144B; chapter 5 (damages) beyond the election; the reviews and appeals of chapters 11-13.
 - An employer seat (ss 133, 133A, 144, 146A, 226-229, 232B-232D), which the Act would support.
+

@@ -222,3 +222,4 @@ Check the text against the authorised version on legislation.sa.gov.au (the corp
 deposit the Civil Liability Regulations as in force after 1 August 2022 and encode what they prescribe for s 50A(3),
 s 50C(1)(e), s 50F(3)(i) and s 50J(3); have a lawyer review the forks (especially F1, F3, F5, F8); add the
 institution's seat (ss 50E, 50J(4), (7), 50R(6)); run an independent test pass.
+

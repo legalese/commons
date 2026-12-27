@@ -242,3 +242,4 @@ Mutation control: three deliberate faults in a scratch copy (the word בטלה r
 - The completeness of the consolidation's tag lists on sections 7, 13 and 15 is CONSOLIDATION-ONLY.
 - The page number 278 of the New Version is by the count; the other page numbers were read from footers.
 - Open for a domain expert: whether either reference is applied in practice as written, and how; this row does not say.
+

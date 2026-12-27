@@ -56,3 +56,4 @@ The encoding is written from the seat of **the survivor who receives a redress p
 ## Open questions for an Australian lawyer
 
 - **F4:** does s 4(5)'s "unless ... the law expressly provides otherwise" reach inalienability (s 4(4))?
+

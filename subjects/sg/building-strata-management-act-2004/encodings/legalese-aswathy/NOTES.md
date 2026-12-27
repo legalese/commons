@@ -127,3 +127,4 @@ What was changed so that the stable `l4` (VS Code extension 1.6.98) accepts it, 
 - `BRIEF.md`, `INDEPENDENT-TEST-REPORT.md` and `independent-expectations.md` carry a note that their `REFUSE` wording now reads as "returns the not-covered value".
 
 Check results with the stable `l4`: 9 modules; `bsma-tests.l4` 249 of 249 assertions satisfied; `tests-independent.l4` 286 of 288. **The two failures are the ones this encoding already recorded as expected** (E132 and E137, one-day-early expectations the independent report itself concedes, fork F4; see §"The independent pass" above and `encoding.json`). They were failing in the same way under the pre-release `l4` before the move, and were left as written. They are the only error diagnostics.
+

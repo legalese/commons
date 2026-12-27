@@ -223,3 +223,4 @@ basic liability is $1,767, and after the $700 Low Income tax offset $1,067 is ow
 file now asserts `the income tax owed` 1767 700 = 1067 for c045. It keeps the nil-in, nil-out
 assertion as a plain case of the rule. The liability is still an input here; the baseline
 (`../baseline-2026-10`) computes it.
+

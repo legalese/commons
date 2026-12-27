@@ -156,3 +156,4 @@ No mutation check was run.
 - The Wikisource revision ids of the deposited aids were not recorded.
 - The Declaration on the Emblem (an image), Basic Law: The Knesset, the Flag, Emblem and Anthem Law's official text and the 1939 amending Order were not read from official instruments.
 - The Interpretation Law was not re-read in the official PDFs for this row.
+

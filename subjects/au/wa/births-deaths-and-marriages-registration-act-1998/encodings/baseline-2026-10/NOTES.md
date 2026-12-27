@@ -225,3 +225,4 @@ assertions satisfied, `l4 check bdm-qa.l4` succeeds, and a parameter script conf
 input identical in name, type and @desc, each situation second and read first in each role branch, and no DEONTIC or EVENT
 input. A negative control on a scratch copy (a wrong expected value; a role branch that reads a later input; a situation
 helper that lets `elsewhere in Australia` through) failed 13 cases, as it should.
+

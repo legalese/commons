@@ -334,3 +334,4 @@ penalties of r 49 (1 PU). A youth driver education course instructor's own condi
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `rtad-cases-drivers.l4` 70 of 70, `rtad-qa-cases.l4` 217 of 217: **287 of 287 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -92,3 +92,4 @@ The 2026-10-18 defaults:
 - **The PAYG withholding schedules**, so s 24's deduction can be computed rather than asked.
 - **Partnerships and s 49 administrations**, if a case needs them.
 - **Wider sources.** No departmental guideline, AAT or ART decision or case law was read; findings 3, 4, 5 and 7 are interpretive choices.
+

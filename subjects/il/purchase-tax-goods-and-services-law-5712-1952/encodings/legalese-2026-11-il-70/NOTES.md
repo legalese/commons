@@ -233,3 +233,4 @@ Mutation control, on scratch copies of the modules run with the main build: givi
 - No day of effect is typed for any repeal; no commencement item for item 21(2), item 17 or paragraph (15) of item 11 was found on the pages read, as section 6 says.
 - Whether item 7 of SH 1223 is printed as intended in its opening line is not for the row to say (fork F1); the row records the printed words.
 - Open for a domain expert: how a reader supplies separators in the lists, what the Law's text of each list now is, and how each citation is applied in practice; this row does not say.
+

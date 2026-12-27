@@ -197,3 +197,4 @@ through a NUMBER-typed helper) or the service's overloads are fixed. For Michael
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `fp-cases-claims.l4` 44 of 44, `fp-qa-cases.l4` 103 of 103: **147 of 147 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -1223,3 +1223,4 @@ The text is `inputs/CLA1909.txt`; see `SOURCE-LICENSE.md` in this folder, which 
 `encoding.json` records the checks run, the `l4` binary and its sha256, the dependencies, and `"status": "draft"`.
 `BRIEF.md` is a copy of the brief this encoding was written to.
 `PROGRESS.md` is the author's working log.
+

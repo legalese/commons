@@ -202,3 +202,4 @@ paid out to me` (s 6A(3)), `How much is left to divide among the relatives` (s 4
 
 Based on content from the New South Wales Legislation website (CC BY 4.0), as collected by the Open Australian Legal
 Corpus; see SOURCE-LICENSE.md.
+

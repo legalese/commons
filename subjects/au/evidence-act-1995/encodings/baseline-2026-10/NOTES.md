@@ -89,3 +89,4 @@ The 2026-10-18 defaults:
 - **Case law.** No case was read. The s 138 balance, "significant probative value", the s 18(6) weighing and unfairness under s 90 are worked out by the courts; this encoding asks each as the court's finding.
 - **Rules of court** for the form of s 67 and s 97/98 notices (ss 67(2), 99).
 - An independent test pass and a human review.
+

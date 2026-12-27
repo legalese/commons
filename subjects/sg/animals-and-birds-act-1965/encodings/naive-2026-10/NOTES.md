@@ -119,3 +119,4 @@ Asserted.
   not decide whether a creature is an animal.
 - Import and export licensing (ss 8, 16) and the remaining disease and rabies
   powers are not encoded.
+

@@ -239,3 +239,4 @@ The rulings of 2026-11-04 and 2026-11-05 are in `docs/ENCODING-GUIDE.md` §5. Si
   instruments for doctors outside the national system).
 - The industrial activity protections and the rest of the s 342 table, for a fuller general protections layer.
 - A seat layer for the employer over these modules, with mirror cases.
+

@@ -65,3 +65,4 @@ The encoding is written from the seat of **the author, illustrator, translator o
 ## Open questions for an Australian lawyer
 
 - **F3:** if the Secretary decides in time but notifies late, is the decision still taken to be affirmed?
+

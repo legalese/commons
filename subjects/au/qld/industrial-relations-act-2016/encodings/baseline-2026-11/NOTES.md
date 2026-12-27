@@ -128,3 +128,4 @@ The boolean questions here (who s 316 covers, Division 3, s 328, the lapse, the 
 - Encode the general protections themselves (ch 8 pt 1 divs 1-7), so the s 310 questions can be asked only of an employee who has a claim.
 - Add the leave entitlements of ch 2 as a further layer, and an employer seat.
 - An independent test pass and a lawyer's review of findings 3, 9 and 10 and forks F1-F3.
+

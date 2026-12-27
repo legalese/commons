@@ -62,3 +62,4 @@ The encoding is written from the seat of **the Australian whose act in a foreign
 ## Open questions for an Australian lawyer
 
 - **F3:** are the 14 and 4 days clear days?
+

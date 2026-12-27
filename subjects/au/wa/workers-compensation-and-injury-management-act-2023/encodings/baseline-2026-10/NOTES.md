@@ -254,3 +254,4 @@ with its inputs and checked `my role` first everywhere, the three situation inpu
 role branch reading its situation first, no DEONTIC or EVENT input, one type and one description per input name,
 and no two exported names (layer or baseline) that shorten to the same first 60 characters. Negative controls: a wrong expected value, and a
 question asked of its own role with ASSUMEd inputs, each fail.
+

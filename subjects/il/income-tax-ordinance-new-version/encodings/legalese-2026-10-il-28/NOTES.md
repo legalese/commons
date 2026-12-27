@@ -205,3 +205,4 @@ The last line is `tools/hebcheck.py`: every `-- src:TAG:N |` quotation equals th
 - That the credit-point value is an input, the illustrative NIS 2,904 in the tests being IL-01's published figure.
 - That no section of Chapter Three other than ss 34, 36, 36A, 37 gives a Chapter-Three credit the Order or the Regulations were meant to touch: the enumeration `A provision of Chapter Three` is the credit sections found by reading each section's heading and opening sentence, 18 credit sections and 2 deductions.
 - The opening sentences of ss 35, 39A, 39B, 40A, 40B, 45A and 46 contain no residence limb; later subsections of those sections were not read for one.
+

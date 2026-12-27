@@ -167,3 +167,4 @@ own sources will hit this. The digests are therefore verified **by hand**, again
 the register asserts, and the output is appended to `report/register-validation.txt` — all five
 verify. A reader who takes `register-validate: ok` as covering the digests would be wrong, which is
 why this paragraph exists and why the manual check is in the same file.
+

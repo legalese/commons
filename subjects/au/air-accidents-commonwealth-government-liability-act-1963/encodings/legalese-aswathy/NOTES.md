@@ -67,3 +67,4 @@ The encoding is written from the seat of **the passenger killed or injured in an
 ## Open questions for an Australian lawyer
 
 - **F1:** is the cap applied before or after the s 8(2) and s 14(2) deductions?
+

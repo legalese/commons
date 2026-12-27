@@ -85,3 +85,4 @@ Read with the federal Income Tax Act, `subjects/ca/income-tax-act/` (being encod
 - **2027 and later**, once their indexed figures are deposited.
 - **The federal inputs** from the federal Income Tax Act encoding.
 - **An independent test pass**, and a check of findings 4 and 5 against CRA or Saskatchewan guidance (none was read).
+

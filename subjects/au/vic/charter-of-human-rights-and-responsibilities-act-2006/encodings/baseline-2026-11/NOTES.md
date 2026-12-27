@@ -247,3 +247,4 @@ as "no" with its reason (F12).
 - A lawyer's view on findings 2, 6, 7 and 9 and forks F2, F3, F5, F7, F10 and F14 (several turn on case law that is not
   deposited), an independent test pass and a human gate.
 - Encode the remaining Part 2 rights limb by limb if a scenario life needs them.
+

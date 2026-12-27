@@ -851,3 +851,4 @@ Axiom stops at each section's own sentence and answers with full confidence for 
 Neither handles s 3A(f), and neither refuses a tax year whose text the bundle does not carry.
 The comparison found nothing wrong in ours that the independent pass had not already found, and widens the S09 repair by one limb.
 Axiom's six two-sided cases and empty s 33A test file are thin evidence either way, so the agreement here is two readers taking the same reading, not a check of that reading against the law.
+

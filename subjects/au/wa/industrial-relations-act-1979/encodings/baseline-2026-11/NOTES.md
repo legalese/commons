@@ -229,3 +229,4 @@ are lost (*points outside the text*); and for a referral or application before t
 - Layers not written: the employer seat; Division 2AA (public sector claims); Divisions 3A and 3B; the Minimum Conditions
   of Employment Act 1993 and Long Service Leave Act 1958 entitlements that s 83 enforces.
 - A lawyer's view on findings 2, 3 and 5 and forks F4-F6, F9-F12; an independent test pass and a human gate.
+

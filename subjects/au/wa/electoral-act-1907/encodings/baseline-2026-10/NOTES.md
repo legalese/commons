@@ -148,3 +148,4 @@ The other questions arise in every situation of their role and take none. Entitl
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ea-cases-elector.l4` 66 of 66, `ea-qa-cases.l4` 254 of 254: **320 of 320 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

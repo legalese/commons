@@ -110,3 +110,4 @@ This row follows the corpus convention in `docs/ENCODING-GUIDE.md` section 5, "R
 - The Gazette notice for 1 July 2027, when published, deposited and added.
 - The sections listed as out, especially pre-injury average weekly earnings (ss 153-158), the deemed entitlement until a notice expires (ss 190, 191), dependants' pensions (s 241), the no-disadvantage table (s 221), medical and like services (Division 7), and the limitation periods (s 349).
 - A further seat for the employer (registers, forwarding claims, return to work), drawing on the same core.
+

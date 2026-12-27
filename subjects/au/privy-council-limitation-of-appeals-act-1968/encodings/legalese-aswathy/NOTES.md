@@ -47,3 +47,4 @@ The encoding is written from the seat of **the litigant**. This follows the repo
 ## Open questions for an Australian lawyer
 
 - **F2:** does s 4 apply to proceedings begun before the Act commenced?
+

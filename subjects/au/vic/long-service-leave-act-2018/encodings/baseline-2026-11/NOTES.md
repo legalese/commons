@@ -252,3 +252,4 @@ its own wording*).
 - Encode s 57 (absences that started before the Act commenced) so that the absence questions can take a start date.
 - A lawyer's view on findings 1 to 3 and forks F3, F5, F6, F7, F8, F9 and F18, an independent test pass and a human gate.
 - An employer seat (`lsl-seat-employer.l4`) with mirror cases, over the same rules.
+

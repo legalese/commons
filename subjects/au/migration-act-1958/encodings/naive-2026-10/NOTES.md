@@ -179,3 +179,4 @@ ss 140GB, 140Q, 486R(5)).
 - The s 82(5) problem for onshore grants (finding 2) needs a reading of the
   Regulations and the case law.
 - No case law was searched.
+

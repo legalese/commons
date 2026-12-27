@@ -157,3 +157,4 @@ encoding decides the text message: that belongs to the Spam Act 2003, which has 
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `dnc-cases-consumer.l4` 45 of 45: **45 of 45 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -2081,3 +2081,4 @@ The others are one-line comments in the file.
 Its tool calls show no other access to the lead's files.
 
 **Check.** `check.sh` with `tests-independent.l4` in the folder: 45 modules, 2041 satisfied, 0 failed, 0 refused, and every module `same` on the `main` build, run on 2026-10-29. Run again on 2026-11-04 after the catch-all pass: 45 modules, 2076 satisfied, 0 failed, 0 refused, every module `same` (35 assertions added; 233 of the independent author's and the encoder's assertions were restated in place with `-- RECONCILED 2026-11-04`, 72 of them in `tests-independent.l4`).
+

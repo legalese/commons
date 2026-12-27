@@ -167,3 +167,4 @@ The stable `l4` cannot IMPORT across encoding folders, so these links are record
 - Resolve the readings in findings 4, 8, 16, 18, 20, 21 and 22, and the reg 12 cross-reference (finding 7); the case law was not searched.
 - Encode what is out: s 8, ss 10-12, s 33(1), (2) with the Minister's scales, s 34, ss 45-47, 49-54, s 56A, s 60, ss 64-69, Part 5 beyond s 72, the self-insured employer as compensating authority.
 - An independent test pass, and a human gate. Deployment names within 36 characters, if deployed: `au-sa-return-to-work-act-worker` and `au-sa-return-to-work-act-employer`.
+

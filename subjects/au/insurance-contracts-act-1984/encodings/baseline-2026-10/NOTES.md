@@ -104,3 +104,4 @@ Not encoded: ASIC and administration (Part IA, ss 14A, 55A, Part IXA apart from 
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `ica-cases-insured.l4` 70 of 70: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

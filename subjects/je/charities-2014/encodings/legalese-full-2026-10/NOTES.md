@@ -1994,3 +1994,4 @@ Added: `g7-interpretation-laws.l4` (22 blocks copied by hand from the two other 
 `domain.l4` is untouched, so its pinned sha stands.
 `check.sh` on 2026-10-28: 166 modules; 8,224 assertions satisfied (8,141 + 83); 157 failed on purpose (157 expected); 10 refused on purpose (10 expected); srcrefs 1730 / 891 / 1679 / 0 problems; 996 traces as expected; GREEN.
 The figures in sections 11.1 and 12 and in the provenance (section 15) are those of the run of 2026-10-27 and are left as they were.
+

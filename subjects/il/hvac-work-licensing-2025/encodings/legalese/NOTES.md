@@ -281,3 +281,4 @@ banner at the top of this file for what could and could not be checked here.
 
 **Not changed, and open.** F3 of the Interpretation subject (what s.10(c) does when several rest days close a period) is open; the rest-day tests here use its reading A and say so. Forks F7 to F9 above are open. `projections/` was not regenerated.
 
+

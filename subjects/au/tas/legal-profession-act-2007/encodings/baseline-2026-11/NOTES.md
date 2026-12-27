@@ -264,3 +264,4 @@ Each line: the provision, the function, the answer taken, the other reading.
 - The claims themselves (injury, compensation, limitation) are in other Acts and are not here; nor are a court's costs
   orders between the parties, which this Part does not govern.
 - Wider sources: no guidance from the Law Society of Tasmania or the Legal Profession Board and no court decision was read.
+

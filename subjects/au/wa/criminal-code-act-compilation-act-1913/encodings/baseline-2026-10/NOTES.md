@@ -220,3 +220,4 @@ read only through four helpers in the layer, which list every value with no OTHE
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `cc-cases-offences.l4` 67 of 67, `cc-qa-cases.l4` 156 of 156: **223 of 223 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

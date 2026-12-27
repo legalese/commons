@@ -220,3 +220,4 @@ Each is the provision, the function, the answer taken, and the other reading, fo
 Deposit the SACAT Rules, the Legislation Interpretation Act 2021 and the Magistrates Court Act 1991 and replace the
 corresponding inputs; check the register for a version of the Act later than 1 June 2025 and of the Regulations later
 than 1 July 2020; have a lawyer review the forks and findings 1, 2 and 4; run an independent test pass.
+

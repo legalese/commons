@@ -150,3 +150,4 @@ No assertion is expected to fail. The check does not see a different trace outco
 
 - Decide F3 and the 2022-preamble point with someone who knows German administrative law, and check finding 5 against § 30c(6) and the annex, row by row.
 - Have a domain expert read the encoding against the German text (the pipeline's HG1).
+

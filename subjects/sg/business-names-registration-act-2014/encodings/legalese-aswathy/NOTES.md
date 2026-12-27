@@ -239,3 +239,4 @@ What was changed so that the stable `l4` (VS Code extension 1.6.98) accepts it, 
 - `BRIEF.md` and `INDEPENDENT-TEST-REPORT.md` carry a note that their `REFUSE` wording now reads as "returns the not-covered value".
 
 Check results with the stable `l4`: 12 modules, 0 errors; 1,218 of 1,218 assertions satisfied (`bnra-tests-part1.l4` 78, `-part2-names` 154, `-part2-register` 60, `-part2-registration` 164, `-part3` 163, `tests-independent.l4` 599).
+

@@ -99,3 +99,4 @@ Nothing new raised. The instruments Part 19 relies on (the s 360P(3) and (10) de
 - **The register of statutory infrastructure providers** (s 360Z), or a way to ask the area facts from an address.
 - **Case law** on "reasonable request" and "not reasonable" to connect by fixed line; none was read.
 - A retailer's seat, and an independent test pass and a human review.
+

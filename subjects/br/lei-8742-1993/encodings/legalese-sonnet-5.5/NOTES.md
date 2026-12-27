@@ -504,3 +504,4 @@ This section was added by the session that ran the agent, after the run; the sec
 - 82 `@export` seat questions; 214 coverage rows (98 encoded, 33 fork, 72 inert, 11 repealed or blank).
 - Paths in the agent's files that named its run folder (`inputs/...`) were rewritten on copying to name the deposited text in `../../registers/source-bundle/`; the agent's brief is kept verbatim as `BRIEF.md`, and the paths in it are the run's own.
 - The agent looked in the stable build's install folder (for its `package.json`, to find the build number), ran a recursive `grep` over that folder and the skills, and counted a string in its own transcript file with `grep -c`; the lead's transcript scan found these. It read nothing outside the run's scratchpad.
+

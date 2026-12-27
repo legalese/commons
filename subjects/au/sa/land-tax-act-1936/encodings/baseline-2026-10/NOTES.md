@@ -283,3 +283,4 @@ Cross-folder IMPORT does not work, so these are links, not code.
 - Check the readings in findings 3, 9, 11, 12, 13, 15, 16 and 19 against RevenueSA practice or a decision. For finding 21, check how promptly RevenueSA expects a s 5(8) notice.
 - Add the trust provisions (ss 8A(1a), 11-13F, Schedule 1 Part 3) and build-to-rent (s 7A) if an owner in a scenario meets them. Until then those questions answer `not covered`.
 - Run the Legalese Studio stages this baseline skipped: Resolve, Refine and Test, an independent test pass, and the human gates.
+

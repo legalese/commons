@@ -177,3 +177,4 @@ Findings 22-25 are corrections made on 2026-10-24 after an independent verifier'
 - Settle findings 6, 8, 11, 12, 13, 14 and 16 against an authoritative reading.
 - Encode the out-of-scope remissions (regs 5, 8A-20), ESF Act s 5(10) and s 15(3)-(6) (a subsequent owner's liability), s 8(1) of the Act, and the registration fee scales, if the seat needs them.
 - An independent test pass, a coverage table and a human gate.
+

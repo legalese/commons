@@ -218,3 +218,4 @@ Cross-folder IMPORT does not work, so these links are recorded here only.
 `SOURCE-LICENSE.md` here is a copy of the Management Act subject's. The Land Tax Act's terms (`../../../land-tax-act-1956/SOURCE-LICENSE.md`) are the same: State of New South Wales, CC BY 4.0, through the Open Australian Legal Corpus 7.1.0 (CC BY 4.0), corpus document `nsw_legislation:2024-12-02/act-1956-027`.
 
 Based on content from the New South Wales Legislation website at 10 March 2025. For the latest information on New South Wales Government legislation please go to https://www.legislation.nsw.gov.au. The L4 is Apache-2.0.
+

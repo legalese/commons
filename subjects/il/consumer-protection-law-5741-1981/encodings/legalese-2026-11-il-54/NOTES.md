@@ -166,3 +166,4 @@ Only the pages read are deposited, in `amending-laws/`.
 Sefer HaChukim 2159 and 2310 are deposited whole (two pages each, the amending laws themselves); of Sefer HaChukim 3572 a three-page extract is deposited (PDF pages 39, 45 and 46 of the file as downloaded); of Sefer HaChukim 3569 no PDF is deposited, only three cropped images (p. 907 heading and items 1 to 6, the p. 907 footer strip, and p. 913 section 10).
 With the full-page images of the other pages read, that makes ten page images.
 For each file not deposited whole, `SOURCES.json` keeps the URL, the retrieval date and the sha256 and size of the whole file as downloaded (Sefer HaChukim 3569: sha256 79212abfbf0871f2eae88eb19bca791cc3675dbfa09ad424392e1de91891e738, 229542 bytes; Sefer HaChukim 3572: sha256 df1e818b9ff7920e20b33191b9174cd71d1834ea72c1d2156107cf8e92dc9691, 699669 bytes), and says that only the pages read are deposited.
+

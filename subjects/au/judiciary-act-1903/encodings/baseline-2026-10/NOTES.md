@@ -101,3 +101,4 @@ Nothing new. The State and Territory law that s 79 picks up is the next thing an
 - **Sections 68B–68D and 79(1A)(a)**, for an accused tried on indictment in the Federal Court.
 - **Case law.** No case was read. Whether a State law is "applicable", when a Commonwealth law "otherwise provides", and whether a Territory court exercises "federal jurisdiction" in the sense of s 79 are worked out by the courts; this encoding takes the text.
 - An independent test pass and a human review.
+

@@ -183,3 +183,4 @@ nil". The maximum contributions base and the notional earnings component are inp
 - **The charge.** Read the Superannuation Guarantee Charge Act 1992, which imposes it.
 - **Not encoded.** Notional earnings (s 19A), the general interest charge, uplift reductions by regulation, assessments, the s 59C penalty, and the rest of Part 3A, including standard choice forms and temporary visa holders.
 - **Testing.** No ATO guidance, ruling or case law was consulted. The "wholly or principally" test for platform work is the live question, and it is left as an input.
+

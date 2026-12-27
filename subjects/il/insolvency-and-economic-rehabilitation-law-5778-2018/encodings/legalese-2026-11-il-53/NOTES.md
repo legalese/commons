@@ -176,3 +176,4 @@ A one-number mutation of the second paragraph's figure, made in a scratch copy o
 - What the 26,000 in section 76(ג) replaced: the instrument that wrote the old end of the subsection was not read.
 - Whether any instrument after the Insolvency Law amended sections 7א2 or 69י1 or 76(ג) or 77א; none was read.
 - No domain expert has read this against the source.
+

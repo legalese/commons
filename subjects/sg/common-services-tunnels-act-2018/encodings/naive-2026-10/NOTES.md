@@ -98,3 +98,4 @@ consent (s 22(6); not encoded). Asserted (except s 22(6)).
 - "Engineering works" is open-textured beyond its listed examples; the one negative
   case (parking a car) is an inference.
 - No case law was searched.
+

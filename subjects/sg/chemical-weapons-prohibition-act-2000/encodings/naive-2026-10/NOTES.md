@@ -143,3 +143,4 @@ enforcement, or for a public-safety emergency or Singapore's security. Asserted.
 - The munition and equipment limbs of "chemical weapon" (s 2(1)(b), (c)) and the
   reporting duties under s 12(1) are not modelled.
 - No case law or Director-General practice was searched.
+

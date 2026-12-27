@@ -361,3 +361,4 @@ One line of a grep over IL-03's NOTES.md (line 717 of that file) came back with 
 The expected values of this row were worked from the Hebrew before the assertions were run.
 Two values coincide with the IL-03 tester's expectations (8,922 at line 370 and 2,353.2 at line 383 of its `tests-independent.l4`).
 Both were first worked here before that file was opened (the capital gain of 1,000,000 with 100,000 inflationary, and the salary of 500,000 with a sale of other land); the dividend of 900,000 and the salary of 600,000 with a residential sale were added to the tests after reading those lines, their values worked by hand again from the text, with the arithmetic beside them.
+

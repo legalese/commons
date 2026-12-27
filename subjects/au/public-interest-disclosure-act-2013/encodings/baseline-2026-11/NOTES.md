@@ -229,3 +229,4 @@ Work Act 2009 (s 22), the general law and other Acts may still protect the perso
 - Link to the Fair Work Act 2009 encoding (s 22 makes this Act a workplace law for Part 3-1; s 22A's election) and to the
   National Anti-Corruption Commission Act 2022 for NACC disclosures, when encoded.
 - A seat for the person accused of a reprisal and their employer (s 14(2), s 18); s 15(2) and s 23.
+

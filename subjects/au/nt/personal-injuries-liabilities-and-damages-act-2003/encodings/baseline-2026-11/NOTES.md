@@ -137,3 +137,4 @@ Nothing. No ledger entry named this Act, and no scenario life cites it.
 - **The Interpretation Act 1978** rules on reckoning time and on commencement.
 - **Case law** on "intoxicated", "materially contribute", "all reasonable steps", "gives occasion", "substantially the same", and on the temporal reach of Part 3A (finding 6). None was read.
 - An independent test pass and a human review.
+

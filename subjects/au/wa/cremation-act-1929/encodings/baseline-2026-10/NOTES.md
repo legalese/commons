@@ -305,3 +305,4 @@ An independent check through a local jl4-service form engine found that some inp
 Not changed:
 
 - **Record inputs in questions of another role.** The arranger's questions take the `Death` record `the death` (and the licensee's s 9-14 question takes it too), so the form engine keeps them for the family, the crematorium and the doctor, and keeps the licensee's question for the arranger: it cannot settle a question while a record input is unanswered. The code already answers `does not arise for you` for those roles without reading the record; the gap is in how the engine decides what to drop (it should evaluate with the role alone first). Flattening the baseline's record into separate fields would restate the baseline, against the layering rule (see the decision above on the `Death` record).
+

@@ -253,3 +253,4 @@ Findings 24 to 28 come from the fix pass of 24 October 2026. Each corrects the e
 ## Licence
 
 The deposited texts are reproduced under the Northern Territory copyright policy of 8 October 1996. **Owner's ruling, 24 Oct 2026 (Michael): the NT terms permit reproduction but are silent on adaptation; as for the Canadian texts, Northern Territory legislation may be quoted in L4 encodings in Commons**, keeping the NT attribution and the unofficial-copy notice. Every module header carries both, and `SOURCE-LICENSE.md` here copies the licence of the Act and of the Regulations.
+

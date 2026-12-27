@@ -119,3 +119,4 @@ Article 52. Nothing else of the Agreement has the force of law under s 7(1).
   for whether Article 52 extends beyond paragraph 1.
 - No case law on Article 46 immunities (in Singapore or on the parallel clauses of other
   development banks' charters) was searched.
+

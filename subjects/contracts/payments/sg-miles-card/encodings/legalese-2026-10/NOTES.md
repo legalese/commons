@@ -228,3 +228,4 @@ The three registers validate.
 - No web archive copy of the four superseded PDFs was looked for.
 - No statement or points award was checked against any reading.
 - The earlier row, `../legalese`, was not touched. It pins the DBS yuu and Woman's terms at digests that those URLs no longer served on 5 December, so its `source/fetch.sh` can be expected to report both; it was not run.
+

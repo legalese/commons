@@ -432,3 +432,4 @@ question) failed as they should. All five files of the encoding run with 0 error
   is an ordinary input, the answer of the notifiable variation question, not a situation; the decision is recorded
   above. The form asks it first, after the situation.
 - `cta-qa-cases.l4` now has 275 cases, all satisfied.
+

@@ -99,3 +99,4 @@ Also read with `../../../old-age-security-act/encodings/baseline-2026-10/` (EI p
 - Deposit the year's maximum yearly insurable earnings, premium rate and regional rates (ESDC and the Commission publish them; the regional rates change monthly) and encode them as dated tables.
 - Encode disentitlement (ss 18, 31-33, 36-37), earnings during a claim (s 19) and the allocation of separation monies, which decide how much of the maximum is actually paid; and special benefits.
 - An independent test pass against Service Canada's published decisions and the Social Security Tribunal's case law on misconduct and just cause.
+

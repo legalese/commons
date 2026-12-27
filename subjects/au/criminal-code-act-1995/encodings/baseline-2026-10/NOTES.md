@@ -94,3 +94,4 @@ The 2026-10-18 defaults:
 - **More offences** a member of the public meets: Part 7.3 fraud (ss 134.1, 134.2, 135.2), Part 7.2 theft, Part 10.6 telecommunications offences beyond s 474.17, Part 9.1 drug offences.
 - **Case law.** No case was read; finding 4 and finding 10 are readings of the text, and every "one of fact" question is left to the tribunal.
 - An independent test pass and a human review.
+

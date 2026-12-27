@@ -157,3 +157,4 @@ in 2027 was one; on her temporary partner visa in 2025 she was not. Asserted.
 - s 22(4A) (administrative error and unlawful presence) and the special residence
   requirements were not modelled.
 - No case law or departmental policy was searched.
+

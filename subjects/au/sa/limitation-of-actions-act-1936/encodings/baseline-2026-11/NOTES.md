@@ -223,3 +223,4 @@ this encoding's entry would be a `no-row` line closed by its first commit.
 Check the text against the authorised PDF and the register's current version; have a lawyer review the forks
 (especially F4, F7, F9, F14, F15); find the pre-2004 text of s 45(2) and s 48; encode Part 3 (trusts) for estate claims, the defendant's seat (s 45A(4), (5)), and Part 2 if
 land claims are wanted; run an independent test pass.
+

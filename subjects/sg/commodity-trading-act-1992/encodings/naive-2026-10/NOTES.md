@@ -103,3 +103,4 @@ and the s 60 general penalty ($20,000) are fine-only. Asserted.
 - Whether an activity is a "commodity contract" at all, and so outside the futures
   regime of the Securities and Futures Act 2001, is taken as given. The definitions in
   s 2 and the s 3 carve-outs are not modelled.
+

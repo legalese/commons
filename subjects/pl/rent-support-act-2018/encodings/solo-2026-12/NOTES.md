@@ -623,3 +623,4 @@ The author's own list of what its notes assert and the encoding has no rule, fie
 - No switch for F22 (reason in the register).
 - A Polish lawyer has read none of the readings decided by Claude on 2026-12-17 (F1, F2, F14, F22, F28, F34, F37 to F43); each says so in its register row.
 - The refuter's remark that GUS announces the average annual price index as a year-on-year figure (F14) is from outside the deposit and was not checked.
+

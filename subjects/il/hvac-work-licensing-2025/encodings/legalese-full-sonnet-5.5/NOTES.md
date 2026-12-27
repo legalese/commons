@@ -1542,3 +1542,4 @@ The lead audited every agent's transcript on 2026-10-14. Results:
 
 - A bilingual working paper (English and Hebrew) on the conflict between Second Schedule Part B items 1 and 5 for the 5-unit certificate, with applicants that turn on the choice, was prepared for the drafters. It is a private page, not a file of this row.
 - A prototype of the s.32(2) question as an event log judged twice (at the deadline and on hindsight) lives in the lead's scratch directory.
+

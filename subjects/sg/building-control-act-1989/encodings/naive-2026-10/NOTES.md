@@ -73,3 +73,4 @@ follows the text; the question is flagged, not answered.
 - **No case law was searched.**
 - Periodic façade inspection (Part 5) and the maintenance notices (Part 4A) are not
   encoded.
+

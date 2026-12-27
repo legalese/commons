@@ -186,3 +186,4 @@ The CPI numbers in the cases are illustrative, not the published series, and the
   to the input. A reading of the PPL rules or the departmental guide would settle it.
 - Instalment periods and paydays (s 64), PPL funding amounts beyond s 73, employer notices
   (ss 82, 102–105), review and debts are not encoded.
+

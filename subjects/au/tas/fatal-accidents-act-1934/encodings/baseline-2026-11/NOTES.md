@@ -178,3 +178,4 @@ statement of claim (a missing event, F4).
 - The Acts Interpretation Act 1931 (Tas) rule for reckoning "6 months after" (F1) and the Relationships Act 2003 (Tas)
   for "personal relationship" (finding 3), if deposited.
 - A lawyer's view on forks F2, F3, F5-F8 and findings 1, 5 and 8; an independent test pass and a human gate.
+

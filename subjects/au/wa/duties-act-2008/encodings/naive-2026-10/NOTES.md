@@ -143,3 +143,4 @@ WA land each company holds. The cases show both outcomes on hypothetical holding
 - Add linked entities and relevant arrangements to landholder duty, and add foreign landholder duty.
 - Correct the scenarios' expected figures (c051, c074, c081, d055) and the ledger's provision references.
 - Check against Revenue WA's published calculators and rulings. None were consulted.
+

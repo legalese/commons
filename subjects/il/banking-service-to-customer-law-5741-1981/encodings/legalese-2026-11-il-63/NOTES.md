@@ -142,3 +142,4 @@ The rest of the sentence of s 3 of the Act in Sefer HaChukim 3510, and the other
 The footnotes that give the Law's original publication (Sefer HaChukim 5741, p. 258) were read from the page images of printed pages 223 and 454 and are in no deposit.
 The Knesset addresses of the three whole files were not re-fetched.
 Only one comparison of the two printings of the inserted words was made, and it compares two transcriptions typed by this row's builder, one from the crop and one from the consolidation's line.
+

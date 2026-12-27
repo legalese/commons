@@ -1689,3 +1689,4 @@ The two answer different questions: Axiom's "net" leaves out national insurance 
 Beyond that, Axiom answers across facts IL-07 declines (single parents, pension credits, s 65, s 48A, the s 72 months), bounding them in prose rather than refusing them.
 Nothing Axiom's pipeline does shows IL-07 wrong on the Hebrew, and nothing here proposes a repair.
 The open items stay those already recorded: the independent pass's F1-F4, which Axiom's pipeline does not reach except that it shares F3's shape; and section 8's questions, three of which (K1, K3, K5) it answers the same way without settling them.
+

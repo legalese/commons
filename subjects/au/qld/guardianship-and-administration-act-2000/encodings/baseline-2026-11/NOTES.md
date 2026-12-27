@@ -237,3 +237,4 @@ This encoding follows the rulings; it carries no `NOTHING-kind` tags. The ruling
 - A link, in a register outside the code, to the Succession Act 1981 s 41(8) (9 months, finding 5) and the QCAT Act s
   143 (28 days, finding 10), both deposited as their own subjects.
 - Further seats: the administrator, and a family member applying for an appointment.
+

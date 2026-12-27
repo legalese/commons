@@ -141,3 +141,4 @@ None of the lives' events is a door-to-door sale, so the unsolicited consumer ag
 - Encode manufacturers' liability (ss 271–274), where ss 58 and 59(1) are enforced.
 - Every evaluative test (acceptable quality, major failure, the rejection period, unfair, misleading, undue harassment) is an input. No case law was read.
 - The price under s 3(4)–(9) (mixed supplies, credit) and business-day counts are inputs.
+

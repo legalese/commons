@@ -310,3 +310,4 @@ baseline's fixtures unchanged. 0 errors and 0 warnings in all four files (`htta-
 70 satisfied; `htta-qa.l4`; `htta-qa-cases.l4`); `l4 check htta-qa.l4` succeeds. A script listed every `@export` with
 its inputs and checked `my role` first everywhere, the three situation inputs, each role branch reading its situation
 first, and no DEONTIC or EVENT input. Negative control: a case reading an ASSUMEd input fails.
+

@@ -1186,3 +1186,4 @@ They are findings about the text, not about the encoding.
 7. The seat layers are deployed and asked from a form once, by a person who is not the encoder, with real facts; they have been run with `l4 run` and `l4 batch` only.
 8. Division IX (group termination) and complaints and remedies, which touch these Divisions (ss 240 to 246), are encoded if the seats are to answer "may I complain?".
 
+

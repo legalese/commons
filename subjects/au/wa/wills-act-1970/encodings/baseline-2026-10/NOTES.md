@@ -260,3 +260,4 @@ ASSUMEd) and 5 situation cases. `l4 check wills-qa.l4` succeeds. `l4 run` gives 
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `wills-cases-making.l4` 68 of 68, `wills-qa-cases.l4` 179 of 179: **247 of 247 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

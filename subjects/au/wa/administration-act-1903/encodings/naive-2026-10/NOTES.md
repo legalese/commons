@@ -180,3 +180,4 @@ counts either way. Asserted.
 - s 14(4) interest is simple interest on whole years only. Part payments and
   appropriation dates are not modelled.
 - No case law or Supreme Court probate practice was consulted.
+

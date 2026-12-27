@@ -127,3 +127,4 @@ No order postponing the item added by section 27 of Sefer HaChukim 3571 was look
 The 5773 and 5774 instruments that the consolidation lists for item (18ו) were not read.
 The covers of Kovetz HaTakanot 7721 and Sefer HaChukim 3571 were read from the text layer, not from an image.
 The text of the item added by section 27 and paragraphs (1) and (2) of section 28(א) were seen on the page but are left out of the deposited image and are no part of this row; (1) and (2) name provisions other than section 27.
+

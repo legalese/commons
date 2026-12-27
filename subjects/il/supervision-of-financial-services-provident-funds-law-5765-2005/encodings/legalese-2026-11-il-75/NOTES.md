@@ -242,3 +242,4 @@ Mutation control: two deliberate faults in a scratch copy (the letter Dalet adde
 - The completeness of the consolidation's header box and tags is CONSOLIDATION-ONLY.
 - The other pages of the three issues, among them printed pages 53 to 55 of SH 2932, and the cover pages, were not viewed.
 - The row makes no statement about how either reference is applied.
+

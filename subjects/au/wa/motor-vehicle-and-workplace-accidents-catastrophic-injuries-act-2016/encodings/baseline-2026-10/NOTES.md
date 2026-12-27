@@ -248,3 +248,4 @@ The helpers that read these enumerations, and the new `What kind of need it is`,
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `mvwaci-cases-ciss.l4` 45 of 45, `mvwaci-qa-cases.l4` 239 of 239: **284 of 284 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

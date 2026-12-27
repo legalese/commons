@@ -691,3 +691,4 @@ Still open for a domain expert: whether any other provision fixes when regulatio
 **Readings that differ between sibling rows.**
 This row does not apply s.10(c) to periods of validity (its F-X2), as `legalese` does not (its F7); `legalese-opus-5.5` does apply it to validity (its F31).
 All three are open readings.
+

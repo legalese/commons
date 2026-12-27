@@ -203,3 +203,4 @@ Cross-folder IMPORT does not work, so the links are recorded here.
 - Add the trustee, company and foreign surcharge rates (Schedule 2, s 33), the trust and company primary production exemptions (s 53(2)(b)–(d)), s 75, s 78 and the clearance certificate fee (Regulation s 3) if a scenario needs them.
 - Settle the s 74(2)(b) reading (the stated date, or the day after; an input since 2026-12-22, with no default; the stated date is the recommended reading) against Queensland Revenue Office practice or a decision, none of which was found on 2026-12-22.
 - Run the Legalese Studio stages this baseline skipped: Resolve, Refine and Test, an independent test pass, and the human gates.
+

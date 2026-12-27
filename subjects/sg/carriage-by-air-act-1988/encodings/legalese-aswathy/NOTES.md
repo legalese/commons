@@ -255,3 +255,4 @@ It was written against a pre-release `l4` that had `REFUSE` and `#ASSERT REFUSED
 - **`YMD`.** The stable `daydate` library has no `YMD`; `caa-types.l4` now defines it as `Date d m y` in ISO argument order (the lenient constructor; every literal in the encoding is a real date).
 
 **Check results** (stable `l4` 1.6.98, `JL4_LIBRARY_PATH` unset; `l4 run` on every module, assertions counted from the output): every module 0 `DiagnosticSeverity_Error`; `caa-tests-act.l4` 68/68; `caa-tests-final.l4` 32/32; `caa-tests-liability.l4` 192/192; `caa-tests-scope.l4` 165/165; `tests-independent.l4` 343/343. Total 800 assertions written, 800 satisfied, 0 failed.
+

@@ -300,3 +300,4 @@ Findings 23 to 26 are corrections made after the independent verification of 202
 - Encode the out-of-scope parts as needed: trusts and companies, foreign investor land tax (Div 1A with Rating Act s 6A, so that a foreign owner gets an amount instead of `not covered`), the other exemptions.
 - The amount question screens out foreign investor land tax and the other exemptions (finding 24), but not land the owner holds as a trustee (s 6(3)-(5), s 24(4)) or land being subdivided (s 25). The seat is taken to be an individual owning in their own right, with no subdivision; a screen for both would be the next step.
 - Check against State Revenue Office calculators and rulings. None were consulted.
+

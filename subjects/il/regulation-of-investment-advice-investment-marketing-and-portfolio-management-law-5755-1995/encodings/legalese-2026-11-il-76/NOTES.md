@@ -211,3 +211,4 @@ Mutation control: one deliberate fault in a scratch copy (the second occurrence 
 - SH 2006, SH 2024, SH 2229, SH 2232, SH 3046 and SH 3510 are read and not deposited; nothing in this row shows what their pages print.
 - Instruments other than those named in section 7 were not read; the consolidation's tag list is CONSOLIDATION-ONLY, and a page does not show that no other instrument touches the paragraph.
 - Open for a domain expert: how the instruction and the clause are read together in practice; this row does not say.
+

@@ -89,3 +89,4 @@ scheduled and owned by the grantor at execution, so after-acquired goods are out
   12-month renewal period needs the Interpretation Act and case law.
 - No case law on what is a "bill of sale" (for example hire-purchase disguises) was
   searched; the instrument list is a handful of illustrations.
+

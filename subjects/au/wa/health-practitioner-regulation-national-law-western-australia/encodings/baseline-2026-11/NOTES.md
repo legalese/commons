@@ -131,3 +131,4 @@ Nothing. No ledger entry named this Law, and no scenario life cites it.
 - **The rest of Part 8** (investigations, panels, the State Administrative Tribunal's powers under s 196), if a notifier's questions about outcomes are wanted.
 - **The Limitation Act 2005 (WA) and the Civil Liability Act 2002 (WA)**, for the negligence claim itself; this Law gives a patient no right to compensation.
 - An independent test pass and a human review.
+

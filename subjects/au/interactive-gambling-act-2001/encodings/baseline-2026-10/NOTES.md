@@ -138,3 +138,4 @@ the information, levy and review parts of Part 7B are out.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `iga-cases-gambler.l4` 68 of 68: **68 of 68 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

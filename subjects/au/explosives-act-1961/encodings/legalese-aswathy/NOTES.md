@@ -58,3 +58,4 @@ The encoding is written from the seat of **the person who handles explosives, or
 ## Open questions for an Australian lawyer
 
 - **F1:** from when does a continuing offence's daily fine run?
+

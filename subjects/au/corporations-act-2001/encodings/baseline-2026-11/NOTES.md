@@ -334,3 +334,4 @@ NOTHING-kind (limited by its own wording).
 - Not changed: the "relative" connection in `Am I an eligible whistleblower`. s 1317AAA(g) makes "a relative of an
   individual referred to in any of paragraphs (a) to (f)" eligible; (a) to (e) apply to every regulated entity, so a
   relative qualifies for any entity, not only a superannuation entity.
+

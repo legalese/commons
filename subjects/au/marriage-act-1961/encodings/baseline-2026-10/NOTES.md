@@ -146,3 +146,4 @@ discipline, diplomatic and Defence Force marriages, and the State registration A
 - The s 42B reading in finding 5 has not been checked against case law; no case law was consulted.
 - Schedule 1 item 5 (an additional statutory guardian) is noted, not encoded; s 88D(5) is not encoded.
 - There was no independent test pass.
+

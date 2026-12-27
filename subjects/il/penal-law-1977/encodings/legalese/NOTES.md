@@ -183,3 +183,4 @@ This is a known hard limit, not an oversight.
 **The projections are a point-in-time record.**
 canon runs no CI, and this module is outside `l4-ide`'s corpus globs, so nothing regenerates them when the printer changes.
 Re-run the commands above before trusting a file in `projections/`.
+

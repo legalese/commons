@@ -1164,3 +1164,4 @@ The encoder's session received, after a context summary, the paths only of four 
 It did read the test author's report for this row (its scenario texts and verdicts) to build its table of scenario codes, and compared three files with the copies the author was given; it did not open `tests-independent.l4`.
 
 **Check.** `check.sh` with `tests-independent.l4` in the folder, run with `L4_TARGET=unstable` (so not compared with a main build) and the pinned binary `l4-unstable-0528`: 22 modules, 2710 satisfied, 26 failed (the expected 26: 12 in `tests-red.l4` and 14 in `tests-red-completion.l4`), 0 refused, run on 2026-10-29.
+

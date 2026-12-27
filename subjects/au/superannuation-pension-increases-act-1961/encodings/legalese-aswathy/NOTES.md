@@ -47,3 +47,4 @@ The encoding is written from the seat of **the prescribed pensioner, or the wido
 ## Open questions for an Australian lawyer
 
 - **F3:** is the widow's increase computed before or after the s 4(2) offset?
+

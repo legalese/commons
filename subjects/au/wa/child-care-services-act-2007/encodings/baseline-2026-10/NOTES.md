@@ -259,3 +259,4 @@ case that the layer's answer equals the baseline export's on the same facts. A s
 session's scratch folder) listed every export's parameters and confirmed: `my role` first everywhere; the situation
 parameter identical in name, type and `@desc`, and second, wherever taken; every other shared parameter identical too; no
 DEONTIC or EVENT input.
+

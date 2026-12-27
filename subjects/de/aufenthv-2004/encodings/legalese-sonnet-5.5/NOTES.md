@@ -156,3 +156,4 @@ No assertion is expected to fail. The check does not see a different trace outco
 - Compare the Visa Code excerpt with the Official Journal text, since the consolidated version has no legal effect and may have been amended since 28.06.2024.
 - Decide F1 to F3 with someone who knows German administrative law: the article's reading is a new argument, not a settled one, and the Myanmar consequence is new.
 - Have a domain expert read the encoding against the German text (the pipeline's HG1).
+

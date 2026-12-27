@@ -389,3 +389,4 @@ and have no OTHERWISE, as do its helpers over `Transport or traffic offence` and
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `lpul-cases-costs.l4` 29 of 29, `lpul-cases-practice.l4` 25 of 25, `lpul-cases-trust.l4` 15 of 15, `lpul-qa-cases.l4` 310 of 310: **379 of 379 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

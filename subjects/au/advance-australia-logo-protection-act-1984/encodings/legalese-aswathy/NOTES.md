@@ -64,3 +64,4 @@ The encoding is written from the seat of **the trader dealing with articles bear
 ## Open questions for an Australian lawyer
 
 - **F1:** does a licence from the owner excuse importing under s 11(1)(c)?
+

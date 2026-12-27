@@ -147,3 +147,4 @@ both answers are asserted. Remedial action in time takes the event out entirely
 - The day Jake's debt agreement was made, Jarrah's turnover, and the dates of Jake's
   defaults are not in the scenarios. The case file uses assumptions.
 - No OAIC guidance, determination or case law was read.
+

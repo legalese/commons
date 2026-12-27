@@ -236,3 +236,4 @@ warnings, 67 + 183 assertions satisfied); three things go wrong on the site, non
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sca-cases-spent.l4` 67 of 67, `sca-qa-cases.l4` 183 of 183: **250 of 250 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

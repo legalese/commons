@@ -101,3 +101,4 @@ inference). Asserted.
 - The s 32(4) reading and the quorum-fraction reading are inferences that need a lawyer.
 - The Public Sector (Governance) Act 2018, which now governs much of the Board and the
   Chief Executive (ss 9(7), 11(2), 13(2), 15), was not read.
+

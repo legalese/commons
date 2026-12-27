@@ -115,3 +115,4 @@ At the user's direction, the next-working-day rule in s 55 of the Legislation Ac
 `check.sh` on 2026-10-17: 258 satisfied (134 encoder, 124 independent), 2 failed (2 independent assertions written before the s 55 change). The encoder's tests whose deadlines moved were changed and marked; tests of the rule were added.
 
 **Open question (s 55).** Does Legislation Act s 55 really let the s 5(1) review "in each year ending on 31 December" be done in the following January? Read literally it does, since 31 December is never a working day; the encoding applies it at the user's direction.
+

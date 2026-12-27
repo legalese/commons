@@ -224,3 +224,4 @@ s 1230C(2) "only if", s 1231(1A) "if", s 1231(1AA) "must not", s 1237AAB(5) "mus
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `ssa-cases-debts.l4` 126 of 126: **126 of 126 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

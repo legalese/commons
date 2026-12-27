@@ -275,3 +275,4 @@ The expected values were worked by hand from the paragraphs' arithmetic (each ca
 
 **Also fixed 2026-11-24:** `cpf-self-employed.l4` line 183 read `NOT a AND NOT b`; the unstable compiler now rejects that (`check/not-reaches-connective`), and with it the 15 assertions of `cpf-cases-self-employed.l4`. Each NOT is now bracketed.
 
+

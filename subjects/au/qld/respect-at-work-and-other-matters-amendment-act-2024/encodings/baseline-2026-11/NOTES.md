@@ -311,3 +311,4 @@ anything the former law governs under s 285, are "not covered".
   questions can sit on it; ss 7A, 7B and 21 belong there.
 - An independent test pass, and a lawyer's review of F1, F6, F12 and F13.
 - A respondent seat (the positive duty, s 205 exemptions), once the 1 July 2025 group commences.
+

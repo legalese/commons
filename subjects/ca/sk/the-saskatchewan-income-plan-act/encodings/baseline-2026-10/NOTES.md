@@ -72,3 +72,4 @@ Read with `subjects/ca/old-age-security-act/` (the federal OAS Act and Regulatio
 - **The federal Table of Rates**, deposited from the OAS side, so the GIS reduction can be computed from income rather than entered.
 - **A check of findings 3 and 4** against ministry practice (none was read).
 - **An independent test pass.**
+

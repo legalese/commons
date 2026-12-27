@@ -107,3 +107,4 @@ by written notice to the Director (s 26(3), (4)). Asserted.
   was not examined.
 - s 6 (applying a description, including oral statements and requests) and
   s 7 (class advertisements) are inputs here, not rules.
+

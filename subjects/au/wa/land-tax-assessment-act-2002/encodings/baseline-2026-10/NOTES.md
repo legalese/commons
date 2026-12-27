@@ -231,3 +231,4 @@ parameters. It checks that `my role` comes first in each, that each situation in
 `@desc` wherever it appears (the notice input in the owner's three questions and the holder's one), and that no input
 is DEONTIC or EVENT. It also generated the 90 role and situation cases. `Who owns it` is read by the baseline through a
 CONSIDER that lists every value, so an ASSUMEd value would fail if read.
+

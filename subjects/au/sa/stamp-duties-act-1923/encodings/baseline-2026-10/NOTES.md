@@ -283,3 +283,4 @@ Findings 22 to 28 come from the fix of 24 October 2026. Each corrects an answer 
   - the remaining vehicle exemptions.
 - Confirm the reading of s 42BA(2) in finding 22.
 - Check against RevenueSA's calculators and guidance; none were consulted.
+

@@ -88,3 +88,4 @@ Read with the federal subjects (`subjects/ca/canada-pension-plan/`, `employment-
 - **SAID** (the disability program, R.R.S. c. S-8 Reg 11, already deposited), which has its own asset limits and income exemptions and is where many SIS applicants with disabilities belong.
 - **Sections 3-2 and 3-3(2)** (disposal of assets) and the conversion periods of ss 2-8 and 2-9.
 - **An independent test pass**, and a check of findings 5 and 6 against ministry policy (none was read).
+

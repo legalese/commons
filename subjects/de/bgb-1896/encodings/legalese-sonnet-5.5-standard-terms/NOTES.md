@@ -1113,3 +1113,4 @@ In the order in which a wrong answer would move the most results.
     Three readings of single words: "mindern oder ... nach seiner Wahl zurückzutreten" in § 309 no. 8 b bb (both rights or either), "in Bezug auf eine Inhaltskontrolle einzelner Bestimmungen" in § 310(1) sentence 3 (every clause or the VOB/B provisions only), and "Haftungsbeschränkungen" in the exception of § 309 no. 7 (limits only or exclusions too).
 17. **F25.**
     Which of the plain yes-or-no evaluations should be inputs that the person can leave open?
+

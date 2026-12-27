@@ -140,3 +140,4 @@ resolve this; the regulations on renewal were not read. Not asserted.
 - Encode s 54 postponement and s 49(2)'s commencement day ("the 28th day after the
   notice is given or a later day") with dates.
 - No case law or Department of Transport guidance was searched.
+

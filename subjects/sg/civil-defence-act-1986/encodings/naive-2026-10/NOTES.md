@@ -111,3 +111,4 @@ company's offences unless they prove both no consent or connivance and due dilig
 - s 106A(1)(b) and (c) (using a rank designation in business; representing oneself as
   a member) are not separately encoded.
 - No case law was searched.
+

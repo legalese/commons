@@ -470,3 +470,4 @@ parsed as `NOT (a AND b)`. Every negation in the module is now bracketed.
 - No case law, FWC decision or Fair Work Ombudsman guidance was retrieved. The s 15AA test,
   "harsh, unjust or unreasonable", and "reasonable business grounds" are judgments of the
   FWC and the courts that this encoding only asks about.
+

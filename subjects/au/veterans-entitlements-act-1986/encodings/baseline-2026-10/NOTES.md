@@ -148,3 +148,4 @@ The 2026-10-18 defaults:
 - **The MRCA** (`REQ-0071`), which now takes every new claim for a disability or war widow's pension.
 - **Pending claims at 1 July 2026** are now answered by the Consequential and Transitional Provisions Act baseline (`subjects/au/military-rehabilitation-and-compensation-consequential-and-transitional-provisions-act-2004/encodings/baseline-2026-10/`, `REQ-0109`): a VEA claim made before 1 July 2026 of a kind s 12AA closes, and not finally determined by then, continues under this Act, including review (that Act's s 89); a pending prisoner of war claim or Part VII application becomes an MRCA claim (its ss 110, 112). This baseline has no `not covered` answer for pre-2004 conditions, so nothing in its code changes.
 - **Wider sources.** No DVA policy (CLIK), ruling or case was read. The reading in finding 5 of "within 3 months" at a month end is an interpretive choice.
+

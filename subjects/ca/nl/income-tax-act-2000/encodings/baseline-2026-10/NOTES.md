@@ -88,3 +88,4 @@ Read with the federal Income Tax Act encoding, `subjects/ca/income-tax-act/` (be
 ## Access
 
 The House of Assembly site (assembly.nl.ca) and gov.nl.ca were reachable over HTTPS with the honest user agent, at least 3 s between requests; robots.txt read first on each host. About 25 requests in all. A request for the CRA's provincial form NL428 on canada.ca was sent before its robots.txt had been read; canada.ca's robots.txt disallows `/content/dam/cra-arc/formspubs/`, so the file was deleted unread and nothing from it is used.
+

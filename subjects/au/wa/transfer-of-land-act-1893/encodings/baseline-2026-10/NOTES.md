@@ -283,3 +283,4 @@ baseline's export on the same facts), 208 role cases (every question for each ro
 ASSUMEd) and 55 situation cases (each value under which a situation does not hold, later inputs ASSUMEd). `l4 check
 tla-qa.l4` succeeds. `l4 run` gives no diagnostics on `tla-title.l4` or `tla-qa.l4`, and `tla-cases-title.l4` still
 gives 70 of 70.
+

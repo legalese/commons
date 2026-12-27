@@ -157,3 +157,4 @@ The capstone's premise (K21: a partial or young worker's minimum is at most the 
 ## 9. What was assumed rather than read
 
 F5, F6, F9 and the cap of the fraction at 1; that the figures of 6,247.67 and 6,443.85 hold between their dates; that the average wage of 13,566 is the Law's average wage on 1 April 2026; that the pay components are classified by the caller.
+

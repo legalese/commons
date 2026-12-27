@@ -98,3 +98,4 @@ Code 2010 was not read). Asserted.
 - What Act 21 of 2025 changed in ss 3, 6(1) and 7(1) is not visible in the deposit.
 - No case law on "offensive weapon", "lawful purpose" or the s 11 presumptions was
   searched.
+

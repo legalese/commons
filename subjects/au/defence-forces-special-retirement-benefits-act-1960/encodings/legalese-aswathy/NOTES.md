@@ -66,3 +66,4 @@ The encoding is written from the seat of **the Regular Army soldier discharged i
 ## Open questions for an Australian lawyer
 
 - **F4:** for a statement served on 31 January, is the prescribed day 28 February?
+

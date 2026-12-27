@@ -133,3 +133,4 @@ It therefore tests the c04a questions fully and each other section once or twice
 - Decide, with someone who knows group insurance, how group income protection inside super is usually written, and so whether it is commonly a continuous disability policy. The answer here turns wholly on the facts asked.
 - Encode the policies issued before the Act commenced (full age 21 or 18, s 218; s 219(3)(b)(i); s 207(6)), ss 201-203 (trusts and change of trustee), and s 210(3), (4), (6)-(9) (interest and increases in sum insured).
 - An independent test pass and the human gates.
+

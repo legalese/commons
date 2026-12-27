@@ -83,3 +83,4 @@ those mentioned in the Ordinance and those claiming through them. Asserted (s 6)
   reading, or case law; none was searched.
 - Whether the Interpretation Act reads "the Colony of Singapore" as Singapore was not
   checked.
+

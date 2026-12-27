@@ -91,3 +91,4 @@ under 100% of paid-up capital (s 44(3)). Asserted.
   and s 19's "all the attributes and incidents" limb are not modelled separately.
 - Continuing-offence daily fines (ss 4, 5, 7, 10, 13, 48, 49) are not encoded.
 - No case law was searched.
+

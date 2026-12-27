@@ -105,3 +105,4 @@ Read with the federal Income Tax Act encoding, `subjects/ca/income-tax-act/` (be
 - **The other Trillium Benefit credits** (ss 103.9-103.13), which need property tax, rent and northern residence facts.
 - **The federal inputs** from the Income Tax Act encoding, once it is published.
 - **An independent test pass**, and a check of findings 4, 6 and 7 against CRA or Ministry of Finance guidance (none was read).
+

@@ -388,3 +388,4 @@ The positive controls (rule mutations that fail the tests) are described under M
 - Encode, or decide not to, the route of SGB VII § 9(2) and (2a) for a disease that is not listed, which the government says gives the same benefits (finding 9).
 - Have a domain expert read the encoding against the German text (the pipeline's HG1).
 - Ask an independent test author, who has not seen this encoding, to write expectations for the grounds and for the worker's entry from the German text; the tests here were written by the encoder.
+

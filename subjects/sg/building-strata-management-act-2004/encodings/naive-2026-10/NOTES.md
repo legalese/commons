@@ -78,3 +78,4 @@ proportion. Asserted.
   prescribed by-laws were not encoded.
 - The Strata Titles Board's powers to vary contributions (s 108) are not encoded.
 - No case law or Board decisions were searched.
+

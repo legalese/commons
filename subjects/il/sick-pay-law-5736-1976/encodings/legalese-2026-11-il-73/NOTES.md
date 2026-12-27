@@ -253,3 +253,4 @@ The Hebrew Wikisource consolidation is revision 2799317 of 2023-08-27T17:30:38Z,
 - The amending instruments of the Interpretation Law, the transitional provisions and the commencement of the 1995 National Insurance print, chapter ו׳ beyond its heading, the whole 1995 print for a chapter numbered ג׳2, and the chapter numbering of the Companies Ordinance between 1983 and 2018 were not read.
 - Pages of the whole files that are not named in section 3 were not viewed.
 - Open for a domain expert: whether either citation is applied in practice as written, and how; this row does not say.
+

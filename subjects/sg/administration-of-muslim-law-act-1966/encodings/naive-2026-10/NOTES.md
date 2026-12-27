@@ -168,3 +168,4 @@ in accordance with it. Asserted.
 - Whether the High Court or Public Trustee in practice requires a certificate before granting or distributing (Probate and
   Administration Act 1934, Rules of Court, practice); not retrieved.
 - No Syariah Court or High Court decisions were searched.
+

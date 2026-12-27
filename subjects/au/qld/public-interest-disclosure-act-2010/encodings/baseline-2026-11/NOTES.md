@@ -210,3 +210,4 @@ Nothing. Queensland has no requirement ledger, no ledger entry named this Act, a
 - Deposit and encode the Acts Interpretation Act 1954 rules on time (finding 9), and the Anti-Discrimination Act 1991 complaint process.
 - Add s 31(3), (4) (the reprisal risk on referral) and a seat for the person who is the subject of a disclosure, and one for the employer facing a s 43 claim.
 - A lawyer's view on findings 2, 3, 4, 5 and 6 and forks F10, F15 and F17, an independent test pass, and a human gate.
+

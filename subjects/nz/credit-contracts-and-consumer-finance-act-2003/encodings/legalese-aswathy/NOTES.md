@@ -82,3 +82,4 @@ The independent pass (`INDEPENDENT-TEST-REPORT.md`) found 3 disagreements, all r
 
 1. F5: which paragraph of s 89(1) does s 89(2)'s $200 minimum apply to?
 2. F4: how do the regulations calculate the s 45H rate?
+

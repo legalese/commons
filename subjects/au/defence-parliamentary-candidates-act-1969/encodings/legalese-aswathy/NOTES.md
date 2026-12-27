@@ -66,3 +66,4 @@ The encoding is written from the seat of **the member of the Defence Force who w
 ## Open questions for an Australian lawyer
 
 - None of substance.
+

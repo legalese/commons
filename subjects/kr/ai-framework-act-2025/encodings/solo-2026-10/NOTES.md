@@ -357,3 +357,4 @@ The tester listed these as untestable through the exported questions; each is tr
 - MSIT's notices under Act Art 32(3) and Decree Art 24(2), if any are made, and any draft under consultation, are fetched and deposited (a draft as `aid`, labelled "draft notice, not law").
 - An L4 provisions table with one row per article, as the Japan sibling has, so that the absence answers are computed rather than stated.
 - Decree Article 25's confirmation clocks (30 days, extendable once by 30; 10 days to ask for re-confirmation) are encoded, with a ruling on how the days are counted.
+

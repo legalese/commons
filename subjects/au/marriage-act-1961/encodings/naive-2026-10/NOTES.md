@@ -133,3 +133,4 @@ of the ceremony or a party's identity (s 45(4)). Asserted.
 - Which officer married Jake and Tahlia "at the registry" is not stated; a s 39(2)
   officer was assumed.
 - No case law was searched, in particular on the s 42B and s 48 point in finding 3.
+

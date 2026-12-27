@@ -117,3 +117,4 @@ The Act is about 240,000 characters. This baseline keeps to what a responsible p
 - **The size thresholds.** Verify the encoder's understanding in finding 5 against the deposited Regulations once they exist.
 - **Earlier and later law.** d072 (2051) and d091 (2076) are read on the 2025 compilation.
 - **Wider sources.** No ACNC guidance, ruling or case law was read.
+

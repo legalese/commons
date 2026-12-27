@@ -183,3 +183,4 @@ position under the agreement (s 10(5)-(7)); what stands behind the guarantee (ss
 - **Settle the readings** in findings 2, 5 and 6.
 - **Encode s 10(3)(a)**, the Mandate's timeframe for considering an application, once the
   Mandate is deposited.
+

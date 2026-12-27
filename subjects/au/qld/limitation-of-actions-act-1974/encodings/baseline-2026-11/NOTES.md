@@ -201,3 +201,4 @@ the encoding (*points outside the text*).
   majority (F2).
 - Encode the land, mortgage, rent and penalty provisions if wanted.
 - A lawyer's view on findings 1, 3, 5 and 6 and forks F3-F5, F7-F9, F11, F12; an independent test pass and a human gate.
+

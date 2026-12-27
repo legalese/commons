@@ -129,3 +129,4 @@ Left out because no life asks for them and each is a scheme of its own:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `faa-cases-administration.l4` 79 of 79: **79 of 79 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

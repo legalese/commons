@@ -169,3 +169,4 @@ It was written against a pre-release `l4` that had `REFUSE` and `#ASSERT REFUSED
 - **One independent assertion changed its expected value** (tests-independent.l4, E33/D1, fork F9). The independent pass expected a full match of 3000 with no regulatory cap given; the encoding refused, and the pre-release `l4` reported the assertion as refused, neither satisfied nor failed (encoding.json recorded "267 of 268, one refuses by design"). With no refusal the assertion would now fail, so it asserts the encoding's answer, `NOTHING`; the comment above it keeps the independent expectation, and the disagreement stays recorded as D1 and F9.
 
 **Check results** (stable `l4` 1.6.98, `JL4_LIBRARY_PATH` unset; `l4 run` on every module, assertions counted from the output): every module 0 `DiagnosticSeverity_Error`; `cdcsa-tests.l4` 223/223; `tests-independent.l4` 268/268. Total 491 assertions written, 491 satisfied, 0 failed.
+

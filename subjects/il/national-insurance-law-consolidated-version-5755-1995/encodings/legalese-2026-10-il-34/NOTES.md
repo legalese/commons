@@ -570,3 +570,4 @@ The file is frozen and was not touched; `check.sh` still declares 5.
 Not decided here.
 Whether the independent tester's fixture was meant to be a controlling shareholder's seven branches (unemployment and insolvency are excused to such a person by s 335(e)-(f)) is not recoverable from the file, which names it "employee rates above the tier".
 
+

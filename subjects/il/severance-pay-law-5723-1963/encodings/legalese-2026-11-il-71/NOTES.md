@@ -234,3 +234,4 @@ Mutation control: three deliberate faults in a scratch copy (the word ילד add
 - SH 2442 is typed without a deposited image.
 - The day the 2005 replacement took effect is not printed; 8.11.2005 is computed from the issue date and from the number of days the page prints.
 - Open for a domain expert: whether either reference is applied in practice as written, and how; this row does not say.
+

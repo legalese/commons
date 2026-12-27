@@ -207,3 +207,4 @@ The s 93-5(1) student contribution amount is still an input here; the baseline c
 - Take the indexed figures (loan limit, maximum contributions, thresholds after 2025-26) from the published indexation instruments.
 - Encode s 8 of the Medicare Levy Act 1986 and the tax-law components of repayment income, so that s 154-1(2) and s 154-5 stop being inputs.
 - Check the census-date boundary reading in finding 2 against ATO or departmental guidance.
+

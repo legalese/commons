@@ -109,3 +109,4 @@ Asserted.
 - The s 28G defences in (9) and (10) and the s 28H, 28I approvals were read but not
   encoded.
 - No case law, LTA guidance or subsidiary legislation was searched.
+

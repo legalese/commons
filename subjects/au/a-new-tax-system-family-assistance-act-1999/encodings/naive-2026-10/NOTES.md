@@ -150,3 +150,4 @@ The old case file's one supplied taper result (86 at $100,000) agrees with the f
 - **Calculation.** Encode the maintenance income test, FTB Part B and the higher rate child percentage.
 - **Historical versions.** Encode the compilations in force in 2003, 2006 and 2030-2033 if the lives are to be replayed as of their dates.
 - **Case law.** No AAT/ART decisions or Services Australia guidance were consulted.
+

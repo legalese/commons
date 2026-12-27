@@ -126,3 +126,4 @@ Applied here: the "where" conditions of ss 6(1), 8(1), 12(3), 12(4)(b), (e), 10(
 - Check the Interpretation Legislation Amendment Act 2018 changes to ss 1 and 7 against an authorised version.
 - The Interpretation Act 1978 (NT) rules on reckoning time are not applied beyond fork F1.
 - Deployment to Legalese Cloud, by a person with access.
+

@@ -304,3 +304,4 @@ To derive the Boolean from this row instead:
 8. What is the 2010 weighted price of VEH reg 2(a), as published?
 9. Which Wikisource notes were editorial, and what does the official publication print for the adjusted amounts (the published module)?
 10. Which provisions set a special assessment period (s 1 "שנת מס")?
+

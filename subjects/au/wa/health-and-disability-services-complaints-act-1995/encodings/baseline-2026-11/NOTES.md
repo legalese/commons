@@ -242,3 +242,4 @@ text gives (must reject, may reject, an offence).
 - A provider seat (`hdsc-seat-provider.l4`) for ss 36A, 50, 51, 52A and 66, and a health care worker seat for Parts 3D and
   3E, drawing on the same rules.
 - A lawyer's view on forks F1-F4, F11, F13 and F14, and on findings 3 and 4; an independent test pass and a human gate.
+

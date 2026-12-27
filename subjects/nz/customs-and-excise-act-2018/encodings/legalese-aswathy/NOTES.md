@@ -76,3 +76,4 @@ The independent pass (`INDEPENDENT-TEST-REPORT.md`) found that the Legislation A
 
 1. F2: is a penalty under s 159 "payable" from the close of its day, or from the next day?
 2. Should s 55 extend the s 123 deferred payment date when it falls on a non-working day?
+

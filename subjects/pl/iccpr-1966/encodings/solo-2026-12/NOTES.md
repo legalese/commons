@@ -1086,3 +1086,4 @@ The file's `Wykładnia` has no field for the judgement, and the wrappers that ke
   The five forked departures were chosen by whether a function of the encoding can return different values for the same facts under the two texts; a different test would give a different count.
 - The seat layers' identifiers for the State are masculine singular («moje», «podjąłem») where the State is feminine in Polish and the text speaks of it impersonally («Państwo»); the review's N5 suggested impersonal wording, which was not done for the identifiers because renaming them touches every module, the case files and NOTES for a stylistic gain, and the `@desc` and `@nlg` texts are the part a reader sees.
 - The identifier `ostatni dzień w terminie przy każdym odczytaniu` keeps «odczytaniu» (the review's N5 prefers «rozumieniu», and the free text now says that); it is a field name that the case files and NOTES cite.
+

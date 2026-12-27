@@ -130,3 +130,4 @@ the encoding's reading.
   regulations), and the gift and expenditure caps that now bind candidates (Division
   3A, 3AB) are not encoded.
 - No case law or AEC practice was consulted.
+

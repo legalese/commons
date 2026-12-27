@@ -276,3 +276,4 @@ A drafting note, not a finding about the law: in this `l4`, `NOT a AND b` parses
   personal interest", "involved" and the reasonable-director standard are judgments this
   encoding only asks about.
 - An independent test pass. Every expected value here was written by the encoder.
+

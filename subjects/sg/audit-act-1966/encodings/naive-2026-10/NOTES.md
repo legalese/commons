@@ -113,3 +113,4 @@ the President. Asserted (the 7-month boundary itself is not tested).
 - Whether s 6A applies to a company (it speaks only of "an individual") is left open.
 - No regulations under s 9, Auditor-General's reports or case law were retrieved.
 - Day-counting in s 8(3) is modelled as plain day numbers.
+

@@ -113,3 +113,4 @@ fifth of the fine. Asserted for ss 7 and 12.
 - Deemed registration ending on cancellation (s 7(2)) is not modelled; only
   suspension is.
 - The commencement date and whether any amendments have been made were not checked.
+

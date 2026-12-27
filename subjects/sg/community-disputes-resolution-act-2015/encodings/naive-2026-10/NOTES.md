@@ -134,3 +134,4 @@ would make the tort close to strict. Asserted on the first reading.
   are left as booleans. Tribunal decisions on them were not searched.
 - The 2026 provisions (ss 12A, 17A, 31A to 31E) were read but mostly not encoded.
 - The missing s 17(3A) should be checked against the official Act 43 of 2024.
+

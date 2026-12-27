@@ -170,3 +170,4 @@ This shows the tests can fail; it does not show that every rule is tested.
 `./check.sh` in this directory, with `l4` on `PATH` and `JL4_LIBRARY_PATH` unset.
 `check.sh` and `fetch-main-l4.sh` are copied unchanged (`cmp` identical) from `subjects/il/income-support-law-5741-1980/encodings/legalese-sonnet-5.5/`, not from IL-34 as the brief named: IL-34's `check.sh` is an older version with no main-build columns and IL-34 has no `fetch-main-l4.sh`, and the brief asked for the main columns.
 `il38-*.l4` import one another and `prelude` and `daydate`; they need no network.
+

@@ -305,3 +305,4 @@ the baseline's export on the same facts, in Daniel's d062 facts; the publisher's
 18 role cases (every question for the role it is not about, every other input ASSUMEd) and 16 situation cases. `l4 check
 da-qa.l4` succeeds. `l4 run` gives no diagnostics on `da-claims.l4` or `da-qa.l4`, and `da-cases-claims.l4` still gives
 45 of 45.
+

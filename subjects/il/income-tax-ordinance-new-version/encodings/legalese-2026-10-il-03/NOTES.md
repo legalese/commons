@@ -757,3 +757,4 @@ This encoding declines those years and takes the amount as an input, which is mo
 Axiom encodes s 120B as a pass-through and takes the s 121B(e) base and the age test from the caller; this encoding computes all three, and so carries the forks (F2, F4-F7, F9-F10) that Axiom leaves with its callers.
 No divergence found this encoding wrong on the Hebrew.
 The most useful thing Axiom offers this row is not its YAML but what it read in the amending Laws, and that should be verified at source before anything here changes.
+

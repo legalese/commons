@@ -243,3 +243,4 @@ outside its scope. As applied:
 - Confirm the commencement days in fork F1 against the proclamations, and the Act's own commencement day.
 - A lawyer's reading of forks F2-F15 and findings 2, 5, 6 and 12.
 - Check the deposited text against the authorised version: it was retrieved on 6 November 2026.
+

@@ -217,3 +217,4 @@ ruling of 2026-11-05 are applied site by site below.
   rather than asked.
 - A seat for the person against whom an injunction or s 500 claim is brought, drawing on the same rules.
 - An independent test pass.
+

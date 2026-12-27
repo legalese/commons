@@ -123,3 +123,4 @@ The stable `l4` cannot IMPORT across encoding folders, so these links are record
 - Deposit, and encode where they bite: the Crimes Act 1900, to check which offences are in part 2 and what s 66 (1) (b) covers; the Legislation Act 2001 (domestic partner, periods of time); the Family Violence Act 2016 (intimate partner); the Criminal Code s 25 (age of criminal responsibility); the Victims of Crime Act 1994 (the commissioner and the victims services scheme); the ACAT Act 2008 (review time limits); and the commissioner's guidelines under s 87 (appropriately qualified non-government agencies).
 - Encode the parts left out that touch the applicant: division 3.7 (variation within 7 years), s 63 (suspension), ss 34 to 37 (withdrawal and lapse), s 44 (related acts), and s 68 (no recovery from the estate).
 - Settle the readings in findings 10, 12, 13, 15, 16, 18 and 21.
+

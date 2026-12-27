@@ -1579,3 +1579,4 @@ No assertion is meant to fail.
 - The chapters out of scope (Chapters 2 to 7, 11, 16 to 18, 20 and Parts 19.3, 19.4, 19.6, 19.7) are encoded, or a decision is recorded that they stay out.
 - A provision inserted after 1 January 2006 into an older law is asked in the seat questions that depend on whether a section is determinative.
 - The seat is deployed and its questions are read as a form by someone who did not write them.
+

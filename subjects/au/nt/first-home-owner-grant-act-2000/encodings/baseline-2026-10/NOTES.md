@@ -164,3 +164,4 @@ An independent check of this encoding raised five points. Each was checked again
 ## Licence
 
 The text is quoted under the Northern Territory copyright policy of 8 October 1996 and **the owner's ruling of 24 Oct 2026 (Michael)**: the NT terms permit reproduction but are silent on adaptation; as for Canada, the texts may be quoted in L4 encodings in Legalese Commons, keeping the NT attribution and the unofficial-copy notice. The ruling is recorded in `SOURCE-LICENSE.md` here and in both subjects' `SOURCE-LICENSE.md`. Copyright in Northern Territory legislation is owned by the Northern Territory. The quotations come from an unofficial copy, not an official version. The L4 is Apache-2.0.
+

@@ -807,3 +807,4 @@ Each is a place where the text did not settle the matter and the encoder took a 
 | `registers/fork-register.json` | the fork register of section 5 |
 | `SOURCE-LICENSE.md` | the terms of the sources this row deposits |
 | `../../registers/source-bundle/` | the sections of the subject; this row adds `bgb-1924` to `bgb-1936`, each with its `.meta.json` |
+

@@ -1004,3 +1004,4 @@ No finding of this comparison shows a rule of this half wrong.
 What the comparison shows is mostly about scope: Axiom's composed net leaves out ss 35, 37-40(b), 45A, 47 and 65 by design, with no input by which a caller could say any of them applies, so a single parent, a pension contributor, a new immigrant or a couple assessed together is answered without them and without a diagnostic, where row IL-07 declines such households and this row supplies the sections.
 Axiom's record treats one repealed section (s 121A) as a missing dependency, and does not examine s 40(a)'s pointer to a repealed schedule (F19).
 Two definitions are worth carrying into this row's coverage table, as rows and not as repairs: s 1's "tax year", which Axiom applies (A3), and s 1's "foreign resident", which our own independent pass raised (D019) and which Axiom does not touch either.
+

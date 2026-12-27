@@ -204,3 +204,4 @@ Moved back from `legalese/solutions` (Litigate.4/sg/criminal-procedure-code-2010
 - `check.sh`: the interface comparison looks for sibling copies at `../../../*/encodings/legalese-aswathy/` (the old path assumed the flat layout). `ea-cpc-interface.l4` and `written-law-interface.l4` are unchanged and byte-identical to the Evidence Act, MDA and PCA copies.
 
 **Check results.** 12 modules, 0 errors other than the one expected failure: 1,249 assertions written, 1,248 satisfied. `cpc-tests-offence-procedure.l4` 135/135, `cpc-tests-other-laws.l4` 126/126, `cpc-tests-scenario-tan.l4` 12/12, `cpc-tests-second-schedule.l4` 103/103, `tests-independent.l4` 872/873. The one failure is fork F11 (s 211A(2)), left failing on purpose as recorded above; it is unchanged by the return.
+

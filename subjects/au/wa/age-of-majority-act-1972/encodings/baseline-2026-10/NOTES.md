@@ -207,3 +207,4 @@ Each is the second input, straight after `my role`, with one name, type and `@de
 - 38 are worked by hand from the text, for both roles.
 
 Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset: `aoma-qa.l4`, `aoma-qa-cases.l4`, and the baseline's `aoma-majority.l4` and `aoma-cases-majority.l4` (37 of 37, unchanged) give 0 errors and 0 warnings; `l4 check aoma-qa.l4` succeeds. A script listed every `@export` of `aoma-qa.l4` with its inputs and checked that `my role` is first in all 9, that each situation input has one name, type and `@desc`, and that no input is DEONTIC or EVENT. Two negative controls were caught: a wrong date expected for the trust at 25, and a situation case given TRUE with ASSUMEd inputs (it stops on the assumed term).
+

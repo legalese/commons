@@ -114,3 +114,4 @@ holder then becomes the bank's creditor for that amount in his place. Asserted.
 - The minor's own liability (s 22(1)) needs the law on capacity to contract.
 - Days of grace are counted but the actual due date (rolling to the next business
   day) is not computed.
+

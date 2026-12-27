@@ -1029,3 +1029,4 @@ Each is a place where the text did not settle the matter and the encoder took a 
 | `registers/fork-register.json` | the fork register of section 5 |
 | `SOURCE-LICENSE.md` | the terms of the sources |
 | `../../registers/source-bundle/bgb-355` to `bgb-361` | the 17 sections, with `.meta.json` |
+

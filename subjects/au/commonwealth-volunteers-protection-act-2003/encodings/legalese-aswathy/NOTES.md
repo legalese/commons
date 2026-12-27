@@ -68,3 +68,4 @@ The facts it asks for are ones that person can state, or findings made about the
 ## Open questions for an Australian lawyer
 
 - **F4:** does s 9 also void an indemnity given before the work was done, against a liability that later falls on the Commonwealth?
+

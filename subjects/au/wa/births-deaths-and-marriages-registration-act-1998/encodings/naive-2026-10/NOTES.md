@@ -289,3 +289,4 @@ changed nothing else of substance.
   so is the comparison in s 19(4)(b) and in the s 44 offence.
 - **Expected values.** None changed. The 40 `-- expect:` lines and the 55 earlier
   assertions are as they were.
+

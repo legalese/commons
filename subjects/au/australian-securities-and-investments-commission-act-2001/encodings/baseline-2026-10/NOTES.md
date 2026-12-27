@@ -146,3 +146,4 @@ Left out, beyond the machinery:
 - Cover the remedies that matter most to consumers: s 12GNE orders on an unfair term, and s 12GNB non-party redress.
 - Pair with the Corporations Act baseline for d043 (ss 117, 180-184, 708, 1272C), where the founder's registration questions actually live.
 - An independent test pass and the human gates.
+

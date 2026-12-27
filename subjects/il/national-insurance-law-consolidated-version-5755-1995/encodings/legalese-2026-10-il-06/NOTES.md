@@ -911,3 +911,4 @@ In two of those places (a sole parent, D1; a natural-and-other family with one i
 Axiom's amounts are the 2015 base for every period, and its own 2024-dated cases assert them; our use of the Institute's table also explains the published 111 and 113 supplements that Axiom records as unexplained.
 The comparison found nothing in the Hebrew that shows our encoding wrong.
 It does add weight to open question 2: two independent readers (the tester and Axiom) now take the literal reading of F7, though the count of readers is not the text.
+

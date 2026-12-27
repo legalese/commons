@@ -171,3 +171,4 @@ duration, release and income contribution liability are in.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `bda-cases-bankruptcy.l4` 16 of 16, `bda-cases-debt-agreements.l4` 54 of 54: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

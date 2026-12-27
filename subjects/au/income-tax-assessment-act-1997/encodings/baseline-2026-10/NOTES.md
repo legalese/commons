@@ -299,3 +299,4 @@ Section 115-100(aa) ends an individual's 50% for CGT events on or after 1 July 2
 - **The rest of Div 152, Subdiv 83A-C and Subdiv 30-DB.** The last of these spreads Daniel's $2,000,000 deduction.
 - **Other Acts:** the Medicare levy (Medicare Levy Act 1986) and HELP repayments (Higher Education Support Act 2003), for c045 and c048.
 - **Wider sources:** no ATO ruling, regulation or case law was retrieved.
+

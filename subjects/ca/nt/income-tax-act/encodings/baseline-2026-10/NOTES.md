@@ -90,3 +90,4 @@ The s 3.3(1) notice is a condition of eligibility, not a duty, so it is a date f
 - An independent test pass, and the human gates.
 
 Cross-encoding link: the federal Income Tax Act encoding at `subjects/ca/income-tax-act/` (taxable income, net income, adjusted income and the federal credits are inputs here).
+

@@ -155,3 +155,4 @@ The 2026-10-18 defaults:
 15. **The reduction escalates from half to whole and resets after cancellation.** Half an instalment for the first persistent-failure reduction; the whole instalment if the last one in the previous 3 active months was a half; half again for the first failure after a cancellation. Asserted.
 16. **No relocation assistance instrument is in force (s 42AO(3)).** The Relocation Assistance Specification 2014 (F2014L00900) and its 2010 and 2013 predecessors are marked not in force on the Register (title search 23 October 2026). The baseline's `I was paid relocation assistance for that job` input is kept.
 17. **The instruments put no duty on the jobseeker**; they direct the Secretary. So no regulative rule is written for them; the jobseeker's own duties are the Act's.
+

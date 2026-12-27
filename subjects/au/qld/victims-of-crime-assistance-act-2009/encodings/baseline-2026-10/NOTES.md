@@ -138,3 +138,4 @@ An independent verifier raised five points. Each was checked against the deposit
 - Deposit the NIISQ Act 2016 and the QCAT Act 2009 (its s 33 time limit for external review), now inputs or left out.
 - Link to the Queensland workers' compensation encoding when it is committed: the s 33 "finally dealt with" test and the lump sum figures are its outputs.
 - Encode ss 83, 84-84C and 87 (the other deferrals) and the s 88 submission process, which a person whose grant is reduced meets next.
+

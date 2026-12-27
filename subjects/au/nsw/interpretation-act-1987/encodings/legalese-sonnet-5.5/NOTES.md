@@ -1348,3 +1348,4 @@ The terms the text carries are in `SOURCE-LICENSE.md`, which points at the subje
 5. An independent person writes the tests again from the text, because the expected values here were written by the same agent that wrote the rules.
 6. The seat's questions are put in front of people who hold deadlines, to see whether the wording of the `@desc` lines is the wording they would use.
 7. The Act is amended over time; the encoding is of the version dated 2024-11-21 and should be re-run against any later version before it is relied on.
+

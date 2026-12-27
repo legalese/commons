@@ -205,3 +205,4 @@ The answer differs from K1 (i) by the rounding of item (5) and, for a partial sa
 - The orders and regulations made under s 164 for every kind of payment other than employment income (the notes at ITO lines 5324-5347 name them): not deposited.
 - Any cumulative method: none in the Regulations.
 - The Employers' Tax Law 5735-1975 and the Income Tax (Rules for Rounding Amounts) Order 5746-1986 are named by the Regulations' preamble and s 120B(d); the Order is deposited under `regulations/` but IL-03 does not encode it, so the credit point and s 121B amount stay published inputs.
+

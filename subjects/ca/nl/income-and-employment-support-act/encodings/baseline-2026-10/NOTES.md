@@ -87,3 +87,4 @@ Do I meet the basic conditions (Act ss 13, 15, regs ss 4, 9(5)); are my liquid a
 ## Access
 
 The House of Assembly site was reachable over HTTPS with the honest user agent, at least 3 s between requests; robots.txt (`Disallow: /search` only) read first.
+

@@ -289,3 +289,4 @@ asks.
   F10).
 - Find the commencement days the deposited text omits (s 4, s 86) and decide whether to encode s 4's gates.
 - Check the conversion against the authorised PDF, an independent test pass, and a human gate.
+

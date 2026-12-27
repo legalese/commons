@@ -172,3 +172,4 @@ The consolidation's text of subsections (ב1), (ב2) and (ב3) of s 21ב is not 
 The other items of the Acts in Sefer HaChukim 2933 and 2985 and of Amendment 25 were seen on the page images where they share a page with the lines read and are not deposited; nothing of them is recorded.
 The footnote that gives the Law's original publication (Sefer HaChukim 5742, p. 218) was read from the page image of printed page 158 and is in no deposit.
 The Knesset addresses of the three whole files were not re-fetched.
+

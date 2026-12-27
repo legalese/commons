@@ -62,3 +62,4 @@ The encoding is written from the seat of **the foreign lender of an object on lo
 ## Open questions for an Australian lawyer
 
 - **F2:** is the object still protected on the day of its export?
+

@@ -113,3 +113,4 @@ No instrument published after Sefer HaChukim 2999 was read, so the statement tha
 The tags of the other sections of the consolidation were not read.
 The day the paragraph began was not read, so the row answers NOTHING for every day up to and including the printed day.
 The text layer of the footer of printed p. 1017 was not checked, because it is garbled.
+

@@ -133,3 +133,4 @@ waiver statement is conclusive (s 9(3)). Asserted.
 - No Singapore case on registration or on the status of the unenacted Articles was read.
 - The 3-year limits are modelled as a yes/no fact, not counted from dates.
 - Interest on a registered award (s 5(b)) runs at a rate set elsewhere, not encoded.
+

@@ -243,3 +243,4 @@ s 169 elements, and the remote question) take no situation input.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `oasda-cases-witnesses.l4` 44 of 44, `oasda-qa-cases.l4` 75 of 75: **119 of 119 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

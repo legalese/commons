@@ -93,3 +93,4 @@ Nothing new. A `rule-version` entry for the former Part 2 (the rules for claims 
 - **The regulations** converting DRCA lump sums to weekly amounts (s 14(2), s 24(3)(b)).
 - **Wider sources.** No DVA guidance, Board or Tribunal decision or case law was read.
 - An independent test pass and a human review.
+

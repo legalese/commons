@@ -222,3 +222,4 @@ An independent verifier raised six issues. Each was checked against the deposite
 - Deposit and encode the Taxation Administration Act 1997 (interest, penalty tax, objections), to finish the breaches that now stop at "tax default".
 - Settle the s 32 reading (finding 6) against the Help to Buy Act 2024 and any SRO ruling, and encode the Help to Buy Act.
 - A seat that takes three or more buyers or applicants, if needed (the core already does).
+

@@ -276,3 +276,4 @@ negative control on a scratch copy (one wrong expected value, asserted three tim
 - **Not an encoding fault: the service's own daydate.** With the jl4-service's own daydate the layer fails ("is not
   in scope"); with the daydate.l4 of stable l4 1.6.98 bundled it deploys and runs, and stable l4 reports no error. The
   layer imports daydate as the baseline does; the deployment should bundle the stable daydate.l4.
+

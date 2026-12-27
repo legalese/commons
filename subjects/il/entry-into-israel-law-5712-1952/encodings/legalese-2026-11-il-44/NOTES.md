@@ -280,3 +280,4 @@ The page images show:
 - Which day is the first day of force of section 41 of SH 1592 (fork F3)?
 - Does the reading of the older text of section 13(a) (fork F10) match it?
 - Has any instrument after KT 5751 or KT 7386 corrected the citation (fork F12), and has the Government extended section 13(e) (fork F15)?
+

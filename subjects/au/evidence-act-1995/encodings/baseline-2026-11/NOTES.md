@@ -108,3 +108,4 @@ The 2026-10-18 defaults:
 - **Case law.** No case was read. Significant probative value, the s 135 balance, undue expense, dominant purpose and inconsistent conduct (s 122) are worked out by the courts; this encoding asks each as the court's finding.
 - **The Acts Interpretation Act 1901 s 36** on counting periods (fork F1) and the Federal Court Rules on notices (ss 67(2), 99).
 - An independent test pass and a human review.
+

@@ -124,3 +124,4 @@ The stable `l4` cannot IMPORT across encoding folders, so the links are recorded
 - Confirm the readings in findings 5, 9, 11, 12 and 14 with ACT Revenue practice or a ruling.
 - Encode the transfer only partly under a will (s 232D(2)–(3)), aggregation (s 24) and the other pt 2.5 exemptions.
 - The JACS copyright policy, which could not be read on 2026-10-20 (see `SOURCE-LICENSE.md`).
+

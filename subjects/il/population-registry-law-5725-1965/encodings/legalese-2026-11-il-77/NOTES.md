@@ -237,3 +237,4 @@ So these tests can fail and the red ones can turn.
 - The completeness of the consolidation's tag lists on sections 2, 3 and 6 is CONSOLIDATION-ONLY.
 - The row types no value for the words of the Law outside the two items.
 - Open for a domain expert: whether either reference is applied in practice as written, and how; this row does not say.
+

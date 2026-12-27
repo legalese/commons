@@ -150,3 +150,4 @@ Only one Hebrew-calendar routine was run, not a second.
 The Knesset address of the Sefer HaChukim 3525 file, and the download address of the two Kovetz HaTakanot files as actually used, were not established by this row.
 Of the issue of Kovetz HaTakanot 11420 the row records only the dates of the signature line and of the footer line; the preamble that the description of the instrument rests on was viewed on its own page, which is not deposited.
 The cover of Kovetz HaTakanot 11193 was read from its text layer only, and is not deposited.
+

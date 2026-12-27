@@ -59,3 +59,4 @@ The encoding is written from the seat of **the person who displays a sign or mak
 ## Open questions for an Australian lawyer
 
 - **F4:** does a warrant's period begin on the day of issue or on a day the Court specifies?
+

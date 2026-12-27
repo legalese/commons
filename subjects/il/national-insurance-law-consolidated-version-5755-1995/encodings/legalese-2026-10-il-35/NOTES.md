@@ -232,3 +232,4 @@ The Hebrew base names in the published-figures header ('2024 ממוצע') are th
 4. Is a special assessment period of s 1 "שנת מס" ever used for the indexation in s 120B, and with what rise? (A2.)
 5. What is the rounding Order of s 120B(d), and is it applied to the rate or only to the amount? (Not deposited; not encoded.)
 6. The Bureau's terms for redistributing the figures (SOURCE-LICENSE.md): undetermined.
+

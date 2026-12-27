@@ -102,3 +102,4 @@ Choice of fund, the stapled fund and the 11% rate are in the Superannuation Guar
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sis-cases-members.l4` 70 of 70: **70 of 70 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

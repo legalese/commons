@@ -143,3 +143,4 @@ an input here. Asserted (operation and revocation, not the weighing).
 - Encode s 108 and s 109 (how an administration order or the Tribunal ends or varies a
   power), and the recognition sections for a life that moves between States.
 - Read decided cases on "full legal capacity" before answering Jake's k092.
+

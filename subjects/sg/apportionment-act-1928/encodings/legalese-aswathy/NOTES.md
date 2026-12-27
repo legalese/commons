@@ -65,3 +65,4 @@ What was changed so that the stable `l4` (VS Code extension 1.6.98) accepts it, 
 - `BRIEF.md` carries a note that its `REFUSE` instruction now reads as "return the not-covered value".
 
 Check results with the stable `l4`: 4 modules, 0 errors; `aa-tests.l4` 26 of 26 assertions satisfied, `tests-independent.l4` 37 of 37.
+

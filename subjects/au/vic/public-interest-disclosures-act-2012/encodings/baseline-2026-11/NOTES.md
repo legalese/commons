@@ -256,3 +256,4 @@ assessable) (*limited by its own wording*), for an action outside the open list 
   pass; a human gate.
 - A seat for the employer or manager (ss 44, 48(2), 51) if wanted; ss 28, 29, 33E and 37 for what the person must be told
   later.
+

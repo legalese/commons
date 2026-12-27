@@ -245,3 +245,4 @@ Check the text against the authorised PDFs and the register's current version; h
 (especially F4, F5, F6, F10 and F12) and findings 1, 5 and 10; encode the employer's seat (ss 5, 7(6), 8, 10, 12, 14(2))
 as a second layer over `salsl-core.l4`; run an independent test pass; deployment to Legalese Cloud is for a person with
 access.
+

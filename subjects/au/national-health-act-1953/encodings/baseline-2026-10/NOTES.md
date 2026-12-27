@@ -99,3 +99,4 @@ No computed value disagrees with an existing assertion. **Left for later** (form
 - **The early-supply instrument** (s 84AAA) and the out-patient medication determination (s 84BA).
 - **Reg 17A(2)** and s 99(2A)–(2B) for private hospital and similar supplies.
 - **Case law and departmental practice** were not read.
+

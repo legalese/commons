@@ -332,3 +332,4 @@ Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` uns
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `lpula-cases-costs.l4` 24 of 24, `lpula-cases-practice.l4` 46 of 46, `lpula-qa-cases.l4` 262 of 262: **332 of 332 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

@@ -115,3 +115,4 @@ says so. Asserted.
   suspicion" in s 21.
 - The reading of s 7(6) for permits, and of s 16(1) for employees, needs a lawyer's
   view.
+

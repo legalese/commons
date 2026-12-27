@@ -174,3 +174,4 @@ Subsections (א) and (ג) of s 3ג2 and every other provision of the Assurance L
 The Banking (Licensing) Law was read only at lines 631 and 644 of one revision, and no instrument that amended it was read.
 The footnote that gives the Assurance Law's original publication (Sefer HaChukim, Hebrew year 5735, p. 14) was read from the page image of printed page 365 and is in no deposit.
 The Knesset address of the whole file of Sefer HaChukim 3510 was not re-fetched.
+

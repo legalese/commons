@@ -95,3 +95,4 @@ Nothing. No ledger entry named this Act, and no scenario life cites it.
 - **The courts' own Acts** for where an appeal lies when s 7 says only where it does not.
 - **Wider sources.** No court rules, practice notes or decisions on "interests of justice" were read.
 - An independent test pass and a human review.
+

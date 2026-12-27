@@ -156,3 +156,4 @@ s 65 (consortium), s 67 (raising a child), s 70 (delay damages, with its three-y
 Replace both texts with the register's current versions and recheck every figure; take the CPI and State average weekly
 earnings figures from the ABS series; have a lawyer review the forks; add the defendant's seat, s 42, Parts 7A and 7B;
 run an independent test pass.
+

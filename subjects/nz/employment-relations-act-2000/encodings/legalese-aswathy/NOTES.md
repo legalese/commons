@@ -77,3 +77,4 @@ The independent pass (`INDEPENDENT-TEST-REPORT.md`) also found two real errors, 
 
 1. F6: what are the PCO letters of the s 103(1) grounds for remuneration disclosure and whistleblower retaliation? Does "(c) to (k)" in ss 67B(3) and 113A(3) cover them?
 2. F1 and F2: what are the s 67I(4) and s 113B(3) formulas? The converted text lost them.
+

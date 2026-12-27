@@ -99,3 +99,4 @@ Also read with `../../../old-age-security-act/encodings/baseline-2026-10/`: CPP 
 - Encode the employer's seat (ss 9, 21) from the same core, with mirror cases.
 - Encode the computation of average monthly pensionable earnings from a year-by-year record (ss 48-53), and s 58(2) for survivors with their own retirement pension, which most survivors over 65 are.
 - An independent test pass against CRA's payroll tables and ESDC's benefit statements; and a ruling or CRA practice on finding 3.
+

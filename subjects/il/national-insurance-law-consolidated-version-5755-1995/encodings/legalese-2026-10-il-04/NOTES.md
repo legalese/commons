@@ -1447,3 +1447,4 @@ Axiom is wrong where it ignores s 335 (D6) and where it dates today's figures in
 We are wrong on F3 (D11): the enacted Laws answer the 2026 column D question that our encoding refuses, and Axiom's gap register had already found the gazette text that shows it.
 Neither encoding asks whether the temporary rates were extended to 2027 (N1).
 Axiom's test suite is thin (16 cases, none on Schedule J or s 1), and on it ours diverges only where the two encodings already disagree on an open question.
+

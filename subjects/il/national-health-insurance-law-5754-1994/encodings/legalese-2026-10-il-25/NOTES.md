@@ -220,3 +220,4 @@ A mutation check (an expected value and a BECAUSE text changed in a scratch copy
 5. T5: which dates update the minimum amount, and are 123, 237 and 340 the figures the Institute collects in 2026?
 6. T1: is the Institute's reduced amount for the health rate the same figure as the National Insurance threshold in every year, or can the orders under s 341 diverge?
 7. F4: what does the Institute collect from an employed old-age pensioner?
+

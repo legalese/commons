@@ -272,3 +272,4 @@ So the tests can fail, and the red ones can turn.
 - The Hebrew of SH 3232 item 14, of SH 3579 item 3 paragraph (11) and of the sub-items of SH 3232 item 13 and SH 3579 item 3 paragraph (10) is not quoted: the text layers print their numbers and brackets out of order, and the paragraph labels typed were read from the crops.
 - The opening of section 124 as first enacted, the words of item (8)(a) and the other instructions on the crops were not typed.
 - Open for a domain expert: how each of the two references is applied in practice as written, and how; this row does not say.
+

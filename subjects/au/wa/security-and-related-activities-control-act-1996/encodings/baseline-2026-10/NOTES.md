@@ -274,3 +274,4 @@ Not changed:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `sarca-cases-licensing.l4` 69 of 69, `sarca-qa-cases.l4` 252 of 252: **321 of 321 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

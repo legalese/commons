@@ -91,3 +91,4 @@ Left out: the supporter regime (Chapter 1 Part 4); classification assessments an
 - Encode classification (Chapter 2 Part 3) and the notional accounts that cap what the person can draw on (ss 193, 226E), which together say how much Support at Home the person gets.
 - Reconcile s 9(2)(c) with s 65(4).
 - Run the encoding through Resolve, Refine and Test in Legalese Studio, with an independent test pass and the human gates.
+

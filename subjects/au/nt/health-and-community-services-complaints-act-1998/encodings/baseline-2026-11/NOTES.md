@@ -269,3 +269,4 @@ Each line: the provision, the function, the answer taken, the other reading.
 - The claims a person harmed by a health service actually brings (negligence, under the common law and the Personal
   Injuries (Liabilities and Damages) Act 2003) are in other Acts and are not here.
 - Wider sources: no guidance from the Health and Community Services Complaints Commission and no court decision was read.
+

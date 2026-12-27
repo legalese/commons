@@ -227,3 +227,4 @@ the general protections question.
   makes the worker choose between.
 - No case law or Commission guidance was retrieved. "Inherent requirements" and
   "reasonable in the circumstances" are judicial questions left as inputs.
+

@@ -194,3 +194,4 @@ An independent verifier raised four minor issues. Each was checked against the d
 - A full independent test pass beyond the 2026-10-24 verification, whose four issues are corrected, and a check against the Queensland Revenue Office's calculators and public rulings, none of which were consulted.
 - Encode the two-buyer case where one buyer is foreign, so that its answer includes that buyer's AFAD (finding 16 adds the two parts by hand).
 - Link the home concession answers to an encoding of the FHOG Act and the Land Tax Act home exemption, when they exist.
+

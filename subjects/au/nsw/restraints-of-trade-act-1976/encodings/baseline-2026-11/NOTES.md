@@ -198,3 +198,4 @@ on this day break my restraint` (ss 3(1), 4(1)-(3), 4(5), with the SHANT rule).
 
 Based on content from the New South Wales Legislation website (CC BY 4.0), as collected by the Open Australian Legal
 Corpus; see SOURCE-LICENSE.md.
+

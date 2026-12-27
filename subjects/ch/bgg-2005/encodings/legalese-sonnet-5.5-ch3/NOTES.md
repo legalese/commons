@@ -681,3 +681,4 @@ TOTAL (13 modules)                             0       681       0        0     
 - The Art 83 seat question has 19 inputs; a form would do better as a series of short questions by group of limbs, which would need new questions in layer 2 and no change in layer 1.
 - The open-textured inputs (legal question of fundamental importance, particularly important case, interest worthy of protection) need guidance for a lay user that this chapter does not give.
 - No time limits are given for the cantons' duties; the regulative rules would need them if a later text states any.
+

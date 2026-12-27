@@ -86,3 +86,4 @@ rent for the current year is payable "forthwith" (s 8(a)(i)). Asserted.
   recovered under s 8(a)(iii)) and the Planning Act 1998 (subdivision permission) were not
   read.
 - "Within one month" is modelled as a yes/no fact. The encoding does not calculate dates.
+

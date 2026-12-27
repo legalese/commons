@@ -194,3 +194,4 @@ What was changed so that the stable `l4` (VS Code extension 1.6.98) accepts it, 
 - `BRIEF.md`, `INDEPENDENT-TEST-REPORT.md` and `independent-expectations.md` carry a note that their `REFUSE` wording now reads as "returns the not-covered value".
 
 Check results with the stable `l4`: 8 modules, 0 errors; `cpa-tests.l4` 221 of 221 assertions satisfied, `tests-independent.l4` 266 of 266.
+

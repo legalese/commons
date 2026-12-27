@@ -154,3 +154,4 @@ No computed value disagrees with an existing assertion. No formula in the sideca
 - ~~A formulas sidecar for s 17(1A) and the death-beneficiary formulas (finding 9)~~ done 2026-10-24 (`sumlma-formulas.l4`, findings 18-19).
 - **The SIS and RSA Regulations' definitions of "lost member"** and the conditions of release prescribed for s 20QA, which are asked as facts here.
 - **Wider sources.** No ATO guidance, ruling or case was read. Findings 4 and 5 are readings of the text alone.
+

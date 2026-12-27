@@ -162,3 +162,4 @@ Of Sefer HaChukim 3493 only two bands are deposited; the rest of section 26 is n
 The instrument that inserted subsection (ד1) into section 4 of the 2011 instrument was not found.
 The row does not read the Disabled Persons Law or the Soldiers' Families Law beyond what the consolidation prints for section 4ב.
 The amendment tag that the consolidation of the Disabled Persons Law prints beside section 4ב is not tied to an instrument.
+

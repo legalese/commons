@@ -151,3 +151,4 @@ Ruled conventions applied: `JUST FALSE` only where the text says no in its own w
 ## Checks
 
 On 23 December 2026, after the split, with `l4-ide-build-122` (`l4 run` on every file; no error or warning in any; `check.sh` passed): `tga-cases-devices.l4` 137 of 137: **137 of 137 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+

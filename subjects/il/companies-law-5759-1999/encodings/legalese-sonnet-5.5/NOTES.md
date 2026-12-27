@@ -115,3 +115,4 @@ Each line below is a change that altered an answer; the unit's notes say more un
 - `ic-proc-register-access`, s 126(א): the entitlement to inspect is derived from section 129 for the two registers of 124(7); one trace was added.
 - `ic-proc-derivative-claim` and `ic-proc-merger`: no answer changed; the counting forks F1 and F6 are cited from `NOTES-ic4.md`, and the derivative-claim unit has a new fork that delivery is receipt.
 - `encoding.json`: the check table is the `check.sh` output of the stable build 112 taken before these changes, with the two rows whose assertion counts rose (own-shares tests 15 to 18, foreign-company tests 18 to 21) and the total patched by hand, not re-run: 179 modules and 10,328 assertions satisfied, where it said 165 and 10,271.
+

@@ -65,3 +65,4 @@ They have not been reviewed one by one.
   A module that imports two of them and uses the name gets `There are multiple definitions for the identifier` (measured on a two-module control with the stable `l4`); a module that only imports them does not.
   None is in a core module or a layer-1 module.
 - Identifiers, `@export` question text and `@desc` are in Portuguese; `NOTES-*.md`, `PROGRESS-*.md` and comments are in English; quoted source lines are in the source's Portuguese.
+

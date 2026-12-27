@@ -113,3 +113,4 @@ This row follows the corpus convention in `docs/ENCODING-GUIDE.md` section 5, "R
 The stable `l4` cannot IMPORT across encoding folders, so these links are recorded here, not in code.
 
 - **Transport Accident Act 1986** (`../../../transport-accident-act-1986/encodings/baseline-2026-11/`), the parent Act. Its `Severe injury head` has a head `an injury specified by the regulations`, asked as a fact; the questions here answer it. Its s 64 and ss 49(4), 50(4), 51(5) rules say "the prescribed form"; r 8(1) and r 7 make that Form 2 and Form 1. Its s 54A safety net question takes a severe injury as an input.
+

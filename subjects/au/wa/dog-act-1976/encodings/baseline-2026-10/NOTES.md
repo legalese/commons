@@ -353,3 +353,4 @@ Not changed:
 
 - **Record inputs in questions of another role.** The owner's questions take the `Dog` record, and the attacked person's "Is the dog already a dangerous dog" takes one too, so the form engine keeps them for the other role: it cannot settle a question while a record input is unanswered. The code already answers `does not arise for you` for the other role without reading the record; the gap is in how the engine decides what to drop (it should evaluate with the role alone first). Flattening the baseline's record into separate fields would restate the baseline, against the layering rule.
 - **The jl4-service build** rejects some baseline syntax and fails on modules with a `GIVEN ... YIELD` lambda (`doga-owner.l4` has one). That is a service bug; the stable l4 runs every file cleanly.
+

@@ -97,3 +97,4 @@ any objection, an inquiry (s 17(3), (4)). Asserted.
   caller as a boolean and a day count.
 - The rules made under s 21 (fees, inquiry procedure, survey practice) were not read.
 - No case law on boundary disputes or the conclusiveness of maps was searched.
+

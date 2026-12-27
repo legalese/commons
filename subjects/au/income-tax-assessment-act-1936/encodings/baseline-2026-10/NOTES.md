@@ -117,3 +117,4 @@ Formulas an individual meets, for when this encoding is extended beyond Part VA:
 - **The approved forms** (the TFN application and the TFN declaration) are not law and were not read; what they require as proof of identity is the Commissioner's.
 - **Wider sources.** No ATO ruling, guidance or case law was read; finding 5 is an interpretive choice.
 - **Division 4** (quoting a TFN to a bank or other investment body), if a life asks — Jake's or Chloe's first bank account would.
+

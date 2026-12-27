@@ -61,3 +61,4 @@ The encoding is written from the seat of **the person whose conduct on an Austra
 ## Open questions for an Australian lawyer
 
 - **F1:** does s 7(2) still reach s 7(1) after the insertion of s 7(1A)?
+

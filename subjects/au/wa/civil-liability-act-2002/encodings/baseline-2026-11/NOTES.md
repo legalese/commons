@@ -220,3 +220,4 @@ or the case is outside its scope. As applied:
 - Search for any regulation under s 15G(5) naming successor institutions, and for the costs determination in force.
 - A lawyer's reading of forks F1-F6 and findings 6, 7 and 10.
 - Check the deposited text against the current compilation: it was retrieved on 7 September 2026.
+
