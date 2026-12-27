@@ -1,6 +1,7 @@
 # Acts Interpretation Act 1954 (Queensland), encoded in L4
 
 **Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+An independent read on 27 December 2026 of a sister encoding made the same way, the Legislation Act 2003 (Cth) in `subjects/au/legislation-act-2003`, found 27 faults in which a published question answered wrongly, or did not answer, on some input; its `NOTES.md` lists the sections.
 
 Status: draft.
 No domain expert has read this encoding against the text.

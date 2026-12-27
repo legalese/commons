@@ -1,6 +1,15 @@
 # Legislation Act 2003 (Cth), sections 12 to 54: an L4 encoding
 
-**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+**Do not rely on this encoding yet.**
+An independent read on 27 December 2026 found 27 faults in which a published question (a function marked `@export`) answers wrongly, or does not answer, on some input.
+They are in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15ZA, 42, 44, 46, 48, 48A, 48C, 50, 51 and 53.
+Five AI agents, none of them the author, each read one part of sections 12 to 54 of the Act and then the encoding's rules for it, and three others ran each fault on an input of their own before it was counted.
+Sections 1 to 11, which hold the definitions, were not part of this read.
+The same read found 16 more faults in rules that no published question calls, in sections 15DA, 15S, 15T, 15V, 15Z, 17, 39, 42, 48A, 48C, 48D and 51A, and 28 mistakes in this encoding's notes, comments and tables.
+At 27 December 2026 none of these faults had been mended in this folder; a mend is under way.
+Until they are mended and a second independent reader has read the mended rules, treat every answer from this encoding as a draft that may be wrong.
+
+**Unread:** no person is recorded as having read this encoding against the Act, other than its author and the independent read described above.
 
 Status: draft.
 No domain expert has read this encoding against the text.

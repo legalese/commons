@@ -1,6 +1,7 @@
 # Notes: Paid Parental Leave Act 2010 (Commonwealth), Chapter 2 Parts 2-1 to 2-3 Division 4
 
 **Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+An independent read on 27 December 2026 of a sister encoding made the same way, the Legislation Act 2003 (Cth) in `subjects/au/legislation-act-2003`, found 27 faults in which a published question answered wrongly, or did not answer, on some input; its `NOTES.md` lists the sections.
 
 Status: draft.
 This is a point-in-time record of an encoding written by a single Sonnet 5.5 agent working alone from the brief.
