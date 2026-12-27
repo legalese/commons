@@ -3,18 +3,22 @@
 **Making the world's laws and contracts understandable by AI.**
 
 Every entry here is a body of law (a statute, a regulation, a contract form) encoded in
-[L4](https://github.com/legalese/l4-ide), the language for law, together with the evidence
-that the encoding is faithful: section-by-section citations back to the source, scenario
+[L4](https://github.com/legalese/l4-ide), the language for law, together with what a reader
+can check it against: section-by-section citations back to the source, scenario
 tests, a fork register recording every place the text can reasonably be read two ways, and,
 once someone qualified has checked it, a signed human review.
+None of these proves that an encoding is right.
 
 From the _canons of construction_ to the construction of canon: where the interpretive
 tradition leaves construction implicit in a reader's judgement, an entry here carries its
 construction on its face — which reading was taken at each ambiguous site, on what argument
 or authority, and what turns on the difference.
 
-**Status (16 October 2026):** 598 subjects with L4 encodings across ten jurisdictions.
-Every one is `draft`: no subject is yet marked reviewed.
+**Status (27 December 2026):** 1,244 subjects with L4 encodings, 1,425 encodings in all, across 18 jurisdictions.
+All are drafts (two are marked experimental), and none is marked reviewed.
+About four in five were written by one AI agent working alone, which also wrote the tests, with no independent check on record.
+When independent readers checked three of these against their Acts, they found 22, 27 and 50 faults that can make the answer to a question wrong.
+Treat an encoding as a first draft until its notes say who has checked it.
 Most are scoped first passes, covering the provisions behind the most common questions about an Act rather than the whole Act; each row's `NOTES.md` says what it covers and what it leaves out.
 This repository was called `canon` until October 2026; old links redirect here.
 
