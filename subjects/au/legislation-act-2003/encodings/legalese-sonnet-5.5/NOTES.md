@@ -267,8 +267,8 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 12(1) (opening words) | 240-241 | fork | instruments: s 12(1); time: s 12(1) | F07 |
 | s 12(1)(a) | 242 | fork | instruments: s 12(1); time: s 12(1) | F07 |
 | s 12(1)(b) | 243-244 | fork | instruments: s 12(1)(b) | F07 |
-| s 12(1A) | 245-247 | fork | instruments: s 12(1A) | F20 |
-| s 12(2) (opening words) | 248-249 | fork | instruments: s 12(2) | F09, F14 |
+| s 12(1A) | 245-247 | fork | instruments: s 12(1A) | F19, F20 |
+| s 12(2) (opening words) | 248-249 | fork | instruments: s 12(2) | F09, F14, F19 |
 | s 12(2)(a) | 250 | fork | instruments: s 12(2) | F09 |
 | s 12(2)(b) | 251 | fork | instruments: s 12(2) | F09 |
 | s 12(4) | 252-253 | encoded | instruments: s 12(4) |  |
@@ -288,11 +288,11 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 14(1) (opening words) | 270 | fork | instruments: s 14(1) | F19 |
 | s 14(1)(a) | 271-274 | fork | instruments: s 14(1) | F19 |
 | s 14(1)(b) | 275-277 | fork | instruments: s 14(1) | F19 |
-| s 14(2) | 278 | fork | instruments: s 14(2) | F09, F19 |
+| s 14(2) | 278 | fork | instruments: s 14(2) | F09, F19, F32 |
 | s 14(3) (opening words) | 279 | encoded | instruments: s 14(3) |  |
 | s 14(3)(a) | 280 | encoded | instruments: s 14(3) |  |
 | s 14(3)(b) | 281-282 | encoded | instruments: s 14(3) |  |
-| s 14(4) | 283-285 | encoded | instruments: s 14(4) |  |
+| s 14(4) | 283-285 | fork | instruments: s 14(4); s 14(1); s 14(2) | F31 |
 | Chapter 2 heading: Registration of Acts, legislative instruments an... | 286 | inert | not operative |  |
 | Part 1 heading: The Federal Register of Legislation | 287 | inert | not operative |  |
 | Division 1 heading: Simplified outline of this Part | 288 | inert | not operative |  |
@@ -337,9 +337,9 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15DA(3) (opening words) | 349-350 | encoded | register: s 15DA(3) |  |
 | s 15DA(3)(a) | 351 | fork | register: s 15DA(3)(a) | F19 |
 | s 15DA(3)(b) | 352 | encoded | register: s 15DA(3)(b) |  |
-| s 15DA(3)(c) | 353 | encoded | register: s 15DA(3)(c) |  |
+| s 15DA(3)(c) | 353 | encoded | register: s 15DA(3)(c); time: s 15DA(3)(c) |  |
 | s 15DA(3)(d) | 354 | encoded | register: s 15DA(3)(d) |  |
-| s 15DA(3)(e) | 355-359 | encoded | register: s 15DA(3)(e); time: s 15DA(3)(e) |  |
+| s 15DA(3)(e) | 355-359 | fork | register: s 15DA(3)(e); time: s 15DA(3)(e) | F33 |
 | s 15DA(3)(f) | 360 | encoded | register: s 15DA(3)(f) |  |
 | s 15DA(4) | 361 | encoded | register: s 15DA(4) |  |
 | s 15DA(5) | 362-363 | fork | register: s 15DA(5) | F19 |
@@ -362,10 +362,10 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15G(4)(b) | 383-384 | fork | register: s 15G(4) | F09 |
 | s 15G(5) | 385-386 | encoded | register: s 15G(5) |  |
 | s 15H heading: Registration of legislative instruments and notifiab... | 387 | inert | not operative |  |
-| s 15H(1) (opening words) | 388 | fork | register: s 15H(1) | F09 |
-| s 15H(1)(a) | 389 | fork | register: s 15H(1) | F09 |
-| s 15H(1)(b) | 390 | fork | register: s 15H(1) | F09 |
-| s 15H(2) | 391 | fork | register: s 15H(2) | F09 |
+| s 15H(1) (opening words) | 388 | fork | register: s 15H(1) | F09, F19 |
+| s 15H(1)(a) | 389 | fork | register: s 15H(1) | F09, F19 |
+| s 15H(1)(b) | 390 | fork | register: s 15H(1) | F09, F19 |
+| s 15H(2) | 391 | fork | register: s 15H(2) | F09, F19 |
 | s 15H(3) (opening words) | 392 | fork | register: s 15H(3) | F09 |
 | s 15H(3)(a) | 393-395 | fork | register: s 15H(3) | F09 |
 | s 15H(3)(b) | 396 | fork | register: s 15H(3) | F09 |
@@ -822,6 +822,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F21 | A bare "must" not done | every duty in the F09 list | The text says a person "must" do something and, in the same provision, states no consequence of not doing it. | The functions say whether the duty applies on the facts; none answers whether it was done, and none states a consequence the text does not state. | Model the duty with a breach and a consequence. | the rules listed in the F09 list |
 | F31 | Section 14(4): the seat's answer for a form | s 14(4) (284), s 14(1) (270), s 14(2) (278) | "If a legislative instrument or notifiable instrument provides for a form to be used, this section does not apply in relation to the form." | Layer 1: where the matter is a form the instrument provides for, s 14(1) and s 14(2) answer JUST FALSE (the permission and the bar do not apply: F19). The seat question answers NOTHING, because a section that does not apply neither allows nor bars the matter. Assumed, not ruled. | The seat answers JUST FALSE (no permission under section 14), or JUST TRUE (not barred). | lga-instruments: `s 14(1): ...`, `s 14(2): ...`, `s 14(4): ...`; lga-seat: `Does section 14 allow my instrument to incorporate the matter` |
 | F32 | Section 14(2): a contrary intention lifts the bar, and what then | s 14(1) (270-277), s 14(2) (278) | "Unless the contrary intention appears, the ... instrument may not make provision ... as in force or existing from time to time." | Where a contrary intention against the bar appears, matter from other writing as in force from time to time is outside (1)(b) and no longer barred by (2): the seat answers NOTHING (section 14 does not say it is allowed, and does not say it is not). Assumed, not ruled. | JUST TRUE: with the bar lifted, the instrument may do what the enabling legislation allows. | lga-seat: `Does section 14 allow my instrument to incorporate the matter` |
+| F33 | Section 15DA(3)(e): the House of the notice and the House of the laying | s 15DA(3)(e) (355-359) | "(i) a notice of motion to disallow ... has been given in a House of the Parliament; ... at the time the correct version of the instrument is laid before a House ... that notice of motion is taken to have been given in that House on the sitting day of that House after the correct version ... is laid before that House". | The function is asked of one House at a time: the notice, its withdrawal and the motion are tested at the time the correct version is laid before that House, and the notice is the one given in that House. Assumed, not ruled. | The notice may have been given in either House, and is taken to have been given in the House before which the correct version is laid. | lga-register: `s 15DA(3)(e): ...` |
 
 The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
@@ -881,6 +882,8 @@ The sites of F19 (an "unless" or "except" once it is met):
 | s 13(1) | s 13(1)(a), (b), (c) | contrary intention appears: JUST FALSE | NOTHING |
 | s 14(1) | s 14(1): the instrument may make provision in relation to the matter by applying, adopting or incorporating it | a contrary intention against the permission appears, or the matter is a form the instrument provides for (s 14(4)): JUST FALSE | NOTHING |
 | s 14(2) | s 14(2): the instrument may not make provision by applying, adopting or incorporating the matter as in force or existing from time to time | a contrary intention against the bar appears, or the matter is a form the instrument provides for (s 14(4)): JUST FALSE (the bar does not apply) | NOTHING |
+| s 12(1A) and (2) | s 12(1A): ...; s 12(2): ... | an Act has a provision contrary to the subsection (s 12(4)): JUST FALSE | NOTHING |
+| s 15H(1) and (2) | s 15H(1): ...; s 15H(2): ... | subsection (3) forbids the registration (the lodgement was withdrawn, or the document lodged otherwise is one the Counsel considers not useful or inappropriate to register): JUST FALSE | NOTHING |
 | s 15K(1) | s 15K(1): the legislative instrument is enforceable by or against any person (including the Commonwealth) | registered: NOTHING (the text does not say it is enforceable); not registered: JUST FALSE | JUST TRUE when registered |
 | s 15DA(3)(a) | s 15DA(3)(a): the instrument is taken to have been delivered to and laid before the House under subsection 38(1) | the "except" case (the purpose is section 39(2)): JUST FALSE | NOTHING |
 | s 15DA(5) | s 15DA(5): the laying before a House affects the time at which the instrument is taken to have been registered | the "except" case (the effect in paragraph (3)(c)): JUST TRUE; any other effect: JUST FALSE | NOTHING for the other effects |
@@ -893,7 +896,7 @@ The sites of F19 (an "unless" or "except" once it is met):
 | s 50(1) | s 50(1): the day a legislative instrument is repealed by sunsetting | registered on 1 January 2005: no day from this subsection (NOTHING); section 50(2) governs | the day s 50(1) would give |
 | s 51(1)(d) | s 51(1)(d): the instrument is repealed by section 51 on the specified day instead of the sunsetting day | repealed earlier: JUST FALSE | NOTHING |
 
-15 sites.
+17 sites.
 
 The sites of F20 (a case "other than" X, or limited by the text's own words):
 
@@ -937,7 +940,7 @@ Each statement is the reading the encoding takes, in plain words; "Asserted." me
 9. A legislative instrument is not enforceable by or against any person, including the Commonwealth, unless it is registered; the text does not say it is enforceable because it is registered (s 15K(1)). Case: "Can my legislative instrument be enforced". Asserted.
 10. A failure to lodge an explanatory statement as section 15G(4) requires does not affect the validity or enforceability of the instrument (s 15K(2)). Case: "Does my failure to lodge an explanatory statement affect the validity or enforceability of my instrument". Asserted.
 11. The responsible person must notify the First Parliamentary Counsel of an event that affects the commencement of a registered Act or instrument; the answer is no for a required compilation event (s 15L). Case: "Must I tell the First Parliamentary Counsel about this event". Asserted.
-12. Where the Counsel rectifies an error and so replaces a tabled version with the correct version that has been laid, the Counsel must arrange for the correct version to be delivered to each House (s 15DA(2)). Case: "Must the Counsel arrange for the correct version to be laid". Asserted.
+12. Where the Counsel rectifies an error and so replaces a tabled version that has been laid before a House (the originally tabled version) with the correct version, the Counsel must arrange for the correct version to be delivered to each House (s 15DA(2)); and section 46 then applies as if the instrument had been registered at the time of the rectification, unless the instrument had been disallowed when the correct version was delivered (s 15DA(3)(c) and (4)). Cases: "Must the Counsel arrange for the correct version to be laid" and "Am I barred from making the same instrument again under section 46". Asserted.
 13. A rectification of an error does not affect the time at which the instrument is taken to have been registered (s 15D(4)). Case: "Does a correction change the time of registration". Asserted.
 14. A required compilation event obliges the rule-maker to prepare and lodge a compilation unless the rules say section 15R does not apply; the compilation must be lodged within 28 days after the event, or a longer period the Counsel allows (s 15R(1) to (3), F01, F13). Cases: "Must I lodge a compilation", "By when must I lodge the compilation" and "Did I lodge the compilation in time". Asserted.
 15. On a discretionary compilation event the Counsel may by written notice require the rule-maker to lodge a compilation within a stated period (s 15S(1)). Case: "Can the Counsel require me to lodge a compilation". Asserted.
