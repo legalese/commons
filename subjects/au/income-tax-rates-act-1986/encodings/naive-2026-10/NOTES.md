@@ -1,5 +1,14 @@
 # Income Tax Rates Act 1986 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`itra-rates.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `itra-seat.l4`, which asks their rules in the words of the individual or company that pays income tax (16 questions, each with an `@export` and a `@desc`, in 4 `§` groups), and its cases `itra-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat file takes plain inputs and builds the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. Dollar figures that the law indexes are the person's own inputs, as in the law modules. A group that arises only in a situation the person may not be in says so in its heading's comment. The law module's residency choice has fields (a month), so the seat asks it as three plain inputs: a whole-year non-resident answer and the months of ceasing and commencing; a person who ceased and then commenced again in the same year is not modelled, as in the law module. The pro-rated threshold (a MAYBE in the law module) is a yes/no and an amount. Answers keep the law module's `Answer` type (`answered` with the amount, or `not covered` with the reason). One case written wrongly by the author of the seat cases (an eligible pensioner with a part-year arrival) failed on the first run; the Act (s 18(2)(a)) gives no part-year period to an eligible pensioner, so the expected value was corrected, not the encoding.
+
+| file | satisfied |
+|---|---|
+| `itra-cases-rates.l4` | 92 |
+| `itra-cases-seat.l4` | 66 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4 run` on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged. The new cases were written by hand from the Act before the file was run.
+
 **Method: naive.** Straight from the deposited text, written with the
 `writing-l4-rules` skill: a first pass that did not use the skill, conformed to it
 on 14 October 2026, then brought into line with section 5 of

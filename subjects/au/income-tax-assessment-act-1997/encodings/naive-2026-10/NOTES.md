@@ -1,5 +1,18 @@
 # Income Tax Assessment Act 1997 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`itaa-business.l4`, `itaa-cgt.l4`, `itaa-income.l4`, `itaa-super.l4`, `itaa-formulas.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `itaa-seat.l4`, which asks their rules in the words of the individual, small business owner or investor who works out their own income tax (47 questions, each with an `@export` and a `@desc`, in 5 `§` groups), and its cases `itaa-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat file takes plain inputs and builds the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. Dollar figures that the law indexes are the person's own inputs, as in the law modules. A group that arises only in a situation the person may not be in says so in its heading's comment. One seat file asks the rules of all five law modules; the modules are never imported together elsewhere, and each defines its own copies of the helpers `the lesser of` and `the greater of`, which the seat file does not use. Dates that the law modules take as numbers are asked as a number written yyyymmdd.
+
+| file | satisfied |
+|---|---|
+| `itaa-cases-business.l4` | 11 |
+| `itaa-cases-cgt.l4` | 15 |
+| `itaa-cases-formulas.l4` | 10 |
+| `itaa-cases-income.l4` | 17 |
+| `itaa-cases-seat.l4` | 173 |
+| `itaa-cases-super.l4` | 15 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4 run` on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged. The new cases were written by hand from the Act before the file was run.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. **Not for public use.**
