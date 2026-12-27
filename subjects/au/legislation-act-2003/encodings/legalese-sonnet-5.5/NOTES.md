@@ -1,19 +1,28 @@
 # Legislation Act 2003 (Cth), sections 12 to 54: an L4 encoding
 
-**On 27 December 2026 the faults below were mended in this folder; they were found by an independent read.**
-**One independent review of the mended rules then found more faults, which a second pass mended the same day; a second review of that pass found one wrong answer the pass had introduced and some gaps, which a third pass mended the same day; no one has yet read the mended rules against the whole Act.**
-The read found 27 faults in which a published question (a function marked `@export`) answered wrongly, or did not answer, on some input.
+**Do not rely on this encoding yet.**
+An independent read on 27 December 2026 found 27 faults in which a published question (a function marked `@export`) answers wrongly, or does not answer, on some input.
 They were in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15ZA, 42, 44, 46, 48, 48A, 48C, 50, 51 and 53.
-Five AI agents, none of them the author, each read one part of sections 12 to 54 of the Act and then the encoding's rules for it, and three others ran each fault on an input of their own before it was counted.
+Five AI agents, none of them the author, each read one part of sections 12 to 54 of the Act and then the encoding's rules for it, and three others checked each reported fault, running it on an input of their own where there was something to run.
 Sections 1 to 11, which hold the definitions, were not part of this read.
-The same read found 16 more faults in rules that no published question called, in sections 15DA, 15S, 15T, 15V, 15Z, 17, 39, 42, 48A, 48C, 48D and 51A, and 28 mistakes in this encoding's notes, comments and tables.
-Each was mended in this folder, answered in these notes, or recorded as a fork in the register below; what the mend left open is listed at the end of this file.
-The review of the mended rules was made by one AI agent, which put the 27 faults, 22 changed questions and 10 of the 16 other faults to the mended rules and checked these notes.
-It found nine more things at published questions, eight statements of these notes that were not true, exceptions that no published question let take effect and two comments that pointed at things outside this folder; each was mended in the second pass or is answered in these notes.
-A second review of the second pass, by one AI agent again, found a wrong answer that the pass had introduced (G1), the unmended half of one of the faults (G2), an older gap in the wording of three questions (G3) and six statements of these notes that were not true (S1 to S6); the third pass mended each of them.
+The same read found 16 more faults in rules that no published question calls, in sections 15DA, 15S, 15T, 15V, 15Z, 17, 39, 42, 48A, 48C, 48D and 51A, and 28 mistakes in this encoding's notes, comments and tables.
+
+The same day these faults were mended in this folder, in three passes, each checked by another AI agent: the checks found wrong answers that the first pass had introduced and some gaps, and the later passes mended them.
 The published questions whose inputs or wording changed are listed under "Changes to the published questions on 27 December 2026", next.
-Thirteen published questions now refuse to answer, with the words "this question is being corrected; see NOTES.md", where a fresh read of the mended rules found their answer to be wrong: three refuse on every input but one kind (`By when must I lodge the compilation` and `Did I lodge the compilation in time`, unless the rules say section 15R does not apply, and `On what day is my amending instrument repealed`, unless the instrument has been repealed earlier), and ten refuse only on the inputs where a wrong answer was found (`When does my instrument commence`, `Must I lodge a compilation`, `Can the Counsel require me to lodge a compilation`, `Does my compilation include everything it must`, `Is my instrument subject to disallowance`, `Is a notice of motion to disallow in time`, `Is my instrument disallowed`, `Is the same instrument barred while a notice is pending`, `Is the same instrument barred after disallowance` and `Is my provision repealed automatically as an amending provision`).
-Until a second independent reader has read the mended rules against the whole Act, treat every answer from this encoding as a draft that may be wrong.
+
+A second AI reader, who had not seen the first read, then read the mended rules for 7,925 of the 13,797 words of sections 12 to 54, and three others checked what it reported.
+Those words are in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15S, 15T, 15V, 15Z, 15ZA, 17, 39, 42, 44, 46, 48, 48A, 48C, 48D, 50, 51, 51A and 53.
+It reported 33 faults, and 23 were confirmed.
+In 14 of them a published question still answers wrongly, or does not answer, on some input.
+Twelve of the 14 were already wrong before the mend, and the first read had reported 3 of those; two were introduced by the mend (four, if they are counted by the mistake and not by the wrong answer).
+One read therefore finds only part of what is there: of the 35 faults at published questions now known to have been in the rules before the mend, in the lines both reads covered, the first read had reported 26, and faults that neither read found are not in that count.
+
+Thirteen published questions now refuse to answer, with the words "this question is being corrected; see NOTES.md", where the second read found their answer to be wrong: three refuse on every input but one kind (`By when must I lodge the compilation` and `Did I lodge the compilation in time`, unless the rules say section 15R does not apply, and `On what day is my amending instrument repealed`, unless the instrument has been repealed earlier), and ten refuse only on the inputs where a wrong answer was found (`When does my instrument commence`, `Must I lodge a compilation`, `Can the Counsel require me to lodge a compilation`, `Does my compilation include everything it must`, `Is my instrument subject to disallowance`, `Is a notice of motion to disallow in time`, `Is my instrument disallowed`, `Is the same instrument barred while a notice is pending`, `Is the same instrument barred after disallowance` and `Is my provision repealed automatically as an amending provision`).
+A refusal is not a mend, and it takes right answers away with the wrong ones: every ordinary answer that a lodging, disallowance or repeal question gave is gone from the refusing inputs.
+The other 34 published questions answer as before and can still answer wrongly.
+The 5,872 words of sections 12 to 54 that the second read did not cover have been read once only.
+Some statements below that are marked "Asserted." now have a refusal as their only test at the seat.
+Until a second independent reader has read the rest and the mended rules again, treat every answer from this encoding as a draft that may be wrong.
 
 **Unread:** no person is recorded as having read this encoding against the Act: its author was one AI agent working alone, and the readers and the reviewer described above were AI agents.
 
