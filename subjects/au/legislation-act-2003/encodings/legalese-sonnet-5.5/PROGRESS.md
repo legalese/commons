@@ -30,7 +30,7 @@ Nothing.
 Each module is written as a template; a script copies the quote lines from the text file with `srcrefs.py` and expands the `@@Q` and `@@R` directives into `-- src:` lines and `@ref` lines.
 Each test file is written by a script from expected values typed by hand from the text, never from the encoding's own output.
 The coverage table, the jural table, the fork-site list and the cross-reference counts in `NOTES.md` are generated from the modules, the text and a table of declared dispositions, and the script checks that every non-blank line of the text falls in exactly one coverage row.
-The binary was the stable build, 1.6.98, and `check.sh` compared every module with 1.6.110; after the mend of 27 December 2026 the folder is checked with 1.7.123 (main) and the comparison was not re-run.
+The binary was the stable build, 1.6.98, and `check.sh` compared every module with 1.6.110; after the mend of 27 December 2026 the folder is checked with 1.7.124 (main; 1.7.123 gave the same counts) and the comparison was not re-run.
 
 ## Decisions taken, with the provision that licenses each
 - "N days after E" excludes E and "within" includes the last day (ss 15R(3), 15T(2), 46(2)): fork F01.

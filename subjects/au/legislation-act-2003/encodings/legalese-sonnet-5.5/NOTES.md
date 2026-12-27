@@ -34,7 +34,7 @@ Until a second independent reader has read the rest and the mended rules again, 
 
 Status: draft.
 No domain expert has read this encoding against the text.
-Compiler target: `main` (the stable build); written with 1.6.98 and compared with 1.6.110 by `check.sh` on 2026-11-11; the mended folder was checked with 1.7.123 (main, ce41ad4, 2026-12-26) on 2026-12-27, without the comparison.
+Compiler target: `main` (the stable build); written with 1.6.98 and compared with 1.6.110 by `check.sh` on 2026-11-11; the mended folder was checked with 1.7.124 (main, 78e7e3b, 2026-12-27), target `l4-ide-build-124`, on 2026-12-27, without the comparison (with 1.7.123 the counts were the same).
 This file states the current reading of the encoding; it is not a log.
 
 ## Changes to the published questions on 27 December 2026
@@ -1130,11 +1130,11 @@ Where a skill page or the brief describes a construct the stable binary rejects,
 
 ## What `check.sh` prints
 
-From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-27, after the mend and with the thirteen questions refusing:
+From the encoding folder, with `L4` set to the 1.7.124 `main` build, on 2026-12-27, after the mend and with the thirteen questions refusing:
 
 ```
   726 quote lines
-  l4 1.7.123 (main, ce41ad4, 2026-12-26)
+  l4 1.7.124 (main, 78e7e3b, 2026-12-27)
                                                 errors warnings satisfied  failed refused
   lga-authorised.l4                                  0        0         0       0       0
   lga-cases-seat.l4                                  0        0       191       0       0
