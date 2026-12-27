@@ -1,5 +1,7 @@
 # Notes: Interpretation of Legislation Act 1984 (Victoria), whole, in L4
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 No domain expert has read this encoding against the text.
 Every number below was produced by `check.sh` or by a script that reads only the text file, and is the state of the folder when this file was written.

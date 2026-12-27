@@ -226,7 +226,7 @@ No domain expert has read this encoding (see the status line).
 
 ## Not done, and worth knowing before anyone relies on this
 
-- **No independent test pass.** Every test was written by the agent that wrote the code it tests, the 2,361 assertions of 0.2.0 included (see "Completion pass 2026-11-04" for what that does and does not show). justice-order is the thinnest of the 0.1.0 modules: 92 tests for 85 offences.
+- **One independent test pass, over 42 sections only.** `tests-independent.l4` (583 assertions, over the 42 sections that 0.1.0 deferred) was written by a separate agent that decided its expected answers from the text of the Code before opening the encoding; nine of those expected values were changed to the encoding's answer after triage (see "Independent test pass"). Every other test was written by the agent that wrote the code it tests, the 2,361 assertions of 0.2.0 included (see "Completion pass 2026-11-04" for what that does and does not show). justice-order is the thinnest of the 0.1.0 modules: 92 tests for 85 offences.
 - **Not a cleanroom.** Encoders read Meng's 12-module drafts row as the pattern for the charge generator's contract.
 - **The charge generator's catalogue is not updated, by choice.** The run was to measure how compatible a whole-Code encoding would be, not to wire it up (Meng, 2026-09-26). Each coverage note proposes its `OFFENCES` rows and family slugs.
 - **28 proposed shared nouns** (24 from the encoders, 4 from the ontology agent: weapon, dwelling-house, animal, age helpers and others) are listed in the reports and not merged into `pc-domain.l4`; the age helpers are the part integration has done.
@@ -527,7 +527,7 @@ No rule, name or assertion changed, the quotation lines are the same 1,400, and 
 
 - **A Singapore criminal lawyer reads the 0.2.0 modules against the official text.** SSO's text is an unofficial consolidation, and the file read here is a converter's plain-text rendering of it, "Current version as at 09 Sep 2026". Nothing here has been read by any domain expert.
 - **The two marginal readings are put to a lawyer** (a failed "if" and flat negatives as the text's no; a limited grant as not the text's no), and the FALSE/NOTHING rule of 2026-10-29, which is assumed and not ruled.
-- **An independent test pass.** The 2,361 assertions of 0.2.0 were written by the agent that wrote the code (finding 1).
+- **An independent test pass beyond the 42 deferred sections.** `tests-independent.l4` covers only those; the 2,361 assertions of 0.2.0 were written by the agent that wrote the code (finding 1).
 - **The scope of the jurisdiction subsections is wired** to the existing `enhanced penalty under s N` records, or ruled to stay an input (DEF-M7).
 - **The charge generator's catalogue is updated** for the 47 new `charge under s N` items; 0.1.0 chose not to touch it and 0.2.0 did not either.
 - **The stale statements are corrected**: the comments listed in "Where things are" and the `notes/<group>-coverage.md` rows, which still say `deferred` and `inert`.

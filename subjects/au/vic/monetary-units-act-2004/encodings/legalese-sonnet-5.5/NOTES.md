@@ -1,5 +1,7 @@
 # Monetary Units Act 2004 (Victoria), sections 1 to 12: an encoding in L4
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 Not reviewed: no domain expert has read this encoding against the text.
 Target compiler: `main`. Written with the stable build `1.6.98 (main, 7689b0d, 2026-10-19)` and compared on every module with the main build `1.6.110 (main, e51181d, 2026-11-11)`.

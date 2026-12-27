@@ -13,7 +13,7 @@ Measured on the toolchain named in `BRIEF.md`, `JL4_LIBRARY_PATH` unset, 2026-09
 The 2 errors ARE the 2 failed assertions, and both are **expected findings**: an Illustration that does not follow from the Code's current text — s 118's gang-robbery against s 395 (FORK GP-14), and s 512(4)'s attempted robbery against s 393 (FORK GP-10). They are left failing.
 The two warnings are the two `#EVAL`s that show a named refusal on purpose (s 72 across kinds; a fraction of imprisonment for life).
 A positive control — appending `#ASSERT offence under s 109` on s 108 Illustration (a), where murder was *not* committed — produced 1 failed assertion, so the harness can fail.
-Caveat: the tests were written by the encoder, from the Illustrations but knowing the code. No independent test pass has been run.
+Caveat: the tests were written by the encoder, from the Illustrations but knowing the code. No independent test pass has been run on this module (the one pass that exists, `tests-independent.l4`, covers 42 other sections: see NOTES.md, "Independent test pass").
 
 Dispositions: `encoded` (a ladder, data, or a function), `inert` (quoted; operative only as a convention or through a leaf's `@desc`, with the reason), `out-of-scope`, `deferred`, `repealed`.
 

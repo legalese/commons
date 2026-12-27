@@ -1,5 +1,7 @@
 # Superannuation Guarantee (Administration) Act 1992 (Commonwealth), sections 1 to 80: a two-layer encoding
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 **Status: draft.**
 Checked by running the gate on 23 modules (results below under "What `check.sh` prints"), on two builds of `l4`, and by `srcrefs.py` with and without `--strict`.
 No domain expert has read it against the text.

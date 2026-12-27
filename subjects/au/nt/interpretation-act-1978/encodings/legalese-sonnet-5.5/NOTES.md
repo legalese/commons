@@ -1,5 +1,7 @@
 # Interpretation Act 1978 (Northern Territory): encoding notes
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 Not reviewed: no domain expert has read this encoding against the text.
 Source: `11865.txt`, an unofficial plain-text rendering of the reprint of the Act in force at 21 April 2023.
