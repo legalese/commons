@@ -45,16 +45,17 @@ Each refuses on the inputs in the third column and answers on all others as it d
 | question | who asks it | it refuses when the person says that | why its answer was wrong |
 | --- | --- | --- | --- |
 | Under Article 46(1), is the condition of appropriate safeguards met for the transfer? | controller, processor, data subject | the transfer is to a third country or an international organisation, and the adequacy decision that covers it has been repealed or suspended | The question does not ask when that happened. A transfer made while the decision was in force stays lawful when the Commission repeals the decision later: Article 45(5) says the repeal is "without retro-active effect". On that transfer Article 46(1) has nothing to say, and the question answered no where no safeguards had been provided, and yes where they had. |
-| the same question | controller, processor, data subject | the transfer is to a third country or an international organisation; no adequacy decision covers it; it is not known whether the safeguards come under paragraph 2 or under paragraph 3, and neither was answered yes; the controller or processor has also taken a safeguard of another kind that no authority has authorised; and the other four statements are left true | An extra safeguard cannot make things worse. Whether the condition is met is not known with it or without it, and the question answered no. |
+| the same question | controller, processor, data subject | the transfer is to a third country or an international organisation; no adequacy decision covers it; neither paragraph 2 nor paragraph 3 was answered yes (each was answered no, not sure or does not apply); the controller or processor has also taken a safeguard of another kind that no authority has authorised (which is also what a person who does not know whether it was authorised has to answer); and the other four statements are left true | An extra safeguard cannot make things worse. Whether the condition is met is not known with it or without it, and the question answered no; it also answered no for a person who had answered no to both paragraphs and did not know whether the safeguard was authorised (the case in the section "A further wrong answer, confirmed after the third read"). |
 | Under Article 49(1), does the transfer take place on one of the conditions of the first subparagraph? | controller, processor, data subject | the transfer is to a third country or an international organisation, and the adequacy decision that covers it has been repealed or suspended | The same as in the first row: for a transfer made before the repeal the first subparagraph has nothing to say, and the question answered no where none of points (a) to (g) applied, and yes where one did. |
 | Under Article 49(5), may Union or Member State law expressly set limits to the transfer of specific categories of personal data? | controller | all six statements are true: there is an adequacy decision, and the law sets limits of the kind that Article 49(5) describes | The question does not ask which country the decision is for. If it is for another country than the one the limits are about, the law may set them ("In the absence of an adequacy decision"), and the question answered "not covered". |
 
 Right answers are refused with the wrong ones.
 The first and third rows also take away the answer for a decision that was repealed or suspended before the transfer, and the last row the answer for a decision that is for the same country.
+The second row also takes away the answer no from a person who knows that the safeguard was not authorised but leaves the last statement true.
 
 What was run:
 
-- The question on Article 46(1), on each of its 8,192 possible inputs, in each of the three files, before and after the change: it refuses on 2,056 of them, and the other 6,136 answers are the ones it gave before.
+- The question on Article 46(1), on each of its 8,192 possible inputs, in each of the three files, before and after the change: after the first change it refused on 2,056 of them and the other 6,136 answers were the ones it gave before; after the second change of 27 December 2026 (below) it refuses on 2,057, one input more, and the other 6,135 answers are the ones it gave before the first change (run with build 1.7.124, by one more AI agent, on a copy of the files with the second change, in all three files).
 - The question on Article 49(1), on 1,600 inputs, in each of the three files, before and after: every combination of its four yes-or-no facts and of the answer for Article 46(1), with 25 patterns of answers for points (a) to (g); it refuses on 400 of them, and the other 1,200 answers are the ones it gave before.
 - The question on Article 49(5), on each of its 64 possible inputs, before and after: it refuses on one of them, and the other 63 answers are the ones it gave before.
 
@@ -64,8 +65,11 @@ That an answer is the same as before does not show that it is right.
 With "not sure" for both Article 46(1) and Article 49(1), the question on Article 44 answers yes for a transfer that Article 45(1) allows, and "not covered" for one that it does not (run, in all three files).
 With "not sure" for the first subparagraph and no for the second, the question on paragraph 1 of Article 49 as a whole answers "not covered" (run, in all three files); with no for both it answers no, which is wrong for a transfer made before the repeal.
 
-### A wrong answer that was reported and not ruled on
-A person who says no to both paragraph 2 and paragraph 3 of Article 46, has an extra safeguard and is not sure whether it was authorised, gets `JUST FALSE` from the question on Article 46(1), which a reader of the third read reported as a wrong answer (the reader's claim F2 on Article 46(1)); no checker ruled on it, and the question does not refuse on that input (run, in all three files, on 27 December 2026).
+### A further wrong answer, confirmed after the third read
+A reader of the third read noted from reading that a person who says no to both paragraph 2 and paragraph 3 of Article 46 and has taken a safeguard of another kind, but does not know whether it was authorised, has to answer that it was not (the question says so) and is then told no.
+No checker had ruled on it; on 27 December 2026 one more AI agent checked it, by reading Article 46 and running the question with build 1.7.124 on the files before the second change, in all three files, and confirmed it: the Regulation gives neither yes nor no for that person, and the question answered no.
+The question on Article 46(1) now refuses on that input too (the second row of the table).
+A person who knows that the safeguard was not authorised and says so, by answering the last statement false, still gets the answer no.
 
 ### Known faults at rules that no published question calls
 
@@ -73,7 +77,7 @@ These are not mended, and nothing refuses.
 
 - Articles 46(1) and 49(1), the rules under the questions above: called directly, they give the wrong answers described in the table, and so does the rule under the question on Article 49(5) (run).
   The two rules that forbid a transfer without safeguards or without a derogation report a breach by a controller whose transfer was lawful when it was made and whose adequacy decision was repealed later, and the first of them also in the case of the extra safeguard (run).
-  One test expects that no in the case of the extra safeguard, on inputs that can also mean "not known" (`P5-tests-art-46.l4`, line 134) (read).
+  Two tests expect that no in the case of the extra safeguard, on inputs that can also mean "not known" (`P5-tests-art-46.l4`, lines 134 and 136) (read).
 - Article 45(8): the rule that the Commission must publish the list of countries does not name the Official Journal or the Commission's website, so that one act of publication, in either place, counts as doing it (run).
   The published question asks for both.
 - Article 49(1), second subparagraph: the two rules that the controller must inform the supervisory authority and the data subject know only a "controller"; when a joint controller informs them the duty is shown as still owed (run).
@@ -103,6 +107,7 @@ The third read also named eight places where the words allow another reading and
 ### The checks after the change
 
 The change to the questions touched 7 functions; 14 assertions that had an answer before now say that the question refuses, and 10 more were added, one for each refusal in each file, which makes 24 (read).
+The second change, of the same day, deleted one condition from the refusal on Article 46(1) in each of the three files and turned the one assertion on that input in each of the three case files into a refusal: 3 more assertions, 17 changed in all (read); the number of assertions satisfied did not change.
 One of the 14 is in `tests-independent-p5-open.l4`, whose 11 assertions state the reading that the encoding does not take and failed by design: the question on Article 49(5) now refuses on its facts, so that assertion holds and ten are left that fail by design (run).
 With build 123, the newest main release at the time, the whole subject was run as this repository's checks run it, with this part added to a copy of the main branch at commit e92f11839: 299 files, 0 errors, 11,844 assertions satisfied, 59 failed, 0 refused, `PASSED` (run); before the change it was 11,833 satisfied and 60 failed.
 The 59 are the 49 expected failures of the other parts and the ten just named.
@@ -210,7 +215,7 @@ Read in this subject's terms.
   - 46g: JUST TRUE = provided for by one of (a) to (f); NOTHING = none shown.
   - 46h: JUST TRUE = required (never given); JUST FALSE = not required; NOTHING = the safeguards are not shown to be one of (a) to (f).
   - 46i: JUST TRUE = provided for by (a) or (b) of paragraph 3; NOTHING otherwise.
-  - 46j: JUST TRUE = the condition is met; JUST FALSE = not met ("only if": rights or remedies missing, a STATED no to every way of providing safeguards, a stated no to safeguards of any kind, claim A-F2, safeguards of another kind that no authority has authorised, or a stated no that the safeguards are of a kind Article 46 recognises, claims PD-F1 and PD-F2); NOTHING = a decision covers it and has not been repealed or suspended (claim PC-F1: then `Art 45(7)` is asked), not a Chapter V transfer, or the safeguards are not known (not sure; fix R1); since 2026-12-27 it refuses on some inputs (the notice at the top).
+  - 46j: JUST TRUE = the condition is met; JUST FALSE = not met ("only if": rights or remedies missing, a STATED no to every way of providing safeguards, a stated no to safeguards of any kind, claim A-F2, safeguards of another kind that no authority has authorised (as the question, it refuses on that fact where the last statement is left true and neither paragraph 2 nor paragraph 3 was answered yes), or a stated no that the safeguards are of a kind Article 46 recognises, claims PD-F1 and PD-F2); NOTHING = a decision covers it and has not been repealed or suspended (claim PC-F1: then `Art 45(7)` is asked), not a Chapter V transfer, or the safeguards are not known (not sure; fix R1); since 2026-12-27 it refuses on some inputs (the notice at the top).
   - 46k: JUST TRUE = the authority applies the mechanism; JUST FALSE = it does not; NOTHING = not a case of paragraph 3.
   - 46l: JUST TRUE = remains valid; JUST FALSE = no longer valid ("until"); NOTHING = not sure whether it has been amended or repealed (fix G3).
   - 46m: JUST TRUE = remains in force; JUST FALSE = no longer; NOTHING = not sure whether it has been replaced (fix G3).
