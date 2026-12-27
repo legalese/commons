@@ -1,7 +1,7 @@
 # Legislation Act 2003 (Cth), sections 12 to 54: an L4 encoding
 
 **On 27 December 2026 the faults below were mended in this folder; they were found by an independent read.**
-**One independent review of the mended rules then found more faults, which a second pass mended the same day; no one has yet read the mended rules against the whole Act.**
+**One independent review of the mended rules then found more faults, which a second pass mended the same day; a second review of that pass found one wrong answer the pass had introduced and some gaps, which a third pass mended the same day; no one has yet read the mended rules against the whole Act.**
 The read found 27 faults in which a published question (a function marked `@export`) answered wrongly, or did not answer, on some input.
 They were in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15ZA, 42, 44, 46, 48, 48A, 48C, 50, 51 and 53.
 Five AI agents, none of them the author, each read one part of sections 12 to 54 of the Act and then the encoding's rules for it, and three others ran each fault on an input of their own before it was counted.
@@ -10,6 +10,7 @@ The same read found 16 more faults in rules that no published question called, i
 Each was mended in this folder, answered in these notes, or recorded as a fork in the register below; what the mend left open is listed at the end of this file.
 The review of the mended rules was made by one AI agent, which put the 27 faults, 22 changed questions and 10 of the 16 other faults to the mended rules and checked these notes.
 It found nine more things at published questions, eight statements of these notes that were not true, exceptions that no published question let take effect and two comments that pointed at things outside this folder; each was mended in the second pass or is answered in these notes.
+A second review of the second pass, by one AI agent again, found a wrong answer that the pass had introduced (G1), the unmended half of one of the faults (G2), an older gap in the wording of three questions (G3) and six statements of these notes that were not true (S1 to S6); the third pass mended each of them.
 The published questions whose inputs or wording changed are listed under "Changes to the published questions on 27 December 2026", next.
 Until a second independent reader has read the mended rules against the whole Act, treat every answer from this encoding as a draft that may be wrong.
 
@@ -73,7 +74,10 @@ The questions are about commencement, registration and tabling, disallowance, re
 Seat layer: `lga-seat.l4` (47 questions, each with `@export` and `@desc`, grouped under `§` headings) and `lga-cases-seat.l4` (176 cases).
 The seat layer calls the layer-1 rules and restates none; where a question combines two rules (s 14(1) and (2) with s 14(3) and (4), s 15H(3) with s 15H(1) and (2), s 54(1) with s 54(2), s 4 with ss 44(1) and (2), s 42(1) and s 42(2) with s 42(3) (each of them calls it), s 46(1) with s 46(2), s 48A(1) with s 48A(2), s 48C(1) with s 48C(2), s 48D(1) with s 48D(2), ss 50(1) and (2) with s 50(3) and, where a resolution continues the instrument, with s 53(2)(a)), the seat only chooses between their answers or feeds one into the other.
 Of the effects in section 15DA(3) only paragraph (c) reaches a seat question (the one on section 46); paragraphs (a), (b), (d), (e) and (f) are layer-1 rules that a test calls and no seat question does, and paragraph (d) is stated and used by no other rule.
-Three exceptions that a layer-1 test calls and no rule or seat question calls are reached by the `@desc` of the seat question they qualify, because the fact that decides them is the officer's own count or judgment and not a yes or no that a rule could take (F39, F40): section 15DA(3)(b) (the input of `Is a notice of motion to disallow in time` says to count from the laying of the correct version), section 15ZA(5) (the input `the copy says it is an authorised version` of `Is this copy an authorised version` says that the question answers under subsections (1) to (4) and that paragraphs (5)(c) to (e) presume more) and section 47(4) (the first input of `Is the same instrument barred while a notice is pending` says that section 47 does not limit sections 46 and 48; `s 47(4)` is a flat negative that no answer depends on).
+Three exceptions that a layer-1 test calls and no rule or seat question calls are reached by the `@desc` of the seat question they qualify; the reasons differ (F39, F40).
+Section 15DA(3)(b): the fact that decides it is the officer's own count of sitting days, which a rule could not take as a yes or no; the input of `Is a notice of motion to disallow in time` says to count from the laying of the correct version, and so do the inputs of `Is my instrument disallowed`, of the section 47 question and of the question on the last day of disallowance (G3).
+Section 15ZA(5): a rule could take yes and no inputs for paragraphs (5)(c) to (e), and F39's other reading asks for three of them; the question does not, and answers under subsections (1) to (4) only, and the input `the copy says it is an authorised version` of `Is this copy an authorised version` says that paragraphs (5)(c) to (e) presume more.
+Section 47(4): the first input of `Is the same instrument barred while a notice is pending` says that section 47 does not limit sections 46 and 48; `s 47(4)` is a flat negative that no answer depends on.
 Section 42(3) is called by `s 42(1)` and by `s 42(2)`, and so by `Is my instrument disallowed`; section 48A(2) is called by `Is my amending instrument repealed automatically`; section 53(2)(a) is called by `On what day does my instrument sunset`.
 Where a question needs a calendar of sitting days, which is not a plain input, it asks for the position of a day in the House's calendar (first sitting day counted as 1) or for a date the officer can read off the calendar.
 
@@ -198,12 +202,15 @@ The dispositions are `encoded` (a rule cites the lines), `inert`, `fork` (a rule
 `repealed or blank in this text` has no rows: the text prints no repealed or blank unit in the scope.
 An `inert` row is one of: not operative (a heading, a simplified outline, a purpose clause, the words that introduce the definitions, a description of what a section covers), or machinery (a rule-making or regulation-making power).
 A row whose words only point to another definition ("see section 15J") is `encoded` through the rule that holds the definition, named in the fourth column.
-On 27 December 2026 39 rows were edited by hand (their rule names, dispositions and fork columns; three row names also changed, for the Note to s 15D(1), the Example to s 15L(1) and the Note to s 15Q(2)); no row was added or removed and no line range changed, so the check that every line falls in exactly one row stands.
+On 27 December 2026 47 rows were edited by hand, counted by comparing this table with the one before the mend, row by row: 39 in the mend and the join, seven more in the second pass (s 15DA(3)(b), s 15H(3) (opening words), s 15ZA(5)(c), (d) and (e), and the opening words of s 42(2) and s 42(3)) and one more in the third (the opening words of s 42(1)).
+The edits are to their rule names, dispositions and fork columns; three row names also changed, for the Note to s 15D(1), the Example to s 15L(1) and the Note to s 15Q(2).
+The third pass also changed the disposition of four of the seven (s 15DA(3)(b) and s 15ZA(5)(c), (d) and (e)) from `encoded` to `fork`, because each carries a fork (F40, F39), as the definition above says a `fork` row does.
+No row was added or removed and no line range changed, so the check that every line falls in exactly one row stands.
 
 | disposition | rows |
 |---|---|
-| encoded | 335 |
-| fork | 165 |
+| encoded | 331 |
+| fork | 169 |
 | inert | 132 |
 | repealed or blank in this text | 0 |
 | out of scope | 4 |
@@ -394,7 +401,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15DA(2) | 346-348 | fork | register: s 15DA(2); time: s 15DA(2) | F03, F09 |
 | s 15DA(3) (opening words) | 349-350 | encoded | register: s 15DA(3) |  |
 | s 15DA(3)(a) | 351 | fork | register: s 15DA(3)(a) | F19 |
-| s 15DA(3)(b) | 352 | encoded | register: s 15DA(3)(b) | F40 |
+| s 15DA(3)(b) | 352 | fork | register: s 15DA(3)(b) | F40 |
 | s 15DA(3)(c) | 353 | encoded | register: s 15DA(3)(c); time: s 15DA(3)(c) |  |
 | s 15DA(3)(d) | 354 | encoded | register: s 15DA(3)(d) |  |
 | s 15DA(3)(e) | 355-359 | fork | register: s 15DA(3)(e); time: s 15DA(3)(e) | F32 |
@@ -611,9 +618,9 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15ZA(5) (opening words) | 653-654 | fork | authorised: s 15ZA(5) | F19 |
 | s 15ZA(5)(a) | 655 | encoded | authorised: s 15ZA(5) |  |
 | s 15ZA(5)(b) | 656 | encoded | authorised: s 15ZA(5) |  |
-| s 15ZA(5)(c) | 657-659 | encoded | authorised: s 15ZA(5) | F39 |
-| s 15ZA(5)(d) | 660 | encoded | authorised: s 15ZA(5) | F39 |
-| s 15ZA(5)(e) | 661 | encoded | authorised: s 15ZA(5) | F39 |
+| s 15ZA(5)(c) | 657-659 | fork | authorised: s 15ZA(5) | F39 |
+| s 15ZA(5)(d) | 660 | fork | authorised: s 15ZA(5) | F39 |
+| s 15ZA(5)(e) | 661 | fork | authorised: s 15ZA(5) | F39 |
 | s 15ZA(5)(f) | 662 | encoded | authorised: s 15ZA(5) |  |
 | s 15ZA(5)(g) | 663 | encoded | authorised: s 15ZA(5) |  |
 | s 15ZA(5)(h) | 664 | encoded | authorised: s 15ZA(5) |  |
@@ -686,7 +693,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 41(a) | 739 | encoded | scrutiny: s 41 |  |
 | s 41(b) | 740 | encoded | scrutiny: s 41 |  |
 | s 42 heading: Disallowance of legislative instruments | 741 | inert | not operative |  |
-| s 42(1) (opening words) | 742, 745 | fork | scrutiny: s 42(1); time: s 42(1); time: s 42(1)(b) | F04 |
+| s 42(1) (opening words) | 742, 745 | fork | scrutiny: s 42(1); time: s 42(1); time: s 42(1)(b) | F04, F37 |
 | s 42(1)(a) | 743 | encoded | scrutiny: s 42(1); time: s 42(1); time: s 42(1)(b) |  |
 | s 42(1)(b) | 744 | encoded | scrutiny: s 42(1); time: s 42(1); time: s 42(1)(b) |  |
 | s 42(2) (opening words) | 746, 751 | fork | scrutiny: s 42(2) | F04, F37 |
@@ -898,7 +905,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F39 | Section 15ZA(5)(c) to (e): the presumption that a copy is an authorised version (assumed, not ruled) | s 15ZA(5) (654-664), s 15ZA(1) to (4) (640-652) | "It is presumed, unless the contrary is proved, that: ... (e) a printed copy ... is an authorised version under subsection (3) or (4) if the copy indicates (in any way) that it is an authorised version". | `Is this copy an authorised version` answers under subsections (1) to (4) and does not call `s 15ZA(5): the presumption holds`; the `@desc` of the input about the copy's own indication says that a copy that indicates in some other way than the prescribed one is not one under (1) to (4), that paragraphs (5)(c) to (e) presume that it is, unless the contrary is proved, and that the question does not decide that. | Take three more inputs (the website's indication in any way, the copy's indication in any way, the contrary proved), call `s 15ZA(5)`, and answer JUST TRUE for a copy that is presumed to be an authorised version. | lga-seat: `Is this copy an authorised version`; lga-authorised: `s 15ZA(5): the presumption holds` |
 | F40 | Section 15DA(3)(b): the count of 15 sitting days after a correction (assumed, not ruled) | s 15DA(3)(b) (352), s 15DA(3)(a) (351), s 42(1)(a) (743) | "(b) the instrument becomes subject to disallowance under Part 2 of Chapter 3". | `Is a notice of motion to disallow in time` takes the officer's own count of sitting days and does not call `s 15DA(3)(b)`; the `@desc` of the input says to count from the first sitting day after the correct version was laid where the Counsel rectified an error under section 15DA, unless the instrument had been disallowed when the correct version was delivered (section 15DA(4)). | Take the facts of section 15DA as inputs, and two counts, and call `s 15DA(3)(b)`. | lga-seat: `Is a notice of motion to disallow in time`; lga-register: `s 15DA(3)(b): the instrument becomes subject to disallowance under Part 2 of Chapter 3` |
 
-The three lists of sites below (F09, F19 and F20) were generated from the layer-1 modules and then edited by hand on 27 December 2026: F09 gained five rows (s 15D(3)(a) and (b), s 15D(4), s 16(3)(b) and (c)), lost the row for s 15D(3) as a whole and had four rows changed; F19 gained four rows and had three changed; F20 gained five rows.
+The three lists of sites below (F09, F19 and F20) were generated from the layer-1 modules and then edited by hand on 27 December 2026: F09 gained five rows (s 15D(3)(a) and (b), s 15D(4), s 16(3)(b) and (c)), lost the row for s 15D(3) as a whole and had six rows changed; F19 gained five rows and had four changed; F20 gained five rows.
 The generator is outside the deposit and was not rerun.
 
 The sites of F09 (a rule with a duty or a bar and an unmet case that answers NOTHING):
@@ -1155,7 +1162,7 @@ Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests
 
 - A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone, and the mend of 27 December 2026 was made by three agents working from the independent read's claims; a second independent read of the mended rules has not been done.
 - The forks above are the places where the text can be read two ways; each needs a ruling.
-  The 40 numbered forks (F01 to F40) and the site lists under F09, F19 and F20 are the ones recorded, not a proof that no more exist: the mend added sites the lists had missed (F09: ss 15D(3)(a) and (b), 15D(4), 16(3)(b) and (c); F19: ss 12(1A) and (2), 15H(1) and (2), 15L(1) and (2), 15R(1), 15T(1) to (3); F20: ss 15V(1) to (5), 15ZB(4), 41), and s 17(2), s 17(3) and s 15ZA(5)(c) to (e) also answer NOTHING outside their wording and are in no list.
+  The 40 numbered forks (F01 to F40) and the site lists under F09, F19 and F20 are the ones recorded, not a proof that no more exist: the mend added sites the lists had missed (F09: ss 15D(3)(a) and (b), 15D(4), 16(3)(b) and (c); F19: ss 12(1A) and (2), 15H(1) and (2), 15L(1) and (2), 15R(1), 15T(1) to (3), 42(1) to (3); F20: ss 15V(1) to (5), 15ZB(4), 41), and s 17(2), s 17(3) and s 15ZA(5)(c) to (e) also answer NOTHING outside their wording and are in no list.
   Readers on 27 December 2026 found eight readings that are not yet in the register: section 15A(5), "subject to this Act and the rules"; section 12(4), no contrary provision; section 14(1)(b), other writing as in force at a fixed time after commencement; section 14(1) and (2), where the contrary intention may appear; sections 15R(3) and 15T(2)(a), a last day that falls on a weekend (the Acts Interpretation Act 1901 is not among the sources); `s 15R(4): section 15R applies`, NOTHING where the rules do not exempt the instrument; section 48C(1)(b), "alone or in conjunction with other provisions of the instrument"; and section 52(1), "within 18 months before that sunsetting day".
 - What the mend of 27 December 2026 left open:
   - The seat question `On what day is my amending instrument repealed` still takes the last day of disallowance as a date the officer types, counting the 15 sitting days from the calendar (from the laying of the correct version where section 15DA(3)(b) applies, as the input now says); the layer-1 rule `the last day on which a legislative instrument may be disallowed in a House` does that count for one House (F28, C4-F3).
@@ -1165,7 +1172,7 @@ Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests
   - `s 15V(1) and (2)` never asks whether the change is an editorial change within section 15X(2); it asks only whether the First Parliamentary Counsel considers it desirable.
   - After a rectification whose correct version has not yet been laid, `Am I barred from making the same instrument again under section 46` is right only if the officer gives, as the last day for laying, the last day for laying the correct version; the input says so, and the basis is section 15DA(3)(c) (line 353), "section 46 applies as if the instrument had been registered at the time of the rectification".
   - Twenty-seven exceptions are called by no rule and no seat question, only by tests, as the orphan script of 27 December 2026 listed them after the second pass (the script is not in this folder): `s 8(7)`, `s 13(1)(a)`, `s 13(1)(c)`, `s 13(2)`, `s 15A(5)`, `s 15DA(3)(b)`, `s 15DA(5)`, `s 15Q(3)`, `s 15ZA(5)`, `s 15ZB(3)`, `s 15ZB(4)`, `s 15ZB(5)`, `s 19`, `s 41`, `s 47(4)`, `s 48A(3)`, `s 48B(3)`, `s 48C(3)`, `s 48D(3)`, `s 51(4)` (its two functions, in `lga-sunset.l4` and `lga-time.l4`), `s 51A(3)`, `s 53(2)(b)`, the two notes to section 53, and the day rules of `s 48C(2)` and `s 48D(2)`.
-    The F09, F19 and F20 rows and the comment above each function give what each answers; only for `s 15DA(3)(b)`, `s 15ZA(5)` and `s 47(4)` does a sentence in the `@desc` of a seat question reach the officer (F39, F40).
+    The F09, F19 and F20 rows and the comment above each function give what each answers; a sentence in the `@desc` of a seat question reaches the officer for `s 15DA(3)(b)`, `s 15ZA(5)` and `s 47(4)` (F39, F40), and the first input of `Is my instrument disallowed` also names section 51(4), telling the officer to answer yes where it takes the instrument out of section 42.
     `s 48(2)` is also called by nothing but a test: `s 48(1)` tests the House's approval itself and answers the same.
   - `s 52(4)` is an exception to `s 52(3)` that neither `s 52(3)` nor its seat question calls, and `s 48E(2)` is not called by `s 48E(1)`; a checker of the independent read ruled the first not a fault, and F24 and the comment above `s 48E(1)` say why the second is not called.
   - The `-- jural:` line of `s 15H(2)` names a holder, the person lodging, that the text does not name.
