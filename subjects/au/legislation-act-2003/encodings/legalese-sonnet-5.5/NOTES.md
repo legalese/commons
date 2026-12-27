@@ -1,20 +1,55 @@
 # Legislation Act 2003 (Cth), sections 12 to 54: an L4 encoding
 
-**Do not rely on this encoding yet.**
-An independent read on 27 December 2026 found 27 faults in which a published question (a function marked `@export`) answers wrongly, or does not answer, on some input.
-They are in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15ZA, 42, 44, 46, 48, 48A, 48C, 50, 51 and 53.
+**On 27 December 2026 the faults below were mended in this folder; they were found by an independent read, and a second independent read of the mended rules has not been done yet.**
+The read found 27 faults in which a published question (a function marked `@export`) answered wrongly, or did not answer, on some input.
+They were in sections 12, 14, 15DA, 15G, 15H, 15L, 15P, 15Q, 15R, 15ZA, 42, 44, 46, 48, 48A, 48C, 50, 51 and 53.
 Five AI agents, none of them the author, each read one part of sections 12 to 54 of the Act and then the encoding's rules for it, and three others ran each fault on an input of their own before it was counted.
 Sections 1 to 11, which hold the definitions, were not part of this read.
-The same read found 16 more faults in rules that no published question calls, in sections 15DA, 15S, 15T, 15V, 15Z, 17, 39, 42, 48A, 48C, 48D and 51A, and 28 mistakes in this encoding's notes, comments and tables.
-At 27 December 2026 none of these faults had been mended in this folder; a mend is under way.
-Until they are mended and a second independent reader has read the mended rules, treat every answer from this encoding as a draft that may be wrong.
+The same read found 16 more faults in rules that no published question called, in sections 15DA, 15S, 15T, 15V, 15Z, 17, 39, 42, 48A, 48C, 48D and 51A, and 28 mistakes in this encoding's notes, comments and tables.
+Each was mended in this folder, answered in these notes, or recorded as a fork in the register below; what the mend left open is listed at the end of this file.
+The published questions whose inputs changed are listed under "Changes to the published questions on 27 December 2026", next.
+Until a second independent reader has read the mended rules, treat every answer from this encoding as a draft that may be wrong.
 
 **Unread:** no person is recorded as having read this encoding against the Act, other than its author and the independent read described above.
 
 Status: draft.
 No domain expert has read this encoding against the text.
-Compiler target: `main` (the stable build); written with 1.6.98 and compared with 1.6.110 by `check.sh`.
+Compiler target: `main` (the stable build); written with 1.6.98 and compared with 1.6.110 by `check.sh` on 2026-11-11; the mended folder was checked with 1.7.123 (main, ce41ad4, 2026-12-26) on 2026-12-27, without the comparison.
 This file states the current reading of the encoding; it is not a log.
+
+## Changes to the published questions on 27 December 2026
+
+A published question is a function marked `@export` in `lga-seat.l4`.
+Each question in the table has a signature that differs from the one it had before 27 December 2026, so a caller that passes its inputs by name or in order as before gets a type error or a different answer.
+The claim numbers (C1-F1 and so on) are those of the independent read's claims, which are not in this folder.
+Where a question gained inputs, they are named in the order they now come.
+
+| question (the function's name) | what changed | claims |
+|---|---|---|
+| `May my instrument commence before it is registered` | one input added: `an Act says my instrument may not commence before it is registered` | C1-F5 |
+| `Does my instrument stop applying to this person to the extent of that result` (was `Does my instrument stop applying to this person`) | renamed; one input added: `an Act says the instrument applies to the person despite section 12(2)` | C1-F5, C1-F20 |
+| `Does section 14 allow my instrument to incorporate the matter` | the input `a contrary intention appears` is replaced by `a contrary intention appears against the permission` and `a contrary intention appears against the bar`; three inputs added: `the matter is a form my instrument provides for`, `the source instrument is disallowable`, `the source instrument was disallowable before 2005` | C1-F1, C1-F4, C1-F10 |
+| `Must I lodge an explanatory statement` | one input added: `the statement has been prepared` | C1-F6 |
+| `Will the First Parliamentary Counsel register what I lodged` | three inputs added: `the Counsel considers the document not likely to be useful`, `the Counsel considers registering it inappropriate`, `I withdrew the lodgement before it was registered`; for a document lodged otherwise than as a legislative instrument or notifiable instrument, lodged in accordance with section 15G and the rules, with no objection and no withdrawal, the answer is now `JUST TRUE` (it was `NOTHING`) | C1-F2, C1-F3 |
+| `Must I tell the Counsel about the event` | one input added: `section 15L(2) lists the event` | C2-F1 |
+| `Must I lodge a compilation` | one input added: `the only reason is a retrospective commencement` | C2-F2 |
+| `By when must I lodge the compilation` | answers `MAYBE DATE` (it answered `DATE`); four inputs added: `the Counsel allowed a longer period`, `the last day of the longer period`, `the rules say section 15R does not apply`, `the only reason is a retrospective commencement` | C2-F2, C2-F3, C2-F5 |
+| `Did I lodge the compilation in time` | answers `MAYBE BOOLEAN` (it answered `BOOLEAN`); two inputs added: `the rules say section 15R does not apply`, `the only reason is a retrospective commencement` | C2-F2, C2-F3 |
+| `Is my instrument disallowed` | three inputs added: `section 42 does not apply to my instrument`, `at the end of those 15 sitting days the notice had not been withdrawn and the motion had not been called on`, `at the end of those 15 sitting days the motion had been called on, moved and not disposed of` | C4-F1, C4-F2 |
+| `Am I barred from making the same instrument again under section 46` | five inputs added; the inputs are now, in order: `the original instrument has been registered`, `the new instrument is the same in substance`, `the day the original was registered`, `it was laid before both Houses in accordance with section 38(1)`, `the day it was laid before both Houses`, `the last day on which section 38(1) could have been complied with`, `the day I would make the new instrument`, `both Houses approve by resolution`, `the Counsel rectified an error and section 15DA applies to it`, `the day of the rectification`, `it had been disallowed when the correct version was delivered to a House`; the day of laying is now asked only if the instrument was laid in accordance with section 38(1) | C1-F8, C4-F6 |
+| `Is my amending instrument repealed automatically` | one input added: `it amends another instrument to make an application, saving or transitional provision` | C4-F4 |
+| `On what day is my amending instrument repealed` | three inputs added: `the last of its provisions that have not commenced are repealed, or cannot commence because of an event`, `the day of that repeal or event`, `it has been repealed earlier by section 38(3) or 42(1) or (2)` | C4-F5, C4-F9 |
+| `Is my provision repealed automatically as an amending provision` | one input added: `the provision has been repealed earlier` | C5-F4 |
+| `Is my commencement provision repealed automatically` | one input added: `the commencement provision has been repealed earlier` | C5-F4 |
+| `On what day does my instrument sunset` | four inputs added: `it has been repealed earlier under Part 3`, `a certificate or declaration repeals it on another day`, `a resolution under section 53 continues it in force`, `Part 4 does not apply to it`; it answers `NOTHING` where section 50 gives no day (F22) | C5-F4 |
+| `Is my instrument exempt from sunsetting` | one input renamed: `the enabling legislation authorises the body or scheme to make the instrument` is now `the enabling legislation authorises the instrument to be made by the body or for the purposes of the body or scheme` | C5-F15 |
+| `May the Attorney-General defer the sunsetting` | one input added: `a substitute cannot be completed because of a dissolution, expiration or prorogation` | C5-F1 |
+| `Will a resolution keep my instrument in force` | the input `it is mentioned in a certificate copy or a list laid before a House` is replaced by three: `it is mentioned in a copy of a section 51 certificate laid before a House`, `that copy was laid in accordance with section 38`, `it is mentioned in a list laid before a House under section 52` | C5-F7 |
+| `Is this copy an authorised version` | one input added: `it is a copy of a registered law or explanatory statement` | C3-F3 |
+
+The title or the `@desc` of an input changed, with its name and type unchanged, in `When does my instrument commence` (the title now says "or a provision or part of it"; C1-F7) and in `Does my compilation include everything it must` (C2-F10).
+The layer-1 rules these questions call changed their signatures too; the tests in the `lga-tests-*.l4` files call each one with its new inputs.
+The other 25 published questions have the same inputs, titles and `@desc` text as before.
 
 ## The text
 
@@ -63,7 +98,8 @@ Out of scope, one row each: the front matter and contents, sections 1 to 3AA, Ch
 ## Jural relations
 
 Each relation is stated once, in layer 1, by a `-- jural:` line above the rule that creates it; this table is generated from those lines.
-Seven rows (s 12(5), s 15D(3), s 15G(1), (2) and (4), s 15H(1) and (3)) were edited by hand on 27 December 2026 to follow `-- jural:` lines that were corrected (C1-F16); the generator is outside the deposit and was not rerun.
+Twenty rows (s 12(5), s 15D(3), s 15G(1), s 15G(2), s 15G(4), s 15H(1), s 15H(3), s 15V(1) and (2), s 15V(3) and (4), s 15V(5), s 15V(6) and (7), s 15ZB(1), s 15ZB(2), s 15ZB(3), s 41, s 42(1), s 46(1), s 47(1), s 47(2) and s 48(1) and (2)) were edited by hand on 27 December 2026 to follow `-- jural:` lines that were corrected (C1-F16, C3-F10, C4-F12), and the row for s 48E(1) was added by hand to follow the line written for it (C5-F12); the generator is outside the deposit and was not rerun.
+Every row of this table, except the `none` row, equals the `-- jural:` line in the module that holds the rule.
 The pair is the holder and the bearer: claim and duty, privilege and no-right, power and liability, immunity and disability.
 Where the text does not name the holder or the bearer, the row says so in those words.
 
@@ -156,9 +192,9 @@ A row whose words only point to another definition ("see section 15J") is `encod
 
 | disposition | rows |
 |---|---|
-| encoded | 337 |
-| fork | 162 |
-| inert | 133 |
+| encoded | 335 |
+| fork | 165 |
+| inert | 132 |
 | repealed or blank in this text | 0 |
 | out of scope | 4 |
 | total rows | 636 |
@@ -900,7 +936,7 @@ The sites of F09, generated from the layer-1 modules (a rule with a duty or a ba
 | s 52(3) | s 52(3): the Office of Parliamentary Counsel must arrange for a copy of the list to be provided to the rule-maker responsible for the legislative instrument | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 52(4) | s 52(4): subsection (3) must be complied with in relation to the day | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 
-45 sites.
+47 sites.
 
 The sites of F19 (an "unless" or "except" once it is met):
 
@@ -1002,8 +1038,12 @@ Each statement is the reading the encoding takes, in plain words; "Asserted." me
 ## Cross-references
 
 `lga-provisions.l4` (the provision index) and `lga-xrefs.l4` (the cross-reference rows) are written by scripts kept outside the deposit; no row was typed by hand when they were written.
-Four labels in `lga-xrefs.l4` were corrected by hand on 27 December 2026: the script gives a line that has no letter of its own to the last lettered line before it, so the Note at line 333 was labelled 15D(1)(b)(iv) (now 15D(1)), the closing words at line 359 were labelled 15DA(3)(e)(iii) (now 15DA(3)(e)), the Example at line 436 was labelled 15L(1)(f) (now 15L(1)) and the Note at line 502 was labelled 15Q(2)(h) (now 15Q(2)); the targets were right and nothing reads the labels.
-A regeneration with the script as it stands writes the four old labels again, so the script has to change first.
+Rows of `lga-xrefs.l4` were corrected by hand on 27 December 2026; the script that writes the file was not changed or rerun, so a regeneration may write the old values again and has to be checked first.
+Five labels were corrected.
+The script gives a line that has no letter of its own to the last lettered line before it, so the Note at line 333 was labelled 15D(1)(b)(iv) (now 15D(1)), the closing words at line 359 were labelled 15DA(3)(e)(iii) (now 15DA(3)(e)), the Example at line 436 was labelled 15L(1)(f) (now 15L(1)), the Note at line 502 was labelled 15Q(2)(h) (now 15Q(2)), and the closing words at line 758 were labelled 42(3)(c)(ii) (now 42(3)); the targets were right and nothing reads the labels (C1-F17, C2-F11, C4-F14).
+Eight pinpoints were corrected to carry their subsection where the text says "paragraph (c)" and the like of the citing subsection: the rows for lines 576, 626 (two), 645, 649, 656, 701 and 984 of the text now read (5)(c), (4)(a), (4)(e), (1)(a), (2)(a), (5)(a), (3)(b) and (2)(b) (C3-F13, C5-F14).
+The words printed for the reference at line 579 are now "paragraph (2)(q) of that definition", the text's own words (C3-F11).
+Two rows still have a pinpoint that is a paragraph letter alone where the text says a paragraph of the citing subsection: the rows for lines 199 (section 8(8)(e)) and 233 (section 11(2)(d)) of the text.
 The script reads each in-scope line, finds every citation of a section, subsection, paragraph, Part, Division, Chapter or Subdivision (and "this Part"-style references), and looks the target up in the index it built from the text's own headings.
 A reference to another Act is a row of its own kind and is not resolved.
 Counts by kind: 163 section, 104 same section, 10 Part, 27 this container, and 17 references to other instruments; 304 rows in all.
@@ -1046,57 +1086,69 @@ Where a skill page or the brief describes a construct the stable binary rejects,
 
 ## What `check.sh` prints
 
-From the encoding folder, with `L4` set to the 1.6.98 build and `L4_MAIN` to the 1.6.110 build:
+From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-27 and after the mend:
 
 ```
-target: main. Each module is run with your l4 and with the main build below; the main columns must match.
-main build: 1.6.110 (main, e51181d, 2026-11-11)
-module                                    errors satisfied  failed  refused  expected | errors satisfied  failed  refused  main
-lga-authorised.l4                              0         0       0        0         0 |      0         0       0        0  same
-lga-cases-seat.l4                              0       176       0        0         0 |      0       176       0        0  same
-lga-compilations.l4                            0         0       0        0         0 |      0         0       0        0  same
-lga-defs.l4                                    0         0       0        0         0 |      0         0       0        0  same
-lga-drafting.l4                                0         0       0        0         0 |      0         0       0        0  same
-lga-instruments.l4                             0         0       0        0         0 |      0         0       0        0  same
-lga-nouns.l4                                   0         0       0        0         0 |      0         0       0        0  same
-lga-provisions.l4                              0       115       0        0         0 |      0       115       0        0  same
-lga-register.l4                                0         0       0        0         0 |      0         0       0        0  same
-lga-repeal.l4                                  0         0       0        0         0 |      0         0       0        0  same
-lga-scrutiny.l4                                0         0       0        0         0 |      0         0       0        0  same
-lga-seat.l4                                    0         0       0        0         0 |      0         0       0        0  same
-lga-sunset.l4                                  0         0       0        0         0 |      0         0       0        0  same
-lga-tests-authorised.l4                        0        98       0        0         0 |      0        98       0        0  same
-lga-tests-compilations.l4                      0       173       0        0         0 |      0       173       0        0  same
-lga-tests-defs.l4                              0       147       0        0         0 |      0       147       0        0  same
-lga-tests-drafting.l4                          0        25       0        0         0 |      0        25       0        0  same
-lga-tests-instruments.l4                       0        90       0        0         0 |      0        90       0        0  same
-lga-tests-register.l4                          0       194       0        0         0 |      0       194       0        0  same
-lga-tests-repeal.l4                            0        50       0        0         0 |      0        50       0        0  same
-lga-tests-scrutiny.l4                          0       109       0        0         0 |      0       109       0        0  same
-lga-tests-sunset.l4                            0        82       0        0         0 |      0        82       0        0  same
-lga-tests-time.l4                              0       204       0        0         0 |      0       204       0        0  same
-lga-time.l4                                    0         0       0        0         0 |      0         0       0        0  same
-lga-xrefs.l4                                   0       323       0        0         0 |      0       323       0        0  same
-TOTAL (25 modules)                             0      1786       0        0           |      0      1786       0        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
-(target main: every module has the same four counts on the main build. That rules out a module main rejects and a difference an assertion shows; it does not see a different TRACE outcome, or any difference no assertion exercises)
+  726 quote lines
+  l4 1.7.123 (main, ce41ad4, 2026-12-26)
+                                                errors warnings satisfied  failed refused
+  lga-authorised.l4                                  0        0         0       0       0
+  lga-cases-seat.l4                                  0        0       176       0       0
+  lga-compilations.l4                                0        0         0       0       0
+  lga-defs.l4                                        0        0         0       0       0
+  lga-drafting.l4                                    0        0         0       0       0
+  lga-instruments.l4                                 0        0         0       0       0
+  lga-nouns.l4                                       0        0         0       0       0
+  lga-provisions.l4                                  0        0       115       0       0
+  lga-register.l4                                    0        0         0       0       0
+  lga-repeal.l4                                      0        0         0       0       0
+  lga-scrutiny.l4                                    0        0         0       0       0
+  lga-seat.l4                                        0        0         0       0       0
+  lga-sunset.l4                                      0        0         0       0       0
+  lga-tests-authorised.l4                            0        0        98       0       0
+  lga-tests-compilations.l4                          0        0       173       0       0
+  lga-tests-defs.l4                                  0        0       147       0       0
+  lga-tests-drafting.l4                              0        0        25       0       0
+  lga-tests-instruments.l4                           0        0        90       0       0
+  lga-tests-mend-A.l4                                0        0       117       0       0
+  lga-tests-mend-B.l4                                0        0       106       0       0
+  lga-tests-mend-C.l4                                0        0        48       0       0
+  lga-tests-register.l4                              0        0       194       0       0
+  lga-tests-repeal.l4                                0        0        56       0       0
+  lga-tests-scrutiny.l4                              0        0       121       0       0
+  lga-tests-sunset.l4                                0        0        82       0       0
+  lga-tests-time.l4                                  0        0       220       0       0
+  lga-time.l4                                        0        0         0       0       0
+  lga-xrefs.l4                                       0        0       323       0       0
+  TOTAL                                              0        0      2091       0       0
+PASSED
 ```
 
-The table above is the run of 2026-11-11 with the two builds named above.
-On 2026-12-27, after the mend of sections 15V to 48B (branch `cth-mend-B`), `check.sh` run from this folder with l4 1.7.123 (main, ce41ad4, 2026-12-26) printed 26 modules, 0 errors, 0 warnings, 1926 assertions satisfied, 0 failed, 0 refused, and `PASSED` with exit status 0.
-The counts that differ from the table are `lga-tests-repeal.l4` 56, `lga-tests-scrutiny.l4` 121, `lga-tests-time.l4` 220 and the new `lga-tests-mend-B.l4` 106.
-The comparison with 1.6.110 was not re-run, and the other mends of the same day change other modules, so the totals have to be recomputed after they are merged.
+The exit status was 0, and `check.sh` printed no problem line.
+The first run, on 2026-11-11, with the 1.6.98 build as `L4` and the 1.6.110 build as `L4_MAIN`, found 25 modules, 0 errors, 1786 assertions satisfied, 0 failed and 0 refused, and every module had the same four counts on 1.6.110; that comparison was not re-run.
+Since that run the mend added `lga-tests-mend-A.l4` (117 assertions), `lga-tests-mend-B.l4` (106) and `lga-tests-mend-C.l4` (48), and raised `lga-tests-repeal.l4` from 50 to 56, `lga-tests-scrutiny.l4` from 109 to 121 and `lga-tests-time.l4` from 204 to 220; the other files have the counts they had, which makes 305 more assertions and 2091 in all.
 
-`python3 -I srcrefs.py check ../../registers/source-bundle/C2004A01224.txt lga-*.l4` and the same with `--strict` are run from the encoding folder; the result is in `encoding.json` under `checks`.
-
-After the mend of 27 December 2026 (builder A, branch `cth-mend-A`) the 1.7.123 `main` build `check.sh` on this folder printed 702 quote lines and 26 modules with 0 errors, 0 warnings, 1903 assertions satisfied (1786 before, and 117 in `lga-tests-mend-A.l4`), 0 failed and 0 refused, and ended PASSED with exit status 0.
-The table above is the older run of 1.6.110, and its totals are not those of this folder; `srcrefs.py` is not in the folder and was not run for the mend, and the `checks` strings in `encoding.json` were not changed.
+`python3 -I srcrefs.py check ../../registers/source-bundle/C2004A01224.txt lga-*.l4` and the same with `--strict` were run from the encoding folder when the encoding was written.
+`srcrefs.py` is not in the folder and was not run after the mend, and `encoding.json` says so under `checks`.
 
 ## What needs doing before the encoding is worth relying on
 
-- A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone.
-- The forks above are the places where the text can be read two ways; each needs a ruling, and the 28 numbered forks (F01 to F21 and F30 to F36) and the site lists under F09, F19 and F20 are the whole of those the encoder recorded.
-  Readers on 27 December 2026 found six readings that are not yet in the register: section 15A(5), "subject to this Act and the rules"; section 12(4), no contrary provision; section 14(1)(b), other writing as in force at a fixed time after commencement; section 14(1) and (2), where the contrary intention may appear; sections 15R(3) and 15T(2)(a), a last day that falls on a weekend (the Acts Interpretation Act 1901 is not among the sources); and `s 15R(4): section 15R applies`, NOTHING where the rules do not exempt the instrument.
+- A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone, and the mend of 27 December 2026 was made by three agents working from the independent read's claims; a second independent read of the mended rules has not been done.
+- The forks above are the places where the text can be read two ways; each needs a ruling.
+  The 36 numbered forks (F01 to F36) and the site lists under F09, F19 and F20 are the ones recorded, not a proof that no more exist: the mend added sites the lists had missed (F09: ss 15D(3)(a) and (b), 15D(4), 16(3)(b) and (c); F19: ss 12(1A) and (2), 15H(1) and (2), 15L(1) and (2), 15R(1), 15T(1) to (3); F20: ss 15V(1) to (5), 15ZB(4), 41), and s 17(2), s 17(3) and s 15ZA(5)(c) to (e) also answer NOTHING outside their wording and are in no list.
+  Readers on 27 December 2026 found eight readings that are not yet in the register: section 15A(5), "subject to this Act and the rules"; section 12(4), no contrary provision; section 14(1)(b), other writing as in force at a fixed time after commencement; section 14(1) and (2), where the contrary intention may appear; sections 15R(3) and 15T(2)(a), a last day that falls on a weekend (the Acts Interpretation Act 1901 is not among the sources); `s 15R(4): section 15R applies`, NOTHING where the rules do not exempt the instrument; section 48C(1)(b), "alone or in conjunction with other provisions of the instrument"; and section 52(1), "within 18 months before that sunsetting day".
+- What the mend of 27 December 2026 left open:
+  - The seat question `On what day is my amending instrument repealed` still takes the last day of disallowance as a date the officer types, counting the 15 sitting days from the calendar; the layer-1 rule `the last day on which a legislative instrument may be disallowed in a House` does that count for one House (F28, C4-F3).
+  - Section 15Q(4) says a compilation need not be "prepared or lodged"; it does not say that one lodged anyway need not be registered, and F34 keeps the duty to register it (C2-F2).
+  - Section 13(2) answers `JUST FALSE` where its condition is unmet, on the ruling of 2026-11-04; the other reading, `NOTHING`, is in F36 (C1-F12).
+  - Where a certificate, a declaration, a section 53 resolution, Part 3 or section 54 displaces section 50, the seat gives no day and the officer takes it from the displacing provision (F22, C5-F4).
+  - `s 15V(1) and (2)` never asks whether the change is an editorial change within section 15X(2); it asks only whether the First Parliamentary Counsel considers it desirable.
+  - `Is my amending instrument repealed automatically` (section 48A(1), "Subject to subsection (2)") has no "repealed earlier" input, though the questions for sections 48A(2), 48C(1) and 48D(1) have one.
+  - `s 52(4)` is an exception to `s 52(3)` that neither `s 52(3)` nor its seat question calls, and `s 48E(2)` is not called by `s 48E(1)`; a checker of the independent read ruled the first not a fault, and F24 and the comment above `s 48E(1)` say why the second is not called.
+  - The `-- jural:` line of `s 15H(2)` names a holder, the person lodging, that the text does not name.
+  - The seat question on section 44(1) names an input `the enabling legislation authorises the body or scheme to make the instrument`, shortened as the input of the section 54 question was before the mend (C5-F15).
+  - Two rows of `lga-xrefs.l4` keep a pinpoint that is a paragraph letter alone (see Cross-references), and the script that writes that file has to change before it is run again.
+  - `srcrefs.py` is not in the folder and was not run after the mend; the quote check of `check.sh` is the only one that was.
 - The rules, the regulations and other Acts the text hands things to are not among the sources: the formats and indications the rules prescribe, the information the regulations prescribe, the section 61A rules, the Acts Interpretation Act 1901 and the Parliamentary Counsel Act 1970 are plain inputs, never looked up.
 - The sitting-day calendars are inputs; nothing here knows when the Houses sit. The seat asks for the position of a day in the calendar, which the officer must count correctly.
 - The open-textured words ("as soon as practicable", "considers", "appropriate", "reasonably practicable", "spent or no longer required") are plain inputs and are not decided, except that section 17(1)(a) and (b) qualify the consultation the duty is about, so the rule for s 17(1) takes neither as an input and decides neither (F27).

@@ -5,17 +5,18 @@ The scripts that build the generated parts are kept outside the deposit; this fi
 
 ## Done
 - `lga-provisions.l4` and `lga-xrefs.l4`: written by script from the text file; 112 index entries; 304 references to provisions of this text and 17 to other instruments; every row resolves; 115 and 323 assertions.
-- `lga-time.l4` and `lga-tests-time.l4`: every date, period and sitting-day count the in-scope text states; 204 assertions.
+- `lga-time.l4` and `lga-tests-time.l4`: every date, period and sitting-day count the in-scope text states; 220 assertions.
 - `lga-nouns.l4`, `lga-defs.l4` and `lga-tests-defs.l4` (ss 4, 5, 6, 8 to 11): 147 assertions.
 - `lga-instruments.l4` (ss 12 to 14): 90 assertions.
 - `lga-register.l4` (ss 15A to 15L): 194 assertions.
 - `lga-compilations.l4` (ss 15P to 15X): 173 assertions.
 - `lga-authorised.l4` (ss 15Z to 15ZB): 98 assertions.
 - `lga-drafting.l4` (ss 16, 17, 19): 25 assertions.
-- `lga-scrutiny.l4` (ss 38 to 48): 109 assertions.
-- `lga-repeal.l4` (ss 48A to 48E): 50 assertions.
+- `lga-scrutiny.l4` (ss 38 to 48): 121 assertions.
+- `lga-repeal.l4` (ss 48A to 48E): 56 assertions.
 - `lga-sunset.l4` (ss 50 to 54): 82 assertions.
 - `lga-seat.l4` (47 questions, each with `@export`, each input with `@desc`) and `lga-cases-seat.l4` (176 cases).
+- `lga-tests-mend-A.l4` (ss 12 to 15U, 117 assertions), `lga-tests-mend-B.l4` (ss 15V to 48B, 106) and `lga-tests-mend-C.l4` (ss 48C to 54, 48): the tests of the mend of 27 December 2026, each written from the text before the rule it tests was changed.
 - `NOTES.md`, `encoding.json`, `SOURCE-LICENSE.md`.
 
 ## In progress
@@ -29,7 +30,7 @@ Nothing.
 Each module is written as a template; a script copies the quote lines from the text file with `srcrefs.py` and expands the `@@Q` and `@@R` directives into `-- src:` lines and `@ref` lines.
 Each test file is written by a script from expected values typed by hand from the text, never from the encoding's own output.
 The coverage table, the jural table, the fork-site list and the cross-reference counts in `NOTES.md` are generated from the modules, the text and a table of declared dispositions, and the script checks that every non-blank line of the text falls in exactly one coverage row.
-The binary is the stable build, 1.6.98; `check.sh` compares every module with 1.6.110.
+The binary was the stable build, 1.6.98, and `check.sh` compared every module with 1.6.110; after the mend of 27 December 2026 the folder is checked with 1.7.123 (main) and the comparison was not re-run.
 
 ## Decisions taken, with the provision that licenses each
 - "N days after E" excludes E and "within" includes the last day (ss 15R(3), 15T(2), 46(2)): fork F01.
