@@ -24,13 +24,18 @@ Nearly all of the 502 (500, counting each file at its present path) were first a
 All 502 match only the committed text with every line ending written CRLF; the committed files have LF line endings.
 If the committed tool is what hashed them, the file `pdftotext` wrote had CRLF line endings, as it does with `-eol dos` (the tool passes no `-eol`); the platform or option that did so is not recorded.
 The text itself is unchanged by it.
-The other 177 Singapore records that hold a `text_sha256` have no `retrieval_cost` and were written by hand or by other tools: 175 match the committed file and 2 match neither.
+The other 177 Singapore records that hold a `text_sha256` have no `retrieval_cost` and were written by hand or by other tools: 175 matched the committed file, and 2 matched only in the form described below.
 (Counted 2026-12-26 at `3feb7403b`, over the records with their text file beside them.)
-The hashes are machine-written and are left as they are.
+The machine-written hashes are left as they are; the three records that matched neither whole-file form were changed on 2026-12-27, as described below.
 
 To check one, hash the committed file, and if that differs hash it with every LF written CRLF (`perl -pe 's/\n/\r\n/' <file> | shasum -a 256`).
 A match on the second means only the line endings differ.
-A hash that matches neither is worth a look at the file's history.
-Three records are of this kind: `CPFA1953-S61-2018` and `PTA1960-S691-2013` (Singapore subsidiary legislation extracted by hand with `pypdf`, text and record added in one commit) and `irs-rev-proc-2025-32` under `subjects/us/internal-revenue-code-of-1986/`.
-Their recorded character counts (`char_count`, and `text_chars` for the IRS one) are 157, 199 and 1,169 more than the committed text holds, or 4, 4 and 12 fewer than it holds with CRLF line endings.
-Why is not recorded, and the PDFs are not in the repository to extract again.
+A hash that matches neither is worth a look at the file's history, and at one more form: the committed text with its first lines ending in LF and every later line ending in CRLF.
+Three records were of this kind: `CPFA1953-S61-2018` and `PTA1960-S691-2013` (Singapore subsidiary legislation extracted by hand with `pypdf`, text and record added in one commit) and `irs-rev-proc-2025-32` under `subjects/us/internal-revenue-code-of-1986/`.
+Their recorded character counts (`char_count`, and `text_chars` for the IRS one) were 157, 199 and 1,169 more than the committed text holds, or 4, 4 and 12 fewer than it holds with CRLF line endings.
+Each old hash and count is reproduced exactly by the committed text with its first 4, 4 and 11 lines (the header written above the extracted text; for the IRS file also its last line) ending in LF and every other line ending in CRLF, and the counts above are the numbers of lines that end in CRLF in that form.
+Who or what wrote the files with those line endings is not recorded, and the PDFs are not in the repository to extract again.
+
+These three records now hold the sha256 and the character count of the committed text: the hash of its bytes, which have LF line endings, and the number of Unicode characters in it, each line ending counting as one.
+The values first recorded are kept beside them, in `text_sha256_when_extracted` and `char_count_when_extracted` (`text_chars_when_extracted` for the IRS record), and a `text_check` field says in words what each value is and how to reproduce the old ones.
+To repeat the check, hash the file with `shasum -a 256 <file>` and count its characters with `python3 -c "import sys; print(len(open(sys.argv[1], encoding='utf-8', newline='').read()))" <file>`.
