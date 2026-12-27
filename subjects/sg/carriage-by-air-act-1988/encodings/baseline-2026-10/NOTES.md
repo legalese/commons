@@ -10,8 +10,7 @@ It replaces the encoding moved to `solutions/Litigate.4` on 2026-10-19. That
 encoding's notes were read for scope and pitfalls; none of its L4 was copied.
 
 **Edition:** 2020 Revised Edition, informal consolidation, version in force from
-1/4/2022, as deposited at `../../registers/source-bundle/CAA1988.txt` (SSO, in
-force as at 2026-09-30).
+1/4/2022, as deposited at `../../registers/source-bundle/CAA1988.txt`.
 
 **Checks:** one module (`caa-passenger.l4`) and one case file
 (`caa-cases-passenger.l4`), 60 assertions satisfied, 0 errors, 0 warnings, on the

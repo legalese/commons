@@ -6,8 +6,7 @@ ruled on 2026-10-18. No `REFUSE`: where the encoding does not cover a case it re
 `NOTHING` and says why in a comment. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use as advice.
 
-**Edition:** 2020 Revised Edition, informal consolidation, version in force from 9 March 2025
-(SSO "Current version as at 30 Sep 2026"), as deposited at
+**Edition:** 2020 Revised Edition, informal consolidation, version in force from 9 March 2025, as deposited at
 `../../registers/source-bundle/CPFTA2003.txt`.
 
 **Checks:** two modules (`cpfta-unfair-practices.l4`, `cpfta-defective-goods.l4`) and two
