@@ -708,7 +708,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 48C(1)(b) | 840-842 | encoded | repeal: s 48C(1) |  |
 | s 48C(2) (opening words) | 843-844 | fork | repeal: s 48C(2); time: s 48C(2) | F08, F19 |
 | s 48C(2)(aa) | 845 | encoded | repeal: s 48C(2); time: s 48C(2) |  |
-| s 48C(2)(a) | 846-848 | encoded | repeal: s 48C(2); time: s 48C(2) |  |
+| s 48C(2)(a) | 846-848 | fork | repeal: s 48C(2); time: s 48C(2) | F23C |
 | s 48C(2)(b) | 849 | encoded | repeal: s 48C(2); time: s 48C(2) |  |
 | s 48C(3) | 850-851 | encoded | repeal: s 48C(3) |  |
 | s 48C(5) (opening words) | 852-853 | encoded | repeal: s 48C(5) |  |
@@ -720,10 +720,10 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 48D(1)(a) | 860 | encoded | repeal: s 48D(1) |  |
 | s 48D(1)(b) | 861 | encoded | repeal: s 48D(1) |  |
 | s 48D(1)(c) | 862 | encoded | repeal: s 48D(1) |  |
-| s 48D(2) (opening words) | 863-864 | fork | repeal: s 48D(2) | F08, F19 |
-| s 48D(2)(aa) | 865 | encoded | repeal: s 48D(2) |  |
-| s 48D(2)(a) | 866-870 | encoded | repeal: s 48D(2) |  |
-| s 48D(2)(b) | 871 | encoded | repeal: s 48D(2) |  |
+| s 48D(2) (opening words) | 863-864 | fork | repeal: s 48D(2); time: s 48D(2) | F08, F19 |
+| s 48D(2)(aa) | 865 | encoded | repeal: s 48D(2); time: s 48D(2) |  |
+| s 48D(2)(a) | 866-870 | fork | repeal: s 48D(2); time: s 48D(2) | F23C |
+| s 48D(2)(b) | 871 | encoded | repeal: s 48D(2); time: s 48D(2) |  |
 | s 48D(3) | 872-873 | encoded | repeal: s 48D(3) |  |
 | Division 2 heading: Repeal by regulations | 874 | inert | not operative |  |
 | s 48E heading: Regulations may repeal instruments or provisions no ... | 875 | inert | not operative |  |
@@ -821,6 +821,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F20 | A case "other than" X, and a grant or immunity limited by its own wording | every site in the list after the F19 sites | The text states a rule for a case "other than" X, or for a case it limits in its own words (without "only"). | For the excluded case X, or outside the stated limit, the function answers NOTHING, except where a "means" list or a period fixed in the text decides it (JUST FALSE). | JUST FALSE for the excluded case. | the functions listed below |
 | F21 | A bare "must" not done | every duty in the F09 list | The text says a person "must" do something and, in the same provision, states no consequence of not doing it. | The functions say whether the duty applies on the facts; none answers whether it was done, and none states a consequence the text does not state. | Model the duty with a breach and a consequence. | the rules listed in the F09 list |
 | F22C | The seat's sunsetting day when section 50's day is displaced (assumed, not ruled) | s 50(3) (927-929) | "This section has effect subject to Part 3 (repeal of spent legislative instruments, notifiable instruments and provisions) and sections 51, 51A, 53 and 54." | Where the instrument has been repealed earlier under Part 3, a certificate or declaration repeals it on another day, a resolution under section 53 continues it, or Part 4 does not apply to it, `On what day does my instrument sunset` answers NOTHING: the question asks for the day section 50 gives, and section 50 gives none; the `@desc` of each input tells the officer that the day is then the displacing provision's. | Answer with the displacing provision's day (the day in the certificate or declaration, the day section 53(2)(a) gives, the day of the earlier repeal), which takes more inputs. | lga-seat: `On what day does my instrument sunset`; lga-sunset: `s 50(3): section 50 repeals the legislative instrument on the day it gives` |
+| F23C | The time of the event that prevents a provision from commencing (assumed, not ruled) | s 48C(2)(a)(ii) (848), s 48D(2)(a)(ii) to (iv) (868-870) | "if the provision cannot commence because of the occurrence of an event—the occurrence of that event"; "that repeal, or the occurrence of that event". | The text gives no time of day for the event or the repeal, so it is taken as the start of its day, as a commencement is (F08); the repeal by section 48C or 48D then happens that same day if it is the latest event. | The end of its day, so that the repeal happens the next day. | lga-time: `s 48C(2): the day on which the repeal by this section happens`, `s 48D(2): the day on which the repeal by this section happens` |
 
 The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
