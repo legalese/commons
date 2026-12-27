@@ -1,5 +1,7 @@
 # NOTES — sg/penal-code-1871, encoding row `legalese`
 
+**Unread:** no one other than its authors is recorded as having read this encoding against the Code; the notes below record that it was written in several passes (2026-08-26, 2026-09-17 and 2026-09-21), and these files name no reader of any of them.
+
 **Status: `draft`.** Twelve modules. Section 301 was hand-encoded on 2026-08-26 (see the end of this
 file); the rest was encoded on 2026-09-17 for the **charge generator** proof of concept, by one
 Claude Fable session and three Opus encoder agents working to one brief, against verbatim
