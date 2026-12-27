@@ -46,7 +46,7 @@ Everything the Act hands to the rules, the regulations or the Attorney-General's
 | `lga-time.l4` | 12 to 54 | every date, period and count the text states |
 | `lga-provisions.l4`, `lga-xrefs.l4` | 4 to 54 | the provision index and the cross-references, written by script from the text |
 
-Not encoded as rules, and recorded as `inert` in the coverage table: headings, the simplified outlines (ss 7, 15, 15N, 15Y, 15ZC, 36, 48AA, 48F), the purpose clauses (ss 37, 49), and the rule-making and regulation-making powers (ss 15E, 15M, 15U, 40, 48E(1)).
+Not encoded as rules, and recorded as `inert` in the coverage table: headings, the simplified outlines (ss 7, 15, 15N, 15Y, 15ZC, 36, 48AA, 48F), the purpose clauses (ss 37, 49), and the rule-making and regulation-making powers (ss 15E, 15M, 15U, 40).
 Out of scope, one row each: the front matter and contents, sections 1 to 3AA, Chapter 4 and the endnotes.
 
 
@@ -121,6 +121,7 @@ Where the text does not name the holder or the bearer, the row says so in those 
 | s 47(1) | immunity of the Parliament's scrutiny of the original instrument \| disability of the rule-maker to remake it | scrutiny |
 | s 47(2) | immunity of the Parliament's scrutiny of the original instrument \| disability of the rule-maker to remake it | scrutiny |
 | s 48(1) and (2) | immunity of the Parliament's scrutiny of the disallowed instrument \| disability of the rule-maker to remake it | scrutiny |
+| s 48E(1) | power of the Governor-General, by regulation \| liability of the legislative instrument, notifiable instrument or provision to be repealed | repeal |
 | s 48E(2) | claim of nobody the text names \| duty of the Attorney-General | repeal |
 | s 51(1) | power of the Attorney-General \| liability of the legislative instrument (its sunsetting day moves) | sunset |
 | s 51(5) | claim of the Parliament \| duty of whoever lodges the explanatory statement for the certificate (the text does not say who) | sunset |
@@ -727,7 +728,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 48D(3) | 872-873 | encoded | repeal: s 48D(3) |  |
 | Division 2 heading: Repeal by regulations | 874 | inert | not operative |  |
 | s 48E heading: Regulations may repeal instruments or provisions no ... | 875 | inert | not operative |  |
-| s 48E(1) | 876 | inert | machinery |  |
+| s 48E(1) | 876 | fork | repeal: s 48E(1) | F24C |
 | s 48E(2) | 877 | fork | repeal: s 48E(2) | F09 |
 | Part 4 heading: Sunsetting of legislative instruments | 878 | inert | not operative |  |
 | s 48F heading: Simplified outline of this Part | 879 | inert | not operative |  |
@@ -779,7 +780,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 53(1)(b) | 967 | encoded | sunset: s 53(1) |  |
 | s 53(2) (opening words) | 968 | encoded | sunset: s 53(2); time: s 53(2)(a) |  |
 | s 53(2)(a) | 969 | encoded | sunset: s 53(2); time: s 53(2)(a) |  |
-| s 53(2)(b) | 970-971 | encoded | sunset: s 53 Note |  |
+| s 53(2)(b) | 970-971 | encoded | sunset: s 53(2)(b); sunset: s 53 Note (both halves of the Note) |  |
 | s 54 heading: Instruments to which this Part does not apply | 972 | inert | not operative |  |
 | s 54(1) (opening words) | 973 | encoded | sunset: s 54(1) |  |
 | s 54(1)(a) | 974 | encoded | sunset: s 54(1) |  |
@@ -822,6 +823,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F21 | A bare "must" not done | every duty in the F09 list | The text says a person "must" do something and, in the same provision, states no consequence of not doing it. | The functions say whether the duty applies on the facts; none answers whether it was done, and none states a consequence the text does not state. | Model the duty with a breach and a consequence. | the rules listed in the F09 list |
 | F22C | The seat's sunsetting day when section 50's day is displaced (assumed, not ruled) | s 50(3) (927-929) | "This section has effect subject to Part 3 (repeal of spent legislative instruments, notifiable instruments and provisions) and sections 51, 51A, 53 and 54." | Where the instrument has been repealed earlier under Part 3, a certificate or declaration repeals it on another day, a resolution under section 53 continues it, or Part 4 does not apply to it, `On what day does my instrument sunset` answers NOTHING: the question asks for the day section 50 gives, and section 50 gives none; the `@desc` of each input tells the officer that the day is then the displacing provision's. | Answer with the displacing provision's day (the day in the certificate or declaration, the day section 53(2)(a) gives, the day of the earlier repeal), which takes more inputs. | lga-seat: `On what day does my instrument sunset`; lga-sunset: `s 50(3): section 50 repeals the legislative instrument on the day it gives` |
 | F23C | The time of the event that prevents a provision from commencing (assumed, not ruled) | s 48C(2)(a)(ii) (848), s 48D(2)(a)(ii) to (iv) (868-870) | "if the provision cannot commence because of the occurrence of an event—the occurrence of that event"; "that repeal, or the occurrence of that event". | The text gives no time of day for the event or the repeal, so it is taken as the start of its day, as a commencement is (F08); the repeal by section 48C or 48D then happens that same day if it is the latest event. | The end of its day, so that the repeal happens the next day. | lga-time: `s 48C(2): the day on which the repeal by this section happens`, `s 48D(2): the day on which the repeal by this section happens` |
+| F24C | Section 48E(1): the power to repeal an instrument by regulation (assumed, not ruled) | s 48E(1) (876) | "The regulations may repeal a legislative instrument or notifiable instrument or a provision of a legislative instrument or notifiable instrument." | Encoded as a power (`s 48E(1): the regulations may repeal the instrument or provision`): it says what may be done to an instrument, which is the seat's subject, as section 51A(1) does, and section 48E(2), which is encoded, hangs on it. The rule does not call subsection (2), a duty of the Attorney-General before the regulation is made, because the text does not say that a regulation made without it is ineffective (F21). | Inert machinery, as the brief lists "regulation-making and rule-making powers" and as ss 15E, 15M, 15U and 40 are recorded. | lga-repeal: `s 48E(1): the regulations may repeal the instrument or provision` |
 
 The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
