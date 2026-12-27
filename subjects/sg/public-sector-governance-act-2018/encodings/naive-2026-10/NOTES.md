@@ -7,7 +7,7 @@ pass, no human gate.
 **Edition:** 2020 Revised Edition, informal consolidation in force from
 1 August 2026.
 
-**Checks:** three case files, 414 assertions satisfied, 0 errors, 0 warnings.
+**Checks:** three case files, 446 assertions satisfied, 0 errors, 0 warnings.
 
 ## Seat
 
@@ -153,19 +153,44 @@ estimates, no accounts duty, no audit. Group 3B is named. Both asserted.
 
 s 15 and s 16 (appointment, removal) have no exception for a public officer on
 secondment. s 17(2) and s 18(3) (discipline, promotion) do. So a seconded Group 1 chief
-executive must be appointed with the Commission's concurrence, but may be disciplined
-and promoted without it. Asserted.
+executive must be appointed with the Commission's concurrence, but may be disciplined short
+of dismissal, and promoted, without it. A dismissal is a removal, and needs what s 16(1) asks for. Asserted.
 
 **Group 2B is not named in s 15 or s 16**, so a Group 2B chief executive is subject to
 no rule at all in that Division. A Group 3 chief executive needs the Minister's
 approval and nothing else. Group 1 needs the Minister's approval, the Commission's
 concurrence, and appointment by the body.
 
-**A misconduct dismissal of a Group 1 chief executive needs only the Commission's
-concurrence under s 17** (s 16(2)(b) lifts the s 16(1) requirement), where any other
-removal needs both the Minister's approval and the Commission's concurrence. The same
-dismissal of a Group 2A or Group 3 chief executive needs the Minister's approval,
-because s 17 does not reach them. Asserted.
+**A misconduct dismissal of a Group 1 chief executive who is not a public officer on
+secondment, and whose penalty s 45(4) does not take out of s 17, needs only the
+Commission's prior concurrence under s 17** (s 16(2)(b) lifts the s 16(1) requirement),
+where any other removal needs both the Minister's approval and the Commission's prior
+concurrence: so does the dismissal of a seconded officer, and a dismissal for another
+reason. The same dismissal of a Group 2A or Group 3 chief executive needs the Minister's
+approval, because s 17 does not reach them. Asserted.
+
+**s 16(2)(b) lifts s 16(1) only where s 17 reaches the dismissal.**
+The Commission concurs "under section 17" only where s 17 asks for its concurrence.
+So the rule reads the dismissal as the disciplinary penalty it would be, and the rule for s 17 decides whether s 17 reaches it: a dismissal because of misconduct (s 13), by a Group 1 body, not of a chief executive who is a public officer under a secondment arrangement (s 17(2)), and not from proceedings begun before 1 April 2018 or for misconduct before that date (s 45(4)(a) and (b)).
+Before this change the Commission's concurrence "under section 17" was a single input.
+A seconded Group 1 chief executive, dismissed, with that input true, no Minister's approval and no s 16(1) concurrence, complied with s 16 (issue #208, point 1; run again on main 1.7.123 against the rows as they were).
+Now it does not, and the dismissal needs the Minister's approval and the Commission's prior concurrence that s 16(1) asks for, because s 16 has no secondment exception.
+The single input is replaced by the Commission's prior concurrence with the dismissal, which is a fact, and three facts about the dismissal: that it is a dismissal, that it is because of misconduct, and whether the proceedings began before 1 April 2018 or concern misconduct before that date (s 45(4)(a) and (b); one input covers both limbs).
+The input says "prior" because s 17(1) asks for "the prior concurrence of the Public Service Commission": a concurrence given after the dismissal is entered as FALSE, and lifts nothing.
+For a dismissal, the Commission's prior concurrence is one fact that has two inputs, because s 16(1)(b) and s 17(1) both say "the prior concurrence of the Public Service Commission" and a dismissal is a removal.
+When `it is a dismissal` is TRUE, either input (`the Public Service Commission gave prior concurrence with the dismissal`, or `the Public Service Commission gave prior concurrence`) counts for s 16(1)(b) and for s 16(2)(b); for a removal that is no dismissal only the second counts.
+Asserted: a seconded Group 1 chief executive dismissed for misconduct, and a Group 1 chief executive dismissed for another reason, each with the Minister's approval and the Commission's prior concurrence with the dismissal, comply with s 16, and neither is lifted by s 16(2)(b); with the concurrence given after the dismissal the seconded officer, a Group 1 chief executive dismissed for misconduct and one dismissed for another reason do not comply, and the Group 1 dismissal for misconduct is not lifted by s 16(2)(b); and for a Group 1 dismissal for misconduct either input alone, with no Minister's approval, lifts s 16(1).
+A removal that is no dismissal is not helped by the Commission's concurrence with a dismissal: with the Minister's approval and `the Public Service Commission gave prior concurrence with the dismissal` TRUE, it does not comply with s 16, because s 16(1)(b) asks for the Commission's prior concurrence with the removal that is made, and a concurrence given with a dismissal that did not take place is not one (a reading: see the list of readings).
+With no approval, for misconduct, and the removal's own concurrence TRUE, s 16(2)(b) does not lift s 16(1), because the removal is no dismissal, and it does not comply.
+Asserted; these fixtures are what keeps `it is a dismissal` tested, both in the rule for the Commission's prior concurrence to the removal and in the dismissal read as a disciplinary penalty.
+Asserted on both sides of each condition: the seconded and the other Group 1 chief executive, a dismissal for misconduct and one for another reason, proceedings before and after 1 April 2018, a dismissal and a removal that is none, the Commission concurring and not.
+The fixture for the Group 2A removal "with a Commission concurrence under section 17" tests that s 17 does not reach Group 2A: the Commission's prior concurrence with the dismissal, and no approval, does not comply, because s 16(2)(b) is a Group 1 escape. The two for a Group 2A dismissal for misconduct with the Minister's approval and with no approval test that a Group 2A dismissal needs the Minister's approval, and is met by it; they do not test s 17.  The three, and the fixture for a Group 1 dismissal with the concurrence only, were re-pointed to a dismissal for misconduct, so that the facts are those the names state.
+*Assumed, not ruled:* that a dismissal for a reason other than misconduct is not one "under section 17", although s 16(2)(b) says "a dismissal" and does not say "disciplinary penalty".
+The Act's own definition (s 13) lists "dismissal from the office of chief executive, reduction in grade, financial penalty, stoppage of increment or withdrawal of any employment benefit because of misconduct", and s 17 speaks only of a disciplinary penalty.
+*Read, not stated:* in s 13 the words "because of misconduct" close the whole list, and the rule reads them as qualifying every item, dismissal included, which is the natural reading.
+It decides s 17 and, through it, s 16(2)(b).
+Read the other way, the words qualify the last item only, and a dismissal for any reason would be a disciplinary penalty that s 17 reaches.
+The case against: the Commission might concur with a dismissal for another reason, and the Act does not forbid it.
 
 **s 15(3) is for a breach of s 15(2) only.** The Minister may direct removal of an individual
 appointed "in contravention of subsection (2)" (the Minister's prior approval; for Group 1, the
@@ -312,6 +337,14 @@ written law. A direction binds without being law.
   have been intended differently.
 - The **Group 2B** silence (finding 7) is read as no rule, not as an oversight to be
   filled.
+- That a **dismissal for a reason other than misconduct** is outside s 16(2)(b), because s 17 reaches only a disciplinary penalty (finding 7).
+  The Act says "a dismissal" there and does not say "disciplinary penalty".
+- That the words **"because of misconduct" in s 13** qualify every item in the list of disciplinary penalties, dismissal included (finding 7).
+  They close the whole list, so they could qualify the last item only; this reading decides s 17 and, through it, s 16(2)(b).
+- That the Commission's **prior concurrence with a dismissal and its prior concurrence with the removal are one fact** (finding 7).
+  s 16(1)(b) and s 17(1) both say "the prior concurrence of the Public Service Commission", and a dismissal is a removal, so for a dismissal either input counts for both.
+  The converse is read too: a concurrence given with a dismissal is not concurrence with a removal that is no dismissal, so it does not satisfy s 16(1)(b) for one.
+- That **s 45(4)** (proceedings begun before 1 April 2018, or for misconduct before that date) takes a dismissal out of "concurs under section 17", as it takes a penalty out of s 17 (finding 7).
 
 ## What would need doing before this is worth anything
 

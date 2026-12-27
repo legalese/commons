@@ -9,7 +9,7 @@ pass, no human gate.
 figures, in force 1 November 2025.
 
 **Checks:** `l4 run wica-cases.l4` and `l4 run wica-liability-cases.l4` —
-127 assertions satisfied, 0 errors, 0 warnings.
+158 assertions satisfied, 0 errors, 0 warnings.
 
 ## Seat
 
@@ -96,7 +96,7 @@ proof of "out of" does not supply "in the course of".
 
 ---
 
-# Added with the table recovery and sections 8 to 16, 24 and 34B
+# Added with the table recovery and sections 8 to 10, 13, 16, 24 and 34B
 
 ## The deposit defect was not a one-off, and the second instance changes the law
 
@@ -156,9 +156,11 @@ s 7(2). `the employer is liable to pay compensation, counting section 8`
 (wica-liability.l4) adds the three deeming rules of s 8, takes the s 8 facts as
 inputs, and keeps s 7(2) for the accidents s 8 deems. With none of the s 8 facts
 made out the two give the same answer, asserted on an accident in the course of
-the work and one outside it. No earlier assertion changed its answer: the first
-rule is as it was, and the old inputs of the s 8(3) fixture map to the new ones
-with no evidence to the contrary and nothing shown directly.
+the work and one outside it. When the second rule was added, no earlier assertion
+changed its answer: the first rule was as it was then, and the old inputs of the s 8(3)
+fixture map to the new ones with no evidence to the contrary and nothing shown
+directly. The first rule has changed since, in the fight exclusion (see the section on
+s 7(2)(c)(ii) below).
 
 **3. s 10(1)(c) is much narrower than it reads.** The open-ended limb for
 unscheduled diseases requires the disease to be "directly attributable to an
@@ -191,3 +193,48 @@ after it recovers **$2,000** — nowhere near the money cap. Asserted directly.
   deposited text.
 - ss 34D to 34N individually.
 - No case law was searched, and no human gate has been sought.
+
+---
+
+# Added for issue #208: three conditions the first pass left out
+
+The first pass replaced or left out three conditions that the `baseline-2026-10` row of this Act has.
+Each is now encoded, with assertions for both sides of it.
+
+## s 7(2)(c)(ii): the employer's instruction or consent
+
+The closing words of s 7(2)(c)(ii), "under any instruction or with the consent, whether express or implied, of the employee's employer", qualify the whole of limb (ii).
+`an exception to the fight exclusion applies` is now limb (i), or (breaking up the fight, or safeguarding life or property or law and order) and the employee acting under the employer's instruction or with its consent.
+An employee who breaks up a fight on their own initiative is not excepted from the exclusion; before, they were.
+The accident's record gains one input, `the employee was acting under any instruction or with the consent, whether express or implied, of the employee's employer`.
+The liability rule that counts s 8 inherits the change, because it keeps s 7(2); asserted with and without s 8(1) deeming the accident.
+*Read, and checked against the second text:* the bulk copy in `registers/source-bundle` prints the closing words on a line of their own labelled "(ii)", and the rule reads them as qualifying the whole of limb (ii), as the `baseline-2026-10` and `legalese-aswathy` rows do.
+The second text of this Act, in the subject folder two levels up, `../../source/WICA2019.txt`, extracted from the Singapore Statutes Online PDF of 6 October 2026 (`source/PROVENANCE.md`), prints at its lines 501 to 506 "(A) breaking up or preventing the fight or assault; or", "(B) in the course of safeguarding life or any property of any person or maintaining law and order," and then "under any instruction or with the consent, whether express or implied, of the employee's employer." with no "(ii)" label before the closing words.
+So the label belongs to the bulk copy and not to that extraction of the PDF, and the closing words follow (A) and (B) as the rule reads them.
+Two earlier assertions changed their arguments: the ones that an employee who was breaking up the fight, and one who was safeguarding life or property, makes the employer liable now give the employer's instruction or consent, and are joined by assertions that without it the employer is not liable.
+
+## s 10(3) and s 10(4): the bars to compensation for a disease
+
+`the disease is compensable as if it were a work injury` now also asks that `section 10(3) bars compensation` be false.
+Bar (a) is a scheduled disease where the employee is, on or after 1 June 2012, employed in that occupation by the employer, contracted it on or after 1 June 2012, and the incapacity or death comes after the end of the limitation period.
+Bar (b) is a limb (c) disease where the incapacity or death comes more than one year after the employee ceases to be exposed to the agent.
+The bar applies to a scheduled disease whichever limb of s 10(1) it came in by, and each bar is for its own kind of disease only: asserted.
+s 10(4) is encoded with them, though the issue did not name it: s 10(3) "does not apply to the death of an employee where the death is preceded, whether immediately or not, by any period of incapacity in respect of which compensation is payable under subsection (1)".
+Without it the new bars would take away compensation that the Act gives back.
+Whether the earlier period of incapacity was compensable is a fact supplied, not derived, because the facts of one disease do not carry those of an earlier period.
+The limitation period's end (s 10(5), the Second Schedule's third column) is a fact supplied too, as it was for s 10(1)(b), because the Second Schedule is not encoded.
+The disease record gains four inputs: employed in that occupation by the employer on or after 1 June 2012, incapacity or death after the end of the limitation period, incapacity or death more than one year after exposure ceased, and the s 10(4) preceding incapacity.
+"Contracts the disease on or after 1 June 2012" (s 10(3)(a)(ii)) is the same fact as the existing input for limb (c), and is used for both.
+No earlier assertion changed: the constructor the earlier assertions use sets the four new facts false, and the new constructor takes them.
+
+## s 13(5): the place of the accident
+
+`the Commissioner may direct the principal` now also asks that the accident occurred at a place where the principal has undertaken to execute work, or that is under the principal's control or management.
+The principal's record gains two inputs, one for each place, so that the "or" is in the rule.
+With neither place the Commissioner has no power to direct, a direction given anyway makes the principal liable for nothing, and the principal has no indemnity: asserted, with each place alone, both, and neither.
+The constructor for the principal takes the two places as its last arguments, and the four assertions that used it now say that the accident was at a place where the principal undertook to execute work.
+
+## Still not encoded here
+
+Part 3A has its own version of s 7(2)(c) in s 34D(2)(c), whose closing words, "under any instruction or with the consent (express or implied) of the platform operator", sit in the same position on a line labelled "(ii)" (deposited text, lines 2863 to 2864), and s 34G for the diseases.
+This row encodes neither.
