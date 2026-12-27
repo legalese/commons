@@ -51,3 +51,4 @@ POWER is Wyoming's TANF programme; the Act refers to sections 402, 407 and 408 o
 - Find and deposit the current indexed maximum POWER payments (the Department of Family Services publishes examples only, under a copyright notice with no reuse grant: read, not deposited, 2026-10-19).
 - Encode the Pay-After-Performance requirements and sanctions (rule ss 7, 8).
 - An independent test pass.
+
