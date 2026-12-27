@@ -57,7 +57,7 @@ The only text used is `C2004A01224.txt` in the subject's `registers/source-bundl
 It is a plain-text rendering of the compilation produced by a converter script.
 It is not the authorised text, and nothing here is verified against the official text.
 Some spaces in it are non-breaking; the scripts read them as ordinary spaces, and every quoted line is copied from the file by `srcrefs.py`, so the quotes keep the file's own characters.
-Every layer-1 rule carries an `@ref` with a `src:` locator (lines of that file) and the quoted text above it; `srcrefs.py check` and `check --strict` report 0 problems over every `.l4` file.
+Every layer-1 rule carries an `@ref` with a `src:` locator (lines of that file) and the quoted text above it; `srcrefs.py check` and `check --strict` reported 0 problems over every `.l4` file when the encoding was written, and the quote check of `check.sh` read 726 quote lines with no problem on 2026-12-27, after the mend.
 
 ## Seat
 
@@ -189,6 +189,7 @@ The dispositions are `encoded` (a rule cites the lines), `inert`, `fork` (a rule
 `repealed or blank in this text` has no rows: the text prints no repealed or blank unit in the scope.
 An `inert` row is one of: not operative (a heading, a simplified outline, a purpose clause, the words that introduce the definitions, a description of what a section covers), or machinery (a rule-making or regulation-making power).
 A row whose words only point to another definition ("see section 15J") is `encoded` through the rule that holds the definition, named in the fourth column.
+On 27 December 2026 39 rows were edited by hand (their rule names, dispositions and fork columns; three row names also changed, for the Note to s 15D(1), the Example to s 15L(1) and the Note to s 15Q(2)); no row was added or removed and no line range changed, so the check that every line falls in exactly one row stands.
 
 | disposition | rows |
 |---|---|
@@ -884,7 +885,10 @@ Each line gives the provision, the function, the answer taken and the other read
 | F35 | Section 13(1): no enabling power is conferred | s 13(1) (257-260), s 13(3) (262-265) | "If enabling legislation confers on a person the power to make a legislative instrument or notifiable instrument, then, unless the contrary intention appears: (a) the Acts Interpretation Act 1901 applies ...". | Where no power is conferred, s 13(1)(a), (b) and (c) answer NOTHING: the section is about an instrument made under a conferred power and says nothing of one made without. Assumed, not ruled. | JUST FALSE under the ruling on "if" (as s 13(3), which opens "If enabling legislation confers", answers). | lga-instruments: `s 13(1)(a)`, `(b)`, `(c)` |
 | F36 | Section 13(2): an instrument within the power | s 13(2) (261) | "If the making of a legislative instrument or notifiable instrument would, apart from this subsection, be construed as being in excess of the power to make the instrument, it is to be taken to be a valid instrument to the extent to which it is not in excess of that power." | The function asks whether subsection (2) deems the instrument valid to that extent, and answers JUST FALSE where its condition is not met (the ruling of 2026-11-04, recorded under F09, for a deeming introduced by "if"): that is, subsection (2) does not deem it so; it does not say the instrument is invalid. Assumed, not ruled. | NOTHING for an instrument within the power: subsection (2) says nothing of it. | lga-instruments: `s 13(2): ...` |
 
-The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
+The three lists of sites below (F09, F19 and F20) were generated from the layer-1 modules and then edited by hand on 27 December 2026: F09 gained five rows (s 15D(3)(a) and (b), s 15D(4), s 16(3)(b) and (c)), lost the row for s 15D(3) as a whole and had four rows changed; F19 gained four rows and had three changed; F20 gained five rows.
+The generator is outside the deposit and was not rerun.
+
+The sites of F09 (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
 | provision | function | answer taken | other reading |
 |---|---|---|---|
@@ -1148,7 +1152,6 @@ Since that run the mend added `lga-tests-mend-A.l4` (117 assertions), `lga-tests
   - The `-- jural:` line of `s 15H(2)` names a holder, the person lodging, that the text does not name.
   - The seat question on section 44(1) names an input `the enabling legislation authorises the body or scheme to make the instrument`, shortened as the input of the section 54 question was before the mend (C5-F15).
   - Two rows of `lga-xrefs.l4` keep a pinpoint that is a paragraph letter alone (see Cross-references), and the script that writes that file has to change before it is run again.
-  - `srcrefs.py` is not in the folder and was not run after the mend; the quote check of `check.sh` is the only one that was.
 - The rules, the regulations and other Acts the text hands things to are not among the sources: the formats and indications the rules prescribe, the information the regulations prescribe, the section 61A rules, the Acts Interpretation Act 1901 and the Parliamentary Counsel Act 1970 are plain inputs, never looked up.
 - The sitting-day calendars are inputs; nothing here knows when the Houses sit. The seat asks for the position of a day in the calendar, which the officer must count correctly.
 - The open-textured words ("as soon as practicable", "considers", "appropriate", "reasonably practicable", "spent or no longer required") are plain inputs and are not decided, except that section 17(1)(a) and (b) qualify the consultation the duty is about, so the rule for s 17(1) takes neither as an input and decides neither (F27).
