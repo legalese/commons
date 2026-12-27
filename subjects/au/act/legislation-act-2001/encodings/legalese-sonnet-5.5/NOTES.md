@@ -1,5 +1,7 @@
 # Legislation Act 2001 (Australian Capital Territory): encoding `legalese-sonnet-5.5`
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 No domain expert has read this encoding against the authorised text.
 It was written by a single Sonnet 5.5 agent working alone from `BRIEF.md`.

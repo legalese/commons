@@ -1,5 +1,7 @@
 # Legislation Interpretation Act 2021 (South Australia): encoding notes
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Encoding name: `legalese-sonnet-5.5`.
 Status: draft, version 0.1.0.
 Method: a single Sonnet 5.5 agent working alone from the brief.

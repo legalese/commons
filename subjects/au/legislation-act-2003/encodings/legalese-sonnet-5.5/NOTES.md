@@ -1,5 +1,7 @@
 # Legislation Act 2003 (Cth), sections 12 to 54: an L4 encoding
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 No domain expert has read this encoding against the text.
 Compiler target: `main` (the stable build); written with 1.6.98 and compared with 1.6.110 by `check.sh`.

@@ -1,5 +1,7 @@
 # sg-succession — subject idiosyncrasies
 
+**Not read by a domain expert:** the review gate HG1 was waived, so no domain expert has read this encoding against the Acts; commit `459e4b6db2` (2026-08-18) says an adversarial review checked the quotations and references of its Wills Act and Probate and Administration Act modules against the source, and nothing in this folder says who made that review.
+
 Free prose about **this corpus**, for humans and for the skill. **No script reads this file.**
 Machine-readable subject facts live in `subject.json`; the CLI-surface pin in `pins.json`; the
 measured negative controls in `known-defects.json`. When a fact below stops being true, fix it

@@ -1,5 +1,7 @@
 # Interpretation Act 1987 (New South Wales): L4 encoding, notes
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 - **Status:** draft.
   No domain expert has read this encoding against the text.
 - **Target:** `main`.

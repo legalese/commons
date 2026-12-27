@@ -1,5 +1,7 @@
 # Acts Interpretation Act 1954 (Queensland), encoded in L4
 
+**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+
 Status: draft.
 No domain expert has read this encoding against the text.
 The counts and results below were produced by running the files named, on the date given at the foot of this file (2026-11-11).
