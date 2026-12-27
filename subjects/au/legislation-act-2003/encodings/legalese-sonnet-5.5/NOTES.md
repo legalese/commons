@@ -12,6 +12,7 @@ The review of the mended rules was made by one AI agent, which put the 27 faults
 It found nine more things at published questions, eight statements of these notes that were not true, exceptions that no published question let take effect and two comments that pointed at things outside this folder; each was mended in the second pass or is answered in these notes.
 A second review of the second pass, by one AI agent again, found a wrong answer that the pass had introduced (G1), the unmended half of one of the faults (G2), an older gap in the wording of three questions (G3) and six statements of these notes that were not true (S1 to S6); the third pass mended each of them.
 The published questions whose inputs or wording changed are listed under "Changes to the published questions on 27 December 2026", next.
+Thirteen published questions now refuse to answer, with the words "this question is being corrected; see NOTES.md", where a fresh read of the mended rules found their answer to be wrong: three refuse on every input but one kind (`By when must I lodge the compilation` and `Did I lodge the compilation in time`, unless the rules say section 15R does not apply, and `On what day is my amending instrument repealed`, unless the instrument has been repealed earlier), and ten refuse only on the inputs where a wrong answer was found (`When does my instrument commence`, `Must I lodge a compilation`, `Can the Counsel require me to lodge a compilation`, `Does my compilation include everything it must`, `Is my instrument subject to disallowance`, `Is a notice of motion to disallow in time`, `Is my instrument disallowed`, `Is the same instrument barred while a notice is pending`, `Is the same instrument barred after disallowance` and `Is my provision repealed automatically as an amending provision`).
 Until a second independent reader has read the mended rules against the whole Act, treat every answer from this encoding as a draft that may be wrong.
 
 **Unread:** no person is recorded as having read this encoding against the Act: its author was one AI agent working alone, and the readers and the reviewer described above were AI agents.
@@ -71,7 +72,7 @@ Every layer-1 rule carries an `@ref` with a `src:` locator (lines of that file) 
 
 The seat is an officer of a department or agency who makes or lodges a legislative instrument or a notifiable instrument.
 The questions are about commencement, registration and tabling, disallowance, repeal and sunsetting, and what the Federal Register of Legislation must contain.
-Seat layer: `lga-seat.l4` (47 questions, each with `@export` and `@desc`, grouped under `§` headings) and `lga-cases-seat.l4` (176 cases).
+Seat layer: `lga-seat.l4` (47 questions, each with `@export` and `@desc`, grouped under `§` headings) and `lga-cases-seat.l4` (191 cases).
 The seat layer calls the layer-1 rules and restates none; where a question combines two rules (s 14(1) and (2) with s 14(3) and (4), s 15H(3) with s 15H(1) and (2), s 54(1) with s 54(2), s 4 with ss 44(1) and (2), s 42(1) and s 42(2) with s 42(3) (each of them calls it), s 46(1) with s 46(2), s 48A(1) with s 48A(2), s 48C(1) with s 48C(2), s 48D(1) with s 48D(2), ss 50(1) and (2) with s 50(3) and, where a resolution continues the instrument, with s 53(2)(a)), the seat only chooses between their answers or feeds one into the other.
 Of the effects in section 15DA(3) only paragraph (c) reaches a seat question (the one on section 46); paragraphs (a), (b), (d), (e) and (f) are layer-1 rules that a test calls and no seat question does, and paragraph (d) is stated and used by no other rule.
 Three exceptions that a layer-1 test calls and no rule or seat question calls are reached by the `@desc` of the seat question they qualify; the reasons differ (F39, F40).
@@ -1091,7 +1092,9 @@ Where a skill page or the brief describes a construct the stable binary rejects,
 **Stated in the brief or the dialects page, and not re-tested here:**
 
 - No section-level `GIVEN`: every rule has its own `GIVEN`.
-- No `REFUSE`, no `#ASSERT REFUSED` and no `BECAUSE`: a case the text does not cover is `NOTHING` in a `MAYBE`, and a test asserts it.
+- `REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`: a case the text does not cover is `NOTHING` in a `MAYBE`, and a test asserts it.
+  Since 27 December 2026 thirteen published questions use `REFUSE`, and `lga-cases-seat.l4` and the four `lga-tests-mend-*.l4` files have `#ASSERT REFUSED` lines for them (see the notice at the top).
+  That needs main build 109 or later: build 1.6.98 cannot read this folder, and the lines of this file that name it describe how the encoding was written and checked before 27 December 2026.
 - No opaque `DECLARE` (a type with no body), no `@lang` line, no sets, and no `TYPICALLY` on a record field.
 - No `YMD`: dates are written `Date day month year`.
 - Each `#ASSERT` must sit on one line.
@@ -1112,14 +1115,14 @@ Where a skill page or the brief describes a construct the stable binary rejects,
 
 ## What `check.sh` prints
 
-From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-27 and after the mend:
+From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-27, after the mend and with the thirteen questions refusing:
 
 ```
   726 quote lines
   l4 1.7.123 (main, ce41ad4, 2026-12-26)
                                                 errors warnings satisfied  failed refused
   lga-authorised.l4                                  0        0         0       0       0
-  lga-cases-seat.l4                                  0        0       176       0       0
+  lga-cases-seat.l4                                  0        0       191       0       0
   lga-compilations.l4                                0        0         0       0       0
   lga-defs.l4                                        0        0         0       0       0
   lga-drafting.l4                                    0        0         0       0       0
@@ -1147,13 +1150,13 @@ From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-
   lga-tests-time.l4                                  0        0       220       0       0
   lga-time.l4                                        0        0         0       0       0
   lga-xrefs.l4                                       0        0       323       0       0
-  TOTAL                                              0        0      2158       0       0
+  TOTAL                                              0        0      2173       0       0
 PASSED
 ```
 
 The exit status was 0, and `check.sh` printed no problem line.
 The first run, on 2026-11-11, with the 1.6.98 build as `L4` and the 1.6.110 build as `L4_MAIN`, found 25 modules, 0 errors, 1786 assertions satisfied, 0 failed and 0 refused, and every module had the same four counts on 1.6.110; that comparison was not re-run.
-Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests-mend-B.l4` (106), `lga-tests-mend-C.l4` (48) and `lga-tests-mend-D.l4` (65), and raised `lga-tests-repeal.l4` from 50 to 56, `lga-tests-scrutiny.l4` from 109 to 121 and `lga-tests-time.l4` from 204 to 220; the other files have the counts they had, which makes 372 more assertions and 2158 in all.
+Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests-mend-B.l4` (106), `lga-tests-mend-C.l4` (48) and `lga-tests-mend-D.l4` (65), and raised `lga-tests-repeal.l4` from 50 to 56, `lga-tests-scrutiny.l4` from 109 to 121 and `lga-tests-time.l4` from 204 to 220, and the refusals raised `lga-cases-seat.l4` from 176 to 191; the other files have the counts they had, which makes 387 more assertions and 2173 in all.
 
 `python3 -I srcrefs.py check ../../registers/source-bundle/C2004A01224.txt lga-*.l4` and the same with `--strict` were run from the encoding folder when the encoding was written.
 `srcrefs.py` is not in the folder and was not run after the mend, and `encoding.json` says so under `checks`.
