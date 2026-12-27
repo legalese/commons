@@ -53,6 +53,7 @@ Out of scope, one row each: the front matter and contents, sections 1 to 3AA, Ch
 ## Jural relations
 
 Each relation is stated once, in layer 1, by a `-- jural:` line above the rule that creates it; this table is generated from those lines.
+Seven rows (s 12(5), s 15D(3), s 15G(1), (2) and (4), s 15H(1) and (3)) were edited by hand on 27 December 2026 to follow `-- jural:` lines that were corrected (C1-F16); the generator is outside the deposit and was not rerun.
 The pair is the holder and the bearer: claim and duty, privilege and no-right, power and liability, immunity and disability.
 Where the text does not name the holder or the bearer, the row says so in those words.
 
@@ -60,7 +61,7 @@ Where the text does not name the holder or the bearer, the row says so in those 
 |---|---|---|
 | s 12(1A) | power of the rule-maker \| liability of anyone the instrument governs | instruments |
 | s 12(2) | immunity of a person other than the Commonwealth or an authority of the Commonwealth \| disability of the rule-maker to bind that person to the extent of the result | instruments |
-| s 12(5) | power of the rule-maker \| liability of the commencement of the instrument | instruments |
+| s 12(5) | power of the rule-maker \| liability of anyone the instrument governs | instruments |
 | s 13(3) | privilege of the person exercising the power \| no-right of anyone to require each matter to be named separately | instruments |
 | s 14(1) | power of the rule-maker \| liability of anyone bound by the instrument | instruments |
 | s 14(2) | immunity of anyone bound by the instrument \| disability of the rule-maker | instruments |
@@ -72,17 +73,17 @@ Where the text does not name the holder or the bearer, the row says so in those 
 | s 15C | claim of the public \| duty of the First Parliamentary Counsel | register |
 | s 15D(1) | claim of nobody the text names \| duty of the First Parliamentary Counsel | register |
 | s 15D(2) | claim of nobody the text names \| duty of the First Parliamentary Counsel | register |
-| s 15D(3) | immunity of a person who relied on the Register \| disability of the First Parliamentary Counsel | register |
+| s 15D(3) | immunity of a person who relied on the Register (paragraph (a)) and of anyone with an obligation or liability incurred before the rectification (paragraph (b)) \| disability of the First Parliamentary Counsel | register |
 | s 15DA(2) | claim of each House \| duty of the First Parliamentary Counsel | register |
 | s 15F | claim of nobody the text names \| duty of the First Parliamentary Counsel | register |
-| s 15G(1) | claim of the First Parliamentary Counsel \| duty of the rule-maker | register |
-| s 15G(2) | claim of the First Parliamentary Counsel \| duty of the rule-maker | register |
+| s 15G(1) | claim of nobody the text names \| duty of the rule-maker | register |
+| s 15G(2) | claim of nobody the text names \| duty of the rule-maker | register |
 | s 15G(3) | privilege of the rule-maker \| no-right of the First Parliamentary Counsel | register |
-| s 15G(4) | claim of the First Parliamentary Counsel \| duty of the rule-maker | register |
+| s 15G(4) | claim of nobody the text names \| duty of the rule-maker | register |
 | s 15G(5) | privilege of the rule-maker \| no-right of the First Parliamentary Counsel | register |
-| s 15H(1) | claim of the rule-maker \| duty of the First Parliamentary Counsel | register |
+| s 15H(1) | claim of nobody the text names \| duty of the First Parliamentary Counsel | register |
 | s 15H(2) | claim of the person lodging \| duty of the First Parliamentary Counsel | register |
-| s 15H(3) | immunity of the person lodging \| disability of the First Parliamentary Counsel | register |
+| s 15H(3) | claim of nobody the text names \| duty of the First Parliamentary Counsel (not to register) | register |
 | s 15H(4) | claim of the person lodging \| duty of the First Parliamentary Counsel | register |
 | s 15J(4) | privilege of the rule-maker \| no-right of anyone to insist on one statement for each instrument | register |
 | s 15K(1) | immunity of any person (including the Commonwealth) \| disability of anyone who would enforce an unregistered instrument | register |
@@ -144,8 +145,8 @@ A row whose words only point to another definition ("see section 15J") is `encod
 
 | disposition | rows |
 |---|---|
-| encoded | 342 |
-| fork | 157 |
+| encoded | 338 |
+| fork | 161 |
 | inert | 133 |
 | repealed or blank in this text | 0 |
 | out of scope | 4 |
@@ -274,10 +275,10 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 12(4) | 252-253 | encoded | instruments: s 12(4) |  |
 | s 12(5) | 254-255 | fork | instruments: s 12(5) | F20 |
 | s 13 heading: Construction of legislative instruments and notifiabl... | 256 | inert | not operative |  |
-| s 13(1) (opening words) | 257 | fork | instruments: s 13(1) | F19 |
-| s 13(1)(a) | 258 | fork | instruments: s 13(1) | F19 |
-| s 13(1)(b) | 259 | fork | instruments: s 13(1)(b) | F19 |
-| s 13(1)(c) | 260 | fork | instruments: s 13(1)(c) | F19 |
+| s 13(1) (opening words) | 257 | fork | instruments: s 13(1) | F19, F36 |
+| s 13(1)(a) | 258 | fork | instruments: s 13(1) | F19, F36 |
+| s 13(1)(b) | 259 | fork | instruments: s 13(1)(b) | F19, F36 |
+| s 13(1)(c) | 260 | fork | instruments: s 13(1)(c) | F19, F36 |
 | s 13(2) | 261 | encoded | instruments: s 13(2) |  |
 | s 13(3) (opening words) | 262, 265 | encoded | instruments: s 13(3) |  |
 | s 13(3)(a) | 263 | encoded | instruments: s 13(3) |  |
@@ -326,8 +327,8 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15D(2) | 334 | fork | register: s 15D(2) | F09 |
 | s 15D(3) (opening words) | 335 | fork | register: s 15D(3) | F09 |
 | s 15D(3)(a) | 336 | fork | register: s 15D(3) | F09 |
-| s 15D(3)(b) | 337 | encoded | register: s 15D(3)(b) |  |
-| s 15D(4) | 338-340 | encoded | register: s 15D(4) |  |
+| s 15D(3)(b) | 337 | fork | register: s 15D(3)(b) | F09 |
+| s 15D(4) | 338-340 | fork | register: s 15D(4) | F09 |
 | s 15DA heading: Requirement for re-tabling and new disallowance per... | 341 | inert | not operative |  |
 | s 15DA(1) (opening words) | 342 | encoded | register: s 15DA(1) |  |
 | s 15DA(1)(a) | 343 | encoded | register: s 15DA(1) |  |
@@ -825,6 +826,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F33 | Section 15DA(3)(e): the House of the notice and the House of the laying | s 15DA(3)(e) (355-359) | "(i) a notice of motion to disallow ... has been given in a House of the Parliament; ... at the time the correct version of the instrument is laid before a House ... that notice of motion is taken to have been given in that House on the sitting day of that House after the correct version ... is laid before that House". | The function is asked of one House at a time: the notice, its withdrawal and the motion are tested at the time the correct version is laid before that House, and the notice is the one given in that House. Assumed, not ruled. | The notice may have been given in either House, and is taken to have been given in the House before which the correct version is laid. | lga-register: `s 15DA(3)(e): ...` |
 | F34 | Section 15R(3): the deadline where section 15R gives no duty | s 15R(3) (512), s 15R(4) (514), s 15Q(4) (505) | "The rule-maker must lodge for registration the compilation required by subsection (1) within 28 days after the event occurs, or a longer period allowed by the First Parliamentary Counsel." | Where section 15R does not apply (the rules prescribe so) or the only reason for the compilation is a retrospective commencement, subsection (1) requires no compilation and there is no deadline: the last day is NOTHING and "lodged in time" is NOTHING (JUST FALSE would say "late"). Assumed, not ruled. | The deadline is computed anyway and a late lodgement is answered "late". | lga-compilations: `s 15R(3): the last day by which the compilation must be lodged`, `s 15R(3): the compilation is lodged in time` |
 | F35 | Section 15Q(4) and a compilation lodged anyway | s 15Q(4) (505), s 15T(2) (527-529) | "Despite any other provision of this Act, a compilation ... is not required to be prepared or lodged for registration to take account of a retrospective commencement ... However, such a compilation ... may be prepared and lodged for registration." | Where the only reason is a retrospective commencement and a compilation has been lodged, the Counsel's duty in s 15T(2) to register what is lodged stands (JUST TRUE); where none has been lodged there is nothing to register (JUST FALSE). Assumed, not ruled. | The duty to register falls away whether or not one was lodged (JUST FALSE). | lga-compilations: `s 15T(2): ...` |
+| F36 | Section 13(1): no enabling power is conferred | s 13(1) (257-260), s 13(3) (262-265) | "If enabling legislation confers on a person the power to make a legislative instrument or notifiable instrument, then, unless the contrary intention appears: (a) the Acts Interpretation Act 1901 applies ...". | Where no power is conferred, s 13(1)(a), (b) and (c) answer NOTHING: the section is about an instrument made under a conferred power and says nothing of one made without. Assumed, not ruled. | JUST FALSE under the ruling on "if" (as s 13(3), which opens "If enabling legislation confers", answers). | lga-instruments: `s 13(1)(a)`, `(b)`, `(c)` |
 
 The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
@@ -842,13 +844,15 @@ The sites of F09, generated from the layer-1 modules (a rule with a duty or a ba
 | s 15T(7) | s 15T(7): the First Parliamentary Counsel must ensure that the registered compilation is no longer shown on the Register as a compilation currently in force | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15V(6) and (7) | s 15V(6): the First Parliamentary Counsel must not make the change | NOTHING outside the stated case | JUST FALSE: no bar (or the immunity does not apply) on those facts |
 | s 17(1) | s 17(1): the rule-maker must be satisfied that the consultation the rule-maker considers appropriate, and that is reasonably practicable, has been undertaken | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
-| s 12(2) | s 12(2): the instrument or provision does not apply in relation to the person to the extent of that result | NOTHING outside the stated case | JUST FALSE: no bar (or the immunity does not apply) on those facts |
+| s 12(2) | s 12(2): the instrument or provision does not apply in relation to the person to the extent of that result | NOTHING only for the Commonwealth and its authorities, which the words of (2) do not reach (F14); JUST FALSE where the instrument does not commence before registration or none of the listed results follows | JUST FALSE for the Commonwealth as well (F14) |
 | s 14(2) | s 14(2): the instrument may not make provision by applying, adopting or incorporating the matter as in force or existing from time to time | NOTHING outside the stated case | JUST FALSE: no bar (or the immunity does not apply) on those facts |
 | s 15A(2) | s 15A(2): the Register must contain the document | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15C | s 15C: the First Parliamentary Counsel must ensure the material is available to the public on the approved website | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15D(1) | s 15D(1): the First Parliamentary Counsel must arrange for the error to be rectified as soon as possible | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15D(2) | s 15D(2): the First Parliamentary Counsel must include a statement of the rectification and a brief outline in the Register | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
-| s 15D(3) | s 15D(3)(a): the rectification affects the right or privilege | NOTHING outside the stated case | JUST FALSE: no bar (or the immunity does not apply) on those facts |
+| s 15D(3)(a) | s 15D(3)(a): the rectification affects the right or privilege | NOTHING outside the stated case (a right not acquired by reliance on the Register) | JUST TRUE: a right not acquired by reliance is affected (reading the paragraph as "only") |
+| s 15D(3)(b) | s 15D(3)(b): the rectification imposes or increases the obligation or liability | NOTHING outside the stated case (an obligation or liability not incurred before the rectification) | JUST TRUE: an obligation or liability not incurred before the rectification is imposed or increased (reading the paragraph as "only") |
+| s 15D(4) | s 15D(4): the rectification affects the time at which the instrument is taken to have been registered | NOTHING outside the stated case (a rectification that is not of an error under subsection (1)) | JUST TRUE: any other rectification affects the time (reading the subsection as "only") |
 | s 15DA(2) | s 15DA(2): the First Parliamentary Counsel must arrange for the correct version to be delivered to each House to be laid | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15F | s 15F: the First Parliamentary Counsel must register the Act as soon as practicable after assent | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 15G(1) | s 15G(1): the rule-maker must lodge the instrument for registration as a legislative instrument as soon as practicable after it is made | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
@@ -874,7 +878,7 @@ The sites of F09, generated from the layer-1 modules (a rule with a duty or a ba
 | s 52(3) | s 52(3): the Office of Parliamentary Counsel must arrange for a copy of the list to be provided to the rule-maker responsible for the legislative instrument | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 | s 52(4) | s 52(4): subsection (3) must be complied with in relation to the day | NOTHING outside the stated case | JUST FALSE: no duty on those facts |
 
-43 sites.
+45 sites.
 
 The sites of F19 (an "unless" or "except" once it is met):
 
@@ -1056,7 +1060,7 @@ TOTAL (25 modules)                             0      1786       0        0     
 ## What needs doing before the encoding is worth relying on
 
 - A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone.
-- The forks above are the places where the text can be read two ways; each needs a ruling, and the 21 numbered forks and the site lists under F09, F19 and F20 are the whole of them.
+- The forks above are the places where the text can be read two ways; each needs a ruling, and the 27 numbered forks (F01 to F21 and F31 to F36) and the site lists under F09, F19 and F20 are the whole of them.
 - The rules, the regulations and other Acts the text hands things to are not among the sources: the formats and indications the rules prescribe, the information the regulations prescribe, the section 61A rules, the Acts Interpretation Act 1901 and the Parliamentary Counsel Act 1970 are plain inputs, never looked up.
 - The sitting-day calendars are inputs; nothing here knows when the Houses sit. The seat asks for the position of a day in the calendar, which the officer must count correctly.
 - The open-textured words ("as soon as practicable", "considers", "appropriate", "reasonably practicable", "spent or no longer required") are plain inputs and are not decided.
