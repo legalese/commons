@@ -1,6 +1,7 @@
 # Crimes Act 1914 (Cth), sections 4AA to 4N: penalty units and the general rules on penalties and liability
 
 **Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
+An independent read on 27 December 2026 of a sister encoding made the same way, the Legislation Act 2003 (Cth) in `subjects/au/legislation-act-2003`, found 27 faults in which a published question answered wrongly, or did not answer, on some input; its `NOTES.md` lists the sections.
 
 Status: draft, not reviewed.
 Verified by: `check.sh` on build 1.6.98 and on build 1.6.110 (the counts agree on every module), `srcrefs.py --refs` and `--strict`, and a search of every module's `l4 run` output for warnings and errors on both builds.
