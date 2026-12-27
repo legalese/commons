@@ -1,5 +1,15 @@
 # Superannuation Guarantee (Administration) Act 1992 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`sgaa-guarantee.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `sgaa-seat.l4` (the worker who is paid and may be owed superannuation: 6 questions, 5 `§` groups; its cases `sgaa-cases-seat.l4`); `sgaa-seat-employer.l4` (the employer who may have a superannuation guarantee shortfall: 6 questions, 4 `§` groups; its cases `sgaa-cases-seat-employer.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. The arithmetic helpers (`the lesser of`, `not below nil`, `the whole part of`, the date helpers) and the business-day rules that take a list of holidays (`is a listed holiday`, `is a business day`, `the business day after`, the two last-day-of-usual-period rules and `the contribution is received in time for the QE day`) are not questions: a form cannot ask for a list of holidays. Their assertions stay in the original cases file.
+
+| file | satisfied |
+|---|---|
+| `sgaa-cases-guarantee.l4` | 51 |
+| `sgaa-cases-seat-employer.l4` | 10 |
+| `sgaa-cases-seat.l4` | 32 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.

@@ -1,5 +1,14 @@
 # Census and Statistics Act 1905 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`csa-census.l4`) are unchanged, byte for byte, and have no `@export`. New: the seat file `csa-seat.l4`, which asks their rules in the words of the person asked to complete the Census or a statistical survey (15 questions, each with an `@export` and a `@desc`, in 9 `§` groups), and its cases `csa-cases-seat.l4`. Before, the encoding had no questions that a form could ask. The seat file takes plain inputs and builds the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. 
+
+| file | satisfied |
+|---|---|
+| `csa-cases-census.l4` | 54 |
+| `csa-cases-seat.l4` | 54 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions (the skill itself was not available in this session; the finished naive
 encodings in `subjects/sg` were followed). No pipeline, no coverage table, no

@@ -1,5 +1,15 @@
 # National Consumer Credit Protection Act 2009 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`nccp-credit.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `nccp-seat.l4` (the consumer who borrows or has borrowed money: 15 questions, 5 `§` groups; its cases `nccp-cases-seat.l4`); `nccp-seat-lender.l4` (the credit provider or licensee that provides credit: 11 questions, 4 `§` groups; its cases `nccp-cases-seat-lender.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. 
+
+| file | satisfied |
+|---|---|
+| `nccp-cases-credit.l4` | 53 |
+| `nccp-cases-seat-lender.l4` | 25 |
+| `nccp-cases-seat.l4` | 28 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the finished naive encodings (the `writing-l4-rules` skill was not available in this
 session). No pipeline, no coverage table, no independent test pass, no human gate.

@@ -1,5 +1,16 @@
 # Corporations Act 2001 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`ca-jarrah.l4`) are unchanged, byte for byte, and have no `@export`. New: 3 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `ca-seat.l4` (the person who is, or may become, a director: 9 questions, 3 `§` groups; its cases `ca-cases-seat.l4`); `ca-seat-company.l4` (the company that registers, issues shares, pays dividends and buys back shares: 25 questions, 6 `§` groups; its cases `ca-cases-seat-company.l4`); `ca-seat-investor.l4` (the person who acquires or trades in shares: 4 questions, 2 `§` groups; its cases `ca-cases-seat-investor.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. 
+
+| file | satisfied |
+|---|---|
+| `ca-cases-jarrah.l4` | 57 |
+| `ca-cases-seat-company.l4` | 35 |
+| `ca-cases-seat-investor.l4` | 6 |
+| `ca-cases-seat.l4` | 16 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text, following the conventions of the
 finished naive encodings in `subjects/sg` (the `writing-l4-rules` skill was not
 available in this session; `encoding.json` carries the shared method line). No

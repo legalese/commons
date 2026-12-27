@@ -1,5 +1,15 @@
 # Health Insurance Act 1973 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`hia-medicare.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `hia-seat.l4` (the patient who receives a medical service: 9 questions, 5 `§` groups; its cases `hia-cases-seat.l4`); `hia-seat-provider.l4` (the practitioner or hospital that charges for a service: 2 questions, 2 `§` groups; its cases `hia-cases-seat-provider.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. The arithmetic helpers (`the lesser of`, `the greater of`, `rounded up to 5 cents`) are not rules of the Act, so they are not questions. Two figures that the Act itself writes (the greatest permissible gap, the maximum penalty for charging a public patient) take no input, so they are not questions; the assertions about them in the patient seat cases name the law module definitions directly.
+
+| file | satisfied |
+|---|---|
+| `hia-cases-medicare.l4` | 55 |
+| `hia-cases-seat-provider.l4` | 10 |
+| `hia-cases-seat.l4` | 45 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.

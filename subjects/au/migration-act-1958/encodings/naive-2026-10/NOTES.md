@@ -1,5 +1,15 @@
 # Migration Act 1958 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`mig-visas.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `mig-seat.l4` (the non-citizen who holds or applies for a visa: 17 questions, 7 `§` groups; its cases `mig-cases-seat.l4`); `mig-seat-employer.l4` (the employer or sponsor who has a non-citizen work for them: 8 questions, 2 `§` groups; its cases `mig-cases-seat-employer.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. 
+
+| file | satisfied |
+|---|---|
+| `mig-cases-seat-employer.l4` | 16 |
+| `mig-cases-seat.l4` | 37 |
+| `mig-cases-visas.l4` | 53 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions of the example encodings and nothing else. No pipeline, no coverage
 table, no independent test pass, no human gate. NOT for public use.

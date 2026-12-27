@@ -1,5 +1,15 @@
 # Commonwealth Electoral Act 1918 — naive encoding
 
+**Brought up to date on 23 December 2026** (version 0.2.0; [#184](https://github.com/legalese/commons/pull/184) is the model). The law modules (`cea-elections.l4`) are unchanged, byte for byte, and have no `@export`. New: 2 seat files, which ask their rules in the words of each seat, each question with an `@export` and a `@desc`: `cea-seat.l4` (the person who may enrol and vote in a federal election: 13 questions, 4 `§` groups; its cases `cea-cases-seat.l4`); `cea-seat-candidate.l4` (the person who stands for election: 10 questions, 5 `§` groups; its cases `cea-cases-seat-candidate.l4`). Before, the encoding had no questions that a form could ask. The seat files take plain inputs and build the law modules' records inside; a record field that no rule reads gets a fixed placeholder, with a comment in the file. The seat cases are the original cases converted: each assertion keeps its hand-written expected value, and the fixture records became the question's plain inputs. Four figures that the Act itself writes (the $20 penalty to avoid court, the deposit, the days after polling day that candidacy ends, the weeks to provide a return) take no input, so they are not questions; the 3 assertions about them in the elector seat cases name the law module definitions directly.
+
+| file | satisfied |
+|---|---|
+| `cea-cases-elections.l4` | 53 |
+| `cea-cases-seat-candidate.l4` | 20 |
+| `cea-cases-seat.l4` | 33 |
+
+**Checked** with `l4-unstable-20261012-708c40f` (`l4` run on every file: no error or warning in any; 0 failed, 0 refused). **`check.sh` was not run**, because no main release of `l4` was installed; `target` in `encoding.json` is unchanged.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the finished naive encodings (the `writing-l4-rules` skill was not available in the
 session that wrote it). No pipeline, no coverage table, no independent test pass, no
