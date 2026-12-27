@@ -1139,7 +1139,7 @@ From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-
   lga-tests-mend-A.l4                                0        0       119       0       0
   lga-tests-mend-B.l4                                0        0       106       0       0
   lga-tests-mend-C.l4                                0        0        48       0       0
-  lga-tests-mend-D.l4                                0        0        39       0       0
+  lga-tests-mend-D.l4                                0        0        65       0       0
   lga-tests-register.l4                              0        0       194       0       0
   lga-tests-repeal.l4                                0        0        56       0       0
   lga-tests-scrutiny.l4                              0        0       121       0       0
@@ -1147,13 +1147,13 @@ From the encoding folder, with `L4` set to the 1.7.123 `main` build, on 2026-12-
   lga-tests-time.l4                                  0        0       220       0       0
   lga-time.l4                                        0        0         0       0       0
   lga-xrefs.l4                                       0        0       323       0       0
-  TOTAL                                              0        0      2132       0       0
+  TOTAL                                              0        0      2158       0       0
 PASSED
 ```
 
 The exit status was 0, and `check.sh` printed no problem line.
 The first run, on 2026-11-11, with the 1.6.98 build as `L4` and the 1.6.110 build as `L4_MAIN`, found 25 modules, 0 errors, 1786 assertions satisfied, 0 failed and 0 refused, and every module had the same four counts on 1.6.110; that comparison was not re-run.
-Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests-mend-B.l4` (106), `lga-tests-mend-C.l4` (48) and `lga-tests-mend-D.l4` (39), and raised `lga-tests-repeal.l4` from 50 to 56, `lga-tests-scrutiny.l4` from 109 to 121 and `lga-tests-time.l4` from 204 to 220; the other files have the counts they had, which makes 346 more assertions and 2132 in all.
+Since that run the mend added `lga-tests-mend-A.l4` (119 assertions), `lga-tests-mend-B.l4` (106), `lga-tests-mend-C.l4` (48) and `lga-tests-mend-D.l4` (65), and raised `lga-tests-repeal.l4` from 50 to 56, `lga-tests-scrutiny.l4` from 109 to 121 and `lga-tests-time.l4` from 204 to 220; the other files have the counts they had, which makes 372 more assertions and 2158 in all.
 
 `python3 -I srcrefs.py check ../../registers/source-bundle/C2004A01224.txt lga-*.l4` and the same with `--strict` were run from the encoding folder when the encoding was written.
 `srcrefs.py` is not in the folder and was not run after the mend, and `encoding.json` says so under `checks`.
