@@ -1,5 +1,7 @@
 # IL-31 notes: earlier vintages of ITO s 66(c)(4)-(6), and s 121B(a1) for 2025
 
+**Seat file added on 25 December 2026.** `il31-seat.l4` is an adapter for the parent claiming tax credit points for children: 11 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `il31-cases-seat.l4` repeats 47 assertions of the original cases through the seat file. Not asked (8 rules whose inputs or answer a form cannot take): `SH 3342 text — s 121B(b) — section 91(d) on advance payments applies to income chargeable to additional tax under (a) or (a1)`, `section 66(c)(4)(d), (5A) — the reading this row takes for the age limit of thirteen years in 2022`, `the additional tax under section 121B in tax year 2025 for , with the amount in section 121B(a) at`, `the first tax year of the text of section 66(c)(4)-(6) that Acts SH 3048 and SH 3184 leave`, `the tax year in which Act SH 3342 commenced`, `the text of section 66(c)(4)-(6) before tax year 2022 needs a source`, `the text of section 66(c)(4)-(6) in tax year 2022 needs a source`, `the text of section 66(c)(4)-(6) in tax year 2023 needs a source`.
+
 Version 0.1.0, 2026-10-08.
 Row IL-31, run id `IL-31-20261008`, agent `enc-il-31`, one session (Claude Sonnet 5.5), no sub-agents, from `BRIEF.md`.
 Status `draft`: no domain expert has read this against the sources.

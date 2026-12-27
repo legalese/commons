@@ -1,5 +1,7 @@
 # Row il-73: Sick Pay Law, 5736-1976, a targeted record of two cross-references
 
+**Seat file added on 25 December 2026.** `sk73-seat.l4` is an adapter for the employer to whom the rule of section 4A on dismissal during the entitlement to sick pay applies (item I1): 18 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `sk73-cases-seat.l4` repeats 20 assertions of the original cases through the seat file. Not asked (40 rules whose inputs or answer a form cannot take): `DMI 37 chapter 11 heading and section 244(a)`, `DMI 37 chapter 12 heading`, `DMI 37 section 266`, `SH 1030 section 1 as printed`, `SH 1030 section 25 as printed`, `SH 2203 section 132`, `SH 2203 section 4A(b)(2) as printed`, `SH 2459 Schedule item 21`, `SH 2708 section 342C as printed`, `SH 2708 section 342F as printed`, `SH 2708 section 342G(a) as printed`, `SH 2708 section 358`, `SH 2708 section 373(a) as printed`, `SH 2708 section 373(b) as printed`, `SH 2708 section 375(a) as printed`, `SH 2708 section 376(1) as printed`, `SH 814 section 11 as printed`, `SH 856 section 10`, `SH 856 section 3`, `issue DMI 37`, `issue SH 1522`, `issue SH 2203`, `issue SH 2459`, `issue SH 2708`, `issue SH 814`, `issue SH 856`, `item I1: section 4A(b)(2) names two enactments`, `item I2: section 11 cites chapter ג׳2 of the National Insurance Law`, `no enactment the citing words name is repealed in whole or in part`, `pair (11) of SH 2459 section 1`, `some enactment the citing words name is repealed in whole or in part`, `the Bankruptcy Ordinance as section 4A(b)(2) names it`, `the Companies Ordinance as section 4A(b)(2) names it`, `the commencement of SH 2203 section 132, not read`, `the commencement of SH 2708 as printed`, `the commencement of SH 856 section 10`, `the day the instruction takes effect`, `the pairs of SH 2459 section 1 searched for the two names`, `the string replacement of SH 856 section 10`, `the tag-table rows`.
+
 Status on 2026-11-11: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Each claim below rests on a deposited page image or on the deposited excerpt named beside it; the claims that rest on anything else say so.
@@ -253,3 +255,7 @@ The Hebrew Wikisource consolidation is revision 2799317 of 2023-08-27T17:30:38Z,
 - The amending instruments of the Interpretation Law, the transitional provisions and the commencement of the 1995 National Insurance print, chapter ו׳ beyond its heading, the whole 1995 print for a chapter numbered ג׳2, and the chapter numbering of the Companies Ordinance between 1983 and 2018 were not read.
 - Pages of the whole files that are not named in section 3 were not viewed.
 - Open for a domain expert: whether either citation is applied in practice as written, and how; this row does not say.
+
+## Seat
+
+The employer to whom the rule of section 4A on dismissal during the entitlement to sick pay applies (item I1) (`sk73-seat.l4`).

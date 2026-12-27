@@ -1,5 +1,7 @@
 # Notes: ITO ss 48 and 48A, the Area order of 5755-1995, the foreign worker Regulations of 5775-2014 (row IL-28)
 
+**Split into law modules and seat files on 25 December 2026.** `ito-il28-routing-law.l4` now holds the rules, with no `@export`; `ito-il28-routing.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Version 0.1.0, status `draft`; no domain expert has read this against the source.
 Semi-cleanroom: nothing of the Axiom Foundation was read, and this file has no comparison with theirs.
 

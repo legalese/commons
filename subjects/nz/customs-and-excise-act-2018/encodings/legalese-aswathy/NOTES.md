@@ -1,5 +1,7 @@
 # NOTES: the Customs and Excise Act 2018 (New Zealand), Customs value, duty and refunds, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `cea-dates-law.l4`, `cea-duty-law.l4`, `cea-goal-law.l4`, `cea-refunds-law.l4`, `cea-value-law.l4` now hold the rules, with no `@export`; `cea-dates.l4`, `cea-duty.l4`, `cea-goal.l4`, `cea-refunds.l4`, `cea-value.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer or customs broker has reviewed this encoding against the Act.**
 
 ## Seat

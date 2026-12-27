@@ -1,5 +1,7 @@
 # NOTES: the Civil Aviation Act 2023 (New Zealand), domestic carriage and passenger delay, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `caa-goal-law.l4`, `caa-liability-law.l4` now hold the rules, with no `@export`; `caa-goal.l4`, `caa-liability.l4` keep the 4 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat

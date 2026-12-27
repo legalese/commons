@@ -1,5 +1,7 @@
 # Customs Tariff Act 1995 — traveller and small importer baseline
 
+**Split into law modules and seat files on 25 December 2026.** `cta-by-laws-law.l4`, `cta-importer-law.l4` now hold the rules, with no `@export`; `cta-by-laws.l4`, `cta-importer.l4` keep the 11 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18.

@@ -1,5 +1,7 @@
 # Washington TANF and WorkFirst (chapters 74.12 and 74.08A RCW) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `wa-tanf-law.l4` now holds the rules, with no `@export`; `wa-tanf.l4` keeps the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the parent or relative applying for or receiving TANF, with the design defaults ruled on 2026-10-18.

@@ -1,5 +1,7 @@
 # NOTES — vn/road-traffic-order-safety-law-36-2024, encoding row `legalese-2026-10-vn-28`
 
+**Split into law modules and seat files on 25 December 2026.** `law36-vn28-decisions-law.l4` now holds the rules, with no `@export`; `law36-vn28-decisions.l4` keeps the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Law 36/2024/QH15 on Road Traffic Order and Safety, as far as it decides the facts that Decree 67/2023/ND-CP (compulsory motor third-party liability insurance, row VN-10) takes from the road-traffic law: the vehicle kinds, the driver's age and licence, alcohol and drugs, revocation of the registration and plate, and the service life.
 Encoded in L4 by one agent, `enc-vn-28`, in one session (run `VN-28-20261007`, 2026-10-07), from `BRIEF.md`.
 Status: **draft**.

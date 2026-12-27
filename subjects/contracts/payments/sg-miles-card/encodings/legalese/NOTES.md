@@ -1,5 +1,7 @@
 ## Seat
 
+**Split into law modules and seat files on 25 December 2026.** `citi-rewards-law.l4`, `dbs-womans-world-law.l4`, `dbs-yuu-law.l4`, `flat-cards-law.l4`, `hsbc-revolution-law.l4`, `miles-card-law.l4`, `posb-passion-law.l4`, `uob-ladys-solitaire-law.l4` now hold the rules, with no `@export`; `citi-rewards.l4`, `dbs-womans-world.l4`, `dbs-yuu.l4`, `flat-cards.l4`, `hsbc-revolution.l4`, `miles-card.l4`, `posb-passion.l4`, `uob-ladys-solitaire.l4` keep the 9 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **The cardholder.** The rules decide how many points or miles a purchase earns on each card, and on what conditions. The author recorded no seat; this one was worked out from the rules on 23 December 2026.
 
 ## 0. Filing note: why one leaf holds eight issuers' instruments

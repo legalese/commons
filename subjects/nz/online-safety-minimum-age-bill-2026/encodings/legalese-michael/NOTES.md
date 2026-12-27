@@ -1,5 +1,7 @@
 # Online Safety (Minimum Age and Child Safety Risk Assessment) Bill -- encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `part-1-preliminary-law.l4`, `part-2-duties-law.l4`, `part-3-subpart-1-regulator-law.l4`, `part-3-subpart-2-enforcement-law.l4`, `part-3-subpart-3-remedies-law.l4`, `part-3-subpart-4-offences-law.l4`, `part-3-subpart-5-other-law.l4`, `schedule-1-transitional-law.l4` now hold the rules, with no `@export`; `part-1-preliminary.l4`, `part-2-duties.l4`, `part-3-subpart-1-regulator.l4`, `part-3-subpart-2-enforcement.l4`, `part-3-subpart-3-remedies.l4`, `part-3-subpart-4-offences.l4`, `part-3-subpart-5-other.l4`, `schedule-1-transitional.l4` keep the 32 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 This subject's idiosyncrasies, in prose, for humans. No script reads this file.
 
 ---
@@ -347,3 +349,7 @@ Source XML is the PCO drafting-system source, not a scrape: 134 provisions, 102,
 characters of extracted text, `bill.no="339"`, `stage="1"`, `year="2026"`. Fetched by
 appending `.xml` to the document URL, which the NZ Legislation website serves without an API
 key. Bulk retrieval would need a key from contact@pco.govt.nz.
+
+## Seat
+
+The individual to whom the law is applied.

@@ -1,5 +1,7 @@
 # Minimum Wage Act 1983 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `mwa-enforcement-law.l4`, `mwa-goal-law.l4`, `mwa-payment-law.l4`, `mwa-rates-law.l4` now hold the rules, with no `@export`; `mwa-enforcement.l4`, `mwa-goal.l4`, `mwa-payment.l4`, `mwa-rates.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
 ## Seat

@@ -1,5 +1,7 @@
 # Accident Compensation Act 2001 (New Zealand) — encoding notes
 
+**Seat file added on 25 December 2026.** `acc-seat.l4` is an adapter for the injured person: 76 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `acc-cases-seat.l4` repeats 410 assertions of the original cases through the seat file. Not asked (11 rules whose inputs or answer a form cannot take): `a personal injury`, `an accident under s 25, occurrence , treatment:`, `claims and disputes provisions carried as text`, `cover provisions carried as text`, `entitlement provisions carried as text`, `has cover, injury , accident: , treatment injury:`, `levy and general provisions carried as text`, `the ACC position for`, `the maximum weekly compensation in the Act`, `the occurrence is an accident`, `the vehicle involvement that counts under s 35, harm , vehicle`.
+
 Read this first. `BRIEF.md` is the specification; `../../source/PROVENANCE.md` says where the text came from.
 
 ## Seat

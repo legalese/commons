@@ -1,5 +1,7 @@
 # Wyoming POWER, state SSI supplement and burial assistance (W.S. 42-2, with DFS rule 049.0030 ch. 1) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `wy-power-law.l4` now holds the rules, with no `@export`; `wy-power.l4` keeps the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the caretaker relative applying for or receiving POWER (and of the SSI recipient for the state supplement), with the design defaults ruled on 2026-10-18. No REFUSE. Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset. No pipeline, no coverage table, no independent test pass, no human gate. **Not for public use as advice.**

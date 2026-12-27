@@ -1,5 +1,7 @@
 # Row il-54: six citations in the Consumer Protection Law, 5741-1981, recorded as typed values
 
+**Seat file added on 25 December 2026.** `cons54-seat.l4` is an adapter for the consumer to whom the Law is applied; for the Ninth Schedule, a consumer who makes a transaction for telephony, internet access or broadcasts with a provider. The row asks no question from the seat because it records references: 5 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cons54-cases-seat.l4` repeats 27 assertions of the original cases through the seat file. Not asked (6 rules whose inputs or answer a form cannot take): `reference: Ninth Schedule item 6 to the short name the Second Schedule defines`, `reference: Third Schedule item 1 to the short name, as section 105 rewrites both`, `reference: s 31א(א)(5) to 17ב(ד), the binding price`, `reference: s 31א(א)(7) to 18א(5), the warranty certificate`, `reference: s 31א(א)(7) to 18א(א1), the warranty sticker`, `reference: s 31א(א)(8) to 18א(1), the repair and replacement`.
+
 Status: draft.
 Target compiler: main.
 Written on 2026-11-10 by one Sonnet builder, from a written brief; the page images named below were read by the builder.

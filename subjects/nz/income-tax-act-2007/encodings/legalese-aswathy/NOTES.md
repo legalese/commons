@@ -1,5 +1,7 @@
 # NOTES: the Income Tax Act 2007 (New Zealand), personal income tax, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `it-codes-law.l4`, `it-credits-law.l4`, `it-goal-law.l4`, `it-liability-law.l4`, `it-residence-law.l4` now hold the rules, with no `@export`; `it-codes.l4`, `it-credits.l4`, `it-goal.l4`, `it-liability.l4`, `it-residence.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer or tax adviser has reviewed this encoding against the Act.**
 
 ## Seat

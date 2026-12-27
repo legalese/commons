@@ -1,5 +1,7 @@
 # Income Tax (Earnings and Pensions) Act 2003 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `itepa-goal-law.l4`, `itepa-rules-law.l4` now hold the rules, with no `@export`; `itepa-goal.l4`, `itepa-rules.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

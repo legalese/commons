@@ -1,5 +1,7 @@
 # NOTES: il/national-health-insurance-law-5754-1994, encoding row `legalese-2026-10-il-25`
 
+**Seat file added on 25 December 2026.** `nhi-seat.l4` is an adapter for the insured person who pays health insurance contributions: 3 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `nhi-cases-seat.l4` repeats 44 assertions of the original cases through the seat file. Not asked (1 rule whose inputs or answer a form cannot take): `the figures for 2026`.
+
 Version 0.1.0, 2026-10-09, run IL-25-20261008, agent enc-il-25.
 Status: draft.
 No domain expert has read this against the Hebrew (gate HG1 not sought).

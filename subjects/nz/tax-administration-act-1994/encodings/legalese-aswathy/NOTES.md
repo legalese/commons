@@ -1,5 +1,7 @@
 # NOTES: the Tax Administration Act 1994 (New Zealand), PAYE reporting, filing and penalties, row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `taa-dates-law.l4`, `taa-goal-law.l4`, `taa-penalties-law.l4`, `taa-reporting-law.l4`, `taa-returns-law.l4` now hold the rules, with no `@export`; `taa-dates.l4`, `taa-goal.l4`, `taa-penalties.l4`, `taa-reporting.l4`, `taa-returns.l4` keep the 11 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer or tax adviser has reviewed this encoding against the Act.**
 
 ## Seat

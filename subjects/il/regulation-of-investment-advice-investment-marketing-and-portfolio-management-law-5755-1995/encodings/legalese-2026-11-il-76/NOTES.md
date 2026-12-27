@@ -1,5 +1,7 @@
 # Row il-76: Regulation of Investment Advice, Investment Marketing and Portfolio Management Law, 5755-1995, a targeted record of one reference
 
+**Seat file added on 25 December 2026.** `iv76-seat.l4` is an adapter for the individual who reads the printed instruments to see which words the pages print; the row asks that individual no question, because it records references: 11 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `iv76-cases-seat.l4` repeats 13 assertions of the original cases through the seat file. Not asked (15 rules whose inputs or answer a form cannot take): `SH 2274`, `SH 2420`, `SH 3232`, `the clause as SH 2274 printed it`, `the commencement of SH 2274`, `the commencement printed in SH 3232 section 20(alef)`, `the instruction of SH 2274 item (11)(bet)`, `the instruction of SH 2420 item (3)`, `the instruction of SH 3232 item (6)`, `the instruction set of SH 2274 section 2`, `the instruction set of SH 2420 section 38`, `the instruction set of SH 3232 section 18`, `the instruments read and not deposited`, `the item I1`, `the tags on the heading of section 39 in the consolidation (CONSOLIDATION-ONLY)`.
+
 Status on 2026-11-11: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a deposited page image or the deposited excerpt named beside it, except where it says that it was not.
@@ -211,3 +213,7 @@ Mutation control: one deliberate fault in a scratch copy (the second occurrence 
 - SH 2006, SH 2024, SH 2229, SH 2232, SH 3046 and SH 3510 are read and not deposited; nothing in this row shows what their pages print.
 - Instruments other than those named in section 7 were not read; the consolidation's tag list is CONSOLIDATION-ONLY, and a page does not show that no other instrument touches the paragraph.
 - Open for a domain expert: how the instruction and the clause are read together in practice; this row does not say.
+
+## Seat
+
+The individual who reads the printed instruments to see which words the pages print; the row asks that individual no question, because it records references (`iv76-seat.l4`).

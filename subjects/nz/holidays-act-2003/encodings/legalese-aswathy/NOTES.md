@@ -1,5 +1,7 @@
 # Holidays Act 2003 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `ha-annual-law.l4`, `ha-enforcement-law.l4`, `ha-goal-law.l4`, `ha-leave-law.l4`, `ha-pay-law.l4`, `ha-public-law.l4` now hold the rules, with no `@export`; `ha-annual.l4`, `ha-enforcement.l4`, `ha-goal.l4`, `ha-leave.l4`, `ha-pay.l4`, `ha-public.l4` keep the 15 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2003_129.txt`, the PCO's version as at 20 December 2023, converted from its XML on 2026-10-13 (sha256 `45dffd4b…`; `act_public_2003_129.meta.json` beside it).
 
 ## Seat

@@ -1,5 +1,7 @@
 # Customs and Excise Management Act 1979 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `cema-forfeiture-law.l4`, `cema-goal-law.l4`, `cema-penalties-law.l4`, `cema-time-limits-law.l4` now hold the rules, with no `@export`; `cema-forfeiture.l4`, `cema-goal.l4`, `cema-penalties.l4`, `cema-time-limits.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

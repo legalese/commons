@@ -1,5 +1,7 @@
 # Row il-55: five citations in the Planning and Building Law, 5725-1965, and its regulations, that do not point at what their words say (four defects, three controls)
 
+**Seat file added on 25 December 2026.** `plan55-seat.l4` is an adapter for the person who files an application for a building permit, and the drafter of that application. The row asks no question from the seat because it records references: 3 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `plan55-cases-seat.l4` repeats 30 assertions of the original cases through the seat file. Not asked (10 rules whose inputs or answer a form cannot take): `reference: arbitrator definition to s 202ג`, `reference: reg 2(ד) of the pay regulations, as printed, to s 202(ה)(2)`, `reference: reg 2(ד) of the pay regulations, read as s 202ה(2)`, `reference: reg 83(א) of the licensing regulations to s 257א`, `reference: respondent definition, as printed, to s 198א`, `reference: respondent definition, read as s 198(א)`, `reference: s 145ב(ב)(7)(א), first citation, to s 145(א2)(4)`, `reference: s 145ב(ב)(7)(א), second citation, to s 145(א3)(4)`, `reference: s 145ב(ב)(9), the citation of s 152(א2)`, `reference: the enacting formula of the licensing regulations to s 145א`.
+
 Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.
@@ -224,3 +226,7 @@ So the tests can fail; the check does not see a difference that no assertion exe
 - Does a rule of construction on a citation of an enactment in another save any of these citations, and how does a court read them? I did not read such a rule for this row.
 
 No domain expert has read this against the source.
+
+## Seat
+
+The person who files an application for a building permit, and the drafter of that application. The row asks no question from the seat because it records references (`plan55-seat.l4`).

@@ -1,5 +1,7 @@
 # Landlord and Tenant Act 1985 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `lta-goal-law.l4`, `lta-information-law.l4`, `lta-repair-law.l4`, `lta-service-charges-law.l4` now hold the rules, with no `@export`; `lta-goal.l4`, `lta-information.l4`, `lta-repair.l4`, `lta-service-charges.l4` keep the 10 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

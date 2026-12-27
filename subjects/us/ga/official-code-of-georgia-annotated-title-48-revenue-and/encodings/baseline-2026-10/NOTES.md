@@ -1,5 +1,7 @@
 # Georgia individual income tax: baseline, October 2026
 
+**Split into law modules and seat files on 25 December 2026.** `ga-income-tax-law.l4` now holds the rules, with no `@export`; `ga-income-tax.l4` keeps the 10 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 Written directly from the deposited text, from the seat of the individual taxpayer, with the design defaults ruled on 2026-10-18. The checks used the stable `l4` of the VS Code extension 1.6.98, with `JL4_LIBRARY_PATH` unset. There was no pipeline, no coverage table, no independent test pass and no human gate.

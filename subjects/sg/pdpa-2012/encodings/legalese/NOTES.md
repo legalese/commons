@@ -1,5 +1,7 @@
 # NOTES — sg/pdpa-2012, encoding row `legalese`
 
+**Split into law modules and seat files on 25 December 2026.** `pdpa-dbno-law.l4` now holds the rules, with no `@export`; `pdpa-dbno.l4` keeps the 3 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: `draft`, and the sidecar is deliberately incomplete.** This row is a *rescue
 deposit* on the `mengwong/drafts` branch, not a finished encoding job. It exists so the
 work has a home with a path and a licence note instead of sitting untracked in a checkout

@@ -1,5 +1,7 @@
 # `ofek hadash` — a Hebrew-canonical L4 encoding
 
+**Split into law modules and seat files on 25 December 2026.** `he-brutto-law.l4` now holds the rules, with no `@export`; `he-brutto.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Working notes for the encoding in this directory. Written at integration, after the seven modules
 were wired into one import graph and run together. Everything here was measured on
 `../l4-vinyl` on 2026-09-19; where a claim is a judgement rather than a measurement it says so.

@@ -1,5 +1,7 @@
 # encodings/legalese-2026-09 — notes
 
+**Split into law modules and seat files on 25 December 2026.** `safe-form-law.l4`, `safe-portfolio-law.l4` now hold the rules, with no `@export`; `safe-form.l4`, `safe-portfolio.l4` keep the 3 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Written 2026-09-04, the day the row was started. The spec this row implements is
 `legalese/l4-ide` `specs/todo/yc-safe/SPEC.md` (branch `mengwong/yc-safe` at the time of
 writing); its §6 describes the modules, §7 the acceptance cases, §11 the rulings. This file

@@ -1,5 +1,7 @@
 # NOTES — sg-miles-card, row `legalese-2026-10`
 
+**Split into law modules and seat files on 25 December 2026.** `cards-law.l4` now holds the rules, with no `@export`; `cards.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Written 2026-10-21 by one model agent in one session.
 Revised 2026-10-22 by a second session, which added one document and changed the Standard Chartered Smart modules (section 8).
 Revised 2026-12-05 by a third session, which brought the row up to new editions of five documents (section 9).

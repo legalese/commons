@@ -1,5 +1,7 @@
 # us/regcf — `cleanroom-2026-08` row
 
+**Split into law modules and seat files on 25 December 2026.** `regcf-denovo-law.l4` now holds the rules, with no `@export`; `regcf-denovo.l4` keeps the 10 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Free prose for humans. **No script reads this file.**
 
 ## Seat

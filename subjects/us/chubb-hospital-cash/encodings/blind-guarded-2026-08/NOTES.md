@@ -1,5 +1,7 @@
 # Notes — blind-guarded-2026-08
 
+**Split into law modules and seat files on 25 December 2026.** `chubb-denovo-law.l4` now holds the rules, with no `@export`; `chubb-denovo.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: `experimental`.** Read
 [`../blind-inert-2026-08/NOTES.md`](../blind-inert-2026-08/NOTES.md) first — it carries everything
 about the subject: that the instrument is synthetic and was never law, that the source text was

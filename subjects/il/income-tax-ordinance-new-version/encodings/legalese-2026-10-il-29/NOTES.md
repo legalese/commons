@@ -1,5 +1,7 @@
 # Notes: ITO residence and sources (s 1, s 2(2)(b), s 2A, s 14(b)) with the residence and value Regulations (row IL-29)
 
+**Split into law modules and seat files on 25 December 2026.** `ito-s1-foreign-resident-law.l4`, `ito-s1-israeli-resident-body-law.l4`, `ito-s1-israeli-resident-individual-law.l4`, `ito-s2-2b-phone-value-law.l4`, `ito-s2-2b-vehicle-value-law.l4`, `ito-s2-charge-and-s2a-law.l4` now hold the rules, with no `@export`; `ito-s1-foreign-resident.l4`, `ito-s1-israeli-resident-body.l4`, `ito-s1-israeli-resident-individual.l4`, `ito-s2-2b-phone-value.l4`, `ito-s2-2b-vehicle-value.l4`, `ito-s2-charge-and-s2a.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Version 0.1.0, status `draft`; no domain expert has read this against the source, and no independent test pass has been run yet.
 Semi-cleanroom: nothing of the Axiom Foundation was read, and this file has no comparison with theirs.
 Run `IL-29-20261008`, encoder `enc-il-29`.

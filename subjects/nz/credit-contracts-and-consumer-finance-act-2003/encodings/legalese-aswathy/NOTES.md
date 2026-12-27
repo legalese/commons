@@ -1,5 +1,7 @@
 # NOTES: the Credit Contracts and Consumer Finance Act 2003 (New Zealand), row `legalese-aswathy`
 
+**Split into law modules and seat files on 25 December 2026.** `cccfa-cancellation-law.l4`, `cccfa-damages-law.l4`, `cccfa-dates-law.l4`, `cccfa-goal-law.l4`, `cccfa-hardship-law.l4`, `cccfa-interest-law.l4` now hold the rules, with no `@export`; `cccfa-cancellation.l4`, `cccfa-damages.l4`, `cccfa-dates.l4`, `cccfa-goal.l4`, `cccfa-hardship.l4`, `cccfa-interest.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Draft. No New Zealand lawyer has reviewed this encoding against the Act.**
 
 ## Seat

@@ -1,5 +1,7 @@
 # Arkansas Code 26-51-201(a)(3) (income tax rate tables, from 2024) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `ar-income-tax-rates-law.l4` now holds the rules, with no `@export`; `ar-income-tax-rates.l4` keeps the 2 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited Act, from the seat of the individual taxpayer, with the design defaults ruled on 2026-10-18.

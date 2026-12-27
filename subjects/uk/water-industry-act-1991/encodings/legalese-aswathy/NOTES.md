@@ -1,5 +1,7 @@
 # Water Industry Act 1991 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `wia-charges-law.l4`, `wia-connection-law.l4`, `wia-days-law.l4`, `wia-disconnection-law.l4`, `wia-goal-law.l4` now hold the rules, with no `@export`; `wia-charges.l4`, `wia-connection.l4`, `wia-days.l4`, `wia-disconnection.l4`, `wia-goal.l4` keep the 19 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

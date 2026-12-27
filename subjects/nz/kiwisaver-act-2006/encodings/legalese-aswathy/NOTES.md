@@ -1,5 +1,7 @@
 # KiwiSaver Act 2006 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `ks-contributions-law.l4`, `ks-goal-law.l4`, `ks-membership-law.l4`, `ks-withdrawals-law.l4` now hold the rules, with no `@export`; `ks-contributions.l4`, `ks-goal.l4`, `ks-membership.l4`, `ks-withdrawals.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_2006_40.txt`, the PCO's version as at 1 April 2026, converted from its XML on 2026-10-13 (`act_public_2006_40.meta.json` beside it).
 
 ## Seat

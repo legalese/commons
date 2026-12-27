@@ -1,5 +1,7 @@
 # Reach Up (33 V.S.A. ch. 11) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `vt-reach-up-law.l4` now holds the rules, with no `@export`; `vt-reach-up.l4` keeps the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the person applying for or receiving Reach Up for a family, with the design defaults ruled on 2026-10-18.

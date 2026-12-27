@@ -1,5 +1,7 @@
 # DOJ/FTC Antitrust Guidelines for the Licensing of Intellectual Property (2017): notes for a reviewer
 
+**Seat file added on 25 December 2026.** `ip-seat.l4` is an adapter for a party to an intellectual property licensing arrangement (the licensor or a licensee), asking what the agencies say they will do with it: 35 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ip-cases-seat.l4` repeats 187 assertions of the original cases through the seat file. Not asked (6 rules whose inputs or answer a form cannot take): `4.3: the antitrust safety zone`, `4.3: the market meets its criterion`, `4.3: the markets by reference to which the safety zone is determined`, `Example 3: the screen for a research and development joint venture`, `the number of independently controlled entities in addition to the parties that possess the required assets and the incentive`, `the number of independently controlled technologies in addition to those of the parties that may be substitutable at a comparable cost`.
+
 **AGENCY ENFORCEMENT POLICY, NOT LAW.**
 These guidelines say when the Department of Justice and the Federal Trade Commission will, or will not, challenge a licensing arrangement.
 They do not say what a court must hold, and nothing in this encoding does either.

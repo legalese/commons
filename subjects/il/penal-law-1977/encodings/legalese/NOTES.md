@@ -1,5 +1,7 @@
 # NOTES — Penal Law 5737-1977, robbery (Hebrew-canonical encoding)
 
+**Split into law modules and seat files on 25 December 2026.** `robbery-law.l4` now holds the rules, with no `@export`; `robbery.l4` keeps the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status 2026-09-21: draft, one module, unreviewed by a Hebrew-reading lawyer.**
 This row encodes five sections of the Israeli Penal Law and nothing else.
 It was built to stand beside `sg/penal-code-1871`'s `robbery-390-392.l4` so that the same crime can be read in two codes at once.

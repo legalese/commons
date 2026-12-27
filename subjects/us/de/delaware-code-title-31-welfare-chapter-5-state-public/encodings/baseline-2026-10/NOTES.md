@@ -1,5 +1,7 @@
 # Delaware Code Title 31, chapter 5, with DSSM 4000: Temporary Assistance for Needy Families — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `de-tanf-law.l4` now holds the rules, with no `@export`; `de-tanf.l4` keeps the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited texts, from the seat of the applicant or recipient, with the design defaults ruled on 2026-10-18.

@@ -1,5 +1,7 @@
 # Texas Constitution art. VIII, the personal taxes the State may not impose — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `tx-const-personal-taxes-law.l4` now holds the rules, with no `@export`; `tx-const-personal-taxes.l4` keeps the 5 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual, with the design defaults ruled on 2026-10-18. No REFUSE. Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset. No pipeline, no coverage table, no independent test pass, no human gate. **Not for public use as advice.**

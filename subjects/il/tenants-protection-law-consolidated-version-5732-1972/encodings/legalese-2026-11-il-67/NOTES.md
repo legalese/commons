@@ -1,5 +1,7 @@
 # Row il-67: Tenants' Protection Law [Consolidated Version], 5732-1972, a targeted record of four cross-references
 
+**Seat file added on 25 December 2026.** `tn67-seat.l4` is an adapter for the individual to whom the Law applies, a tenant or a landlord: 6 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `tn67-cases-seat.l4` repeats 10 assertions of the original cases through the seat file. Not asked (22 rules whose inputs or answer a form cannot take): `control to I4: section 53 cites sections 52, 52A and 61`, `every section the citation names is in force`, `every section the citation names that the row checked is in force`, `item I1: section 50(a) cites sections 46 and 49`, `item I2: section 51(b)(1) cites sections 45 and 46`, `item I3: section 48 cites sections 42 to 46`, `item I3: the range in section 48`, `item I4: section 57(1) cites section 52 subsection (c)`, `no section the range names is repealed`, `section 42`, `section 43`, `section 44`, `section 45`, `section 46`, `section 49`, `section 52`, `section 52A`, `section 61`, `some section the citation names is repealed`, `the day the repeal of the section took effect`, `the numbers the citation names`, `the sections listed carry the numbers the range names`.
+
 Status on 2026-11-10: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a deposited page image or the deposited excerpt named beside it; where it was not, it says so.
@@ -174,3 +176,7 @@ Mutation control: three deliberate faults in a scratch copy (section 46 given th
 - The day the repeal of section 46 took effect is not read; neither is the day the deletions of 1982 took effect.
 - An amendment inside another law between 9 February 2023 and 28 December 2025 is NOT ESTABLISHED either way.
 - Open for a domain expert: whether any of the four citations is applied in practice as written, and how; this row does not say.
+
+## Seat
+
+The individual to whom the Law applies, a tenant or a landlord (`tn67-seat.l4`).

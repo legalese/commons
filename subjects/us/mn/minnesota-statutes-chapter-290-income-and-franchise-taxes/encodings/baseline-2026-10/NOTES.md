@@ -1,5 +1,7 @@
 # Minnesota individual income tax (Minnesota Statutes ch. 290) — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `mnit-law.l4` now holds the rules, with no `@export`; `mnit.l4` keeps the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No REFUSE. No pipeline, no coverage table, no independent test pass, no human gate. Not for public use as advice.

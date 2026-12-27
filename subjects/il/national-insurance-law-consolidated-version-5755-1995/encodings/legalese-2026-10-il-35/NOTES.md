@@ -1,5 +1,7 @@
 # NOTES: row IL-35, the consumer price index readings and the rise of the index (ITO s 1 / s 120B, NII s 334(a)(1))
 
+**Seat file added on 25 December 2026.** `cpi-seat.l4` is an adapter for the taxpayer or insured person whose amounts follow the price index: 19 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cpi-cases-seat.l4` repeats 35 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `s 120B(e)(2) — the rate of rise of the index on 1 January 2028`, `section 120B(e)(2) — the reading this row takes of the rise on 1 January 2028`.
+
 Status: **draft**. Version **0.1.0** (2026-10-08), run id `IL-35-20261008`, agent `enc-il-35`.
 No domain expert has read this encoding against the source.
 This row is data plus the rules that choose which readings a Law takes.

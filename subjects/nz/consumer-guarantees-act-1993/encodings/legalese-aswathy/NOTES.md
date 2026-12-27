@@ -1,5 +1,7 @@
 # Consumer Guarantees Act 1993 (New Zealand) — encoding notes
 
+**Split into law modules and seat files on 25 December 2026.** `cga-goal-law.l4`, `cga-goods-law.l4`, `cga-scope-law.l4`, `cga-services-law.l4` now hold the rules, with no `@export`; `cga-goal.l4`, `cga-goods.l4`, `cga-scope.l4`, `cga-services.l4` keep the 7 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Read this first. `BRIEF.md` is the specification. The source is `../../registers/source-bundle/act_public_1993_91.txt`, the PCO's version as at 24 January 2026, converted from its XML on 2026-10-13 (`act_public_1993_91.meta.json` beside it).
 
 ## Seat

@@ -1,5 +1,7 @@
 # Pension Schemes Act 1993 (UK) — encoding notes (row `legalese-aswathy`)
 
+**Split into law modules and seat files on 25 December 2026.** `psa93-goal-law.l4`, `psa93-leavers-law.l4`, `psa93-transfers-law.l4` now hold the rules, with no `@export`; `psa93-goal.l4`, `psa93-leavers.l4`, `psa93-transfers.l4` keep the 8 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 DRAFT. No UK lawyer has read this encoding against the Act.
 
 ## What is encoded

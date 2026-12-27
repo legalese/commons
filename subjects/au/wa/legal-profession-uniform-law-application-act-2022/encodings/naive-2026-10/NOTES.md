@@ -1,5 +1,7 @@
 # Legal Profession Uniform Law Application Act 2022 (WA) — naive encoding
 
+**Seat file added on 25 December 2026.** `lpula-seat.l4` is an adapter for the lawyer or law graduate: 24 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `lpula-cases-seat.l4` repeats 54 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. NOT for public use.

@@ -1,5 +1,7 @@
 # Row il-43: four citations in s 1יג(ד)(2) and s 2(א1)(1) of the Foreign Workers Law, 5751-1991 (one defect, three controls)
 
+**Seat file added on 25 December 2026.** `il43-seat.l4` is an adapter for the employer to whom s 1יג applies; for s 1יג(ד), an individual who has reached the retirement age and applies for a permit to employ a foreign worker in the nursing sector other than in the course of their business. The row asks no question from the seat because it records references: 3 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `il43-cases-seat.l4` repeats 13 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `reference: s 1יג(ד)(2) to NII s 1, the retirement age`, `reference: s 1יג(ד)(2) to NII s 223, the nursing benefit`, `reference: s 1יג(ד)(2) to NII s 223א, a suspended permit`, `reference: s 2(א1)(1) to NII s 398(א2)(5), a person with a determined disability`.
+
 Status: draft, version 0.1.0, target compiler main.
 No domain expert has read this against the source.
 Every claim below was checked against a text in the source bundle or a page image named beside it; where it was not, it says so.

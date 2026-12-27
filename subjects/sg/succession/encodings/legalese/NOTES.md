@@ -1,5 +1,7 @@
 # sg-succession — subject idiosyncrasies
 
+**Split into law modules and seat files on 25 December 2026.** `sg-succession-wizard-law.l4` now holds the rules, with no `@export`; `sg-succession-wizard.l4` keeps the 2 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Free prose about **this corpus**, for humans and for the skill. **No script reads this file.**
 Machine-readable subject facts live in `subject.json`; the CLI-surface pin in `pins.json`; the
 measured negative controls in `known-defects.json`. When a fact below stops being true, fix it

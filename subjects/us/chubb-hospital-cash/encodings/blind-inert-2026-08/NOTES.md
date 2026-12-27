@@ -1,5 +1,7 @@
 # Notes — blind-inert-2026-08
 
+**Split into law modules and seat files on 25 December 2026.** `chubb-law.l4` now holds the rules, with no `@export`; `chubb.l4` keeps the 1 question with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 **Status: `experimental`.** This is the first row in the corpus to carry that status rather than
 `draft`, and the difference is deliberate. A `draft` row encodes real law and is unfinished. This row
 encodes an instrument that **was never law at all**, and exists to support a measurement. Do not

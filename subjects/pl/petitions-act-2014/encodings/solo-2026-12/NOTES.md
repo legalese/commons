@@ -1,5 +1,7 @@
 # Ustawa o petycjach (Petitions Act 2014, Poland) in L4
 
+**Split into law modules and seat files on 25 December 2026.** `pet-biegi-law.l4`, `pet-kpa-law.l4`, `pet-tresc-law.l4`, `pet-wymogi-law.l4` now hold the rules, with no `@export`; `pet-biegi.l4`, `pet-kpa.l4`, `pet-tresc.l4`, `pet-wymogi.l4` keep the 21 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 Draft, 2026-12-17.
 A second pass the same day encoded the provisions first deferred (arts. 5(3), 6(2), 8, 11(3-4), 12(2), the forms in 13(1), the contents in 14, the warning in 7(2)) and, as a switchable reading, arts. 36 and 37 KPA.
 No lawyer and no Polish speaker has read it.

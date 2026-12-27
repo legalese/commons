@@ -1,5 +1,7 @@
 # Regulation W (12 CFR Part 223) — the affiliate definition
 
+**Seat file added on 25 December 2026.** `regw-seat.l4` is an adapter for The member bank to which Regulation W is applied (a company): is this company my affiliate? No seat layer; see NOTES.md: 1 question with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `regw-cases-seat.l4` repeats 4 assertions of the original cases through the seat file. Not asked (13 rules whose inputs or answer a form cannot take): `affiliate step`, `affiliates of the member bank`, `control relation`, `control relation counting fiduciary holdings`, `control step`, `controls`, `direct control relation`, `directly controls`, `has link`, `inquiry about`, `is a person`, `is a subsidiary of`, `is an affiliate`.
+
 Status, 2026-11-21: **every in-scope row is encoded, and its tests pass (664 assertions: 123 written with the encoding, 541 independently).**
 The rows marked `out of scope` are not encoded, and neither is anything else in Part 223.
 No domain expert has read this against the source.

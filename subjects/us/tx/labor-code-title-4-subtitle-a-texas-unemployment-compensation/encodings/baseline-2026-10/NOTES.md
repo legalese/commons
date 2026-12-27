@@ -1,5 +1,7 @@
 # Texas Unemployment Compensation Act (Tex. Lab. Code Title 4, Subtitle A), benefits — baseline encoding
 
+**Split into law modules and seat files on 25 December 2026.** `tx-ui-law.l4` now holds the rules, with no `@export`; `tx-ui.l4` keeps the 6 questions with their names, inputs, `@desc` and answer types, each a one-line call to the law modules. The exported rules are named `the law on: …` in the law modules. Assertion results are unchanged.
+
 ## Method
 
 **Baseline.** Written straight from the deposited text, from the seat of the individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No REFUSE. Checked with the stable `l4` of VS Code extension 1.6.98, `JL4_LIBRARY_PATH` unset. No pipeline, no coverage table, no independent test pass, no human gate. **Not for public use as advice.**
