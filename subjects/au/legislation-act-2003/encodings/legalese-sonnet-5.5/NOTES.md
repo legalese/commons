@@ -1058,6 +1058,9 @@ TOTAL (25 modules)                             0      1786       0        0     
 
 `python3 -I srcrefs.py check ../../registers/source-bundle/C2004A01224.txt lga-*.l4` and the same with `--strict` are run from the encoding folder; the result is in `encoding.json` under `checks`.
 
+After the mend of 27 December 2026 (builder A, branch `cth-mend-A`) the 1.7.123 `main` build `check.sh` on this folder printed 702 quote lines and 26 modules with 0 errors, 0 warnings, 1903 assertions satisfied (1786 before, and 117 in `lga-tests-mend-A.l4`), 0 failed and 0 refused, and ended PASSED with exit status 0.
+The table above is the older run of 1.6.110, and its totals are not those of this folder; `srcrefs.py` is not in the folder and was not run for the mend, and the `checks` strings in `encoding.json` were not changed.
+
 ## What needs doing before the encoding is worth relying on
 
 - A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone.
