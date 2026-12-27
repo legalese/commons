@@ -1,5 +1,7 @@
 # Criminal Procedure Code 2010 — First Schedule — encoding notes
 
+**Seat file added on 25 December 2026.** `cpc-seat.l4` is an adapter for the accused person: 34 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cpc-cases-seat.l4` repeats 372 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `the First Schedule rows for the Penal Code section`, `the Second Schedule`, `the Second Schedule items for the Act`, `the rows of the First Schedule`.
+
 Row `legalese-aswathy`. Status `draft`. **No domain expert has read this against the source.** An independent test pass was run on 2026-10-01 (section 9): 872 of 873 assertions satisfied, one left failing on purpose (F11), and no mismatch between the printed First Schedule and the 478 stored rows.
 
 ## Seat

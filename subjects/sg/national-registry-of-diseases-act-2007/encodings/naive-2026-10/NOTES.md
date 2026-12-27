@@ -1,5 +1,7 @@
 # National Registry of Diseases Act 2007 — naive encoding
 
+**Seat file added on 25 December 2026.** `nrda-seat.l4` is an adapter for the patient or healthcare provider handling a reportable disease: 16 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `nrda-cases-seat.l4` repeats 54 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text, one pass. The `writing-l4-rules`
 skill could not be loaded in this session, so the conventions of the finished naive
 rows (coroners-act-2010, stamp-duties-act-1929) were followed instead. No pipeline, no

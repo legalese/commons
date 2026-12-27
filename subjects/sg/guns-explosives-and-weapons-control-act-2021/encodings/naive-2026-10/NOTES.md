@@ -1,5 +1,7 @@
 # Guns, Explosives and Weapons Control Act 2021 — naive encoding
 
+**Seat file added on 25 December 2026.** `gewca-seat.l4` is an adapter for the person who holds a gun, explosive or weapon: 18 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `gewca-cases-seat.l4` repeats 58 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text, following the conventions
 of the `writing-l4-rules` skill as shown in the finished naive rows (the skill
 itself could not be loaded in this session). No pipeline, no coverage table,

@@ -1,5 +1,7 @@
 # Pensions Act 1956 — baseline encoding
 
+**Seat file added on 25 December 2026.** `pen-seat.l4` is an adapter for the public officer in a pensionable office, and the pensioner that officer becomes (for s 20, the officer's dependants): 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pen-cases-seat.l4` repeats 59 assertions of the original cases through the seat file.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`, no

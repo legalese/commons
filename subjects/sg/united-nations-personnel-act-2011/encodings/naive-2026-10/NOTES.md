@@ -1,5 +1,7 @@
 # United Nations Personnel Act 2011 — naive encoding
 
+**Seat file added on 25 December 2026.** `unpa-seat.l4` is an adapter for the person accused of attacking or threatening United Nations personnel: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `unpa-cases-seat.l4` repeats 55 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the maximum fine for failing to disclose`, `the maximum imprisonment in years for failing to disclose`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Not for public use.

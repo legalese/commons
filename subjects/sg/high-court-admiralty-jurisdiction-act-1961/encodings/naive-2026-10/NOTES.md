@@ -1,5 +1,7 @@
 # High Court (Admiralty Jurisdiction) Act 1961 — naive encoding
 
+**Seat file added on 25 December 2026.** `hcaja-seat.l4` is an adapter for the person with a claim against a ship or aircraft: 7 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `hcaja-cases-seat.l4` repeats 49 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

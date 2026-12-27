@@ -1,5 +1,7 @@
 # Building (Strata Management) Act 2004 — baseline encoding
 
+**Seat file added on 25 December 2026.** `bsma-seat.l4` is an adapter for the subsidiary proprietor (owner) of a lot in a strata development; for s 63, anyone who occupies the lot: 29 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bsma-cases-seat.l4` repeats 60 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `my duty to notify the transfer`, `my duty to pay after a written demand`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`. Checked with

@@ -1,5 +1,7 @@
 # Evidence Act 1893 — baseline encoding
 
+**Seat file added on 25 December 2026.** `ea-seat.l4` is an adapter for the accused person: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ea-cases-seat.l4` repeats 52 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `Can my wife or husband be made to disclose what I told them`, `May my wife or husband disclose what I told them`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules` skill, from the seat of the
 individual to whom the law is applied, with the design defaults ruled on 2026-10-18. No `REFUSE`; where the encoding
 cannot answer, it returns a value that says so. No pipeline, no coverage table, no independent test pass, no human gate.

@@ -1,5 +1,7 @@
 # Land Titles Act 1993, Part 17 — naive encoding
 
+**Seat file added on 25 December 2026.** `lta-seat.l4` is an adapter for the landowner who has lost land or suffered from a registration error: 34 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `lta-cases-seat.l4` repeats 116 assertions of the original cases through the seat file. Not asked (5 rules whose inputs or answer a form cannot take): `section 159(5) requires an omission, mistake or misfeasance of the Registrar`, `section 159(5) requires the claimant to be barred from an action for recovery`, `the Registrar's good faith is an answer to a claim against the fund`, `the claimant must accept the offer for section 155(7) to bite`, `the section 155(3) exclusions apply to a section 159(5) claim`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

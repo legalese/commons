@@ -1,5 +1,7 @@
 # Metrication Act 1970 (Singapore) — encoding notes
 
+**Seat file added on 25 December 2026.** `ma-seat.l4` is an adapter for the person who measures, or is given a measurement, in some unit: 13 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ma-cases-seat.l4` repeats 59 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `provisions carried as text`, `the Schedule row for`, `the Third Schedule conversion for`, `the conversion of`.
+
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
 ## Seat

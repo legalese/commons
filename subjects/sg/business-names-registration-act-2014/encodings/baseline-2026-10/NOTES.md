@@ -1,5 +1,7 @@
 # Business Names Registration Act 2014 — baseline encoding
 
+**Seat file added on 25 December 2026.** `bnra-seat.l4` is an adapter for the individual who carries on, or proposes to carry on, business in Singapore as an individual proprietor or a partner of a firm: 19 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bnra-cases-seat.l4` repeats 56 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `Does registration make the name my property`, `Must I appoint an authorised representative`, `my duty to give notice that I stopped`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the Act is applied, with the design defaults
 ruled on 2026-10-18. No pipeline, no coverage table, no independent test pass, no human gate.

@@ -1,5 +1,7 @@
 # Insolvency, Restructuring and Dissolution Act 2018 — naive encoding
 
+**Seat file added on 25 December 2026.** `irda-seat.l4` is an adapter for the individual debtor facing bankruptcy: 19 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `irda-cases-seat.l4` repeats 51 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the maximum fine for a Part 20 offence with no stated penalty`, `the maximum prison years for a Part 20 offence with no stated penalty`.
+
 **Method: naive.** Straight from the deposited text, following the
 `writing-l4-rules` conventions of the example rows (the skill itself was not
 loadable in this session). No pipeline, no coverage table, no independent test

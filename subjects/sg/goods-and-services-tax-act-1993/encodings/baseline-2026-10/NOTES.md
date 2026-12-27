@@ -1,5 +1,7 @@
 # Goods and Services Tax Act 1993 — baseline encoding
 
+**Seat file added on 25 December 2026.** `gst-seat.l4` is an adapter for the individual who makes, or proposes to make, supplies of goods or services in the course of a business in Singapore (a sole proprietor or a partner): 24 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `gst-cases-seat.l4` repeats 53 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `What do I pay or get back for the period`, `my duty to notify after a calendar year in which I passed $1 million`.
+
 **Method: baseline.** Written straight from the deposited text with the `writing-l4-rules`
 skill, from the seat of the individual to whom the Act is applied, with the design defaults
 ruled on 2026-10-18. No pipeline, no coverage table, no independent test pass, no human gate.

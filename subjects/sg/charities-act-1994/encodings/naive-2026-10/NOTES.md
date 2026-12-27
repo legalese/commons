@@ -1,5 +1,7 @@
 # Charities Act 1994 — naive encoding
 
+**Seat file added on 25 December 2026.** `cha-seat.l4` is an adapter for the board member of a charity: 45 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cha-cases-seat.l4` repeats 138 assertions of the original cases through the seat file. Not asked (7 rules whose inputs or answer a form cannot take): `months after the financial year end to furnish reg 16(1) documents`, `the longest extension in years`, `the longest first approval in years`, `the maximum fine under reg 21(2)`, `the maximum imprisonment in years for an IPC offence`, `the years within which an unusable donation must be refunded`, `where the conditions for IPC approval are set`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

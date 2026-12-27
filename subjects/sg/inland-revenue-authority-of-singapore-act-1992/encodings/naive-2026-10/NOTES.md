@@ -1,5 +1,7 @@
 # Inland Revenue Authority of Singapore Act 1992 — naive encoding
 
+**Seat file added on 25 December 2026.** `irasa-seat.l4` is an adapter for the person or business that receives a government scheme grant: 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `irasa-cases-seat.l4` repeats 57 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text, following the
 `writing-l4-rules` conventions of the example rows (the skill itself was not
 loadable in this session). No pipeline, no coverage table, no independent test

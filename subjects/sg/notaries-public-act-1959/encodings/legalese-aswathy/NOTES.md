@@ -1,5 +1,7 @@
 # Notaries Public Act 1959 (Singapore) — encoding notes
 
+**Seat file added on 25 December 2026.** `npa-seat.l4` is an adapter for the advocate and solicitor who is or wants to be a notary public: 7 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `npa-cases-seat.l4` repeats 28 assertions of the original cases through the seat file. Not asked (8 rules whose inputs or answer a form cannot take): `a notary public: , by the appointments , on`, `s 1 — short title`, `s 7 is contravened by , by the appointments , on , having , within powers:`, `s 7 — maximum fine`, `s 7 — the court`, `the appointment has effect on`, `the s 3(1) decision on for months, the Council consulted:`, `the s 4 answer for`.
+
 Read this first. `BRIEF.md` is the specification; `../source/PROVENANCE.md` says where the text came from.
 
 ## Seat

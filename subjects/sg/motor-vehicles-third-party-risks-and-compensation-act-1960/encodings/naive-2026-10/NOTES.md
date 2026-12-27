@@ -1,5 +1,7 @@
 # Motor Vehicles (Third-Party Risks and Compensation) Act 1960 — naive encoding
 
+**Seat file added on 25 December 2026.** `mv-seat.l4` is an adapter for the driver or owner of a motor vehicle: 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `mv-cases-seat.l4` repeats 80 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the liability is negatived by the passenger's acceptance of the risk`, `the subsequent conviction imprisonment ceiling in months`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate. Observations below, not checked findings.

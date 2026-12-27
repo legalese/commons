@@ -1,5 +1,7 @@
 # Public Trustee Act 1915 — naive encoding
 
+**Seat file added on 25 December 2026.** `pta-seat.l4` is an adapter for the trustee, executor or beneficiary using the Public Trustee: 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pta-cases-seat.l4` repeats 90 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `maximum imprisonment in years for a false audit statement`, `the amount prescribed for section 6(1)`.
+
 **Method: naive.** Straight from the deposited text, following the conventions of
 the other naive rows (the `writing-l4-rules` skill was not available in this
 session). No pipeline, no coverage table, no independent test pass, no human gate.

@@ -1,5 +1,7 @@
 # A Singapore household's income tax and employee CPF, YA 2026: notes for a reviewer
 
+**Seat file added on 25 December 2026.** `cpf-seat.l4` is an adapter for the resident adult working out their household's income tax and CPF: 32 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cpf-cases-seat.l4` repeats 71 assertions of the original cases through the seat file. Not asked (13 rules whose inputs or answer a form cannot take): `Table 3`, `my employee CPF for the year`, `the applicable amount`, `the basis of charge for YA on , resident:`, `the child reliefs for YA :`, `the household's position`, `the largest fine my employer faces under section 7(3)`, `the longest prison term my employer faces under section 7(3), in years`, `the personal reliefs for YA , resident: :`, `the position of an adult`, `the position of the adult numbered`, `the tax by bands on`, `the year's ordinary wages, capped`.
+
 ## Seat
 
 **The resident adult working out their household's income tax and CPF.** The rules decide what income tax and CPF they pay and what take-home income remains. The author recorded no seat; this one was worked out from the rules on 23 December 2026.

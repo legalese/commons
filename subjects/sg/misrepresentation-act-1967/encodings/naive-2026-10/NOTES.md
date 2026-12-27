@@ -1,5 +1,7 @@
 # Misrepresentation Act 1967 — naive encoding
 
+**Seat file added on 25 December 2026.** `ma-seat.l4` is an adapter for the person who entered a contract after a false statement: 9 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ma-cases-seat.l4` repeats 46 assertions of the original cases through the seat file.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 conventions and nothing else (the skill itself was not loaded in this session; the
 finished naive rows were followed instead). No pipeline, no coverage table, no

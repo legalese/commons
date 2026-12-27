@@ -1,5 +1,7 @@
 # Environmental Public Health Act 1987 — naive encoding
 
+**Seat file added on 25 December 2026.** `epha-seat.l4` is an adapter for the person accused of littering or illegal dumping: 21 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `epha-cases-seat.l4` repeats 71 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `the longest suspension in months under section 80J`, `the maximum financial penalty under section 80K`, `the maximum imprisonment in months under section 80D`, `where the cleaner's minimum basic wage is written`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

@@ -1,5 +1,7 @@
 # Legal Profession Act 1966, Part 7, as a process: the Court of Appeal's diagram and the Act
 
+**Seat file added on 25 December 2026.** `iskandar-seat.l4` is an adapter for the solicitor (an advocate and solicitor whose conduct is complained of or referred to the Council; the individual the law is applied to, the required seat) and the complainant (the person who made the complaint, to whom the Act gives the review rights in ss 85(19A), 96 and 97 and on whom it puts duties and liabilities, s 85(17) to (19); a further seat, ENCODING-GUIDE section 2, "More than one seat"): 1 question with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. It has no case file: no existing assertion could be carried over, so its answers are type-checked but not tested. Not asked (10 rules whose inputs or answer a form cannot take): `a complaint is made`, `a conviction`, `a determination the Tribunal may make`, `an authority refers information`, `section 96 covers`, `the Council acts on its own motion`, `the Council imposes`, `the Council refers to the police if`, `the disciplinary process`, `who may apply under section 97`.
+
 Status at 2026-12-15: `draft`.
 No lawyer or other domain expert has read either file against the Act or against the judgment.
 One blind adversarial review has run, the review of 2026-12-14, of the state whose source files have sha256 prefixes 932acbbc4004 (unstable/iskandar-para35.l4) and a68907cb361d (unstable/part7-act.l4); the same reviewer then checked the fixes twice on the same day and closed every finding; the last change to a rule, to the wording of the reason in fork 29, was checked by the encoding session against that reviewer's own probe. Since then only a comment has changed: on 2026-12-15 the "WHO TAKES EACH STEP" comment in both files was brought up to date when the performer check reached `unstable` (section 8).
@@ -688,3 +690,7 @@ Subsection citations appear only in comments.
 
 Copied modules: none.
 Answer table: none (the files answer by trace, not by a table of figures).
+
+## Seat
+
+The solicitor (an advocate and solicitor whose conduct is complained of or referred to the Council; the individual the law is applied to, the required seat) and the complainant (the person who made the complaint, to whom the Act gives the review rights in ss 85(19A), 96 and 97 and on whom it puts duties and liabilities, s 85(17) to (19); a further seat, ENCODING-GUIDE section 2, "More than one seat") (`iskandar-seat.l4`).

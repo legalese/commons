@@ -1,5 +1,7 @@
 # Retrenchment benefit and Workfare Income Supplement -- naive encoding (as published)
 
+**Seat file added on 25 December 2026.** `rbw-seat.l4` is an adapter for the retrenched employee or lower-wage worker: 20 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `rbw-cases-seat.l4` repeats 44 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `CPF contributions are payable on retrenchment benefit`, `retrenchment benefit is mandated by law, as MOM publishes it`.
+
 **ADMINISTRATIVE POLICY AS PUBLISHED, NOT LAW.** Neither scheme is encoded from a statute. The retrenchment benefit
 norm is a tripartite guideline; the Workfare Income Supplement (WIS) is a Government scheme whose figures change by
 announcement. Every figure here carries the date of the page it came from.

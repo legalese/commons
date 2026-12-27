@@ -1,5 +1,7 @@
 # Internationally Protected Persons Act 2008 — naive encoding
 
+**Seat file added on 25 December 2026.** `ippa-seat.l4` is an adapter for the person accused of an offence against an internationally protected person: 14 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ippa-cases-seat.l4` repeats 53 assertions of the original cases through the seat file. Not asked (1 rule whose inputs or answer a form cannot take): `the maximum fine for failing to disclose`.
+
 **Method: naive.** Straight from the deposited text. The `writing-l4-rules`
 skill was not loadable in the session that wrote this row, so the conventions of
 the finished example rows were followed instead. No pipeline, no coverage table,

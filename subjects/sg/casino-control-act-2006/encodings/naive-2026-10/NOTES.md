@@ -1,5 +1,7 @@
 # Casino Control Act 2006 — naive encoding
 
+**Seat file added on 25 December 2026.** `cca-seat.l4` is an adapter for the casino patron or the patron's family member: 25 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `cca-cases-seat.l4` repeats 65 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the maximum fine for the s 125 offence`, `the maximum imprisonment in months for the s 125 offence`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

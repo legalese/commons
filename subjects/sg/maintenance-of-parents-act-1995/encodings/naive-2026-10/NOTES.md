@@ -1,5 +1,7 @@
 # Maintenance of Parents Act 1995 — naive encoding
 
+**Seat file added on 25 December 2026.** `mpa-seat.l4` is an adapter for the elderly parent claiming maintenance or the child asked to pay: 16 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `mpa-cases-seat.l4` repeats 54 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `the maximum contempt fine in dollars`, `the maximum contempt imprisonment in months`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

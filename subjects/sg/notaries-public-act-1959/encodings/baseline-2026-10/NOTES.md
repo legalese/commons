@@ -1,5 +1,7 @@
 # Notaries Public Act 1959 — baseline encoding
 
+**Seat file added on 25 December 2026.** `npa-seat.l4` is an adapter for the advocate and solicitor who is, or wants to be, a notary public in Singapore (and, for s 7, anyone who exercises a notary's functions in Singapore): 7 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `npa-cases-seat.l4` repeats 45 assertions of the original cases through the seat file. Not asked (4 rules whose inputs or answer a form cannot take): `Can I appeal against the Senate's decision on my appointment`, `Do I commit an offence under section 7 on the day`, `What is the most I can be fined under section 7`, `Who can convict me under section 7`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`. Checked with

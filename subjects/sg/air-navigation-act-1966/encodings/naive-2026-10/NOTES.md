@@ -1,5 +1,7 @@
 # Air Navigation Act 1966 — naive encoding
 
+**Seat file added on 25 December 2026.** `ana-seat.l4` is an adapter for the drone operator or pilot: 17 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `ana-cases-seat.l4` repeats 135 assertions of the original cases through the seat file. Not asked (1 rule whose inputs or answer a form cannot take): `the maximum aerodrome trespass fine`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

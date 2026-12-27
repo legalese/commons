@@ -1,5 +1,7 @@
 # Banking Act 1970 — naive encoding
 
+**Seat file added on 25 December 2026.** `bank-seat.l4` is an adapter for the bank customer or depositor: 10 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `bank-cases-seat.l4` repeats 44 assertions of the original cases through the seat file. Not asked (1 rule whose inputs or answer a form cannot take): `the maximum imprisonment for a secrecy breach`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

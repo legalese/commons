@@ -1,5 +1,7 @@
 # Police Force Act 2004 — naive encoding
 
+**Seat file added on 25 December 2026.** `pfa-seat.l4` is an adapter for the member of the public dealing with police: 26 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `pfa-cases-seat.l4` repeats 132 assertions of the original cases through the seat file. Not asked (3 rules whose inputs or answer a form cannot take): `the Act limits how long an account may be frozen`, `the finder has rights in the property`, `the maximum imprisonment for impersonation, in months`.
+
 **Method: naive.** Straight from the deposited text with the `writing-l4-rules`
 skill and nothing else. No pipeline, no coverage table, no independent test
 pass, no human gate.

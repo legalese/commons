@@ -1,5 +1,7 @@
 # Carriage by Air Act 1988 — baseline encoding
 
+**Seat file added on 25 December 2026.** `caa-seat.l4` is an adapter for the passenger: 12 questions with an `@export`, taking plain inputs, that build the law modules' records and pass on their answer. The law modules are unchanged. The wording of the questions and inputs is generated from the names of the rules and fields and has not been reworded by hand or reviewed. `caa-cases-seat.l4` repeats 42 assertions of the original cases through the seat file. Not asked (2 rules whose inputs or answer a form cannot take): `What is the most I can recover`, `What is the most I can still recover in these proceedings`.
+
 **Method: baseline.** Written straight from the deposited text with the
 `writing-l4-rules` skill, from the seat of the individual to whom the law is
 applied, with the design defaults ruled on 2026-10-18. No `REFUSE`. No pipeline,
