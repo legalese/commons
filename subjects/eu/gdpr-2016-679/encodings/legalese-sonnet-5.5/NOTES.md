@@ -5,6 +5,15 @@ Three reads of it by AI agents who had not worked on it found faults in a rule o
 Three of its published questions refuse to answer on some inputs, because their answers there were wrong.
 `notes/P5-NOTES.md` opens with what is not covered.
 
+**Assertions that fail on purpose: where the encoding takes another reading than an independent test author.**
+For each part, an AI agent wrote questions and their answers from the text of the Regulation before opening the encoding, and they were then turned into tests.
+59 of the resulting assertions state a reading that the encoding does not take: the test author's own or, in P5, one of two readings that the author found open.
+Those assertions are kept, and they fail on purpose, in `tests-independent-open.l4` (4), `tests-independent-2-open.l4` (4), `tests-independent-p3-open.l4` (2), `tests-independent-p4-open.l4` (4), `tests-independent-p5-open.l4` (10), `tests-independent-p6-open.l4` (3), `tests-independent-p7-open.l4` (16), `tests-independent-p8-open.l4` (7) and `tests-independent-p9-open.l4` (9); the notes of each part name its file.
+A failed assertion in those files is not by itself a defect: it marks a place where the encoding took one reading and the assertion states another.
+For three of them the test author of P9 thinks that the encoding is, or may be, wrong (`notes/P9-NOTES.md`).
+No lawyer has ruled on any.
+The notes of P10 list four more places where its test author read the text another way and no assertion fails.
+
 Written by P1 (Sonnet 5.5).
 Every claim below was checked against the files in this folder the day P1 stopped; `check.sh`'s output is under "What check.sh prints".
 The rulings used are the Guide's (section 5, rulings of 2026-11-04, 2026-11-05 and 2026-11-12, the last "not confirmed by the maintainer") and the rule of 2026-10-29 (assumed, not ruled by a lawyer).
