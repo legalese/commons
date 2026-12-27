@@ -1,7 +1,21 @@
 # Superannuation Guarantee (Administration) Act 1992 (Commonwealth), sections 1 to 80: a two-layer encoding
 
-**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
-An independent read on 27 December 2026 of a sister encoding made the same way, the Legislation Act 2003 (Cth) in `subjects/au/legislation-act-2003`, found 27 faults in which a published question answered wrongly, or did not answer, on some input; its `NOTES.md` lists the sections.
+**Do not rely on this encoding yet.**
+An independent read on 27 December 2026 reported 140 faults in this encoding, and a second round of checks confirmed 97 of them as faults in its rules or its published questions.
+A fault that two readers reported is counted twice.
+In 50 of the 97, a published question (a function marked `@export`) answers wrongly, or does not answer, on some input; in 4 more, whether it does depends on how the user reads the question.
+They involve sections 5, 6, 10A, 12, 15B, 15C, 17B, 18A, 18B, 18C, 19A, 30, 32C, 32F, 32G, 32N, 32NA, 33, 36, 37, 38, 49, 59A, 59B, 59C, 63A, 74 and 79.
+The other 43 confirmed faults were not found to make a published question answer wrongly.
+The checks also confirmed 42 smaller mistakes, most of them in this encoding's notes, comments and tables, and found one reported fault not to be a fault.
+Six AI agents, none of them the author, each read one part of sections 1 to 80 of the Act and then the encoding's rules for it, and ten others checked the reported faults, running them on inputs of their own where there was something to run.
+Sentences below that say what the Act provides, or that a provision is encoded, were not all found to be true; this file has not been corrected for the read.
+Nine published questions refuse to answer, on every input or on the commonest inputs where their answer was found to be wrong, until the faults are mended; the refusal reads "this question is being corrected; see NOTES.md".
+On other inputs these questions, and the ones that do not refuse, can still answer wrongly, and some statements marked "Asserted." now have a refusal as their only test.
+They are the questions on section 12 (whether a person is an employee), section 10A (how much of a payment counts as qualifying earnings), section 18C (the individual base shortfall), section 19A (the individual notional earnings component), section 32C(6) (a contribution under an industrial agreement or award), section 32N (whether a standard choice form must be given), section 33 (a voluntary disclosure statement), section 49 (general interest charge) and section 74(2) (how much of a shortfall qualifies for the amnesty).
+A refusal is not a mend: at 27 December 2026 none of these faults had been mended in this folder.
+Until they are mended and a second independent reader has read the mended rules, treat every answer from this encoding as a draft that may be wrong.
+
+**Unread:** no one other than its author, and the AI agents of the independent read described above, is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
 
 **Status: draft.**
 Checked by running the gate on 23 modules (results below under "What `check.sh` prints"), on two builds of `l4`, and by `srcrefs.py` with and without `--strict`.
@@ -213,7 +227,9 @@ Observed with the writing build 1.6.98; the second build 1.6.110 read every modu
 - `FOLLOWED BY` is cons, not append.
 - `YMD` is not defined by `daydate`; dates are written `Date day month year`, and `Date` rolls an impossible day forward.
 - An `#ASSERT` is one line; arithmetic that crosses a line break is bracketed.
-- No `REFUSE`, `#ASSERT REFUSED` or `BECAUSE` is used; a case the text does not answer returns `NOTHING`.
+- A case the text does not answer returns `NOTHING`.
+- Since 27 December 2026 nine published questions use `REFUSE`, and `sga-cases-seat.l4` has `#ASSERT REFUSED` lines for them (see the notice at the top).
+  That needs main build 109 or later: build 1.6.98 cannot read this folder (the lines of this file that name builds 1.6.98 and 1.6.110 describe how the encoding was written and checked before 27 December 2026), and the whole check of 27 December 2026 was run with main build 1.7.123, target `l4-ide-build-123`.
 - No section-level `GIVEN` is used: each rule carries its own `GIVEN`.
 - No `TYPICALLY` on record fields, no `WAIT UNTIL`, no sets.
 - `IMPORT` finds only modules in the same folder.
@@ -221,7 +237,7 @@ Observed with the writing build 1.6.98; the second build 1.6.110 read every modu
 
 ## What `check.sh` prints
 
-Run from this folder as `L4=<1.6.98 build> L4_MAIN=<1.6.110 build> ./check.sh`; the exit status is 0.
+Run from this folder as `L4=<1.6.98 build> L4_MAIN=<1.6.110 build> ./check.sh` (as run before 27 December 2026; the row now needs main build 109 or later); the exit status was 0.
 Target `main`.
 Main build compared with: 1.6.110 (main, e51181d, 2026-11-11).
 `srcrefs.py check --refs ../../registers/source-bundle/C2004A04402.txt sga-*.l4` reports 1505 `src:` lines, 488 runs, 488 locators, 0 problems, and the same with `--strict` reports 0 problems.
