@@ -8,8 +8,24 @@
 # it as "note only, not run". Any other changed file in the folder, NOTES.md and
 # encoding.json included, runs it as before.
 # .github/check-encoding/list-encodings.sh makes that choice.
-# The step after the checkout runs its tests (test-list-encodings.sh), so a change
-# to either file is checked by the change itself.
+# The first job runs its tests (test-list-encodings.sh), so a change to either
+# file is checked by the change itself.
+#
+# Every encoding that list-encodings.sh names is checked. They are split into
+# shards of 20 folders, and each shard runs as a job of its own (.github/
+# check-encoding/shard-encodings.sh makes the split, and its tests run in the
+# first job too). A change to more than 800 encodings is refused and nothing is
+# run, and the check is red with that sentence: it is never green with part of
+# a change unchecked. Split such a change into pull requests of at most 800, or,
+# if it cannot be split, raise "most" below in the same pull request.
+# Two things are not listed, and so not checked, as before: a row that is itself
+# a symbolic link or a plain file, and a folder the pull request deletes.
+# Each shard fetches the newest release of l4 itself, so a release published
+# during a run can leave two shards on two builds.
+#
+# The job named check-encoding at the end is the one main's rule asks for. It is
+# green only when the list was made and every shard passed (or no encoding was
+# changed), and its log says how many encodings were checked.
 #
 # An encoding whose target is unstable is run with the newest unstable release
 # instead, from the public shelf legalese/prereleases: the one with the latest
@@ -32,9 +48,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check-encoding: # the name main's rule asks for
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
+    outputs:
+      any: ${{ steps.list.outputs.any }}
+      matrix: ${{ steps.list.outputs.matrix }}
+      count: ${{ steps.list.outputs.count }}
+      shards: ${{ steps.list.outputs.shards }}
     steps:
       # The pull request merged into main: HEAD^1 is main, HEAD is the result.
       - uses: actions/checkout@v7
@@ -44,17 +65,53 @@ jobs:
 
       - name: Test the choice of encodings to run
         shell: bash
-        run: bash .github/check-encoding/test-list-encodings.sh
+        run: |
+          bash .github/check-encoding/test-list-encodings.sh
+          bash .github/check-encoding/test-shard-encodings.sh
 
-      - name: List the encodings this changes
+      - name: List the encodings this changes, and split them into shards
         id: list
         shell: bash
         run: |
+          most=800   # more than this is not run at all, and the check is red
+          size=20    # folders to a shard
           bash .github/check-encoding/list-encodings.sh HEAD^1 HEAD > "$RUNNER_TEMP/encodings.txt"
-          if [ -s "$RUNNER_TEMP/encodings.txt" ]; then echo "any=yes" >> "$GITHUB_OUTPUT"; else echo "No encoding was added or changed, or only a SOURCE-LICENSE.md."; fi
+          if ! matrix="$(bash .github/check-encoding/shard-encodings.sh "$RUNNER_TEMP/encodings.txt" "$size" "$most")"; then
+            echo "::error::The encodings this changes were not checked. The lines above say why. If a change cannot be split, raise 'most' in this step in the same pull request."
+            exit 1
+          fi
+          count="$(jq '[.[].folders | split(" ") | length] | add // 0' <<< "$matrix")"
+          shards="$(jq 'length' <<< "$matrix")"
+          if [ "$count" -gt 0 ]; then
+            echo "any=yes" >> "$GITHUB_OUTPUT"
+            echo "This changes $count encodings, to be checked in $shards shards of at most $size."
+          else
+            echo "No encoding was added or changed, or only a SOURCE-LICENSE.md."
+          fi
+          {
+            echo "matrix=$matrix"
+            echo "count=$count"
+            echo "shards=$shards"
+          } >> "$GITHUB_OUTPUT"
+
+  check:
+    name: check shard ${{ matrix.shard }}
+    needs: plan
+    if: needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8 # so that a sweep does not hold every runner of the organisation
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Get the newest main release of l4
-        if: steps.list.outputs.any
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -65,16 +122,18 @@ jobs:
 
       - name: Look for an encoding whose target is unstable
         id: unstable
-        if: steps.list.outputs.any
         shell: bash
+        env:
+          FOLDERS: ${{ matrix.folders }}
         run: |
-          while IFS= read -r folder; do
+          set -f
+          for folder in $FOLDERS; do
             if [ -f "$folder/encoding.json" ] && grep -qE '"target"[[:space:]]*:[[:space:]]*"unstable"' "$folder/encoding.json"; then
               echo "$folder has the target unstable."
               echo "any=yes" >> "$GITHUB_OUTPUT"
               break
             fi
-          done < "$RUNNER_TEMP/encodings.txt"
+          done
 
       - name: Get the newest unstable release of l4
         if: steps.unstable.outputs.any
@@ -99,19 +158,57 @@ jobs:
           echo "L4_UNSTABLE=$l4" >> "$GITHUB_ENV"
 
       - name: Run check.sh
-        if: steps.list.outputs.any
         shell: bash
+        env:
+          FOLDERS: ${{ matrix.folders }}
         run: |
-          most=20 # a change to more encodings than this is a sweep, and would run for hours
+          set -f
           count=0 red=0
-          while IFS= read -r folder; do
-            [ -d "$folder" ] || continue
+          for folder in $FOLDERS; do
             count=$((count + 1))
-            [ "$count" -le "$most" ] || continue
             echo "::group::$folder"
             status=0; .claude/skills/encoding-a-subject/check.sh "$folder" || status=$?
             echo "::endgroup::"
             [ "$status" -eq 0 ] || { red=1; echo "::error::$folder does not pass check.sh. Open its group in the log to see what to fix."; }
-          done < "$RUNNER_TEMP/encodings.txt"
-          [ "$count" -le "$most" ] || echo "::warning::This changes $count encodings. Only the first $most were checked."
+          done
+          echo "Checked $count encodings in this shard."
+          [ "$count" -gt 0 ] || { echo "::error::This shard was given no encodings."; red=1; }
           exit "$red"
+
+  check-encoding: # the name main's rule asks for
+    needs: [plan, check]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Say what was checked
+        shell: bash
+        env:
+          PLAN: ${{ needs.plan.result }}
+          CHECK: ${{ needs.check.result }}
+          ANY: ${{ needs.plan.outputs.any }}
+          COUNT: ${{ needs.plan.outputs.count }}
+          SHARDS: ${{ needs.plan.outputs.shards }}
+        run: |
+          if [ "$PLAN" = cancelled ]; then
+            echo "::error::This run was cancelled before the encodings were listed (a newer commit replaces it): nothing was checked."
+            exit 1
+          fi
+          if [ "$PLAN" != success ]; then
+            echo "::error::The encodings this changes could not be listed, or there are too many to run: nothing was checked. Open the plan job's log."
+            exit 1
+          fi
+          case $COUNT in ''|*[!0-9]*) echo "::error::The plan job gave no count of encodings: nothing was checked."; exit 1 ;; esac
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No encoding was added or changed, or only a SOURCE-LICENSE.md."
+            exit 0
+          fi
+          if [ "$ANY" != yes ]; then
+            echo "::error::The plan job listed $COUNT encodings but did not start the shards: nothing was checked."
+            exit 1
+          fi
+          if [ "$CHECK" != success ]; then
+            echo "::error::At least one shard of the $SHARDS did not pass (its result: $CHECK). Open the failing shard's log to see which encoding."
+            exit 1
+          fi
+          echo "All $COUNT encodings passed check.sh, in $SHARDS shards."
