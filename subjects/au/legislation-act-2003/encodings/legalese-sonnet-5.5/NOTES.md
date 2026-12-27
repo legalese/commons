@@ -146,8 +146,8 @@ A row whose words only point to another definition ("see section 15J") is `encod
 
 | disposition | rows |
 |---|---|
-| encoded | 338 |
-| fork | 161 |
+| encoded | 337 |
+| fork | 162 |
 | inert | 133 |
 | repealed or blank in this text | 0 |
 | out of scope | 4 |
@@ -280,7 +280,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 13(1)(a) | 258 | fork | instruments: s 13(1) | F19, F36 |
 | s 13(1)(b) | 259 | fork | instruments: s 13(1)(b) | F19, F36 |
 | s 13(1)(c) | 260 | fork | instruments: s 13(1)(c) | F19, F36 |
-| s 13(2) | 261 | encoded | instruments: s 13(2) |  |
+| s 13(2) | 261 | fork | instruments: s 13(2) | F37 |
 | s 13(3) (opening words) | 262, 265 | encoded | instruments: s 13(3) |  |
 | s 13(3)(a) | 263 | encoded | instruments: s 13(3) |  |
 | s 13(3)(b) | 264 | encoded | instruments: s 13(3) |  |
@@ -828,6 +828,7 @@ Each line gives the provision, the function, the answer taken and the other read
 | F34 | Section 15R(3): the deadline where section 15R gives no duty | s 15R(3) (512), s 15R(4) (514), s 15Q(4) (505) | "The rule-maker must lodge for registration the compilation required by subsection (1) within 28 days after the event occurs, or a longer period allowed by the First Parliamentary Counsel." | Where section 15R does not apply (the rules prescribe so) or the only reason for the compilation is a retrospective commencement, subsection (1) requires no compilation and there is no deadline: the last day is NOTHING and "lodged in time" is NOTHING (JUST FALSE would say "late"). Assumed, not ruled. | The deadline is computed anyway and a late lodgement is answered "late". | lga-compilations: `s 15R(3): the last day by which the compilation must be lodged`, `s 15R(3): the compilation is lodged in time` |
 | F35 | Section 15Q(4) and a compilation lodged anyway | s 15Q(4) (505), s 15T(2) (527-529) | "Despite any other provision of this Act, a compilation ... is not required to be prepared or lodged for registration to take account of a retrospective commencement ... However, such a compilation ... may be prepared and lodged for registration." | Where the only reason is a retrospective commencement and a compilation has been lodged, the Counsel's duty in s 15T(2) to register what is lodged stands (JUST TRUE); where none has been lodged there is nothing to register (JUST FALSE). Assumed, not ruled. | The duty to register falls away whether or not one was lodged (JUST FALSE). | lga-compilations: `s 15T(2): ...` |
 | F36 | Section 13(1): no enabling power is conferred | s 13(1) (257-260), s 13(3) (262-265) | "If enabling legislation confers on a person the power to make a legislative instrument or notifiable instrument, then, unless the contrary intention appears: (a) the Acts Interpretation Act 1901 applies ...". | Where no power is conferred, s 13(1)(a), (b) and (c) answer NOTHING: the section is about an instrument made under a conferred power and says nothing of one made without. Assumed, not ruled. | JUST FALSE under the ruling on "if" (as s 13(3), which opens "If enabling legislation confers", answers). | lga-instruments: `s 13(1)(a)`, `(b)`, `(c)` |
+| F37 | Section 13(2): an instrument within the power | s 13(2) (261) | "If the making of a legislative instrument or notifiable instrument would, apart from this subsection, be construed as being in excess of the power to make the instrument, it is to be taken to be a valid instrument to the extent to which it is not in excess of that power." | The function asks whether subsection (2) deems the instrument valid to that extent, and answers JUST FALSE where its condition is not met (the ruling of 2026-11-04, recorded under F09, for a deeming introduced by "if"): that is, subsection (2) does not deem it so; it does not say the instrument is invalid. Assumed, not ruled. | NOTHING for an instrument within the power: subsection (2) says nothing of it. | lga-instruments: `s 13(2): ...` |
 
 The sites of F09, generated from the layer-1 modules (a rule with a duty or a bar and an unmet case that answers NOTHING):
 
@@ -1064,7 +1065,7 @@ The table above is the older run of 1.6.110, and its totals are not those of thi
 ## What needs doing before the encoding is worth relying on
 
 - A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone.
-- The forks above are the places where the text can be read two ways; each needs a ruling, and the 27 numbered forks (F01 to F21 and F31 to F36) and the site lists under F09, F19 and F20 are the whole of those the encoder recorded.
+- The forks above are the places where the text can be read two ways; each needs a ruling, and the 28 numbered forks (F01 to F21 and F31 to F37) and the site lists under F09, F19 and F20 are the whole of those the encoder recorded.
   Readers on 27 December 2026 found six readings that are not yet in the register: section 15A(5), "subject to this Act and the rules"; section 12(4), no contrary provision; section 14(1)(b), other writing as in force at a fixed time after commencement; section 14(1) and (2), where the contrary intention may appear; sections 15R(3) and 15T(2)(a), a last day that falls on a weekend (the Acts Interpretation Act 1901 is not among the sources); and `s 15R(4): section 15R applies`, NOTHING where the rules do not exempt the instrument.
 - The rules, the regulations and other Acts the text hands things to are not among the sources: the formats and indications the rules prescribe, the information the regulations prescribe, the section 61A rules, the Acts Interpretation Act 1901 and the Parliamentary Counsel Act 1970 are plain inputs, never looked up.
 - The sitting-day calendars are inputs; nothing here knows when the Houses sit. The seat asks for the position of a day in the calendar, which the officer must count correctly.
