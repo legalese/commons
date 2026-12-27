@@ -20,7 +20,7 @@ Every layer-1 rule carries an `@ref` with a `src:` locator (lines of that file) 
 The seat is an officer of a department or agency who makes or lodges a legislative instrument or a notifiable instrument.
 The questions are about commencement, registration and tabling, disallowance, repeal and sunsetting, and what the Federal Register of Legislation must contain.
 Seat layer: `lga-seat.l4` (47 questions, each with `@export` and `@desc`, grouped under `§` headings) and `lga-cases-seat.l4` (176 cases).
-The seat layer calls the layer-1 rules and restates none; where a question combines two rules (s 14(1) with s 14(2), s 54(1) with s 54(2), s 4 with ss 44(1) and (2), s 46(1) with s 46(2)), the seat only chooses between their answers or feeds one into the other.
+The seat layer calls the layer-1 rules and restates none; where a question combines two rules (s 14(1) with s 14(2), s 54(1) with s 54(2), s 4 with ss 44(1) and (2), s 46(1) with s 46(2), ss 50(1) and (2) with s 50(3), s 48C(1) with s 48C(2), s 48D(1) with s 48D(2)), the seat only chooses between their answers or feeds one into the other.
 Where a question needs a calendar of sitting days, which is not a plain input, it asks for the position of a day in the House's calendar (first sitting day counted as 1) or for a date the officer can read off the calendar.
 
 ## Layer 1: the modules
@@ -145,9 +145,9 @@ A row whose words only point to another definition ("see section 15J") is `encod
 
 | disposition | rows |
 |---|---|
-| encoded | 342 |
-| fork | 157 |
-| inert | 133 |
+| encoded | 340 |
+| fork | 160 |
+| inert | 132 |
 | repealed or blank in this text | 0 |
 | out of scope | 4 |
 | total rows | 636 |
