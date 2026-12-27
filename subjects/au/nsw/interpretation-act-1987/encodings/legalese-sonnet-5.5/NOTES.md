@@ -1,7 +1,21 @@
 # Interpretation Act 1987 (New South Wales): L4 encoding, notes
 
-**Unread:** no one other than its author is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
-An independent read on 27 December 2026 of a sister encoding made the same way, the Legislation Act 2003 (Cth) in `subjects/au/legislation-act-2003`, found 27 faults in which a published question answered wrongly, or did not answer, on some input; its `NOTES.md` lists the sections.
+**Do not rely on this encoding yet.**
+An independent read on 27 December 2026 reported 101 faults in this encoding, and a second round of checks confirmed 75 of them as faults in its rules or its published questions.
+A fault that more than one reader reported is counted once for each of them.
+In 22 of the 75, a published question (a function marked `@export`) answers wrongly, or does not answer, on some input.
+They involve sections 5, 23, 24, 29, 30C, 36, 37, 39, 40, 41, 76 and 80, clause 1 of Schedule 3 and the Dictionary (Schedule 4).
+The other 53 confirmed faults were not found to make a published question answer wrongly.
+The checks also confirmed 24 smaller mistakes, most of them in this encoding's notes, comments and tables, found one reported fault not to be a fault and left one arguable.
+Five AI agents, none of them the author, each read one part of the Act, its sections, Schedules and Dictionary, and then the encoding's rules for it, and eight others checked the reported faults, running them on inputs of their own where there was something to run.
+Sentences below that say what the Act provides, or that a provision is encoded, were not all found to be true; this file has not been corrected for the read.
+Five published questions refuse to answer, on every input or on the commonest inputs where their answer was found to be wrong, until the faults are mended; the refusal reads "this question is being corrected; see NOTES.md".
+On other inputs these questions, and the ones that do not refuse, can still answer wrongly, and some statements marked "Asserted." now have a refusal as their only test.
+They are the questions on section 36(3) (an extension after the period has run out), section 23 (the day an Act commences), section 29 (repealed provisions still in force), section 41(1) (whether a statutory rule can still be disallowed) and section 80(1) (substantial compliance with a form).
+A refusal is not a mend: at 27 December 2026 none of these faults had been mended in this folder.
+Until they are mended and a second independent reader has read the mended rules, treat every answer from this encoding as a draft that may be wrong.
+
+**Unread:** no one other than its author, and the AI agents of the independent read described above, is recorded as having read this encoding against the Act: one Sonnet 5.5 agent wrote it working alone, and these files name no other reader.
 
 - **Status:** draft.
   No domain expert has read this encoding against the text.
@@ -10,7 +24,7 @@ An independent read on 27 December 2026 of a sister encoding made the same way, 
 - **Text encoded:** `act-1987-015.txt`, the Open Australian Legal Corpus rendering of Interpretation Act 1987 No 15 (NSW), version dated 2024-11-21.
 - **Version difference:** the register's current version (1 July 2026) differs from the deposited version at the dictionary entries this encoding uses at src:980 ("committal proceedings") and src:1038 ("Magistrate"), and adds four definitions this encoding does not have; see the "Comparison with the register's current version" paragraph of `subjects/au/nsw/interpretation-act-1987/SOURCE-LICENSE.md`.
   It is an unofficial plain-text rendering (see "The text is an unofficial rendering" below).
-- **Method:** a single Sonnet 5.5 agent working alone from the brief; no other agent read or tested the work.
+- **Method:** a single Sonnet 5.5 agent working alone from the brief; no other agent read or tested the work before the independent read of 27 December 2026 described at the top.
 - **Where the files are:** every `.l4` file sits in this folder; layer 1 is the `nsw-*.l4` modules and their tests, layer 2 is `nsw-seat.l4` and `nsw-cases-seat.l4`.
 
 ## Seat
@@ -1277,14 +1291,16 @@ Met while writing, with the form that works:
 - **`IMPORT` finds only modules in the importing file's own folder**, so all `.l4` files sit in one folder, and a module name with a hyphen is written in backticks.
 - **`Date d m y` rolls an impossible date forward** (`Date 29 2 2023` is 1 March 2023), so section 37 tests for a 29 February birthday in a year that is not a leap year itself and returns `NOTHING`; no rule builds a date that does not exist.
 
-Used as the brief directs, not tried against the binary here: no `REFUSE`, `#ASSERT REFUSED` or `BECAUSE`; every `NOT` parenthesised; every `#ASSERT` on one line.
+Used as the brief directs, not tried against the binary here: every `NOT` parenthesised; every `#ASSERT` on one line.
+Since 27 December 2026 five published questions use `REFUSE`, and `nsw-cases-seat.l4` has `#ASSERT REFUSED` lines for them (see the notice at the top).
+That needs main build 109 or later: build 1.6.98 cannot read this folder (the sentences below that name builds 1.6.98 and 1.6.110 describe how the encoding was written and checked before 27 December 2026), and the whole check of 27 December 2026 was run with main build 1.7.123, target `l4-ide-build-123`.
 
 ## What `check.sh` prints
 
 Run from this folder with the stable build as `L4` and the main build as `L4_MAIN`:
 
 ```
-L4=<stable build 1.6.98> L4_MAIN=<main build 1.6.110> ./check.sh
+L4=<stable build 1.6.98> L4_MAIN=<main build 1.6.110> ./check.sh   (as run before 27 December 2026; the row now needs main build 109 or later)
 ```
 
 The output, unedited:
