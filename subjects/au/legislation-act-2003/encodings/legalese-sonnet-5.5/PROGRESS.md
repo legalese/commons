@@ -16,7 +16,7 @@ The scripts that build the generated parts are kept outside the deposit; this fi
 - `lga-repeal.l4` (ss 48A to 48E): 56 assertions.
 - `lga-sunset.l4` (ss 50 to 54): 82 assertions.
 - `lga-seat.l4` (47 questions, each with `@export`, each input with `@desc`) and `lga-cases-seat.l4` (191 cases).
-- `lga-tests-mend-A.l4` (ss 12 to 15U, 119 assertions), `lga-tests-mend-B.l4` (ss 15V to 48B, 106), `lga-tests-mend-C.l4` (ss 48C to 54, 48) and `lga-tests-mend-D.l4` (the second and third passes: ss 14, 15H, 42, 47, 48, 48A, 50 and 53, 65): the tests of the mend of 27 December 2026; each expected value is the Act's, worked out from its words and not read off the code, but some assertions were added after the rule they test was changed.
+- `lga-tests-mend-A.l4` (ss 12 to 15U, 119 assertions), `lga-tests-mend-B.l4` (ss 15V to 48B, 106), `lga-tests-mend-C.l4` (ss 48C to 54, 48) and `lga-tests-mend-D.l4` (the second and third passes: ss 14, 15H, 42, 47, 48, 48A, 50 and 53, 65): the tests of the mend of 27 December 2026; each expected value is the Act's, worked out from its words and not read off the code, except the 19 assertions that expect a refusal (`#ASSERT REFUSED`) and some assertions that were added after the rule they test was changed.
 - `NOTES.md`, `encoding.json`, `SOURCE-LICENSE.md`.
 
 ## In progress
