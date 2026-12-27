@@ -1,5 +1,10 @@
 # NOTES -- P1 of Regulation (EU) 2016/679 (GDPR), and the keel as P1 wrote it
 
+**Do not rely on Part P5 (Articles 44 to 50) as it stands.**
+Three reads of it by AI agents who had not worked on it found faults in a rule or a question that a further AI agent confirmed: 9, 6 and 6 of them; those of the third read are not mended.
+Three of its published questions refuse to answer on some inputs, because their answers there were wrong.
+`notes/P5-NOTES.md` opens with what is not covered.
+
 Written by P1 (Sonnet 5.5).
 Every claim below was checked against the files in this folder the day P1 stopped; `check.sh`'s output is under "What check.sh prints".
 The rulings used are the Guide's (section 5, rulings of 2026-11-04, 2026-11-05 and 2026-11-12, the last "not confirmed by the maintainer") and the rule of 2026-10-29 (assumed, not ruled by a lawyer).
@@ -18,6 +23,7 @@ This file, as far as the sections below go, is P1's own notes and describes P1 a
 | P2 | Articles 12 to 23 (Chapter III, the rights of the data subject) | `notes/P2-NOTES.md` | `PLAN-P2.md` |
 | P3 | Articles 25 to 34 | `notes/P3-NOTES.md` | `PLAN-P3.md` |
 | P4 | Articles 35 to 43 | `notes/P4-NOTES.md` | `PLAN-P4.md` |
+| P5 | Articles 44 to 50 | `notes/P5-NOTES.md` | `PLAN-P5.md` |
 | P6 | Articles 51 to 59 (Chapter VI, independent supervisory authorities) | `notes/P6-NOTES.md` | `PLAN-P6.md` |
 | P7 | Articles 60 to 67 | `notes/P7-NOTES.md` | `PLAN-P7.md` |
 | P8 | Articles 68 to 76 (the Board) | `notes/P8-NOTES.md` | `PLAN-P8.md` |
@@ -28,8 +34,9 @@ Where parts meet, an answer of another part is a plain input with the name its p
 `check.sh` runs each module on its own, so it does not measure a clash between names of different parts: no module imports a `P1-` module together with a K2 or P2 one, and the two `tests-independent-2*.l4` modules import K2 and P2 modules together and read without a clash.
 The notes and plans of the parts were written in the build environment: where they say "the brief" (the part's build instruction), "the Guide" or "the lead", or cite `inputs/`, `lead/` or `DEPOSIT/`, those are build-time files that are not in this folder; the source text is `../../registers/source-bundle/eu-gdpr-2016-679-consolidated-20160504.txt`.
 
-**check.sh over the whole folder, both builds** (the unstable prerelease of 2026-12-18, main 1.7.119 and an unmerged build of the next unstable, read by the merge on 2026-12-22): 275 modules, 10714 assertions satisfied, 49 failed, 0 refused, 0 other errors, the same on both builds.
-The 49 failed are expected: `tests-independent-2-open.l4` (4); `tests-independent-open.l4` (4); `tests-independent-p3-open.l4` (2); `tests-independent-p4-open.l4` (4); `tests-independent-p6-open.l4` (3); `tests-independent-p7-open.l4` (16); `tests-independent-p8-open.l4` (7); `tests-independent-p9-open.l4` (9).
+**check.sh over the whole folder** with the stable main build 1.7.124 alone, on 27 December 2026, after part P5 was added: 299 modules, 11844 assertions satisfied, 59 failed, 0 refused, 0 other errors.
+Before P5 the folder (275 modules, 10714 satisfied, 49 failed) was read with the unstable prerelease of 2026-12-18, main 1.7.119 and an unmerged build of the next unstable by the merge on 2026-12-22, and all three read every module the same.
+The 59 failed are expected: `tests-independent-2-open.l4` (4); `tests-independent-open.l4` (4); `tests-independent-p3-open.l4` (2); `tests-independent-p4-open.l4` (4); `tests-independent-p5-open.l4` (10); `tests-independent-p6-open.l4` (3); `tests-independent-p7-open.l4` (16); `tests-independent-p8-open.l4` (7); `tests-independent-p9-open.l4` (9).
 
 <!-- PARTS:END -->
 
