@@ -21,6 +21,7 @@ The seat is an officer of a department or agency who makes or lodges a legislati
 The questions are about commencement, registration and tabling, disallowance, repeal and sunsetting, and what the Federal Register of Legislation must contain.
 Seat layer: `lga-seat.l4` (47 questions, each with `@export` and `@desc`, grouped under `§` headings) and `lga-cases-seat.l4` (176 cases).
 The seat layer calls the layer-1 rules and restates none; where a question combines two rules (s 14(1) with s 14(2), s 54(1) with s 54(2), s 4 with ss 44(1) and (2), s 46(1) with s 46(2)), the seat only chooses between their answers or feeds one into the other.
+Of the effects in section 15DA(3) only paragraph (c) reaches a seat question (the one on section 46); paragraphs (a), (b), (d), (e) and (f) are layer-1 rules that a test calls and no seat question does, and paragraph (d) is stated and used by no other rule.
 Where a question needs a calendar of sitting days, which is not a plain input, it asks for the position of a day in the House's calendar (first sitting day counted as 1) or for a date the officer can read off the calendar.
 
 ## Layer 1: the modules
@@ -323,7 +324,7 @@ Rows by kind: 33 definition, 1 front matter, 94 heading, 3 out of scope, 297 par
 | s 15D heading: Federal Register of Legislation—rectification of Reg... | 324 | inert | not operative |  |
 | s 15D(1) (opening words) | 325 | fork | register: s 15D(1) | F09 |
 | s 15D(1)(a) | 326 | fork | register: s 15D(1) | F09 |
-| s 15D(1)(b) | 327-333 | fork | register: s 15D(1) | F09 |
+| s 15D(1)(b) and the Note to s 15D(1) | 327-333 | fork | register: s 15D(1) | F09 |
 | s 15D(2) | 334 | fork | register: s 15D(2) | F09 |
 | s 15D(3) (opening words) | 335 | fork | register: s 15D(3) | F09 |
 | s 15D(3)(a) | 336 | fork | register: s 15D(3) | F09 |
@@ -1060,7 +1061,8 @@ TOTAL (25 modules)                             0      1786       0        0     
 ## What needs doing before the encoding is worth relying on
 
 - A domain expert has to read every rule against the authorised text: this encoding was written from a converter's plain-text rendering, by one agent working alone.
-- The forks above are the places where the text can be read two ways; each needs a ruling, and the 27 numbered forks (F01 to F21 and F31 to F36) and the site lists under F09, F19 and F20 are the whole of them.
+- The forks above are the places where the text can be read two ways; each needs a ruling, and the 27 numbered forks (F01 to F21 and F31 to F36) and the site lists under F09, F19 and F20 are the whole of those the encoder recorded.
+  Readers on 27 December 2026 found six readings that are not yet in the register: section 15A(5), "subject to this Act and the rules"; section 12(4), no contrary provision; section 14(1)(b), other writing as in force at a fixed time after commencement; section 14(1) and (2), where the contrary intention may appear; sections 15R(3) and 15T(2)(a), a last day that falls on a weekend (the Acts Interpretation Act 1901 is not among the sources); and `s 15R(4): section 15R applies`, NOTHING where the rules do not exempt the instrument.
 - The rules, the regulations and other Acts the text hands things to are not among the sources: the formats and indications the rules prescribe, the information the regulations prescribe, the section 61A rules, the Acts Interpretation Act 1901 and the Parliamentary Counsel Act 1970 are plain inputs, never looked up.
 - The sitting-day calendars are inputs; nothing here knows when the Houses sit. The seat asks for the position of a day in the calendar, which the officer must count correctly.
 - The open-textured words ("as soon as practicable", "considers", "appropriate", "reasonably practicable", "spent or no longer required") are plain inputs and are not decided.
