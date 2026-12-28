@@ -10,6 +10,7 @@
 #   records    encoding.json and subject.json fit the schemas in schemas/; `modules` and `cases` list exactly the .l4 files
 #              in the folder; no .l4 file has the name of a library that ships with l4
 #   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
+#   duties     how many duty rules take no input and test nothing (bare-duties.py): printed as notes, and never a failure
 #   l4         every .l4 file runs with the main release this repository pins (.github/check-encoding/pinned-builds; without that
 #              file, the newest main release), or with the unstable build when encoding.json says the target is `unstable`:
 #              no error, as many warnings as `expected_warnings` in encoding.json says (none, for a file
@@ -471,6 +472,17 @@ check_quotes() {
   done < <(quotes "$@")
 }
 
+# The duty check: how many duty rules take no input and test nothing, and how many of those have a function beside them that no
+# duty calls. It prints notes and never fails a folder. It needs python3 and an l4 whose `ast` prints the parse; CHECK_DUTIES=none
+# skips it.
+check_duties() {
+  [ "${CHECK_DUTIES:-}" != none ] || return 0
+  [ -f "$HERE/bare-duties.py" ] || return 0
+  command -v python3 >/dev/null 2>&1 || { note "the duty check was not made: python3 is not installed"; return 0; }
+  local line
+  python3 "$HERE/bare-duties.py" --l4 "$L4" --quiet "$PWD" 2>&1 | while IFS= read -r line; do note "$line"; done
+}
+
 main() {
   local folder="${1:-.}"
   cd "$folder" 2>/dev/null || stop "there is no folder $folder"
@@ -509,6 +521,7 @@ main() {
   check_quotes
   check_release "$target"
   [ -n "$NO_RUN" ] || run_all "$L4" "$TMP"
+  [ -n "$NO_RUN" ] || check_duties
   [ -n "$NO_RUN" ] || [ "$target" != unstable ] || main_reads_alike
 
   if [ "$failures" -eq 0 ]; then echo "PASSED"; else echo "FAILED: $failures to fix"; exit 1; fi
