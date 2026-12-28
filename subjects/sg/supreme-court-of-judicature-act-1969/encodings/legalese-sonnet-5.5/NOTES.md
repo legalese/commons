@@ -66,6 +66,37 @@ The notes of `scja1` and `scja2` (`notes/<agent>-NOTES.md`) have no "Seat" headi
 
 No unstable-dialect encoding of this instrument is held in this folder.
 
+## Duties that arise only if their condition holds, and duties that stand without one
+
+Eight rules that said "must not" with no condition now take the inputs of the function that already held the text's condition, and call it: `IF <that function> <inputs> EQUALS JUST FALSE (or JUST TRUE) THEN <the prohibition> ELSE FULFILLED`.
+They are ss 32(2), 36(2), 37(4), 54(2), 55(4), 60E(2), 60G(15) and 60I(1).
+The condition is written once, in the function.
+Where it does not hold the rule answers `FULFILLED`: nothing is owed.
+Before the join each of them was owed in every case, whatever the facts.
+Every `NOTHING` arm of the eight functions is marked "limited by its own wording" (the text does not reach that case), none is "silent" or "points outside the text", and no input of theirs is a `MAYBE`, so `ELSE FULFILLED` does not hide a "cannot tell".
+Each rule's old `#TRACE` now passes the inputs that make the condition hold (same result as before); a second `#TRACE` passes inputs for which it does not hold and gives `FULFILLED`.
+An independent reader who saw the statute and the nine rules first mended (the eight, and s 44) was asked for a case where the duty fails to arise although the text imposes it.
+Found one, in s 44, which is therefore not joined (below).
+Wording points the reader raised and that stay as they are: for s 60I(1) the permission input did not say what the permission is for, and now ends "to make the subsequent application"; for s 32(2) the forbidden act is named "hear or decide the appeal" although the duty also arises for a related matter; for s 60G(15) the input says "the most recent finding" where the text says "any such finding" (this can only keep the bar in place, never lift it).
+
+Twelve duty rules still take no input and test nothing (a rule whose body is a regulative rule, with no `GIVEN` and no `IF`, `BRANCH`, `CONSIDER` or `WHERE`, read from the parse that `l4 ast` prints).
+By kind, and not to be forced into the join:
+
+- **A clock, not a condition (4).**
+  The condition is a date from which a time runs, or an event the duty must come before.
+  s 38(2) and s 56(2) ("Before summarily dismissing"): the function beside each is the verdict that the requirements were met, not the trigger; the rule needs the date of the dismissal as an input.
+  s 41(8) and (10) and s 59(8) and (10) (the request within 7 days): the function beside each computes whether the request is in time from dates; the rule needs its deadline taken from it.
+- **Partial (3).**
+  s 44: the function's first input ("it is asked to reverse or substantially vary the decision ... on account of an error") is the forbidden act and not a condition of the duty; joining it as it stands would make the duty fail to arise when the court acts on its own motion (the independent reader's case).
+  s 60G(1) and s 69(1): the first arm of the function beside each mixes "does the duty bind this person" with "was it done", so no function holds the condition alone.
+- **Readers differ (3).**
+  s 50(2), s 60B and s 64(1)(c): one of two blind readers found no condition of the text missing from the rule (the words that look like a condition describe the act).
+  s 60B has the same function as s 44 beside it, with the same first input.
+- **No function holds the condition (1).**
+  s 64(1)(a) and (b): the text puts the duty on process "given to him or her" by the Court; nothing beside the rule says so.
+- **Scope, not a trigger (1).**
+  s 66(2): what the text leaves out is which orders are meant (investing money and keeping accounts are missing, "payment, delivery or depositing" widened); a condition does not mend that.
+
 ## What check.sh prints
 
 One assertion was added to `scja3-tests-s75-s79.l4` on 2026-12-17 (s 76, consent of the parties), after the run described next, so that file now has 91 and the folder 3594.
