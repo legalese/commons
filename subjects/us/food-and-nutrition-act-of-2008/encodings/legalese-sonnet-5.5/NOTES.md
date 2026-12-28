@@ -194,18 +194,24 @@ By kind, and not to be forced into the join:
 - **A clock, not a condition (24).**
   The only thing the text puts on the duty is a time that runs from an event, or an event that the duty must come before; the function beside it answers a date or whether the act was in time, which cannot be the trigger.
   ss 2015(c)(2)(A), 2016(h)(12)(B)(ii)(II), 2018(h)(3) and (i)(1)(D), 2025(c)(8)(D) and (G)(ii), 2025(k)(2), (k)(4)(A), (k)(4)(B)(i) and (iv), (k)(4)(C)(i) and (iii), 2028(b)(2)(A) and (B), 2026(b)(1)(D)(i), (b)(2)(F), (k)(4)(B), (k)(5)(B), (m)(4), (n)(3), (n)(7)(A) and (n)(9), 2035(e)(2) and (e)(3)(A).
-- **Partial (19).**
+- **Partial (20).**
   The function beside the duty mixes the condition with whether the duty was kept, or one of its inputs is the act itself, or it describes one person or one State where the duty is owed to a class, or only part of the text's condition is held by any function.
-  ss 2015(b)(2), 2026(b)(1)(D)(iii), (d)(2)(D)(ii), (d)(4), (l)(2), (n)(4)(B)(i) and (ii), (n)(5), 2031(b)(6)(D), (b)(10)(A), (b)(10)(C) (two rules) and (b)(13), 2036(a)(3)(A) and (B), 2036a(b), (c)(2)(A), (c)(4) and (d)(2)(B)(i).
+  ss 2015(b)(2), 2026(b)(1)(D)(iii), (d)(2)(B), (d)(2)(D)(ii), (d)(4), (l)(2), (n)(4)(B)(i) and (ii), (n)(5), 2031(b)(6)(D), (b)(10)(A), (b)(10)(C) (two rules) and (b)(13), 2036(a)(3)(A) and (B), 2036a(b), (c)(2)(A), (c)(4) and (d)(2)(B)(i).
 - **No condition (23).**
   The text imposes the duty outright; words after "shall" say what is to be done or how.
   ss 2026(a)(1), (b)(1)(A), (b)(2)(A), (c) (two rules), (e), (g), (h), (i), (j), (k)(1), (k)(2)(A), (k)(4)(A)(ii), (k)(4)(C), (m)(1), 2031(d)(2) and (i)(1), 2034(g)(2)(A) and (B), 2035(e)(1)(A) and (C), 2036a(c)(6) and (c)(9).
-- **No function holds the condition (7).**
+- **No function holds the condition (6).**
   The text puts a condition on the duty, and no function of the module states it.
-  ss 2026(a)(2), (d)(2)(B) and (m)(3), 2034(g)(1), 2035(e)(1)(B), 2036a(c)(3)(B) and (c)(8).
+  ss 2026(a)(2) and (m)(3), 2034(g)(1), 2035(e)(1)(B), 2036a(c)(3)(B) and (c)(8).
 - **Scope, not a trigger (3).**
   The words after the verb say whom or what the duty covers, and a condition does not mend that.
   ss 2026(k)(4)(A)(i)(I) and (l)(1), 2036a(c)(7).
+
+Day 0 of the 24 clock duties: 13 said in a comment what day 0 of a trace stands for, and 11 now carry one added line, `-- Day 0 of a trace: ...`, as the first line of the rule.
+One of them reads "not named in the text", because the text names no event.
+No input, test or code line was added, and a program checked that the only lines changed are those comment lines.
+The 26 duties of kind partial and no function are in a table for a rule author, `DUTIES-FOR-A-RULE-AUTHOR.md`: for each, the section, the words of the condition copied from the deposit, what the encoding does now, and what is missing.
+An independent reader checked each of the 26 rows against the text and the module: 3 rows were wrong in one respect (the kind, words quoted that were not a condition of the duty, or a function the row described wrongly), and were corrected; the corrected rows were not read a second time.
 
 What the pass found in the rules and left as it was (each by the agent that read the module, none by the reader):
 - s 2025(c)(8)(D), (E), (F) and (G) (the appeal chain, one rule): the text conditions three of its five duties ("A State agency desiring to appeal", "to the extent such evidence exists", "after an evidentiary hearing") and the rule states none of the conditions; no function holds "desiring to appeal".
