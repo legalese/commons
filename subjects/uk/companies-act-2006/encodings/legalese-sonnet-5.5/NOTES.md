@@ -77,6 +77,54 @@ From the keel's notes:
 
 The individual who is, or is about to become, a director, a company secretary or a member (shareholder) of a company registered under the Act, or who deals with one, asking on facts they can state what the Act requires or lets them do, what rights they have against the company or its directors, what they must disclose, file, approve or vote on and by when, and what follows if it is not done. (Assumed, not ruled: the Act is addressed to companies, so the individual is whoever stands in a company's management or ownership.) Officials and courts appear only as parties the text names (`Party` in the core), never as a seat. This module set has no seat layer: the seat layers belong to the part agents' modules and to the lead's merge; the keel's definitions are ordinary functions over plain facts that a seat layer can call.
 
+## Duties that arise only if their condition holds, and duties that stand without one
+
+A rule that imposes a duty, ban or permission and takes no input says "must" in every case, whatever the facts.
+Of the 439 duty rules of this folder (a rule whose body is a regulative rule, read from the parse that `l4 ast` prints), 208 took no input and tested nothing, and 149 of those had a function of the same lines beside them that no duty called.
+93 of the 208 were joined to the function that holds the text's condition: the rule takes that function's inputs and calls it, `IF <that function> <inputs> EQUALS JUST TRUE THEN <the duty> ELSE FULFILLED`, or, where a `NOTHING` of the function means that a fact is missing, `CONSIDER` the function and refuse on `NOTHING`.
+Where the condition does not hold the rule answers `FULFILLED`: nothing is owed.
+Each joined rule's old `#TRACE` passes the inputs that make the condition hold (the same standing as before), and a second `#TRACE` passes inputs for which it does not hold.
+
+**Every joined duty was read, twice for a sample, and the numbers are these.**
+- Joined by the module agents: 93.
+- Read, each in turn against the statute's words, by an independent reader who was asked for a case where the duty fails to arise although the text imposes it, and for a case where it arises although the text does not impose it: 93 of 93.
+- Found wrong by that reader: 12 (12.9%), of which 9 fail to arise and 3 only over-reach.
+- Put back (bare again, as they were): the 9 that fail to arise.
+  s 153(2) (an input "each person who is a member states" lifts the duty when members give different statements), s 173(1) and s 175(1) (a duty owed continuously, read as one act), s 231(2) (an input "a director" leaves out a shadow director, whom the text treats as one), s 669(1) (an input "shares" leaves out an interest in shares), s 726(2) (a `NOTHING` read as "nothing owed"), s 859K(3)(a) (the duty falls on the person who appointed the receiver, where the text names the receiver or manager), s 860(1) and s 878(1) (a charge that nobody has classified is read as "nothing owed", where the sibling rules of the same sections refuse).
+- Joined and left: 84 of 208 (40%), of which 28 use a `REFUSE` arm.
+- Over-reaching, left joined (the rule imposes the duty in a case the text does not; it did so before it was joined): s 520(5), s 169(3) and sch 1B para 11.
+- Unsure, left joined: s 523(3) (the inputs named "s 485 ..." and "s 437 ..." are headings, and what they mean is settled only by the module's plan, which the reader did not see), s 809(2) and s 810(1) (the helper is in another module that the reader did not see), s 238(2) (whether a fee is prescribed).
+  The reader was unsure of s 520(2) too, and the helper it turns on answers `JUST FALSE`, so the duty arises.
+- Second reading: 25 of the 84 were drawn by seed (20261228) and read by a second independent reader who was not told that they had been read: 0 wrong, 24 right, 1 unsure (s 810(1), the helper not in view).
+
+Day 0 of the 30 clock duties: 5 said in a comment what day 0 of a trace stands for, and 25 now carry one added line, `-- Day 0 of a trace: ...`, as the first line of the rule.
+0 of them reads "not named in the text", because the text names no event.
+No input, test or code line was added, and a program checked that the only lines changed are those comment lines.
+The 67 duties of kind partial and no function are in a table for a rule author, `DUTIES-FOR-A-RULE-AUTHOR.md`: for each, the section, the words of the condition copied from the deposit, what the encoding does now, and what is missing.
+An independent reader checked each of the 67 rows against the text and the module: 10 rows were wrong in one respect (words quoted that are not a condition of the duty, a function the row had missed, or the kind), and were corrected; the corrected rows were not read a second time.
+
+124 rules still take no input and test nothing.
+By kind, and not to be forced into the join:
+
+- **A clock, not a condition (30).**
+  The only thing the text puts on the duty is a time that runs from an event, or an event that the duty must come before; the function beside it, where there is one, answers a date or whether the act was in time, which cannot be the trigger.
+  s 26(1), s 486A(4), s 490A(4), s 528(4)(a), s 707(1), s 719(2), s 720B(1), s 720B(5), s 722(1), s 722(2), s 722(3), s 723(1), s 728(1), s 72(1), s 98(2), s 900(6), s 901J(6), s 981(6), s 1155(1), s 1248(5)(a), s 1248(7)(a), s 1253B(2), sch 5 para 14(1), s 135(3), s 113J(2), sch 10 para 3(3), sch 10 para 3(5), sch 10 para 3(11), sch 10 para 13(12), sch 13 para 8(1).
+- **Partial (60).**
+  The function beside the duty mixes the condition with whether the duty was kept, or one of its inputs is the act itself, or it describes one person where the duty is owed to a class, or only part of the text's condition is held by any function; the nine put back are here.
+  s 32(1), s 36(1), s 45(4), s 500(3), s 514(4), s 518(5), s 658(1), s 669(1), s 678(1), s 678(3), s 679(1), s 679(3), s 721(4), s 726(2), s 727(4), s 730(1), s 745(1), s 782(2), s 859K(3)(a), s 860(1), s 878(1), s 63(1), s 1080(3), s 1083(1), s 1085(1), s 1087C(1), s 1067A(1), s 1070(3), s 1098E(1), s 1113(3), s 1093(3), s 1195(2), s 1202(2), s 1281, sch 2, s 120(1), s 153(2), sch 10 para 20ZA, sch 12 para 4, sch 13 para 10(3), s 173(1), s 175(1), s 167G(1), s 167I(5), s 169(1), s 229(2), s 231(2), s 279I(1),, s 293(3), s 341(1B), s 360BA(3), s 366(1), s 371(1), s 371(2), s 373(1), s 393(1), s 431(3), s 432(3), s 27(2), s 519(4)(c).
+- **No condition (13).**
+  The text imposes the duty outright; words after "must" say what is to be done or how.
+  fixture: duty to declare, s 980(6)(b), s 8(2), s 49(6), s 665(2), s 714(1), s 1080(1), sch 5 para 13(1), s 171, s 172(1), s 174(1), s 248(1), s 414(1).
+- **No function holds the condition (7).**
+  The text puts a condition on the duty, and no function of the module states it.
+  s 733(1), s 1081(1), sch 1B para 1(6), sch 5 para 12(1), sch 10 para 2(4), sch 13 para 9(3), sch 13 para 10(1).
+- **Scope, not a trigger (14).**
+  The words after the verb say whom or what the duty covers, and a condition does not mend that.
+  s 30(1), s 696(2), s 720B(3), s 808(1), s 849, s 871(1), s 1077(1), s 1081A(1), s 1087(1), s 1087A(1), s 1065, s 113(1), s 386(1), s 412(5).
+
+`bare-duties.py` (the skill's `encoding-a-subject`, step 7) lists these rules: on the folder as it was, `439 duty rules, 208 with no input and no test, 149 of those with a companion beside them that no duty calls`; on the folder as it is, `439 duty rules, 124 with no input and no test, 83 of those with a companion beside them that no duty calls`.
+The program does not read two modules of the folder (`coa-seat.l4`, `coa-cases-seat.l4`), and it does not see a duty that another rule reaches through its `HENCE`.
+
 ## What check.sh prints
 
 Run as `L4=<stable 1.6.110> L4_MAIN=<main 1.6.109> ./check.sh` on the merged folder, exit 0:
