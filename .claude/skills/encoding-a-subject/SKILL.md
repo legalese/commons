@@ -148,6 +148,7 @@ For each file it prints the errors, the warnings, and the assertions satisfied, 
 On your machine it judges the whole folder.
 CI (`check-encoding`) judges the change: when a folder fails, it runs `check.sh` again on the folder as it was before your pull request, with the same builds, and goes red only for a warning or an error that your change adds, or another failure line the earlier run did not print.
 What was failing already is printed in the log and is not counted, so a pull request is not stopped by a fault in the history of a folder it touches.
+One fault is never history: when your pull request changes a `.l4` file of the row, a `target` that names another main build than the pinned one fails (`unstable` does not), and the log gives the line to write, because the row has just been checked with that build.
 A new folder is judged as `check.sh` judges it, in full.
 
 - **Report the numbers it prints, never "it's green".** `l4 run` on its own exits 0 when an assertion refuses to answer.

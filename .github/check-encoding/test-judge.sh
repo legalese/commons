@@ -249,6 +249,56 @@ JF="$NEWROW" verdict "(25c) a fault of the subject that the old row did not have
 scenario "$WORK/b26.txt" 1 "$WORK/h.txt" 1
 verdict "(26) a warning that comes into view when another is mended is not new, when the base printed only some" 0 '^JUDGED: nothing added'
 
+# 27/28. a stale target: history when the change leaves the row's .l4 files alone, a fault to fix when it touches one
+STALE="  FAIL  encoding.json: target is l4-ide-build-9, and this check is with l4-ide-build-124"
+{ echo "$STALE"; table "a.l4 0 0"; echo "FAILED: 1 to fix"; } > "$WORK/stale.txt"
+scenario "$WORK/stale.txt" 1 "$WORK/stale.txt" 1
+verdict "(27) a stale target is not counted when the change touches no .l4 file of the row" 0 'already failing there' '^JUDGED: nothing added'
+put "$WORK/stale.txt" 1; echo "version one" > "$REPO/$FOLDER/z.l4"; commit "base, with z.l4"
+echo "version two" > "$REPO/$FOLDER/z.l4"; commit "z.l4 changed"
+verdict "(28) a stale target fails when the change touches a .l4 file of the row, and the message gives the line to write" 1 'added by this change \(1\)' 'write: "target": "l4-ide-build-124"' '^JUDGED: 1 to fix'
+git -C "$REPO" rm -q "$FOLDER/z.l4"; commit "z.l4 deleted"
+verdict "(28b) deleting a .l4 file of the row counts as touching it" 1 'write: "target": "l4-ide-build-124"'
+echo "notes" > "$REPO/$FOLDER/NOTES.md"; commit "only notes"
+verdict "(28c) a change to notes only leaves it history again" 0 '^JUDGED: nothing added'
+
+# 29. warnings that an error hid: they count as added when the error is mended, and the message says why
+{ err a.l4 5; table "a.l4 1 0"; echo "FAILED: 1 to fix"; } > "$WORK/b29.txt"
+{ warn a.l4 7; warn a.l4 9; table "a.l4 0 2"; echo "FAILED: 2 to fix"; } > "$WORK/h.txt"
+scenario "$WORK/b29.txt" 1 "$WORK/h.txt" 1
+verdict "(29) warnings that appear when an error is mended are added, with the reason" 1 'a.l4: 2 warnings, and 0 at the base \(a.l4 had 1 errors at the base, which may have hidden these' '^JUDGED: 1 to fix'
+
+# 30-34. what counts as touching a .l4 file of the row (stale target in the base and in the head)
+put "$WORK/stale.txt" 1; echo "version one" > "$REPO/$FOLDER/z.l4"; commit "base, with z.l4"
+git -C "$REPO" mv "$FOLDER/z.l4" "$FOLDER/z.l4.txt"; commit "z.l4 renamed to z.l4.txt"
+verdict "(30) renaming a .l4 file away counts as touching it (git sees one rename, and this lists the old name too)" 1 'write: "target": "l4-ide-build-124"'
+echo "version one" > "$REPO/$FOLDER/"$'caf\303\251.l4'; echo "version one" > "$REPO/$FOLDER/"$'say "hi".l4'; commit "base, with a non-ASCII name and a name with quotes"
+echo "version two" > "$REPO/$FOLDER/"$'caf\303\251.l4'; commit "the non-ASCII file changed"
+verdict "(31) a .l4 file with a non-ASCII name counts as touching it" 1 'write: "target": "l4-ide-build-124"'
+echo "version two" > "$REPO/$FOLDER/"$'say "hi".l4'; commit "the file with quotes changed"
+verdict "(31b) so does one whose name has double quotes, which git prints quoted" 1 'write: "target": "l4-ide-build-124"'
+mkdir -p "$REPO/$FOLDER/notes"; echo "version one" > "$REPO/$FOLDER/notes/probe.l4"; commit "base, with notes/probe.l4"
+echo "version two" > "$REPO/$FOLDER/notes/probe.l4"; commit "notes/probe.l4 changed"
+verdict "(32) a .l4 file in a folder below the row is not one check.sh runs, so it leaves the stale target as history" 0 'already failing there' '^JUDGED: nothing added'
+echo "version two" > "$REPO/$FOLDER/README.l4.md"; echo "x" > "$REPO/$FOLDER/old.l4.bak"; commit "files that only look like .l4"
+verdict "(33) .l4.md and .l4.bak are not .l4 files" 0 '^JUDGED: nothing added'
+
+# 34. a row that targets unstable prints no stale-target line, so a change to its .l4 files is not failed for one
+{ table "a.l4 0 0"; echo "PASSED"; } > "$WORK/ok.txt"
+git -C "$REPO" rm -q -r -f "$FOLDER" > /dev/null; mkdir -p "$REPO/$FOLDER"; put "$WORK/ok.txt" 0; echo "one" > "$REPO/$FOLDER/a.l4"; commit "base: an unstable row that passes"
+echo "two" > "$REPO/$FOLDER/a.l4"; commit "a.l4 changed"
+verdict "(34) a passing row is not judged at all" 0 '!write: "target"'
+
+# 35. the note about warnings that an error may have hidden: only for a warning, and only when the file had no warnings at the base
+{ err a.l4 5; warn a.l4 6; table "a.l4 1 1"; echo "FAILED: 2 to fix"; } > "$WORK/b35.txt"
+{ warn a.l4 7; warn a.l4 9; table "a.l4 0 2"; echo "FAILED: 2 to fix"; } > "$WORK/h35.txt"
+scenario "$WORK/b35.txt" 1 "$WORK/h35.txt" 1
+verdict "(35) a file that had a warning at the base is not told its errors hid the new one" 1 'a.l4: 2 warnings, and 1 at the base' '^JUDGED: 1 to fix' '!may have hidden'
+{ err a.l4 5 boom; err a.l4 6 bang; table "a.l4 2 0"; echo "FAILED: 2 to fix"; } > "$WORK/b36.txt"
+{ err a.l4 5 crash; table "a.l4 1 0"; echo "FAILED: 1 to fix"; } > "$WORK/h36.txt"
+scenario "$WORK/b36.txt" 1 "$WORK/h36.txt" 1
+verdict "(36) an added error is not told that errors hid it" 1 '^JUDGED: 1 to fix' '!may have hidden'
+
 echo
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
