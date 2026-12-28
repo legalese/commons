@@ -750,6 +750,62 @@ The counts below are read from each part's own NOTES (section "Name-test sweep o
 **The first column counts the functions each part put in that group, not the answers the sweep changed.** Some parts wrote their answers to the ruling from the start, so the functions already answered `NOTHING` (`ccc16`, `ccc28` and `ccc29` say so in their notes). `ccc16` splits its listed group in two columns (a literal "Where", and an "on application" or "when" kind); the table above adds them.
 **A flip changes what every caller of the function sees.** A part checked the callers in its own range (its sweep section says where); no part module imports another part's module (checked at the merge), so a caller is always in the same part and what crosses parts is a seam, which is an input.
 
+## Duties that arise only if their condition holds, and duties that stand without one
+
+A rule that imposes a duty, ban or permission and takes no input says "must" in every case, whatever the facts.
+Of the 486 duty rules of this folder (a rule whose body is a regulative rule, read from the parse that `l4 ast` prints), 305 took no input and tested nothing, and 302 of those had a function of the same lines beside them that no duty called.
+Six modules were mended: `ccc18-forfeiture.l4` (ss 490.1 to 490.81), `ccc18-soira-foreign.l4` and `ccc18-soira-itoa.l4` (ss 490.02901 to 490.02915), `ccc25-remediation-approval.l4` (ss 715.36 to 715.42), `ccc29-xxviii-0-peace-810.l4` and `ccc29-xxviii-2-peace-810-1.l4` (ss 810 to 810.2).
+Their duties fall mostly on courts and officials, the ones a person using the rules meets, and not on the offences: of the 91, 73 fall on a court, judge or justice, 7 on the prosecutor, 4 on an official and 7 on others (an offender, an applicant, a person who manages property and so on).
+All 91 duty rules of the six took no input and tested nothing, and 90 had a function beside them that no duty called.
+The other 214 duty rules of the folder that take no input and test nothing, in 78 other modules, were not looked at; they are listed in `DUTIES-NOT-YET-LOOKED-AT.md`, and they are work for a contributor.
+
+49 of the 91 are joined to the function that holds the text's condition: the rule takes that function's inputs and calls it, `IF <that function> <inputs> EQUALS JUST TRUE THEN <the duty> ELSE FULFILLED`, or, where a `NOTHING` of the function means that a fact is missing, `CONSIDER` the function and refuse on `NOTHING`.
+Where the condition does not hold the rule answers `FULFILLED`: nothing is owed.
+Each joined rule's old `#TRACE` passes the inputs that make the condition hold (the same standing as before), and a second `#TRACE` passes inputs for which it does not hold.
+
+**Every joined duty was read, and the numbers are these.**
+- Joined by the module agents: 53.
+- Read, each in turn against the statute's words, by one of five independent readers who were asked for a case where the duty fails to arise although the text imposes it, and for a case where it arises although the text does not impose it: 53 of 53.
+- Found right: 49. Found wrong: 1 (1.9%). Unsure: 3.
+- Put back (bare again, as they were), 4: s 490.02901 (the one found wrong: where an exemption order is made after the notice was served, the joined rule answers `FULFILLED`, although the text makes the duty run from service until the order is made, so a later event wiped out an earlier duty), and the 3 the reader was unsure of, s 490.1(1), s 490.2(2) and s 490.81(7.1) (each takes inputs about "the property" as a whole, and for property returned in part or of mixed kinds the duty could fail to arise although the text imposes it; none of the inputs says "this item of property").
+  A duty that fails to arise where the text imposes it is the fault this change exists to mend, so the doubt goes against the join.
+- Joined and left: 49 of 91 (54%), of which 1 uses a `REFUSE` arm: s 490.41(1) refuses where it is not supplied whether the property is a dwelling-house, which section 2 defines (no trace passes the inputs that make it refuse; run by hand with them, it refuses with that message).
+- Over-reaching, left joined: for 18 of the 49 the readers noted a case in which the rule imposes the duty although the text does not (the readers' notes give, for example, an application gate, an eligibility under an earlier section, a timing window, or a subsection already satisfied); each did so before it was joined, because a bare duty is owed in every case, so the join only narrows it.
+- The 49 were not read a second time.
+
+Day 0 of the 4 clock duties: 1 said in a comment what day 0 of a trace stands for (s 490.5(3)), and 3 now carry one added comment line, `-- Day 0 of a trace: ...`, as the first line of the rule.
+Two of the three read "not named in the text" (s 490.81(4) and s 810(3.1): the text gives only an event that the act must come before, and no starting day); the third, s 490.5(2), names the day of the filing of the application.
+The three lines are the only change of that step: no input, test or code line was added.
+The change added 51 traces (34 in the three tests modules of part 18, 10 in the remediation tests and 7 in the peace-bond tests), and it moved lines of the six modules: the trace counts and the `(module:line)` citations in `notes/` and in `NEEDS-CORE.md` are those of the commit before this one, except the four citations in the two `NEEDS-CORE.md` files, which were renumbered.
+The 18 duties of kind partial, held and put back are in a table for a rule author, `DUTIES-FOR-A-RULE-AUTHOR.md`: for each, the section, the words of the condition copied from the deposit, what the encoding does now, and what is missing.
+An independent reader checked each of the first 14 rows against the text and the module: 2 were wrong in one respect (the kind of one, s 490.029051(3), which is partial and not "no function", and what is missing for another) and were corrected, and the 4 rows for the put-back duties were added after that and were not read by a second reader; the corrected and added rows were not read a second time.
+
+42 rules of the six modules still take no input and test nothing (the 4 put back are among them).
+By kind, and not to be forced into the join:
+
+- **A clock, not a condition (4).**
+  The only thing the text puts on the duty is a time that runs from an event, or an event that the duty must come before; the function beside it, where there is one, answers a date or whether the act was in time, which cannot be the trigger.
+  s 490.5(2), s 490.5(3), s 490.81(4), s 810(3.1) (consider).
+- **Partial (12).**
+  The function beside the duty mixes the condition with whether the duty was kept, or one of its inputs is the act itself, or it describes one case where the duty is owed to a class, or only part of the text's condition is held by any function.
+  s 490.029051(3), s 490.029112(3), s 715.41(1), s 715.42(1), s 715.42(2), s 715.42(5) (publish), s 810(3.1) (add), s 810(3.11), s 810(3.2), s 810.01(5) (add), s 810.1(3.03) (add), s 810.2(5) (add).
+- **No condition (10).**
+  The text imposes the duty outright; words after "must" say what is to be done or how.
+  s 490.02911(3), s 715.37(3), s 715.37(4)(a), s 715.42(3), s 810.01(5) (consider), s 810.011(15), s 810.1(3.03) (consider), s 810.1(3.05) (consider), s 810.2(5) (consider), s 810.2(6) (consider).
+- **Scope, not a trigger (10).**
+  The words after the verb say whom or what the duty covers, and a condition does not mend that.
+  s 490.02903(3), s 490.02905(3), s 490.029051(4), s 490.029051(5), s 490.02909(2), s 490.029111(4), s 490.029112(4), s 490.029112(5), s 490.02913(2), s 715.37(4)(c).
+  Two of these, s 490.029051(5) and s 490.029112(5) (the court is to cause notice to be given "of a variation order made under this section"), have beside them a function whose one input is `the court makes a variation order under this section`; an independent reviewer thought they may fit the join.
+  They were not joined, because every join of this change was read against the text first and these two were not; a rule author may join and read them.
+- **Held (2).**
+  The text and the function beside the duty fit the join, but the duty is only the `HENCE` of another duty that is not joined, so joining it alone would change what the chain does (joined alone it did not pass `l4 check`).
+  s 810.1(3.05) (add), s 810.2(6) (add).
+- **Put back (4).**
+  Joined, read, and put back as above.
+  s 490.02901, s 490.1(1), s 490.2(2), s 490.81(7.1).
+
+After this change `bare-duties.py` prints, for the whole folder: 486 duty rules, 256 with no input and no test, 253 of those with a companion beside them that no duty calls (305 and 302 before).
+
 ## The independent test pass
 
 Six readers, one per group of consecutive parts (a whole Act is too long for one), each read only the text of its group's ranges and wrote its scenarios and expected answers (`ANSWERS.md`, not kept) **before** opening any `.l4` file, then wrote `tests-independent-gN.l4` against the group's modules and ran it. A failing assertion was left failing; each reader then wrote a triage with a verdict word per failure: `ENCODER` (the encoding is wrong), `SCENARIO` (the reader's own mistake), `AMBIGUOUS` (the text reads both ways) or `GAP` (no function can be asked the scenario). Readers were given the Guide's FALSE and NOTHING convention verbatim, so their disagreements are about the text and not about the convention.

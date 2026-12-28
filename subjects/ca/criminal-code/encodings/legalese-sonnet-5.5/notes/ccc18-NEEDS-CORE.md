@@ -11,11 +11,11 @@ No bearer is invented: the nearest core constructor (`a public officer`, `a peac
 | --- | --- | --- |
 | `s 490.021(6) party` | `s 490.021(6) the person who served the notice` | ccc18-soira-notice:223 |
 | `s 490.02903(3) party` | `s 490.02903(3) the person who served the notice` | ccc18-soira-foreign:110 |
-| `s 490.02911(3) party` | `s 490.02911(3) a police service` | ccc18-soira-foreign:910 |
-| `s 490.02915(1) party` | `s 490.02915(1) the person in charge of the place` | ccc18-soira-itoa:624 |
+| `s 490.02911(3) party` | `s 490.02911(3) a police service` | ccc18-soira-foreign:971 |
+| `s 490.02915(1) party` | `s 490.02915(1) the person in charge of the place` | ccc18-soira-itoa:666 |
 | `s 490.03(1) party` | `s 490.03(1) the Commissioner of the Royal Canadian Mounted Police or a person authorized by the Commissioner` | ccc18-soira-offences:51 |
-| `s 490.5(3) party` | `s 490.5(3) the applicant` | ccc18-forfeiture:452 |
-| `s 490.81(4) party` | `s 490.81(4) a person appointed to manage property` | ccc18-forfeiture:781 |
+| `s 490.5(3) party` | `s 490.5(3) the applicant` | ccc18-forfeiture:467 |
+| `s 490.81(4) party` | `s 490.81(4) a person appointed to manage property` | ccc18-forfeiture:806 |
 | `s 492(1) party` | `s 492(1) the person who executes the warrant` | ccc18-weapons-evidence:404 |
 
 If the lead hoists a constructor into `Party`, the local type and its constructor in the named module are deleted and the regulative rule names the core's constructor; no other change is needed.
