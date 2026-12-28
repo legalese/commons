@@ -100,18 +100,24 @@ By kind, and not to be forced into the join:
   The only thing the text puts on the duty is a time that runs from an event, or an event that the duty must come before; the function beside it, where there is one, answers a date or whether the act was in time, which cannot be the trigger.
   None of the 35 is reached through the `HENCE` of another rule: no rule of this folder calls any of the 96 by name.
   O 66 r 4(1); O 67 r 3(2), r 7(2); O 70 r 5; O 14 r 1(2); O 9 r 25(8); O 24 r 2(2), r 4(2); O 24A r 2(10); O 27 r 7(4); O 34 r 6(3), r 6(5), r 7(3), r 14(4) (the debtor's permission to apply); O 36 r 2(4) (the debtor's permission to apply); O 37 r 7(2), r 7(3); O 38 r 5(3), r 7; O 39 r 8(1); O 42 r 5(2), r 10(1); O 57 r 8(1); O 60 r 8(1); O 61 r 4(4); O 63 r 4(4); O 6 r 9(1); O 17 r 3(5), r 3(6); O 18 r 9(3); O 19 r 8(3), r 25(1), r 41(2); O 33 r 18(9), r 41(5).
-- **Partial (42).**
+- **Partial (43).**
   The function beside the duty mixes the condition with whether the duty was kept, or one of its inputs is the act itself, or it describes one person where the duty is owed to a class, or an input lifts the duty in a case where the text only changes it, or only part of the text's condition is held by any function.
-  O 64 r 5; O 65 r 2(4); O 66 r 3, r 7(1), r 8(1); O 67 r 10; O 9 r 7(2)(a); O 22 r 10(1), r 10(3), r 10(5), r 6(9)(a), r 6(9)(b)(ii), r 6(10); O 23 r 4(1), r 16(7); O 24 r 4(11); O 24A r 3(1); O 25 r 8(1), r 3(5); O 27 r 17; O 34 r 14(4) (the bar on enforcing the award); O 36 r 2(4) (the bar on enforcing the adjudication determination); O 37 r 7(1)(b); O 6 r 6(1), r 6(2), r 7(1), r 7(2); O 8 r 4(1)(a); O 5 r 1(4); O 16 r 2(1); O 18 r 15, r 21(12), r 33(12); O 19 r 15(1), r 15(3), r 26(1), r 26(8), r 26(17); and the four put back above, O 42 r 5(3), O 42 r 10(2), O 52 r 2(3), O 55 r 5.
+  O 64 r 5; O 65 r 2(4); O 66 r 3, r 7(1), r 8(1); O 67 r 10; O 9 r 7(2)(a); O 22 r 10(1), r 10(3), r 10(5), r 6(9)(a), r 6(9)(b)(ii), r 6(10); O 23 r 4(1), r 16(7); O 24 r 4(11); O 24A r 3(1); O 33 r 5(1)(b); O 25 r 8(1), r 3(5); O 27 r 17; O 34 r 14(4) (the bar on enforcing the award); O 36 r 2(4) (the bar on enforcing the adjudication determination); O 37 r 7(1)(b); O 6 r 6(1), r 6(2), r 7(1), r 7(2); O 8 r 4(1)(a); O 5 r 1(4); O 16 r 2(1); O 18 r 15, r 21(12), r 33(12); O 19 r 15(1), r 15(3), r 26(1), r 26(8), r 26(17); and the four put back above, O 42 r 5(3), O 42 r 10(2), O 52 r 2(3), O 55 r 5.
 - **No condition (5).**
   The text imposes the duty outright; words after "must" say what is to be done or how.
   O 64 r 2(8); O 23 r 7(3), r 11(3); O 18 r 20(1); O 19 r 22.
-- **No function holds the condition (2).**
+- **No function holds the condition (1).**
   The text puts a condition on the duty, and no function of the folder states it.
-  O 9 r 5(1)(b)(i); O 33 r 5(1)(b).
+  O 9 r 5(1)(b)(i).
 - **Scope, not a trigger (12).**
   The words after the verb say whom or what the duty covers, and a condition does not mend that.
   O 64 r 2(9); O 68 r 3(1); O 69 r 3(2); O 70 r 3(2); O 27 r 3; O 34 r 4(1), r 8; O 41 r 6(2); O 8 r 7(1); O 19 r 14(1), r 35(14), r 36.
+
+Day 0 of the 35 clock duties: 3 said in a comment what day 0 of a trace stands for, and 32 now carry one added line, `-- Day 0 of a trace: ...`, as the first line of the rule.
+One of them reads "not named in the text", because the text names no event.
+No input, test or code line was added, and a program checked that the only lines changed are those comment lines.
+The 44 duties of kind partial and no function are in a table for a rule author, `DUTIES-FOR-A-RULE-AUTHOR.md`: for each, the section, the words of the condition copied from the deposit, what the encoding does now, and what is missing.
+An independent reader checked each of the 44 rows against the text and the module: 5 rows were wrong in one respect (the kind, words quoted that were not a condition of the duty, or a function the row described wrongly), and were corrected; the corrected rows were not read a second time.
 
 What the pass found in the rules and left as it was (each by the agent that read the module, none by the reader):
 - O 34 r 14(4) and O 36 r 2(4), the bars on enforcing the award and the adjudication determination: the `WITHIN` is the plain 14 days, though the text runs the bar "until after the expiration of that period or, if the debtor applies within that period to set aside the order, until after the application is finally disposed of"; only the decision function carries the second limb, so a trace in which the creditor enforces on day 15 while the debtor's timely application is undisposed reads `FULFILLED` where the text bars it.
