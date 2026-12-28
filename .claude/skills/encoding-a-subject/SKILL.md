@@ -37,15 +37,15 @@ Which seats a law needs, how their questions are put and where to record them ar
 
 ### 0. Before you start
 
-- **Check with the newest main release of `l4`.** Commons wants encodings that the newest `l4-ide-build-*` release of [`legalese/l4-ide`](https://github.com/legalese/l4-ide/releases) reads.
-  That is the `l4` in the current L4 VS Code extension; choose **Install L4 CLI** from its L4 menu to put it on your `PATH`.
-  [`check.sh`](check.sh) (step 7) says when yours is not the newest.
+- **Check with the main release of `l4` that this repository pins.** Commons wants encodings that the `l4-ide-build-*` release of [`legalese/l4-ide`](https://github.com/legalese/l4-ide/releases) named in [`.github/check-encoding/pinned-builds`](../../../.github/check-encoding/pinned-builds) reads; CI checks with that build, and the file changes only in a pull request of its own.
+  Usually it is the `l4` in the current L4 VS Code extension; choose **Install L4 CLI** from its L4 menu to put it on your `PATH`.
+  [`check.sh`](check.sh) (step 7) says when yours is not the pinned one, and where to get that build.
   Its release name, such as `l4-ide-build-121`, is the encoding's `target` in `encoding.json`.
-  An encoding whose `target` is `unstable` is checked with the newest unstable release of `l4` from [`legalese/prereleases`](https://github.com/legalese/prereleases/releases) (CI fetches it; on your machine, point `L4_UNSTABLE` at one and leave the main release in `L4`), and the log of `check.sh` says which build did the checking.
+  An encoding whose `target` is `unstable` is checked with the unstable build that the same file names, from [`legalese/prereleases`](https://github.com/legalese/prereleases/releases) (CI fetches it; on your machine, point `L4_UNSTABLE` at one and leave the main release in `L4`), and the log of `check.sh` says which build did the checking.
   That check is as strict as one for a main target: no error, no warning that `expected_warnings` does not declare, and as many failed and refused assertions as `expected_red` says.
   When the main release reads the encoding the same way as the unstable one, the log says so in a note and the target can name that main build, and a note is all it is: it never makes the check fail.
 - **Look things up rather than guess.** Read the L4 documentation for any construct you are unsure of before you write it.
-  An `l4` older than the newest release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
+  An `l4` older than the pinned release can reject a construct the documentation describes, with a parse error that reads like your mistake: update it.
 - **Leave `JL4_LIBRARY_PATH` unset.** The standard library is compiled into the binary and always matches it; pointing the variable elsewhere produces a cascade of `could not find a definition` errors.
 - **Work in a checkout of this repository**, or of your fork of it if you are not in the Legalese GitHub organisation (step 10), and read the [encoding guide](../../../ENCODING-GUIDE.md) first.
 - **Turn on the commit hook**, once in each clone: `git config core.hooksPath .githooks`. It refuses a commit that puts a script in `subjects/`.
@@ -120,7 +120,7 @@ The rules that decide whether a reviewer can trust the result:
   The rules for the copy:
   - **Byte for byte.** Never edit a copied module, not even to add a comment, so that anyone can check it against its source with one `diff`. If it needs a fix, fix it in its own encoding first, then copy it again.
   - **Its imports come too.** Copy every module it imports, other than the libraries that ship with `l4` (`prelude`, `daydate` and the rest).
-  - **It must check with the newest main release.** If it does not, do not copy it: take its effect as a named input, and say so in the fork register.
+  - **It must check with the pinned main release.** If it does not, do not copy it: take its effect as a named input, and say so in the fork register.
   - **If it does not answer your question, do not bend it.** Write what you need in your own module, and say in the fork register why the copy was not enough.
   - **Record where it came from** in `NOTES.md` (step 9): the source folder, the commit you copied it at, and its `sha256`. List it in `encoding.json`'s `modules` like any other module.
   - **Refresh it on purpose.** A newer version of the source is not picked up by itself. Copying it again is a change to your encoding: re-run `check.sh`, and record the new commit and `sha256` in `NOTES.md`.
@@ -143,8 +143,12 @@ Run [`check.sh`](check.sh) on the encoding's folder after every unit you land:
 .claude/skills/encoding-a-subject/check.sh subjects/<jurisdiction>/<slug>/encodings/<name>
 ```
 
-It checks that the files the guide asks for are there, that `encoding.json` and `subject.json` have their fields, that every quotation is in the deposited text, and that every `.l4` file runs with the newest main release.
+It checks that the files the guide asks for are there, that `encoding.json` and `subject.json` have their fields, that every quotation is in the deposited text, and that every `.l4` file runs with the pinned main release.
 For each file it prints the errors, the warnings, and the assertions satisfied, failed and refused. It ends with `PASSED`, or with the number of things to fix.
+On your machine it judges the whole folder.
+CI (`check-encoding`) judges the change: when a folder fails, it runs `check.sh` again on the folder as it was before your pull request, with the same builds, and goes red only for a warning or an error that your change adds, or another failure line the earlier run did not print.
+What was failing already is printed in the log and is not counted, so a pull request is not stopped by a fault in the history of a folder it touches.
+A new folder is judged as `check.sh` judges it, in full.
 
 - **Report the numbers it prints, never "it's green".** `l4 run` on its own exits 0 when an assertion refuses to answer.
 - **Fix what it reports in the encoding,** never by changing `check.sh`. If it is wrong, or does not check something that this law needs, tell the person you work for.
@@ -200,5 +204,5 @@ Each of these is a way for an encoding to look finished and not be:
 | tests that restate the code, so they cannot fail             | tests from the source; the independent pass (steps 6, 8) |
 | an expected value edited until the test passed               | a failing assertion is a finding (step 6)                |
 | "all green" over a run with failed or refused assertions     | `check.sh`, not the exit code (step 7)                   |
-| valid-looking syntax rejected by an old binary               | the newest main release (step 0)                         |
-| an encoding the newest main release cannot read              | `check.sh` (step 7)                                      |
+| valid-looking syntax rejected by an old binary               | the pinned main release (step 0)                         |
+| an encoding the pinned main release cannot read              | `check.sh` (step 7)                                      |
