@@ -277,6 +277,15 @@ if [ -n "$version_main" ]; then
     status=0; "$SKILL/bare-duties.py" --l4 "$WORK/no-such-l4" "$FIX/bare-duties.l4" > "$WORK/y-nol4.out" 2>&1 || status=$?
     verdict y-nol4 "(y) with no l4 at the path it names the file it could not read, counts it, and still exits 0" 0 \
       '^PROBLEM: could not read ' '^0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls; 1 of 1 files could not be read, and are not counted$'
+    status=0; "$SKILL/bare-duties.py" --l4 "$WORK/no-such-l4" "$FIX/bare-duties-words-in-comments.l4" > "$WORK/y-words.out" 2>&1 || status=$?
+    verdict y-words "(y) a file whose MUST, MAY, SHANT and DO are only in comments, strings and names between backticks is not parsed (no l4 is needed to say so)" 0 \
+      '^0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls$' '!PROBLEM'
+    # and a duty that is real is never skipped: each of these three holds one, hidden behind a quotation mark or a comment mark that the lexer reads otherwise
+    for fx in annotation-quote inline-annotation nested-comment; do
+      status=0; "$SKILL/bare-duties.py" --l4 "$WORK/no-such-l4" "$FIX/bare-duties-$fx.l4" > "$WORK/y-$fx.out" 2>&1 || status=$?
+      verdict "y-$fx" "(y) a file with a duty in its code ($fx) is parsed, not skipped (no l4 is needed to say so)" 0 \
+        '^PROBLEM: could not read ' '^0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls; 1 of 1 files could not be read, and are not counted$'
+    done
     dir="$(tree z "l4-ide-build-$build" bare-duties.l4)"
     check z "$dir" L4="$L4_MAIN"
     verdict z "(z) check.sh prints the duty count as a note, and the folder still passes" 0 '^PASSED$' '!FAIL' \
