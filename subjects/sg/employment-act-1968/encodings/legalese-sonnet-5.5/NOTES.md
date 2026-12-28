@@ -21,7 +21,8 @@ The mended questions are in the pull request that carries this note; its cases (
    Two holidays are the most a question takes, and the prompt says so: with three in a row that are not Sundays, ask the Ministry of Manpower or a lawyer.
    Each prompt also says to leave out a public holiday that falls on a Sunday, because Sundays are counted already, and to give the Monday if it is a public holiday in its place.
    Without that, a person who counts the Sunday leaves out the Monday.
-   Example, with public holidays assumed from memory and not checked against the Ministry's list: a decision on Saturday 23 January 2027, so the 14th day is Saturday 6 February; public holidays on 6 and 7 February (Sunday), and on Monday 8 February in place of the Sunday.
+   Example: a decision on Saturday 23 January 2027, so the 14th day is Saturday 6 February; public holidays on 6 and 7 February (a Sunday), and on Monday 8 February in place of the Sunday.
+   The Ministry of Manpower's list of public holidays for 2027 has Chinese New Year on Saturday 6 February, and the Government Gazette notice lists Sunday 7 February after it with an asterisk whose note was not read; the Monday 8 February holiday is from press reports and was not seen on the Ministry's page (checked 2026-12-28).
    A person who gives 6 and 7 February is told that an appeal on Tuesday 9 February is late; the last day is 9 February, and a person who gives 6 and 8 February is told it is in time.
    The same sentences are now in all 45 prompts of the seat that ask for a public holiday as a date, or ask yes or no about one, in 25 questions: sections 21(1), 21(2), 23(2), 24(2), 65(2A), 65(2B), 66(4), 78(1) and 95A(2), paragraph 4 of the Retrenchment Reporting Notification 2019, and the five above.
    (The Notification's prompts say Saturday as well as Sunday, because a working day leaves out both.)
@@ -92,12 +93,48 @@ Five kinds, as the readers' findings sort:
 | s 96(1)(a) | the second prompt asks about "the time prescribed", which neither the page nor the Act states |
 | s 96(1)(a) | a domestic worker is told that her employer failed |
 
+### Read after the mend: fifteen questions, 23 more findings
+
+Found on 2026-12-28 by one more fresh reader (a Claude Opus model) who was not shown the list above.
+It was given the five holiday questions, and ten of the other 67 mended questions drawn by a fixed seed (`random.Random(20261228).sample`): sections 47(1), 41A(3), 32(1), 48(5), 38(4), 38(1), 38(1)(b), 48(3), 31(3) and 31(5).
+It ran each question on invented people as the page would, and compared the answer with the Act, at the commit before the sentence about Sundays was added to the prompts.
+All fifteen questions drew a finding, or share one; seven of the ten drawn questions have a finding of their own, and sections 41A(3), 48(3) and 31(5) are affected only through findings written at another question.
+Finding 1 is the one mended in this change (section 1 above): three excluded days in a row, found here at the five holiday questions before the mend.
+The other 22 are not mended and are listed as the reader found them, with its own rating; the reader's holiday dates and its reading of the Holidays Act were from memory.
+
+| No. | Question | What the reader found | The reader's rating |
+| --- | --- | --- | --- |
+| 2 | s 115(2), s 115(1) | "the way your employment ended" is narrower than the Act's "a termination": a claim for annual leave pay after a dismissal is told it has a year, when the six months have run | fairly sure |
+| 3 | s 115(1) | with no claim lodged, the date typed under "any date" decides the answer: Yes with one date, No with another | sure |
+| 4 | s 115(1), s 32(1), s 38(4), s 38(1), s 38(1)(b), s 31(3), s 31(5) | a domestic worker, a seafarer and a Government officer not in a declared class are answered as if the Act covered them | sure |
+| 5 | s 47(1), s 41A(3), s 48(5), s 48(3), s 38(4), s 38(1), s 38(1)(b) | the "workman" prompt says "and the other kinds the Act names" and does not name them: a bus driver, lorry driver or machine operator answers no and gets "No answer", though the First Schedule makes them workmen | sure of the Act, fairly sure of what people answer |
+| 6 | s 47(1) | the prompts ask about the job held now: a retired manager answers no and 0, and is told Yes | fairly sure |
+| 7 | s 47(1) | "collective agreement" and "award" mean only a certified agreement and an award of the Industrial Arbitration Court, and the prompt says neither | sure of the Act, fairly sure of what people answer |
+| 8 | s 47(1) | a variable capital company wound up after "the operative date" has no choice that fits | unsure |
+| 9 | s 32(1) | the limit does not apply to the last salary on leaving, and the page neither asks nor says | sure |
+| 10 | s 32(1) | deductions under s 27(1)(a), (f) and (j) are outside the limit, and deductions for housing and amenities have a cap of a quarter of their own; the page gives one figure | sure |
+| 11 | s 48(5) | "No" in an ordinary bad year reads as a ban that the Act does not state (two readings; the rule's own comment says "assumed, not ruled") | unsure |
+| 12 | s 38(4) | regular shift workers: s 40 switches s 38(4) off, and the page gives a sum | sure |
+| 13 | s 38(4) | fire-service and stand-by work: s 38 does not apply, and the page gives a sum | sure |
+| 14 | s 38(4) | "hours of overtime" is answered by the contract, not by the Act's 9-hour and 44-hour limits | fairly sure |
+| 15 | s 38(4) | a daily-rated worker's "hours per day" can be read as 8 or as 10, and the answers differ | unsure |
+| 16 | s 38(1) | 48 is the limit only in the long week of a short and a long week, and only within 88 hours in two weeks | sure |
+| 17 | s 38(1), s 38(1)(b) | shift workers and workers who consented in writing may be required to work more (s 40), and the page says no | sure |
+| 18 | s 38(1), s 38(1)(b) | accident, urgent repairs to plant and work essential to the life of the community lift both limits, and the page does not ask | sure |
+| 19 | s 38(1)(b) | a five-day worker asked for a ninth hour gets Yes, though the week then passes 44 hours | sure |
+| 20 | s 38(1)(b) | the ninth hour is allowed on the other days, not on the short day itself, and the page says Yes | sure |
+| 21 | s 38(1)(b) | the hours prompt does not say to leave out meal breaks | fairly sure |
+| 22 | s 38(1)(b), s 38(1), s 38(4), s 115(3C), s 47(1), s 41A(3), s 48(5), s 48(3) | "No answer on these facts: the Act does not decide the question" is said where the Act does decide (8 hours within an 8-hour limit; overtime pay switched off by an order; a person who was at the hearing; a clerk above the Part 4 ceiling) | fairly sure |
+| 23 | s 31(3) | an advance for travelling expenses made before the contract began may not be recovered at all, and the page gives a quarter | sure |
+
+The reader's count by rating: 12 sure, 2 sure of the Act and fairly sure of what people answer, 5 fairly sure, 3 unsure.
+
 ### What has not been read
 
 A program that sets each name and prompt of the row's law files beside the nearest passage of the deposited text, and lists the ones that differ, listed 3,767 (1,457 of them in `ea-seat.l4`).
 It lists and does not judge, and none of the 3,767 has been read.
 Of the 1,390 prompts in `ea-seat.l4`, 68 occur three times or more and cover 512 of them; apart from the basic-pay prompt above, they have not been read against the text.
-No estimate is given here of how many faults the rest holds.
+The reader above read 10 of the other 67 mended questions and found a fault of its own in 7 of them; that is one sample of ten, drawn by seed, and no estimate for the other 57 is given here.
 
 Status: draft. No lawyer or other domain expert has read this encoding against the text, and it has not been checked against the official text.
 Written on 2026-11-05 by Sonnet 5.5 agents (`claude-sonnet-5-5`) working in parallel, and merged by the lead agent of the session that ran them.
