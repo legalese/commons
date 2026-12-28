@@ -44,12 +44,13 @@ tree() {
   echo "$dir"
 }
 
-# check NAME FOLDER [VAR=VALUE ...]: run check.sh on FOLDER with the environment as given (L4 and L4_UNSTABLE are unset first);
+# check NAME FOLDER [VAR=VALUE ...]: run check.sh on FOLDER with the environment as given (L4 and L4_UNSTABLE are unset first, and
+# CHECK_PINS is none, so that the pinned-builds file of this repository does not decide the cases below; (r) to (u) set it);
 # the output is in $WORK/NAME.out and the exit status in $status.
 check() {
   local name="$1" folder="$2"; shift 2
   status=0
-  env -u L4 -u L4_UNSTABLE -u JL4_LIBRARY_PATH PATH="$WORK/no-network:$PATH" "$@" "$CHECK" "$folder" > "$WORK/$name.out" 2>&1 || status=$?
+  env -u L4 -u L4_UNSTABLE -u JL4_LIBRARY_PATH CHECK_PINS=none PATH="$WORK/no-network:$PATH" "$@" "$CHECK" "$folder" > "$WORK/$name.out" 2>&1 || status=$?
 }
 
 # verdict NAME TITLE WANTED_STATUS PATTERN...: PASS when the exit status of the last check NAME is the wanted one (or WANTED_STATUS is
@@ -216,6 +217,43 @@ if [ -n "$version_main" ]; then
   verdict q "(q) two names that differ only where one has a dot each get their own entry" any \
     "note  a.b.l4: 2 warnings, as expected_warnings says" "note  a-b.l4: 1 warnings, as expected_warnings says" \
     '!and expected_warnings says' '!FAIL  a-b.l4' '!FAIL  a.b.l4: [0-9]+ warnings' '!FAIL  a.b.l4: warning at'
+
+  # (r) to (u): the builds that .github/check-encoding/pinned-builds names. check.sh reads the file named by CHECK_PINS.
+  unstable_tag="$("$L4_UNSTABLE" --version 2>/dev/null)"; unstable_tag="${unstable_tag%% *}"
+  pins() { printf 'main=l4-ide-build-%s\nunstable=%s\n' "$1" "$2" > "$WORK/pins-$3"; echo "$WORK/pins-$3"; }
+  # (r) the main release is the pinned build: it passes, and GitHub is not asked which release is newest
+  dir="$(tree r "l4-ide-build-$build" both-read.l4)"
+  check r "$dir" L4="$L4_MAIN" CHECK_PINS="$(pins "$build" "$unstable_tag" r)"
+  verdict r "(r) a main release that is the pinned build passes, without asking GitHub which release is the newest" 0 '^PASSED$' '!FAIL' '!GitHub could not be asked'
+  # (s) the pin is a later build than this l4: it fails, and says which build to use and where it is
+  dir="$(tree s "l4-ide-build-$build" both-read.l4)"
+  check s "$dir" L4="$L4_MAIN" CHECK_PINS="$(pins "$((build + 1))" "$unstable_tag" s)"
+  verdict s "(s) a main release older than the pinned build fails, and names the pinned build" 1 \
+    "FAIL  this is build $build, and this repository checks with build $((build + 1)) .*Install it: .*L4_RELEASE=l4-ide-build-$((build + 1)) sh" '^FAILED: 1 to fix'
+  # (t) the pin is an earlier build than this l4: it fails too, because CI would refuse what this l4 passes
+  dir="$(tree t "l4-ide-build-$build" both-read.l4)"
+  check t "$dir" L4="$L4_MAIN" CHECK_PINS="$(pins "$((build - 1))" "$unstable_tag" t)"
+  verdict t "(t) a main release newer than the pinned build fails, and names the pinned build" 1 \
+    "FAIL  this is build $build, and this repository checks with build $((build - 1)) .*would fail in CI. Install it: .*L4_RELEASE=l4-ide-build-$((build - 1)) sh" '^FAILED: 1 to fix'
+  # (u) an unstable build that is not the pinned one is a note and never a failure
+  dir="$(tree u unstable both-read.l4)"
+  check u "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE" CHECK_PINS="$(pins "$build" unstable-20200101-abcdef0 u)"
+  verdict u "(u) an unstable build that is not the pinned one passes, with a note that says which build CI uses" 0 \
+    "note  CI checks with unstable-20200101-abcdef0, and this is $unstable_tag" '^PASSED$' '!FAIL'
+  # (v) a pin file that does not name a main build stops the check, and does not fall back to the newest release
+  dir="$(tree v "l4-ide-build-$build" both-read.l4)"
+  printf 'main=latest\n' > "$WORK/pins-v"
+  check v "$dir" L4="$L4_MAIN" CHECK_PINS="$WORK/pins-v"
+  verdict v "(v) a pin file without a main build stops the check with exit status 2" 2 'has no line main=l4-ide-build-N' '!PASSED' '!GitHub could not be asked'
+  # (w) a pin file with a carriage return and a trailing space is read as it was meant
+  dir="$(tree w "l4-ide-build-$build" both-read.l4)"
+  printf 'main=l4-ide-build-%s \r\nunstable=%s\r\n' "$build" "$unstable_tag" > "$WORK/pins-w"
+  check w "$dir" L4="$L4_MAIN" CHECK_PINS="$WORK/pins-w"
+  verdict w "(w) a pin file with CRLF line ends and a trailing space is read" 0 '^PASSED$' '!FAIL'
+  # (x) an unstable build that is the pinned one gives no note about the pin
+  dir="$(tree x unstable both-read.l4)"
+  check x "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE" CHECK_PINS="$(pins "$build" "$unstable_tag" x)"
+  verdict x "(x) the pinned unstable build passes without a note about the pin" 0 '^PASSED$' '!FAIL' '!CI checks with'
 fi
 
 echo

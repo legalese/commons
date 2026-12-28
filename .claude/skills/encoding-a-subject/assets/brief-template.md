@@ -71,7 +71,7 @@ No scripts: do not copy `check.sh` into `DEPOSIT`, do not write another, and kee
 
 ## Toolchain
 
-The binary is `L4_BIN`: the newest main release of `l4` (an `l4-ide-build-*` release of `legalese/l4-ide`, or the `l4` in the current L4 VS Code extension).
+The binary is `L4_BIN`: the main release of `l4` that `.github/check-encoding/pinned-builds` names (an `l4-ide-build-*` release of `legalese/l4-ide`; usually the `l4` in the current L4 VS Code extension).
 Write only what it reads. Its release name, such as `l4-ide-build-121`, goes in `encoding.json` as `target`.
 Leave `JL4_LIBRARY_PATH` unset: the standard library is compiled into the binary and always matches it.
 `L4_BIN check FILE` typechecks; `L4_BIN run FILE` also evaluates every `#EVAL` and `#ASSERT`.

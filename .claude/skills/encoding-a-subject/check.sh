@@ -10,8 +10,9 @@
 #   records    encoding.json and subject.json fit the schemas in schemas/; `modules` and `cases` list exactly the .l4 files
 #              in the folder; no .l4 file has the name of a library that ships with l4
 #   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
-#   l4         every .l4 file runs with the newest main release, or with the newest unstable release when encoding.json says the
-#              target is `unstable`: no error, as many warnings as `expected_warnings` in encoding.json says (none, for a file
+#   l4         every .l4 file runs with the main release this repository pins (.github/check-encoding/pinned-builds; without that
+#              file, the newest main release), or with the unstable build when encoding.json says the target is `unstable`:
+#              no error, as many warnings as `expected_warnings` in encoding.json says (none, for a file
 #              it does not name), and as many failed and refused assertions as `expected_red` says (none, for a file it does
 #              not name). Both targets are checked as strictly.
 # It cannot tell whether the encoding is right: that takes the independent test pass and a person who knows the law.
@@ -19,6 +20,10 @@
 # It needs l4 (from PATH, or set L4=/path/to/l4), curl, and the usual awk, grep and sed. On Windows, run it in Git Bash.
 # An encoding whose target is `unstable` needs an unstable build too: set L4_UNSTABLE=/path/to/l4 (the main release stays in
 # L4, and is used only to say whether main reads the encoding the same way). Builds: https://github.com/legalese/prereleases/releases
+# CI checks with the two builds named in .github/check-encoding/pinned-builds, which change only in a pull request that changes that
+# file. When this script runs in a checkout of the repository it reads that file: a main release that is not the pinned one is a
+# failure that says which build to use, and an unstable build that is not the pinned one is a note. CHECK_PINS=none ignores the file
+# (for the tests of this script), and CHECK_PINS=PATH reads another.
 # Exit status: 0 nothing to fix; 1 something to fix; 2 the check could not be made.
 set -u -o pipefail
 
@@ -26,6 +31,15 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 L4="${L4:-l4}"
 INSTALL="curl -fsSL https://legalese.com/l4/install.sh | sh"
 SHELF="https://github.com/legalese/prereleases/releases"
+MAIN_RELEASES="https://github.com/legalese/l4-ide/releases/tag"
+PINS="${CHECK_PINS-$HERE/../../../.github/check-encoding/pinned-builds}"
+PINNED_MAIN="" PINNED_UNSTABLE=""   # the builds CI checks with, when this runs in a checkout that pins them
+if [ "$PINS" != none ] && [ -f "$PINS" ]; then
+  PINNED_MAIN="$(tr -d '\r' < "$PINS" | sed -n 's/^main=l4-ide-build-\([0-9][0-9]*\)[[:space:]]*$/\1/p' | head -n 1)"
+  PINNED_UNSTABLE="$(tr -d '\r' < "$PINS" | sed -n 's/^unstable=\(unstable-[0-9]*-[0-9a-f]*\)[[:space:]]*$/\1/p' | head -n 1)"
+  [ -n "$PINNED_MAIN" ] || { printf 'check.sh: %s has no line main=l4-ide-build-N, so the build to check with is not known\n' "$PINS" >&2; exit 2; }
+  INSTALL="curl -fsSL https://legalese.com/l4/install.sh | L4_RELEASE=l4-ide-build-$PINNED_MAIN sh"
+fi
 failures=0
 MAIN=""      # the main release, when the target is unstable and L4_UNSTABLE says which l4 runs the encoding
 NO_RUN=""    # set when the target is unstable and the l4 that was to run it is a main release
@@ -304,18 +318,29 @@ check_release() { # the target encoding.json names
       other) echo "  checked with: ${version:-no version} (unstable)"; note "this l4 says '${version:-nothing}', so it cannot be told from an unstable build; the shelf build is what CI uses" ;;
       *) echo "  checked with: $version (unstable)" ;;
     esac
+    if [ -n "$PINNED_UNSTABLE" ] && [ "${version%% *}" != "$PINNED_UNSTABLE" ] && [ "$(kind_of "$version")" = unstable ]; then
+      note "CI checks with $PINNED_UNSTABLE, and this is ${version%% *}: a warning that only one of them prints is the difference ($SHELF/tag/$PINNED_UNSTABLE)"
+    fi
     return
   fi
   echo "  l4 $version"
   case "$version" in
     [0-9]*"(main,"*) build="${version%% *}"; build="${build##*.}" ;;
-    *) fail "this l4 is not a main release. Install the newest: $INSTALL"; return ;;
+    *) fail "this l4 is not a main release. Install a main release: $INSTALL"; return ;;
   esac
-  newest="$(curl -sI --max-time 20 https://github.com/legalese/l4-ide/releases/latest | tr -d '\r' | sed -n 's/^[Ll]ocation:.*l4-ide-build-\([0-9]*\)$/\1/p')"
-  if [ -z "$newest" ]; then
-    note "GitHub could not be asked which main release is the newest"
-  elif [ "$build" -lt "$newest" ]; then
-    fail "this is build $build, and the newest main release is build $newest. Install it: $INSTALL"
+  if [ -n "$PINNED_MAIN" ]; then
+    # The pin, and not the newest release, is what CI checks with: a release published since changes nothing here.
+    if [ "$build" -ne "$PINNED_MAIN" ]; then
+      fail "this is build $build, and this repository checks with build $PINNED_MAIN (.github/check-encoding/pinned-builds), so an encoding checked with build $build would fail in CI. Install it: $INSTALL"
+      return
+    fi
+  else
+    newest="$(curl -sI --max-time 20 https://github.com/legalese/l4-ide/releases/latest | tr -d '\r' | sed -n 's/^[Ll]ocation:.*l4-ide-build-\([0-9]*\)$/\1/p')"
+    if [ -z "$newest" ]; then
+      note "GitHub could not be asked which main release is the newest"
+    elif [ "$build" -lt "$newest" ]; then
+      fail "this is build $build, and the newest main release is build $newest. Install it: $INSTALL"
+    fi
   fi
   [ -z "$1" ] || [ "$1" = "l4-ide-build-$build" ] || fail "encoding.json: target is $1, and this check is with l4-ide-build-$build"
 }
@@ -461,7 +486,7 @@ main() {
     if [ -n "${L4_UNSTABLE:-}" ]; then MAIN="$L4"; L4="$L4_UNSTABLE"; fi
     command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. This encoding's target is unstable: install an unstable build from $SHELF, and set L4_UNSTABLE to it"
   else
-    command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. Install the newest main release: $INSTALL"
+    command -v "$L4" >/dev/null 2>&1 || stop "there is no l4 at '$L4'. Install a main release: $INSTALL"
   fi
   echo "$PWD"
 
