@@ -170,6 +170,54 @@ The keel's range holds the definitions those questions use, not the questions.
 So there is no `@export` here: the seat layer belongs to the parts.
 Each s 2012 function takes the facts a member could state about a person, a card, a seller or a meal, and answers `MAYBE BOOLEAN`.
 
+## Duties that arise only if their condition holds, and duties that stand without one
+
+A rule that imposes a duty, ban or permission and takes no input says "must" in every case, whatever the facts.
+Of the 97 duty rules of this folder (a rule whose body is a regulative rule, read from the parse that `l4 ast` prints), 92 took no input and tested nothing, and 57 of those had a function of the same lines beside them that no duty called.
+Fifteen of them now take the inputs of the function that holds the text's condition, and call it: `IF <that function> <inputs> EQUALS JUST TRUE THEN <the duty> ELSE FULFILLED`, or, where a `NOTHING` of the function means that a fact is missing, `CONSIDER` the function with `WHEN NOTHING THEN REFUSE "<the fact>"`.
+Where the condition does not hold the rule answers `FULFILLED`: nothing is owed.
+Each rule's old `#TRACE` passes the inputs that make the condition hold (the same standing as before), and a second `#TRACE` passes inputs for which it does not hold.
+The fifteen are: ss 2027(d) (two rules); 2031(b)(6)(A), (F)(i) and (F)(ii), (b)(10)(B)(ii) (two rules), (d)(1)(A) and (B), (e); 2035(e)(3)(B); 2036(a)(1); 2026(f), (n)(1) and (n)(6)(A).
+Five use the `REFUSE` arm: ss 2026(f), 2031(d)(1)(A) and (B), 2035(e)(3)(B) and 2036(a)(1).
+A `REFUSE` arm is read by `main` from build 109.
+
+Two more were joined and are put back.
+An independent reader who saw the statute and each joined rule first, and who was asked for a case where the duty fails to arise although the text imposes it, read all 17 rules that were joined, and found a case in two of them.
+- s 2026(d)(2)(D)(ii), the State's duty to pay the cost of the increase: the input "the Secretary determines ... that the increase is unnecessary" is worded as the text of clause (i) is not: the text allows the Secretary to find an increase unnecessary "on the basis of the limited nature of the items subject to" the tax, and the input drops that ground, so a finding on another ground silences the duty.
+- s 2026(n)(5), the Secretary's duty to approve: the input "the State reflects a range of participant numbers, demographics, operational structures, and geographic regions" is put to one State, where the text asks it of the States together; a small State that meets (A) and (C) and is one of a group that reflects a range would be owed nothing.
+The reader judged the other fifteen right, and listed for several of them a fact the text turns on that no input carries (for example, whether amounts were made available for the year).
+
+Seventy-seven rules still take no input and test nothing.
+By kind, and not to be forced into the join:
+
+- **A clock, not a condition (24).**
+  The only thing the text puts on the duty is a time that runs from an event, or an event that the duty must come before; the function beside it answers a date or whether the act was in time, which cannot be the trigger.
+  ss 2015(c)(2)(A), 2016(h)(12)(B)(ii)(II), 2018(h)(3) and (i)(1)(D), 2025(c)(8)(D) and (G)(ii), 2025(k)(2), (k)(4)(A), (k)(4)(B)(i) and (iv), (k)(4)(C)(i) and (iii), 2028(b)(2)(A) and (B), 2026(b)(1)(D)(i), (b)(2)(F), (k)(4)(B), (k)(5)(B), (m)(4), (n)(3), (n)(7)(A) and (n)(9), 2035(e)(2) and (e)(3)(A).
+- **Partial (20).**
+  The function beside the duty mixes the condition with whether the duty was kept, or one of its inputs is the act itself, or it describes one person or one State where the duty is owed to a class, or only part of the text's condition is held by any function.
+  ss 2015(b)(2), 2026(b)(1)(D)(iii), (d)(2)(D)(ii), (d)(4), (l)(2), (n)(4)(B)(i) and (ii), (n)(5), 2031(b)(6)(D), (b)(10)(A), (b)(10)(C) (two rules) and (b)(13), 2036(a)(3)(A) and (B), 2036a(b), (c)(2)(A), (c)(4), (d)(1) and (d)(2)(B)(i).
+- **No condition (23).**
+  The text imposes the duty outright; words after "shall" say what is to be done or how.
+  ss 2026(a)(1), (b)(1)(A), (b)(2)(A), (c) (two rules), (e), (g), (h), (i), (j), (k)(1), (k)(2)(A), (k)(4)(A)(ii), (k)(4)(C), (m)(1), 2031(d)(2) and (i)(1), 2034(g)(2)(A) and (B), 2035(e)(1)(A) and (C), 2036a(c)(6) and (c)(9).
+- **No function holds the condition (7).**
+  The text puts a condition on the duty, and no function of the module states it.
+  ss 2026(a)(2), (d)(2)(B) and (m)(3), 2034(g)(1), 2035(e)(1)(B), 2036a(c)(3)(B) and (c)(8).
+- **Scope, not a trigger (3).**
+  The words after the verb say whom or what the duty covers, and a condition does not mend that.
+  ss 2026(k)(4)(A)(i)(I) and (l)(1), 2036a(c)(7).
+
+What the pass found in the rules and left as it was (each by the agent that read the module, none by the reader):
+- s 2025(c)(8)(D), (E), (F) and (G) (the appeal chain, one rule): the text conditions three of its five duties ("A State agency desiring to appeal", "to the extent such evidence exists", "after an evidentiary hearing") and the rule states none of the conditions; no function holds "desiring to appeal".
+  The existing trace in which the Secretary responds on day 70 and the State agency files no rebuttal prints `BREACHED` for the State agency, which the text does not say where no rebuttal evidence exists.
+- s 2031(b)(10)(B)(ii), both rules joined above: neither duty has an end, though the text runs the State's duty "until" it determines eligibility or the family fails to supply information within ten days; a trace in which the State has determined eligibility still shows the payment owed (as before).
+- s 2031(b)(10)(C), the determination duty: the trace starts on the day the State receives the information, so "within ten days after receiving the request" is outside the rule.
+- s 2036a(d)(1): the rule has no fiscal-year input and is owed for every year, though the amounts are given only for 2011 to 2025.
+- s 2035(e)(3)(A), a clock duty that stays as it was, names the joined rule of (e)(3)(B) in its `LEST`, and now passes it `FALSE NOTHING`: its first input is false because no plan was submitted, and its second, whether an approved plan was carried out, is not supplied and is not needed.
+  Every caller of a rule that takes inputs passes them, a `LEST` or `HENCE` as well as a `#TRACE`.
+- The companion of s 2036a(b) answers `NOTHING` both where the individual is not eligible and where eligibility was not supplied, and its comment says only the first; the companion of s 2036(a)(3)(B) is commented "points outside the text" and covers other cases as well.
+
+`bare-duties.py` (the skill's `encoding-a-subject`, step 7) lists these rules: on the folder as it was, `97 duty rules, 92 with no input and no test, 57 of those with a companion beside them that no duty calls`; on the folder as it is, `97 duty rules, 77 with no input and no test, 44 of those with a companion beside them that no duty calls`.
+
 ## What check.sh prints
 
 Run as `L4=<stable 1.6.98> L4_MAIN=<main 1.6.108> ./check.sh` on the merged folder, exit 0, before the independent test pass was added:
