@@ -10,7 +10,7 @@ The same warning is at the top of `ea-seat.l4`.
 ### Faults found and mended on 2026-12-28
 
 Somebody may have used the old questions, so each fault is named here with the date it was mended.
-The mended questions are in the pull request that carries this note; its cases (22 new ones, 32 old ones updated) are at the end of `ea-cases-seat.l4`, headed "Mended 2026-12-28".
+The mended questions are in the pull request that carries this note; its cases (25 new ones, 32 old ones updated) are at the end of `ea-cases-seat.l4`, headed "Mended 2026-12-28".
 
 1. **Five questions passed no public holiday**: section 115(1), section 115(2), section 115(3C) (two questions) and section 117(1).
    Section 50(b) of the Interpretation Act moves a last day that falls on a Sunday or a public holiday, and these five moved it only for a Sunday.
@@ -18,7 +18,14 @@ The mended questions are in the pull request that carries this note; its cases (
    The page said the act was late.
    The Act says it was in time.
    Each of the five now asks for the first and the second public holiday on or after the day the period would otherwise end (1 January 1900 for none).
-   Two holidays are the most a question takes.
+   Two holidays are the most a question takes, and the prompt says so: with three in a row that are not Sundays, ask the Ministry of Manpower or a lawyer.
+   Each prompt also says to leave out a public holiday that falls on a Sunday, because Sundays are counted already, and to give the Monday if it is a public holiday in its place.
+   Without that, a person who counts the Sunday leaves out the Monday.
+   Example, with public holidays assumed from memory and not checked against the Ministry's list: a decision on Saturday 23 January 2027, so the 14th day is Saturday 6 February; public holidays on 6 and 7 February (Sunday), and on Monday 8 February in place of the Sunday.
+   A person who gives 6 and 7 February is told that an appeal on Tuesday 9 February is late; the last day is 9 February, and a person who gives 6 and 8 February is told it is in time.
+   The same sentences are now in all 45 prompts of the seat that ask for a public holiday as a date, or ask yes or no about one, in 25 questions: sections 21(1), 21(2), 23(2), 24(2), 65(2A), 65(2B), 66(4), 78(1) and 95A(2), paragraph 4 of the Retrenchment Reporting Notification 2019, and the five above.
+   (The Notification's prompts say Saturday as well as Sunday, because a working day leaves out both.)
+   Section 22 asks for rest days and other days off, not for public holidays alone, and is not changed.
 2. **Six questions fixed a fact without saying so.**
    Section 124(1)(b) fixed "the authority has reasonable grounds for believing that an offence has been committed, or wishes to inquire" at false, so a person who had not complained was told no.
    Section 125(1) fixed "the proceedings arise from a complaint made by an employee or a subcontractor for labour" at true, so anyone else who complained was told yes.
@@ -163,7 +170,7 @@ The existing `naive-2026-10` and `baseline-2026-10` encodings of the Act are sep
 ## What check.sh prints
 
 `check.sh` on the merged folder, with `l4` 1.6.109 (main, 4c887e0) as the encoding's build and 1.6.108 (main, 2ae7c9b) as the second main build: 54 modules, 0 errors, 3926 assertions satisfied, 0 failed, 0 refused, and every module has the same four counts on both ("same").
-On 2026-12-28, after the mend described under "Read this first", `check.sh` with `l4` 1.7.124 (main, 78e7e3b) printed 0 errors, 3968 assertions satisfied, 0 failed and 0 refused over the same modules; the row before the mend printed 3946 satisfied (`ea-cases-seat.l4` 1315, now 1337).
+On 2026-12-28, after the mend described under "Read this first", `check.sh` with `l4` 1.7.124 (main, 78e7e3b) printed 0 errors, 3971 assertions satisfied, 0 failed and 0 refused over the same modules; the row before the mend printed 3946 satisfied (`ea-cases-seat.l4` 1315, now 1340).
 `srcrefs.py check --refs` against the converted texts in `registers/source-bundle/`: 4,372 `src:` lines checked clean over the 53 modules that quote the Employment Act or the Notification; `sgia-interpretation-time.l4` quotes the Interpretation Act and is excluded.
 
 ## Independent test pass
