@@ -1,5 +1,97 @@
 # NOTES: Employment Act 1968 (Singapore) and the Employment (Retrenchment Reporting) Notification 2019 (S 200/2019), whole text with individual seats
 
+## Read this first: what the questions in `ea-seat.l4` can and cannot tell you (2026-12-28)
+
+**Each question in `ea-seat.l4` answers one section on its own.**
+**Other sections can change the answer.**
+**Do not use a question to decide what somebody is owed, or whether the Act covers them.**
+The same warning is at the top of `ea-seat.l4`.
+
+### Faults found and mended on 2026-12-28
+
+Somebody may have used the old questions, so each fault is named here with the date it was mended.
+The mended questions are in the pull request that carries this note; its cases (22 new ones, 32 old ones updated) are at the end of `ea-cases-seat.l4`, headed "Mended 2026-12-28".
+
+1. **Five questions passed no public holiday**: section 115(1), section 115(2), section 115(3C) (two questions) and section 117(1).
+   Section 50(b) of the Interpretation Act moves a last day that falls on a Sunday or a public holiday, and these five moved it only for a Sunday.
+   Example: an order or decision on Thursday 1 January 2026, an assumed public holiday on Thursday 15 January 2026 (the 14th day), an act on Friday 16 January 2026.
+   The page said the act was late.
+   The Act says it was in time.
+   Each of the five now asks for the first and the second public holiday on or after the day the period would otherwise end (1 January 1900 for none).
+   Two holidays are the most a question takes.
+2. **Six questions fixed a fact without saying so.**
+   Section 124(1)(b) fixed "the authority has reasonable grounds for believing that an offence has been committed, or wishes to inquire" at false, so a person who had not complained was told no.
+   Section 125(1) fixed "the proceedings arise from a complaint made by an employee or a subcontractor for labour" at true, so anyone else who complained was told yes.
+   Section 137(1) fixed "the person is a body of persons or a body corporate" at false, so a company served by delivery to its director was told no.
+   Section 115(4) passed "not decided" for the meaning of "employer" in section 2(1); the question now says so in its own words.
+   The two Third Schedule item 4 questions (gross rate, basic rate) fixed "in employment for less than 3 weeks" at false; each now asks, and a person who has not been in employment for 3 weeks is told NOTHING, because item 5 then counts other weeks.
+   The basic-rate question says in its own words that item 6 applies paragraph (c) of item 5 whatever the purpose of the calculation.
+   Given the value the old question fixed, each of the five that now takes an input gives the answer it gave before (the updated old cases check this).
+3. **54 prompts asked for "your basic pay for a month, in dollars, before overtime and bonuses".**
+   Section 35 measures a salary "excluding overtime payments, bonus payments, annual wage supplements, productivity incentive payments and any allowance however described", and the seat takes the allowances as 0.
+   A person who counted an allowance in their basic pay could pass the ceiling and be told that Part 4 does not apply.
+   Example given by a reader: a non-workman paid $2,000 basic and a $700 allowance who answered $2,700 passes the $2,600 ceiling.
+   The prompt now uses the Act's words, and a sentence in plain words after them.
+4. **60 questions gave an answer on the Act's own ceilings and proportions without saying so.**
+   They are the questions that use the ceilings of section 35 and section 33(1) ($4,500 and $2,600, "or such other amount as the Minister may prescribe") and the proportions and percentage of sections 29(1), 30(2), 31(3), 31(5) and 32(1) ("or such other proportion prescribed in substitution by the Minister", and "or such other percentage" in section 32(1)).
+   The seat passes no other figure.
+   Each of the 60 questions now ends with "The answer is for the Act's own figures, and holds if the Minister has prescribed no other figure."
+   This row has not looked for any such order, so whether the Minister has prescribed one is not known here.
+
+### Known faults, not mended
+
+Found on 2026-12-28 by five fresh readers (Claude Opus models), each given two of the row's questions.
+Each reader put the questions to invented people, answered honestly for them, and compared the answer the page gave with the Act, at commit `7feafb35c477` of this repository.
+Each of the ten questions drew at least one finding.
+The readers rated each of their 51 findings; 23 were rated sure and are listed below as they were found, not judged here.
+The other 28 (24 fairly sure, 4 unsure) are not recorded in this repository.
+None of the 23 is mended.
+
+Five kinds, as the readers' findings sort:
+
+1. **Who the Act covers.**
+   Eight of the ten questions answer a domestic worker or a seafarer under a section that does not cover them.
+   Section 2(1) says "employee" "does not include any of the following: (a) any seafarer; (b) any domestic worker".
+   No prompt or sentence says so.
+2. **Service before a business was transferred or taken over** (section 18A(1)(b)).
+   The prompts ask about service "with this employer", so service with the earlier owner is left out (sections 10(3), 14(2), 88A and 76(2B)).
+3. **"No answer on these facts" where the Act gives a plain answer** (sections 14(1), 76(2B) and 96(1)(a)).
+4. **A prompt that asks for the legal conclusion, or has two truthful answers** ("due inquiry", "hospitalised", "within the time prescribed", "authorised by the Employment Act").
+5. **A limit from a section the question does not mention** (sections 10(2), 87A(2)(a), 89(3)(b), (4), (6), (7), and 88A(4) and (5)).
+
+| Question | What the page did |
+| --- | --- |
+| s 10(3) | never asks whether the contract sets a notice period (s 10(2) lets the contract govern) |
+| s 14(2) | a person forced to resign is told "No" |
+| s 14(2) | a domestic worker or seafarer is told "Yes" |
+| s 14(2) | prompt 6 (section 3 of the Employment Claims Act 2016) cannot be answered by an ordinary person |
+| s 14(2) | prompt 7 offers a remedy that s 14(2) does not give |
+| s 88A | a person who has just completed a year is told "0 days" |
+| s 88A | a domestic worker or seafarer is told a number of days |
+| s 88A | a person who took no-pay leave is told too many days (s 88A(4)) |
+| s 88A | a person who forfeited the leave is told "7 days" (s 88A(5)) |
+| s 89 | recovery at home after hospital is not counted as "hospitalised" (s 89(3)(b)) |
+| s 89 | a second hospital stay in the year comes out as 0 days |
+| s 89 | weekends, public holidays and other non-working days are counted as paid |
+| s 89 | "medical practitioner" has a narrow meaning that the page does not give |
+| s 89 | cosmetic treatment and work injuries are not asked about (s 89(10), (7)) |
+| s 89 | workers whom the Act does not cover are given a number |
+| s 26(1) | a domestic worker is told that s 26(1) protects them |
+| s 23(1) | a person not yet paid cannot answer the prompt that asks the payment date |
+| s 76(2B) | a woman whose employer was taken over is told "No" (s 18A(1)(b)) |
+| s 87A(1) | the page ignores the limit of 14 days for each child (s 87A(2)(a)) |
+| s 87A(1) | a domestic worker is told she has 2 days |
+| s 96(1)(a) | an incomplete or inaccurate pay slip gets "No answer", where s 96(4) says the employer is taken to have failed |
+| s 96(1)(a) | the second prompt asks about "the time prescribed", which neither the page nor the Act states |
+| s 96(1)(a) | a domestic worker is told that her employer failed |
+
+### What has not been read
+
+A program that sets each name and prompt of the row's law files beside the nearest passage of the deposited text, and lists the ones that differ, listed 3,767 (1,457 of them in `ea-seat.l4`).
+It lists and does not judge, and none of the 3,767 has been read.
+Of the 1,390 prompts in `ea-seat.l4`, 68 occur three times or more and cover 512 of them; apart from the basic-pay prompt above, they have not been read against the text.
+No estimate is given here of how many faults the rest holds.
+
 Status: draft. No lawyer or other domain expert has read this encoding against the text, and it has not been checked against the official text.
 Written on 2026-11-05 by Sonnet 5.5 agents (`claude-sonnet-5-5`) working in parallel, and merged by the lead agent of the session that ran them.
 Target dialect: `main`; every module runs on the main builds 1.6.109 and 1.6.108 with the same four counts.
@@ -71,6 +163,7 @@ The existing `naive-2026-10` and `baseline-2026-10` encodings of the Act are sep
 ## What check.sh prints
 
 `check.sh` on the merged folder, with `l4` 1.6.109 (main, 4c887e0) as the encoding's build and 1.6.108 (main, 2ae7c9b) as the second main build: 54 modules, 0 errors, 3926 assertions satisfied, 0 failed, 0 refused, and every module has the same four counts on both ("same").
+On 2026-12-28, after the mend described under "Read this first", `check.sh` with `l4` 1.7.124 (main, 78e7e3b) printed 0 errors, 3968 assertions satisfied, 0 failed and 0 refused over the same modules; the row before the mend printed 3946 satisfied (`ea-cases-seat.l4` 1315, now 1337).
 `srcrefs.py check --refs` against the converted texts in `registers/source-bundle/`: 4,372 `src:` lines checked clean over the 53 modules that quote the Employment Act or the Notification; `sgia-interpretation-time.l4` quotes the Interpretation Act and is excluded.
 
 ## Independent test pass
