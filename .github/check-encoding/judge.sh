@@ -15,8 +15,13 @@
 #     repository is checked out in are left out, so a line inserted above an old fault does not make it new.
 # What was already failing at BASE is printed and not counted: nobody is stopped by a fault they did not make, and no
 # encoding.json carries a number only to let a fault through.
-# A fault that an error hid at BASE (check.sh prints the warnings and the failed assertions of a file, but a file that does not
-# compile has none) counts as added when the change mends the error: it was not printed before.
+# One fault is never history: a stale `target`. encoding.json says the row was checked with that build (ENCODING-GUIDE.md), and a
+# change that adds, changes, deletes or renames a .l4 file in the folder (not one in a folder below it: check.sh runs only the
+# files directly in it) has just had the row checked with the pinned build, so it fails until the target says so, and the message
+# gives the line to write. A change to the row's other files (notes, licence, provenance) leaves it printed and not counted.
+# A row whose target is `unstable` has no such line and is not affected.
+# A warning that appears in a file that had errors at BASE and no warnings counts as added, and the message says that the errors
+# may have hidden it: a file that does not compile can print fewer warnings and failed assertions.
 # A .l4 file renamed within the folder is followed.
 # A folder that is new has no BASE and is judged as check.sh judges it, except for the faults of its subject: the lines that begin
 # `subject.json:` or `the subject` are history when the subject has another encoding at BASE with the same line.
@@ -172,6 +177,18 @@ if [ -z "$sibling" ]; then
                 if (od == nd) print o "\t" n }' > "$tmp/renames.txt"
 fi
 
+# Does the change touch a .l4 file of the folder (added, changed, deleted or renamed)?
+l4changed=""
+if [ -z "$sibling" ]; then
+  # -z: git quotes a name that has a quote, a backslash or a control character even with core.quotePath=false
+  if ! git diff -z --no-renames --name-only "$basecommit" HEAD -- "$folder" > "$tmp/changed.z" 2> /dev/null || ! tr '\0' '\n' < "$tmp/changed.z" > "$tmp/changed.txt"; then
+    echo
+    echo "judge: the files this change touches in $folder could not be listed, so the failures above count."
+    exit 1
+  fi
+  [ "$(LC_ALL=C awk -v prefix="$folder/" 'index($0, prefix) == 1 { r = substr($0, length(prefix) + 1); if (r !~ /\// && r ~ /\.l4$/) c++ } END { print c + 0 }' "$tmp/changed.txt")" -eq 0 ] || l4changed=1
+fi
+
 records "$tmp/base.out" "$basetree" "$tmp/renames.txt" > "$tmp/base.rec"
 [ -z "$sibling" ] || { LC_ALL=C awk -F'\t' '$1 == "FAIL" && ($2 ~ /^subject\.json: / || $2 ~ /^the subject/)' "$tmp/base.rec" > "$tmp/base.sub" && mv "$tmp/base.sub" "$tmp/base.rec"; }
 records "$tmp/head.out" "$ROOT" > "$tmp/head.rec"
@@ -180,7 +197,7 @@ if [ "$(wc -l < "$tmp/head.rec" | tr -d ' ')" != "$printed" ]; then
   echo "judge: $printed failure lines were printed and $(wc -l < "$tmp/head.rec" | tr -d ' ') were read, so the failures above count."
   exit 1
 fi
-if ! LC_ALL=C awk -F'\t' -v basefile="$tmp/base.rec" '
+if ! LC_ALL=C awk -F'\t' -v basefile="$tmp/base.rec" -v l4changed="$l4changed" '
   FILENAME == basefile {   # not FNR == NR: that is also true of the head when the base file is empty
     if ($1 == "DIAG") { bT[$2 SUBSEP $3]++; bM[$2 SUBSEP $3 SUBSEP $4]++ }
     else if ($1 == "MORE") { bT[$2 SUBSEP $3] += $4; bMore[$2 SUBSEP $3] = 1 }
@@ -188,18 +205,32 @@ if ! LC_ALL=C awk -F'\t' -v basefile="$tmp/base.rec" '
     else if ($1 == "FAIL") bF[$2]++
     next
   }
+  function emit(status, text, file, kind) { n++; st[n] = status; tx[n] = text; fl[n] = file; wk[n] = kind }
   $1 == "DIAG" { k = $2 SUBSEP $3; hT[k]++; keys[k] = 1; hM[k SUBSEP $4]++; msg[k SUBSEP $4] = 1; next }
   $1 == "MORE" { k = $2 SUBSEP $3; hT[k] += $4; keys[k] = 1; next }
-  $1 == "MISM" { worse = ($3 + 0 > bD[$2] + 0) || ($2 in bG && $5 + 0 > bG[$2] + 0); print (worse ? "ADDED" : "BEFORE") "\t" $4; next }
-  $1 == "FAIL" { seen[$2]++; print ((seen[$2] > bF[$2]) ? "ADDED" : "BEFORE") "\t" $2; next }
+  $1 == "MISM" { f = $2; sub(/\|.*/, "", f); worse = ($3 + 0 > bD[$2] + 0) || ($2 in bG && $5 + 0 > bG[$2] + 0); emit(worse ? "ADDED" : "BEFORE", $4, f); next }
+  $1 == "FAIL" {
+    seen[$2]++
+    if (l4changed != "" && $2 ~ /^encoding\.json: target is .*, and this check is with l4-ide-build-[0-9]+$/) {
+      w = split($2, parts, " ")
+      emit("ADDED", $2 ". This change touches a .l4 file of the row, so write: \"target\": \"" parts[w] "\"", "")
+    } else emit((seen[$2] > bF[$2]) ? "ADDED" : "BEFORE", $2, "")
+    next
+  }
   END {
     for (k in keys) {
       split(k, a, SUBSEP); f = a[1]; kind = a[2]; h = hT[k]; b = bT[k] + 0
-      if (h > b) { print "ADDED\t" f ": " h " " kind "s, and " b " at the base"; continue }
+      if (h > b) { emit("ADDED", f ": " h " " kind "s, and " b " at the base", f, kind); continue }
       swapped = ""
       if (!(k in bMore)) for (m in msg) { split(m, c, SUBSEP); if (c[1] == f && c[2] == kind && hM[m] > bM[m]) swapped = c[3] }
-      if (swapped != "") print "ADDED\t" f ": a " kind " that was not there at the base: " substr(swapped, 1, 120)
-      else print "BEFORE\t" f ": " h " " kind "s, and " b " at the base"
+      if (swapped != "") emit("ADDED", f ": a " kind " that was not there at the base: " substr(swapped, 1, 120), f)
+      else emit("BEFORE", f ": " h " " kind "s, and " b " at the base", f)
+    }
+    for (i = 1; i <= n; i++) {
+      t = tx[i]; e = bT[fl[i] SUBSEP "error"] + 0
+      if (st[i] == "ADDED" && fl[i] != "" && wk[i] == "warning" && e > hT[fl[i] SUBSEP "error"] + 0 && bT[fl[i] SUBSEP "warning"] + 0 == 0)
+        t = t " (" fl[i] " had " e " errors at the base, which may have hidden these: a file that does not compile can print fewer warnings and failed assertions)"
+      print st[i] "\t" t
     }
   }' "$tmp/base.rec" "$tmp/head.rec" > "$tmp/verdict.raw"; then
   echo
@@ -225,7 +256,7 @@ if [ "$before" -gt 0 ]; then
 fi
 if [ "$added" -gt 0 ]; then
   echo "  added by this change ($added):"
-  LC_ALL=C grep '^ADDED' "$tmp/verdict.txt" | cut -f2 | cut -c1-300 | sed 's/^/    /'
+  LC_ALL=C grep '^ADDED' "$tmp/verdict.txt" | cut -f2 | cut -c1-600 | sed 's/^/    /'
   echo "JUDGED: $added to fix, that this change adds"
   exit 1
 fi
