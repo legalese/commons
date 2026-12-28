@@ -769,13 +769,14 @@ Each joined rule's old `#TRACE` passes the inputs that make the condition hold (
 - Found right: 49. Found wrong: 1 (1.9%). Unsure: 3.
 - Put back (bare again, as they were), 4: s 490.02901 (the one found wrong: where an exemption order is made after the notice was served, the joined rule answers `FULFILLED`, although the text makes the duty run from service until the order is made, so a later event wiped out an earlier duty), and the 3 the reader was unsure of, s 490.1(1), s 490.2(2) and s 490.81(7.1) (each takes inputs about "the property" as a whole, and for property returned in part or of mixed kinds the duty could fail to arise although the text imposes it; none of the inputs says "this item of property").
   A duty that fails to arise where the text imposes it is the fault this change exists to mend, so the doubt goes against the join.
-- Joined and left: 49 of 91 (54%), of which 1 uses a `REFUSE` arm: s 490.41(1) refuses where it is not supplied whether the property is a dwelling-house, which section 2 defines.
+- Joined and left: 49 of 91 (54%), of which 1 uses a `REFUSE` arm: s 490.41(1) refuses where it is not supplied whether the property is a dwelling-house, which section 2 defines (no trace passes the inputs that make it refuse; run by hand with them, it refuses with that message).
 - Over-reaching, left joined: for 18 of the 49 the readers noted a case in which the rule imposes the duty although the text does not (the readers' notes give, for example, an application gate, an eligibility under an earlier section, a timing window, or a subsection already satisfied); each did so before it was joined, because a bare duty is owed in every case, so the join only narrows it.
 - The 49 were not read a second time.
 
 Day 0 of the 4 clock duties: 1 said in a comment what day 0 of a trace stands for (s 490.5(3)), and 3 now carry one added comment line, `-- Day 0 of a trace: ...`, as the first line of the rule.
-None reads "not named in the text".
+Two of the three read "not named in the text" (s 490.81(4) and s 810(3.1): the text gives only an event that the act must come before, and no starting day); the third, s 490.5(2), names the day of the filing of the application.
 The three lines are the only change of that step: no input, test or code line was added.
+The change added 51 traces (34 in the three tests modules of part 18, 10 in the remediation tests and 7 in the peace-bond tests), and it moved lines of the six modules: the trace counts and the `(module:line)` citations in `notes/` and in `NEEDS-CORE.md` are those of the commit before this one, except the four citations in the two `NEEDS-CORE.md` files, which were renumbered.
 The 18 duties of kind partial, held and put back are in a table for a rule author, `DUTIES-FOR-A-RULE-AUTHOR.md`: for each, the section, the words of the condition copied from the deposit, what the encoding does now, and what is missing.
 An independent reader checked each of the first 14 rows against the text and the module: 2 were wrong in one respect (the kind of one, s 490.029051(3), which is partial and not "no function", and what is missing for another) and were corrected, and the 4 rows for the put-back duties were added after that and were not read by a second reader; the corrected and added rows were not read a second time.
 
@@ -794,6 +795,8 @@ By kind, and not to be forced into the join:
 - **Scope, not a trigger (10).**
   The words after the verb say whom or what the duty covers, and a condition does not mend that.
   s 490.02903(3), s 490.02905(3), s 490.029051(4), s 490.029051(5), s 490.02909(2), s 490.029111(4), s 490.029112(4), s 490.029112(5), s 490.02913(2), s 715.37(4)(c).
+  Two of these, s 490.029051(5) and s 490.029112(5) (the court is to cause notice to be given "of a variation order made under this section"), have beside them a function whose one input is `the court makes a variation order under this section`; an independent reviewer thought they may fit the join.
+  They were not joined, because every join of this change was read against the text first and these two were not; a rule author may join and read them.
 - **Held (2).**
   The text and the function beside the duty fit the join, but the duty is only the `HENCE` of another duty that is not joined, so joining it alone would change what the chain does (joined alone it did not pass `l4 check`).
   s 810.1(3.05) (add), s 810.2(6) (add).
