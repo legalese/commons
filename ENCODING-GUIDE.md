@@ -258,7 +258,7 @@ subjects/<jurisdiction>/<slug>/          the subject
       *.l4                               the rules, and the case files that test them
 ```
 
-**No scripts in `subjects/`.** There is one script to check an encoding, the skill's [`check.sh`](.claude/skills/encoding-a-subject/check.sh). Run it on the encoding's folder; do not copy it or write another.
+**No scripts in `subjects/`.** There is one script to check an encoding, the skill's [`check.sh`](.claude/skills/encoding-a-subject/check.sh), which also runs the skill's [`bare-duties.py`](.claude/skills/encoding-a-subject/bare-duties.py) to count duty rules that take no input. Run it on the encoding's folder; do not copy it or write another.
 A script that converted a source or generated L4 stays out of the repository: commit what it made.
 The commit hook refuses scripts; turn it on once in each clone with `git config core.hooksPath .githooks`.
 Notes from before 23 December 2026 name scripts that stood in the encoding's own folder (`check.sh`, `srcrefs.py` and others). They are in the git history.

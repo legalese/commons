@@ -254,6 +254,36 @@ if [ -n "$version_main" ]; then
   dir="$(tree x unstable both-read.l4)"
   check x "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE" CHECK_PINS="$(pins "$build" "$unstable_tag" x)"
   verdict x "(x) the pinned unstable build passes without a note about the pin" 0 '^PASSED$' '!FAIL' '!CI checks with'
+
+  # (y) bare-duties.py: tests/fixtures/bare-duties.l4 has two duties that take no input and test nothing, each with a function
+  # beside it that no duty calls (one function's name holds a quotation mark), one such duty with no function, a negative
+  # number, and one duty that calls its function; both builds print the same parse. (z) check.sh prints the count as a note and still passes; CHECK_DUTIES=none leaves it out.
+  if ! command -v python3 >/dev/null 2>&1; then skip "(y) and (z) need python3"
+  else
+    for pair in "main:$L4_MAIN" "unstable:$L4_UNSTABLE"; do
+      kind="${pair%%:*}" bin="${pair#*:}"
+      status=0; "$SKILL/bare-duties.py" --l4 "$bin" "$FIX/bare-duties.l4" > "$WORK/y-$kind.out" 2>&1 || status=$?
+      verdict "y-$kind" "(y) bare-duties.py lists the bare duties, with who does what and the inputs of the function beside each, and not the joined duty, with the $kind build" 0 \
+        '`bare prohibition`  @ref s 1 \(src:10-12\)' 'who does what: `the court` `sit`' \
+        'companion not called by any duty: `may sit` \(line 6, 1 input, gives MAYBE BOOLEAN\)' 'its inputs: `the matter is an appeal` IS A BOOLEAN' \
+        '`bare duty without a companion`  @ref s 3' '!joined prohibition' \
+        'companion not called by any duty: `s 4 "operator" the person is one`' '^[^ ].*bare duty beside a quoted name`  @ref s 4 \(src:act:30-31\)$' \
+        '^4 duty rules, 3 with no input and no test, 2 of those with a companion beside them that no duty calls$' '!PROBLEM'
+      status=0; "$SKILL/bare-duties.py" --l4 "$bin" --joined --quiet "$FIX/bare-duties.l4" > "$WORK/yj-$kind.out" 2>&1 || status=$?
+      verdict "yj-$kind" "(y) with --joined it lists the duty that calls its function, with its party and act beside the inputs, with the $kind build" 0 \
+        '`joined prohibition`  @ref s 2 \(src:13-14\)' 'who does what: `the clerk` `file`' \
+        'calls `bar on filing` \(line 21\) with the inputs: `the matter is an appeal` IS A BOOLEAN' 'duty rules that take inputs and call a function of the same lines: 1$'
+    done
+    status=0; "$SKILL/bare-duties.py" --l4 "$WORK/no-such-l4" "$FIX/bare-duties.l4" > "$WORK/y-nol4.out" 2>&1 || status=$?
+    verdict y-nol4 "(y) with no l4 at the path it names the file it could not read, counts it, and still exits 0" 0 \
+      '^PROBLEM: could not read ' '^0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls; 1 of 1 files could not be read, and are not counted$'
+    dir="$(tree z "l4-ide-build-$build" bare-duties.l4)"
+    check z "$dir" L4="$L4_MAIN"
+    verdict z "(z) check.sh prints the duty count as a note, and the folder still passes" 0 '^PASSED$' '!FAIL' \
+      '^  note  4 duty rules, 3 with no input and no test, 2 of those with a companion beside them that no duty calls$'
+    check z2 "$dir" L4="$L4_MAIN" CHECK_DUTIES=none
+    verdict z2 "(z) CHECK_DUTIES=none leaves the note out" 0 '^PASSED$' '!duty rules'
+  fi
 fi
 
 echo
