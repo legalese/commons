@@ -441,6 +441,32 @@ TOTAL (10 modules)                             3       442       3        0
 
 with every other module as above, and exit 1: three failures, each counted as an error.
 
+### 6.1 Dropped `LEST` clauses (2026-12-28)
+
+Status: decided by Claude on 2026-12-28 (assumed, not ruled); it can be reverted by reverting its commit.
+
+At `unstable-20261228-989d3ef`, `l4 check` printed `lint/lest-without-deadline` at 10 places in three modules: `nd67-vn27-fund-art14-16.l4` (1), `nd67-vn27-fund-art18-22.l4` (3) and `nd67-vn27-art75.l4` (6).
+Each is a `MUST` with neither `WITHIN` nor `BEFORE`, so the `LEST` after it cannot be reached: time alone never takes the rule there.
+Each was read against the `src:` lines quoted above its rule and the comment that explains it (the gazette text itself is not deposited here).
+None gives a period for the act the rule asks for, with two things to know: Article 18(2) says "trước ngày 31 tháng 3" (before 31 March) between the sending and the publication, and the row reads it with the sending only (fork V17), so the publication is read as having no period; and Article 75(8) covers the advance and the compensation in one rule, while the advance's 3 working days are Article 12(3), in row VN-10.
+The ten `LEST` clauses are dropped, each replaced by two comment lines that name the reason and carry the clause word for word, so no later line moves.
+`grep -n -e '-- no LEST:' *.l4` finds all ten.
+
+| class | sites |
+| ----- | ----- |
+| the text gives no period | Article 20(2)(c); Article 18(2), publication (fork V17); Article 21(1)(d); Article 75(5); Article 75(7); Article 75(9), the police's copying costs; Article 75(13), which follows the Council's request |
+| the text gives a standard of time with no number | Article 21(1)(b), "ngay sau khi phê duyệt" (immediately after the approval); Article 75(8), "nhanh chóng" (promptly) |
+| a duty that holds throughout | Article 75(12) |
+
+The lint's own message offers two repairs, adding a `WITHIN` or removing the `LEST`.
+This row removes it, because the text gives no number to put in a `WITHIN`; a period supplied as an input, as the `sg/companies-act-1967` row does, is another reading and is not taken here.
+A duty that holds throughout is better said with the `lasting` library, which the unstable build `unstable-20261228-989d3ef` carries and `l4-ide-build-124` does not; it is not used here.
+The three `` `WAIT UNTIL` `` in `nd67-vn27-tests.l4` are respelled `WAITUNTIL` in the same change.
+
+What the change does to the answers: `l4 run` of `nd67-vn27-tests.l4`, `nd67-vn27-art17-tests.l4` and `nd67-vn27-findings.l4` prints the same results before and after, once the dropped clause's own text, blank lines and column numbers are set aside.
+The visible differences are that the ten warnings are gone, and that a `#TRACE` which ends with one of these duties still open prints it without the `LEST` it used to carry; in the output of `nd67-vn27-tests.l4`, six printed lines lose it, at three traces.
+`check.sh` with `unstable-20261228-989d3ef` after the change: 0 errors, 0 warnings, 445 assertions satisfied, 0 failed, 0 refused, `PASSED`.
+
 ## 7. The `vnsrc check` line
 
 The brief's command, over every `.l4` and every `.md` of this directory except `BRIEF.md`, run from this directory on 2026-10-07:
