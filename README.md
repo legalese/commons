@@ -27,7 +27,7 @@ This repository was called `canon` until October 2026; old links redirect here.
 1. Fork this repository and open your copy in [Claude Code](https://claude.com/claude-code); [ENCODING-GUIDE.md](ENCODING-GUIDE.md), section 9, gives the commands.
 2. Load the two L4 skills: `encoding-a-subject` comes with the repository, and `writing-l4-rules` comes from the L4 plugin; section 1 of the guide says how.
 3. Point it at a law and ask for the whole job, for example:
-   *"Encode the Interpretation Act of Malaysia for the L4 Commons, solo, with the `encoding-a-subject` skill, and finish with a pull request to legalese/commons."*
+   _"Encode the Interpretation Act of Malaysia for the L4 Commons, solo, with the `encoding-a-subject` skill, and finish with a pull request to legalese/commons."_
 4. That is one session doing the whole job: it gathers the official text, writes a brief, encodes the law section by section with citations, tests it with the newest main release of `l4`, has an independent pass write tests from the source alone, writes `NOTES.md`, and opens a pull request from your fork.
 
 What we care about most in a contribution is **the forks**.
@@ -66,10 +66,14 @@ Every subject declares exactly one of:
 ## Versioning: two axes, deliberately separate
 
 The **encoding version** (semver, `version` in each encoding's `encoding.json`) numbers the encoding itself — it
-increments when the L4 changes. The **law-time axis** is inside the encoding: L4's
-`EVAL UNDER RULES EFFECTIVE AT` evaluates any entry under the rules effective at a chosen
-date, so amended regimes are dated arms in one artifact, not forked files. An encoding at
-version 2.1.0 can still answer questions about the law as it stood in 2016.
+increments when the L4 changes.
+
+The **law-time axis** is separate: an encoding is written for the editions of the law that it says it covers, and for no others.
+Where it covers more than one, its rules carry dated arms, each giving the rule from a stated date, or a table of versions.
+`l4` does not enforce that limit: an encoding with no dated arms gives its one answer whatever date you have in mind, without a warning, and one with dated arms may do the same for a date before its first arm, unless its author made it refuse.
+Most encodings here are checked with a `main` build of `l4`; there, a rule that depends on the edition takes the date as an ordinary input.
+One checked with an `unstable` build can instead read `RULES EFFECTIVE DATE`, and be asked about a date with `EVAL UNDER RULES EFFECTIVE AT`; `main` has neither.
+A small amendment is a new dated arm in the same encoding; a restructured Act, or a full consolidated encoding of a new edition, may be a sibling encoding, which must say which one it continues.
 
 ## Gates: human sign-off you can verify yourself
 
