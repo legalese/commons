@@ -1,0 +1,128 @@
+IMPORT prelude
+
+§ `4 U.S.C. 113 - residence of Members of Congress for State income tax laws`
+
+DECLARE `kind of person` IS ONE OF
+    `a Senator`
+    `a Representative`
+    `the delegate from the District of Columbia`
+    `the delegate from Guam`
+    `the delegate from the Virgin Islands`
+    `the Resident Commissioner from Puerto Rico`
+    `a delegate from somewhere the section does not name`
+    `not a member or delegate of Congress`
+
+DECLARE `kind of jurisdiction` IS ONE OF
+    `a State`
+    `the District of Columbia`
+    `a political subdivision of a State or of the District of Columbia`
+    `a territory or possession or a subdivision of one`
+
+DECLARE `levied tax` HAS
+    `on net income` IS A BOOLEAN @desc Is the tax levied on, with respect to, or measured by, net income?
+    `on gross income` IS A BOOLEAN @desc Is the tax levied on, with respect to, or measured by, gross income?
+    `on gross receipts` IS A BOOLEAN @desc Is the tax levied on, with respect to, or measured by, gross receipts?
+
+DECLARE `member and jurisdiction` HAS
+    `the person` IS A `kind of person` @desc What office did the person hold at the time asked about: for pay or other income, on the day it was paid or received; for treating the person as a resident, at the time for which the jurisdiction would do so? Section 113 names no day; this question takes that day.
+    `the jurisdiction` IS A `kind of jurisdiction` @desc What kind of jurisdiction levies the tax?
+    `abode there to attend sessions` IS A BOOLEAN @desc Did the person maintain, at that time, a place of abode in this jurisdiction for purposes of attending sessions of Congress?
+    `represents the State` IS A BOOLEAN @desc Did the person represent, at that time, the State concerned (the State that taxes, or whose subdivision taxes)?
+    `represents a district in the State` IS A BOOLEAN @desc Did the person represent, at that time, a district in that State?
+
+§§ `(b) and section 110(c) - meanings`
+
+-- src:197 | (1) the term “Member of Congress” includes the delegates from the District of Columbia, Guam, and the Virgin Islands, and the Resident Commissioner from Puerto Rico; and
+-- "Includes" does not close the list, so another delegate is left unanswered.
+GIVEN person IS A `kind of person` @desc What office did the person hold at the time asked about? Section 113 names no day; this question takes that day.
+GIVETH A BOOLEAN
+DECIDE `is a Member of Congress` IS
+    CONSIDER person
+    WHEN `a Senator` THEN TRUE
+    WHEN `a Representative` THEN TRUE
+    WHEN `the delegate from the District of Columbia` THEN TRUE
+    WHEN `the delegate from Guam` THEN TRUE
+    WHEN `the delegate from the Virgin Islands` THEN TRUE
+    WHEN `the Resident Commissioner from Puerto Rico` THEN TRUE
+    WHEN `a delegate from somewhere the section does not name` THEN REFUSE "section 113(b)(1) does not say whether a delegate it does not name is a Member of Congress"
+    WHEN `not a member or delegate of Congress` THEN FALSE
+
+-- src:164 | (c) The term “income tax” means any tax levied on, with respect to, or measured by, net income, gross income, or gross receipts.
+-- src:192 | for purposes of any income tax (as defined in section 110(c) of this title)
+GIVEN tax IS A `levied tax` @desc The tax being levied
+GIVETH A BOOLEAN
+DECIDE `is an income tax` IF
+       tax's `on net income`
+    OR tax's `on gross income`
+    OR tax's `on gross receipts`
+
+-- always TRUE because the section names only who is a State; for a territory it
+-- gives no answer and the function refuses instead of answering FALSE.
+-- src:198 | (2) the term “State” includes the District of Columbia.
+-- The text does not say that "State" takes in a territory or possession here;
+-- section 110(d), which does, is for sections 105 to 109 only.
+GIVEN jurisdiction IS A `kind of jurisdiction` @desc What kind of jurisdiction levies the tax?
+GIVETH A BOOLEAN
+DECIDE `is a State or subdivision for section 113` IS
+    CONSIDER jurisdiction
+    WHEN `a State` THEN TRUE
+    WHEN `the District of Columbia` THEN TRUE
+    WHEN `a political subdivision of a State or of the District of Columbia` THEN TRUE
+    WHEN `a territory or possession or a subdivision of one` THEN REFUSE "section 113 does not say whether State includes a territory or possession other than the District of Columbia"
+
+§§ `(a) The bans`
+
+-- src:192 | (a) No State, or political subdivision thereof, in which a Member of Congress maintains a place of abode for purposes of attending sessions of Congress may, for purposes of any income tax
+-- src:195 | unless such Member represents such State or a district in such State.
+-- The question it answers: Does the ban of 4 U.S.C. 113(a), which concerns income taxes only, protect this person against this jurisdiction for this tax? (A law printed after section 113 separately bars a yearly property tax on a motor vehicle of a Member of Congress or the Member's spouse, from 1985; FALSE here says nothing about that.)
+GIVEN facts IS A `member and jurisdiction` @desc The person and the jurisdiction
+      tax IS A `levied tax` @desc The tax being levied
+GIVETH A BOOLEAN
+DECIDE `section 113 a applies` IS
+    BRANCH
+        IF NOT `is an income tax` tax THEN FALSE
+        IF NOT facts's `abode there to attend sessions` THEN FALSE
+        IF facts's `represents the State` OR facts's `represents a district in the State` THEN FALSE
+        IF NOT `is a Member of Congress` (facts's `the person`) THEN FALSE
+        OTHERWISE `is a State or subdivision for section 113` (facts's `the jurisdiction`)
+
+-- src:193 | (1) treat such Member as a resident or domiciliary of such State or political subdivision thereof; or
+-- A ban ("No State ... may").
+-- The question it answers: Is the jurisdiction forbidden to treat this person as a resident or domiciliary?
+GIVEN facts IS A `member and jurisdiction` @desc The person and the jurisdiction
+      tax IS A `levied tax` @desc The tax being levied
+GIVETH A BOOLEAN
+DECIDE `may not treat as resident or domiciliary` IF
+    `section 113 a applies` facts tax
+
+-- src:194 | (2) treat any compensation paid by the United States to such Member as income for services performed within, or from sources within, such State or political subdivision thereof,
+-- The question it answers: Is the jurisdiction forbidden to treat this compensation as income earned or sourced there?
+GIVEN facts IS A `member and jurisdiction` @desc The person and the jurisdiction
+      tax IS A `levied tax` @desc The tax being levied
+      `paid by the United States to the Member` IS A BOOLEAN @desc Is the money compensation paid by the United States to this Member?
+GIVETH A BOOLEAN
+DECIDE `may not treat the compensation as local income` IS
+    IF `paid by the United States to the Member`
+    THEN `section 113 a applies` facts tax
+    ELSE FALSE
+
+-- Compliance: what was done, compared with the ban of subsection (a)(1).
+GIVEN facts IS A `member and jurisdiction` @desc The person and the jurisdiction
+      tax IS A `levied tax` @desc The tax being levied
+      `treated as resident` IS A BOOLEAN @desc Did the jurisdiction treat the person as a resident or domiciliary for this tax?
+GIVETH A BOOLEAN
+DECIDE `breaks subsection a 1` IS
+    IF `treated as resident`
+    THEN `may not treat as resident or domiciliary` facts tax
+    ELSE FALSE
+
+-- Compliance: what was done, compared with the ban of subsection (a)(2).
+GIVEN facts IS A `member and jurisdiction` @desc The person and the jurisdiction
+      tax IS A `levied tax` @desc The tax being levied
+      `paid by the United States to the Member` IS A BOOLEAN @desc Is the money compensation paid by the United States to this Member?
+      `treated as local income` IS A BOOLEAN @desc Did the jurisdiction treat it as income for services performed within, or from sources within, the jurisdiction?
+GIVETH A BOOLEAN
+DECIDE `breaks subsection a 2` IS
+    IF `treated as local income`
+    THEN `may not treat the compensation as local income` facts tax `paid by the United States to the Member`
+    ELSE FALSE

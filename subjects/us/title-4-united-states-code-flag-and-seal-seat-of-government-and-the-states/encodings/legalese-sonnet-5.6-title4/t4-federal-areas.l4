@@ -1,0 +1,613 @@
+-- t4-federal-areas.l4 : 4 U.S.C. sections 105 to 107, 109 and 110 -- State taxes in Federal areas.
+-- Seat: a taxpayer. "May the State levy its sales or use tax, or its income tax, on this sale, use or income of mine,
+-- although it was in a Federal area?"
+-- Source: ../../registers/source-bundle/usc04.txt (OLRC release point Public Law 119-142); `-- src:N | ...` lines are slices of line N.
+--
+-- What is encoded: sections 105(a) and (b), 106(a) and (b), 107(a) and (b), 109 and 110(a) to (e). Section 108 is inert (quoted below).
+-- Section 104 (motor fuel on a reservation) is read only as far as section 110(b) refers to it: whether it applies is an input.
+-- Section 111 is another subject and not encoded. 26 U.S.C. 3797 (the meaning of "person", section 110(a)) is not in the bundle: an input.
+--
+-- What else decides, and is asked for: the note after section 105 (essential support activities at the Capitol), the note after section 104
+-- (civil airports owned by the United States), and, for income, sections 113, 114 and 115, which limit what a State may tax.
+--
+-- The authorisation ("such State ... shall have full jurisdiction and power to levy and collect") is kept apart from the fact that a State
+-- levied a tax (an input, used only by the two "relief" questions at the end). The date of the sale or income decides only through the
+-- date-free rules, which take the BOOLEAN `after the commencement`, so that the solver can reason about them (proofs/).
+--
+-- Findings the encoding makes visible (NOTES-first-deposit.md has them): a gross receipts tax on sales is both a "sales or use tax" (110(b), "receipts from
+-- sales") and an "income tax" (110(c), "gross receipts"); section 107(a)'s second limb lists "sale, purchase, storage, or use" and omits the
+-- "receipts from sales" that 110(b) lists, and whether a tax on receipts from sales is nonetheless "with respect to" the sale is an input
+-- (F39: `a tax on receipts from sales counts as a tax with respect to the sale`), which every function that reaches that limb takes last.
+-- The two grants (sections 105 and 106) are asked as grants: TRUE means the sections give the State the power, FALSE means they do not give it,
+-- which is not a bar (F40).
+
+IMPORT prelude
+IMPORT daydate
+IMPORT `t4-nouns`
+IMPORT `t4-s113`
+IMPORT `t4-s115`
+
+§ `The notes after sections 104 and 105, and sections 113 to 115 -- what else decides`
+
+-- Pub. L. 100-202, section 307, printed after section 105: it takes away the duty to pay "Notwithstanding section 105".
+-- src:usc04-notes:31 | “(a) Notwithstanding section 105 of title 4, United States Code, or any other provision of law, no person shall be required to pay, collect, or account for any sales, use, or similar excise tax, or any personal property tax, with respect to an essential support activity or function conducted by a nongovernmental person in the Capitol, the House Office Buildings, the Senate Office Buildings, the Capitol Grounds, or any other location under the control of the Congress in the District of Columbia.
+-- src:usc04-notes:31 | “(c) This section shall apply to any sale, receipt, purchase, storage, possession, use, or valuation taking place after December 31, 1986.”
+-- Pub. L. 91-258, section 210, printed after section 104: (a) keeps other federal law from preventing sections 104 to 110 at civil airports the United
+-- States owns, and (b) and (c) take some taxes out of (a). Whether section 105 or 106 still carries such a tax by its own words is not settled by the text.
+-- src:usc04-notes:28 | “(a) Nothing in this title or in any other law of the United States shall prevent the application of sections 104 through 110 of title 4 of the United States Code to civil airports owned by the United States.
+-- src:usc04-notes:28 | “(b) Subsection (a) shall not apply to—“(1) sales or use taxes in respect of fuels for aircraft or in respect of other servicing of aircraft, or “(2) taxes, fees, head charges, or other charges in respect of the landing or taking off of aircraft or aircraft passengers or freight.
+-- src:usc04-notes:28 | “(c) In the case of any lease in effect on September 28, 1969, subsection (a) shall not authorize the levy or collection of any tax in respect of any transaction occurring, or any service performed, pursuant to such lease before the expiration of such lease
+DECLARE `Note to Title 4 that may concern this sale or use` IS ONE OF
+    `neither note concerns it`
+    `an essential support activity in a place under the control of Congress`
+    `fuel for aircraft or other servicing of aircraft at a civil airport owned by the United States`
+    `the landing or taking off of aircraft, passengers or freight at a civil airport owned by the United States`
+    `a lease in effect on 28 September 1969 at a civil airport owned by the United States`
+
+DECLARE `Other limits on this income tax` HAS
+    `pay for section 115`                                    IS A `services and pay` @desc Is this pay for personal services at Fort Campbell, Kentucky? All FALSE if the income is not.
+    `resident of the taxing State or subdivision`            IS A BOOLEAN @desc Were you a resident of the State, or political subdivision, that is taxing, on the day the pay was paid? (The section names no day; this question takes that day.) Read only for pay for services at Fort Campbell.
+    `member for section 113`                                 IS A `member and jurisdiction` @desc On the day the income was received (section 113 names no day; this question takes that day), were you a Member of Congress with a place of abode in the taxing jurisdiction to attend sessions, not representing it? For anyone else, "not a member or delegate of Congress".
+    `paid by the United States to the Member`                IS A BOOLEAN @desc Is this income compensation that the United States paid to you while you were such a Member? Any compensation that the United States pays a Member counts, whatever it is paid for.
+    `retirement income of one neither resident nor domiciled there` IS A BOOLEAN @desc Is this income from a retirement plan or retired pay, received by an individual (not an estate or a trust) who was neither a resident nor a domiciliary of the State that is taxing on the day the amount was received? (Section 114, which names no day.)
+    `under an airport lease in effect on 28 September 1969`  IS A BOOLEAN @desc Was the income received for a transaction or service under a lease or contract at a civil airport owned by the United States, in effect on 28 September 1969 and not yet expired (a later renewal or extension not counted)?
+    `for the landing or taking off of aircraft at a civil airport of the United States` IS A BOOLEAN @desc Is the tax in respect of the landing or taking off of aircraft, or of aircraft passengers or freight, at a civil airport owned by the United States?
+    `pay at a Columbia or Missouri River dam of one who does not reside there` IS A BOOLEAN @desc Is this pay from the United States for your services as its employee at a hydroelectric facility it owns, on the Columbia River with portions in Oregon and Washington, or on the Missouri River with portions in South Dakota and Nebraska, and were you not a resident of the State, or political subdivision, that is taxing, on the day the pay was paid? (Section 111 names no day; this question takes that day.)
+
+`no other limit on this income tax` MEANS
+    `Other limits on this income tax` WITH
+        `pay for section 115` IS (`services and pay` WITH
+            `paid to an individual` IS FALSE
+            `for personal services` IS FALSE
+            `performed at Fort Campbell, Kentucky` IS FALSE
+            `the individual is an employee` IS FALSE)
+        `resident of the taxing State or subdivision` IS FALSE
+        `member for section 113` IS (`member and jurisdiction` WITH
+            `the person` IS `not a member or delegate of Congress`
+            `the jurisdiction` IS `a State`
+            `abode there to attend sessions` IS FALSE
+            `represents the State` IS FALSE
+            `represents a district in the State` IS FALSE)
+        `paid by the United States to the Member` IS FALSE
+        `retirement income of one neither resident nor domiciled there` IS FALSE
+        `under an airport lease in effect on 28 September 1969` IS FALSE
+        `for the landing or taking off of aircraft at a civil airport of the United States` IS FALSE
+        `pay at a Columbia or Missouri River dam of one who does not reside there` IS FALSE
+
+-- Section 113 reaches an income tax; its test of that is made here from the tax as this file describes it.
+-- src:192 | (a) No State, or political subdivision thereof, in which a Member of Congress maintains a place of abode for purposes of attending sessions of Congress may, for purposes of any income tax (as defined in section 110(c) of this title) levied by such State or political subdivision thereof—
+-- src:194 | (2) treat any compensation paid by the United States to such Member as income for services performed within, or from sources within, such State or political subdivision thereof,
+@ref 4 U.S.C. s 113(a)(2), a Member's pay may not be treated as income from the jurisdiction (src:192 src:194)
+GIVEN other IS A `Other limits on this income tax`
+      tax IS A `Tax described in its own words`
+GIVETH A BOOLEAN
+`section 113 forbids the State to treat this pay as income from there` MEANS
+    `may not treat the compensation as local income`
+        (other's `member for section 113`)
+        (`levied tax` WITH
+            `on net income` IS tax's `net income`
+            `on gross income` IS tax's `gross income`
+            `on gross receipts` IS tax's `gross receipts`)
+        (other's `paid by the United States to the Member`)
+
+-- Section 115: the taxation of pay for services at Fort Campbell goes to the State of which the employee is a resident, under a heading that calls it a
+-- limitation on State authority; it would limit nothing if it left other States free. So a State where the employee does not reside may not tax it.
+-- src:226 | § 115. Limitation on State authority to tax compensation paid to individuals performing services at Fort Campbell, Kentucky
+-- src:227 | Pay and compensation paid to an individual for personal services at Fort Campbell, Kentucky, shall be subject to taxation by the State or any political subdivision thereof of which such employee is a resident.
+@ref 4 U.S.C. s 115, pay for services at Fort Campbell is taxed where the employee resides (src:226 src:227)
+GIVEN other IS A `Other limits on this income tax`
+      date IS A DATE
+GIVETH A BOOLEAN
+`section 115 gives this pay to another State` MEANS
+    `section 115 bars this taxation` (other's `pay for section 115`) (other's `resident of the taxing State or subdivision`) date
+
+§ `Section 110 -- definitions`
+
+-- 110(a): "person" has the meaning given in 26 U.S.C. 3797 (1939 Code; now 26 U.S.C. 7701(a)(1), see the note after section 110), which is not deposited: the input is `a person as section 3797 of title 26 gives the word`.
+
+-- src:163 | (b) The term “sales or use tax” means any tax levied on, with respect to, or measured by, sales, receipts from sales, purchases, storage, or use of tangible personal property, except a tax with respect to which the provisions of section 104 of this title are applicable.
+@ref 4 U.S.C. s 110(b), sales or use tax (src:163)
+-- F14: "of tangible personal property" qualifies every one of the five (TRUE), or only "use", the word it follows (FALSE).
+GIVEN tax IS A `Tax described in its own words`
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`the tax is a sales or use tax` MEANS
+        "any tax"
+    ... (    tax's `levied on`
+         ..  tax's `levied with respect to`
+         OR  tax's `measured by` )
+    ... (IF readings's `of tangible personal property qualifies every kind of tax in section 110(b)`
+         THEN        (    tax's sales
+                      ..  tax's `receipts from sales`
+                      ..  tax's purchases
+                      ..  tax's storage
+                      OR  tax's use )
+                 ... "of"
+                 ... tax's `tangible personal property`
+         ELSE   (    tax's sales
+                 ..  tax's `receipts from sales`
+                 ..  tax's purchases
+                 ..  tax's storage
+                 OR  (       tax's use
+                         ... "of"
+                         ... tax's `tangible personal property` ) ))
+    ... "except"
+    ... (NOT tax's `a tax to which section 104 applies`)
+
+-- src:164 | (c) The term “income tax” means any tax levied on, with respect to, or measured by, net income, gross income, or gross receipts.
+@ref 4 U.S.C. s 110(c), income tax (src:164)
+GIVEN tax IS A `Tax described in its own words`
+GIVETH A BOOLEAN
+`the tax is an income tax` MEANS
+        "any tax"
+    ... (    tax's `levied on`
+         ..  tax's `levied with respect to`
+         OR  tax's `measured by` )
+    ... (    tax's `net income`
+         ..  tax's `gross income`
+         OR  tax's `gross receipts` )
+
+-- src:138 | levied by any State, or by any duly constituted taxing authority therein, having jurisdiction to levy such a tax
+-- src:165 | (d) The term “State” includes any Territory or possession of the United States.
+@ref 4 U.S.C. ss 105(a) and 110(d), the State or taxing authority that levies the tax (src:138 src:165)
+GIVEN body IS A `Body that taxes`
+GIVETH A BOOLEAN
+`the body that taxes is a State, or a duly constituted taxing authority therein, having jurisdiction` MEANS
+        "levied by any"
+    ... (       (    body's `a State`
+                 ..  body's `a Territory of the United States`
+                 OR  body's `a possession of the United States` )
+         OR     body's `a duly constituted taxing authority within a State` )
+    ... body's `having jurisdiction to levy such a tax`
+
+-- src:166 | (e) The term “Federal area” means any lands or premises held or acquired by or for the use of the United States or any department, establishment, or agency, of the United States;
+@ref 4 U.S.C. s 110(e), Federal area (src:166)
+GIVEN place IS A `Place`
+GIVETH A BOOLEAN
+`the place is a Federal area` MEANS
+        "any"
+    ... (    place's lands
+         OR  place's premises )
+    ... (    place's `held by`
+         ..  place's `held for the use of`
+         ..  place's `acquired by`
+         OR  place's `acquired for the use of` )
+    ... (    place's `the United States`
+         ..  place's `a department of the United States`
+         ..  place's `an establishment of the United States`
+         OR  place's `an agency of the United States` )
+
+-- src:166 | and any Federal area, or any part thereof, which is located within the exterior boundaries of any State, shall be deemed to be a Federal area located within such State.
+@ref 4 U.S.C. s 110(e), a Federal area within the boundaries of a State is deemed located within the State (src:166)
+GIVEN place IS A `Place`
+GIVETH A BOOLEAN
+`the place is a Federal area located within the State` MEANS
+        `the place is a Federal area` place
+    ... place's `within the exterior boundaries of the State`
+
+§ `Section 107 -- the United States, its instrumentalities and authorized purchasers`
+
+-- src:149 | (b) A person shall be deemed to be an authorized purchaser under this section only with respect to purchases which he is permitted to make from commissaries, ship’s stores, or voluntary unincorporated organizations of personnel of any branch of the Armed Forces of the United States, under regulations promulgated by the departmental Secretary having jurisdiction over such branch.
+@ref 4 U.S.C. s 107(b), authorized purchaser (src:149)
+GIVEN sale IS A `Sale of property by the United States or an instrumentality`
+GIVETH A BOOLEAN
+`the purchase is one an authorized purchaser is permitted to make` MEANS
+        "only with respect to purchases"
+    ... (    sale's `bought from a commissary`
+         ..  sale's `bought from ship's stores`
+         OR  sale's `bought from a voluntary unincorporated organization of personnel` )
+    ... sale's `of a branch of the Armed Forces of the United States`
+    ... sale's `permitted under regulations promulgated by the departmental Secretary having jurisdiction over the branch`
+
+-- src:148 | (a) The provisions of sections 105 and 106 of this title shall not be deemed to authorize the levy or collection of any tax on or from the United States or any instrumentality thereof,
+@ref 4 U.S.C. s 107(a), first limb: a tax on or from the United States or an instrumentality (src:148)
+GIVEN who IS A `Who is taxed`
+GIVETH A BOOLEAN
+`the tax is on or from the United States or an instrumentality of it` MEANS
+        "any tax"
+    ... (    (        (    who's `tax levied on the person`
+                      OR  who's `tax collected from the person` )
+                 ... (    who's `the United States`
+                      OR  who's `an instrumentality of the United States` ) )
+         OR  who's `collected from the United States or an instrumentality of it, though another person owes it` )
+
+-- Second limb. The list is the section's own: "sale, purchase, storage, or use". It has no "receipts from sales" (compare 110(b)).
+-- "any tax with respect to" covers a tax levied on or measured by those things as well (TRUE) or only a tax levied "with respect to" them (FALSE): the input F15.
+-- Whether a tax on receipts from sales is a tax "with respect to sale" is the input F39: TRUE counts it, FALSE keeps to the section's own list.
+-- src:148 | or the levy or collection of any tax with respect to sale, purchase, storage, or use of tangible personal property sold by the United States or any instrumentality thereof to any authorized purchaser.
+@ref 4 U.S.C. s 107(a), second limb: a tax with respect to property sold by the United States to an authorized purchaser (src:148)
+GIVEN tax IS A `Tax described in its own words`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`the tax is with respect to property sold by the United States or an instrumentality to an authorized purchaser` MEANS
+        "any tax"
+    ... (       tax's `levied with respect to`
+         OR     (       readings's `with respect to in section 107(a) reaches a tax levied on or measured by the sale`
+                    ... (    tax's `levied on`
+                         OR  tax's `measured by` ) ) )
+    ... "with respect to"
+    ... (    tax's sales
+         ..  tax's purchases
+         ..  tax's storage
+         ..  tax's use
+         OR  (       `a tax on receipts from sales counts as a tax with respect to the sale`
+                 ... tax's `receipts from sales` ) )
+    ... "of"
+    ... sale's `tangible personal property`
+    ... "sold by"
+    ... (    sale's `sold by the United States`
+         OR  sale's `sold by an instrumentality of the United States` )
+    ... "to any authorized purchaser"
+    ... `the purchase is one an authorized purchaser is permitted to make` sale
+
+@ref 4 U.S.C. s 107(a), the exceptions to sections 105 and 106 (src:148)
+GIVEN tax IS A `Tax described in its own words`
+      who IS A `Who is taxed`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`section 107 says sections 105 and 106 do not authorize this tax` MEANS
+        `the tax is on or from the United States or an instrumentality of it` who
+    OR  `the tax is with respect to property sold by the United States or an instrumentality to an authorized purchaser` tax sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+
+-- Section 108 is inert: it protects the exclusive jurisdiction of the United States "for the purposes of any other provision of law", and
+-- adds no rule about a State's tax. Nothing here depends on it.
+-- src:153 | The provisions of sections 105–110 of this title shall not for the purposes of any other provision of law be deemed to deprive the United States of exclusive jurisdiction over any Federal area over which it would otherwise have exclusive jurisdiction or to limit the jurisdiction of the United States over any Federal area.
+
+§ `Section 109 -- Indians`
+
+-- src:157 | Nothing in sections 105 and 106 of this title shall be deemed to authorize the levy or collection of any tax on or from any Indian not otherwise taxed.
+@ref 4 U.S.C. s 109, Indians not otherwise taxed (src:157)
+GIVEN who IS A `Who is taxed`
+GIVETH A BOOLEAN
+`section 109 says sections 105 and 106 do not authorize this tax` MEANS
+        "any tax"
+    ... (    who's `tax levied on the person`
+         OR  who's `tax collected from the person` )
+    ... who's `an Indian`
+    ... (NOT who's `otherwise taxed`)
+
+§ `Sections 105(b) and 106(b) -- the commencement`
+
+-- "after December 31, 1940": the last day before the sections apply is 31 December 1940; 1 January 1941 is the first day they apply.
+-- src:139 | (b) The provisions of subsection (a) shall be applicable only with respect to sales or purchases made, receipts from sales received, or storage or use occurring, after December 31, 1940.
+-- src:144 | (b) The provisions of subsection (a) shall be applicable only with respect to income or receipts received after December 31, 1940.
+@ref 4 U.S.C. ss 105(b) and 106(b), the last day before the sections apply (src:139 src:144)
+GIVETH A DATE
+`the last day before sections 105(a) and 106(a) apply` MEANS DATE_FROM_DMY 31 12 1940
+
+@ref 4 U.S.C. s 105(b), sales and purchases made, receipts from sales received, storage and use occurring after December 31, 1940 (src:139)
+GIVEN event IS AN `Event of a sales or use tax`
+      date IS A DATE
+GIVETH A BOOLEAN
+`section 105(b) lets section 105(a) apply to this event on this date` MEANS
+    CONSIDER event
+        WHEN `an event of another kind` THEN FALSE
+        OTHERWISE date GREATER THAN `the last day before sections 105(a) and 106(a) apply`
+
+@ref 4 U.S.C. s 106(b), income or receipts received after December 31, 1940 (src:144)
+GIVEN date IS A DATE
+GIVETH A BOOLEAN
+`section 106(b) lets section 106(a) apply to income received on this date` MEANS
+    date GREATER THAN `the last day before sections 105(a) and 106(a) apply`
+
+§ `Section 105 -- sales or use tax`
+
+-- src:138 | (a) No person shall be relieved from liability for payment of, collection of, or accounting for any sales or use tax levied by any State, or by any duly constituted taxing authority therein, having jurisdiction to levy such a tax, on the ground that the sale or use, with respect to which such tax is levied, occurred in whole or in part within a Federal area; and such State or taxing authority shall have full jurisdiction and power to levy and collect any such tax in any Federal area within such State to the same extent and with the same effect as though such area was not a Federal area.
+@ref 4 U.S.C. s 105(a), the power of the State to levy a sales or use tax in a Federal area (src:138)
+GIVEN body IS A `Body that taxes`
+      tax IS A `Tax described in its own words`
+      place IS A `Place`
+      connection IS A `Connection of a sale or use with the place`
+      `after the commencement` IS A BOOLEAN
+      who IS A `Who is taxed`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`section 105 gives the State the power to levy this sales or use tax in the Federal area` MEANS
+        `the body that taxes is a State, or a duly constituted taxing authority therein, having jurisdiction` body
+    ... `the tax is a sales or use tax` tax readings
+    ... `the place is a Federal area located within the State` place
+    ... (    connection's `in whole`
+         OR  connection's `in part` )
+    ... `after the commencement`
+    ... (NOT `section 107 says sections 105 and 106 do not authorize this tax` tax who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings)
+    ... (NOT `section 109 says sections 105 and 106 do not authorize this tax` who)
+
+-- The same facts, plus the one fact that the State has levied the tax and the person's liability.
+-- src:138 | No person shall be relieved from liability for payment of, collection of, or accounting for any sales or use tax levied by any State, or by any duly constituted taxing authority therein, having jurisdiction to levy such a tax, on the ground that the sale or use, with respect to which such tax is levied, occurred in whole or in part within a Federal area;
+@ref 4 U.S.C. s 105(a), no relief from liability on the ground that the sale or use occurred in a Federal area (src:138)
+GIVEN `the State levied the tax` IS A BOOLEAN
+      liability IS A `Liability asked about`
+      body IS A `Body that taxes`
+      tax IS A `Tax described in its own words`
+      place IS A `Place`
+      connection IS A `Connection of a sale or use with the place`
+      `after the commencement` IS A BOOLEAN
+      who IS A `Who is taxed`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`section 105(a) denies relief from this sales or use tax on the ground of the Federal area` MEANS
+        "No person shall be relieved from liability for"
+    ... who's `a person as section 3797 of title 26 gives the word`
+    ... (    liability's `payment of the tax`
+         ..  liability's `collection of the tax`
+         OR  liability's `accounting for the tax` )
+    ... "any sales or use tax levied by"
+    ... `the State levied the tax`
+    ... `section 105 gives the State the power to levy this sales or use tax in the Federal area` body tax place connection `after the commencement` who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+
+§ `Section 106 -- income tax`
+
+-- src:143 | (a) No person shall be relieved from liability for any income tax levied by any State, or by any duly constituted taxing authority therein, having jurisdiction to levy such a tax, by reason of his residing within a Federal area or receiving income from transactions occurring or services performed in such area; and such State or taxing authority shall have full jurisdiction and power to levy and collect such tax in any Federal area within such State to the same extent and with the same effect as though such area was not a Federal area.
+@ref 4 U.S.C. s 106(a), the power of the State to levy an income tax in a Federal area (src:143)
+GIVEN body IS A `Body that taxes`
+      tax IS A `Tax described in its own words`
+      place IS A `Place`
+      connection IS A `Connection of income with the place`
+      `after the commencement` IS A BOOLEAN
+      who IS A `Who is taxed`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`section 106 gives the State the power to levy this income tax in the Federal area` MEANS
+        `the body that taxes is a State, or a duly constituted taxing authority therein, having jurisdiction` body
+    ... `the tax is an income tax` tax
+    ... `the place is a Federal area located within the State` place
+    ... (    connection's `residing within the place`
+         ..  connection's `income from transactions occurring in the place`
+         OR  connection's `income from services performed in the place` )
+    ... `after the commencement`
+    ... (NOT `section 107 says sections 105 and 106 do not authorize this tax` tax who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings)
+    ... (NOT `section 109 says sections 105 and 106 do not authorize this tax` who)
+
+@ref 4 U.S.C. s 106(a), no relief from liability for an income tax by reason of the Federal area (src:143)
+GIVEN `the State levied the tax` IS A BOOLEAN
+      body IS A `Body that taxes`
+      tax IS A `Tax described in its own words`
+      place IS A `Place`
+      connection IS A `Connection of income with the place`
+      `after the commencement` IS A BOOLEAN
+      who IS A `Who is taxed`
+      sale IS A `Sale of property by the United States or an instrumentality`
+      `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN
+      readings IS A `Readings of sections 105 to 110`
+GIVETH A BOOLEAN
+`section 106(a) denies relief from this income tax on the ground of the Federal area` MEANS
+        "No person shall be relieved from liability for any income tax levied by"
+    ... who's `a person as section 3797 of title 26 gives the word`
+    ... `the State levied the tax`
+    ... `section 106 gives the State the power to levy this income tax in the Federal area` body tax place connection `after the commencement` who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+
+§ `The taxpayer's questions`
+
+-- Sections 105 and 106 are grants. The first two questions ask whether the sections give the State the power, and TRUE means they do.
+-- FALSE means these sections do not give it: for a place that is not a Federal area, an event before 1941, the United States, an Indian not otherwise
+-- taxed, and so on. It does not mean the State may not tax: ordinary law, or the Constitution, may decide that, and the text here is silent.
+-- (Section 114's question is the mirror: a limit, not a grant, so it refuses where the limit does not apply: fork F40 in NOTES-first-deposit.md.)
+-- The last two questions ask whether section 105(a) or 106(a) SAYS that the Federal area is no ground for relief from a tax the State levied. TRUE means
+-- it says so. FALSE means it does not say so, because the subsection is not applicable (before 1941, an event it does not list), or section 107 or 109
+-- takes the tax out, or the liability is none of the three it names; it is never a statement that the Federal area IS a ground for relief, which
+-- sections 105 to 110 do not say either way. They refuse where the subsection does not speak at all: no levy, a body that is not a State or its
+-- authority, a tax that is not of the kind the subsection names, or no connection with a Federal area (finding 7.12 of NOTES-first-deposit.md).
+-- Section 104 taxes motor fuel sold on a military or other reservation and has its own rule, encoded in t4-s104.l4. Where section 104 applies, the tax is
+-- not a "sales or use tax" (110(b)) and so sections 105 and 107 do not speak to it: the honest answer is a refusal, not FALSE.
+
+-- The question it answers: Do sections 105 to 110 of Title 4 give the State the power to levy its sales or use tax on this sale, purchase, receipt, storage or use of mine, although it took place in a Federal area, to the same extent as if the place were not Federal land? TRUE: these sections give the State the power; that does not settle every limit (for charges for mobile telecommunications services, section 117(b) lets only the jurisdictions of the customer's place of primary use tax them). FALSE: they do not give it, which is not a bar: ordinary law or the Constitution may let the State tax it. A refusal: a note to Title 4 concerns it, section 104 applies, or the District of Columbia is the body that taxes. FALSE also where the tax is no sales or use tax here but is an income tax as section 110(c) defines it (one measured by gross receipts, say): section 106(a) may then give the power, so ask the question on sections 106 to 110.
+GIVEN
+    body IS A `Body that taxes` @desc The facts about the State, Territory or possession, or the taxing authority within it, that levies the tax.
+    tax IS A `Tax described in its own words` @desc How the tax is levied (on, with respect to, or measured by what), and whether it is a tax on motor vehicle fuel to which section 104 applies.
+    place IS A `Place` @desc The facts about the lands or premises where it took place: who holds them, and whether they lie within the exterior boundaries of the State.
+    connection IS A `Connection of a sale or use with the place` @desc Whether the sale or use took place wholly, or only partly, within those lands or premises.
+    event IS AN `Event of a sales or use tax` @desc What the event was: a sale or purchase made, receipts from a sale received, storage occurring or use occurring.
+    date IS A DATE @desc The date on which the sale or purchase was made, the receipts were received, or the storage or use occurred.
+    who IS A `Who is taxed` @desc "A person as section 3797 of title 26 gives the word" asks whether you are a "person" at all: section 3797 of the 1939 Internal Revenue Code was repealed, and 26 U.S.C. 7701(a)(1) now gives the meaning (the note after section 110). Read that paragraph; it is not copied here. If FALSE, the questions on relief from a tax answer FALSE for that reason alone. Who the tax falls on or is collected from, and whether that person is the United States, an instrumentality of it, or an Indian not otherwise taxed. These may be two persons: say also whether the tax is collected from the United States or an instrumentality of it although another owes it.
+    sale IS A `Sale of property by the United States or an instrumentality` @desc If the property was sold by the United States or an instrumentality of it: where it was bought, and whether the purchase was permitted under the regulations of the Secretary concerned. Before 3 September 1954 section 107(b) spoke only of "Army or Navy personnel": for an earlier day, "of a branch of the Armed Forces" means the Army or the Navy.
+    `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN @desc Only matters if the tax is levied on receipts from sales and the property was sold by the United States to an authorized purchaser. TRUE: such a tax is treated as a tax with respect to the sale, and so is excluded by section 107(a). FALSE: only the four things section 107(a) lists (sale, purchase, storage, use) are treated that way.
+    readings IS A `Readings of sections 105 to 110` @desc Two readings of sections 105 to 110 that the text leaves open. TRUE or FALSE for each: whether "of tangible personal property" qualifies every kind of tax in section 110(b) or only "use"; and whether "with respect to" in section 107(a) reaches a tax levied on or measured by the sale or only one levied with respect to it.
+    `note that may concern it` IS A `Note to Title 4 that may concern this sale or use` @desc Two laws printed as notes to Title 4 can decide this. Say which of these the sale or use is: an essential support activity (one that a House or Senate committee has so designated) conducted by a nongovernmental person in the Capitol, the House or Senate Office Buildings, the Capitol Grounds or another place under the control of Congress in the District of Columbia; fuel for aircraft or other servicing of aircraft at a civil airport owned by the United States; the landing or taking off of aircraft, passengers or freight at such an airport; a transaction or service under a lease or contract at such an airport in effect on 28 September 1969 and not yet expired (a later renewal or extension not counted); or neither note.
+GIVETH A BOOLEAN
+`do sections 105 to 110 give the State the power to levy its sales or use tax in the Federal area` MEANS
+    BRANCH
+        IF `note that may concern it` EQUALS `an essential support activity in a place under the control of Congress` AND date GREATER THAN DATE_FROM_DMY 31 12 1986
+            THEN REFUSE "notwithstanding section 105, no person is required to pay, collect or account for a sales, use or similar excise tax on an essential support activity conducted by a nongovernmental person in a place under the control of Congress in the District of Columbia, after 31 December 1986 (Pub. L. 100-202, section 307, the note after section 105)"
+        IF (    `note that may concern it` EQUALS `fuel for aircraft or other servicing of aircraft at a civil airport owned by the United States`
+             OR `note that may concern it` EQUALS `the landing or taking off of aircraft, passengers or freight at a civil airport owned by the United States` )
+           AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 105(a) gives the State full power to levy a sales or use tax in any Federal area, but Pub. L. 91-258, section 210(b) (the note after section 104), says that subsection (a), which lets sections 104 to 110 apply at civil airports owned by the United States whatever other federal law says, does not apply to this tax"
+        IF `note that may concern it` EQUALS `a lease in effect on 28 September 1969 at a civil airport owned by the United States` AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 105(a) gives the State full power to levy a sales or use tax in any Federal area, but Pub. L. 91-258, section 210(c) (the note after section 104), says that subsection (a) of that law does not authorize the levy of a tax on a transaction or service under such a lease before it expires"
+        IF tax's `a tax to which section 104 applies`
+            THEN REFUSE "section 104 applies to this tax, so it is not a sales or use tax within section 110(b); section 104 has its own rule on a tax on motor vehicle fuel: ask the question on section 104, whether this tax on motor fuel may be levied"
+        -- Open: "includes" does not close the list, and the District is not named in it.
+        -- src:165 | (d) The term “State” includes any Territory or possession of the United States.
+        -- Whether the District is a State here is open, so no answer is given where reading it as one would make the answer yes.
+        -- Where the answer is no even then, it is no on either reading.
+        IF body's `the District of Columbia` AND (
+                `section 105 gives the State the power to levy this sales or use tax in the Federal area`
+                    `the body, the District read as a State` tax place connection
+                    (`section 105(b) lets section 105(a) apply to this event on this date` event date)
+                    who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+            )
+            THEN REFUSE "section 110(d) says that State includes any Territory or possession of the United States and does not name the District of Columbia, so these sections do not say whether the District is a State here"
+        OTHERWISE
+            `section 105 gives the State the power to levy this sales or use tax in the Federal area`
+                `the body, the District read as a State` tax place connection
+                (`section 105(b) lets section 105(a) apply to this event on this date` event date)
+                who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+    WHERE
+    `the body, the District read as a State` MEANS
+        IF body's `the District of Columbia` THEN body BUT WITH `a State` IS TRUE ELSE body
+
+-- The question it answers: Do sections 106 to 110 of Title 4 give the State the power to levy its income tax on this income of mine, although I lived in, or earned it from a transaction or services in, a Federal area, to the same extent as if the place were not Federal land? TRUE: these sections give the State the power, and neither section 113 nor section 115 takes this income away. FALSE: they do not give it, or section 113 (a Member of Congress) or 115 (pay at Fort Campbell of one who does not live in the State) forbids the State to tax it; where neither of those two is the reason, FALSE is not a bar: ordinary law or the Constitution may let the State tax it. A refusal: section 111(b) or (c), section 114, a note to Title 4 or an open point concerns it. TRUE does not settle pay from the United States: section 111 consents only to a tax that does not discriminate because of the source of the pay, and has its own rule for some federal dams: for pay there of one who does not reside in the taxing State, say so under `other limits`, and see the question "May this authority tax this pay".
+GIVEN
+    body IS A `Body that taxes` @desc The facts about the State, Territory or possession, or the taxing authority within it, that levies the tax.
+    tax IS A `Tax described in its own words` @desc How the tax is levied (on, with respect to, or measured by what).
+    place IS A `Place` @desc The facts about the lands or premises: who holds them, and whether they lie within the exterior boundaries of the State.
+    connection IS A `Connection of income with the place` @desc Whether you resided within those lands or premises, or received the income from transactions occurring or services performed there.
+    date IS A DATE @desc The date on which the income or receipts were received.
+    who IS A `Who is taxed` @desc "A person as section 3797 of title 26 gives the word" asks whether you are a "person" at all: section 3797 of the 1939 Internal Revenue Code was repealed, and 26 U.S.C. 7701(a)(1) now gives the meaning (the note after section 110). Read that paragraph; it is not copied here. If FALSE, the questions on relief from a tax answer FALSE for that reason alone. Who the tax falls on or is collected from, and whether that person is the United States, an instrumentality of it, or an Indian not otherwise taxed. These may be two persons: say also whether the tax is collected from the United States or an instrumentality of it although another owes it.
+    sale IS A `Sale of property by the United States or an instrumentality` @desc If the tax is with respect to property sold by the United States or an instrumentality of it: where it was bought, and whether the purchase was permitted under the regulations of the Secretary concerned. Before 3 September 1954 section 107(b) spoke only of "Army or Navy personnel": for an earlier day, "of a branch of the Armed Forces" means the Army or the Navy.
+    `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN @desc Only matters if the tax is levied on receipts from sales and the property was sold by the United States to an authorized purchaser. TRUE: such a tax is treated as a tax with respect to the sale, and so is excluded by section 107(a). FALSE: only the four things section 107(a) lists (sale, purchase, storage, use) are treated that way.
+    readings IS A `Readings of sections 105 to 110` @desc Two readings of sections 105 to 110 that the text leaves open. TRUE or FALSE for each: whether "of tangible personal property" qualifies every kind of tax in section 110(b) or only "use"; and whether "with respect to" in section 107(a) reaches a tax levied on or measured by the sale or only one levied with respect to it.
+    `other limits` IS A `Other limits on this income tax` @desc What else in Title 4 limits this tax: section 115 (pay for services at Fort Campbell), section 113 (a Member of Congress), section 114 (retirement income of a nonresident), section 111(b) and (c) (pay at certain federal dams), and an old lease or a landing or take-off at a civil airport owned by the United States. Give "no other limit on this income tax" if none concerns it.
+GIVETH A BOOLEAN
+`do sections 106 to 110 give the State the power to levy its income tax in the Federal area` MEANS
+    BRANCH
+        IF `other limits`'s `under an airport lease in effect on 28 September 1969` AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 106(a) gives the State full power to levy an income tax in any Federal area, but Pub. L. 91-258, section 210(c) (the note after section 104), says that subsection (a) of that law does not authorize the levy of a tax on a transaction or service under such a lease before it expires"
+        IF `other limits`'s `retirement income of one neither resident nor domiciled there` AND date GREATER THAN DATE_FROM_DMY 31 12 1995
+            THEN REFUSE "section 114(a) forbids a State to tax the retirement income of an individual who is neither its resident nor its domiciliary, for amounts received after 31 December 1995; whether this income is retirement income as section 114(b) defines it is for the question \"Does 4 U.S.C. 114 forbid a State to impose its income tax on this retirement income of mine?\""
+        IF `other limits`'s `for the landing or taking off of aircraft at a civil airport of the United States` AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 106(a) gives the State full power to levy an income tax in any Federal area, but Pub. L. 91-258, section 210(b) (the note after section 104), says that subsection (a), which lets sections 104 to 110 apply at civil airports owned by the United States whatever other federal law says, does not apply to a tax in respect of the landing or taking off of aircraft"
+        -- Section 113 applies to all taxable years, before and after its enactment on 19 July 1977.
+        -- notes:595 | Pub. L. 95–67, §1(c), July 19, 1977, 91 Stat. 271, provided that: "The amendments made by subsections (a) and (b) [enacting this section and amending analysis preceding section 101 of this title] shall be effective with respect to all taxable years, whether beginning before, on, or after the date of the enactment of this Act [July 19, 1977]."
+        IF `section 113 forbids the State to treat this pay as income from there` `other limits` tax THEN FALSE
+        -- A Member who may not be treated as a resident cannot be taxed for only living in the area.
+        IF      `may not treat as resident or domiciliary` (`other limits`'s `member for section 113`) (`levied tax` WITH
+                    `on net income` IS tax's `net income`
+                    `on gross income` IS tax's `gross income`
+                    `on gross receipts` IS tax's `gross receipts`)
+            AND connection's `residing within the place`
+            AND NOT connection's `income from transactions occurring in the place`
+            AND NOT connection's `income from services performed in the place`
+            THEN FALSE
+        -- Section 115 applies to pay paid after 17 October 1998.
+        IF `section 115 gives this pay to another State` `other limits` date THEN FALSE
+        -- Section 111(b) and (c), of the same date, use the words of section 115 for pay at certain dams.
+        -- Open: section 111(a) consents to taxation "by a duly constituted taxing authority having jurisdiction", and (b) and (c) name the State of
+        -- residence without saying "only"; nothing says whether they take away another State's power.
+        -- src:171 | by a duly constituted taxing authority having jurisdiction, if the taxation does not discriminate against the officer or employee because of the source of the pay or compensation.
+        -- src:177 | shall be subject to taxation by the State or any political subdivision thereof of which such employee is a resident.
+        IF `other limits`'s `pay at a Columbia or Missouri River dam of one who does not reside there` AND date GREATER THAN DATE_FROM_DMY 17 10 1998
+            THEN REFUSE "section 111(b) and (c) say that pay of a federal employee at certain hydroelectric facilities on the Columbia and Missouri Rivers shall be subject to taxation by the State of which the employee is a resident, or a subdivision of it; they do not say whether another State may tax it too: ask whether this authority may tax this pay"
+        -- Open: "includes" does not close the list, and the District is not named in it.
+        -- src:165 | (d) The term “State” includes any Territory or possession of the United States.
+        -- Whether the District is a State here is open, so no answer is given where reading it as one would make the answer yes.
+        -- Where the answer is no even then, it is no on either reading.
+        IF body's `the District of Columbia` AND (
+                `section 106 gives the State the power to levy this income tax in the Federal area`
+                    `the body, the District read as a State` tax place connection
+                    (`section 106(b) lets section 106(a) apply to income received on this date` date)
+                    who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+            )
+            THEN REFUSE "section 110(d) says that State includes any Territory or possession of the United States and does not name the District of Columbia, so these sections do not say whether the District is a State here"
+        OTHERWISE
+            `section 106 gives the State the power to levy this income tax in the Federal area`
+                `the body, the District read as a State` tax place connection
+                (`section 106(b) lets section 106(a) apply to income received on this date` date)
+                who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+    WHERE
+    `the body, the District read as a State` MEANS
+        IF body's `the District of Columbia` THEN body BUT WITH `a State` IS TRUE ELSE body
+
+-- The question it answers: Does section 105(a) of Title 4 say that the Federal area is no ground for relief from the sales or use tax that the State levied on me? TRUE: it says so. FALSE: it does not say so (it is not applicable on this date or to this kind of event, or section 107 or 109 takes this tax out, or the liability is none of the three it names, or you are not a "person" as the word is used); that is not a statement that the Federal area is a ground for relief, which sections 105 to 110 do not say. A refusal: the subsection does not speak to this tax at all.
+GIVEN
+    `the State levied the tax` IS A BOOLEAN @desc Does the law of the State, Territory or possession, or of its taxing authority, impose this tax on a sale or use of this kind? No bill or assessment is needed. If not, there is no liability to be relieved from and the answer is a refusal.
+    liability IS A `Liability asked about` @desc Whether the liability is for payment of the tax, for collecting it, or for accounting for it.
+    body IS A `Body that taxes` @desc The facts about the body that levied the tax.
+    tax IS A `Tax described in its own words` @desc How the tax is levied.
+    place IS A `Place` @desc The facts about the lands or premises where it took place.
+    connection IS A `Connection of a sale or use with the place` @desc Whether the sale or use took place wholly, or only partly, within those lands or premises.
+    event IS AN `Event of a sales or use tax` @desc What the event was.
+    date IS A DATE @desc The date on which the event took place.
+    who IS A `Who is taxed` @desc "A person as section 3797 of title 26 gives the word" asks whether you are a "person" at all: section 3797 of the 1939 Internal Revenue Code was repealed, and 26 U.S.C. 7701(a)(1) now gives the meaning (the note after section 110). Read that paragraph; it is not copied here. If FALSE, the questions on relief from a tax answer FALSE for that reason alone. Who the tax falls on or is collected from. These may be two persons: say also whether the tax is collected from the United States or an instrumentality of it although another owes it.
+    sale IS A `Sale of property by the United States or an instrumentality` @desc The facts of a sale by the United States or an instrumentality of it, if there was one.
+    `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN @desc Only matters if the tax is levied on receipts from sales and the property was sold by the United States to an authorized purchaser. TRUE: such a tax is treated as a tax with respect to the sale, and so is excluded by section 107(a). FALSE: only the four things section 107(a) lists (sale, purchase, storage, use) are treated that way.
+    readings IS A `Readings of sections 105 to 110` @desc Two readings of sections 105 to 110 that the text leaves open. TRUE or FALSE for each: whether "of tangible personal property" qualifies every kind of tax in section 110(b) or only "use"; and whether "with respect to" in section 107(a) reaches a tax levied on or measured by the sale or only one levied with respect to it.
+    `note that may concern it` IS A `Note to Title 4 that may concern this sale or use` @desc Two laws printed as notes to Title 4 can decide this. Say which of these the sale or use is: an essential support activity (one that a House or Senate committee has so designated) conducted by a nongovernmental person in the Capitol, the House or Senate Office Buildings, the Capitol Grounds or another place under the control of Congress in the District of Columbia; fuel for aircraft or other servicing of aircraft at a civil airport owned by the United States; the landing or taking off of aircraft, passengers or freight at such an airport; a transaction or service under a lease or contract at such an airport in effect on 28 September 1969 and not yet expired (a later renewal or extension not counted); or neither note.
+GIVETH A BOOLEAN
+`does section 105(a) say the Federal area is no ground for relief from this sales or use tax` MEANS
+    BRANCH
+        IF `note that may concern it` EQUALS `an essential support activity in a place under the control of Congress` AND date GREATER THAN DATE_FROM_DMY 31 12 1986
+            THEN REFUSE "notwithstanding section 105, no person is required to pay, collect or account for a sales, use or similar excise tax on an essential support activity conducted by a nongovernmental person in a place under the control of Congress in the District of Columbia, after 31 December 1986 (Pub. L. 100-202, section 307, the note after section 105)"
+        IF (    `note that may concern it` EQUALS `fuel for aircraft or other servicing of aircraft at a civil airport owned by the United States`
+             OR `note that may concern it` EQUALS `the landing or taking off of aircraft, passengers or freight at a civil airport owned by the United States` )
+           AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 105(a) gives the State full power to levy a sales or use tax in any Federal area, but Pub. L. 91-258, section 210(b) (the note after section 104), says that subsection (a), which lets sections 104 to 110 apply at civil airports owned by the United States whatever other federal law says, does not apply to this tax"
+        IF `note that may concern it` EQUALS `a lease in effect on 28 September 1969 at a civil airport owned by the United States` AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 105(a) gives the State full power to levy a sales or use tax in any Federal area, but Pub. L. 91-258, section 210(c) (the note after section 104), says that subsection (a) of that law does not authorize the levy of a tax on a transaction or service under such a lease before it expires"
+        IF tax's `a tax to which section 104 applies`
+            THEN REFUSE "section 104 applies to this tax, so it is not a sales or use tax within section 110(b); section 104 has its own rule on a tax on motor vehicle fuel: ask the question on section 104, whether this tax on motor fuel may be levied"
+        IF NOT `the State levied the tax`
+            THEN REFUSE "the State imposes no such tax, so there is no liability for section 105(a) to say anything about"
+        -- Open: "includes" does not close the list, and the District is not named in it.
+        -- src:165 | (d) The term “State” includes any Territory or possession of the United States.
+        IF NOT `the body that taxes is a State, or a duly constituted taxing authority therein, having jurisdiction` `the body, the District read as a State`
+            THEN REFUSE "section 105(a) speaks only of a tax levied by a State, or by a duly constituted taxing authority in one, having jurisdiction to levy it, and this body is none"
+        IF NOT `the tax is a sales or use tax` tax readings
+            THEN REFUSE "section 105(a) speaks only of a sales or use tax as section 110(b) defines it, and this tax is not one"
+        IF NOT (`the place is a Federal area located within the State` place AND (connection's `in whole` OR connection's `in part`))
+            THEN REFUSE "section 105(a) speaks only of a sale or use that occurred in whole or in part within a Federal area within the State, and this one did not"
+        -- Whether the District is a State here is open, so no answer is given where reading it as one would make the answer yes.
+        -- Where the answer is no even then, it is no on either reading.
+        IF body's `the District of Columbia` AND (
+                `section 105(a) denies relief from this sales or use tax on the ground of the Federal area`
+                    `the State levied the tax` liability `the body, the District read as a State` tax place connection
+                    (`section 105(b) lets section 105(a) apply to this event on this date` event date)
+                    who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+            )
+            THEN REFUSE "section 110(d) says that State includes any Territory or possession of the United States and does not name the District of Columbia, so these sections do not say whether the District is a State here"
+        OTHERWISE
+            `section 105(a) denies relief from this sales or use tax on the ground of the Federal area`
+                `the State levied the tax` liability `the body, the District read as a State` tax place connection
+                (`section 105(b) lets section 105(a) apply to this event on this date` event date)
+                who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+    WHERE
+    `the body, the District read as a State` MEANS
+        IF body's `the District of Columbia` THEN body BUT WITH `a State` IS TRUE ELSE body
+
+-- The question it answers: Does section 106(a) of Title 4 say that the Federal area is no ground for relief from the income tax that the State levied on me? TRUE: it says so. FALSE: it does not say so (it is not applicable to income received on this date, section 107 or 109 takes this tax out, or you are not a "person" as the word is used); that is not a statement that the Federal area is a ground for relief, which sections 105 to 110 do not say. A refusal: the subsection does not speak to this tax at all. TRUE does not mean that the State may tax this income: sections 113, 114 and 115 of Title 4 and the note after section 104 can still forbid it, and section 111 (pay at certain dams on the Columbia and Missouri Rivers, and a tax that discriminates against federal pay) can still concern it, which the question "Do sections 106 to 110 give the State the power" asks about.
+GIVEN
+    `the State levied the tax` IS A BOOLEAN @desc Does the law of the State, Territory or possession, or of its taxing authority, impose this tax on income of this kind? No bill or assessment is needed. If not, there is no liability to be relieved from and the answer is a refusal.
+    body IS A `Body that taxes` @desc The facts about the body that levied the tax.
+    tax IS A `Tax described in its own words` @desc How the tax is levied.
+    place IS A `Place` @desc The facts about the lands or premises.
+    connection IS A `Connection of income with the place` @desc Whether you resided there, or received the income from transactions or services there.
+    date IS A DATE @desc The date on which the income or receipts were received.
+    who IS A `Who is taxed` @desc "A person as section 3797 of title 26 gives the word" asks whether you are a "person" at all: section 3797 of the 1939 Internal Revenue Code was repealed, and 26 U.S.C. 7701(a)(1) now gives the meaning (the note after section 110). Read that paragraph; it is not copied here. If FALSE, the questions on relief from a tax answer FALSE for that reason alone. Who the tax falls on or is collected from. These may be two persons: say also whether the tax is collected from the United States or an instrumentality of it although another owes it.
+    sale IS A `Sale of property by the United States or an instrumentality` @desc The facts of a sale by the United States or an instrumentality of it, if the tax is with respect to one.
+    `a tax on receipts from sales counts as a tax with respect to the sale` IS A BOOLEAN @desc Only matters if the tax is levied on receipts from sales and the property was sold by the United States to an authorized purchaser. TRUE: such a tax is treated as a tax with respect to the sale, and so is excluded by section 107(a). FALSE: only the four things section 107(a) lists (sale, purchase, storage, use) are treated that way.
+    readings IS A `Readings of sections 105 to 110` @desc Two readings of sections 105 to 110 that the text leaves open. TRUE or FALSE for each: whether "of tangible personal property" qualifies every kind of tax in section 110(b) or only "use"; and whether "with respect to" in section 107(a) reaches a tax levied on or measured by the sale or only one levied with respect to it.
+    `note that may concern it` IS A `Note to Title 4 that may concern this sale or use` @desc A law printed as a note after section 104 can decide this. Say whether the tax is in respect of the landing or taking off of aircraft, passengers or freight at a civil airport owned by the United States, or of a transaction or service under a lease or contract at such an airport in effect on 28 September 1969 and not yet expired; otherwise "neither note concerns it".
+GIVETH A BOOLEAN
+`does section 106(a) say the Federal area is no ground for relief from this income tax` MEANS
+    BRANCH
+        IF (    `note that may concern it` EQUALS `the landing or taking off of aircraft, passengers or freight at a civil airport owned by the United States`
+             OR `note that may concern it` EQUALS `a lease in effect on 28 September 1969 at a civil airport owned by the United States` )
+           AND date AT LEAST DATE_FROM_DMY 21 5 1970
+            THEN REFUSE "the text does not settle this: section 106(a) gives the State full power to levy an income tax in any Federal area, but Pub. L. 91-258, section 210(b) and (c) (the note after section 104), say that the rule applying sections 104 to 110 at civil airports owned by the United States does not cover a tax of this kind"
+        IF NOT `the State levied the tax`
+            THEN REFUSE "the State imposes no such tax, so there is no liability for section 106(a) to say anything about"
+        -- Open: "includes" does not close the list, and the District is not named in it.
+        -- src:165 | (d) The term “State” includes any Territory or possession of the United States.
+        IF NOT `the body that taxes is a State, or a duly constituted taxing authority therein, having jurisdiction` `the body, the District read as a State`
+            THEN REFUSE "section 106(a) speaks only of an income tax levied by a State, or by a duly constituted taxing authority in one, having jurisdiction to levy it, and this body is none"
+        IF NOT `the tax is an income tax` tax
+            THEN REFUSE "section 106(a) speaks only of an income tax as section 110(c) defines it, and this tax is not one"
+        IF NOT (`the place is a Federal area located within the State` place AND (connection's `residing within the place` OR connection's `income from transactions occurring in the place` OR connection's `income from services performed in the place`))
+            THEN REFUSE "section 106(a) speaks only of residing within a Federal area, or receiving income from transactions occurring or services performed in one, within the State, and this person did none"
+        -- Whether the District is a State here is open, so no answer is given where reading it as one would make the answer yes.
+        -- Where the answer is no even then, it is no on either reading.
+        IF body's `the District of Columbia` AND (
+                `section 106(a) denies relief from this income tax on the ground of the Federal area`
+                    `the State levied the tax` `the body, the District read as a State` tax place connection
+                    (`section 106(b) lets section 106(a) apply to income received on this date` date)
+                    who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+            )
+            THEN REFUSE "section 110(d) says that State includes any Territory or possession of the United States and does not name the District of Columbia, so these sections do not say whether the District is a State here"
+        OTHERWISE
+            `section 106(a) denies relief from this income tax on the ground of the Federal area`
+                `the State levied the tax` `the body, the District read as a State` tax place connection
+                (`section 106(b) lets section 106(a) apply to income received on this date` date)
+                who sale `a tax on receipts from sales counts as a tax with respect to the sale` readings
+    WHERE
+    `the body, the District read as a State` MEANS
+        IF body's `the District of Columbia` THEN body BUT WITH `a State` IS TRUE ELSE body

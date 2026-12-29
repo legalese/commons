@@ -1,0 +1,281 @@
+-- 4 U.S.C. section 104.  Tax on motor fuel sold on military or other reservation;
+-- reports to State taxing authority.
+
+IMPORT prelude
+IMPORT daydate
+
+DECLARE `kind of body` IS ONE OF
+    `a State`
+    `Guam`
+    `a Territory other than Guam`
+    `Puerto Rico, the Virgin Islands or another possession or commonwealth`
+    `the District of Columbia`
+    `some other body`
+
+DECLARE `tax basis` IS ONE OF
+    `sales`
+    `purchases`
+    `storage`
+    `use`
+    `something else as the basis`
+
+DECLARE `kind of fuel` IS ONE OF
+    `gasoline`
+    `another motor vehicle fuel`
+    `not a motor vehicle fuel`
+
+DECLARE `kind of seller` IS ONE OF
+    `a post exchange`
+    `a ship store`
+    `a ship service store`
+    `a commissary`
+    `a filling station`
+    `a licensed trader`
+    `another agency` HAS
+        `it is similar to those named` IS A BOOLEAN
+
+DECLARE `civil airport standing` IS ONE OF
+    `not at a civil airport owned by the United States`
+    `at a civil airport owned by the United States`
+    `at a civil airport owned by the United States, under a lease in effect on 28 September 1969 and not yet expired`
+
+DECLARE `fuel sale` HAS
+    `day of the sale`                        IS A DATE @desc On what day was the fuel sold?
+    `quantity`                               IS A NUMBER @desc How much motor fuel was sold, in the unit by which it is taxed?
+    `taxing body`                            IS A `kind of body` @desc Is the tax levied by a State, Guam, another Territory, the District of Columbia, or some other body? Puerto Rico, the Virgin Islands and other possessions and commonwealths have a choice of their own. The section does not say whether the tax of a county, city or other local authority is one "levied by any State": choosing a State for such a tax applies the reading that it is, and choosing some other body the reading that it is not. It says that "Territory" shall include Guam, and names no other.
+    `basis of the tax`                       IS A `tax basis` @desc Is the tax upon, with respect to, or measured by sales, purchases, storage, use, or something else?
+    `fuel`                                   IS A `kind of fuel` @desc Is it gasoline, another motor vehicle fuel, or neither?
+    `seller`                                 IS A `kind of seller` @desc By or through what kind of agency was the fuel sold?
+    `seller is on a United States military or other reservation` IS A BOOLEAN @desc Is the agency located on a United States military or other reservation? A civil airport owned by the United States is asked about separately below. So is an Indian reservation: the section does not say whether it is one of the "other reservations".
+    `for the exclusive use of the United States` IS A BOOLEAN @desc Is the fuel for the exclusive use of the United States?
+    `the tax is in fact levied`              IS A BOOLEAN @desc Does the law of the State, Territory or District impose this tax on this fuel? No bill or assessment is needed.
+    `fuel for aircraft at a civil airport owned by the United States` IS A BOOLEAN @desc Is it fuel for aircraft, sold at a civil airport owned by the United States?
+    `the civil airport` IS A `civil airport standing` @desc Was the fuel sold at a civil airport owned by the United States, and if so, under a lease or contract in effect on 28 September 1969 that had not yet expired (a later renewal or extension not counted)?
+    `on an Indian reservation`               IS A BOOLEAN @desc Was the fuel sold on an Indian reservation, by or to anyone?
+
+-- src:134 | As used in this section, the term “Territory” shall include Guam.
+-- The question it answers: Is this body a Territory as section 104 uses the word (from 1 August 1956, when subsection (c) on Guam was added)?
+GIVEN b IS A `kind of body` @desc The body asked about
+GIVETH A BOOLEAN
+`is a Territory for section 104` MEANS
+    CONSIDER b
+    WHEN `Guam`                        THEN TRUE
+    WHEN `a Territory other than Guam` THEN TRUE
+    WHEN `Puerto Rico, the Virgin Islands or another possession or commonwealth` THEN REFUSE "section 104(c) says only that 'the term “Territory” shall include Guam'; it does not say whether Puerto Rico, the Virgin Islands or another possession or commonwealth is a Territory"
+    WHEN `a State`                     THEN FALSE
+    WHEN `the District of Columbia`    THEN FALSE
+    WHEN `some other body`             THEN FALSE
+
+-- src:132 | All taxes levied by any State, Territory, or the District of Columbia upon
+GIVEN b IS A `kind of body` @desc The body that levies the tax
+GIVETH A BOOLEAN
+`is a State, Territory or the District of Columbia` MEANS
+    CONSIDER b
+    WHEN `a State`                     THEN TRUE
+    WHEN `Guam`                        THEN `is a Territory for section 104` b
+    WHEN `a Territory other than Guam` THEN `is a Territory for section 104` b
+    WHEN `Puerto Rico, the Virgin Islands or another possession or commonwealth` THEN `is a Territory for section 104` b
+    WHEN `the District of Columbia`    THEN TRUE
+    WHEN `some other body`             THEN FALSE
+
+-- src:132 | upon, with respect to, or measured by, sales, purchases, storage, or use of gasoline or other motor vehicle fuels
+-- Reads only the basis and the fuel; the rest of the sale is read by the rules below.
+GIVEN s IS A `fuel sale` @desc The sale asked about
+GIVETH A BOOLEAN
+`the tax and the fuel are of the kind` MEANS
+        ( CONSIDER s's `basis of the tax`
+          WHEN `sales`                       THEN TRUE
+          WHEN `purchases`                   THEN TRUE
+          WHEN `storage`                     THEN TRUE
+          WHEN `use`                         THEN TRUE
+          WHEN `something else as the basis` THEN FALSE )
+    AND ( CONSIDER s's `fuel`
+          WHEN `gasoline`                   THEN TRUE
+          WHEN `another motor vehicle fuel` THEN TRUE
+          WHEN `not a motor vehicle fuel`   THEN FALSE )
+
+-- src:132 | when sold by or through post exchanges, ship stores, ship service stores, commissaries, filling stations, licensed traders, and other similar agencies
+-- The answer is FALSE only for another agency that is not similar; t104 shows it.
+GIVEN k IS A `kind of seller` @desc The seller
+GIVETH A BOOLEAN
+`is a seller within section 104` MEANS
+    CONSIDER k
+    WHEN `a post exchange`        THEN TRUE
+    WHEN `a ship store`           THEN TRUE
+    WHEN `a ship service store`   THEN TRUE
+    WHEN `a commissary`           THEN TRUE
+    WHEN `a filling station`      THEN TRUE
+    WHEN `a licensed trader`      THEN TRUE
+    WHEN `another agency` similar THEN similar
+
+-- From 21 May 1970 a note to section 104 also applies it to civil airports owned by the United States.
+-- notes:497 | Pub. L. 91–258, title II, §210, May 21, 1970, 84 Stat. 253, provided that:
+-- notes:498 | "(a) Nothing in this title or in any other law of the United States shall prevent the application of sections 104 through 110 of title 4 of the United States Code to civil airports owned by the United States.
+GIVEN s IS A `fuel sale` @desc The sale asked about
+GIVETH A BOOLEAN
+`the sale is where section 104 reaches` MEANS
+        s's `seller is on a United States military or other reservation`
+    OR  (       NOT (s's `the civil airport` EQUALS `not at a civil airport owned by the United States`)
+            AND s's `day of the sale` AT LEAST (Date 21 5 1970) )
+
+-- src:132 | All taxes levied by any State, Territory, or the District of Columbia upon, with respect to, or measured by, sales, purchases, storage, or use of gasoline or other motor vehicle fuels may be levied, in the same manner and to the same extent, with respect to such fuels when sold by or through post exchanges, ship stores, ship service stores, commissaries, filling stations, licensed traders, and other similar agencies, located on United States military or other reservations, when such fuels are not for the exclusive use of the United States.
+GIVEN s IS A `fuel sale` @desc The sale asked about
+GIVETH A BOOLEAN
+DECIDE `the sale meets the words of subsection (a)` IF
+        `the tax and the fuel are of the kind` s
+    AND `is a seller within section 104` (s's `seller`)
+    AND `the sale is where section 104 reaches` s
+    AND (NOT (s's `for the exclusive use of the United States`))
+    AND `is a State, Territory or the District of Columbia` (s's `taxing body`)
+
+-- A permission ("may").
+-- Neither the day nor the quantity of a sale bears on whether the tax may be levied, except where a later law has a
+-- date of its own; nor does whether it has been levied.
+-- The seller and the basis do bear on it; t104 shows each, though random examples may not.
+-- A note to section 104 (Pub. L. 91-258, s 210) applies sections 104 to 110 to civil airports owned by the United
+-- States, but not to taxes on fuels for aircraft, and not so as to authorize a tax under an old lease. Where the
+-- airport is also a reservation, this can be read to take such a tax out of section 104, or only to withhold the
+-- note's own help against other federal laws. So no answer is given. Where only the note brings the airport in, the
+-- note gives nothing for such a tax.
+-- src:usc04-notes:28 | “(b) Subsection (a) shall not apply to—“(1) sales or use taxes in respect of fuels for aircraft or in respect of other servicing of aircraft
+-- src:usc04-notes:28 | “(c) In the case of any lease in effect on September 28, 1969, subsection (a) shall not authorize the levy or collection of any tax in respect of any transaction occurring, or any service performed, pursuant to such lease before the expiration of such lease
+-- Section 104 does not say that an Indian reservation is one of the "other reservations", and section 109 protects
+-- Indians not otherwise taxed only against sections 105 and 106. So no answer is given for a sale by or to anyone on an Indian reservation.
+-- src:157 | Nothing in sections 105 and 106 of this title shall be deemed to authorize the levy or collection of any tax on or from any Indian not otherwise taxed.
+-- Subsection (c), which says that "Territory" includes Guam, was added on 1 August 1956.
+-- The question it answers: May this motor fuel tax be levied on fuel sold in this way on a reservation or a civil airport of the United States? TRUE: in the same manner and to the same extent as on the same sale off the reservation, and no further. FALSE means only that section 104 does not give the power; where section 104 does not apply, sections 105 to 110 may.
+GIVEN s IS A `fuel sale` @desc The sale asked about
+GIVETH A BOOLEAN
+DECIDE `the tax may be levied` IS
+    BRANCH
+        IF      s's `on an Indian reservation`
+            AND `the tax and the fuel are of the kind` s
+            AND `is a seller within section 104` (s's `seller`)
+            AND (NOT (s's `for the exclusive use of the United States`))
+            AND `is a State, Territory or the District of Columbia` (s's `taxing body`)
+            THEN REFUSE "section 104(a) speaks of fuel sold on 'United States military or other reservations'; it does not say whether an Indian reservation is one, or that a tribe or an Indian not otherwise taxed may be taxed there, and section 109 protects such Indians only against sections 105 and 106"
+        IF NOT `the sale meets the words of subsection (a)` s THEN FALSE
+        IF s's `fuel for aircraft at a civil airport owned by the United States` AND s's `seller is on a United States military or other reservation`
+            THEN REFUSE "section 104(a) says the tax may be levied on fuel sold on a military or other reservation, but the note on civil airports owned by the United States says that its rule applying sections 104 to 110 there does not apply to taxes on fuels for aircraft"
+        IF s's `fuel for aircraft at a civil airport owned by the United States` THEN FALSE
+        IF      s's `the civil airport` EQUALS `at a civil airport owned by the United States, under a lease in effect on 28 September 1969 and not yet expired`
+            AND s's `day of the sale` AT LEAST (Date 21 5 1970)
+            AND s's `seller is on a United States military or other reservation`
+            THEN REFUSE "section 104(a) says the tax may be levied on fuel sold on a military or other reservation, but the note on civil airports owned by the United States says that its rule applying sections 104 to 110 there does not authorize a tax on a transaction under a lease in effect on 28 September 1969 before the lease expires"
+        IF      s's `the civil airport` EQUALS `at a civil airport owned by the United States, under a lease in effect on 28 September 1969 and not yet expired`
+            AND NOT s's `seller is on a United States military or other reservation`
+            THEN FALSE
+        IF s's `taxing body` EQUALS `Guam` AND s's `day of the sale` LESS THAN (Date 1 8 1956)
+            THEN REFUSE "section 104(c), which says that 'Territory' includes Guam, was added on 1 August 1956; whether Guam was a Territory within section 104 before that day is not in this text"
+        OTHERWISE TRUE
+
+-- src:132 | may be levied, in the same manner and to the same extent, with respect to such fuels
+-- The question it answers: How much of this tax may be levied on this sale?
+GIVEN s IS A `fuel sale` @desc The sale asked about
+      t IS A NUMBER      @desc What tax would be levied on the same transaction if it were not on a reservation?
+GIVETH A NUMBER
+`the tax that may be levied` MEANS
+    IF `the tax may be levied` s
+    THEN t
+    ELSE REFUSE "section 104 gives no authority to levy on this sale, and does not say whether other law does"
+
+-- src:132 | Such taxes, so levied, shall be paid to the proper taxing authorities of the State, Territory, or the District of Columbia, within whose borders the reservation affected may be located.
+-- The text uses "shall".  It does not say who must pay.
+-- The day and the quantity of a sale do not bear on whether its tax must be paid over.
+-- The question it answers: Must the tax on this sale be paid to the taxing authorities where the reservation is? FALSE means only that section 104 does not require it; where section 104 does not apply, sections 105 to 110 may give the power to tax.
+GIVEN s      IS A `fuel sale` @desc The sale asked about
+GIVETH A BOOLEAN
+DECIDE `the tax must be paid over` IF
+        s's `the tax is in fact levied`
+    AND `the tax may be levied` s
+
+-- src:132 | shall be paid to the proper taxing authorities of the State, Territory, or the District of Columbia, within whose borders the reservation affected may be located.
+-- The question it answers: If section 104(a) lets the tax be levied and it has been levied, to whose taxing authorities is it to be paid? The answer does not say that any tax is due, and the section does not say whether Puerto Rico, the Virgin Islands or another possession or commonwealth is a Territory.
+GIVEN hosts IS A LIST OF STRING @desc Name each State, Territory or District within whose borders the reservation is located
+GIVETH A STRING
+`the jurisdiction whose authorities are to be paid` MEANS
+    CONSIDER hosts
+    WHEN only FOLLOWED BY rest THEN
+        IF null rest
+        THEN only
+        ELSE REFUSE "section 104 does not say how to divide between jurisdictions when a reservation lies in more than one"
+    WHEN EMPTY THEN REFUSE "section 104 names no payee for a reservation within no State, Territory or District of Columbia"
+
+-- The question it answers: Was the tax paid to the authorities that section 104 names? The answer does not say that any tax was due.
+GIVEN hosts                  IS A LIST OF STRING @desc Name each State, Territory or District within whose borders the reservation is located
+      `paid to authorities of` IS A STRING       @desc To the taxing authorities of which jurisdiction was the tax paid?
+      `they are the proper taxing authorities` IS A BOOLEAN @desc Were those paid the proper taxing authorities of that jurisdiction?
+GIVETH A BOOLEAN
+-- src:132 | shall be paid to the proper taxing authorities of the State, Territory, or the District of Columbia, within whose borders the reservation affected may be located.
+DECIDE `the tax was paid to the right authorities` IF
+        `paid to authorities of` EQUALS `the jurisdiction whose authorities are to be paid` hosts
+    AND `they are the proper taxing authorities`
+
+-- src:133 | The officer in charge of such reservation shall, on or before the fifteenth day of each month, submit a written statement
+-- The text uses "shall".  "Such reservation" is one of those in subsection (a).
+-- Whether a statement of nothing is owed for a month with no taxable fuel is not said.
+-- The question it answers: Must the officer in charge submit a statement this month? The section does not say whether an Indian reservation is one of the reservations.
+GIVEN `is the officer in charge`                  IS A BOOLEAN @desc Is the person the officer in charge of the reservation? By 1 U.S.C. 1, "officer" includes any person authorized by law to perform the duties of the office, whether or not they hold a commission.
+      `fuel is sold there as subsection (a) describes` IS A BOOLEAN @desc Is it a military or other reservation, or from 21 May 1970 a civil airport owned by the United States, where such agencies sell motor fuel?
+      `the reservation is an Indian reservation`  IS A BOOLEAN @desc Is it an Indian reservation?
+      amount                                      IS A NUMBER  @desc How much motor fuel was taxable under subsection (a) for the preceding month?
+      `a nil statement is required`               IS A BOOLEAN @desc If nothing was taxable, is a statement showing nothing still required?
+GIVETH A BOOLEAN
+DECIDE `a statement must be submitted` IS
+    BRANCH
+        IF `is the officer in charge` AND `the reservation is an Indian reservation`
+            THEN REFUSE "section 104(b) speaks of the officer in charge of 'such reservation', one of the 'United States military or other reservations' of subsection (a); it does not say whether an Indian reservation is one"
+        OTHERWISE
+                `is the officer in charge`
+            AND `fuel is sold there as subsection (a) describes`
+            AND (    amount GREATER THAN 0
+                  OR `a nil statement is required` )
+
+-- src:133 | on or before the fifteenth day of each month, submit a written statement
+-- src:133 | for the preceding month.
+-- worked out: month 12 is December, whose preceding-month statement falls due in January of the next year.
+-- The question it answers: By what day is the statement for a given month due?
+GIVEN m IS A DATE @desc Any day in the month that the statement is to report
+GIVETH A DATE
+`the day the statement is due` MEANS
+    IF DATE_MONTH m EQUALS 12
+    THEN Date 15 1 (DATE_YEAR m PLUS 1)
+    ELSE Date 15 (DATE_MONTH m PLUS 1) (DATE_YEAR m)
+
+-- src:133 | showing the amount of such motor fuel with respect to which taxes are payable under subsection (a) for the preceding month.
+-- The sales listed are those of one reservation.
+-- "Taxes are payable": the permission is not enough, the tax must have been levied.
+-- Random examples seldom list a qualifying sale in the month asked about, so a check by example may see only 0; t104 shows 150.
+-- The question it answers: What amount of motor fuel must the statement for a given month show?
+GIVEN sales IS A LIST OF `fuel sale` @desc The motor fuel sales on the reservation
+      m     IS A DATE                @desc Any day in the month that the statement is to report
+GIVETH A NUMBER
+`the amount the statement must show` MEANS
+    sum (map (GIVEN s YIELD s's `quantity`)
+             (filter (GIVEN s YIELD
+                              DATE_MONTH (s's `day of the sale`) EQUALS DATE_MONTH m
+                          AND DATE_YEAR (s's `day of the sale`) EQUALS DATE_YEAR m
+                          AND `the tax must be paid over` s)
+                     sales))
+
+DECLARE `statement` HAS
+    `day submitted`                        IS A DATE @desc On what day was the statement submitted?
+    `in writing`                           IS A BOOLEAN @desc Was it a written statement?
+    `sent to authorities of`               IS A STRING @desc To the taxing authorities of which jurisdiction was it submitted?
+    `those are the proper taxing authorities` IS A BOOLEAN @desc Were they the proper taxing authorities of that jurisdiction?
+    `amount shown`                         IS A NUMBER @desc What amount of motor fuel did it show? The two amounts are compared exactly and the section says nothing about rounding, so give this and the quantities of the sales to the same rounding.
+
+-- src:133 | The officer in charge of such reservation shall, on or before the fifteenth day of each month, submit a written statement to the proper taxing authorities of the State, Territory, or the District of Columbia within whose borders the reservation is located, showing the amount of such motor fuel with respect to which taxes are payable under subsection (a) for the preceding month.
+-- The text sets a latest day for the statement and no earliest one.
+-- The question it answers: Did a submitted statement meet the requirements of section 104(b)?
+GIVEN st    IS A `statement`         @desc The statement submitted
+      hosts IS A LIST OF STRING      @desc Name each State, Territory or District within whose borders the reservation is located
+      sales IS A LIST OF `fuel sale` @desc The motor fuel sales on the reservation
+      m     IS A DATE                @desc Any day in the month that the statement reports
+GIVETH A BOOLEAN
+DECIDE `the statement complies with section 104` IF
+        st's `day submitted` AT MOST `the day the statement is due` m
+    AND st's `in writing`
+    AND st's `sent to authorities of` EQUALS `the jurisdiction whose authorities are to be paid` hosts
+    AND st's `those are the proper taxing authorities`
+    AND st's `amount shown` EQUALS `the amount the statement must show` sales m
