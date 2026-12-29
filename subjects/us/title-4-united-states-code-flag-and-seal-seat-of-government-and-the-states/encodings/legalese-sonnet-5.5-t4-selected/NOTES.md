@@ -1,5 +1,18 @@
 # NOTES: selected sections of Title 4 of the United States Code, row `legalese-sonnet-5.5-t4-selected`
 
+**Use [`legalese-sonnet-5.6-title4`](../legalese-sonnet-5.6-title4/NOTES.md) instead, if you are new here** (note of 28 December 2026).
+That row covers all 47 sections and mends the faults below.
+This one stays as it was, for anybody who already uses it.
+Readers have found that its questions answer wrongly, or without a warning, in these cases:
+
+- **Sections 105 and 106:** a support activity in the Capitol that a law printed as a note after section 105 exempts from sales tax; aircraft fuel, landing charges and old leases at a civil airport that the United States owns (note after section 104); and pay or a pension that section 111, 113, 114 or 115 keeps from the State that asks.
+- **Section 107:** a purchase before 3 September 1954 by a member of the Air Force or the Marine Corps.
+- **Section 3:** a flag of another country, on one of the two readings of the definition; and an act before 5 July 1968, when the section also punished mutilation.
+- **Section 114:** a Member of Congress whom a State counts as its resident although section 113 forbids it.
+- **Section 120:** a provider that used the database of the State itself, which section 119(c) protects and this question does not mention; a bill issued before an assignment was changed under section 121; and any day after a judgment that section 125 describes.
+
+These are the known ones, and there are probably others.
+
 STATUS: draft. No domain expert has read this encoding against the statute.
 Three checks by other hands have run against it, and section 13 says what each changed: an independent test pass (`t4-test-independent.l4`, written by another session before it read the encoding), an adversarial review of the encoding (13 findings), and a second reader of the changes that answered them.
 This text describes the encoding after the changes of 2026-12-17 that answered both; every reading taken in them is decided by Claude 2026-12-17, pending Meng's review.

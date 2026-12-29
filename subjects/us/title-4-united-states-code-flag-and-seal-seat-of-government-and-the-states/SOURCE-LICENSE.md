@@ -45,4 +45,12 @@ Deposited 2026-12-17 as source text, with an encoding of selected sections added
 
 Both are public domain under 17 U.S.C. 105, on the terms above. The zips were downloaded again on 2026-12-17 and their sha256 matched the ones recorded for the deposits.
 
+**Added for the encoding of the whole title** (converted on 2026-12-28 from the HTML that the Government Publishing Office publishes at govinfo.gov, on the govinfo terms quoted above; each `.meta.json` has the addresses and the sha256 of every download):
+
+- `registers/source-bundle/usc04-2024-with-all-notes.txt` -- Title 4 in the 2024 edition of the United States Code (USCODE-2024-title4), chapters 1 to 5, with every note. sha256 of the text `45c9e61f81173499d61734c44a7628b8b4c4211ca5cb3e7a4f7abe685d68bca8`.
+- `registers/source-bundle/usc01-chap1.txt` -- Title 1, chapter 1 (Rules of Construction), in the 2024 edition (USCODE-2024-title1), with its notes. sha256 of the text `1147adafc9be0f65376c0e1984c385e27fb9c3b61ebe6825ed12159c6c71f563`.
+
+Both are public domain under 17 U.S.C. 105: the text of statutes, and notes that reprint or describe Acts, Executive orders and proclamations.
+Neither file has a copyright notice in it.
+
 `subject.json` records this OLRC source.

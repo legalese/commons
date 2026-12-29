@@ -1,0 +1,106 @@
+-- 4 U.S.C. section 101.  Oath by members of legislatures and officers.
+-- Section 102 says who may administer the oath; its test is repeated here.
+
+IMPORT daydate
+
+DECLARE `role` IS ONE OF
+    `member of a State legislature`
+    `executive officer of a State`
+    `judicial officer of a State`
+    `some other role`
+
+DECLARE `way of promising` IS ONE OF
+    `swore`
+    `affirmed`
+
+DECLARE `oath taken` IS ONE OF
+    `no oath has been taken`
+    `no oath for this term, but one was taken for an earlier term of the same office`
+    `an oath was taken` HAS
+        `day of the oath`                                        IS A DATE
+        `words used`                                             IS A STRING
+        `found to be in the prescribed form despite a difference` IS A BOOLEAN
+        `manner`                                                 IS A `way of promising`
+        `administrator authorised by State law to administer the oath of office` IS A BOOLEAN
+
+DECLARE `officeholder` HAS
+    `name`                                   IS A STRING @desc What is the person's name?
+    `role held`                              IS A `role` @desc Is the person a member of a State legislature, an executive officer of a State, a judicial officer of a State, or something else? The section speaks of an officer "of a State". It does not say whether an officer of a county, city or other local body is one: choosing an officer of a State for such a person applies the reading that they are, and choosing something else the reading that they are not. It does not mention the legislature or the officers of a Territory. By 1 U.S.C. 1, "officer" includes any person authorized by law to perform the duties of the office: one whom a law of the State has given the duties of an executive or judicial office, for example while the holder is ill, is an executive or judicial officer here.
+    `day proceeded to execute the duties, in the term or appointment asked about` IS A MAYBE DATE @desc For one term or appointment, the one asked about: on what day did the person proceed to execute the duties of the office, if they have?
+    `oath`                                   IS AN `oath taken` @desc For that same term or appointment, what oath has the person taken, when, and before whom? If the only oath was taken for an earlier term or appointment to the same office, say that: the section does not say whether it must be taken again.
+    `oath came first on that day`            IS A BOOLEAN @desc If the oath and the first execution of duties fell on one day, did the oath come first?
+
+-- src:120 | Every member of a State legislature, and every executive and judicial officer of a State, shall, before he proceeds to execute the duties of his office, take an oath in the following form, to wit: “I, A B, do solemnly swear that I will support the Constitution of the United States.”
+-- The text uses "shall".
+-- The duty turns on the role alone; the other parts of the person bear on compliance.
+-- The question it answers: Must this person take the oath in section 101?
+GIVEN p IS AN `officeholder` @desc The person asked about
+GIVETH A BOOLEAN
+`the person must take the oath` MEANS
+    CONSIDER p's `role held`
+    WHEN `member of a State legislature` THEN TRUE
+    WHEN `executive officer of a State`  THEN TRUE
+    WHEN `judicial officer of a State`   THEN TRUE
+    WHEN `some other role`               THEN FALSE
+
+-- src:120 | take an oath in the following form, to wit: “I, A B, do solemnly swear that I will support the Constitution of the United States.”
+-- "A B" stands for the name of the person taking the oath.
+-- The question it answers: What are the words of the oath for a person of this name?
+GIVEN n IS A STRING @desc The name of the person taking the oath
+GIVETH A STRING
+`the prescribed form of the oath` MEANS
+    CONCAT "I, ", n, ", do solemnly swear that I will support the Constitution of the United States."
+
+-- src:120 | shall, before he proceeds to execute the duties of his office, take an oath in the following form
+-- src:124 | Such oath may be administered by any person who, by the law of the State, is authorized to administer the oath of office
+-- Neither section says what becomes of an oath taken before a person who is not so authorised.
+-- An affirmation does: by 1 U.S.C. 1, unless the context indicates otherwise,
+-- "'oath' includes affirmation, and 'sworn' includes affirmed". Nothing here is
+-- read as indicating otherwise, so "solemnly affirm" may stand for "solemnly swear".
+-- Title 4 was enacted on 30 July 1947; the rule answers for duties begun from that day.
+-- src:121 | (July 30, 1947, ch. 389, 61 Stat. 643.)
+-- The question it answers: Is this person not in breach of the oath requirement of section 101 so far? TRUE also where there is no such duty, and where the person has not yet proceeded to execute the duties, so that the oath may still be to come.
+GIVEN p IS AN `officeholder` @desc The person asked about
+GIVETH A BOOLEAN
+`the person is not in breach of section 101 so far` MEANS
+    IF NOT (`the person must take the oath` p)
+    THEN TRUE
+    ELSE CONSIDER p's `day proceeded to execute the duties, in the term or appointment asked about`
+         WHEN NOTHING THEN TRUE
+         WHEN JUST began THEN
+             IF began LESS THAN (Date 30 7 1947)
+             THEN REFUSE "section 101 was enacted on 30 July 1947; what was required of duties begun before that day is not in this text"
+             ELSE CONSIDER p's `oath`
+             WHEN `no oath has been taken` THEN FALSE
+             WHEN `no oath for this term, but one was taken for an earlier term of the same office` THEN REFUSE "section 101 says that the officer shall take the oath 'before he proceeds to execute the duties of his office'; it says nothing of terms, and not whether an oath taken for an earlier term of the same office serves for a later one"
+             WHEN `an oath was taken` day words found manner authorised THEN
+                 BRANCH
+                     IF NOT (`the oath came before the duties` p day) THEN FALSE
+                     IF NOT (    words EQUALS `the prescribed form of the oath` (p's `name`)
+                              OR `affirmed in the form` manner words (p's `name`)
+                              OR found ) THEN FALSE
+                     IF NOT authorised THEN REFUSE "sections 101 and 102 do not say whether an oath administered by a person not authorised by State law counts"
+                     OTHERWISE TRUE
+
+-- The prescribed words with "affirm" for "swear", for one who affirms.
+GIVEN m IS A `way of promising`
+      words IS A STRING
+      n IS A STRING
+GIVETH A BOOLEAN
+`affirmed in the form` MEANS
+    CONSIDER m
+    WHEN `swore` THEN FALSE
+    WHEN `affirmed` THEN words EQUALS CONCAT "I, ", n, ", do solemnly affirm that I will support the Constitution of the United States."
+
+-- src:120 | before he proceeds to execute the duties of his office
+-- Reads only the day duties began and, on a tie, which came first.
+GIVEN p IS AN `officeholder` @desc The person asked about
+      d IS A DATE            @desc The day of the oath
+GIVETH A BOOLEAN
+`the oath came before the duties` MEANS
+    CONSIDER p's `day proceeded to execute the duties, in the term or appointment asked about`
+    WHEN NOTHING THEN TRUE
+    WHEN JUST began THEN
+        IF d LESS THAN began
+        THEN TRUE
+        ELSE d EQUALS began AND p's `oath came first on that day`
