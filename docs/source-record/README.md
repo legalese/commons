@@ -1,8 +1,9 @@
 # One source record for each deposited text
 
-**Status: proposed, not landed.**
-Written 2026-12-29 (UTC).
-No deposit has been changed to the new shape, and no file under `subjects/` is written in it.
+**Status: the record shape of section 1 is proposed, not landed.**
+Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30.
+No record has been changed to the new shape, and no file under `subjects/` is written in it.
+Sections 7 to 9 describe scripts that run on today's records; they write two keys into `encoding.json` files, `source_records` and `text_checked_as_at`, and one page.
 What this folder adds is this document, a schema for the new shape with two invented examples, a report that reads today's records and prints what each is missing, and the tests of that report.
 The tables of key names at the top of [`report.py`](report.py) are the definition of the mapping from today's keys to the record described here; the table in section 2 is for reading, and where the two differ the script is right.
 
@@ -52,7 +53,7 @@ The test checks the two examples against the schema with a small checker of its 
 `read_on` is the day we read the register.
 It is not the date at which a law is read, which is the date a question is about.
 The two are different, and a record carries only the first.
-How `checked_on` is computed or shown to a reader is not part of this change (section 3).
+How `checked_on` is computed is in section 7; no reply to a question shows it yet.
 
 ## 2. Today's keys and the record
 
@@ -91,9 +92,7 @@ The choices in this section were decided by Claude 2026-12-29, pending Meng's re
   A quote line that gives an `ID` names its text.
   For a bare `src:N`, the comment in `check.sh` of the `encoding-a-subject` skill says that which text a file quotes "is found by looking: the one that its quotes fit best".
   Some record stems begin with a digit, and the `ID` grammar in `check.sh` needs a letter first, so an `ID` cannot name those records.
-- **An encoding could name its records** in a `sources` array in its `encoding.json`: the record's path, and the words hash and the date it was compared with.
-  That is proposed, not landed.
-  Where a subject has exactly one record the array could be derived instead of typed.
+- **An encoding names its records** in a `source_records` array in its `encoding.json`, where they could be derived: the record's path, and the words hash and where every quoted line was found in the text, the day that text was read (section 8).
 - **The place stays in the words.**
   The provision an `@ref` cites is still found by its words and line numbers.
   A text file would be kept for each edition, as some Jersey subjects do (for example `interpretation-1954`: one text and one record for each edition, with the date, or `current`, in the stem), so that a new edition is a new file and the line numbers under existing `@ref`s do not move.
@@ -101,7 +100,7 @@ The choices in this section were decided by Claude 2026-12-29, pending Meng's re
   Its `url`, `retrieved`, `covers` and `integrity` would be checked equal to the record and not typed twice.
   Our encoding pipeline's schema for a bundle would say whether `covers.to` is an inclusive end date.
   The report already lifts a bundle's `in_force` statement onto the document it names, or onto each `current` document, and a text assembled from several documents would list them in `proof.inputs[]`.
-- **How a checked-on date is computed, or shown to a reader of an answer, is a separate proposal and is not part of this change.**
+- **How a checked-on date is computed is in section 7; showing it in a reply to a question is proposed, not landed.**
 
 ## 4. What the report does
 
@@ -134,7 +133,7 @@ As an example only, taken at Commons commit `aace2b920ac61805739b2a089e4d111de57
 
 Those numbers describe that commit and will have moved; run the report for the tree you have.
 
-The workflow [`source-record-report.yml`](../../.github/workflows/source-record-report.yml) runs the report first, with a time limit of its own, and then the tests, on a pull request that changes this folder, a `*.meta.json` file under `subjects/`, a `source-bundle.json` file under `subjects/` or the workflow, and when started by hand.
+The workflow [`source-record-report.yml`](../../.github/workflows/source-record-report.yml) runs the report first, with a time limit of its own, and then the tests, on a pull request that changes this folder, a `*.meta.json` file under `subjects/`, a `source-bundle.json` or `encoding.json` file under `subjects/`, the generated page or the workflow, and when started by hand (the last step is described in section 9).
 The report step is allowed to fail without failing the job, and warns if it does.
 The tests fail the job if they fail.
 
@@ -192,8 +191,8 @@ Each silent limit says what it would cost to remove it.
   *Cost to remove:* reading each deposit's own note (for example `verified_how`) or fetching again.
 - **"Encoded" means that the subject has an `.l4` file anywhere in its folder.**
   It does not show that the encoding quotes this record.
-  The count of encodings that quote a deposited text is made from `-- src:` lines, and the counts of `@ref` locators from `@ref` lines that contain `src:`.
-  *Cost to remove:* the `sources` array of section 3, which would say which records an encoding quotes.
+  The report's count of encodings that quote a deposited text is made from `-- src:` lines, and the counts of `@ref` locators from `@ref` lines that contain `src:`.
+  *Cost to remove:* reading the `source_records` of section 8 in the report, which it does not do yet.
 
 **Loud: the report says so**
 
@@ -214,8 +213,167 @@ Nothing here is a ruling.
 - The interval: `from` is the first day and `to` is the day after the last; `law_ends.on` is the last day the law is in force.
 - That `checked_on` is `read_on` unless a later check is recorded, and may be later than `current_to`; and, in the report only, that only a check dated after `read_on` counts and the latest is kept.
 - That `law_ends` and `known_changes_not_in_text` are fields of their own, and that a text assembled from several downloads lists each in `proof.inputs[]` with its own edition.
-- That an encoding would name its records in a `sources` array in its `encoding.json`, that a bundle's `documents[]` entry would carry `record` in place of `local_path`, and that a text file would be kept for each edition.
+- That an encoding names its records in its `encoding.json`, that a bundle's `documents[]` entry would carry `record` in place of `local_path`, and that a text file would be kept for each edition.
 - In the report: that every end date in today's keys (`in_force_to`, `covers.to`, a Jersey-style label) is the register's last day, so `to` is one day later; that `as_at` is a from-date where `version_kind` says it is a version identifier, version date or version label; that a date after the word "read" in `version_as_at` is not a date the register vouches for; that a slash date is read when its order is certain; that the date at the end of a New Zealand version id is a from-date, counted as `words` and not `ok`; that a text file of the same stem beside a record counts as the deposited text when the record does not say; that `indexed_date` with a deposited text is a read date of its own kind; that `current_version.publication_date` and `commenced` are dates of another kind; that a reason explains only its own field; that a hash must be 64 hexadecimal digits, in either case and with or without a `sha256:` prefix, and may sit in the nested keys listed in section 2; and the date rules in `DATE_RX`.
 - In the report: that an as-of date on or after the day we read the text is not an edition date but "read date only", because a register cannot have vouched on that day for a day that had not come, and its clock may be a day ahead of ours.
 - In the report: that a bare date in `version` is a from-date where `version_kind` says it is a version identifier, version date or version label, and an as-of date where it names a point in time; that "a day to be appointed" (and "to be fixed", "to be proclaimed", "not yet") gives no from-date; that a statement that begins "Made on D" gives no as-of date; that 9999-12-31 as an end date means no end; and that a proof by archive copy counts as a proof.
 - Every other key-to-field choice in the tables of `report.py`: which key comes first when a record has several, which words count as our verdict and not the publisher's, how a bundle's `in_force` and words hash are lifted onto its documents, and a bare `sha256` read as the words hash or the proof hash.
+
+Each choice below was decided by Claude 2026-12-30, pending Meng's review.
+The cost says what a different choice would change.
+
+- An `indexed_date` alone is not a read date, so such a source has no reach.
+  Cost: some sources are reported unknown that a reader of the file would date.
+- `current_to` is the date `report.py` maps to "as of", except from `version` and `in_force`, which hold the day a version took effect or a commencement, and from `as_at` or `as_in_force_at` only as section 7 says.
+  Cost: a currency statement held only in the two keys left out is missed.
+- The limits of 60 days and 2025, and form 3 and not form 2 for a day they catch.
+  Cost: a true statement of currency older than that is not said.
+- A source whose quoted lines were found but which has no recorded check has no reach.
+  Cost: D is unknown where the day the text was read might have been shown.
+- The three forms: form 1 is as ruled; the wording of forms 2 and 3, "Earliest" and the thousands separator, and the rules that choose between the forms, are assumed, not ruled.
+  Cost: form 2 says only when a text was retrieved, not that the encoding matches it.
+- "Retrieved" is said for whatever day of reading a record gives, under any of the keys `report.py` reads.
+  Cost: a record whose day is a reading of a copy already held says "retrieved".
+- Form 2 does not count a record kept under another encoding's folder.
+  Cost: an encoding that did use a sibling's copy shows no day from it.
+- Form 2 leaves out a record that deposits no text, and is not given when a record that deposits one has no day of reading.
+  Cost: form 3 for an encoding where only some of its records are dated.
+- The day of a change is the author's date in UTC, and any change of content counts, a respelling or a comment included.
+  Cost: a later cosmetic edit can move an encoding from form 3 to form 2 although it was written before the text was read.
+- Only encodings whose L4 quotes a deposited text have `source_records` and `text_checked_as_at` written into `encoding.json`; for the rest the page derives them when it is made.
+  Cost: a reader of those `encoding.json` files sees no field, and one change stays small enough for the check of encodings to run.
+- "We have not established from what date it applied." is added after the timestamp, and keeps the age in the first sentence when D is more than 30 days old.
+  Cost: two sentences on such a reply.
+- "More than 30 days" means 31 or more; a day of asking before D counts as not older.
+
+- The key in `encoding.json` is `source_records`, not `sources`: some encodings already have a key `sources` of their own, in other shapes, and they are left as they are.
+  Cost: a second key with a near name.
+- `matches_text_read_on` needs the record's words hash to be the hash of the committed bytes, so a record with no hash gets none.
+  Cost: D is unknown where the quoted words are found and the record states no hash.
+- A quoted file with no record beside it (a plain-text copy of a wiki page, for one) gives the encoding no `source_records` at all.
+  Cost: nothing is shown for it, where a list without that file would have shown a D that left it out.
+- `matches_text_read_on` follows the record's `read_on` each time `derive_sources.py` runs.
+  Cost: it says which reading the quotations match, and nothing about when that was found out.
+
+## 7. How far a text has been checked
+
+The names and rules in this section were decided by Claude 2026-12-30, pending Meng's review (section 6 lists them), except the wording of the reply, which is Meng's ruling of 2026-12-29 where the list below says so.
+
+[`checked_as_at.py`](checked_as_at.py) computes this from a record and an encoding, and its tests are [`test_checked_as_at.py`](test_checked_as_at.py).
+It writes nothing into a record.
+
+- `checked_on` is `read_on` unless a later dated check is recorded, read with the tables of `report.py`.
+- `matches_text_read_on` is the record's day of reading, kept only where every line the encoding quotes was found in the deposited text.
+  It is not a day on which anyone compared them.
+- The *reach* of a source is the earliest of its `checked_on`, its `current_to` (where it has one) and `matches_text_read_on`.
+- D, "text checked as at", is the earliest reach among the sources of an encoding.
+- A source with no reach makes D unknown, and the source is named.
+  No date is invented.
+
+A reply takes one of three forms, and all of their words are in `WORDING` in the script.
+The wording of forms 2 and 3, and the rules that choose between the forms, are assumed, not ruled.
+
+1. D is known: `Text checked as at {D}.`
+   This is an encoding whose quoted lines were all found in the deposited text; this does not check the rules written from them.
+2. Not form 1, and the counted records have a day of reading that is not later than the day the encoding's L4 last changed in content: `Source text retrieved on {D}.`
+   Where the counted records have different days, it is `Earliest source text retrieved on {D}.`
+   The day is the earliest among the records the encoding rests on, or among all of the subject's records where none is singled out.
+   A record kept under another encoding's folder is not counted.
+3. Otherwise: `We have not established when this text was checked.`
+
+In forms 1 and 2, when the day of asking is more than 30 days after the day named, the sentence ends `, {n} days ago.`, with `{n}` written with a thousands separator.
+
+A day of form 1 that is not a day of reading in the record that gives it is not said, and the reply takes form 3 and not form 2, when:
+
+- it is before 2025, or more than 60 days before the day the encoding's L4 was first committed, or that day is unknown;
+- or the record gives it as the date of a version or a commencement.
+
+`text_checked_as_at` then lists the record under `unknown_for` and has the day under `looks_like_edition`.
+[`test_checked_dates.py`](test_checked_dates.py) reads the real tree with its own lists of keys, and fails on any date of form 1 or 2 that these rules should have caught.
+This is stricter than it need be for some registers: a publisher's statement of currency that is more than 60 days older than the encoding gives form 3.
+
+After any form:
+
+- For a past date for which we hold a text but have not established from when it applied, it adds `We have not established from what date it applied.`
+- For a date for which we hold no text, it adds `We hold no text for {Q}.`, and, where the encoding's dated rule cites an amending instrument, `This answer follows the encoding's dated rule, citing {instrument}; that text was not checked here.`
+
+The day of the last change is the author's date, in UTC, of the newest commit that added or altered a `.l4` file under the encoding's folder ([`l4_history.py`](l4_history.py)).
+A rename that leaves the content as it was is not a change.
+With an uncommitted `.l4` file, or no history, form 2 is not given.
+
+Nothing calls the function yet: no service and no page of a reply carries the sentence (proposed, not landed).
+
+Failures that give no sign, to read before relying on a D:
+
+- **`current_to` is read through the tables of `report.py`, except that a bare `version` date and a date in the prose of `in_force` are left out.**
+  `as_at` and `as_in_force_at` count only where the record says, in words the script knows, that the date is how current the text is, or where it is also a day of reading; a date read from a cover does not count.
+  A record that says it in other words loses its statement, and D is then later than it should be.
+  A record that uses those words for a date a version took effect keeps it, and only the rules above can catch it.
+  A publisher's statement of currency that sits only in `in_force` or `version` is not seen, and D is then later than it should be.
+- A source that was checked again moves D only as far as `matches_text_read_on`.
+- D speaks for the records listed, and an encoding may rest on a text that is not listed.
+- `--check` does not run `derive_sources.py`, so after an edit to a quoted line in the L4 `matches_text_read_on` and form 1 stand, and the check stays green.
+
+## 8. Where `source_records` comes from
+
+[`derive_sources.py`](derive_sources.py) writes it from the tree, and nothing in it is typed by hand.
+
+```
+python3 -I docs/source-record/derive_sources.py          # says what it would do
+python3 -I docs/source-record/derive_sources.py --write  # writes it
+```
+
+An encoding whose `.l4` files quote deposited text with `-- src:` lines rests on the records of the quoted files.
+`matches_text_read_on` is the record's `read_on`, only when every quoted line is found in the committed file and the record's words hash is the hash of the committed bytes.
+An encoding with no quote lines, in a subject with exactly one record, rests on that record with no `matches_text_read_on`, because no line of it was looked for in the text; this one is derived when the page is made and is not written.
+Every other encoding has no `source_records`.
+The script's output lists every record whose hash matches the file only with Windows line endings.
+
+It is not run by any check, so an encoding added later has no `source_records` until someone runs it (silent).
+
+## 9. The generated page and field
+
+[`checked_page.py`](checked_page.py) writes `text_checked_as_at` into each `encoding.json` that has `source_records`, and writes [`subjects/CHECKED-AS-AT.md`](../../subjects/CHECKED-AS-AT.md), one line for each encoding.
+
+```
+python3 -I docs/source-record/checked_page.py --write
+python3 -I docs/source-record/checked_page.py --check
+```
+
+The output depends on the files and on the git history of the `.l4` files, so it says no age in days.
+It needs the whole history: both forms stop in a shallow clone, and the workflow checks out with `fetch-depth: 0`.
+Commit a changed `.l4` file before `--write`, or its encoding is taken to have no day of change (the script says so).
+Where `subjects/CHECKED-AS-AT.md` does not exist, `--check` says so and passes, so that the code can be merged before the page; a page that is deleted passes too (silent).
+The workflow runs on a pull request and on a push to `main` that changes an `encoding.json`, a record, an `.l4` file, the page or this folder.
+What turns it red:
+
+- On either, a failing test, including `test_checked_dates.py`, which reads the real tree: a pull request that adds a date of the kind section 7 describes turns red.
+- On a push to `main`, a page or generated field that is not what the records give.
+- On a pull request, the same only warns, because a merge of someone else's pull request can put the page out of date.
+  `--check` exits 3 for this, so a script that fails for another reason still turns the pull request red.
+
+So after such a merge `main` is red until someone runs `--write` and commits the result, and two pull requests open at once that both change the page can conflict in it.
+`--check` does not re-run `derive_sources.py`, so an edited quoted line leaves form 1 standing (silent).
+Both forms stop with an error where tracked files under `subjects/` are not on disk, as in a sparse checkout, because the page would otherwise leave them out without saying so.
+The workflow is not a required check on `main`.
+
+Further choices decided by Claude 2026-12-30, pending Meng's review:
+
+- A line names only the first source that leaves D unknown.
+  Cost: the others are seen only in `encoding.json`.
+- The sibling and edition columns are filled only where a subject has more than one encoding, and an edition statement is cut at 200 characters.
+  Cost: a single encoding's editions are read from its `encoding.json`.
+- Addresses in an edition statement are replaced by `(url)`.
+  Cost: the page's words differ from the file's.
+
+## 10. L4 edits that record nothing
+
+[`unrecorded_changes.py`](unrecorded_changes.py) lists the encodings whose `.l4` files differ from a base commit with neither a new `version` nor a new entry in `changes`.
+It never fails, and the workflow prints its list on a pull request.
+
+```
+python3 -I docs/source-record/unrecorded_changes.py --base origin/main
+```
+
+It does not see a `changes` entry that was edited in place of added, or whether an entry says anything true (silent).
+When the two commits cannot be compared it says so and lists nothing.

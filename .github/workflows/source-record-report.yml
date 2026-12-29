@@ -1,25 +1,47 @@
 # Prints a table of what each source record in the tree is missing (docs/source-record/report.py), and runs
 # that script's tests (docs/source-record/test_report.py), when a pull request changes docs/source-record/,
-# a *.meta.json or source-bundle.json file under subjects/, or this workflow. It can also be run by hand.
+# a *.meta.json, source-bundle.json or encoding.json file under subjects/, the generated page, or this workflow.
+# It can also be run by hand.
 #
 # The report runs first, with a time limit of its own, and it only prints: it never fails a pull request, whatever
 # it finds in the records. If the script itself stops, that step is marked, prints a warning and does not fail the job.
 # If the step reaches its time limit, GitHub stops it and marks it, and the script prints no warning.
 #
 # The tests run second, and a failing test turns the check red: a failing test is a bug in the check, not in the
-# data. The tests import report.py, so a bug in it that a test catches turns the check red too. A pull request that
-# changes only a record runs the tests as well. main does not require this check.
+# data. The tests import report.py, so a bug in it that a test catches turns the check red too.
+#
+# The last step compares subjects/CHECKED-AS-AT.md and the generated text_checked_as_at with what the records give,
+# and prints the command that regenerates them; where the page does not exist it says so and passes.
+# Out of date, it only warns on a pull request, because another pull request's merge can put the page out of date,
+# and it fails on a push to main. The test of the dates (test_checked_dates.py) fails on both.
+# main does not require this check.
+#
+# A step before it lists the encodings whose .l4 files the pull request changes with neither a new version nor a
+# changes entry (unrecorded_changes.py). It only prints.
 #
 # This runs files from the pull request, so it has no secrets and can only read.
 
 name: source-record-report
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/source-record/**'
+      - 'subjects/**/*.meta.json'
+      - 'subjects/**/source-bundle.json'
+      - 'subjects/**/encoding.json'
+      - 'subjects/CHECKED-AS-AT.md'
+      - 'subjects/**/*.l4'
+      - '.github/workflows/source-record-report.yml'
   pull_request:
     paths:
       - 'docs/source-record/**'
       - 'subjects/**/*.meta.json'
       - 'subjects/**/source-bundle.json'
+      - 'subjects/**/encoding.json'
+      - 'subjects/CHECKED-AS-AT.md'
+      - 'subjects/**/*.l4'
       - '.github/workflows/source-record-report.yml'
   workflow_dispatch:
 
@@ -33,6 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0 # the page depends on the history of the .l4 files; HEAD^1 is for the listing of unrecorded changes
           persist-credentials: false
 
       - name: Print the report
@@ -45,4 +68,29 @@ jobs:
           }
 
       - name: Run the tests of the report
-        run: python3 -I docs/source-record/test_report.py
+        run: |
+          python3 -I docs/source-record/test_report.py
+          python3 -I docs/source-record/test_checked_as_at.py
+          python3 -I docs/source-record/test_derive_sources.py
+          python3 -I docs/source-record/test_checked_page.py
+          python3 -I docs/source-record/test_unrecorded_changes.py
+          python3 -I docs/source-record/test_checked_dates.py
+
+      - name: List L4 edits with neither a new version nor a changes entry
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        continue-on-error: true
+        run: python3 -I docs/source-record/unrecorded_changes.py --base HEAD^1
+
+      - name: Check the generated page and fields
+        if: ${{ !cancelled() }}
+        run: |
+          code=0
+          python3 -I docs/source-record/checked_page.py --check || code=$?
+          if [ "$code" = 3 ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "::warning::subjects/CHECKED-AS-AT.md or a generated field is out of date. This does not fail the pull request; it will fail on main. To mend it, run: python3 -I docs/source-record/checked_page.py --write and commit the result."
+            exit 0
+          fi
+          if [ "$code" != 0 ]; then
+            echo "::error::The check of subjects/CHECKED-AS-AT.md and the generated fields failed. If they are out of date, run: python3 -I docs/source-record/checked_page.py --write and commit the result."
+          fi
+          exit "$code"
