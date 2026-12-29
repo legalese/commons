@@ -1,0 +1,221 @@
+# One source record for each deposited text
+
+**Status: proposed, not landed.**
+Written 2026-12-29 (UTC).
+No deposit has been changed to the new shape, and no file under `subjects/` is written in it.
+What this folder adds is this document, a schema for the new shape with two invented examples, a report that reads today's records and prints what each is missing, and the tests of that report.
+The tables of key names at the top of [`report.py`](report.py) are the definition of the mapping from today's keys to the record described here; the table in section 2 is for reading, and where the two differ the script is right.
+
+You are asked two things.
+First, whether new deposits should describe their source with the record in section 1.
+Second, whether the report in section 4 should stay in the repository.
+The choices listed in section 6 were made without asking, and every one of them is open to change.
+
+The report prints; it does not judge.
+A failing test turns the check red, because a failing test is a bug in the check and not in the data.
+The report step itself is allowed to fail: if the script stops, its step is marked, a warning is printed, and the check stays green.
+If the step reaches its 3-minute limit, GitHub stops it and marks it, and the script prints no warning; that case has not been tried on GitHub.
+The tests import the script, so a bug in it that a test catches also turns the check red.
+A pull request that changes only a record also runs the tests.
+
+## Why
+
+Many deposited texts have a small file beside them, `<stem>.meta.json`, that says where the text came from and when (the stem is the file name without its extension).
+Those files were written over time, by different hands, for different registers.
+The same fact sits under many different key names, and some facts are only in prose.
+A reader who wants to ask every deposit the same question (which edition is this, when did we read it, can its words be checked against what the register published) cannot do it by looking for one key.
+This proposal names one record shape for those answers, and the report shows how far today's files already give them.
+
+## 1. The record
+
+The names and rules in this section were decided by Claude 2026-12-29, pending Meng's review (section 6 lists them).
+
+One JSON object for each deposited source document, at subject level beside its text (in `registers/source-bundle/` or `source/`), as `<stem>.meta.json`.
+The schema is [`source-record.schema.json`](source-record.schema.json) (JSON Schema, draft 2020-12), and two invented records are in [`examples/`](examples/): one complete, one that gives reasons for what is absent.
+The record answers five questions: who published the text and where (`name`); which edition it is (`edition`); when we read it, and when we last confirmed it was still the latest (`read_on`, `checked_on`); what the words are (`words`); and what shows that our file is the publisher's (`proof`).
+A field may be absent only with a reason written in `<field>_absent_reason`; a field that is absent with no reason is a gap.
+
+| field | what it contains | may be absent when |
+|---|---|---|
+| `name` | `register`; `id` (the publisher's own) with `id_scheme` (`urn:nir`, `eli`, `celex` or `register-own`); `url` | the register gives no id: `id_absent_reason` says so, and the `url` stands |
+| `edition` | `from` (the first day, inclusive); `to` (the day after the register's last day, and `null` only if the register shows the text as current); `current_to` (the date the publisher says the text is current to); `words` (the publisher's statement of currency, verbatim); `label` (its version id); `law_ends` (an explicit repeal or expiry: `kind`, `words`, and `on`, the last day the law is in force); `known_changes_not_in_text` | the register publishes no edition dates, or makes no statement: `edition_absent_reason`, or the reason for the one date, says so |
+| `read_on`, `checked_on` | `read_on` is the day we fetched the text. `checked_on` is the last day we looked and confirmed that this edition was still the register's latest; it is `read_on` unless a later check is recorded, and it may be later than `current_to`, which is what the publisher vouches for. An entry that lists a text without depositing it has `listing_read_on` instead of `read_on` | `read_on`: never for a deposited text; a listing may have `listing_read_on` or `read_on_absent_reason`. `checked_on` may be left out, and then it means `read_on` |
+| `words` | `text_file`, `sha256` (a fingerprint of the file's exact bytes: change one character and it changes) of the committed bytes, `chars` | the text is not deposited: `words_absent_reason` says why |
+| `proof` | `inputs[]`, one for each download, each with `url`, `edition` and `download_sha256` (or the url and time of an archive copy); `converter` (name, version, `converter_sha256`) | the text is a hand copy, came by an archive route, or was made by a script that was not kept: `proof_absent_reason` says which. No converter (the download is the text, or the converter is lost): `converter_absent_reason` inside `proof` says which |
+
+`proof` shows that our file is the publisher's file.
+It does not show that the text is the law.
+The schema checks the shape of a record, the rule about reasons, and that a read date is missing only where no text is deposited.
+It does not check that `from` comes before `to`, that the named text file exists, or that `sha256` is the hash of that file.
+The test checks the two examples against the schema with a small checker of its own, written for the keywords the schema uses.
+
+`read_on` is the day we read the register.
+It is not the date at which a law is read, which is the date a question is about.
+The two are different, and a record carries only the first.
+How `checked_on` is computed or shown to a reader is not part of this change (section 3).
+
+## 2. Today's keys and the record
+
+The names and rules in this section were decided by Claude 2026-12-29, pending Meng's review (section 6 lists them).
+
+This table shows the main keys in use today, not all of them: `report.py` reads more, and a key that none of its tables lists is not read.
+The report also reads the names of section 1 (`name.id`, `edition.from`, `words.sha256` and the rest), so the two examples in `examples/` map to the states they should; a test checks that.
+Where this table and the tables in `report.py` differ, the script is right.
+
+| field | keys in use today |
+|---|---|
+| `name.id` | the publisher's own: `law_id`, `act_id`, `sso_id`, `hkel_identifier`, `eli`, `act_no`, `base_celex`, `celex`, `mrdoc_id`; register-style or our own short lowercase name: `source_id`, `id`, `number`, `citation` |
+| `name.url`, `register` | `landing_url`, `url`, `text_url`, `pdf_url`, `xml_url`; the register is taken from the host of the url |
+| `edition.from` | `applicable_from`, `effective_date`, `in_force_from`, `consolidation_from`, `currency_start`, `compilation_date`, `version_date`, `listed_version`, `covers.from`; "comes into operation on D" in `in_force`; the date that ends a New Zealand `version_id`; `as_at` where the record's `version_kind` calls it a version identifier, version date or version label (New South Wales, South Australia) |
+| `edition.to` | `in_force_to`, `covers.to`, and "from D to D" in a Jersey `version`: each end date is the register's last day, so one day is added. The record's own `edition.to` is read as given |
+| `edition.current_to` | `as_at`, `in_force_as_at`, `as_in_force_at`, `currency_date`, `current_to`, `current_version.point_in_time`, a date in `in_force` or `version_as_at`. A date that follows the word "read" in `version_as_at` ("read 2026-10-20") is the day we read the page and is not counted |
+| a date of another kind | `current_version.publication_date`, `commenced`: a publication, registration or commencement date. It is not an edition date; the report counts it apart |
+| `edition.words`, `label` | `in_force` where it says more than yes or no, `version_as_at`, `currency`, `doc_status`; for the label, `version`, `version_id`, `compilation_number`, `historical_versions` |
+| `read_on` | `retrieved_date`, `retrieved_at_utc`, `retrieved_at`, `retrieved`, `deposited_date`; `listing_read_on` from `indexed_date` where no text is deposited. Where a text is deposited and `indexed_date` is the only date, the report counts a read date "from `indexed_date`" of its own kind |
+| `checked_on` | `check_YYYY_MM_DD` and `recheck_YYYY_MM_DD`, which carry the date in the key name, and `checked_on`. The report counts a check only if its date is after `read_on`, and takes the latest; that is the report's rule and not a rule of the record |
+| `words` | `text_sha256`, `sha256_text`, `text.sha256` |
+| `proof` | `download_sha256`, `pdf_sha256`, `html_sha256`, `download.sha256`, `downloads[].sha256`, `download_sha256_combined`, `hand_saved_YYYY_MM_DD.sha256`; in a bundle, `assembled.sha256` (for the words) and `documents[].integrity.sha256` |
+| `proof.converter` | `converter`, `conversion`, `text.conversion`, `text.converter`, `converter_sha256` |
+| reasons | A reason explains only its own field. `covers_absent_reason` and `edition_absent_reason` explain the edition; `words_absent_reason` and `text_sha256_absent_reason` the words; `proof_absent_reason` and `integrity.sha256_absent_reason` the proof; `converter_absent_reason` the converter. The keys that say why no text is deposited (`text_not_deposited_reason`, `text_held_back`) explain none of these |
+
+The existing files should not be rewritten in bulk.
+The report reads the old keys through the tables in `report.py`, and a new deposit would write the new keys.
+A record in the new shape could be turned into another format, a URN or an ELI for example, when someone needs one; nothing does that today.
+
+## 3. How `@ref` and the encoding pipeline's source bundle find a record
+
+The choices in this section were decided by Claude 2026-12-29, pending Meng's review (section 6 lists them).
+
+- **An `@ref` need not name its record today.**
+  The `ID` in `src:ID:N-M` is optional, and many `.l4` files cite with a bare `src:N`; the report counts both kinds.
+  A quote line that gives an `ID` names its text.
+  For a bare `src:N`, the comment in `check.sh` of the `encoding-a-subject` skill says that which text a file quotes "is found by looking: the one that its quotes fit best".
+  Some record stems begin with a digit, and the `ID` grammar in `check.sh` needs a letter first, so an `ID` cannot name those records.
+- **An encoding could name its records** in a `sources` array in its `encoding.json`: the record's path, and the words hash and the date it was compared with.
+  That is proposed, not landed.
+  Where a subject has exactly one record the array could be derived instead of typed.
+- **The place stays in the words.**
+  The provision an `@ref` cites is still found by its words and line numbers.
+  A text file would be kept for each edition, as some Jersey subjects do (for example `interpretation-1954`: one text and one record for each edition, with the date, or `current`, in the stem), so that a new edition is a new file and the line numbers under existing `@ref`s do not move.
+- **A source bundle's `documents[]` entry would gain `record`,** the path from the repository root to its `.meta.json`, in place of `local_path`, which in at least one bundle names a path that is not in this repository.
+  Its `url`, `retrieved`, `covers` and `integrity` would be checked equal to the record and not typed twice.
+  Our encoding pipeline's schema for a bundle would say whether `covers.to` is an inclusive end date.
+  The report already lifts a bundle's `in_force` statement onto the document it names, or onto each `current` document, and a text assembled from several documents would list them in `proof.inputs[]`.
+- **How a checked-on date is computed, or shown to a reader of an answer, is a separate proposal and is not part of this change.**
+
+## 4. What the report does
+
+Run it from the root of a checkout:
+
+```
+python3 -I docs/source-record/report.py --root . --out some-folder
+python3 -I docs/source-record/test_report.py
+```
+
+It reads every `*.meta.json` file and every `source-bundle.json` file in the tree (one record for each `documents[]` entry), maps each through the tables in `report.py`, and prints three markdown tables by register: time (edition, read date, later check), the same for the subjects that have an L4 encoding, and name, words hash and proof.
+It also lists the files it could not read (the first 50; `summary.json` has all of them), the other lists of sources it counts and does not map, and a few other counts.
+With `--out` it writes `records.tsv` (one row for each record) and `summary.json`.
+It prints how long it took.
+It makes no network request and writes nothing into the tree.
+It exits 0 whatever it finds in the data.
+A file that is not valid JSON, is not a JSON object, has no `documents[]` entries or cannot be mapped is counted once, as a file, and listed.
+A non-zero exit means a bug in the script.
+
+Each field of a record is in one of five states: `ok` (a machine-readable value was found; a hash must be 64 hexadecimal digits, in either case and with or without a `sha256:` prefix, as today's records write them; the schema of the proposed record takes lowercase digits and no prefix), `words` (only prose was found; for a date, the date was read out of the prose), `reason` (absent, and the record gives a reason for that field), `na` (does not apply: words and proof for a text that is not deposited) or `gap` (absent with no reason of its own).
+The edition has its own summary state: `date` (a from-date, or an as-of date before the day we read the text), `read date only` (the only date is the day we read the text, or a day after it), `other date` (only a date of another kind), `words only`, `label only`, `reason` or `none`.
+The read date has its own states: fetched, `indexed_date` only with the text deposited, listing only (`indexed_date` and no text), or none.
+A read date that is absent with its `read_on_absent_reason` is counted as none, because the report has no column for it; no record in the tree has one.
+
+The first line of the report names the commit and says how many records it read.
+In a pull request run the commit it names is GitHub's temporary merge commit, not the last commit of the branch.
+As an example only, taken at Commons commit `aace2b920ac61805739b2a089e4d111de5782d57`, it read:
+
+> 6131 records: 6021 `.meta.json` files and 110 documents of 13 `source-bundle.json` files; 0 files could not be read as records; 5 other manifests are counted and not mapped.
+
+Those numbers describe that commit and will have moved; run the report for the tree you have.
+
+The workflow [`source-record-report.yml`](../../.github/workflows/source-record-report.yml) runs the report first, with a time limit of its own, and then the tests, on a pull request that changes this folder, a `*.meta.json` file under `subjects/`, a `source-bundle.json` file under `subjects/` or the workflow, and when started by hand.
+The report step is allowed to fail without failing the job, and warns if it does.
+The tests fail the job if they fail.
+
+## 5. Known limits of the report
+
+The report counts what is in the files.
+It makes no claim that a record is right.
+These are the ways it can say something that is not so, or leave something out.
+The ones that return an answer without any sign that it may be wrong are first.
+Each silent limit says what it would cost to remove it.
+
+**Silent: the report gives a number and nothing marks it as doubtful**
+
+- **It does not check any hash.**
+  A record can name a `sha256` that is not the hash of its text file and still count as `ok`.
+  `check.sh` does not read hashes or records today: a search of it for `sha256`, `meta.json` and `hash` finds nothing.
+  A record's hashes are therefore not tested against its files by `check.sh`.
+  *Cost to remove:* hashing every text file is a few seconds' work, but one decision comes first.
+  At Commons commit `aace2b920ac61805739b2a089e4d111de5782d57`, 3365 of the 3867 records that name a `text_sha256` and have a text file match the committed bytes, and the other 502 (all Singapore) match only when the text is read with Windows line endings.
+  A plain comparison would report those 502 as wrong until they are re-hashed or the rule for `words.sha256` ("the committed bytes") is relaxed.
+- **A key is read by its name alone, and a key that no table lists is not read.**
+  A record can use a key for something other than what the mapping assumes.
+  Known cases: `as_at` is treated as a version date when the record's `version_kind` says so, and otherwise as the date the text is current to; `historical_versions` is a list of version dates filed as a label, and its last date may be the start of the current edition.
+  A date of the wrong kind still counts as a date.
+  A hash or converter under a key the tables do not list is not seen, and its field counts as a gap: examples are `members[].sha256`, `joined_text_sha256` and `extractor`.
+  *Cost to remove:* one line in a table for each key, once someone who knows the register says what the key means; the report cannot tell.
+  For `historical_versions`, one look at a register's own list of versions for one law, which this report cannot do because it contacts no register.
+- **Only the first date in a piece of text is read.**
+  A date written with slashes is read only when the order is certain: month first with a day above 12 (`10/19/2026`) or day first with a day above 12 (`19/10/2026`).
+  A form whose day and month are both 12 or under (`3/4/2026`) is refused and counts as no date.
+  Dates written with dots are read day first.
+  The fields are dates, so the time of day and the time zone are dropped.
+  *Cost to remove:* a rule for each key saying which date in a sentence means what, and for each register which of day and month comes first.
+  The report refuses a from-date in a sentence only for the phrases it lists ("no", "not", "not yet", "to be appointed" and its kin, and "Made on" for an as-of date); another form of words that gives a date of something else is still read as a from-date.
+- **An end date in today's keys is read as the register's last day, and one day is added.**
+  That is what the data looks like where it can be checked: a document ending on a day and the next starting on the day after.
+  Where a register meant the day after, `to` is a day late for it.
+  Neither is the end of a law: a later edition may exist that we do not have.
+  *Cost to remove:* a check, register by register, that the first day of the next edition is the day after this one's end date.
+- **The end of a law is not looked for.**
+  No deposit has a field for it yet, and the report does not search the prose for a repeal.
+  *Cost to remove:* the field in section 1, filled in for each record by someone who reads the law.
+- **A name that looks like our own slug is told apart from a register's id only by its shape.**
+  A value of lowercase letters and digits joined by at least one hyphen is counted as "our slug only".
+  Any other value in one of the weaker name keys is counted as "register-style id, origin unsure".
+  The report cannot tell the register's own id from one we made up.
+  *Cost to remove:* a list of the id shapes of each register.
+- **A text file of the same stem beside a record counts as deposited when the record does not say.**
+  The extensions looked for are `.txt`, `.xml`, `.html` and `.pdf`.
+  A record that says `text_deposited` is false is believed.
+  A publisher's PDF that is kept out of the repository is not in a checkout, so it is not seen.
+  *Cost to remove:* none for the PDFs, which are kept out on purpose; for the rest, a rule that a record must say whether its text is deposited.
+- **A read date from `indexed_date` alone is of unknown kind.**
+  Where the text is deposited, the report counts it apart; it cannot tell whether that was the day the text was fetched.
+  *Cost to remove:* reading each deposit's own note (for example `verified_how`) or fetching again.
+- **"Encoded" means that the subject has an `.l4` file anywhere in its folder.**
+  It does not show that the encoding quotes this record.
+  The count of encodings that quote a deposited text is made from `-- src:` lines, and the counts of `@ref` locators from `@ref` lines that contain `src:`.
+  *Cost to remove:* the `sources` array of section 3, which would say which records an encoding quotes.
+
+**Loud: the report says so**
+
+- A file that is not valid JSON, is not a JSON object, cannot be read, has no `documents[]` entries or cannot be mapped is counted in the first line and listed by name, once, with the number of documents where one bundle fails the same way for several.
+- The other lists of sources (`sources.json`, `*-manifest.json`, `*.source.json`, `*.versions.json`) are listed and not mapped.
+- The folder `docs/source-record/` is skipped, because its fixtures and examples are not deposits.
+
+## 6. Choices pending review
+
+Each choice below was decided by Claude 2026-12-29, pending Meng's review.
+Nothing here is a ruling.
+
+- The folder `docs/source-record/` and the names of the files in it.
+- The names and nesting of the record's fields (`name`, `edition`, `read_on`, `checked_on`, `words`, `proof`, the `_absent_reason` suffix), and that a record stays one file, `<stem>.meta.json`, at subject level beside its text.
+- The four values of `id_scheme` (`urn:nir`, `eli`, `celex`, `register-own`).
+- That the schema refuses a key it does not know inside `name`, `edition`, `words` and `proof`, but allows other keys at the top of a record.
+- That a read date may be missing only where no text is deposited, and that a missing converter needs `converter_absent_reason`.
+- The interval: `from` is the first day and `to` is the day after the last; `law_ends.on` is the last day the law is in force.
+- That `checked_on` is `read_on` unless a later check is recorded, and may be later than `current_to`; and, in the report only, that only a check dated after `read_on` counts and the latest is kept.
+- That `law_ends` and `known_changes_not_in_text` are fields of their own, and that a text assembled from several downloads lists each in `proof.inputs[]` with its own edition.
+- That an encoding would name its records in a `sources` array in its `encoding.json`, that a bundle's `documents[]` entry would carry `record` in place of `local_path`, and that a text file would be kept for each edition.
+- In the report: that every end date in today's keys (`in_force_to`, `covers.to`, a Jersey-style label) is the register's last day, so `to` is one day later; that `as_at` is a from-date where `version_kind` says it is a version identifier, version date or version label; that a date after the word "read" in `version_as_at` is not a date the register vouches for; that a slash date is read when its order is certain; that the date at the end of a New Zealand version id is a from-date, counted as `words` and not `ok`; that a text file of the same stem beside a record counts as the deposited text when the record does not say; that `indexed_date` with a deposited text is a read date of its own kind; that `current_version.publication_date` and `commenced` are dates of another kind; that a reason explains only its own field; that a hash must be 64 hexadecimal digits, in either case and with or without a `sha256:` prefix, and may sit in the nested keys listed in section 2; and the date rules in `DATE_RX`.
+- In the report: that an as-of date on or after the day we read the text is not an edition date but "read date only", because a register cannot have vouched on that day for a day that had not come, and its clock may be a day ahead of ours.
+- In the report: that a bare date in `version` is a from-date where `version_kind` says it is a version identifier, version date or version label, and an as-of date where it names a point in time; that "a day to be appointed" (and "to be fixed", "to be proclaimed", "not yet") gives no from-date; that a statement that begins "Made on D" gives no as-of date; that 9999-12-31 as an end date means no end; and that a proof by archive copy counts as a proof.
+- Every other key-to-field choice in the tables of `report.py`: which key comes first when a record has several, which words count as our verdict and not the publisher's, how a bundle's `in_force` and words hash are lifted onto its documents, and a bare `sha256` read as the words hash or the proof hash.
