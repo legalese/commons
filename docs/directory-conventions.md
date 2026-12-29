@@ -141,8 +141,8 @@ The leaf slug is a short lowercase slug, unique within its directory. Convention
 enforcement: statutes take `<short-title-slug>-<year>` where the year is the **enactment
 year** (`bna-1981`, `housing-act-1988`, `hinschg-2023`); regulations may use an established
 nickname (`regcf`) or a citation slug (`ccpa-2018`). The enactment year is part of the
-statute's _identity_ — like `ukpga/1981/61` — and is the **only** date a path may carry
-(§5). The formal citation is required in `subject.json` regardless, so the slug can afford
+statute's _identity_ — like `ukpga/1981/61` — and is the **only** date a
+subject's folder name may carry (§5). The formal citation is required in `subject.json` regardless, so the slug can afford
 to be memorable rather than exhaustive.
 
 ---
@@ -375,34 +375,48 @@ the index is a view.
 The two axes are ruled (README, "Versioning") and restated here only to draw the path
 consequence:
 
-- **The law's own time axis** lives _inside_ the encoding: dated arms selected by
-  `EVAL UNDER RULES EFFECTIVE AT`. Which vintages of the text an encoding covers is
+- **The law's own time axis** is not in the path.
+  Within one encoding it is dated arms, selected by a date that the rule takes as an input or, on an `unstable` build of `l4` only, by `EVAL UNDER RULES EFFECTIVE AT`.
+  A new edition may also be a sibling encoding (ruling 1 below).
+  Which vintages of the text an encoding covers is
   declared in its row (`versions_encoded` in `encoding.json`, §4.2 — the regcf corpus
   already records exactly this in `part227.versions.json`).
 - **The encoding's revision** is semver in its row's `encoding.json`, advancing while the
   text stands still. Release tags, where used, are `<subject-path>/<encoder>/v<semver>`.
 
-**Therefore: no dates or versions in paths.** A component like `bna-1981-as-amended-2009/`
+**Therefore: no edition of the law, and no version number, in paths.** A component like `bna-1981-as-amended-2009/`
 or `regcf-v2/` conflates the axes in the reader's face and is banned by the linter (§7).
-The one permitted year is the enactment year, which is identity, not version (§2.3).
+In a subject's folder name the one permitted year is the enactment year, which is identity, not version (§2.3).
+A sibling encoding is named like any other row, by who made it and, where that is needed to tell two apart, when it was made (`legalese-2026-12`).
+That is the date of the encoding, never the edition of the law, which goes in `edition_encoded` in its `encoding.json`.
+
+**Two rulings by Meng, 2026-12-29:**
+
+1. **New editions.** The same maintainer may add a sibling encoding when an Act is restructured or a full consolidated encoding arrives; small changes stay dated arms in the existing encoding.
+2. **Respellings.** A respelling changes how the L4 is written, but no answer and nothing about how a rule is called (its name, its inputs, their types); after one, a reviewed encoding is to be shown as, for example, "reviewed at 1.2.0; only respelled since", with the evidence, and the new text is never called reviewed.
+
+No encoding is marked reviewed yet, so nothing shows the second today.
+A sibling is to say in its `encoding.json` which encoding it continues; the field for that is not chosen yet, and no encoding has one.
+`version` moves on a respelling too, because the L4 changed; that the patch number is the one to move is assumed, not ruled.
+Changes to the L4 have not always moved it: pull requests #240, #242 and #243 changed `.l4` files, and in small ways what a caller gets back, and left `version` as it was.
 
 In FRBR terms (the model under both Akoma Ntoso and ELI):
 
-| FRBR level    | in canon                                                                     |
-| ------------- | ---------------------------------------------------------------------------- |
-| Work          | the subject directory — `subjects/uk/bna-1981`                               |
-| Expression    | a dated arm inside the encoding, selected by `EVAL UNDER RULES EFFECTIVE AT` |
-| Manifestation | a projection — DMN, BPMN, ladder SVG under a row's `projections/`            |
-| Item          | the file in git, at a commit                                                 |
+| FRBR level    | in canon                                                                      |
+| ------------- | ----------------------------------------------------------------------------- |
+| Work          | the subject directory — `subjects/uk/bna-1981`                                |
+| Expression    | a dated arm inside the encoding, or a sibling encoding that continues another |
+| Manifestation | a projection — DMN, BPMN, ladder SVG under a row's `projections/`             |
+| Item          | the file in git, at a commit                                                  |
 
 Equal rows sit comfortably here: competing encodings are multiple expressions of one work,
 which FRBR models natively — another reason the subject, not any encoding, owns the path.
 
 The deliberate departure from Akoma Ntoso: AKN puts the expression in the identifier
 (`/akn/sl/act/2004-02-13/2/eng@2004-07-21`) because an AKN document _is_ one expression. An
-L4 encoding is expression-indexed internally — one artifact answers for many
-points-in-time — so canon needs only work-level paths, and the expression axis is a query
-parameter, not an address. This is the corpus-level echo of legislation.gov.uk's `/id/` vs
+L4 encoding can cover many points in time through dated arms, and where a new edition is a
+sibling encoding, its `encoding.json` says which edition, not its path. So the path never
+names an edition. This is the corpus-level echo of legislation.gov.uk's `/id/` vs
 `/data/` split: the leaf path is the identifier URI (the work, "how it was, is, and will
 be"); a projection at a law-date is a representation.
 
@@ -462,9 +476,10 @@ the linter's second pass.
    country must be a valid ISO 3166-2 suffix for that country; in the contracts tree it
    must be a genre listed in `contracts/GENRES.md`. A leaf slug directly under a country
    must not equal an ISO 3166-2 suffix of that country (so `us/ca` can never be ambiguous).
-4. **No versions or dates in components**: nothing matching `-v[0-9]+$` or containing an
+4. **No versions or full dates in components**: nothing matching `-v[0-9]+$` or containing an
    ISO date (`[0-9]{4}-[0-9]{2}-[0-9]{2}`); a bare trailing `-[0-9]{4}` (enactment year) is
-   permitted.
+   permitted, and an encoding's folder name may end in the year and month it was made
+   (`legalese-2026-12`).
 5. **The row grammar** (§4.1): a leaf contains `subject.json`, optionally `source/`, and
    `encodings/`; `encodings/` contains only rows — directories holding `encoding.json` (in
    the sidecar shape) or `<encoder>.link.json` files; an encoder slug appears at most once
@@ -533,8 +548,8 @@ British Nationality Act 1981 (c. 61). Same grammar, one row
 row's `SOURCE-LICENSE.md` records OGL v3 and the attribution NOTICE requires;
 `subject.json` says `extent: UK-wide`; the row's dated arms cover the consolidations listed
 in its `versions_encoded`. Note what the path does **not** say: not `uk/eng/bna-1981`
-(extent is not authority), and not `uk/bna-1981-as-amended-2009` (the law's time axis lives
-inside the encoding, §5).
+(extent is not authority), and not `uk/bna-1981-as-amended-2009` (the edition of
+the law is never in the path, §5).
 
 ### 8.3 `subjects/uk/housing-act-1988/` — a subject whose only row is a pointer
 
@@ -597,6 +612,8 @@ requirement on tooling:
 
 ## 10. Rulings (2026-08-05)
 
+Two later rulings, of 2026-12-29, on new editions and on respellings, are in §5.
+
 The first draft posed six numbered questions; Meng ruled all six on 2026-08-05. Q1, Q2, Q5
 and Q6 confirmed the draft's recommendations. **Q3 and Q4 overruled them, in the same
 direction: canon is a registry, not a curator** — it records encodings and the evidence
@@ -644,15 +661,15 @@ and trade-offs are preserved below for the record.
 
 ## 11. Prior art: followed and departed
 
-| source                        | followed                                                                                               | departed                                                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Akoma Ntoso naming convention | ISO 3166-1/-2 jurisdiction codes; FRBR levels; work-level identity                                     | no expression (`@date`) in identifiers — L4 internalises the expression axis (§5); subdivisions nest rather than hyphenate (Q1)                 |
-| ELI                           | FRBR alignment; jurisdiction as leading component; metadata over path for what paths can't say cleanly | no document-type component (`/act/`, `/reg/`): at canon's scale the slug + citation metadata carry it; revisit if a country node grows unwieldy |
-| legislation.gov.uk            | authority-not-territory typing; identifier/representation split echoed as leaf-path vs projections     | no year/number path grammar — citation lives in the descriptor                                                                                  |
-| Claude Code marketplaces      | pointer shape `{source: github, repo, path}`; ref/sha semantics with sha as effective pin              | added `tree_sha`, `status_checked`, license split — integrity and claim-separation a plugin registry can skip and a legal corpus cannot         |
-| Homebrew                      | per-leaf pointer file with integrity digest (formula = url + sha256); conflict-free additions          | —                                                                                                                                               |
-| Terraform registry            | thin index over GitHub; author-namespaced identity for competing publishers — now every row (Q3)       | encoders qualify rows inside a subject directory rather than leading the path — the subject, not the vendor, owns the address                   |
-| Go modules / module proxy     | digest database (`go.sum` → `tree_sha`)                                                                | no immutable mirror (Q4: pins only) — availability deliberately weaker than the proxy's cache-at-first-sight model; §4.5 states the cost        |
+| source                        | followed                                                                                               | departed                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Akoma Ntoso naming convention | ISO 3166-1/-2 jurisdiction codes; FRBR levels; work-level identity                                     | no expression (`@date`) in identifiers — the edition is in the encoding or its `encoding.json` (§5); subdivisions nest rather than hyphenate (Q1) |
+| ELI                           | FRBR alignment; jurisdiction as leading component; metadata over path for what paths can't say cleanly | no document-type component (`/act/`, `/reg/`): at canon's scale the slug + citation metadata carry it; revisit if a country node grows unwieldy   |
+| legislation.gov.uk            | authority-not-territory typing; identifier/representation split echoed as leaf-path vs projections     | no year/number path grammar — citation lives in the descriptor                                                                                    |
+| Claude Code marketplaces      | pointer shape `{source: github, repo, path}`; ref/sha semantics with sha as effective pin              | added `tree_sha`, `status_checked`, license split — integrity and claim-separation a plugin registry can skip and a legal corpus cannot           |
+| Homebrew                      | per-leaf pointer file with integrity digest (formula = url + sha256); conflict-free additions          | —                                                                                                                                                 |
+| Terraform registry            | thin index over GitHub; author-namespaced identity for competing publishers — now every row (Q3)       | encoders qualify rows inside a subject directory rather than leading the path — the subject, not the vendor, owns the address                     |
+| Go modules / module proxy     | digest database (`go.sum` → `tree_sha`)                                                                | no immutable mirror (Q4: pins only) — availability deliberately weaker than the proxy's cache-at-first-sight model; §4.5 states the cost          |
 
 ---
 
