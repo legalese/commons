@@ -76,6 +76,40 @@ A seat file:
 
 Each seat file gets its own case file. Where an Act has two seats, include **mirror cases**: the same facts asked from both seats, with answers that agree.
 
+### Before a question is published
+
+A question can mislead people although every test holds.
+In a trial on Title 4 of the United States Code, two fresh readers found a fault that both of two judges upheld, at least in part, in 10 of 12 questions, drawn by lot from 125 that two readers had already read and their authors had mended.
+Rule 1 was ruled on 2026-12-29.
+Rules 2 to 6 are advice from the same work on Title 4 and are not ruled; rules 4 and 5 rest on the trial.
+The Title 4 row publishes no seat file, because three attempts at its questions failed, which is an exception to this guide; [section 2 of its `NOTES.md`](subjects/us/title-4-united-states-code-flag-and-seal-seat-of-government-and-the-states/encodings/legalese-sonnet-5.6-title4/NOTES.md#2-seats) tells the story, with the numbers.
+The bar named there is looser than rule 1; it was assumed, not ruled.
+
+1. **Publish a question, that is, give it an `@export` in a seat file, only when a fresh reader has found nothing in it.**
+   The reader did not write it, invents people with real-life facts, answers the inputs honestly for each of them, and compares what each is told with the statute and its notes.
+2. **Start with the few questions that people really ask.**
+   Give one reader about twelve at a time: in the trial each reader took twelve in a session.
+3. **If a question has failed a fresh reader twice, leave it out and name it in `NOTES.md`.**
+   That is: a fresh reader found a fault, you mended it, and another fresh reader found one again.
+4. **Look in the law file as well.**
+   Set the words of each field and case beside the statute's.
+   In the trial a rule that looked for other affected taxing jurisdictions "within it", meaning the city, where the statute says "within the State", let nearly every city skip the consent of its neighbours.
+5. **Do not ask more to be safe.**
+   In the trial twelve questions were written again so that every input of the rule became a prompt, with the statute's own words first in every prompt and every fact asked as of a named day.
+   Faults upheld by both judges, at least in part, were 20 against 17 for the old wording, and the same 36 invented people met about two and a half times as many prompts (418 against 161, both upper bounds).
+   Twelve questions are too few to tell 17 from 20, but asking more did not make the faults go away.
+6. **Tell the person what the question takes for granted, in its own words.**
+   They never see a comment in the code.
+
+<!-- Evidence, December 2026.
+Title 4 of the United States Code, eight seats, 125 questions; one body of law, and every writer, reader and judge a Claude model.
+The trial drew 12 of the 125 by lot; two writers who had seen neither the old questions nor any report wrote them again.
+Two fresh readers each read six old and six new questions, and two blind judges decided on every finding.
+The judges upheld 37 of the 38 findings (17 of 18 on the old wording, 20 of 20 on the new); no false findings were mixed in to test them, so they may have been lenient.
+Prompts were counted with a tool that asks in the order in which the rule reads its inputs, so 418 and 161 are upper bounds.
+"Nearly every city" is the trial's own reading of its rule.
+The counts of findings were recounted from the judges' files on 29 December 2026, and the prompt totals added up again from the trial's stored run; the rest is as the trial's write-up has it. -->
+
 The worked example of two seats over one encoding is `subjects/sg/employment-act-1968/encodings/naive-2026-10/`.
 
 ## 4. The other design defaults
