@@ -1,0 +1,475 @@
+IMPORT prelude
+IMPORT daydate
+
+§ `Mexico: what an employee is owed when the employment ends, and the income tax withheld on it`
+
+§§ `Facts`
+
+DECLARE `Reason for leaving` IS ONE OF
+    `resignation without cause`
+    `mutual consent`
+    `rescission by the employer for just cause`
+    `dismissal without just cause`
+    `dismissal without just cause with the employer excused from reinstating`
+    `resignation for cause attributable to the employer`
+    `death of the employee`
+    `incapacity from a non-occupational risk`
+    `collective closure of the workplace`
+    `reduction of staff for new machinery or procedures`
+    `digital platform worker indemnified under article 50 IV`
+
+DECLARE `Geographic zone` IS ONE OF
+    `general zone`
+    `northern border free zone`
+
+DECLARE `Termination case` HAS
+    `date hired`                                      IS A DATE
+    `date of leaving`                                 IS A DATE
+    `daily cash wage`                                 IS A NUMBER
+    `stated daily integrated wage`                    IS A MAYBE NUMBER
+    `reason for leaving`                              IS A `Reason for leaving`
+    `geographic zone`                                 IS A `Geographic zone`
+    `general minimum daily wage`                      IS A NUMBER
+    `border minimum daily wage`                       IS A NUMBER
+    `daily UMA`                                       IS A NUMBER
+    `annual aguinaldo days agreed`                    IS A MAYBE NUMBER
+    `vacation premium percentage`                     IS A MAYBE NUMBER
+    `vacation days already taken in the current service year` IS A NUMBER
+    `days of wages worked and unpaid`                 IS A NUMBER
+    `ordinary monthly wage for tax rate`              IS A NUMBER
+
+DECLARE `Amount line` HAS
+    `gross`   IS A NUMBER
+    `exempt`  IS A MAYBE NUMBER
+    `taxable` IS A MAYBE NUMBER
+
+DECLARE `Settlement` HAS
+    `unpaid wages`                             IS AN `Amount line`
+    `vacation pay`                             IS AN `Amount line`
+    `vacation premium`                         IS AN `Amount line`
+    `proportional aguinaldo`                   IS AN `Amount line`
+    `three months of salary indemnity`         IS AN `Amount line`
+    `four months of salary indemnity`          IS AN `Amount line`
+    `twenty days per year of service`          IS AN `Amount line`
+    `one month of salary for incapacity`       IS AN `Amount line`
+    `seniority premium`                        IS AN `Amount line`
+    `total gross`                              IS A NUMBER
+    `total exempt`                             IS A MAYBE NUMBER
+    `total taxable`                            IS A MAYBE NUMBER
+    `tax withheld on salary items`             IS A MAYBE NUMBER
+    `tax withheld on separation payments`      IS A MAYBE NUMBER
+    `tax withheld`                             IS A MAYBE NUMBER
+    `net`                                      IS A MAYBE NUMBER
+    `daily integrated wage used`               IS A NUMBER
+    `years of service`                         IS A NUMBER
+    `years of service for the tax exemption`   IS A NUMBER
+    `vacation days owed`                       IS A NUMBER
+
+§§ `Rounding and dates`
+
+GIVEN x IS A NUMBER
+GIVETH A NUMBER
+-- half a centavo goes up (every amount here is zero or more); ROUND sends a half to the even neighbour
+`to the centavo` MEANS (FLOOR (x TIMES 100 PLUS 0.5)) DIVIDED BY 100
+
+-- Service runs from the date hired through the date of leaving, both inclusive.
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`the day after leaving` MEANS DATE_SERIAL (c's `date of leaving`) PLUS 1
+
+GIVEN c IS A `Termination case`
+      n IS A NUMBER
+GIVETH A NUMBER
+`anniversary` MEANS DATE_SERIAL (`add months` (c's `date hired`) (12 TIMES n))
+
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`completed years of service` MEANS
+    IF `anniversary` c `calendar years apart` AT MOST `the day after leaving` c
+    THEN `calendar years apart`
+    ELSE `calendar years apart` MINUS 1
+    WHERE
+        `calendar years apart` MEANS
+            DATE_YEAR (DATE_FROM_SERIAL (`the day after leaving` c)) MINUS DATE_YEAR (c's `date hired`)
+
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`fraction of the service year in course` MEANS
+    (`the day after leaving` c MINUS `anniversary` c n)
+        DIVIDED BY (`anniversary` c (n PLUS 1) MINUS `anniversary` c n)
+    WHERE n MEANS `completed years of service` c
+
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`years of service` MEANS
+    `completed years of service` c PLUS `fraction of the service year in course` c
+
+-- LISR art. 93 XIII: a fraction of a year of more than six months counts as a whole year.
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`years of service for the exemption` MEANS
+    IF `the day after leaving` c GREATER THAN
+           DATE_SERIAL (`add months` (c's `date hired`) (12 TIMES n PLUS 6))
+    THEN n PLUS 1
+    ELSE n
+    WHERE n MEANS `completed years of service` c
+
+§§ `LFT 76 to 81, 87: vacation, vacation premium, aguinaldo`
+
+@ref LFT art. 76
+GIVEN k IS A NUMBER
+GIVETH A NUMBER
+`vacation days for service year` MEANS
+    BRANCH
+        IF k LESS THAN 1 THEN 0
+        IF k AT MOST 5 THEN 10 PLUS 2 TIMES k
+        OTHERWISE 22 PLUS 2 TIMES FLOOR ((k MINUS 6) DIVIDED BY 5)
+
+@ref LFT arts. 76, 79, 81
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`vacation days owed` MEANS
+    max 0
+        (     `vacation days for service year` n
+         PLUS `vacation days for service year` (n PLUS 1) TIMES `fraction of the service year in course` c
+         MINUS c's `vacation days already taken in the current service year`)
+    WHERE n MEANS `completed years of service` c
+
+@ref LFT art. 80
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`vacation premium rate` MEANS
+    CONSIDER c's `vacation premium percentage`
+    WHEN JUST p THEN (max p 25) DIVIDED BY 100
+    WHEN NOTHING THEN 25 DIVIDED BY 100
+
+@ref LFT art. 87
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`aguinaldo days` MEANS
+    CONSIDER c's `annual aguinaldo days agreed`
+    WHEN JUST d THEN max d 15
+    WHEN NOTHING THEN 15
+
+@ref LFT art. 87
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`fraction of the calendar year worked` MEANS
+    (`the day after leaving` c MINUS max (DATE_SERIAL (c's `date hired`)) `first of January`)
+        DIVIDED BY (`next first of January` MINUS `first of January`)
+    WHERE
+        y MEANS DATE_YEAR (c's `date of leaving`)
+        `first of January`      MEANS DATE_SERIAL (DATE_FROM_DMY 1 1 y)
+        `next first of January` MEANS DATE_SERIAL (DATE_FROM_DMY 1 1 (y PLUS 1))
+
+§§ `LFT 84, 89, 162, 485, 486: the wage used`
+
+@ref LFT arts. 84, 89
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`daily integrated wage` MEANS
+    CONSIDER c's `stated daily integrated wage`
+    WHEN JUST w THEN w
+    WHEN NOTHING THEN
+        `to the centavo`
+            (c's `daily cash wage`
+             TIMES (1 PLUS `aguinaldo days` c DIVIDED BY 365
+                      PLUS `vacation days for service year` `the vacation year` TIMES `vacation premium rate` c DIVIDED BY 365))
+    WHERE
+        -- the service year in course; on the last day of a year, that year
+        `the vacation year` MEANS
+            max 1 (IF `fraction of the service year in course` c GREATER THAN 0
+                   THEN `completed years of service` c PLUS 1
+                   ELSE `completed years of service` c)
+
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+`minimum wage of the zone` MEANS
+    CONSIDER c's `geographic zone`
+    WHEN `general zone` THEN c's `general minimum daily wage`
+    WHEN `northern border free zone` THEN c's `border minimum daily wage`
+
+@ref LFT arts. 162 II, 485, 486
+GIVEN c IS A `Termination case`
+GIVETH A NUMBER
+-- assumed, not ruled: the cash daily wage (NOTES.md, fork 3)
+`wage for the seniority premium` MEANS
+    min (max (c's `daily cash wage`) (`minimum wage of the zone` c))
+        (2 TIMES `minimum wage of the zone` c)
+
+§§ `LFT 48 to 54, 162, 434, 436, 439: what each reason gives`
+
+@ref LFT art. 162 III, V
+GIVEN c IS A `Termination case`
+GIVETH A BOOLEAN
+DECIDE `the seniority premium is due` IS
+    CONSIDER c's `reason for leaving`
+    WHEN `resignation without cause` THEN `completed years of service` c AT LEAST 15
+    WHEN `mutual consent` THEN `completed years of service` c AT LEAST 15
+    OTHERWISE TRUE   -- art. 162 III, V; arts. 54, 436, 439
+
+@ref LFT arts. 48, 50 III, 50 IV, 52, 436
+GIVEN r IS A `Reason for leaving`
+GIVETH A NUMBER
+`months of salary as indemnity` MEANS
+    CONSIDER r
+    WHEN `resignation without cause` THEN 0
+    WHEN `mutual consent` THEN 0
+    WHEN `rescission by the employer for just cause` THEN 0
+    WHEN `dismissal without just cause` THEN 3
+    WHEN `dismissal without just cause with the employer excused from reinstating` THEN 3
+    WHEN `resignation for cause attributable to the employer` THEN 3
+    WHEN `death of the employee` THEN 0
+    WHEN `incapacity from a non-occupational risk` THEN 0
+    WHEN `collective closure of the workplace` THEN 3
+    WHEN `reduction of staff for new machinery or procedures` THEN 0   -- its four months are a separate line
+    WHEN `digital platform worker indemnified under article 50 IV` THEN 3
+
+@ref LFT arts. 50 II, 50 IV, 52, 439
+GIVEN r IS A `Reason for leaving`
+GIVETH A BOOLEAN
+DECIDE `twenty days per year are due` IS
+    CONSIDER r
+    WHEN `dismissal without just cause with the employer excused from reinstating` THEN TRUE
+    WHEN `resignation for cause attributable to the employer` THEN TRUE
+    WHEN `reduction of staff for new machinery or procedures` THEN TRUE
+    WHEN `digital platform worker indemnified under article 50 IV` THEN TRUE
+    OTHERWISE FALSE
+
+§§ `LISR 96: the monthly withholding tariff for 2026 (Anexo 8)`
+
+GIVEN x     IS A NUMBER
+      lower IS A NUMBER
+      fixed IS A NUMBER
+      pct   IS A NUMBER
+GIVETH A NUMBER
+`bracket tax` MEANS fixed PLUS (x MINUS lower) TIMES pct DIVIDED BY 100
+
+GIVEN x IS A NUMBER
+GIVETH A NUMBER
+`monthly tariff 2026` MEANS
+    BRANCH
+        IF x LESS THAN 0.01      THEN 0
+        IF x LESS THAN 844.60    THEN `bracket tax` x 0.01      0.00      1.92
+        IF x LESS THAN 7168.52   THEN `bracket tax` x 844.60    16.22     6.40
+        IF x LESS THAN 12598.03  THEN `bracket tax` x 7168.52   420.95    10.88
+        IF x LESS THAN 14644.65  THEN `bracket tax` x 12598.03  1011.68   16.00
+        IF x LESS THAN 17533.65  THEN `bracket tax` x 14644.65  1339.14   17.92
+        IF x LESS THAN 35362.84  THEN `bracket tax` x 17533.65  1856.84   21.36
+        IF x LESS THAN 55736.69  THEN `bracket tax` x 35362.84  5665.16   23.52
+        IF x LESS THAN 106410.51 THEN `bracket tax` x 55736.69  10457.09  30.00
+        IF x LESS THAN 141880.67 THEN `bracket tax` x 106410.51 25659.23  32.00
+        IF x LESS THAN 425642.00 THEN `bracket tax` x 141880.67 37009.69  34.00
+        OTHERWISE `bracket tax` x 425642.00 133488.54 35.00
+
+§§ `The settlement`
+
+GIVEN g IS A NUMBER
+      e IS A NUMBER
+      `tax is in scope` IS A BOOLEAN
+GIVETH AN `Amount line`
+`line of` MEANS
+    `Amount line` WITH
+        `gross`   IS `to the centavo` g
+        `exempt`  IS IF `tax is in scope` THEN JUST (`to the centavo` e) ELSE NOTHING
+        `taxable` IS IF `tax is in scope`
+                     THEN JUST (`to the centavo` (`to the centavo` g MINUS `to the centavo` e))
+                     ELSE NOTHING
+
+GIVEN m IS A MAYBE NUMBER
+GIVETH A NUMBER
+`or zero` MEANS
+    CONSIDER m
+    WHEN JUST x THEN x
+    WHEN NOTHING THEN 0
+
+@export default Final settlement and severance under Mexico's Federal Labour Law, with the income tax withheld for leaving dates in 2026
+GIVEN c IS A `Termination case` @desc The facts of the ending of an indefinite-term employment
+GIVETH A `Settlement`
+`final settlement` MEANS
+    `Settlement` WITH
+        `unpaid wages`                           IS `unpaid line`
+        `vacation pay`                           IS `vacation line`
+        `vacation premium`                       IS `premium line`
+        `proportional aguinaldo`                 IS `aguinaldo line`
+        `three months of salary indemnity`       IS `three months line`
+        `four months of salary indemnity`        IS `four months line`
+        `twenty days per year of service`        IS `twenty days line`
+        `one month of salary for incapacity`     IS `one month line`
+        `seniority premium`                      IS `seniority line`
+        `total gross`                            IS `the total gross`
+        `total exempt`                           IS `if taxed` `the total exempt`
+        `total taxable`                          IS `if taxed` (`to the centavo` (`the total gross` MINUS `the total exempt`))
+        `tax withheld on salary items`           IS `if taxed` `salary tax`
+        `tax withheld on separation payments`    IS `if taxed` `separation tax`
+        `tax withheld`                           IS `if taxed` (`salary tax` PLUS `separation tax`)
+        `net`                                    IS `if taxed` (`to the centavo` (`the total gross` MINUS `salary tax` MINUS `separation tax`))
+        `daily integrated wage used`             IS w
+        `years of service`                       IS `years of service` c
+        `years of service for the tax exemption` IS `years of service for the exemption` c
+        `vacation days owed`                     IS `vacation days owed` c
+    WHERE
+        -- LISR and the tariff supplied cover 2026 only
+        taxed MEANS DATE_YEAR (c's `date of leaving`) EQUALS 2026
+        `if taxed` MEANS GIVEN x YIELD IF taxed THEN JUST x ELSE NOTHING
+
+        r    MEANS c's `reason for leaving`
+        cash MEANS c's `daily cash wage`
+        w    MEANS `daily integrated wage` c
+        uma  MEANS c's `daily UMA`
+        `minimum wage earner` MEANS cash AT MOST `minimum wage of the zone` c
+
+        `unpaid gross`    MEANS `to the centavo` (cash TIMES c's `days of wages worked and unpaid`)
+        `vacation gross`  MEANS `to the centavo` (cash TIMES `vacation days owed` c)
+        `premium gross`   MEANS `to the centavo` (`vacation gross` TIMES `vacation premium rate` c)
+        `aguinaldo gross` MEANS
+            `to the centavo` (cash TIMES `aguinaldo days` c TIMES `fraction of the calendar year worked` c)
+
+        `three months gross` MEANS `to the centavo` (w TIMES 30 TIMES `months of salary as indemnity` r)
+        `four months gross` MEANS
+            IF r EQUALS `reduction of staff for new machinery or procedures`
+            THEN `to the centavo` (w TIMES 120)
+            ELSE 0
+        `twenty days gross` MEANS
+            IF `twenty days per year are due` r
+            THEN `to the centavo` (w TIMES 20 TIMES `years of service` c)
+            ELSE 0
+        `one month gross` MEANS
+            IF r EQUALS `incapacity from a non-occupational risk`
+            THEN `to the centavo` (w TIMES 30)
+            ELSE 0
+        `seniority gross` MEANS
+            IF `the seniority premium is due` c
+            THEN `to the centavo` (`wage for the seniority premium` c TIMES 12 TIMES `years of service` c)
+            ELSE 0
+
+        -- LISR 93 XIV, with 93 I for a minimum wage earner
+        `aguinaldo exempt` MEANS
+            max (min `aguinaldo gross` (30 TIMES uma))
+                (IF `minimum wage earner`
+                 THEN `aguinaldo gross` TIMES 15 DIVIDED BY `aguinaldo days` c
+                 ELSE 0)
+        `premium exempt` MEANS
+            max (min `premium gross` (15 TIMES uma))
+                (IF `minimum wage earner`
+                 THEN `premium gross` TIMES 0.25 DIVIDED BY `vacation premium rate` c
+                 ELSE 0)
+
+        -- LISR 93 XIII
+        `separation gross` MEANS
+            `to the centavo` (`three months gross` PLUS `four months gross` PLUS `twenty days gross`
+                              PLUS `one month gross` PLUS `seniority gross`)
+        `separation exempt` MEANS
+            IF `minimum wage earner`
+            THEN `separation gross`
+            ELSE `to the centavo` (min `separation gross` (90 TIMES uma TIMES `years of service for the exemption` c))
+        `share exempt` MEANS
+            GIVEN g YIELD IF `separation gross` EQUALS 0
+                          THEN 0
+                          ELSE g TIMES `separation exempt` DIVIDED BY `separation gross`
+
+        `unpaid line`       MEANS `line of` `unpaid gross` 0 taxed
+        `vacation line`     MEANS `line of` `vacation gross` 0 taxed
+        `premium line`      MEANS `line of` `premium gross` `premium exempt` taxed
+        `aguinaldo line`    MEANS `line of` `aguinaldo gross` `aguinaldo exempt` taxed
+        `three months line` MEANS `line of` `three months gross` (`share exempt` `three months gross`) taxed
+        `four months line`  MEANS `line of` `four months gross` (`share exempt` `four months gross`) taxed
+        `twenty days line`  MEANS `line of` `twenty days gross` (`share exempt` `twenty days gross`) taxed
+        `one month line`    MEANS `line of` `one month gross` (`share exempt` `one month gross`) taxed
+        `seniority line`    MEANS `line of` `seniority gross` (`share exempt` `seniority gross`) taxed
+
+        `the total gross` MEANS
+            `to the centavo` (`unpaid gross` PLUS `vacation gross` PLUS `premium gross`
+                              PLUS `aguinaldo gross` PLUS `separation gross`)
+        `the total exempt` MEANS
+            `to the centavo` (`premium exempt` PLUS `aguinaldo exempt` PLUS `separation exempt`)
+
+        -- LISR 96: ordinary items taxed as the month's income
+        `salary taxable` MEANS
+            `to the centavo` (`unpaid gross` PLUS `vacation gross`
+                              PLUS (`premium gross` MINUS `premium exempt`)
+                              PLUS (`aguinaldo gross` MINUS `aguinaldo exempt`))
+        `separation taxable` MEANS `to the centavo` (`separation gross` MINUS `separation exempt`)
+        `salary tax` MEANS
+            IF      `minimum wage earner`
+                AND `wages alone are paid`
+                AND `salary taxable` AT MOST 30 TIMES `minimum wage of the zone` c
+            THEN 0
+            ELSE `to the centavo` (`monthly tariff 2026` `salary taxable`)
+
+        -- the exception is for those who receive only a minimum wage in the month, so any other payment ends it
+        `wages alone are paid` MEANS
+                `vacation gross`   EQUALS 0
+            AND `premium gross`    EQUALS 0
+            AND `aguinaldo gross`  EQUALS 0
+            AND `separation gross` EQUALS 0
+
+        -- LISR 96, the paragraph on the payments of art. 95
+        M MEANS c's `ordinary monthly wage for tax rate`
+        `separation tax` MEANS
+            BRANCH
+                IF `separation taxable` EQUALS 0 THEN 0
+                IF `separation taxable` LESS THAN M OR M EQUALS 0 THEN `both together less the salary items`
+                OTHERWISE `to the centavo` (`separation taxable` TIMES `monthly tariff 2026` M DIVIDED BY M)
+        `both together less the salary items` MEANS
+            `to the centavo` (`monthly tariff 2026` (`salary taxable` PLUS `separation taxable`) MINUS `salary tax`)
+
+§§ `RLISR 174: the employer's optional way of withholding on aguinaldo and vacation premium`
+
+@ref RLISR art. 174
+GIVEN c IS A `Termination case`
+GIVETH A MAYBE NUMBER
+`salary items withholding under the article 174 option` MEANS
+    CONSIDER s's `proportional aguinaldo`'s `taxable`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST a THEN
+        JUST (`to the centavo`
+                  (`monthly tariff 2026` (s's `unpaid wages`'s `gross` PLUS s's `vacation pay`'s `gross`)
+                   PLUS `tax on the extras` (a PLUS `or zero` (s's `vacation premium`'s `taxable`))))
+    WHERE
+        s MEANS `final settlement` c
+        M MEANS c's `ordinary monthly wage for tax rate`
+        `tax on the extras` MEANS
+            GIVEN rem YIELD
+                IF rem EQUALS 0 THEN 0
+                ELSE rem TIMES (`monthly tariff 2026` (M PLUS rem DIVIDED BY 365 TIMES 30.4)
+                                MINUS `monthly tariff 2026` M)
+                         DIVIDED BY (rem DIVIDED BY 365 TIMES 30.4)
+
+§§ `LFT 47, 51, 52, 516 to 522: time limits`
+
+@ref LFT art. 518, 522
+GIVEN separated IS A DATE
+GIVETH A DATE
+`last day for a dismissed employee to claim` MEANS `add months` separated 2
+
+@ref LFT arts. 517 II, 52
+GIVEN `date of the cause` IS A DATE
+      `date the employee learned of it` IS A DATE
+GIVETH A DATE
+`last day to leave for cause attributable to the employer` MEANS
+    DATE_FROM_SERIAL
+        (min (DATE_SERIAL `date of the cause` PLUS 30)
+             (DATE_SERIAL (`add months` `date the employee learned of it` 1)))
+
+@ref LFT art. 517 I
+GIVEN `date the employer learned of the cause` IS A DATE
+GIVETH A DATE
+`last day for the employer to dismiss` MEANS `add months` `date the employer learned of the cause` 1
+
+@ref LFT art. 516
+GIVEN `date the obligation became due` IS A DATE
+GIVETH A DATE
+`last day to bring any other labour claim` MEANS `add months` `date the obligation became due` 12
+
+§§ `LFT 48: back wages, if the employer fails to prove the cause at trial`
+
+@ref LFT art. 48
+GIVEN `daily wage`                     IS A NUMBER
+      `days since the dismissal`       IS A NUMBER
+      `months unpaid after the twelve` IS A NUMBER
+GIVETH A NUMBER
+`back wages and interest` MEANS
+    `to the centavo`
+        (     `daily wage` TIMES (min `days since the dismissal` 365)
+         PLUS `daily wage` TIMES 450 TIMES 0.02 TIMES `months unpaid after the twelve`)
