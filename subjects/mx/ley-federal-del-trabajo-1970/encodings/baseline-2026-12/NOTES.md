@@ -16,8 +16,8 @@ Scope: an indefinite-term contract; Labour Law amounts for any leaving date; exe
 
 - `mx-severance.l4`: facts, rules and the exported `final settlement`.
 - `mx-severance-tests.l4`: 66 assertions, whose expected figures were worked from the statute in a separate script by the same encoder.
-- `l4 check mx-severance.l4` succeeds; `l4 run mx-severance-tests.l4` reports no failed or refused assertion (a development build of `l4`).
-- NOT checked on the stable `l4` since the second correction below.
+- `l4 check mx-severance.l4` succeeds; `l4 run mx-severance-tests.l4` reports no failed or refused assertion.
+- Checked on 30 December 2026 with `l4` 1.7.126 (stable) and `unstable-20261230-90b722e`: on both, all 66 assertions hold.
 - No independent test pass by a second encoder has been run.
 - The minimum wage figures in the tests are press figures, not taken from an official document.
 
