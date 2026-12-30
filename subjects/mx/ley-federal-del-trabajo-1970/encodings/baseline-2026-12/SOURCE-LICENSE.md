@@ -2,7 +2,17 @@
 
 No source text is copied into this subject.
 The encoding cites Mexican federal statutes (Ley Federal del Trabajo; Ley del Impuesto sobre la Renta and its Reglamento) by article number.
-The terms on which those texts may be deposited have not been established here; settle them before adding any.
+
+## Finding: may the statute texts be reprinted?
+
+Ley Federal del Derecho de Autor, article 14, fraction VIII, lists legislative, regulatory, administrative and judicial texts, and their official translations, as not protected by copyright.
+It asks two things: a text that is published must conform to the official text ("deberán apegarse al texto oficial"), and publishing it confers no exclusive right of edition.
+The same fraction keeps protection for concordances, interpretations, annotations, commentary and similar original work on those texts.
+Read on 30 December 2026 in the editions reformed to 27 January 2012 (https://sc.inegi.org.mx/repositorioNormateca/Lmj_Autor.pdf) and to 1 July 2020 (https://hazpatente.unam.mx/wp-content/uploads/2022/03/LFDA-2020.pdf), where the wording is the same.
+A current edition has not been read, and the copies are not from the official publisher.
+
+The copies of the statutes consulted here are mirrors that have not been compared with the Diario Oficial, so their conformity to the official text is not established.
+No statute text has been deposited.
 
 Consulted copies (mirrors), all on 2026-12-30:
 
