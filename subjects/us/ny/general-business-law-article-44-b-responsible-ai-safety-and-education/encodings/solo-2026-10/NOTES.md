@@ -17,7 +17,8 @@ Its words were compared on 2027-01-02 with the New York Senate's web text of the
   What the reader found was mended where the answer was new in version 0.2.0; where the answer was there before, version 0.2.0 left it and version 0.3.0 mended it (see "Answers mended in version 0.3.0").
   Nobody has read the mended questions afresh, which the encoding guide asks for before a question is published.
 - **Method, version 0.3.0.** The same model changed four answers that the reader and the encoder had found doubtful, one at a time, each with tests written from the text.
-  Nobody else has tested the changed answers.
+  A fresh reader, working from the article and the questions only, then found no wrong answer on the facts given and seven faults of wording, which version 0.3.1 mends.
+  Nobody has read the reworded questions afresh.
 - **Who wrote it, and whose law it is.** The model that wrote this encoding, Claude, is made by Anthropic, and Anthropic is one of the companies this article covers: Anthropic PBC is on the office's list of registered large frontier developers.
   The tester and the reader are the same maker's model, so neither is independent of that interest.
   So where a reading favours the developer, the fork register says so and quotes the words that support the other reading.
@@ -71,7 +72,7 @@ Modules (all import within this folder only):
 - `raise-disclosure.l4` (new in 0.2.0): § 1422(2) (internal-use summaries), § 1422(4), (5), (7) and § 1428(6) (what the office does with what it is sent), § 1422(6) (the exemption as it bears on each thing sent), § 1428(1)-(4) (the disclosure statement, its renewal and contents, the share of the costs).
 - `raise-penalty.l4`: § 1427(1), (2) (Attorney General, $1,000,000 / $3,000,000, large frontier developers only, every failure the subdivision lists, no private action); § 1428(5) (office's $1,000 a day for a missing disclosure statement).
 - `raise-seat.l4`: 31 `@export` questions, 14 from version 0.1.0 and 17 new.
-- `raise-tests.l4`: 260 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 34 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
+- `raise-tests.l4`: 262 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 36 from 0.3.0 and 0.3.1; which of the earlier ones changed is in "Answers mended in version 0.3.0" and "Wording mended in version 0.3.1").
 - `tests-independent.l4`: the independent pass over version 0.1.0, changed only in the lines listed in "Answers mended in version 0.3.0".
 - `tests-independent-whole.l4`: the independent pass over the whole article, 114 assertions; its answers, written first, are in `tests-independent-whole-answers-first.md`.
 
@@ -501,6 +502,27 @@ Under each one is the list of earlier test lines that had to change, with the re
    - `tests-independent-whole.l4` lines 78 and 83 (the shared calls of the 72-hour and 24-hour questions): the same argument added. No expected answer changed.
    - `raise-tests.l4`, the five calls of the 24-hour question that answer 2 above added: the same argument added. No expected answer changed.
 
+## Wording mended in version 0.3.1
+
+Seven faults that a fresh reader found in the words of the questions, each checked against the article.
+No case gets another answer.
+Each choice is decided by Claude 2027-01-02, pending Meng's review.
+
+1. **Deception against the model's developer.**
+   The four questions about an incident asked whether the model deceived "you, its developer", so a developer asking about somebody else's model would answer no and be told that there was no critical safety incident.
+   § 1420(4)(d) says "deceptive techniques against the frontier developer to subvert the controls or monitoring of its frontier developer", whoever that is.
+   The questions now say "its developer (you or another)".
+2. **"It depends" only where it does.** The four questions said that the answer for a model still in training is that it depends; they now say so only where the answer turns on that.
+3. **Time and duty.** `did I report to the office within 72 hours` and `did I disclose within 24 hours` now say that they only measure time.
+4. **Offsets from UTC** were asked for "in whole hours"; they can be 5.5, and always could be given so.
+5. **A discovery in 2026** is now said to start no clock on this encoding's reading (F14), not as the article's own words.
+6. **Both duties.** That the 24-hour disclosure does not take the place of the 72-hour report is now said to be a reading (F4), because § 1422(3)(a) begins "Subject to paragraph (b) of this subdivision".
+7. **The second reading for the developer's own model in training.**
+   The 24-hour answer "it depends" left out the 72-hour report, which the answer for a finished model of the developer's own includes.
+   Its second reading now adds the report "if the model is one of my own and I did not know of the incident before 1 January 2027".
+   It is the same answer for the same cases, in longer words; a program that compares the text of the answer has to be changed.
+   - `raise-tests.l4`, the 2 assertions that expect this answer: the longer words. No other earlier test line changed.
+
 ## Coverage table
 
 | Provision | Disposition |
@@ -656,10 +678,10 @@ These are decided, or deliberately left open, inside the encoding, but no export
   raise-publication.l4                               0        0         0       0       0
   raise-reporting.l4                                 0        0         0       0       0
   raise-seat.l4                                      0        0         0       0       0
-  raise-tests.l4                                     0        0       260       0       0
+  raise-tests.l4                                     0        0       262       0       0
   tests-independent-whole.l4                         0        0       108       6       0
   tests-independent.l4                               0        0       102       2       0
-  TOTAL                                              0        0       470       8       0
+  TOTAL                                              0        0       472       8       0
   note  0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls
 PASSED
 ```
@@ -724,4 +746,4 @@ For version 0.1.0, changing one expected report moment from 10:00 to 10:01 (turn
 Do not.
 Check the text against the official Laws of New York and have a New York lawyer read the forks, F3, F18 and F27 first.
 Have a person confirm the four answers mended in version 0.3.0.
-Have a fresh reader go through the questions as they now stand, as the encoding guide asks before a question is published.
+Have a fresh reader go through the questions as reworded in version 0.3.1, as the encoding guide asks before a question is published.
