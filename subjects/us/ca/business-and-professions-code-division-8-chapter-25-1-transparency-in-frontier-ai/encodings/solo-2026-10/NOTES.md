@@ -57,7 +57,7 @@ Modules, in reading order:
 | `tfaia-reporting.l4` | § 22757.13 with SB 53 SEC. 5(d), (e) and Code Civ. Proc. §§ 12, 12a |
 | `tfaia-penalty.l4` | § 22757.15 for a failure to report |
 | `tfaia-seat.l4` | the baseline: eleven `@export` questions from the developer's seat, every input with an `@desc` |
-| `tfaia-tests.l4` | 98 assertions by the encoder, expected values by hand (94 from version 0.1.0, 4 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
+| `tfaia-tests.l4` | 118 assertions by the encoder, expected values by hand (94 from version 0.1.0, 24 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
 | `tests-independent.l4` | 122 assertions by an independent author, who decided its answers before opening the encoding; one is an expected red |
 
 Beside them, `tests-independent-answers-first.md` is that author's record of its answers, written from the sources first.
@@ -103,7 +103,7 @@ Not encoded, for contrast: a large frontier developer's summaries of internal-us
 | --- | --- | --- | --- | --- |
 | F1 | § 22757.13(c)(1); § 22757.15(a) | Is a frontier developer that is not large bound to report, and what follows if it does not? | The duty's subject is "a frontier developer"; the penalty's is "A large frontier developer". | Both as written: every frontier developer must report; only a large one is subject to the § 22757.15 penalty. SB 53 SEC. 5(c) keeps duties under other law, which is not encoded. |
 | F2 | § 22757.11(i)(1), (j), (c)(1) | Are the thresholds inclusive? | "greater than 10^26", "in excess of five hundred million dollars", "more than 50 people", "more than one billion dollars". | Strict in every case: exactly 10^26 operations, $500,000,000, 50 people or $1,000,000,000 is not enough. Tested on both sides. |
-| F3 | § 22757.11(h), (i) | When is a model a frontier model, and a person a frontier developer? | (i) "was trained using" more than 10^26 operations; (h) a person who "has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use" at least that much. | A frontier model has already used more than 10^26 operations (counting fine-tuning and other modifications, (i)(2)). A frontier developer has trained or begun training a foundation model for which it has used or intends to use more than 10^26; the developer states the largest figure over all its foundation models. So a developer can be a frontier developer while the model in an incident is not yet a frontier model, and then that event is not a critical safety incident. |
+| F3 | § 22757.11(h), (i) | When is a model a frontier model, and a person a frontier developer? | (i) "was trained using" more than 10^26 operations; (h) a person who "has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use" at least that much. | For the developer, no doubt: it is a frontier developer once it has trained or begun training a foundation model for which it has used or intends to use more than 10^26 operations (counting fine-tuning and other modifications, (i)(2)); the developer states the largest figure over all its foundation models. For a model still in training, not past 10^26 operations and meant to pass it, neither reading is taken, from version 0.2.0: on the first it is not a frontier model yet ((i)(1), "was trained using"), on the second it is one already ((h), "initiated the training of, a frontier model", with "intends to use"). The questions about an incident answer that it depends and write both out. Any other model is a frontier model once it has used more than 10^26 operations. Open question 11. |
 | F4 | § 22757.13(c)(1), (2) | What does "Subject to paragraph (2)" do? | R-A: where (2) applies, its 24-hour disclosure displaces the 15-day report; R-B: both are owed. | R-B. The two can both be performed, (2) names a different recipient, and nothing in (2) says it replaces (1). Open question 3. |
 | F5 | § 22757.11(c), (d)(2) | When has a catastrophic risk "materialized"? | R-A: the event the risk describes has happened: a frontier model, doing one of (A) to (C), materially contributed to death or serious injury of more than 50 people or more than $1,000,000,000 of property damage, from a single incident, and no exclusion applies; R-B: any harm from conduct of kinds (A) to (C), whatever its size. | R-A, because the risk is defined by its size and R-B drops it. Exclusion (c)(2)(C) is met by the "materially contribute" requirement. Equity value is left out (§ 22757.16). |
 | F6 | § 22757.11(d) | How is an event that fits two kinds handled? | The kinds overlap (a weights theft that kills fits (1); a loss of control that kills fits (3)). | Every kind that fits is listed; one report covers the incident. Nothing in the chapter makes the kind change the clock. |
@@ -167,6 +167,23 @@ Under each one is the list of earlier test lines that had to change, with the re
    - `tfaia-tests.l4`, the call of `must I disclose this incident within 24 hours`: the day moved after the imminent risk, because the question asks for it there. Its expected answer did not change.
    - `tests-independent.l4` line 308 (the shared call of the 24-hour question): the same move. Line 519: one argument added. No expected answer changed.
    - `tests-independent.l4` line 580: the expected answer has the new words, for the day 31 December 2025; it is still that no disclosure is owed.
+
+2. **For a model still in training the answer is "it depends".**
+   With half of 10^26 operations used and twice 10^26 intended, a loss of control that kills somebody was answered "no" by `is this a critical safety incident`, "not required but encouraged" by the 15-day question and "no 24-hour duty" by the 24-hour question.
+   The chapter supports two readings, and neither is chosen (F3).
+   *First reading: it is not a frontier model yet.* § 22757.11(i)(1) defines one as a foundation model "that was trained using a quantity of computing power greater than 10^26 integer or floating-point operations", in the past tense.
+   *Second reading: it is one already.* § 22757.11(h) defines a frontier developer as a person "who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power"; a person can have "initiated the training of, a frontier model" before the computing power is used only if the model counts from then on.
+   New York's article defines the same terms in the same words, apart from numbering and punctuation (Gen. Bus. Law § 1420(4), (8), (9)), and has the same doubt.
+   One consequence differs: California encourages a report about a foundation model that is not a frontier model (§ 22757.13(c)(4)) and New York has no such words, so on the first reading the 15-day answer here says "encouraged, but not required".
+   The three questions now answer that it depends, with both readings written out and what each leads to; the 15-day one gives the last day on the second reading.
+   They do so only where it matters: a foundation model, still in training, not past 10^26 operations and meant to pass it, in an event that fits one of the four kinds.
+   Everywhere else the answers are as before.
+   The three questions take one more input, whether the model is still in training and meant to pass 10^26 operations, because the largest training run two of them already ask for may be another model's.
+   `is this a critical safety incident` also changed what it returns: one of three answers, and no longer yes or no.
+   - `tests-independent.l4` lines 236, 258 and 293 (the shared calls of the three questions): one argument added, "not in training", because the questions take one more input. Line 250: the answer of the first is compared with "yes, it is a critical safety incident", because the question no longer returns yes or no. No expected answer changed.
+   - `tests-independent.l4` line 340 (a blank line before): the new field of the record of the developer and its model, "not in training".
+   - `tests-independent.l4` lines 431 and 432: the same argument added, and the expected FALSE and TRUE written as the new answers.
+   - `tfaia-tests.l4`, the two calls of `is this a critical safety incident`: the same two changes. The two calls of the 15-day question and the four of the 24-hour question: the argument added. No expected answer changed.
 
 ## Federal preemption and the status of the chapter on 2026-10-24
 
@@ -299,7 +316,7 @@ After the revision: 122 assertions, **121 satisfied, 1 failed (line 564, the exp
 **Negative control (the author's).**
 In a scratch copy of the encoding, changing `the days to report` from 15 to 14 and the frontier-model test from "greater than 10^26" to "at least" made 40 of its assertions fail.
 
-**Agreements, each tested on both sides by the author:** every threshold strict; intended compute counts for frontier-developer status but a model is a frontier model only once over the line (F3); kinds (1) and (3) need death or bodily injury and kind (4) needs none; the materialization reading (F5); 15 days with the first day excluded and a Saturday last day extended (F9); every frontier developer reports and only a large one is penalised (F1); up to $1,000,000 per violation, Attorney General only; (c)(4) encouraged only (F8); the two duties cumulative (F4); exactly 24 hours in time (F16); incidents discovered before 2026-01-01 not covered (F15; for the 24-hour disclosure version 0.2.0 reads the day of the second discovery); deemed compliance and SEC. 5(d), (e); the four report items; the Public Records Act exemption; the amended report as a permission.
+**Agreements, each tested on both sides by the author:** every threshold strict; intended compute counts for frontier-developer status but a model is a frontier model only once over the line (F3; for a model still in training version 0.2.0 leaves that open); kinds (1) and (3) need death or bodily injury and kind (4) needs none; the materialization reading (F5); 15 days with the first day excluded and a Saturday last day extended (F9); every frontier developer reports and only a large one is penalised (F1); up to $1,000,000 per violation, Attorney General only; (c)(4) encouraged only (F8); the two duties cumulative (F4); exactly 24 hours in time (F16); incidents discovered before 2026-01-01 not covered (F15; for the 24-hour disclosure version 0.2.0 reads the day of the second discovery); deemed compliance and SEC. 5(d), (e); the four report items; the Public Records Act exemption; the amended report as a permission.
 
 **Readings only this encoding asserts:** F12 (the 24-hour duty reaches another developer's frontier model); the author took no position and did not test it.
 
@@ -332,8 +349,8 @@ Version 0.2.0, run on 2027-01-02 with main build 124 and the `check.sh` of the `
   tfaia-penalty.l4                                   0        0         0       0       0
   tfaia-reporting.l4                                 0        0         0       0       0
   tfaia-seat.l4                                      0        0         0       0       0
-  tfaia-tests.l4                                     0        0        98       0       0
-  TOTAL                                              0        0       219       1       0
+  tfaia-tests.l4                                     0        0       118       0       0
+  TOTAL                                              0        0       239       1       0
 PASSED
 ```
 
@@ -388,6 +405,7 @@ Also run:
 8. Has the Office of Emergency Services designated any federal standard under § 22757.13(h), and what has it prescribed for its reporting mechanism? (Not checked: the Office's site was not read beyond one unrelated PDF.)
 9. What is the status of federal preemption litigation against the chapter as of the date of use (F11)?
 10. Does a fine-tuner count the base model's training run (F17)? From what date is "the preceding calendar year" measured (F18)?
+11. Is a model still in training, not past 10^26 operations and meant to pass it, already a frontier model (F3)?
 
 ## Before relying on it
 
