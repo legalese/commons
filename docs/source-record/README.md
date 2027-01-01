@@ -1,7 +1,7 @@
 # One source record for each source
 
 **Status: the record shape of section 1 is proposed, not landed.**
-Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30, sections 11 and 12 on 2027-01-02.
+Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30, sections 11 to 13 on 2027-01-02.
 Section 11 describes the rule for new encodings, which link to their source; no subject under `subjects/` has such a record yet.
 No record has been changed to the new shape, and no file under `subjects/` is written in it.
 Sections 7 to 9 describe scripts that run on today's records; they write two keys into `encoding.json` files, `source_records` and `text_checked_as_at`, and one page.
@@ -544,4 +544,54 @@ Status 1 is never an answer, because Python gives it when a script stops on an e
 - The address of the record's own edition in the list is not compared with the addresses in `proof`, and an address that always shows the newest text is not told apart from an edition's own.
 - `check_records.py` reads `*.meta.json` files, so a list in an entry of a `source-bundle.json` is not checked.
 - The function trusts the list it is given; check the record first, as the command does.
-- An edition's day is not the day a provision takes effect, which is `in_force`, and no encoding's dated rule is tied to this list (proposed, not landed).
+- An edition's day is not the day a provision takes effect, which is `in_force`. The report of section 13 compares the dated arms of an encoding with the days of this list; no record has a list yet.
+
+## 13. Dated arms
+
+Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
+
+A dated arm is a branch whose result depends on the rules' effective date.
+[`dated_arms.py`](dated_arms.py) lists the arms and says, for each, which edition or commencement it rests on, or why that cannot be said.
+It is a report and not a gate: it writes nothing into the tree and exits 0 whatever it finds.
+`source_records` and "text checked as at D" are unchanged by it.
+
+```
+python3 -I docs/source-record/dated_arms.py                    # a summary and one table for each file
+python3 -I docs/source-record/dated_arms.py --tsv arms.tsv     # also one line for each arm
+```
+
+**What counts as an arm.**
+It is one comparison of `RULES EFFECTIVE DATE`, or of a name that only stands for it, with a day.
+The comparison may be written in words or symbols, and a ditto mark (`^`) is read as the token above it, so `IF ^ ...` is an arm of its own.
+Where a function of one input compares the rules date with the day it is given, each call is an arm and the function is not.
+A test or probe, arithmetic on the date and a stored date are listed as reads that are not arms.
+
+**The records looked at** are those of the file's subject, and of the subjects that the encoding's `encoding.json` names in `quoted_subjects` or `source_records`: every `*.meta.json` and every document of a `source-bundle.json`.
+
+| result | what it means |
+|---|---|
+| tied | the L4 written at the day names the record, or the instrument number in the record's title or citation, and the record gives the same day as a commencement (of the whole or of one provision), as an edition, as the first day a bundle's document covers, or in its list of editions |
+| same day only | a record has that day and the L4 does not name it. The two dates may have nothing to do with each other |
+| not tied | no record; no record with that day; the record named gives another day or none; or the day is not written as a date |
+
+"The L4 written at the day" is the definition of the day, the line of the comparison, and the comments and annotations above each.
+Where a statement holds several arms, what is written above the whole statement is not counted for any one of them; a comment directly above the arm's own line is.
+A day defined in two ways, and a sum such as the day plus 30, are "not a day" here, and the arm is not tied.
+To tie an arm, name the record there, as a `-- src:<record stem>:N` line or `@ref` does.
+
+**Failures that give no sign.**
+The L4 is read as text with comments, annotations and strings removed; nothing is parsed or type-checked.
+
+- A date that reaches a branch any other way is not listed as an arm: kept in a variable or a record field, passed to a function, subtracted from, or compared by a function of several inputs. The read itself is listed, with the reason.
+- A read or a call in a folder where no `.l4` file has the words `RULES EFFECTIVE DATE` is not seen at all, even if the file imports one that does.
+- A branch on a test that an arm defines (`IF` *the rules in force are those of V2*) is not listed where it is used, and the report says only how many files do that.
+- A day that a rule computes, and a day held in a table of versions, is "not tied" although a reader can see which day it is.
+- A branch on `TODAY`, on the valid time, or on a date given as an input is not a dated arm here.
+- A tie shows that the L4 names the record and that the days agree. It does not show that the law says this provision changed that day.
+- A comment or annotation may name an instrument for another reason, and if that instrument's record happens to give the same day the arm is tied to it.
+- "First day covered" is the encoder's statement in the bundle that the text applies from that day; it is not checked against the text.
+- A record's list of old version days (`historical_versions`) is not read.
+- A record's `in_force` sentence is read only for "come into operation (or force) on D", and not at all where it names another instrument.
+- A record whose title names another instrument's number first is taken to have that number.
+
+The tests are [`test_dated_arms.py`](test_dated_arms.py).
