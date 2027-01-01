@@ -553,6 +553,7 @@ Everything in this section was decided by Claude 2027-01-02, pending Meng's revi
 A dated arm is a branch whose result depends on the rules' effective date.
 [`dated_arms.py`](dated_arms.py) lists the arms and says, for each, which edition or commencement it rests on, or why that cannot be said.
 It is a report and not a gate: it writes nothing into the tree and exits 0 whatever it finds.
+It opens with a count of what the arms that are not tied lack, and for which days, so that a reader can see what to fill first.
 `source_records` and "text checked as at D" are unchanged by it.
 
 ```

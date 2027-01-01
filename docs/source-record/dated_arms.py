@@ -471,29 +471,38 @@ def names_it(text, record):
     return any(re.search(r'(?<![\w.-])' + re.escape(n) + r'(?![\w-]|\.\w)', text) for n in record.names)
 
 
+# What an arm that is not tied lacks, and so what would have to be filled in.
+LACKS = {'day': 'no record of the subject gives the day; to fill: the day, in a record, if it is a commencement or edition day',
+         'name': 'a record gives the day and the L4 does not name it; to fill: the name of the record in the L4, if the arm does rest on it',
+         'record': 'the subject has no source record; to fill: the record',
+         'literal': 'the L4 does not write the day as a date; to fill: nothing in the records',
+         'named day': 'the record named gives no commencement or edition day; to fill: that day, in the record',
+         'other day': 'the record named gives another day; to fill: this day, in the record, if the source gives it'}
+
+
 def tie(modules, arm, records, alone=True):
-    """-> (state, words).  `alone`: the statement holds no other arm, so what is written above it is about this one."""
+    """-> (state, words, what it lacks: a key of LACKS, or None).  `alone`: the statement holds no other arm, so what is written above it is about this one."""
     if arm.day is None:
-        return NOT_TIED, arm.why_no_day
+        return NOT_TIED, arm.why_no_day, 'literal'
     module = modules[arm.path]
     text = '\n'.join([module.evidence(arm.line) if alone else module.own_words(arm.line), arm.written])
     if (arm.day_path, arm.day_line) != (arm.path, arm.line):
         text += '\n' + modules[arm.day_path].evidence(arm.day_line)
     if not records:
-        return NOT_TIED, 'the subject has no source record'
+        return NOT_TIED, 'the subject has no source record', 'record'
     same = [(r, kind, key) for r in records for day, kind, key in r.days if day == arm.day]
     named = [r for r in records if names_it(text, r)]
     tied = [(r, kind, key) for r, kind, key in same if r in named]
     if tied:
-        return TIED, '; '.join(dict.fromkeys(f'{kind} {arm.day}, `{r.id}` ({key})' for r, kind, key in tied))
+        return TIED, '; '.join(dict.fromkeys(f'{kind} {arm.day}, `{r.id}` ({key})' for r, kind, key in tied)), None
     if same:
         return SAME_DAY, 'not tied: the L4 does not name the record; the same day is ' + \
-            '; '.join(dict.fromkeys(f'{kind}, `{r.id}` ({key})' for r, kind, key in same))
+            '; '.join(dict.fromkeys(f'{kind}, `{r.id}` ({key})' for r, kind, key in same)), 'name'
     if named:
         gives = sorted({f'{day} ({kind}, `{r.id}`)' for r in named for day, kind, _ in r.days})
         ids = ', '.join(f'`{r.id}`' for r in named)
-        return NOT_TIED, f'the record named ({ids}) gives ' + (', '.join(gives[:4]) if gives else 'no commencement or edition day')
-    return NOT_TIED, 'no record of the subject gives this day as a commencement or an edition'
+        return NOT_TIED, f'the record named ({ids}) gives ' + (', '.join(gives[:4]) if gives else 'no commencement or edition day'), 'other day' if gives else 'named day'
+    return NOT_TIED, 'no record of the subject gives this day as a commencement or an edition', 'day'
 
 
 def run(root):
@@ -517,14 +526,46 @@ def run(root):
         used = {t.text for t in module.toks if t.name}
         if any(used & tests.get(m.path, set()) for m in closure(modules, path)[0]):
             gates.append(path)
-    return {'rows': rows, 'other': other, 'reading': reading, 'gates': sorted(gates), 'modules': total,
+    # the kinds of day that the records of each subject with an arm give, to say which kind is missing altogether
+    kinds = {}
+    for arm in arms:
+        kinds.setdefault(R.subject_of(arm.path), set()).update(
+            kind.split(' of ')[0] for r in records_for(root, records, arm.path) for _, kind, _ in r.days)
+    return {'rows': rows, 'kinds': kinds, 'other': other, 'reading': reading, 'gates': sorted(gates), 'modules': total,
             'mentions': sum(1 for m in modules.values() if any(BUILTIN in line for line in m.raw)),
             'through_import': sorted(p for p in reading if not any(BUILTIN in line for line in modules[p].code))}
 
 
+def lacking(data):
+    """What the arms that are not tied lack, most first, with the days and subjects it concerns."""
+    groups = collections.defaultdict(list)
+    for arm, _, _, lack in data['rows']:
+        if lack:
+            groups[lack].append(arm)
+    total = sum(map(len, groups.values()))
+    if not total:
+        return []
+    out = ['', '## What the arms that are not tied lack', '',
+           f'{total} arms are not tied.  One day can serve many arms, so fill first what the top rows name.', '',
+           '| arms | what is lacking, and what to fill | subject: days (arms) |', '|---|---|---|']
+    for lack, arms in sorted(groups.items(), key=lambda g: (-len(g[1]), g[0])):
+        where = []
+        for subject, n in collections.Counter(R.subject_of(a.path) for a in arms).most_common():
+            days = collections.Counter(a.day for a in arms if a.day and R.subject_of(a.path) == subject)
+            where.append(f'{subject}: ' + (', '.join(f'{d} ({k})' for d, k in days.most_common()) or f'no day written ({n})'))
+        out.append(f'| {len(arms)} | {LACKS[lack]} | {"; ".join(where)} |')
+    absent = [a for lack in ('day', 'named day', 'other day') for a in groups[lack]]
+    no_kind = {kind: sum(kind not in data['kinds'][R.subject_of(a.path)] for a in absent) for kind in ('commencement', 'edition')}
+    listed = sum('listed edition' in data['kinds'][R.subject_of(a.path)] for a in absent)
+    return out + ['', f'Of the {len(absent)} arms whose subject has a record that does not give the day, {no_kind["commencement"]} are in a subject '
+                  f'where no record gives any commencement day, {no_kind["edition"]} in one where no record gives any edition day, and '
+                  f'{len(absent) - listed} in one where no record has a list of editions.  '
+                  'The first day that a bundle says its document covers is counted as neither a commencement nor an edition day here.']
+
+
 def render(data):
     rows, reading = data['rows'], data['reading']
-    count = collections.Counter(state for _, state, _ in rows)
+    count = collections.Counter(state for _, state, _, _ in rows)
     out = ['# Dated arms', '',
            f'{data["modules"]} .l4 files under subjects/; {data["mentions"]} name `{BUILTIN}` somewhere; '
            f'{len(reading)} read it in code, {len(data["through_import"])} of them only through a name imported from another file.',
@@ -532,9 +573,9 @@ def render(data):
            f'{count[NOT_TIED]} not tied for another reason.',
            f'{len(data["other"])} other reads are not arms.  {len(data["gates"])} files that do not read the date use a '
            'name defined by an arm, and their branches are not listed.',
-           'The L4 was read as text, not parsed (README.md, section 13).']
+           'The L4 was read as text, not parsed (README.md, section 13).'] + lacking(data)
     for path in sorted(reading):
-        mine = [(a, s, w) for a, s, w in rows if a.path == path]
+        mine = [(a, s, w) for a, s, w, _ in rows if a.path == path]
         others = [(line, why) for p, line, why in data['other'] if p == path]
         out += ['', f'## {path}', '']
         if mine:
@@ -558,7 +599,7 @@ def main(argv=None):
     data = run(a.root)
     if a.tsv:
         with open(a.tsv, 'w', encoding='utf-8') as fh:
-            for arm, state, words in data['rows']:
+            for arm, state, words, _ in data['rows']:
                 fh.write('\t'.join([arm.path, str(arm.line), arm.op, arm.written, arm.day or '', state, words]) + '\n')
     text = render(data)
     print(text)
