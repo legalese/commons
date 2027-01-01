@@ -28,6 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)        # python3 -I leaves the script's folder off the path
 import checked_as_at as C       # noqa: E402
+import linked as L              # noqa: E402
 import report as R              # noqa: E402
 
 ID = r'(?:([A-Za-z][A-Za-z0-9_.-]*):)?'
@@ -240,9 +241,19 @@ class Tree:
         for other in data.get('quoted_subjects') or []:
             paths += texts_of(self.root, other)
         used, unmatched = assign(groups, [self.text(p) for p in paths])
-        if unmatched or not used:
+        # Quote lines from a linked source are in no file here.  They count only through the encoder's recorded
+        # comparison, which is void once a quote line changes.
+        compared = L.compared_records(self.root, os.path.dirname(encoding), data)
+        if not compared and (unmatched or not used):
             return None, 'a quotation is in no deposited text'
         entries = []
+        for ref, sha in compared.items():
+            m = self.records.get(ref)
+            entry = {'record': ref, 'sha256': sha}
+            read_on = C.facts_of(m)['read_on'] if m else None
+            if read_on:
+                entry['matches_text_read_on'] = read_on
+            entries.append(entry)
         for text_path, all_there in used.items():
             ref = self.record_of(text_path)
             if not ref:

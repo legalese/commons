@@ -59,7 +59,7 @@ No scripts: do not copy `check.sh` into `DEPOSIT`, do not write another, and kee
 
 - **Encode isomorphically.** A reader holding the source beside your module checks it line by line.
   Cite the section or regulation on every rule with an `@ref` line.
-  ⟨If the source is kept as a plain-text file, add: "Quote it on `-- src:N | text` lines and put source locators on the `@ref`, as `references/source-locators.md` in the `encoding-a-subject` skill describes; `check.sh` checks them."⟩
+  ⟨If you have the source as a plain-text file, add: "Quote only the words each rule rests on, on `-- src:N | text` lines and put source locators on the `@ref`, as `references/source-locators.md` in the `encoding-a-subject` skill describes; the repository gets a record of the source and not its text; `check.sh --texts` checks the quotations."⟩
 - **One leaf for each alternative the source lists**, even inside one phrase (a span the source defines stays whole), in inert style, with the facts in a record: see `references/splitting-lists.md` in the `encoding-a-subject` skill.
   Test each leaf for the difference it makes, and register the readings the split exposes.
 - **A condition goes on its duty.** A duty, ban or permission that takes no input and tests nothing is owed in every case. Run `bare-duties.py` (in the `encoding-a-subject` skill) on `DEPOSIT`, and for each rule it lists either join the condition to the duty, calling the function that already holds it, or say in `NOTES.md` why it is not joined (the text puts no condition on it, or the function cannot be joined: step 7 of the skill lists the kinds).

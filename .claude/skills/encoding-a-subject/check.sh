@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Check that an encoding has what ENCODING-GUIDE.md asks for. Run it from this folder; never copy it into an encoding.
 #
-#   check.sh [FOLDER]                check the encoding in FOLDER (default: the current folder)
+#   check.sh [--texts DIR] [FOLDER]  check the encoding in FOLDER (default: the current folder)
+#   check.sh quotes [--texts DIR] [FOLDER]
+#                                    check only its quote lines, and print what record_comparison.py reads (no l4 is needed)
 #   check.sh quote FILE FROM [TO]    print lines FROM to TO of a source text as quote lines, ready to paste
 #
 # What it checks:
@@ -9,7 +11,11 @@
 #              subject.json and deposited text
 #   records    encoding.json and subject.json fit the schemas in schemas/; `modules` and `cases` list exactly the .l4 files
 #              in the folder; no .l4 file has the name of a library that ships with l4
-#   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted
+#   quotes     every `-- src:N | text` line is in the deposited text, and every `src:` locator on an `@ref` is quoted.
+#              A linked source (a record with `words.text_file_absent_reason`: its words' hash is kept and not its words)
+#              is compared with the copy in DIR, or in $SOURCE_TEXT_DIR, named <sha256>.txt or <record stem>.txt.
+#              Each such quote line is compared, or NOT COMPARED because the text is not here, or wrong: it does not match,
+#              or the text at hand is not the record's. The last line of the output counts the ones not compared.
 #   duties     how many duty rules take no input and test nothing (bare-duties.py): printed as notes, and never a failure
 #   l4         every .l4 file runs with the main release this repository pins (.github/check-encoding/pinned-builds; without that
 #              file, the newest main release), or with the unstable build when encoding.json says the target is `unstable`:
@@ -174,8 +180,8 @@ quote_lines() { # FILE FROM [TO]
     NR >= from && NR <= to { gsub(/[ \t\r]+/, " "); sub(/^ /, ""); sub(/ $/, ""); if ($0 != "") print "-- src:" NR " | " $0 }' "$1"
 }
 
-quotes() { # the deposited texts and the .l4 files
-  LC_ALL=C awk '
+quotes() { # the deposited texts and the .l4 files; ABSENT names the linked sources whose text is not here
+  LC_ALL=C ABSENT="$ABSENT" LINKED="$LINKED" awk '
     # One space for each run of white space, of whatever width; marks that show nothing are left out.
     function squeeze(s) {
       if (s ~ /[\302\342\343\357]/) {
@@ -210,6 +216,8 @@ quotes() { # the deposited texts and the .l4 files
       for (i = From[q]; i <= To[q]; i++) all = all " " Text[text, i]
       return holds(squeeze(all), words, cut)
     }
+    # Does the ID of a quote line name this record or file?
+    function names(id, stem) { return id != "" && (stem == id || index(stem, id ".") == 1) }
     function misfits(g, text, most,   i, n) {
       for (i = 1; i <= Size[g] && n < most; i++) n += !fits(Member[g, i], text)
       return n + 0
@@ -230,6 +238,11 @@ quotes() { # the deposited texts and the .l4 files
       for (i = from; i <= to && i < from + 5000; i++) Quoted[g, i] = 1
       next
     }
+    # With a linked source the last line vouches for the count, so a quote line that cannot be read must not drop out of it.
+    ENVIRON["LINKED"] != "" && /(--|\{-)[ \t]*[Ss][Rr][Cc]:[^|]*[0-9][ \t]*\|/ {
+      print base(FILENAME) ":" FNR ": this looks like a quote line and cannot be read; an ID starts with a letter"
+      next
+    }
     /@ref[^-]/ && !/^[ \t]*--/ {
       rest = $0
       while (match(rest, /src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]+(-[0-9]+)?/)) {
@@ -238,15 +251,32 @@ quotes() { # the deposited texts and the .l4 files
       }
     }
     END {
+      nabsent = split(ENVIRON["ABSENT"], absent, "\n")
+      if (nabsent && absent[nabsent] == "") nabsent--
       for (k = 1; k <= ngroups; k++) {
         g = groups[k]; best = ""; fewest = Size[g]
         for (round = 1; round <= 3 && fewest; round++)          # the text its ID names, one an earlier file quotes, any
           for (t = 1; t <= ntexts && fewest; t++) {
             named = Id[g] != "" && index(base(texts[t]), Id[g] ".") == 1
+            if (ENVIRON["LINKED"] != "" && Id[g] != "" && !named) continue
             if ((round == 1) != named || (round == 2) != (!named && texts[t] in Used)) continue
             n = misfits(g, texts[t], fewest); if (n < fewest) { fewest = n; best = texts[t] }
           }
         split(g, part, SUBSEP)
+        if (ENVIRON["LINKED"] != "" && Id[g] != "") {
+          known = 0
+          for (a = 1; a <= nabsent; a++) known += names(Id[g], absent[a])
+          for (t = 1; t <= ntexts; t++) known += index(base(texts[t]), Id[g] ".") == 1
+          if (!known) { print base(part[1]) ": " Id[g] " names no linked record and no text here"; continue }
+        }
+        if (nabsent) {
+          named = best != "" && Id[g] != "" && index(base(best), Id[g] ".") == 1
+          away = 0
+          for (a = 1; a <= nabsent; a++) away += names(Id[g], absent[a])
+          # A quote line from a text that is not here cannot be told from a wrong one, so it is counted, not failed.
+          if (away && !named) { skipped += Size[g]; continue }
+          if (!named && fewest) { skipped += fewest; if (fewest < Size[g]) Used[best] = 1; continue }
+        }
         if (best == "" || (2 * fewest > Size[g] && !(Id[g] != "" && index(base(best), Id[g] ".") == 1))) {
           print base(part[1]) ": no deposited text holds what it quotes" (Id[g] == "" ? "" : " as " Id[g]) "; if it is the text of another law, name that subject in quoted_subjects"
           continue
@@ -262,6 +292,8 @@ quotes() { # the deposited texts and the .l4 files
         if (from > to || !((g, from) in Quoted) || !((g, to) in Quoted))
           print base(RefFile[k]) ":" RefLine[k] ": the @ref cites " Ref[k] ", which the file does not quote"
       }
+      for (t = 1; t <= ntexts; t++) if (texts[t] in Used) print "+" texts[t]
+      print "~" skipped + 0
       print "=" q + 0
     }' "$@"
 }
@@ -417,6 +449,31 @@ main_reads_alike() {
   fi
 }
 
+linked_records() { # SUBJECT_FOLDER: the records of its linked sources
+  find "$1/registers" "$1/source" -type f -name '*.meta.json' -exec grep -l '"text_file_absent_reason"' {} + 2>/dev/null
+}
+
+# quotes_only FOLDER: the comparison alone, for record_comparison.py: "COUNTS total=N not_compared=N wrong=N", and a
+# "USED <path>" line for the record of each linked text that quote lines were found in.
+quotes_only() {
+  local stem record
+  open_folder "${1:-.}"
+  check_record encoding.json encoding.schema.json "$TMP/record"
+  check_record "$SUBJECT/subject.json" subject.schema.json "$TMP/subject"
+  failures=0
+  UNDEPOSITED=""; [ "$(json_get "$TMP/subject" '"text_deposited"')" != false ] || UNDEPOSITED=1
+  texts_of "$SUBJECT" > "$TMP/texts"
+  check_quotes
+  while IFS=$'\t' read -r stem record text; do
+    ! grep -qxF "$text" "$TMP/used" || echo "USED $(cd "$(dirname "$record")" && pwd -P)/$(basename "$record")"
+  done < "$TMP/records"
+  while IFS= read -r text; do
+    case "$text" in "$TMP"/*) ;; *) echo "STORED $(cd "$(dirname "$text")" && pwd -P)/$(basename "$text")" ;; esac
+  done < "$TMP/used"
+  echo "COUNTS total=${TOTAL_QUOTES:-0} not_compared=${NOT_COMPARED:-0} wrong=$failures"
+  [ "$failures" -eq 0 ] || exit 1
+}
+
 check_record() { # FILE SCHEMA OUT: is the JSON file there, and does it fit?
   if [ ! -f "$1" ]; then
     fail "$(basename "$1") is missing"; : > "$3"
@@ -448,28 +505,155 @@ check_libraries() { # l4 can import a module from an empty folder only when it s
   fail_lines < <(sed 's/\.l4$//' "$TMP/present" | sort | comm -23 - "$TMP/unshipped" | sed 's/.*/&.l4 is a library that ships with l4: delete the copy/')
 }
 
+sha256_of() { # FILE
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1" | cut -c1-64
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 < "$1" | cut -c1-64
+  else stop "neither sha256sum nor shasum is installed, so a linked source's text cannot be checked"; fi
+}
+
+# linked_texts SUBJECT_FOLDER: for each linked source of the subject, put the text at hand (if it is the record's) with the
+# others under $TMP/linked, by the record's stem; else name it in $TMP/absent. $TMP/records lists "stem<TAB>record path".
+linked_texts() {
+  local record stem sha text found kept n
+  while IFS= read -r record; do
+    stem="$(basename "$record" .meta.json)"
+    if ! flatten < "$record" > "$TMP/meta" 2> /dev/null; then fail "$stem.meta.json is not JSON"; continue; fi
+    [ -n "$(json_get "$TMP/meta" '"words","text_file_absent_reason"')" ] || continue
+    case "$stem" in [A-Za-z]*) ;; *) fail "$stem.meta.json: a linked record's name starts with a letter, or no quote line can name it" ;; esac
+    sha="$(json_get "$TMP/meta" '"words","sha256"')"
+    n="$(($(wc -l < "$TMP/records") + 1))"
+    kept="$TMP/linked/$n/$stem.txt"; mkdir -p "$TMP/linked/$n"
+    printf '%s\t%s\t%s\n' "$stem" "$record" "$kept" >> "$TMP/records"
+    case "$sha" in
+      *[!0-9a-f]*|"") fail "$stem.meta.json: a linked source needs words.sha256, 64 lowercase hexadecimal digits"; echo "$stem" >> "$TMP/absent"; continue ;;
+    esac
+    while IFS= read -r text; do
+      fail "$(basename "$text") is in the repository beside the linked record $stem.meta.json: a linked source's text and downloads are left out"
+    done < <(find "$1" -type f \( -name "$stem.txt" -o -name "$stem.plain.txt" -o -name "$stem.wiki" -o -name "$stem.md" \
+      -o -name "$stem.htm" -o -name "$stem.html" -o -name "$stem.xml" -o -name "$stem.pdf" -o -name "$stem.docx" -o -name "$sha.txt" \) 2>/dev/null)
+    found=""
+    if [ -n "$TEXTS" ]; then
+      for text in "$TEXTS/$sha.txt" "$TEXTS/$stem.txt"; do
+        [ ! -f "$text" ] || { found="$text"; break; }
+      done
+    fi
+    if [ -z "$found" ]; then echo "$stem" >> "$TMP/absent"; continue; fi
+    text="$(sha256_of "$found")"
+    if [ "$text" != "$sha" ]; then
+      fail "$stem: the text at hand is not the record's (its sha256 is $text, and the record says $sha)"
+      echo "$stem" >> "$TMP/absent"; continue
+    fi
+    cp "$found" "$kept" && echo "$kept" >> "$TMP/texts"
+  done < <(find "$1/registers" "$1/source" -type f -name '*.meta.json' -exec grep -l '"text_file_absent_reason"' {} + 2>/dev/null | LC_ALL=C sort)
+}
+
+# quote_digest: the sha256 of the folder's quote lines, as docs/source-record/linked.py makes it.
+quote_digest() {
+  ls ./*.l4 | sed 's|^\./||' | LC_ALL=C sort | while IFS= read -r f; do
+    F="$f" LC_ALL=C awk 'match($0, /--[ \t]*src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]+(-[0-9]+)?[ \t]*\|/) {
+      line = substr($0, RSTART); sub(/[ \t\r]+$/, "", line); print ENVIRON["F"] "\t" line }' "$f"
+  done > "$TMP/quotelines"
+  sha256_of "$TMP/quotelines"
+}
+
+# comparison_void: why the recorded comparison no longer stands, or nothing. The tests are those of
+# docs/source-record/linked.py: the quote lines, each record and its words, each stored text, and the subject of each.
+comparison_void() {
+  local root i rel sha subjects
+  [ "$(json_get "$TMP/record" '"encoder_comparison","quote_lines_sha256"')" = "$(quote_digest)" ] ||
+    { echo "the quote lines have changed since it was written"; return; }
+  root="${SUBJECT%%/subjects/*}"
+  subjects="$(printf '%s\n' "${SUBJECT#"$root"/}"; json_get "$TMP/record" '"quoted_subjects",[0-9]+')"
+  i=0
+  while rel="$(json_get "$TMP/record" "\"encoder_comparison\",\"texts\",$i,\"record\"")"; [ -n "$rel" ]; do
+    sha="$(json_get "$TMP/record" "\"encoder_comparison\",\"texts\",$i,\"words_sha256\"")"
+    printf '%s\n' "$subjects" | grep -qxF "${rel%%/registers/*}" || printf '%s\n' "$subjects" | grep -qxF "${rel%%/source/*}" ||
+      { echo "$rel is in a subject that is no longer quoted"; return; }
+    if [ ! -f "$root/$rel" ] || ! flatten < "$root/$rel" > "$TMP/meta" 2> /dev/null ||
+       [ -z "$(json_get "$TMP/meta" '"words","text_file_absent_reason"')" ] ||
+       [ "$(json_get "$TMP/meta" '"words","sha256"')" != "$sha" ] ||
+       [ -z "$(json_get "$TMP/meta" '"proof","converter","converter_sha256"')" ]; then
+      echo "$rel no longer gives the words that were compared"; return
+    fi
+    i=$((i + 1))
+  done
+  i=0
+  while rel="$(json_get "$TMP/record" "\"encoder_comparison\",\"stored_texts\",$i,\"path\"")"; [ -n "$rel" ]; do
+    sha="$(json_get "$TMP/record" "\"encoder_comparison\",\"stored_texts\",$i,\"sha256\"")"
+    printf '%s\n' "$subjects" | grep -qxF "${rel%%/registers/*}" || printf '%s\n' "$subjects" | grep -qxF "${rel%%/source/*}" ||
+      { echo "$rel is in a subject that is no longer quoted"; return; }
+    [ -f "$root/$rel" ] && [ "$(sha256_of "$root/$rel")" = "$sha" ] || { echo "$rel is not the text that was compared"; return; }
+    i=$((i + 1))
+  done
+}
+
+check_comparison() { # a recorded comparison by the encoder: say when it no longer covers what is here
+  local why
+  [ -n "$(json_get "$TMP/record" '"encoder_comparison","quote_lines_sha256"')" ] || return 0
+  why="$(comparison_void)"
+  if [ -z "$why" ]; then
+    note "encoder_comparison: the encoder compared these quote lines on $(json_get "$TMP/record" '"encoder_comparison","on"'); this check does not take that for a comparison"
+  else
+    note "encoder_comparison is void: $why"
+  fi
+}
+
 texts_of() { # SUBJECT_FOLDER: its deposited texts
   find "$1/registers" "$1/source" -type f \( -name '*.txt' -o -name '*.wiki' -o -name '*.md' \) ! -name README.md 2>/dev/null | sort
 }
 
 check_quotes() {
-  local text line other
+  local text line other count=0
+  : > "$TMP/records"; : > "$TMP/absent"; : > "$TMP/used"; mkdir -p "$TMP/linked"
+  linked_texts "$SUBJECT"
   while IFS= read -r other; do
     texts_of "${SUBJECT%%/subjects/*}/$other" > "$TMP/other"
-    [ -s "$TMP/other" ] || fail "encoding.json: quoted_subjects names $other, which has no text here"
     cat "$TMP/other" >> "$TMP/texts"
+    count="$(wc -l < "$TMP/records")"
+    linked_texts "${SUBJECT%%/subjects/*}/$other"
+    [ -s "$TMP/other" ] || [ "$(wc -l < "$TMP/records")" -gt "$count" ] ||
+      fail "encoding.json: quoted_subjects names $other, which has no text here"
   done < <(json_get "$TMP/record" '"quoted_subjects",[0-9]+')
+  [ ! -s "$TMP/records" ] || LINKED=1
+  while IFS=$'\t' read -r line _ _; do
+    while IFS= read -r text; do
+      case "$text" in "$TMP"/linked/*) ;; *) case "$(basename "$text")" in "$line".*) fail "the ID $line names both the linked record and $(basename "$text"): rename the record" ;; esac ;; esac
+    done < "$TMP/texts"
+  done < "$TMP/records"
+  if [ -n "$LINKED" ] || [ -n "$UNDEPOSITED" ]; then NOT_COMPARED=0; fi
   set --
   while IFS= read -r text; do set -- "$@" "$text"; done < "$TMP/texts"
-  grep -lE 'src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]' "$PWD"/*.l4 > "$TMP/quoting" || return
-  if [ "$#" -eq 0 ]; then
-    [ -z "$UNDEPOSITED" ] || note "the quotes were not checked, because the text of this law is not deposited"
-    return
+  line='src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]'; [ -z "$LINKED" ] || line='[Ss][Rr][Cc]:'
+  grep -lE "$line" "$PWD"/*.l4 > "$TMP/quoting" || return 0
+  # With no text at all and no linked source there is nothing to look in: every quote line is not compared.
+  if [ "$#" -eq 0 ] && [ -z "$LINKED" ]; then
+    [ -n "$UNDEPOSITED" ] || return 0
+    NOT_COMPARED="$(cat ./*.l4 | LC_ALL=C grep -cE -- '--[ \t]*src:([A-Za-z][A-Za-z0-9_.-]*:)?[0-9]+(-[0-9]+)?[ \t]*\|')"
+    note "the quotes were not checked, because the text of this law is not deposited"
+    return 0
   fi
+  compare_quotes "$@"
+}
+
+compare_quotes() { # the texts at hand
+  local line text total=0
   while IFS= read -r text; do set -- "$@" "$text"; done < "$TMP/quoting"
+  ABSENT="$(cat "$TMP/absent")"
   while IFS= read -r line; do
-    case "$line" in "="*) echo "  ${line#=} quote lines" ;; *) fail "$line" ;; esac
+    case "$line" in
+      "="*) total="${line#=}" ;;
+      "~"*) NOT_COMPARED="${line#\~}" ;;
+      "+"*) echo "${line#+}" >> "$TMP/used" ;;
+      *) fail "$line" ;;
+    esac
   done < <(quotes "$@")
+  TOTAL_QUOTES="$total"
+  if [ -n "$LINKED" ] || [ -n "$UNDEPOSITED" ]; then
+    echo "  $total quote lines, $NOT_COMPARED of them NOT COMPARED, text not here"
+  else
+    NOT_COMPARED=""
+    echo "  $total quote lines"
+  fi
 }
 
 # The duty check: how many duty rules take no input and test nothing, and how many of those have a function beside them that no
@@ -483,14 +667,19 @@ check_duties() {
   python3 "$HERE/bare-duties.py" --l4 "$L4" --quiet "$PWD" 2>&1 | while IFS= read -r line; do note "$line"; done
 }
 
-main() {
-  local folder="${1:-.}"
+open_folder() { # FOLDER: go there, and make the temporary folder
+  local folder="$1"
   cd "$folder" 2>/dev/null || stop "there is no folder $folder"
   case "$PWD" in */subjects/*/encodings*) ;; *) stop "$PWD is not in subjects/<jurisdiction>/<slug>/encodings/" ;; esac
   ls ./*.l4 >/dev/null 2>&1 || stop "there are no .l4 files in $PWD"
   SUBJECT="${PWD%%/encodings*}"
+  UNDEPOSITED="" LINKED="" NOT_COMPARED="" ABSENT=""
   TMP="$(mktemp -d)" || stop "a temporary folder could not be made"
   trap 'rm -rf "$TMP"' EXIT
+}
+
+main() {
+  open_folder "${1:-.}"
   # The target is read first, because it says which l4 runs the encoding: an unstable one cannot be read by a main release.
   local target=""
   if [ -f encoding.json ] && flatten < encoding.json > "$TMP/peek" 2> /dev/null; then target="$(json_get "$TMP/peek" '"target"')"; fi
@@ -511,7 +700,7 @@ main() {
   [ -f SOURCE-LICENSE.md ] || fail "SOURCE-LICENSE.md is missing"
   UNDEPOSITED=""; [ "$(json_get "$TMP/subject" '"text_deposited"')" != false ] || UNDEPOSITED=1
   texts_of "$SUBJECT" > "$TMP/texts"
-  [ -s "$TMP/texts" ] || [ -n "$UNDEPOSITED" ] || [ -n "$(json_get "$TMP/record" '"quoted_subjects",0')" ] ||
+  [ -s "$TMP/texts" ] || [ -n "$UNDEPOSITED" ] || [ -n "$(linked_records "$SUBJECT")" ] || [ -n "$(json_get "$TMP/record" '"quoted_subjects",0')" ] ||
     fail "the subject has no text in registers/source-bundle/"
   check_lists
   check_expected_warnings
@@ -519,19 +708,39 @@ main() {
   [ "$target" != unstable ] || [ "$(kind_of "$("$L4" --version 2>/dev/null)")" != main ] || NO_RUN=1
   [ -n "$NO_RUN" ] || check_libraries
   check_quotes
+  check_comparison
   check_release "$target"
   [ -n "$NO_RUN" ] || run_all "$L4" "$TMP"
   [ -n "$NO_RUN" ] || check_duties
   [ -n "$NO_RUN" ] || [ "$target" != unstable ] || main_reads_alike
 
-  if [ "$failures" -eq 0 ]; then echo "PASSED"; else echo "FAILED: $failures to fix"; exit 1; fi
+  # The count of quote lines not compared is on the last line, so that a pass is never read as a comparison that was made.
+  local rest=""
+  # A linked source's encoding says it even when the number is 0.
+  [ -z "$NOT_COMPARED" ] || { [ -z "$LINKED" ] && [ "$NOT_COMPARED" = 0 ]; } || rest="; quote lines NOT COMPARED, text not here: $NOT_COMPARED"
+  if [ "$failures" -eq 0 ]; then echo "PASSED$rest"; else echo "FAILED: $failures to fix$rest"; exit 1; fi
 }
+
+TEXTS="${SOURCE_TEXT_DIR:-}" TOTAL_QUOTES=""
+set_texts() { # DIR: kept as a full path, because the check changes folder
+  [ -z "$1" ] && return 0
+  TEXTS="$(cd "$1" 2>/dev/null && pwd)" || stop "there is no folder $1 to take the texts of linked sources from"
+}
+
+command_=main
+[ "${1:-}" != quotes ] || { command_=quotes_only; shift; }
+if [ "${1:-}" = --texts ]; then
+  [ $# -ge 2 ] || stop "--texts needs a folder"
+  TEXTS="$2"; shift 2
+fi
+set_texts "$TEXTS"
 
 case "${1:-}" in
   -h|--help) sed -n '2,/^set /{/^set /d;s/^# \{0,1\}//;p;}' "$0" ;;
   quote) [ $# -ge 3 ] || stop "usage: check.sh quote FILE FROM [TO]"; shift; quote_lines "$@" ;;
   -*) stop "there is no option $1; see check.sh --help" ;;
-  *) main "$@" ;;
+  *) [ $# -le 1 ] || stop "one folder at a time, and options go before it; there is nothing to do with: ${*:2}"
+     "$command_" "$@" ;;
 esac
 exit $?
 

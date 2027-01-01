@@ -69,7 +69,7 @@ Put every source file in one `inputs/` directory and record, for each: where it 
 - **Look for the versions that matter.** A draft and the text as made; the text before and after an amendment. Each is a **vintage**, and each is in scope as its own answer.
 - **Record the in-force date** the text is stated at — the consolidation banner, or the gazette date.
 - **Quote from the fetched text, mechanically.** Every string you later put in the encoding should be copied from these files, never reconstructed from memory.
-- **Deposit the text.** `inputs/` is your working directory; in Commons the text of the law goes in the subject's `registers/source-bundle/`. The guide's [Sources](../../../ENCODING-GUIDE.md#8-sources) section says what goes beside it, how to fetch, and which licences allow a deposit.
+- **Link the text; do not deposit it.** `inputs/` is your working directory and stays out of the repository; in Commons the subject's `registers/source-bundle/` gets the record of each source, with the sha256 of its converted text and how to get it again. The guide's [Sources](../../../ENCODING-GUIDE.md#8-sources) section says what goes in the record, how to fetch, and which licences allow a quotation.
 
 ### 2. Write the brief
 
@@ -180,7 +180,7 @@ Run [`check.sh`](check.sh) on the encoding's folder after every unit you land:
 .claude/skills/encoding-a-subject/check.sh subjects/<jurisdiction>/<slug>/encodings/<name>
 ```
 
-It checks that the files the guide asks for are there, that `encoding.json` and `subject.json` have their fields, that every quotation is in the deposited text, and that every `.l4` file runs with the pinned main release.
+It checks that the files the guide asks for are there, that `encoding.json` and `subject.json` have their fields, that every quotation is in the text (a linked source's quotations are compared only where you give it your copy, with `check.sh --texts DIR`, and otherwise its last line says how many were not compared), and that every `.l4` file runs with the pinned main release.
 For each file it prints the errors, the warnings, and the assertions satisfied, failed and refused. It ends with `PASSED`, or with the number of things to fix.
 On your machine it judges the whole folder.
 CI (`check-encoding`) judges the change: when a folder fails, it runs `check.sh` again on the folder as it was before your pull request, with the same builds, and goes red only for a warning or an error that your change adds, or another failure line the earlier run did not print.
@@ -299,7 +299,7 @@ A reviewer reads this first. It carries:
 ### 10. Deposit it in Commons
 
 What a contribution must look like is in the [encoding guide](../../../ENCODING-GUIDE.md); [`references/commons-deposit.md`](references/commons-deposit.md) has the commands.
-In short: `subjects/<jurisdiction>/<slug>/` for the law, with its text in `registers/source-bundle/`, and `encodings/<name>/` for your encoding of it.
+In short: `subjects/<jurisdiction>/<slug>/` for the law, with the records of its sources in `registers/source-bundle/`, and `encodings/<name>/` for your encoding of it.
 Send it as a pull request: from a branch if you are a member of the Legalese GitHub organisation, and from a fork if you are not.
 
 ### 11. Hand it over

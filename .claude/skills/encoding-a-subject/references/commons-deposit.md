@@ -9,7 +9,7 @@ It is the one home for those rules, so this page does not repeat them; where the
 | the fields of `subject.json` and `encoding.json`                          | [`subject.json`](../../../../ENCODING-GUIDE.md#the-fields-in-subjectjson), [`encoding.json`](../../../../ENCODING-GUIDE.md#the-fields-in-encodingjson)           |
 | what `NOTES.md` says, and how to commit                                   | [Files, notes and commits](../../../../ENCODING-GUIDE.md#9-files-notes-and-commits)                                                                                   |
 | whose seat the encoding is written from                                   | [Whose seat](../../../../ENCODING-GUIDE.md#2-whose-seat)                                                                                                              |
-| the source text, deposited in `registers/source-bundle/`, and its licence | [Sources](../../../../ENCODING-GUIDE.md#8-sources)                                                                                                                    |
+| the record of each linked source, in `registers/source-bundle/`, and its licence | [Sources](../../../../ENCODING-GUIDE.md#8-sources)                                                                                                             |
 | contributing from outside Legalese                                        | [Fork and pull request](../../../../ENCODING-GUIDE.md#contributing-from-outside-legalese-fork-and-pull-request)                                                       |
 
 Three things the guide does not say:
@@ -26,11 +26,23 @@ For a `NOTES.md` and an `encoding.json` laid out as the guide asks, read `subjec
 Put the same result in the `checks` field of `encoding.json`, and the release you checked with, such as `l4-ide-build-121`, in its `target` field.
 A pull request runs `check.sh` again on each encoding it changes. Nothing re-runs your tests after the merge, so those numbers are a record of one run.
 
+## Comparing the quotations with a linked source
+
+CI has no copy of a linked source's text, so it says how many quote lines it did not compare.
+Compare them yourself, with your copy of each converted text named `<sha256>.txt` in a folder outside the repository, and write down that you did:
+
+```bash
+.claude/skills/encoding-a-subject/check.sh --texts <folder> subjects/<jurisdiction>/<slug>/encodings/<name>
+python3 -I docs/source-record/record_comparison.py subjects/<jurisdiction>/<slug>/encodings/<name> --texts <folder> --write
+```
+
+Do the second again after any change to a quote line.
+
 ## The commands
 
-Before you push, check the source's licence, because what you push to Commons, or to a fork of it, is public.
+Before you push, check the source's licence, because the words you quote are public once they are in Commons or a fork of it.
 The guide's [Sources](../../../../ENCODING-GUIDE.md#8-sources) section says which terms are fine and which need a decision first.
-If you cannot find out what the terms are, ask Michael before you include the text ([The folder tree](../../../../ENCODING-GUIDE.md#the-folder-tree)).
+If you cannot find out what the terms are, ask Michael before you quote it ([The folder tree](../../../../ENCODING-GUIDE.md#the-folder-tree)).
 
 These go in the same commit as the encoding:
 
