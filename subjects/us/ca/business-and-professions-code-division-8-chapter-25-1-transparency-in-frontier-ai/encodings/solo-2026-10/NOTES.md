@@ -57,7 +57,7 @@ Modules, in reading order:
 | `tfaia-reporting.l4` | § 22757.13 with SB 53 SEC. 5(d), (e) and Code Civ. Proc. §§ 12, 12a |
 | `tfaia-penalty.l4` | § 22757.15 for a failure to report |
 | `tfaia-seat.l4` | the baseline: eleven `@export` questions from the developer's seat, every input with an `@desc` |
-| `tfaia-tests.l4` | 118 assertions by the encoder, expected values by hand (94 from version 0.1.0, 24 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
+| `tfaia-tests.l4` | 121 assertions by the encoder, expected values by hand (94 from version 0.1.0, 27 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
 | `tests-independent.l4` | 122 assertions by an independent author, who decided its answers before opening the encoding; one is an expected red |
 
 Beside them, `tests-independent-answers-first.md` is that author's record of its answers, written from the sources first.
@@ -109,7 +109,7 @@ Not encoded, for contrast: a large frontier developer's summaries of internal-us
 | F6 | § 22757.11(d) | How is an event that fits two kinds handled? | The kinds overlap (a weights theft that kills fits (1); a loss of control that kills fits (3)). | Every kind that fits is listed; one report covers the incident. Nothing in the chapter makes the kind change the clock. |
 | F7 | § 22757.11(e); § 22757.13(c)(1), (a)(4) | Is an incident with a model not yet deployed reportable? | "Deploy" is defined, but the duty is for any incident "pertaining to one or more of its frontier models", and a report states "Whether the incident was associated with internal use of a frontier model". | Reportable: deployment is not an element. "pertaining to ... its frontier models" is read as a frontier model the developer trained or began to train. |
 | F8 | § 22757.13(c)(4); § 22757.11(d) | (c)(4) speaks of "critical safety incidents pertaining to foundation models that are not frontier models", but every kind in (d) names "a frontier model". | R-A: (c)(4) means events that would be critical safety incidents if the model were a frontier model; R-B: (c)(4) has no field of application. | R-A, as an encouragement only: the answer is "not required but encouraged". Open question 4. |
-| F9 | § 22757.13(c)(1); Code Civ. Proc. §§ 12, 12a | How are the 15 days counted? | The chapter states no rule. Code Civ. Proc. § 12 (and Civ. Code § 10, Gov. Code § 6800): exclude the first day, include the last. § 12a(a): a last day that is a holiday moves to the next day that is not; "holiday" includes every Saturday; § 12a(b): it applies to "all other provisions of law ... whether expressed in this or any other code". | Both applied: last day = day of discovery + 15, moved past Saturdays (§ 12a(a)), past Sundays (§ 135, which makes a holiday of every day Gov. Code § 6700 designates, and § 6700(a)(1) "Every Sunday"), and past any other § 135 / § 12b holiday the developer lists. Only Saturdays and Sundays are computed. The fixed-date and nth-weekday holidays of § 6700 and § 135 (1 January, Thanksgiving and the day after, and the rest) are NOT computed, so a last day that falls on one of them is wrong unless the developer lists it; with an empty list the answer is the EARLIEST possible last day, assuming no holiday but Saturdays and Sundays. Vintage: the deposited § 6700 took effect 2026-03-26 (Stats. 2026, ch. 7); for a last day before that date the Sunday rule rests on that later text, because the earlier text was not read. The answer gives both the 15th day and the extended last day. Whether § 12a reaches a duty to report to an agency, as distinct from a court filing, is open question 5. |
+| F9 | § 22757.13(c)(1); Code Civ. Proc. §§ 12, 12a | How are the 15 days counted? | The chapter states no rule. Code Civ. Proc. § 12 (and Civ. Code § 10, Gov. Code § 6800): exclude the first day, include the last. § 12a(a): a last day that is a holiday moves to the next day that is not; "holiday" includes every Saturday; § 12a(b): it applies to "all other provisions of law ... whether expressed in this or any other code". | Both applied: last day = day of discovery + 15, moved past Saturdays (§ 12a(a)), past Sundays (§ 135, which makes a holiday of every day Gov. Code § 6700 designates, and § 6700(a)(1) "Every Sunday"), and past any other § 135 / § 12b holiday the developer lists. Only Saturdays and Sundays are computed. The fixed-date and nth-weekday holidays of § 6700 and § 135 (1 January, Thanksgiving and the day after, and the rest) are NOT computed, so a last day that falls on one of them is wrong unless the developer lists it; with an empty list the answer is the EARLIEST possible last day, assuming no holiday but Saturdays and Sundays. Vintage: the deposited § 6700 took effect 2026-03-26 (Stats. 2026, ch. 7); for a last day before that date the Sunday rule rests on that later text, because the earlier text was not read. The answer gives both the 15th day and the extended last day, and from version 0.2.0 says which holidays it moved past and no others. Whether § 12a reaches a duty to report to an agency, as distinct from a court filing, is open question 5. |
 | F10 | § 22757.13(c)(1), (2) | What is "discovering", and whose? When do the 24 hours start? | Undefined: the developer as an organization, an employee, an automated monitor? (2) begins "If a frontier developer discovers that a critical safety incident poses an imminent risk". | The developer states the date it discovered the incident (15 days), and the date it discovered the imminent risk and the hours since (24 hours). The encoding does not decide whose knowledge counts. Open question 2. |
 | F11 | SB 53 SEC. 5(d), (e) | Is the chapter preempted, enjoined, or displaced by a federal contract? | A legal conclusion, and a moving one (see "Federal preemption" below). | Two inputs, "in force and not preempted as applied to me" (the `@desc` says answer yes unless displaced) and "a federal-government contract strictly conflicts". `main` has no defaults, so the presumed value is in the `@desc`. |
 | F12 | § 22757.13(c)(2) | Is the 24-hour duty limited to incidents with the developer's own frontier models? | (1) says "pertaining to one or more of its frontier models"; (2) says only "a critical safety incident". | Literal: not limited. A frontier developer that discovers an imminent-risk critical safety incident with another developer's frontier model must disclose it. Contestable; open question 6. |
@@ -184,6 +184,18 @@ Under each one is the list of earlier test lines that had to change, with the re
    - `tests-independent.l4` line 340 (a blank line before): the new field of the record of the developer and its model, "not in training".
    - `tests-independent.l4` lines 431 and 432: the same argument added, and the expected FALSE and TRUE written as the new answers.
    - `tfaia-tests.l4`, the two calls of `is this a critical safety incident`: the same two changes. The two calls of the 15-day question and the four of the 24-hour question: the argument added. No expected answer changed.
+
+3. **The 15-day answer says which holidays it knows, and the questions ask for the others by name.**
+   The encoding knows Saturdays and Sundays as holidays and no others, and its description said that the answer was the earliest possible last day without saying it in the answer.
+   The answer now says that the last day was moved past Saturdays, Sundays and the listed holidays "and past no others".
+   The two questions that count days now ask for the other holidays from the discovery to a week after the 15th day, and name them from Gov. Code § 6700(a) with the exceptions of Code Civ. Proc. § 135, and § 12b.
+   They say that only a holiday on the last day moves it: § 12a(a) extends the period only "If the last day for the performance of any act ... is a holiday", so a holiday in between counts as an ordinary day.
+   Good Friday is not named, because § 6700(a)(19) makes it a holiday only "from 12 noon until 3 p.m." and § 135 takes "Every full day".
+   No date changes.
+   *The holidays are not put in the encoding.* Their statute is deposited, but the list is not small and not closed: § 6700(a) has twenty entries, § 135 takes out five of them by name and the days the President alone appoints, and adds two, and the Governor, the Judicial Council and an office that closes for a day (§ 12b) can add more, so a built-in list would look complete and would not be.
+   The text deposited is also the one in force from 26 March 2026, and the earlier one was not read.
+   Leaving a holiday out gives a last day that is too early, never too late.
+   - `tests-independent.l4` line 287: the new name of the last day in the answer. No expected answer changed.
 
 ## Federal preemption and the status of the chapter on 2026-10-24
 
@@ -285,6 +297,8 @@ By counting on a calendar, before running anything. 1 January 2026 is a Thursday
 - Discovered Friday 22 May 2026: Saturday 6 June, Sunday 7 June, so Monday 8 June; with Monday 8 June listed, Tuesday 9 June.
 - Discovered Saturday 7 March 2026: the 15th day is Sunday 22 March, so Monday 23 March. (The same vintage caveat: Sunday 22 March 2026 is before 2026-03-26.)
 - Discovered Sunday 23 August 2026: 8 days to 31 August, 7 more to Monday 7 September; with 7 September listed, Tuesday 8 September; a listed 4 September changes nothing.
+- Discovered Monday 2 November 2026: Tuesday 17 November, with 11 November listed or not.
+- Discovered Thursday 10 December 2026: Friday 25 December; with 25 December listed, Saturday and Sunday follow, so Monday 28 December.
 - Discovered Sunday 20 December 2026: 11 days to 31 December, 4 more to Monday 4 January 2027.
 - The 24-hour clock: 23.5 and 24 hours in time, 24.5 and 25 late.
 - Penalty: one violation, at most $1,000,000; three, $3,000,000; two, $2,000,000.
@@ -349,8 +363,8 @@ Version 0.2.0, run on 2027-01-02 with main build 124 and the `check.sh` of the `
   tfaia-penalty.l4                                   0        0         0       0       0
   tfaia-reporting.l4                                 0        0         0       0       0
   tfaia-seat.l4                                      0        0         0       0       0
-  tfaia-tests.l4                                     0        0       118       0       0
-  TOTAL                                              0        0       239       1       0
+  tfaia-tests.l4                                     0        0       121       0       0
+  TOTAL                                              0        0       242       1       0
 PASSED
 ```
 
