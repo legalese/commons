@@ -23,3 +23,9 @@ English is the only language of enactment.
 ## Status of this deposit
 
 Deposited 2026-10-24: `registers/source-bundle/ny-s8828-2026-ch-96.txt` and `registers/source-bundle/ny-s6953b-2025-ch-699.txt`, both role `authoritative` (the legislature's own print; the plain-text conversion is unofficial). No consolidated text of General Business Law Article 44-B, and no text of the General Construction Law, was obtained.
+
+## A linked record of the Senate's consolidated text
+
+Added 2027-01-02: `registers/source-bundle/nysenate-gbs-art-44-b.meta.json` records where the New York State Senate shows the consolidated Article 44-B (§§ 1420-1429). The text is linked and not stored, and no words of the sections are quoted; the record repeats only the site's revision line and its note of the effective date. The encoding is not from this record.
+
+The Senate site's terms were not read for it: the terms page answered HTTP 403 on 2027-01-01. Before any words of the sections are quoted from that source, the terms need to be read and recorded here. Whether the record belongs here in this form is decided by Claude 2027-01-02, pending Meng's review.
