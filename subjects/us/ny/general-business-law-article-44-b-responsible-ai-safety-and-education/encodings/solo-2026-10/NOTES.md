@@ -69,7 +69,7 @@ Modules (all import within this folder only):
 - `raise-disclosure.l4` (new in 0.2.0): § 1422(2) (internal-use summaries), § 1422(4), (5), (7) and § 1428(6) (what the office does with what it is sent), § 1422(6) (the exemption as it bears on each thing sent), § 1428(1)-(4) (the disclosure statement, its renewal and contents, the share of the costs).
 - `raise-penalty.l4`: § 1427(1), (2) (Attorney General, $1,000,000 / $3,000,000, large frontier developers only, every failure the subdivision lists, no private action); § 1428(5) (office's $1,000 a day for a missing disclosure statement).
 - `raise-seat.l4`: 31 `@export` questions, 14 from version 0.1.0 and 17 new.
-- `raise-tests.l4`: 232 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 6 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
+- `raise-tests.l4`: 238 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 12 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
 - `tests-independent.l4`: the independent pass over version 0.1.0, changed only in the lines listed in "Answers mended in version 0.3.0".
 - `tests-independent-whole.l4`: the independent pass over the whole article, 114 assertions; its answers, written first, are in `tests-independent-whole-answers-first.md`.
 
@@ -181,7 +181,7 @@ The amounts are the same in every row that reaches: up to $1,000,000 for a first
 | F11 | § 1422(1) describes the office's mechanism, not the developer's report | (a) the four items are what a report gives; (b) only what the mechanism takes | (a) | § 1422(1) |
 | F12 | The deposited page prints "10§26" | read as 10^26 | 10^26 | § 1420(9)(a); the § is the page's byte A7 (see meta.json); not compared with an official print |
 | F13 | Federal route | one input: a designated federal standard exists, the developer has declared, and neither has been revoked | as stated; no designation was known on 2026-10-24 | § 1422(8)-(10) |
-| F14 | Effective date and pre-2027 events | (a) a clock that started before 2027-01-01 is not covered; (b) the duty attaches on 2027-01-01 to earlier events | (a), answered "not covered by this encoding"; for the 24-hour disclosure the clock starts with the discovery of the imminent risk, even if the incident was known before 2027; the date compared is the local date of the start moment. Separately: chapter 699's original § 3 ("ninetieth day after it shall have become a law") would by a plain count (2025-12-19 + 90 days = 2026-03-19, a calendar count, not a General Construction Law computation) have fallen before chapter 96 was signed (2026-03-27). Whether the 2025 article was briefly in force is not decided here; nothing in this encoding depends on it | chapter 96 §§ 3, 5 |
+| F14 | Effective date and pre-2027 events | (a) a clock that started before 2027-01-01 is not covered; (b) the duty attaches on 2027-01-01 to earlier events | (a), answered "not covered by this encoding"; for the 24-hour disclosure the clock starts with the discovery of the imminent risk, even if the incident was known before 2027; 1 January 2027 is the day in New York (F48). Separately: chapter 699's original § 3 ("ninetieth day after it shall have become a law") would by a plain count (2025-12-19 + 90 days = 2026-03-19, a calendar count, not a General Construction Law computation) have fallen before chapter 96 was signed (2026-03-27). Whether the 2025 article was briefly in force is not decided here; nothing in this encoding depends on it | chapter 96 §§ 3, 5 |
 | F15 | "the preceding calendar year" | preceding the incident / the question / the act | not decided; revenue is one input | § 1420(10) |
 | F16 | Is the 24-hour duty limited to the developer's own models? | (a) no, read literally; (b) yes, by analogy with (a) | (a): the disclosure is owed for an incident with anybody's frontier model. The 72-hour report is not, because paragraph (a) has the words that (b) lacks | § 1422(3)(b) "a critical safety incident"; (3)(a) "pertaining to one or more of its frontier models" |
 | F17 | 24-hour recipient | the text names a class, not an agency | none named; "as required by law" computes nothing | § 1422(3)(b) |
@@ -223,6 +223,7 @@ The last column says whether the reading taken favours the developer and, where 
 | F45 | Before the department has assessed a share, is "the required share" paid? | (a) nothing is required yet, so the ban does not bite for want of payment; (b) the developer has not paid it, so it may not go on | (a) | for (a), § 1428(4) "shall be assessed in pro rata shares by the department"; for (b), § 1428(1) "without having a current disclosure statement filed with the office and paying the required share" | **yes** |
 | F46 | Are copies of federal incident reports a document "required to be ... transmitted"? | (a) yes, or failing to send them is a failure to report an incident as § 1422 requires; (b) no, § 1422(9)(b)(iii) says "send" | (a) | § 1422(9)(b)(iii), § 1427(1) | no |
 | F47 | Is a smaller developer's false statement about its own framework within § 1421(4)(a)(i)? | (a) yes, where it is also a statement about "its management of catastrophic risk": § 1420(7) defines the framework as "protocols to manage, assess, and mitigate catastrophic risks"; (b) no: (a)(ii) deals with statements about the framework and binds only a large developer, and would add nothing if (a)(i) covered them | the developer says whether the statement is about managing that risk, and the question says that one about the framework can be. If it says no, the answer is "no violation" | § 1420(7); § 1421(4)(a)(i), (ii) | (b) would |
+| F48 | Whose 1 January 2027 is it? | (a) New York's; (b) the day where the developer is; (c) the day by UTC | (a), a reading the article does not state. Midnight is taken at UTC-5, New York's standard time | chapter 96 § 3 "January 1, 2027", with no place | west of New York no, east of it yes; (b) would in the west |
 
 Readings taken in version 0.1.0 that favour the developer, with the words for the other reading:
 
@@ -236,6 +237,7 @@ Which way the answers mended in version 0.3.0 move what a developer owes:
 
 - (1) narrows it: no 72-hour report for an incident with somebody else's frontier model. The words for the other reading are that § 1422(3)(a) begins "Subject to paragraph (b) of this subdivision", which ties the two duties together.
 - (2) narrows it: no disclosure for an imminent risk discovered before 2027. The words for the other reading are "If a frontier developer discovers", with no date in the paragraph, and the risk may still be imminent when the article takes effect.
+- (3) widens it for a developer west of New York, whose clock counts from as early as 21:00 on 31 December in California, and narrows it for one east of New York, where the first hours of 1 January are still 31 December in New York (until 05:00 in London). The words for the other reading are that the article names no place.
 
 Source lines for the three readings above that favour the developer in whole or in part (F38, F39, F45):
 
@@ -470,18 +472,20 @@ Under each one is the list of earlier test lines that had to change, with the re
    - `tests-independent.l4` line 108 (the shared call of the 24-hour question): the same two arguments added. No expected answer changed.
    - `tests-independent-whole.l4` line 83 (the same): the same two arguments added. No expected answer changed.
 
+3. **1 January 2027 is the day in New York.**
+   The 72-hour question compared the local date the developer gave with 1 January 2027, so a determination at 22:30 on 31 December 2026 in California was answered "not covered", although it was 01:30 on 1 January in New York.
+   It now compares the moment itself with midnight in New York at the start of that day.
+   This is a reading the article does not state: chapter 96 § 3 says "January 1, 2027" and names no place and no clock (F48).
+   New York is on standard time, UTC-5, on 31 December and 1 January; its daylight time runs from March to November, so no daylight-saving change touches this midnight.
+   The questions that ask for a date alone now ask for the date in New York, where 1 January 2027 decides the answer.
+   - No earlier test line changed: every earlier test near that midnight gives New York's own offset.
+
 ## Doubtful answers awaiting a person's ruling
 
 Each was given by version 0.1.0 and is unchanged.
 Changing an answer needs a person's ruling; each question's description now warns of the doubt.
 
-1. **Midnight is taken where the developer is.**
-   The 72-hour question compares the local date of the start with 1 January 2027.
-   A determination at 22:30 on 31 December 2026 in California is 01:30 on "January 1, 2027" in New York, and is answered "not covered by this encoding".
-   It is a New York statute, and every other comparison of moments here uses the UTC scale.
-   The answer favours a developer west of New York, in a window of a few hours, once.
-   Mend proposed: compare the start, on the UTC scale, with midnight on 1 January 2027 at New York's offset of -5.
-2. **A model in training is flatly "not one of my frontier models" (F3).**
+1. **A model in training is flatly "not one of my frontier models" (F3).**
    With 9 x 10^25 operations used and 2 x 10^26 intended, `am I a frontier developer` says yes, and a loss of control that kills somebody is answered "no duty, because the model is not one of my frontier models".
    § 1420(9)(a) says "was trained using"; § 1420(8) says "has trained, or initiated the training of, a frontier model".
    Mend proposed: where the operations intended pass 10^26, have `is this a critical safety incident`, `which kinds of critical safety incident is this`, the 72-hour question and the 24-hour question say that the answer depends on which reading is right.
@@ -566,6 +570,7 @@ In 2027 daylight time starts on Sunday 14 March and ends on Sunday 7 November (1
 - Two triggers: belief 2027-05-08 15:00 EDT, determination 2027-05-10 09:00 EDT; the earlier governs, so the last moment is 2027-05-11 15:00 EDT; 15:01 is late.
 - 24 hours: 2027-06-01 08:00 EDT to 2027-06-02 08:00 EDT inclusive; 08:01 late. Across spring forward: 2027-03-13 22:00 EST = 2027-03-14 03:00 UTC; + 24 h = 2027-03-15 03:00 UTC = 2027-03-14 23:00 EDT; 23:01 EDT late.
 - Effective date: a start at 2026-12-31 23:59 EST is not covered; a start at 2027-01-01 00:00 EST gives 2027-01-04 00:00 EST.
+- The same midnight elsewhere: 2027-01-01 00:00 at UTC-5 is 05:00 UTC, which is 2026-12-31 21:00 at UTC-8 and 2027-01-01 05:00 in London. So 20:59 at UTC-8 and 04:59 UTC are not covered, and 22:30 at UTC-8 gives 2027-01-03 22:30 at UTC-8.
 
 Dates in days, months and years (calendar counts, version 0.2.0):
 
@@ -625,7 +630,7 @@ These are decided, or deliberately left open, inside the encoding, but no export
 - two failures the penalty question does not offer: a redaction that is not described (§ 1421(5)(b)), which goes to whether the document was compliant, and false information in a disclosure statement, which § 1428(5) names;
 - that a question which is not about one model asks only for the largest training run and the revenue, and trusts that the developer counted the right models;
 - the office's annual report beyond what of the developer's goes into it (§ 1422(7), F26);
-- a clock starting within an hour of midnight on 2027-01-01: the effective-date test compares the local date of the start moment, in the offset the developer gives, so a start at 2026-12-31 23:30 EST and one at 2027-01-01 00:30 EST fall on opposite sides; no test pins a start given in a non-New-York offset.
+- midnight in New York at the start of 2027-01-01, which is a constant (F48); a question that asks for a date alone trusts that the date given is the date in New York.
 
 ## What `check.sh` prints
 
@@ -640,17 +645,17 @@ These are decided, or deliberately left open, inside the encoding, but no export
   raise-publication.l4                               0        0         0       0       0
   raise-reporting.l4                                 0        0         0       0       0
   raise-seat.l4                                      0        0         0       0       0
-  raise-tests.l4                                     0        0       232       0       0
+  raise-tests.l4                                     0        0       238       0       0
   tests-independent-whole.l4                         0        0       108       6       0
   tests-independent.l4                               0        0       102       2       0
-  TOTAL                                              0        0       442       8       0
+  TOTAL                                              0        0       448       8       0
   note  0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls
 PASSED
 ```
 
 Exit status 0: the two failures in `tests-independent.l4` and the six in `tests-independent-whole.l4` are the expected red that `encoding.json` declares.
 
-`python3 -I srcrefs.py check --strict ../../registers/source-bundle/ny-s8828-2026-ch-96.txt raise-*.l4`: 381 `src:` lines, 32 runs, 95 locators, 0 problems.
+`python3 -I srcrefs.py check --strict ../../registers/source-bundle/ny-s8828-2026-ch-96.txt raise-*.l4`: 381 `src:` lines, 32 runs, 97 locators, 0 problems.
 
 Negative controls for version 0.2.0: twelve single changes, each in a scratch copy, and the number of assertions in `raise-tests.l4` that then fail.
 
