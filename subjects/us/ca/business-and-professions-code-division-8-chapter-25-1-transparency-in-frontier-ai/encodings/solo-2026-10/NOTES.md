@@ -9,6 +9,8 @@ Gates HG1 and HG2 have not been sought.
 
 - **Method.** Solo workflow of the `encoding-a-subject` skill: one session, a pinned brief, a coverage table, nouns first, tests written by hand from the source and a calendar, `check.sh` against a main build, `srcrefs.py check --strict` over every quotation.
   An independent test pass has been run (see "Independent test pass" below): 122 assertions, 121 satisfied, 1 failed as an expected red (F14), 0 refused.
+- **Method, version 0.2.0.** A model changed answers that looked doubtful against the chapter, one at a time, each with tests written from the text (see "Answers mended in version 0.2.0").
+  Nobody else has tested the changed answers.
 - **Sources**, all from the California Legislature's Office of Legislative Counsel, read from its official bulk export `pubinfo_2025.zip` on 2026-10-24 (details in `../../SOURCE-LICENSE.md` and each `.meta.json`):
   - `ca-bpc-div8-ch25-1-tfaia-2026-10.txt`: Bus. & Prof. Code §§ 22757.10 to 22757.16, every row of the code table whose chapter is 25.1. Role: authoritative (the Legislative Counsel's own codified text; the plain-text conversion is ours and unofficial).
   - `ca-sb53-stats-2025-ch-138-chaptered.txt`: SB 53 as chaptered, Stats. 2025, ch. 138, for the act's uncodified SEC. 5 and as a cross-check. Role: authoritative, as above.
@@ -21,7 +23,7 @@ Gates HG1 and HG2 have not been sought.
   The code table (last updated 2026-10-03) has no other row for Chapter 25.1, so it records no amendment, repeal or second version (verified in this session).
   Stats. 2026, ch. 861 (SB 1000) amended § 22757.1, which is in Chapter 25, not 25.1 (verified in the same table); it does not touch this chapter.
   Whether any statute chaptered after 2026-10-03 amends Chapter 25.1 was not checked.
-- **Target compiler: `main`.** Written and run with `1.6.99 (main, 6cc2c91, 2026-10-21)`; `check.sh` compared it with the newest main build its `fetch-main-l4.sh` found, the same build 99.
+- **Target compiler: `main`.** Version 0.2.0 was checked with `1.7.124 (main, 78e7e3b, 2026-12-27)`, the build this repository pins. Version 0.1.0 was written and run with `1.6.99 (main, 6cc2c91, 2026-10-21)`; `check.sh` compared it with the newest main build its `fetch-main-l4.sh` found, the same build 99.
 - **Licence of the sources: public domain** (Gov. Code § 10248.5, read 2026-10-24 in the same export). See `SOURCE-LICENSE.md`.
 
 ## Source gate (2026-10-24, about 09:32 to 09:42 SGT)
@@ -55,7 +57,7 @@ Modules, in reading order:
 | `tfaia-reporting.l4` | § 22757.13 with SB 53 SEC. 5(d), (e) and Code Civ. Proc. §§ 12, 12a |
 | `tfaia-penalty.l4` | § 22757.15 for a failure to report |
 | `tfaia-seat.l4` | the baseline: eleven `@export` questions from the developer's seat, every input with an `@desc` |
-| `tfaia-tests.l4` | 94 assertions by the encoder, expected values by hand |
+| `tfaia-tests.l4` | 98 assertions by the encoder, expected values by hand (94 from version 0.1.0, 4 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
 | `tests-independent.l4` | 122 assertions by an independent author, who decided its answers before opening the encoding; one is an expected red |
 
 Beside them, `tests-independent-answers-first.md` is that author's record of its answers, written from the sources first.
@@ -91,7 +93,7 @@ Each was checked against the deposited text in this session; the text wins.
 | civil penalty for failing to report | a **large** frontier developer only (F1) | recovered only by the Attorney General in a civil action | up to $1,000,000 per violation, "dependent upon the severity"; **no minimum stated**; how violations are counted **not stated** (F13) | | § 22757.15 |
 | civil penalty for a failed 24-hour disclosure | a large frontier developer, **on one reading** (F14) | as above | as above | | § 22757.15 |
 | a frontier developer that is not large and fails to report | | | **no penalty stated in the chapter** | | § 22757.15 (absence) |
-| incidents discovered before 1 January 2026 | | | **not covered**: the chapter has no transitional provision (F15) | | history notes |
+| incidents discovered before 1 January 2026 | | | 15-day report: **not covered**, because the chapter has no transitional provision (F15). 24-hour disclosure: owed if the imminent risk is discovered on or after that day | | history notes; § 22757.13(c)(2) |
 
 Not encoded, for contrast: a large frontier developer's summaries of internal-use catastrophic-risk assessments go to the Office "every three months or pursuant to another reasonable schedule" it specifies (§ 22757.12(d)); a modified frontier AI framework is published "within 30 days" (§ 22757.12(b)(2)).
 
@@ -108,12 +110,12 @@ Not encoded, for contrast: a large frontier developer's summaries of internal-us
 | F7 | § 22757.11(e); § 22757.13(c)(1), (a)(4) | Is an incident with a model not yet deployed reportable? | "Deploy" is defined, but the duty is for any incident "pertaining to one or more of its frontier models", and a report states "Whether the incident was associated with internal use of a frontier model". | Reportable: deployment is not an element. "pertaining to ... its frontier models" is read as a frontier model the developer trained or began to train. |
 | F8 | § 22757.13(c)(4); § 22757.11(d) | (c)(4) speaks of "critical safety incidents pertaining to foundation models that are not frontier models", but every kind in (d) names "a frontier model". | R-A: (c)(4) means events that would be critical safety incidents if the model were a frontier model; R-B: (c)(4) has no field of application. | R-A, as an encouragement only: the answer is "not required but encouraged". Open question 4. |
 | F9 | § 22757.13(c)(1); Code Civ. Proc. §§ 12, 12a | How are the 15 days counted? | The chapter states no rule. Code Civ. Proc. § 12 (and Civ. Code § 10, Gov. Code § 6800): exclude the first day, include the last. § 12a(a): a last day that is a holiday moves to the next day that is not; "holiday" includes every Saturday; § 12a(b): it applies to "all other provisions of law ... whether expressed in this or any other code". | Both applied: last day = day of discovery + 15, moved past Saturdays (§ 12a(a)), past Sundays (§ 135, which makes a holiday of every day Gov. Code § 6700 designates, and § 6700(a)(1) "Every Sunday"), and past any other § 135 / § 12b holiday the developer lists. Only Saturdays and Sundays are computed. The fixed-date and nth-weekday holidays of § 6700 and § 135 (1 January, Thanksgiving and the day after, and the rest) are NOT computed, so a last day that falls on one of them is wrong unless the developer lists it; with an empty list the answer is the EARLIEST possible last day, assuming no holiday but Saturdays and Sundays. Vintage: the deposited § 6700 took effect 2026-03-26 (Stats. 2026, ch. 7); for a last day before that date the Sunday rule rests on that later text, because the earlier text was not read. The answer gives both the 15th day and the extended last day. Whether § 12a reaches a duty to report to an agency, as distinct from a court filing, is open question 5. |
-| F10 | § 22757.13(c)(1), (2) | What is "discovering", and whose? When do the 24 hours start? | Undefined: the developer as an organization, an employee, an automated monitor? (2) begins "If a frontier developer discovers that a critical safety incident poses an imminent risk". | The developer states the date it discovered the incident (15 days) and the hours since it discovered the imminent risk (24 hours). The encoding does not decide whose knowledge counts. Open question 2. |
+| F10 | § 22757.13(c)(1), (2) | What is "discovering", and whose? When do the 24 hours start? | Undefined: the developer as an organization, an employee, an automated monitor? (2) begins "If a frontier developer discovers that a critical safety incident poses an imminent risk". | The developer states the date it discovered the incident (15 days), and the date it discovered the imminent risk and the hours since (24 hours). The encoding does not decide whose knowledge counts. Open question 2. |
 | F11 | SB 53 SEC. 5(d), (e) | Is the chapter preempted, enjoined, or displaced by a federal contract? | A legal conclusion, and a moving one (see "Federal preemption" below). | Two inputs, "in force and not preempted as applied to me" (the `@desc` says answer yes unless displaced) and "a federal-government contract strictly conflicts". `main` has no defaults, so the presumed value is in the `@desc`. |
 | F12 | § 22757.13(c)(2) | Is the 24-hour duty limited to incidents with the developer's own frontier models? | (1) says "pertaining to one or more of its frontier models"; (2) says only "a critical safety incident". | Literal: not limited. A frontier developer that discovers an imminent-risk critical safety incident with another developer's frontier model must disclose it. Contestable; open question 6. |
 | F13 | § 22757.15(a) | What counts as one violation? | Per incident, per day late, per report? | Not stated. The developer gives a count; the answer is the count times $1,000,000 as the most, and $1,000,000 per violation. |
 | F14 | § 22757.15(a); § 22757.13(c)(2), (i)(2)(B) | Does "fails to report an incident as required by Section 22757.13" reach a failed 24-hour "disclose"? Does it reach a failure to meet the designated federal standard, which (i)(2)(B) calls "a violation of this chapter"? | Yes (it is a failure to tell an authority about an incident as § 22757.13 requires); or no ("report" in (c)(1) and (c)(3) is to the Office, (c)(2) says "disclose"). | For the 24-hour disclosure the answer says the penalty applies only if § 22757.15 reaches it. The federal-standard failure is not encoded as a penalty case. Open question 7. |
-| F15 | history notes; no transitional provision | An incident discovered before 1 January 2026? | The chapter took effect that day and says nothing about earlier discoveries. | "not covered", never a guessed date. Tested on 31 December 2025 and 1 January 2026. |
+| F15 | history notes; no transitional provision | A discovery before 1 January 2026? | The chapter took effect that day and says nothing about earlier discoveries. | For the 15-day report, an incident discovered before that day is "not covered", never a guessed date. For the 24-hour disclosure the day that counts is the day the imminent risk was discovered, even if the incident was known before (from version 0.2.0); a discovery of that risk before 1 January 2026 is read as starting no clock. Tested on 31 December 2025 and 1 January 2026. |
 | F16 | § 22757.13(c)(2) | Is a disclosure at exactly 24 hours "within 24 hours"? | Yes; or only before the 24th hour ends. | Yes. Tested at 23.5, 24, 24.5 and 25 hours. |
 | F17 | § 22757.11(i)(2) (src:41) | Does a developer that fine-tunes another's foundation model count the base model's original training run toward the 10^26 threshold? | R-A: yes, (i)(2) includes "the original training run" with later modifications, so the fine-tuned model is a frontier model and the fine-tuner, which "has trained" it, may be a frontier developer; R-B: no, "the developer applies" limits the count to one developer's own runs. | Not decided by the encoding: the compute inputs are single numbers and their `@desc` asks for the original run plus later modifications, leaving the fine-tuner to choose. Raised by the independent author. Open question 10. |
 | F18 | § 22757.11(j) (src:42) | "in the preceding calendar year": preceding what? | R-A: the year before the act or omission (the discovery, or the last day to report); R-B: the year before the question is asked. | Not decided: revenue is one number the developer gives, and the `@desc` says only "the preceding calendar year". The readings differ only for a question asked in a later year than the discovery. Raised by the independent author. |
@@ -146,6 +148,25 @@ The lines F17 to F20 rest on, quoted the same way:
 -- src:100 | (g) (1) Beginning January 1, 2027, and annually thereafter, the Office of Emergency Services shall produce a report with anonymized and aggregated information about critical safety incidents that have been reviewed by the Office of Emergency Services since the preceding report.
 -- src:102 | (3) The Office of Emergency Services shall transmit a report pursuant to this subdivision to the Legislature, pursuant to Section 9795, and to the Governor.
 ```
+
+## Answers mended in version 0.2.0
+
+These answers, given by version 0.1.0, looked doubtful against the chapter, and version 0.2.0 changes them.
+Each choice below is decided by Claude 2027-01-02, pending Meng's review.
+Under each one is the list of earlier test lines that had to change, with the reason; no other earlier line changed.
+
+1. **The 24 hours count from the discovery of the imminent risk, and so does the chapter's first day.**
+   § 22757.13(c)(2) is set off when a developer "discovers that a critical safety incident poses an imminent risk of death or serious physical injury", which is the discovery of the risk and not of the incident.
+   `must I disclose this incident within 24 hours` asked for the day the incident was discovered and compared that day with 1 January 2026, so it said "not covered" for an incident discovered in December 2025 whose imminent risk was discovered in January 2026.
+   It now asks for the day the imminent risk was discovered, and says that the disclosure is owed in that case.
+   Where the risk itself was discovered before 1 January 2026 it answers "no 24-hour clock, because I discovered the imminent risk before the chapter took effect on 1 January 2026", as F15 reads the 15-day report.
+   Where no such risk has been discovered, the day is not read.
+   The 24-hour question no longer asks for the day the incident was discovered, because nothing in its answer turns on it.
+   The 15-day report is unchanged: its clock starts with the discovery of the incident.
+   - `tfaia-tests.l4`, the seven assertions on `my duty to disclose within 24 hours under (c)(2)`: one argument added, the day the risk was discovered, because the rule takes one more input. The expected answer of the one for 31 December 2025 has the new words; it is still that no disclosure is owed.
+   - `tfaia-tests.l4`, the call of `must I disclose this incident within 24 hours`: the day moved after the imminent risk, because the question asks for it there. Its expected answer did not change.
+   - `tests-independent.l4` line 308 (the shared call of the 24-hour question): the same move. Line 519: one argument added. No expected answer changed.
+   - `tests-independent.l4` line 580: the expected answer has the new words, for the day 31 December 2025; it is still that no disclosure is owed.
 
 ## Federal preemption and the status of the chapter on 2026-10-24
 
@@ -262,7 +283,7 @@ The inputs were changed to 0; the expectation was not changed.
 A separate model session, which had not seen this encoding being built, read the deposited sources whole (the chapter, the chaptered bill, the time-computation sections, their `.meta.json` and `SOURCE-LICENSE.md`) and wrote its answers to the seat's questions in `tests-independent-answers-first.md` before opening the encoding.
 One exception, which that file records: while finding `check.sh`'s settings it saw `encoding.json`'s fork list before it read this NOTES.md.
 It then read the modules for names and types, wrote `tests-independent.l4` (122 assertions), ran it, and only then read NOTES.md and `tfaia-tests.l4`; it says nothing in its answers was changed after the encoding was opened.
-This encoding did not edit `tests-independent.l4`.
+Version 0.1.0 of this encoding did not edit `tests-independent.l4`; version 0.2.0 edited only the lines listed in "Answers mended in version 0.2.0".
 The author is a model agent, not a person qualified in California law, so agreement between the two shows consistency between two readings of the same text, not faithfulness to the law.
 
 **Result.**
@@ -278,7 +299,7 @@ After the revision: 122 assertions, **121 satisfied, 1 failed (line 564, the exp
 **Negative control (the author's).**
 In a scratch copy of the encoding, changing `the days to report` from 15 to 14 and the frontier-model test from "greater than 10^26" to "at least" made 40 of its assertions fail.
 
-**Agreements, each tested on both sides by the author:** every threshold strict; intended compute counts for frontier-developer status but a model is a frontier model only once over the line (F3); kinds (1) and (3) need death or bodily injury and kind (4) needs none; the materialization reading (F5); 15 days with the first day excluded and a Saturday last day extended (F9); every frontier developer reports and only a large one is penalised (F1); up to $1,000,000 per violation, Attorney General only; (c)(4) encouraged only (F8); the two duties cumulative (F4); exactly 24 hours in time (F16); discoveries before 2026-01-01 not covered (F15); deemed compliance and SEC. 5(d), (e); the four report items; the Public Records Act exemption; the amended report as a permission.
+**Agreements, each tested on both sides by the author:** every threshold strict; intended compute counts for frontier-developer status but a model is a frontier model only once over the line (F3); kinds (1) and (3) need death or bodily injury and kind (4) needs none; the materialization reading (F5); 15 days with the first day excluded and a Saturday last day extended (F9); every frontier developer reports and only a large one is penalised (F1); up to $1,000,000 per violation, Attorney General only; (c)(4) encouraged only (F8); the two duties cumulative (F4); exactly 24 hours in time (F16); incidents discovered before 2026-01-01 not covered (F15; for the 24-hour disclosure version 0.2.0 reads the day of the second discovery); deemed compliance and SEC. 5(d), (e); the four report items; the Public Records Act exemption; the amended report as a permission.
 
 **Readings only this encoding asserts:** F12 (the 24-hour duty reaches another developer's frontier model); the author took no position and did not test it.
 
@@ -299,7 +320,26 @@ The independent author found these points the exported questions cannot show, be
 
 ## What `check.sh` prints
 
-Run on 2026-10-24 with `L4=~/.cache/l4-main/99/l4 ./check.sh`, `JL4_LIBRARY_PATH` unset:
+Version 0.2.0, run on 2027-01-02 with main build 124 and the `check.sh` of the `encoding-a-subject` skill:
+
+```
+  92 quote lines
+  l4 1.7.124 (main, 78e7e3b, 2026-12-27)
+                                                errors warnings satisfied  failed refused
+  tests-independent.l4                               0        0       121       1       0
+  tfaia-definitions.l4                               0        0         0       0       0
+  tfaia-domain.l4                                    0        0         0       0       0
+  tfaia-penalty.l4                                   0        0         0       0       0
+  tfaia-reporting.l4                                 0        0         0       0       0
+  tfaia-seat.l4                                      0        0         0       0       0
+  tfaia-tests.l4                                     0        0        98       0       0
+  TOTAL                                              0        0       219       1       0
+PASSED
+```
+
+The one failure is line 564 of `tests-independent.l4`, the expected red (F14).
+
+Version 0.1.0, run on 2026-10-24 with `L4=~/.cache/l4-main/99/l4 ./check.sh`, `JL4_LIBRARY_PATH` unset:
 
 ```
 target: main. Each module is run with your l4 and with the main build below; the main columns must match.
