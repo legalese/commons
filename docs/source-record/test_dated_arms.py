@@ -78,7 +78,7 @@ def results(records, **extra):
     """The result for each arm; `extra` gives the text of the modules in place of the two above."""
     with tempfile.TemporaryDirectory() as d:
         data = D.run(tree(d, records, {name + '.l4': text for name, text in extra.items()}))
-    return {(os.path.basename(a.path), a.op, a.day): (state, words) for a, state, words in data['rows']}, data
+    return {(os.path.basename(a.path), a.op, a.day): (state, words) for a, state, words, _ in data['rows']}, data
 
 
 class Arms(unittest.TestCase):
@@ -195,6 +195,17 @@ class Arms(unittest.TestCase):
                          [('2026-01-01', 'commencement'), ('2026-07-01', 'commencement of s 2(6)')])
         self.assertEqual(D.record_days({'covers': {'from': '2025-04-01', 'to': '2025-04-01'}}), [])
         self.assertEqual(len(D.record_days({'covers': {'from': '2025-04-01', 'to': None}})), 1)
+
+    def test_the_report_says_what_is_lacking(self):
+        code = '`x` MEANS `RULES EFFECTIVE DATE` AT LEAST `start`\n`y` MEANS `RULES EFFECTIVE DATE` AT LEAST `end`\n' \
+               '`z` MEANS `RULES EFFECTIVE DATE` BELOW `end`\n'
+        text = D.render(self.arms(code)[1])
+        self.assertIn('3 arms are not tied', text)
+        self.assertIn(f'| 3 | {D.LACKS["record"]} | subjects/zz/act: 2022-12-31 (2), 2020-01-01 (1) |', text)
+        text = D.render(self.arms(code, {'act2020': {'effective_date': '2020-01-01'}})[1])
+        self.assertIn(f'| 2 | {D.LACKS["day"]} |', text)
+        self.assertIn('Of the 2 arms whose subject has a record that does not give the day, 0 are in a subject where no record gives '
+                      'any commencement day, 2 in one where no record gives any edition day, and 2 in one', text)
 
 
 if __name__ == '__main__':
