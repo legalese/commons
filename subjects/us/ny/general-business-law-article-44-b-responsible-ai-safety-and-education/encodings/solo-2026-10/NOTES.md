@@ -69,7 +69,7 @@ Modules (all import within this folder only):
 - `raise-disclosure.l4` (new in 0.2.0): § 1422(2) (internal-use summaries), § 1422(4), (5), (7) and § 1428(6) (what the office does with what it is sent), § 1422(6) (the exemption as it bears on each thing sent), § 1428(1)-(4) (the disclosure statement, its renewal and contents, the share of the costs).
 - `raise-penalty.l4`: § 1427(1), (2) (Attorney General, $1,000,000 / $3,000,000, large frontier developers only, every failure the subdivision lists, no private action); § 1428(5) (office's $1,000 a day for a missing disclosure statement).
 - `raise-seat.l4`: 31 `@export` questions, 14 from version 0.1.0 and 17 new.
-- `raise-tests.l4`: 226 assertions, expected values by hand (70 from version 0.1.0, unchanged, and 156 new).
+- `raise-tests.l4`: 227 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 1 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
 - `tests-independent.l4`: the independent pass over version 0.1.0, unchanged.
 - `tests-independent-whole.l4`: the independent pass over the whole article, 114 assertions; its answers, written first, are in `tests-independent-whole-answers-first.md`.
 
@@ -171,7 +171,7 @@ The amounts are the same in every row that reaches: up to $1,000,000 for a first
 | F1 | Does the penalty reach a frontier developer that is not large? | (a) yes, through "fails to report"; (b) no | (b) | § 1427(1): "where a large frontier developer ... fails to report an incident as required by section fourteen hundred twenty-two" |
 | F2 | Are the thresholds strict? | strict / inclusive | strict: > 10^26 operations, > $500,000,000, > 50 people, > $1,000,000,000 | "greater than", "in excess of", "more than" |
 | F3 | Is a model still in training a frontier model before it passes 10^26 operations? | (a) no: a frontier model "was trained using" more than 10^26, in the past; (b) yes, once its training has begun and more than 10^26 is intended: a frontier developer is one who has "initiated the training of, a frontier model", which can be so only if a model in training already is one | (a) for the model, and (b)'s test for the developer, read as if § 1420(8) said "foundation model". (b) is at least as good; (a) favours the developer, which then reports nothing that happens with a model in training. See "Doubtful answers" | § 1420(9)(a) "was trained using a quantity of computing power greater than"; § 1420(8) "has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use"; also § 1425 "developed", § 1428(1) "develop" |
-| F4 | "Subject to paragraph (b)" | (a) both duties owed; (b) the 24-hour disclosure displaces the 72-hour report | (a) | § 1422(3)(a), (b) |
+| F4 | "Subject to paragraph (b)" | (a) both duties owed; (b) the 24-hour disclosure displaces the 72-hour report | (a), where the model is one of the developer's own; for another's model only the disclosure is owed (F16) | § 1422(3)(a), (b) |
 | F5 | When has a catastrophic risk "materialized"? | the described event at its stated size has happened and no exclusion applies | as stated | § 1420(3), (4)(b) |
 | F6 | Overlapping kinds | list every kind that fits | as stated | § 1420(4) |
 | F7 | Is deployment an element of the reporting duty? | no | no | § 1422(3)(a) "pertaining to one or more of its frontier models" |
@@ -183,7 +183,7 @@ The amounts are the same in every row that reaches: up to $1,000,000 for a first
 | F13 | Federal route | one input: a designated federal standard exists, the developer has declared, and neither has been revoked | as stated; no designation was known on 2026-10-24 | § 1422(8)-(10) |
 | F14 | Effective date and pre-2027 events | (a) a clock that started before 2027-01-01 is not covered; (b) the duty attaches on 2027-01-01 to earlier events | (a), answered "not covered by this encoding"; the date compared is the local date of the start moment. Separately: chapter 699's original § 3 ("ninetieth day after it shall have become a law") would by a plain count (2025-12-19 + 90 days = 2026-03-19, a calendar count, not a General Construction Law computation) have fallen before chapter 96 was signed (2026-03-27). Whether the 2025 article was briefly in force is not decided here; nothing in this encoding depends on it | chapter 96 §§ 3, 5 |
 | F15 | "the preceding calendar year" | preceding the incident / the question / the act | not decided; revenue is one input | § 1420(10) |
-| F16 | Is the 24-hour duty limited to the developer's own models? | (a) no, read literally; (b) yes, by analogy with (a) | (a) | § 1422(3)(b) "a critical safety incident" |
+| F16 | Is the 24-hour duty limited to the developer's own models? | (a) no, read literally; (b) yes, by analogy with (a) | (a): the disclosure is owed for an incident with anybody's frontier model. The 72-hour report is not, because paragraph (a) has the words that (b) lacks | § 1422(3)(b) "a critical safety incident"; (3)(a) "pertaining to one or more of its frontier models" |
 | F17 | 24-hour recipient | the text names a class, not an agency | none named; "as required by law" computes nothing | § 1422(3)(b) |
 | F18 | Does § 1427 reach a missed 24-hour disclosure? | "fails to report an incident as required by section 1422"; (3)(b) says "disclose" | not decided; the answer says "only if" | § 1427(1), § 1422(3)(b) |
 | F19 | Counting violations; "first" vs "subsequent" | not stated | the developer says whether this is its first violation | § 1427(1) |
@@ -231,6 +231,10 @@ Readings taken in version 0.1.0 that favour the developer, with the words for th
 - F5 (kind (b) needs harm at the full size of a catastrophic risk): § 1420(4)(b) says "harm resulting from the materialization of a catastrophic risk" and gives no size for the harm.
 - F10 (exactly 72 or 24 hours is in time): "within seventy-two hours" does not say whether the last moment is included.
 - F14 (a clock that started before 2027-01-01 is not covered): § 1422(3)(a) says "any critical safety incident". The questions added in version 0.2.0 follow it: a deployment, a statement or a modification before that day is answered "the article takes effect on 1 January 2027, after the day in question".
+
+Which way the answers mended in version 0.3.0 move what a developer owes:
+
+- (1) narrows it: no 72-hour report for an incident with somebody else's frontier model. The words for the other reading are that § 1422(3)(a) begins "Subject to paragraph (b) of this subdivision", which ties the two duties together.
 
 Source lines for the three readings above that favour the developer in whole or in part (F38, F39, F45):
 
@@ -439,26 +443,36 @@ The words of 1, 3, 4, 6, 8, 11 and 15, quoted mechanically:
 -- src:447 | 4 in part in New York state without a current disclosure filed with the
 ```
 
+## Answers mended in version 0.3.0
+
+These answers, given by version 0.1.0, looked wrong against the article, and version 0.3.0 changes them.
+Each choice below is decided by Claude 2027-01-02, pending Meng's review.
+Under each one is the list of earlier test lines that had to change, with the reason; no other earlier line changed.
+
+1. **The 24-hour answer asks for the 72-hour report only for the developer's own models.**
+   `must I disclose this incident within 24 hours` used to end "and report it to the office within 72 hours as well" for every frontier developer.
+   The two paragraphs of § 1422(3) are not about the same incidents.
+   Paragraph (a), the report to the office, is for an incident "pertaining to one or more of its frontier models".
+   Paragraph (b), the disclosure, says "a critical safety incident" with no such words, and is read as written: a frontier developer that discovers the imminent risk owes the disclosure for an incident with anybody's frontier model (F16).
+   So for a model that is not the developer's own, the answer now names the disclosure alone.
+   For its own models the answer is unchanged.
+   - `raise-tests.l4`, the assertion on `someone else's frontier model` under "Section 1422(3)(b): 24 hours": the expected answer lost "and report it to the office within 72 hours as well", because that is the answer mended.
+
 ## Doubtful answers awaiting a person's ruling
 
 Each was given by version 0.1.0 and is unchanged.
 Changing an answer needs a person's ruling; each question's description now warns of the doubt.
 
-1. **The 24-hour answer orders a report the article does not ask for.**
-   `must I disclose this incident within 24 hours` ends "and report it to the office within 72 hours as well" for every frontier developer.
-   § 1422(3)(a) asks for a report of an incident "pertaining to one or more of its frontier models", so for a model the developer did not train there is none, and `must I report this incident to the office, and by when` rightly answers "no duty, because the model is not one of my frontier models".
-   The two answers contradict each other on the same facts.
-   Mend proposed: end the 24-hour answer at the authority, and leave the 72-hour report to its own question.
-2. **The 24-hour question has no date.**
+1. **The 24-hour question has no date.**
    Chapter 96 §§ 3 and 5 put the article in force on "January 1, 2027"; the question does not ask when the risk was discovered, so it says the duty is owed for a discovery in 2026 too.
    Mend proposed: ask for the day of the discovery, as the 72-hour question does; that changes the question's inputs.
-3. **Midnight is taken where the developer is.**
+2. **Midnight is taken where the developer is.**
    The 72-hour question compares the local date of the start with 1 January 2027.
    A determination at 22:30 on 31 December 2026 in California is 01:30 on "January 1, 2027" in New York, and is answered "not covered by this encoding".
    It is a New York statute, and every other comparison of moments here uses the UTC scale.
    The answer favours a developer west of New York, in a window of a few hours, once.
    Mend proposed: compare the start, on the UTC scale, with midnight on 1 January 2027 at New York's offset of -5.
-4. **A model in training is flatly "not one of my frontier models" (F3).**
+3. **A model in training is flatly "not one of my frontier models" (F3).**
    With 9 x 10^25 operations used and 2 x 10^26 intended, `am I a frontier developer` says yes, and a loss of control that kills somebody is answered "no duty, because the model is not one of my frontier models".
    § 1420(9)(a) says "was trained using"; § 1420(8) says "has trained, or initiated the training of, a frontier model".
    Mend proposed: where the operations intended pass 10^26, have `is this a critical safety incident`, `which kinds of critical safety incident is this`, the 72-hour question and the 24-hour question say that the answer depends on which reading is right.
@@ -617,10 +631,10 @@ These are decided, or deliberately left open, inside the encoding, but no export
   raise-publication.l4                               0        0         0       0       0
   raise-reporting.l4                                 0        0         0       0       0
   raise-seat.l4                                      0        0         0       0       0
-  raise-tests.l4                                     0        0       226       0       0
+  raise-tests.l4                                     0        0       227       0       0
   tests-independent-whole.l4                         0        0       108       6       0
   tests-independent.l4                               0        0       102       2       0
-  TOTAL                                              0        0       436       8       0
+  TOTAL                                              0        0       437       8       0
   note  0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls
 PASSED
 ```
