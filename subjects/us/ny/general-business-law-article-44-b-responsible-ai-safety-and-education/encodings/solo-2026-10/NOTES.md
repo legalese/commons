@@ -15,10 +15,10 @@ Its words were compared on 2027-01-02 with the New York Senate's web text of the
 - **Method, version 0.2.0 (the rest of the article).** One model working alone, from the same deposited text: the provisions listed first, the nouns added, two new law modules, questions added to the seat file, tests written by hand from the text and a calendar, `check.sh` and `srcrefs.py check --strict` again.
   Then an independent tester wrote expected answers for the whole article from its text before seeing the encoding (see "Independent test pass"), and a separate reader went through the modules and these notes against the article looking for faults.
   What the reader found was mended where the answer was new in version 0.2.0; where the answer was there before, version 0.2.0 left it and version 0.3.0 mended it (see "Answers mended in version 0.3.0").
-  Nobody has read the mended questions afresh, which the encoding guide asks for before a question is published.
+  The mended questions were read afresh in version 0.3.0.
 - **Method, version 0.3.0.** The same model changed four answers that the reader and the encoder had found doubtful, one at a time, each with tests written from the text.
   A fresh reader, working from the article and the questions only, then found no wrong answer on the facts given and seven faults of wording, which version 0.3.1 mends.
-  Nobody has read the reworded questions afresh.
+  The same reader then verified the reworded questions and found two more faults of wording (whose modifications count toward the operations, and what starts the 72-hour clock), which are mended.
 - **Who wrote it, and whose law it is.** The model that wrote this encoding, Claude, is made by Anthropic, and Anthropic is one of the companies this article covers: Anthropic PBC is on the office's list of registered large frontier developers.
   The tester and the reader are the same maker's model, so neither is independent of that interest.
   So where a reading favours the developer, the fork register says so and quotes the words that support the other reading.
@@ -519,7 +519,7 @@ Each choice is decided by Claude 2027-01-02, pending Meng's review.
 6. **Both duties.** That the 24-hour disclosure does not take the place of the 72-hour report is now said to be a reading (F4), because § 1422(3)(a) begins "Subject to paragraph (b) of this subdivision".
 7. **The second reading for the developer's own model in training.**
    The 24-hour answer "it depends" left out the 72-hour report, which the answer for a finished model of the developer's own includes.
-   Its second reading now adds the report "if the model is one of my own and I did not know of the incident before 1 January 2027".
+   Its second reading now adds the report "if the model is one of my own and my 72-hour clock did not start before 1 January 2027".
    It is the same answer for the same cases, in longer words; a program that compares the text of the answer has to be changed.
    - `raise-tests.l4`, the 2 assertions that expect this answer: the longer words. No other earlier test line changed.
 
