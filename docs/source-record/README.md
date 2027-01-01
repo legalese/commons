@@ -488,7 +488,7 @@ It reads robots.txt first, makes one request for each input, retries nothing, pa
 Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
 
 Where the register publishes its list of editions, the record pins it in `edition_list`.
-No record under `subjects/` has one yet.
+No record under `subjects/` has one yet, so the field is untried on a real record: a first list waits for a person to save a register's page of dated versions, or for a register that serves automated reading.
 It is optional, and unlike the fields of section 1 it may be absent with no reason.
 [`examples/example-edition-list.json`](examples/example-edition-list.json) is a whole record with one, invented.
 
