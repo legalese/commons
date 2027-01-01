@@ -85,6 +85,52 @@ else
   else fail "$f" "one array: got '$got'; pages one after the other: got '$got_pages'; wanted '$want'" "$(cat "$WORK/f.err")"; fi
 fi
 
+# --- linked sources: the three outcomes of a quotation, and the voiding of a recorded comparison (no l4 is needed) ------------
+
+# linked NAME [EXTRA]: a folder as `tree` makes it, whose subject's one source is linked and not stored.
+linked() {
+  local dir rec
+  dir="$(tree "$1" l4-ide-build-1 linked/linked.l4 "${2:-}")"
+  rec="$WORK/$1/subjects/xx/test/registers/source-bundle"
+  mkdir -p "$rec" && cp "$FIX/linked/act.meta.json.in" "$rec/act.meta.json"
+  echo "$dir"
+}
+quotes() { # NAME FOLDER [--texts DIR]: as `check`, for `check.sh quotes`
+  local name="$1" folder="$2"; shift 2
+  status=0
+  env -u SOURCE_TEXT_DIR "$CHECK" quotes "$@" "$folder" > "$WORK/$name.out" 2>&1 || status=$?
+}
+text="$(ls "$FIX/linked/texts")"
+mkdir -p "$WORK/empty-texts" "$WORK/bad-texts" && sed 's/18/21/' "$FIX/linked/texts/$text" > "$WORK/bad-texts/$text"
+
+dir="$(linked la)"
+quotes la "$dir" --texts "$FIX/linked/texts"
+verdict la "(la) with the record's text at hand the quote line is compared" 0 \
+  '1 quote lines, 0 of them NOT COMPARED' '^COUNTS total=1 not_compared=0 wrong=0$' '^USED .*/act.meta.json$' '!FAIL'
+quotes lb "$dir"
+verdict lb "(lb) without a folder of texts the quote line is NOT COMPARED, and that is no failure" 0 \
+  '1 quote lines, 1 of them NOT COMPARED' '^COUNTS total=1 not_compared=1 wrong=0$' '!FAIL' '!^USED'
+quotes lc "$dir" --texts "$WORK/empty-texts"
+verdict lc "(lc) a folder without the text is the same: NOT COMPARED" 0 '^COUNTS total=1 not_compared=1 wrong=0$' '!FAIL'
+quotes ld "$dir" --texts "$WORK/bad-texts"
+verdict ld "(ld) a text whose sha256 is not the record's is wrong" 1 "FAIL  act: the text at hand is not the record's" 'wrong=1$'
+quotes le "$dir" --texts "$WORK/no-such-folder"
+verdict le "(le) a folder that does not exist stops the check, so that a mistyped one is not read as 'not compared'" 2 'there is no folder'
+
+dir="$(linked lf)"
+sed 's/age of 18\./age of 81./' "$dir/rule.l4" > "$dir/rule.l4.new" && mv "$dir/rule.l4.new" "$dir/rule.l4"
+quotes lf "$dir" --texts "$FIX/linked/texts"
+verdict lf "(lf) a quote line that the text does not hold is wrong" 1 'FAIL  rule.l4:2: .*is not what|FAIL  rule.l4: no deposited text holds' 'wrong=1$'
+
+dir="$(linked lg)"
+printf '@ref s 1 (src:2)\nGIVEN x IS A BOOLEAN\nGIVETH A BOOLEAN\n`other` x MEANS x\n' >> "$dir/rule.l4"
+quotes lg "$dir"
+verdict lg "(lg) an @ref locator that no quote line covers fails without the text" 1 'FAIL  rule.l4:[0-9]+: the @ref cites src:2'
+
+# the recorded comparison: a note while the quote lines are the same, void once they change
+made='"encoder_comparison": {"by": "encoder", "note": "test", "on": "2026-12-24", "quote_lines": 1, "quote_lines_sha256": "@D@", "texts": [{"record": "subjects/xx/test/registers/source-bundle/act.meta.json", "words_sha256": "@W@"}]}'
+digest="$(printf 'rule.l4\t-- src:1 | A person is an adult at the age of 18.\n' | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-64)"
+
 # --- the two binaries ----------------------------------------------------------------------------------------------------------
 
 L4_MAIN="${L4_MAIN:-}" L4_UNSTABLE="${L4_UNSTABLE:-}"
@@ -254,6 +300,31 @@ if [ -n "$version_main" ]; then
   dir="$(tree x unstable both-read.l4)"
   check x "$dir" L4="$L4_MAIN" L4_UNSTABLE="$L4_UNSTABLE" CHECK_PINS="$(pins "$build" "$unstable_tag" x)"
   verdict x "(x) the pinned unstable build passes without a note about the pin" 0 '^PASSED$' '!FAIL' '!CI checks with'
+
+  # (li) to (ll): the whole check on a linked source, whose last line counts the quote lines not compared
+  dir="$(linked li)"
+  sed "s/l4-ide-build-1\"/l4-ide-build-$build\"/" "$dir/encoding.json" > "$dir/e.new" && mv "$dir/e.new" "$dir/encoding.json"
+  check li "$dir" L4="$L4_MAIN"
+  verdict li "(li) no text: the check passes, and its last line says one quote line was not compared" 0 '^PASSED; quote lines NOT COMPARED, text not here: 1$' '!FAIL'
+  [ "$(tail -n 1 "$WORK/li.out")" = "PASSED; quote lines NOT COMPARED, text not here: 1" ] && pass "(li) the count is on the last line" || fail "(li) the count is on the last line" "$(tail -n 3 "$WORK/li.out")"
+  check lj "$dir" L4="$L4_MAIN" SOURCE_TEXT_DIR="$FIX/linked/texts"
+  verdict lj "(lj) the text at hand: compared, and the last line says none was left out" 0 '^PASSED; quote lines NOT COMPARED, text not here: 0$' '!FAIL'
+  check lk "$dir" L4="$L4_MAIN" SOURCE_TEXT_DIR="$WORK/bad-texts"
+  verdict lk "(lk) another text at hand: the check fails, and the last line still counts" 1 '^FAILED: 1 to fix; quote lines NOT COMPARED, text not here: 1$'
+  for state in same changed; do
+    dir="$(linked "ll-$state" ",$(printf '%s' "${made//@D@/$digest}" | sed "s/@W@/${text%.txt}/")")"
+    sed "s/l4-ide-build-1\"/l4-ide-build-$build\"/" "$dir/encoding.json" > "$dir/e.new" && mv "$dir/e.new" "$dir/encoding.json"
+    [ "$state" = same ] || printf -- '-- src:2 | An adult may sign the form.\n' >> "$dir/rule.l4"
+    # a comparison stands only where the record names a converter
+    rec="$dir/../../registers/source-bundle/act.meta.json"
+    sed 's/"converter_absent_reason": "the text is invented"/"converter": { "name": "invented.py", "version": "1", "converter_sha256": "00" }/' "$rec" > "$rec.new" && mv "$rec.new" "$rec"
+    check "ll-$state" "$dir" L4="$L4_MAIN"
+  done
+  status=0
+  verdict ll-same "(ll) a recorded comparison of these quote lines is noted, and is not taken for a comparison" any \
+    'note  encoder_comparison: the encoder compared these quote lines on 2026-12-24' '^PASSED; quote lines NOT COMPARED, text not here: 1$'
+  verdict ll-changed "(ll) after a quote line changes the recorded comparison is void" any \
+    'note  encoder_comparison is void' '^PASSED; quote lines NOT COMPARED, text not here: 2$'
 
   # (y) bare-duties.py: tests/fixtures/bare-duties.l4 has two duties that take no input and test nothing, each with a function
   # beside it that no duty calls (one function's name holds a quotation mark), one such duty with no function, a negative

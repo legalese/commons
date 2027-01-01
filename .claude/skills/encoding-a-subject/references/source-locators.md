@@ -1,8 +1,21 @@
 # Quote lines and source locators
 
-For an encoding whose source is deposited as a plain-text file.
-Quote that file in the L4, and say on the `@ref` which lines the citation rests on; [`check.sh`](../check.sh) then checks both against the file.
+For an encoding whose source is a plain-text file that you have: a linked source's converted text, or a text deposited earlier.
+Quote that file in the L4, and say on the `@ref` what the citation rests on; [`check.sh`](../check.sh) then checks the quote lines against the file.
 An encoding with no such file still cites with `@ref`, without locators.
+
+## A linked source
+
+The repository keeps the record of the source and not its text ([`docs/source-record/`](../../../../docs/source-record/README.md), section 11).
+Quote only the words a rule rests on.
+On the `@ref`, name the provision and the publisher's anchor or address first, and the line numbers second, because the reader does not have the file those numbers count in:
+
+```l4
+@ref GBS § 1421(2)(a) https://www.nysenate.gov/legislation/laws/GBS/1421 (src:nysenate-gbs-art-44-b:60)
+```
+
+Give `check.sh` your copy with `--texts DIR` (or `SOURCE_TEXT_DIR`), each text named `<sha256>.txt` or `<record stem>.txt`.
+Without it the quote lines are NOT COMPARED, which passes and is counted on the last line; a text whose sha256 is not the record's fails.
 
 ## Quote lines
 
@@ -16,6 +29,7 @@ A quote line is a comment that copies one or more lines of the deposited text:
 ```
 
 `N` is the line number in the file, counted from 1. `ID` is the file's name without its extension, for an encoding that quotes more than one text.
+An `ID` starts with a letter. Where a source is linked, `check.sh` fails a quote line it cannot read, and an `ID` that names no linked record and no text at hand.
 
 Do not retype a quotation. `check.sh quote FILE FROM TO` prints the lines ready to paste:
 
