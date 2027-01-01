@@ -35,4 +35,4 @@ Its source is not the Senate's Open Legislation site, which answered HTTP 403 (a
 | `general-business-law-article-44-b-responsible-ai-safety-and-education` (new) | `ny-s8828-2026-ch-96` | S.8828, Laws of 2026 ch. 96: Article 44-B (§§ 1420-1429) as repealed and re-added, effective 2027-01-01 | 34,665 |
 | same | `ny-s6953b-2025-ch-699` | S.6953-B, Laws of 2025 ch. 699: Article 44-B (§§ 1420-1425) as first enacted | 17,663 |
 
-Encoded as row `solo-2026-10` (critical safety incident reporting, frontier developer's seat; draft).
+Encoded as row `solo-2026-10` (the whole article, frontier developer's seat; draft).
