@@ -14,8 +14,10 @@ Its words were compared on 2027-01-02 with the New York Senate's web text of the
   An independent test pass has been run (see "Independent test pass" below): 104 assertions, 102 satisfied, 2 failed as an expected red (F18), 0 refused.
 - **Method, version 0.2.0 (the rest of the article).** One model working alone, from the same deposited text: the provisions listed first, the nouns added, two new law modules, questions added to the seat file, tests written by hand from the text and a calendar, `check.sh` and `srcrefs.py check --strict` again.
   Then an independent tester wrote expected answers for the whole article from its text before seeing the encoding (see "Independent test pass"), and a separate reader went through the modules and these notes against the article looking for faults.
-  What the reader found was mended where the answer was new in version 0.2.0; where the answer was there before, it is left and listed under "Doubtful answers awaiting a person's ruling".
+  What the reader found was mended where the answer was new in version 0.2.0; where the answer was there before, version 0.2.0 left it and version 0.3.0 mended it (see "Answers mended in version 0.3.0").
   Nobody has read the mended questions afresh, which the encoding guide asks for before a question is published.
+- **Method, version 0.3.0.** The same model changed four answers that the reader and the encoder had found doubtful, one at a time, each with tests written from the text.
+  Nobody else has tested the changed answers.
 - **Who wrote it, and whose law it is.** The model that wrote this encoding, Claude, is made by Anthropic, and Anthropic is one of the companies this article covers: Anthropic PBC is on the office's list of registered large frontier developers.
   The tester and the reader are the same maker's model, so neither is independent of that interest.
   So where a reading favours the developer, the fork register says so and quotes the words that support the other reading.
@@ -69,7 +71,7 @@ Modules (all import within this folder only):
 - `raise-disclosure.l4` (new in 0.2.0): § 1422(2) (internal-use summaries), § 1422(4), (5), (7) and § 1428(6) (what the office does with what it is sent), § 1422(6) (the exemption as it bears on each thing sent), § 1428(1)-(4) (the disclosure statement, its renewal and contents, the share of the costs).
 - `raise-penalty.l4`: § 1427(1), (2) (Attorney General, $1,000,000 / $3,000,000, large frontier developers only, every failure the subdivision lists, no private action); § 1428(5) (office's $1,000 a day for a missing disclosure statement).
 - `raise-seat.l4`: 31 `@export` questions, 14 from version 0.1.0 and 17 new.
-- `raise-tests.l4`: 238 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 12 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
+- `raise-tests.l4`: 260 assertions, expected values by hand (70 from version 0.1.0, 156 from 0.2.0 and 34 from 0.3.0; which of the earlier ones changed is in "Answers mended in version 0.3.0").
 - `tests-independent.l4`: the independent pass over version 0.1.0, changed only in the lines listed in "Answers mended in version 0.3.0".
 - `tests-independent-whole.l4`: the independent pass over the whole article, 114 assertions; its answers, written first, are in `tests-independent-whole-answers-first.md`.
 
@@ -79,7 +81,7 @@ There is no duty rule (`PARTY ... MUST`) in this encoding: every duty is answere
 
 ### What version 0.2.0 changed in version 0.1.0
 
-- **No existing answer changed.** The 14 questions keep their names, inputs and answers; the 70 tests and the 104 independent assertions are unchanged and come out as before.
+- **No existing answer changed in version 0.2.0** (four did in 0.3.0, below). The 14 questions keep their names, inputs and answers; the 70 tests and the 104 independent assertions are unchanged and come out as before.
 - **The penalty question knows more failures.** `a failure of mine` had two values and has thirteen, and `what I can be made to pay for the failure` has one new kind of answer, for a failure § 1427(1) does not plainly reach.
 - **One test moved.** The test of §§ 1425 and 1426 is now a rule of its own, which the old rule and the new modules both call.
 
@@ -170,7 +172,7 @@ The amounts are the same in every row that reaches: up to $1,000,000 for a first
 | --- | --- | --- | --- | --- |
 | F1 | Does the penalty reach a frontier developer that is not large? | (a) yes, through "fails to report"; (b) no | (b) | § 1427(1): "where a large frontier developer ... fails to report an incident as required by section fourteen hundred twenty-two" |
 | F2 | Are the thresholds strict? | strict / inclusive | strict: > 10^26 operations, > $500,000,000, > 50 people, > $1,000,000,000 | "greater than", "in excess of", "more than" |
-| F3 | Is a model still in training a frontier model before it passes 10^26 operations? | (a) no: a frontier model "was trained using" more than 10^26, in the past; (b) yes, once its training has begun and more than 10^26 is intended: a frontier developer is one who has "initiated the training of, a frontier model", which can be so only if a model in training already is one | (a) for the model, and (b)'s test for the developer, read as if § 1420(8) said "foundation model". (b) is at least as good; (a) favours the developer, which then reports nothing that happens with a model in training. See "Doubtful answers" | § 1420(9)(a) "was trained using a quantity of computing power greater than"; § 1420(8) "has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use"; also § 1425 "developed", § 1428(1) "develop" |
+| F3 | Is a model still in training a frontier model before it passes 10^26 operations? | (a) no: a frontier model "was trained using" more than 10^26, in the past; (b) yes, once its training has begun and more than 10^26 is intended: a frontier developer is one who has "initiated the training of, a frontier model", which can be so only if a model in training already is one | neither, from version 0.3.0: the questions about an incident answer "it depends" and write both out. (a) would favour the developer, which then reports nothing that happens with a model in training. Who is a frontier developer is not in doubt: § 1420(8) counts what the person "intends to use". The transparency report question still takes (a), and its description says so | § 1420(9)(a) "was trained using a quantity of computing power greater than"; § 1420(8) "has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use"; also § 1425 "developed", § 1428(1) "develop" |
 | F4 | "Subject to paragraph (b)" | (a) both duties owed; (b) the 24-hour disclosure displaces the 72-hour report | (a), where the model is one of the developer's own; for another's model only the disclosure is owed (F16) | § 1422(3)(a), (b) |
 | F5 | When has a catastrophic risk "materialized"? | the described event at its stated size has happened and no exclusion applies | as stated | § 1420(3), (4)(b) |
 | F6 | Overlapping kinds | list every kind that fits | as stated | § 1420(4) |
@@ -228,7 +230,7 @@ The last column says whether the reading taken favours the developer and, where 
 Readings taken in version 0.1.0 that favour the developer, with the words for the other reading:
 
 - F1 (no § 1427 penalty for a developer that is not large): § 1422(3)(a) puts the duty on "a frontier developer", and § 1422(9)(b)(ii) speaks of a violation "by a frontier developer", without "large".
-- F3 (a model still in training is not yet a frontier model, so nothing that happens with it is a critical safety incident): § 1420(8) speaks of a person who has "initiated the training of, a frontier model", and counts computing power the person "intends to use".
+- F3 (a model still in training is not yet a frontier model) was such a reading until version 0.3.0; it is now left open for an incident and still taken for the transparency report.
 - F5 (kind (b) needs harm at the full size of a catastrophic risk): § 1420(4)(b) says "harm resulting from the materialization of a catastrophic risk" and gives no size for the harm.
 - F10 (exactly 72 or 24 hours is in time): "within seventy-two hours" does not say whether the last moment is included.
 - F14 (a clock that started before 2027-01-01 is not covered): § 1422(3)(a) says "any critical safety incident". The 24-hour question follows it from version 0.3.0, for the day the imminent risk was discovered. The questions added in version 0.2.0 follow it too: a deployment, a statement or a modification before that day is answered "the article takes effect on 1 January 2027, after the day in question".
@@ -238,6 +240,7 @@ Which way the answers mended in version 0.3.0 move what a developer owes:
 - (1) narrows it: no 72-hour report for an incident with somebody else's frontier model. The words for the other reading are that § 1422(3)(a) begins "Subject to paragraph (b) of this subdivision", which ties the two duties together.
 - (2) narrows it: no disclosure for an imminent risk discovered before 2027. The words for the other reading are "If a frontier developer discovers", with no date in the paragraph, and the risk may still be imminent when the article takes effect.
 - (3) widens it for a developer west of New York, whose clock counts from as early as 21:00 on 31 December in California, and narrows it for one east of New York, where the first hours of 1 January are still 31 December in New York (until 05:00 in London). The words for the other reading are that the article names no place.
+- (4) widens it: a developer that was told it owed nothing for an incident with a model in training is told that it may. The words for the reading that favours the developer are "was trained using" in § 1420(9)(a).
 
 Source lines for the three readings above that favour the developer in whole or in part (F38, F39, F45):
 
@@ -480,15 +483,23 @@ Under each one is the list of earlier test lines that had to change, with the re
    The questions that ask for a date alone now ask for the date in New York, where 1 January 2027 decides the answer.
    - No earlier test line changed: every earlier test near that midnight gives New York's own offset.
 
-## Doubtful answers awaiting a person's ruling
-
-Each was given by version 0.1.0 and is unchanged.
-Changing an answer needs a person's ruling; each question's description now warns of the doubt.
-
-1. **A model in training is flatly "not one of my frontier models" (F3).**
-   With 9 x 10^25 operations used and 2 x 10^26 intended, `am I a frontier developer` says yes, and a loss of control that kills somebody is answered "no duty, because the model is not one of my frontier models".
-   § 1420(9)(a) says "was trained using"; § 1420(8) says "has trained, or initiated the training of, a frontier model".
-   Mend proposed: where the operations intended pass 10^26, have `is this a critical safety incident`, `which kinds of critical safety incident is this`, the 72-hour question and the 24-hour question say that the answer depends on which reading is right.
+4. **For a model still in training the answer is "it depends".**
+   With 9 x 10^25 operations used and 2 x 10^26 intended, a loss of control that kills somebody was answered "no duty, because the model is not one of my frontier models".
+   The article supports two readings, and neither is chosen (F3).
+   *First reading: it is not a frontier model yet.* § 1420(9)(a) defines one as a foundation model "that was trained using a quantity of computing power greater than" 10^26 operations, in the past tense.
+   *Second reading: it is one already.* § 1420(8) defines a frontier developer as a person "who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power"; a person can have "initiated the training of, a frontier model" before the computing power is used only if the model counts from then on.
+   `is this a critical safety incident`, `which kinds of critical safety incident is this`, the 72-hour question and the 24-hour question now answer that it depends, with both readings written out and what each leads to.
+   They do so only where it matters: a foundation model, still in training, not past 10^26 operations and meant to pass it, in an event that fits one of the four kinds.
+   Everywhere else the answers are as before.
+   The four questions take one more input, whether the model is still in training and meant to pass 10^26 operations, because the largest training run they already ask for may be another model's.
+   The first two also changed what they return: `is this a critical safety incident` gives one of three answers and no longer yes or no, and `which kinds of critical safety incident is this` gives the list inside an answer.
+   `must I publish a transparency report before this deployment` has the same doubt for a model deployed while still in training; its answer is unchanged, and its description says so.
+   - `tests-independent.l4` lines 82, 91 and 106 (the shared calls of the 72-hour and 24-hour questions): one argument added, "not in training", because the questions take one more input. No expected answer changed.
+   - `tests-independent.l4` lines 68 and 69 (the shared call of `is this a critical safety incident`): the same argument added, and the answer compared with "yes, it is a critical safety incident", because the question no longer returns yes or no. The expected TRUE and FALSE of the 18 assertions that use it did not change.
+   - `tests-independent.l4` line 179: the same argument added, and the expected FALSE written "no, it is not a critical safety incident", for the same reason.
+   - `tests-independent.l4` line 181: the same argument added, and the expected list, unchanged, put inside the new answer.
+   - `tests-independent-whole.l4` lines 78 and 83 (the shared calls of the 72-hour and 24-hour questions): the same argument added. No expected answer changed.
+   - `raise-tests.l4`, the five calls of the 24-hour question that answer 2 above added: the same argument added. No expected answer changed.
 
 ## Coverage table
 
@@ -645,17 +656,17 @@ These are decided, or deliberately left open, inside the encoding, but no export
   raise-publication.l4                               0        0         0       0       0
   raise-reporting.l4                                 0        0         0       0       0
   raise-seat.l4                                      0        0         0       0       0
-  raise-tests.l4                                     0        0       238       0       0
+  raise-tests.l4                                     0        0       260       0       0
   tests-independent-whole.l4                         0        0       108       6       0
   tests-independent.l4                               0        0       102       2       0
-  TOTAL                                              0        0       448       8       0
+  TOTAL                                              0        0       470       8       0
   note  0 duty rules, 0 with no input and no test, 0 of those with a companion beside them that no duty calls
 PASSED
 ```
 
 Exit status 0: the two failures in `tests-independent.l4` and the six in `tests-independent-whole.l4` are the expected red that `encoding.json` declares.
 
-`python3 -I srcrefs.py check --strict ../../registers/source-bundle/ny-s8828-2026-ch-96.txt raise-*.l4`: 381 `src:` lines, 32 runs, 97 locators, 0 problems.
+`python3 -I srcrefs.py check --strict ../../registers/source-bundle/ny-s8828-2026-ch-96.txt raise-*.l4`: 381 `src:` lines, 32 runs, 103 locators, 0 problems.
 
 Negative controls for version 0.2.0: twelve single changes, each in a scratch copy, and the number of assertions in `raise-tests.l4` that then fail.
 
@@ -673,6 +684,18 @@ Negative controls for version 0.2.0: twelve single changes, each in a scratch co
 | 1 January 2027 itself treated as before the article takes effect | 2 |
 | a summary sent before the article counted from | 2 |
 | an assessed share ignored when the developer is no longer large | 1 |
+
+Negative controls for version 0.3.0, counted in the same way; the number in front is the answer mended.
+
+| Change | Failed |
+| --- | --- |
+| (1) the 72-hour report added for anybody's model | 1 |
+| (2) the 72-hour report added where the incident was known before 2027 | 1 |
+| (2) a discovery on 1 January 2027 itself left out | 1 |
+| (3) midnight taken by UTC instead of New York | 4 |
+| (4) a model past 10^26 operations still called open | 3 |
+| (4) a finished model below 10^26 called open | 2 |
+| (4) the first reading taken for the 72-hour report | 5 |
 
 For version 0.1.0, changing one expected report moment from 10:00 to 10:01 (turning the 72:00 case into a 72:01 case) gave exactly one failed assertion.
 `raise-tests.l4` and the encoding were written by the same model: agreement shows consistency, not faithfulness.
@@ -700,5 +723,5 @@ For version 0.1.0, changing one expected report moment from 10:00 to 10:01 (turn
 
 Do not.
 Check the text against the official Laws of New York and have a New York lawyer read the forks, F3, F18 and F27 first.
-Have a person rule on the four doubtful answers.
+Have a person confirm the four answers mended in version 0.3.0.
 Have a fresh reader go through the questions as they now stand, as the encoding guide asks before a question is published.
