@@ -244,6 +244,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
   Set `"text_deposited": false` in a new subject's `subject.json`.
 - **The record of a linked source** is described in [`docs/source-record/`](docs/source-record/README.md), section 11.
   It gives the sha256 and length of the converted text, how to get it again (`proof`: every address, the hash of each download, the day it was read, and the converter), and the dates kept apart: the edition, the day the law takes effect, the day you read it and the day you last checked it.
+  Where the register publishes its list of editions, pin it in `edition_list`: each edition's day and address, and the day you read the list (section 12 of that document).
 - **A new edition of a law whose older text is stored here is linked too** (assumed, not ruled).
   The stored text stays as it is, and `text_deposited` stays as it was.
 - **This extends an older convention** (Meng, 2026-10-01): an openly published document is cited by its authoritative URL and `sha256` and fetched from its publisher, not redistributed, and a public repository does not point into a private one.

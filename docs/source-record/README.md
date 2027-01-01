@@ -1,7 +1,7 @@
 # One source record for each source
 
 **Status: the record shape of section 1 is proposed, not landed.**
-Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30, section 11 on 2027-01-02.
+Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30, sections 11 and 12 on 2027-01-02.
 Section 11 describes the rule for new encodings, which link to their source; no subject under `subjects/` has such a record yet.
 No record has been changed to the new shape, and no file under `subjects/` is written in it.
 Sections 7 to 9 describe scripts that run on today's records; they write two keys into `encoding.json` files, `source_records` and `text_checked_as_at`, and one page.
@@ -113,6 +113,7 @@ Run it from the root of a checkout:
 python3 -I docs/source-record/report.py --root . --out some-folder
 python3 -I docs/source-record/test_report.py
 python3 -I docs/source-record/test_linked.py
+python3 -I docs/source-record/test_editions.py
 ```
 
 It reads every `*.meta.json` file and every `source-bundle.json` file in the tree (one record for each `documents[]` entry), maps each through the tables in `report.py`, and prints three markdown tables by register: time (edition, read date, later check), the same for the subjects that have an L4 encoding, and name, words hash and proof.
@@ -481,3 +482,66 @@ It reads robots.txt first, makes one request for each input, retries nothing, pa
 - A challenge page is known by Cloudflare's marks only: another vendor's, sent with status 200, reaches the converter, which is expected to refuse it.
 - `fetch_again.py` compares words only: a change of the law that the converter leaves out, such as a note outside the section text, reads as "same words".
 - A new converter lies outside `subjects/`, where [`encoding-pr.yml`](../../.github/workflows/encoding-pr.yml) lets only a maintainer's pull request through.
+
+## 12. The list of editions
+
+Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
+
+Where the register publishes its list of editions, the record pins it in `edition_list`.
+No record under `subjects/` has one yet.
+It is optional, and unlike the fields of section 1 it may be absent with no reason.
+[`examples/example-edition-list.json`](examples/example-edition-list.json) is a whole record with one, invented.
+
+- `url` is the address of the list, and `read_on` is the day we read it.
+- `editions` has one entry for each edition, oldest first: `from`, the first day of the edition, and `url`, its address.
+- `to` is needed only where the register shows that an edition ended and the next did not begin that day; it is the day after the last day, as in `edition.to`.
+- Where the law was repealed or expired, the last edition has a `to`.
+  An entry of the register that only marks the repeal is not an edition.
+- Editions the register lists that had not begun on `read_on` are entries like any other.
+- An edition announced with no day cannot be entered.
+
+`check_records.py` refuses a list that:
+
+- is out of order, has two editions from one day or one address twice, or has overlapping editions;
+- has no `read_on`, or one that has not come yet;
+- does not contain the record's own `edition.from`;
+- ends the record's own edition on another day than `edition.to`;
+- was read no later than the record's `read_on` or `checked_on`, and gives another edition, or none, for the later of those two days, where `edition.to` is `null`, which says that the record's edition was then the current one;
+- has no `to` on its last edition, or one later than the day after `law_ends.on`, where the record says that the law ends.
+
+So a record that gives no `edition.from` cannot have a list, and neither can a register that publishes two editions from the same day.
+
+**The rule.**
+The edition for a day is the listed one with the latest `from` that is not after the day, unless its `to` is on or before the day; then, or where none has begun, no edition covers that day.
+For a day after `read_on` the answer is "not known".
+
+```
+python3 -I docs/source-record/editions.py subjects/<...>/<stem>.meta.json 2026-12-01
+```
+
+| exit status | answer |
+|---|---|
+| 0 | an edition |
+| 4 | no edition covers that day |
+| 3 | not known: the day is after `read_on` |
+| 2 | no answer: a record with no list or a wrong one, or a day not written as a date |
+
+Status 1 is never an answer, because Python gives it when a script stops on an error.
+`edition_on` in [`editions.py`](editions.py) is the same rule as a function.
+
+**What an answer does not say.**
+
+- "No edition covers that day" is about the list: before its first entry, the law may have existed in a form the register does not list.
+- With "not known" the command also prints what the list showed for that day when it was read, including an edition then listed to begin later (`listed_then` in the function).
+  You may say "on `read_on` the register listed this edition for that day".
+  You may not say that it is the edition for that day, because the register may since have added, moved or ended one.
+
+**Failures that give no sign.**
+
+- A register can add an edition that begins before `read_on`, and the answer for a day already covered is then wrong until the list is read again.
+- A register can be behind the law: `edition.current_to` is the day the publisher vouches for, and the rule does not look at it.
+- The list is typed in by whoever makes the record, and nothing fetches it to compare: a missed edition gives the one before it, and so does a missed `to`.
+- The address of the record's own edition in the list is not compared with the addresses in `proof`, and an address that always shows the newest text is not told apart from an edition's own.
+- `check_records.py` reads `*.meta.json` files, so a list in an entry of a `source-bundle.json` is not checked.
+- The function trusts the list it is given; check the record first, as the command does.
+- An edition's day is not the day a provision takes effect, which is `in_force`, and no encoding's dated rule is tied to this list (proposed, not landed).
