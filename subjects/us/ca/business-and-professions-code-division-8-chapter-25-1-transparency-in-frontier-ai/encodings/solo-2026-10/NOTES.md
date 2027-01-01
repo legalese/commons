@@ -57,7 +57,7 @@ Modules, in reading order:
 | `tfaia-reporting.l4` | § 22757.13 with SB 53 SEC. 5(d), (e) and Code Civ. Proc. §§ 12, 12a |
 | `tfaia-penalty.l4` | § 22757.15 for a failure to report |
 | `tfaia-seat.l4` | the baseline: eleven `@export` questions from the developer's seat, every input with an `@desc` |
-| `tfaia-tests.l4` | 121 assertions by the encoder, expected values by hand (94 from version 0.1.0, 27 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
+| `tfaia-tests.l4` | 123 assertions by the encoder, expected values by hand (94 from version 0.1.0, 29 from 0.2.0; which of the earlier ones changed is in "Answers mended in version 0.2.0") |
 | `tests-independent.l4` | 122 assertions by an independent author, who decided its answers before opening the encoding; one is an expected red |
 
 Beside them, `tests-independent-answers-first.md` is that author's record of its answers, written from the sources first.
@@ -107,7 +107,7 @@ Not encoded, for contrast: a large frontier developer's summaries of internal-us
 | F4 | § 22757.13(c)(1), (2) | What does "Subject to paragraph (2)" do? | R-A: where (2) applies, its 24-hour disclosure displaces the 15-day report; R-B: both are owed. | R-B. The two can both be performed, (2) names a different recipient, and nothing in (2) says it replaces (1). Open question 3. |
 | F5 | § 22757.11(c), (d)(2) | When has a catastrophic risk "materialized"? | R-A: the event the risk describes has happened: a frontier model, doing one of (A) to (C), materially contributed to death or serious injury of more than 50 people or more than $1,000,000,000 of property damage, from a single incident, and no exclusion applies; R-B: any harm from conduct of kinds (A) to (C), whatever its size. | R-A, because the risk is defined by its size and R-B drops it. Exclusion (c)(2)(C) is met by the "materially contribute" requirement. Equity value is left out (§ 22757.16). |
 | F6 | § 22757.11(d) | How is an event that fits two kinds handled? | The kinds overlap (a weights theft that kills fits (1); a loss of control that kills fits (3)). | Every kind that fits is listed; one report covers the incident. Nothing in the chapter makes the kind change the clock. |
-| F7 | § 22757.11(e); § 22757.13(c)(1), (a)(4) | Is an incident with a model not yet deployed reportable? | "Deploy" is defined, but the duty is for any incident "pertaining to one or more of its frontier models", and a report states "Whether the incident was associated with internal use of a frontier model". | Reportable: deployment is not an element. "pertaining to ... its frontier models" is read as a frontier model the developer trained or began to train. |
+| F7 | § 22757.11(e); § 22757.13(c)(1), (a)(4) | Is an incident with a model not yet deployed reportable? | "Deploy" is defined, but the duty is for any incident "pertaining to one or more of its frontier models", and a report states "Whether the incident was associated with internal use of a frontier model". | Reportable: deployment is not an element. "pertaining to ... its frontier models" is read as a frontier model the developer trained or began to train (F21). |
 | F8 | § 22757.13(c)(4); § 22757.11(d) | (c)(4) speaks of "critical safety incidents pertaining to foundation models that are not frontier models", but every kind in (d) names "a frontier model". | R-A: (c)(4) means events that would be critical safety incidents if the model were a frontier model; R-B: (c)(4) has no field of application. | R-A, as an encouragement only: the answer is "not required but encouraged". Open question 4. |
 | F9 | § 22757.13(c)(1); Code Civ. Proc. §§ 12, 12a | How are the 15 days counted? | The chapter states no rule. Code Civ. Proc. § 12 (and Civ. Code § 10, Gov. Code § 6800): exclude the first day, include the last. § 12a(a): a last day that is a holiday moves to the next day that is not; "holiday" includes every Saturday; § 12a(b): it applies to "all other provisions of law ... whether expressed in this or any other code". | Both applied: last day = day of discovery + 15, moved past Saturdays (§ 12a(a)), past Sundays (§ 135, which makes a holiday of every day Gov. Code § 6700 designates, and § 6700(a)(1) "Every Sunday"), and past any other § 135 / § 12b holiday the developer lists. Only Saturdays and Sundays are computed. The fixed-date and nth-weekday holidays of § 6700 and § 135 (1 January, Thanksgiving and the day after, and the rest) are NOT computed, so a last day that falls on one of them is wrong unless the developer lists it; with an empty list the answer is the EARLIEST possible last day, assuming no holiday but Saturdays and Sundays. Vintage: the deposited § 6700 took effect 2026-03-26 (Stats. 2026, ch. 7); for a last day before that date the Sunday rule rests on that later text, because the earlier text was not read. The answer gives both the 15th day and the extended last day, and from version 0.2.0 says which holidays it moved past and no others. Whether § 12a reaches a duty to report to an agency, as distinct from a court filing, is open question 5. |
 | F10 | § 22757.13(c)(1), (2) | What is "discovering", and whose? When do the 24 hours start? | Undefined: the developer as an organization, an employee, an automated monitor? (2) begins "If a frontier developer discovers that a critical safety incident poses an imminent risk". | The developer states the date it discovered the incident (15 days), and the date it discovered the imminent risk and the hours since (24 hours). The encoding does not decide whose knowledge counts. Open question 2. |
@@ -121,6 +121,7 @@ Not encoded, for contrast: a large frontier developer's summaries of internal-us
 | F18 | § 22757.11(j) (src:42) | "in the preceding calendar year": preceding what? | R-A: the year before the act or omission (the discovery, or the last day to report); R-B: the year before the question is asked. | Not decided: revenue is one number the developer gives, and the `@desc` says only "the preceding calendar year". The readings differ only for a question asked in a later year than the discovery. Raised by the independent author. |
 | F19 | § 22757.13(c)(2) (src:93) | What does "and as required by law" add to the 24-hour disclosure? | R-A: it qualifies the choice of authority (the one other law makes appropriate); R-B: it limits the duty to disclosures other law already requires; R-C: it imports other law's form and content requirements. | The encoding names no recipient and computes nothing from the phrase; the answer is "an appropriate authority". Raised by the independent author. |
 | F20 | § 22757.13(g)(1), (3) (src:100) (src:102) | Does the Office publish its annual report? When is the first one due? | (g)(1) "Beginning January 1, 2027" the Office "shall produce" a report; (g)(3) it "shall transmit" it "to the Legislature, pursuant to Section 9795, and to the Governor". The text says transmit, not publish, and does not say whether the first report is due on or after 1 January 2027. | Inert for the seat: no answer turns on it. The coverage table's "annual report" row is read as a transmission to the Legislature and the Governor, not a publication. Raised by the independent author. |
+| F21 | § 22757.13(c)(1) (src:92) | Which models are "its frontier models"? | R-A: those the developer has trained or begun to train, as § 22757.11(h) defines the developer by its training; R-B: also another developer's frontier model that it deploys, operates or otherwise uses as its own, because § 22757.12(c)(1) speaks of a frontier developer "deploying a new frontier model" and does not say that it trained it. | R-A. The chapter does not define the words, so for an incident with another developer's frontier model the answer is that no report is owed and writes the doubt out (from version 0.2.0). Open question 12. |
 
 ### Open disagreement on F14
 
@@ -196,6 +197,28 @@ Under each one is the list of earlier test lines that had to change, with the re
    The text deposited is also the one in force from 26 March 2026, and the earlier one was not read.
    Leaving a holiday out gives a last day that is too early, never too late.
    - `tests-independent.l4` line 287: the new name of the last day in the answer. No expected answer changed.
+
+4. **For another developer's model the answer is still that no report is owed, and it now shows the doubt.**
+   § 22757.13(c)(1) asks for a report of an incident "pertaining to one or more of its frontier models", and the chapter does not say which models are a developer's.
+   The encoding reads the words as the frontier models the developer has trained or begun to train, and answered flatly "no duty, because the model is not a frontier model of mine".
+   That answer stands, and it now says that it rests on this reading and that a wider one is possible (F21).
+   It does so only where the reading matters: a frontier model, or one that may be one (F3), that another developer trained, in an event that fits one of the four kinds.
+   Everywhere else the earlier words are kept.
+   The 24-hour question is not in doubt in this way, because § 22757.13(c)(2) has no such words (F12).
+   - `tfaia-tests.l4`, the assertion on `someone else's frontier model` for the 15-day report: the expected answer has the new words. It is still that no report is owed.
+   - `tests-independent.l4` line 496: the same.
+
+Negative controls for version 0.2.0: each change below was made in a scratch copy, and the table counts the assertions of `tfaia-tests.l4` that then failed; the number in front is the answer mended.
+
+| Change | Failed |
+| --- | --- |
+| (1) the day the incident was discovered compared with 1 January 2026, as before | 2 |
+| (1) a discovery of the risk on 1 January 2026 itself left out | 1 |
+| (2) a model past 10^26 operations still called open | 2 |
+| (2) a finished model below 10^26 operations called open | 5 |
+| (3) listed holidays ignored | 3 |
+| (4) the doubt shown for every event with another developer's model | 1 |
+| (4) the doubt shown for another developer's model that is no frontier model | 1 |
 
 ## Federal preemption and the status of the chapter on 2026-10-24
 
@@ -363,8 +386,8 @@ Version 0.2.0, run on 2027-01-02 with main build 124 and the `check.sh` of the `
   tfaia-penalty.l4                                   0        0         0       0       0
   tfaia-reporting.l4                                 0        0         0       0       0
   tfaia-seat.l4                                      0        0         0       0       0
-  tfaia-tests.l4                                     0        0       121       0       0
-  TOTAL                                              0        0       242       1       0
+  tfaia-tests.l4                                     0        0       123       0       0
+  TOTAL                                              0        0       244       1       0
 PASSED
 ```
 
@@ -420,7 +443,8 @@ Also run:
 9. What is the status of federal preemption litigation against the chapter as of the date of use (F11)?
 10. Does a fine-tuner count the base model's training run (F17)? From what date is "the preceding calendar year" measured (F18)?
 11. Is a model still in training, not past 10^26 operations and meant to pass it, already a frontier model (F3)?
+12. Which models are "its frontier models" in § 22757.13(c)(1) (F21)?
 
 ## Before relying on it
 
-A second reader for the readings only this encoding asserts (F12, F14); a reader qualified in California law to read each rule against the text (HG1); answers to the open questions, each of which would change outputs; and a check of the chapter's status (amendment after 2026-10-03, preemption, injunction) on the date of use.
+A second reader for the readings only this encoding asserts (F12, F14); a reader qualified in California law to read each rule against the text (HG1); answers to the open questions, each of which would change outputs; confirmation by a person of the four answers mended in version 0.2.0; and a check of the chapter's status (amendment after 2026-10-03, preemption, injunction) on the date of use.
