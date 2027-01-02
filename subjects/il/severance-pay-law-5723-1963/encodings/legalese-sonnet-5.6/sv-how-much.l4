@@ -1,0 +1,140 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `il-work-nouns`
+IMPORT `sv-nouns`
+IMPORT `sv-right`
+IMPORT `sv-grounds`
+IMPORT `sv-sum`
+
+-- How much is owed, starting from whether anything is owed. The sum rules of sv-sum never decide that.
+
+§ `How much is owed, starting from the right`
+
+-- The right rests on section 3 alone, and section 12(a) does not say what is then paid: less than a year was
+-- worked by a worker who is not seasonal, and the dismissal came shortly before the end of the first year.
+-- Ask this only when severance pay is owed.
+GIVEN case IS A `The facts of a severance question`
+GIVETH A BOOLEAN
+`only section 3 gives the right` case MEANS
+        NOT (`section 1(a): the worker has worked the time that the section asks for` (case's `the work`))
+    AND NOT (case's `the work`'s `the worker is a seasonal worker`)
+
+-- The years of work that the sum counts, over all its stretches.
+GIVEN calc IS A `A severance calculation`
+GIVETH A NUMBER
+`the years that count in all` calc MEANS
+    sum (map (GIVEN run IS A `A run of days` YIELD `the years that count in the stretch` calc run)
+             (`the stretches of the work` (calc's `the work`)))
+
+-- Section 12(a) gives pay for each year of work, and a proportional sum for a part of a year that follows a
+-- year of work; for a seasonal worker, for a part of a year even if the periods do not add up to a year. So
+-- only a worker who is not seasonal is left open. Where less than a year was worked, the words can be read to give the pay for a whole year,
+-- the share of the year worked, or nothing by section 12(a). The three figures below are those readings.
+-- src:p282888:91 | (א) שיעורם של פיצויי הפיטורים הוא: שכר חודש אחד לכל שנת עבודה בעובד במשכורת אצל מעסיק, או באותו מקום עבודה, ושכר שבועיים לכל שנת עבודה בעובד בשכר כאמור; חלק של שנה שלאחר שנת עבודה מזכה את העובד בפיצויים יחסיים, ולגבי עובד עונתי – חלק של שנה מזכה אותו בפיצויים יחסיים אף אם תקופות עבודתו אינן מצטרפות לשנה.
+GIVEN calc IS A `A severance calculation`
+GIVETH A NUMBER
+`the sum still owed if the pay for a whole year is due` calc MEANS
+    IF `the years that count in all` calc EQUALS 0
+    THEN REFUSE "no day of the work counts for the sum, so there is no share of a year to turn into a year"
+    ELSE `the sum still owed, from the Law's sum and what payments replace`
+            (`the severance pay that the Law gives` calc DIVIDED BY `the years that count in all` calc)
+            (`the severance pay that payments into funds replace` calc DIVIDED BY `the years that count in all` calc)
+            (calc's `the other facts`)
+
+GIVEN calc IS A `A severance calculation`
+GIVETH A NUMBER
+`the sum still owed if section 12(a) gives nothing for less than a year` calc MEANS
+    `the sum still owed, from the Law's sum and what payments replace` 0 0 (calc's `the other facts`)
+
+§§ `What the minimum wage did to the pay`
+
+-- s 13B: the floor is the monthly minimum wage for that part of a position. For pay by the hour, the part
+-- depends on how many hours a full month is; 182 and 186 are both used, and this encoding does not settle it.
+GIVEN calc IS A `A severance calculation`
+      basis IS A `A basis for pay`
+      stretch IS A `A run of days`
+GIVETH A `The minimum wage and this sum`
+`what the floor does to the stretch` calc basis stretch MEANS `The minimum wage and this sum` WITH
+    `pay below the floor was raised to it`                                                     IS `the pay` LESS THAN `the floor`
+    `the full monthly minimum wage used`                                                       IS `the full wage`
+    `the day that figure was taken for`                                                        IS calc's `the work`'s `the last day of work`
+    `the part of a position the floor was applied for`                                         IS `the part`
+    `the floor depends on whether a full month is 182 or 186 hours, which is an open question` IS
+            basis EQUALS `fixed by the hour`
+        AND `the part` LESS THAN 1
+        AND `the pay` TIMES 182 LESS THAN `the floor` TIMES 186
+    WHERE
+        `the pay` MEANS `the monthly pay of the stretch before the floor` calc stretch
+        `the part` MEANS min 1 (`the part of a position worked on` (calc's `the work`) (Date (stretch's `first day number`)))
+        `the full wage` MEANS
+            `the full monthly minimum wage on the last day`
+                (calc's `the other facts`'s `the full monthly minimum wage on the last day, if known`)
+                (calc's `the work`'s `the last day of work`)
+        `the floor` MEANS `the full wage` TIMES `the part`
+
+-- The last stretch on which the floor raised the pay, or on which the open question of the hours would change
+-- the answer; NOTHING if there is none.
+GIVEN calc IS A `A severance calculation`
+      basis IS A `A basis for pay`
+GIVETH A MAYBE `The minimum wage and this sum`
+`the minimum wage in the sum` calc basis MEANS
+    CONSIDER reverse `those the floor touches`
+    WHEN EMPTY THEN NOTHING
+    WHEN touched FOLLOWED BY rest THEN JUST touched
+    WHERE
+        `those the floor touches` MEANS
+            filter (GIVEN done IS A `The minimum wage and this sum`
+                    YIELD    done's `pay below the floor was raised to it`
+                          OR done's `the floor depends on whether a full month is 182 or 186 hours, which is an open question`)
+                   (map (GIVEN run IS A `A run of days` YIELD `what the floor does to the stretch` calc basis run)
+                        (filter (GIVEN run IS A `A run of days` YIELD run's `first day number` AT MOST run's `last day number`)
+                                (`the stretches of the work` (calc's `the work`))))
+
+§§ `Pay that is not by the month`
+
+-- The regulations of 1964 give the components (reg 1), the collective agreement (reg 2), the last pay (reg 4)
+-- and a twelve-month average for output pay (reg 9). None turns an hourly, daily or weekly rate into a month's pay.
+GIVEN basis IS A `A basis for pay`
+      agreement IS A `Whether a collective agreement or extension order settles the matter`
+GIVETH A MAYBE STRING
+`about the month's pay used` basis agreement MEANS
+    IF     agreement EQUALS `an agreement or order settles it`
+    THEN NOTHING
+    ELSE CONSIDER basis
+         WHEN `fixed by the month` THEN NOTHING
+         WHEN `fixed by the quantity produced` THEN NOTHING
+         WHEN `fixed for carrying out a particular piece of work` THEN NOTHING
+         OTHERWISE JUST "The regulations of 1964 give no method for turning pay by the hour, day or week into a month's pay. This figure uses the amounts entered for the last month's pay, and no factor was applied. A different last month would give a different figure."
+
+§§ `The answer`
+
+-- Every ground of the right is asked first, through `the reasons nothing is owed under the Law`; the sum is
+-- computed only when severance pay is owed.
+GIVEN case IS A `The facts of a severance question`
+      calc IS A `A severance calculation`
+      basis IS A `A basis for pay`
+GIVETH A `What is owed in severance pay`
+`what is owed in severance pay` case calc basis MEANS
+    IF NOT (`severance pay is owed under the Law` case)
+    THEN `nothing is owed under the Law` WITH
+            `shekels owed under the Law`                                                      IS 0
+            `why nothing is owed`                                                             IS `the reasons nothing is owed under the Law` case
+            `the sum a contract, agreement or custom gives, which the Law does not take away` IS
+                calc's `the other facts`'s `the severance that a contract, agreement or custom gives, if more than the Law`
+    ELSE
+        IF      calc's `the work`'s `the worker is a seasonal worker`
+            AND null (calc's `the work`'s `the seasons worked, for a seasonal worker`)
+        THEN REFUSE "list the seasons worked: for a seasonal worker the sum counts the seasons"
+        ELSE
+            IF `only section 3 gives the right` case
+            THEN `the words leave the sum open, so no single figure is given` WITH
+                    `why it is open`                                               IS "Severance pay is owed here only because of section 3: the dismissal came shortly before the end of the first year. Section 12(a) gives pay for each year of work and a proportional sum for a part of a year that follows one. The words can be read in the three ways below."
+                    `shekels if the pay for a whole year is due`                   IS `the sum still owed if the pay for a whole year is due` calc
+                    `shekels if the share of the year worked is due`               IS `the severance pay that the employer still owes` calc
+                    `shekels if section 12(a) gives nothing for less than a year`  IS `the sum still owed if section 12(a) gives nothing for less than a year` calc
+                    `the minimum wage in these sums`                               IS `the minimum wage in the sum` calc basis
+                    `about the month's pay used in them`                           IS `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
+            ELSE `this sum is still owed` WITH
+                    `shekels`                                                      IS `the severance pay that the employer still owes` calc
+                    `the minimum wage in this sum`                                 IS `the minimum wage in the sum` calc basis
+                    `about the month's pay used`                                   IS `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)

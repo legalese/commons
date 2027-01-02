@@ -424,18 +424,51 @@ GIVETH A BOOLEAN
 
 -- ss 15, 16, 17, 28: what takes the right away.
 GIVEN case IS A `The facts of a severance question`
-GIVETH A BOOLEAN
-`nothing takes the severance pay away` case MEANS
-        NOT (`section 15: the pension takes the place of severance pay` (case's `a law entitles the worker or a survivor to a pension from the employer on retirement or otherwise`))
-    AND `sections 16 and 17: the share of severance pay that is left`
-            (case's `the share that the applicable agreement or standing orders leave, where the circumstances justify less`)
-            (case's `the share a court fixed, in a branch with no collective agreement`)
-            (case's `the work`'s `the worker is a member of the police or the prison service`)
-        GREATER THAN 0
-    AND NOT (`section 28: the agreement takes the place of the Law for severance pay`
+GIVETH A LIST OF STRING
+`the ways something takes the severance pay away` case MEANS
+    concat (LIST
+        (IF `section 15: the pension takes the place of severance pay` (case's `a law entitles the worker or a survivor to a pension from the employer on retirement or otherwise`)
+         THEN LIST "a law gives a pension from this employer, which takes the place of severance pay (section 15)"
+         ELSE EMPTY),
+        (IF `sections 16 and 17: the share of severance pay that is left`
+                (case's `the share that the applicable agreement or standing orders leave, where the circumstances justify less`)
+                (case's `the share a court fixed, in a branch with no collective agreement`)
+                (case's `the work`'s `the worker is a member of the police or the prison service`)
+            GREATER THAN 0
+         THEN EMPTY
+         ELSE LIST "the collective agreement, the service rules or the labour court leaves no share of severance pay (sections 16 and 17)"),
+        (IF `section 28: the agreement takes the place of the Law for severance pay`
                 (case's `the agreement says expressly that severance pay is included in the pay`)
                 (case's `the labour minister or an authorised person approved that agreement`)
-                (case's `a collective agreement that applies requires severance pay`))
+                (case's `a collective agreement that applies requires severance pay`)
+         THEN LIST "the approved written agreement puts severance pay inside the pay, and no collective agreement requires severance pay (section 28)"
+         ELSE EMPTY))
+
+GIVEN case IS A `The facts of a severance question`
+GIVETH A BOOLEAN
+`nothing takes the severance pay away` case MEANS
+    null (`the ways something takes the severance pay away` case)
+
+-- Every ground on which nothing is owed, in one place. An empty list means severance pay is owed, unless
+-- section 34 or section 19 refuses the question (see the next rule).
+GIVEN case IS A `The facts of a severance question`
+GIVETH A LIST OF STRING
+`the reasons nothing is owed under the Law` case MEANS
+    concat (LIST
+        (IF `the end of the work is treated as a dismissal` (case's `how the work ended`) (case's `the work`'s `the worker is a member of the police or the prison service`)
+         THEN EMPTY
+         ELSE LIST "the way the work ended is not one that the Law treats as a dismissal, on these facts"),
+        (IF `the time that the Law asks for has been worked` case
+         THEN EMPTY
+         ELSE LIST "less than one year of continuous work (two seasons in two consecutive years for a seasonal worker), and section 3 does not apply"),
+        (IF `the notices that the ground requires have been given` (case's `how the work ended`)
+         THEN EMPTY
+         ELSE LIST "the notices that section 7(b) asks for have not been given"),
+        `the ways something takes the severance pay away` case,
+        (IF     case's `how the work ended` EQUALS `the worker died`
+            AND NOT (`there is a person who can take the severance pay of a worker who died` case)
+         THEN LIST "no one in the list can take the severance pay of a worker who died (section 5)"
+         ELSE EMPTY))
 
 -- src:p282888:5 | (א) מי שעבד שנה אחת ברציפות – ובעובד עונתי שתי עונות בשתי שנים רצופות – אצל מעסיק אחד או במקום עבודה אחד ופוטר, זכאי לקבל ממעסיקו שפיטרו פיצויי פיטורים.
 -- src:p282888:6 | ”עונה“, לענין חוק זה – שלושה חדשים רצופים בשנה שבהם עבד לפחות 60 יום.
@@ -449,12 +482,26 @@ GIVETH A BOOLEAN
     ELSE
         IF (`section 19: the agreements on the priority right govern severance pay` (case's `dismissed for a cut in the work and promised a priority right to come back`) TRUE)
         THEN REFUSE "the worker was promised a priority right to come back: the agreements on that right decide the severance pay (section 19), and they are not held here"
-        ELSE        `the end of the work is treated as a dismissal` (case's `how the work ended`) (case's `the work`'s `the worker is a member of the police or the prison service`)
-                AND `the time that the Law asks for has been worked` case
-                AND `the notices that the ground requires have been given` (case's `how the work ended`)
-                AND `nothing takes the severance pay away` case
-                AND (   NOT (case's `how the work ended` EQUALS `the worker died`)
-                     OR `there is a person who can take the severance pay of a worker who died` case)
+        ELSE null (`the reasons nothing is owed under the Law` case)
+
+-- s 5(a), (b), (b1): who takes the money of a worker who died, and whether it goes through the labour court.
+GIVEN people IS A LIST OF `A survivor`
+      facts IS A `The special period on the home front`
+      `the day of the death` IS A DATE
+GIVETH A `Where the money of a worker who died goes`
+`where the money of a worker who died goes` people facts `the day of the death` MEANS
+    IF `section 5(b1): the death was in the determining period` facts `the day of the death`
+    THEN
+        IF `section 5(a): there is a spouse or a dependent child` people
+        THEN `paid by the employer to the family`
+        ELSE `paid by the employer to the heirs by law or under the will`
+    ELSE
+        IF count (`section 5(a): the survivors among` people) EQUALS 0
+        THEN `no one in the list can take it`
+        ELSE
+            IF `section 5(b): the money is deposited at the regional labour court` people facts `the day of the death`
+            THEN `deposited at the regional labour court, for the relatives the court names`
+            ELSE `paid by the employer to the family`
 
 @ref Severance Pay Law ss 1(b), 5, 9A (src:p282888:7)
 GIVEN case IS A `The facts of a severance question`
@@ -466,16 +513,10 @@ GIVETH A `Who pays the severance pay`
         CONSIDER case's `how the work ended`
         WHEN `the employers at the workplace were replaced` facts THEN `the previous employer`
         WHEN `the contractor's engagement ended` facts THEN `the contractor whose engagement ended`
-        -- s 5(b1)(2) applies "notwithstanding (a) and (b)": in the determining period the survivors are the
-        -- spouse and the dependent child only, and without them the heirs take.
         WHEN `the worker died` THEN
-            IF `section 5(b1): the death was in the determining period` (case's `the special period on the home front`) (case's `the work`'s `the last day of work`)
-            THEN
-                IF `section 5(a): there is a spouse or a dependent child` (case's `the survivors`)
-                THEN `the employer, to the survivors`
-                ELSE `the employer, to the heirs`
-            ELSE
-                IF `section 5(b): the money is deposited at the regional labour court` (case's `the survivors`)
-                THEN `the employer, into the regional labour court for the survivors`
-                ELSE `the employer, to the survivors`
+            CONSIDER `where the money of a worker who died goes` (case's `the survivors`) (case's `the special period on the home front`) (case's `the work`'s `the last day of work`)
+            WHEN `paid by the employer to the family` THEN `the employer, to the survivors`
+            WHEN `deposited at the regional labour court, for the relatives the court names` THEN `the employer, into the regional labour court for the survivors`
+            WHEN `paid by the employer to the heirs by law or under the will` THEN `the employer, to the heirs`
+            WHEN `no one in the list can take it` THEN `nobody, under the Law`
         OTHERWISE `the employer who dismissed the worker, or is treated as having dismissed them`

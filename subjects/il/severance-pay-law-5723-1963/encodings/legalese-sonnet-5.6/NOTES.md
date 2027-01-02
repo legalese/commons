@@ -57,14 +57,15 @@ The two readings are tests in `sv-tests-sum.l4`, each named for its reading.
 Run on 2027-01-02 with `.claude/skills/encoding-a-subject/check.sh` on build 124 (`1.7.124 (main, 78e7e3b)`), the pinned main release.
 
 - Every module: 0 errors, 0 warnings.
-- Assertions: 550 satisfied, 0 failed, 0 refused.
+- Assertions: 664 satisfied, 0 failed, 0 refused.
 - Duty rules: 0.
-- In this folder as it stands, `check.sh` reports FAILED with 10 items to fix, all of one kind: no deposited text holds what a file quotes, for the six texts above.
-- In a throwaway copy of the subject, with a record for each of those six texts and the texts given by `--texts`, it reports PASSED: 181 quote lines, none left uncompared.
-- A control on that copy, with one word added to one quote line, reports that line as not matching.
+- In this folder as it stands, `check.sh` reports PASSED: 182 quote lines, 169 of them NOT COMPARED because the six texts are linked and not here.
+- With the six converted texts given by `--texts`, it reports PASSED: 182 quote lines, none left uncompared.
+- A control on a throwaway copy, with three letters added to one quote line, reports that quotation as held by no text.
 
-The same `.l4` files also run on build 128 with 550 satisfied and no errors or warnings.
-Depositing the six texts and their records is the step that would make `check.sh` pass in place.
+The same `.l4` files also run on build 128 with 664 satisfied and no errors or warnings; `check.sh` fails that run on one item only, that the repository checks with build 124.
+
+Each of the six texts has a record in `registers/source-bundle/`. The converter they name, `hewiki_openlaw.py` version 1, is not yet a file under `docs/source-record/converters/` here: it is being added separately.
 
 The published minimum-wage figures copied here run from 1 April 2025, so the floor of section 13B refuses for a last day of work before that (other than 1987-88) unless the monthly minimum wage is given.
 
@@ -73,7 +74,8 @@ The published minimum-wage figures copied here run from 1 April 2025, so the flo
 - `il-work-nouns.l4`, `sv-nouns.l4`: the nouns.
 - `sv-right.l4`: the right, continuity, the worker who died, and what takes the right away.
 - `sv-sum.l4`: the sum.
-- `sv-grounds.l4`: how the work ended and who pays.
+- `sv-grounds.l4`: how the work ended, the grounds on which nothing is owed, who pays, and where the money of a worker who died goes.
+- `sv-how-much.l4`: how much is owed, starting from the right, with the sums under each reading where the words leave it open, and what the answer says about the minimum wage and pay by the hour.
 - `sv-funds.l4`: payments into funds, deposit and priority.
 - `sv-seat-facts.l4`: builders that the two seat files share.
 - `sv-seat.l4`, `sv-seat-employer.l4`: the two seats.
@@ -84,8 +86,11 @@ The published minimum-wage figures copied here run from 1 April 2025, so the flo
 
 The first seat is a worker whose work ended, and the family of a worker who died (`sv-seat.l4`).
 The second is the employer's payroll clerk with the same questions (`sv-seat-employer.l4`).
-Each has twelve questions: a plain yes or no on entitlement; whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; when it is due; and whether a settlement or receipt takes effect.
-The two questions about the due date answer with a sentence saying that the date is not here.
+Each has thirteen questions: a plain yes or no on entitlement; whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; whether the money of a worker who died is paid to the family or deposited at the labour court; when it is due; and whether a settlement or receipt takes effect.
+The questions about the due date answer with a sentence saying that the date is not here.
+The question about how much starts from the same rule as the question about whether it is owed: where nothing is owed, it gives 0 under the Law and lists why.
+It also says when pay was raised to the minimum wage (with the figure used and the day it was taken for), when the regulations give no method for pay by the hour, day or week, and, where the words leave the sum open (F29), the figure under each reading.
+A sum that a contract, agreement or custom gives, which the Law does not take away, is reported beside a 0, not in place of it.
 
 No question carries `@export`.
 The encoding guide, section 3, rule 1, asks for a fresh reader to find nothing in a question before it is published, and no such reader has read these.
@@ -230,7 +235,7 @@ A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-sc
 | provision | condition, exception or limit | disposition |
 | --- | --- | --- |
 | approval, opening | payments from publication replace severance pay for the pay and time they were made on | encoded |
-| approval, opening | payments split between a pension fund and an insurance fund | deferred: no rates are given for a split, so the rule refuses |
+| approval, opening | payments split between a pension fund and an insurance fund | deferred: no rates are given for a split, so the rule refuses (F30) |
 | (1)(a) | pension fund: 14 and a third; or 12 with 2 and a third besides; 12 alone replaces 72 percent | encoded |
 | (1)(b)(1) | insurance fund: 13 and a third with disability insurance at the lower of the needed rate and 2.5 percent | encoded |
 | (1)(b)(2) | 11 percent with disability insurance replaces 72 percent; with 2 and a third besides, 100 percent | encoded |
@@ -242,6 +247,8 @@ A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-sc
 
 No rule is written as `PARTY ... MUST`.
 The Law states severance pay as a right to a sum, its due date is in a law not held, and the one dated duty (section 25) turns on an order that is not held, so it is given as a date.
+
+On 2 January 2027 nine prepared questions on severance pay were put to this encoding by a helper who saw no answers: the seven that the text settles and that could be put all agreed with answers written from the Hebrew text alone; what the other two showed has been mended. The questions and answers were written by a model, not by a lawyer.
 
 ## What the texts turn out to say
 
@@ -277,12 +284,16 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F20 | "Not above ten" for a foster child | ten completed years at most | up to the tenth birthday |
 | F21 | Notice given after resigning | no entitlement under section 7(b) | entitlement 15 days after the late notice |
 | F22 | An offer "at least three months before" | delivered no later than three months before the last day | 90 days |
-| F23 | Section 3 | applies to actual dismissal only, and the sum is in proportion to the time worked | applies to deemed dismissals, or a full year's sum |
+| F23 | Does section 3 reach a dismissal that the Law only deems to be one, such as a resignation for health? | no: actual dismissal only | yes |
 | F24 | The year of work | is also needed where the worker died or enlisted in the police | not needed there |
 | F25 | Change of employers without a move of workplace | is not itself a dismissal by the previous employer | it is |
 | F26 | Death in the determining period with no spouse or dependent child | heirs, even where a dependent parent survives | the other survivors of section 5(a) |
 | F27 | Section 12(a) as gazetted in 1964 reads "כעובד במשכורת" and "כעובד בשכר"; the consolidation prints "בעובד במשכורת" and "בעובד בשכר" | the corrected words: each year by what the worker was in it (decided by Claude 2027-01-02, pending Meng's review) | the printed words: the standing at the end rules every year |
 | F28 | National-civic service that did not begin before 31 August 2026, after a resignation made on or before that day | the rule refuses (decided by Claude 2027-01-02, pending Meng's review); service begun on 31 August itself is not "before" it | covered because resigned in time, or not covered because begun late |
+| F29 | Dismissed shortly before the end of the first year, nothing proved (section 3): how much is owed? Section 3 says "ואין פיטורים כאלה פוגעים בזכות הפיצויים" | none taken: the sum question gives a figure for each reading and no single one | (a) a whole year's pay, as section 3 keeps the right and regulation 1 of 1983 gives "שכר חודש אחד לכל שנת עבודה"; (b) the share of the year worked; (c) nothing by section 12(a), which gives a proportional sum for "חלק של שנה שלאחר שנת עבודה מזכה את העובד בפיצויים יחסיים" (for a seasonal worker the section gives the share even where the periods do not make a year, so no reading is left open there) |
+| F30 | An employer who paid into a pension fund and an insurance fund at once: on which pay is each fund's rate tested? The approval speaks of "השכר שממנו שולמו התשלומים האמורים" | none taken: the rule refuses | (a) each fund's rate is tested on the part of the pay that went to that fund; (b) each fund's rate is tested on the whole pay |
+| F31 | Pay by the hour, day or week: how is a month's pay reached? Regulations 282664 give no method (regulation 9 covers output, piece and turnover pay only) | the amounts entered as paid for the last month, with a statement in the answer that no factor was applied | a factor of days or hours a month, or an average over a longer time; none is applied |
+| F32 | The minimum-wage floor for a part of a position, for pay by the hour: a full month is 182 or 186 hours | not decided here: the answer takes the part of a position as entered and says when the floor depends on that number | 182 hours; 186 hours |
 
 ## Open questions and what is needed before relying on it
 
@@ -291,7 +302,9 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 - The agreements that sections 16, 19, 20 and 31(a) point to change answers and are not held.
 - Section 20 of the Wage Protection Law (the due date and the addition for delay) needs its own encoding joined to this one.
 - A change between salaried and wage worker within the time before 1 August 1983 is not asked: one basis is taken for all of it.
-- Split fund payments (a pension fund and an insurance fund together) need a ruling.
+- Split fund payments (a pension fund and an insurance fund together) need a ruling (F30).
+- The sum where less than a year was worked and only section 3 gives the right needs a ruling (F29).
+- How many days before the end of the first year is "shortly before": the Law gives no number, and the person must judge it.
 
 ## Copied modules
 
