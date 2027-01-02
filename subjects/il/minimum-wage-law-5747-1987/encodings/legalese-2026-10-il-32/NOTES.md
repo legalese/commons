@@ -64,7 +64,7 @@ No row is left deferred.
 
 ## 3. Fork register
 
-All forks below are "ruled by Meng 2026-10-08 (SHRUG)" as a policy: one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
+All forks below but F13 are "ruled by Meng 2026-10-08 (SHRUG)" as a policy: one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
 Forks marked "assumed, not ruled" are choices of this row, to be reverted alone if wrong.
 
 | Fork | Question | Readings | Default |
@@ -81,6 +81,39 @@ Forks marked "assumed, not ruled" are choices of this row, to be reverted alone 
 | F11 | Does the s 5 floor apply in the dated lookup? | yes where two adjacent figures are held (525 to 551; 6,247.67 to 6,443.85) | applied (v0.1.1; changes nothing on these figures) |
 | F12 | A position of 0% (independent finding 3) | a position or not | the text does not say; refused; not a gating choice |
 | F10 | What does a fraction of a position do to a daily or an hourly minimum wage? | the same fraction; none (an hourly wage is already per hour) | decline by name (only the monthly basis is answered) |
+| F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in, so an employee paid by the hour is owed the hourly minimum for each hour; M: the month's minimum for a month of a full position, whatever the unit of pay | the text decides, P; see section 3a (decided by Claude 2027-01-02, pending Meng's review) |
+
+## 3a. Fork F13: an employee paid by the hour who works a full position
+
+Section 2(a) gives an employee in "משרה מלאה, כנהוג במקום עבודתו", a full position as is customary at the workplace, pay not below "שכר המינימום לחודש, שכר המינימום היומי או שכר המינימום לשעה, הכל לפי הענין": the monthly, the daily or the hourly minimum, as the case may be (line 28).
+It does not say what "the case" is.
+The encoding takes it to be the unit in which the employee's pay is fixed.
+A second reader (a language model given only the text of the Law, not a lawyer) pointed out that the month's minimum is another reading of the same words.
+This section records that reading; no answer and no module changed.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+**When it matters.** The hourly minimum is a 186th of the month's, so the two readings agree for a full position of 186 hours in the month and differ for any other.
+From 1 April 2026, with a month's minimum of 6,443.85 shekels:
+
+| hours of a full position in the month | reading P, the hourly minimum for each hour | reading M, the month's minimum | P less M |
+| --- | --- | --- | --- |
+| 160 | 5,543.10 | 6,443.85 | -900.75 |
+| 186 | 6,443.85 | 6,443.85 | 0 |
+| 200 | 6,928.87 | 6,443.85 | 485.02 |
+
+The same question arises for an employee paid by the day, where the month holds more or fewer days than the 25 or 21 2/3 of line 24.
+
+**Why reading P.**
+
+- Section 2(a) speaks only of employees in a full position; part-time employees are in section 2(b). If every one of them were owed the month's minimum, the words "the daily or the hourly minimum" in section 2(a) would apply to nobody.
+- Where the Law sorts employees for this purpose elsewhere, it does so by the unit of pay: section 18(b)(1) leaves to regulations an employee "ששכרו אינו משתלם על בסיס של חודש, יום או שעה", whose pay is not on the basis of a month, a day or an hour, and section 18(b)(2) one who is paid partly on such a basis (lines 158 and 159).
+- The independent test pass took the same reading (`DECIDED-ANSWERS.md`, A3).
+
+**What reading M rests on.** "As the case may be" does not name the unit of pay, and the condition of a full position stands before all three figures.
+On reading P an employee paid by the hour whose workplace has a shorter full position can work it in full and be owed less than the month's minimum, and the condition of a full position then does nothing for that employee.
+
+**How to get the other figure.** `the full-time minimum wage in the unit of pay for` an employee answers in the unit of pay, as its name says.
+For the month's minimum, ask the same question with the pay fixed `paid by the month`, or ask `the full monthly minimum wage of an employee aged 18 or over on` the day.
 
 ## 4. Answer table
 
@@ -143,6 +176,7 @@ The deposited consolidation may be stale on this, and every hourly answer and F1
 
 - Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the supplementary regulations for the daily minimum wage 5759-1998; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
 - Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against 186 hours (reading B)?
+- Is a full-time employee paid by the hour or the day, whose full position is shorter than the month that line 24 or 25 assumes, owed the month's minimum (fork F13, section 3a)?
 - Does s 3(d) reach an employee paid a combined wage plus a fixed supplement?
 - Is a figure in the Institute's table between two 1 April dates ever different (fork F6)?
 
