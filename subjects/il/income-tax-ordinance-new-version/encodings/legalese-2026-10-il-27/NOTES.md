@@ -1,4 +1,4 @@
-# NOTES — row IL-27 (version 0.1.1)
+# NOTES — row IL-27 (version 0.1.3)
 
 Income Tax Ordinance ss 39A, 39B, 40A to 40F, 41, 44, 45, 46 to 46C, 47A; s 35(e) with the rules of 5738-1977; s 47(d) with the Regulations of 5740-1980; the Retirement Age Law 5764-2004.
 Run `IL-27-20261008`, agent `enc-il-27`, 2026-10-08 to 2026-10-09, one session, no sub-agents.
@@ -346,6 +346,18 @@ The tester's other findings, as they stand:
 
 - I07 TESTER-WRONG: 25,000 donated and 10,000 carried in against a 30,000 ceiling is 10,500, whichever is taken first (F16); the declared failure stands.
 - Declared failures H07 (SCOPE: the ceiling of the regulations of 5756-1996 is a caller input) and J11 (AMBIGUITY: 16% of 165,228 is 26,436.48, while the note prints 26,436) stand.
-- Ambiguities: E12 (s 39B reading T, 29 days: the encoding's refusal is the better answer); F23 (s 40B born 15 June 2010 at the default declines, F4); G07 (s 41 registered spouse: a refusal where the tester expected 0, same substance); J11 above.
+- Ambiguities: E12 (s 39B reading T, 29 days: the encoding's refusal is the better answer); F23 (s 40B born 15 June 2010 at the default declines, F4); G07 (s 41 registered spouse: a refusal where the tester expected 0, same substance; answered 0 since version 0.1.3, section 16); J11 above.
 - Scope, not encoded by this row: s 39 (the helping spouse) and s 40(b) (single-parent child points) have no module here (rows IL-08 and the capstone take them); s 35(b), the returning-resident definition and the "first time only" rule of s 35(c); s 41(2)'s s 66 points (an input); the couple/single ceilings and relatives of ss 44 and 45 (inputs); s 46's recognition of institutions and the company rate (inputs); s 47A(c), (d); the Retirement Age Law's compulsory and early ages (ss 4, 5, 7, 8, 10, 12, Part C); tax years before 2024 (A17, A18, F47, F48, refused by A1).
 - Thinly covered by the independent pass: ss 40A (4 cases, none for a woman), 40E, 45, 46A/46B, rules 2 and 3; not at all: ss 39 and 40(b).
+
+## 16. Version 0.1.3 (2027-01-02): section 41 and a registered spouse
+
+Decided by Claude 2027-01-02, pending Meng's review.
+Line 1690 gives the credit points of section 41 to a spouse "שאיננו בן זוג רשום", a spouse who is not a registered spouse.
+A registered spouse therefore has no credit points under section 41, and the question "the credit points under section 41" is now answered 0, where it was refused before.
+The 0 is the answer of section 41 only: sections 64B and 65 govern the registered spouse's tax (row IL-08), and this row does not reach them.
+The 0 comes before the check that the months add up, so a registered spouse has 0 whatever months the caller states.
+Still refused: months that do not add up to twelve for a spouse who is not registered, and a month of part marriage where the readings of fork F6 give different points.
+`ito-il27-tests-s41.l4` now asserts the 0 in place of the refusal, and the independent tester's G07 passes.
+`tests-independent.l4` is unchanged, and its declared refusals drop from 8 to 7.
+No other encoding in the repository imports or copies `ito-s41-spouse-married-part-year.l4`.
