@@ -19,6 +19,7 @@ Its words were compared on 2027-01-02 with the New York Senate's web text of the
 - **Method, version 0.3.0.** The same model changed four answers that the reader and the encoder had found doubtful, one at a time, each with tests written from the text.
   A fresh reader, working from the article and the questions only, then found no wrong answer on the facts given and seven faults of wording, which version 0.3.1 mends.
   The same reader then verified the reworded questions and found two more faults of wording (whose modifications count toward the operations, and what starts the 72-hour clock), which are mended.
+- **Method, versions 0.3.1 and 0.3.2.** Wording only: 0.3.1 mended the faults the fresh reader found; 0.3.2 says in the questions that "its frontier models" is not defined, and a second reader's findings on that wording were mended.
 - **Who wrote it, and whose law it is.** The model that wrote this encoding, Claude, is made by Anthropic, and Anthropic is one of the companies this article covers: Anthropic PBC is on the office's list of registered large frontier developers.
   The tester and the reader are the same maker's model, so neither is independent of that interest.
   So where a reading favours the developer, the fork register says so and quotes the words that support the other reading.
@@ -227,6 +228,7 @@ The last column says whether the reading taken favours the developer and, where 
 | F46 | Are copies of federal incident reports a document "required to be ... transmitted"? | (a) yes, or failing to send them is a failure to report an incident as § 1422 requires; (b) no, § 1422(9)(b)(iii) says "send" | (a) | § 1422(9)(b)(iii), § 1427(1) | no |
 | F47 | Is a smaller developer's false statement about its own framework within § 1421(4)(a)(i)? | (a) yes, where it is also a statement about "its management of catastrophic risk": § 1420(7) defines the framework as "protocols to manage, assess, and mitigate catastrophic risks"; (b) no: (a)(ii) deals with statements about the framework and binds only a large developer, and would add nothing if (a)(i) covered them | the developer says whether the statement is about managing that risk, and the question says that one about the framework can be. If it says no, the answer is "no violation" | § 1420(7); § 1421(4)(a)(i), (ii) | (b) would |
 | F48 | Whose 1 January 2027 is it? | (a) New York's; (b) the day where the developer is; (c) the day by UTC | (a), a reading the article does not state. Midnight is taken at UTC-5, New York's standard time | chapter 96 § 3 "January 1, 2027", with no place | west of New York no, east of it yes; (b) would in the west |
+| F49 | Which models are "its frontier models" in § 1422(3)(a)? | (a) those the developer has trained or begun to train, as § 1420(8) defines the developer by its training; (b) also a frontier model another developer trained that it has bought, deploys or otherwise uses as its own | (a): for an incident with another developer's model the answer is that no report to the office is owed. The article does not define the words, so the two questions that turn on them say that this is open to doubt (from version 0.3.2) | § 1422(3)(a) "pertaining to one or more of its frontier models"; § 1428(2) contemplates a transfer of ownership of a developer; the same words are in § 1421(4)(a)(i) and § 1422(2)(a) | yes |
 
 Readings taken in version 0.1.0 that favour the developer, with the words for the other reading:
 
@@ -523,6 +525,15 @@ Each choice is decided by Claude 2027-01-02, pending Meng's review.
    It is the same answer for the same cases, in longer words; a program that compares the text of the answer has to be changed.
    - `raise-tests.l4`, the 2 assertions that expect this answer: the longer words. No other earlier test line changed.
 
+## Wording mended in version 0.3.2
+
+For an incident with another developer's model the 72-hour question answers that no report to the office is owed, and the 24-hour question, for a model already trained, names the disclosure and no report.
+Both rest on reading "its frontier models" (§ 1422(3)(a)) as the frontier models the developer has trained or begun to train, and the article does not define those words.
+The descriptions of the two questions now say so and give the wider reading (F49).
+So do the description of the penalty question, for a failure to report within 72 hours, and the inputs that ask about "your frontier models" in the questions on false statements (§ 1421(4)(a)(i)) and on internal-use summaries (§ 1422(2)(a)).
+No answer changed, in value or in words, and no test line changed.
+Decided by Claude 2027-01-02, pending Meng's review.
+
 ## Coverage table
 
 | Provision | Disposition |
@@ -740,10 +751,11 @@ For version 0.1.0, changing one expected report moment from 10:00 to 10:01 (turn
 9. F44 and F45: may a developer go on between a material change and the renewal, and before the department has assessed its share?
 10. F3: is a model in training a frontier model once more than 10^26 operations are intended?
 11. F42 and F43: what does § 1428(3)(c) ask of a private company whose parent is publicly traded?
+12. F49: which models are "its frontier models" in § 1422(3)(a)?
 
 ## Before relying on it
 
 Do not.
 Check the text against the official Laws of New York and have a New York lawyer read the forks, F3, F18 and F27 first.
 Have a person confirm the four answers mended in version 0.3.0.
-Have a fresh reader go through the questions as reworded in version 0.3.1, as the encoding guide asks before a question is published.
+Have a fresh reader go through the questions as reworded in versions 0.3.1 and 0.3.2, as the encoding guide asks before a question is published.
