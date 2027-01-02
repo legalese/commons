@@ -7,7 +7,8 @@ No domain expert has read it; HG1 has not been sought.
 
 Read with it: `RECONCILE.md` (how the rows' nouns were reconciled, and the changes proposed to the rows) and `GAPS.md` (the provisions no row encodes, in IL-08's work order).
 
-**Version 0.6.1 (2027-01-02)** copies two modules of row IL-32 again after that row's version 0.3.1; no answer changes (section 16).
+**Version 0.6.2 (2027-01-02)** copies two modules of row IL-32 again after that row's version 0.3.1; no answer changes (section 17).
+**Version 0.6.1 (2027-01-02)** copies three modules of row IL-32 again after that row's version 0.2.1; no answer changes (section 16).
 **Version 0.6.0 (2026-10-09)** follows the rows for the new Laws into the capstone, under the lead's rule that a row is wired in only where it removes a refusal or a stated input convention and moves no answer for the existing households (backlog row IL-55, agent `capstone-il-55`): section 15.
 **Version 0.5.0 (2026-10-08)** follows Meng's SHRUG ruling on the remaining ambiguities, carried out in the rows by IL-46 to IL-53, into the capstone (backlog row IL-54, agent `capstone-il-54`): section 14.
 **Version 0.4.0 (2026-10-08)** follows Meng's SHRUG, TAKEAWAY and DESSERT rulings, carried out in the rows by IL-37 to IL-42 and IL-45, into the capstone (backlog row IL-44, agent `capstone-il-44`): section 13.
@@ -1521,9 +1522,16 @@ For each item: what is missing, and the existing households and figures that wou
 | FW12 | Rows IL-30, IL-31, IL-34 | a second kind of income (IL-30); tax year 2025 and its s 121B(a) amount (IL-31); several employers, s 341, national-civic service (IL-34) | none existing. |
 | FW13 | The capstone's own: row IL-02's F18 compared at the tax; fork K16 and the earner's age; row IL-01's F2 for an earner with no salary; the rows' other readings by name (IL-08 F15; IL-06 F3, F7, F14, F18; IL-02 F1, F6, F7, F8, F14) | a comparison at the tax, as K23 does, or the facts | none existing for each (14.9, 15.10). |
 
-## 16. Version 0.6.1 (2027-01-02): two modules of row IL-32 copied again
+## 16. Version 0.6.1 (2027-01-02): three modules of row IL-32 copied again
 
-Row IL-32's versions 0.2.0 to 0.3.1 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commit.
+Row IL-32's versions 0.2.0 and 0.2.1 changed `mw-il32-nouns.l4`, `mw-s1-definitions.l4` and `mw-il32-published-figures.l4`, so the three were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commits.
+The copies here used to say that the hourly minimum wage is a 186th of the month's on every day; they now give the daily and the hourly fractions by date, and no month's figure for 1 October 1987 to 31 March 1988.
+This encoding asks row IL-32 only for the full adult minimum wage of a month in 2025 or 2026, which those versions do not touch, so no answer here changes.
+`check.sh` prints the same counts for every file before and after, with unstable build 20261229-3e958e4: 874 satisfied, and the declared 25 failed and 11 refused.
+
+## 17. Version 0.6.2 (2027-01-02): two modules of row IL-32 copied again
+
+Row IL-32's versions 0.3.0 and 0.3.1 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commit.
 `mw-il32-published-figures.l4` did not change.
 This encoding asks row IL-32 only for the full adult minimum wage of a month, which those versions do not touch, so no answer here changes.
 `check.sh` prints the same counts for every file before and after, with unstable build 20261229-3e958e4: 874 satisfied, and the declared 25 failed and 11 refused.

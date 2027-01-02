@@ -58,7 +58,7 @@ Source lines are in the deposited file.
 | s 18A (164) | jurisdiction | out-of-scope | labour court |
 | s 19 (167) | merged text | inert | editorial |
 | s 20 (170) | commencement 1 April 1987 | encoded for the daily and hourly fractions, which are refused for an earlier day; a month's minimum for an earlier day is refused as having no source | `mw-s1-definitions.l4` |
-| s 21 (173-177) | transitional amounts | encoded; the dated lookup `the full monthly minimum wage ... on` DAY reaches them (v0.1.1): 525 from 1 April 1987, 551 from 1 October 1987 to 31 March 1988 (F6, assumed; s 21(a)(2) does not detract from s 4) | `mw-s1-definitions.l4`, `mw-il32-published-figures.l4` |
+| s 21 (173-177) | transitional amounts | encoded; the dated lookup `the full monthly minimum wage ... on` DAY reaches them (v0.1.1): 525 from 1 April 1987, 551 by its own name only: the dated lookup declines from 1 October 1987 to 31 March 1988, because s 21(a)(2) does not detract from s 4 and the notices of an increase are not held (F6, v0.2.1) | `mw-s1-definitions.l4`, `mw-il32-published-figures.l4` |
 
 No row is left deferred.
 
@@ -74,11 +74,11 @@ Forks marked "assumed, not ruled" are choices of this row, to be reverted alone 
 | F3 | Does a component the text neither lists nor excludes count (line 34 lists a closed set)? | it counts; it does not count | decline where counting changes the amount |
 | F4 | Is a daily wage defined for a week of other than five or six days? | the text defines only those two | no fork: the working week is a two-valued input, so the question cannot be asked |
 | F5 | In what unit is the time of absence measured (s 2(c), line 30)? | days; hours; working time | the caller supplies the fraction; the unit is the caller's (assumed, not ruled) |
-| F6 | How long does a published figure hold? | until the next 1 April; until a notice | assumed, not ruled: a figure published for 1 April holds to 31 March 1 year later, as IL-05 recorded no change in between; the dates from 1 April 2027 decline |
+| F6 | How long does a published figure hold? | until the next 1 April; until a notice | assumed, not ruled: a figure published for 1 April holds to 31 March 1 year later, as IL-05 recorded no change in between, and the 525 of s 21(a)(1) from 1 April to 30 September 1987; the dates from 1 April 2027 decline. The 551 of s 21(a)(2) is not carried: from 1 October 1987 to 31 March 1988 the lookup declines, because notices of an increase under s 4 were published (line 57) and are not held (section 6c; decided by Claude 2027-01-02, pending Meng's review) |
 | F7 | Rounding of the daily and hourly figures | the Law prints none | no rounding: the encoding returns the exact quotient; the Institute prints rounded cents |
 | F8 | May a pay for a day that is below the minimum be met by a pay for a month? | not asked | no comparison across periods; the caller supplies the figure of the same period |
 | F9 | "שמלאו לו 18 שנים" (line 28): at 18 or from the day after? | 18 completed years or more | assumed, not ruled: age 18 is an adult |
-| F11 | Does the s 5 floor apply in the dated lookup? | yes where two adjacent figures are held (525 to 551; 6,247.67 to 6,443.85) | applied (v0.1.1; changes nothing on these figures) |
+| F11 | Does the s 5 floor apply in the dated lookup? | yes where two adjacent figures are held (6,247.67 to 6,443.85) | applied (v0.1.1; changes nothing on these figures) |
 | F12 | A position of 0% (independent finding 3) | a position or not | the text does not say; refused; not a gating choice |
 | F10 | What does a fraction of a position do to a daily or an hourly minimum wage? | the same fraction; none (an hourly wage is already per hour) | decline by name (only the monthly basis is answered) |
 | F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in; M: the month's minimum for a month of a full position, whatever the unit of pay | decline where they differ; they agree when a full position in the month is as many hours or days as the unit's own minimum is worked out on (section 3a; decided by Claude 2027-01-02, pending Meng's review) |
@@ -135,7 +135,7 @@ On reading P an employee paid by the hour whose workplace has a shorter full pos
 ## 3b. The daily and the hourly fractions, by date
 
 Section 1 makes the daily and the hourly minimum wage fractions of the month's, and the fractions changed in 1997.
-Version 0.1.1 gave today's fractions for every day, so its daily and hourly answers for 1 April 1987 to 31 March 1988 were wrong.
+Version 0.1.1 gave today's fractions for every day, so its daily and hourly answers for 1 April 1987 to 31 March 1988 were worked out on the wrong fraction.
 The texts are the page images in `../../registers/source-bundle/amending-laws/`: Sefer HaChukim 1211 p. 68 (the Law as enacted) and Sefer HaChukim 1621 pp. 128 and 129 (Amendment 2).
 
 | days | a day of the month's minimum | an hour of it | the words |
@@ -144,7 +144,7 @@ The texts are the page images in `../../registers/source-bundle/amending-laws/`:
 | 1 April 1997 to 30 June 1997 | a 25th in a six-day week, a 21 2/3rd in a five-day week | a 191st | "החלק ה־191 של שכר המינימום" (Amendment 2, s 11, a transitional rule; s 12 commences the amendment on 1 April 1997) |
 | from 1 July 1997 | the same | a 186th | "החלק ה־186 של שכר המינימום" (Amendment 2, s 1(5); the deposited consolidation, line 25) |
 
-The dated questions have a month's figure for 1 April 1987 to 31 March 1988 and from 1 April 2025, so only the first and the last row reach them.
+The dated questions have a month's figure for 1 April to 30 September 1987 and from 1 April 2025, so only the first and the last row reach them.
 The functions that take a month's figure from the caller now ask for the day too, and reach all three.
 
 **What changed in the answers, 1 April 1987, month's minimum 525 shekels:**
@@ -165,7 +165,7 @@ The Law's header also lists an amendment of 5755 (1995), which is not deposited 
 **What is still today's text for every day.** These functions ask for no day, and no dated question uses them for 1987:
 
 - The month's minimum as a share of the average wage is 47.5 percent, which is Amendment 2's (s 1(4)). The Law as enacted said 45 percent of the average wage on 1 April 1987, and s 21 fixed 525 and 551 shekels instead for that year.
-- The rule of section 5, that an update does not reduce the minimum, is in Amendment 2's words (s 3). The dated lookup applies it between 525 and 551, where it changes nothing; the section as enacted is on a page that is not deposited.
+- The rule of section 5, that an update does not reduce the minimum, is in Amendment 2's words (s 3). No dated question applies it in 1987; the section as enacted is on a page that is not deposited.
 - The pay that counts (`mw-s3-pay-that-counts.l4`) follows section 3 as it stands. Until 31 March 1997 section 3(c) sent the counting of a premium to a general collective agreement, and the closing words of section 3(b) did not name premiums (Amendment 2, s 2).
 
 Decided by Claude 2027-01-02, pending Meng's review.
@@ -218,7 +218,7 @@ The default gives them where a full position in the month is as many days or hou
 |---|---|---|---|---|---|
 | before 1 April 1987 | declined (the Law had not commenced; the refusal text is the generic no-source one) | | | | |
 | 1 April 1987 to 30 September 1987 | 525 (s 21(a)(1)) | 21 | 21 (a 25th then) | no order yet | 2.625 (a 200th then) |
-| 1 October 1987 to 31 March 1988 | 551 (s 21(a)(2); F6) | 22.04 | 22.04 (a 25th then) | no order yet | 2.755 (a 200th then) |
+| 1 October 1987 to 31 March 1988 | declined: 551 before any increase under s 4, notices not held (F6) | declined: 22.04 from 551 | declined: 22.04 from 551 (a 25th then) | no order yet | declined: 2.755 from 551 (a 200th then) |
 | 1 April 1988 to 31 March 2025 | declined, no source (including 1 April 2023, the editorial note) | | | | |
 | 1 April 2025 to 31 March 2026 | 6,247.67 | 249.9068 | 288.354 | 34.32785... | 33.58962... |
 | 1 April 2026 to 31 March 2027 | 6,443.85 | 257.754 | 297.4084... | 35.40576... | 34.64435... |
@@ -237,15 +237,15 @@ Checked on 2 January 2027 with l4 build 124 (main, 1.7.124), sha256 `2482af1aebb
 mw-il32-answers.l4                                 0        0         0       0       0
 mw-il32-nouns.l4                                   0        0         0       0       0
 mw-il32-published-figures.l4                       0        0         0       0       0
-mw-il32-tests.l4                                   0        0       153       0       0
+mw-il32-tests.l4                                   0        0       155       0       0
 mw-s1-definitions.l4                               0        0         0       0       0
 mw-s2-the-right.l4                                 0        0         0       0       0
 mw-s3-pay-that-counts.l4                           0        0         0       0       0
-tests-independent.l4                               0        0        70       0       2
-TOTAL                                              0        0       223       0       2
+tests-independent.l4                               0        0        69       0       3
+TOTAL                                              0        0       224       0       3
 ```
 
-The two refusals are the independent tester's cases 6 and 45, declared in `encoding.json`.
+The three refusals are the independent tester's cases 4, 6 and 45, declared in `encoding.json`.
 Six faults were put into copies of the modules, one at a time, and each made assertions fail: 183 hours for the order's 182; an order in effect before it was signed; 186 for the 200 hours of 1987; a five-day week's 21 2/3rd for the 25th of 1987; a fork F13 default that answers where a full position is longer than the month; and a part-time default that always compares with 186.
 
 ## 6. Cross-checks of the Law against the published figure
@@ -258,9 +258,9 @@ The average wage the Law names is that of s 1 of the National Insurance Law [Con
 ## 6a. Version 0.1.1 (independent pass, finding 1)
 
 The dated lookup refused every date before 1 April 2025, so s 21 was claimed encoded but unreachable by date.
-It now answers 525 and 551 as above and applies s 5 between adjacent held figures.
+It answered 525 and 551 from then on, until version 0.2.1 (section 6c), and applies s 5 between adjacent held figures.
 check.sh: 8 modules, 0 errors, 141 satisfied (75 in the row's tests, 66 in tests-independent), 0 failed, 2 refused (tests-independent cases 6 and 45, declared), exit 0; l4 sha256 `f0759b2e…` before and after.
-The tester's cases 1, 3, 4 now pass.
+The tester's cases 1, 3 and 4 passed with it; case 4 is refused again since version 0.2.1.
 
 ## 6b. Version 0.2.0 (the daily and hourly fractions by date)
 
@@ -273,7 +273,28 @@ In both test files the calls that changed give 1 April 2026 as the day; no expec
 In `tests-independent.l4` the cases on 525 and 551 in Part B are therefore arithmetic on today's fractions, and not what an employee was owed in 1987: the tester worked from the consolidation alone.
 `../../../employed-parent-monthly-net/encodings/legalese-2026-10-il-07/` holds byte-for-byte copies of three of these modules; it asks only for the month's minimum, so none of its answers changes.
 
-## 6c. Version 0.3.0 (forks F13 and F14)
+## 6c. Version 0.2.1 (1 October 1987 to 31 March 1988)
+
+Section 21(a)(2) fixes the month's minimum at 551 shekels on 1 October 1987 and adds "הוראה זו אינה באה לגרוע מהוראות סעיף 4", this provision does not detract from section 4 (line 176).
+Section 4 increases the minimum by the rates of general collective agreements, from the day their increases begin (line 47).
+The editors' note under section 6 says "פורסמה הודעה בדבר שכר מינימום מוגדל (י״פ תשמ״ח, 250, 2034)", a notice of an increased minimum wage was published, in Official Notices 5748 at pages 250 and 2034 (line 57).
+Those pages are not held, so the sum owed in those six months is not known.
+
+| question, a day from 1 October 1987 to 31 March 1988 | version 0.2.0 | version 0.2.1 |
+| --- | --- | --- |
+| the month | 551 | declined, and the refusal gives 551 as the amount before any increase |
+| a day, in any working week | 22.04 | declined |
+| an hour | 2.755 | declined |
+| part-time, 100 hours of a 200-hour position | 275.50 | declined |
+
+The answer is a number and cannot carry the words "before any increase under section 4", so the question declines and the refusal says them.
+The 551 stays available as `the monthly minimum wage that section 21(a)(2) fixes for 1 October 1987`, and the daily and hourly functions work from it: 22.04 and 2.755 are asserted that way.
+
+**What stays open.** The 525 of section 21(a)(1) is still given for 1 April to 30 September 1987.
+An increase under section 4 that began before 1 October 1987 would raise it too; the consolidation names no notice of that year, but a notice printed in the volume of 5748, a year that began in September 1987, could set an earlier day.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+## 6d. Version 0.3.0 (forks F13 and F14)
 
 Every hourly answer now states the full month it is worked out on, and a full-time employee paid by the hour or the day gets the default of fork F13 (sections 3a and 3c).
 `An employee` has one more field, `the full month for the hourly wage`, and the questions below take more inputs:
@@ -292,7 +313,7 @@ Every hourly answer now states the full month it is worked out on, and a full-ti
 
 Independent finding 8 asked whether the 186 of the deposited text is stale: the amending law of 1997 prints the same number (row `legalese-2026-11-il-48`, NOTES.md section 5), and the 182 comes from the order.
 
-## 6d. Version 0.3.1 (the part-time default)
+## 6e. Version 0.3.1 (the part-time default)
 
 The default of fork F1 compared the hours of a full position with the hours of the full month, and so declined where both fractions are capped at 1 and the readings agree.
 It now compares the two fractions.
@@ -303,6 +324,7 @@ Decided by Claude 2027-01-02, pending Meng's review.
 
 ## 7. Open questions and what needs a source
 
+- Needs a source: the notices of an increased minimum wage in Official Notices (ילקוט הפרסומים) 5748, pages 250 and 2034, named in the note under s 6 (line 57). They would say by how much and from what day the 551 of 1 October 1987, and perhaps the 525 before it, was increased.
 - Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the supplementary regulations for the daily minimum wage 5759-1998; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
 - Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against the full month of the hourly wage, 182 or 186 hours (reading B)?
 - Is a full-time employee paid by the hour or the day owed the month's minimum for a month of a full position, or the minimum for each hour or day (fork F13, section 3a)?
