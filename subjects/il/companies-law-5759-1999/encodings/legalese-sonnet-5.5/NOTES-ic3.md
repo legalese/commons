@@ -267,6 +267,7 @@ A row with a `fork` disposition points to its entry in the fork register and say
 
 Each entry names the text that licenses both readings, the reading taken, the one not taken, and where the code takes it.
 A reading not taken is not encoded; a user who wants it changes the rule named under "Where".
+Where neither reading is taken (F18 and F19), both are encoded, and the answer says that the Law does not decide.
 F-numbers are those cited in the code comments (F1 to F13) and in the coverage table (F14 to F19).
 
 ### F1: section 269(א), what "in a public company or in a private bond company" qualifies
@@ -378,13 +379,13 @@ F-numbers are those cited in the code comments (F1 to F13) and in the coverage t
 - Open: whether it is also a "forbidden distribution", with what follows (the return under 310, the directors' liability under 311, the creditor's claim under 204).
 - Readings: (a) any breach of the chapter makes the distribution a forbidden distribution; (b) only the two tests of 302(א) and the court's approval under 303 decide that, so this one is not.
 - For (a): 301(ב) speaks of the chapter's provisions without singling out the tests, and by (b) a breach of the condition in 309(א) has no consequence in the chapter. For (b): section 302, headed "חלוקה מותרת", has the two tests only, and 307(3) has the board find beforehand "כי החלוקה אינה חלוקה אסורה", which fits a test of substance.
-- Taken: neither (decided by Claude 2027-01-02, pending Meng's review). `סעיף 301(ב) - החלוקה היא חלוקה אסורה` takes the reading as its first input. The rule the seat asks answers yes or no where the readings agree, and elsewhere that the Law does not decide, with what each reading gives.
+- Taken: neither (ruled by Meng 2027-01-02: both readings shown). `סעיף 301(ב) - החלוקה היא חלוקה אסורה` takes the reading as its first input. The rule the seat asks answers yes or no where the readings agree, and elsewhere that the Law does not decide, with what each reading gives.
 - What follows from it: the questions on 310(א) (who returns), 311 (the directors) and 204 (a creditor's claim, piece ic2) ask whether the distribution is forbidden by one reading only, and then say what follows by each.
 
 ### F19: section 310, a shareholder who knew or should have known, where nobody has proved it
 - Text (src:2061-2062): 310(א) "יהיה על בעל מניה להשיב לחברה את שקיבל, זולת אם לא ידע ולא היה עליו לדעת"; 310(ב) "חזקה על בעל מניה בחברה ציבורית ... שלא ידע ולא היה עליו לדעת".
 - Readings: (a) the duty turns on whether he knew or should have known, and the presumption only says that this must be proved against him, so a shareholder who knew or should have known must return what he received; (b) the presumption covers both, so until the contrary is proved he is taken neither to have known nor to have had reason to know, and need not return.
-- Taken: neither (decided by Claude 2027-01-02, pending Meng's review). `סעיף 310(א) - בעל המניה חייב להשיב לחברה את שקיבל` takes the reading as its first input; `סעיף 310(א) - התשובה לפי כל הקריאות`, which the seat asks, says that the Law does not decide where the readings part, and what each gives. If 301(ב) is open too (F18), it says that both points are.
+- Taken: neither (ruled by Meng 2027-01-02: both readings shown). `סעיף 310(א) - בעל המניה חייב להשיב לחברה את שקיבל` takes the reading as its first input; `סעיף 310(א) - התשובה לפי כל הקריאות`, which the seat asks, says that the Law does not decide where the readings part, and what each gives. If 301(ב) is open too (F18), it says that both points are.
 - Where they part: a shareholder of a public company who was not a director, general manager or controlling shareholder, who knew or should have known, and of whom it has not been proved. The two cases are treated alike, because 310(ב) presumes the two together.
 - What was proved counts as a fact: one of whom it was proved that he knew or should have known must return, whatever he answers on the two facts.
 - Where F18 is open, "knew" means: knew the fact by which the distribution breaks a provision of the chapter (decided by Claude 2027-01-02, pending Meng's review). Whether one who knew the fact and not the law knew "כי החלוקה שבוצעה אסורה" the text does not say.
@@ -461,50 +462,55 @@ Slow, not rejected: `l4 run` on `ic3-seat.l4` and on `ic3-cases-seat.l4` takes m
 
 ## What check.sh prints
 
-Command, in the deposit folder: `L4=<L4_BIN> L4_TARGET=unstable ./check.sh`.
-This is the last run, made after the last edit of any `.l4` file in the folder (no `.l4` file is newer than its output).
-It printed this on standard output:
+Command, in the encoding folder: `L4=<L4_BIN> ./check.sh`, with main build 124 (`l4` 1.7.124, 78e7e3b).
+It was run on 2027-01-02 over the whole folder, after the last edit of any `.l4` file.
+These are the rows of its table for this piece and the core modules it imports:
 
 ```
-module                                    errors satisfied  failed  refused  expected
-ic-core-company-kinds.l4                       0         0       0        0         0
-ic-core-deals.l4                               0         0       0        0         0
-ic-core-meetings.l4                            0         0       0        0         0
-ic-core-people.l4                              0         0       0        0         0
-ic-core-securities.l4                          0         0       0        0         0
-ic-core.l4                                     0         0       0        0         0
-ic3-cases-seat.l4                              0       553       0        0         0
-ic3-part6-ch2-appointment.l4                   0         0       0        0         0
-ic3-part6-ch3-duties.l4                        0         0       0        0         0
-ic3-part6-ch4-director-rights.l4               0         0       0        0         0
-ic3-part6-ch4a-compensation-policy.l4          0         0       0        0         0
-ic3-part6-ch5-interested-transactions.l4       0         0       0        0         0
-ic3-part7-ch1-securities.l4                    0         0       0        0         0
-ic3-part7-ch2-distributions.l4                 0         0       0        0         0
-ic3-seat.l4                                    0         0       0        0         0
-ic3-tests-fixtures.l4                          0         0       0        0         0
-ic3-tests-part6-ch2.l4                         0        22       0        0         0
-ic3-tests-part6-ch3.l4                         0       155       0        0         0
-ic3-tests-part6-ch4.l4                         0        30       0        0         0
-ic3-tests-part6-ch4a.l4                        0        44       0        0         0
-ic3-tests-part6-ch5-a.l4                       0       100       0        0         0
-ic3-tests-part6-ch5-b.l4                       0       148       0        0         0
-ic3-tests-part7-ch1.l4                         0        86       0        0         0
-ic3-tests-part7-ch2.l4                         0       121       0        0         0
-TOTAL (24 modules)                             0      1259       0        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+                                                errors warnings satisfied  failed refused
+  ic-core-company-kinds.l4                           0        0         0       0       0
+  ic-core-deals.l4                                   0        0         0       0       0
+  ic-core-meetings.l4                                0        0         0       0       0
+  ic-core-people.l4                                  0        0         0       0       0
+  ic-core-securities.l4                              0        0         0       0       0
+  ic-core.l4                                         0        0         0       0       0
+  ic3-cases-seat.l4                                  0        0       553       0       0
+  ic3-part6-ch2-appointment.l4                       0        0         0       0       0
+  ic3-part6-ch3-duties.l4                            0        0         0       0       0
+  ic3-part6-ch4-director-rights.l4                   0        0         0       0       0
+  ic3-part6-ch4a-compensation-policy.l4              0        0         0       0       0
+  ic3-part6-ch5-interested-transactions.l4           0        0         0       0       0
+  ic3-part7-ch1-securities.l4                        0        0         0       0       0
+  ic3-part7-ch2-distributions.l4                     0        0         0       0       0
+  ic3-seat.l4                                        0        0         0       0       0
+  ic3-tests-fixtures.l4                              0        0         0       0       0
+  ic3-tests-part6-ch2.l4                             0        0        22       0       0
+  ic3-tests-part6-ch3.l4                             0        0       155       0       0
+  ic3-tests-part6-ch4.l4                             0        0        30       0       0
+  ic3-tests-part6-ch4a.l4                            0        0        44       0       0
+  ic3-tests-part6-ch5-a.l4                           0        0       100       0       0
+  ic3-tests-part6-ch5-b.l4                           0        0       148       0       0
+  ic3-tests-part7-ch1.l4                             0        0        86       0       0
+  ic3-tests-part7-ch2.l4                             0        0       121       0       0
+  ic3-tests-s182a-deciding-day.l4                    0        0         9       0       0
+  ic3-tests-s255b-s278c-interested-board.l4          0        0         2       0       0
+  ic3-tests-s268-no-votes.l4                         0        0         2       0       0
+  ic3-tests-s270-1-interested-board.l4               0        0         5       0       0
+  ic3-tests-s270-4-relative.l4                       0        0        28       0       0
+  ic3-tests-s270-4a-private-offer.l4                 0        0         2       0       0
+  ic3-tests-s272d-change-not-material.l4             0        0         4       0       0
+  ic3-tests-s275a3-meeting-majority.l4               0        0         5       0       0
+  ic3-tests-s275d-examinations.l4                    0        0        10       0       0
+  ic3-tests-s301-another-provision.l4                0        0        27       0       0
+  ic3-tests-s307-2-maximum.l4                        0        0         6       0       0
+  ic3-tests-s309c-return-to-buyer.l4                 0        0         4       0       0
+  ic3-tests-s310-knew-not-proved.l4                  0        0        16       0       0
+  ic3-tests-s345z-public-benefit-company.l4          0        0         6       0       0
 ```
 
-and this on standard error:
-
-```
-check.sh: the target is unstable, so the main check was skipped.
-```
-
-The exit status was 0 (recorded by the command that ran it; `check.sh` does not print it).
-The counts are of error diagnostics, assertions satisfied, failed and refused, as `check.sh` defines them.
-The assertions written, counted with `grep -c '^#ASSERT'` over the `ic3-*.l4` files, are 1,259 in all (553 in the cases, 706 in the eight test files), equal to the 1,259 satisfied.
-`srcrefs.py check --refs` and `--strict`, run on `ic3-*.l4` after the same last edit, each printed `srcrefs check: 290 src: lines, 192 runs, 192 locators, 0 problems`.
+The whole folder: 195 modules, 10,483 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
+The assertions written, counted with `grep -c '^#ASSERT'` over the `ic3-*.l4` files, are 1,385 in all (553 in the cases, 832 in the test files), equal to the 1,385 satisfied.
+`check.sh` also compares the quoted `-- src:N |` lines with the deposited text, and passed.
 
 ## Before this is worth relying on
 

@@ -22,12 +22,12 @@ Each agent's brief is kept verbatim as `BRIEF-<agent>.md`; the paths in it are t
 | --- | --- | --- | --- | --- | --- | --- |
 | `ic-g0` (keel) | the title block and table of contents (lines 1-154, one `inert` row) and Part 1, interpretation (section 1, definitions) | 1-262 of companies-law-5759-1999.he.wiki.txt | 11 | 256 | 0 | 74 / 8 / 23 / 2 |
 | `ic1` | Part 2 (formation of the company: incorporation, articles, the Registrar of Companies) and Part 3 chapters 1 to 3 (the organs of the company; the general meeting; the board of directors) | 263-947 of companies-law-5759-1999.he.wiki.txt | 24 | 1829 | 268 | 224 / 20 / 60 / 4 |
-| `ic2` | Part 3 chapter 4 (the general manager), Part 4 (administration: registered office and digital address, registers of shareholders, reporting, internal auditor, external auditor, financial statements), Part 5 (the shareholder: shares, rights and duties, the derivative action) and Part 6 chapter 1 (appointment and term of directors) | 948-1684 of companies-law-5759-1999.he.wiki.txt | 35 | 2483 | 363 | 241 / 15 / 51 / 28 |
-| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 18 | 1259 | 129 | 57 / 11 / 31 / 2 |
+| `ic2` | Part 3 chapter 4 (the general manager), Part 4 (administration: registered office and digital address, registers of shareholders, reporting, internal auditor, external auditor, financial statements), Part 5 (the shareholder: shares, rights and duties, the derivative action) and Part 6 chapter 1 (appointment and term of directors) | 948-1684 of companies-law-5759-1999.he.wiki.txt | 37 | 2504 | 363 | 241 / 15 / 51 / 28 |
+| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1385 | 131 | 57 / 11 / 31 / 2 |
 | `ic4` | Part 8 (acquisition of companies: merger, special tender offer, forced sale of shares), Part 8A (dissolution: by a court, voluntary, fast-track, miscellaneous) and the opening of Part 9 (changing types of corporation) | 2081-2515 of companies-law-5759-1999.he.wiki.txt | 17 | 1334 | 163 | 146 / 15 / 29 / 0 |
 | `ic5` | Part 9 chapter 1A (the public-benefit company), the longest single chapter of the Law | 2516-2955 of companies-law-5759-1999.he.wiki.txt | 27 | 1550 | 211 | 150 / 26 / 24 / 1 |
-| `ic6` | Part 9 chapters 2 to 6 (foreign company, compromise or arrangement, striking off a company, remedies, financial sanction and defaulting-company registration, public companies and debenture companies, regulations), Part 10 (cancellation, transitional provisions, application and commencement), the Schedules and the signature block | 2956-3556 of companies-law-5759-1999.he.wiki.txt | 33 | 1560 | 180 | 158 / 20 / 50 / 29 |
-| **whole** | | | **165** | **10271** | **1314** | **1050 / 115 / 268 / 66** |
+| `ic6` | Part 9 chapters 2 to 6 (foreign company, compromise or arrangement, striking off a company, remedies, financial sanction and defaulting-company registration, public companies and debenture companies, regulations), Part 10 (cancellation, transitional provisions, application and commencement), the Schedules and the signature block | 2956-3556 of companies-law-5759-1999.he.wiki.txt | 33 | 1568 | 180 | 158 / 20 / 50 / 29 |
+| **whole** | | | **181** | **10426** | **1316** | **1050 / 115 / 268 / 66** |
 
 Each agent's files are `NOTES-<agent>.md` (fixed headings, the coverage table and the fork register among them) and `PROGRESS-<agent>.md`.
 A coverage row names a provision, its source lines, a disposition (encoded, fork, inert, or repealed or blank in the text), and where in the modules it is encoded.
@@ -35,15 +35,13 @@ An inert row gives its reason; titles and headings are inert because they state 
 
 ## Target
 
-The encoding is written for the `main` compiler, the stable `l4` 1.6.98 (main, 7689b0d, 2026-10-19).
+The encoding's target is the `main` compiler at build 124, `l4` 1.7.124 (main, 78e7e3b, 2026-12-27); the pieces were first written with `l4` 1.6.98 (main, 7689b0d, 2026-10-19).
 Where a piece needed something the stable build does not accept, its `NOTES-<agent>.md` says so under `What the stable binary does not accept`.
 
 ## What was checked
 
-The output of `./check.sh` in this folder, run at its default target (`main`) with `L4` and `L4_MAIN` both set to the stable build above and `JL4_LIBRARY_PATH` unset, is in `encoding.json` under `checks`.
-The build written with and the main build compared with are the same build, so the main columns are a second run of one compiler, not a comparison between two.
-Its main columns read `same` for every module.
-Its last line: `TOTAL (165 modules) 0 10271 0 0 | 0 10271 0 0`; exit status 0.
+The output of `./check.sh` in this folder, run on 2027-01-02 with `L4` set to main build 124, is in `encoding.json` under `checks`.
+Its total: 195 modules (181 of the pieces and 14 of the procedure layer), 10,483 assertions satisfied, none failed or refused; exit status 0.
 `srcrefs.py check --refs`, which verifies every quoted `-- src:N |` line and every `@ref` locator against the text in `../../registers/source-bundle/`, found no problem.
 `srcrefs.py check --strict` also compares the width of each quoted run with its locators and reports findings: 135.
 They have not been reviewed one by one.
@@ -114,4 +112,4 @@ Each line below is a change that altered an answer; the unit's notes say more un
 - `ic-proc-own-shares`, s 302(ב): the six months are measured back from the distribution date, so statements to 30 June are in time for a distribution on 31 December; and s 303: the court's decision follows the notice to creditors; three assertions were added and no trace changed class.
 - `ic-proc-register-access`, s 126(א): the entitlement to inspect is derived from section 129 for the two registers of 124(7); one trace was added.
 - `ic-proc-derivative-claim` and `ic-proc-merger`: no answer changed; the counting forks F1 and F6 are cited from `NOTES-ic4.md`, and the derivative-claim unit has a new fork that delivery is receipt.
-- `encoding.json`: the check table is the `check.sh` output of the stable build 112 taken before these changes, with the two rows whose assertion counts rose (own-shares tests 15 to 18, foreign-company tests 18 to 21) and the total patched by hand, not re-run: 179 modules and 10,328 assertions satisfied, where it said 165 and 10,271.
+- `encoding.json`: the check table is from the run named under `## What was checked`.
