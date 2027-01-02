@@ -213,7 +213,7 @@ GIVETH A STRING
     WHEN `a cleaner who meets no patient is not on the list`
         THEN "regulation 3 names cleaners who come into contact with patients, so one who meets none is not on the list"
     WHEN `the two years run forward from the year asked`
-        THEN "the two years of work in a row may be the year asked about and the one after it"
+        THEN "the two years of work in a row may also be the year asked about and the one after it"
     WHEN `a written contract does not stop the payment in place`
         THEN "section 4(a), last sentence: such a worker is paid in place of leave, and makes no exception for a written contract"
     WHEN `section 3 applies despite fewer than 75 days, with a written contract`
@@ -689,6 +689,8 @@ GIVETH A NUMBER
                   ELSE `the number of the year with the years before the break` `job`)
             ELSE `the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)
 
+-- On the reading that takes in the year after, that year does not take the place of the year before: either of the
+-- two may stand beside the year asked about, so the larger of them is counted.
 GIVEN `job`  IS A `The facts of the job`
       `work` IS A `Listed work done`
       `way`  IS A LIST OF `A point read the other way`
@@ -698,7 +700,8 @@ GIVETH A `Listed work done`
     THEN `Listed work done` WITH
             `the task` IS `work`'s `the task`
             `the days worked at that work in the year of work for which leave is asked` IS `work`'s `the days worked at that work in the year of work for which leave is asked`
-            `the days worked at that work in the year of work before it` IS fromMaybe 0 (`job`'s `the days at that work in the year of work after`)
+            `the days worked at that work in the year of work before it` IS
+                max (`work`'s `the days worked at that work in the year of work before it`) (fromMaybe 0 (`job`'s `the days at that work in the year of work after`))
     ELSE `work`
 
 GIVEN `job` IS A `The facts of the job`
@@ -1251,11 +1254,76 @@ GIVETH AN `An answer about money`
 
 § `Leave pay for a leave`
 
+-- The days of this leave that count as leave, and those of them that are paid for: never more than the days owed,
+-- which are what the year gives and what was carried over with consent, less what was already given.
+GIVEN `job` IS A `The facts of the job`
+      `way` IS A LIST OF `A point read the other way`
+GIVETH A BOOLEAN
+`the other day off is a weekly rest here` MEANS
+        `the week is shorter than six days` `job`
+    AND elem `the other day off is a second weekly rest` `way`
+
+GIVEN `job`   IS A `The facts of the job`
+      `leave` IS A `The leave being paid for`
+      `way`   IS A LIST OF `A point read the other way`
+GIVETH A NUMBER
+`the days of this leave that count` MEANS
+    FLOOR (max 0 (       `leave`'s `the days of this leave`
+                  MINUS  `leave`'s `days among them that do not count as leave`
+                  MINUS  (IF `the other day off is a weekly rest here` `job` `way` THEN fromMaybe 0 (`leave`'s `days among them that were another day off`) ELSE 0)))
+
+GIVEN `job`   IS A `The facts of the job`
+      `leave` IS A `The leave being paid for`
+      `way`   IS A LIST OF `A point read the other way`
+GIVETH A NUMBER
+`the days still owed at this leave` MEANS
+    FLOOR (max 0 (       `the days the Law gives for the year asked about` `job` `way`
+                  PLUS   `leave`'s `days carried over from earlier years with the employer's consent`
+                  MINUS  `leave`'s `days of that year's leave already given before this leave`
+                  PLUS   (IF `the other day off is a weekly rest here` `job` `way` THEN fromMaybe 0 (`leave`'s `days given before that were another day off`) ELSE 0)))
+
+-- Where the regular work was done on part of the leave, both readings of section 12 take away the pay of those
+-- days. The sum is the least that any way of reading gives, so that it is the same in every reading and is said once.
+GIVEN `job`    IS A `The facts of the job`
+      `pay`    IS A `The pay shown`
+      `leave`  IS A `The leave being paid for`
+      `points` IS A LIST OF `An open point`
+GIVETH A STRING
+`what holds on both readings of section 12` MEANS
+    CONCAT "On either reading of section 12 the leave pay for the ", (TOSTRING (`leave`'s `the days of the leave on which that work was done`)), " days on which that work was done is lost",
+        (IF `the sum is known` AND `least` GREATER THAN 0
+         THEN CONCAT ", at least ", (TOSTRING `least`),
+                     (IF       all (GIVEN way YIELD fromMaybe 0 (`the whole under` way) EQUALS fromMaybe 0 (`the whole under` EMPTY)) `ways`
+                           AND fromMaybe 0 (`the whole under` EMPTY) GREATER THAN `least`
+                      THEN CONCAT " of the ", (TOSTRING (fromMaybe 0 (`the whole under` EMPTY)))
+                      ELSE ""),
+                     " shekels"
+         ELSE ""),
+        ": what was already paid for them may be deducted from the wages or recovered as a civil debt, and the days of leave do not come back (section 12)."
+    WHERE
+        `ways` MEANS
+            filter (GIVEN way YIELD `where the worker stands` `job` `way` EQUALS `has days of leave under section 3`) (`the ways of reading` `points`)
+        `paid under` MEANS
+            GIVEN way YIELD min (`the days of this leave that count` `job` `leave` `way`) (`the days still owed at this leave` `job` `leave` `way`)
+        `the sum for` MEANS
+            GIVEN way, days YIELD `the money for so many days` `job` `pay` `way` days (`leave`'s `the first day of this leave`)
+        `the whole under` MEANS
+            GIVEN way YIELD `the sum for` way (`paid under` way)
+        `lost under` MEANS
+            GIVEN way YIELD
+                      fromMaybe 0 (`the whole under` way)
+                MINUS fromMaybe 0 (`the sum for` way (max 0 (`paid under` way MINUS `leave`'s `the days of the leave on which that work was done`)))
+        `the sum is known` MEANS
+                NOT (count `ways` EQUALS 0)
+            AND all (GIVEN way YIELD isJust (`the whole under` way)) `ways`
+        `least` MEANS minimum (map `lost under` `ways`)
+
 -- The days paid for are the days of this leave that count as leave, and never more than the days owed: what the
 -- year gives and what was carried over with consent, less what was already given.
 GIVEN `job`   IS A `The facts of the job`
       `pay`   IS A `The pay shown`
       `leave` IS A `The leave being paid for`
+      `both`  IS A STRING
       `way`   IS A LIST OF `A point read the other way`
 GIVETH AN `An outcome`
 `the leave pay under one reading` MEANS
@@ -1266,16 +1334,24 @@ GIVETH AN `An outcome`
                   THEN `outcome` `more is needed to say` NOTHING "more is needed" "the work here did not fall in the year of work entered: enter the year of work whose leave this is, one in which the work was done."
                IF `lost` AND NOT (elem `only the days worked in lose the leave pay` `way`)
                   THEN `outcome of parts` `no` (JUST 0) "no leave pay"
-                        (LIST "Regular work for pay during the leave loses the right to leave pay (section 12).",
-                              "Leave pay already paid for this leave may be deducted from the wages or recovered as a civil debt (section 12).",
-                              "Section 12 takes away the pay; it does not give the days of leave back.",
-                              "If the employer itself called the worker back to work, those days were not leave given and are still owed as days of leave.")
+                        (IF `both` EQUALS ""
+                         THEN LIST "Regular work for pay during the leave loses the right to leave pay (section 12).",
+                                   "Leave pay already paid for this leave may be deducted from the wages or recovered as a civil debt (section 12).",
+                                   "Section 12 takes away the pay; it does not give the days of leave back.",
+                                   `if called back`
+                         ELSE LIST `both`,
+                                   "All the leave pay of this leave is lost: section 12 says that a worker who did such work 'איבד את זכותו לדמי חופשה' (lost the right to leave pay). All of it, if already paid, may be deducted from the wages or recovered as a civil debt.",
+                                   `if called back`)
                         NOTHING
                IF `lost`
                   THEN `a sum for days` `job` `pay` `way` (max 0 (`paid days` MINUS `leave`'s `the days of the leave on which that work was done`)) (`leave`'s `the first day of this leave`) "leave pay for the days without that work"
-                        (LIST (CONCAT "Only the leave pay for the ", (TOSTRING (`leave`'s `the days of the leave on which that work was done`)), " days on which that work was done is lost; what was paid for them may be deducted from the wages or recovered as a civil debt (section 12)."),
-                              "Section 12 takes away the pay; it does not give the days of leave back.",
-                              "The employer pays the leave pay to the worker (section 10(a)).")
+                        (IF `both` EQUALS ""
+                         THEN LIST (CONCAT `only those days`, "; what was paid for them may be deducted from the wages or recovered as a civil debt (section 12)."),
+                                   "Section 12 takes away the pay; it does not give the days of leave back.",
+                                   `to the worker`
+                         ELSE LIST `both`,
+                                   (CONCAT `only those days`, ": section 12 forbids work for pay 'בימי חופשתו' (on the days of the leave), and takes the pay from one who did 'עבודה סדירה בשכר' (regular paid work) on them, so the pay of the other days stands."),
+                                   `to the worker`)
                OTHERWISE
                   `outcome of parts` (IF `paid days` GREATER THAN 0 THEN `yes` ELSE `no`)
                       (`the money for so many days` `job` `pay` `way` `paid days` (`leave`'s `the first day of this leave`))
@@ -1300,19 +1376,14 @@ GIVETH AN `An outcome`
         `lost` MEANS
                 `leave`'s `worked for pay during the leave`
             AND fromMaybe FALSE (`leave`'s `that work was regular`)
-        `second rest` MEANS
-                `the week is shorter than six days` `job`
-            AND elem `the other day off is a second weekly rest` `way`
-        `counting days` MEANS
-            FLOOR (max 0 (       `leave`'s `the days of this leave`
-                          MINUS  `leave`'s `days among them that do not count as leave`
-                          MINUS  (IF `second rest` THEN fromMaybe 0 (`leave`'s `days among them that were another day off`) ELSE 0)))
-        `owed days` MEANS
-            FLOOR (max 0 (       `the days the Law gives for the year asked about` `job` `way`
-                          PLUS   `leave`'s `days carried over from earlier years with the employer's consent`
-                          MINUS  `leave`'s `days of that year's leave already given before this leave`
-                          PLUS   (IF `second rest` THEN fromMaybe 0 (`leave`'s `days given before that were another day off`) ELSE 0)))
+        `second rest` MEANS `the other day off is a weekly rest here` `job` `way`
+        `counting days` MEANS `the days of this leave that count` `job` `leave` `way`
+        `owed days` MEANS `the days still owed at this leave` `job` `leave` `way`
         `paid days` MEANS min `counting days` `owed days`
+        `only those days` MEANS
+            CONCAT "Only the leave pay for the ", (TOSTRING (`leave`'s `the days of the leave on which that work was done`)), " days on which that work was done is lost"
+        `if called back` MEANS "If the employer itself called the worker back to work, those days were not leave given and are still owed as days of leave."
+        `to the worker` MEANS "The employer pays the leave pay to the worker (section 10(a))."
         `the words on the other day off` MEANS
             IF NOT (`the week is shorter than six days` `job`)
             THEN ""
@@ -1364,7 +1435,7 @@ GIVETH AN `An answer about money`
               `saying when the three years were counted from`
                   (`with the fund that may pay`
                       (`with the time limit`
-                          (`money from` `job` (`settled under` `points` (GIVEN way YIELD `the leave pay under one reading` `job` `pay` `leave` way)))
+                          (`money from` `job` (`settled under` `points` (GIVEN way YIELD `the leave pay under one reading` `job` `pay` `leave` `both` way)))
                           (`leave`'s `the first day of this leave`)
                           (`leave`'s `the day of asking`))
                       `job`)
@@ -1380,6 +1451,10 @@ GIVETH AN `An answer about money`
                  AND `leave`'s `the days of the leave on which that work was done` LESS THAN `leave`'s `the days of this leave`
             THEN LIST (`two readings` "regular work for pay during the leave loses all the leave pay for it (section 12)" `only the days worked in lose the leave pay`)
             ELSE EMPTY
+        `both` MEANS
+            IF   count `of the work during leave` EQUALS 0
+            THEN ""
+            ELSE `what holds on both readings of section 12` `job` `pay` `leave` `points`
 
 GIVEN `money`  IS AN `An answer about money`
       `first`  IS A DATE
