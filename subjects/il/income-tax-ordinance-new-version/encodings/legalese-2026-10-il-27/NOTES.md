@@ -263,6 +263,7 @@ To call them it would have to supply, per section:
 7. s 47A(c): does it survive 1996? s 47A(b1): does the cap survive?
 8. Regulation 1 of 5740-1980: is the ceiling the first rate or every rate? Does the regulation replace s 47(b) or add to it?
 9. Rule 2 of 5738-1977: from which day does one treated as an immigrant count, and which text of s 35(a) governs him?
+10. Known fault, not mended: the choice of text in `ito-s35e-rules-5738-1977.l4` tests only the day the person counts from. Amendment 262 reaches one who first became an immigrant from 2022, so an immigrant of 1965 who returns on 1 January 2023, counted from that day, is given the new text (1 point in 2023; the older text gives 3).
 
 ## 14. `check.sh`
 
