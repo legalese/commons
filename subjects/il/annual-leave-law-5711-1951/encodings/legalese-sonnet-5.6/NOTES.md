@@ -319,7 +319,8 @@ On the readings taken; the fork register has the others.
 The expected values were worked out by the models that wrote the encoding.
 The tests compare verdicts, figures and the number of readings, and in a few places the words of an answer; they do not read the words of a question.
 A test looks at one part of an answer, so every answer that the tests ask for was also worked out whole, on build 124: 580 answers, none of them a refusal or an error.
-`check.sh --texts` passes on build 124: every file runs with no error and no warning, and the 154 quoted lines stand in the texts.
+`check.sh --texts` passes on build 124: every file runs with no error and no warning, and the 152 quoted lines stand in the texts.
+The notice on the classes of employers that must keep a leave register (`p1726074`) is cited by place and not quoted, because whether section 6 of the Copyright Act covers it is not decided here.
 
 ## Copied modules
 
