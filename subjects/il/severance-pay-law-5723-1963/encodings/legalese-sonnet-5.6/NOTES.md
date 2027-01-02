@@ -283,22 +283,31 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F15 | A birth and parenthood period | is leave given by law for section 2 | not a break section 2 lists |
 | F16 | Seasonal worker | days of the seasons over 365, without regulation 10 | anniversaries, with regulation 10 |
 | F17 | Years of work | by anniversaries of the first day | days over 365 |
-| F18 | "Lives with and mainly supported" in regulation 11 | applies to a grandchild, a grandparent and a spouse's parent | applies only to the last named |
-| F19 | "Within nine months" in section 7(a) | up to and including the same day nine months later | up to the day before |
-| F20 | "Not above ten" for a foster child | ten completed years at most | up to the tenth birthday |
+| F18 | "Lives with the worker and whose main support is on the worker" in regulation 11(4) goes with | both: where they part, no single answer is given and each is named: a grandchild, a grandparent and a parent of the spouse alike (נכדו של העובד, סבו או הורה של בן־זוגו הגר עם העובד ועיקר כלכלתו עליו) | or with the parent of the spouse only |
+| F19 | "Within nine months" in section 7(a) (תוך תשעה חדשים מיום שילדה), for a resignation on the very day nine months later | both: where they part, no single answer is given and each is named: that day is within the months | or the months end before it |
+| F20 | A foster child "whose age does not exceed ten" (ילד שגילו אינו עולה על עשר), past the tenth birthday | both: where they part, no single answer is given and each is named: ten in whole years does not exceed ten | or a child past the tenth birthday exceeds ten |
 | F21 | Notice given after resigning | no entitlement under section 7(b) | entitlement 15 days after the late notice |
 | F22 | An offer "at least three months before" | delivered no later than three months before the last day | 90 days |
-| F23 | Does section 3 reach a dismissal that the Law only deems to be one, such as a resignation for health? | no: actual dismissal only | yes |
+| F23 | Does section 3 (פיטורים סמוך לפני סוף שנת עבודה ראשונה) reach an end that the Law only treats as a dismissal: a contract that ran out, an employer who died, went bankrupt or was wound up (כאילו פוטר, sections 4 and 9)? | both: where they part, no single answer is given and each is named: it speaks of a dismissal only (a resignation treated as a dismissal is read this way only) | or it reaches those ends too |
 | F24 | The year of work | is also needed where the worker died or enlisted in the police | not needed there |
 | F25 | Change of employers without a move of workplace | is not itself a dismissal by the previous employer | it is |
 | F26 | Death in the determining period with no spouse or dependent child | heirs, even where a dependent parent survives | the other survivors of section 5(a) |
 | F27 | Section 12(a) as gazetted in 1964 reads "כעובד במשכורת" and "כעובד בשכר"; the consolidation prints "בעובד במשכורת" and "בעובד בשכר" | the corrected words: each year by what the worker was in it (decided by Claude 2027-01-02, pending Meng's review) | the printed words: the standing at the end rules every year |
-| F28 | National-civic service that did not begin before 31 August 2026, after a resignation made on or before that day | the rule refuses (decided by Claude 2027-01-02, pending Meng's review); service begun on 31 August itself is not "before" it | covered because resigned in time, or not covered because begun late |
+| F28 | National-civic service begun on or after 31 August 2026, after a resignation made on or before that day (section 11(c)(5) and the temporary provision: שהתחיל את שירותו לפני המועד האמור) | both: where they part, no single answer is given and each is named: only a service begun before that day is covered; a service begun on 31 August itself is not "before" it | or a resignation made while the paragraph was in force stays covered, once six months are served |
 | F29 | Dismissed shortly before the end of the first year, nothing proved (section 3): how much is owed? Section 3 says "ואין פיטורים כאלה פוגעים בזכות הפיצויים" | none taken: the sum question gives a figure for each reading and no single one | (a) a whole year's pay, as section 3 keeps the right and regulation 1 of 1983 gives "שכר חודש אחד לכל שנת עבודה"; (b) the share of the year worked; (c) nothing by section 12(a), which gives a proportional sum for "חלק של שנה שלאחר שנת עבודה מזכה את העובד בפיצויים יחסיים" (for a seasonal worker the section gives the share even where the periods do not make a year, so no reading is left open there) |
 | F30 | An employer who paid into a pension fund and an insurance fund at once: on which pay is each fund's rate tested? The approval speaks of "השכר שממנו שולמו התשלומים האמורים" | none taken: the rule refuses | (a) each fund's rate is tested on the part of the pay that went to that fund; (b) each fund's rate is tested on the whole pay |
 | F31 | Pay by the hour, day or week: how is a month's pay reached? Regulations 282664 give no method (regulation 9 covers output, piece and turnover pay only) | the amounts entered as paid for the last month, with a statement in the answer that no factor was applied | a factor of days or hours a month, or an average over a longer time; none is applied |
 | F32 | The minimum-wage floor for a part of a position, for pay by the hour: a full month is 182 or 186 hours | not decided here: the answer takes the part of a position as entered and says when the floor depends on that number | 182 hours; 186 hours |
 | F33 | When does the question "how much am I still owed" answer 0? | 0 is answered only where nothing is due from anybody; the kinds of ground are listed below | 0 wherever the employer who is asked owes nothing under the Law |
+| F34 | Do the cuts of sections 16 and 17 reach an end that is treated as a dismissal, such as a death or a resignation for health? | both: where they part, no single answer is given and each is named: yes, the Law treats it as a dismissal (כאילו פיטר אותו, כאילו פוטר) | or no: they speak of a worker who was dismissed (אם פוטר בנסיבות, פיטוריו של עובד) |
+| F35 | Is an offer on worse terms an offer "to renew the contract" (לחדש את החוזה, section 9)? | both: where they part, no single answer is given and each is named: yes, and refusing it counts as resigning | or no, and the end of the term counts as a dismissal |
+| F36 | "Resigned within nine months" (התפטרה): which day, where a letter was given before it took effect? | both: where they part, no single answer is given and each is named: the day of the letter | or the day the resignation took effect |
+| F37 | The days that regulation 10(3) and (5) allow "for a year of work" (לשנת עבודה) | both: where they part, no single answer is given and each is named: each year of work has its own days | or the days of all the years are added up |
+| F38 | A year of work is done, but less than a year counts for the sum (section 12(a): חלק של שנה שלאחר שנת עבודה) | none taken: the three figures of F29 are given | a whole year, the share counted, or nothing |
+| F39 | A stretch of the work ended and was paid for in full, and the work went on at the same workplace | both: where they part, no single answer is given and each is named: one stretch (אצל מעסיק אחד או במקום עבודה אחד), and what was paid is taken off | or a new count begins after the paid stretch, for the right and for the sum |
+| F40 | "Six months" in the new home (regulation 12), where they were not all in a row; regulation 12(d) says in a row (רצופים) and is read so | both: where they part, no single answer is given and each is named: months in a row | or months lived there in all |
+| F41 | The family does not know whether the declaration of a special situation has ended (a fact, not a reading) | where the answer turns on it, it is asked for | none |
+| F42 | A seasonal worker who worked a year without a break and not two seasons (section 1(a)) | both: where they part, no single answer is given and each is named: two seasons are needed (ובעובד עונתי שתי עונות בשתי שנים רצופות) | or a year of continuous work is enough for anyone (מי שעבד שנה אחת ברציפות) |
 
 ### F33: what the answer is, ground by ground
 
@@ -341,11 +350,11 @@ Section 31(a) keeps what a law, collective agreement or contract gives, and what
 
 ## Copied modules
 
-Copied byte for byte from `subjects/il/minimum-wage-law-5747-1987/encodings/legalese-2026-10-il-32/` at commit `a0d930b033ee4cc37a24cdfec97d40dda9a0022b`.
+Copied byte for byte from `subjects/il/minimum-wage-law-5747-1987/encodings/legalese-2026-10-il-32/` at commit `4dc4f035bc0422e850a441755930acf0474e9e4e`.
 Only `the full monthly minimum wage of an employee aged 18 or over on` is used.
 
 | file | sha256 |
 | --- | --- |
-| `mw-il32-nouns.l4` | `c46d033d6a5d4f2f3a844aaf03b69546d353dd01122b25bf8e850e8da4372c47` |
-| `mw-il32-published-figures.l4` | `dbaca5a7a8c39d394addfeec455be9052be09ec9ab950d41617dd09a94a1b5e6` |
-| `mw-s1-definitions.l4` | `a27cd1b0d552210f0e627e6f4725f95ac1b3ca11fdb85365283885dbad955938` |
+| `mw-il32-nouns.l4` | `a85b63588d9312203b8b5637dfa9d50bffe3925c1cd98e8b9f1783fb67abe46b` |
+| `mw-il32-published-figures.l4` | `a04f819d45e607e3ce5e78dfd8d9dfb8a5ea9fefffac5204cde4fc8b16cd6d28` |
+| `mw-s1-definitions.l4` | `b0f184abae45132572a2ef913fe171ab26a3171088c090d2615a73e8ac331742` |
