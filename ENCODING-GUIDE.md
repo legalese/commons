@@ -160,7 +160,9 @@ Decided by Claude 2027-01-02, pending Meng's review.
 
 Decided by Claude 2027-01-02, pending Meng's review.
 
-Where a rule refuses years whose text the encoding does not hold, set the gate for the section whose text changed, not for the whole law.
+A gate is the test of the year that makes a rule refuse.
+Where a rule refuses years whose text the encoding does not hold, set each gate by the section whose text changed, not for the whole law.
+A rule that uses another section's text or figures refuses the years that section refuses.
 Read the amendment notes of each section to find its last change.
 The refusal's message must be true of the section it refuses: do not say a text is not held when it is.
 
