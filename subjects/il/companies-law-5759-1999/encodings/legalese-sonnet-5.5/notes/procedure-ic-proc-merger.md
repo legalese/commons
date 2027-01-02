@@ -1,7 +1,7 @@
 ## Procedure layer: the merger (sections 316 to 323)
 
-This layer adds eight DEONTIC functions over the Boolean encoding in `ic4-part8-merger.l4`, in `ic-proc-merger.l4`, tested in `ic-proc-merger-tests.l4` (43 traces).
-It adds no definition to an existing module, and calls the existing gates instead of restating them: `סעיף 316` (both boards approved), `סעיף 320(א)` (the general meeting's approval is needed), `סעיף 319` (the court may order a delay), `סעיף 321(א)` and `סעיף 321(ב)` (who may apply, when the court may declare the approval), `סעיף 323` (the thirty and fifty days) and `סעיף 322 - אסור לבצע את המיזוג` (the bar while a prevention or delay stands).
+This layer adds eight DEONTIC functions over the Boolean encoding in `ic4-part8-merger.l4`, in `ic-proc-merger.l4`, tested in `ic-proc-merger-tests.l4` (53 traces).
+It adds no definition to an existing module, and calls the existing gates instead of restating them: `סעיף 316` (both boards approved), `סעיף 319` (the court may order a delay), `סעיף 321(א)` and `סעיף 321(ב)` (who may apply, when the court may declare the approval), `סעיף 323` (the thirty and fifty days) and `סעיף 322 - אסור לבצע את המיזוג` (the bar while a prevention or delay stands).
 The existing functions that answer a duty's status (`סעיף 317(א)`, `317(ב)`, `318`, `322` with `מצב קיום חובה`) return a status value and not a Boolean, so they are not gates and are not called.
 
 ### Where each DEONTIC sits, and whose seat it is
@@ -12,7 +12,7 @@ Every DEONTIC is one merging company's run: the text speaks of "a merging compan
 The chained steps are separate DEONTICs only where the text starts a new clock from a new event.
 
 - `סעיפים 316 עד 318(א) - הצעת המיזוג, המצאתה לרשם ושליחתה לנושים המובטחים`: the boards bear the duty to draw up and sign the proposal (no clock); the company holds the power to convene the general meeting (no clock) and bears two three-day duties, delivery to the registrar and sending to the secured creditors.
-- `סעיף 317(ב) - הודעה לרשם על החלטת האסיפה הכללית`: the general meeting holds the power to decide (no clock); the company bears the three-day duty to tell the registrar. It arises only where section 320(א) requires the meeting's approval.
+- `סעיף 317(ב) - הודעה לרשם על החלטת האסיפה הכללית`: the general meeting holds the power to decide (no clock); the company bears the three-day duty to tell the registrar. It takes no input: the text puts no condition on the duty but the decision itself, and the clock runs from that.
 - `סעיפים 317(ב) ו־318(ב) - הודעה לנושים הלא מובטחים והודעה לרשם על מתן ההודעות`: two duties of the company, neither with a clock.
 - `סעיף 317(ב) - המצאת עותק מהחלטת בית המשפט לרשם`: the company bears the three-day duty. It is the step the two court DEONTICs chain into; it is not run alone.
 - `סעיף 319 - התנגדות הנושה והחלטת בית המשפט`: a creditor holds the power to apply (no clock); the court holds the power to order a delay or prevention, or to refuse (no clock); then the chained copy duty.
@@ -37,7 +37,7 @@ The chained steps are separate DEONTICs only where the text starts a new clock f
 7. `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות`:
    `-- TIMELINE: unit=calendar day; day 0=the day the company receives the Commissioner's notice; counting="בתוך שלושה ימים ממועד קבלת ההודעה"`
 8. `סעיפים 322 ו־323 - ביצוע המיזוג בידי הרשם`:
-   `-- TIMELINE: unit=calendar day (for the gate's inputs only); day 0=the day the general meeting decided, in each merging company, and the day the proposals were delivered to the registrar; counting="וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם החברות" (the registrar's steps carry no clock: silent)`
+   `-- TIMELINE: unit=calendar day (for the gate's inputs only); day 0=the day the general meeting decided, in each merging company, and the day the proposals were delivered to the registrar, and a day counts once it has ended; counting="וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם החברות" (the registrar's steps carry no clock: silent)`
 
 Every period in sections 316 to 323 is a number of days ("שלושה ימים", "שלושים ימים", "חמישים ימים"), so no DATE input is needed and no length is computed.
 The text does not say whether "days" are calendar days or working days; the clocks count calendar days and no working-day calendar is used.
@@ -52,7 +52,7 @@ Each is also a `-- FORK:` line above its DEONTIC.
 - `סעיפים 317(א), 318(א)`: the convening is a MAY with no clock, present only to stamp the day the count starts; the other reading is a duty to convene, which these sections do not state.
 - `סעיף 318(א)`: a missed three-day duty is a terminal BREACH, and the sending to the secured creditors follows only a timely delivery to the registrar; the other reading chains the duty to send after a late delivery as well, so that it survives the breach.
 - `סעיף 317(ב)` (decision): "החלטת האסיפה הכללית" is any decision of the general meeting on the merger; the other reading is an approving decision only.
-- `סעיפים 320(א), 317(ב)`: a company that needs no general meeting's approval (section 320(א1)) has no decision, so no notice is owed; the other reading owes the notice whenever a meeting is held.
+- `סעיפים 317(ב), 320(א1)`: the notice is owed of any decision the general meeting takes, also in a company whose approval the merger does not need, because section 317(ב) makes no exception; while its meeting has not decided it owes none (decided by Claude 2027-01-02, pending Meng's review); the other reading is that such a company owes no notice even of a decision it took.
 - `סעיף 317(ב)` (creditor notices): the notice to the registrar that the creditors were told has no clock of its own; the other reading extends the first three days to it.
 - `סעיפים 317(ב), 318`: that notice is owed once the unsecured creditors were told; the other reading waits for both the secured and the unsecured.
 - `סעיף 317(ב)` (court copy): "החלטת בית המשפט לפי סעיפים 319 או 321" is any decision the court gives, a refusal as much as an order; the other reading is an order or determination in the applicant's favour only.
@@ -62,7 +62,10 @@ Each is also a `-- FORK:` line above its DEONTIC.
 - `סעיף 321(ב)`: "לא יאשר ... אלא אם כן שוכנע" is a bar, and the court MAY (not MUST) declare the approval once convinced; the other reading is a MUST.
 - `סעיף 322`: the Commissioner's notice, an event under another Act, is put in the trace as the Commissioner's MAY act stamped on the day the company receives it; the other reading takes the day as an input.
 - `סעיף 322`: the duty arises on any notice from the Commissioner; the other reading limits it to a notice that bears on the merger.
-- `סעיף 323`: the thirty and fifty days are a gate on the registrar's duties and the elapsed days are inputs, one per company, with an exact thirty and an exact fifty enough (fork F6 of `NOTES-ic4.md`); the other reading is a prohibition that lasts until a computed day.
+- `סעיף 323`: the thirty and fifty days are a gate on the registrar's duties and the whole days that have ended are inputs, one per company, without the day of the event and without a day still running; thirty and fifty of them are enough (fork F6 of `NOTES-ic4.md`); the other reading is a prohibition that lasts until a computed day.
+- `סעיפים 323, 320(א1)`: where the merger does not need the approval of a company's general meeting, the text does not say what becomes of its thirty days (fork F18 of `NOTES-ic4.md`); ruled by Meng 2027-01-02: they do not apply to that company, whether or not its meeting voted and whichever way, and the registrar's duties arise once the other conditions are met; the other reading, to the letter, is that the duties do not arise before that company has a decision to approve and thirty days from it. The caller names the reading.
+- `סעיפים 323, 317(ב)`: the thirty days are counted from a decision to approve the merger, while the notice of section 317(ב) is owed of a decision either way (fork F18 of `NOTES-ic4.md`); the other reading counts them from a decision against the merger too.
+- `סעיפים 319, 322`: a court's order of delay or prevention, whose copy the company must deliver to the registrar, is entered with a notice of prevention or delay at the registrar: one input names both (decided by Claude 2027-01-02, pending Meng's review).
 - `סעיפים 322, 323`: while notice of a prevention or delay stands at the registrar, the registrar's duties under 323 do not arise; the other reading lets the bar forbid only the companies and leaves the registrar's steps due.
 - `סעיף 323(3)-(5)`: the registrar's three steps are three MUSTs due together in any order (a RAND); the other reading chains one after another.
 
@@ -84,6 +87,10 @@ Both. With the unstable build `l4-unstable-20261125-a50cbd0` and with the stable
 (The one message the binaries print, about two copies of `prelude` in the embedded library and the XDG data directory, comes from the machine and is the same for every module in the folder.)
 There is no new Boolean helper, so the tests carry no `#ASSERT`.
 Two mutated copies, since deleted, were run as a sensitivity check: widening the delivery clock of 317(א) from three days to four failed two traces, and dropping the section 322 bar from the registrar's gate failed one.
+
+Eleven traces were added on 2027-01-02, most of them for a company whose general meeting's approval is not needed, with no decision (the target, the absorbing company, both) or with an approval five days old; one is for a company that needed approval, and not every case is run on both readings of section 323.
+One was taken out, for a wholly owned target with no decision, when the section 317(ב) duty stopped asking whether the approval is needed.
+With main 1.7.124 and with the unstable build `unstable-20261229-3e958e4`, all 53 traces give the class of their `-- EXPECT` line.
 
 ### Reads differently on main
 
