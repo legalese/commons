@@ -20,6 +20,7 @@ DECLARE `The facts that only one reading of the words asks for` HAS
     `the first day after a stretch already paid in full`                      IS A MAYBE DATE
     `the special period, if the declaration has ended, where that is not known` IS A MAYBE `The special period on the home front`
     `the day another employer took over at the same workplace`                IS A MAYBE DATE
+    `the monthly pay on the day another employer took over`                   IS A MAYBE NUMBER
 
 DECLARE `A way to read the facts` HAS
     `the words of this way`                                         IS A STRING
@@ -411,7 +412,9 @@ GIVETH A LIST OF `One reading of the words`
         `shekels of monthly pay used on this reading`           IS NOTHING
         `shekels the Law gives on this reading, before anything taken off` IS NOTHING
         `shekels of that which payments into a fund take the place of` IS NOTHING
-        `shekels already paid or set off, and taken off on this reading` IS NOTHING)
+        `shekels already paid or set off, and taken off on this reading` IS NOTHING
+        `parts of the work on this reading, where the pay for a year differs` IS EMPTY
+        `owed by an earlier employer besides, on this reading`  IS NOTHING)
 
 GIVEN special IS A `The special period on the home front`
       way IS A `A way to read the facts`
@@ -513,6 +516,21 @@ GIVEN case IS A `The facts of a severance question`
       other IS A `The facts that only one reading of the words asks for`
 GIVETH A `Who pays the severance pay`
 `who pays the severance pay, on every reading of the words` case other MEANS
+    CONSIDER other's `the day another employer took over at the same workplace`
+    WHEN NOTHING THEN `who pays where the readings agree` case other
+    WHEN JUST changed THEN
+        IF     changed AT MOST (case's `the work`'s `the first day of work with this employer or at this workplace`)
+            OR changed AT LEAST (case's `the work`'s `the last day of work`)
+        THEN REFUSE "the day another employer took over must be after the first day of work and before the day the job ended: leave it empty if no other employer took over while the work went on"
+        ELSE
+            IF `the time that the Law asks for has been worked` case
+            THEN REFUSE "another employer took over at the same workplace, and the words of section 1(b) can be read in two ways, so no single name is given. On one, the employer who ended the job owes for the whole time at the workplace, and the employer before owes nothing. On the other, the employer before owes a part, for the time before the change, and the employer who ended the job answers from the day of the change only. Ask how much severance pay is still owed, with the same day and the monthly pay on that day: that answer gives each reading, with who owes and, where the facts allow, the figure"
+            ELSE `who pays where the readings agree` case other
+
+GIVEN case IS A `The facts of a severance question`
+      other IS A `The facts that only one reading of the words asks for`
+GIVETH A `Who pays the severance pay`
+`who pays where the readings agree` case other MEANS
     IF `severance pay is owed, on every reading of the words` case other
     THEN `who pays the severance pay` case
     ELSE `who pays the severance pay` case
@@ -582,6 +600,9 @@ GIVETH A `One reading of the words`
                 CONSIDER shekels
                 WHEN NOTHING THEN NOTHING
                 WHEN JUST net THEN JUST (gross MINUS net))
+    `parts of the work on this reading, where the pay for a year differs` IS
+        (IF owed THEN `the parts of the work that differ in pay` calc ELSE EMPTY)
+    `owed by an earlier employer besides, on this reading`  IS NOTHING
 
 GIVEN reading IS A `One reading of the words`
       more IS A LIST OF STRING
@@ -597,6 +618,8 @@ GIVETH A `One reading of the words`
     `shekels the Law gives on this reading, before anything taken off` IS reading's `shekels the Law gives on this reading, before anything taken off`
     `shekels of that which payments into a fund take the place of`     IS reading's `shekels of that which payments into a fund take the place of`
     `shekels already paid or set off, and taken off on this reading`   IS reading's `shekels already paid or set off, and taken off on this reading`
+    `parts of the work on this reading, where the pay for a year differs` IS reading's `parts of the work on this reading, where the pay for a year differs`
+    `owed by an earlier employer besides, on this reading`  IS reading's `owed by an earlier employer besides, on this reading`
 
 GIVEN before IS A STRING
       after IS A STRING
@@ -607,12 +630,103 @@ GIVETH A STRING
         IF before EQUALS "" THEN after
         ELSE CONCAT before, "; and ", after
 
+-- The work with the employer before, up to the day of the change.
+GIVEN w IS A `The work a severance sum is computed on`
+      `first day` IS A DATE
+      changed IS A DATE
+GIVETH A `The work a severance sum is computed on`
+`the work with the employer before` w `first day` changed MEANS `The work a severance sum is computed on` WITH
+    `the first day of work with this employer or at this workplace`               IS `first day`
+    `the last day of work`                                                        IS Date ((Day changed) MINUS 1)
+    `the basis of most of the pay in the work before 1 August 1983`               IS w's `the basis of most of the pay in the work before 1 August 1983`
+    `the worker is a member of the police or the prison service`                  IS w's `the worker is a member of the police or the prison service`
+    `the worker is a seasonal worker`                                             IS w's `the worker is a seasonal worker`
+    `the seasons worked, for a seasonal worker`                                   IS
+        (map (GIVEN season IS A `A season of work` YIELD `the season up to` season (Date ((Day changed) MINUS 1)))
+             (filter (GIVEN season IS A `A season of work` YIELD season's `the first day of the season` LESS THAN changed)
+                     (w's `the seasons worked, for a seasonal worker`)))
+    `the breaks in the work`                                                      IS
+        (filter (GIVEN b IS A `A break with its severance facts` YIELD b's `the break`'s `the first day of the break` LESS THAN changed) (w's `the breaks in the work`))
+    `the changes of the part of a position worked`                                IS
+        (filter (GIVEN c IS A `A change of the part of a position worked` YIELD c's `the day the new part of a position began` LESS THAN changed) (w's `the changes of the part of a position worked`))
+    `the part of a full position worked at the start`                             IS w's `the part of a full position worked at the start`
+    `the cuts in pay`                                                             IS
+        (filter (GIVEN c IS A `A cut in pay` YIELD c's `the day the cut took effect` LESS THAN changed) (w's `the cuts in pay`))
+    `the changes of how pay was set before August 1983`                           IS
+        (filter (GIVEN c IS A `A change of how the pay was set` YIELD c's `the day from which pay was set the new way` LESS THAN changed) (w's `the changes of how pay was set before August 1983`))
+    `the allowances of regulation 10(3) and (5) are added up over all the years`  IS w's `the allowances of regulation 10(3) and (5) are added up over all the years`
+
+GIVEN season IS A `A season of work`
+      `last day` IS A DATE
+GIVETH A `A season of work`
+`the season up to` season `last day` MEANS `A season of work` WITH
+    `the first day of the season`          IS season's `the first day of the season`
+    `the last day of the season`           IS (IF season's `the last day of the season` GREATER THAN `last day` THEN `last day` ELSE season's `the last day of the season`)
+    `the calendar year of the season`      IS season's `the calendar year of the season`
+    `the months running that were worked`  IS season's `the months running that were worked`
+    `the days worked in it`                IS season's `the days worked in it`
+
+GIVEN calc IS A `A severance calculation`
+      `first day` IS A DATE
+      changed IS A DATE
+      `pay then` IS A NUMBER
+GIVETH A `A severance calculation`
+`the calculation for the employer before` calc `first day` changed `pay then` MEANS `A severance calculation` WITH
+    `the work`               IS `the work with the employer before` (calc's `the work`) `first day` changed
+    `the pay`                IS `The pay on the eve of the end` WITH
+        `the items of the monthly pay`                                                       IS EMPTY
+        `the regular monthly pay without additions, where pay is not made up of these items` IS JUST `pay then`
+        `the average monthly output, piece or share-of-takings pay of the last twelve months` IS 0
+        `the monthly pay by those items had no temporary change happened`                    IS NOTHING
+        `the monthly pay had a collective agreement not reduced it for a time`               IS NOTHING
+        `the cost-of-living supplement that would have applied on the later day`             IS NOTHING
+        `the unpaid leave at the end of the work`                                            IS `the worker was not on unpaid leave`
+        `the pay for two weeks on the eve of the end`                                        IS NOTHING
+    `the agreement`          IS `The collective agreement on the computation` WITH
+        `whether an agreement settles the computation`                                        IS calc's `the agreement`'s `whether an agreement settles the computation`
+        `the monthly pay that the agreement's method gives on the eve of the end`             IS JUST `pay then`
+        `the monthly pay that the agreement's method gives for the time before 1964`          IS calc's `the agreement`'s `the monthly pay that the agreement's method gives for the time before 1964`
+        `the average monthly pay over the whole period without the cost-of-living supplement` IS calc's `the agreement`'s `the average monthly pay over the whole period without the cost-of-living supplement`
+        `the rate of the cost-of-living supplement in the last pay, as a fraction`            IS calc's `the agreement`'s `the rate of the cost-of-living supplement in the last pay, as a fraction`
+    `the other facts`        IS `Other facts for the sum` WITH
+        `the full monthly minimum wage on the last day, if known`                        IS NOTHING
+        `the share of the sum that a collective agreement or court allows, if it cuts it` IS NOTHING
+        `the severance that a contract, agreement or custom gives, if more than the Law`  IS NOTHING
+    `the stretches replaced` IS calc's `the stretches replaced`
+
+GIVEN calc IS A `A severance calculation`
+GIVETH A `What an earlier employer owes`
+`what the employer before owes` calc MEANS `What an earlier employer owes` WITH
+    `shekels the earlier employer owes`                                  IS `the severance pay that the employer still owes` calc
+    `years of work that count with the earlier employer`                 IS `the years that count in the sum` calc
+    `shekels of monthly pay used for the earlier employer`               IS `the monthly pay used in the sum` calc
+    `parts of the work with the earlier employer, where the pay differs` IS `the parts of the work that differ in pay` calc
+
+GIVEN reading IS A `One reading of the words`
+      part IS A MAYBE `What an earlier employer owes`
+GIVETH A `One reading of the words`
+`with the earlier employer's part` reading part MEANS `One reading of the words` WITH
+    `what it says, and the words that carry it`             IS reading's `what it says, and the words that carry it`
+    `severance pay is owed on this reading`                 IS reading's `severance pay is owed on this reading`
+    `shekels on this reading, where the Law fixes a figure` IS reading's `shekels on this reading, where the Law fixes a figure`
+    `who pays on this reading`                              IS reading's `who pays on this reading`
+    `why, and whom to ask, on this reading`                 IS reading's `why, and whom to ask, on this reading`
+    `years of work that count on this reading`              IS reading's `years of work that count on this reading`
+    `shekels of monthly pay used on this reading`           IS reading's `shekels of monthly pay used on this reading`
+    `shekels the Law gives on this reading, before anything taken off` IS reading's `shekels the Law gives on this reading, before anything taken off`
+    `shekels of that which payments into a fund take the place of`     IS reading's `shekels of that which payments into a fund take the place of`
+    `shekels already paid or set off, and taken off on this reading`   IS reading's `shekels already paid or set off, and taken off on this reading`
+    `parts of the work on this reading, where the pay for a year differs` IS reading's `parts of the work on this reading, where the pay for a year differs`
+    `owed by an earlier employer besides, on this reading`  IS part
+
 GIVEN case IS A `The facts of a severance question`
       calc IS A `A severance calculation`
       paid IS A `What has been paid, set off or signed`
       way IS A `A way to read the facts`
+      `pay then` IS A MAYBE NUMBER
+      `paid in full before` IS A MAYBE DATE
 GIVETH A LIST OF `One reading of the words`
-`what this way comes to` case calc paid way MEANS
+`what this way comes to` case calc paid way `pay then` `paid in full before` MEANS
     IF isJust (way's `the employer before owes for the time before this day on this way`)
     THEN LIST `the reading where each employer answers for its own time`
     ELSE
@@ -642,31 +756,78 @@ GIVETH A LIST OF `One reading of the words`
             CONSIDER way's `the employer before owes for the time before this day on this way`
             WHEN JUST day THEN day
             WHEN NOTHING THEN theCase's `the work`'s `the first day of work with this employer or at this workplace`
+        -- The part of the employer before is worked out on the pay at the day of the change, as for a dismissal
+        -- on that day, on the Law alone: no share is cut, no larger sum of a contract and nothing paid is taken off.
+        `why the part of the employer before is not worked out` MEANS
+            CONSIDER `pay then`
+            WHEN NOTHING THEN "the monthly pay on the day of the change is not given: give it in the question of how much is still owed, and the part is worked out"
+            WHEN JUST x THEN
+                IF calc's `the work`'s `the first day of work with this employer or at this workplace` LESS THAN (YMD 1983 8 1)
+                THEN "the work with the employer before began before August 1983, and what that time needs is not asked for the day of the change"
+                ELSE
+                    IF isJust `paid in full before`
+                    THEN "a stretch already paid in full was told, and it is not worked out here how much of the earlier employer's time that covers"
+                    ELSE
+                        IF `the minimum wage for the day before the change is not held`
+                        THEN "the pay given is below the minimum wage of April 2025, and no minimum wage for the day before the change is held here"
+                        ELSE ""
+        `the minimum wage for the day before the change is not held` MEANS
+            CONSIDER `pay then`
+            WHEN NOTHING THEN FALSE
+            WHEN JUST x THEN
+                    (    (Date ((Day changed) MINUS 1)) AT LEAST (YMD 2027 4 1)
+                     OR ((Date ((Day changed) MINUS 1)) AT LEAST (YMD 1987 4 1) AND (Date ((Day changed) MINUS 1)) LESS THAN (YMD 2025 4 1)))
+                AND x LESS THAN (`the full monthly minimum wage of an employee aged 18 or over on` (YMD 2025 4 1))
+        `the part of the employer before` MEANS
+            IF `why the part of the employer before is not worked out` EQUALS ""
+            THEN JUST (`what the employer before owes`
+                          (`the calculation for the employer before` theCalc (calc's `the work`'s `the first day of work with this employer or at this workplace`) changed (fromMaybe 0 `pay then`)))
+            ELSE NOTHING
         `the reading where each employer answers for its own time` MEANS
             IF NOT (`severance pay is owed under the Law` theCase)
             THEN `One reading of the words` WITH
                     `what it says, and the words that carry it`             IS way's `the words of this way`
                     `severance pay is owed on this reading`                 IS TRUE
-                    `shekels on this reading, where the Law fixes a figure` IS NOTHING
+                    `shekels on this reading, where the Law fixes a figure` IS
+                        (CONSIDER `the part of the employer before`
+                         WHEN NOTHING THEN NOTHING
+                         WHEN JUST part THEN JUST (part's `shekels the earlier employer owes`))
                     `who pays on this reading`                              IS `the previous employer`
                     `why, and whom to ask, on this reading`                 IS
                         concat (LIST
                             (`why nothing is owed on this way, and whom to ask` theCase theCalc),
-                            (LIST "The employer who ended the job owes nothing, but the employer before owes for the time with it, worked out on the pay at the day of the change. That pay is not asked for here, so no figure is given."),
+                            (LIST (IF `why the part of the employer before is not worked out` EQUALS ""
+                                   THEN "The employer who ended the job owes nothing, but the employer before owes for the time with it, worked out on the pay at the day of the change: the figure here. Claim it from the employer before."
+                                   ELSE CONCAT "The employer who ended the job owes nothing, but the employer before owes for the time with it, worked out on the pay at the day of the change. No figure is given: ", `why the part of the employer before is not worked out`, ".")),
                             `about a short time with the employer before`)
-                    `years of work that count on this reading`              IS NOTHING
-                    `shekels of monthly pay used on this reading`           IS NOTHING
+                    `years of work that count on this reading`              IS
+                        (CONSIDER `the part of the employer before`
+                         WHEN NOTHING THEN NOTHING
+                         WHEN JUST part THEN JUST (part's `years of work that count with the earlier employer`))
+                    `shekels of monthly pay used on this reading`           IS
+                        (CONSIDER `the part of the employer before`
+                         WHEN NOTHING THEN NOTHING
+                         WHEN JUST part THEN part's `shekels of monthly pay used for the earlier employer`)
                     `shekels the Law gives on this reading, before anything taken off` IS NOTHING
                     `shekels of that which payments into a fund take the place of` IS NOTHING
                     `shekels already paid or set off, and taken off on this reading` IS NOTHING
-            ELSE `also saying`
-                    (`one reading of` way "" TRUE (JUST (`less what was paid or set off` theCase thePaid (`the severance pay that the employer still owes` theCalc) (`the severance pay that payments into funds replace` theCalc))) theCalc (JUST (`the severance pay that the Law gives, after any cut` theCalc)))
-                    (concat (LIST
-                        (LIST "This figure is for the time from the day of the change only. The part for the time before it is claimed from the employer before, worked out on the pay at that day, and is not in this figure."),
-                        (IF paid's `shekels already paid on account of this severance pay` GREATER THAN 0
-                         THEN LIST "What was told as already paid is not taken off this figure: if the employer who ended the job has paid something for the time from the change, take it off."
-                         ELSE EMPTY),
-                        `about a short time with the employer before`))
+                    `parts of the work on this reading, where the pay for a year differs` IS
+                        (CONSIDER `the part of the employer before`
+                         WHEN NOTHING THEN EMPTY
+                         WHEN JUST part THEN part's `parts of the work with the earlier employer, where the pay differs`)
+                    `owed by an earlier employer besides, on this reading`  IS NOTHING
+            ELSE `with the earlier employer's part`
+                    (`also saying`
+                        (`one reading of` way "" TRUE (JUST (`less what was paid or set off` theCase thePaid (`the severance pay that the employer still owes` theCalc) (`the severance pay that payments into funds replace` theCalc))) theCalc (JUST (`the severance pay that the Law gives, after any cut` theCalc)))
+                        (concat (LIST
+                            (LIST (IF `why the part of the employer before is not worked out` EQUALS ""
+                                   THEN "This figure is for the time from the day of the change only. The employer before owes besides for the time before it, worked out on the pay at that day: claim that from the employer before. It is given beside this figure and is not in it."
+                                   ELSE CONCAT "This figure is for the time from the day of the change only. The part for the time before it is claimed from the employer before, worked out on the pay at that day, and is not in this figure. It is not worked out: ", `why the part of the employer before is not worked out`, ".")),
+                            (IF paid's `shekels already paid on account of this severance pay` GREATER THAN 0
+                             THEN LIST "What was told as already paid is not taken off this figure: if the employer who ended the job has paid something for the time from the change, take it off."
+                             ELSE EMPTY),
+                            `about a short time with the employer before`)))
+                    `the part of the employer before`
         `about a short time with the employer before` MEANS
             IF (Day changed) MINUS (Day (theCase's `the work`'s `the first day of work with this employer or at this workplace`)) LESS THAN 365
             THEN LIST "The time with the employer before was under a year. Claim it all the same: the year that section 1(a) asks for can be worked at the workplace as a whole. That employer may answer that a dismissal on that day would have given nothing."
@@ -692,38 +853,44 @@ GIVEN case IS A `The facts of a severance question`
       other IS A `The facts that only one reading of the words asks for`
 GIVETH A `What is owed in severance pay`
 `what is owed in severance pay, on every reading of the words` case calc basis `money was paid` `a collective agreement sets how it is paid` paid other MEANS
-    IF `the day of the change does not fit`
-    THEN REFUSE "the day another employer took over must be after the first day of work and before the day the job ended: leave it empty if no other employer took over while the work went on, or if this question is about the change itself"
+    IF `the pay on the day of a change is given without the day`
+    THEN REFUSE "the monthly pay on the day another employer took over is given but the day is not: give the day too, or leave both empty"
     ELSE
-        IF `the answer can turn on whether the declaration has ended` other outcome ways
-        THEN REFUSE "say whether the declaration of a special situation has ended, and if so on which day: the answer turns on it"
+        IF `the pay on the day of a change is not above 0`
+        THEN REFUSE "the monthly pay on the day another employer took over must be above 0: leave it empty if you do not know it"
         ELSE
-            IF      all (GIVEN way IS A `A way to read the facts` YIELD `the two lists come to the same, entry by entry` (outcome way) (outcome first)) ways
-                AND all (GIVEN way IS A `A way to read the facts` YIELD isNothing (way's `the employer before owes for the time before this day on this way`)) ways
-            THEN `what is owed in severance pay` (first's `the case on this way`) (`the calculation on this way` first calc) basis `money was paid`
-                    `a collective agreement sets how it is paid` (`what has been paid on this way` first paid)
-            ELSE `the words can be read in more than one way, so no single figure is given` WITH
-                    `the readings`                                                         IS concat (map outcome ways)
-                    `money that a fund holds for the worker in any of these readings`     IS
-                        (IF any (GIVEN r IS A `One reading of the words` YIELD r's `severance pay is owed on this reading`) (concat (map outcome ways))
-                         THEN `what to ask the fund when the employer still owes` `money was paid`
-                         ELSE `what to ask the fund when the employer owes nothing` `money was paid`)
-                    `also to know with these readings`                                    IS
-                        concat (LIST
-                            (`what else to know about a sum` case `a collective agreement sets how it is paid`),
-                            (`what the minimum wage did, in words` calc basis),
-                            (`about a paper that does not name severance pay` paid),
-                            (IF     paid's `a settlement or a receipt was signed, on paper`
-                                AND paid's `the paper says expressly that it is about severance pay`
-                             THEN LIST "A settlement or receipt about severance pay that is in writing and says so expressly may bind the worker (section 29): the figures here are what the Law gives before that paper."
-                             ELSE EMPTY),
-                            (CONSIDER `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
-                             WHEN NOTHING THEN EMPTY
-                             WHEN JUST words THEN LIST words))
+            IF `the day of the change does not fit`
+            THEN REFUSE "the day another employer took over must be after the first day of work and before the day the job ended: leave it empty if no other employer took over while the work went on, or if this question is about the change itself"
+            ELSE
+                IF `the answer can turn on whether the declaration has ended` other outcome ways
+                THEN REFUSE "say whether the declaration of a special situation has ended, and if so on which day: the answer turns on it"
+                ELSE
+                    IF      all (GIVEN way IS A `A way to read the facts` YIELD `the two lists come to the same, entry by entry` (outcome way) (outcome first)) ways
+                        AND all (GIVEN way IS A `A way to read the facts` YIELD isNothing (way's `the employer before owes for the time before this day on this way`)) ways
+                    THEN `what is owed in severance pay` (first's `the case on this way`) (`the calculation on this way` first calc) basis `money was paid`
+                            `a collective agreement sets how it is paid` (`what has been paid on this way` first paid)
+                    ELSE `the words can be read in more than one way, so no single figure is given` WITH
+                            `the readings`                                                         IS concat (map outcome ways)
+                            `money that a fund holds for the worker in any of these readings`     IS
+                                (IF any (GIVEN r IS A `One reading of the words` YIELD r's `severance pay is owed on this reading`) (concat (map outcome ways))
+                                 THEN `what to ask the fund when the employer still owes` `money was paid`
+                                 ELSE `what to ask the fund when the employer owes nothing` `money was paid`)
+                            `also to know with these readings`                                    IS
+                                concat (LIST
+                                    (`what else to know about a sum` case `a collective agreement sets how it is paid`),
+                                    (`what the minimum wage did, in words` calc basis),
+                                    (`about a paper that does not name severance pay` paid),
+                                    (IF     paid's `a settlement or a receipt was signed, on paper`
+                                        AND paid's `the paper says expressly that it is about severance pay`
+                                     THEN LIST "A settlement or receipt about severance pay that is in writing and says so expressly may bind the worker (section 29): the figures here are what the Law gives before that paper."
+                                     ELSE EMPTY),
+                                    (CONSIDER `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
+                                     WHEN NOTHING THEN EMPTY
+                                     WHEN JUST words THEN LIST words))
     WHERE
         GIVEN way IS A `A way to read the facts`
         GIVETH A LIST OF `One reading of the words`
-        outcome way MEANS `what this way comes to` case calc paid way
+        outcome way MEANS `what this way comes to` case calc paid way (other's `the monthly pay on the day another employer took over`) (other's `the first day after a stretch already paid in full`)
         first MEANS
             `the way as the encoding reads it` case
         ways MEANS
@@ -738,6 +905,12 @@ GIVETH A `What is owed in severance pay`
             IF null `the ways on the right`
             THEN LIST first
             ELSE w1
+        `the pay on the day of a change is given without the day` MEANS
+            isNothing (other's `the day another employer took over at the same workplace`) AND isJust (other's `the monthly pay on the day another employer took over`)
+        `the pay on the day of a change is not above 0` MEANS
+            CONSIDER other's `the monthly pay on the day another employer took over`
+            WHEN NOTHING THEN FALSE
+            WHEN JUST x THEN x AT MOST 0
         `the day of the change does not fit` MEANS
             CONSIDER other's `the day another employer took over at the same workplace`
             WHEN NOTHING THEN FALSE
