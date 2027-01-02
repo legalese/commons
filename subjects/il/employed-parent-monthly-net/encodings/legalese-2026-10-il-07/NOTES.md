@@ -1531,7 +1531,7 @@ This encoding asks row IL-32 only for the full adult minimum wage of a month in 
 
 ## 17. Version 0.6.2 (2027-01-02): two modules of row IL-32 copied again
 
-Row IL-32's versions 0.3.0 to 0.4.0 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commit.
+Row IL-32's versions 0.3.0 to 0.4.1 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commits.
 `mw-il32-published-figures.l4` did not change.
 This encoding asks row IL-32 only for the full adult minimum wage of a month, which those versions do not touch, so no answer here changes.
 `check.sh` prints the same counts for every file before and after, with unstable build 20261229-3e958e4: 874 satisfied, and the declared 25 failed and 11 refused.
