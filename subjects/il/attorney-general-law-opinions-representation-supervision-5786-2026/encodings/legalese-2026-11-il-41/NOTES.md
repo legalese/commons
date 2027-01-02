@@ -149,6 +149,7 @@ Per module: `il41-tests-opinions.l4` 27 satisfied, `il41-tests-representation.l4
 It checks against the aids, not against the official page images.
 A mutation check was run on three rules (the s 4 default answer, the s 10(a) bar, the s 20 count); each mutation made at least one test fail.
 No wider mutation check was run.
+On 2027-01-02 `check.sh` was run with the main build 124: the same counts, 117 satisfied, 0 failed, 0 refused, 0 errors and 0 warnings.
 
 ## 10. Not reached
 
@@ -157,3 +158,25 @@ No wider mutation check was run.
 - The notice in Yalkut HaPirsumim 5760 p. 4894 that the Wikisource consolidation of the Appointments Law records.
 - The explanatory notes of the bills and the committee's protocols.
 - The stage dates of the second and third reading document were read from its text layer, not from a page image.
+
+## 11. Days before 1 January 2027
+
+Three of the eleven exported questions ask for a day or for the commencement day: the force of an opinion (ss 4 and 5), whether the Law is in force, and the last day under s 20.
+The other eight ask for neither, and answer on the Law as it is in force from 1 January 2027 (s 18).
+Each of the eight says so in its own wording, and says where the earlier text is or that the sources of this encoding hold none.
+The wording was decided by Claude 2027-01-02, pending Meng's review.
+
+| exported question | what the sources hold for an earlier day |
+| --- | --- |
+| who presents the State's position (ss 6, 8, 9) | s 4 of the State as Litigant Law before s 16 added to it: its words in `il41-amendment.l4`, and the official page, Sefer HaChukim 251 p. 119 |
+| who fixes the position (s 7) | nothing: s 4 of that Law says who represents the State, and not who fixes its position |
+| may the Attorney General appear (s 10(a)) | s 1 of the Ordinance (Appearance of the Attorney General) [New Version], Dinei Medinat Yisrael New Version 11 p. 282 |
+| may he represent this State body (s 11) | s 2 of the same Ordinance, and ss 4 and 11 of the State as Litigant Law, Sefer HaChukim 251 p. 119 |
+| must the court tell him (s 13) | nothing |
+| can this body direct him in a criminal case (s 15(d)) | nothing |
+| which committee (s 5(b)) | nothing |
+| to whom he gives the account (s 15(c)(2)) | nothing |
+
+"Nothing" is a statement about the texts deposited with this subject, and not that there was no earlier law: case law and Government decisions were not looked for.
+The State as Litigant Law is about civil proceedings (s 1) and does not apply to the Supreme Court sitting as the High Court of Justice or to appeals committees (s 10).
+No rule here answers for an earlier day on those texts.
