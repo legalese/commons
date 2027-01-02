@@ -10,8 +10,10 @@ Nothing here is legal advice, and nobody has reviewed it (see "Not reviewed").
 - **The worker** (`al-seat.l4`) and **the employer's payroll clerk** (`al-seat-employer.l4`): the same ten questions (days of leave; days of leave left; leave pay; money for leave not taken; payment in place of leave; which days of a leave count; when leave is given and what is carried over; a day of the worker's own choosing and a listed day; warning of the date of leave; by when leave pay is paid).
 
 Both pass plain facts to `al-facts.l4`, which works out where the worker stands once (`where the worker stands`) and starts every number and sum from it.
-Every answer about days says that they include at most one weekly rest day for each seven, and that in a five-day week the Law does not say whether the other day off counts.
-Where the text can be read in two ways that differ on the facts given, no single figure is given: each reading is listed with its words and what it gives.
+Every answer about days says that they include at most one weekly rest day for each seven, and that in a week of fewer than six days of work the Law does not say whether the other day off counts.
+The questions on days of leave, days left, leave pay, leave not taken and the days inside a leave ask how many days a week the person works; where fewer than six, both readings of the other day off are shown.
+Where the text can be read in two ways that differ on the facts given, no single figure is given: each reading is listed with its words, its own steps, who owes, and what it gives; what is the same on every reading is said once.
+Where the readings give the same days of leave and differ only in the working days those come to, the days are given and each reading is listed.
 0 is answered only where the Law itself gives nothing on the facts (see "When the answer is 0").
 Each case of one seat has its mirror in the other, with the same facts and answer.
 
@@ -156,7 +158,7 @@ Each ground is one of four kinds, and only the fourth is answered 0.
 | a crew member who is not the employee of the person who gave the work (34) | 1 | no, no figure; ask whoever employs the member |
 | leave pay or redemption asked for a worker who is paid in place of leave (4, 15, 34) | 1 and 3 | no figure; the employer pays a fund or the payments section, which holds the money; ask the payment-in-place question |
 | a sum for work done long ago that a fund holds (15(d), 16) | 1 | the answer names the fund or the section |
-| crew status not known; work during leave not known to be regular; payslips not given; a calendar, a number of the year or a day the earlier employment ended that the figure turns on | 2, missing | no figure; what is missing (where only the payslips are missing, the answer is yes, with no sum) |
+| crew status not known; work during leave not known to be regular; payslips not given; work that ended in the middle of a month with only the last three monthly payslips, where the pay of the three months before the last day is needed; days of an earlier year said to be left, with no days worked and days given for that year; days of years three or more back, on the reading that all are still due; days given in a week of fewer than six days with the days that were the other day off not entered; a calendar, a number of the year or a day the earlier employment ended that the figure turns on | 2, missing | no figure; what is missing (where only the payslips are missing, the answer is yes, with no sum) |
 | facts that cannot all be true: more days of work than days on the calendar, more overtime than wages, more days that do not count than days of leave, regular work on no day of the leave, days of notice that do not fit together | 2 | no figure; what to check |
 | redemption asked while the work goes on; payment in place asked for a worker who has days of leave | 3, wrong question | no figure; the question to ask |
 | written contract over 74 days and under 75 days worked | the readings differ (F18) | no single figure; each reading with what it gives, among them 0 |
@@ -208,7 +210,7 @@ The words quoted are those the choice turns on.
 | F28 years of work before a break | "לכל שנת עבודה אצל מעסיק אחד או במקום עבודה אחד" | the years worked there before the break are added | the count starts again | both shown where the day the earlier employment ended is given; where the number of the year is given it is used; with neither, that one of them is needed, if the two could differ |
 | F29 a change of contractor in mid-year | "היה הקשר המשפטי שבין העובד ובין המעסיק קיים כל שנת העבודה", "במקום עבודה אחד" | one workplace all year, so the measure is 200 days of work | the tie with the new employer lasted part of the year, so the measure is 240 | one taken: the seats ask when the employment with this employer, or at this workplace, began |
 | F30 1 May with the workplace closed | "ימי חג שאין עובדים בהם, אם על פי חוק ואם על פי הסכם או נוהג", "וכן אחד במאי" | a holiday not worked, which does not count as leave | 5(a)(2) does not name 1 May as 4(b)(2) does, so it counts | both shown |
-| F31 the other day off in a five-day week | "לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה" | it counts as a day of leave | it is a second weekly rest and does not count | one taken, and said in every answer about days |
+| F31 the other day off where the week has fewer than six days of work | "לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה" | it counts as a day of leave | it is a second weekly rest and does not count | both shown where the days of work in a week are fewer than six; days already given that fell on that day are taken off on the second |
 | F32 a cleaner who meets no patient | regulation 3, "הבאים במגע עם חולים" | cleaning workers of such a place are on the list whether or not they meet patients | only cleaners who come into contact with patients are | both shown |
 
 ## Short words
@@ -241,6 +243,11 @@ Each section was read a second time for words that add or limit a condition. Whe
 Where a fact cannot be told (a crew member's status, whether work during leave was regular, whether an approved agreement sets what counts as pay) the answer is that more is needed, and what.
 A figure is also withheld where somebody else owes the money or fixes it, or the question is the wrong one (see "When the answer is 0").
 No single figure is given where two readings differ (see the fork register).
+The days of leave of the two years before the one asked about are worked out from the days worked and the days of leave given in each; a number of days that the person or a payslip gives is only set beside them, and the answer says where they differ.
+A year about which nothing at all is entered is taken as settled, and the answer says so.
+Days of years earlier still are never added on a number alone.
+A payslip's balance is only compared, and where the week is shorter than six days it is compared with the working days of each reading.
+The pay of the three months before the day, parts of months included, is asked where the three monthly payslips may not hold it.
 No sum is given for a monthly salary with no figure for one day of the calendar.
 Facts that cannot all be true are refused, with what to check (see "When the answer is 0").
 The law modules refuse, with a reason, where an emergency order applies, for longer leave before the year of work 1963/64, and where the payment in place of leave has nowhere set to go.
@@ -277,14 +284,14 @@ sha256 `7a1a495196f50cad1f9a91ab2e27266271e9ec547f28b739e131d9fe22cf5e3c`.
 ## Not reviewed
 
 No person has read this encoding against the legal texts.
-Cases written from the texts by a tester who had not seen the rules were put to it twice; each case that failed stands in the case files, told as the person in it tells it.
-The mends made since the second run have been tested only by their maker.
+Cases written from the texts by a tester who had not seen the rules were put to it three times; each case that failed in the first two, and each of the ten of the third, stands in the case files, told as the person in it tells it.
+The mends made since the third run have been tested only by their maker.
 The rules and most cases were written by one model family, so they can share a misreading of the law.
 
 ## Before relying on it
 
 1. Somebody who did not make the latest mends puts invented people to each question before any is published.
-2. Somebody who knows the law reads the fork register, above all the rows where one reading is taken (F2, F5 to F8, F11 to F17, F20, F29, F31) and F9, F18, F19, F27 and F28.
+2. Somebody who knows the law reads the fork register, above all the rows where one reading is taken (F2, F5 to F8, F11 to F17, F20, F29) and F9, F18, F19, F27, F28 and F31.
 3. The regulations and orders named as not held are gathered, or their absence is accepted.
 
 ## Open questions for a domain expert
