@@ -88,7 +88,7 @@ Both. With the unstable build `l4-unstable-20261125-a50cbd0` and with the stable
 There is no new Boolean helper, so the tests carry no `#ASSERT`.
 Two mutated copies, since deleted, were run as a sensitivity check: widening the delivery clock of 317(א) from three days to four failed two traces, and dropping the section 322 bar from the registrar's gate failed one.
 
-Eleven traces were added on 2027-01-02, for a company whose general meeting's approval is not needed: with no decision (the target, the absorbing company, both) and with an approval five days old, each on both readings of section 323.
+Eleven traces were added on 2027-01-02, most of them for a company whose general meeting's approval is not needed, with no decision (the target, the absorbing company, both) or with an approval five days old; one is for a company that needed approval, and not every case is run on both readings of section 323.
 One was taken out, for a wholly owned target with no decision, when the section 317(ב) duty stopped asking whether the approval is needed.
 With main 1.7.124 and with the unstable build `unstable-20261229-3e958e4`, all 53 traces give the class of their `-- EXPECT` line.
 
