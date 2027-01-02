@@ -355,6 +355,7 @@ The tester's other findings, as they stand:
 
 Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
 Amendment 262 s 2 applies the new text to one who first became an immigrant on or after 1 January 2022.
+A second witness for the words of s 2, checked 2027-01-02: the copy of Sefer HaChukim 2994 p. 1000 in the public repository `lexifina/israel-law` at commit `08e9ef560d74`, under `רשומות/ספר-החוקים/2022/`, reads the same.
 Version 0.1.2 chose the text by the day he counts from, so an immigrant of 1965 who left and returned in 2022 or later was given the new text.
 The record `An immigrant counted under the rules of 5738-1977, in a tax year` now asks for `the day he first became an immigrant`, which may be left empty.
 A day counted from before 2022 needs no first day, since the first day cannot be later.
