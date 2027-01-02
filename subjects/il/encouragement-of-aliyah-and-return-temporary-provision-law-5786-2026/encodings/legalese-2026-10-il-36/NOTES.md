@@ -28,7 +28,8 @@ Run it on the deposited extract, `python3 -I tools/transcheck.py <extract> <tran
 The raw extraction is deposited beside it (`...pdftotext-layout.txt`, sha256 `749d94946e6a9b5a8aaf25198fc67ac6b45fb6a101e5ec66393cca7e3f5e64e9`) as provenance.
 Every `-- src:N |` comment in the modules is generated from line N of the transcription by `tools/srcquote.py`; `tools/hebcheck.py` checks that every other run of Hebrew in the modules occurs verbatim in it (`hebcheck: OK`).
 Every figure in this encoding was read off the page image: 600,000; one million; 350,000; 150,000; 140,000; 75; 5 November 2025; 31 December 2026 (end of tax year 2026); 1 January 2026.
-The figures in the lead's task note all agree with the text.
+The figures in the lead's task note agree with the text, except one, which the independent tester found (`INDEPENDENT-FINDINGS.md`, section 3, D07 and D08).
+The note gave the ceiling of 140,000 for income received from a relative "in each year including 2030"; section 2(b) gives it for 2026 to 2029 only (line 23), and the ceiling for 2030 is paragraph (4)'s 150,000 (line 22).
 
 **Toolchain.**
 `l4` is the build `jl4-0.1-6df1397b`, made with GHC 9.10.3, sha256 `f0759b2ef2f1d1b2a577c68f059c54f487de9d913553fc9f0d9bf0f7f5dab0d8` (the same at the start of the session, before and after the last `check.sh` run).
@@ -101,13 +102,15 @@ A switch the question does not depend on is never expanded.
 Meng's ruling (SHRUG, 2026-10-08): where the text is silent or ambiguous, one named switch per ambiguity, the default a refusal by name, the other readings kept by name and tested; a default declines only where the readings give different answers to the question asked.
 Forks F2 to F9 are switches in `The readings`.
 All of them but F3 are declined by default.
-F3 is not within the ruling, because the text is neither silent nor ambiguous there: its switch is set by default to the text's answer, and the other reading is kept by name (decided by Claude 2027-01-02, pending Meng's review).
+Version 0.1.0 filed F3 under this ruling too and declined it, and the independent tester, who decided 150,000, wrote of it that "Both readings are arguable" (`INDEPENDENT-FINDINGS.md`, section 3, D07 and D08).
+From version 0.2.0 F3 answers, because no words of the Law carry 140,000 into 2030, so the text is neither silent nor ambiguous there: its switch is set by default to the text's answer, and the other reading is kept by name (decided by Claude 2027-01-02, pending Meng's review; section 11).
+The other seven switches, F2 and F4 to F9, go on declining.
 F1 and F10 to F16 are not switches: each is the text deciding, or an assumption the encoding makes, and each is listed so a reviewer can disagree with it.
 
 | fork | the ambiguity | readings | default | the text that licenses each reading |
 | --- | --- | --- | --- | --- |
 | **F2** | the exception in "הכנסה מזכה" for income attributed under s 62A | (A) it is an exception to the exclusion of income attributed from a transparent corporation: such income IS qualifying; (B) it is a further exclusion: such income is NOT qualifying | decline, where an item is attributed from a transparent corporation under s 62A (an exempt amount that includes it differs) | line 10: "ואינה הכנסה המיוחסת לעולה או לתושב חוזר ותיק מתאגיד שקוף, למעט הכנסה מתאגיד שקוף המיוחסת לעולה או לתושב חוזר ותיק לפי סעיף 62א לפקודה". (A) follows the position of the exception after the second exclusion. (B) reads "למעט" as governing the whole definition; it then adds nothing, because the second exclusion already removes the income. |
-| **F3** | s 2(b) replaces paragraphs (1) to (3) of s 2(a), "בשנות המס 2026 עד 2029", and not paragraph (4), the ceiling for 2030 | (A) paragraph (4) stands: income received from a relative in 2030 has the ceiling of 150,000; (B) the 140,000 holds in 2030 too | TEXT DECIDES, from version 0.2.0: (A) (decided by Claude 2027-01-02, pending Meng's review; section 11). (B) is kept by name. Version 0.1.0 declined where relative-sourced qualifying income in 2030 exceeded 140,000 and the total ceiling did not hide it | lines 22, 23. (A) is the literal text and leaves the relative ceiling in 2030 higher than in 2029. (B) is what the purpose of a lower ceiling for relatives suggests; no words of the Law say it. |
+| **F3** | s 2(b) replaces paragraphs (1) to (3) of s 2(a), "בשנות המס 2026 עד 2029", and not paragraph (4), the ceiling for 2030 | (A) paragraph (4) stands: income received from a relative in 2030 has the ceiling of 150,000; (B) the 140,000 holds in 2030 too | TEXT DECIDES, from version 0.2.0: (A), because no words of the Law carry 140,000 into 2030 (decided by Claude 2027-01-02, pending Meng's review; section 11). (B) is kept by name. Version 0.1.0 filed it under the SHRUG ruling, and the independent tester called both readings arguable; that version declined where relative-sourced qualifying income in 2030 exceeded 140,000 and the total ceiling did not hide it | lines 22, 23. (A) is the literal text and leaves the relative ceiling in 2030 higher than in 2029. (B) is what the purpose of a lower ceiling for relatives suggests; no words of the Law say it. |
 | **F4** | ITO s 14(b)(1): an individual who elects it is not treated as an Israeli resident for one year from arrival (the adaptation year); s 2(e) disapplies it only "לעניין בחינת המועד" of first residence | (A) in the elected year the person is not a resident for "בעת שהיו תושבי ישראל" (s 2(a)) and for the period of residence (s 2(d)); (B) the person is a resident throughout | decline, for a person with an elected adaptation year whose income or share falls in it | lines 18, 25, 26. (A): s 2(e) is limited to the date test, so elsewhere s 14(b)(1) applies. (B): s 2(e) shows the legislator did not want the election to cost the exemption. |
 | **F5** | s 2(d): "באופן יחסי לתקופת תושבותם בישראל בשנה האמורה"; no unit | (A) days: days of residence in 2026 over 365; (B) months: calendar months of 2026 with at least one day of residence over 12 | decline, wherever the prorated ceiling binds and the readings differ | line 25. The text gives no unit. |
 | **F6** | s 2(c) caps the total at "תקרות ההכנסה המנויות בסעיף קטן (א)"; s 2(d) prorates "על אף האמור בסעיפים קטנים (א) ו־(ב)" and does not mention (c) | (A) the total cap in 2026 is the ceiling of (a)(1) prorated under (d); (B) it is 600,000 as listed in (a) | decline, for a mixed 2026 where the sum of the two kinds passes the prorated ceiling | lines 24, 25. |
@@ -241,7 +244,10 @@ Version 0.1.0 refused, by name, a question that turned on it.
 Decided by Claude 2027-01-02, pending Meng's review.
 
 **Why.** A second reader (a language model given only the text of the Law, not a lawyer) found section 2(b) clear on this point, and the independent test pass had decided the same way with high confidence (`DECIDED-ANSWERS.md`, AMB-2).
-The text was then read again in the transcription and on the page image (p. 417), and it decides the point, in four ways.
+The text was then read again in the transcription and on the page image (p. 417), and it decides the point.
+Both ceilings are in section 2 of this one Law: subsection (a) lists a ceiling for each year in paragraphs (1) to (4), and subsection (b), for income received from a relative, puts 140,000 in place of paragraphs (1) to (3) only, for 2026 to 2029 only.
+So paragraph (4) of subsection (a), 150,000 for 2030, applies to income received from a relative too.
+Four things in the words show it.
 
 - Section 2(b) replaces "פסקאות (1) עד (3)", paragraphs (1) to (3), and nothing else (line 23).
 - The words it puts there say for themselves which years they are for: "בשנות המס 2026 עד 2029", tax years 2026 to 2029 (line 23).
@@ -253,6 +259,12 @@ That is a doubt about whether the drafters meant it, not a second meaning of the
 It would need both "(1) עד (3)" and "2026 עד 2029" to be read as if they were not there.
 The general ceiling falls from 1,000,000 in 2028 to 350,000 in 2029 and 150,000 in 2030, close to the relatives' 140,000, so one ceiling for everybody in the last year is not absurd.
 The reading stays available by name, `the ceiling of 140,000 shekels for income received from a relative also holds in 2030`, and so does leaving the switch open.
+
+**The ruling and the tester.** Version 0.1.0 filed this fork under Meng's ruling of 2026-10-08 (SHRUG: decline where the readings part).
+The independent tester decided 150,000, but classed the point as an ambiguity and wrote "Both readings are arguable; mine is the literal one" (`INDEPENDENT-FINDINGS.md`, section 3, D07 and D08).
+The ruling is for a text that is silent or ambiguous, and this version takes the text not to be so here, because no words of the Law carry 140,000 into 2030.
+To accept this version is to accept that.
+The seven other switches, F2 and F4 to F9, go on declining.
 
 **Answers that change.** All for income received from a relative in tax year 2030, for a person within section 2(a).
 
