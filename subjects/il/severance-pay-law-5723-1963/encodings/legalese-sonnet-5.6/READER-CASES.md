@@ -168,7 +168,9 @@ The special rule for a change of contractors does not help him against A, becaus
 - Entered: 1 February 2025 to 30 June 2026, dismissed, by the hour, 7,200; another employer took over on 1 October 2025.
   At the second asking: who pays named company B only; the sum question gave two readings with no figure for company A's part.
   Came out since the mends (**not read again**):
-@@CASE7@@
+  Who pays, with the day of the change: refused, and the words say that the sum question gives each reading; without the day: the employer who dismissed.
+  How much, with the day and 6,720: two readings. On one, company B pays 10,158.90 for the whole time. On the other, company B pays 5,385.21 and, beside it, company A 4,455.45.
+  The reader's 4,480 for company A counts months; the sum counts days out of 365.
   Right in full: **no** at the second asking
 
 ---
@@ -234,5 +236,5 @@ The sum: for each period, the pay just before the end, in proportion to how full
 - Entered: 1 September 2023 to 31 August 2026, fixed contract ran out; offer reached her 2 June; half a position from 1 September 2025; 5,200.
   At the second asking: 26,000, but the steps shown beside it (3 years at 5,200 a month) make 15,600.
   Came out since the mends (**not read again**):
-@@CASE10@@
+  How much: 26,000, shown in two stretches, 2 years at 10,400 and 1 year at 5,200; no single monthly pay is given.
   Right in full: **no** at the second asking

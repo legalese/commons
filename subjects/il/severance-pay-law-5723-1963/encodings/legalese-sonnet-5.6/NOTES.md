@@ -54,7 +54,12 @@ The two readings are tests in `sv-tests-sum.l4`, each named for its reading.
 
 ## Checks
 
-@@CHECKS@@
+979 tests pass on builds 124 and 128 of the main release: 426 on the rules, 358 in the worker's seat, and 195 in the employer's.
+163 of those in the worker's seat are the cases of a tester who read only the law texts.
+The expected values were worked out by models.
+The tests compare verdicts, figures and the number of readings, and in places the words of an answer; they do not read the words of a question.
+A test looks at one part of an answer, so every answer that the tests ask for was also worked out whole, on build 124: 480 answers, of which 92 are refusals that the tests expect, and none of the others is a refusal or an error.
+`check.sh --texts` passes on build 124: every file runs with no error and no warning, and none of the 186 quoted lines is left uncompared with the texts.
 
 No program has checked that the steps shown in an answer make its sum.
 
