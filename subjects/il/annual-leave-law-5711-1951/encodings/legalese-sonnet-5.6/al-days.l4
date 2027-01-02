@@ -1,0 +1,213 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `il-work-nouns`
+IMPORT `al-nouns`
+
+-- The Annual Leave Law 5711-1951 (חוק חופשה שנתית, תשי״א–1951), sections 1 and 3: the definitions, and how
+-- many days of leave a year of work gives. The text encoded is an unofficial Hebrew consolidation as it stood on
+-- 1 November 2026; `-- src:p284196:N` is line N of the plain text of that page.
+-- Days of leave are whole days: a part of a day is dropped where the Law says so, and nothing else is rounded.
+
+§ `Section 1 — definitions`
+
+§§ `A wage worker: any of the pay is not fixed by the month or by a longer period`
+
+-- src:p284196:13 | בחוק זה –
+-- src:p284196:16 | ”עובד בשכר“ פירושו – עובד שגמול עבודתו, כולו או חלקו, משתלם שלא על בסיס של חודש או תקופה ארוכה מזו;
+@ref Annual Leave Law s 1 (src:p284196:16)
+GIVEN `the pay` IS A `A pay arrangement`
+GIVETH A BOOLEAN
+`the main part of the pay is fixed by the month or by a longer period` MEANS
+        `the pay`'s `how the worker is paid`'s `the basis of the main part of the pay` EQUALS `fixed by the month`
+     OR `the pay`'s `how the worker is paid`'s `the basis of the main part of the pay` EQUALS `fixed by a period longer than a month`
+
+@ref Annual Leave Law s 1 (src:p284196:16)
+GIVEN `the pay` IS A `A pay arrangement`
+GIVETH A BOOLEAN
+`the worker is a wage worker for annual leave` MEANS
+        NOT (`the main part of the pay is fixed by the month or by a longer period` `the pay`)
+     OR `the pay`'s `how the worker is paid`'s `some of the pay is fixed neither by the month nor by a longer period`
+
+-- Section 10(b)(1) speaks of a worker whose pay, all or part of it, is on a monthly basis or longer.
+-- src:p284196:73 | (1) לגבי עובד שגמול עבודתו, כולו או חלקו, משתלם על בסיס של חודש או תקופה ארוכה מזו – שכר העבודה שהעובד היה מקבל בעד אותו פרק זמן אילו לא יצא לחופשה והוסיף לעבוד;
+@ref Annual Leave Law s 10(b)(1) (src:p284196:73)
+GIVEN `the pay` IS A `A pay arrangement`
+GIVETH A BOOLEAN
+`all or part of the pay is fixed by the month or by a longer period` MEANS
+        `the main part of the pay is fixed by the month or by a longer period` `the pay`
+     OR `the pay`'s `some of the pay is fixed by the month or by a longer period`
+
+-- A mixed pay: part of it is on a monthly basis or longer, and part of it is not.
+@ref Annual Leave Law ss 1 and 10(b)
+GIVEN `the pay` IS A `A pay arrangement`
+GIVETH A BOOLEAN
+`the pay is partly by the month and partly not` MEANS
+        `the worker is a wage worker for annual leave` `the pay`
+    AND `all or part of the pay is fixed by the month or by a longer period` `the pay`
+
+§§ `A year of work: twelve months from 1 January`
+
+-- src:p284196:18 | ”שנת עבודה“ פירושו – פרק זמן של שנים עשר חודש, שתחילתו אחד בינואר של כל שנה.
+@ref Annual Leave Law s 1 (src:p284196:18)
+GIVEN `the day` IS A DATE
+GIVETH A NUMBER
+`the year of work in which the day falls` MEANS
+    DATE_YEAR `the day`
+
+GIVEN `the year` IS A NUMBER
+GIVETH A DATE
+`the first day of the year of work` MEANS
+    Date 1 1 `the year`
+
+GIVEN `the year` IS A NUMBER
+GIVETH A DATE
+`the last day of the year of work` MEANS
+    Date 31 12 `the year`
+
+-- Counted from the year of work in which the work began, which is the first year of work even where the worker
+-- began in the middle of it: decided by Claude 2027-01-02, pending Meng's review. It assumes the worker has not
+-- left and returned since that day; if they have, the number of the year is asked, not worked out.
+@ref Annual Leave Law ss 1 and 3(a)
+GIVEN `the first day of work` IS A DATE
+      `the year` IS A NUMBER
+GIVETH A NUMBER
+`the number of the year of work` MEANS
+    BRANCH IF `the year` LESS THAN DATE_YEAR `the first day of work`
+              THEN REFUSE "the worker had not started work in that year of work"
+           OTHERWISE `the year` MINUS DATE_YEAR `the first day of work` PLUS 1
+
+-- The legal tie between worker and employer existed the whole year of work: it began on or before 1 January and
+-- did not end before 31 December.
+@ref Annual Leave Law s 3(b) and (c)
+GIVEN `the employment` IS AN `An employment`
+      `the year` IS A NUMBER
+GIVETH A BOOLEAN
+`the legal tie existed throughout the year of work` MEANS
+    BRANCH IF        `the employment`'s `the first day of work with this employer or at this workplace` GREATER THAN `the last day of the year of work` `the year`
+              THEN REFUSE "the work had not begun in that year of work"
+           IF `the work had ended before the year of work` `the employment` `the year`
+              THEN REFUSE "the work had ended before that year of work"
+           OTHERWISE
+                  `the employment`'s `the first day of work with this employer or at this workplace` AT MOST `the first day of the year of work` `the year`
+              AND `the work did not end before the last day of the year` `the employment` `the year`
+
+GIVEN `the employment` IS AN `An employment`
+      `the year` IS A NUMBER
+GIVETH A BOOLEAN
+`the work had ended before the year of work` MEANS
+    CONSIDER `the employment`'s `the day the work ended`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST ended THEN ended LESS THAN `the first day of the year of work` `the year`
+
+GIVEN `the employment` IS AN `An employment`
+      `the year` IS A NUMBER
+GIVETH A BOOLEAN
+`the work did not end before the last day of the year` MEANS
+    CONSIDER `the employment`'s `the day the work ended`
+    WHEN NOTHING THEN TRUE
+    WHEN JUST ended THEN ended AT LEAST `the last day of the year of work` `the year`
+
+§ `Section 3(a) — how long the leave is for each year of work`
+
+-- The number of the year of work is counted with one employer or at one workplace. The longer leave that the
+-- Minister may set for certain work is in the regulations encoded in al-longer.l4.
+-- src:p284196:23 | (א) אורך החופשה לכל שנת עבודה אצל מעסיק אחד או במקום עבודה אחד הוא:
+-- src:p284196:24 | (1) בעד כל אחת מ־5 השנים הראשונות – 16 יום;
+-- src:p284196:25 | (2)
+-- src:p284196:26 | (3) בעד השנה השישית – 18 יום;
+-- src:p284196:27 | (4) בעד השנה השביעית – 21 יום;
+-- src:p284196:28 | (5) בעד השנה השמינית ואילך – יום נוסף לכל שנת עבודה עד לחופשה של 28 יום;
+-- src:p284196:29 | אך שר העבודה רשאי לקבוע, בתקנות, לעבודה מסויימת חופשה ארוכה מזו, אם ראה צורך בכך מטעמים שבבריאות העובד או שבנסיבות העבודה; בימי החופשה לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה.
+@ref Annual Leave Law s 3(a) (src:p284196:23-29)
+GIVEN `the number of the year of work` IS A NUMBER
+GIVETH A NUMBER
+`the days of leave section 3(a) gives for a year of work` MEANS
+    BRANCH IF    `the number of the year of work` LESS THAN 1
+              OR NOT (FLOOR `the number of the year of work` EQUALS `the number of the year of work`)
+              THEN REFUSE "years of work with an employer are numbered 1, 2, 3 and so on"
+           IF `the number of the year of work` AT MOST 5
+              THEN 16
+           IF `the number of the year of work` EQUALS 6
+              THEN 18
+           IF `the number of the year of work` EQUALS 7
+              THEN 21
+           OTHERWISE
+              min 28 (21 PLUS (`the number of the year of work` MINUS 7))
+
+§§ `A day of leave is not a working day: one weekly rest day for every seven days of leave`
+
+-- Section 3(a), last sentence. The days of leave include only one weekly rest for every seven days of leave, so
+-- the weekly rest days among them are at most one for each whole seven (decided by Claude 2027-01-02, pending
+-- Meng's review). How many working days of a given week the leave covers beyond that the Law does not say.
+-- src:p284196:29 | אך שר העבודה רשאי לקבוע, בתקנות, לעבודה מסויימת חופשה ארוכה מזו, אם ראה צורך בכך מטעמים שבבריאות העובד או שבנסיבות העבודה; בימי החופשה לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה.
+@ref Annual Leave Law s 3(a) (src:p284196:29)
+GIVEN `the days of leave` IS A NUMBER
+GIVETH A NUMBER
+`the most weekly rest days that the days of leave include` MEANS
+    FLOOR (`the days of leave` DIVIDED BY 7)
+
+@ref Annual Leave Law s 3(a) (src:p284196:29)
+GIVEN `the days of leave` IS A NUMBER
+GIVETH A NUMBER
+`the days of leave that are not weekly rest days, at the least` MEANS
+    `the days of leave` MINUS `the most weekly rest days that the days of leave include` `the days of leave`
+
+§ `Section 3(b) — the tie lasted the whole year of work`
+
+-- Two hundred days worked give the full number of section 3(a). Fewer give a share of it, in the ratio of the
+-- days actually worked to 200, and a part of a day is not counted. The Law counts days actually worked; whether
+-- a paid day of absence is one of them it does not say, and the number is asked of the person.
+-- src:p284196:30 | (ב) היה הקשר המשפטי שבין העובד ובין המעסיק קיים כל שנת העבודה, והעובד עבד באותה שנה –
+-- src:p284196:31 | (1) לפחות 200 ימים – יהיה מספר ימי החופשה כאמור בסעיף קטן (א);
+-- src:p284196:32 | (2) פחות מ־200 ימים – יהיה מספר ימי החופשה חלק יחסי ממספר הימים שלפי סעיף קטן (א), כיחס מספר ימי העבודה בפועל אל המספר 200; חלק של יום חופשה לא יובא במנין.
+@ref Annual Leave Law s 3(b) (src:p284196:30-32)
+GIVEN `the days of leave for a full year` IS A NUMBER
+      `the days actually worked`          IS A NUMBER
+GIVETH A NUMBER
+`the days of leave under section 3(b)` MEANS
+    BRANCH IF `the days actually worked` LESS THAN 0
+              THEN REFUSE "days worked cannot be a negative number"
+           IF `the days actually worked` AT LEAST 200
+              THEN `the days of leave for a full year`
+           OTHERWISE
+              FLOOR ((`the days of leave for a full year` TIMES `the days actually worked`) DIVIDED BY 200)
+
+§ `Section 3(c) — the tie lasted part of the year of work`
+
+-- src:p284196:33 | (ג) היה הקשר המשפטי שבין העובד ובין המעסיק קיים בחלק משנת העבודה, והעובד עבד בתוך אותו חלק שנה –
+-- src:p284196:34 | (1) לפחות 240 ימים – יהיה מספר ימי החופשה כאמור בסעיף קטן (א);
+-- src:p284196:35 | (2) פחות מ־240 ימים – יהיה מספר ימי החופשה חלק יחסי ממספר הימים שלפי סעיף קטן (א), כיחס מספר ימי העבודה בפועל אל המספר 240; חלק של יום חופשה לא יובא במנין.
+@ref Annual Leave Law s 3(c) (src:p284196:33-35)
+GIVEN `the days of leave for a full year` IS A NUMBER
+      `the days actually worked`          IS A NUMBER
+GIVETH A NUMBER
+`the days of leave under section 3(c)` MEANS
+    BRANCH IF `the days actually worked` LESS THAN 0
+              THEN REFUSE "days worked cannot be a negative number"
+           IF `the days actually worked` AT LEAST 240
+              THEN `the days of leave for a full year`
+           OTHERWISE
+              FLOOR ((`the days of leave for a full year` TIMES `the days actually worked`) DIVIDED BY 240)
+
+§ `Section 3(b) and (c) together`
+
+GIVEN `the legal tie existed throughout the year of work` IS A BOOLEAN
+      `the days of leave for a full year`                 IS A NUMBER
+      `the days actually worked`                          IS A NUMBER
+GIVETH A NUMBER
+`the days of leave after counting the days worked` MEANS
+    IF   `the legal tie existed throughout the year of work`
+    THEN `the days of leave under section 3(b)` `the days of leave for a full year` `the days actually worked`
+    ELSE `the days of leave under section 3(c)` `the days of leave for a full year` `the days actually worked`
+
+-- The Law's own scale, before any longer leave under the regulations. This is not the whole answer for a worker
+-- whom section 4 or section 35 takes out: al-scope.l4 puts the pieces together.
+GIVEN `the number of the year of work`                    IS A NUMBER
+      `the legal tie existed throughout the year of work` IS A BOOLEAN
+      `the days actually worked`                          IS A NUMBER
+GIVETH A NUMBER
+`the days of leave section 3 gives` MEANS
+    `the days of leave after counting the days worked`
+        `the legal tie existed throughout the year of work`
+        (`the days of leave section 3(a) gives for a year of work` `the number of the year of work`)
+        `the days actually worked`
