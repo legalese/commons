@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * build-index.mjs — turn a checkout of legalese/commons into SQL for the D1
- * search index behind the L4 Commons MCP server (https://commons.utility.workers.dev/mcp).
+ * search index behind the L4 Commons MCP server (https://commons.legalese.workers.dev/mcp).
  *
  * The same file lives at .github/mcp-index/build-index.mjs in legalese/commons
  * (run by .github/workflows/mcp-index.yml) and at scripts/build-index.mjs in the
