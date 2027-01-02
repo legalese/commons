@@ -14,14 +14,15 @@ A current edition has not been read, and the copies are not from the official pu
 The copies of the statutes consulted here are mirrors that have not been compared with the Diario Oficial, so their conformity to the official text is not established.
 No statute text has been deposited: the sources are linked, as ENCODING-GUIDE.md section 8 asks of a new encoding.
 One record for each is in the subject's `registers/source-bundle/`, with the address, the day read, and the sha256 of the download and of the text made from it.
-The five copies are three mirrors, a university reproduction and INEGI's copy of a gazette page, and none has been compared with the Diario Oficial.
+The six copies are three mirrors, a university reproduction, INEGI's copy of a gazette page and an INEGI press bulletin, and none has been compared with the Diario Oficial.
 
-Consulted copies (mirrors), all on 2026-12-30:
+Consulted copies, all on 2026-12-30:
 
 - https://iepcdurango.mx/IEPC_DURANGO/documentos/2026/normatividad/230926/LFT.pdf
 - https://tjaech.gob.mx/wp-content/uploads/2026/05/LEY-DEL-IMPUESTO-SOBRE-LA-RENTA.pdf
 - https://paot.org.mx/centro/reglamentos/fed/pdf/2016/DOF_2015_10_08.pdf
 - https://consultoriofiscal.unam.mx/docs/Cuadros%20Permanentes%202026.pdf
 - https://sc.inegi.org.mx/repositorioNormateca/UMA.pdf
+- https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf
 
 The encoding itself is Apache-2.0.

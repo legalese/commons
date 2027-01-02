@@ -8,8 +8,8 @@ The employee whose employment ends.
 
 ## Method, edition and scope
 
-Encoded on 30 December 2026 from the Federal Labour Law (reforms to 14-05-2026), the Income Tax Law (reforms to 01-04-2024), its 2015 Regulations, the 2026 tax tables of Anexo 8 as reproduced by UNAM, and INEGI's 2026 UMA notice.
-All copies were mirrors, not the official publisher's; no source text is deposited here, and each source is recorded in `registers/source-bundle/` (see SOURCE-LICENSE.md).
+Encoded on 30 December 2026 from the Federal Labour Law (reforms to 14-05-2026), the Income Tax Law (reforms to 01-04-2024), its 2015 Regulations, the 2026 tax tables of Anexo 8 as reproduced by UNAM, and INEGI's 2026 UMA notice and its press bulletin of 8 January 2026.
+All copies were mirrors, not the official publisher's; no source text is deposited here, and each of these is recorded in `registers/source-bundle/` (see SOURCE-LICENSE.md).
 The encoding carries no `-- src:` quote lines, so no check compares it with the words of its sources.
 Scope: an indefinite-term contract; Labour Law amounts for any leaving date; exemption, taxable and tax figures only for leaving dates in 2026 (`null` otherwise).
 
