@@ -64,7 +64,7 @@ No row is left deferred.
 
 ## 3. Fork register
 
-All forks below are "ruled by Meng 2026-10-08 (SHRUG)" as a policy, except F14, which answers on one reading (section 3c); whether the policy reaches F13 is left to Meng (section 3a). The policy is: one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
+All forks below are "ruled by Meng 2026-10-08 (SHRUG)" as a policy, except F13 and F14, which answer on one reading (sections 3a and 3c; decided by Claude 2027-01-02, pending Meng's review). The policy is: one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
 Forks marked "assumed, not ruled" are choices of this row, to be reverted alone if wrong.
 
 | Fork | Question | Readings | Default |
@@ -81,7 +81,7 @@ Forks marked "assumed, not ruled" are choices of this row, to be reverted alone 
 | F11 | Does the s 5 floor apply in the dated lookup? | yes where two adjacent figures are held (6,247.67 to 6,443.85) | applied (v0.1.1; changes nothing on these figures) |
 | F12 | A position of 0% (independent finding 3) | a position or not | the text does not say; refused; not a gating choice |
 | F10 | What does a fraction of a position do to a daily or an hourly minimum wage? | the same fraction; none (an hourly wage is already per hour) | decline by name (only the monthly basis is answered) |
-| F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in, so an employee paid by the hour is owed the hourly minimum for each hour; M: the month's minimum for a month of a full position, whatever the unit of pay | P, as since version 0.1.0; the text points to P and does not settle it, so the decline-by-default policy may apply, and that change is proposed separately (section 3a; decided by Claude 2027-01-02, pending Meng's review) |
+| F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in, so an employee paid by the hour is owed the hourly minimum for each hour; M: the month's minimum for a month of a full position, whatever the unit of pay | P, as since version 0.1.0: the minimum for the unit in which the pay is fixed; M is kept as a note, in section 3a and in the words of the hourly answer (section 3a; decided by Claude 2027-01-02, pending Meng's review) |
 | F14 | Which full month is the hourly minimum wage worked out on: the 182 hours of the extension order of 2018 (clause 2.8) or the 186 of s 1 (line 25)? | 182 hours, or 186 for an employee in a group of section 30(a) of the Hours of Work and Rest Law, whom the order leaves out (regulations of 17 July 2023 give the hourly minimum on that reading); 186 hours for everybody | the first; for a day before 1 April 2018, section 1's month (section 3c; decided by Claude 2027-01-02, pending Meng's review) |
 
 ## 3a. Fork F13: a full-time employee paid by the hour or the day
@@ -93,7 +93,9 @@ It does not say what "the case" is, and two readings are open:
 - **Reading M**: an employee in a full position is owed the month's minimum for a month of it, whatever the unit of pay.
 
 **How the encoding answers.** On reading P, as it has since version 0.1.0.
-Reading M has no name in the modules; its figures are below.
+Reading M is kept as a note: its figures are below, and the answer for an hour says that an employee whose full position is shorter than the full month could claim the month's minimum on another reading.
+The answer for a day does not say so.
+Reading M has no name in the modules, so it cannot be chosen.
 Decided by Claude 2027-01-02, pending Meng's review.
 
 **When it matters.** The two agree for a full position of exactly as many hours as the full month of section 3c, and differ for any other.
@@ -112,18 +114,24 @@ On reading M it would be 40.27 an hour, so 6,443.85 for the month.
 
 For an employee paid by the day the readings agree at 25 days in a six-day week and at 21 2/3 days in a five-day week.
 
-**What points to reading P.**
+**Why reading P is the default.**
 
-- Section 2(a) speaks only of employees in a full position; part-time employees are in section 2(b). If every one of them were owed the month's minimum for a full month, the daily and the hourly minimum would have little left to do in section 2(a). They would still have something: they could serve a full-time employee who is engaged for less than a month. So this points to P and does not exclude M.
-- Where the Law sorts employees for this purpose elsewhere, it does so by the unit of pay: section 18(b)(1) leaves to regulations an employee "ששכרו אינו משתלם על בסיס של חודש, יום או שעה", whose pay is not on the basis of a month, a day or an hour, and section 18(b)(2) one who is paid partly on such a basis (lines 158 and 159).
-- The independent test pass took the same reading (`DECIDED-ANSWERS.md`, A3).
+- Section 2(a) names three minimums, the month's, the day's and the hour's, "הכל לפי הענין", as the case may be. On reading P each of them has its own employees: those paid by the month, by the day and by the hour.
+- Section 3(a) tests the pay by the day: the pay that counts for section 2 is "שכר העבודה שמשלם מעסיק לעובדו בעד יום עבודה רגיל כנהוג במקום עבודתו", the pay for a regular working day as customary at the workplace (line 33), and not the pay for a month.
+- Section 18(b) sorts employees by the basis of their pay: it leaves to regulations an employee "ששכרו אינו משתלם על בסיס של חודש, יום או שעה", whose pay is not on the basis of a month, a day or an hour (line 158), and one who is paid partly on such a basis (line 159).
+- The regulations of 1998 (section 3d) put a floor under the daily minimum wage, worked out for "אותו עובד", that same employee. They presuppose employees who are owed a daily minimum.
+- The regulations of 17 July 2023 on contract workers (section 3c) give an hourly minimum, and so point the same way, but only weakly: they count a full position as 182 hours (regulation 4(g), line 55 of the converted consolidation), where the two readings give the same sum.
+
+The independent test pass took the same reading (`DECIDED-ANSWERS.md`, A3).
 
 **What reading M rests on.** "As the case may be" does not name the unit of pay, and the condition of a full position stands before all three figures.
-On reading P an employee paid by the hour whose workplace has a shorter full position can work it in full and be owed less than the month's minimum, and the condition of a full position then does nothing for that employee.
+On reading P an employee paid by the hour whose workplace has a shorter full position can work it in full and be paid less than the month's minimum for that month.
+On reading M the daily and the hourly minimum would still serve a full-time employee who is engaged for less than a month, so the three names do not exclude it.
 
-**Where that leaves the fork.** The readings are close enough that Meng's ruling of 2026-10-08 (SHRUG), to decline by default where the text is ambiguous and the readings give different answers, may apply here.
-That is a change of its own, with a cost of its own: the question would have to ask for the hours or the days of a full position, and would decline in every month that is not exactly 182 (or 186) hours or 25 days.
-It is proposed separately, so that it can be taken or left, and the answer here stays on reading P.
+**A default that declines.** Meng's ruling of 2026-10-08 (SHRUG) is to decline where the text is ambiguous and the readings give different answers.
+Applied here, it would ask for the hours or the days of a full position and decline wherever they are not exactly those of the full month: 182 hours (or 186), 25 days, or 21 2/3 days.
+Claude took reading P as the default because the text points to it, and drafted the other default as a change of its own, which is set aside.
+Decided by Claude 2027-01-02, pending Meng's review.
 
 **How to get the other figure.** `the full-time minimum wage in the unit of pay for` an employee answers in the unit of pay, as its name says.
 For the month's minimum, ask the same question with the pay fixed `paid by the month`, or ask `the full monthly minimum wage of an employee aged 18 or over on` the day.
@@ -224,26 +232,36 @@ The Minister used section 18(c) to add a rule for the daily minimum wage.
 The Minimum Wage (Supplementary Provisions on Calculating a Daily Minimum Wage) Regulations, 5759-1998 (the English title is a working translation) say in regulation 1: "על אף האמור בסעיף 1 לחוק לא יפחת שכר המינימום היומי מהשכר שהיה משתלם לאותו עובד אילו חושב על בסיס שכר המינימום לשעה כאמור בסעיף 1 לחוק", despite section 1 of the Law, the daily minimum wage is not less than the pay that the same employee would have been paid, had it been worked out on the hourly minimum wage as stated in section 1.
 They are on p. 180 of Kovetz HaTakanot 5942, 17 December 1998, whose page image is deposited (`../../registers/source-bundle/official/kt5942-5759-p180.png`), and took effect on the first of the month after publication, 1 January 1999 (regulation 2).
 
-**How the encoding answers.** The sum for a day is section 1's fraction alone, and the answer now says in words that it leaves the floor out and how to check it.
+**What the regulation leaves unsaid.**
+
+- **The hours to count.** It says nothing about them. Section 3(a) of the Law, which says what pay is compared with the minimum, speaks of a regular working day as customary at the workplace (line 33), so the answer's words mean the hours of that day, without overtime. That is a reading, and the regulation does not print it.
+- **Which hour.** It means the hourly minimum wage "כאמור בסעיף 1 לחוק", as stated in section 1 of the Law, and section 1 makes that a 186th of the month's. Whether it is a 182nd where the extension order of 2018 applies (section 3c) is open, so the answer's words give both.
+
+**How the encoding answers.** The sum for a day is section 1's fraction alone, and the answer now says in words that it leaves the floor out and for how long a day the floor is higher.
 Version 0.1.1 gave the sum and said nothing.
 `the full-time minimum wage in the unit of pay for` therefore gives a record, `A minimum wage in the unit of pay`: the `amount`, and `what the amount leaves out or takes for granted`, which is NOTHING where there is nothing to say.
 The functions under it that take a month's figure still give a number; the daily one says the same in its description.
 Decided by Claude 2027-01-02, pending Meng's review.
 
-**Worked example.** An employee aged 30 is paid by the day in a six-day week, on 1 April 2026, when the month's minimum is 6,443.85 shekels, and works eight hours that day:
+**Worked example.** An employee aged 30 is paid by the day in a six-day week, on 1 April 2026, when the month's minimum is 6,443.85 shekels, at a workplace whose regular working day is eight hours:
 
 | | shekels |
 | --- | --- |
 | the sum the encoding gives, a 25th | 257.75 |
-| eight hours on the hourly minimum, 182 hours to a month | 283.25 |
-| eight hours on the hourly minimum, 186 hours to a month | 277.15 |
+| the floor, eight hours on a 186th | 277.15 |
+| the floor, eight hours on a 182nd | 283.25 |
 
 So the employee is owed at least 277.15 for that day and the sum is too low.
-It is right for a day of at most 7.28 hours in a six-day week, or 8.4 hours in a five-day week, on the 182-hour month (7.44 and 8.58 hours on 186).
+The sum is right where the regular working day is at most this long:
+
+| working week | on a 186th | on a 182nd |
+| --- | --- | --- |
+| six days | 7.44 hours | 7.28 hours |
+| five days | 8.58 hours | 8.4 hours |
 
 **What adding the floor would cost.** The source is already here; what is missing is an input and a choice.
-The question would ask how many hours the employee worked that day, and would decline, or go on saying the words, where the caller does not know.
-The regulation speaks of the hourly minimum wage "as stated in section 1 of the Law", which prints a 186th, so whether its hour follows the extension order's 182 would be another reading to choose (section 3c).
+The question would ask how many hours the regular working day at the workplace is, and would decline, or go on saying the words, where the caller does not know.
+Whether its hour is a 186th or a 182nd would be another reading to choose.
 In the L4 it is one more input and one comparison, with its tests.
 
 ## 4. Answer table
@@ -277,12 +295,12 @@ Checked on 2 January 2027 with l4 build 124 (main, 1.7.124), sha256 `2482af1aebb
 mw-il32-answers.l4                                 0        0         0       0       0
 mw-il32-nouns.l4                                   0        0         0       0       0
 mw-il32-published-figures.l4                       0        0         0       0       0
-mw-il32-tests.l4                                   0        0       133       0       0
+mw-il32-tests.l4                                   0        0       135       0       0
 mw-s1-definitions.l4                               0        0         0       0       0
 mw-s2-the-right.l4                                 0        0         0       0       0
 mw-s3-pay-that-counts.l4                           0        0         0       0       0
 tests-independent.l4                               0        0        69       0       3
-TOTAL                                              0        0       202       0       3
+TOTAL                                              0        0       204       0       3
 ```
 
 The three refusals are the independent tester's cases 4, 6 and 45, declared in `encoding.json`.
@@ -346,6 +364,19 @@ The hour is worked out on 182 hours, or on 186 for an employee whom the extensio
 | `the hourly minimum wage from` | the employee; the reading of fork F14 |
 | `the fraction of a full position under section 2(b) for` | the employee; the reading of fork F14 |
 
+**Part-time answers that move.** By default, for an employee paid by the month whom the order reaches, from 1 April 2025, the first day since 30 September 1987 for which a month's minimum is held:
+
+| hours worked, of a full position | day | version 0.2.1 | version 0.3.0 |
+| --- | --- | --- | --- |
+| 93 of 186 | 1 April 2025 | 3,123.835 | declined |
+| 93 of 186 | 1 April 2026 | 3,221.925 | declined |
+| 91 of 182 | 1 April 2025 | declined | 3,123.835 |
+| 91 of 182 | 1 April 2026 | declined | 3,221.925 |
+
+The readings of fork F1 agree where the full position is as many hours as the full month, and that month is now 182 hours for this employee.
+For an employee whom the order leaves out, nothing moves.
+A caller who supplies a month's figure meets the same change for a day from 1 April 2018.
+
 **What changed in the tests.** No expected value of an earlier assertion changed, but more than arguments did:
 
 - In `mw-il32-tests.l4` the ordinary employee is in none of the groups of section 30(a), so the earlier assertions worked on 186 hours, the hourly one and those of a part-time position, were moved to an employee whom the extension order leaves out.
@@ -358,7 +389,7 @@ The official rate that the tester recalled and could not verify, 30.61 for April
 
 The default of fork F1 compared the hours of a full position with the hours of the full month, and so declined where both fractions are capped at 1 and the readings agree.
 It now compares the two fractions.
-An employee who works 186 hours of a 186-hour position, whom the order reaches, is now answered: 6,443.85 from 1 April 2026.
+An employee who works 186 hours of a 186-hour position, whom the order reaches, is now answered: 6,247.67 from 1 April 2025 and 6,443.85 from 1 April 2026.
 Versions 0.1.0 to 0.2.0 had the same fault on section 1's 186 hours: 200 hours of a 190-hour position was declined.
 No question that was answered before has another answer.
 Decided by Claude 2027-01-02, pending Meng's review.
@@ -369,13 +400,23 @@ Decided by Claude 2027-01-02, pending Meng's review.
 No sum changed.
 In `mw-il32-tests.l4` the earlier assertions of that question now read its `amount`; no expected value changed.
 
+## 6g. Version 0.4.1 (the words follow the texts)
+
+The words of two answers changed, and no sum did:
+
+- The answer for a day said to multiply "the hours worked that day" by the hourly minimum wage, which the regulations of 1998 do not say and which could be read as counting overtime. It now speaks of the regular working day of section 3(a) of the Law, names the hour as section 1's, says that a 182nd is open, and gives the length of day above which the floor is higher (section 3d).
+- The answer for an hour now names the other reading of section 2(a) in one sentence (fork F13, section 3a). For an employee whom the extension order leaves out it used to say nothing.
+
+Fork F13 is registered with reading P as the default and its reasons (section 3a), and section 6d lists the part-time answers that moved, from 1 April 2025.
+Decided by Claude 2027-01-02, pending Meng's review.
+
 ## 7. Open questions and what needs a source
 
-- Should the daily answer ask for the hours worked that day and add the floor of the regulations of 1998, and is the hour of that floor a 182nd or a 186th of the month's minimum (section 3d)?
+- Should the daily answer ask for the hours of a regular working day at the workplace and add the floor of the regulations of 1998, and is the hour of that floor a 182nd or a 186th of the month's minimum (section 3d)?
 - Needs a source: the notices of an increased minimum wage in Official Notices (ילקוט הפרסומים) 5748, pages 250 and 2034, named in the note under s 6 (line 57). They would say by how much and from what day the 551 of 1 October 1987, and perhaps the 525 before it, was increased.
 - Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
 - Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against the full month of the hourly wage, 182 or 186 hours (reading B)?
-- Is a full-time employee paid by the hour or the day owed the month's minimum for a month of a full position, or the minimum for each hour or day (fork F13, section 3a)?
+- Is a full-time employee paid by the hour or the day owed the month's minimum for a month of a full position, or, as the encoding answers, the minimum for each hour or day (fork F13, section 3a)?
 - Is there a court's ruling on whether the 182 hours of the extension order of 2018 govern the hourly minimum wage (fork F14, section 3c)? The regulations of 2023 count it so for contract workers in three fields.
 - On what day was the extension order published (it was treated as in effect on 1 April 2023), and is it still in effect?
 - What full month is the hourly wage worked out on for an employee who keeps a more favourable arrangement on hours under clause 2.9 of the order, or whose week was already 42 hours or less?
