@@ -1,0 +1,174 @@
+IMPORT prelude
+IMPORT daydate
+
+-- Withholding from salary and wages: the amount where no tax file number is given, beside the amount where one is given
+-- and the tax-free threshold is claimed. LAW MODULE: no @export.
+--
+-- Texts: (A) Taxation Administration (Withholding Schedules) Instrument 2026 (F2026L00716), Schedule 1, in force from
+-- 1 July 2026, deposited at ../../registers/source-bundle/F2026L00716.txt. (B) Taxation Administration: Withholding
+-- Variation to Nil for Low Income Minors Legislative Instrument 2022 (F2022L01145), deposited at
+-- subjects/au/taxation-administration-withholding-variation-low-income-minors-instrument-2022/.
+--
+-- NOT ENCODED: scales 1, 3, 5 and 6; tax offsets and Medicare levy adjustments; study and training support loans;
+-- 53 weekly or 27 fortnightly pays; quarterly and twice-monthly pay; allowances; Schedules 2 to 15; the ABN limb of (B)
+-- (s 4(2)).
+
+§ `Withholding from salary and wages`
+
+DECLARE `How often I am paid` IS ONE OF
+    `weekly`
+    `fortnightly`
+    `monthly`
+
+DECLARE `My pay` HAS
+    `the day I am paid`                                        IS A DATE
+    `how often`                                                IS A `How often I am paid`
+    `the amount of this pay in dollars`                        IS A NUMBER
+    `my age in years at the time of payment`                   IS A NUMBER
+    `my tax file number declaration is in effect`              IS A BOOLEAN
+    `I quoted my tax file number`                              IS A BOOLEAN
+    `I claimed an exemption from quoting it`                   IS A BOOLEAN
+    `I said I had applied or enquired for one`                 IS A BOOLEAN
+    `days since I said so`                                     IS A NUMBER
+    `I claimed the tax-free threshold`                         IS A BOOLEAN
+    `I am a resident for tax purposes`                         IS A BOOLEAN
+
+DECLARE `The rule that sets the amount` IS ONE OF
+    `not answered: paid before the 2026 schedules began (1 July 2026)`
+    `nil under the low income minors variation`
+    `no tax file number: 47% for a resident, 45% for a foreign resident`
+    `scale 2: tax file number given and tax-free threshold claimed`
+    `not answered: the scale for these facts is not encoded`
+
+DECLARE `The amount withheld` IS ONE OF
+    `the amount` HAS `dollars` IS A NUMBER
+    `no amount: not answered for these facts`
+
+-- (B) s 4(1): varied to nil where the payee "(a) is an individual under 18 years of age at the time of payment, (b) has
+-- not provided the payer with a tax file number (TFN) declaration that is in effect, and (c) is to receive an amount which
+-- does not exceed: (i) $350 where the payer pays the payee on a weekly basis, (ii) $700 ... fortnightly ..., or (iii)
+-- $1,517 where the payer pays the payee monthly."
+GIVEN `f` IS A `How often I am paid`
+GIVETH A NUMBER
+DECIDE `the low income minor limit` IS
+    CONSIDER `f`
+    WHEN `weekly` THEN 350
+    WHEN `fortnightly` THEN 700
+    WHEN `monthly` THEN 1517
+
+GIVEN `p` IS A `My pay`
+GIVETH A BOOLEAN
+DECIDE `the minors variation applies` IF
+        `p`'s `my age in years at the time of payment` LESS THAN 18
+    AND (NOT `p`'s `my tax file number declaration is in effect`)
+    AND `p`'s `the amount of this pay in dollars` AT MOST `the low income minor limit` (`p`'s `how often`)
+
+-- (A): "You must withhold 47% from any payment you make to a resident payee and 45% from a foreign resident payee,
+-- (ignoring any cents), if all of the following apply: they have not quoted their TFN they have not claimed an exemption
+-- from quoting their TFN they have not advised you that they have applied for a TFN or have made an enquiry with us."
+-- A payee who states they have applied has "28 days to provide you with their TFN".
+GIVEN `p` IS A `My pay`
+GIVETH A BOOLEAN
+DECIDE `treated as having no tax file number` IF
+        (NOT `p`'s `I quoted my tax file number`)
+    AND (NOT `p`'s `I claimed an exemption from quoting it`)
+    AND (NOT (`p`'s `I said I had applied or enquired for one` AND `p`'s `days since I said so` AT MOST 28))
+
+GIVEN `p` IS A `My pay`
+GIVETH A `The rule that sets the amount`
+DECIDE `the rule for the pay` IS
+    IF NOT (Day (`p`'s `the day I am paid`) AT LEAST Day (Date 1 7 2026))
+    THEN `not answered: paid before the 2026 schedules began (1 July 2026)`
+    ELSE IF `the minors variation applies` `p`
+         THEN `nil under the low income minors variation`
+         ELSE IF `treated as having no tax file number` `p`
+              THEN `no tax file number: 47% for a resident, 45% for a foreign resident`
+              ELSE IF     `p`'s `my tax file number declaration is in effect`
+                      AND `p`'s `I claimed the tax-free threshold`
+                      AND `p`'s `I am a resident for tax purposes`
+                   THEN `scale 2: tax file number given and tax-free threshold claimed`
+                   ELSE `not answered: the scale for these facts is not encoded`
+
+-- (A) scale 4: "apply the tax rate to earnings, ignoring any cents in earnings and in the withholding result."
+GIVEN `pay` IS A NUMBER
+      `resident` IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE `the no tax file number amount` IS
+    FLOOR ((FLOOR `pay`) TIMES (IF `resident` THEN 47 ELSE 45) DIVIDED BY 100)
+
+-- (A) "y = ax - b", x "the number of whole dollars in the weekly earnings plus 99 cents"; rounded to the nearest dollar,
+-- 50 cents up. Scale 2 coefficients.
+GIVEN `x` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the unrounded scale 2 amount` IS
+    BRANCH
+        IF `x` LESS THAN 362  THEN 0
+        IF `x` LESS THAN 538  THEN `x` TIMES 0.1500 MINUS 54.3462
+        IF `x` LESS THAN 673  THEN `x` TIMES 0.2500 MINUS 108.2135
+        IF `x` LESS THAN 721  THEN `x` TIMES 0.1700 MINUS 54.3473
+        IF `x` LESS THAN 865  THEN `x` TIMES 0.1790 MINUS 60.8377
+        IF `x` LESS THAN 1282 THEN `x` TIMES 0.3227 MINUS 185.1935
+        IF `x` LESS THAN 2596 THEN `x` TIMES 0.3200 MINUS 181.7319
+        IF `x` LESS THAN 3653 THEN `x` TIMES 0.3900 MINUS 363.4627
+        OTHERWISE `x` TIMES 0.4700 MINUS 655.7704
+
+GIVEN `weekly earnings` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the scale 2 weekly amount` IS
+    FLOOR (`the unrounded scale 2 amount` ((FLOOR `weekly earnings`) PLUS 0.99) PLUS 0.5)
+
+-- (A) fortnightly: half the earnings, then twice the weekly amount. Monthly: "if the result is an amount ending in 33
+-- cents, add one cent", times 3, divided by 13; then the weekly amount times 13, divided by 3, to the nearest dollar.
+GIVEN `pay` IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE `the pay ends in 33 cents` IF
+    (FLOOR (`pay` TIMES 100)) MINUS ((FLOOR `pay`) TIMES 100) EQUALS 33
+
+GIVEN `f` IS A `How often I am paid`
+      `pay` IS A NUMBER
+GIVETH A NUMBER
+DECIDE `the scale 2 amount` IS
+    CONSIDER `f`
+    WHEN `weekly` THEN `the scale 2 weekly amount` `pay`
+    WHEN `fortnightly` THEN (`the scale 2 weekly amount` (`pay` DIVIDED BY 2)) TIMES 2
+    WHEN `monthly` THEN
+        FLOOR ((`the scale 2 weekly amount` ((IF `the pay ends in 33 cents` `pay` THEN `pay` PLUS 0.01 ELSE `pay`) TIMES 3 DIVIDED BY 13)) TIMES 13 DIVIDED BY 3 PLUS 0.5)
+
+GIVEN `p` IS A `My pay`
+GIVETH A `The amount withheld`
+DECIDE `the amount withheld from the pay` IS
+    CONSIDER `the rule for the pay` `p`
+    WHEN `nil under the low income minors variation` THEN `the amount` 0
+    WHEN `no tax file number: 47% for a resident, 45% for a foreign resident` THEN
+        `the amount` (`the no tax file number amount` (`p`'s `the amount of this pay in dollars`) (`p`'s `I am a resident for tax purposes`))
+    WHEN `scale 2: tax file number given and tax-free threshold claimed` THEN
+        `the amount` (`the scale 2 amount` (`p`'s `how often`) (`p`'s `the amount of this pay in dollars`))
+    OTHERWISE `no amount: not answered for these facts`
+
+-- The same pay, had a tax file number declaration been in effect, with the number quoted and the threshold claimed.
+GIVEN `p` IS A `My pay`
+GIVETH A `The amount withheld`
+DECIDE `the amount had the number been quoted and the threshold claimed` IS
+    `the amount withheld from the pay`
+        (`My pay` WITH
+            `the day I am paid` IS `p`'s `the day I am paid`
+            `how often` IS `p`'s `how often`
+            `the amount of this pay in dollars` IS `p`'s `the amount of this pay in dollars`
+            `my age in years at the time of payment` IS `p`'s `my age in years at the time of payment`
+            `my tax file number declaration is in effect` IS TRUE
+            `I quoted my tax file number` IS TRUE
+            `I claimed an exemption from quoting it` IS FALSE
+            `I said I had applied or enquired for one` IS FALSE
+            `days since I said so` IS 0
+            `I claimed the tax-free threshold` IS TRUE
+            `I am a resident for tax purposes` IS `p`'s `I am a resident for tax purposes`)
+
+GIVEN `p` IS A `My pay`
+GIVETH A `The amount withheld`
+DECIDE `the extra withheld compared with a quoted number` IS
+    CONSIDER `the amount withheld from the pay` `p`
+    WHEN `the amount` `now` THEN
+        CONSIDER `the amount had the number been quoted and the threshold claimed` `p`
+        WHEN `the amount` `quoted` THEN `the amount` (`now` MINUS `quoted`)
+        OTHERWISE `no amount: not answered for these facts`
+    OTHERWISE `no amount: not answered for these facts`
