@@ -134,6 +134,40 @@ In practice:
 - **Judgments left to someone else:** answer them conditionally, as an input ("…, if the Commissioner is satisfied that …"). Never guess them.
 - **Terms:** use the Act's own words, each with a plain gloss in a comment.
 
+### Short words, and references
+
+After encoding a section, go through it a second time for the words below and for nothing else.
+For each one you find, name the line of L4 that carries it, or write down in `NOTES.md` why none does.
+A reviewer does the same, after writing down their own reading of the section.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+| the words | in Hebrew | what to check |
+| --- | --- | --- |
+| only | בלבד | nothing else is asked |
+| provided that | ובלבד ש | the further condition stands beside the first and does not replace it |
+| after, and thereafter | לאחר ש, ולאחר מכן | something must have been done first, or in an order |
+| who hold, who has | המחזיקים ב, שיש לו | the rule is about those persons only |
+| did not know and ought not to have known | לא ידע ולא היה עליו לדעת | there are two things, and a presumption may cover both |
+| unless | זולת אם, אלא אם כן | who must prove it, and what happens when nobody does |
+| except | למעט | what is taken out |
+| including | לרבות | it may widen the word before it, and a neighbouring provision may leave it out |
+| notwithstanding | על אף | this rule goes first, so the other rule must ask about it |
+| as mentioned in, under section, the provisions of … apply | כאמור ב, לפי סעיף, הוראות … יחולו | a reference: call that rule, or ask for its answer by name |
+| from, within, until | מיום, החל ב, בתוך, עד | which day counts, and whether the last day is in |
+| he, that same one | הוא, אותו | who is meant: the last person named, or the one the sentence is about |
+
+### Two rules about sums
+
+Decided by Claude 2027-01-02, pending Meng's review.
+The examples are invented.
+
+- **A sum starts from the right.**
+  One rule decides whether anything is owed, and the sum calls it.
+  Where "is a late fee owed?" says no, "how much is the late fee?" may not give a figure.
+- **0 only where nothing is due from anybody.**
+  Where the law steps back because somebody else owes the money (a collective agreement, a fund, an insurer, another employer), the sum refuses, and its words say where to look.
+  If a scheme says the employer does not pay for days that a sickness fund pays, the employer's sum does not answer 0: a program that reads only the number would tell a sick worker that they get nothing.
+
 ## 5. Writing L4 that the stable binary accepts
 
 - **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
@@ -249,7 +283,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
   The stored text stays as it is, and `text_deposited` stays as it was.
 - **This extends an older convention** (Meng, 2026-10-01): an openly published document is cited by its authoritative URL and `sha256` and fetched from its publisher, not redistributed, and a public repository does not point into a private one.
   It is written in [the Singapore miles card's notes](subjects/contracts/payments/sg-miles-card/encodings/legalese/NOTES.md) (section 9), [the succession notes](subjects/sg/succession/encodings/cleanroom-2026-08/NOTES.md) and [the regression corpus specification](https://github.com/legalese/l4-ide/blob/unstable/specs/todo/CANON-REGRESSION-CORPUS-SPEC.md) of `legalese/l4-ide`.
-- **Where else to look for a text, and for amendments** (Michael, 2027-01-02): the public country repositories of [`lexifina`](https://github.com/lexifina), for example [`lexifina/israel-law`](https://github.com/lexifina/israel-law).
+- **Where else to look for a text, and for amendments** (Meng, 2027-01-02): the public country repositories of [`lexifina`](https://github.com/lexifina), for example [`lexifina/israel-law`](https://github.com/lexifina/israel-law).
   Go to them after the official source and beside Wikisource, never in place of the official one.
   Read a repository's licence before quoting from it, and any publisher's terms it repeats: the licence rule below applies to those too.
   Name in the record the repository, the commit and the date of the version you read.
