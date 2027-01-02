@@ -15,7 +15,7 @@ Hebrew appears only in `-- src:N |` comments (line N of the Ordinance), `-- ext:
 `tools/srcquote.py` generates the first two kinds from the deposited files and `tools/sq.sh --check` verifies them, and every other run of Hebrew, against the union of the four sources (exit 0 on 2026-10-08T23:13Z for every module of this row's own; the vendored modules of rows IL-01 and IL-08 are checked in those rows, where their `ext:[a262]` lines are verified against the amending Law's PDF).
 Money is NIS, a bare NUMBER, for a whole tax year.
 A credit's answer is credit points (a NUMBER, fractions exact); the section's credit in NIS is points times the value of a credit point, which is an input (IL-01 s 33A).
-Every top-level rule opens with `for tax year Y, row IL-27 answers`, which refuses a tax year before 2024 (assumption A1).
+Every top-level rule opens with `for tax year Y, row IL-27 answers`, which refuses a tax year before 2024 (assumption A1), except the rule 3 export for s 35, which answers from 2022 (section 17).
 
 ## 1. What is encoded and what is not
 
@@ -145,6 +145,7 @@ IL-08's forks F6 (insured income first), F35 (the order of the s 47 deduction an
 ## 5. Assumptions (assumed, not ruled)
 
 - A1. A tax year before 2024 is refused, as in rows IL-01 to IL-08: the text of these sections before the amendments the consolidation shows is not verified. The last amendment each section shows is in `ito-il27-tax-years.l4`.
+- A1a. From version 0.1.4 the export that applies rule 3 to s 35 answers from tax year 2022 (section 17); every other section is as A1 says.
 - A2. A tax year after 2026 is answered on the text as it stood on 2026-10-06, a projection.
 - A3. "In the years 2026 and 2027" (s 39B) are the tax years, since the section speaks "לשנת המס".
 - A4. "For each five additional days" (s 39B) is each complete block of five days.
@@ -365,3 +366,16 @@ The field of rule 2 named `was an immigrant, and the day he became one` does not
 The existing tests were given a first day equal to the day counted from, and no expected value changed.
 Six assertions were added to `ito-il27-tests-s35e.l4`, one of them a refusal.
 `check.sh` with `l4-ide-build-124`: 720 assertions, 709 satisfied, and the 3 failures and 8 refusals already declared for `tests-independent.l4`.
+
+## 17. Version 0.1.4 (2027-01-02): section 35 from tax year 2022
+
+Decided by Claude 2027-01-02, pending Meng's review.
+The export `the credit points under section 35 with rule 3 for` now answers tax years from 2022, where it refused every year before 2024.
+Amendment 262 s 2 says whom each text of s 35(a)(1) governs.
+Row IL-08 read the new text and the Amendment's commencement from the amending Law, whose PDF is not deposited; the older text, for one who immigrated before 2022, comes only from the consolidation.
+A tax year before 2022 is refused: the text is held, but the commencement of the amending Law 5771-4 (תשע״א־4, line 1572) has not been read.
+Every other section of this row still refuses a tax year before 2024, section 40D included: its text for studies that ended in 2018 to 2022 is known here only from the consolidation's editorial note, and the amending Law and its commencement have not been read.
+The independent tester's A17 and A18 now pass, and the declared refusals in `tests-independent.l4` drop by two.
+`ito-s35-new-immigrant.l4` here is a copy of row IL-08's module from before that row's version 0.5.2.
+It is not edited here, so its own export `the credit points under section 35 for` still refuses a tax year before 2024 when reached through this row.
+With the mend of section 16 in, `check.sh` with `l4-ide-build-124`: 724 assertions, 715 satisfied, and the 3 failures and 6 refusals declared for `tests-independent.l4`.

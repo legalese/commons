@@ -665,8 +665,18 @@ Line numbers are lines of `../../registers/source-bundle/income-tax-ordinance-ne
 **A1 — tax years from 2024.**
 The last amendment entry on each section encoded: s 40 תשפ״ד־3 (in force from tax year 2024, by the two Tax Authority circulars row IL-02 cites); s 35 תשפ״ב־7 (Amendment 262, in force from 1 January 2022, read for this row); s 45A תשע״ז־3; s 47 תשע״ו־4; s 37 תשפ״ב; ss 38, 39 תשס״ה־6; s 64B תשע״ד־3; s 65 תשס״ה־9; s 1 תשע״ז־13; s 2 תשס״ב־9.
 So from 2024 every section's deposited text is its latest, unless an amendment exists that the consolidation does not show.
-Every top-level rule declines a tax year before 2024: "row IL-08 does not hold the text of these sections for a tax year before 2024".
+Every top-level rule except that of s 35 declines a tax year before 2024: "row IL-08 does not hold the text of these sections for a tax year before 2024".
+From version 0.5.2 s 35 answers from tax year 2022 (A1a).
 For s 40(b) the earlier text certainly differed; for the others the commencement of their older amendments was not checked.
+
+**A1a — section 35 from tax year 2022** (decided by Claude 2027-01-02, pending Meng's review).
+Amendment 262 s 2 commences the Amendment on 1 January 2022 and applies it to one who first became an immigrant on or after that day.
+So tax years 2022 and later are answered.
+The new text of (a)(1), for one who first became an immigrant from that day, and the Amendment's commencement are read from the amending Law (its PDF is not deposited; `encoding.json`, `amending_law`).
+The older text, for one who immigrated before, comes only from the consolidation.
+A tax year before 2022 is declined: the text is held, but the commencement of the amending Law 5771-4 (תשע״א־4, line 1572) has not been read.
+Five of the seven values of the independent tester that this row refused (D040, D048, D049, D052 and the 2022 value of D053) are now answered as the tester wrote them; D047 and the 2021 value of D053 are still refused.
+Row IL-27 holds a copy of `ito-s35-new-immigrant.l4`, which is not changed here and still declines a tax year before 2024.
 
 **A2 — a tax year after 2026** is answered on the text as it stood at retrieval: a projection.
 
