@@ -107,12 +107,12 @@ Imports in l4 resolve only beside the importing file, so the minimum of two earl
 | `ito-il08-nouns.l4` | row IL-08 v0.5.0 | `d37fd3ddb6cb0745b8ac7a592399fb71cf3888e47766460d10992e8135b42d12` |
 | `ito-il08-tax-years.l4` | row IL-08 | `153fa009f89d9fefc15ddf6ee91aa70700d1d07f604421ee69d0ba8168a711ef` |
 | `ito-s47a-definitions.l4` | row IL-08 | `afc6e4aa9f4f2691c6a2cce14ddbe0a9e66bede743682377dbb3e988fce65c2d` |
-| `ito-s45a-insurance-and-pension-credit.l4` | row IL-08 | `b7443b466a971e2855b784ea66b61672ce98189adadff8946d91c89a57fcdd2d` |
-| `ito-s47-deduction.l4` | row IL-08 | `1baadee41f72c031dd55817c9e6d1b354ec56f394fb337b489d60b32850a6316` |
-| `ito-s35-new-immigrant.l4` | row IL-08 | `389f4827a60e05c3073058af2809673a90f35efcb9998b576177e20f71b3d030` |
+| `ito-s45a-insurance-and-pension-credit.l4` | row IL-08 | `ce5e51ccb993cb1d57cf6ca4c0b9d579910905956eff35c26b9c23d258d4d1c0` |
+| `ito-s47-deduction.l4` | row IL-08 | `3574ffcd0245cbf9ce48656ab23e494a1d6f16f16e294f693d97f3ae48e4ca8d` |
+| `ito-s35-new-immigrant.l4` | row IL-08 | `19d7640e065f13475f7ef939f86e6f087f28a0c7a935bc53c71745a2951fdef8` |
 
 IL-08's s 47 and s 45A are used by `ito-s47d-regulations-5740-1980.l4` (the ordinary deduction, the sums the deduction can take, the pension sums s 45A credits, the order reading); IL-08's s 35 fractions of a point by `ito-s35e-rules-5738-1977.l4`; IL-01's published figures by the tests of ss 39A and 39B (the value of a credit point, 2,904 for 2025, the Authority's `itc135-2025` p. 4).
-The IL-08 files were copied on 2026-10-08 at the hashes above, which match the originals under `../legalese-2026-10-il-08/` and `../legalese-2026-10-il-01/` at the time of copying.
+The IL-08 files were copied on 2026-10-08 at the hashes above, which match the originals under `../legalese-2026-10-il-08/` and `../legalese-2026-10-il-01/` at the time of copying. The copies of `ito-s45a-insurance-and-pension-credit.l4`, `ito-s47-deduction.l4` and `ito-s35-new-immigrant.l4` were taken again on 2027-01-02 from commit `c53800bd`, which moves their descriptions only; the table records the new hashes.
 
 ## 4. Fork register
 
