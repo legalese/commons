@@ -21,28 +21,49 @@ A quote line cites `pNNNNNN:L`, where `NNNNNN` is the page number of the text an
 
 | page id | instrument | sha256 of the text file read |
 | --- | --- | --- |
-| p282888 | Severance Pay Law 5723-1963 | `e4e572c532996fa47df4a30314ea9f5420259651a3de1d6fc7091d614a7c6d60` |
+| p282888 | Severance Pay Law 5723-1963 | `7b3450786075a9a297a498a9be244f2ef2ae75e9e109cebffe8b1f4968921d07` |
 | p1704051 | Severance Pay (Rates for a Wage Worker) Regulations 5743-1983 | `da99a42d357410659810a9be00886096732d89531d69a970bb356b9e6ab3eb0b` |
-| p282664 | Severance Pay (Computation, and Resignation Treated as Dismissal) Regulations 5724-1964 | `fcd788ccd87f09037a0b2840464ad4530b2d249a006d9e7ae77e904f85c3deaf` |
-| p473010 | Severance Pay (Duty to Give Notices to the Employer) Regulations 5748-1988 | `0c6e0e9efa1fe8620c279c5df35b16834e50aa0ad32e5b6d193301ed3404c537` |
-| p1740053 | General approval of employers' payments to a pension fund and an insurance fund in place of severance pay, 1998 | `3f26e3a4b86ef2057b89546a759070a794baa2cd72b04473ee7c1ed08b05cba0` |
-| p1740059 | Notice cancelling approvals and keeping approvals in force, 2002 | `53d42b861f807e548703e1dea71927ee70ec82f96d3cb77c481fc49b17214e6a` |
+| p282664 | Severance Pay (Computation, and Resignation Treated as Dismissal) Regulations 5724-1964 | `4b5395c94c07b649ec293f4aa167a9e67c77e5acf144b5126898d0fab462e6b1` |
+| p473010 | Severance Pay (Duty to Give Notices to the Employer) Regulations 5748-1988 | `213bc786f198e136c27ac6560740af5c2cff4e8ec05a1ae285d0dffccab22159` |
+| p1740053 | General approval of employers' payments to a pension fund and an insurance fund in place of severance pay, 1998 | `c6e1c197a72821d7133628ec5233ab7c11081469ec4cb120667c80bd91bac130` |
+| p1740059 | Notice cancelling approvals and keeping approvals in force, 2002 | `49bd8c61ad63878e4385f09da79954faae5815e31bb67b96ee23a01fea10afb2` |
+
+Each text file ends with the page's footnotes, and one footnote is quoted: the temporary provision on section 11(c)(5).
+Section 12 was corrected in 1964, and the consolidation still prints the old words (below).
+The list of amendments in the consolidation was compared with the laws published in Sefer HaChukim as held by github.com/lexifina/israel-law at commit d5e82f6532ca (newest 2 August 2026), and none that amends this law was missing; the amended words were not compared, and later amendments were not looked for.
 
 Texts that these point to and that are not held here: deposit orders under section 21, the Wage Protection Law, the law on advance notice, any collective agreement or extension order, any individual approval, the Discharged Soldiers Law, the National Insurance Law, the Women's Employment Law, the Manpower Contractors Law, the insolvency laws, and any order extending the determining period.
 Nothing in them is supplied from memory: where an answer turns on one, it is an input or the rule refuses.
+
+## Section 12 as corrected in 1964
+
+The consolidation still prints "בעובד במשכורת" and "בעובד בשכר".
+Sefer HaChukim 412, 2 January 1964, p. 37, corrects them to "כעובד במשכורת" and "כעובד בשכר": each year of work is paid as for a salaried worker or as for a wage worker.
+The encoding follows the corrected words, so it asks what most of the pay was based on in the work before 1 August 1983.
+What the worker was later changes nothing, because from that day both rates are a month's pay.
+
+One example, with work from 1 August 1973 to 31 July 1986, pay of 6,000 a month and 2,800 for two weeks.
+The printed words are read here as the worker's standing at the end ruling every year.
+
+| the worker | corrected words (encoded) | printed words |
+| --- | --- | --- |
+| a wage worker until August 1983, salaried at the end | 46,000 | 78,000 |
+| salaried until August 1983, a wage worker at the end | 78,000 | 46,000 |
+
+The two readings are tests in `sv-tests-sum.l4`, each named for its reading.
 
 ## Checks
 
 Run on 2027-01-02 with `.claude/skills/encoding-a-subject/check.sh` on build 124 (`1.7.124 (main, 78e7e3b)`), the pinned main release.
 
 - Every module: 0 errors, 0 warnings.
-- Assertions: 522 satisfied, 0 failed, 0 refused.
+- Assertions: 550 satisfied, 0 failed, 0 refused.
 - Duty rules: 0.
 - In this folder as it stands, `check.sh` reports FAILED with 10 items to fix, all of one kind: no deposited text holds what a file quotes, for the six texts above.
 - In a throwaway copy of the subject, with a record for each of those six texts and the texts given by `--texts`, it reports PASSED: 181 quote lines, none left uncompared.
 - A control on that copy, with one word added to one quote line, reports that line as not matching.
 
-The same `.l4` files also run on build 128 with 522 satisfied and no errors or warnings.
+The same `.l4` files also run on build 128 with 550 satisfied and no errors or warnings.
 Depositing the six texts and their records is the step that would make `check.sh` pass in place.
 
 The published minimum-wage figures copied here run from 1 April 2025, so the floor of section 13B refuses for a last day of work before that (other than 1987-88) unless the monthly minimum wage is given.
@@ -63,14 +84,16 @@ The published minimum-wage figures copied here run from 1 April 2025, so the flo
 
 The first seat is a worker whose work ended, and the family of a worker who died (`sv-seat.l4`).
 The second is the employer's payroll clerk with the same questions (`sv-seat-employer.l4`).
-Each has eleven questions: whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; when it is due; and whether a settlement or receipt takes effect.
+Each has twelve questions: a plain yes or no on entitlement; whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; when it is due; and whether a settlement or receipt takes effect.
 The two questions about the due date answer with a sentence saying that the date is not here.
 
 No question carries `@export`.
 The encoding guide, section 3, rule 1, asks for a fresh reader to find nothing in a question before it is published, and no such reader has read these.
 Each carries a `-- publish as: @export` comment with the title it would take.
 
-The ground for a resignation is asked first, by its own question, and the person then picks in the main question whether it counts.
+The main questions take what happened, as a letter or the event shows it, and for a resignation the reason in plain words.
+For a reason with conditions the person first asks the question about that reason and gives its answer; without it the main question refuses and says what is missing.
+Retirement age and the ban on dismissing bereaved families need no second question.
 A fact that the person does not know is not guessed: a collective agreement may be answered "not known", and other facts refuse where the text turns on them.
 
 ## Coverage
@@ -112,17 +135,17 @@ A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-sc
 | 9A(a) | definitions by the Manpower Contractors Law | out-of-scope: not held; that the parties are such is an input |
 | 9A(b) | contractor replaced and the worker moves to the new one: the old one pays, even if it offered other work | encoded; the offer is not an input and changes nothing |
 | 9A(c) | section 1 and section 12A of the Manpower Contractors Law are kept | section 1 applies as above; 12A out-of-scope, not held |
-| 10 | no text in the consolidation | inert |
+| 10 | repealed | inert |
 | 11(a) | substantial worsening of conditions, or other circumstances | encoded; substantial and unreasonable are inputs |
 | 11(b) | seasonal worker, three seasons, not promised continuous work | encoded |
 | 11(c)(1), (2), (4) | resigned shortly before and because of: regular service; civil service of six months; volunteer service of six months that deferred regular service | encoded |
 | 11(c)(3) | deleted | inert |
-| 11(c)(5) | national-civic service of six months, a temporary provision for service begun before 31 August 2026 | encoded; the start day is an input |
+| 11(c)(5) | national-civic service of six months; a temporary provision until 31 August 2026, and after that day only for service begun before it | encoded; the day the service began and the day of resignation are inputs |
 | 11(d) | elected head or deputy paid from the authority's funds; not if the employer agreed in writing to unpaid leave | encoded |
 | 11(e) | resignation at retirement age; a fund sum from the employer's payments may be set against or take the place of the pay | encoded |
 | 11(f) | resignation while dismissal is forbidden under section 32B of the Fallen Soldiers Families Law | encoded; that the period applied is an input |
 | 11A(1)-(3) | police or prison enlistment: six months served; or ended on a ground giving severance pay; or found unsuitable, unless the circumstances would give no retirement compensation | encoded |
-| 12(a) | a month's pay a year for a salaried worker, two weeks' for a wage worker; part years in proportion; seasonal parts count without making a year | encoded; see the regulations of 1983 |
+| 12(a) | a month's pay a year for a salaried worker, two weeks' for a wage worker; part years in proportion; seasonal parts count without making a year | encoded as corrected in 1964: each year by what the worker was in it; see the regulations of 1983 |
 | 12(a) | salaried means most pay is set by the month or longer | encoded as an input |
 | 12(b) | power to raise the wage worker's rate | inert; used by p1704051 |
 | 13 | power to prescribe components, method and breaks | inert; used by p282664 |
@@ -258,6 +281,8 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F24 | The year of work | is also needed where the worker died or enlisted in the police | not needed there |
 | F25 | Change of employers without a move of workplace | is not itself a dismissal by the previous employer | it is |
 | F26 | Death in the determining period with no spouse or dependent child | heirs, even where a dependent parent survives | the other survivors of section 5(a) |
+| F27 | Section 12(a) as gazetted in 1964 reads "כעובד במשכורת" and "כעובד בשכר"; the consolidation prints "בעובד במשכורת" and "בעובד בשכר" | the corrected words: each year by what the worker was in it (decided by Claude 2027-01-02, pending Meng's review) | the printed words: the standing at the end rules every year |
+| F28 | National-civic service that did not begin before 31 August 2026, after a resignation made on or before that day | the rule refuses (decided by Claude 2027-01-02, pending Meng's review); service begun on 31 August itself is not "before" it | covered because resigned in time, or not covered because begun late |
 
 ## Open questions and what is needed before relying on it
 
@@ -265,6 +290,7 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 - The minimum-wage figures cover only 1 April 2025 to 31 March 2027; earlier and later dates need the figure given.
 - The agreements that sections 16, 19, 20 and 31(a) point to change answers and are not held.
 - Section 20 of the Wage Protection Law (the due date and the addition for delay) needs its own encoding joined to this one.
+- A change between salaried and wage worker within the time before 1 August 1983 is not asked: one basis is taken for all of it.
 - Split fund payments (a pension fund and an insurance fund together) need a ruling.
 
 ## Copied modules
