@@ -89,3 +89,9 @@ an infringing s 34 agreement has a right of action. Treating an action at exactl
   not encoded.
 - No Ministerial orders, Commission guidelines or decisions were retrieved.
 - No case law was searched.
+
+## Notification of mergers (added 24 December 2026, REQ-0293)
+
+`ca-merger-notification.l4`: under ss 57(1) and 58(1) a party **which applies** for a decision must notify. No section
+read sets a deadline or a turnover threshold for notifying, so notification is taken to be voluntary. The Commission's
+indicative thresholds are guidance, not law, in the `cccs-merger-guidelines-as-published` row.
