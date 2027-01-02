@@ -1,4 +1,4 @@
-# Ten readers' cases, to put to the questions again
+# Ten cases by one reader, to put to the questions again
 
 What this is for: a change of words in a question is seen by no test, so after such a change put these ten cases to the questions again, from the words alone, and compare.
 All people, places of work and figures are invented.
@@ -8,6 +8,8 @@ The answers are that reader's and not a lawyer's, and no person has checked them
 Lines are cited as `p<page>:<line>` of the plain text of each page (see `NOTES.md`); words of the texts in quotation marks are the reader's own translations.
 Under each story are what the reader entered and was told, at the second time of asking.
 Rows marked **not read again** show what the questions give since the mends that followed, as run by the maker of the mends; no reader has seen those answers.
+At the second asking 8 of the 10 were right in full; cases 6 and 8 were not.
+What is shown for them is the answer after the mends that followed.
 Questions are numbered as they stand in `al-seat.l4`: 1 days of leave, 2 days left, 3 leave pay, 4 money for leave not taken, 5 payment in place of leave, 6 days inside a leave, 7 by when and carrying over, 8 a day of the worker's choosing, 9 warning of the date, 10 when leave pay is paid.
 
 ---
