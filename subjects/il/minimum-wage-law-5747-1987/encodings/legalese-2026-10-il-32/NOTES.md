@@ -10,7 +10,7 @@ The text is the unofficial Wikisource consolidation deposited at `../../register
 
 ## 1. What is encoded and what is not
 
-Encoded, from the Hebrew text: the three minimum wages of s 1 (monthly as 47.5 percent of the average wage, daily as a 25th or a 21 2/3rd, hourly as a 186th; the daily and hourly fractions also as they stood before, section 3b), the right of s 2(a) by pay basis, the part-time proportion of s 2(b), the reduction for absence of s 2(c), the pay components that count in s 3, the non-reduction rule of s 5, and the two amounts printed in s 21 (reached by the dated lookup since v0.1.1).
+Encoded, from the Hebrew text: the three minimum wages of s 1 (monthly as 47.5 percent of the average wage, daily as a 25th or a 21 2/3rd, hourly on the 182 hours of the extension order of 2018 or as the 186th that the Law prints; the daily and hourly fractions also as they stood before, section 3b), the right of s 2(a) by pay basis, the part-time proportion of s 2(b), the reduction for absence of s 2(c), the pay components that count in s 3, the non-reduction rule of s 5, and the two amounts printed in s 21 (reached by the dated lookup since v0.1.1).
 Taken as published inputs, in their own clearly marked module (`mw-il32-published-figures.l4`): the shekel amounts since 1 April 2025 (6,247.67 and 6,443.85) and the average wage of 13,566, all reused from row IL-05 with its provenance; nothing was fetched by this row.
 Refused by name: the rate for an employee under 18 (s 16 regulations), for an employee in a class covered by s 17 regulations, any daily or hourly part-time proportion, any date before 1 April 1987, from 1 April 1988 to 31 March 2025 and from 1 April 2027.
 
@@ -28,9 +28,9 @@ Source lines are in the deposited file.
 | s 1 "היום הקובע", "המדד" (21-22) | repealed definitions | inert | the text says "(נמחקה)" |
 | s 1 "שכר מינימום" (23) | monthly minimum wage | encoded | `mw-s1-definitions.l4`; the average wage is an input; the increases under s 4 arrive through the published figure |
 | s 1 "שכר מינימום יומי" (24) | daily | encoded by day: a 25th for every week before 1 April 1997 | `mw-s1-definitions.l4`, section 3b |
-| s 1 "שכר מינימום לשעה" (25) | hourly | encoded by day: a 200th before 1 April 1997, a 191st to 30 June 1997, a 186th from 1 July 1997 | `mw-s1-definitions.l4`, section 3b |
-| s 2(a) (28) | the right, full position, age 18 | encoded | `mw-s2-the-right.l4` |
-| s 2(b) (29) | part-time proportion | encoded (monthly basis; others refused) | `mw-s2-the-right.l4`, forks F1, F10 |
+| s 1 "שכר מינימום לשעה" (25) | hourly | encoded by day: a 200th before 1 April 1997, a 191st to 30 June 1997, a 186th from 1 July 1997; and beside it the 182 hours of clause 2.8 of the extension order of 2018 | `mw-s1-definitions.l4`, section 3b, fork F14 |
+| s 2(a) (28) | the right, full position, age 18 | encoded | `mw-s2-the-right.l4`, forks F13, F14 |
+| s 2(b) (29) | part-time proportion | encoded (monthly basis; others refused) | `mw-s2-the-right.l4`, forks F1, F10, F14 |
 | s 2(c) (30) | absence | encoded | `mw-s2-the-right.l4`, fork F5 |
 | s 3(a) (33) | the pay for a regular working day | encoded | `mw-s3-pay-that-counts.l4` |
 | s 3(b)(1)-(3), proviso (35-37, 40) | components that count and do not | encoded | same |
@@ -64,12 +64,12 @@ No row is left deferred.
 
 ## 3. Fork register
 
-All forks below are "ruled by Meng 2026-10-08 (SHRUG)" as a policy, except that whether the policy reaches F13 is left to Meng (section 3a): one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
+All forks below are "ruled by Meng 2026-10-08 (SHRUG)" as a policy, except F14, which asks and does not decline (section 3c); that the policy reaches F13 was decided by Claude 2027-01-02, pending Meng's review (section 3a). The policy is: one named switch, default decline, other readings kept and tested, the default answering where the readings agree.
 Forks marked "assumed, not ruled" are choices of this row, to be reverted alone if wrong.
 
 | Fork | Question | Readings | Default |
 |---|---|---|---|
-| F1 | How is "the fraction of his position" (s 2(b), line 29) measured by hours? | A: hours worked over the hours of a full position customary at the workplace (s 2(a): "כנהוג במקום עבודתו"); B: hours worked over the hours of the full month that the hourly minimum wage is worked out on, 186, or 200 before 1 April 1997 (section 3b) | decline where they differ; they agree when the full position is as many hours as that full month; the fraction is capped at 1 |
+| F1 | How is "the fraction of his position" (s 2(b), line 29) measured by hours? | A: hours worked over the hours of a full position customary at the workplace (s 2(a): "כנהוג במקום עבודתו"); B: hours worked over the full month that the hourly minimum wage is worked out on, the order's 182 hours or section 1's 186, which were 200 before 1 April 1997 (F14, section 3b) | decline where they differ; they agree when the full position is as many hours as that full month; the fraction is capped at 1 |
 | F2 | When does s 3(d) (line 42) apply? | P: only a pay with neither a basic or combined wage nor a cost-of-living supplement; L: a pay lacking either of them | decline where the two amounts differ (a basic wage plus a fixed supplement and no cost-of-living supplement differ: 5,800 against 5,000) |
 | F3 | Does a component the text neither lists nor excludes count (line 34 lists a closed set)? | it counts; it does not count | decline where counting changes the amount |
 | F4 | Is a daily wage defined for a week of other than five or six days? | the text defines only those two | no fork: the working week is a two-valued input, so the question cannot be asked |
@@ -81,37 +81,46 @@ Forks marked "assumed, not ruled" are choices of this row, to be reverted alone 
 | F11 | Does the s 5 floor apply in the dated lookup? | yes where two adjacent figures are held (525 to 551; 6,247.67 to 6,443.85) | applied (v0.1.1; changes nothing on these figures) |
 | F12 | A position of 0% (independent finding 3) | a position or not | the text does not say; refused; not a gating choice |
 | F10 | What does a fraction of a position do to a daily or an hourly minimum wage? | the same fraction; none (an hourly wage is already per hour) | decline by name (only the monthly basis is answered) |
-| F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in, so an employee paid by the hour is owed the hourly minimum for each hour; M: the month's minimum for a month of a full position, whatever the unit of pay | P, as since version 0.1.0; the text points to P and does not settle it, so the decline-by-default policy may apply; left as it is for Meng (section 3a; decided by Claude 2027-01-02, pending Meng's review) |
+| F13 | Which minimum is meant for a full-time employee paid by the hour or the day (s 2(a), line 28: "הכל לפי הענין", as the case may be)? | P: the figure for the unit the pay is fixed in; M: the month's minimum for a month of a full position, whatever the unit of pay | decline where they differ; they agree when a full position in the month is as many hours or days as the unit's own minimum is worked out on (section 3a; decided by Claude 2027-01-02, pending Meng's review) |
+| F14 | Which full month is an hourly wage worked out on: the 182 hours of the extension order of 2018 (clause 2.8) or the 186 of s 1 (line 25)? | 182 hours; 186 hours | the question asks; for a day before 1 April 2018, section 1's month (section 3c; decided by Claude 2027-01-02, pending Meng's review) |
 
-## 3a. Fork F13: an employee paid by the hour who works a full position
+## 3a. Fork F13: a full-time employee paid by the hour or the day
 
 Section 2(a) gives an employee in "משרה מלאה, כנהוג במקום עבודתו", a full position as is customary at the workplace, pay not below "שכר המינימום לחודש, שכר המינימום היומי או שכר המינימום לשעה, הכל לפי הענין": the monthly, the daily or the hourly minimum, as the case may be (line 28).
-It does not say what "the case" is.
-The encoding takes it to be the unit in which the employee's pay is fixed.
-A second reader (a language model given only the text of the Law, not a lawyer) pointed out that the month's minimum is another reading of the same words.
-This section records that reading; no answer and no module changed.
-Decided by Claude 2027-01-02, pending Meng's review.
+It does not say what "the case" is, and two readings are open:
 
-**When it matters.** The hourly minimum is a 186th of the month's, so the two readings agree for a full position of 186 hours in the month and differ for any other.
-The case that matters most is a month of 182 hours, the basis that the extension order of 2018 pairs with a working week of 42 hours (below).
-From 1 April 2026, with a month's minimum of 6,443.85 shekels:
+- **Reading P**: the case is the unit in which the employee's pay is fixed, so an employee paid by the hour is owed the hourly minimum for each hour.
+- **Reading M**: an employee in a full position is owed the month's minimum for a month of it, whatever the unit of pay.
 
-| hours of a full position in the month | reading P, the hourly minimum for each hour | reading M, the month's minimum | P less M |
+**How the encoding answers.** The switch is `Which minimum a full-time employee paid by the hour or the day is owed`, with both readings by name and a default that declines where they differ.
+This applies Meng's ruling of 2026-10-08 (SHRUG) as forks F1 to F3 apply it.
+That the ruling reaches this fork was decided by Claude 2027-01-02, pending Meng's review.
+The question now asks for the hours, or the days, of a full position in the month.
+The default answers when that number is exactly the one that the hourly or daily minimum is worked out on, because the two readings are then equal, and it declines when the number is another or is not known.
+An employee paid by the month is not touched: both readings give the month's minimum.
+
+**Worked example.** An employee aged 30 is paid by the hour and works a full position of 160 hours in the month, from 1 April 2026, with a month's minimum of 6,443.85 shekels and the 182-hour month of section 3c:
+
+| reading | for each hour | for the month of 160 hours |
+| --- | --- | --- |
+| P, the minimum for the unit that the pay is fixed in | 35.41 | 5,664.92 |
+| M, the month's minimum | 40.27 | 6,443.85 |
+| the default | declined | declined |
+
+The same employee with a full position of 182 hours gets 35.41 an hour on both readings, and the default answers it.
+
+**The month on both readings, by the hours of a full position:**
+
+| hours of a full position in the month | P on a 182-hour month | P on a 186-hour month | M |
 | --- | --- | --- | --- |
-| 160 | 5,543.10 | 6,443.85 | -900.75 |
-| 182 | 6,305.27 | 6,443.85 | -138.58 |
-| 186 | 6,443.85 | 6,443.85 | 0 |
-| 200 | 6,928.87 | 6,443.85 | 485.02 |
+| 160 | 5,664.92 | 5,543.10 | 6,443.85 |
+| 182 | 6,443.85 | 6,305.27 | 6,443.85 |
+| 186 | 6,585.47 | 6,443.85 | 6,443.85 |
+| 200 | 7,081.15 | 6,928.87 | 6,443.85 |
 
-The same question arises for an employee paid by the day, where the month holds more or fewer days than the 25 or 21 2/3 of line 24.
-
-**The extension order on the shorter working week.** The bundle holds the Ministry of Labour's copy of the order signed on 15 March 2018 (`../../registers/source-bundle/official/extension-order-short-week-2018-ministry-copy.pdf`, read from its two page images).
-Clause 2.1 of its Schedule sets the working week at 42 hours "ללא הפחתה בשכר", without a reduction in pay, and clause 2.8 says that, to match, "שכר השעה יחושב על בסיס של 182 שעות לחודש עבודה": the hourly wage is calculated on a basis of 182 hours to a month of work.
-So at a workplace on that week an employee paid by the hour who works the full month is owed 138.58 shekels less on reading P than on reading M, with the 186th that the Law prints.
-If the order's divisor governs the hourly minimum too, that minimum is 6,443.85 / 182 = 35.41 shekels and not 34.64, the two readings agree at 182 hours instead of 186, and every hourly answer this encoding gives for a day from 1 April 2025 would rise by 4 parts in 182, about 2.2 percent.
-At 160 hours the two readings would still differ, 5,664.92 against 6,443.85.
-This encoding does not decide whether it governs.
-The clause speaks of the hourly wage and does not name the minimum wage, section 1 of the Law still prints a 186th in the deposited text, and the copy does not establish the day the order was published or took effect (row `legalese-2026-11-il-48`, NOTES.md section 5).
+**What the default leaves unanswered.** A working week of 42 hours makes 182 hours in an average month (42 x 52 / 12), but a particular month can hold more or fewer, and the default declines that month.
+For an employee paid by the day the readings agree at 25 days in a six-day week and at 21 2/3 days in a five-day week (at 25 days in both, and at 200 hours for one paid by the hour, before 1 April 1997).
+No month of whole days has 21 2/3, so for a five-day week the default answers only a question about the average month.
 
 **What points to reading P.**
 
@@ -121,13 +130,6 @@ The clause speaks of the hourly wage and does not name the minimum wage, section
 
 **What reading M rests on.** "As the case may be" does not name the unit of pay, and the condition of a full position stands before all three figures.
 On reading P an employee paid by the hour whose workplace has a shorter full position can work it in full and be owed less than the month's minimum, and the condition of a full position then does nothing for that employee.
-
-**Where that leaves the fork.** The two readings are close enough that Meng's ruling of 2026-10-08 (SHRUG), to decline by default where the text is ambiguous and the readings give different answers, may apply here.
-The answer is left as it is, on reading P, for Meng to decide.
-If the ruling applies, the question for a full-time employee paid by the hour would be declined unless the full position is known to be 186 hours, and it would have to ask for those hours, which it does not do today; an employee paid by the day would be treated in the same way.
-
-**How to get the other figure.** `the full-time minimum wage in the unit of pay for` an employee answers in the unit of pay, as its name says.
-For the month's minimum, ask the same question with the pay fixed `paid by the month`, or ask `the full monthly minimum wage of an employee aged 18 or over on` the day.
 
 ## 3b. The daily and the hourly fractions, by date
 
@@ -167,24 +169,60 @@ The Law's header also lists an amendment of 5755 (1995), which is not deposited 
 
 Decided by Claude 2027-01-02, pending Meng's review.
 
+## 3c. Fork F14: the full month that an hourly wage is worked out on
+
+Two texts in the bundle print a number of hours for a full month.
+Section 1 of the Law makes the hourly minimum "החלק ה־186 של שכר המינימום", a 186th of the month's (line 25; section 3b has the earlier fractions).
+The extension order on the shortening of the working week, signed on 15 March 2018, says in clause 2.8 of its Schedule: "בהתאמה לקיצור שבוע העבודה כאמור, שכר השעה יחושב על בסיס של 182 שעות לחודש עבודה", to match that shortening, the hourly wage is calculated on a basis of 182 hours to a month of work.
+The order was read from the two page images of the Ministry of Labour's copy (`../../registers/source-bundle/official/extension-order-short-week-2018-ministry-copy.pdf`).
+
+**How the encoding answers.** Every hourly question asks which full month applies, and its description gives the order's words and what they leave open.
+The 182 hours stand first because the order's own words are that it applies to all employees; the encoding does not choose between the two.
+From 1 April 2026 the hour is 35.41 shekels on 182 hours and 34.64 on 186, and from 1 April 2025 it is 34.33 and 33.59.
+Both are asserted in the tests.
+The same choice sets the divisor of reading B of fork F1, so a part-time position of 91 hours out of 182 is now answered, as one half, and no longer declined.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+**What the order says about whom it reaches.**
+
+- Its provisions apply to "כל העובדים והמעסיקים בישראל", all the employees and the employers in Israel (first paragraph).
+- Clause 2, which holds both the 42-hour week and the 182 hours, does not apply to a person to whom the Hours of Work and Rest Law, 5711-1951, does not apply by force of its section 30(a) (clause 2.12). That Law's text is not deposited, so this encoding cannot say who or how many they are.
+- The shortening also reaches employees who work more than 42 but less than 43 hours a week (clause 2.7).
+- Nothing in the order takes away from "הסכמים והסדרים מיטיבים של שעות עבודה ומנוחה הנוהגים ערב חתימת צו זה", more favourable agreements and arrangements on hours of work and rest in force on the eve of its signature (clause 2.9).
+
+**What is open.** On each of these points the caller who takes the other view gets the 186-hour figure by choosing it:
+
+- Whether the order reaches the hourly minimum wage. Clause 2.8 speaks of "the hourly wage" and does not name the minimum wage or the Law, and section 1 still prints a 186th in the deposited text. That it reaches the minimum is this encoding's reading.
+- Whether clause 2.8 reaches an employee whose working week was already 42 hours or less. The clause is "to match" the shortening, and clause 2.10 says that the shortening is no ground for such an employee to claim a pay supplement, shorter hours or other conditions.
+- What the month is where a more favourable arrangement is kept under clause 2.9. The order does not say, and such an arrangement may have a month of its own, which this question does not offer.
+- Whether the order was in effect on the days answered. It takes effect on the first of the month after it is published, and the copy does not show the day. It cannot have taken effect before 1 April 2018, so for an earlier day the month is section 1's, whatever the caller chose. That it was in effect from 1 April 2025 is assumed, not ruled.
+- Whether it has lapsed. Its third paragraph ends it if a law fixes a shortened working week with a long weekend, and no search for such a law was made.
+
+**Why this fork does not decline by default.** The two months never give the same hour, so a default that declines would leave every hourly question unanswered.
+The question asks for the month instead, and says what is open.
+Meng may prefer the default that declines.
+
 ## 4. Answer table
 
 The only dated answers are published figures, not law.
 Monthly figure for an employee aged 18 or over, full position (the monthly basis).
 
-| Day | Monthly | Six-day daily (a 25th) | Five-day daily (3/65 of the month) | Hourly (a 186th) |
-|---|---|---|---|---|
-| before 1 April 1987 | declined (the Law had not commenced; the refusal text is the generic no-source one) | | | |
-| 1 April 1987 to 30 September 1987 | 525 (s 21(a)(1)) | 21 | 21 (a 25th then) | 2.625 (a 200th then) |
-| 1 October 1987 to 31 March 1988 | 551 (s 21(a)(2); F6) | 22.04 | 22.04 (a 25th then) | 2.755 (a 200th then) |
-| 1 April 1988 to 31 March 2025 | declined, no source (including 1 April 2023, the editorial note) | | | |
-| 1 April 2025 to 31 March 2026 | 6,247.67 | 249.9068 | 288.354 | 33.58962... |
-| 1 April 2026 to 31 March 2027 | 6,443.85 | 257.754 | 297.4084... | 34.64435... |
-| 1 April 2027 and after | declined, not yet published | | | |
+The daily and hourly columns are the unit's own minimum (fork F13, reading P).
+The default gives them where a full position in the month is as many days or hours as the column's divisor.
 
-The daily and hourly cells are quotients worked here from the monthly figure by the Law's fractions, not figures the Institute printed.
-Part-time, 1 April 2026, 93 of 186 hours: 3,221.925 on either reading.
-Part-time, 1 April 2026, 93 hours of a 200-hour position: reading A 2,996.39025, reading B 3,221.925, default declines.
+| Day | Monthly | Six-day daily (a 25th) | Five-day daily (3/65 of the month) | Hourly (a 182nd, the extension order) | Hourly (a 186th, the Law's s 1) |
+|---|---|---|---|---|---|
+| before 1 April 1987 | declined (the Law had not commenced; the refusal text is the generic no-source one) | | | | |
+| 1 April 1987 to 30 September 1987 | 525 (s 21(a)(1)) | 21 | 21 (a 25th then) | no order yet | 2.625 (a 200th then) |
+| 1 October 1987 to 31 March 1988 | 551 (s 21(a)(2); F6) | 22.04 | 22.04 (a 25th then) | no order yet | 2.755 (a 200th then) |
+| 1 April 1988 to 31 March 2025 | declined, no source (including 1 April 2023, the editorial note) | | | | |
+| 1 April 2025 to 31 March 2026 | 6,247.67 | 249.9068 | 288.354 | 34.32785... | 33.58962... |
+| 1 April 2026 to 31 March 2027 | 6,443.85 | 257.754 | 297.4084... | 35.40576... | 34.64435... |
+| 1 April 2027 and after | declined, not yet published | | | | |
+
+The daily and hourly cells are quotients worked here from the monthly figure by the Law's fractions and the order's 182 hours, not figures the Institute printed.
+Part-time, 1 April 2026, 91 of 182 hours on the 182-hour month, or 93 of 186 on the 186-hour month: 3,221.925 on either reading.
+Part-time, 1 April 2026, 93 hours of a 200-hour position on the 186-hour month: reading A 2,996.39025, reading B 3,221.925, default declines.
 
 ## 5. check.sh output
 
@@ -195,15 +233,16 @@ Checked on 2 January 2027 with l4 build 124 (main, 1.7.124), sha256 `2482af1aebb
 mw-il32-answers.l4                                 0        0         0       0       0
 mw-il32-nouns.l4                                   0        0         0       0       0
 mw-il32-published-figures.l4                       0        0         0       0       0
-mw-il32-tests.l4                                   0        0        95       0       0
+mw-il32-tests.l4                                   0        0       149       0       0
 mw-s1-definitions.l4                               0        0         0       0       0
 mw-s2-the-right.l4                                 0        0         0       0       0
 mw-s3-pay-that-counts.l4                           0        0         0       0       0
-tests-independent.l4                               0        0        66       0       2
-TOTAL                                              0        0       161       0       2
+tests-independent.l4                               0        0        70       0       2
+TOTAL                                              0        0       219       0       2
 ```
 
 The two refusals are the independent tester's cases 6 and 45, declared in `encoding.json`.
+Six faults were put into copies of the modules, one at a time, and each made assertions fail: 183 hours for the order's 182; an order in effect before it was signed; 186 for the 200 hours of 1987; a five-day week's 21 2/3rd for the 25th of 1987; a fork F13 default that answers where a full position is longer than the month; and a part-time default that always compares with 186.
 
 ## 6. Cross-checks of the Law against the published figure
 
@@ -218,8 +257,6 @@ The dated lookup refused every date before 1 April 2025, so s 21 was claimed enc
 It now answers 525 and 551 as above and applies s 5 between adjacent held figures.
 check.sh: 8 modules, 0 errors, 141 satisfied (75 in the row's tests, 66 in tests-independent), 0 failed, 2 refused (tests-independent cases 6 and 45, declared), exit 0; l4 sha256 `f0759b2e…` before and after.
 The tester's cases 1, 3, 4 now pass.
-Independent finding 8 (open): the tester recalls official hourly rates matching a 182nd, the deposited text says a 186th.
-The deposited consolidation may be stale on this, and every hourly answer and F1 reading B rests on the deposited 186.
 
 ## 6b. Version 0.2.0 (the daily and hourly fractions by date)
 
@@ -232,23 +269,45 @@ In both test files the calls that changed give 1 April 2026 as the day; no expec
 In `tests-independent.l4` the cases on 525 and 551 in Part B are therefore arithmetic on today's fractions, and not what an employee was owed in 1987: the tester worked from the consolidation alone.
 `../../../employed-parent-monthly-net/encodings/legalese-2026-10-il-07/` holds a copy of three of these modules from an earlier version; it asks only for the month's minimum, so none of its answers changes.
 
+## 6c. Version 0.3.0 (forks F13 and F14)
+
+Every hourly answer now states the full month it is worked out on, and a full-time employee paid by the hour or the day gets the default of fork F13 (sections 3a and 3c).
+`An employee` has one more field, `the full month for the hourly wage`, and the questions below take more inputs:
+
+| question | new inputs |
+| --- | --- |
+| `the hourly minimum wage from` | the full month |
+| `the minimum wage under section 2(a) for`, `the full-time minimum wage in the unit of pay for` | the hours or days of a full position in the month; the reading of fork F13 |
+| `the fraction of a full position under section 2(b) for` | the full month |
+
+**What changed in the tests.** No expected value of an earlier assertion changed, but more than arguments did:
+
+- In `mw-il32-tests.l4` the ordinary employee now has the 182-hour month, so the earlier assertions worked on 186 hours, the hourly one and those of a part-time position, were moved to an employee whom the extension order leaves out.
+- The earlier assertions of the daily and the hourly minimum under section 2(a) now name reading P, which was the only reading before; by default those without the hours or days of a full position are declined.
+- In `tests-independent.l4` the fixtures take the 186-hour month and the calls reading P, which the tester decided (`DECIDED-ANSWERS.md`, A4 and A3), and the tester's own alternative values on a 182nd are asserted beside them.
+
+Independent finding 8 asked whether the 186 of the deposited text is stale: the amending law of 1997 prints the same number (row `legalese-2026-11-il-48`, NOTES.md section 5), and the 182 comes from the order.
+
 ## 7. Open questions and what needs a source
 
 - Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the supplementary regulations for the daily minimum wage 5759-1998; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
-- Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against the full month of the hourly wage, 186 hours (reading B)?
-- Is a full-time employee paid by the hour or the day, whose full position is shorter than the month that line 24 or 25 assumes, owed the month's minimum (fork F13, section 3a), and should the encoding decline until that is known?
-- Does the 182 hours of clause 2.8 of the extension order of 2018 govern the hourly minimum wage in place of the 186th of section 1 (section 3a)?
+- Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against the full month of the hourly wage, 182 or 186 hours (reading B)?
+- Is a full-time employee paid by the hour or the day owed the month's minimum for a month of a full position, or the minimum for each hour or day (fork F13, section 3a)?
+- Do the 182 hours of clause 2.8 of the extension order of 2018 govern the hourly minimum wage in place of the 186th of section 1 (fork F14, section 3c)?
+- On what day was the extension order published, and is it still in effect?
+- Needs a source: section 30(a) of the Hours of Work and Rest Law, 5711-1951, which decides whom clause 2.12 of the order leaves out.
+- What full month is the hourly wage worked out on for an employee who keeps a more favourable arrangement on hours under clause 2.9 of the order, or whose week was already 42 hours or less?
 - Does s 3(d) reach an employee paid a combined wage plus a fixed supplement?
 - Is a figure in the Institute's table between two 1 April dates ever different (fork F6)?
 
 ## 8. Inputs the capstone does not supply today (for IL-55)
 
 The capstone takes the Schedule K employee minimum as `the full monthly minimum wage of an employee aged 18 or over applies to the earner` and IL-05's two published figures.
-This row would need it to supply: the earner's completed age; whether the pay is fixed by the month, the day or the hour; the working week (five or six days) for a daily wage; whether the earner is in a class covered by s 17 regulations; the hours worked in the month and, if known, the hours of a full position customary at the workplace; and the F1 switch.
+This row would need it to supply: the earner's completed age; whether the pay is fixed by the month, the day or the hour; the working week (five or six days) for a daily wage; whether the earner is in a class covered by s 17 regulations; the hours worked in the month and, if known, the hours of a full position customary at the workplace; which full month the hourly wage is worked out on (F14); and the F1 and F13 switches.
 It replaces the boolean with `the full-time minimum wage in the unit of pay for ... on` DAY and, for a part-time earner, `the monthly minimum wage of a part-time employee ... on` DAY.
-The capstone's second tester's finding F3 (a part-time Schedule K refusal broader than its gap) is answered for a monthly-paid earner by the part-time function: the minimum for 93 of 186 hours is half the figure.
+The capstone's second tester's finding F3 (a part-time Schedule K refusal broader than its gap) is answered for a monthly-paid earner by the part-time function: the minimum for 91 of 182 hours is half the figure.
 The capstone's premise (K21: a partial or young worker's minimum is at most the full adult figure) holds for the part-time case (the fraction is capped at 1) and is not decided for a young worker, whose rate is fixed by regulations not held.
 
 ## 9. What was assumed rather than read
 
-F5, F6, F9 and the cap of the fraction at 1; that the figures of 6,247.67 and 6,443.85 hold between their dates; that the average wage of 13,566 is the Law's average wage on 1 April 2026; that the pay components are classified by the caller.
+F5, F6, F9, that the extension order of 2018 was in effect from 1 April 2025 and reaches the hourly minimum wage (F14), and the cap of the fraction at 1; that the figures of 6,247.67 and 6,443.85 hold between their dates; that the average wage of 13,566 is the Law's average wage on 1 April 2026; that the pay components are classified by the caller.
