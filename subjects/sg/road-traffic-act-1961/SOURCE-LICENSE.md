@@ -43,3 +43,11 @@ Legislation Division of the Attorney-General's Chambers of Singapore ("AGC").
 SSO reproduces an **unofficial** consolidation. It is not the authoritative text
 of Singapore legislation, and s 48 of the Interpretation Act 1965 does not apply
 to anything copied from it.
+
+## The Ministry of Home Affairs announcement
+
+The `baseline-2026-12` row states speeding composition sums and demerit points from MHA's "Enhanced Penalties for
+Speeding Offences" (28 May 2025), read on 24 December 2026: https://www.mha.gov.sg/media-room/newsroom/enhanced-penalties-for-speeding-offences/
+It is Singapore Government material; MHA's terms (https://www.mha.gov.sg/terms-of-use) bar reproduction and linking to
+inside pages without permission. The page is **not deposited** and the figures are in the encoder's own words.
+`sha256` of the HTML as received: `fbd90b25004c6897e2f5eee84fc81f32702ecd62fd97ab49bf78828d59e2fccf`. Administrative announcement, not law.
