@@ -121,6 +121,7 @@ The same employee with a full position of 182 hours gets 35.41 an hour on both r
 **What the default leaves unanswered.** A working week of 42 hours makes 182 hours in an average month (42 x 52 / 12), but a particular month can hold more or fewer, and the default declines that month.
 For an employee paid by the day the readings agree at 25 days in a six-day week and at 21 2/3 days in a five-day week (at 25 days in both, and at 200 hours for one paid by the hour, before 1 April 1997).
 No month of whole days has 21 2/3, so for a five-day week the default answers only a question about the average month.
+It also declines a five-day daily-paid employee who gives 21 2/3 as a decimal such as 21.666666666666668; `65 DIVIDED BY 3` is answered.
 
 **What points to reading P.**
 
@@ -189,6 +190,9 @@ Decided by Claude 2027-01-02, pending Meng's review.
 - Clause 2, which holds both the 42-hour week and the 182 hours, does not apply to a person to whom the Hours of Work and Rest Law, 5711-1951, does not apply by force of its section 30(a) (clause 2.12). That Law's text is not deposited, so this encoding cannot say who or how many they are.
 - The shortening also reaches employees who work more than 42 but less than 43 hours a week (clause 2.7).
 - Nothing in the order takes away from "הסכמים והסדרים מיטיבים של שעות עבודה ומנוחה הנוהגים ערב חתימת צו זה", more favourable agreements and arrangements on hours of work and rest in force on the eve of its signature (clause 2.9).
+
+**Without a reduction in pay.** Clause 2.1 sets the working week at 42 hours "ללא הפחתה בשכר", without a reduction in pay.
+Those words bear on fork F14 in favour of 182.
 
 **What is open.** On each of these points the caller who takes the other view gets the 186-hour figure by choosing it:
 
@@ -267,7 +271,7 @@ The functions under them that take a month's figure now also take the day: `the 
 The switch value `by the 186 hours of a month that section 1 implies` (fork F1, reading B) is now `by the hours of the full month that the hourly minimum wage is worked out on`, and the words of that fork's refusal changed with it.
 In both test files the calls that changed give 1 April 2026 as the day; no expected value changed.
 In `tests-independent.l4` the cases on 525 and 551 in Part B are therefore arithmetic on today's fractions, and not what an employee was owed in 1987: the tester worked from the consolidation alone.
-`../../../employed-parent-monthly-net/encodings/legalese-2026-10-il-07/` holds a copy of three of these modules from an earlier version; it asks only for the month's minimum, so none of its answers changes.
+`../../../employed-parent-monthly-net/encodings/legalese-2026-10-il-07/` holds byte-for-byte copies of three of these modules; it asks only for the month's minimum, so none of its answers changes.
 
 ## 6c. Version 0.3.0 (forks F13 and F14)
 
