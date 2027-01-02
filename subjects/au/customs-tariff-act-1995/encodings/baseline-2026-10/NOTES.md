@@ -94,3 +94,8 @@ The 2026-10-18 defaults:
 - **The Customs Tariff Regulations** listing the preference countries (s 12).
 - **The indexed alcohol, tobacco and fuel rates** (ss 19–19AD), which a traveller over the duty-free allowance meets.
 - **Customs rulings and case law** on classification were not read.
+
+## The item 15 by-law found (24 December 2026, REQ-0114)
+
+Finding 12 is answered: the passenger concession is in Customs By-law No. 1700571 (F2018L00072), deposited with
+No. 1700581 (F2018L00073). Items 5 to 10 of No. 1700571 are encoded in the Customs Act 1901 baseline, not here.

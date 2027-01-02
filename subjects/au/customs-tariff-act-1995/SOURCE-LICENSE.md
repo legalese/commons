@@ -38,3 +38,10 @@ Formulas, symbols and pictures the text deposit lost are transcribed 2026-10-24 
   cth_convert_sym_v4.py (kept outside the repository), which maps Symbol F030-F039 to 0-9; the only change is that line,
   now "alumina (Al2O3), of silica (SiO2)". Now 1,864,726 characters, sha256
   `c2b58b9ad8d6d3ee626689f48f2fd10a528a54c5329d3c5901d0dca870a68c26` (was `e7d0d57fb1a3de08d01b64cc43a12beb4c912c9adaf50b0ff1c0e87b7ab6716a`).
+
+## The Customs By-laws for Schedule 4 item 15
+
+`registers/source-bundle/F2018L00072.txt` (Customs By-law No. 1700571) and `F2018L00073.txt` (No. 1700581) are from the
+[Federal Register of Legislation](https://www.legislation.gov.au/), Commonwealth of Australia, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), retrieved 2026-12-24. Coats of arms, logos and trade marks are excluded.
+Attribution: Based on content from the Federal Register of Legislation at 2026-12-24.

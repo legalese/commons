@@ -118,8 +118,8 @@ The 2026-10-18 defaults:
 - **Jake k046 (2031, age 24): back from Bali with three cartons of cigarettes and a
   false passenger card.** Decisions asked:
   - `Must I declare my tobacco`: yes;
-  - `How many of my cigarettes are duty-free`: 25, on the plan's By-law figure;
-  - `How many cigarettes must I pay duty on`: 575 (600 assumed);
+  - `How many of my cigarettes are duty-free`: none, with sealed cartons and a false card; 25 if one packet was open;
+  - `How many cigarettes must I pay duty on`: 600 (assumed), or 575 with an opened packet;
   - `Could my statement be an offence under s 234(1)(d)`: yes;
   - `Could my statement be an offence under s 243T`: yes;
   - `Could my statement be an offence under s 243U`: no;
@@ -247,3 +247,31 @@ Left out:
 - Encode tier 1 and tier 2 goods, narcotic and restricted goods for a traveller who
   carries them.
 - An independent test pass, a coverage table, and the human gates.
+
+## The passenger concession from the By-law (24 December 2026, REQ-0114)
+
+Customs By-law No. 1700571 (F2018L00072) is now deposited, with No. 1700581, in the Customs Tariff Act's
+`registers/source-bundle/`. **Where earlier sections say the by-law is not deposited or its figures are inputs, this
+section replaces them.** The supplied `By-law concession` record is gone; the four concession questions now take
+`About me under the by-law` (age, accompanied baggage, opened packet, concealment, keeping the excess, family).
+
+| Goods | Comes in free | Over the limit |
+|---|---|---|
+| Alcohol (adult) | 2,250 mL (item 5) | none if concealed or all is to be kept; otherwise containers up to 2,250 mL (para 6) |
+| Cigarettes in an opened packet (adult) | 25 (item 6) | the rest fall under item 7 |
+| Tobacco (adult) | 25 g, a cigarette counting as 1 g (item 7, para 7) | none if concealed or all is to be kept |
+| Other goods, adult alone | $900 (item 9) | none of it |
+| Other goods, child alone or crew | $450 (item 10) | none of it |
+| Other goods, family | $900 an adult and $450 a child, pooled (item 8, para 8) | none of it |
+
+- **Changed expectations:** k046 answered 25 free and 575 dutiable on the plan's figure; with three sealed cartons and a
+  false card the by-law gives 0 and 600.
+- **Readings:** under item 7, a person who neither conceals nor keeps all may bring in 25 g of a larger quantity (the
+  by-law has no tobacco rule like para 6). Cigarettes are counted before other tobacco. The alcohol figure is the most;
+  container sizes are not asked.
+- **Not encoded:** items 1 to 4 of No. 1700571 (clothing and long-owned goods) and No. 1700581 (arriving residents'
+  boats, trailers, aircraft, machinery and household goods).
+- **Dates:** the by-law takes effect from 1 February 2018 and the Register shows it repealed from 1 April 2028, so c014
+  (2011) and k046 (2031) are answered on the current text.
+
+With `l4-ide-build-122` (`check.sh` passed): **80 of 80 satisfied, 0 failed, 0 refused, 0 errors, 0 warnings.**
