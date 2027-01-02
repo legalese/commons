@@ -89,7 +89,7 @@ The counting fork F1 that three units borrow is in `NOTES-ic4.md`, scoped there 
 | `ic-proc-register-access` | ss 124-129 | 26 | 0 |
 | `ic-proc-derivative-claim` | ss 194-198 | 68 | 6 |
 | `ic-proc-forced-sale` | ss 336-341 | 44 | 7 |
-| `ic-proc-merger` | ss 316-327 | 43 | 0 |
+| `ic-proc-merger` | ss 316-327 | 52 (9 of them added on 2027-01-02 and not run on main 112) | 0 |
 | `ic-proc-own-shares` | ss 301-311; s 312 not encoded (own-share purchase is a distribution by the s 1 definition, src:209) | 44 | 0 |
 | `ic-proc-foreign-company` | ss 346-349א | 50 | 0 |
 | `ic-proc-interested-transactions` | ss 269-272, 278, 280, 283 | 46 | 0 |
@@ -115,3 +115,21 @@ Each line below is a change that altered an answer; the unit's notes say more un
 - `ic-proc-register-access`, s 126(א): the entitlement to inspect is derived from section 129 for the two registers of 124(7); one trace was added.
 - `ic-proc-derivative-claim` and `ic-proc-merger`: no answer changed; the counting forks F1 and F6 are cited from `NOTES-ic4.md`, and the derivative-claim unit has a new fork that delivery is receipt.
 - `encoding.json`: the check table is the `check.sh` output of the stable build 112 taken before these changes, with the two rows whose assertion counts rose (own-shares tests 15 to 18, foreign-company tests 18 to 21) and the total patched by hand, not re-run: 179 modules and 10,328 assertions satisfied, where it said 165 and 10,271.
+
+## An open point: sections 320(א1) and 323 (version 0.2.0)
+
+Section 323 lets a merger be carried out once thirty days have passed from the general meeting's decision "in each of the merging companies", and fifty from the delivery of the proposals to the Registrar.
+Section 320(א1) says that no general meeting's approval is needed in a target company that the absorbing company controls and wholly owns, nor in an absorbing company that meets its conditions.
+The text does not say what becomes of the thirty days in a company that, for that reason, took no decision.
+To the letter, such a merger cannot be carried out; on the other reading, the thirty days do not apply to that company.
+The encoding does not choose (decided by Claude 2027-01-02, pending Meng's review).
+The question `האם המיזוג בוצע` now answers that the Law does not decide, once every other condition is met, where version 0.1.0 had no way to say that a company took no decision.
+Each reading can be asked for by name in `סעיף 323 - המיזוג מבוצע` (`ic4-part8-merger.l4`) and in the registrar's steps (`ic-proc-merger.l4`).
+Fork F18 in `NOTES-ic4.md` gives the words, the arguments, what was looked at and does not settle it, and the cases: no decision in the target, in the absorbing company, and in both.
+
+What a caller must change:
+- `האם המיזוג בוצע` takes four more yes/no inputs (for each company, whether its general meeting decided and whether its approval is needed) and answers with one of three values, not yes or no.
+- `סעיף 323 - המיזוג מבוצע` and `סעיפים 322 ו־323 - ביצוע המיזוג בידי הרשם` take the reading first, and a list of decisions in place of the list of days.
+
+On facts where both general meetings decided, every answer is the one version 0.1.0 gave.
+The counts in the tables above are those of the first run; the run of version 0.2.0 is in `encoding.json`, under `checks`, `version_0_2_0`.

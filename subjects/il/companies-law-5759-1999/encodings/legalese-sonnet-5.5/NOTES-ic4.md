@@ -116,7 +116,7 @@ They are in layer 1 and tested there; the seat never decides what layer 1 covers
 | 19 | s 322 | `האם אסור לבצע את המיזוג של חברתי` | `סעיף 322 - אסור לבצע את המיזוג` |
 | 20 | s 319 | `האם בית המשפט רשאי לעכב או למנוע את המיזוג של חברתי לבקשת נושה` | `סעיף 319 - בית המשפט רשאי להורות על עיכוב או מניעה של ביצוע המיזוג` |
 | 21 | s 319 | `האם בית המשפט רשאי לתת הוראות להבטחת זכויותיהם של נושי חברתי` | `סעיף 319 - בית המשפט רשאי לתת הוראות להבטחת זכויותיהם של נושים` |
-| 22 | s 323 | `האם המיזוג בוצע` | `סעיף 323 - המיזוג מבוצע` |
+| 22 | s 323 | `האם המיזוג בוצע` | `סעיף 323 - מצב ביצוע המיזוג` |
 | 23 | s 323 | `האם נכסי חברת היעד וחיוביה עברו לחברה הקולטת וחברת היעד חוסלה` | `סעיף 323 - תוצאות ביצוע המיזוג` |
 | 24 | s 324 | `האם חברתי רשאית להתחייב בחוזה או בתקנון להימנע ממיזוג או להתנות אותו בתנאים` | `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |
 | 25 | s 325 | `האם שעבוד צף בחברתי עדיף על שעבוד שנוצר קודם למיזוג בחברה האחרת` | `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת` |
@@ -283,7 +283,7 @@ Definitions, counting rules and applications of other Laws are listed once as `n
 | s 321 | shareholders holding 25 percent of the voting rights (to ask); the court (to determine) | the company and its other shareholders (liable to be treated as having approved) | power / liability | `part8-merger`: `סעיף 321(א) - בעלי המניות רשאים לבקש מבית המשפט לקבוע שהחברה אישרה את המיזוג`; `part8-merger`: `סעיף 321(ב) - בית המשפט רשאי לאשר את הבקשה`; `part8-merger`: `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` |
 | s 322 (notice) | the Registrar (the text names none) | the company that received the Competition Commissioner's notice (tell the Registrar within three days) | claim / duty | `part8-merger`: `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות בתוך שלושה ימים` |
 | s 322 (bar) | the persons the delay or prevention protects (the text names none) | the merging companies (no power to carry out the merger while the delay or prevention stands) | immunity / disability | `part8-merger`: `סעיף 322 - אסור לבצע את המיזוג` |
-| s 323 | the absorbing company (takes the target's assets and liabilities by force of the Law) | the target company's creditors and debtors (liable to the transfer) | power / liability | `part8-merger`: `סעיף 323 - המיזוג מבוצע`; `part8-merger`: `סעיף 323 - תוצאות ביצוע המיזוג` |
+| s 323 | the absorbing company (takes the target's assets and liabilities by force of the Law) | the target company's creditors and debtors (liable to the transfer) | power / liability | `part8-merger`: `סעיף 323 - המיזוג מבוצע`; `part8-merger`: `סעיף 323 - מצב ביצוע המיזוג`; `part8-merger`: `סעיף 323 - תוצאות ביצוע המיזוג` |
 | s 324 | a company (free to undertake not to merge, or to make a merger conditional) | anyone who would say the chapter forbids it (no right) | privilege / no-right | `part8-merger`: `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |
 | s 325 | the holder of a charge created earlier in the other merging company | the holder of the floating charge that restricts the right to create charges (no priority over it) | immunity / disability | `part8-merger`: `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת` |
 | s 327(א) | the shareholders of a company incorporated before the Law (a merger needs three quarters of the votes) | the company (no power to merge on a lesser majority) | immunity / disability | `part8-merger`: `סעיף 327(א) - הרוב הנדרש לאישור מיזוג בחברה שהתאגדה לפני תחילת החוק`; `part8-merger`: `סעיף 327(א) - הצבעה על אישור מיזוג עומדת ברוב הנדרש בחברה שהתאגדה לפני תחילת החוק` |
@@ -435,7 +435,7 @@ The `where` cell is generated from the module files, so it cannot drift from the
 | s 321(א) (court's determination at the request of 25%) | src:2120-2121 | encoded | `ic4-part8-merger.l4`: `סעיף 321(א) - בעלי המניות רשאים לבקש מבית המשפט לקבוע שהחברה אישרה את המיזוג`; `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` |  |
 | s 321(ב) (fair and reasonable) | src:2122 | encoded | `ic4-part8-merger.l4`: `סעיף 321(ב) - בית המשפט רשאי לאשר את הבקשה`; `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` | The court's persuasion is an input. |
 | s 322 הודעה על הממונה על התחרות (Competition Commissioner's notice) | src:2124-2125 | encoded | `ic4-part8-merger.l4`: `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות בתוך שלושה ימים`; `סעיף 322 - אסור לבצע את המיזוג` | A duty to tell the Registrar within three days, and the bar on carrying out the merger while a prevention or delay is not lifted. |
-| s 323 תוצאות המיזוג (results of the merger): conditions | src:2127-2128 | fork | `ic4-part8-merger.l4`: `סעיף 323 - המיזוג מבוצע` | Fork F6 ('have passed' N days). |
+| s 323 תוצאות המיזוג (results of the merger): conditions | src:2127-2128 | fork | `ic4-part8-merger.l4`: `סעיף 323 - המיזוג מבוצע`; `סעיף 323 - מצב ביצוע המיזוג`; `סעיף 323 - תנאי שלושים הימים מתקיים בחברה` | Forks F6 ('have passed' N days) and F18 (a company with no general meeting's decision, because section 320(א1) needs none). |
 | s 323(1)-(5) (the results) | src:2129-2133 | encoded | `ic4-part8-merger.l4`: `סעיף 323 - תוצאות ביצוע המיזוג`; `תוצאות המיזוג` | A record of the five results. |
 | s 324 חופש התנאה (freedom to make conditions) | src:2135-2136 | encoded | `ic4-part8-merger.l4`: `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |  |
 | s 325 שיעבוד צף בחברה מתמזגת (floating charge) | src:2138-2139 | encoded | `ic4-part8-merger.l4`: `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת`; `עדיפות שעבוד צף במיזוג` |  |
@@ -605,7 +605,7 @@ The `where` cell is generated from the module files, so it cannot drift from the
 
 ## Fork register
 
-Seventeen forks, F1 to F17, numbered by this piece (the keel's own fork numbers, F1 and the rest in `ic-core*.l4`, are different and are written `keel F1` where mentioned).
+Eighteen forks, F1 to F18, numbered by this piece (the keel's own fork numbers, F1 and the rest in `ic-core*.l4`, are different and are written `keel F1` where mentioned).
 Each entry: where it bites, the text, the readings seen, the one taken, and what licenses it.
 Where a text reading was not forced, the rule takes a plain input or returns an explicit not-covered value, and says so.
 "No ambiguities found" was not the result: the places looked at were every time limit, every "all of / most of / a majority of", every list joined by "or" or "and", every threshold with "more than", "at least" or "no later than", every cross-reference to a provision outside the range, and every place where the text hands a judgment to someone.
@@ -746,6 +746,31 @@ Where a text reading was not forced, the rule takes a plain input or returns an 
 - **Taken:** (a).
 - **Licensed by:** "ושהצביעו" restricts the base to those who voted; the text speaks of members (`חברים`), and a cooperative society's votes are by member.
 
+### F18: s 323 and s 320(א1): the thirty days of a company with no general meeting's decision
+
+Added in version 0.2.0 (decided by Claude 2027-01-02, pending Meng's review).
+
+- **Where:** s 323, read with s 320(א1)(1) and s 320(א1)(2).
+- **Text:** s 323: `וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות`; s 320(א1): `על אף האמור בסעיף קטן (א), מיזוג לא טעון אישורה של האסיפה הכללית בכל אחד מאלה`, which are (1) a target company that the absorbing company controls and wholly owns, and (2) an absorbing company that meets three conditions.
+- **Readings seen:** (a) to the letter: "in each of the merging companies" needs a decision in every company, so while one has none the merger cannot be carried out, however long it waits; (b) the thirty days do not apply to a company whose general meeting's approval is not needed: they run in the company whose meeting did decide, and where neither needed one only the fifty days and the approvals are left.
+- **Taken:** neither.
+  `סעיף 323 - המיזוג מבוצע` takes the reading as its first input.
+  `סעיף 323 - מצב ביצוע המיזוג`, which the seat asks, answers "carried out" where both readings say so, "not carried out" where neither does, and "the Law does not decide" where they part.
+  They part only when every other condition is met: the approvals are at the Registrar, each company whose meeting decided has had its thirty days, each proposal its fifty, and every company with no decision needed none.
+- **For (a):** the words of s 323 ask for a decision "in each of the merging companies" and make no exception, and s 320(א1) lifts only the need for approval in subsection (א).
+- **For (b):** s 323 itself asks only for "all the approvals required under this chapter", and a merger that s 320(א1) lets go without a meeting could otherwise never be carried out unless a meeting was held all the same.
+- **What does not settle it:** ss 314, 317, 318, 319, 321, 322, 324 to 327, 57(7), 334 and 345טז say nothing about the thirty days of a company with no decision.
+  s 321 is about a general meeting that did approve.
+  s 351 is another route, a court order on a compromise or arrangement, and does not use s 323's periods.
+  The Companies (Merger) Regulations, 5760-2000 are not deposited here; regulations 1 to 10, read on 2027-01-02 in the Hebrew Wikisource consolidation, do not mention the thirty days, and their forms are not reproduced there and were not read.
+- **The same in all three cases:** no decision in the target only, in the absorbing company only, and in both. Each is asserted on both readings and without choosing.
+- **Small readings that go with it** (decided by Claude 2027-01-02, pending Meng's review):
+  a decision the general meeting took although its approval was not needed starts the thirty days, because s 323 counts from "the general meeting's decision" and not from a required approval;
+  a class meeting's decision (s 320(ב), fork F5) is not the general meeting's, and does not start them;
+  a company whose approval is needed and whose meeting has not decided holds the merger back on both readings.
+- **What a person can do about it:** if the exempt company's general meeting decides all the same, there is a day to count from, and after thirty days the two readings agree.
+  In a private company s 76 allows a decision without convening, if all the shareholders entitled to vote agree.
+
 ## Cross-references out of my ranges
 
 | your provision | the provision it depends on | its piece | the input you made |
@@ -806,7 +831,7 @@ Where a finding rests on a reading chosen among several, the fork is named.
 5. s 320(ב) after (א1): (א1) lifts "the general meeting's approval" only; a target company whose shares are in classes still needs its class meetings (fork F5). Asserted.
 6. s 320(ג): a tie among the counted votes does not reject the proposal; the majority needed is more than half of for plus against, abstentions not counted. Asserted.
 7. s 321: the 25 percent holders may ask the court only after the general meeting approved under s 320(א); the court's being persuaded the proposal is fair is a separate judgment and both are needed. Asserted.
-8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company (fork F6). Asserted.
+8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company (fork F6). Where a company has no decision because section 320(א1) needs none, the text does not say what becomes of its 30 days, and the answer says so once every other condition is met (fork F18). Asserted.
 9. s 327(א): the three-quarters majority is deemed only for a company incorporated before the Law; for any other company the section sets no majority and the encoding answers NOTHING (not covered). Asserted.
 10. s 328(א): the control-block limb applies "if there is no control-block holder in the company"; so a purchase from the existing control-block holder is outside (א) on its own words, and the exemption of (ב)(2) adds nothing on consistent facts (fork F8). The same holds for (ב)(3) and the 45 percent limb. A control block is 25 percent or more, the 45 percent line is strictly more. Asserted.
 11. s 330(א): the office-holder's defence needs both good faith and a reasonable basis to believe the act served the company; good faith alone is not enough. Asserted.
@@ -903,7 +928,8 @@ The layer-1 test files carry no deliberately failing assertion; there is no `exp
 
 - **Not verified against the official text.** The source is the Hebrew Wikisource consolidation; its currency (which amendments are in force) is its maintainers' word.
   A reader should compare the quoted lines with the Reshumot text before relying on any figure.
-- **Seventeen forks are readings, not findings** (the register above). The ones most likely to change an answer are F1 (the counting of days, which moves every time limit by a day), F3, F5, F8, F9 and F17.
+- **Eighteen forks are readings, not findings** (the register above). The ones most likely to change an answer are F1 (the counting of days, which moves every time limit by a day), F3, F5, F8, F9 and F17.
+  F18 is left open: the seat's answer is that the Law does not decide.
   A lawyer should confirm or overrule each, and an overruling is a change to one rule and its tests.
 - **Out-of-range inputs.** Twenty-one cross-references are plain inputs (table above). Their outcomes decide, among other things, whether the special vote applies at all (ss 268, 275) and which deemed provisions bind an old company (s 377).
   Until the other pieces are merged, a user must supply them.

@@ -1,6 +1,6 @@
 ## Procedure layer: the merger (sections 316 to 323)
 
-This layer adds eight DEONTIC functions over the Boolean encoding in `ic4-part8-merger.l4`, in `ic-proc-merger.l4`, tested in `ic-proc-merger-tests.l4` (43 traces).
+This layer adds eight DEONTIC functions over the Boolean encoding in `ic4-part8-merger.l4`, in `ic-proc-merger.l4`, tested in `ic-proc-merger-tests.l4` (52 traces).
 It adds no definition to an existing module, and calls the existing gates instead of restating them: `סעיף 316` (both boards approved), `סעיף 320(א)` (the general meeting's approval is needed), `סעיף 319` (the court may order a delay), `סעיף 321(א)` and `סעיף 321(ב)` (who may apply, when the court may declare the approval), `סעיף 323` (the thirty and fifty days) and `סעיף 322 - אסור לבצע את המיזוג` (the bar while a prevention or delay stands).
 The existing functions that answer a duty's status (`סעיף 317(א)`, `317(ב)`, `318`, `322` with `מצב קיום חובה`) return a status value and not a Boolean, so they are not gates and are not called.
 
@@ -63,6 +63,7 @@ Each is also a `-- FORK:` line above its DEONTIC.
 - `סעיף 322`: the Commissioner's notice, an event under another Act, is put in the trace as the Commissioner's MAY act stamped on the day the company receives it; the other reading takes the day as an input.
 - `סעיף 322`: the duty arises on any notice from the Commissioner; the other reading limits it to a notice that bears on the merger.
 - `סעיף 323`: the thirty and fifty days are a gate on the registrar's duties and the elapsed days are inputs, one per company, with an exact thirty and an exact fifty enough (fork F6 of `NOTES-ic4.md`); the other reading is a prohibition that lasts until a computed day.
+- `סעיפים 323, 320(א1)`: where a company needed no general meeting's approval and took no decision, the text does not say what becomes of its thirty days (fork F18 of `NOTES-ic4.md`), so the caller names the reading: to the letter the registrar's duties do not arise while a company has no decision; on the other reading they arise once the other conditions are met (decided by Claude 2027-01-02, pending Meng's review).
 - `סעיפים 322, 323`: while notice of a prevention or delay stands at the registrar, the registrar's duties under 323 do not arise; the other reading lets the bar forbid only the companies and leaves the registrar's steps due.
 - `סעיף 323(3)-(5)`: the registrar's three steps are three MUSTs due together in any order (a RAND); the other reading chains one after another.
 
@@ -84,6 +85,9 @@ Both. With the unstable build `l4-unstable-20261125-a50cbd0` and with the stable
 (The one message the binaries print, about two copies of `prelude` in the embedded library and the XDG data directory, comes from the machine and is the same for every module in the folder.)
 There is no new Boolean helper, so the tests carry no `#ASSERT`.
 Two mutated copies, since deleted, were run as a sensitivity check: widening the delivery clock of 317(א) from three days to four failed two traces, and dropping the section 322 bar from the registrar's gate failed one.
+
+Nine traces were added on 2027-01-02, for a company with no general meeting's decision (the target, the absorbing company, both, each on both readings of section 323).
+With main 1.7.124 and with the unstable build `unstable-20261229-3e958e4`, all 52 traces give the class of their `-- EXPECT` line.
 
 ### Reads differently on main
 
