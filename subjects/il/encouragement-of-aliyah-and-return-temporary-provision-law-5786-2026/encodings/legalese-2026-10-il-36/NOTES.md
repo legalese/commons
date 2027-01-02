@@ -1,6 +1,6 @@
 # NOTES: the Encouragement of Aliyah and Return (Temporary Provision) Law, 5786-2026 (row IL-36)
 
-Version 0.1.0, 2026-10-08.
+Version 0.2.0, 2027-01-02 (section 11); version 0.1.0 was made on 2026-10-08, and sections 6 and 7 describe its run.
 Status `draft`: no domain expert has read this encoding against the source, and no independent test pass has been run.
 Every expected value in `il36-tests.l4` was worked by hand from the Hebrew text before the module was run.
 
@@ -89,7 +89,7 @@ No row is left `deferred`.
 | `il36-s3-entity.l4` | s 3 at concrete readings |
 | `il36-answers.l4` | the refusals by name; the default readings; the resolution of declined readings; the public questions |
 | `il36-builders.l4` | builders for the records, for callers (not law) |
-| `il36-tests.l4` | the tests (262 assertions) |
+| `il36-tests.l4` | the tests (273 assertions) |
 
 The rules of ss 1-4 take a record of concrete readings and are never called by a caller directly (a rule handed a declined reading refuses with a message that says so).
 `il36-answers.l4` is where a declined switch is resolved: the question is asked at each concrete reading of the declined switch, and answered if the readings agree, refused by name if they do not.
@@ -99,12 +99,14 @@ A switch the question does not depend on is never expanded.
 
 Meng's ruling (SHRUG, 2026-10-08): where the text is silent or ambiguous, one named switch per ambiguity, the default a refusal by name, the other readings kept by name and tested; a default declines only where the readings give different answers to the question asked.
 Forks F2 to F9 are switches in `The readings`.
+All of them but F3 are declined by default.
+F3 is not within the ruling, because the text is neither silent nor ambiguous there: its switch is set by default to the text's answer, and the other reading is kept by name (decided by Claude 2027-01-02, pending Meng's review).
 F1 and F10 to F16 are not switches: each is the text deciding, or an assumption the encoding makes, and each is listed so a reviewer can disagree with it.
 
 | fork | the ambiguity | readings | default | the text that licenses each reading |
 | --- | --- | --- | --- | --- |
 | **F2** | the exception in "הכנסה מזכה" for income attributed under s 62A | (A) it is an exception to the exclusion of income attributed from a transparent corporation: such income IS qualifying; (B) it is a further exclusion: such income is NOT qualifying | decline, where an item is attributed from a transparent corporation under s 62A (an exempt amount that includes it differs) | line 10: "ואינה הכנסה המיוחסת לעולה או לתושב חוזר ותיק מתאגיד שקוף, למעט הכנסה מתאגיד שקוף המיוחסת לעולה או לתושב חוזר ותיק לפי סעיף 62א לפקודה". (A) follows the position of the exception after the second exclusion. (B) reads "למעט" as governing the whole definition; it then adds nothing, because the second exclusion already removes the income. |
-| **F3** | s 2(b) replaces paragraphs (1) to (3) of s 2(a), "בשנות המס 2026 עד 2029", and not paragraph (4), the ceiling for 2030 | (A) paragraph (4) stands: income received from a relative in 2030 has the ceiling of 150,000; (B) the 140,000 holds in 2030 too | decline, where relative-sourced qualifying income in 2030 exceeds 140,000 and the total ceiling does not hide it | line 23. (A) is the literal text and leaves the relative ceiling in 2030 higher than in 2029. (B) is what the purpose of a lower ceiling for relatives suggests. |
+| **F3** | s 2(b) replaces paragraphs (1) to (3) of s 2(a), "בשנות המס 2026 עד 2029", and not paragraph (4), the ceiling for 2030 | (A) paragraph (4) stands: income received from a relative in 2030 has the ceiling of 150,000; (B) the 140,000 holds in 2030 too | TEXT DECIDES, from version 0.2.0: (A) (decided by Claude 2027-01-02, pending Meng's review; section 11). (B) is kept by name. Version 0.1.0 declined where relative-sourced qualifying income in 2030 exceeded 140,000 and the total ceiling did not hide it | lines 22, 23. (A) is the literal text and leaves the relative ceiling in 2030 higher than in 2029. (B) is what the purpose of a lower ceiling for relatives suggests; no words of the Law say it. |
 | **F4** | ITO s 14(b)(1): an individual who elects it is not treated as an Israeli resident for one year from arrival (the adaptation year); s 2(e) disapplies it only "לעניין בחינת המועד" of first residence | (A) in the elected year the person is not a resident for "בעת שהיו תושבי ישראל" (s 2(a)) and for the period of residence (s 2(d)); (B) the person is a resident throughout | decline, for a person with an elected adaptation year whose income or share falls in it | lines 18, 25, 26. (A): s 2(e) is limited to the date test, so elsewhere s 14(b)(1) applies. (B): s 2(e) shows the legislator did not want the election to cost the exemption. |
 | **F5** | s 2(d): "באופן יחסי לתקופת תושבותם בישראל בשנה האמורה"; no unit | (A) days: days of residence in 2026 over 365; (B) months: calendar months of 2026 with at least one day of residence over 12 | decline, wherever the prorated ceiling binds and the readings differ | line 25. The text gives no unit. |
 | **F6** | s 2(c) caps the total at "תקרות ההכנסה המנויות בסעיף קטן (א)"; s 2(d) prorates "על אף האמור בסעיפים קטנים (א) ו־(ב)" and does not mention (c) | (A) the total cap in 2026 is the ceiling of (a)(1) prorated under (d); (B) it is 600,000 as listed in (a) | decline, for a mixed 2026 where the sum of the two kinds passes the prorated ceiling | lines 24, 25. |
@@ -138,7 +140,7 @@ The ceilings, in new shekels, from lines 19-23.
 | 2027 | 1,000,000 (line 20) | 140,000 |
 | 2028 | 1,000,000 (line 20) | 140,000 |
 | 2029 | 350,000 (line 21) | 140,000 |
-| 2030 | 150,000 (line 22) | 150,000 (F3 reading A) or 140,000 (reading B); declined by default |
+| 2030 | 150,000 (line 22) | 150,000 (line 22, which line 23 does not replace; F3) |
 | 2031 on | none | none |
 
 The 2026 ceiling of s 2(a)(1) for a person who became a resident on a day in 2026 (not asserted as amounts except for 1 July; the shares are asserted):
@@ -210,7 +212,7 @@ What the capstone (row IL-07) holds, against what this encoding takes:
 
 1. F1 (`הכנסה חייבת`): confirm the workable reading, that the exemption applies to income that is chargeable before it.
 2. F2: how a "transparent corporation" income attributed under s 62A reaches an immigrant, and whether the exception was meant to make such income qualifying.
-3. F3: whether the 150,000 of paragraph (4) was meant to stand as the ceiling for income received from a relative in 2030, above the 140,000 of the years before.
+3. F3: whether anything outside the Law's words, such as its explanatory notes, which this row does not hold, shows that the 150,000 of paragraph (4) was not meant to stand as the ceiling for income received from a relative in 2030, above the 140,000 of the years before. The encoding answers 150,000 (section 11).
 4. F4: whether an immigrant who elects the adaptation year of ITO s 14(b)(1) loses, for that year, the exemption and the proration (this is the largest practical question: it makes the election cost up to a year of exemption).
 5. F5: days or months for the 2026 proration.
 6. F6: whether s 2(d) prorates the total cap of s 2(c).
@@ -228,3 +230,41 @@ What the capstone (row IL-07) holds, against what this encoding takes:
 HG1 (a domain expert reading the modules against the source) has not been sought.
 No independent test pass has been run; an independent tester is to write answers from the Hebrew without opening this encoding, and each disagreement is to be classified against the forks above.
 Nothing from the Axiom Foundation or any RuleSpec repository was read.
+
+## 11. Version 0.2.0 (2027-01-02): fork F3 closed on the text
+
+**What changed.** The ceiling for qualifying income received from a relative in tax year 2030 is now 150,000 shekels by default.
+Version 0.1.0 refused, by name, a question that turned on it.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+**Why.** A second reader (a language model given only the text of the Law, not a lawyer) found section 2(b) clear on this point, and the independent test pass had decided the same way with high confidence (`DECIDED-ANSWERS.md`, AMB-2).
+The text was then read again in the transcription and on the page image (p. 417), and it decides the point, in four ways.
+
+- Section 2(b) replaces "פסקאות (1) עד (3)", paragraphs (1) to (3), and nothing else (line 23).
+- The words it puts there say for themselves which years they are for: "בשנות המס 2026 עד 2029", tax years 2026 to 2029 (line 23).
+- They end with a semicolon inside the quotation marks, as paragraphs (1) to (3) do, so they are written to be followed by paragraph (4).
+- Paragraph (4), "בשנת המס 2030", 150,000, is then left in a list that section 2(a) opens with "בשנות המס המפורטות בפסקאות (1) עד (4)" (lines 18 and 22), and no other subsection touches it for income received from a relative: section 2(c) caps the total at the ceilings of (a), and section 2(d) is about 2026 only.
+
+**What the other reading rests on.** That 140,000 holds in 2030 too rests only on purpose: a ceiling lower for relatives than for others in 2026 to 2029 is odd if it rises to the common ceiling in 2030.
+That is a doubt about whether the drafters meant it, not a second meaning of the words.
+It would need both "(1) עד (3)" and "2026 עד 2029" to be read as if they were not there.
+The general ceiling falls from 1,000,000 in 2028 to 350,000 in 2029 and 150,000 in 2030, close to the relatives' 140,000, so one ceiling for everybody in the last year is not absurd.
+The reading stays available by name, `the ceiling of 140,000 shekels for income received from a relative also holds in 2030`, and so does leaving the switch open.
+
+**Answers that change.** All for income received from a relative in tax year 2030, for a person within section 2(a).
+
+| qualifying income of 2030 | version 0.1.0 | version 0.2.0 |
+| --- | --- | --- |
+| 200,000 from a relative | refused (F3) | 150,000 |
+| 145,000 from a relative | refused (F3) | 145,000 |
+| 2,000 not from a relative and 145,000 from one | refused (F3) | 147,000 |
+
+Nothing else moves: 140,000 or less from a relative in 2030, every other year, and every other fork answer as before.
+
+**The refusal.** It is now reached only by a caller who leaves the switch open, so it says that the ceiling "was left open" and no longer that the text does not decide it; the function that gives it is renamed to match.
+
+**Tests.** Two assertions of `il36-tests.l4` that expected the refusal now expect 150,000, because the decision behind them changed, and 11 were added, each worked from lines 18 to 24.
+`tests-independent.l4` is unchanged and passes; its comment on D07 and D08, and the row for them in `INDEPENDENT-FINDINGS.md`, describe version 0.1.0's refusal.
+`check.sh` with main build 124: 10 files, 424 assertions satisfied, 0 failed, 0 refused, no errors or warnings (413 before).
+
+**Where else this module is used.** `subjects/il/employed-parent-monthly-net` holds a copy of it and gives it only income that is not from a relative, in 2026, so no answer there changes.
