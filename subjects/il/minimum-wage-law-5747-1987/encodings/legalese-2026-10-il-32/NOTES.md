@@ -69,7 +69,7 @@ Forks marked "assumed, not ruled" are choices of this row, to be reverted alone 
 
 | Fork | Question | Readings | Default |
 |---|---|---|---|
-| F1 | How is "the fraction of his position" (s 2(b), line 29) measured by hours? | A: hours worked over the hours of a full position customary at the workplace (s 2(a): "כנהוג במקום עבודתו"); B: hours worked over the full month that the hourly minimum wage is worked out on, the order's 182 hours or section 1's 186, which were 200 before 1 April 1997 (F14, section 3b) | decline where they differ; they agree when the full position is as many hours as that full month; the fraction is capped at 1 |
+| F1 | How is "the fraction of his position" (s 2(b), line 29) measured by hours? | A: hours worked over the hours of a full position customary at the workplace (s 2(a): "כנהוג במקום עבודתו"); B: hours worked over the full month that the hourly minimum wage is worked out on, the order's 182 hours or section 1's 186, which were 200 before 1 April 1997 (F14, section 3b) | decline where they differ; the fraction is capped at 1, so they agree when the full position is as many hours as that full month, or when the employee works at least as many hours as the longer of the two |
 | F2 | When does s 3(d) (line 42) apply? | P: only a pay with neither a basic or combined wage nor a cost-of-living supplement; L: a pay lacking either of them | decline where the two amounts differ (a basic wage plus a fixed supplement and no cost-of-living supplement differ: 5,800 against 5,000) |
 | F3 | Does a component the text neither lists nor excludes count (line 34 lists a closed set)? | it counts; it does not count | decline where counting changes the amount |
 | F4 | Is a daily wage defined for a week of other than five or six days? | the text defines only those two | no fork: the working week is a two-valued input, so the question cannot be asked |
@@ -233,12 +233,12 @@ Checked on 2 January 2027 with l4 build 124 (main, 1.7.124), sha256 `2482af1aebb
 mw-il32-answers.l4                                 0        0         0       0       0
 mw-il32-nouns.l4                                   0        0         0       0       0
 mw-il32-published-figures.l4                       0        0         0       0       0
-mw-il32-tests.l4                                   0        0       149       0       0
+mw-il32-tests.l4                                   0        0       153       0       0
 mw-s1-definitions.l4                               0        0         0       0       0
 mw-s2-the-right.l4                                 0        0         0       0       0
 mw-s3-pay-that-counts.l4                           0        0         0       0       0
 tests-independent.l4                               0        0        70       0       2
-TOTAL                                              0        0       219       0       2
+TOTAL                                              0        0       223       0       2
 ```
 
 The two refusals are the independent tester's cases 6 and 45, declared in `encoding.json`.
@@ -287,6 +287,15 @@ Every hourly answer now states the full month it is worked out on, and a full-ti
 - In `tests-independent.l4` the fixtures take the 186-hour month and the calls reading P, which the tester decided (`DECIDED-ANSWERS.md`, A4 and A3), and the tester's own alternative values on a 182nd are asserted beside them.
 
 Independent finding 8 asked whether the 186 of the deposited text is stale: the amending law of 1997 prints the same number (row `legalese-2026-11-il-48`, NOTES.md section 5), and the 182 comes from the order.
+
+## 6d. Version 0.3.1 (the part-time default)
+
+The default of fork F1 compared the hours of a full position with the hours of the full month, and so declined where both fractions are capped at 1 and the readings agree.
+It now compares the two fractions.
+An employee who works 186 hours of a 186-hour position, on the 182-hour month, is now answered: 6,443.85 from 1 April 2026.
+Versions 0.1.0 to 0.2.0 had the same fault on the 186-hour month: 200 hours of a 190-hour position was declined.
+No question that was answered before has another answer.
+Decided by Claude 2027-01-02, pending Meng's review.
 
 ## 7. Open questions and what needs a source
 
