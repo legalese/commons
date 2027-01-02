@@ -10,7 +10,7 @@ The status is draft.
 Claude agents wrote it from the six texts below, and have mended it since.
 The nouns shared with other labour-law encodings are a byte-for-byte copy (`il-work-nouns.l4`); what they lack is in `sv-nouns.l4`.
 Quote lines of the first session were copied from the text files by a script and were not typed.
-Every choice of reading is listed in the fork register below and was decided by Claude 2027-01-02, pending Meng's review.
+The choices of reading that the writers noticed are in the fork register, in the row on notice regulation 1, and under "Choices assumed, not ruled"; each was decided by Claude 2027-01-02, pending Meng's review.
 The first session read and copied no other encoding of this subject.
 
 ## Edition encoded
@@ -28,7 +28,7 @@ A quote line cites `pNNNNNN:L`, where `NNNNNN` is the page number of the text an
 | p1740053 | General approval of employers' payments to a pension fund and an insurance fund in place of severance pay, 1998 | `c6e1c197a72821d7133628ec5233ab7c11081469ec4cb120667c80bd91bac130` |
 | p1740059 | Notice cancelling approvals and keeping approvals in force, 2002 | `49bd8c61ad63878e4385f09da79954faae5815e31bb67b96ee23a01fea10afb2` |
 
-Each text file ends with the page's footnotes, and one footnote is quoted: the temporary provision on section 11(c)(5).
+Two of the text files end with the page's footnotes (the Law and the notices regulations), and one footnote is quoted: the temporary provision on section 11(c)(5).
 Section 12 was corrected in 1964, and the consolidation still prints the old words (below).
 The list of amendments in the consolidation was compared with the laws published in Sefer HaChukim as held by github.com/lexifina/israel-law at commit d5e82f6532ca (newest 2 August 2026), and none that amends this law was missing; the amended words were not compared, and later amendments were not looked for.
 
@@ -39,7 +39,7 @@ Nothing in them is supplied from memory: where an answer turns on one, it is an 
 
 The consolidation still prints "בעובד במשכורת" and "בעובד בשכר".
 Sefer HaChukim 412, 2 January 1964, p. 37, corrects them to "כעובד במשכורת" and "כעובד בשכר": each year of work is paid as for a salaried worker or as for a wage worker.
-The encoding follows the corrected words, so it asks what most of the pay was based on in the work before 1 August 1983.
+The encoding follows the corrected words, so it asks what most of the pay was based on in the work before 1 August 1983. A change of basis within that time is an input too.
 What the worker was later changes nothing, because from that day both rates are a month's pay.
 
 One example, with work from 1 August 1973 to 31 July 1986, pay of 6,000 a month and 2,800 for two weeks.
@@ -54,11 +54,11 @@ The two readings are tests in `sv-tests-sum.l4`, each named for its reading.
 
 ## Checks
 
-979 tests pass on builds 124 and 128 of the main release: 426 on the rules, 358 in the worker's seat, and 195 in the employer's.
+993 tests pass on builds 124 and 128 of the main release: 426 on the rules, 365 in the worker's seat, and 202 in the employer's.
 163 of those in the worker's seat are the cases of a tester who read only the law texts.
 The expected values were worked out by models.
 The tests compare verdicts, figures and the number of readings, and in places the words of an answer; they do not read the words of a question.
-A test looks at one part of an answer, so every answer that the tests ask for was also worked out whole, on build 124: 480 answers, of which 92 are refusals that the tests expect, and none of the others is a refusal or an error.
+A test looks at one part of an answer, so every answer that the tests ask for was also worked out whole, on build 124: 494 answers, of which 96 are refusals that the tests expect, and none of the others is a refusal or an error.
 `check.sh --texts` passes on build 124: every file runs with no error and no warning, and none of the 186 quoted lines is left uncompared with the texts.
 
 No program has checked that the steps shown in an answer make its sum.
@@ -89,8 +89,8 @@ The second is the employer's payroll clerk, asking the same thirteen questions i
 | 3 | How much severance pay am I still owed? | the sum, with its steps, or a figure for each reading; takes the day another employer took over and the monthly pay on that day |
 | 4 | What share of my severance pay do the fund payments replace? | a number from 0 to 1, for the pay and the time the payments cover |
 | 5 | Does resigning for health count as a dismissal? | yes or no |
-| 6 | Does resigning to care for a child count as a dismissal, notices included? | yes or no; "nothing yet" where a father has not given the notices |
-| 7 | From which day may I have severance pay as a father who resigned? | a date, or none |
+| 6 | Does resigning to care for a child count as a dismissal, notices included? | yes or no; "nothing yet" where a father has given no day of notice |
+| 7 | From which day may I have severance pay as a father who resigned? | a date, 15 days after the notices, where the resignation counts; none where it does not, for a mother, or where the notice was late or not signed as it must be; refused, in the words of question 6, where two readings of the words differ; refused, with "nothing yet", where a father's resignation would count and no notice was given |
 | 8 | Does resigning after moving home count as a dismissal? | yes or no |
 | 9 | Does my other reason for resigning count as a dismissal? | yes or no |
 | 10 | Am I among those who get the severance pay of a worker who died? | yes or no |
@@ -104,12 +104,12 @@ Each carries the `@export` line it would take as a comment (`-- publish as:`).
 The main questions take what happened, as a letter or the event shows it, and for a resignation the reason in plain words.
 For a reason with conditions the person first asks the question about that reason and gives its answer; without it the main question refuses and says what is missing.
 Many facts are a plain yes or no, with no way to answer that the person does not know.
-A collective agreement, and whether the special situation on the home front has ended, can be answered as not known.
+These can be answered as not known: whether a collective agreement settles how the pay is computed, whether the special situation on the home front has ended, and four facts about the agreement and the insurance plan behind fund payments.
 
 Question 3 starts from the same rule as the question whether anything is owed.
 It says when pay was raised to the minimum wage, and when the regulations give no method for pay by the hour, day or week.
 Where the pay differs between stretches of the work, it lists the parts and leaves the single monthly pay empty.
-A sum that a contract, agreement or custom gives, which the Law does not take away, is the answer where nothing is owed under the Law, and is named as coming from there.
+A sum that a contract or agreement gives is the answer where nothing is owed under the Law, and is named as coming from there. A sum that a custom gives counts only where the Law gives the right (section 31(a)); elsewhere the answer is 0.
 
 ### Where another employer took over at the same workplace
 
@@ -125,12 +125,15 @@ No figure for the earlier part is given, and the answer says why, where that pay
   Others are not caught: a break entered as ending a day or more before the job ended passes the leave check.
 - A sum that an agreement or a written approval fixes in place of the Law, with where to look.
 - A yes or no, or a single name or figure, where two readings of the words differ; question 3 then shows the readings.
-- "Nothing yet", where six months of service or of living in the new home have not passed, or a father's notices have not been given.
+- "Nothing yet", where six months of service or of living in the new home have not passed and the person says that it still goes on, or where a father gives no day of notice. If the first is left empty, or the notice came too late, the answer is no.
 - Split payments to a pension fund and an insurance fund (F30).
+- A single sum still owed, where the person signed a paper that says expressly that it is about severance pay: the answer gives what the Law gives before the paper and says to show it to a lawyer or the workers' committee. Where the words have two readings, each figure is given with that caution.
 
 ## Coverage
 
 A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-scope` or `deferred`.
+
+Twelve rows marked encoded are rules with tests that no question uses: sections 5(c), 18, 20, 25, 26(a)(1), 26(a)(2), 26(b), 27 (priority) and 31(b), regulation 3 of 1964, the exceptions to the waiver in paragraph (2) of the approval, and paragraph (2) of the notice of 2002. For section 20, question 3 only adds a line to the answer.
 
 ### Severance Pay Law (p282888)
 
@@ -162,7 +165,7 @@ A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-sc
 | 7(d)-(e) | powers to make regulations on notices and on self-employment | notices encoded (p473010); the self-employment regulations are not held, so it is an input |
 | 7A | stay of at least 60 days at an approved shelter just before | encoded; approval is an input |
 | 8(1)-(3) | move for marriage; to an agricultural or development locality; other prescribed reasons | encoded with regulation 12 |
-| 9(a) | end of a fixed term is a dismissal unless an offer to renew; a refused offer is a resignation | encoded |
+| 9(a) | end of a fixed term is a dismissal unless an offer to renew; a refused offer is a resignation | encoded; whether the worker refused is not asked: after an offer in time the answer is no, and on worse terms both readings are given (F35) |
 | 9(b) | offer at least three months before the end | encoded |
 | 9A(a) | definitions by the Manpower Contractors Law | out-of-scope: not held; that the parties are such is an input |
 | 9A(b) | contractor replaced and the worker moves to the new one: the old one pays, even if it offered other work | encoded; the offer is not an input and changes nothing |
@@ -279,7 +282,7 @@ The Law states severance pay as a right to a sum, its due date is in a law not h
 
 1. The rates regulations raise a wage worker's rate only for work from 1 August 1983, so one period of work can be paid at two rates.
 2. The breaks that do not count in the sum (regulation 10) are a different list from the breaks that leave the work continuous (section 2).
-3. The general approval's percentages are written with thirds, so a figure written as 14.33 falls short of 14 and a third.
+3. The general approval's percentages are written with thirds, so a figure written as 14.33 falls short of 14 and a third in the rules; the questions take 14.33 from a payslip as 14 and a third.
 
 ## Fork register
 
@@ -289,7 +292,7 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | --- | --- | --- | --- |
 | F1 | Section 14 names the collective agreement; does an extension order count? | yes | only the agreement |
 | F2 | Two routes under section 14 apply at once | the larger share | add them, or the later one |
-| F3 | Are the approval's thirds exact? | yes; a seat input lets a person say that 14.33, 13.33 and 2.33 stand for the thirds | two-decimal figures suffice |
+| F3 | Are the approval's thirds exact? | yes in the rules; the questions read a payslip percent that ends in .33 as a figure and a third, without asking | two-decimal figures suffice |
 | F4 | The three months for the written agreement run from | the later of the first payment and publication | the first payment |
 | F5 | Replacement is measured by | share of the pay and time of each stretch | the money in the fund |
 | F6 | The minimum wage of section 13B | the adult monthly figure in force on the last day, times the share of a position | a youth figure, or the figure of each period |
@@ -319,7 +322,7 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F30 | An employer who paid into a pension fund and an insurance fund at once: on which pay is each fund's rate tested? The approval speaks of "השכר שממנו שולמו התשלומים האמורים" | none taken: the rule refuses | (a) each fund's rate is tested on the part of the pay that went to that fund; (b) each fund's rate is tested on the whole pay |
 | F31 | Pay by the hour, day or week: how is a month's pay reached? Regulations 282664 give no method (regulation 9 covers output, piece and turnover pay only) | the amounts entered as paid for the last month, with a statement in the answer that no factor was applied | a factor of days or hours a month, or an average over a longer time; none is applied |
 | F32 | The minimum-wage floor for a part of a position, for pay by the hour: a full month is 182 or 186 hours | not decided here: the answer takes the part of a position as entered and says when the floor depends on that number | 182 hours; 186 hours |
-| F33 | When does the question "how much am I still owed" answer 0? | 0 is answered only where nothing is due from anybody; the kinds of ground are listed below | 0 wherever the employer who is asked owes nothing under the Law |
+| F33 | When does the question "how much am I still owed" answer 0? | 0 is answered only where no severance pay is due from anybody under the Law; the kinds of ground are listed below | 0 wherever the employer who is asked owes nothing under the Law |
 | F34 | Do the cuts of sections 16 and 17 reach an end that is treated as a dismissal, such as a death or a resignation for health? | both: where they part, no single answer is given and each is named: yes, the Law treats it as a dismissal (כאילו פיטר אותו, כאילו פוטר) | or no: they speak of a worker who was dismissed (אם פוטר בנסיבות, פיטוריו של עובד) |
 | F35 | Is an offer on worse terms an offer "to renew the contract" (לחדש את החוזה, section 9)? | both: where they part, no single answer is given and each is named: yes, and refusing it counts as resigning | or no, and the end of the term counts as a dismissal |
 | F36 | "Resigned within nine months" (התפטרה): which day, where a letter was given before it took effect? | both: where they part, no single answer is given and each is named: the day of the letter | or the day the resignation took effect |
@@ -327,7 +330,7 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F38 | A year of work is done, but less than a year counts for the sum (section 12(a): חלק של שנה שלאחר שנת עבודה) | none taken: the three figures of F29 are given | a whole year, the share counted, or nothing |
 | F39 | A stretch of the work ended and was paid for in full, and the work went on at the same workplace | both: where they part, no single answer is given and each is named: one stretch (אצל מעסיק אחד או במקום עבודה אחד), and what was paid is taken off | or a new count begins after the paid stretch, for the right and for the sum |
 | F40 | "Six months" in the new home (regulation 12), where they were not all in a row; regulation 12(d) says in a row (רצופים) and is read so | both: where they part, no single answer is given and each is named: months in a row | or months lived there in all |
-| F41 | The family does not know whether the declaration of a special situation has ended (a fact, not a reading) | where the answer turns on it, it is asked for | none |
+| F41 | The family does not know whether the declaration of a special situation has ended (a fact, not a reading) | where the person says that they do not know and the answer turns on it, it is asked for; where nothing is said, the situation is taken as still in force, without a word in the answer | none |
 | F42 | A seasonal worker who worked a year without a break and not two seasons (section 1(a)) | both: where they part, no single answer is given and each is named: two seasons are needed (ובעובד עונתי שתי עונות בשתי שנים רצופות) | or a year of continuous work is enough for anyone (מי שעבד שנה אחת ברציפות) |
 
 ## When the answer is 0
@@ -338,15 +341,15 @@ What question 3 answers, ground by ground (F33).
 | --- | --- | --- |
 | The way the work ended is not one that the Law treats as a dismissal (sections 6 to 11E) | nothing due under the Law | 0, with why |
 | Less than a year, or two seasons, and section 3 does not apply (section 1(a)) | nothing due under the Law | 0, with why |
-| The notices that section 7(b) asks for were not given | nothing due under the Law | 0, with why |
+| The notices that section 7(b) asks for were not given | nothing due under the Law | question 3 does not ask about notices: it refuses until the answer of question 6 is given, and with "it does not count" it answers 0 without naming the notices |
 | A labour court fixed that the dismissal gets nothing (section 17) | nothing due under the Law | 0, with why |
 | Nobody listed in section 5 can take a dead worker's severance pay | nothing due under the Law | 0, with why |
 | A collective agreement or service rules leave no share (sections 16 and 30(b)(4)) | an agreement decides | refused, with where to look |
 | A written agreement that the minister approved puts severance pay inside the pay (section 28) | an agreement decides | refused, with where to look |
 | A priority right to come back (section 19) | an agreement decides | refused, with where to look |
-| A collective agreement sets how severance pay is paid (section 20) | an agreement decides | refused, with where to look |
+| A collective agreement sets how severance pay is paid (section 20) | the way of paying, not the sum | the sum, with a line that says to ask what has been deposited |
 | A collective agreement settles how the pay is computed and its figure is not given (regulation 2 of 282664) | an agreement decides | refused, with where to look |
-| Payments into a fund take the place of some or all of the sum (section 14) | a fund pays in the employer's place | what the employer still owes, which may be 0, with the part the fund takes the place of and "ask the fund" |
+| Payments into a fund take the place of some or all of the sum (section 14) | a fund pays in the employer's place | what the employer still owes, with the part the fund takes the place of; where that is all of it, no figure, and "ask the fund" |
 | A pension from the employer takes the place of severance pay (section 15) | a pension comes instead | 0 as severance pay, and whom to ask for the pension |
 | A move between workplaces of one employer, whose employers then changed, with no written promise (section 1(b)) | another employer owes it | the sum, naming the previous employer |
 | Another employer took over at the same workplace (F25) | read two ways | each reading, the second with the earlier employer's part as a figure where it can be worked out |
@@ -355,10 +358,10 @@ What question 3 answers, ground by ground (F33).
 | The worker died (section 5) | somebody else receives it | the sum, naming the survivors, the labour court or the heirs |
 
 A share below one and above zero, fixed under section 16 or 17, is applied to the Law's sum as the person gives it.
-Where the facts give both a ground under the Law and an agreement's ground, the answer is 0 with both.
-Where a contract, agreement or custom gives a sum and nothing is owed under the Law, that sum is the answer.
+Where the facts give both a ground under the Law and an agreement's ground, the answer is 0 with both. The exception is a court's 0 beside an agreement's 0: the agreement is taken to govern, and the answer is refused with where to look.
+A sum that a contract or agreement gives is the answer where nothing is owed under the Law, and is named as coming from there. A sum that a custom gives counts only where the Law gives the right (section 31(a)); elsewhere the answer is 0.
 A 0 is an answer under the Law alone on the facts told.
-Section 31(a) keeps what a law, collective agreement or contract gives, and what a custom gives for section 12; the answer does not test which of these a told sum comes from.
+Section 31(a) keeps what a law, collective agreement or contract gives, and what a custom gives for section 12; the answer tells a custom from the other two, by a separate input, and does not tell a contract from an agreement.
 
 ## Choices assumed, not ruled
 
@@ -370,14 +373,15 @@ Beside the fork register, each decided by Claude 2027-01-02, pending Meng's revi
 - In the reading where each employer answers for its own time, the earlier employer's part has no share cut, no larger sum of a contract and nothing already paid taken off.
 - In that reading nothing already paid is taken off the later employer's part either, and the answer says so.
 - In that reading, where the time with the earlier employer was under a year, the answer says to claim it all the same, and that the employer may answer that a dismissal on that day would have given nothing.
+- A season belongs to the calendar year of its first day.
+- A medical certificate attached on or after the day of resigning: the rule refuses.
 
 ## Open points
 
 - The agreements that sections 16, 19, 20 and 31(a) point to change answers and are not held.
-- Sections 16 and 17 speak of a dismissal; the share a person gives is applied however the work ended, and the input asks about "a dismissal like this" (F34 gives both readings where they part).
+- Sections 16 and 17 speak of a dismissal. After a dismissal the share a person gives is applied; after any other end that counts as one, both readings are given (F34). The input asks about "a dismissal like this".
 - Section 20 of the Wage Protection Law (the due date and the addition for delay) needs its own encoding joined to this one.
-- The published minimum-wage figures held run from 1 April 2025 to 31 March 2027; outside them a figure can be needed from the person.
-- A change between salaried and wage worker within the time before 1 August 1983 is not asked: one basis is taken for all of it.
+- The minimum-wage figures held are the published ones from 1 April 2025 to 31 March 2027 and the one the Minimum Wage Law fixes for 1 April to 30 September 1987; outside them a figure can be needed from the person.
 - Split fund payments need a ruling (F30), and so does the sum where less than a year was worked and only section 3 gives the right (F29).
 - The Law gives no number of days for "shortly before" the end of the first year, and the person must judge it.
 
@@ -392,11 +396,19 @@ No reader has read the words added by the latest mends.
 Hebrew words quoted in refusals and readings since the first session have not been compared with the texts.
 The rules, the cases and the readers are all of one model family, so they can share a misreading of the law.
 
+## Before a question is published
+
+- Twelve rules have tests and no question that uses them (see "Coverage").
+- Questions 8 and 9 answer a plain no when it is left empty whether the living there or the service still goes on.
+- Question 11 takes a special situation as still in force, without saying so, when nothing is told.
+- Question 1 does not ask whether an offer to renew was refused.
+- Question 3 does not ask about a father's notices.
+
 ## Before relying on it
 
-A wrong yes or no, or a wrong number, can give a full figure with no warning.
-In the reader's cases, 1 typed as the part of a position gave 7,520.77 where the story gives 7,002.74, and 1 typed as the part of the pay that payments were made on would give 16,800 where the story gives 25,440.
-A person who answers yes to being an heir, and is not one, is told yes.
+A wrong yes or no, or a wrong number, can give a full figure that nothing marks as wrong.
+In the reader's cases, 1 typed as the part of the pay that payments were made on gives 16,800 where the story gives 25,440, with no warning. 1 typed as the part of a position gives 7,520.77 where the story gives 7,002.74; the answer says only that the pay was raised to the minimum wage.
+For a death in the determining period with no spouse or dependent child, a person who answers yes to being an heir, and is not one, is told yes.
 
 1. Somebody who did not make the latest mends puts invented people to each question before any is published, and puts the cases of `READER-CASES.md` again after any change of words.
 2. Somebody who knows the law reads the fork register, above all the rows where one reading is taken, and F25, F29, F30 and F38.

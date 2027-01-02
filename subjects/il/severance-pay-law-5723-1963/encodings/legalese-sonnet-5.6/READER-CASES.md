@@ -60,7 +60,7 @@ The Law itself gives a wage worker two weeks for each year, but the 1983 regulat
   Came out: reason counts; 7,002.74; 1.167 years at 6,000; the employer.
   The right answer to this entry: 7,000.
   Right in full: **yes**
-- Also tried: part of a position entered as 1. It came out 7,520.77, with no warning; the words of the input say what to divide and by what.
+- Also tried: part of a position entered as 1. It came out 7,520.77; the answer says that the pay was raised to the minimum wage, and not that the part of a position may be wrong; the words of the input say what to divide and by what.
 
 ---
 
