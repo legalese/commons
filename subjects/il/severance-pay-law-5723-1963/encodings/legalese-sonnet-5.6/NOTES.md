@@ -57,13 +57,13 @@ The two readings are tests in `sv-tests-sum.l4`, each named for its reading.
 Run on 2027-01-02 with `.claude/skills/encoding-a-subject/check.sh` on build 124 (`1.7.124 (main, 78e7e3b)`), the pinned main release.
 
 - Every module: 0 errors, 0 warnings.
-- Assertions: 664 satisfied, 0 failed, 0 refused.
+- Assertions: 720 satisfied, 0 failed, 0 refused.
 - Duty rules: 0.
 - In this folder as it stands, `check.sh` reports PASSED: 182 quote lines, 169 of them NOT COMPARED because the six texts are linked and not here.
 - With the six converted texts given by `--texts`, it reports PASSED: 182 quote lines, none left uncompared.
 - A control on a throwaway copy, with three letters added to one quote line, reports that quotation as held by no text.
 
-The same `.l4` files also run on build 128 with 664 satisfied and no errors or warnings; `check.sh` fails that run on one item only, that the repository checks with build 124.
+The same `.l4` files also run on build 128 with 720 satisfied and no errors or warnings; `check.sh` fails that run on one item only, that the repository checks with build 124.
 
 Each of the six texts has a record in `registers/source-bundle/`. The converter they name, `hewiki_openlaw.py` version 1, is not yet a file under `docs/source-record/converters/` here: it is being added separately.
 
@@ -88,9 +88,13 @@ The first seat is a worker whose work ended, and the family of a worker who died
 The second is the employer's payroll clerk with the same questions (`sv-seat-employer.l4`).
 Each has thirteen questions: a plain yes or no on entitlement; whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; whether the money of a worker who died is paid to the family or deposited at the labour court; when it is due; and whether a settlement or receipt takes effect.
 The questions about the due date answer with a sentence saying that the date is not here.
-The question about how much starts from the same rule as the question about whether it is owed: where nothing is owed, it gives 0 under the Law and lists why.
+The question about how much starts from the same rule as the question about whether it is owed.
+It gives 0 only where the Law itself leaves nothing due from anybody (F33), and then lists why, points to a fund where the facts tell of payments into one, and says what the 0 leaves open.
+Where an agreement or order takes the place of the Law's sum it refuses and says where to look.
+Where a pension from the employer takes the place of severance pay it says so and whom to ask.
+Where a sum is owed it names who pays it and, after a death, to whom, and says apart what payments into a fund take the place of.
 It also says when pay was raised to the minimum wage (with the figure used and the day it was taken for), when the regulations give no method for pay by the hour, day or week, and, where the words leave the sum open (F29), the figure under each reading.
-A sum that a contract, agreement or custom gives, which the Law does not take away, is reported beside a 0, not in place of it.
+A sum that a contract, agreement or custom gives, which the Law does not take away, is the answer where nothing is owed under the Law, and is named as coming from there.
 
 No question carries `@export`.
 The encoding guide, section 3, rule 1, asks for a fresh reader to find nothing in a question before it is published, and no such reader has read these.
@@ -294,12 +298,41 @@ Each was decided by Claude 2027-01-02, pending Meng's review.
 | F30 | An employer who paid into a pension fund and an insurance fund at once: on which pay is each fund's rate tested? The approval speaks of "השכר שממנו שולמו התשלומים האמורים" | none taken: the rule refuses | (a) each fund's rate is tested on the part of the pay that went to that fund; (b) each fund's rate is tested on the whole pay |
 | F31 | Pay by the hour, day or week: how is a month's pay reached? Regulations 282664 give no method (regulation 9 covers output, piece and turnover pay only) | the amounts entered as paid for the last month, with a statement in the answer that no factor was applied | a factor of days or hours a month, or an average over a longer time; none is applied |
 | F32 | The minimum-wage floor for a part of a position, for pay by the hour: a full month is 182 or 186 hours | not decided here: the answer takes the part of a position as entered and says when the floor depends on that number | 182 hours; 186 hours |
+| F33 | When does the question "how much am I still owed" answer 0? | 0 is answered only where nothing is due from anybody; the kinds of ground are listed below | 0 wherever the employer who is asked owes nothing under the Law |
+
+### F33: what the answer is, ground by ground
+
+| ground, and where the text is | kind | the answer on how much |
+| --- | --- | --- |
+| The way the work ended is not one that the Law treats as a dismissal (sections 6 to 11E) | nothing due under the Law | 0, with why |
+| Less than a year, or two seasons, and section 3 does not apply (section 1(a)) | nothing due under the Law | 0, with why |
+| The notices that section 7(b) asks for were not given | nothing due under the Law | 0, with why |
+| A labour court fixed that the dismissal gets nothing (section 17) | nothing due under the Law | 0, with why |
+| Nobody listed in section 5 can take a dead worker's severance pay | nothing due under the Law | 0, with why |
+| A collective agreement or service rules leave no share (sections 16 and 30(b)(4)) | an agreement decides | refused, with where to look |
+| A written agreement that the minister approved puts severance pay inside the pay (section 28) | an agreement decides | refused, with where to look |
+| A priority right to come back (section 19) | an agreement decides | refused, with where to look |
+| A collective agreement sets how severance pay is paid (section 20) | an agreement decides | refused, with where to look |
+| A collective agreement settles how the pay is computed and its figure is not given (regulation 2 of 282664) | an agreement decides | refused, with where to look |
+| Payments into a fund take the place of some or all of the sum (section 14) | a fund pays in the employer's place | what the employer still owes, which may be 0, with the part the fund takes the place of and "ask the fund" |
+| A pension from the employer takes the place of severance pay (section 15) | a pension comes instead | 0 as severance pay, and whom to ask for the pension |
+| A change of employers with no written promise (section 1(b)) | another employer owes it | the sum, naming the previous employer |
+| The contractor's engagement ended (section 9A) | another employer owes it | the sum, naming that contractor |
+| A change of employers where the new employer promised in writing (section 1(b)) | another employer owes it | refused, naming the new employer: nothing is paid at the change |
+| The worker died (section 5) | somebody else receives it | the sum, naming the survivors, the labour court or the heirs |
+
+A share below one and above zero, fixed under section 16 or 17, is applied to the Law's sum as the person gives it.
+Where the facts give both a ground under the Law and an agreement's ground, the answer is 0 with both.
+Where a contract, agreement or custom gives a sum and nothing is owed under the Law, that sum is the answer.
+A 0 is an answer under the Law alone on the facts told.
+Section 31(a) keeps what a law, collective agreement or contract gives, and what a custom gives for section 12; the answer does not test which of these a told sum comes from.
 
 ## Open questions and what is needed before relying on it
 
 - An independent reader has not read the encoding or its questions, and no separate test pass has been made.
 - The minimum-wage figures cover only 1 April 2025 to 31 March 2027; earlier and later dates need the figure given.
 - The agreements that sections 16, 19, 20 and 31(a) point to change answers and are not held.
+- Sections 16 and 17 speak of a dismissal; the share a person gives is applied however the work ended, and the input asks about "a dismissal like this".
 - Section 20 of the Wage Protection Law (the due date and the addition for delay) needs its own encoding joined to this one.
 - A change between salaried and wage worker within the time before 1 August 1983 is not asked: one basis is taken for all of it.
 - Split fund payments (a pension fund and an insurance fund together) need a ruling (F30).
