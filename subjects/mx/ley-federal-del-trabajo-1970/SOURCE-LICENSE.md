@@ -12,7 +12,9 @@ Read on 30 December 2026 in the editions reformed to 27 January 2012 (https://sc
 A current edition has not been read, and the copies are not from the official publisher.
 
 The copies of the statutes consulted here are mirrors that have not been compared with the Diario Oficial, so their conformity to the official text is not established.
-No statute text has been deposited.
+No statute text has been deposited: the sources are linked, as ENCODING-GUIDE.md section 8 asks of a new encoding.
+One record for each is in the subject's `registers/source-bundle/`, with the address, the day read, and the sha256 of the download and of the text made from it.
+The five copies are three mirrors, a university reproduction and INEGI's copy of a gazette page, and none has been compared with the Diario Oficial.
 
 Consulted copies (mirrors), all on 2026-12-30:
 
