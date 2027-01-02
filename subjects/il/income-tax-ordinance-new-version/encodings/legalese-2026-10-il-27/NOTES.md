@@ -145,6 +145,7 @@ IL-08's forks F6 (insured income first), F35 (the order of the s 47 deduction an
 ## 5. Assumptions (assumed, not ruled)
 
 - A1. A tax year before 2024 is refused, as in rows IL-01 to IL-08: the text of these sections before the amendments the consolidation shows is not verified. The last amendment each section shows is in `ito-il27-tax-years.l4`.
+- A1a. From version 0.1.4 the export that applies rule 3 to s 35 answers from tax year 2012 (section 17); every other section is as A1 says.
 - A2. A tax year after 2026 is answered on the text as it stood on 2026-10-06, a projection.
 - A3. "In the years 2026 and 2027" (s 39B) are the tax years, since the section speaks "לשנת המס".
 - A4. "For each five additional days" (s 39B) is each complete block of five days.
@@ -349,3 +350,16 @@ The tester's other findings, as they stand:
 - Ambiguities: E12 (s 39B reading T, 29 days: the encoding's refusal is the better answer); F23 (s 40B born 15 June 2010 at the default declines, F4); G07 (s 41 registered spouse: a refusal where the tester expected 0, same substance); J11 above.
 - Scope, not encoded by this row: s 39 (the helping spouse) and s 40(b) (single-parent child points) have no module here (rows IL-08 and the capstone take them); s 35(b), the returning-resident definition and the "first time only" rule of s 35(c); s 41(2)'s s 66 points (an input); the couple/single ceilings and relatives of ss 44 and 45 (inputs); s 46's recognition of institutions and the company rate (inputs); s 47A(c), (d); the Retirement Age Law's compulsory and early ages (ss 4, 5, 7, 8, 10, 12, Part C); tax years before 2024 (A17, A18, F47, F48, refused by A1).
 - Thinly covered by the independent pass: ss 40A (4 cases, none for a woman), 40E, 45, 46A/46B, rules 2 and 3; not at all: ss 39 and 40(b).
+
+## 17. Version 0.1.4 (2027-01-02): section 35 from tax year 2012
+
+Decided by Claude 2027-01-02, pending Meng's review.
+The export `the credit points under section 35 with rule 3 for` now answers tax years from 2012, where it refused every year before 2024.
+Amendment 262 s 2 says whom each text of s 35(a)(1) governs, so tax years 2022 and later are read from the amending Law itself.
+For 2012 to 2021 the ground is the consolidation's list of amending Laws on s 35 (line 1572): the last one before Amendment 262 is תשע״א־4, of the Hebrew year 5771, which ended in September 2011.
+Its commencement has not been read, and a temporary provision that the consolidation does not show would not be seen.
+A tax year before 2012 is still refused: "row IL-27 does not hold the text of section 35 for a tax year before 2012".
+Every other section of this row still refuses a tax year before 2024, section 40D included: its text for studies that ended in 2018 to 2022 is known here only from the consolidation's editorial note, and the amending Law and its commencement have not been read.
+The independent tester's A17 and A18 now pass, and the declared refusals in `tests-independent.l4` drop by two.
+`ito-s35-new-immigrant.l4` here is a copy of row IL-08's module from before that row's version 0.5.2.
+It is not edited here, so its own export `the credit points under section 35 for` still refuses a tax year before 2024 when reached through this row.
