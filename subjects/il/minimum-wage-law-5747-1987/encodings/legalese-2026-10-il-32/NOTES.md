@@ -27,7 +27,7 @@ Source lines are in the deposited file.
 | s 1 (lines 11-22) | definitions of bodies of law, the Minister | out-of-scope | cross-references to other Laws, with no operative content for the minimum |
 | s 1 "היום הקובע", "המדד" (21-22) | repealed definitions | inert | the text says "(נמחקה)" |
 | s 1 "שכר מינימום" (23) | monthly minimum wage | encoded | `mw-s1-definitions.l4`; the average wage is an input; the increases under s 4 arrive through the published figure |
-| s 1 "שכר מינימום יומי" (24) | daily | encoded by day: a 25th for every week before 1 April 1997 | `mw-s1-definitions.l4`, section 3b |
+| s 1 "שכר מינימום יומי" (24) | daily | encoded by day: a 25th for every week before 1 April 1997; without the floor that regulations of 1998 add, which the answer says in words | `mw-s1-definitions.l4`, `mw-il32-answers.l4`, sections 3b and 3d |
 | s 1 "שכר מינימום לשעה" (25) | hourly | encoded by day: a 200th before 1 April 1997, a 191st to 30 June 1997, a 186th from 1 July 1997; and beside it the 182 hours of clause 2.8 of the extension order of 2018 | `mw-s1-definitions.l4`, section 3b, fork F14 |
 | s 2(a) (28) | the right, full position, age 18 | encoded | `mw-s2-the-right.l4`, forks F13, F14 |
 | s 2(b) (29) | part-time proportion | encoded (monthly basis; others refused) | `mw-s2-the-right.l4`, forks F1, F10, F14 |
@@ -54,7 +54,7 @@ Source lines are in the deposited file.
 | s 15-15D (120-144) | managers' liability, limitation, inspectors, obstruction, public authorities | out-of-scope | enforcement |
 | s 16 (146-148) | working youth | refused by name | regulations not held |
 | s 17 (150-153) | sheltered workshops, people with limitations | refused by name | regulations not held |
-| s 18(a)-(c) (155-162) | regulations | refused by name where they would change an amount | s 18(b)(1), (2) pay not by month, day or hour: not held; s 18(c) supplementary daily and hourly rules: not held |
+| s 18(a)-(c) (155-162) | regulations | refused by name where they would change an amount | s 18(b)(1), (2) pay not by month, day or hour: not held; s 18(c) supplementary rules: the regulations of 5759-1998 on the daily minimum wage are deposited and not computed, which the daily answer says (section 3d) |
 | s 18A (164) | jurisdiction | out-of-scope | labour court |
 | s 19 (167) | merged text | inert | editorial |
 | s 20 (170) | commencement 1 April 1987 | encoded for the daily and hourly fractions, which are refused for an earlier day; a month's minimum for an earlier day is refused as having no source | `mw-s1-definitions.l4` |
@@ -218,12 +218,41 @@ Clause 2.1 points the same way: it sets the week at 42 hours "ללא הפחתה 
 Meng's ruling of 2026-10-08 (SHRUG) is to decline where the text leaves two readings; here the regulations of 2023 choose between them, for the workers they cover, and the encoding follows them for everybody.
 Meng may prefer the default that declines.
 
+## 3d. The floor of the daily minimum wage, which the answer leaves out
+
+The Minister used section 18(c) to add a rule for the daily minimum wage.
+The Minimum Wage (Supplementary Provisions on Calculating a Daily Minimum Wage) Regulations, 5759-1998 (the English title is a working translation) say in regulation 1: "על אף האמור בסעיף 1 לחוק לא יפחת שכר המינימום היומי מהשכר שהיה משתלם לאותו עובד אילו חושב על בסיס שכר המינימום לשעה כאמור בסעיף 1 לחוק", despite section 1 of the Law, the daily minimum wage is not less than the pay that the same employee would have been paid, had it been worked out on the hourly minimum wage as stated in section 1.
+They are on p. 180 of Kovetz HaTakanot 5942, 17 December 1998, whose page image is deposited (`../../registers/source-bundle/official/kt5942-5759-p180.png`), and took effect on the first of the month after publication, 1 January 1999 (regulation 2).
+
+**How the encoding answers.** The sum for a day is section 1's fraction alone, and the answer now says in words that it leaves the floor out and how to check it.
+Version 0.1.1 gave the sum and said nothing.
+`the full-time minimum wage in the unit of pay for` therefore gives a record, `A minimum wage in the unit of pay`: the `amount`, and `what the amount leaves out or takes for granted`, which is NOTHING where there is nothing to say.
+The functions under it that take a month's figure still give a number; the daily one says the same in its description.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+**Worked example.** An employee aged 30 is paid by the day in a six-day week, on 1 April 2026, when the month's minimum is 6,443.85 shekels, and works eight hours that day:
+
+| | shekels |
+| --- | --- |
+| the sum the encoding gives, a 25th | 257.75 |
+| eight hours on the hourly minimum, 182 hours to a month | 283.25 |
+| eight hours on the hourly minimum, 186 hours to a month | 277.15 |
+
+So the employee is owed at least 277.15 for that day and the sum is too low.
+It is right for a day of at most 7.28 hours in a six-day week, or 8.4 hours in a five-day week, on the 182-hour month (7.44 and 8.58 hours on 186).
+
+**What adding the floor would cost.** The source is already here; what is missing is an input and a choice.
+The question would ask how many hours the employee worked that day, and would decline, or go on saying the words, where the caller does not know.
+The regulation speaks of the hourly minimum wage "as stated in section 1 of the Law", which prints a 186th, so whether its hour follows the extension order's 182 would be another reading to choose (section 3c).
+In the L4 it is one more input and one comparison, with its tests.
+
 ## 4. Answer table
 
 The only dated answers are published figures, not law.
 Monthly figure for an employee aged 18 or over, full position (the monthly basis).
 
 The daily and hourly columns are the unit's own minimum (fork F13, reading P).
+The daily columns leave out the floor of the regulations of 1998, from 1 January 1999 (section 3d).
 
 | Day | Monthly | Six-day daily (a 25th) | Five-day daily (3/65 of the month) | Hourly (a 182nd, the extension order) | Hourly (a 186th, for an employee whom the order leaves out) |
 |---|---|---|---|---|---|
@@ -248,16 +277,16 @@ Checked on 2 January 2027 with l4 build 124 (main, 1.7.124), sha256 `2482af1aebb
 mw-il32-answers.l4                                 0        0         0       0       0
 mw-il32-nouns.l4                                   0        0         0       0       0
 mw-il32-published-figures.l4                       0        0         0       0       0
-mw-il32-tests.l4                                   0        0       124       0       0
+mw-il32-tests.l4                                   0        0       133       0       0
 mw-s1-definitions.l4                               0        0         0       0       0
 mw-s2-the-right.l4                                 0        0         0       0       0
 mw-s3-pay-that-counts.l4                           0        0         0       0       0
 tests-independent.l4                               0        0        69       0       3
-TOTAL                                              0        0       193       0       3
+TOTAL                                              0        0       202       0       3
 ```
 
 The three refusals are the independent tester's cases 4, 6 and 45, declared in `encoding.json`.
-Five faults were put into copies of the modules, one at a time, and each made assertions fail: 183 hours for the order's 182; an order in effect before it was signed; 186 for the 200 hours of 1987; a five-day week's 21 2/3rd for the 25th of 1987; and a part-time default that always compares with 186.
+Nine faults were put into copies of the modules, one at a time, and each made assertions fail: 183 hours for the order's 182; an order in effect before it was signed; the groups of section 30(a) ignored; the reading of fork F14 ignored; 186 for the 200 hours of 1987; a five-day week's 21 2/3rd for the 25th of 1987; 551 given for October 1987; the floor of the daily minimum a year late; and a part-time default that always compares with 186.
 
 ## 6. Cross-checks of the Law against the published figure
 
@@ -334,10 +363,17 @@ Versions 0.1.0 to 0.2.0 had the same fault on section 1's 186 hours: 200 hours o
 No question that was answered before has another answer.
 Decided by Claude 2027-01-02, pending Meng's review.
 
+## 6f. Version 0.4.0 (words beside the sum)
+
+`the full-time minimum wage in the unit of pay for` gives a record in place of a number, so that the sum for a day says that it leaves out the floor of the regulations of 1998 (section 3d), and the sum for an hour on 182 hours says what it takes for granted (section 3c).
+No sum changed.
+In `mw-il32-tests.l4` the earlier assertions of that question now read its `amount`; no expected value changed.
+
 ## 7. Open questions and what needs a source
 
+- Should the daily answer ask for the hours worked that day and add the floor of the regulations of 1998, and is the hour of that floor a 182nd or a 186th of the month's minimum (section 3d)?
 - Needs a source: the notices of an increased minimum wage in Official Notices (ילקוט הפרסומים) 5748, pages 250 and 2034, named in the note under s 6 (line 57). They would say by how much and from what day the 551 of 1 October 1987, and perhaps the 525 before it, was increased.
-- Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the supplementary regulations for the daily minimum wage 5759-1998; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
+- Needs a source: the regulations under s 16 (youth and apprentices) and under s 17, including the Minimum Wage (Adjusted Wage for an Employee with a Disability of Reduced Work Capacity) Regulations 5762-2002; the regulations under s 18(b) for pay not by month, day or hour; the Minister's notices under s 6 for each year before 2025 and any s 4 increase; the National Insurance Law [Consolidated Version] 5728-1968 s 1 for the average wage; Penal Law s 61 for the fines.
 - Is a part-time employee's "fraction of a position" measured against the workplace's customary full position (reading A) or against the full month of the hourly wage, 182 or 186 hours (reading B)?
 - Is a full-time employee paid by the hour or the day owed the month's minimum for a month of a full position, or the minimum for each hour or day (fork F13, section 3a)?
 - Is there a court's ruling on whether the 182 hours of the extension order of 2018 govern the hourly minimum wage (fork F14, section 3c)? The regulations of 2023 count it so for contract workers in three fields.
