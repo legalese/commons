@@ -220,6 +220,19 @@ The 2026-10-18 defaults:
 10. **On the return's due date, "the time prescribed by law" is outside the deposit.** The duty to make a return (s 6012) and the three-year window in s 6013(b)(2)(A) both run from the s 6072 due date, which is not deposited. The duty takes the days to that date as a parameter. The window is computed from a due date the person gives: from 15 April 2027, 1,096 days, ending on 15 April 2030. Asserted.
 11. **Refunds and means-tested benefits.** Section 32(l) keeps an EITC refund out of income and resources for the housing programs and SNAP for the month of receipt and the next. The wider rule for all federal means-tested programs is s 6409, which is not deposited. An encoding of SSI or SNAP that needs it should take it as an input.
 
+## s 68, added 2026-12-24
+
+The limit on itemized deductions is now applied (it was left out before, which understated tax for a taxpayer in the 37 percent bracket who itemizes).
+
+- `itemized deductions` is the figure **before** s 68. The deduction shown and used is after it. A person who enters a figure already reduced would be reduced twice; the question now says so.
+- The alternative minimum tax screen adds the deduction back, so its bound does not change.
+- Where the deductions exceed both income and the start of the 37 percent bracket, the answer is `not covered`: taxable income below zero can be read into s 68(a)(2) as it stands or as zero, and the two differ.
+- s 199A is entered by the person; since 2026 it is computed without regard to s 68.
+
+**Copied module:** `s68.l4`, from `../baseline-2026-12-s68/`, at commit 0b979b979, sha256 `d18c9730645adfac3c991874d146b983f9f908904ce6741a87410de64d2d618e`. The bracket starts are read from this encoding's own 2026 tables.
+
+`check.sh` with l4 1.7.122: 174 assertions satisfied, 0 failed, 0 refused. The method and checks fields of `encoding.json` describe the baseline as first written, with l4 1.6.98.
+
 ## What would be needed before relying on it
 
 - An IRS reading of "exemption amount" in s 6012 for 2026, such as the Form 1040 instructions or a notice (finding 1).
