@@ -44,5 +44,7 @@ Seven whole texts are linked and not deposited. Each has a record in `registers/
 | `p1726040` | Annual Leave (Leave Funds) Regulations 5711-1951 |
 
 - **How they were read**: the wiki markup of each page was taken from the Wikimedia dump of Hebrew Wikisource dated 1 November 2026 and converted to plain text. It was not fetched from the addresses in the records. Text as consolidated on 1 November 2026; later amendments not looked for. These are unofficial consolidations.
-- **Terms**: statutes, regulations and notices of this kind carry no copyright (Copyright Act, 5768-2007, s 6). The notes that the wiki's editors add under the line "הערות" are Wikisource's own and are under CC BY-SA 4.0; a few quote lines in the encoding repeat them.
+- **Terms**: statutes and regulations carry no copyright (Copyright Act, 5768-2007, s 6).
+  Whether s 6 covers the notice (`p1726074`) is not decided here, so it is cited by place and not quoted.
+  The notes that the wiki's editors add under the line "הערות" are Wikisource's own and are under CC BY-SA 4.0; a few quote lines in the encoding repeat them.
 - **The English titles** in the table are working translations, not enacted titles.
