@@ -19,6 +19,7 @@ DECLARE `Yes, no, or more is needed` IS ONE OF
     `yes`
     `no`
     `more is needed to say`
+    `ask another question`
 
 DECLARE `The facts of the job` HAS
     `the basis of the main part of the pay`                      IS A `A basis for pay`
@@ -62,6 +63,7 @@ DECLARE `An answer about money` HAS
     `the sum in shekels`             IS A MAYBE NUMBER
     `why`                            IS A STRING
     `the readings`                   IS A LIST OF `A reading and its sum`
+    `other sources`                  IS A STRING
     `what a day of leave is`         IS A STRING
 
 DECLARE `An answer about the days inside a leave` HAS
@@ -135,15 +137,15 @@ GIVETH A STRING
     WHEN `has days of leave under section 3`
         THEN "section 3 gives this worker days of leave"
     WHEN `is paid in place of leave under section 15`
-        THEN "a wage worker with fewer than 75 consecutive days of work, and a member of a crew, have no days of leave under section 3: the employer pays at least 4 percent of the wage in place of leave (sections 4, 15 and 34)"
+        THEN "a wage worker with fewer than 75 consecutive days of work, and a member of a crew, have no days of leave under section 3: the employer pays at least 4 percent of the wage in place of leave (sections 4, 15 and 34). The employer does not owe it to the worker directly: it is paid to the leave fund of the branch of work, or to the payments section of the Employment Service, which holds it for the worker; ask the question about the payment in place of leave, and ask the fund or the section for the money"
     WHEN `is outside the Law: agriculture, paid only in kind`
-        THEN "the Law does not apply to a worker in agriculture whose whole pay is a share of the crop, services or something worth money (section 35(a)(1))"
+        THEN "the Law does not apply to a worker in agriculture whose whole pay is a share of the crop, services or something worth money (section 35(a)(1)): this Law gives nothing here; another law or the terms of work may"
     WHEN `is outside the Law: casual work`
-        THEN "the Law does not apply to a casual worker in work that is not for the needs of the employer's business or profession (section 35(a)(3))"
+        THEN "the Law does not apply to a casual worker in work that is not for the needs of the employer's business or profession (section 35(a)(3)): this Law gives nothing here; another law or the terms of work may"
     WHEN `has neither, because of a written contract`
         THEN "section 4(a) says section 3 does not apply to a wage worker with fewer than 75 consecutive days of work; section 15(a) gives no payment in place of leave where a written contract of work is for a continuous period of more than 74 days"
     WHEN `is a crew member who is not the employee of the person who gave the work`
-        THEN "section 34 makes a crew member the employee of the person who gave the crew the work only where a direct engagement would have done so"
+        THEN "section 34 makes a crew member the employee of the person who gave the crew the work only where a direct engagement would have done so; what the crew or another employer owes is not answered here: ask whoever employs the member"
     WHEN `is a crew member, and more is needed`
         THEN "find out whether the worker would have been the employee of the person who gave the crew the work, had that person engaged the worker directly (section 34)"
 
@@ -216,10 +218,13 @@ GIVETH A `An answer about days`
             WHEN `has days of leave under section 3`                   THEN JUST (`the days the Law gives for the year asked about` `job`)
             WHEN `is a crew member, and more is needed`                THEN NOTHING
             WHEN `has neither, because of a written contract`          THEN NOTHING
+            WHEN `is a crew member who is not the employee of the person who gave the work` THEN NOTHING
             OTHERWISE JUST 0
         `verdict` MEANS
             CONSIDER `days`
-            WHEN NOTHING THEN `more is needed to say`
+            WHEN NOTHING THEN (IF `stand` EQUALS `is a crew member who is not the employee of the person who gave the work`
+                              THEN `no`
+                              ELSE `more is needed to say`)
             WHEN JUST number THEN IF number GREATER THAN 0 THEN `yes` ELSE `no`
         `reason` MEANS
             BRANCH IF NOT (`stand` EQUALS `has days of leave under section 3`)
@@ -258,6 +263,7 @@ GIVETH AN `An answer about money`
         `the sum in shekels`     IS `figure`
         `why`                    IS `reason`
         `the readings`           IS `others`
+        `other sources`          IS "this is what the Annual Leave Law gives; a collective agreement, contract of work or custom may give more (section 38)"
         `what a day of leave is` IS `what the Law means by a day of leave`
 
 GIVEN `reason` IS A STRING
@@ -269,7 +275,9 @@ GIVEN `job` IS A `The facts of the job`
       `days` IS A NUMBER
 GIVETH AN `An answer about money`
 `the money for days of leave` MEANS
-    BRANCH IF NOT (`pay`'s `an approved agreement on what counts as pay` EQUALS `no agreement or order settles it`)
+    BRANCH IF `pay`'s `an approved agreement on what counts as pay` EQUALS `an agreement or order settles it`
+              THEN `money answered` `yes` NOTHING "a collective agreement approved by the Minister of Labour fixes what counts as pay, so the figure is found in that agreement: ask the employer or the workers' organisation (section 10(c))" EMPTY
+           IF `pay`'s `an approved agreement on what counts as pay` EQUALS `it is not known whether an agreement or order settles it`
               THEN `money answered` `more is needed to say` NOTHING "find out whether a collective agreement approved by the Minister of Labour sets what counts as pay, and if so what it says (section 10(c))" EMPTY
            IF `the pay is partly by the month and partly not` `arrangement`
               THEN `money answered` `yes` NOTHING "both paragraphs of section 10(b) can be read to apply to this pay, so no single sum is given" `the two readings`
@@ -306,6 +314,12 @@ GIVETH AN `An answer about money`
 `the answer about leave pay` MEANS
     BRANCH IF `stand` EQUALS `is a crew member, and more is needed`
               THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
+           IF `stand` EQUALS `has neither, because of a written contract`
+              THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
+           IF `stand` EQUALS `is a crew member who is not the employee of the person who gave the work`
+              THEN `money answered` `no` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
+           IF `stand` EQUALS `is paid in place of leave under section 15`
+              THEN `money answered` `ask another question` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
            IF NOT (`stand` EQUALS `has days of leave under section 3`)
               THEN `nothing is owed` (`the reason for where the worker stands` `stand`)
            IF `days` AT MOST 0
@@ -330,18 +344,23 @@ GIVEN `job` IS A `The facts of the job`
 GIVETH AN `An answer about money`
 `the answer about leave not taken` MEANS
     CONSIDER `job`'s `the day the work ended`
-    WHEN NOTHING THEN `nothing is owed` "the work has not ended: money for leave not taken is paid only when work ends (section 13)"
+    WHEN NOTHING THEN `money answered` `ask another question` NOTHING "the work has not ended, and days not taken are not paid for while it goes on (section 13): ask about the days of leave and the leave pay" EMPTY
     WHEN JUST ended THEN
         BRANCH IF `stand` EQUALS `is a crew member, and more is needed`
                   THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
-               IF `stand` EQUALS `has neither, because of a written contract`
-                  THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
-               IF NOT (`stand` EQUALS `has days of leave under section 3`)
+               IF `stand` EQUALS `is a crew member who is not the employee of the person who gave the work`
+                  THEN `money answered` `no` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
+               IF `stand` EQUALS `is paid in place of leave under section 15`
+                  THEN `money answered` `ask another question` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
+               IF    `stand` EQUALS `is outside the Law: agriculture, paid only in kind`
+                  OR `stand` EQUALS `is outside the Law: casual work`
                   THEN `nothing is owed` (`the reason for where the worker stands` `stand`)
                IF `balance` AT MOST 0
                   THEN `nothing is owed` "no days of leave are left over (section 13)"
                IF NOT (`the claim is brought within the limitation period` ended `the day of asking`)
                   THEN `nothing is owed` "more than three years have passed since the work ended, the period for bringing any claim under the Law (section 31)"
+               IF `stand` EQUALS `has neither, because of a written contract`
+                  THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
                IF `the balance holds days from more than two years before`
                   THEN `money answered` `yes` NOTHING "the balance holds days from years before the two that section 7(a) allows leave to be carried into; no single sum is given" `the two readings`
                OTHERWISE `the money for days of leave` `job` `pay` `balance`
@@ -357,8 +376,8 @@ GIVEN `through the payments section` IS A BOOLEAN
 GIVETH A STRING
 `where a payment in place of leave is sent` MEANS
     IF `through the payments section`
-    THEN "it is paid to the payments section by the Employment Service, not to the worker, unless the Minister directed it to a leave fund (section 15(b) and the regulations of 1971)"
-    ELSE "it is paid to the leave fund of the branch of work, not to the worker, or another way set in regulations; where there is no such fund, no text held says where it goes (section 15(b) and (d))"
+    THEN "it is paid to the payments section by the Employment Service, not to the worker, unless the Minister directed it to a leave fund (section 15(b) and the regulations of 1971): the employer owes the worker nothing directly; ask the payments section for the money"
+    ELSE "it is paid to the leave fund of the branch of work, not to the worker, or another way set in regulations; where there is no such fund, no text held says where it goes (section 15(b) and (d)): the employer owes the worker nothing directly; ask the fund for the money"
 
 GIVEN `job` IS A `The facts of the job`
       `wages` IS A LIST OF NUMBER
@@ -369,7 +388,9 @@ GIVETH AN `An answer about money`
     BRANCH IF `stand` EQUALS `is a crew member, and more is needed`
               THEN `money answered` `more is needed to say` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
            IF `stand` EQUALS `has days of leave under section 3`
-              THEN `nothing is owed` "section 3 gives this worker days of leave, so no payment in place of leave is due under section 15(a)"
+              THEN `money answered` `ask another question` NOTHING "section 3 gives this worker days of leave, so no payment in place of leave is due under section 15(a): ask about the days of leave, the leave pay and, when work ends, leave not taken" EMPTY
+           IF `stand` EQUALS `is a crew member who is not the employee of the person who gave the work`
+              THEN `money answered` `no` NOTHING (`the reason for where the worker stands` `stand`) EMPTY
            IF NOT (`stand` EQUALS `is paid in place of leave under section 15`)
               THEN `nothing is owed` (`the reason for where the worker stands` `stand`)
            IF     NOT (`job`'s `taken on as part of a crew`)
@@ -412,8 +433,8 @@ GIVETH AN `An answer about when leave is given`
         `is to be given by`                 IS `the last day on which section 6(a) allows the leave for that year` `year`
         `the days that may be carried over` IS `the days of leave that may be carried over` `days for the year` `days taken` `the employer agrees` `longer`
         `why`                               IS (IF `longer`
-                                                THEN "longer leave under the regulations of 1963 is not carried over (regulation 5)"
-                                                ELSE "leave is not carried over, except that with the employer's consent a worker who takes at least seven days may add the rest to the leave of the two following years of work (section 7(a))")
+                                                THEN "longer leave under the regulations of 1963 is not carried over (regulation 5); a collective agreement, contract of work or custom may give more (section 38). Besides this, one day of the worker's choice and one listed day may be taken during the year of work itself (section 6(b))"
+                                                ELSE "leave is not carried over, except that with the employer's consent a worker who takes at least seven days may add the rest to the leave of the two following years of work (section 7(a)); a collective agreement, contract of work or custom may give more (section 38). Besides this, one day of the worker's choice and one listed day may be taken during the year of work itself (section 6(b))")
         `what a day of leave is`            IS `what the Law means by a day of leave`
     WHERE
         `longer` MEANS

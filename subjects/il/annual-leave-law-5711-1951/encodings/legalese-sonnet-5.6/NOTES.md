@@ -10,7 +10,7 @@ Nothing here is legal advice, and nobody has reviewed it (see "Not reviewed").
 - **The worker** (`al-seat.l4`) and **the employer's payroll clerk** (`al-seat-employer.l4`): the same six questions (days of leave; leave pay; money for leave not taken; payment in place of leave; which days of a leave count; when leave is given and what is carried over).
 
 Both pass plain facts to `al-facts.l4`, which works out where the worker stands once (`where the worker stands`) and starts every number and sum from it.
-Every answer about days says that they include at most one weekly rest day for each seven; where nothing is owed the sum is 0 and the answer says why; where the text leaves an amount open no single sum is given and the readings are listed.
+Every answer about days says that they include at most one weekly rest day for each seven; 0 is answered only where nothing is due from anybody (see "When the answer is 0"); where the text leaves an amount open no single sum is given and the readings are listed.
 Each case of one seat has its mirror in the other, with the same facts and answer.
 
 **No question is published yet.**
@@ -144,6 +144,28 @@ Disposition: **encoded** (a rule decides it), **input** (the person states it), 
 | 18 | payments due before 30 November 1951 | out-of-scope: spent, and any claim is past section 31 | |
 | 19 to 22 | name; 20 to 22 repealed | inert | |
 
+## When the answer is 0
+
+Each ground is one of four kinds, and only the fourth is answered 0.
+
+| ground | kind | what the seats answer |
+| --- | --- | --- |
+| a collective agreement fixes what counts as pay (10(c)) | 1, settled elsewhere | no figure; look in the agreement |
+| a crew member who is not the employee of the person who gave the work (34) | 1 | no, no figure; ask whoever employs the member |
+| leave pay or redemption asked for a worker who is paid in place of leave (4, 15, 34) | 1 and 3 | no figure; the employer pays a fund or the payments section, which holds the money; ask the payment-in-place question |
+| a sum for work done long ago that a fund holds (15(d), 16) | 1 | the answer names the fund or the section |
+| not known whether an agreement sets what counts as pay; crew status not known; work during leave not known to be regular; payslips not given | 2, missing | no figure; what is missing |
+| redemption asked while the work goes on; payment in place asked for a worker who has days of leave | 3, wrong question | no figure; the question to ask |
+| written contract over 74 days and under 75 days worked (days, leave pay, redemption) | the text does not settle it (F18) | no figure; both sections |
+| the same, for the payment in place (15(a)); but 0 for redemption where the balance is 0 or the claim is out of time | 4 | 0 |
+| outside the Law: agriculture paid in kind, casual work (35(a)) | 4, the Law gives nothing | 0; another law or the terms of work may give |
+| days of leave of a worker paid in place of leave | 4 for days; the money is elsewhere | 0 days, with the payment, the fund and the question named |
+| work not in that year, or before 1951; days worked give less than one whole day (3(b), (c)) | 4 | 0 |
+| no days of leave asked for; leave pay lost by regular work during leave (12); balance 0; claim after three years (31); no day of work (15(a)) | 4 | 0 |
+| fewer than seven days taken, no consent, or longer leave: nothing is carried over (7(a), reg 5) | 4 | 0 |
+
+Every money answer says once, in `other sources`, that this is what the Law gives and that a collective agreement, contract or custom may give more (section 38); the answer about days says the same, by what the person says of other sources.
+
 ## Fork register
 
 Each choice is **decided by Claude 2027-01-02, pending Meng's review**.
@@ -176,10 +198,37 @@ The words quoted are those the choice turns on.
 | F23 wage for the 4 percent | "4% לפחות משכר העבודה" | where there are overtime or expense sums, both figures and no single one | all wages; or the regular wage of 10(c) |
 | F24 "regular work for pay" | "עבודה סדירה בשכר" | asked of the person; "not known" gives no answer | any paid work |
 | F25 agreement on what counts | "זולת אם נקבע אחרת בהסכם קיבוצי שאושר" | unknown or existing: no sum | compute on the Law's definition and flag it |
+| F26 when 0 is answered | "זכאי", "תשולם", "לקרן החופשה" | 0 is answered only where nothing is due from anybody; other grounds give no figure (see the table above) | 0 wherever the employer owes the worker nothing directly |
+
+## Short words
+
+Each section was read a second time for words that add or limit a condition. Where a word is not listed here, it is carried by the rule the coverage table names.
+
+| section | words | carried by |
+| --- | --- | --- |
+| 1 | "כולו או חלקו" | `the worker is a wage worker for annual leave` |
+| 3(a) | "עד", "ואילך", "לא ייכלל אלא" | `the days of leave section 3(a) gives for a year of work`, `the most weekly rest days that the days of leave include` |
+| 3(b), (c) | "לפחות", "באותה שנה", "בפועל" | the two rules of 3(b) and (c); the input of days actually worked |
+| 4(b) | "אפילו", "בין בשכר ובין שלא בשכר", "ללא הפסקת יחסי עבודה" | `the break leaves the days of work consecutive` |
+| 5(a) | "להוציא ימי המנוחה השבועית", "אלא אם", "ובמידה שעלו" | the input for holidays; `the days of notice of dismissal that may be counted as leave` |
+| 6(b) | "על אף הוראות סעיף קטן (א)" | `the day may be a day of leave for that year` (added in this reading) and the answer on when leave is given |
+| 6(b) | "ואולם", "ובלבד ש", "יום אחד ... ויום אחד נוסף" | `the chosen day counts as a day of leave`, `the employer was told at least 30 days ahead`, the two day rules |
+| 7(a) | "ואולם", "בהסכמת המעסיק", "רק שבעה ימי חופשה לפחות" | `the days of leave that may be carried over` |
+| 8, 9 | "אם ישנו", "ובלבד", "אם הוא חייב", "אינו חל על" | `the leave may be given in these parts`, the rules of section 9 |
+| 10(b), (c) | "כולו או חלקו", "הכל לפי בחירת העובד", "זולת אם", "אין רואים" | the rules of section 10; F21 |
+| 11 | "אך אם", "לפחות שבעה ימים, ודרש" | `the latest day for paying the leave pay` |
+| 15(a) | "לפחות יום אחד אך פחות מ־75", "כאמור בסעיף 4", "ואין ביניהם" | `payment in place of leave is due under section 15(a)` |
+| 28, 29, 30 | "בלי צידוק מספיק", "עד", "אם לא הוכיח", "לפי בקשת" | `al-enforcement.l4` |
+| 34 | "אם היו רואים אותו כך", "כאמור" | `section 34 treats the crew member as a wage worker with under 75 days` |
+| 35(a) | "כל גמול עבודתו", "או" | `this Law does not apply to the worker` |
+| 321065 regs 2, 3, 5, 6 | "באחת מן העבודות", "בלבד", "שעיקרה", "מתמיד", "לרבות", "ואילך" | `al-longer.l4` |
+| 1726065, 1726040 | "שחייב ... ושאושר", "אם מילא בזמן את כל" | `al-enforcement.l4`, `al-temporary.l4` |
+| 1726058 reg 2 | "לאחר שיאושר" | none: the use of a fund's surplus is out of scope |
 
 ## What the person is asked, and what is refused
 
 Where a fact cannot be told (a crew member's status, whether work during leave was regular, whether an approved agreement sets what counts as pay) the answer is that more is needed, and what.
+A figure is also withheld where somebody else holds or owes the money, or the question is the wrong one (see "When the answer is 0").
 No single sum is given for mixed pay, for a balance with older days, for a monthly salary with no figure for a day, and for wages with overtime or expense sums in the payment in place of leave.
 The law modules refuse, with a reason, where an emergency order applies, for longer leave before the year of work 1963/64, and where the payment in place of leave has nowhere set to go.
 
@@ -199,10 +248,10 @@ Run with `check.sh --texts` on main builds 124 and 128, with `JL4_LIBRARY_PATH` 
 
 ```
                           errors warnings satisfied  failed refused
-  TOTAL                        0        0       712       0       0
+  TOTAL                        0        0       748       0       0
 ```
 
-- The same on both builds; 153 quote lines compared with copies of the linked texts, none wrong, none skipped.
+- The same on both builds; 154 quote lines compared with copies of the linked texts, none wrong, none skipped.
   The texts are linked and not deposited, so without the copies `check.sh` counts them as not compared and passes.
 - With build 128 `check.sh` also reports that the repository checks with build 124.
 - `check_records.py`: 7 records read, 0 with something to fix. Each record's converter output was compared with the text read, byte for byte.
