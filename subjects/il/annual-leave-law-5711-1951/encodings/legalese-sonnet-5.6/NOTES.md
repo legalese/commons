@@ -244,17 +244,17 @@ Each is decided by Claude 2027-01-02, pending Meng's review.
 
 ## Checks
 
-Run with `check.sh --texts` on main builds 124 and 128, with `JL4_LIBRARY_PATH` unset, and `check_records.py` on the seven records.
+Run with `check.sh --texts` on main build 124, with `JL4_LIBRARY_PATH` unset; every case file was also run on main build 128.
+`check_records.py` was run on the seven records when they were written; they have not changed since.
 
 ```
                           errors warnings satisfied  failed refused
-  TOTAL                        0        0       748       0       0
+  TOTAL                        0        0      1085       0       0
 ```
 
-- The same on both builds; 154 quote lines compared with copies of the linked texts, none wrong, none skipped.
+- Build 128 gives no error and no failed assertion on any case file.
+- 154 quote lines compared with copies of the linked texts, none wrong, none skipped.
   The texts are linked and not deposited, so without the copies `check.sh` counts them as not compared and passes.
-- With build 128 `check.sh` also reports that the repository checks with build 124.
-- `check_records.py`: 7 records read, 0 with something to fix. Each record's converter output was compared with the text read, byte for byte.
 - No seat question has been run with its `@export` switched on.
 
 ## Copied modules
