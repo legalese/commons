@@ -1,7 +1,8 @@
 # NOTES: the Encouragement of Aliyah and Return (Temporary Provision) Law, 5786-2026 (row IL-36)
 
 Version 0.2.0, 2027-01-02 (section 11); version 0.1.0 was made on 2026-10-08, and sections 6 and 7 describe its run.
-Status `draft`: no domain expert has read this encoding against the source, and no independent test pass has been run.
+Status `draft`: no domain expert has read this encoding against the source.
+An independent test pass was run on 9 October 2026 against version 0.1.0, by another agent that wrote its answers to 130 cases from the Hebrew before it opened the encoding; section 10 says what came of it.
 Every expected value in `il36-tests.l4` was worked by hand from the Hebrew text before the module was run.
 
 ## Seat
@@ -30,7 +31,7 @@ Every figure in this encoding was read off the page image: 600,000; one million;
 The figures in the lead's task note all agree with the text.
 
 **Toolchain.**
-`l4` is `~/.local/bin/l4`, which resolves to `/Volumes/transcend/caches/cabal/store/ghc-9.10.3-fe9c/jl4-0.1-6df1397b/bin/l4`, sha256 `f0759b2ef2f1d1b2a577c68f059c54f487de9d913553fc9f0d9bf0f7f5dab0d8` (the same at the start of the session, before and after the last `check.sh` run).
+`l4` is the build `jl4-0.1-6df1397b`, made with GHC 9.10.3, sha256 `f0759b2ef2f1d1b2a577c68f059c54f487de9d913553fc9f0d9bf0f7f5dab0d8` (the same at the start of the session, before and after the last `check.sh` run).
 `JL4_LIBRARY_PATH` is unset.
 
 ## 1. What is encoded and what is not
@@ -228,7 +229,9 @@ What the capstone (row IL-07) holds, against what this encoding takes:
 ## 10. Not reviewed
 
 HG1 (a domain expert reading the modules against the source) has not been sought.
-No independent test pass has been run; an independent tester is to write answers from the Hebrew without opening this encoding, and each disagreement is to be classified against the forks above.
+An independent test pass was run on 9 October 2026 against version 0.1.0, by another agent that wrote its answers to 130 cases from the Hebrew before it opened the encoding (`DECIDED-ANSWERS.md`, `tests-independent.l4`).
+It found that no value of the encoding differs from a value it decided (`INDEPENDENT-FINDINGS.md`, section 3); where they part, the encoding declined and the tester had chosen a reading, or the tester had built a case wrongly or left a gap in its list.
+The pass has not been repeated against version 0.2.0, but its 151 assertions, unchanged, are satisfied by it.
 Nothing from the Axiom Foundation or any RuleSpec repository was read.
 
 ## 11. Version 0.2.0 (2027-01-02): fork F3 closed on the text

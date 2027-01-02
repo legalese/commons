@@ -7,7 +7,7 @@ No domain expert has read it; HG1 has not been sought.
 
 Read with it: `RECONCILE.md` (how the rows' nouns were reconciled, and the changes proposed to the rows) and `GAPS.md` (the provisions no row encodes, in IL-08's work order).
 
-**Version 0.6.1 (2027-01-02)** takes row IL-36's version 0.2.0 into the copy of `il36-answers.l4`; no answer here changes: section 16.
+**Version 0.6.1 (2027-01-02)** takes row IL-36's version 0.2.0 into the copies of `il36-answers.l4` and `il36-nouns.l4`; no answer here changes: section 16.
 **Version 0.6.0 (2026-10-09)** follows the rows for the new Laws into the capstone, under the lead's rule that a row is wired in only where it removes a refusal or a stated input convention and moves no answer for the existing households (backlog row IL-55, agent `capstone-il-55`): section 15.
 **Version 0.5.0 (2026-10-08)** follows Meng's SHRUG ruling on the remaining ambiguities, carried out in the rows by IL-46 to IL-53, into the capstone (backlog row IL-54, agent `capstone-il-54`): section 14.
 **Version 0.4.0 (2026-10-08)** follows Meng's SHRUG, TAKEAWAY and DESSERT rulings, carried out in the rows by IL-37 to IL-42 and IL-45, into the capstone (backlog row IL-44, agent `capstone-il-44`): section 13.
@@ -1524,7 +1524,9 @@ For each item: what is missing, and the existing households and figures that wou
 ## 16. Version 0.6.1 (2027-01-02): row IL-36's fork F3
 
 Row IL-36 version 0.2.0 answers 150,000 shekels, where it used to decline, for the ceiling on income received from a relative in tax year 2030 (its NOTES.md, section 11; decided by Claude 2027-01-02, pending Meng's review).
-Only `il36-answers.l4` changed there, so only that copy was replaced, and its line in `VENDORED.sha256` gives the new hash and commit; the other 72 are as they were.
+Two of the seven modules copied from it changed there: `il36-answers.l4`, which gives the answer, and `il36-nouns.l4`, in two comments only.
+Both copies were replaced, and their lines in `VENDORED.sha256` give the new hashes; the other 71 are as they were.
+The line for `il36-nouns.l4` carries `+uncommitted` after the commit hash, because its source changed in the same commit as the copy.
 No answer of this encoding changes: it asks row IL-36 only about salary that is not received from a relative, in 2026 (`il07-adapter-il36.l4`).
 `check.sh` with unstable build 20261229-3e958e4 prints the same before and after: 874 assertions satisfied, 25 failed and 11 refused, as `expected_red` declares, with no errors or warnings.
 That is one day newer than the unstable build CI uses, 20261228-989d3ef.
