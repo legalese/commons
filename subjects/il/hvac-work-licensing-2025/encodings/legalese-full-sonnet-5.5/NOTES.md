@@ -480,7 +480,7 @@ The sentence is cut mechanically from the FRAGMENT and can read as a fragment of
 | `F-WINDOW` | G6 | kind B, "within two years of the previous violation" (P29 s.45(b)) | Taken, following the lead's note: the window classifies a violation; it is not a time for doing something. | FRAGMENT-G6.md:255 |
 | `F-WINDOW-54` | G6 | kind B, "within two years of the day the warning was delivered" (P34 s.54(b)) | Taken and alternative as F-WINDOW. | FRAGMENT-G6.md:263 |
 | `F-R` | G6 | kind R, "each 1 January" (P30 s.47(b)) | Taken: the update day is 1 January even when it is a day of rest, and the amount is updated from it; a recurring calendar date is not a period, so IL s.10 does not reach it. | FRAGMENT-G6.md:268 |
-| `F-DASH` | G6 | (trap T14): the dashes in the corporation column for items (1), (2) and (4) | Taken: (a), at the decision level (`s 41(a) — the amount the Third Schedule fixes for . | FRAGMENT-G6.md:279 |
+| `F-DASH` | G6 | (trap T14): the dashes in the corporation column for items (1), (2) and (4) | Taken: (b) for whether a sanction may be imposed: s.41(a) allows one only "in the amount fixed in column B beside it", column B prints a dash for a corporation, so the answer is FALSE. Other reading: a corporation can breach s.3(a), and the Law does not say what a dash means, so the answer would be a refusal. The amount itself, and the headline sanction, are still a named refusal. Decided by Claude 2027-01-02, pending Meng's review. | FRAGMENT-G6.md:279, which records the earlier reading |
 | `F-CAP` | G6 | (trap T15): the cap of s.41(b) against s.45 and s.47(b) | (taken); the cap also bounds what is payable after the s.45 additions and the s.47(b) updates. | FRAGMENT-G6.md:288 |
 | `F-NOTICE` | G6 | a notice that omits what s.42(b) lists | Readings: it is not "a notice under s.42", so s.43 gives no right of representation and s.44(d) deems nothing: the day the demand is treated as delivered is NOTHING (taken, as the guard on the act); it is a notice that starts the 30 days whatever it states, gives the right, and is deemed a demand wh... | FRAGMENT-G6.md:294 |
 | `F-EXT` | G6 | an extension without recorded reasons | (taken); it counts. [Readings: it is ignored (taken); it counts.] | FRAGMENT-G6.md:301 |
@@ -822,7 +822,7 @@ The authors' documents are theirs and are not edited here; where one calls the b
 | `ind-c-tests-amount.l4` | 51 | 0 | 0 | 0 | 0 | 0 |
 | `ind-c-tests-appeal.l4` | 33 | 0 | 0 | 0 | 0 | 0 |
 | `ind-c-tests-commencement.l4` | 11 | 0 | 0 | 0 | 0 | 0 |
-| `ind-c-tests-disagree.l4` | 11 | 0 | 3 | 3 | 0 | 3 |
+| `ind-c-tests-disagree.l4` | 14 | 0 | 0 | 0 | 0 | 0 |
 | `ind-c-tests-fees.l4` | 68 | 0 | 0 | 0 | 0 | 0 |
 | `ind-c-tests-powers.l4` | 15 | 0 | 0 | 0 | 0 | 0 |
 | `ind-c-tests-procedure.l4` | 36 | 0 | 0 | 0 | 0 | 0 |
@@ -833,7 +833,7 @@ The authors' documents are theirs and are not edited here; where one calls the b
 | **ind-c, 12 files** | **339** | **2** | **13** | **13** | **2** | **13** |
 | **all independent files** | **1146** | **20** | **15** | **15** | **20** | **15** |
 
-Every file passes except the five that state a reading the encoding did not take, or a refusal the encoding returns; `check.sh` expects those five at their stated counts (the `expected_failed` and `expected_refused` tables), and reports RED if any count moves in either direction.
+Every file passes except the four that state a reading the encoding did not take, or a refusal the encoding returns; `check.sh` expects those four at their stated counts (the `expected_red` and `expected_refused` tables), and reports RED if any count moves in either direction.
 The files `ind-a-tests-disagree.l4` and `ind-b-tests-disagree.l4` and the repaired parts of `ind-c-tests-disagree.l4` failed before the groups' repairs and now pass; the headers and section titles in those files still say "meant to fail" and "(5 fail)", because they were written before the repairs, and are left as the authors wrote them.
 They are now regression tests.
 
@@ -851,11 +851,11 @@ Each was found by an independent author, checked by the fleet lead, and repaired
 | ind-c DIS-4 | regulation 4 bars the grant of a foreign expert's temporary licence when the application fee (regulation 2(d)) is unpaid, in both vintages | asked about the application it barred; asked about the grant it found no fee | G8 repaired it (fork F13): the fee fixed for the application binds the grant, whichever service is asked about. Regression: 3 assertions. Integration: S04 |
 | ind-c DIS-5 | on the encoding's own reading that a notice omitting what s.42(b) requires is no notice (fork F-NOTICE), s.44 deems no payment demand | s.43 gave such a notice no right, yet s.44 deemed it a payment demand | G6 repaired it: `s 44` gives NOTHING for such a notice. Regression: 1 assertion. See the note on `s 56(a)` under "Defects found" |
 
-### Disagreement kept: fork F-DASH
+### Disagreement settled: fork F-DASH
 
 | id | what the author expected | what the encoding does | disposition |
 | --- | --- | --- | --- |
-| ind-c DIS-1 (decided before; A1, A2, A4) | a corporation at a dash in the corporation column of Third Schedule items (1), (2) and (4) may not be sanctioned, because column B sets no amount to impose (s.41(a)) | the sanction is a named refusal: the dash may mean no sanction or a figure left out | left as the group's fork F-DASH, which is "assumed, not ruled"; open question O34. `ind-c-tests-disagree.l4` holds the author's reading: its 3 assertions refuse by design |
+| ind-c DIS-1 (decided before; A1, A2, A4) | a corporation at a dash in the corporation column of Third Schedule items (1), (2) and (4) may not be sanctioned, because column B sets no amount to impose (s.41(a)) | the same: no sanction may be imposed (FALSE) | decided by Claude 2027-01-02, pending Meng's review; the other reading (a corporation can breach s.3(a), and the Law does not say what a dash means) and open question O34 are kept. The amount and the headline sanction (`int-sanction`) are still a named refusal, which says the Law does not say whether a dash bars a sanction |
 
 ### Ambiguities: the author's reading is not the one taken
 
@@ -874,12 +874,12 @@ The assertions in the ambiguous files state the author's reading and fail or ref
 | `ind-c-tests-ambiguous`, AMB-2 (I8) | the SimpLEX panel's own statement ("prohibits registration without payment") is the draft's regulation 4 | the draft's regulation 4 is not visible, so a named refusal (G8 F16); the callable alternative takes it as regulation 4 as made, tested in `g8-tests-simplex.l4` | 2 refuse | O44 |
 | `ind-c-tests-ambiguous`, AMB-3 (J5 to J9) | the SimpLEX table, run against the draft it was written for, gives the outcomes the table prints | the same refusal, because the draft's regulation 4 is invisible (G8 F15 to F17) | 8 refuse | O44 |
 
-### The five deliberate files
+### The four deliberate files
 
 - `ind-a-tests-ambiguous.l4` fails exactly 2 assertions, one for A1 and one for A2: each asserts the author's reading, which the encoding did not take.
 - `ind-b-tests-ambiguous.l4` fails 16 (15 for A1 and 1 for A4) and refuses 2 (A2 and A3): the failures assert the author's reading, and the refusals are the refusals the encoding returns, asserted against an expected FALSE.
 - `ind-c-tests-ambiguous.l4` fails 2 (AMB-1) and refuses 10 (AMB-2 and AMB-3): the same.
-- `ind-c-tests-disagree.l4` passes 11 (the four repaired disagreements DIS-2 to DIS-5) and refuses 3 (DIS-1, the dash, left by the group as its fork F-DASH).
+- `ind-c-tests-disagree.l4` passes 14 (DIS-1, the dash, and the four repaired disagreements DIS-2 to DIS-5).
 - `ind-a-tests-disagree.l4` (6) and `ind-b-tests-disagree.l4` (2) pass entirely, as regression tests, so they are not among the deliberate files in the sense of `check.sh`; they are listed because they were failing files before the repairs.
 
 A refused assertion is also reported as a warning, so `check.sh` now has an `expected_refused` count beside `expected_failed`.
@@ -1093,7 +1093,7 @@ A domain expert who answers one can revert that one reading alone, because each 
 
 ### Chapter 6
 
-- **O34.** What does a dash in the corporation column mean at items (1), (2), (4): no sanction, or a figure left out? [G6 1]
+- **O34.** What does a dash in the corporation column mean at items (1), (2), (4): no sanction, or a figure left out? The encoding answers that no sanction may be imposed (decided by Claude 2027-01-02, pending Meng's review). Should the amount and the headline sanction, which still refuse, say the same? [G6 1]
 - **O35.** Are the s.45 additions cumulative and automatic, and is an addition itself rounded to NIS 10? [G6 2, 3] From which 1 January are the amounts updated, and does a half-way amount round up? [G6 4] How are the "months in which the violation continues" counted? [G6 5] What is "the said date" of s.44(d)? [G6 6]
 - **O36.** Does IL s.10(c) apply to the s.45(b) and s.54(b) windows and to the s.57(e) publication period? [G6 7] Is the two years of s.45(b) counted from the previous violation's own day or from the day the sanction was imposed? [G6 8] Does a notice that omits what s.42(b) lists start the 30 days? [G6 9]
 - **O37.** Does the update of s.47(b) wait for the notice in Reshumot of s.47(c)? [G6 10] Who refunds under s.56(c), and is there a time? [G6 11] For one act that is several breaches, which breach carries the single sanction? [G6 12] May the Commissioner extend the s.43 or s.53 period after it has run? [G6 13] Which court hears an appeal of a decision that is not a final decision of the Commissioner (s.62)? [G6 14] Is an act on the day a notice, demand, warning or decision is delivered within the period "within 30 (or 45) days" of it, and may the Commissioner's extension end the period earlier than the 30 days? [G6 15, 16; row R2] Group 6 takes the first as yes and the second as no, after its review.
@@ -1202,11 +1202,13 @@ What follows is what I found, each with the file, the rule and the example.
 `check.sh` runs every module in this directory with `l4 run`, and counts error, satisfied, failed, refused and warning diagnostics from the diagnostics themselves and not from the exit code.
 A module is red if it has an error that is not a failed assertion, a number of failed assertions other than its `expected_failed` count, or a number of refused assertions or of warnings other than its `expected_refused` count.
 Twelve files are meant to fail, each with an exact count: the nine `*-tests-red.l4` files and the three `ind-*-tests-ambiguous.l4` files of the independent authors; `encoding.json` names them under `expected_red`.
-Three files are meant to refuse, each with an exact count: `ind-b-tests-ambiguous.l4`, `ind-c-tests-ambiguous.l4` and `ind-c-tests-disagree.l4`; `encoding.json` names them under `expected_refused`.
+Two files are meant to refuse, each with an exact count: `ind-b-tests-ambiguous.l4` and `ind-c-tests-ambiguous.l4`; `encoding.json` names them under `expected_refused`.
 A refused assertion is also reported as a warning, so a module is red if its refused assertions or its warnings differ from its `expected_refused`.
 After the modules it checks the hash of the vendored time module, the shape of the modules and the import rule, the quotations and locators against the raw sources (`srcrefs.py check --refs`), and every `#TRACE` against its expectation (`check-traces.py`, with `--require-all`, so a trace with no expectation fails the run).
 Run it as `L4=<path to l4> bash check.sh`; leave `JL4_LIBRARY_PATH` unset.
 `INPUTS` (default `../inputs`) and `SRCREFS` name the raw sources and the quotation checker; if either is missing the step is reported as NOT RUN and the final line says so.
+
+The run reported below is the one of 2026-10-14, before fork F-DASH was decided on 2027-01-02; since then `ind-c-tests-disagree.l4` passes 14 and refuses none.
 
 The final run covered 137 modules: 5224 assertions satisfied (4078 in the encoders' and the integrator's own modules, 1146 in the three independent authors' files), 227 failed and 15 refused.
 The failures are exactly the 227 expected: the nine `*-tests-red.l4` files and the three `ind-*-tests-ambiguous.l4` failures; the 15 refusals are exactly the expected ones, in three `ind-` files, and each refusal is also one of the 15 warnings, so there is no other warning.
