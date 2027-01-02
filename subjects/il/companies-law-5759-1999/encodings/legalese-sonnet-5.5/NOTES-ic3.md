@@ -20,7 +20,7 @@ Layer 1 is the law, objectively: isomorphic to the text, every rule with an `@re
 | `ic3-part7-ch1-securities.l4` | ss 285 to 300 (296 and 297 are repealed in the text) | 0 |
 | `ic3-part7-ch2-distributions.l4` | ss 301 to 313 | 0 |
 | `ic3-tests-part6-ch2.l4`, `-ch3`, `-ch4`, `-ch4a`, `-ch5-a`, `-ch5-b`, `ic3-tests-part7-ch1`, `-part7-ch2` | tests of the modules above, expected values written from the text | 22, 155, 30, 44, 100, 148, 86, 121 |
-| `ic3-tests-s182a-deciding-day.l4`, `-s255b-s278c-interested-board`, `-s268-no-votes`, `-s270-1-interested-board`, `-s270-4-relative`, `-s270-4a-private-offer`, `-s272d-change-not-material`, `-s275a3-meeting-majority`, `-s275d-examinations`, `-s301-another-provision`, `-s307-2-maximum`, `-s309c-return-to-buyer`, `-s310-knew-not-proved`, `-s345z-public-benefit-company` | tests of single corrections to the modules and seat questions above | 9, 2, 2, 5, 28, 2, 4, 5, 10, 27, 6, 4, 16, 6 |
+| `ic3-tests-s182a-deciding-day.l4`, `-s255b-s278c-interested-board`, `-s268-no-votes`, `-s270-1-interested-board`, `-s270-4-relative`, `-s270-4a-private-offer`, `-s272d-change-not-material`, `-s275a3-meeting-majority`, `-s275d-examinations`, `-s301-another-provision`, `-s307-2-maximum`, `-s309c-return-to-buyer`, `-s310-knew-not-proved`, `-s345z-public-benefit-company` | tests of single corrections to the modules and seat questions above | 9, 2, 2, 5, 28, 4, 4, 5, 10, 27, 6, 4, 16, 6 |
 | `ic3-tests-fixtures.l4` | named test companies, no assertion | 0 |
 | `ic3-seat.l4` | layer 2: 131 questions for the seat, each with `@export` and `@desc` | 0 |
 | `ic3-cases-seat.l4` | worked cases for every question of the seat, and seven mirror cases | 553 |
@@ -287,6 +287,8 @@ F-numbers are those cited in the code comments (F1 to F13) and in the coverage t
 - Text (src:1835): "עסקה חריגה של חברה ציבורית עם בעל השליטה בה או עסקה חריגה של חברה ציבורית עם אדם אחר שלבעל השליטה יש בה ענין אישי, לרבות הצעה פרטית שלבעל השליטה יש בה ענין אישי".
 - Taken: a private offer in which the controlling shareholder has a personal interest is within limb (4) even if the offer is not an extraordinary transaction.
 - Not taken: "לרבות" places the private offer inside "עסקה חריגה", so it counts only if it is extraordinary.
+- In a private bond company: section 270(4א) (src:1836) does not name a private offer, and section 1 (src:184) makes a private offer an offer of a public company.
+  The controlling shareholder's question therefore counts what its asker calls a private offer there as a transaction with another person in which he has an interest: covered if it is extraordinary, and not otherwise.
 - Where: `סעיף 270(4) - מתקיים בעסקה של בעל שליטה האמור בפסקה, בלי סוג החברה`.
 
 ### F4: sections 270(4) and 270(4א), the terms-of-service and employment limbs
@@ -498,7 +500,7 @@ These are the rows of its table for this piece and the core modules it imports:
   ic3-tests-s268-no-votes.l4                         0        0         2       0       0
   ic3-tests-s270-1-interested-board.l4               0        0         5       0       0
   ic3-tests-s270-4-relative.l4                       0        0        28       0       0
-  ic3-tests-s270-4a-private-offer.l4                 0        0         2       0       0
+  ic3-tests-s270-4a-private-offer.l4                 0        0         4       0       0
   ic3-tests-s272d-change-not-material.l4             0        0         4       0       0
   ic3-tests-s275a3-meeting-majority.l4               0        0         5       0       0
   ic3-tests-s275d-examinations.l4                    0        0        10       0       0
@@ -509,8 +511,8 @@ These are the rows of its table for this piece and the core modules it imports:
   ic3-tests-s345z-public-benefit-company.l4          0        0         6       0       0
 ```
 
-The whole folder: 195 modules, 10,582 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
-The assertions written, counted with `grep -c '^#ASSERT'` over the `ic3-*.l4` files, are 1,385 in all (553 in the cases, 832 in the test files), equal to the 1,385 satisfied.
+The whole folder: 195 modules, 10,584 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
+The assertions written, counted with `grep -c '^#ASSERT'` over the `ic3-*.l4` files, are 1,387 in all (553 in the cases, 834 in the test files), equal to the 1,387 satisfied.
 `check.sh` also compares the quoted `-- src:N |` lines with the deposited text, and passed.
 
 ## Before this is worth relying on

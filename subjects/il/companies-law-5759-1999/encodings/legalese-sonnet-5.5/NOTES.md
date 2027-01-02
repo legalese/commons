@@ -23,7 +23,7 @@ Each agent's brief is kept verbatim as `BRIEF-<agent>.md`; the paths in it are t
 | `ic-g0` (keel) | the title block and table of contents (lines 1-154, one `inert` row) and Part 1, interpretation (section 1, definitions) | 1-262 of companies-law-5759-1999.he.wiki.txt | 11 | 256 | 0 | 74 / 8 / 23 / 2 |
 | `ic1` | Part 2 (formation of the company: incorporation, articles, the Registrar of Companies) and Part 3 chapters 1 to 3 (the organs of the company; the general meeting; the board of directors) | 263-947 of companies-law-5759-1999.he.wiki.txt | 24 | 1829 | 268 | 224 / 20 / 60 / 4 |
 | `ic2` | Part 3 chapter 4 (the general manager), Part 4 (administration: registered office and digital address, registers of shareholders, reporting, internal auditor, external auditor, financial statements), Part 5 (the shareholder: shares, rights and duties, the derivative action) and Part 6 chapter 1 (appointment and term of directors) | 948-1684 of companies-law-5759-1999.he.wiki.txt | 37 | 2504 | 363 | 241 / 15 / 51 / 28 |
-| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1385 | 131 | 56 / 12 / 31 / 2 |
+| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1387 | 131 | 56 / 12 / 31 / 2 |
 | `ic4` | Part 8 (acquisition of companies: merger, special tender offer, forced sale of shares), Part 8A (dissolution: by a court, voluntary, fast-track, miscellaneous) and the opening of Part 9 (changing types of corporation) | 2081-2515 of companies-law-5759-1999.he.wiki.txt | 17 | 1433 | 163 | 146 / 15 / 29 / 0 |
 | `ic5` | Part 9 chapter 1A (the public-benefit company), the longest single chapter of the Law | 2516-2955 of companies-law-5759-1999.he.wiki.txt | 27 | 1550 | 211 | 150 / 26 / 24 / 1 |
 | `ic6` | Part 9 chapters 2 to 6 (foreign company, compromise or arrangement, striking off a company, remedies, financial sanction and defaulting-company registration, public companies and debenture companies, regulations), Part 10 (cancellation, transitional provisions, application and commencement), the Schedules and the signature block | 2956-3556 of companies-law-5759-1999.he.wiki.txt | 33 | 1568 | 180 | 158 / 20 / 50 / 29 |
@@ -41,7 +41,7 @@ Where a piece needed something the stable build does not accept, its `NOTES-<age
 ## What was checked
 
 The output of `./check.sh` in this folder, run on 2027-01-02 with `L4` set to main build 124, is in `encoding.json` under `checks`.
-Its total: 195 modules (181 of the pieces and 14 of the procedure layer), 10,582 assertions satisfied, none failed or refused; exit status 0.
+Its total: 195 modules (181 of the pieces and 14 of the procedure layer), 10,584 assertions satisfied, none failed or refused; exit status 0.
 `srcrefs.py check --refs`, which verifies every quoted `-- src:N |` line and every `@ref` locator against the text in `../../registers/source-bundle/`, found no problem.
 `srcrefs.py check --strict` also compares the width of each quoted run with its locators and reports findings: 135.
 They have not been reviewed one by one.
