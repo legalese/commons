@@ -1,4 +1,4 @@
-# NOTES — row IL-27 (version 0.1.1)
+# NOTES — row IL-27 (version 0.1.3)
 
 Income Tax Ordinance ss 39A, 39B, 40A to 40F, 41, 44, 45, 46 to 46C, 47A; s 35(e) with the rules of 5738-1977; s 47(d) with the Regulations of 5740-1980; the Retirement Age Law 5764-2004.
 Run `IL-27-20261008`, agent `enc-il-27`, 2026-10-08 to 2026-10-09, one session, no sub-agents.
@@ -74,7 +74,7 @@ The Retirement Age Law: ss 3 and 6 and the Schedule's Parts A and B, the retirem
 | ITO line 1760 | s 46C | inert: repealed | quoted in `ito-s46b-advance-base.l4` |
 | ITO line 1791 | s 47A(a), (b), (b1), (c), (d) | encoded; (c) under a switch (fork F9) | `ito-s47a-national-insurance-deduction.l4`, tests `ito-il27-tests-s47a.l4` (26) |
 | ITO line 1795 | s 47A(c), the regulations of 5751-1991 (the bodies) | needs a source: (c) is declined where medical insurance sums were paid | same |
-| ITO lines 1585-1588 | s 35(e)(1), (2) | encoded through the rules | `ito-s35e-rules-5738-1977.l4`, tests `ito-il27-tests-s35e.l4` (40) |
+| ITO lines 1585-1588 | s 35(e)(1), (2) | encoded through the rules | `ito-s35e-rules-5738-1977.l4`, tests `ito-il27-tests-s35e.l4` (46) |
 | the rules of 5738-1977, line 16 | rule 1, "minor" | encoded | same |
 | the rules, lines 19-22 | rule 2 | encoded (fork F10 on the day from which he counts) | same |
 | the rules, line 25 | rule 3 | encoded (fork F11 on the 42 and 54 months) | same |
@@ -232,7 +232,7 @@ To call them it would have to supply, per section:
 - ss 44, 45: the sums paid to keep qualifying relatives in an institution, the taxable income, the children with their conditions, whose computation takes the points, and whether the conditions of the regulations of 5756-1996 are met.
 - ss 46, 46A, 46B: the donations (a list), the sums carried in, the taxable income, the s 126(a) rate for a body of persons, the sums deducted for research and development, the tax relieved, the base for advance payments; the amounts of s 46 for the year.
 - s 47A: the contributions paid, the s 179(a) addition they include, any refund received, the taxable income before the deduction, any medical insurance sums.
-- s 35(e): the facts of rule 2 (dates of birth, of becoming an immigrant, of leaving and returning, the months stayed, exemptions received), the periods of service and study to leave out, and the readings.
+- s 35(e): the facts of rule 2 (dates of birth, of becoming an immigrant, of leaving and returning, the months stayed, exemptions received), the day he first became an immigrant, the periods of service and study to leave out, and the readings.
 - s 47(d): the date of birth and whether the sums were paid for a pension only, with row IL-08's record.
 - The Retirement Age Law: sex and the calendar year and month of birth.
 - For every credit, the value of a credit point for the tax year (row IL-01; row IL-03 for later years).
@@ -261,7 +261,7 @@ To call them it would have to supply, per section:
 6. s 46: is the minimum on the year's donations together or on each? Which sums does the ceiling take first?
 7. s 47A(c): does it survive 1996? s 47A(b1): does the cap survive?
 8. Regulation 1 of 5740-1980: is the ceiling the first rate or every rate? Does the regulation replace s 47(b) or add to it?
-9. Rule 2 of 5738-1977: from which day does one treated as an immigrant count, and which text of s 35(a) governs him?
+9. Rule 2 of 5738-1977: from which day does one treated as an immigrant count? For one never an immigrant before (limb (3)), is the day he counts from the day he "first became" one for Amendment 262 s 2?
 
 ## 14. `check.sh`
 
@@ -349,3 +349,18 @@ The tester's other findings, as they stand:
 - Ambiguities: E12 (s 39B reading T, 29 days: the encoding's refusal is the better answer); F23 (s 40B born 15 June 2010 at the default declines, F4); G07 (s 41 registered spouse: a refusal where the tester expected 0, same substance); J11 above.
 - Scope, not encoded by this row: s 39 (the helping spouse) and s 40(b) (single-parent child points) have no module here (rows IL-08 and the capstone take them); s 35(b), the returning-resident definition and the "first time only" rule of s 35(c); s 41(2)'s s 66 points (an input); the couple/single ceilings and relatives of ss 44 and 45 (inputs); s 46's recognition of institutions and the company rate (inputs); s 47A(c), (d); the Retirement Age Law's compulsory and early ages (ss 4, 5, 7, 8, 10, 12, Part C); tax years before 2024 (A17, A18, F47, F48, refused by A1).
 - Thinly covered by the independent pass: ss 40A (4 cases, none for a woman), 40E, 45, 46A/46B, rules 2 and 3; not at all: ss 39 and 40(b).
+
+## 16. Version 0.1.3 (2027-01-02): which text of s 35(a), by the first day he became an immigrant
+
+Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
+Amendment 262 s 2 applies the new text to one who first became an immigrant on or after 1 January 2022.
+Version 0.1.2 chose the text by the day he counts from, so an immigrant of 1965 who left and returned in 2022 or later was given the new text.
+The record `An immigrant counted under the rules of 5738-1977, in a tax year` now asks for `the day he first became an immigrant`, which may be left empty.
+A day counted from before 2022 needs no first day, since the first day cannot be later.
+A day counted from 2022 or later with no first day is declined by name, even where no month of the year would take a fraction.
+For the person of rule 2(2) who first became an immigrant on 1 January 1965, in tax year 2024 with every month resided, a return on 1 January 2023 was 3 and is 5/2, and a return on 1 January 2024 was 1 and is 3.
+Assumed, not ruled: for one never an immigrant before (limb (3) of rule 2), the caller gives the day counted from as the first day.
+The field of rule 2 named `was an immigrant, and the day he became one` does not say "first"; it was left as it is.
+The existing tests were given a first day equal to the day counted from, and no expected value changed.
+Six assertions were added to `ito-il27-tests-s35e.l4`, one of them a refusal.
+`check.sh` with `l4-ide-build-124`: 720 assertions, 709 satisfied, and the 3 failures and 8 refusals already declared for `tests-independent.l4`.
