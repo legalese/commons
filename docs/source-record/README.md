@@ -281,6 +281,10 @@ The cost says what a different choice would change.
   Cost of recording a part: "text checked as at" would speak for lines nobody looked at.
 - The New York Senate converter keeps the publisher's note lines and puts one empty line between sections.
   Cost of another layout: every recorded words hash and line number made with this one would change, so a change is a new converter version.
+- The converter for the Open Law Book on Hebrew Wikisource puts the notes of the page's editors after the text, each with the number of the line it belongs to, except a note that only restores letters or signs, which stays in its place; it leaves out the box with the history of publication and amendments, but not the notes in it.
+  A note can say that a provision is temporary, so leaving notes out loses law; left where they stand they could be taken for words of the law.
+  Cost of leaving the box out: the record does not show which amendments the page lists.
+  (Decided by Claude 2027-01-02, pending Meng's review.)
 
 ## 7. How far a text has been checked
 
