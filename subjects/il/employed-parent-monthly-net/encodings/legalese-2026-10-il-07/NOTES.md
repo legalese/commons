@@ -7,7 +7,7 @@ No domain expert has read it; HG1 has not been sought.
 
 Read with it: `RECONCILE.md` (how the rows' nouns were reconciled, and the changes proposed to the rows) and `GAPS.md` (the provisions no row encodes, in IL-08's work order).
 
-**Version 0.6.2 (2027-01-02)** copies two modules of row IL-32 again after that row's version 0.3.1; no answer changes (section 17).
+**Version 0.6.2 (2027-01-02)** copies two modules of row IL-32 again after that row's version 0.4.0; no answer changes (section 17).
 **Version 0.6.1 (2027-01-02)** copies three modules of row IL-32 again after that row's version 0.2.1; no answer changes (section 16).
 **Version 0.6.0 (2026-10-09)** follows the rows for the new Laws into the capstone, under the lead's rule that a row is wired in only where it removes a refusal or a stated input convention and moves no answer for the existing households (backlog row IL-55, agent `capstone-il-55`): section 15.
 **Version 0.5.0 (2026-10-08)** follows Meng's SHRUG ruling on the remaining ambiguities, carried out in the rows by IL-46 to IL-53, into the capstone (backlog row IL-54, agent `capstone-il-54`): section 14.
@@ -1508,7 +1508,7 @@ For each item: what is missing, and the existing households and figures that wou
 
 | # | item | what is missing | existing households that would change, and how |
 | --- | --- | --- | --- |
-| FW1 | Row IL-32's part-time minimum (its s 2(b)), by name | the hours worked in the month, the hours of a full position (row IL-32's fork F1) and which full month the hourly wage is worked out on, the 182 hours of the extension order of 2018 or the 186 of section 1 of the Minimum Wage Law (its fork F14), as facts a caller adds, read by the National Insurance rule | the second tester's H10 (lines 307, 308, 310: refused) with 40% of a position, 72.8 of 182 hours on the order's month or 74.4 of 186 on section 1's: minimum 0.4 x 6,247.67 = 2,499.068, below the salary of 3,000, so the deduction is on the salary: 31.2, health 96.9, net 3,044.9, its decided values; H46 (639, 640, 642) at half a position, 91 of 182 hours or 93 of 186: 3,123.835 below 3,500: 36.4, 113.05, 3,523.55. A full position of other hours than the full month (186 hours on the order's month) is declined by row IL-32's default; its reading A gives the same figures. No other household. |
+| FW1 | Row IL-32's part-time minimum (its s 2(b)), by name | the hours worked in the month, the hours of a full position (row IL-32's fork F1) and whether the earner is in a group to which the Hours of Work and Rest Law does not apply under its section 30(a) (its fork F14), as facts a caller adds, read by the National Insurance rule | the second tester's H10 (lines 307, 308, 310: refused) with 40% of a position, 72.8 of 182 hours, or 74.4 of 186 for an earner in such a group: minimum 0.4 x 6,247.67 = 2,499.068, below the salary of 3,000, so the deduction is on the salary: 31.2, health 96.9, net 3,044.9, its decided values; H46 (639, 640, 642) at half a position, 91 of 182 hours or 93 of 186: 3,123.835 below 3,500: 36.4, 113.05, 3,523.55. A full position of other hours than that full month (186 hours for an earner in none of the groups) is declined by row IL-32's default; its reading A gives the same figures. No other household. |
 | FW2 | Row IL-36 for a first residence after 1 January 2026 | a reading of row IL-01's fork F4 (part of a tax year) and of row IL-36's fork F5 (days or months) | own N12 first immigrated on 2 January 2026 (`il07-tests-il08.l4` line 771: refused): every month's salary produced while resident, ceiling 598,356.16 by days or 600,000 by months, either above 240,000, so tax 0 at F4's whole-year reading; net 18,174.537 (as N28). |
 | FW3 | Row IL-36 for a veteran returning resident | ITO s 14(a)'s ten consecutive years abroad and the Ministry's certificate | line 773 (returned 1 December 2025, six years abroad: refused): tax 0 if a veteran with the certificate (240,000 exempt); if not, the ordinary tax with row IL-08's s 35 points for a returning resident (not worked here). |
 | FW4 | Row IL-36 for another ground of s 35(d), or a cancelled citizenship | whether the earner is in a class entitled to an absorption basket; a cancellation under s 11 of the Citizenship Law (the household holds s 10(d)) | line 773 (s 10(d) cancelled: refused): tax 0 as N28 if not cancelled under s 11 and resident all of 2026. No tester household. |
@@ -1531,11 +1531,11 @@ This encoding asks row IL-32 only for the full adult minimum wage of a month in 
 
 ## 17. Version 0.6.2 (2027-01-02): two modules of row IL-32 copied again
 
-Row IL-32's versions 0.3.0 and 0.3.1 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commit.
+Row IL-32's versions 0.3.0 to 0.4.0 changed `mw-il32-nouns.l4` and `mw-s1-definitions.l4`, so both were copied here again, byte for byte, and `VENDORED.sha256` records their new hashes and commit.
 `mw-il32-published-figures.l4` did not change.
 This encoding asks row IL-32 only for the full adult minimum wage of a month, which those versions do not touch, so no answer here changes.
 `check.sh` prints the same counts for every file before and after, with unstable build 20261229-3e958e4: 874 satisfied, and the declared 25 failed and 11 refused.
-The future item FW1 (section 15.11) now names the full month of the hourly wage, which row IL-32 asks for since its version 0.3.0.
+The future item FW1 (section 15.11) now names two more things that row IL-32 asks for since its version 0.3.0: whether the earner is in a group of section 30(a) of the Hours of Work and Rest Law, and the reading of its fork F14.
 
 ## Comparison with Axiom's RuleSpec (2026-10-07)
 
