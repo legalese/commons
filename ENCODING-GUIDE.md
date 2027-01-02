@@ -249,6 +249,12 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
   The stored text stays as it is, and `text_deposited` stays as it was.
 - **This extends an older convention** (Meng, 2026-10-01): an openly published document is cited by its authoritative URL and `sha256` and fetched from its publisher, not redistributed, and a public repository does not point into a private one.
   It is written in [the Singapore miles card's notes](subjects/contracts/payments/sg-miles-card/encodings/legalese/NOTES.md) (section 9), [the succession notes](subjects/sg/succession/encodings/cleanroom-2026-08/NOTES.md) and [the regression corpus specification](https://github.com/legalese/l4-ide/blob/unstable/specs/todo/CANON-REGRESSION-CORPUS-SPEC.md) of `legalese/l4-ide`.
+- **Where else to look for a text, and for amendments** (Michael, 2027-01-02): the public country repositories of [`lexifina`](https://github.com/lexifina), for example [`lexifina/israel-law`](https://github.com/lexifina/israel-law).
+  Go to them after the official source and beside Wikisource, never in place of the official one.
+  Read a repository's licence before quoting from it, and any publisher's terms it repeats: the licence rule below applies to those too.
+  Name in the record the repository, the commit and the date of the version you read.
+  A commit date is not the date of a version: some texts there carry no other date, and some stop years before today, so where only the commit dates a text, say so.
+  A text they copied from Wikisource is not a second witness to it.
 - **Quote the words a rule rests on, not the whole Act.**
   A `-- src:` line copies them from your copy of the text.
   On the `@ref`, name the provision and the publisher's own anchor or address first; line numbers of a text the reader does not have come second.
