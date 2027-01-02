@@ -129,3 +129,38 @@ Left out because no life asks for them and each is a scheme of its own:
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `faa-cases-administration.l4` 79 of 79: **79 of 79 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+
+## Maternity payment in 2006-07 (24 December 2026, REQ-0064)
+
+A dated module, `faa-2006-maternity-law.l4`, beside the 2026 baseline, with three questions added to the parent's seat
+file: whether my claim was effective (ss 36 to 39), how the payment is paid (s 47), and the size of an instalment.
+The text is compilations C2006C00467 (1 July to 26 September 2006) and C2006C00606 (27 September 2006 to 28 June
+2007). ss 36 to 47A read the same in both (compared as text). Days outside that period are answered "not answered".
+
+**Jake's parents (k002):** the only way to become entitled was to claim (s 36), within 26 weeks of the birth (s 39(2)).
+The payment went to the claimant's nominated bank account as s 47(1) provides, unless before any was paid the Secretary
+was satisfied that 6 fortnightly instalments were appropriate (s 47(2)), or directed another way (s 47(5)). Which
+happened is a fact about the Secretary's decision, so it is asked.
+
+The replay named in REQ-0064's `closes_when` is in `legalese/workbench` and was not run.
+
+### Forks
+
+| Question | Taken | The other reading |
+|---|---|---|
+| Is s 47(1) a "lump sum"? | It is one payment unless s 47(2) or (5) applies; the answer quotes it as payment "not by instalments" | s 47(1) does not use the words "lump sum" or "one payment" |
+| Six instalments of $666.67 total $4,000.02 | Each is rounded as s 47(7) says, with no adjustment to the last | A last instalment of $666.65 would total $4,000; the text gives no rule for it |
+| "not later than 26 weeks after" the birth | 182 days or fewer | - |
+
+### Not covered
+
+- Bereavement claims (ss 38B, 39(5), 43), maternity immunisation allowance, deferral of the determination (s 41(3)).
+- The amount and eligibility, which are the Family Assistance Act's.
+- s 47 is subject to Part 4, Division 3 of Part 8B and ss 225 and 226 (s 47(8)); those are not encoded for 2006.
+- No departmental guidance or case law was searched, including when the Secretary did choose instalments.
+
+### Checks
+
+With `l4-ide-build-122` (`check.sh` passed): `faa-cases-administration.l4` 100 of 100 (79 earlier, 21 new), **0 failed,
+0 refused, 0 errors, 0 warnings.**
+
