@@ -38,11 +38,13 @@ DECLARE `The facts of the job` HAS
     `some of the pay is by the month or longer`                          IS A BOOLEAN
     `the day the employment began`                                       IS A DATE
     `the day the employment began again`                                 IS A MAYBE DATE
+    `the day the earlier employment ended`                               IS A MAYBE DATE
     `the day the work ended`                                             IS A MAYBE DATE
     `the year asked about`                                               IS A NUMBER
     `the number of that year of work, if left and came back`             IS A MAYBE NUMBER
     `the days actually worked in that year`                              IS A NUMBER
     `the days of work in the longest run`                                IS A NUMBER
+    `an earlier employment there had reached 75 days in a row`           IS A MAYBE BOOLEAN
     `the days on the calendar from the first to the last of that run`    IS A MAYBE NUMBER
     `a written contract gives over 74 days`                              IS A BOOLEAN
     `in agriculture and paid no money at all`                            IS A BOOLEAN
@@ -141,13 +143,13 @@ DECLARE `An answer about a date for payment` HAS
     `who this is for`                IS A STRING
 
 `what the Law means by a day of leave` MEANS
-    "a day of leave is not a working day: the days of leave include at most one weekly rest day for each seven days of leave (section 3(a))"
+    "a day of leave is not a working day: the days of leave include at most one weekly rest day for each seven days of leave (section 3(a)); in a five-day week the Law does not say whether the other day off counts"
 
 `who the answer is for` MEANS
     "for employees only: the Law gives leave to a worker and does not say who is one, and this does not cover a person who is self-employed. The text is that of November 2026, so an answer about an earlier year may be wrong."
 
 `how to count days of leave` MEANS
-    "count every day of each leave from the first day off to the last, the weekly rest days included (only one weekly rest day in each seven days of leave counts as leave, section 3(a); in a five-day week the Law does not say whether the other free day counts)"
+    "count every day of each leave from the first day off to the last, the weekly rest days included (only one weekly rest day in each seven days of leave counts as leave, section 3(a); in a five-day week the Law does not say whether the other free day counts); of days already given or taken, leave out those that do not count as leave: holidays not worked, the worker's own illness or accident, reserve duty and the other days of section 5(a), which the question on days inside a leave works out"
 
 GIVEN `sources` IS A `Whether anything gives the worker more than this Law`
 GIVETH A STRING
@@ -178,6 +180,9 @@ DECLARE `A point read the other way` IS ONE OF
     `1 May is counted as a day of leave`
     `pay is worked out by the quarter`
     `the 4 percent is on regular wages only`
+    `an earlier run of 75 days there still counts`
+    `the years of work before a break are not added`
+    `a month said not to be full counts as full`
 
 GIVEN `the point` IS A `A point read the other way`
 GIVETH A STRING
@@ -209,6 +214,12 @@ GIVETH A STRING
         THEN "section 10(b)(2): the pay of the quarter divided by 90, for each day of leave"
     WHEN `the 4 percent is on regular wages only`
         THEN "the 4 percent is taken on the wages for regular hours only, as section 10(c) counts them"
+    WHEN `an earlier run of 75 days there still counts`
+        THEN "a worker who reached 75 days of work in a row in an earlier employment there is no longer one with fewer than 75: section 4(a) counts the days 'with one employer or at one workplace', in one year of work 'or in two years of work in a row', and does not say that the end of an employment starts the count again"
+    WHEN `the years of work before a break are not added`
+        THEN "the years of work before the break are not added: the count starts again with the employment that began again"
+    WHEN `a month said not to be full counts as full`
+        THEN "the month said not to be full counts as full, since the Law does not say what makes a month not full: only the quarter before the leave is taken (section 10(b)(2))"
 
 DECLARE `An open point` HAS
     `the first reading`       IS A STRING
@@ -274,6 +285,8 @@ GIVETH A BOOLEAN
 `give the same` MEANS
         `a`'s `the verdict` EQUALS `b`'s `the verdict`
     AND fromMaybe (0 MINUS 999999) (`a`'s `the figure`) EQUALS fromMaybe (0 MINUS 999999) (`b`'s `the figure`)
+    -- Where neither reading makes a sum, they are the same only if they say the same in short: the days may differ.
+    AND (isJust (`a`'s `the figure`) OR `a`'s `in short` EQUALS `b`'s `in short`)
 
 GIVEN `outcomes` IS A LIST OF `An outcome`
       `words`    IS A LIST OF STRING
@@ -387,9 +400,11 @@ GIVEN `job` IS A `The facts of the job`
       `way` IS A LIST OF `A point read the other way`
 GIVETH A NUMBER
 `the run under the reading` MEANS
-    IF   elem `the 75 days are counted on the calendar` `way`
-    THEN fromMaybe (`job`'s `the days of work in the longest run`) (`job`'s `the days on the calendar from the first to the last of that run`)
-    ELSE `job`'s `the days of work in the longest run`
+    BRANCH IF elem `an earlier run of 75 days there still counts` `way`
+              THEN max 75 (`job`'s `the days of work in the longest run`)
+           IF elem `the 75 days are counted on the calendar` `way`
+              THEN fromMaybe (`job`'s `the days of work in the longest run`) (`job`'s `the days on the calendar from the first to the last of that run`)
+           OTHERWISE `job`'s `the days of work in the longest run`
 
 GIVEN `job` IS A `The facts of the job`
       `way` IS A LIST OF `A point read the other way`
@@ -455,7 +470,79 @@ GIVETH A BOOLEAN
     AND isNothing (`job`'s `the days on the calendar from the first to the last of that run`)
     AND (CONSIDER `job`'s `the day the work ended`
          WHEN NOTHING THEN TRUE
-         WHEN JUST ended THEN (ended MINUS `job`'s `the day the employment began`) PLUS 1 AT LEAST 75)
+         WHEN JUST ended THEN (ended MINUS (`the day this spell of employment began` `job`)) PLUS 1 AT LEAST 75)
+
+-- The employment began again in or before the year asked about, so there are years before a break.
+GIVEN `job` IS A `The facts of the job`
+GIVETH A BOOLEAN
+`came back by the year asked about` MEANS
+    CONSIDER `job`'s `the day the employment began again`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST again THEN DATE_YEAR again AT MOST `job`'s `the year asked about`
+
+-- Where the year asked about falls before the day of coming back: the day the earlier employment ended, if given.
+GIVEN `job` IS A `The facts of the job`
+GIVETH A MAYBE DATE
+`the end of the earlier employment asked about` MEANS
+    CONSIDER `job`'s `the day the employment began again`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST again THEN IF   `job`'s `the year asked about` LESS THAN DATE_YEAR again
+                         THEN `job`'s `the day the earlier employment ended`
+                         ELSE NOTHING
+
+-- The number of the year asked about if the years of work before the break are added to those since. Without the
+-- day the earlier employment ended it is every year since the first day, the most it can be.
+GIVEN `job` IS A `The facts of the job`
+GIVETH A NUMBER
+`the number of the year with the years before the break` MEANS
+    CONSIDER `job`'s `the day the earlier employment ended`
+    WHEN NOTHING THEN `the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)
+    WHEN JUST ended THEN
+        CONSIDER `job`'s `the day the employment began again`
+        WHEN NOTHING THEN `the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)
+        WHEN JUST again THEN
+            (       `the number of the year of work` (`job`'s `the day the employment began`) (DATE_YEAR ended)
+             PLUS   `the number of the year of work` again (`job`'s `the year asked about`)
+             MINUS  (IF DATE_YEAR ended EQUALS DATE_YEAR again THEN 1 ELSE 0))
+
+-- Whether adding or not adding the years before a break changes the length of a full year, where neither the number
+-- of the year nor the day the earlier employment ended is given.
+GIVEN `job` IS A `The facts of the job`
+GIVETH A BOOLEAN
+`the years before the break decide the number` MEANS
+        `job`'s `the days actually worked in that year` GREATER THAN 0
+    AND isNothing (`job`'s `the number of that year of work, if left and came back`)
+    AND isNothing (`job`'s `the day the earlier employment ended`)
+    AND `came back by the year asked about` `job`
+    AND NOT (`a full year of` `with them` EQUALS `a full year of` `without them`)
+    WHERE
+        `with them` MEANS `the number of the year with the years before the break` `job`
+        `without them` MEANS `the number of the year of work` (`the day this spell of employment began` `job`) (`job`'s `the year asked about`)
+        `a full year of` MEANS
+            GIVEN number YIELD
+                `the days of leave for a full year of work` number (`job`'s `the year asked about`) (`job`'s `the listed work`)
+
+GIVEN `job` IS A `The facts of the job`
+GIVETH A BOOLEAN
+`the measure of an earlier year turns on when that employment ended` MEANS
+    CONSIDER `job`'s `the day the employment began again`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST again THEN
+            `job`'s `the year asked about` LESS THAN DATE_YEAR again
+        AND `job`'s `the year asked about` AT LEAST DATE_YEAR (`job`'s `the day the employment began`)
+        AND isNothing (`job`'s `the day the earlier employment ended`)
+        AND `job`'s `the days actually worked in that year` GREATER THAN 0
+        AND `job`'s `the days actually worked in that year` LESS THAN 240
+
+GIVEN `job` IS A `The facts of the job`
+GIVETH A BOOLEAN
+`the day the earlier employment ended does not fit` MEANS
+    CONSIDER `job`'s `the day the earlier employment ended`
+    WHEN NOTHING THEN FALSE
+    WHEN JUST ended THEN
+        CONSIDER `job`'s `the day the employment began again`
+        WHEN NOTHING THEN TRUE
+        WHEN JUST again THEN ended LESS THAN `job`'s `the day the employment began` OR ended AT LEAST again
 
 GIVEN `job` IS A `The facts of the job`
 GIVETH A MAYBE STRING
@@ -468,7 +555,17 @@ GIVETH A MAYBE STRING
                WHEN JUST n THEN n LESS THAN 1 OR NOT (FLOOR n EQUALS n))
               THEN JUST "years of work with an employer are numbered 1, 2, 3 and so on: check the number of the year of work"
            IF (NOT (`the run of days does not matter` `job`)) AND `job`'s `the days of work in the longest run` LESS THAN 1
-              THEN JUST "the longest run of days of work is 0: check the period. Enter the most days of work in a row ever reached with this employer or at this workplace, in any one year of work or two in a row"
+              THEN JUST "the longest run of days of work is 0: check the period. Enter the most days of work in a row reached since the employment last began, with this employer or at this workplace, in any one year of work or two in a row"
+           IF     (NOT (`the run of days does not matter` `job`))
+              AND `job`'s `the days of work in the longest run` LESS THAN 75
+              AND fromMaybe (`job`'s `the days of work in the longest run`) (`job`'s `the days on the calendar from the first to the last of that run`) LESS THAN `job`'s `the days of work in the longest run`
+              THEN JUST "there cannot be more days of work in the longest run than there were days on the calendar from its first day to its last: check both numbers"
+           IF `the day the earlier employment ended does not fit` `job`
+              THEN JUST "the day the earlier employment ended lies between the day the employment first began and the day it began again, and is entered only if it did begin again: check the dates"
+           IF `the years before the break decide the number` `job`
+              THEN JUST "enter either which year of work with this employer or at this workplace this is, or the day the earlier employment ended: the Law does not say whether the years of work before the break are added, and the two ways give different numbers of days"
+           IF `the measure of an earlier year turns on when that employment ended` `job`
+              THEN JUST "enter the day the earlier employment ended: for a year before the one of coming back, whether 200 or 240 days of work is the measure turns on it"
            IF `the calendar length of the run is needed` `job`
               THEN JUST "enter also how many days there were on the calendar from the first day of that run to the last: one reading of the Law counts the 75 days that way"
            OTHERWISE NOTHING
@@ -484,13 +581,19 @@ GIVETH A BOOLEAN
     AND (CONSIDER `job`'s `the day the work ended`
          WHEN NOTHING THEN TRUE
          WHEN JUST ended THEN `job`'s `the year asked about` AT MOST DATE_YEAR ended)
+    AND (CONSIDER `the end of the earlier employment asked about` `job`
+         WHEN NOTHING THEN TRUE
+         WHEN JUST ended THEN `job`'s `the year asked about` AT MOST DATE_YEAR ended)
 
 GIVEN `job` IS A `The facts of the job`
 GIVETH AN `An employment`
 `the employment of the job` MEANS
     `An employment` WITH
         `the first day of work with this employer or at this workplace` IS `the day this spell of employment began` `job`
-        `the day the work ended`                                        IS `job`'s `the day the work ended`
+        `the day the work ended`                                        IS
+            (CONSIDER `the end of the earlier employment asked about` `job`
+             WHEN NOTHING THEN `job`'s `the day the work ended`
+             WHEN JUST ended THEN JUST ended)
         `how the worker is paid`                                        IS (`the pay arrangement of the job` `job`)'s `how the worker is paid`
         `the customary working week`                                    IS `a week of six working days`
         `the breaks in the work`                                        IS EMPTY
@@ -503,8 +606,16 @@ GIVETH A NUMBER
     WHEN JUST given THEN given
     WHEN NOTHING THEN
         IF   elem `the years of section 3(a) start with the first full year` `way`
-        THEN max 1 ((`the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)) MINUS 1)
-        ELSE `the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)
+        THEN max 1 (`counted` MINUS 1)
+        ELSE `counted`
+    WHERE
+        `counted` MEANS
+            IF   `came back by the year asked about` `job`
+            THEN (IF      isNothing (`job`'s `the day the earlier employment ended`)
+                       OR elem `the years of work before a break are not added` `way`
+                  THEN `the number of the year of work` (`the day this spell of employment began` `job`) (`job`'s `the year asked about`)
+                  ELSE `the number of the year with the years before the break` `job`)
+            ELSE `the number of the year of work` (`job`'s `the day the employment began`) (`job`'s `the year asked about`)
 
 GIVEN `job`  IS A `The facts of the job`
       `work` IS A `Listed work done`
@@ -568,7 +679,13 @@ GIVEN `job` IS A `The facts of the job`
       `way` IS A LIST OF `A point read the other way`
 GIVETH A STRING
 `how the days were worked out` MEANS
-    CONCAT "year of work number ", (TOSTRING `number`), " with this employer or at this workplace; a full year of it gives ", (TOSTRING `full`), " days",
+    CONCAT "year of work number ", (TOSTRING `number`), " with this employer or at this workplace",
+        (IF       `came back by the year asked about` `job`
+              AND isNothing (`job`'s `the number of that year of work, if left and came back`)
+              AND isNothing (`job`'s `the day the earlier employment ended`)
+         THEN ", counted from the day the employment began again"
+         ELSE ""),
+        "; a full year of it gives ", (TOSTRING `full`), " days",
         (IF `full` GREATER THAN `the days of leave section 3(a) gives for a year of work` `number`
          THEN " (the longer leave of the 1963 regulations)"
          ELSE " (section 3(a))"),
@@ -578,7 +695,9 @@ GIVETH A STRING
          THEN ", which gives the full number"
          ELSE CONCAT ", so the number is ", (TOSTRING `full`), " x ", (TOSTRING `worked`), " / ", (TOSTRING `measure`),
                        (IF FLOOR `share` EQUALS `share` THEN "" ELSE ", and the part of a day is dropped")),
-               ". For a year still running the figure grows with the days worked."
+               (IF isNothing (`job`'s `the day the work ended`)
+                THEN ". For a year still running the figure grows with the days worked."
+                ELSE ".")
     WHERE
         `number` MEANS `the number of the year under the reading` `job` `way`
         `full` MEANS `the days of a full year` `job` `way`
@@ -592,8 +711,23 @@ GIVETH A STRING
 GIVEN `job` IS A `The facts of the job`
 GIVETH A LIST OF `An open point`
 `the open points of the job` MEANS
-    concat (LIST `on the 75 days`, `on a written contract`, `on the first year`, `on cleaners`, `on the two years`)
+    concat (LIST `on the 75 days`, `on a written contract`, `on an earlier run`, `on the years before a break`, `on the first year`, `on cleaners`, `on the two years`)
     WHERE
+        -- Where it is not known whether an earlier employment reached 75 days, both readings are shown.
+        `on an earlier run` MEANS
+            IF     NOT (`the run of days does not matter` `job`)
+               AND `job`'s `the days of work in the longest run` LESS THAN 75
+               AND `came back by the year asked about` `job`
+               AND fromMaybe TRUE (`job`'s `an earlier employment there had reached 75 days in a row`)
+            THEN LIST (`two readings` "each employment stands by itself: the days in a row are counted since it last began, and only a stop that did not end the employment keeps the count (section 4(b)(7))" `an earlier run of 75 days there still counts`)
+            ELSE EMPTY
+        `on the years before a break` MEANS
+            IF     isNothing (`job`'s `the number of that year of work, if left and came back`)
+               AND isJust (`job`'s `the day the earlier employment ended`)
+               AND `came back by the year asked about` `job`
+               AND `the year asked about holds some of the work` `job`
+            THEN LIST (`two readings` "the years of work before the break are added to those since: section 3(a) counts the years of work 'with one employer or at one workplace'" `the years of work before a break are not added`)
+            ELSE EMPTY
         `on the 75 days` MEANS
             IF     NOT (`the run of days does not matter` `job`)
                AND `job`'s `the days of work in the longest run` LESS THAN 75
@@ -611,8 +745,12 @@ GIVETH A LIST OF `An open point`
         `on the first year` MEANS
             IF     isNothing (`job`'s `the number of that year of work, if left and came back`)
                AND `the year asked about holds some of the work` `job`
-               AND `job`'s `the day the employment began` GREATER THAN `the first day of the year of work` (DATE_YEAR (`job`'s `the day the employment began`))
-               AND `job`'s `the year asked about` GREATER THAN DATE_YEAR (`job`'s `the day the employment began`)
+               AND `job`'s `the days actually worked in that year` GREATER THAN 0
+               AND (   (    `job`'s `the day the employment began` GREATER THAN `the first day of the year of work` (DATE_YEAR (`job`'s `the day the employment began`))
+                        AND `job`'s `the year asked about` GREATER THAN DATE_YEAR (`job`'s `the day the employment began`))
+                    OR (    `came back by the year asked about` `job`
+                        AND `the day this spell of employment began` `job` GREATER THAN `the first day of the year of work` (DATE_YEAR (`the day this spell of employment began` `job`))
+                        AND `job`'s `the year asked about` GREATER THAN DATE_YEAR (`the day this spell of employment began` `job`)))
             THEN LIST (`two readings` "the calendar year in which the work began is the first year of work, though the work began after 1 January (section 1)" `the years of section 3(a) start with the first full year`)
             ELSE EMPTY
         `on cleaners` MEANS
@@ -635,9 +773,11 @@ GIVETH A LIST OF `An open point`
 GIVEN `job` IS A `The facts of the job`
 GIVETH A STRING
 `the words for a short job that goes on` MEANS
-    IF   isNothing (`job`'s `the day the work ended`)
-    THEN ". If the work goes on for more than 74 days in a row, the employer gives days of leave with leave pay, or leave redemption, for these days too, and the fund returns what was paid to it (section 15(c))"
-    ELSE ""
+    BRANCH IF `job`'s `taken on as part of a crew`
+              THEN ". Whoever gave the crew the work owes it, however long the work lasts (section 34)"
+           IF isNothing (`job`'s `the day the work ended`)
+              THEN ". If the work goes on for more than 74 days in a row, the employer gives days of leave with leave pay, or leave redemption, for these days too, and the fund returns what was paid to it (section 15(c))"
+           OTHERWISE ""
 
 -- For a worker with days of leave; for others it says where they stand.
 GIVEN `job` IS A `The facts of the job`
@@ -654,7 +794,7 @@ GIVETH AN `An outcome`
     WHEN `is a crew member who is not the employee of the person who gave the work`
         THEN `outcome` `no` NOTHING "nothing from the person who gave the crew the work" (`the reason for where the worker stands` `stand`)
     WHEN `is paid in place of leave under section 15`
-        THEN `outcome` `ask another question` NOTHING "no days of leave: at least 4 percent of the wage in place of leave" (CONCAT (`the reason for where the worker stands` `stand`), (`the words for a short job that goes on` `job`))
+        THEN `outcome` `ask another question` NOTHING "no days of leave: at least 4 percent of the wage in place of leave: ask the question about the payment in place of leave" (CONCAT (`the reason for where the worker stands` `stand`), (`the words for a short job that goes on` `job`))
     WHEN `has neither, because of a written contract`
         THEN `outcome` `no` (JUST 0) "no days of leave, and no payment in place of leave" (`the reason for where the worker stands` `stand`)
     OTHERWISE `outcome` `no` (JUST 0) "nothing under this Law" (`the reason for where the worker stands` `stand`)
@@ -734,6 +874,7 @@ GIVETH A BOOLEAN
 
 GIVEN `job`  IS A `The facts of the job`
       `pay`  IS A `The pay shown`
+      `way`  IS A LIST OF `A point read the other way`
       `days` IS A NUMBER
 GIVETH A `The facts of leave pay`
 `the leave pay facts` MEANS
@@ -742,7 +883,7 @@ GIVETH A `The facts of leave pay`
         `the days of leave`                                                              IS `days`
         `the wage the worker would have received for that time had they gone on working` IS `days` TIMES (fromMaybe 0 (`pay`'s `the pay for one day of leave, if stated`))
         `the pay of the quarter before the leave`                                        IS fromMaybe 0 (`the quarter before` `pay`)
-        `that quarter had months of partial work`                                        IS `pay`'s `one of those months was not a full month of work`
+        `that quarter had months of partial work`                                        IS `pay`'s `one of those months was not a full month of work` AND NOT (elem `a month said not to be full counts as full` `way`)
         `the pay of the quarter of fullest work in the twelve months before the leave`   IS fromMaybe 0 (`the fullest quarter` `pay`)
         `the worker chooses the quarter of fullest work`                                 IS fromMaybe 0 (`the fullest quarter` `pay`) GREATER THAN fromMaybe 0 (`the quarter before` `pay`)
         `whether a collective agreement determines otherwise what counts as pay`         IS `no agreement or order settles it`
@@ -752,11 +893,18 @@ GIVETH A BOOLEAN
 `has a mixed pay` MEANS `the pay is partly by the month and partly not` (`the pay arrangement of the job` `job`)
 
 GIVEN `job` IS A `The facts of the job`
+      `pay` IS A `The pay shown`
 GIVETH A LIST OF `An open point`
 `the open points of the pay` MEANS
-    IF   `has a mixed pay` `job`
-    THEN LIST (`two readings` "section 10(b)(1): the wage that would have been received for that time, had work gone on" `pay is worked out by the quarter`)
-    ELSE EMPTY
+    append (IF   `has a mixed pay` `job`
+            THEN LIST (`two readings` "section 10(b)(1): the wage that would have been received for that time, had work gone on" `pay is worked out by the quarter`)
+            ELSE EMPTY)
+           (IF       `pay`'s `one of those months was not a full month of work`
+                 AND (`has a mixed pay` `job` OR `the sum is by the quarter` `job` EMPTY)
+                 AND `the quarters are all given` `pay`
+                 AND fromMaybe 0 (`the fullest quarter` `pay`) GREATER THAN fromMaybe 0 (`the quarter before` `pay`)
+            THEN LIST (`two readings` "a month was not full, so the fullest quarter of the last twelve months may be taken instead, as the worker chooses (section 10(b)(2))" `a month said not to be full counts as full`)
+            ELSE EMPTY)
 
 -- Whether the sum is worked out by the quarter: a wage worker's pay, or a mixed pay on that reading.
 GIVEN `job` IS A `The facts of the job`
@@ -775,17 +923,31 @@ GIVEN `job`  IS A `The facts of the job`
       `days` IS A NUMBER
 GIVETH A MAYBE NUMBER
 `the money for so many days` MEANS
+    CONSIDER `the money for so many days, unrounded` `job` `pay` `way` `days`
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST amount THEN JUST (`to the nearest agora` amount)
+
+GIVEN `amount` IS A NUMBER
+GIVETH A NUMBER
+`to the nearest agora` MEANS (FLOOR ((`amount` TIMES 100) PLUS 0.5)) DIVIDED BY 100
+
+GIVEN `job`  IS A `The facts of the job`
+      `pay`  IS A `The pay shown`
+      `way`  IS A LIST OF `A point read the other way`
+      `days` IS A NUMBER
+GIVETH A MAYBE NUMBER
+`the money for so many days, unrounded` MEANS
     BRANCH IF `days` AT MOST 0
               THEN JUST 0
            IF `pay`'s `an approved agreement on what counts as pay` EQUALS `an agreement or order settles it`
               THEN NOTHING
            IF `the sum is by the quarter` `job` `way`
               THEN (IF   `the quarters are all given` `pay`
-                    THEN JUST (`the leave pay under section 10(b)(2)` (`the leave pay facts` `job` `pay` `days`))
+                    THEN JUST (`the leave pay under section 10(b)(2)` (`the leave pay facts` `job` `pay` `way` `days`))
                     ELSE NOTHING)
            IF isNothing (`pay`'s `the pay for one day of leave, if stated`) OR `pay`'s `that figure is the pay of a working day`
               THEN NOTHING
-           OTHERWISE JUST (`the leave pay under section 10(b)(1)` (`the leave pay facts` `job` `pay` `days`))
+           OTHERWISE JUST (`the leave pay under section 10(b)(1)` (`the leave pay facts` `job` `pay` `way` `days`))
 
 GIVEN `pay` IS A `The pay shown`
 GIVETH A STRING
@@ -810,9 +972,11 @@ GIVETH A STRING
               THEN "section 10(b)(2): a month was not full, so give also all three payslips of the quarter, within the last twelve months, in which the work was fullest (if none was fuller, give the same three again)."
            IF `the sum is by the quarter` `job` `way`
               THEN CONCAT "section 10(b)(2): the pay of the quarter divided by 90, times ", (TOSTRING `days`), " days of leave",
-                    (IF   `pay`'s `one of those months was not a full month of work`
-                     THEN "; a month was not full, so the higher of the last quarter and the fullest one of the twelve months before is taken, as the worker may choose"
-                     ELSE ""),
+                    (BRANCH IF NOT (`pay`'s `one of those months was not a full month of work`)
+                                   THEN ""
+                                IF elem `a month said not to be full counts as full` `way`
+                                   THEN "; the month said not to be full is taken as full here, so the quarter before the leave is taken"
+                                OTHERWISE "; a month was not full, so the higher of the last quarter and the fullest one of the twelve months before is taken, as the worker may choose"),
                     ".", (`unless an agreement says otherwise` `pay`)
            IF `pay`'s `that figure is the pay of a working day`
               THEN "the figure given is the pay of a working day; days of leave run through the weekly rest, so a sum needs the pay for one day of the calendar, rest days included (section 10(b)(1))."
@@ -829,6 +993,33 @@ GIVEN `job`  IS A `The facts of the job`
 GIVETH AN `An outcome`
 `a sum for days` MEANS
     `outcome` (IF `days` GREATER THAN 0 THEN `yes` ELSE `no`) (`the money for so many days` `job` `pay` `way` `days`) `short` (`how the money was worked out` `job` `pay` `way` `days`)
+
+GIVEN `money` IS AN `An answer about money`
+      `more`  IS A STRING
+GIVETH AN `An answer about money`
+`saying also` MEANS
+    `An answer about money` WITH
+        `the answer`             IS `money`'s `the answer`
+        `the sum in shekels`     IS `money`'s `the sum in shekels`
+        `why`                    IS CONCAT (`money`'s `why`), `more`
+        `the readings`           IS `money`'s `the readings`
+        `other sources`          IS `money`'s `other sources`
+        `what a day of leave is` IS `money`'s `what a day of leave is`
+        `who this is for`        IS `money`'s `who this is for`
+
+-- Section 15(e): a leave fund may, by an agreement, be paid the leave pay of workers of more than 75 days too.
+GIVEN `money` IS AN `An answer about money`
+      `job`   IS A `The facts of the job`
+GIVETH AN `An answer about money`
+`with the fund that may pay` MEANS
+    IF       `is a wage worker` `job`
+         AND `job`'s `the days of work in the longest run` AT LEAST 75
+         AND NOT (`job`'s `taken on as part of a crew`)
+         AND (   `money`'s `the answer` EQUALS `yes`
+              OR `money`'s `the answer` EQUALS `owed, but a claim may be too late`
+              OR `money`'s `the answer` EQUALS `the Law can be read in more than one way`)
+    THEN `saying also` `money` " By an agreement made with the workers' consent, a leave fund may be paid the leave pay of workers of more than 75 days too (section 15(e)): if there is one here, ask the fund."
+    ELSE `money`
 
 -- A claim under the Law is out of time after three years (section 31).
 GIVEN `money`  IS AN `An answer about money`
@@ -881,7 +1072,7 @@ GIVETH AN `An outcome`
     WHEN `is a crew member, and more is needed`
         THEN `outcome` `more is needed to say` NOTHING "more is needed" (`the reason for where the worker stands` `stand`)
     WHEN `is paid in place of leave under section 15`
-        THEN `outcome` `ask another question` NOTHING "no leave pay: at least 4 percent of the wage in place of leave" (`the reason for where the worker stands` `stand`)
+        THEN `outcome` `ask another question` NOTHING "no leave pay: at least 4 percent of the wage in place of leave: ask the question about the payment in place of leave" (`the reason for where the worker stands` `stand`)
     WHEN `is a crew member who is not the employee of the person who gave the work`
         THEN `outcome` `no` NOTHING "nothing from the person who gave the crew the work" (`the reason for where the worker stands` `stand`)
     WHEN `has neither, because of a written contract`
@@ -901,7 +1092,10 @@ GIVETH AN `An outcome`
         `the words on the days owed` MEANS
             CONCAT " Days of this leave that count as leave: ", (TOSTRING `counting days`), "; days of leave still owed for that year, with what was carried over: ", (TOSTRING `owed days`),
                 (IF `counting days` GREATER THAN `owed days`
-                 THEN ". No more is paid than is owed: the other days are not days of leave under this Law (for a year still running the number owed grows with the days worked)."
+                 THEN CONCAT ". No more is paid here than is owed on these figures. If days beyond them are days of earlier years kept without the employer's consent, the Law can be read in two ways about them: ask how many days of leave are left",
+                          (IF isNothing (`job`'s `the day the work ended`)
+                           THEN " (for a year still running the number owed grows with the days worked)."
+                           ELSE ".")
                  ELSE "."),
                 " A part of a day is not counted."
 
@@ -920,21 +1114,43 @@ GIVETH AN `An answer about money`
               THEN `money answered` `job` `more is needed to say` NOTHING (CONCAT "count the days of this leave, and of any given before it, as the Law does, and enter them again: ", `how to count days of leave`) EMPTY
            IF `leave`'s `worked for pay during the leave` AND isNothing (`leave`'s `that work was regular`)
               THEN `money answered` `job` `more is needed to say` NOTHING "find out whether the work done during the leave was regular work for pay: the right to leave pay is lost only then, and the Law does not say what makes work regular (section 12)" EMPTY
+           IF `leave`'s `days among them that do not count as leave` GREATER THAN `leave`'s `the days of this leave`
+              THEN `money answered` `job` `more is needed to say` NOTHING "there cannot be more days that do not count as leave than days of this leave: check both numbers" EMPTY
+           IF     `leave`'s `worked for pay during the leave`
+              AND fromMaybe FALSE (`leave`'s `that work was regular`)
+              AND (   `leave`'s `the days of the leave on which that work was done` AT MOST 0
+                   OR `leave`'s `the days of the leave on which that work was done` GREATER THAN `leave`'s `the days of this leave`)
+              THEN `money answered` `job` `more is needed to say` NOTHING "regular work for pay during the leave is entered: enter also on how many days of the leave it was done, from 1 to the days of this leave" EMPTY
            OTHERWISE
-              `with the time limit`
-                  (`money from` `job` (`settled under` `points` (GIVEN way YIELD `the leave pay under one reading` `job` `pay` `leave` way)))
+              `saying when the three years were counted from`
+                  (`with the fund that may pay`
+                      (`with the time limit`
+                          (`money from` `job` (`settled under` `points` (GIVEN way YIELD `the leave pay under one reading` `job` `pay` `leave` way)))
+                          (`leave`'s `the first day of this leave`)
+                          (`leave`'s `the day of asking`))
+                      `job`)
                   (`leave`'s `the first day of this leave`)
                   (`leave`'s `the day of asking`)
     WHERE
         `points` MEANS concat (LIST `of the job`, `of the pay`, `of the work during leave`)
         `of the job` MEANS `the open points of the job` `job`
-        `of the pay` MEANS `the open points of the pay` `job`
+        `of the pay` MEANS `the open points of the pay` `job` `pay`
         `of the work during leave` MEANS
             IF       `leave`'s `worked for pay during the leave`
                  AND fromMaybe FALSE (`leave`'s `that work was regular`)
                  AND `leave`'s `the days of the leave on which that work was done` LESS THAN `leave`'s `the days of this leave`
             THEN LIST (`two readings` "regular work for pay during the leave loses all the leave pay for it (section 12)" `only the days worked in lose the leave pay`)
             ELSE EMPTY
+
+GIVEN `money`  IS AN `An answer about money`
+      `first`  IS A DATE
+      `asked`  IS A DATE
+GIVETH AN `An answer about money`
+`saying when the three years were counted from` MEANS
+    IF       NOT (`the claim is brought within the limitation period` `first` `asked`)
+         AND NOT (`money`'s `the answer` EQUALS `no`)
+    THEN `saying also` `money` " The three years are counted here from the first day of the leave. The pay falls due later, on the pay day at the latest (section 11), so a claim made within three years of that day may still be in time."
+    ELSE `money`
 
 § `The days of leave that are left`
 
@@ -1118,7 +1334,7 @@ GIVETH AN `An outcome`
     WHEN `is a crew member, and more is needed`
         THEN `outcome` `more is needed to say` NOTHING "more is needed" (`the reason for where the worker stands` `stand`)
     WHEN `is paid in place of leave under section 15`
-        THEN `outcome` `ask another question` NOTHING "no redemption: at least 4 percent of the wage in place of leave" (`the reason for where the worker stands` `stand`)
+        THEN `outcome` `ask another question` NOTHING "no redemption: at least 4 percent of the wage in place of leave: ask the question about the payment in place of leave" (`the reason for where the worker stands` `stand`)
     WHEN `is a crew member who is not the employee of the person who gave the work`
         THEN `outcome` `no` NOTHING "nothing from the person who gave the crew the work" (`the reason for where the worker stands` `stand`)
     WHEN `has neither, because of a written contract`
@@ -1143,15 +1359,17 @@ GIVETH AN `An answer about money`
             CONSIDER `what does not fit about the days left` `job` `left`
             WHEN JUST wrong THEN `money answered` `job` `more is needed to say` NOTHING wrong EMPTY
             WHEN NOTHING THEN
-                `with the time limit`
-                    (`money answered` `job` (`settled`'s `the verdict reached`) (`settled`'s `the figure reached`)
-                        (CONCAT (`settled`'s `the reason reached`), (`how the payslip differs` `left` (`the days settled`'s `the figure reached`)))
-                        (`settled`'s `the readings reached`))
-                    ended `day of asking`
+                `with the fund that may pay`
+                    (`with the time limit`
+                        (`money answered` `job` (`settled`'s `the verdict reached`) (`settled`'s `the figure reached`)
+                            (CONCAT (`settled`'s `the reason reached`), (`how the payslip differs` `left` (`the days settled`'s `the figure reached`)))
+                            (`settled`'s `the readings reached`))
+                        ended `day of asking`)
+                    `job`
     WHERE
         `settled` MEANS
             `settled under`
-                (append (`the open points of the job and of what is left` `job` `left`) (`the open points of the pay` `job`))
+                (append (`the open points of the job and of what is left` `job` `left`) (`the open points of the pay` `job` `pay`))
                 (GIVEN way YIELD `the redemption under one reading` `job` `pay` `left` way)
         `the days settled` MEANS
             `settled under`
@@ -1170,9 +1388,13 @@ GIVETH A LIST OF `An open point`
 GIVEN `who`                          IS A `Who is asking`
       `through the payments section` IS A BOOLEAN
       `still working`                IS A BOOLEAN
+      `in a crew`                    IS A BOOLEAN
 GIVETH A STRING
 `how a payment in place of leave is paid` MEANS
     CONCAT
+        (IF   `in a crew`
+         THEN "for a member of a crew, the employer meant here is the person who gave the crew the work, who owes this however long the work lasts (section 34). "
+         ELSE ""),
         (CONSIDER `who`
          WHEN `the worker asks` THEN
             IF   `through the payments section`
@@ -1183,7 +1405,7 @@ GIVETH A STRING
             THEN "pay it not to the worker but to the payments section by the Employment Service, unless the Minister directed it to a leave fund (section 15(b) and the regulations of 1971)."
             ELSE "note first that of the four leave funds named in the notes to the Law three are closed; the one still listed is the general leave fund of Yuvalim. Pay the money not to the worker but to the leave fund of the branch of work, by the start of the month after each month of work, in cash or by cheque with a signed declaration for each worker, or in a way agreed in writing with the fund and approved by the registrar, and give the worker a signed copy of the declaration (section 15(b) and (c); leave funds regulations 15 and 16). An employer who kept in time all the terms of a written agreement with the fund, approved by the registrar, is discharged (regulation 17). Where there is no fund for the branch, the texts held do not say where it goes."),
         " If it has not been paid, it is a debt to the fund or to whoever is to be paid (section 16), and in a prosecution a court may order the employer to pay it, at the request of the worker or of that body (section 30(b)). Money put into the worker's hand is not the way the Law gives, and does not clear what is owed to the fund or the payments section.",
-        (IF   `still working`
+        (IF   `still working` AND NOT `in a crew`
          THEN " If the work goes on for more than 74 days in a row, the employer gives leave pay or leave redemption for these days too, and the fund returns to the employer what was paid for the worker (section 15(c))."
          ELSE "")
 
@@ -1202,9 +1424,13 @@ GIVETH AN `An outcome`
     WHEN `is paid in place of leave under section 15` THEN
         IF count (`wages`'s `the wages, payslip by payslip`) EQUALS 0
         THEN `outcome` `yes` NOTHING "at least 4 percent of the wages in place of leave" (CONCAT "at least 4 percent of the wage is owed in place of leave (section 15(a)): give the wages to have a sum. ", `where it goes`)
-        ELSE `outcome` `yes` (JUST (`the least payment in place of leave` `counted`)) "at least 4 percent of the wages in place of leave" (CONCAT "at least 4 percent of the wage is owed in place of leave (section 15(a)); the figure is that least sum. ", `where it goes`)
+        ELSE `outcome` `yes` (JUST (`to the nearest agora` (`the least payment in place of leave` `counted`))) "at least 4 percent of the wages in place of leave" (CONCAT "at least 4 percent of the wage is owed in place of leave (section 15(a)); the figure is that least sum. ", `where it goes`)
     WHEN `has days of leave under section 3`
-        THEN `outcome` `ask another question` NOTHING "days of leave under section 3, and no payment in place: ask about the days of leave" "section 3, not section 15, applies to this worker: no payment in place of leave. Ask about the days of leave, the leave pay and, when work ends, leave not taken (after few days of work the number of days may be 0)"
+        THEN `outcome` `ask another question` NOTHING "days of leave under section 3, and no payment in place: ask about the days of leave"
+                (CONCAT "section 3, not section 15, applies to this worker: no payment in place of leave. Ask about the days of leave, the leave pay and, when work ends, leave not taken (after few days of work the number of days may be 0)",
+                        (IF `is a wage worker` `job` AND `job`'s `the days of work in the longest run` AT LEAST 75
+                         THEN ". Where money was paid to a leave fund for a worker who then went on working more than 74 days in a row, the employer gives leave pay or leave redemption for those days too, and the fund returns to the employer, when asked, what was paid (section 15(c))"
+                         ELSE ""))
     WHEN `is a crew member, and more is needed`
         THEN `outcome` `more is needed to say` NOTHING "more is needed" (`the reason for where the worker stands` `stand`)
     WHEN `is a crew member who is not the employee of the person who gave the work`
@@ -1216,7 +1442,7 @@ GIVETH AN `An outcome`
             IF   elem `the 4 percent is on regular wages only` `way`
             THEN sum (`wages`'s `the wages, payslip by payslip`) MINUS sum (`wages`'s `overtime and expense sums among them`)
             ELSE sum (`wages`'s `the wages, payslip by payslip`)
-        `where it goes` MEANS `how a payment in place of leave is paid` `who` (`wages`'s `wages are paid through the payments section`) (isNothing (`job`'s `the day the work ended`))
+        `where it goes` MEANS `how a payment in place of leave is paid` `who` (`wages`'s `wages are paid through the payments section`) (isNothing (`job`'s `the day the work ended`)) (`job`'s `taken on as part of a crew`)
 
 GIVEN `job`            IS A `The facts of the job`
       `wages`          IS A `The wages shown`
@@ -1227,15 +1453,24 @@ GIVETH AN `An answer about money`
     CONSIDER `what does not fit about the job` `job`
     WHEN JUST missing THEN `money answered` `job` `more is needed to say` NOTHING missing EMPTY
     WHEN NOTHING THEN
-        CONSIDER `job`'s `the day the work ended`
-        WHEN NOTHING THEN `answer`
-        WHEN JUST ended THEN `with the time limit` `answer` ended `day of asking`
+        IF sum (`wages`'s `overtime and expense sums among them`) GREATER THAN sum (`wages`'s `the wages, payslip by payslip`)
+        THEN `money answered` `job` `more is needed to say` NOTHING "the overtime and expense sums cannot be more than the wages: enter in the wages everything on the payslips, the overtime and expense sums too" EMPTY
+        ELSE (CONSIDER `job`'s `the day the work ended`
+              WHEN NOTHING THEN `answer`
+              WHEN JUST ended THEN `with the time limit` `answer` ended `day of asking`)
     WHERE
-        `answer` MEANS
+        `points` MEANS append (`the open points of the job` `job`) (`the open points of the sums for overtime and expenses` (`wages`'s `overtime and expense sums among them`))
+        `from the readings` MEANS
             `money from` `job`
-                (`settled under`
-                    (append (`the open points of the job` `job`) (`the open points of the sums for overtime and expenses` (`wages`'s `overtime and expense sums among them`)))
-                    (GIVEN way YIELD `the payment in place under one reading` `job` `wages` `who` way))
+                (`settled under` `points` (GIVEN way YIELD `the payment in place under one reading` `job` `wages` `who` way))
+        -- Where the readings part, each one's own words are not shown, so who is paid, and when, is said here.
+        `answer` MEANS
+            IF       `from the readings`'s `the answer` EQUALS `the Law can be read in more than one way`
+                 AND any (GIVEN way YIELD `where the worker stands` `job` way EQUALS `is paid in place of leave under section 15`) (`the ways of reading` `points`)
+            THEN `saying also` `from the readings`
+                     (CONCAT " Where a reading gives the payment in place of leave: ",
+                             (`how a payment in place of leave is paid` `who` (`wages`'s `wages are paid through the payments section`) (isNothing (`job`'s `the day the work ended`)) (`job`'s `taken on as part of a crew`)))
+            ELSE `from the readings`
 
 § `The days inside a leave`
 
@@ -1341,7 +1576,7 @@ GIVETH AN `An answer about when leave is given`
                       (IF `days for the year` GREATER THAN `days taken`
                        THEN CONCAT " The ", (TOSTRING (`days for the year` MINUS `days taken`)), " days not yet taken are not lost: they are to be given by the date shown", (IF `carried` GREATER THAN 0 THEN ", or, carried over, with the leave of the two following years." ELSE ".")
                        ELSE ""),
-                      " A collective agreement, contract of work or custom may give more (section 38). One day of your own choice and one listed day may be taken during the year of work itself, with 30 days' notice (section 6(b))."
+                      " A collective agreement, contract of work or custom may give more (section 38). One day that the worker chooses and one listed day may be taken during the year of work itself, with 30 days' notice (section 6(b)). In an emergency the Minister may by order put off the date of leave, and then sets from when it is given or how the worker is made whole (section 32)."
                   `what a day of leave is`            IS `what the Law means by a day of leave`
                   `who this is for`                   IS `who the answer is for`
     WHERE
@@ -1375,9 +1610,25 @@ DECLARE `The day asked for` HAS
 GIVEN `asked` IS A `The day asked for`
 GIVETH A `A plain answer`
 `the answer about a day of your own choosing` MEANS
-    BRANCH IF `asked`'s `the workplace does not work that day, other than the weekly rest`
+    BRANCH IF NOT (`asked`'s `the workplace does not work that day, other than the weekly rest`)
+              THEN `the answer for a day on which the workplace works` `asked`
+           IF NOT `it is 1 May`
               THEN `plain` `no` "no day of leave is used up: it is a holiday on which one does not work here, which section 5(a)(2) does not count as leave (sections 5(a)(2) and 6(b))"
-           IF NOT (DATE_YEAR (`asked`'s `the day wanted`) EQUALS `asked`'s `the year of work the leave is for`)
+           OTHERWISE
+              `plain` (IF `otherwise`'s `the answer` EQUALS `no` THEN `no` ELSE `the Law can be read in more than one way`)
+                  (CONCAT "1 May with the workplace closed by agreement or custom can be read in two ways. First: it is a holiday on which one does not work, which does not count as leave (section 5(a)(2)), so no day of leave is used up. Second: section 5(a)(2) does not name 1 May, as section 4(b)(2) does beside the holidays, so a day of leave would be used up; on that reading: ", `otherwise`'s `why`)
+    WHERE
+        `otherwise` MEANS `the answer for a day on which the workplace works` `asked`
+        `it is 1 May` MEANS
+               (DATE_MONTH (`asked`'s `the day wanted`) EQUALS 5 AND DATE_DAY (`asked`'s `the day wanted`) EQUALS 1)
+            OR (CONSIDER `asked`'s `the listed day it is, if it is one`
+                WHEN NOTHING THEN FALSE
+                WHEN JUST listed THEN listed EQUALS `the first of May`)
+
+GIVEN `asked` IS A `The day asked for`
+GIVETH A `A plain answer`
+`the answer for a day on which the workplace works` MEANS
+    BRANCH IF NOT (DATE_YEAR (`asked`'s `the day wanted`) EQUALS `asked`'s `the year of work the leave is for`)
               THEN `plain` `ask another question` "section 6(b) is about a day taken during the year of work for which the leave is given; for another year, ask when leave is given"
            IF NOT (`the employer was told at least 30 days ahead` (`asked`'s `the day wanted`) (`asked`'s `the day the employer was told`))
               THEN `plain` `no` "not under section 6(b): the employer must be told at least 30 days ahead, and this is less. (This takes the 30 days to apply to both days of section 6(b); on another reading they apply only to the day from the list.)"

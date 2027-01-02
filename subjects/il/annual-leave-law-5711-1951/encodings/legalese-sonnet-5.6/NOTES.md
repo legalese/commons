@@ -7,10 +7,12 @@ Nothing here is legal advice, and nobody has reviewed it (see "Not reviewed").
 
 ## Seats
 
-- **The worker** (`al-seat.l4`) and **the employer's payroll clerk** (`al-seat-employer.l4`): the same six questions (days of leave; leave pay; money for leave not taken; payment in place of leave; which days of a leave count; when leave is given and what is carried over).
+- **The worker** (`al-seat.l4`) and **the employer's payroll clerk** (`al-seat-employer.l4`): the same ten questions (days of leave; days of leave left; leave pay; money for leave not taken; payment in place of leave; which days of a leave count; when leave is given and what is carried over; a day of the worker's own choosing and a listed day; warning of the date of leave; by when leave pay is paid).
 
 Both pass plain facts to `al-facts.l4`, which works out where the worker stands once (`where the worker stands`) and starts every number and sum from it.
-Every answer about days says that they include at most one weekly rest day for each seven; 0 is answered only where nothing is due from anybody (see "When the answer is 0"); where the text leaves an amount open no single sum is given and the readings are listed.
+Every answer about days says that they include at most one weekly rest day for each seven, and that in a five-day week the Law does not say whether the other day off counts.
+Where the text can be read in two ways that differ on the facts given, no single figure is given: each reading is listed with its words and what it gives.
+0 is answered only where the Law itself gives nothing on the facts (see "When the answer is 0").
 Each case of one seat has its mirror in the other, with the same facts and answer.
 
 **No question is published yet.**
@@ -35,7 +37,7 @@ Each carries its `@export` line as a comment (`-- publish as:`), to be added onc
 Unofficial Hebrew consolidations from Hebrew Wikisource as they stood on 1 November 2026: pages 284196 (the Law), 321065, 1726065, 1726074, 1726061, 1726058 and 1726040.
 Quote lines read `-- src:p<page>:<line> | words`; line numbers are those of the plain text of each page.
 Texts of earlier versions are not held.
-Money is exact; nothing is rounded; the fines of section 28 are stated in pounds, as the text states them, and nothing is converted.
+The seats round a sum of money to the nearest agora, and days of leave are whole days; the fines of section 28 are stated in pounds, as the text states them, and nothing is converted.
 When a payment is late belongs to the Wage Protection Law 5718-1958, encoded separately.
 
 The list of amendments in the consolidation was compared with the laws published in Sefer HaChukim as held by github.com/lexifina/israel-law at commit d5e82f6532ca (newest 2 August 2026), and none that amends this law was missing; the amended words were not compared, and later amendments were not looked for.
@@ -59,9 +61,9 @@ Disposition: **encoded** (a rule decides it), **input** (the person states it), 
 | 3(a) | at most one weekly rest in each seven days of leave | encoded | `the most weekly rest days that the days of leave include` |
 | 3(b) | tie all year: full days at 200 days worked; else in proportion, part day dropped | encoded | `the days of leave under section 3(b)` |
 | 3(c) | tie part of the year: the same with 240 | encoded | `the days of leave under section 3(c)` |
-| 4(a) | no section 3 for a wage worker under 75 consecutive days, over one or two years | encoded | `section 3 does not apply to the worker` |
+| 4(a) | no section 3 for a wage worker under 75 consecutive days, over one or two years | encoded; an earlier employment there of 75 days is read both ways (F27) | `section 3 does not apply to the worker` |
 | 4(b)(1)-(8) | breaks that keep days consecutive | encoded | `the break leaves the days of work consecutive` |
-| 5(a)(1)-(7) | days not counted as leave, notice over 14 days | encoded | `the days that section 5(a) does not count as leave` |
+| 5(a)(1)-(7) | days not counted as leave, notice over 14 days | encoded; 1 May and the days of a long notice are read both ways (F10, F30) | `the days that section 5(a) does not count as leave` |
 | 5(b) | the leave stops and is made up in the same year | encoded | `the days of leave still to be made up` |
 | 6(a) | last month of the year or the following year | encoded | `section 6(a) allows the leave for that year to be given on the day` |
 | 6(b) | a day of choice and a listed day, 30 days' notice; section 5 unaffected | encoded | `the worker may take a day of leave on a day they choose`, `... on a listed day`, `the chosen day counts as a day of leave` |
@@ -72,7 +74,7 @@ Disposition: **encoded** (a rule decides it), **input** (the person states it), 
 | 9(a),(b) | start fixed 14 days ahead and recorded; not for parts under 7 days | encoded | `section 9(a) was observed in fixing the start date`, the duty to record |
 | 10(a) | the employer pays the ordinary wage for the days | encoded | `the leave pay` |
 | 10(b)(1) | pay by the month or longer: what would have been received | encoded (the sum is an input) | `the leave pay under section 10(b)(1)` |
-| 10(b)(2) | wage worker: quarter / 90, or fullest quarter at the worker's choice | encoded | `the leave pay under section 10(b)(2)` |
+| 10(b)(2) | wage worker: quarter / 90, or fullest quarter at the worker's choice | encoded; where a month is said not to be full and the fullest quarter is higher, both sums are shown (F21) | `the leave pay under section 10(b)(2)` |
 | 10(c) | what counts; approved agreement; expenses | encoded; the agreement not held | `the pay counted under section 10(c)` |
 | 11 | by pay day; two days before for 7 days or more on demand | encoded | `the latest day for paying the leave pay` |
 | 12 | regular work for pay during leave loses leave pay; recovery | encoded | `the worker has lost the right to leave pay` |
@@ -93,9 +95,9 @@ Disposition: **encoded** (a rule decides it), **input** (the person states it), 
 | 29 | officers of a body of persons, two defences | encoded | `the person is also regarded as guilty of the offence` |
 | 30(a)-(c) | court orders of payment and their enforcement | encoded | `the court may order ...` |
 | 31 | three years' limitation | encoded | `the claim is brought within the limitation period` |
-| 32 | emergency postponement by order | encoded (refuses where an order applies) | `the leave may be given on the day, counting any order under section 32` |
+| 32 | emergency postponement by order | encoded (the rule refuses where an order applies); the answer on when leave is given says that an order may move the date | `the leave may be given on the day, counting any order under section 32` |
 | 33 | State employees are as others | inert: no rule asks who employs in that respect | |
-| 34 | crews | encoded | `section 34 treats the crew member as a wage worker with under 75 days` |
+| 34 | crews | encoded; the seats say that whoever gave the crew the work owes the payment, however long the work lasts | `section 34 treats the crew member as a wage worker with under 75 days` |
 | 35(a)(1),(3) | agriculture paid in kind; casual work outside the business | encoded | `this Law does not apply to the worker` |
 | 35(a)(2) | deleted (note to line 160) | inert | |
 | 35(b) | regulations saying what casual work is | not held | casual is asked |
@@ -154,14 +156,15 @@ Each ground is one of four kinds, and only the fourth is answered 0.
 | a crew member who is not the employee of the person who gave the work (34) | 1 | no, no figure; ask whoever employs the member |
 | leave pay or redemption asked for a worker who is paid in place of leave (4, 15, 34) | 1 and 3 | no figure; the employer pays a fund or the payments section, which holds the money; ask the payment-in-place question |
 | a sum for work done long ago that a fund holds (15(d), 16) | 1 | the answer names the fund or the section |
-| not known whether an agreement sets what counts as pay; crew status not known; work during leave not known to be regular; payslips not given | 2, missing | no figure; what is missing |
+| crew status not known; work during leave not known to be regular; payslips not given; a calendar, a number of the year or a day the earlier employment ended that the figure turns on | 2, missing | no figure; what is missing (where only the payslips are missing, the answer is yes, with no sum) |
+| facts that cannot all be true: more days of work than days on the calendar, more overtime than wages, more days that do not count than days of leave, regular work on no day of the leave, days of notice that do not fit together | 2 | no figure; what to check |
 | redemption asked while the work goes on; payment in place asked for a worker who has days of leave | 3, wrong question | no figure; the question to ask |
-| written contract over 74 days and under 75 days worked (days, leave pay, redemption) | the text does not settle it (F18) | no figure; both sections |
-| the same, for the payment in place (15(a)); but 0 for redemption where the balance is 0 or the claim is out of time | 4 | 0 |
+| written contract over 74 days and under 75 days worked | the readings differ (F18) | no single figure; each reading with what it gives, among them 0 |
 | outside the Law: agriculture paid in kind, casual work (35(a)) | 4, the Law gives nothing | 0; another law or the terms of work may give |
-| days of leave of a worker paid in place of leave | 4 for days; the money is elsewhere | 0 days, with the payment, the fund and the question named |
-| work not in that year, or before 1951; days worked give less than one whole day (3(b), (c)) | 4 | 0 |
-| no days of leave asked for; leave pay lost by regular work during leave (12); balance 0; claim after three years (31); no day of work (15(a)) | 4 | 0 |
+| days of leave of a worker paid in place of leave | 3: the money is the answer | no figure; at least 4 percent is owed in place of leave; ask the payment-in-place question |
+| work not in that year, or before 1951; days worked give less than one whole day (3(b), (c)); no day worked in the year | 4 | 0 |
+| no days of leave asked for; leave pay lost by regular work during the whole leave (12); no days left | 4 | 0 |
+| a claim after three years (31) | not a ground for 0 | the figure, as owed, with the words that a claim may be too late |
 | fewer than seven days taken, no consent, or longer leave: nothing is carried over (7(a), reg 5) | 4 | 0 |
 
 Every money answer says once, in `other sources`, that this is what the Law gives and that a collective agreement, contract or custom may give more (section 38); the answer about days says the same, by what the person says of other sources.
@@ -170,35 +173,43 @@ Every money answer says once, in `other sources`, that this is what the Law give
 
 Each choice is **decided by Claude 2027-01-02, pending Meng's review**.
 The words quoted are those the choice turns on.
+"Both shown" means that where the two readings give different results on the facts given, the seats give no single figure and list each reading with what it gives.
+"One taken" means that the rules follow the first reading.
 
-| fork | words | reading taken | other reading |
-| --- | --- | --- | --- |
-| F1 number of the year | "לכל שנת עבודה אצל מעסיק אחד" | the year work began is year 1, even if part of a year | years are counted only from the first full year |
-| F2 weekly rest in the days | "לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה" | at most one for each whole seven | a further one for a remaining part of a week |
-| F3 one or two years of listed work | "בשנת עבודה אחת או בשתי שנות עבודה רצופות" | the year asked and the one before, some work in the year asked | any two consecutive years |
-| F4 cleaners in contact with patients | "וכן, לעובדי נקיון במוסדות כאמור, הבאים במגע" | 42 days with no count of days | they too need 200 days |
-| F5 longer leave below section 3(a) | "חופשה ארוכה מזו" | a regulation never shortens the leave of section 3(a) | the regulation's figure replaces the scale |
-| F6 carry-over of longer leave | "החופשה לפי תקנות 1 עד 4 אינה ניתנת לצבירה" | barred where the regulations give at least what section 3(a) does | barred only where they give more |
-| F7 days worked and longer leave | "יהיה מספר ימי החופשה כאמור בסעיף קטן (א)" | the longer leave is reduced by days worked too | the regulations' figure is not reduced |
-| F8 birth and parenthood period | "חופשה או פגרה שניתנה לעובד על פי חוק" | keeps days consecutive, as leave by law | not on the list |
-| F9 what 75 days counts | "75 ימים רצופים", "רואים ימי עבודה כרצופים" | days of work, joined across listed breaks | days of the employment, breaks included |
-| F10 notice days over 14 | "אלא אם עלו על ארבעה עשר ובמידה שעלו" | the excess over 14 of the whole notice may be counted | only days after the fourteenth of the notice |
-| F11 made up "that year" | "תוך אותה שנת עבודה" | the year in which the leave falls | the year for which the leave is given |
-| F12 the 30 days | "ובלבד שהודיע" | applies to both days of section 6(b) | to the listed day only |
-| F13 listed days | Schedule, items 1 to 7 | open to every worker | only to members of the community concerned |
-| F14 two following years | "בשתי שנות העבודה הבאות" | the two after the year the leave is for | the two after the year of the agreement |
-| F15 start of limitation | "תקופת ההתישנות לכל תביעה" | the day is asked; the third anniversary is in time; in the seats, counted from the day work ended | another starting day, such as the day each year's leave fell due |
-| F16 register details after leaving | p1726065 (6), (7) | required once the worker has stopped | required, blank, from the start |
-| F17 first of the month | "בתחלת החודש" | the first day | a few days at the beginning |
-| F18 written contract and under 75 days | 4(a) and 15(a) "ואין ביניהם חוזה עבודה בכתב" | days of leave: no single answer; payment in place: not due | the worker has days of leave under section 3 |
-| F19 balance older than two years | "החופשה המגיעה לו" (13), 7(a) | no single sum where the balance holds older days | all are due; or only the year of ending and the two before |
-| F20 monthly pay for a number of days | "שכר העבודה שהעובד היה מקבל" | a stated pay for one day is taken as that wage; with none, no sum | a divisor of the monthly wage, which the Law does not give |
-| F21 two quarters | "הכל לפי בחירת העובד" | where a month was not full, the higher of the two is shown | the worker's actual choice, even if lower |
-| F22 mixed pay | 10(b)(1) "כולו או חלקו" and the definition of "עובד בשכר" | both paragraphs can be read to apply; no single sum | the main part of the pay decides |
-| F23 wage for the 4 percent | "4% לפחות משכר העבודה" | where there are overtime or expense sums, both figures and no single one | all wages; or the regular wage of 10(c) |
-| F24 "regular work for pay" | "עבודה סדירה בשכר" | asked of the person; "not known" gives no answer | any paid work |
-| F25 agreement on what counts | "זולת אם נקבע אחרת בהסכם קיבוצי שאושר" | unknown or existing: no sum | compute on the Law's definition and flag it |
-| F26 when 0 is answered | "זכאי", "תשולם", "לקרן החופשה" | 0 is answered only where nothing is due from anybody; other grounds give no figure (see the table above) | 0 wherever the employer owes the worker nothing directly |
+| fork | words | one reading | other reading | what is answered |
+| --- | --- | --- | --- | --- |
+| F1 the first year of work | "לכל שנת עבודה אצל מעסיק אחד" | the year work began is year 1, even if part of a year | years are counted only from the first full year | both shown |
+| F2 weekly rest in the days | "לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה" | at most one for each whole seven | a further one for a remaining part of a week | one taken |
+| F3 two years of listed work | "בשנת עבודה אחת או בשתי שנות עבודה רצופות" | the year asked and the one before it | the year asked and the one after it | both shown, where days in the year after are given |
+| F4 cleaners in contact with patients | "וכן, לעובדי נקיון במוסדות כאמור, הבאים במגע" | 42 days with no count of days of work | they too need 200 days | both shown |
+| F5 longer leave below section 3(a) | "חופשה ארוכה מזו" | a regulation never shortens the leave of section 3(a) | the regulation's figure replaces the scale | one taken |
+| F6 carry-over of longer leave | "החופשה לפי תקנות 1 עד 4 אינה ניתנת לצבירה" | barred where the regulations give at least what section 3(a) does | barred only where they give more | one taken |
+| F7 days worked and longer leave | "יהיה מספר ימי החופשה כאמור בסעיף קטן (א)" | the longer leave is reduced by days worked too | the regulations' figure is not reduced | one taken |
+| F8 birth and parenthood period | "חופשה או פגרה שניתנה לעובד על פי חוק" | it keeps days consecutive, as leave by law | it is not on the list | one taken |
+| F9 what 75 days counts | "75 ימים רצופים", "רואים ימי עבודה כרצופים" | days of work, joined across the listed breaks | days on the calendar, breaks included | both shown |
+| F10 days of a notice over 14 | "אלא אם עלו על ארבעה עשר ובמידה שעלו" | the excess over 14 of the whole notice may be counted | only days after the fourteenth of the notice | both shown |
+| F11 made up "that year" | "תוך אותה שנת עבודה" | the year in which the leave falls | the year for which the leave is given | one taken, and said where a leave runs into the next year |
+| F12 the 30 days | "ובלבד שהודיע" | they apply to both days of section 6(b) | to the listed day only | one taken, and said with a refusal |
+| F13 listed days | the Schedule, items 1 to 7 | open to every worker | only to members of the community concerned | one taken, and said with a yes |
+| F14 two following years | "בשתי שנות העבודה הבאות" | the two after the year the leave is for | the two after the year in which the days are taken | both shown where they give different answers for the year asked; otherwise the first, and the second named |
+| F15 start of limitation | "תקופת ההתישנות לכל תביעה" | counted from the day work ended; for leave pay from the first day of the leave; the third anniversary is in time | another starting day, such as the day the payment fell due | one taken; for leave pay it is said that the pay falls due later |
+| F16 register details after leaving | p1726065 reg 1 (6), (7) | required once the worker has stopped | required, blank, from the start | one taken |
+| F17 first of the month | "בתחלת החודש" | the first day | a few days at the beginning | one taken |
+| F18 written contract and under 75 days | 4(a), and 15(a) "ואין ביניהם חוזה עבודה בכתב" | no days of leave and no payment in place | the payment in place is due all the same (4(a), last sentence); or the worker is not temporary and section 3 applies | all three shown |
+| F19 days older than two years | "החופשה המגיעה לו" (13), 7(a) | all days not given are still owed | only those still within their time: this year, the year before, and of the year before that those agreed to be carried | both shown for days left and money for leave not taken; the leave pay question sends to days left |
+| F20 monthly pay for a number of days | "שכר העבודה שהעובד היה מקבל" | a stated pay for one day of the calendar is taken as that wage | a divisor of the monthly wage, which the Law does not give | one taken: with no such figure, or with the pay of a working day, no sum |
+| F21 a month that was not full | "היו ברבע השנה כאמור חדשי עבודה לא־מלאה" | the month the person says was not full makes the fullest quarter count, by the worker's choice | it counts as full, since the text does not say what makes a month not full | both shown where the fullest quarter is higher |
+| F22 pay partly by the month | 10(b)(1) "כולו או חלקו" and the definition of "עובד בשכר" | the wage that would have been received (10(b)(1)) | the quarter divided by 90 (10(b)(2)) | both shown |
+| F23 wage for the 4 percent | "4% לפחות משכר העבודה" | all the wages | the wages for regular hours only, as 10(c) counts them | both shown where there are overtime or expense sums |
+| F24 "regular work for pay" | "עבודה סדירה בשכר", "איבד את זכותו לדמי חופשה" | regular work on any day of the leave loses all its leave pay | only the pay for the days worked is lost | both shown where the work was on part of the leave; whether the work was regular is asked, and "not known" gives no answer |
+| F25 an approved agreement on what counts | "זולת אם נקבע אחרת בהסכם קיבוצי שאושר" | the Law's definition of pay | what the agreement says | where there is an agreement, no sum; where it is not known, the Law's sum, with the words that an agreement may say otherwise |
+| F26 when 0 is answered | "זכאי", "תשולם", "לקרן החופשה" | 0 only where the Law itself gives nothing on the facts | 0 wherever the employer owes the worker nothing directly | one taken (see the table above) |
+| F27 an earlier employment of 75 days | "אצל מעסיק אחד או במקום עבודה אחד, בין בשנת עבודה אחת ובין בשתי שנות עבודה רצופות" | each employment stands by itself | a worker who once reached 75 days in a row there is no longer one with fewer | both shown, unless the person says that no earlier employment reached 75 days |
+| F28 years of work before a break | "לכל שנת עבודה אצל מעסיק אחד או במקום עבודה אחד" | the years worked there before the break are added | the count starts again | both shown where the day the earlier employment ended is given; where the number of the year is given it is used; with neither, that one of them is needed, if the two could differ |
+| F29 a change of contractor in mid-year | "היה הקשר המשפטי שבין העובד ובין המעסיק קיים כל שנת העבודה", "במקום עבודה אחד" | one workplace all year, so the measure is 200 days of work | the tie with the new employer lasted part of the year, so the measure is 240 | one taken: the seats ask when the employment with this employer, or at this workplace, began |
+| F30 1 May with the workplace closed | "ימי חג שאין עובדים בהם, אם על פי חוק ואם על פי הסכם או נוהג", "וכן אחד במאי" | a holiday not worked, which does not count as leave | 5(a)(2) does not name 1 May as 4(b)(2) does, so it counts | both shown |
+| F31 the other day off in a five-day week | "לא ייכלל אלא מנוחה שבועית אחת לכל שבעה ימי חופשה" | it counts as a day of leave | it is a second weekly rest and does not count | one taken, and said in every answer about days |
+| F32 a cleaner who meets no patient | regulation 3, "הבאים במגע עם חולים" | cleaning workers of such a place are on the list whether or not they meet patients | only cleaners who come into contact with patients are | both shown |
 
 ## Short words
 
@@ -228,8 +239,10 @@ Each section was read a second time for words that add or limit a condition. Whe
 ## What the person is asked, and what is refused
 
 Where a fact cannot be told (a crew member's status, whether work during leave was regular, whether an approved agreement sets what counts as pay) the answer is that more is needed, and what.
-A figure is also withheld where somebody else holds or owes the money, or the question is the wrong one (see "When the answer is 0").
-No single sum is given for mixed pay, for a balance with older days, for a monthly salary with no figure for a day, and for wages with overtime or expense sums in the payment in place of leave.
+A figure is also withheld where somebody else owes the money or fixes it, or the question is the wrong one (see "When the answer is 0").
+No single figure is given where two readings differ (see the fork register).
+No sum is given for a monthly salary with no figure for one day of the calendar.
+Facts that cannot all be true are refused, with what to check (see "When the answer is 0").
 The law modules refuse, with a reason, where an emergency order applies, for longer leave before the year of work 1963/64, and where the payment in place of leave has nowhere set to go.
 
 ## Departures from the guide and the brief
@@ -237,9 +250,8 @@ The law modules refuse, with a reason, where an emergency order applies, for lon
 Each is decided by Claude 2027-01-02, pending Meng's review.
 
 - No `@export` yet.
-- No independent list of limits and no independent test pass: the brief forbids agents.
-- The choice of a day of the worker's own and a listed day, the register and the offences are rules with no seat question: a few questions people ask were put first.
-- The question on days inside a leave and the one on carrying over do not ask the facts of `where the worker stands`; they are for a worker who has days of leave.
+- The leave register, the offences, the giving of leave in parts (section 8), the emergency order and the last day of a leave are rules with no seat question: a few questions people ask were put first.
+- The questions on days inside a leave, on carrying over, on a day of the worker's choosing, on the warning of the date and on when leave pay is due do not ask the facts of `where the worker stands`; they are for a worker who has days of leave.
 - Quote-line ids are `p<page>`.
 
 ## Checks
@@ -249,7 +261,7 @@ Run with `check.sh --texts` on main build 124, with `JL4_LIBRARY_PATH` unset; ev
 
 ```
                           errors warnings satisfied  failed refused
-  TOTAL                        0        0      1085       0       0
+  TOTAL                        0        0      1963       0       0
 ```
 
 - Build 128 gives no error and no failed assertion on any case file.
@@ -264,18 +276,22 @@ sha256 `7a1a495196f50cad1f9a91ab2e27266271e9ec547f28b739e131d9fe22cf5e3c`.
 
 ## Not reviewed
 
-No person and no second model has read this encoding against the legal texts.
-The rules and the cases were written by the same model family, so the cases test that the rules do what their authors meant, not that the authors read the law right.
+No person has read this encoding against the legal texts.
+Cases written from the texts by a tester who had not seen the rules were put to it twice; each case that failed stands in the case files, told as the person in it tells it.
+The mends made since the second run have been tested only by their maker.
+The rules and most cases were written by one model family, so they can share a misreading of the law.
 
 ## Before relying on it
 
-1. A fresh reader puts invented people to each question before any is published.
-2. Somebody who knows the law reads the fork register, above all F2, F9, F18, F19, F20, F22 and F23.
+1. Somebody who did not make the latest mends puts invented people to each question before any is published.
+2. Somebody who knows the law reads the fork register, above all the rows where one reading is taken (F2, F5 to F8, F11 to F17, F20, F29, F31) and F9, F18, F19, F27 and F28.
 3. The regulations and orders named as not held are gathered, or their absence is accepted.
 
 ## Open questions for a domain expert
 
 - Are days of leave not given in years before the two of section 7(a) still paid when the work ends?
+- Are the years of work before a break in the employment added to those after it?
+- Which measure, 200 or 240 days, applies in the year in which a contractor changes?
 - What is the pay for one day of leave of a worker paid by the month?
 - How is a worker paid partly by the month and partly not paid?
 - Which wage is the 4 percent of section 15(a) taken on?
