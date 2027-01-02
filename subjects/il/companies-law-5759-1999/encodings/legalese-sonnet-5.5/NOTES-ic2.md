@@ -825,55 +825,59 @@ Time: `l4 run ic2-seat.l4` takes about fifty seconds and `l4 run ic2-cases-seat.
 
 ## What check.sh prints
 
-Command: `L4=<L4_BIN> L4_TARGET=unstable ./check.sh` from the encoding folder (the stable l4 1.6.98; the target is `unstable`, as the brief names, so the main-build comparison is skipped and stderr says so: "check.sh: the target is unstable, so the main check was skipped.").
-Stdout, verbatim:
+Command, in the encoding folder: `L4=<L4_BIN> ./check.sh`, with main build 124 (`l4` 1.7.124, 78e7e3b).
+It was run on 2027-01-02 over the whole folder, after the last edit of any `.l4` file.
+These are the rows of its table for this piece and the core modules it imports; the total line is their sum:
 
 ```
-module                                    errors satisfied  failed  refused  expected
-ic-core-company-kinds.l4                       0         0       0        0         0
-ic-core-deals.l4                               0         0       0        0         0
-ic-core-meetings.l4                            0         0       0        0         0
-ic-core-people.l4                              0         0       0        0         0
-ic-core-securities.l4                          0         0       0        0         0
-ic-core.l4                                     0         0       0        0         0
-ic2-cases-seat.l4                              0      1246       0        0         0
-ic2-p3c4-general-manager.l4                    0         0       0        0         0
-ic2-p4c1-registered-office.l4                  0         0       0        0         0
-ic2-p4c2-registers.l4                          0         0       0        0         0
-ic2-p4c3-reporting.l4                          0         0       0        0         0
-ic2-p4c4-internal-auditor.l4                   0         0       0        0         0
-ic2-p4c5a-auditor-appointment.l4               0         0       0        0         0
-ic2-p4c5b-auditor-term-fee-duties.l4           0         0       0        0         0
-ic2-p4c6-financial-statements.l4               0         0       0        0         0
-ic2-p5c1-shares.l4                             0         0       0        0         0
-ic2-p5c2-shareholder-rights.l4                 0         0       0        0         0
-ic2-p5c3-derivative-claim.l4                   0         0       0        0         0
-ic2-p6c1a-directors-term.l4                    0         0       0        0         0
-ic2-p6c1b-directors-restrictions.l4            0         0       0        0         0
-ic2-p6c1c-corporate-and-alternate-directors.l4       0         0       0        0         0
-ic2-p6c1d-external-directors-appointment.l4       0         0       0        0         0
-ic2-p6c1e-external-directors-term.l4           0         0       0        0         0
-ic2-seat.l4                                    0         0       0        0         0
-ic2-tests-auditor-appointment.l4               0        68       0        0         0
-ic2-tests-auditor-term-fee-duties.l4           0        64       0        0         0
-ic2-tests-corporate-and-alternate-directors.l4       0        38       0        0         0
-ic2-tests-derivative-claim.l4                  0       104       0        0         0
-ic2-tests-directors-restrictions.l4            0       192       0        0         0
-ic2-tests-directors-term.l4                    0        45       0        0         0
-ic2-tests-external-directors-appointment.l4       0       103       0        0         0
-ic2-tests-external-directors-term.l4           0       136       0        0         0
-ic2-tests-financial-statements.l4              0        74       0        0         0
-ic2-tests-fixtures.l4                          0         0       0        0         0
-ic2-tests-general-manager.l4                   0        63       0        0         0
-ic2-tests-internal-auditor.l4                  0        60       0        0         0
-ic2-tests-registered-office.l4                 0        56       0        0         0
-ic2-tests-registers.l4                         0        68       0        0         0
-ic2-tests-reporting.l4                         0        51       0        0         0
-ic2-tests-shareholder-rights.l4                0        74       0        0         0
-ic2-tests-shares.l4                            0        41       0        0         0
-TOTAL (41 modules)                             0      2483       0        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+                                                errors warnings satisfied  failed refused
+  ic-core-company-kinds.l4                           0        0         0       0       0
+  ic-core-deals.l4                                   0        0         0       0       0
+  ic-core-meetings.l4                                0        0         0       0       0
+  ic-core-people.l4                                  0        0         0       0       0
+  ic-core-securities.l4                              0        0         0       0       0
+  ic-core.l4                                         0        0         0       0       0
+  ic2-cases-seat.l4                                  0        0      1246       0       0
+  ic2-p3c4-general-manager.l4                        0        0         0       0       0
+  ic2-p4c1-registered-office.l4                      0        0         0       0       0
+  ic2-p4c2-registers.l4                              0        0         0       0       0
+  ic2-p4c3-reporting.l4                              0        0         0       0       0
+  ic2-p4c4-internal-auditor.l4                       0        0         0       0       0
+  ic2-p4c5a-auditor-appointment.l4                   0        0         0       0       0
+  ic2-p4c5b-auditor-term-fee-duties.l4               0        0         0       0       0
+  ic2-p4c6-financial-statements.l4                   0        0         0       0       0
+  ic2-p5c1-shares.l4                                 0        0         0       0       0
+  ic2-p5c2-shareholder-rights.l4                     0        0         0       0       0
+  ic2-p5c3-derivative-claim.l4                       0        0         0       0       0
+  ic2-p6c1a-directors-term.l4                        0        0         0       0       0
+  ic2-p6c1b-directors-restrictions.l4                0        0         0       0       0
+  ic2-p6c1c-corporate-and-alternate-directors.l4       0        0         0       0       0
+  ic2-p6c1d-external-directors-appointment.l4        0        0         0       0       0
+  ic2-p6c1e-external-directors-term.l4               0        0         0       0       0
+  ic2-seat.l4                                        0        0         0       0       0
+  ic2-tests-auditor-appointment.l4                   0        0        68       0       0
+  ic2-tests-auditor-term-fee-duties.l4               0        0        64       0       0
+  ic2-tests-corporate-and-alternate-directors.l4       0        0        38       0       0
+  ic2-tests-derivative-claim.l4                      0        0       104       0       0
+  ic2-tests-directors-restrictions.l4                0        0       192       0       0
+  ic2-tests-directors-term.l4                        0        0        45       0       0
+  ic2-tests-external-directors-appointment.l4        0        0       103       0       0
+  ic2-tests-external-directors-term.l4               0        0       136       0       0
+  ic2-tests-financial-statements.l4                  0        0        74       0       0
+  ic2-tests-fixtures.l4                              0        0         0       0       0
+  ic2-tests-general-manager.l4                       0        0        63       0       0
+  ic2-tests-internal-auditor.l4                      0        0        60       0       0
+  ic2-tests-registered-office.l4                     0        0        56       0       0
+  ic2-tests-registers.l4                             0        0        68       0       0
+  ic2-tests-reporting.l4                             0        0        51       0       0
+  ic2-tests-s197-creditor.l4                         0        0         4       0       0
+  ic2-tests-s197-rejected-without-reasons.l4         0        0        17       0       0
+  ic2-tests-shareholder-rights.l4                    0        0        74       0       0
+  ic2-tests-shares.l4                                0        0        41       0       0
+  TOTAL (43 modules)                                0        0      2504       0       0
 ```
+
+The whole folder: 195 modules, 10,483 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
 
 Every test and case file has assertions written equal to assertions satisfied (checked by counting `^#ASSERT` lines against the satisfied column).
 The layer-1 module files show 0 satisfied because they hold no assertion; their tests are in the `ic2-tests-*.l4` files beside them.

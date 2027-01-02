@@ -23,11 +23,11 @@ Each agent's brief is kept verbatim as `BRIEF-<agent>.md`; the paths in it are t
 | `ic-g0` (keel) | the title block and table of contents (lines 1-154, one `inert` row) and Part 1, interpretation (section 1, definitions) | 1-262 of companies-law-5759-1999.he.wiki.txt | 11 | 256 | 0 | 74 / 8 / 23 / 2 |
 | `ic1` | Part 2 (formation of the company: incorporation, articles, the Registrar of Companies) and Part 3 chapters 1 to 3 (the organs of the company; the general meeting; the board of directors) | 263-947 of companies-law-5759-1999.he.wiki.txt | 24 | 1829 | 268 | 224 / 20 / 60 / 4 |
 | `ic2` | Part 3 chapter 4 (the general manager), Part 4 (administration: registered office and digital address, registers of shareholders, reporting, internal auditor, external auditor, financial statements), Part 5 (the shareholder: shares, rights and duties, the derivative action) and Part 6 chapter 1 (appointment and term of directors) | 948-1684 of companies-law-5759-1999.he.wiki.txt | 37 | 2504 | 363 | 241 / 15 / 51 / 28 |
-| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1385 | 131 | 57 / 11 / 31 / 2 |
+| `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1385 | 131 | 56 / 12 / 31 / 2 |
 | `ic4` | Part 8 (acquisition of companies: merger, special tender offer, forced sale of shares), Part 8A (dissolution: by a court, voluntary, fast-track, miscellaneous) and the opening of Part 9 (changing types of corporation) | 2081-2515 of companies-law-5759-1999.he.wiki.txt | 17 | 1334 | 163 | 146 / 15 / 29 / 0 |
 | `ic5` | Part 9 chapter 1A (the public-benefit company), the longest single chapter of the Law | 2516-2955 of companies-law-5759-1999.he.wiki.txt | 27 | 1550 | 211 | 150 / 26 / 24 / 1 |
 | `ic6` | Part 9 chapters 2 to 6 (foreign company, compromise or arrangement, striking off a company, remedies, financial sanction and defaulting-company registration, public companies and debenture companies, regulations), Part 10 (cancellation, transitional provisions, application and commencement), the Schedules and the signature block | 2956-3556 of companies-law-5759-1999.he.wiki.txt | 33 | 1568 | 180 | 158 / 20 / 50 / 29 |
-| **whole** | | | **181** | **10426** | **1316** | **1050 / 115 / 268 / 66** |
+| **whole** | | | **181** | **10426** | **1316** | **1049 / 116 / 268 / 66** |
 
 Each agent's files are `NOTES-<agent>.md` (fixed headings, the coverage table and the fork register among them) and `PROGRESS-<agent>.md`.
 A coverage row names a provision, its source lines, a disposition (encoded, fork, inert, or repealed or blank in the text), and where in the modules it is encoded.
@@ -75,6 +75,7 @@ This section lists the modules that were added to lay the Act's procedures out a
 They are additive: no existing module was edited, and no existing assertion count moved.
 Each unit is a module, a test module and a notes file (`notes/procedure-<unit>.md`) that says what it encodes, its timeline unit and counting rule, its forks and what it leaves out.
 Every `#TRACE` in the test modules has a `-- EXPECT` line decided from the text before the trace was run, and each was checked against it on two builds: the unstable prerelease `unstable-20261125-a50cbd0` and the stable line, main build 112.
+The exception is the two traces of `ic-proc-own-shares` added on 2027-01-02, which were run on main build 124 only.
 `check.sh` counts assertions and never reads a `#TRACE` outcome, so it cannot see the differences below; they were found by running each trace on both builds.
 The two builds differ on traces in four known ways: a `MAY` that lapses, a `LEST` continuation's clock, two parties in breach at once, and the first event after a wait device lapses.
 Where a unit's traces read differently on main, its test module ends with a `READS-DIFFERENTLY-ON-MAIN` block listing them, and the count is in the table.
@@ -88,7 +89,7 @@ The counting fork F1 that three units borrow is in `NOTES-ic4.md`, scoped there 
 | `ic-proc-derivative-claim` | ss 194-198 | 68 | 6 |
 | `ic-proc-forced-sale` | ss 336-341 | 44 | 7 |
 | `ic-proc-merger` | ss 316-327 | 43 | 0 |
-| `ic-proc-own-shares` | ss 301-311; s 312 not encoded (own-share purchase is a distribution by the s 1 definition, src:209) | 44 | 0 |
+| `ic-proc-own-shares` | ss 301-311; s 312 not encoded (own-share purchase is a distribution by the s 1 definition, src:209) | 46 | 0 |
 | `ic-proc-foreign-company` | ss 346-349א | 50 | 0 |
 | `ic-proc-interested-transactions` | ss 269-272, 278, 280, 283 | 46 | 0 |
 

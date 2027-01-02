@@ -20,6 +20,7 @@ Layer 1 is the law, objectively: isomorphic to the text, every rule with an `@re
 | `ic3-part7-ch1-securities.l4` | ss 285 to 300 (296 and 297 are repealed in the text) | 0 |
 | `ic3-part7-ch2-distributions.l4` | ss 301 to 313 | 0 |
 | `ic3-tests-part6-ch2.l4`, `-ch3`, `-ch4`, `-ch4a`, `-ch5-a`, `-ch5-b`, `ic3-tests-part7-ch1`, `-part7-ch2` | tests of the modules above, expected values written from the text | 22, 155, 30, 44, 100, 148, 86, 121 |
+| `ic3-tests-s182a-deciding-day.l4`, `-s255b-s278c-interested-board`, `-s268-no-votes`, `-s270-1-interested-board`, `-s270-4-relative`, `-s270-4a-private-offer`, `-s272d-change-not-material`, `-s275a3-meeting-majority`, `-s275d-examinations`, `-s301-another-provision`, `-s307-2-maximum`, `-s309c-return-to-buyer`, `-s310-knew-not-proved`, `-s345z-public-benefit-company` | tests of single corrections to the modules and seat questions above | 9, 2, 2, 5, 28, 2, 4, 5, 10, 27, 6, 4, 16, 6 |
 | `ic3-tests-fixtures.l4` | named test companies, no assertion | 0 |
 | `ic3-seat.l4` | layer 2: 131 questions for the seat, each with `@export` and `@desc` | 0 |
 | `ic3-cases-seat.l4` | worked cases for every question of the seat, and seven mirror cases | 553 |
@@ -154,7 +155,7 @@ The rule named is the layer-1 rule that encodes the relation, stated once; the s
 The piece is lines 1685 to 2080 of `companies-law-5759-1999.he.wiki.txt`; line 2080 is blank and the last line with text is 2079.
 There are 20 headings and 71 sections; every heading has a row (disposition `inert`, a pure title) and every section has at least one row.
 A section has more than one row where its subsections or the notes under it differ in disposition: 267ב, 267ג, 275, 284, 292, 302, 303 and 305.
-There are 101 rows: 57 `encoded`, 11 `fork`, 31 `inert` (the 20 headings and 11 others, each with its reason), 2 `repealed or blank in this text`.
+There are 101 rows: 56 `encoded`, 12 `fork`, 31 `inert` (the 20 headings and 11 others, each with its reason), 2 `repealed or blank in this text`.
 A script (`work/coverage_gen.py`, outside this folder) lists every non-blank line from 1685 to 2079 that is in no row's `src:` cell; it lists none.
 The `where` cell names the layer-1 module and its rules for the section (the first four, then the number of the rest, where there are more than five) and the seat questions that call one of them directly (the first three, then the number of the rest).
 A row with a `fork` disposition points to its entry in the fork register and says which reading the code takes.

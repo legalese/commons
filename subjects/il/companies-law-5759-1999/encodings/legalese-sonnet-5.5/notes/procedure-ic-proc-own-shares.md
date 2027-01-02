@@ -91,11 +91,11 @@ Because there is no clock, the tests have no "in time", "last day" or "after the
 
 ### How the traces were verified
 
-There are 44 traces in `ic-proc-own-shares-tests.l4` and 18 `#ASSERT` lines (the month count, the profit test from dates, the amount counted against the parent's capacity, and section 1's definition), every EXPECT written from the text before the trace was run.
-All 44 traces match on the unstable binary (`l4-unstable-20261125-a50cbd0`), and all 18 assertions are satisfied.
+There are 46 traces in `ic-proc-own-shares-tests.l4` and 18 `#ASSERT` lines (the month count, the profit test from dates, the amount counted against the parent's capacity, and section 1's definition), every EXPECT written from the text before the trace was run.
+The 44 traces there before 2027-01-02 match on the unstable binary (`l4-unstable-20261125-a50cbd0`), and all 18 assertions are satisfied.
 Both binaries give zero error diagnostics and no warning of their own on the module and its tests (`l4 check` prints an import-resolution warning about two copies of `daydate` or `prelude` on this machine, which is a machine effect).
 Each prints two import-resolution notices (the machine's own copies of `prelude` and `daydate` differ from the embedded ones); they are not diagnostics of these files.
-The stable binary is the stable build 112: all 44 traces match on it as well, and all 18 assertions are satisfied.
+The stable binary is the stable build 112: those 44 traces match on it as well, and all 18 assertions are satisfied.
 On 2027-01-02 the DEONTIC of section 310 took the reading of 310(ב) as its first input (fork F19 of `NOTES-ic3.md`), and two traces were added for a shareholder who knew, where nobody proved it, and the one for a shareholder who should have known names the second reading; the 46 match on main build 124, the only build they were run on.
 How a trace is classed: FULFILLED is exactly `FULFILLED`; BREACH is a `DEONTIC BREACHED`; RESIDUAL is any obligation or permission still open.
 An act whose proviso fails does not count and the step stays open, so a refusal without a hearing, an approval without the court's satisfaction on solvency, a conditional distribution before the conditions are met, a purchase before the determination, and a notice in the wrong manner each end RESIDUAL.
@@ -107,7 +107,7 @@ After that run the manner trace was extended to include the court's refusal, and
 
 ### READS-DIFFERENTLY-ON-MAIN
 
-None: all 44 traces class the same on the stable binary as on the unstable one.
+None: all of the 44 traces run on both binaries class the same on the stable one as on the unstable one.
 The known differences need a lapsed MAY, a LEST clock, a RAND of two breaches, or an event after a wait device, and no step in these sections carries a clock or a LEST.
 The test file ends with the same statement.
 
