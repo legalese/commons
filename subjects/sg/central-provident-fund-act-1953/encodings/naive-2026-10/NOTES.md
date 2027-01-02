@@ -434,3 +434,7 @@ Schedule contribution rates are a long table that crosses page breaks, and in
 that Act every such table in the deposited text was shifted by one row against
 its key. The CPF rates were *not* encoded partly for that reason: they should be
 recovered from the PDF and checked before anyone relies on them.
+
+**24 December 2026 (REQ-0265 closed).** Re-checked with `l4-ide-build-122`: 274 assertions satisfied, 0 errors,
+0 warnings; the target moved from build 121. SSO refused an automated request for the Order's page that day (403), so
+amendments made after the deposit was fetched in October 2026 have not been looked for.
