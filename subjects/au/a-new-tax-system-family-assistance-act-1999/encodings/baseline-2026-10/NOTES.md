@@ -124,7 +124,7 @@ The sidecar's "Further entries, recovered 2026-10-24" transcribe the rest of the
 
 `fa-2006-indexation.l4` (IMPORTs `fa-2006-maternity.l4`): the 1 July 2006 substitution under the 2006 Schedule 4. It applies the cl 5 factor and cl 6 rounding to each `Rates in 2006` amount, with the cl 7 floor: CPC rate × 16.6%, raised to a multiple of $3.65, replaces the under-13 child rate where it is higher.
 
-**REQ-0063 stays open.** The 2006-07 amounts can now be computed, but only from the 2005-06 figures, the December 2005 CPI numbers and the CPC rate. None of those is deposited, and the CPC rate's own formula (s 3(7), `image.002.png`) is not transcribed.
+**REQ-0063 stayed open at that date** (see the last section). The 2006-07 amounts can now be computed, but only from the 2005-06 figures, the December 2005 CPI numbers and the CPC rate. None of those is deposited, and the CPC rate's own formula (s 3(7), `image.002.png`) is not transcribed.
 
 No computed value disagrees with an existing assertion.
 
@@ -148,3 +148,30 @@ No computed value disagrees with an existing assertion.
 ## Checks
 
 On 23 December 2026, after the split, with `l4-unstable-20261012-708c40f` (`l4 run` on every file; no error or warning in any; `check.sh` not run): `fa-cases-2006-indexation.l4` 10 of 10, `fa-cases-2006-maternity.l4` 24 of 24, `fa-cases-families.l4` 76 of 76, `fa-cases-formulas.l4` 27 of 27: **137 of 137 satisfied, 0 failed, 0 refused.** Any check recorded below was made before the split.
+
+## The 2006-07 amounts as published (24 December 2026, REQ-0063)
+
+The Department of Social Services' Family Assistance Guide, historical rates 3.6.1, 3.6.3 and 3.6.4 (version 1.277), is
+deposited in `../../registers/source-bundle/`. It is a departmental guide, not law. `the rates published for 2006-07`
+supplies it to the existing `Rates in 2006` questions.
+
+| Amount | Published, 1 July 2006 | Used (yearly) | Printed in C2006C00402 |
+|---|---|---|---|
+| FTB child rate, under 13 | $140.84 a fortnight | $3,671.90 (derived) | $2,920 |
+| FTB Part A supplement, per child | $646.05 a year | $646.05 | $600 |
+| Higher income free area, per child after the first | $3,504 | $3,504 | $3,000 |
+| Part B standard rate, youngest under 5 | $120.96 a fortnight | $3,153.60 (derived) | $2,569.60 |
+| Part B standard rate, youngest 5 or over | $84.28 a fortnight | $2,197.30 (derived) | $1,781.20 |
+| Maternity payment | $4,000; $4,100 from 20 September 2006; $4,133 from 20 March 2007 | the same | $4,000 |
+
+**k002:** Jake, a second child under 13, adds $4,317.95 a year to the maximum Part A rate and $3,504 to the higher income
+free area; Part B does not change, since Chloe was already under 5. Jake was born on 30 August 2006, so the maternity
+payment is $4,000.
+
+- **Derived, not published:** yearly = fortnightly x 365 / 14.
+- **Changed expectations:** 20 and 25 September 2006 answered "not covered" and now answer $4,100.
+- **Not checked:** the published figures were not recomputed from Schedule 4 and the CPI numbers. The Part B supplement
+  ($313.90) is in the deposit but no 2006 question reads it.
+- The workbench replay was not run.
+
+With `l4-ide-build-122` (`check.sh` passed): **150 of 150 satisfied, 0 failed, 0 refused, 0 errors, 0 warnings.**
