@@ -168,6 +168,25 @@ The examples are invented.
   Where the law steps back because somebody else owes the money (a collective agreement, a fund, an insurer, another employer), the sum refuses, and its words say where to look.
   If a scheme says the employer does not pay for days that a sickness fund pays, the employer's sum does not answer 0: a program that reads only the number would tell a sick worker that they get nothing.
 
+### Test with the facts as a person has them
+
+Decided by Claude 2027-01-02, pending Meng's review.
+
+- **Test every question with the facts as a person has them, and not as the rule wants them.**
+  Take a payslip, a letter of dismissal, a sick note or a calendar, enter what stands there, and compare the answer with the text of the law.
+- **A question asks what the paper says, and a rule turns that into what the law needs.**
+  Where the two can differ and the person gave only one, the question refuses and asks for the other.
+- **Every case from outside that failed becomes a test in the encoding**, in the person's words, so that a later change cannot bring the fault back.
+
+An encoding can pass all its own tests and still fail here, because its own tests enter the facts the way the rules expect them.
+Two examples:
+
+- A question asked for the last day worked.
+  A mother who resigned after a birth, to care for her child, entered the day before the birth and was told that she had worked less than a year.
+  The law counts to the day the job ended.
+- A question asked for the percentage paid into the fund.
+  The payslip prints two, for pension and for severance, and the law adds them.
+
 ## 5. Writing L4 that the stable binary accepts
 
 - **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
