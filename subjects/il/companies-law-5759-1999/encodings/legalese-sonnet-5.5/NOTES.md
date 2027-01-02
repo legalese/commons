@@ -24,10 +24,10 @@ Each agent's brief is kept verbatim as `BRIEF-<agent>.md`; the paths in it are t
 | `ic1` | Part 2 (formation of the company: incorporation, articles, the Registrar of Companies) and Part 3 chapters 1 to 3 (the organs of the company; the general meeting; the board of directors) | 263-947 of companies-law-5759-1999.he.wiki.txt | 24 | 1829 | 268 | 224 / 20 / 60 / 4 |
 | `ic2` | Part 3 chapter 4 (the general manager), Part 4 (administration: registered office and digital address, registers of shareholders, reporting, internal auditor, external auditor, financial statements), Part 5 (the shareholder: shares, rights and duties, the derivative action) and Part 6 chapter 1 (appointment and term of directors) | 948-1684 of companies-law-5759-1999.he.wiki.txt | 37 | 2504 | 363 | 241 / 15 / 51 / 28 |
 | `ic3` | Part 6 chapters 2 to 5 (other office-holders, duties of office-holders, rights of a director, compensation policy, transactions with interested parties) and Part 7 (the company's capital: securities, capital maintenance and distributions) | 1685-2080 of companies-law-5759-1999.he.wiki.txt | 32 | 1385 | 131 | 56 / 12 / 31 / 2 |
-| `ic4` | Part 8 (acquisition of companies: merger, special tender offer, forced sale of shares), Part 8A (dissolution: by a court, voluntary, fast-track, miscellaneous) and the opening of Part 9 (changing types of corporation) | 2081-2515 of companies-law-5759-1999.he.wiki.txt | 17 | 1334 | 163 | 146 / 15 / 29 / 0 |
+| `ic4` | Part 8 (acquisition of companies: merger, special tender offer, forced sale of shares), Part 8A (dissolution: by a court, voluntary, fast-track, miscellaneous) and the opening of Part 9 (changing types of corporation) | 2081-2515 of companies-law-5759-1999.he.wiki.txt | 17 | 1433 | 163 | 146 / 15 / 29 / 0 |
 | `ic5` | Part 9 chapter 1A (the public-benefit company), the longest single chapter of the Law | 2516-2955 of companies-law-5759-1999.he.wiki.txt | 27 | 1550 | 211 | 150 / 26 / 24 / 1 |
 | `ic6` | Part 9 chapters 2 to 6 (foreign company, compromise or arrangement, striking off a company, remedies, financial sanction and defaulting-company registration, public companies and debenture companies, regulations), Part 10 (cancellation, transitional provisions, application and commencement), the Schedules and the signature block | 2956-3556 of companies-law-5759-1999.he.wiki.txt | 33 | 1568 | 180 | 158 / 20 / 50 / 29 |
-| **whole** | | | **181** | **10426** | **1316** | **1049 / 116 / 268 / 66** |
+| **whole** | | | **181** | **10525** | **1316** | **1049 / 116 / 268 / 66** |
 
 Each agent's files are `NOTES-<agent>.md` (fixed headings, the coverage table and the fork register among them) and `PROGRESS-<agent>.md`.
 A coverage row names a provision, its source lines, a disposition (encoded, fork, inert, or repealed or blank in the text), and where in the modules it is encoded.
@@ -41,7 +41,7 @@ Where a piece needed something the stable build does not accept, its `NOTES-<age
 ## What was checked
 
 The output of `./check.sh` in this folder, run on 2027-01-02 with `L4` set to main build 124, is in `encoding.json` under `checks`.
-Its total: 195 modules (181 of the pieces and 14 of the procedure layer), 10,483 assertions satisfied, none failed or refused; exit status 0.
+Its total: 195 modules (181 of the pieces and 14 of the procedure layer), 10,582 assertions satisfied, none failed or refused; exit status 0.
 `srcrefs.py check --refs`, which verifies every quoted `-- src:N |` line and every `@ref` locator against the text in `../../registers/source-bundle/`, found no problem.
 `srcrefs.py check --strict` also compares the width of each quoted run with its locators and reports findings: 135.
 They have not been reviewed one by one.
@@ -58,7 +58,7 @@ They have not been reviewed one by one.
   The last three are additions made for this run; they were assumed, not ruled.
 - `check.sh` does not compare `#TRACE` outcomes; its own header says so.
   The folder was checked on the `main` build only; it was not run on an `unstable` build.
-- 11 top-level names are defined in more than one module: 11 in test modules, as fixtures that share a name.
+- 12 top-level names are defined in more than one module: 12 in test modules, as fixtures that share a name.
   `check.sh` checks each module on its own, so it does not see this.
   A module that imports two of them and uses the name gets `There are multiple definitions for the identifier` (measured on a two-module control with the stable `l4`); a module that only imports them does not.
   None is in a core module or a layer-1 module.
@@ -75,7 +75,7 @@ This section lists the modules that were added to lay the Act's procedures out a
 They are additive: no existing module was edited, and no existing assertion count moved.
 Each unit is a module, a test module and a notes file (`notes/procedure-<unit>.md`) that says what it encodes, its timeline unit and counting rule, its forks and what it leaves out.
 Every `#TRACE` in the test modules has a `-- EXPECT` line decided from the text before the trace was run, and each was checked against it on two builds: the unstable prerelease `unstable-20261125-a50cbd0` and the stable line, main build 112.
-The exception is the two traces of `ic-proc-own-shares` added on 2027-01-02, which were run on main build 124 only.
+The exceptions are the traces added on 2027-01-02: the two of `ic-proc-own-shares`, which were run on main build 124 only, and the eleven of `ic-proc-merger`, which were run on main build 124 and on the unstable build `unstable-20261229-3e958e4`.
 `check.sh` counts assertions and never reads a `#TRACE` outcome, so it cannot see the differences below; they were found by running each trace on both builds.
 The two builds differ on traces in four known ways: a `MAY` that lapses, a `LEST` continuation's clock, two parties in breach at once, and the first event after a wait device lapses.
 Where a unit's traces read differently on main, its test module ends with a `READS-DIFFERENTLY-ON-MAIN` block listing them, and the count is in the table.
@@ -88,7 +88,7 @@ The counting fork F1 that three units borrow is in `NOTES-ic4.md`, scoped there 
 | `ic-proc-register-access` | ss 124-129 | 26 | 0 |
 | `ic-proc-derivative-claim` | ss 194-198 | 68 | 6 |
 | `ic-proc-forced-sale` | ss 336-341 | 44 | 7 |
-| `ic-proc-merger` | ss 316-327 | 43 | 0 |
+| `ic-proc-merger` | ss 316-327 | 53 (11 of them added on 2027-01-02 and not run on main 112) | 0 |
 | `ic-proc-own-shares` | ss 301-311; s 312 not encoded (own-share purchase is a distribution by the s 1 definition, src:209) | 46 | 0 |
 | `ic-proc-foreign-company` | ss 346-349א | 50 | 0 |
 | `ic-proc-interested-transactions` | ss 269-272, 278, 280, 283 | 46 | 0 |
@@ -114,3 +114,45 @@ Each line below is a change that altered an answer; the unit's notes say more un
 - `ic-proc-register-access`, s 126(א): the entitlement to inspect is derived from section 129 for the two registers of 124(7); one trace was added.
 - `ic-proc-derivative-claim` and `ic-proc-merger`: no answer changed; the counting forks F1 and F6 are cited from `NOTES-ic4.md`, and the derivative-claim unit has a new fork that delivery is receipt.
 - `encoding.json`: the check table is from the run named under `## What was checked`.
+
+## Sections 320(א1) and 323: the thirty days where no approval is needed
+
+Section 323 lets a merger be carried out once thirty days have passed from the general meeting's decision "in each of the merging companies", and fifty from the delivery of the proposals to the Registrar.
+Section 320(א1) says that no general meeting's approval is needed in a target company that the absorbing company controls and wholly owns, nor in an absorbing company that meets its conditions.
+The text does not say what becomes of the thirty days in such a company, whether its meeting took no decision or voted all the same.
+Ruled by Meng 2027-01-02: the thirty days do not apply to that company, whether or not its meeting voted and whichever way, and the merger is carried out once everything else is met.
+The question `האם המיזוג בוצע` answers yes or no on that reading.
+On the other reading, to the letter, the merger cannot be carried out before that company has a decision to approve and thirty days from it.
+Each reading can be asked for by name in `סעיף 323 - המיזוג מבוצע` (`ic4-part8-merger.l4`) and in the registrar's steps (`ic-proc-merger.l4`).
+The question also asks whether the meeting decided to approve, so that a vote against the merger, in a company whose approval is needed, is not counted as a decision that lets it through, and whether a delay or prevention under section 319 or 322 stands, in which case the merger is not carried out.
+Fork F18 in `NOTES-ic4.md` gives the words, the arguments, what was looked at and does not settle it, and the cases.
+
+## The days of section 323 are days that have ended
+
+Section 323 asks that thirty and fifty days "have passed" (`וחלפו`).
+The inputs count whole days that have ended, without the day of the decision or the delivery and without today, and the rule tests for at least 30 and at least 50 (decided by Claude 2027-01-02, pending Meng's review).
+A program that has the dates passes the difference between today and the day of the event, less one.
+The questions on the three-day limits (sections 317, 318 and 322) want the plain difference between the two dates, not less one.
+The Interpretation Law's rule on a period whose last day is a day of rest is not applied, so where the thirtieth or the fiftieth day is a day of rest the answer may say "carried out" a day or more too soon; the question says that it does not allow for this.
+Fork F6 in `NOTES-ic4.md` has the readings, that rule, and what it would do to the example dates.
+
+## What a caller of the section 323 rules written for version 0.1.0 must change
+
+- `האם המיזוג בוצע` takes five more yes/no inputs (whether a delay or prevention stands, and for each company whether its general meeting decided to approve and whether its approval is needed), and answers yes or no, as it did.
+- `סעיף 323 - המיזוג מבוצע` and `סעיפים 322 ו־323 - ביצוע המיזוג בידי הרשם` take the reading first, and a list of decisions in place of the list of days.
+- `סעיף 317(ב) - הודעה לרשם על החלטת האסיפה הכללית` (`ic-proc-merger.l4`) takes no input: the notice is owed of any decision the meeting takes, also where its approval was not needed.
+- The numbers of days are counted as above; a call in L4 that gives the numbers by position must be checked by hand.
+
+Where both general meetings had to approve and did, and no delay or prevention stands, the same numbers give the answer version 0.1.0 gave.
+
+## Version 0.7.0: the corrections ruled on 2027-01-02, and what a caller must change
+
+Version 0.7.0 corrects sections 182(a), 190, 197, 198א, 204, 255, 267א, 268, 270, 272(ד), 275, 278(ג), 301, 302, 306, 307(2), 309(ג), 310, 311 and 345ז.
+The reasons are in the fork registers and the coverage tables of `NOTES-ic2.md` and `NOTES-ic3.md`.
+
+- The questions under sections 197, 204, 301(א), 301(ב), 310(א) and 311 no longer answer yes or no: each has a type of its own, and all but the one under 301(א) have a value that says the Law does not decide and what each reading gives.
+- `האם עליי להשיב את שקיבלתי` takes the place of `האם עליי להשיב לחברה את שקיבלתי` (section 310(א)), and `למי עליי להשיב את שקיבלתי` says to whom (section 309(ג)).
+- `האם הדירקטוריון רשאי להחליט על הסכום` (section 307(2)) is new.
+- Several questions under these sections take more inputs, or inputs with new names; a call in L4 that gives the inputs by position must be checked by hand.
+
+The counts in the tables above are those of version 0.7.0; the run of version 0.6.0 is kept in `encoding.json`, under `checks`, `version_0_6_0`.

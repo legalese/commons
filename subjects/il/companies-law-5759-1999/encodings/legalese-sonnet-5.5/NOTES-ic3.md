@@ -509,7 +509,7 @@ These are the rows of its table for this piece and the core modules it imports:
   ic3-tests-s345z-public-benefit-company.l4          0        0         6       0       0
 ```
 
-The whole folder: 195 modules, 10,483 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
+The whole folder: 195 modules, 10,582 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
 The assertions written, counted with `grep -c '^#ASSERT'` over the `ic3-*.l4` files, are 1,385 in all (553 in the cases, 832 in the test files), equal to the 1,385 satisfied.
 `check.sh` also compares the quoted `-- src:N |` lines with the deposited text, and passed.
 

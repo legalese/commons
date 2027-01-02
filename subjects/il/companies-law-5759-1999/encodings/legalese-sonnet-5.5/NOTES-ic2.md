@@ -877,7 +877,7 @@ These are the rows of its table for this piece and the core modules it imports; 
   TOTAL (43 modules)                                0        0      2504       0       0
 ```
 
-The whole folder: 195 modules, 10,483 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
+The whole folder: 195 modules, 10,582 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
 
 Every test and case file has assertions written equal to assertions satisfied (checked by counting `^#ASSERT` lines against the satisfied column).
 The layer-1 module files show 0 satisfied because they hold no assertion; their tests are in the `ic2-tests-*.l4` files beside them.
