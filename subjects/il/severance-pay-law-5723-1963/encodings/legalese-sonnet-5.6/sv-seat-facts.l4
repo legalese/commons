@@ -1,0 +1,237 @@
+IMPORT prelude
+IMPORT daydate
+IMPORT `il-work-nouns`
+IMPORT `sv-nouns`
+IMPORT `sv-funds`
+
+-- What the two seat files share: the choices a person makes in place of the law modules' records, and the
+-- builders that turn them into those records. No law is here, and nothing is exported.
+
+§ `Choices as a person tells them`
+
+DECLARE `How the work ended, as told` IS ONE OF
+    `dismissed`
+    `resigned, and the resignation counts as a dismissal`
+    `resigned for no reason that counts`
+    `a fixed term ended with no renewal offer in time`
+    `a fixed term ended after a renewal offer in time, which was refused`
+    `the employer died or went bankrupt`
+    `the employer, a company or other body, was wound up or struck off`
+    `new employers took over, after a move with the same employer, with no written promise to pay the severance already due`
+    `the contractor lost the engagement and another contractor took the worker on`
+    `the worker died`
+
+DECLARE `Unpaid leave at the end, as told` IS ONE OF
+    `not on unpaid leave`
+    `on unpaid leave that a law gives`
+    `on unpaid leave of another kind`
+
+DECLARE `A break, as told` HAS
+    `the cause`                                                              IS A `A cause of a break in the work`
+    `the first day`                                                          IS A DATE
+    `the last day`                                                           IS A DATE
+    `the employment relationship was ended during it`                        IS A BOOLEAN
+    `the days, from the first, for which a birth payment was due`            IS A NUMBER
+    `the days, from the first, paid by the employer or as sick pay`          IS A NUMBER
+    `it was part-time military service`                                      IS A BOOLEAN
+    `it was career service whose conditions for going back were not met`     IS A BOOLEAN
+
+DECLARE `Another reason for resigning, as told` IS ONE OF
+    `a substantial worsening of the conditions of work`
+    `other circumstances of the work that make it unreasonable to go on`
+    `a stay at a shelter for battered women`
+    `a seasonal job where continuous work was not promised`
+    `leaving to serve`
+    `being elected head or deputy head of a local authority`
+    `reaching retirement age`
+    `the employer being forbidden to dismiss`
+    `joining the police or the prison service`
+    `none of these`
+
+§ `Builders`
+
+GIVEN told IS A `A break, as told`
+GIVETH A `A break with its severance facts`
+`the break as the law module reads it` told MEANS `A break with its severance facts` WITH
+    `the break` IS (`A break in the work` WITH
+                       `the cause of the break`                        IS (told's `the cause`)
+                       `the first day of the break`                    IS (told's `the first day`)
+                       `the last day of the break`                     IS (told's `the last day`)
+                       `the employment relationship was cut during it` IS (told's `the employment relationship was ended during it`))
+    `the days of it, from the first, for which a birth payment was due`          IS (told's `the days, from the first, for which a birth payment was due`)
+    `the days of it, from the first, for which the worker was paid as a worker`  IS (told's `the days, from the first, paid by the employer or as sick pay`)
+    `it is partial military service`                                             IS (told's `it was part-time military service`)
+    `it is career service whose return-to-work conditions were not met`          IS (told's `it was career service whose conditions for going back were not met`)
+
+GIVEN `first day` IS A DATE
+      `last day` IS A DATE
+      basis IS A `A basis for pay`
+      police IS A BOOLEAN
+      seasonal IS A BOOLEAN
+      seasons IS A LIST OF `A season of work`
+      breaks IS A LIST OF `A break, as told`
+      changes IS A LIST OF `A change of the part of a position worked`
+      `part at the start` IS A NUMBER
+      cuts IS A LIST OF `A cut in pay`
+GIVETH A `The work a severance sum is computed on`
+`the work as told` `first day` `last day` basis police seasonal seasons breaks changes `part at the start` cuts MEANS
+    `The work a severance sum is computed on` WITH
+        `the first day of work with this employer or at this workplace`  IS `first day`
+        `the last day of work`                                           IS `last day`
+        `how the worker is paid`                                         IS (`How a worker is paid` WITH
+                                                                                `the basis of the main part of the pay`                                IS basis
+                                                                                `some of the pay is fixed neither by the month nor by a longer period` IS FALSE)
+        `the worker is a member of the police or the prison service`     IS police
+        `the worker is a seasonal worker`                                IS seasonal
+        `the seasons worked, for a seasonal worker`                      IS seasons
+        `the breaks in the work`                                         IS (map `the break as the law module reads it` breaks)
+        `the changes of the part of a position worked`                   IS changes
+        `the part of a full position worked at the start`                IS `part at the start`
+        `the cuts in pay`                                                IS cuts
+
+-- The end of the work as the law module reads it. A resignation that the person says counts is given a ground
+-- that counts; no other rule reads which one.
+GIVEN told IS A `How the work ended, as told`
+      `the last day of work` IS A DATE
+GIVETH A `The end of the work`
+`the ending as the law module reads it` told `the last day of work` MEANS
+    CONSIDER told
+    WHEN `dismissed` THEN `the employer dismissed the worker`
+    WHEN `resigned, and the resignation counts as a dismissal` THEN `the worker resigned` OF `other circumstances of the work that make it unreasonable to ask the worker to go on`
+    WHEN `resigned for no reason that counts` THEN `the worker resigned` OF `for a reason that none of these sections names`
+    WHEN `a fixed term ended with no renewal offer in time` THEN
+        `a contract for a fixed period reached its end` OF (`The facts of a fixed-term contract` WITH
+            `the last day of the contract period`                  IS `the last day of work`
+            `the day the employer delivered an offer to renew it`  IS NOTHING
+            `the worker refused to renew it`                       IS FALSE)
+    WHEN `a fixed term ended after a renewal offer in time, which was refused` THEN `the worker resigned` OF `for a reason that none of these sections names`
+    WHEN `the employer died or went bankrupt` THEN `the work stopped because the employer died or went bankrupt`
+    WHEN `the employer, a company or other body, was wound up or struck off` THEN `the work stopped because the employer, a corporation, was wound up or struck off`
+    WHEN `new employers took over, after a move with the same employer, with no written promise to pay the severance already due` THEN
+        `the employers at the workplace were replaced` OF (`The facts of a change of employers` WITH
+            `the worker had moved from one workplace to another with the same employer`                    IS TRUE
+            `the employers at the present workplace were replaced`                                         IS TRUE
+            `the new employer undertook in writing to the worker to answer for the severance already due` IS FALSE)
+    WHEN `the contractor lost the engagement and another contractor took the worker on` THEN
+        `the contractor's engagement ended` OF (`The facts of a change of contractors` WITH
+            `the contractor's engagement with the actual employer or the service customer ended` IS TRUE
+            `another contractor engaged with the same one now employs the worker`                IS TRUE)
+    WHEN `the worker died` THEN `the worker died`
+
+GIVEN `ended on` IS A MAYBE DATE
+      `extended to` IS A MAYBE DATE
+GIVETH A `The special period on the home front`
+`the special period as told` `ended on` `extended to` MEANS `The special period on the home front` WITH
+    `the day the declaration of a special situation stopped being in force, if it has` IS `ended on`
+    `the day to which an order extended the period, if one did`                        IS `extended to`
+
+-- What the payments into a fund replace, as stretches of time. The general approval covers payments from the
+-- day it was published; an individual approval or a collective agreement covers them from when they started.
+GIVEN payments IS A MAYBE `Payments to a pension or insurance fund`
+      `a collective agreement share` IS A MAYBE NUMBER
+      approval IS A MAYBE `An individual approval under section 14`
+      `the last day paid for` IS A MAYBE DATE
+      `the part of the counted pay` IS A NUMBER
+GIVETH A LIST OF `A stretch replaced by payments`
+`the stretches replaced, as told` payments `a collective agreement share` approval `the last day paid for` `the part of the counted pay` MEANS
+    CONSIDER payments
+    WHEN NOTHING THEN EMPTY
+    WHEN JUST made THEN
+        CONSIDER `the last day paid for`
+        WHEN NOTHING THEN REFUSE "give the last day for which payments were made into the fund"
+        WHEN JUST last THEN
+            IF `the share of severance pay that the general approval lets the payments replace` made GREATER THAN `the other share`
+            THEN LIST (`the stretch that the general approval replaces` made last `the part of the counted pay`)
+            ELSE
+                IF `the other share` GREATER THAN 0
+                THEN LIST (`A stretch replaced by payments` WITH
+                               `from`                                                        IS (made's `the day the payments started`)
+                               `to`                                                          IS last
+                               `the share of severance pay replaced`                         IS `the other share`
+                               `the part of the counted pay on which the payments were made` IS `the part of the counted pay`)
+                ELSE EMPTY
+    WHERE
+        GIVETH A NUMBER
+        `the other share` MEANS
+            `the share of severance pay that the payments replace` `a collective agreement share` (`the individual approval share, as told` approval `the last day paid for`) NOTHING
+
+GIVEN approval IS A MAYBE `An individual approval under section 14`
+      `the last day paid for` IS A MAYBE DATE
+GIVETH A MAYBE NUMBER
+`the individual approval share, as told` approval `the last day paid for` MEANS
+    CONSIDER approval
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST given THEN
+        CONSIDER `the last day paid for`
+        WHEN NOTHING THEN JUST (given's `the share of severance pay it approves the payments as replacing`)
+        WHEN JUST last THEN
+            IF `the individual approval is in force for this worker on` given last
+            THEN JUST (given's `the share of severance pay it approves the payments as replacing`)
+            ELSE NOTHING
+
+GIVEN leave IS A `Unpaid leave at the end, as told`
+      pay IS A MAYBE NUMBER
+      `the cost-of-living addition` IS A NUMBER
+GIVETH A `Unpaid leave at the end of the work`
+`the unpaid leave as the law module reads it` leave pay `the cost-of-living addition` MEANS
+    CONSIDER leave
+    WHEN `not on unpaid leave` THEN `the worker was not on unpaid leave`
+    WHEN `on unpaid leave that a law gives` THEN
+        CONSIDER pay
+        WHEN JUST amount THEN `unpaid leave given by a provision of law` OF amount
+        WHEN NOTHING THEN REFUSE "give the monthly pay that would have been paid on the last day had there been no leave"
+    WHEN `on unpaid leave of another kind` THEN
+        CONSIDER pay
+        WHEN JUST amount THEN `unpaid leave of any other kind` OF amount, `the cost-of-living addition`
+        WHEN NOTHING THEN REFUSE "give the monthly pay just before the unpaid leave began"
+
+-- A third cannot be written as a decimal. Where the person says the figures stand for thirds, 14.33, 13.33 and
+-- 2.33 are read as 14 and one third, 13 and one third, and 2 and one third. Otherwise nothing is changed.
+GIVEN `the percent` IS A NUMBER
+      `two decimals` IS A NUMBER
+      third IS A NUMBER
+      `the figures stand for thirds` IS A BOOLEAN
+GIVETH A NUMBER
+`the percent, reading a third` `the percent` `two decimals` third `the figures stand for thirds` MEANS
+    IF `the figures stand for thirds` AND `the percent` AT LEAST `two decimals` AND `the percent` LESS THAN third
+    THEN third
+    ELSE `the percent`
+
+GIVEN payments IS A MAYBE `Payments to a pension or insurance fund`
+      `the figures stand for thirds` IS A BOOLEAN
+GIVETH A MAYBE `Payments to a pension or insurance fund`
+`the payments, reading the thirds` payments `the figures stand for thirds` MEANS
+    CONSIDER payments
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST made THEN JUST (`the payments, with the thirds read` made `the figures stand for thirds`)
+
+GIVEN fundrec IS A `Payments to a pension or insurance fund`
+      `the figures stand for thirds` IS A BOOLEAN
+GIVETH A NUMBER
+`the percent into the fund, with thirds read` fundrec `the figures stand for thirds` MEANS
+    `the percent, reading a third` read 13.33 (40 DIVIDED BY 3) `the figures stand for thirds`
+    WHERE
+        read MEANS `the percent, reading a third` (fundrec's `the percent of the exempted pay the employer pays into the fund`) 14.33 (43 DIVIDED BY 3) `the figures stand for thirds`
+
+GIVEN fundrec IS A `Payments to a pension or insurance fund`
+      `the figures stand for thirds` IS A BOOLEAN
+GIVETH A NUMBER
+`the percent besides, with thirds read` fundrec `the figures stand for thirds` MEANS
+    `the percent, reading a third` (fundrec's `the percent paid besides, into a severance or insurance fund in the worker's name`) 2.33 (7 DIVIDED BY 3) `the figures stand for thirds`
+
+GIVEN fundrec IS A `Payments to a pension or insurance fund`
+      `the figures stand for thirds` IS A BOOLEAN
+GIVETH A `Payments to a pension or insurance fund`
+`the payments, with the thirds read` fundrec `the figures stand for thirds` MEANS
+    `Payments to a pension or insurance fund` WITH
+        `the kind of fund`                                                                 IS (fundrec's `the kind of fund`)
+        `the day the payments started`                                                     IS (fundrec's `the day the payments started`)
+        `the percent of the exempted pay the employer pays into the fund`                  IS (`the percent into the fund, with thirds read` fundrec `the figures stand for thirds`)
+        `the percent paid besides, into a severance or insurance fund in the worker's name`IS (`the percent besides, with thirds read` fundrec `the figures stand for thirds`)
+        `the percent paid for insurance against loss of earning capacity`                  IS (fundrec's `the percent paid for insurance against loss of earning capacity`)
+        `the percent that insurance needs to secure three quarters of the exempted pay`    IS (fundrec's `the percent that insurance needs to secure three quarters of the exempted pay`)
+        `the capital market commissioner approved that insurance plan`                     IS (fundrec's `the capital market commissioner approved that insurance plan`)
+        `the day a written agreement on the payments was made`                             IS (fundrec's `the day a written agreement on the payments was made`)
+        `the agreement has the worker's consent, naming the payments and the fund`         IS (fundrec's `the agreement has the worker's consent, naming the payments and the fund`)
+        `the agreement includes the text of the approval`                                  IS (fundrec's `the agreement includes the text of the approval`)
+        `the agreement has the employer's waiver of any refund of its payments`            IS (fundrec's `the agreement has the employer's waiver of any refund of its payments`)

@@ -1,0 +1,279 @@
+# Severance pay: the Law of 5723-1963 and five instruments made under it
+
+This encoding renders the Severance Pay Law 5723-1963 and five instruments made under it in L4.
+It answers whether severance pay is owed, by whom, how much, and what payments into funds replace.
+It does not give the day the sum falls due: section 20 of the Wage Protection Law 5718-1958 sets that, and this encoding does not hold that Law.
+The status is draft.
+
+## Method
+
+One agent wrote it from the six texts below, in one session, with no sub-agents and no web access.
+The nouns shared with other labour-law encodings are a byte-for-byte copy (`il-work-nouns.l4`); what they lack is in `sv-nouns.l4`.
+Quote lines were copied from the text files by a script and were not typed.
+Every choice of reading is listed in the fork register below and was decided by Claude 2027-01-02, pending Meng's review.
+No other encoding of this subject was read or copied from.
+
+## Edition encoded
+
+The texts are plain Hebrew from an unofficial consolidation of 1 November 2026.
+They are not deposited in the subject's source records.
+A quote line cites `pNNNNNN:L`, where `NNNNNN` is the page number of the text and `L` is the line of the text file.
+
+| page id | instrument | sha256 of the text file read |
+| --- | --- | --- |
+| p282888 | Severance Pay Law 5723-1963 | `e4e572c532996fa47df4a30314ea9f5420259651a3de1d6fc7091d614a7c6d60` |
+| p1704051 | Severance Pay (Rates for a Wage Worker) Regulations 5743-1983 | `da99a42d357410659810a9be00886096732d89531d69a970bb356b9e6ab3eb0b` |
+| p282664 | Severance Pay (Computation, and Resignation Treated as Dismissal) Regulations 5724-1964 | `fcd788ccd87f09037a0b2840464ad4530b2d249a006d9e7ae77e904f85c3deaf` |
+| p473010 | Severance Pay (Duty to Give Notices to the Employer) Regulations 5748-1988 | `0c6e0e9efa1fe8620c279c5df35b16834e50aa0ad32e5b6d193301ed3404c537` |
+| p1740053 | General approval of employers' payments to a pension fund and an insurance fund in place of severance pay, 1998 | `3f26e3a4b86ef2057b89546a759070a794baa2cd72b04473ee7c1ed08b05cba0` |
+| p1740059 | Notice cancelling approvals and keeping approvals in force, 2002 | `53d42b861f807e548703e1dea71927ee70ec82f96d3cb77c481fc49b17214e6a` |
+
+Texts that these point to and that are not held here: deposit orders under section 21, the Wage Protection Law, the law on advance notice, any collective agreement or extension order, any individual approval, the Discharged Soldiers Law, the National Insurance Law, the Women's Employment Law, the Manpower Contractors Law, the insolvency laws, and any order extending the determining period.
+Nothing in them is supplied from memory: where an answer turns on one, it is an input or the rule refuses.
+
+## Checks
+
+Run on 2027-01-02 with `.claude/skills/encoding-a-subject/check.sh` on build 124 (`1.7.124 (main, 78e7e3b)`), the pinned main release.
+
+- Every module: 0 errors, 0 warnings.
+- Assertions: 522 satisfied, 0 failed, 0 refused.
+- Duty rules: 0.
+- In this folder as it stands, `check.sh` reports FAILED with 10 items to fix, all of one kind: no deposited text holds what a file quotes, for the six texts above.
+- In a throwaway copy of the subject, with a record for each of those six texts and the texts given by `--texts`, it reports PASSED: 181 quote lines, none left uncompared.
+- A control on that copy, with one word added to one quote line, reports that line as not matching.
+
+The same `.l4` files also run on build 128 with 522 satisfied and no errors or warnings.
+Depositing the six texts and their records is the step that would make `check.sh` pass in place.
+
+The published minimum-wage figures copied here run from 1 April 2025, so the floor of section 13B refuses for a last day of work before that (other than 1987-88) unless the monthly minimum wage is given.
+
+## Files
+
+- `il-work-nouns.l4`, `sv-nouns.l4`: the nouns.
+- `sv-right.l4`: the right, continuity, the worker who died, and what takes the right away.
+- `sv-sum.l4`: the sum.
+- `sv-grounds.l4`: how the work ended and who pays.
+- `sv-funds.l4`: payments into funds, deposit and priority.
+- `sv-seat-facts.l4`: builders that the two seat files share.
+- `sv-seat.l4`, `sv-seat-employer.l4`: the two seats.
+- `sv-test-facts.l4` and `sv-tests-*.l4`: the cases.
+- `mw-il32-nouns.l4`, `mw-s1-definitions.l4`, `mw-il32-published-figures.l4`: copied modules (below).
+
+## Seats
+
+The first seat is a worker whose work ended, and the family of a worker who died (`sv-seat.l4`).
+The second is the employer's payroll clerk with the same questions (`sv-seat-employer.l4`).
+Each has eleven questions: whether severance pay is owed and who pays it; how much is still owed; how much the fund payments replace; whether a resignation counts for health, for the care of a child, for a move of home, or for another reason; from which day a father who resigned may have the sum; whether a person is among those who get the sum of a worker who died; when it is due; and whether a settlement or receipt takes effect.
+The two questions about the due date answer with a sentence saying that the date is not here.
+
+No question carries `@export`.
+The encoding guide, section 3, rule 1, asks for a fresh reader to find nothing in a question before it is published, and no such reader has read these.
+Each carries a `-- publish as: @export` comment with the title it would take.
+
+The ground for a resignation is asked first, by its own question, and the person then picks in the main question whether it counts.
+A fact that the person does not know is not guessed: a collective agreement may be answered "not known", and other facts refuse where the text turns on them.
+
+## Coverage
+
+A disposition is `encoded`, `inert` (quoted or noted, not operative), `out-of-scope` or `deferred`.
+
+### Severance Pay Law (p282888)
+
+| provision | condition, exception or limit | disposition |
+| --- | --- | --- |
+| 1(a) | one year of continuous work, or for a seasonal worker two seasons in two consecutive years | encoded |
+| 1(a) | one employer or one workplace | encoded: the first day given is the day that work began |
+| 1(a) | dismissed; paid by the employer who dismissed | encoded |
+| 1 "season" | three consecutive months in a year, at least 60 days worked | encoded |
+| 1(b) | moved between workplaces of one employer and the employers at the present one were replaced: the previous employer pays up to that day | encoded |
+| 1(b) | written undertaking by the new employer: the previous one is exempt and the earlier time counts | encoded |
+| 2(1) | military service, partial service, reserve service keep the work continuous; not career service whose return conditions were not met | encoded; those conditions are an input |
+| 2(2)-(8), (10) | rest days and holidays, annual leave, paid and unpaid leave, strike or lockout, accident or illness, mourning, emergency labour training | encoded |
+| 2(9) | a passing break without severing the relationship, or a severing of at most six months | encoded |
+| 3 | dismissal shortly before the end of the first year is deemed to avoid payment unless the contrary is proved | encoded; "shortly before" and the proof are inputs |
+| 4 | employer died or went bankrupt; a corporation wound up or struck off | encoded |
+| 5(a) | survivors: spouse, including a known partner living with the worker, and dependent child | encoded |
+| 5(a) | failing them, children and parents mainly supported by the worker, and siblings living in the home 12 months and wholly supported | encoded |
+| 5(b) | paid to others than spouse or dependent child: deposit at the regional labour court, which divides | encoded; the division is the court's |
+| 5(b1)(1) | definitions and the determining period from 7 October 2023 | encoded; the day the declaration ended is an input |
+| 5(b1)(2)-(3) | death in that period: pay to spouse and dependent child; failing them, heirs | encoded |
+| 5(b1)(4) | extension by order, at most 12 months in all | encoded as an input day, limited to 12 months |
+| 5(c) | not part of the estate | encoded |
+| 6 | resignation for the health of the worker or a family member, with sufficient reason | encoded; sufficiency is an input |
+| 7(a) | woman, within nine months of birth, to care for the child | encoded |
+| 7(a)(1)-(3) | adoption under 13 with notice; surrogacy as intended parent; foster child not above ten with the counsellor's certificate | encoded |
+| 7(b)(1)-(3) | a man: partner employed six months; sole custody or sole care; partner self-employed twelve months who did not stop | encoded |
+| 7(c) | only one of the two partners | encoded |
+| 7(d)-(e) | powers to make regulations on notices and on self-employment | notices encoded (p473010); the self-employment regulations are not held, so it is an input |
+| 7A | stay of at least 60 days at an approved shelter just before | encoded; approval is an input |
+| 8(1)-(3) | move for marriage; to an agricultural or development locality; other prescribed reasons | encoded with regulation 12 |
+| 9(a) | end of a fixed term is a dismissal unless an offer to renew; a refused offer is a resignation | encoded |
+| 9(b) | offer at least three months before the end | encoded |
+| 9A(a) | definitions by the Manpower Contractors Law | out-of-scope: not held; that the parties are such is an input |
+| 9A(b) | contractor replaced and the worker moves to the new one: the old one pays, even if it offered other work | encoded; the offer is not an input and changes nothing |
+| 9A(c) | section 1 and section 12A of the Manpower Contractors Law are kept | section 1 applies as above; 12A out-of-scope, not held |
+| 10 | no text in the consolidation | inert |
+| 11(a) | substantial worsening of conditions, or other circumstances | encoded; substantial and unreasonable are inputs |
+| 11(b) | seasonal worker, three seasons, not promised continuous work | encoded |
+| 11(c)(1), (2), (4) | resigned shortly before and because of: regular service; civil service of six months; volunteer service of six months that deferred regular service | encoded |
+| 11(c)(3) | deleted | inert |
+| 11(c)(5) | national-civic service of six months, a temporary provision for service begun before 31 August 2026 | encoded; the start day is an input |
+| 11(d) | elected head or deputy paid from the authority's funds; not if the employer agreed in writing to unpaid leave | encoded |
+| 11(e) | resignation at retirement age; a fund sum from the employer's payments may be set against or take the place of the pay | encoded |
+| 11(f) | resignation while dismissal is forbidden under section 32B of the Fallen Soldiers Families Law | encoded; that the period applied is an input |
+| 11A(1)-(3) | police or prison enlistment: six months served; or ended on a ground giving severance pay; or found unsuitable, unless the circumstances would give no retirement compensation | encoded |
+| 12(a) | a month's pay a year for a salaried worker, two weeks' for a wage worker; part years in proportion; seasonal parts count without making a year | encoded; see the regulations of 1983 |
+| 12(a) | salaried means most pay is set by the month or longer | encoded as an input |
+| 12(b) | power to raise the wage worker's rate | inert; used by p1704051 |
+| 13 | power to prescribe components, method and breaks | inert; used by p282664 |
+| 13A | temporary cut under a collective agreement is disregarded | encoded |
+| 13B | pay not below the minimum wage for the share of a position | encoded |
+| 14 | fund payments replace severance pay only as a collective agreement says or the minister approved, and to that extent | encoded |
+| 15 | a pension from the employer under a law takes the place of severance pay | encoded |
+| 16 | agreement may deny or reduce where the circumstances justify dismissal without pay | encoded; the share left is an input |
+| 17 | labour court, where the branch has no agreement | encoded; the share left is an input |
+| 18 | certificate that an agreement applies is decisive | encoded |
+| 19 | priority right to return after cutbacks: agreements govern | deferred: the agreements are not held, so the rule refuses |
+| 20 | agreement may set ways of paying, including deposits | encoded |
+| 21-22 | deposit orders and their contents | out-of-scope: no order is held |
+| 23 | regulations on deposited money | out-of-scope: a power, and no such regulations are held |
+| 24 | collection of deposits as a tax | out-of-scope: collection machinery for orders not held |
+| 25 | deposit within 42 days of the pay; extension of at most three months | encoded as a date |
+| 26(a)(1) | not returnable, chargeable or attachable, with its proviso | encoded |
+| 26(a)(2) | not the employer's assets on death, bankruptcy or winding up while claims are unpaid | encoded |
+| 26(b) | interest and linkage too | encoded |
+| 27 | priority, severance pay and wages together at most 150 percent of the largest wage put first | encoded; that largest wage is an input |
+| 27 | priority also on winding up a cooperative or Ottoman society | inert: no figure or condition |
+| 28 | agreement that pay includes severance pay: express, approved, and no collective agreement requiring it | encoded |
+| 29 | settlement or receipt effective only if written and express | encoded |
+| 30(a) | the State as employer is like any other | inert |
+| 30(b)(1)-(4) | police and prison staff: no sections 2(6), 8, 17; section 3 exception; changes under service rules; standing orders for the agreement | encoded |
+| 31(a) | better rights under law, agreement, contract or custom are kept | encoded: the larger sum is an input |
+| 31(b) | rights that depend on seniority are kept | encoded |
+| 32 | duty to consult before regulations | out-of-scope: binds the minister's rule-making, not these seats |
+| 33 | the minister carries out the Law | inert |
+| 34 | in force on 1 January 1964 | encoded |
+
+### Rates regulations 1983 (p1704051)
+
+| provision | condition, exception or limit | disposition |
+| --- | --- | --- |
+| 1 | a month's pay for each year, for work from commencement on, for a wage worker | encoded; the work is split at that day |
+| 2 | commencement 1 August 1983 | encoded |
+
+### Computation regulations 1964 (p282664)
+
+| provision | condition, exception or limit | disposition |
+| --- | --- | --- |
+| 1(a) | the components: basic, seniority, cost of living, family | encoded |
+| 1(b) | departmental or professional supplement is part of basic pay | encoded |
+| 1(c) | pay not paid by these components: ordinary pay without additions | encoded |
+| 1A | one position only | encoded |
+| 2 | the agreement's method; for the time after 1 January 1964 the pay on the eve, before it at least 80 percent | encoded; the agreement's figures are inputs |
+| 3 | certificate that an agreement applies is decisive | encoded |
+| 4 | no agreement: last pay; before 1964 the average with the cost of living rate, at least 80 percent of the last pay | encoded |
+| 5(a)-(b) | cost of living of a later day where the right is conditional or put off | encoded as an input supplement |
+| 5A(1)-(2) | unpaid leave by law, or otherwise | encoded |
+| 6 | a temporary change is disregarded | encoded |
+| 7 | full and part time, each period in proportion | encoded |
+| 8 | a cut in pay: the earlier pay for the earlier time | encoded |
+| 9 | output, piece or turnover pay: average of the last twelve months | encoded |
+| 10(1) | military service, and full career service, not counted | encoded |
+| 10(2) | partial service over 120 days | encoded |
+| 10(3) | unpaid leave over 14 days a year, except with a birth payment | encoded |
+| 10(4) | accident or illness, except paid days up to 30 a year carried over | encoded |
+| 10(5) | temporary breaks over 7 days a year | encoded |
+| 11 | who is a family member for section 6 | encoded |
+| 12(a) | marriage: new home at least 40 km from the old, by road, and further from work | encoded |
+| 12(b) | agricultural or development locality: six months lived there; both terms defined, with a list | encoded; the list of localities as printed |
+| 12(c), (e) | spouse in career military service, police or prison service transferred: 40 km and further from work | encoded |
+| 12(d) | approved settlement or outpost, six months lived there | encoded |
+| 12(f) | spouse abroad over six months for a listed body, and unpaid leave refused | encoded |
+| 12(g) | divorce: 40 km and six months | encoded |
+| 12(h) | spouse's government unit moved to Jerusalem, at least 40 km from the old home | encoded |
+| 12(i) | spouse moves workplace and home, both at least 40 km away; further from work; six months | encoded |
+
+### Notices regulations 1988 (p473010)
+
+| provision | condition, exception or limit | disposition |
+| --- | --- | --- |
+| 1 | written notice before resigning under section 7(b), signed by both, or by the worker alone in one case, in the form in the Schedule | encoded; the one case is read as the child in the worker's sole custody or sole care (decided by Claude 2027-01-02, pending Meng's review); the form's wording is not checked |
+| 2 | medical certificate where the partner's disability or illness is the reason | encoded |
+| 3 | severance pay under section 7(b) only after 15 days from compliance | encoded |
+| 4 | customary advance notice is not affected | inert: advance notice is another law, not encoded |
+
+### General approval 1998 (p1740053) and notice 2002 (p1740059)
+
+| provision | condition, exception or limit | disposition |
+| --- | --- | --- |
+| approval, opening | payments from publication replace severance pay for the pay and time they were made on | encoded |
+| approval, opening | payments split between a pension fund and an insurance fund | deferred: no rates are given for a split, so the rule refuses |
+| (1)(a) | pension fund: 14 and a third; or 12 with 2 and a third besides; 12 alone replaces 72 percent | encoded |
+| (1)(b)(1) | insurance fund: 13 and a third with disability insurance at the lower of the needed rate and 2.5 percent | encoded |
+| (1)(b)(2) | 11 percent with disability insurance replaces 72 percent; with 2 and a third besides, 100 percent | encoded |
+| (2) | written agreement within three months: consent naming payments and fund, with the approval's text | encoded |
+| (2) | waiver of refunds, except on a court's denial under sections 16 or 17 or a withdrawal on no entitling event | encoded |
+| (3) | nothing is taken away for pay above the exempted pay | encoded |
+| notice (1) | individual approvals given by 30 June 1998 end on 1 June 2002 for workers not acted on by then | encoded |
+| notice (2) | a change of pension fund after 1 January 1995 does not end an approval | encoded |
+
+No rule is written as `PARTY ... MUST`.
+The Law states severance pay as a right to a sum, its due date is in a law not held, and the one dated duty (section 25) turns on an order that is not held, so it is given as a date.
+
+## What the texts turn out to say
+
+1. The rates regulations raise a wage worker's rate only for work from 1 August 1983, so one period of work can be paid at two rates.
+2. The breaks that do not count in the sum (regulation 10) are a different list from the breaks that leave the work continuous (section 2).
+3. The general approval's percentages are written with thirds, so a figure written as 14.33 falls short of 14 and a third.
+
+## Fork register
+
+Each was decided by Claude 2027-01-02, pending Meng's review.
+
+| # | question | reading taken | other reading |
+| --- | --- | --- | --- |
+| F1 | Section 14 names the collective agreement; does an extension order count? | yes | only the agreement |
+| F2 | Two routes under section 14 apply at once | the larger share | add them, or the later one |
+| F3 | Are the approval's thirds exact? | yes; a seat input lets a person say that 14.33, 13.33 and 2.33 stand for the thirds | two-decimal figures suffice |
+| F4 | The three months for the written agreement run from | the later of the first payment and publication | the first payment |
+| F5 | Replacement is measured by | share of the pay and time of each stretch | the money in the fund |
+| F6 | The minimum wage of section 13B | the adult monthly figure in force on the last day, times the share of a position | a youth figure, or the figure of each period |
+| F7 | Last day before 1 April 1987 | no floor | refuse |
+| F8 | An agreement figure under regulation 2 | replaces the composition of regulation 1 | the components still limit it |
+| F9 | Whether an agreement applies is not known | compute as if none, but refuse for time before 1964 | refuse always |
+| F10 | A smaller part of a position | is regulation 7, not a cut under regulation 8 | a cut |
+| F11 | Breaks | do not overlap | merge them |
+| F12 | Days left out under regulation 10 | each is one day of the year of work it falls in | 365 days make a year |
+| F13 | Allowances in a part year | in proportion | whole |
+| F14 | Birth-payment and paid sick days | are the first days of the break | any days of it |
+| F15 | A birth and parenthood period | is leave given by law for section 2 | not a break section 2 lists |
+| F16 | Seasonal worker | days of the seasons over 365, without regulation 10 | anniversaries, with regulation 10 |
+| F17 | Years of work | by anniversaries of the first day | days over 365 |
+| F18 | "Lives with and mainly supported" in regulation 11 | applies to a grandchild, a grandparent and a spouse's parent | applies only to the last named |
+| F19 | "Within nine months" in section 7(a) | up to and including the same day nine months later | up to the day before |
+| F20 | "Not above ten" for a foster child | ten completed years at most | up to the tenth birthday |
+| F21 | Notice given after resigning | no entitlement under section 7(b) | entitlement 15 days after the late notice |
+| F22 | An offer "at least three months before" | delivered no later than three months before the last day | 90 days |
+| F23 | Section 3 | applies to actual dismissal only, and the sum is in proportion to the time worked | applies to deemed dismissals, or a full year's sum |
+| F24 | The year of work | is also needed where the worker died or enlisted in the police | not needed there |
+| F25 | Change of employers without a move of workplace | is not itself a dismissal by the previous employer | it is |
+| F26 | Death in the determining period with no spouse or dependent child | heirs, even where a dependent parent survives | the other survivors of section 5(a) |
+
+## Open questions and what is needed before relying on it
+
+- An independent reader has not read the encoding or its questions, and no separate test pass has been made.
+- The minimum-wage figures cover only 1 April 2025 to 31 March 2027; earlier and later dates need the figure given.
+- The agreements that sections 16, 19, 20 and 31(a) point to change answers and are not held.
+- Section 20 of the Wage Protection Law (the due date and the addition for delay) needs its own encoding joined to this one.
+- Split fund payments (a pension fund and an insurance fund together) need a ruling.
+
+## Copied modules
+
+Copied byte for byte from `subjects/il/minimum-wage-law-5747-1987/encodings/legalese-2026-10-il-32/` at commit `a0d930b033ee4cc37a24cdfec97d40dda9a0022b`.
+Only `the full monthly minimum wage of an employee aged 18 or over on` is used.
+
+| file | sha256 |
+| --- | --- |
+| `mw-il32-nouns.l4` | `c46d033d6a5d4f2f3a844aaf03b69546d353dd01122b25bf8e850e8da4372c47` |
+| `mw-il32-published-figures.l4` | `dbaca5a7a8c39d394addfeec455be9052be09ec9ab950d41617dd09a94a1b5e6` |
+| `mw-s1-definitions.l4` | `a27cd1b0d552210f0e627e6f4725f95ac1b3ca11fdb85365283885dbad955938` |
