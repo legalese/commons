@@ -37,7 +37,7 @@ The chained steps are separate DEONTICs only where the text starts a new clock f
 7. `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות`:
    `-- TIMELINE: unit=calendar day; day 0=the day the company receives the Commissioner's notice; counting="בתוך שלושה ימים ממועד קבלת ההודעה"`
 8. `סעיפים 322 ו־323 - ביצוע המיזוג בידי הרשם`:
-   `-- TIMELINE: unit=calendar day (for the gate's inputs only); day 0=the day the general meeting decided, in each merging company, and the day the proposals were delivered to the registrar; counting="וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם החברות" (the registrar's steps carry no clock: silent)`
+   `-- TIMELINE: unit=calendar day (for the gate's inputs only); day 0=the day the general meeting decided, in each merging company, and the day the proposals were delivered to the registrar, and a day counts once it has ended; counting="וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם החברות" (the registrar's steps carry no clock: silent)`
 
 Every period in sections 316 to 323 is a number of days ("שלושה ימים", "שלושים ימים", "חמישים ימים"), so no DATE input is needed and no length is computed.
 The text does not say whether "days" are calendar days or working days; the clocks count calendar days and no working-day calendar is used.
@@ -62,7 +62,7 @@ Each is also a `-- FORK:` line above its DEONTIC.
 - `סעיף 321(ב)`: "לא יאשר ... אלא אם כן שוכנע" is a bar, and the court MAY (not MUST) declare the approval once convinced; the other reading is a MUST.
 - `סעיף 322`: the Commissioner's notice, an event under another Act, is put in the trace as the Commissioner's MAY act stamped on the day the company receives it; the other reading takes the day as an input.
 - `סעיף 322`: the duty arises on any notice from the Commissioner; the other reading limits it to a notice that bears on the merger.
-- `סעיף 323`: the thirty and fifty days are a gate on the registrar's duties and the elapsed days are inputs, one per company, with an exact thirty and an exact fifty enough (fork F6 of `NOTES-ic4.md`); the other reading is a prohibition that lasts until a computed day.
+- `סעיף 323`: the thirty and fifty days are a gate on the registrar's duties and the whole days that have ended are inputs, one per company, without the day of the event and without a day still running; thirty and fifty of them are enough (fork F6 of `NOTES-ic4.md`); the other reading is a prohibition that lasts until a computed day.
 - `סעיפים 323, 320(א1)`: where a company needed no general meeting's approval and took no decision, the text does not say what becomes of its thirty days (fork F18 of `NOTES-ic4.md`), so the caller names the reading: to the letter the registrar's duties do not arise while a company has no decision; on the other reading they arise once the other conditions are met (decided by Claude 2027-01-02, pending Meng's review).
 - `סעיפים 322, 323`: while notice of a prevention or delay stands at the registrar, the registrar's duties under 323 do not arise; the other reading lets the bar forbid only the companies and leaves the registrar's steps due.
 - `סעיף 323(3)-(5)`: the registrar's three steps are three MUSTs due together in any order (a RAND); the other reading chains one after another.

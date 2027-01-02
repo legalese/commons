@@ -654,9 +654,13 @@ Where a text reading was not forced, the rule takes a plain input or returns an 
 
 - **Where:** s 323.
 - **Text:** `וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם`
-- **Readings seen:** (a) at least 30 (and 50) days have elapsed; (b) more than 30 (and 50).
-- **Taken:** (a): `AT LEAST 30` and `AT LEAST 50`.
-- **Licensed by:** "Thirty days have passed" is satisfied on the thirtieth day; the same counting as F1.
+- **Readings seen:** (a) thirty (and fifty) whole days have ended, the day of the decision or the delivery not counted, so the merger may be carried out from the day after the thirtieth (and the fiftieth); (b) it is enough that the thirtieth (and the fiftieth) day has begun; (c) more than thirty (and fifty) whole days have ended.
+- **Taken:** (a), from version 0.3.0 (decided by Claude 2027-01-02, pending Meng's review): `AT LEAST 30` and `AT LEAST 50`, where every input is a count of whole days that have ended, without the day of the event and without a day still running.
+  With a decision on 1 March the thirtieth day is 31 March, the count is 29 on that day, and it is 30 on 1 April.
+  Versions before 0.3.0 had the same two comparisons, asked only "how many days have passed", and said here that the condition is met on the thirtieth day, which is (b).
+- **Licensed by:** "Have passed" (`וחלפו`) is said of days that are over, and a day still running is not over.
+  It also fits F1: an act on the thirtieth day is still "within thirty days", so on that day the thirty days cannot yet have passed.
+  The text states no rule on whether the day of the event is counted; it is not counted, as in F1.
 
 ### F7: "a majority of three quarters"
 
@@ -831,7 +835,7 @@ Where a finding rests on a reading chosen among several, the fork is named.
 5. s 320(ב) after (א1): (א1) lifts "the general meeting's approval" only; a target company whose shares are in classes still needs its class meetings (fork F5). Asserted.
 6. s 320(ג): a tie among the counted votes does not reject the proposal; the majority needed is more than half of for plus against, abstentions not counted. Asserted.
 7. s 321: the 25 percent holders may ask the court only after the general meeting approved under s 320(א); the court's being persuaded the proposal is fair is a separate judgment and both are needed. Asserted.
-8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company (fork F6). Where a company has no decision because section 320(א1) needs none, the text does not say what becomes of its 30 days, and the answer says so once every other condition is met (fork F18). Asserted.
+8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company, and a day counts once it has ended (fork F6). Where a company has no decision because section 320(א1) needs none, the text does not say what becomes of its 30 days, and the answer says so once every other condition is met (fork F18). Asserted.
 9. s 327(א): the three-quarters majority is deemed only for a company incorporated before the Law; for any other company the section sets no majority and the encoding answers NOTHING (not covered). Asserted.
 10. s 328(א): the control-block limb applies "if there is no control-block holder in the company"; so a purchase from the existing control-block holder is outside (א) on its own words, and the exemption of (ב)(2) adds nothing on consistent facts (fork F8). The same holds for (ב)(3) and the 45 percent limb. A control block is 25 percent or more, the 45 percent line is strictly more. Asserted.
 11. s 330(א): the office-holder's defence needs both good faith and a reasonable basis to believe the act served the company; good faith alone is not enough. Asserted.

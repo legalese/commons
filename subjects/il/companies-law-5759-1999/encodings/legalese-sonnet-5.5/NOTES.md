@@ -132,4 +132,15 @@ What a caller must change:
 - `סעיף 323 - המיזוג מבוצע` and `סעיפים 322 ו־323 - ביצוע המיזוג בידי הרשם` take the reading first, and a list of decisions in place of the list of days.
 
 On facts where both general meetings decided, every answer is the one version 0.1.0 gave.
-The counts in the tables above are those of the first run; the run of version 0.2.0 is in `encoding.json`, under `checks`, `version_0_2_0`.
+
+## The days of section 323 are days that have ended (version 0.3.0)
+
+Section 323 asks that thirty and fifty days "have passed" (`וחלפו`).
+Version 0.2.0 and earlier asked only how many days have passed, so a person who counted the day still running was told one day early that the merger is carried out.
+The inputs now say what is counted: whole days that have ended, without the day of the decision or the delivery and without today (decided by Claude 2027-01-02, pending Meng's review).
+The rule still tests for at least 30 and at least 50.
+The inputs have new names, so that whoever calls the question sees that the count has changed; a call in L4 that gives the numbers by position must be checked by hand.
+A program that has the dates passes the difference between today and the day of the event, less one.
+Fork F6 in `NOTES-ic4.md` has the readings.
+
+The counts in the tables above are those of the first run; the run of version 0.3.0 is in `encoding.json`, under `checks`, `version_0_3_0`.
