@@ -1,26 +1,34 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Source record (proposed shape)",
-  "description": "One record per deposited source document: where the text came from, which edition it is, when we read it, and how its words and its download can be checked. Proposed, not landed: no file in the repository is written in this shape yet. A field may be absent only when a sibling key <field>_absent_reason says why. The names and the rules are decided by Claude 2026-12-29, pending Meng's review.",
+  "description": "One record per source document, stored or linked: where the text came from, which edition it is, when it takes effect, when we read it, and how its words and its download can be checked. A linked source keeps no text: words.text_file is absent with its reason. Proposed shape: no file under subjects/ is written in it yet. A field may be absent only when a sibling key <field>_absent_reason says why. The names and the rules are decided by Claude 2026-12-29 and 2027-01-02, pending Meng's review.",
   "type": "object",
-  "required": ["name"],
+  "required": [
+    "name"
+  ],
   "properties": {
     "name": { "$ref": "#/$defs/name" },
     "edition": { "$ref": "#/$defs/edition" },
     "edition_absent_reason": { "$ref": "#/$defs/reason" },
+    "edition_list": { "$ref": "#/$defs/edition_list" },
+    "in_force": { "$ref": "#/$defs/in_force" },
+    "in_force_absent_reason": { "$ref": "#/$defs/reason" },
     "read_on": { "$ref": "#/$defs/date" },
     "listing_read_on": { "$ref": "#/$defs/date" },
     "read_on_absent_reason": { "$ref": "#/$defs/reason" },
     "checked_on": { "$ref": "#/$defs/date" },
+    "checked_on_absent_reason": { "$ref": "#/$defs/reason" },
     "words": { "$ref": "#/$defs/words" },
     "words_absent_reason": { "$ref": "#/$defs/reason" },
     "proof": { "$ref": "#/$defs/proof" },
-    "proof_absent_reason": { "$ref": "#/$defs/reason" }
+    "proof_absent_reason": { "$ref": "#/$defs/reason" },
+    "copy_kept": {
+      "type": "boolean",
+      "description": "True when a copy of the downloads and the text is kept outside the repository. Where it is kept is not said."
+    }
   },
   "allOf": [
-    {
-      "anyOf": [{ "required": ["edition"] }, { "required": ["edition_absent_reason"] }]
-    },
+    { "anyOf": [{ "required": ["edition"] }, { "required": ["edition_absent_reason"] }] },
     { "not": { "required": ["edition", "edition_absent_reason"] } },
     {
       "description": "A deposited text (one that has words) always has read_on. read_on may be missing only where no text is deposited (words_absent_reason), and then listing_read_on or read_on_absent_reason stands in for it.",
@@ -31,14 +39,35 @@
       ]
     },
     { "not": { "required": ["read_on", "read_on_absent_reason"] } },
-    {
-      "anyOf": [{ "required": ["words"] }, { "required": ["words_absent_reason"] }]
-    },
+    { "anyOf": [{ "required": ["words"] }, { "required": ["words_absent_reason"] }] },
     { "not": { "required": ["words", "words_absent_reason"] } },
+    { "anyOf": [{ "required": ["proof"] }, { "required": ["proof_absent_reason"] }] },
+    { "not": { "required": ["proof", "proof_absent_reason"] } },
+    { "anyOf": [{ "required": ["in_force"] }, { "required": ["in_force_absent_reason"] }] },
+    { "not": { "required": ["in_force", "in_force_absent_reason"] } },
+    { "not": { "required": ["checked_on", "checked_on_absent_reason"] } },
     {
-      "anyOf": [{ "required": ["proof"] }, { "required": ["proof_absent_reason"] }]
-    },
-    { "not": { "required": ["proof", "proof_absent_reason"] } }
+      "description": "A linked source (words and no text file) has proof for every input, says when each was read, names the hash of any converter, and states checked_on or why not.",
+      "anyOf": [
+        { "not": { "required": ["words"], "properties": { "words": { "required": ["text_file_absent_reason"] } } } },
+        {
+          "required": ["proof"],
+          "allOf": [{ "anyOf": [{ "required": ["checked_on"] }, { "required": ["checked_on_absent_reason"] }] }],
+          "properties": {
+            "proof": {
+              "properties": {
+                "inputs": {
+                  "items": {
+                    "anyOf": [{ "required": ["read_on", "download_sha256"] }, { "required": ["read_on", "repository"] }]
+                  }
+                },
+                "converter": { "required": ["converter_sha256"] }
+              }
+            }
+          }
+        }
+      ]
+    }
   ],
   "$defs": {
     "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
@@ -58,9 +87,7 @@
         "url": { "$ref": "#/$defs/url" }
       },
       "allOf": [
-        {
-          "anyOf": [{ "required": ["id", "id_scheme"] }, { "required": ["id_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["id", "id_scheme"] }, { "required": ["id_absent_reason"] }] },
         { "not": { "required": ["id", "id_absent_reason"] } }
       ]
     },
@@ -71,9 +98,7 @@
       "properties": {
         "from": { "$ref": "#/$defs/date" },
         "from_absent_reason": { "$ref": "#/$defs/reason" },
-        "to": {
-          "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }]
-        },
+        "to": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
         "to_absent_reason": { "$ref": "#/$defs/reason" },
         "current_to": { "$ref": "#/$defs/date" },
         "current_to_absent_reason": { "$ref": "#/$defs/reason" },
@@ -86,57 +111,73 @@
           "required": ["kind", "words"],
           "properties": {
             "kind": { "enum": ["repealed", "expired"] },
-            "on": { "$ref": "#/$defs/date", "description": "The last day on which the law is in force. edition.to, by contrast, is the day after the last day of an edition." },
+            "on": {
+              "$ref": "#/$defs/date",
+              "description": "The last day on which the law is in force. edition.to, by contrast, is the day after the last day of an edition."
+            },
             "words": { "type": "string", "minLength": 1 }
           }
         },
-        "known_changes_not_in_text": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "type": "string", "minLength": 1 }
-        }
+        "known_changes_not_in_text": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
       },
       "allOf": [
-        {
-          "anyOf": [{ "required": ["from"] }, { "required": ["from_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["from"] }, { "required": ["from_absent_reason"] }] },
         { "not": { "required": ["from", "from_absent_reason"] } },
-        {
-          "anyOf": [{ "required": ["to"] }, { "required": ["to_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["to"] }, { "required": ["to_absent_reason"] }] },
         { "not": { "required": ["to", "to_absent_reason"] } },
-        {
-          "anyOf": [{ "required": ["current_to"] }, { "required": ["current_to_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["current_to"] }, { "required": ["current_to_absent_reason"] }] },
         { "not": { "required": ["current_to", "current_to_absent_reason"] } },
-        {
-          "anyOf": [{ "required": ["words"] }, { "required": ["words_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["words"] }, { "required": ["words_absent_reason"] }] },
         { "not": { "required": ["words", "words_absent_reason"] } }
       ]
     },
-    "words": {
-      "description": "The deposited text: its file, the sha256 of the bytes as committed, and its length in characters.",
+    "edition_list": {
+      "description": "The publisher's list of editions as read on read_on, where it publishes one: oldest first, one entry an edition. Optional, with no reason needed when absent. The order, the absence of repeats and the agreement with the rest of the record are checked by editions.py, not by this schema.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["text_file", "sha256"],
+      "required": ["url", "read_on", "editions"],
       "properties": {
-        "text_file": { "type": "string", "minLength": 1 },
-        "sha256": { "$ref": "#/$defs/sha256" },
-        "chars": { "type": "integer", "minimum": 0 }
+        "url": { "$ref": "#/$defs/url" },
+        "read_on": { "$ref": "#/$defs/date" },
+        "editions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "url"],
+            "properties": {
+              "from": { "$ref": "#/$defs/date" },
+              "to": { "$ref": "#/$defs/date" },
+              "url": { "$ref": "#/$defs/url" }
+            }
+          }
+        }
       }
     },
+    "words": {
+      "description": "The words of the source. Stored: the file, the sha256 of the bytes as committed, and its length. Linked: no file, and the sha256 and length of the converted text as UTF-8 with LF line ends.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "text_file": { "type": "string", "minLength": 1 },
+        "text_file_absent_reason": { "$ref": "#/$defs/reason" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "chars": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [
+        { "anyOf": [{ "required": ["text_file"] }, { "required": ["text_file_absent_reason", "chars"] }] },
+        { "not": { "required": ["text_file", "text_file_absent_reason"] } }
+      ]
+    },
     "proof": {
-      "description": "Shows that our file is the publisher's file: one input per download, and the converter that turned the downloads into the text. It does not show that the text is the law.",
+      "description": "Shows that our words are the publisher's words: one input per download, and the converter that turned the downloads into the text. It does not show that the text is the law.",
       "type": "object",
       "additionalProperties": false,
       "required": ["inputs"],
       "properties": {
-        "inputs": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/proof_input" }
-        },
+        "inputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/proof_input" } },
         "converter": {
           "type": "object",
           "additionalProperties": false,
@@ -150,31 +191,76 @@
         "converter_absent_reason": { "$ref": "#/$defs/reason" }
       },
       "allOf": [
-        {
-          "anyOf": [{ "required": ["converter"] }, { "required": ["converter_absent_reason"] }]
-        },
+        { "anyOf": [{ "required": ["converter"] }, { "required": ["converter_absent_reason"] }] },
         { "not": { "required": ["converter", "converter_absent_reason"] } }
       ]
     },
     "proof_input": {
+      "description": "A download (url, edition, and the hash of the download or an archive copy that already existed), or a file of a public git repository pinned to a commit. A pin shows the mirror's words, not the publisher's, and a commit date is not an edition date.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["url", "edition"],
       "properties": {
         "url": { "$ref": "#/$defs/url" },
         "edition": { "type": "string", "minLength": 1 },
         "download_sha256": { "$ref": "#/$defs/sha256" },
+        "read_on": { "$ref": "#/$defs/date" },
         "archive": {
           "type": "object",
           "additionalProperties": false,
           "required": ["url", "archived_at"],
-          "properties": {
-            "url": { "$ref": "#/$defs/url" },
-            "archived_at": { "type": "string", "minLength": 1 }
+          "properties": { "url": { "$ref": "#/$defs/url" }, "archived_at": { "type": "string", "minLength": 1 } }
+        },
+        "repository": { "$ref": "#/$defs/url" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "path": { "type": "string", "minLength": 1 },
+        "blob": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "pins": { "const": "the mirror's words, not the publisher's" }
+      },
+      "anyOf": [
+        {
+          "required": ["url", "edition"],
+          "anyOf": [{ "required": ["download_sha256"] }, { "required": ["archive"] }],
+          "not": { "required": ["repository"] }
+        },
+        {
+          "required": ["repository", "commit", "path", "blob", "pins"],
+          "allOf": [{ "not": { "required": ["url"] } }, { "not": { "required": ["download_sha256"] } }]
+        }
+      ]
+    },
+    "in_force": {
+      "description": "The day the law takes effect, which is not the first day of an edition and not a day anyone read it, with the provisions that take effect on another day.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words"],
+      "properties": {
+        "on": { "$ref": "#/$defs/date" },
+        "on_absent_reason": { "$ref": "#/$defs/reason" },
+        "words": { "type": "string", "minLength": 1 },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provision", "words"],
+            "properties": {
+              "provision": { "type": "string", "minLength": 1 },
+              "on": { "$ref": "#/$defs/date" },
+              "on_absent_reason": { "$ref": "#/$defs/reason" },
+              "words": { "type": "string", "minLength": 1 }
+            },
+            "allOf": [
+              { "anyOf": [{ "required": ["on"] }, { "required": ["on_absent_reason"] }] },
+              { "not": { "required": ["on", "on_absent_reason"] } }
+            ]
           }
         }
       },
-      "anyOf": [{ "required": ["download_sha256"] }, { "required": ["archive"] }]
+      "allOf": [
+        { "anyOf": [{ "required": ["on"] }, { "required": ["on_absent_reason"] }] },
+        { "not": { "required": ["on", "on_absent_reason"] } }
+      ]
     }
   }
 }

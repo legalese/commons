@@ -1,7 +1,8 @@
-# One source record for each deposited text
+# One source record for each source
 
 **Status: the record shape of section 1 is proposed, not landed.**
-Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30.
+Written 2026-12-29 (UTC); sections 7 to 9 added 2026-12-30, sections 11 to 13 on 2027-01-02.
+Section 11 describes the rule for new encodings, which link to their source; no subject under `subjects/` has such a record yet.
 No record has been changed to the new shape, and no file under `subjects/` is written in it.
 Sections 7 to 9 describe scripts that run on today's records; they write two keys into `encoding.json` files, `source_records` and `text_checked_as_at`, and one page.
 What this folder adds is this document, a schema for the new shape with two invented examples, a report that reads today's records and prints what each is missing, and the tests of that report.
@@ -31,20 +32,22 @@ This proposal names one record shape for those answers, and the report shows how
 
 The names and rules in this section were decided by Claude 2026-12-29, pending Meng's review (section 6 lists them).
 
-One JSON object for each deposited source document, at subject level beside its text (in `registers/source-bundle/` or `source/`), as `<stem>.meta.json`.
+One JSON object for each source document, stored or linked, at subject level (in `registers/source-bundle/` or `source/`), as `<stem>.meta.json`.
 The schema is [`source-record.schema.json`](source-record.schema.json) (JSON Schema, draft 2020-12), and two invented records are in [`examples/`](examples/): one complete, one that gives reasons for what is absent.
-The record answers five questions: who published the text and where (`name`); which edition it is (`edition`); when we read it, and when we last confirmed it was still the latest (`read_on`, `checked_on`); what the words are (`words`); and what shows that our file is the publisher's (`proof`).
+The record answers six questions: who published the text and where (`name`); which edition it is (`edition`); when the law takes effect (`in_force`); when we read it, and when we last confirmed it was still the latest (`read_on`, `checked_on`); what the words are (`words`); and what shows that our words are the publisher's (`proof`).
+The day a question asks about is in no record.
 A field may be absent only with a reason written in `<field>_absent_reason`; a field that is absent with no reason is a gap.
 
 | field | what it contains | may be absent when |
 |---|---|---|
 | `name` | `register`; `id` (the publisher's own) with `id_scheme` (`urn:nir`, `eli`, `celex` or `register-own`); `url` | the register gives no id: `id_absent_reason` says so, and the `url` stands |
 | `edition` | `from` (the first day, inclusive); `to` (the day after the register's last day, and `null` only if the register shows the text as current); `current_to` (the date the publisher says the text is current to); `words` (the publisher's statement of currency, verbatim); `label` (its version id); `law_ends` (an explicit repeal or expiry: `kind`, `words`, and `on`, the last day the law is in force); `known_changes_not_in_text` | the register publishes no edition dates, or makes no statement: `edition_absent_reason`, or the reason for the one date, says so |
-| `read_on`, `checked_on` | `read_on` is the day we fetched the text. `checked_on` is the last day we looked and confirmed that this edition was still the register's latest; it is `read_on` unless a later check is recorded, and it may be later than `current_to`, which is what the publisher vouches for. An entry that lists a text without depositing it has `listing_read_on` instead of `read_on` | `read_on`: never for a deposited text; a listing may have `listing_read_on` or `read_on_absent_reason`. `checked_on` may be left out, and then it means `read_on` |
-| `words` | `text_file`, `sha256` (a fingerprint of the file's exact bytes: change one character and it changes) of the committed bytes, `chars` | the text is not deposited: `words_absent_reason` says why |
+| `in_force` | `on` (the day the law takes effect), `words` (the publisher's statement, verbatim) and `exceptions`, one for each provision that takes effect on another day (`provision`, `on`, `words`) | the text states no day: `in_force_absent_reason`, or `on_absent_reason` inside it |
+| `read_on`, `checked_on` | `read_on` is the day we fetched the text. `checked_on` is the last day we looked and confirmed that this edition was still the register's latest; it is `read_on` unless a later check is recorded, and it may be later than `current_to`, which is what the publisher vouches for. An entry that lists a text without depositing it has `listing_read_on` instead of `read_on` | `read_on`: never for a deposited text; a listing may have `listing_read_on` or `read_on_absent_reason`. `checked_on` may be left out of a stored text's record, and then it means `read_on`; a linked source's record writes it or `checked_on_absent_reason` |
+| `words` | `text_file`, `sha256` (a fingerprint of the file's exact bytes: change one character and it changes) of the committed bytes, `chars`; for a linked source, section 11 | there are no words at all: `words_absent_reason` says why |
 | `proof` | `inputs[]`, one for each download, each with `url`, `edition` and `download_sha256` (or the url and time of an archive copy); `converter` (name, version, `converter_sha256`) | the text is a hand copy, came by an archive route, or was made by a script that was not kept: `proof_absent_reason` says which. No converter (the download is the text, or the converter is lost): `converter_absent_reason` inside `proof` says which |
 
-`proof` shows that our file is the publisher's file.
+`proof` shows that our words are the publisher's words.
 It does not show that the text is the law.
 The schema checks the shape of a record, the rule about reasons, and that a read date is missing only where no text is deposited.
 It does not check that `from` comes before `to`, that the named text file exists, or that `sha256` is the hash of that file.
@@ -109,6 +112,8 @@ Run it from the root of a checkout:
 ```
 python3 -I docs/source-record/report.py --root . --out some-folder
 python3 -I docs/source-record/test_report.py
+python3 -I docs/source-record/test_linked.py
+python3 -I docs/source-record/test_editions.py
 ```
 
 It reads every `*.meta.json` file and every `source-bundle.json` file in the tree (one record for each `documents[]` entry), maps each through the tables in `report.py`, and prints three markdown tables by register: time (edition, read date, later check), the same for the subjects that have an L4 encoding, and name, words hash and proof.
@@ -149,8 +154,8 @@ Each silent limit says what it would cost to remove it.
 
 - **It does not check any hash.**
   A record can name a `sha256` that is not the hash of its text file and still count as `ok`.
-  `check.sh` does not read hashes or records today: a search of it for `sha256`, `meta.json` and `hash` finds nothing.
-  A record's hashes are therefore not tested against its files by `check.sh`.
+  `check.sh` reads the record of a linked source, and tests its words hash against a copy of the text it is given (section 11).
+  It does not test a stored text's record against the file beside it.
   *Cost to remove:* hashing every text file is a few seconds' work, but one decision comes first.
   At Commons commit `aace2b920ac61805739b2a089e4d111de5782d57`, 3365 of the 3867 records that name a `text_sha256` and have a text file match the committed bytes, and the other 502 (all Singapore) match only when the text is read with Windows line endings.
   A plain comparison would report those 502 as wrong until they are re-hashed or the rule for `words.sha256` ("the committed bytes") is relaxed.
@@ -255,6 +260,32 @@ The cost says what a different choice would change.
 - `matches_text_read_on` follows the record's `read_on` each time `derive_sources.py` runs.
   Cost: it says which reading the quotations match, and nothing about when that was found out.
 
+The choices about linked sources (section 11) were each decided by Claude 2027-01-02, pending Meng's review.
+The cost says what a different choice would change.
+
+- A new edition of a law whose older text is stored is linked too.
+  Cost of storing it: subjects would keep mixing the two by habit, and the rule would have to say when a text is "new".
+- A linked record is told apart by `words.text_file_absent_reason`, not by `subject.json`.
+  Cost of the flag: a subject with an old stored text and a new linked one could not be expressed.
+- `in_force` is required (or its reason) in every record of the new shape, and `checked_on` or its reason only in a linked one.
+  Cost of requiring `checked_on` everywhere: the default "`read_on`" would go, and each old record moved to the new shape would need the line.
+- The converted text at hand is named by its sha256 or by the record's stem.
+  Cost of another naming: encoders' folders would need renaming.
+- The count of quote lines not compared is on the last line for a linked source even when it is 0, and for an older subject with no text only when it is not 0.
+  Cost of always printing it: every encoding's last line would change.
+- A recorded comparison that no longer covers the quote lines is a note in `check.sh`, not a failure.
+  Cost of failing: a pull request that edits a quotation would be red until its author, who may not have the text, compares again.
+- The comparison records the day in UTC and no name of who ran it.
+  Cost of a name: a field that nothing can verify.
+- `record_comparison.py` refuses when any quote line was not compared.
+  Cost of recording a part: "text checked as at" would speak for lines nobody looked at.
+- The New York Senate converter keeps the publisher's note lines and puts one empty line between sections.
+  Cost of another layout: every recorded words hash and line number made with this one would change, so a change is a new converter version.
+- The converter for the Open Law Book on Hebrew Wikisource puts the notes of the page's editors after the text, each with the number of the line it belongs to, except a note that only restores letters or signs, which stays in its place; it leaves out the box with the history of publication and amendments, but not the notes in it.
+  A note can say that a provision is temporary, so leaving notes out loses law; left where they stand they could be taken for words of the law.
+  Cost of leaving the box out: the record does not show which amendments the page lists.
+  (Decided by Claude 2027-01-02, pending Meng's review.)
+
 ## 7. How far a text has been checked
 
 The names and rules in this section were decided by Claude 2026-12-30, pending Meng's review (section 6 lists them), except the wording of the reply, which is Meng's ruling of 2026-12-29 where the list below says so.
@@ -312,7 +343,8 @@ Failures that give no sign, to read before relying on a D:
   A publisher's statement of currency that sits only in `in_force` or `version` is not seen, and D is then later than it should be.
 - A source that was checked again moves D only as far as `matches_text_read_on`.
 - D speaks for the records listed, and an encoding may rest on a text that is not listed.
-- `--check` does not run `derive_sources.py`, so after an edit to a quoted line in the L4 `matches_text_read_on` and form 1 stand, and the check stays green.
+- `--check` does not run `derive_sources.py`, so after an edit to a quoted line in the L4 `matches_text_read_on` and form 1 stand for a stored text, and the check stays green.
+  For a linked source they do not: the recorded comparison is void once a quote line changes (section 11).
 
 ## 8. Where `source_records` comes from
 
@@ -377,3 +409,194 @@ python3 -I docs/source-record/unrecorded_changes.py --base origin/main
 
 It does not see a `changes` entry that was edited in place of added, or whether an entry says anything true (silent).
 When the two commits cannot be compared it says so and lists nothing.
+
+## 11. A linked source
+
+The rule is Meng's, of 2027-01-01T19:25:58Z: every new encoding links to its source and leaves the text out; texts already here stay; and the change is made together with richer source-version and effective-date metadata.
+Everything else in this section was decided by Claude 2027-01-02, pending Meng's review.
+
+It extends Meng's convention of 2026-10-01, that an openly published document is cited by its URL and `sha256` and fetched from its publisher ([encoding guide, section 8](../../ENCODING-GUIDE.md#8-sources)).
+Three subjects that already followed it had a script beside the encoding that fetched each document, refused other bytes and converted it; those scripts left `subjects/` with the others on 2026-12-23 and are in the git history.
+`fetch_again.py` and the converters take their form from them: every input named with its recorded digest, a check that what came back is the expected thing before it is used, and the text written beside the download.
+The one difference is what is compared: the words, because a web page's bytes change between visits.
+
+**The record.**
+`words` has no `text_file`, and `text_file_absent_reason` says why (for example "linked, not stored: policy of 2027-01-02").
+`words.sha256` and `words.chars` are required, and are those of the converted text as UTF-8 with LF line ends.
+`sha256` is of its bytes, and `chars` counts its characters (Unicode code points), not its bytes.
+[`examples/example-linked.json`](examples/example-linked.json) is a whole linked record, invented.
+`words_absent_reason` keeps its old meaning: there are no words at all.
+`proof` is required: `inputs[]`, each with `url`, `edition` (which edition that download shows, in words or as a day), `download_sha256` and `read_on`, and an `archive` address only where a capture already exists (never ask an archive to make one).
+A web page's download hash changes between visits; the words hash is the one that lasts.
+`proof.converter` names a script under [`converters/`](converters/), with its `version` and `converter_sha256`.
+Where no converter can be kept, `converter_absent_reason` says why, and "Text checked as at" (form 1 of section 7) is then not available.
+
+**A converter** is one Python file, named with small letters, digits and `_` and ending `.py`, using the standard library only and making no network request.
+It has `VERSION`, a string, and `convert(downloads) -> str`: `downloads` is a list of the bodies as `bytes`, in the order of `proof.inputs[]`, and the result is the text with LF line ends.
+It raises where a download is not of the shape it expects, so that a changed page is not converted into different words.
+`converter_sha256` is the sha256 of that file.
+
+**The record's file** is `<stem>.meta.json`, and the stem starts with a letter, because a quote line names it.
+No text or download with that stem, and no `<words sha256>.txt`, is in the subject's folder: `check.sh` fails one that is.
+
+**Check a record** before you commit it:
+
+```
+python3 -I docs/source-record/check_records.py subjects/<...>/<stem>.meta.json
+```
+
+Without a file it checks every record under `subjects/`, as CI does.
+`copy_kept: true` says that a copy of the downloads and the text is kept outside the repository; the record does not say where.
+
+**A text pinned in a public git repository** may be an input instead of a download: `repository`, `commit` (40 hexadecimal digits), `path`, `blob` (the git blob id) and `pins`, which reads "the mirror's words, not the publisher's".
+A pin shows what the mirror holds, and a mirror can leave things out: the pilot of [pull request 113](https://github.com/legalese/commons/pull/113), which is not merged, found that 3 of its 32 mirror texts lack footnotes that the deposit keeps.
+A commit date is not an edition date.
+Nothing fetches a pin yet.
+
+**Quotations.**
+[`check.sh`](../../.claude/skills/encoding-a-subject/check.sh) compares a linked source's quote lines with the copy you give it, `--texts DIR` or `SOURCE_TEXT_DIR`, named `<sha256>.txt` or `<record stem>.txt`.
+Each quote line is compared; or NOT COMPARED, because the text is not there, which passes and is counted on the last line; or wrong, which fails: it does not match, or the text there does not have the record's sha256.
+CI has no copy, so in CI they are NOT COMPARED.
+
+**The recorded comparison.**
+[`record_comparison.py`](record_comparison.py) runs that comparison and, when every quote line was compared and found, writes `encoder_comparison` into `encoding.json`: the day, a sha256 of the quote lines and the words sha256 of each text.
+It is the encoder's own comparison, and CI has not repeated it.
+It also keeps the path and sha256 of each stored text that the quote lines were compared with.
+"Text checked as at D" may rest on it, with the sentence as Meng ruled it on 2026-12-29, and the generated page says once that for a linked source the comparison is the encoder's own.
+It is void once a quote line changes; once a record it names gives another words hash, names no converter or is no longer linked; once a stored text it used has other bytes or is gone; or once the subject of any of these is no longer quoted.
+
+**Fetching again.**
+
+```
+python3 -I docs/source-record/fetch_again.py subjects/<...>/<stem>.meta.json
+```
+
+For each record it says "same words", "different words, look for a new edition", or "could not check" with why.
+It also says how many downloads have other bytes than recorded, which is information and not a verdict.
+`--save DIR` writes the converted text as `DIR/<stem>.txt` and each download as `DIR/<stem>-<last part of its address>` (numbered where two would have one name), so that a later edition replaces the same files; give `check.sh --texts DIR` that folder.
+Words that are not the record's are written as `DIR/<their sha256>.txt`, and their downloads with that hash in the name, so that the copy the record describes stays.
+With `--compare FOLDER` it repeats the comparison when the words are the same.
+It reads robots.txt first, makes one request for each input, retries nothing, passes no challenge, asks a host nothing more after it has refused, follows no redirect to another host, waits 20 seconds and makes at most 20 requests at the Federal Register of Legislation, and makes no request to a host on a register hold.
+
+**Failures that give no sign.**
+
+- A record's hashes are typed in by whoever makes it: nothing in CI fetches the source, so a wrong words hash shows only when someone compares or fetches again.
+- `encoder_comparison` is a file in the repository like any other, so one written by hand is not told apart from one the script wrote.
+- Where an encoding quotes a linked source that is not there and also a stored text, a quotation that names no text and is in no file at hand is counted as not compared, not failed, because it cannot be told which text it is from.
+- A challenge page is known by Cloudflare's marks only: another vendor's, sent with status 200, reaches the converter, which is expected to refuse it.
+- `fetch_again.py` compares words only: a change of the law that the converter leaves out, such as a note outside the section text, reads as "same words".
+- A new converter lies outside `subjects/`, where [`encoding-pr.yml`](../../.github/workflows/encoding-pr.yml) lets only a maintainer's pull request through.
+
+## 12. The list of editions
+
+Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
+
+Where the register publishes its list of editions, the record pins it in `edition_list`.
+No record under `subjects/` has one yet, so the field is untried on a real record: a first list waits for a person to save a register's page of dated versions, or for a register that serves automated reading.
+It is optional, and unlike the fields of section 1 it may be absent with no reason.
+[`examples/example-edition-list.json`](examples/example-edition-list.json) is a whole record with one, invented.
+
+- `url` is the address of the list, and `read_on` is the day we read it.
+- `editions` has one entry for each edition, oldest first: `from`, the first day of the edition, and `url`, its address.
+- `to` is needed only where the register shows that an edition ended and the next did not begin that day; it is the day after the last day, as in `edition.to`.
+- Where the law was repealed or expired, the last edition has a `to`.
+  An entry of the register that only marks the repeal is not an edition.
+- Editions the register lists that had not begun on `read_on` are entries like any other.
+- An edition announced with no day cannot be entered.
+
+`check_records.py` refuses a list that:
+
+- is out of order, has two editions from one day or one address twice, or has overlapping editions;
+- has no `read_on`, or one that has not come yet;
+- does not contain the record's own `edition.from`;
+- ends the record's own edition on another day than `edition.to`;
+- was read no later than the record's `read_on` or `checked_on`, and gives another edition, or none, for the later of those two days, where `edition.to` is `null`, which says that the record's edition was then the current one;
+- has no `to` on its last edition, or one later than the day after `law_ends.on`, where the record says that the law ends.
+
+So a record that gives no `edition.from` cannot have a list, and neither can a register that publishes two editions from the same day.
+
+**The rule.**
+The edition for a day is the listed one with the latest `from` that is not after the day, unless its `to` is on or before the day; then, or where none has begun, no edition covers that day.
+For a day after `read_on` the answer is "not known".
+
+```
+python3 -I docs/source-record/editions.py subjects/<...>/<stem>.meta.json 2026-12-01
+```
+
+| exit status | answer |
+|---|---|
+| 0 | an edition |
+| 4 | no edition covers that day |
+| 3 | not known: the day is after `read_on` |
+| 2 | no answer: a record with no list or a wrong one, or a day not written as a date |
+
+Status 1 is never an answer, because Python gives it when a script stops on an error.
+`edition_on` in [`editions.py`](editions.py) is the same rule as a function.
+
+**What an answer does not say.**
+
+- "No edition covers that day" is about the list: before its first entry, the law may have existed in a form the register does not list.
+- With "not known" the command also prints what the list showed for that day when it was read, including an edition then listed to begin later (`listed_then` in the function).
+  You may say "on `read_on` the register listed this edition for that day".
+  You may not say that it is the edition for that day, because the register may since have added, moved or ended one.
+
+**Failures that give no sign.**
+
+- A register can add an edition that begins before `read_on`, and the answer for a day already covered is then wrong until the list is read again.
+- A register can be behind the law: `edition.current_to` is the day the publisher vouches for, and the rule does not look at it.
+- The list is typed in by whoever makes the record, and nothing fetches it to compare: a missed edition gives the one before it, and so does a missed `to`.
+- The address of the record's own edition in the list is not compared with the addresses in `proof`, and an address that always shows the newest text is not told apart from an edition's own.
+- `check_records.py` reads `*.meta.json` files, so a list in an entry of a `source-bundle.json` is not checked.
+- The function trusts the list it is given; check the record first, as the command does.
+- An edition's day is not the day a provision takes effect, which is `in_force`. The report of section 13 compares the dated arms of an encoding with the days of this list; no record has a list yet.
+
+## 13. Dated arms
+
+Everything in this section was decided by Claude 2027-01-02, pending Meng's review.
+
+A dated arm is a branch whose result depends on the rules' effective date.
+[`dated_arms.py`](dated_arms.py) lists the arms and says, for each, which edition or commencement it rests on, or why that cannot be said.
+It is a report and not a gate: it writes nothing into the tree and exits 0 whatever it finds.
+It opens with a count of what the arms that are not tied lack, and for which days, so that a reader can see what to fill first.
+`source_records` and "text checked as at D" are unchanged by it.
+
+```
+python3 -I docs/source-record/dated_arms.py                    # a summary and one table for each file
+python3 -I docs/source-record/dated_arms.py --tsv arms.tsv     # also one line for each arm
+```
+
+**What counts as an arm.**
+It is one comparison of `RULES EFFECTIVE DATE`, or of a name that only stands for it, with a day.
+The comparison may be written in words or symbols, and a ditto mark (`^`) is read as the token above it, so `IF ^ ...` is an arm of its own.
+Where a function of one input compares the rules date with the day it is given, each call is an arm and the function is not.
+A test or probe, arithmetic on the date and a stored date are listed as reads that are not arms.
+
+**The records looked at** are those of the file's subject, and of the subjects that the encoding's `encoding.json` names in `quoted_subjects` or `source_records`: every `*.meta.json` and every document of a `source-bundle.json`.
+
+| result | what it means |
+|---|---|
+| tied | the L4 written at the day names the record, or the instrument number in the record's title or citation, and the record gives the same day as a commencement (of the whole or of one provision), as an edition, as the first day a bundle's document covers, or in its list of editions |
+| same day only | a record has that day and the L4 does not name it. The two dates may have nothing to do with each other |
+| not tied | no record; no record with that day; the record named gives another day or none; or the day is not written as a date |
+
+"The L4 written at the day" is the definition of the day, the line of the comparison, and the comments and annotations above each.
+Where a statement holds several arms, what is written above the whole statement is not counted for any one of them; a comment directly above the arm's own line is.
+A day defined in two ways, and a sum such as the day plus 30, are "not a day" here, and the arm is not tied.
+To tie an arm, name the record there, as a `-- src:<record stem>:N` line or `@ref` does.
+
+**Failures that give no sign.**
+The L4 is read as text with comments, annotations and strings removed; nothing is parsed or type-checked.
+
+- A date that reaches a branch any other way is not listed as an arm: kept in a variable or a record field, passed to a function, subtracted from, or compared by a function of several inputs. The read itself is listed, with the reason.
+- A read or a call in a folder where no `.l4` file has the words `RULES EFFECTIVE DATE` is not seen at all, even if the file imports one that does.
+- A branch on a test that an arm defines (`IF` *the rules in force are those of V2*) is not listed where it is used, and the report says only how many files do that.
+- A day that a rule computes, and a day held in a table of versions, is "not tied" although a reader can see which day it is.
+- A branch on `TODAY`, on the valid time, or on a date given as an input is not a dated arm here.
+- A tie shows that the L4 names the record and that the days agree. It does not show that the law says this provision changed that day.
+- A comment or annotation may name an instrument for another reason, and if that instrument's record happens to give the same day the arm is tied to it.
+- "First day covered" is the encoder's statement in the bundle that the text applies from that day; it is not checked against the text.
+- A record's list of old version days (`historical_versions`) is not read.
+- A record's `in_force` sentence is read only for "come into operation (or force) on D", and not at all where it names another instrument.
+- A record whose title names another instrument's number first is taken to have that number.
+
+The tests are [`test_dated_arms.py`](test_dated_arms.py).

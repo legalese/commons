@@ -194,7 +194,7 @@ def reading_day(refs, records):
         m = records.get(ref)
         if m is None:
             return None
-        if not m['deposited']:
+        if not m['deposited'] and not m.get('linked'):       # a linked source was read, though its text is not kept
             continue
         day = facts_of(m)['read_on']
         if day is None:

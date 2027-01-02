@@ -349,7 +349,7 @@ Tests: `nii-il33-fixtures.l4` (builders, no assertions) and `nii-il33-tests-{age
 It is deposited now (`../../../retirement-age-law-5764-2004/registers/source-bundle/retirement-age-law-5764-2004.he.wiki.txt`, sha256 `633aa70f0cd151e65bccc91c1341e0784a13d93311d79b65e5a4ecedb1dfa1bd`) and row IL-27 encodes it.
 **Folded into the same directory as 0.1.1** (the 0.1.0 text was never committed).
 
-**Vendored, unedited** (`VENDORED.sha256`, byte-identical to IL-27's, checked with `cmp`): `retirement-age-law.l4`, `ito-il27-nouns.l4`, `ito-il27-tax-years.l4`, from IL-27 at commit `91142a46`.
+**Vendored, unedited** (`VENDORED.sha256`, byte-identical to IL-27's, checked with `cmp`): `retirement-age-law.l4`, `ito-il27-nouns.l4`, `ito-il27-tax-years.l4`, from IL-27 at commit `91142a46`. On 2027-01-02 `retirement-age-law.l4` was copied again from commit `c53800bd`, and `nii-s335-branches.l4` from the same commit; only their descriptions moved.
 Only `retirement-age-law.l4` is called, through `nii-s1-retirement-age-law.l4`, a short wrapper that takes the month and year of birth as numbers.
 The wrapper exists because IL-27's nouns declare a sex type whose constructors are `a man` and `a woman`, and two types with one constructor name in one scope is an error (`There are multiple definitions for the identifier`).
 This row's own sex constructors are therefore renamed `male` and `female` (a mechanical rename in this row's files; no vendored file changed).

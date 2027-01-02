@@ -289,6 +289,11 @@ def map_record(path, r, kind='meta', files=frozenset()):
     # text_deposited itself.  Decided by Claude 2026-12-29, pending Meng's review.
     sibling = bool(stem) and any((stem + e) in files for e in TEXT_EXTENSIONS)
     has_text = (td is True) or (td is None and (any(present(r.get(k)) for k in WORDS_HASH_KEYS) or present(r.get('text_file')) or present(r.get('file')) or present(get(r, 'words.text_file')) or sibling))
+    # A linked source keeps the hash of its words and not the words: nothing is deposited, and words, proof and converter
+    # are still asked of it.  Decided by Claude 2027-01-02, pending Meng's review.
+    out['linked'] = bool(present(get(r, 'words.text_file_absent_reason')))
+    if out['linked']:
+        has_text = False
     out['deposited'] = bool(has_text)
 
     # name
@@ -429,7 +434,7 @@ def map_record(path, r, kind='meta', files=frozenset()):
     out['later_check'] = lc or ('gap', None, None)
 
     # words, proof, converter (apply only when text is deposited)
-    if not out['deposited']:
+    if not out['deposited'] and not out['linked']:
         for f in ('words', 'proof', 'converter'):
             out[f] = ('na', None, 'text not deposited')
     else:
@@ -443,6 +448,8 @@ def map_record(path, r, kind='meta', files=frozenset()):
         ph = hash_keys(r, PROOF_KEYS, hand_saved=True)
         if not ph and any(isinstance(a, dict) and present(a.get('url')) for a in values_at(r, 'proof.inputs[].archive')):
             ph = ['proof.inputs[].archive']      # the proposed record allows an archive copy in place of a download hash
+        if not ph and any(isinstance(a, dict) and present(a.get('commit')) and present(a.get('blob')) for a in values_at(r, 'proof.inputs[]')):
+            ph = ['proof.inputs[].commit']       # a git pin: the mirror's words, not the publisher's
         if not ph and sh and wh != ['sha256']:
             ph = ['sha256']
         out['proof'] = ('ok', None, ph[0]) if ph else (('reason', None, None) if has_key(r, PROOF_REASON_KEYS) else ('gap', None, None))
@@ -643,6 +650,7 @@ def summarise(data, commit):
               'of_those_read_on_different_days': len(multi_days),
               'records_with_an_end_date': sum(1 for m in mapped if m['edition_to'] and m['edition_to'][1]),
               'records_with_known_changes_not_in_text': sum(1 for m in mapped if m.get('known_changes_not_in_text')),
+              'records_of_linked_sources': sum(1 for m in mapped if m.get('linked')),
               'l4_files_with_ref_locator_without_id': data['ref_noid'], 'l4_files_with_ref_locator_with_id': data['ref_id']}
     summary = {'commit': commit, 'records': len(mapped), 'meta_json_files': len(data['meta']), 'bundle_files': len(data['bundles']),
                'bundle_documents': sum(1 for m in mapped if m['kind'] == 'bundle'),
@@ -713,6 +721,7 @@ def render(data, summary, reg, tot, rows, commit, seconds):
              f"- subjects with records: {ex['subjects_with_records']}; with more than one record: {ex['subjects_with_more_than_one_record']}; "
              f"of those, read on different days: {ex['of_those_read_on_different_days']}\n"
              f"- records with an end date: {ex['records_with_an_end_date']}; naming changes not in the text: {ex['records_with_known_changes_not_in_text']}\n"
+             f"- records of linked sources (the words' hash kept, not the words): {ex['records_of_linked_sources']}\n"
              f"- encoding folders with L4 files: {summary['encodings_with_l4']}; of those, quoting a deposited text with `-- src:` lines: "
              f"{summary['encodings_quoting_a_deposited_file']}\n"
              f"- `.l4` files with an `@ref` locator that names no text (`src:N`): {ex['l4_files_with_ref_locator_without_id']}; that names one (`src:ID:N`): "

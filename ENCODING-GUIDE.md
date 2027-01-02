@@ -130,9 +130,43 @@ These rulings exist so that any row here can be taken into Legalese Studio and r
 
 In practice:
 
-- **Scope:** the Act alone, plus the instruments that set its numbers or dates. Use them if they are deposited; otherwise make the number an input and say so.
+- **Scope:** the Act alone, plus the instruments that set its numbers or dates. Use them if you can read them (link them too); otherwise make the number an input and say so.
 - **Judgments left to someone else:** answer them conditionally, as an input ("…, if the Commissioner is satisfied that …"). Never guess them.
 - **Terms:** use the Act's own words, each with a plain gloss in a comment.
+
+### Short words, and references
+
+After encoding a section, go through it a second time for the words below and for nothing else.
+For each one you find, name the line of L4 that carries it, or write down in `NOTES.md` why none does.
+A reviewer does the same, after writing down their own reading of the section.
+Decided by Claude 2027-01-02, pending Meng's review.
+
+| the words | in Hebrew | what to check |
+| --- | --- | --- |
+| only | בלבד | nothing else is asked |
+| provided that | ובלבד ש | the further condition stands beside the first and does not replace it |
+| after, and thereafter | לאחר ש, ולאחר מכן | something must have been done first, or in an order |
+| who hold, who has | המחזיקים ב, שיש לו | the rule is about those persons only |
+| did not know and ought not to have known | לא ידע ולא היה עליו לדעת | there are two things, and a presumption may cover both |
+| unless | זולת אם, אלא אם כן | who must prove it, and what happens when nobody does |
+| except | למעט | what is taken out |
+| including | לרבות | it may widen the word before it, and a neighbouring provision may leave it out |
+| notwithstanding | על אף | this rule goes first, so the other rule must ask about it |
+| as mentioned in, under section, the provisions of … apply | כאמור ב, לפי סעיף, הוראות … יחולו | a reference: call that rule, or ask for its answer by name |
+| from, within, until | מיום, החל ב, בתוך, עד | which day counts, and whether the last day is in |
+| he, that same one | הוא, אותו | who is meant: the last person named, or the one the sentence is about |
+
+### Two rules about sums
+
+Decided by Claude 2027-01-02, pending Meng's review.
+The examples are invented.
+
+- **A sum starts from the right.**
+  One rule decides whether anything is owed, and the sum calls it.
+  Where "is a late fee owed?" says no, "how much is the late fee?" may not give a figure.
+- **0 only where nothing is due from anybody.**
+  Where the law steps back because somebody else owes the money (a collective agreement, a fund, an insurer, another employer), the sum refuses, and its words say where to look.
+  If a scheme says the employer does not pay for days that a sickness fund pays, the employer's sum does not answer 0: a program that reads only the number would tell a sick worker that they get nothing.
 
 ## 5. Writing L4 that the stable binary accepts
 
@@ -227,7 +261,7 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
 2. **Claim** the first open entry: set `status` to `claimed`, with `claimed_by` and `claimed_on`, and commit that change alone before starting, so no other session takes it.
 3. For a priority-1 entry, the entry's `expected.assertion` is the encoding's first test, in the scenario's own facts.
 4. **Close it in the same commit as the encoding:** set `status` to `satisfied`, with `resolution` (`on`, `subject`, the encoding folder, `commit`). An encoding without its ledger line closed, or a closed line without its encoding, is a defect.
-5. If it cannot be done (not law, no source deposited, the instrument doesn't exist), set `declined` with a reason. Never delete, renumber or reorder entries, and never move another entry's priority to put your own first.
+5. If it cannot be done (not law, no source that can be read, the instrument doesn't exist), set `declined` with a reason. Never delete, renumber or reorder entries, and never move another entry's priority to put your own first.
 6. When an Act leaves the answer to a regulation, an order or a case, **raise a new entry** for it (`raised.by: "encoder"`). Use priority 1 if a scenario needs it, otherwise 2.
 
 **Running scenarios in a jurisdiction.** Michael runs the scenarios; their requirements come into these Commons ledgers, and an encoding session works them from here. The cradle-to-grave lives are kept in the private `legalese/workbench` repository under `scenarios/<jurisdiction>/` (for example `scenarios/sg/cradle-to-grave-simone/`, and `scenarios/au/wa/cradle-to-grave-{chloe,jake,daniel}/`). Each life has `SCENARIO.md`, `facts.json`, `GAPS.md` and `ABRIDGED.md`. Its author changes them; an encoding session does not. If you run a scenario against Commons:
@@ -238,23 +272,43 @@ A question goes in the ledger of the law that answers it. Refer across ledgers b
 
 ## 8. Sources
 
-- **Encode only from a deposited source:** `subjects/<jurisdiction>/<slug>/registers/source-bundle/*.txt`, with its `.meta.json` and the subject's `SOURCE-LICENSE.md`.
+- **Link to the source and leave its text out** (Meng, 2027-01-01T19:25:58Z: every new encoding links to its source and leaves the text out, and texts already here stay).
+  Read the text, and keep your copy outside the repository.
+  In `subjects/<jurisdiction>/<slug>/registers/source-bundle/` put the record of it, `<source-id>.meta.json`, and in the subject's folder its `SOURCE-LICENSE.md`.
+  Set `"text_deposited": false` in a new subject's `subject.json`.
+- **The record of a linked source** is described in [`docs/source-record/`](docs/source-record/README.md), section 11.
+  It gives the sha256 and length of the converted text, how to get it again (`proof`: every address, the hash of each download, the day it was read, and the converter), and the dates kept apart: the edition, the day the law takes effect, the day you read it and the day you last checked it.
+  Where the register publishes its list of editions, pin it in `edition_list`: each edition's day and address, and the day you read the list (section 12 of that document).
+- **A new edition of a law whose older text is stored here is linked too** (assumed, not ruled).
+  The stored text stays as it is, and `text_deposited` stays as it was.
+- **This extends an older convention** (Meng, 2026-10-01): an openly published document is cited by its authoritative URL and `sha256` and fetched from its publisher, not redistributed, and a public repository does not point into a private one.
+  It is written in [the Singapore miles card's notes](subjects/contracts/payments/sg-miles-card/encodings/legalese/NOTES.md) (section 9), [the succession notes](subjects/sg/succession/encodings/cleanroom-2026-08/NOTES.md) and [the regression corpus specification](https://github.com/legalese/l4-ide/blob/unstable/specs/todo/CANON-REGRESSION-CORPUS-SPEC.md) of `legalese/l4-ide`.
+- **Where else to look for a text, and for amendments** (Meng, 2027-01-02): the public country repositories of [`lexifina`](https://github.com/lexifina), for example [`lexifina/israel-law`](https://github.com/lexifina/israel-law).
+  Go to them after the official source and beside Wikisource, never in place of the official one.
+  Read a repository's licence before quoting from it, and any publisher's terms it repeats: the licence rule below applies to those too.
+  Name in the record the repository, the commit and the date of the version you read.
+  A commit date is not the date of a version: some texts there carry no other date, and some stop years before today, so where only the commit dates a text, say so.
+  A text they copied from Wikisource is not a second witness to it.
+- **Quote the words a rule rests on, not the whole Act.**
+  A `-- src:` line copies them from your copy of the text.
+  On the `@ref`, name the provision and the publisher's own anchor or address first; line numbers of a text the reader does not have come second.
 - **US Code: read the statutory notes, which a deposit of section text leaves out.**
   The dates a provision applies from, and later laws that override it for some years or some people, are often in the notes and not in the section: the freeze on pay adjustments for 2011 to 2013 is in the notes under 5 U.S.C. § 5303, and §§ 116–126 of Title 4 reach only customer bills issued after 1 August 2002.
   For each section you encode, read all its notes in the release point XML (`https://uscode.house.gov/download/releasepoints/us/pl/<congress>/<law>/xml_uscNN@<congress>-<law>.zip`), not only the ones marked as effective dates; the pay freeze is filed as a miscellaneous note.
   A note that changes one section's answer can sit under another (an election that changes 5 U.S.C. § 8415(i) is in a note under § 3307), so follow the amending laws' numbers.
-  Deposit the notes you rely on as a separate file beside the section text, and say in `NOTES.md` which sections' notes you read.
-- **Never alter a deposited text.** A correction or a newer version goes beside it as a new file. A formula that was lost in conversion is transcribed into a `<source-id>.formulas.md` sidecar, citing the authorised rendering it came from.
-- **A text with markup, such as a wiki page, needs a plain-text copy beside it,** named `<source-id>.plain.txt`, with every line on the same line number. Quote that copy. Links show their text, notes read `[note: …]`, and markup that has no text of its own stays, in `⟦ ⟧`.
+  Link the notes you rely on as a source of their own, with their own record, and say in `NOTES.md` which sections' notes you read.
+- **Never alter a text that is already here.** A correction or a newer version is a new record, linked. A formula that was lost in conversion is transcribed into a `<source-id>.formulas.md` sidecar, citing the authorised rendering it came from.
+- **A text with markup, such as a wiki page, is converted to plain text first,** and the converter goes in `docs/source-record/converters/`, by a change of its own. Quote the converted text. (A stored text with markup keeps the `<source-id>.plain.txt` beside it.) Links show their text, notes read `[note: …]`, and markup that has no text of its own stays, in `⟦ ⟧`.
 - **When fetching:**
   - use the User-Agent `legalese-commons-source-fetcher/1.0 (+https://github.com/legalese/commons)`, and never put an email address in it;
   - obey robots.txt and each site's rate limits. The Federal Register of Legislation refuses after about 23 requests in a window, so send at most 20 per batch, at least 20 seconds apart;
   - treat a 403, a CAPTCHA, a bot challenge or a geo-block as a no. Never work around one; record it and move on;
   - put downloads in their own directory, and run any Python that reads them with `-I`.
-- **Licences:**
+- **Licences** are still read and recorded in `SOURCE-LICENSE.md`.
+  A link needs no licence; a quotation does.
   - Open licences are fine.
   - Non-commercial terms are fine, because Commons counts as non-commercial.
-  - "No modification" terms, "personal use only" terms, or anything that needs permission go to Michael before anything is deposited. Such a source is indexed without its text.
+  - "No modification" terms, "personal use only" terms, or anything that needs permission go to Michael before any of its words are quoted here.
 
 ## 9. Files, notes and commits
 
@@ -282,8 +336,8 @@ subjects/<jurisdiction>/<slug>/          the subject
   SOURCE-LICENSE.md                      the terms the legal text carries
   registers/
     source-bundle/
-      <source-id>.txt                    the deposited text of the law
-      <source-id>.meta.json              where that text came from, and when
+      <source-id>.meta.json              the record of the source: where it is, which edition, its words' hash
+      <source-id>.txt                    only in older subjects: the deposited text
   encodings/
     <name>/                              one encoding
       encoding.json                      facts about this encoding
@@ -314,7 +368,7 @@ Some encodings carry more, such as `projections/` (emitted DMN, BPMN and the lik
 
 `SOURCE-LICENSE.md` records the terms of the legal text, not of your L4.
 If you cannot find out what those terms are, write that they are undetermined and say why.
-Whether such text may go into a pull request is not settled, so ask Michael before you include it.
+Whether such text may be quoted in a pull request is not settled, so ask Michael before you quote it.
 Never state a permission that you have not found.
 
 ### The fields in `subject.json`
@@ -337,7 +391,8 @@ This is a complete one:
   "corpus_modules": [],
   "projections": [],
   "encoding_version": "0.0.0",
-  "status": "draft"
+  "status": "draft",
+  "text_deposited": false
 }
 ```
 
@@ -351,7 +406,7 @@ This is a complete one:
 | `corpus_modules`, `projections`, `encoding_version` | for a new subject, copy the values in the example |
 | `status` | `draft` |
 
-If the text of the law may not be put in this repository, add `"text_deposited": false`, and give its address, its `sha256` and how you read it in `SOURCE-LICENSE.md`.
+A new subject has `"text_deposited": false`, because its sources are linked ([section 8](#8-sources)); say in `SOURCE-LICENSE.md` how you read them and on what terms.
 Where they help, you can add `extent` (where the law applies), `authority` (who made it, if the folder path does not say) and `title_native` (the title in its own language).
 
 For a contract, leave out `jurisdiction` and `citation`, and add these two fields:
@@ -387,6 +442,7 @@ Every new encoding has one.
 | `expected_red` | only if some assertions are meant to fail or to refuse: for each file, how many, and why, as in `{"tests-red.l4": {"failed": 3, "why": "three readings the encoding rejects"}}`; for assertions that refuse to answer, `refused` |
 | `expected_warnings` | only if some warnings are meant to stay: for each file, how many, and why, as in `{"regcf.l4": {"warnings": 2, "why": "two deliberate stops kept as ASSUME until legalese/l4-ide issue 1286 settles whether a rule that may refuse can stay a business knowledge model in the DMN export"}}`. An entry counts what the `warnings` column of `check.sh`'s table counts for that file, which is the warnings in that file itself: a warning that `l4` prints for an imported module is counted in that module's row, once, and not again in the files that import it. It is for warnings that are meant to stay, counted exactly, so that a new warning, or a fixed one, is noticed: a file whose count is not its entry's number fails, and so does an entry for a name that is not a `.l4` file of the folder. The count can differ from one unstable build to the next, so it is the count under the build that checks the encoding, and a newer unstable release that prints other warnings makes the folder fail until the numbers are changed |
 | `quoted_subjects` | only if a file, such as a module copied from another encoding, quotes the text of another law: the folder of that law, as in `["subjects/sg/interpretation-act"]` |
+| `encoder_comparison` | written by `docs/source-record/record_comparison.py`, never by hand: for a linked source, the day you compared your quote lines with your copy of the text, and the hashes of both. It is your own comparison, which CI does not repeat, and it is void once a quote line changes |
 | `source_records` | written by a script, never by hand: the source records the encoding rests on, each with the words hash and, where every quoted line was found in the deposited text, `matches_text_read_on`, which is the record's day of reading and not a day of comparison ([`docs/source-record/`](docs/source-record/README.md)) |
 | `text_checked_as_at` | generated from `source_records`: the date the text was checked as at, or the records that leave it unknown; it does not check the rules written from the text |
 | `continues` | only for a sibling encoding that continues another: that encoding's folder name |
@@ -435,12 +491,13 @@ In the pull request, say which `l4` build you checked with (`l4 --version` print
 
 **Change only `subjects/` and `NOTICE`.**
 A pull request is closed automatically if it also changes other files, adds a script to `subjects/`, or changes a deposited text or removes an encoding that is already here.
+A new converter is outside `subjects/`, so it goes in a pull request of its own first, or a maintainer reopens yours.
 If you think one of those should change, [file an issue](https://github.com/legalese/commons/issues/new) instead.
 
-**Check the source's licence before you send its text.**
+**Check the source's licence before you quote it.**
 A pull request is public as soon as you open it.
-Section 8 says which terms are fine, and which need a decision from Michael before anything is deposited.
-If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the text of the law out.
+Section 8 says which terms are fine, and which need a decision from Michael before any words are quoted.
+If you have no other way to reach him, [open an issue](https://github.com/legalese/commons/issues) that gives the source's web address and quotes its terms, and leave the words of the law out.
 
 ### Human review and findings
 

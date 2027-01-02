@@ -25,3 +25,12 @@ Hebrew is authoritative; English translations are unofficial. The English titles
 The Hebrew working text was deposited on 2026-10-08 at `registers/source-bundle/minimum-wage-law-5747-1987.he.wiki.txt`, as the raw MediaWiki source of the Wikisource page.
 Its sha256 and retrieval URL are in the `.meta.json` beside it.
 It is an unofficial consolidation as maintained at retrieval (page revision 3079167, last edited 2026-08-26T07:30:08Z), not a historical vintage.
+
+## Texts that are linked and not stored
+
+`registers/source-bundle/SOURCES.json` lists three files with `"deposited": false` that were read for fork F14 of `encodings/legalese-2026-10-il-32`, each with its address, the day and a sha256:
+
+- the issue of Kovetz HaTakanot of 30 July 2023 that holds the regulations on the value of a contract worker's hour, and the Hebrew Wikisource consolidation of them;
+- the Hebrew Wikisource consolidation of the Hours of Work and Rest Law, 5711-1951, of which section 30 was read.
+
+Statutes and regulations carry no copyright (Copyright Act, 5768-2007, s 6), and the lines quoted hold none of the wiki editors' notes.

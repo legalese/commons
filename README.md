@@ -94,6 +94,7 @@ never an absence. Agents can verify signatures; they cannot make them.
 
 - **Everything authored here** — encodings, cases, schemas, harnesses, reports — is licensed
   under [Apache-2.0](LICENSE).
+- **A new encoding links to its source and leaves the text out**; texts deposited earlier stay ([ENCODING-GUIDE.md](ENCODING-GUIDE.md), section 8).
 - **Quoted legal text carries its own terms**, recorded per subject in `SOURCE-LICENSE.md`
   and attributed in [NOTICE](NOTICE). United States federal material is in the public domain
   (17 U.S.C. § 105 and the edicts-of-government doctrine); United Kingdom legislation is

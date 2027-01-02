@@ -1,6 +1,6 @@
 # Source license
 
-The text of **Severance Pay Law, 5723-1963** (חוק פיצויי פיטורים, התשכ"ג-1963) is Israeli primary legislation.
+The text of **Severance Pay Law, 5723-1963** (חוק פיצויי פיטורים, תשכ"ג-1963) is Israeli primary legislation.
 
 - **Copyright**: none. Under the Israeli Copyright Act, 5768-2007, s 6, there is no copyright in
   statutes, regulations, Knesset records or judicial decisions.
@@ -29,3 +29,22 @@ Deposited for row il-71 in `registers/source-bundle/` (every file, with its URL,
 - `SOURCES.json` also lists, without depositing them, the whole files of eleven further issues named in the row's NOTES.md.
 
 The metadata file `136-Sefer-HaChukim-5723-p-136-Knesset-Is.meta.json` is the stub's and is unchanged; its `text_deposited: false` was written before this deposit, and only the excerpt and the page crops above are deposited.
+
+## Linked texts, read for `encodings/legalese-sonnet-5.6`
+
+Six whole texts are linked and not deposited. Each has a record in `registers/source-bundle/`, named `p<page>.meta.json`, with the page's fixed revision, the sha256 of its markup and of the converted words, and the converter.
+
+| record | text |
+| --- | --- |
+| `p282888` | Severance Pay Law 5723-1963 (חוק פיצויי פיטורים) |
+| `p1704051` | Severance Pay (Rates of Severance Pay for a Wage Worker) Regulations 5743-1983 |
+| `p282664` | Severance Pay (Computation, and Resignation Treated as Dismissal) Regulations 5724-1964 |
+| `p473010` | Severance Pay (Duty to Give Notices to the Employer) Regulations 5749-1988 |
+| `p1740053` | General approval of employers' payments to a pension fund and an insurance fund in place of severance pay |
+| `p1740059` | Notice on the cancellation of approvals and on approvals that stay in force |
+
+- **How they were read**: the wiki markup of each page was taken from the Wikimedia dump of Hebrew Wikisource dated 1 November 2026 and converted to plain text. It was not fetched from the addresses in the records. Text as consolidated on 1 November 2026; later amendments not looked for. These are unofficial consolidations.
+- **Terms**: statutes and regulations carry no copyright (Copyright Act, 5768-2007, s 6); the approval and the notice are instruments a minister made under the Law and published.
+  The general approval (`p1740053`) and the notice on approvals (`p1740059`) are cited by place (record, paragraph and line) and not quoted: their terms are open, and whether section 6 of the Copyright Act covers them is not decided here. The notes that the wiki's editors add under the line "הערות" are Wikisource's own and are under CC BY-SA 4.0; one quote line in `sv-grounds.l4` repeats one of them.
+- **One page of the gazette** has a record too, `sh-412-1964-p37.meta.json`: Sefer HaChukim 412, 2 January 1964, p. 37, which prints the correction of section 12 of the Law. Its text is not deposited.
+- **The English titles** of the regulations and notices in the table are working translations, not enacted titles.

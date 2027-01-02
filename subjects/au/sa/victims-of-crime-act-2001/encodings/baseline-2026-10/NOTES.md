@@ -85,6 +85,9 @@ A negative control was run on copies outside the repository: Schedule a1 row 14 
 
 The case files take about a minute each to run (they import both seats or both cores).
 
+Version 0.3.0 (2026-12-30): the notice of claim action names who gives it, in a first field `by`, because `unstable` builds of `l4` read the first field of the party type as the one who acts.
+No result changed on `main` build 1.7.126.
+
 ## Seats
 
 **1. The injured person** (`voc-seat.l4`): the victim of an offence; a family member claiming for grief, the dependants' financial loss or funeral expenses; or a person injured in a motor accident. They ask:

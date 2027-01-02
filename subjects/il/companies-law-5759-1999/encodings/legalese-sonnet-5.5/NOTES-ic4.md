@@ -13,7 +13,7 @@ Which amendments the consolidation shows as in force is the consolidation's word
 **Layout.**
 Layer 1 is the Law as seven modules `ic4-part*.l4` (and `ic4-nouns.l4`, helpers only), every rule cited with `@ref` and with mechanically copied `-- src:N |` quote lines, and tested in the seven `ic4-tests-*.l4`.
 Layer 2 is `ic4-seat.l4` (the questions) and `ic4-cases-seat.l4` (the cases).
-`ic4-seat.l4` and `ic4-cases-seat.l4` are generated from staged parts and a hand-written case list kept outside this folder; the `.l4` files in this folder are the deliverable and are ordinary L4.
+`ic4-seat.l4` and `ic4-cases-seat.l4` were first generated from staged parts and a hand-written case list kept outside this folder, and have been edited by hand since (the questions on ss 317(ב), 318(א) and 323): the `.l4` files in this folder are the source, and are ordinary L4.
 
 ## Seat
 
@@ -116,7 +116,7 @@ They are in layer 1 and tested there; the seat never decides what layer 1 covers
 | 19 | s 322 | `האם אסור לבצע את המיזוג של חברתי` | `סעיף 322 - אסור לבצע את המיזוג` |
 | 20 | s 319 | `האם בית המשפט רשאי לעכב או למנוע את המיזוג של חברתי לבקשת נושה` | `סעיף 319 - בית המשפט רשאי להורות על עיכוב או מניעה של ביצוע המיזוג` |
 | 21 | s 319 | `האם בית המשפט רשאי לתת הוראות להבטחת זכויותיהם של נושי חברתי` | `סעיף 319 - בית המשפט רשאי לתת הוראות להבטחת זכויותיהם של נושים` |
-| 22 | s 323 | `האם המיזוג בוצע` | `סעיף 323 - המיזוג מבוצע` |
+| 22 | s 323 | `האם המיזוג בוצע` | `סעיף 323 - המיזוג מבוצע, ואין עיכוב או מניעה לפי סעיף 319 או 322` |
 | 23 | s 323 | `האם נכסי חברת היעד וחיוביה עברו לחברה הקולטת וחברת היעד חוסלה` | `סעיף 323 - תוצאות ביצוע המיזוג` |
 | 24 | s 324 | `האם חברתי רשאית להתחייב בחוזה או בתקנון להימנע ממיזוג או להתנות אותו בתנאים` | `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |
 | 25 | s 325 | `האם שעבוד צף בחברתי עדיף על שעבוד שנוצר קודם למיזוג בחברה האחרת` | `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת` |
@@ -283,7 +283,7 @@ Definitions, counting rules and applications of other Laws are listed once as `n
 | s 321 | shareholders holding 25 percent of the voting rights (to ask); the court (to determine) | the company and its other shareholders (liable to be treated as having approved) | power / liability | `part8-merger`: `סעיף 321(א) - בעלי המניות רשאים לבקש מבית המשפט לקבוע שהחברה אישרה את המיזוג`; `part8-merger`: `סעיף 321(ב) - בית המשפט רשאי לאשר את הבקשה`; `part8-merger`: `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` |
 | s 322 (notice) | the Registrar (the text names none) | the company that received the Competition Commissioner's notice (tell the Registrar within three days) | claim / duty | `part8-merger`: `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות בתוך שלושה ימים` |
 | s 322 (bar) | the persons the delay or prevention protects (the text names none) | the merging companies (no power to carry out the merger while the delay or prevention stands) | immunity / disability | `part8-merger`: `סעיף 322 - אסור לבצע את המיזוג` |
-| s 323 | the absorbing company (takes the target's assets and liabilities by force of the Law) | the target company's creditors and debtors (liable to the transfer) | power / liability | `part8-merger`: `סעיף 323 - המיזוג מבוצע`; `part8-merger`: `סעיף 323 - תוצאות ביצוע המיזוג` |
+| s 323 | the absorbing company (takes the target's assets and liabilities by force of the Law) | the target company's creditors and debtors (liable to the transfer) | power / liability | `part8-merger`: `סעיף 323 - המיזוג מבוצע`; `part8-merger`: `סעיף 323 - המיזוג מבוצע, ואין עיכוב או מניעה לפי סעיף 319 או 322`; `part8-merger`: `סעיף 323 - תוצאות ביצוע המיזוג` |
 | s 324 | a company (free to undertake not to merge, or to make a merger conditional) | anyone who would say the chapter forbids it (no right) | privilege / no-right | `part8-merger`: `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |
 | s 325 | the holder of a charge created earlier in the other merging company | the holder of the floating charge that restricts the right to create charges (no priority over it) | immunity / disability | `part8-merger`: `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת` |
 | s 327(א) | the shareholders of a company incorporated before the Law (a merger needs three quarters of the votes) | the company (no power to merge on a lesser majority) | immunity / disability | `part8-merger`: `סעיף 327(א) - הרוב הנדרש לאישור מיזוג בחברה שהתאגדה לפני תחילת החוק`; `part8-merger`: `סעיף 327(א) - הצבעה על אישור מיזוג עומדת ברוב הנדרש בחברה שהתאגדה לפני תחילת החוק` |
@@ -435,7 +435,7 @@ The `where` cell is generated from the module files, so it cannot drift from the
 | s 321(א) (court's determination at the request of 25%) | src:2120-2121 | encoded | `ic4-part8-merger.l4`: `סעיף 321(א) - בעלי המניות רשאים לבקש מבית המשפט לקבוע שהחברה אישרה את המיזוג`; `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` |  |
 | s 321(ב) (fair and reasonable) | src:2122 | encoded | `ic4-part8-merger.l4`: `סעיף 321(ב) - בית המשפט רשאי לאשר את הבקשה`; `סעיף 321 - בית המשפט רשאי לקבוע שהחברה אישרה את המיזוג` | The court's persuasion is an input. |
 | s 322 הודעה על הממונה על התחרות (Competition Commissioner's notice) | src:2124-2125 | encoded | `ic4-part8-merger.l4`: `סעיף 322 - הודעה לרשם על הודעת הממונה על התחרות בתוך שלושה ימים`; `סעיף 322 - אסור לבצע את המיזוג` | A duty to tell the Registrar within three days, and the bar on carrying out the merger while a prevention or delay is not lifted. |
-| s 323 תוצאות המיזוג (results of the merger): conditions | src:2127-2128 | fork | `ic4-part8-merger.l4`: `סעיף 323 - המיזוג מבוצע` | Fork F6 ('have passed' N days). |
+| s 323 תוצאות המיזוג (results of the merger): conditions | src:2127-2128 | fork | `ic4-part8-merger.l4`: `סעיף 323 - המיזוג מבוצע`; `סעיף 323 - המיזוג מבוצע, ואין עיכוב או מניעה לפי סעיף 319 או 322`; `סעיף 323 - תנאי שלושים הימים מתקיים בחברה` | Forks F6 ('have passed' N days) and F18 (a company whose general meeting's approval section 320(א1) does not need). |
 | s 323(1)-(5) (the results) | src:2129-2133 | encoded | `ic4-part8-merger.l4`: `סעיף 323 - תוצאות ביצוע המיזוג`; `תוצאות המיזוג` | A record of the five results. |
 | s 324 חופש התנאה (freedom to make conditions) | src:2135-2136 | encoded | `ic4-part8-merger.l4`: `סעיף 324 - הפרק אינו מונע מהחברה להתחייב להימנע ממיזוג או להתנות אותו` |  |
 | s 325 שיעבוד צף בחברה מתמזגת (floating charge) | src:2138-2139 | encoded | `ic4-part8-merger.l4`: `סעיף 325 - עדיפות השעבוד הצף ביחס לשעבוד שנוצר קודם בחברה האחרת`; `עדיפות שעבוד צף במיזוג` |  |
@@ -605,7 +605,7 @@ The `where` cell is generated from the module files, so it cannot drift from the
 
 ## Fork register
 
-Seventeen forks, F1 to F17, numbered by this piece (the keel's own fork numbers, F1 and the rest in `ic-core*.l4`, are different and are written `keel F1` where mentioned).
+Eighteen forks, F1 to F18, numbered by this piece (the keel's own fork numbers, F1 and the rest in `ic-core*.l4`, are different and are written `keel F1` where mentioned).
 Each entry: where it bites, the text, the readings seen, the one taken, and what licenses it.
 Where a text reading was not forced, the rule takes a plain input or returns an explicit not-covered value, and says so.
 "No ambiguities found" was not the result: the places looked at were every time limit, every "all of / most of / a majority of", every list joined by "or" or "and", every threshold with "more than", "at least" or "no later than", every cross-reference to a provision outside the range, and every place where the text hands a judgment to someone.
@@ -616,7 +616,7 @@ Where a text reading was not forced, the rule takes a plain input or returns an 
 - **Text:** `בתוך שלושה ימים ממועד קבלת ההחלטה` (s 317(ב)); `לא יאוחר משלושה ימים ממועד ההמצאה של הצעת המיזוג לרשם החברות` (s 318(א)); `יודיעו על כך לרשם החברות בתוך ארבעה עשר ימים מאותו מועד` (s 343(א)).
 - **Readings seen:** (a) the day of the event is day 0 and the act is in time through day N; (b) the day of the event is day 1 and the last day is N minus 1; (c) "within" excludes day N.
 - **Taken:** (a): the act is in time if at most N days passed from the event to the act.
-- **Licensed by:** The text states no counting rule and the general rule of interpretation of Israeli statutes is not among the inputs. (a) is the reading that makes "no later than three days" mean what it says. The effect of the other readings is one day, on every limit; a user who prefers (b) changes one comparison in `ic4-nouns.l4`.
+- **Licensed by:** The text states no counting rule and the general rule of interpretation of Israeli statutes was not among the inputs this encoding was written from. Section 10(א) of the Interpretation Law, deposited since in `subjects/il/interpretation-law-1981`, says that the day a period of days is counted from is not counted, as (a) has it; its section 10(ג), on a period whose last day is a day of rest, is not applied here (fork F6 says what it does). (a) is the reading that makes "no later than three days" mean what it says. The effect of the other readings is one day, on every limit; a user who prefers (b) changes one comparison in `ic4-nouns.l4`.
 
 ### F2: s 317(ב): which of the three duties carry "within three days"
 
@@ -654,9 +654,18 @@ Where a text reading was not forced, the rule takes a plain input or returns an 
 
 - **Where:** s 323.
 - **Text:** `וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות וחמישים ימים מהמועד שבו הומצאו הצעות המיזוג לרשם`
-- **Readings seen:** (a) at least 30 (and 50) days have elapsed; (b) more than 30 (and 50).
-- **Taken:** (a): `AT LEAST 30` and `AT LEAST 50`.
-- **Licensed by:** "Thirty days have passed" is satisfied on the thirtieth day; the same counting as F1.
+- **Readings seen:** (a) thirty (and fifty) whole days have ended, the day of the decision or the delivery not counted, so the merger may be carried out from the day after the thirtieth (and the fiftieth); (b) it is enough that the thirtieth (and the fiftieth) day has begun; (c) more than thirty (and fifty) whole days have ended.
+- **Taken:** (a) (decided by Claude 2027-01-02, pending Meng's review): `AT LEAST 30` and `AT LEAST 50`, where every input is a count of whole days that have ended, without the day of the event and without a day still running.
+  With a decision on 1 March the thirtieth day is 31 March, the count is 29 on that day, and it is 30 on 1 April.
+- **Licensed by:** "Have passed" (`וחלפו`) is said of days that are over, and a day still running is not over.
+  It also fits F1: an act on the thirtieth day is still "within thirty days", so on that day the thirty days cannot yet have passed.
+  Section 323 states no rule on whether the day of the event is counted; it is not counted, as in F1.
+- **The general rule of interpretation:** this reading was taken from the words of the Companies Law alone, without the Interpretation Law, 5741-1981.
+  That Law is deposited in `subjects/il/interpretation-law-1981` (an unofficial text), and applies to every enactment unless another provision, or the matter or its context, says otherwise (its section 1).
+  - Its section 10(א) says that where a period is fixed as a number of days "from" a day, that day is not counted (`אותו יום לא יבוא במנין`). That agrees with the count here.
+  - Its section 10(ג) says that days of rest, recess or holiday under an enactment are counted in a period, unless they are its last days (`זולת אם הם הימים האחרונים שבתקופה`). If the thirtieth or the fiftieth day is a day of rest, the period would then end later, on the first day that is not one (the reading taken in that subject's own notes, its fork F3), and the merger could be carried out only from the day after that.
+  - For the example dates in 2026 it changes nothing: 31 March 2026 is a Tuesday (13 Nisan) and 20 April 2026 is a Monday (3 Iyar), and neither is a holiday. In a year when the last day is a Saturday it would, if Saturday is such a day of rest: with a decision on 1 March 2029 the thirtieth day, 31 March 2029, is a Saturday, so the thirty days would end on 1 April and the merger could be carried out from 2 April, not 1 April; with a delivery on 1 March 2030 the fiftieth day, 20 April 2030, is a Saturday, so the first day would be 22 April 2030, not 21 April.
+  - **It is not applied here, and no answer allows for it** (decided by Claude 2027-01-02, pending Meng's review). Where the last day is a day of rest, `האם המיזוג בוצע` can therefore say "carried out" a day or more sooner than section 10(ג) would; the question says that the date may be later then, and that its answer does not allow for it. The question asks for numbers of days, not dates, and has no calendar of days of rest; and whether section 10(ג) governs a time that must pass before something happens, and not only a time within which to act, is for a lawyer. Whoever applies it answers 29 (or 49) until the moved last day is over.
 
 ### F7: "a majority of three quarters"
 
@@ -746,6 +755,46 @@ Where a text reading was not forced, the rule takes a plain input or returns an 
 - **Taken:** (a).
 - **Licensed by:** "ושהצביעו" restricts the base to those who voted; the text speaks of members (`חברים`), and a cooperative society's votes are by member.
 
+### F18: s 323 and s 320(א1): the thirty days of a company whose general meeting's approval is not needed
+
+The reading taken is ruled by Meng 2027-01-02.
+The small readings that go with it are decided by Claude 2027-01-02, pending Meng's review.
+
+- **Where:** s 323, read with s 320(א1)(1) and s 320(א1)(2).
+- **Text:** s 323: `וחלפו שלושים ימים ממועד קבלת החלטת האסיפה הכללית בכל אחת מן החברות המתמזגות`; s 320(א1): `על אף האמור בסעיף קטן (א), מיזוג לא טעון אישורה של האסיפה הכללית בכל אחד מאלה`, which are (1) a target company that the absorbing company controls and wholly owns, and (2) an absorbing company that meets three conditions.
+- **Readings seen:** (a) to the letter: "in each of the merging companies" needs a decision in every company, and thirty days from it, so while one has no decision the merger cannot be carried out, however long it waits; (b) the thirty days do not apply to a company whose general meeting's approval is not needed, whether or not its meeting decided: they run in a company whose approval is needed, and where neither company's is, only the fifty days and the approvals are left.
+  Between them is (c): the thirty days run in such a company if its meeting did decide, and do not apply if it did not.
+- **Taken:** (b), ruled by Meng 2027-01-02: where the Law needs no approval of a company's general meeting, the thirty days do not apply to that company, and the merger is carried out once everything else is met.
+  This includes a company whose meeting voted without having to, whichever way it voted.
+  `סעיף 323 - המיזוג מבוצע, ואין עיכוב או מניעה לפי סעיף 319 או 322`, which the seat asks, uses (b).
+- **The other reading, (a), stays selectable by name:** `סעיף 323 - המיזוג מבוצע` and the registrar's steps in `ic-proc-merger.l4` take the reading, (a) or (b), as their first input.
+  (c) is not a value of that input: on any facts it gives the answer of (a) or that of (b).
+- **Where they part:** when every other condition of s 323 is met, no delay or prevention stands, and a company whose general meeting's approval is not needed has no decision to approve, or has one from which thirty days have not passed.
+  Then (b) says carried out and (a) says not carried out.
+  The other conditions are that the approvals are at the Registrar, that each company whose approval is needed has had thirty days since its decision, and each proposal its fifty.
+- **For (a):** the words of s 323 ask for a decision "in each of the merging companies" and make no exception, and s 320(א1) lifts only the need for approval in subsection (א).
+- **For (b):** s 323 itself asks only for "all the approvals required under this chapter", and a merger that s 320(א1) lets go without a meeting could otherwise never be carried out unless a meeting was held all the same.
+- **What does not settle it:** ss 314, 317, 318, 319, 321, 322, 324 to 327, 57(7), 334 and 345טז say nothing about the thirty days of a company with no decision.
+  s 321 is about a general meeting that did approve.
+  s 351 is another route, a court order on a compromise or arrangement, and does not use s 323's periods.
+  The Companies (Merger) Regulations, 5760-2000 are not deposited here; regulations 1 to 10, read on 2027-01-02 in the Hebrew Wikisource consolidation, do not mention the thirty days, and their forms are not reproduced there and were not read.
+- **Asserted:** no decision in the target only, in the absorbing company only, and in both; and an approval that was not needed, 5, 29 and 30 days old. Each is asserted on both readings and in the rule the seat asks; a vote against is asserted in the seat's cases.
+- **Small readings that go with it:**
+  - On (a), a decision to approve starts the thirty days although the approval was not needed, because s 323 counts from "the general meeting's decision" and not from a required approval.
+  - The decision s 323 counts from is a decision to approve the merger.
+    The section says only "decision" (`החלטת האסיפה הכללית`), and counted to the letter a vote against the merger would start the thirty days too.
+    The Law does not say what such a vote does, so the question asks whether the meeting decided to approve, and a vote against counts as no such decision.
+    Where the approval is needed, a vote against leaves the merger not carried out on both readings.
+    Where it is not needed, the vote changes nothing on (b), and the merger is carried out without it once everything else is met.
+  - The notice to the Registrar under s 317(ב) is different: it is owed of any decision, for or against, and also by a company whose approval is not needed, because that duty is to report what the meeting decided.
+  - A class meeting's decision (s 320(ב), fork F5) is not the general meeting's, and does not start the days.
+  - Where the court determined under s 321 that the company approved the merger, the company counts as having approved, and the days are counted from its general meeting's own decision.
+- **A delay or prevention is asked about too:** s 322 says the merger shall not be carried out while a prevention or delay notified to the Registrar is not lifted, and under s 319 the court may order one.
+  The seat's question has one input for both, and answers "not carried out" while either stands.
+  `סעיף 323 - המיזוג מבוצע` states s 323's own conditions only; the registrar's steps in `ic-proc-merger.l4` join it to s 322.
+- **What a person who wants both readings met can do:** if the meeting of the company whose approval is not needed approves all the same, there is a day to count from, and after thirty days the two readings agree.
+  In a private company s 76 allows a decision without convening, if all the shareholders entitled to vote agree.
+
 ## Cross-references out of my ranges
 
 | your provision | the provision it depends on | its piece | the input you made |
@@ -806,7 +855,7 @@ Where a finding rests on a reading chosen among several, the fork is named.
 5. s 320(ב) after (א1): (א1) lifts "the general meeting's approval" only; a target company whose shares are in classes still needs its class meetings (fork F5). Asserted.
 6. s 320(ג): a tie among the counted votes does not reject the proposal; the majority needed is more than half of for plus against, abstentions not counted. Asserted.
 7. s 321: the 25 percent holders may ask the court only after the general meeting approved under s 320(א); the court's being persuaded the proposal is fair is a separate judgment and both are needed. Asserted.
-8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company (fork F6). Asserted.
+8. s 323: the three conditions (approvals at the Registrar, 30 days from each meeting's decision, 50 days from the delivery of the proposals) are cumulative and counted per merging company, and a day counts once it has ended (fork F6). Where a company's general meeting's approval is not needed (section 320(א1)), the text does not say what becomes of its 30 days; ruled by Meng 2027-01-02, they do not apply to that company, and the merger is carried out once every other condition of section 323 is met and no delay or prevention under section 319 or 322 stands (fork F18). Asserted.
 9. s 327(א): the three-quarters majority is deemed only for a company incorporated before the Law; for any other company the section sets no majority and the encoding answers NOTHING (not covered). Asserted.
 10. s 328(א): the control-block limb applies "if there is no control-block holder in the company"; so a purchase from the existing control-block holder is outside (א) on its own words, and the exemption of (ב)(2) adds nothing on consistent facts (fork F8). The same holds for (ב)(3) and the 45 percent limb. A control block is 25 percent or more, the 45 percent line is strictly more. Asserted.
 11. s 330(א): the office-holder's defence needs both good faith and a reasonable basis to believe the act served the company; good faith alone is not enough. Asserted.
@@ -863,47 +912,45 @@ Each item below was met in this work and either fixed or avoided; none leaves a 
 
 ## What check.sh prints
 
-Run as `L4=<L4_BIN> L4_TARGET=unstable ./check.sh` with the stable 1.6.98 binary; the output, unedited:
+Run on the whole folder on 2027-01-02 as `L4=<L4_BIN> .claude/skills/encoding-a-subject/check.sh <this folder>` with the main build 1.7.124 (78e7e3b); these are its lines for this piece and for the core modules it imports:
 
 ```
-module                                    errors satisfied  failed  refused  expected
-ic-core-company-kinds.l4                       0         0       0        0         0
-ic-core-deals.l4                               0         0       0        0         0
-ic-core-meetings.l4                            0         0       0        0         0
-ic-core-people.l4                              0         0       0        0         0
-ic-core-securities.l4                          0         0       0        0         0
-ic-core.l4                                     0         0       0        0         0
-ic4-cases-seat.l4                              0       627       0        0         0
-ic4-nouns.l4                                   0         0       0        0         0
-ic4-part8-forced-sale.l4                       0         0       0        0         0
-ic4-part8-merger.l4                            0         0       0        0         0
-ic4-part8-special-tender-offer.l4              0         0       0        0         0
-ic4-part8a-fast-track-misc.l4                  0         0       0        0         0
-ic4-part8a-general-court.l4                    0         0       0        0         0
-ic4-part8a-voluntary.l4                        0         0       0        0         0
-ic4-part9-changing-types.l4                    0         0       0        0         0
-ic4-seat.l4                                    0         0       0        0         0
-ic4-tests-part8-forced-sale.l4                 0        71       0        0         0
-ic4-tests-part8-merger.l4                      0       134       0        0         0
-ic4-tests-part8-special-tender-offer.l4        0        95       0        0         0
-ic4-tests-part8a-fast-track-misc.l4            0        79       0        0         0
-ic4-tests-part8a-general-court.l4              0       153       0        0         0
-ic4-tests-part8a-voluntary.l4                  0       127       0        0         0
-ic4-tests-part9-changing-types.l4              0        48       0        0         0
-TOTAL (23 modules)                             0      1334       0        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
-check.sh: the target is unstable, so the main check was skipped.
+                                                errors warnings satisfied  failed refused
+  ic-core-company-kinds.l4                           0        0         0       0       0
+  ic-core-deals.l4                                   0        0         0       0       0
+  ic-core-meetings.l4                                0        0         0       0       0
+  ic-core-people.l4                                  0        0         0       0       0
+  ic-core-securities.l4                              0        0         0       0       0
+  ic-core.l4                                         0        0         0       0       0
+  ic4-cases-seat.l4                                  0        0       651       0       0
+  ic4-nouns.l4                                       0        0         0       0       0
+  ic4-part8-forced-sale.l4                           0        0         0       0       0
+  ic4-part8-merger.l4                                0        0         0       0       0
+  ic4-part8-special-tender-offer.l4                  0        0         0       0       0
+  ic4-part8a-fast-track-misc.l4                      0        0         0       0       0
+  ic4-part8a-general-court.l4                        0        0         0       0       0
+  ic4-part8a-voluntary.l4                            0        0         0       0       0
+  ic4-part9-changing-types.l4                        0        0         0       0       0
+  ic4-seat.l4                                        0        0         0       0       0
+  ic4-tests-part8-forced-sale.l4                     0        0        71       0       0
+  ic4-tests-part8-merger.l4                          0        0       209       0       0
+  ic4-tests-part8-special-tender-offer.l4            0        0        95       0       0
+  ic4-tests-part8a-fast-track-misc.l4                0        0        79       0       0
+  ic4-tests-part8a-general-court.l4                  0        0       153       0       0
+  ic4-tests-part8a-voluntary.l4                      0        0       127       0       0
+  ic4-tests-part9-changing-types.l4                  0        0        48       0       0
 ```
 
-In words: no module has an error diagnostic, no assertion failed and none was refused; the seat's cases file has as many assertions satisfied as written (the generator counts them: see the line below).
-The cases generator reports: `wrote ic4-cases-seat.l4: 627 assertions for 163 questions`.
+In words: these 23 modules have no error and no warning, 1,433 assertions are satisfied, none failed and none was refused.
+`ic4-cases-seat.l4` holds 651 of them, for the 163 questions of `ic4-seat.l4`.
 The layer-1 test files carry no deliberately failing assertion; there is no `expected_failed` entry.
 
 ## Before this is worth relying on
 
 - **Not verified against the official text.** The source is the Hebrew Wikisource consolidation; its currency (which amendments are in force) is its maintainers' word.
   A reader should compare the quoted lines with the Reshumot text before relying on any figure.
-- **Seventeen forks are readings, not findings** (the register above). The ones most likely to change an answer are F1 (the counting of days, which moves every time limit by a day), F3, F5, F8, F9 and F17.
+- **Eighteen forks are readings, not findings** (the register above). The ones most likely to change an answer are F1 (the counting of days, which moves every time limit by a day), F3, F5, F8, F9 and F17.
+  F18, which decides whether a merger that needs no approval in one company waits for that company's meeting, is ruled by Meng 2027-01-02.
   A lawyer should confirm or overrule each, and an overruling is a change to one rule and its tests.
 - **Out-of-range inputs.** Twenty-one cross-references are plain inputs (table above). Their outcomes decide, among other things, whether the special vote applies at all (ss 268, 275) and which deemed provisions bind an old company (s 377).
   Until the other pieces are merged, a user must supply them.

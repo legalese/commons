@@ -1,11 +1,13 @@
 # Prints a table of what each source record in the tree is missing (docs/source-record/report.py), and runs
-# that script's tests (docs/source-record/test_report.py), when a pull request changes docs/source-record/,
+# that script's tests (docs/source-record/test_report.py) and those of linked sources (test_linked.py, which runs check.sh) and of lists of editions (test_editions.py), when a pull request changes docs/source-record/,
 # a *.meta.json, source-bundle.json or encoding.json file under subjects/, the generated page, or this workflow.
 # It can also be run by hand.
 #
 # The report runs first, with a time limit of its own, and it only prints: it never fails a pull request, whatever
 # it finds in the records. If the script itself stops, that step is marked, prints a warning and does not fail the job.
 # If the step reaches its time limit, GitHub stops it and marks it, and the script prints no warning.
+#
+# The dated arms of the encodings are printed next (dated_arms.py), also without failing anything.
 #
 # The tests run second, and a failing test turns the check red: a failing test is a bug in the check, not in the
 # data. The tests import report.py, so a bug in it that a test catches turns the check red too.
@@ -33,6 +35,8 @@ on:
       - 'subjects/**/encoding.json'
       - 'subjects/CHECKED-AS-AT.md'
       - 'subjects/**/*.l4'
+      - '.claude/skills/encoding-a-subject/check.sh'
+      - '.claude/skills/encoding-a-subject/schemas/**'
       - '.github/workflows/source-record-report.yml'
   pull_request:
     paths:
@@ -42,6 +46,8 @@ on:
       - 'subjects/**/encoding.json'
       - 'subjects/CHECKED-AS-AT.md'
       - 'subjects/**/*.l4'
+      - '.claude/skills/encoding-a-subject/check.sh'
+      - '.claude/skills/encoding-a-subject/schemas/**'
       - '.github/workflows/source-record-report.yml'
   workflow_dispatch:
 
@@ -67,14 +73,28 @@ jobs:
             exit 1
           }
 
+      - name: Print the dated arms and what each is tied to
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          python3 -I docs/source-record/dated_arms.py || {
+            echo "::warning::The report of dated arms stopped because of a bug in the report. This does not fail the pull request."
+            exit 1
+          }
+
       - name: Run the tests of the report
         run: |
           python3 -I docs/source-record/test_report.py
+          python3 -I docs/source-record/test_linked.py
+          python3 -I docs/source-record/test_hewiki_openlaw.py
+          python3 -I docs/source-record/check_records.py
+          python3 -I docs/source-record/test_editions.py
           python3 -I docs/source-record/test_checked_as_at.py
           python3 -I docs/source-record/test_derive_sources.py
           python3 -I docs/source-record/test_checked_page.py
           python3 -I docs/source-record/test_unrecorded_changes.py
           python3 -I docs/source-record/test_checked_dates.py
+          python3 -I docs/source-record/test_dated_arms.py
 
       - name: List L4 edits with neither a new version nor a changes entry
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}

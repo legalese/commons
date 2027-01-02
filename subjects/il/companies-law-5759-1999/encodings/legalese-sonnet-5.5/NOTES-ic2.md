@@ -415,7 +415,7 @@ Source lines are `src:N` or `src:N-M` of `companies-law-5759-1999.he.wiki.txt`; 
 | סעיף 194(ד) (פסקת הפתיחה ופסקאות (1) ו־(2)) | src:1361-1363 | encoded | ic2-p5c3-derivative-claim.l4: rule `סעיף 194(ד) - התובע פטור מהגשת דרישה לחברה` | No demand is needed if the organ authorised to decide on filing has a personal interest in the decision (half or more of its individuals, if it has several), or a reasonable concern that a demand would harm the remedy. |
 | סעיף 195 (עם כותרת הסעיף ופסקאות (1) עד (3)) | src:1365-1369 | encoded | ic2-p5c3-derivative-claim.l4: type `דרך תגובה של החברה לדרישה`, rule `סעיף 195 - החברה רשאית לנקוט בדרך` | A company that got a demand may act in one of three ways: act so the cause of action falls away; reject the demand with reasons detailed in its decision; or decide to file a claim. |
 | סעיף 196 (עם כותרת הסעיף) | src:1371-1372 | encoded | ic2-p5c3-derivative-claim.l4: rules `סעיף 196 - מספר הימים למענה לתובע`, `סעיף 196 - המענה לתובע נמסר במועד`, `סעיף 196 - תוכן המענה לתובע עומד בדרישות` | The company tells the plaintiff the way it took within 45 days of receiving the demand (F1), with details of the action, the organ and the names of those who took part, and states any personal interest of a participant or office-holder. |
-| סעיף 197 (עם כותרת הסעיף ופסקאות (1) עד (5)) | src:1374-1380 | encoded | ic2-p5c3-derivative-claim.l4: rules `סעיף 197(3) - מספר הימים להגשת התביעה לאחר ההודעה על ההחלטה להגיש`, `סעיף 197 - התובע רשאי להגיש תביעה נגזרת באישור בית המשפט` | The plaintiff may file, with the court's approval, if the 195(1) action did not in his opinion remove the cause of action; or the demand was rejected; or the company said it would sue but did not within 75 days of the notice (F1); or it did not reply as 196 requires; or he is exempt from a demand under 194(ד). The five paragraphs are alternatives ("אחד מאלה", F2). |
+| סעיף 197 (עם כותרת הסעיף ופסקאות (1) עד (5)) | src:1374-1380 | encoded | ic2-p5c3-derivative-claim.l4: rules `סעיף 197(3) - מספר הימים להגשת התביעה לאחר ההודעה על ההחלטה להגיש`, `סעיף 197 - התובע רשאי להגיש תביעה נגזרת באישור בית המשפט` | The plaintiff may file, with the court's approval, if the 195(1) action did not in his opinion remove the cause of action; or the demand was rejected; or the company said it would sue but did not within 75 days of the notice (F1); or it did not reply as 196 requires; or he is exempt from a demand under 194(ד). The plaintiff is whoever may file under 194(א), 204 or 345יד(א). A rejection without reasons is fork F16: until the 45 days of 196 have passed the answer is that the Law does not decide. Ground (4) counts once those 45 days have passed. The five paragraphs are alternatives ("אחד מאלה", F2). |
 | סעיף 198(א) (עם כותרת הסעיף) | src:1382-1383 | encoded | ic2-p5c3-derivative-claim.l4: rule `סעיף 198(א) - בית המשפט יאשר את התביעה הנגזרת` | The court approves if convinced that, prima facie, the claim and its conduct are for the company's benefit and the plaintiff is not in bad faith (the court's conviction is an input). |
 | סעיף 198(ב) | src:1384 | encoded | ic2-p5c3-derivative-claim.l4: rule `סעיף 198(ב) - בית המשפט רשאי לאשר תביעה שהוגשה לפני המועדים` | The court may approve a claim filed before the dates of 196 or 197 passed if waiting would cause prescription, and may condition the approval on the sub-chapter's conditions. |
 | סעיף 198(ג) | src:1385 | repealed or blank in this text | nowhere (no rule) | The subsection reads {{ח:הערה\|(בוטל).}} (repealed). |
@@ -652,6 +652,16 @@ Readings: (a) the Minister's classes are further companies, in addition to those
 Taken: (a), the literal words: "additional" to the case just described, with no limit to it.
 Effect: `סעיף 240(א) - היחיד כשיר להתמנות כדירקטור חיצוני מבחינת התושבות` reads the Minister's-class fact as a limb of its own, beside residence and beside the offering-abroad limb of the public and bond companies (tested: a private company that is not a bond company with the class fact true admits a non-resident, and with only the offering abroad true does not). Reading (b) puts that fact inside the public-and-bond limb.
 
+**F16. A demand rejected without reasons: 197(2) or 197(4)? And from when does ground (4) count?**
+Section 195(2) lets the company reject the demand "בנימוקים שיפורטו בהחלטתה", and 197(2) gives a ground where it rejected the demand "כאמור בסעיף 195(2)".
+Readings: (a) those words only name which of the three ways the company took, so the ground is there at once; (b) a rejection without reasons is not one of the ways of 195, so the company has not answered as 196 requires, and the ground is 197(4), once the forty-five days have passed.
+For (a): 196, which lists what the notice must tell, does not ask for reasons. For (b): 196 asks for notice of a way "כאמור בסעיף 195", and the company can still answer properly until the forty-fifth day.
+Taken: neither (ruled by Meng 2027-01-02: both readings shown). `סעיף 197 - התובע רשאי להגיש תביעה נגזרת באישור בית המשפט` takes the reading as its first input; `סעיף 197 - התשובה לפי שתי הקריאות`, which the seat asks, answers yes or no where the readings agree, and elsewhere that the Law does not decide, with what each reading gives.
+Effect: they part only for a rejection without reasons within the forty-five days of 196, when none of the other grounds holds; from the forty-sixth day both say yes.
+Ground (4) itself is taken to arise only after the forty-fifth day, whatever the answer lacks (decided by Claude 2027-01-02, pending Meng's review), as the procedure already has it for the company's duty to answer: until then the company can still answer as 196 requires. So a rejection that gives no reasons and also leaves out the names of those who decided is undecided before day 46, like one that only gives no reasons. The other reading: a defective answer opens the way at once.
+Where waiting would let the claim become time-barred, the court may approve one filed earlier (198(ב)); the printed answer says so.
+The procedure `סעיפים 197 ו־198 - בקשת התובע לאישור בית המשפט` does not ask about it: its input on 197(2) is the caller's, and it starts when the ground has arisen, so ground (4) is entered there once the days have passed.
+
 ## Cross-references out of my ranges
 
 Where a rule of this range depends on a provision outside lines 948-1684, or on another Law, the outcome of that provision is a plain input named for the fact and not for the section, with a comment `-- out of range: section N (piece X)` in the module.
@@ -815,55 +825,59 @@ Time: `l4 run ic2-seat.l4` takes about fifty seconds and `l4 run ic2-cases-seat.
 
 ## What check.sh prints
 
-Command: `L4=<L4_BIN> L4_TARGET=unstable ./check.sh` from the encoding folder (the stable l4 1.6.98; the target is `unstable`, as the brief names, so the main-build comparison is skipped and stderr says so: "check.sh: the target is unstable, so the main check was skipped.").
-Stdout, verbatim:
+Command, in the encoding folder: `L4=<L4_BIN> ./check.sh`, with main build 124 (`l4` 1.7.124, 78e7e3b).
+It was run on 2027-01-02 over the whole folder, after the last edit of any `.l4` file.
+These are the rows of its table for this piece and the core modules it imports; the total line is their sum:
 
 ```
-module                                    errors satisfied  failed  refused  expected
-ic-core-company-kinds.l4                       0         0       0        0         0
-ic-core-deals.l4                               0         0       0        0         0
-ic-core-meetings.l4                            0         0       0        0         0
-ic-core-people.l4                              0         0       0        0         0
-ic-core-securities.l4                          0         0       0        0         0
-ic-core.l4                                     0         0       0        0         0
-ic2-cases-seat.l4                              0      1246       0        0         0
-ic2-p3c4-general-manager.l4                    0         0       0        0         0
-ic2-p4c1-registered-office.l4                  0         0       0        0         0
-ic2-p4c2-registers.l4                          0         0       0        0         0
-ic2-p4c3-reporting.l4                          0         0       0        0         0
-ic2-p4c4-internal-auditor.l4                   0         0       0        0         0
-ic2-p4c5a-auditor-appointment.l4               0         0       0        0         0
-ic2-p4c5b-auditor-term-fee-duties.l4           0         0       0        0         0
-ic2-p4c6-financial-statements.l4               0         0       0        0         0
-ic2-p5c1-shares.l4                             0         0       0        0         0
-ic2-p5c2-shareholder-rights.l4                 0         0       0        0         0
-ic2-p5c3-derivative-claim.l4                   0         0       0        0         0
-ic2-p6c1a-directors-term.l4                    0         0       0        0         0
-ic2-p6c1b-directors-restrictions.l4            0         0       0        0         0
-ic2-p6c1c-corporate-and-alternate-directors.l4       0         0       0        0         0
-ic2-p6c1d-external-directors-appointment.l4       0         0       0        0         0
-ic2-p6c1e-external-directors-term.l4           0         0       0        0         0
-ic2-seat.l4                                    0         0       0        0         0
-ic2-tests-auditor-appointment.l4               0        68       0        0         0
-ic2-tests-auditor-term-fee-duties.l4           0        64       0        0         0
-ic2-tests-corporate-and-alternate-directors.l4       0        38       0        0         0
-ic2-tests-derivative-claim.l4                  0       104       0        0         0
-ic2-tests-directors-restrictions.l4            0       192       0        0         0
-ic2-tests-directors-term.l4                    0        45       0        0         0
-ic2-tests-external-directors-appointment.l4       0       103       0        0         0
-ic2-tests-external-directors-term.l4           0       136       0        0         0
-ic2-tests-financial-statements.l4              0        74       0        0         0
-ic2-tests-fixtures.l4                          0         0       0        0         0
-ic2-tests-general-manager.l4                   0        63       0        0         0
-ic2-tests-internal-auditor.l4                  0        60       0        0         0
-ic2-tests-registered-office.l4                 0        56       0        0         0
-ic2-tests-registers.l4                         0        68       0        0         0
-ic2-tests-reporting.l4                         0        51       0        0         0
-ic2-tests-shareholder-rights.l4                0        74       0        0         0
-ic2-tests-shares.l4                            0        41       0        0         0
-TOTAL (41 modules)                             0      2483       0        0
-(a failed assertion is also an error; any other error, or any refused assertion, makes the run red)
+                                                errors warnings satisfied  failed refused
+  ic-core-company-kinds.l4                           0        0         0       0       0
+  ic-core-deals.l4                                   0        0         0       0       0
+  ic-core-meetings.l4                                0        0         0       0       0
+  ic-core-people.l4                                  0        0         0       0       0
+  ic-core-securities.l4                              0        0         0       0       0
+  ic-core.l4                                         0        0         0       0       0
+  ic2-cases-seat.l4                                  0        0      1246       0       0
+  ic2-p3c4-general-manager.l4                        0        0         0       0       0
+  ic2-p4c1-registered-office.l4                      0        0         0       0       0
+  ic2-p4c2-registers.l4                              0        0         0       0       0
+  ic2-p4c3-reporting.l4                              0        0         0       0       0
+  ic2-p4c4-internal-auditor.l4                       0        0         0       0       0
+  ic2-p4c5a-auditor-appointment.l4                   0        0         0       0       0
+  ic2-p4c5b-auditor-term-fee-duties.l4               0        0         0       0       0
+  ic2-p4c6-financial-statements.l4                   0        0         0       0       0
+  ic2-p5c1-shares.l4                                 0        0         0       0       0
+  ic2-p5c2-shareholder-rights.l4                     0        0         0       0       0
+  ic2-p5c3-derivative-claim.l4                       0        0         0       0       0
+  ic2-p6c1a-directors-term.l4                        0        0         0       0       0
+  ic2-p6c1b-directors-restrictions.l4                0        0         0       0       0
+  ic2-p6c1c-corporate-and-alternate-directors.l4       0        0         0       0       0
+  ic2-p6c1d-external-directors-appointment.l4        0        0         0       0       0
+  ic2-p6c1e-external-directors-term.l4               0        0         0       0       0
+  ic2-seat.l4                                        0        0         0       0       0
+  ic2-tests-auditor-appointment.l4                   0        0        68       0       0
+  ic2-tests-auditor-term-fee-duties.l4               0        0        64       0       0
+  ic2-tests-corporate-and-alternate-directors.l4       0        0        38       0       0
+  ic2-tests-derivative-claim.l4                      0        0       104       0       0
+  ic2-tests-directors-restrictions.l4                0        0       192       0       0
+  ic2-tests-directors-term.l4                        0        0        45       0       0
+  ic2-tests-external-directors-appointment.l4        0        0       103       0       0
+  ic2-tests-external-directors-term.l4               0        0       136       0       0
+  ic2-tests-financial-statements.l4                  0        0        74       0       0
+  ic2-tests-fixtures.l4                              0        0         0       0       0
+  ic2-tests-general-manager.l4                       0        0        63       0       0
+  ic2-tests-internal-auditor.l4                      0        0        60       0       0
+  ic2-tests-registered-office.l4                     0        0        56       0       0
+  ic2-tests-registers.l4                             0        0        68       0       0
+  ic2-tests-reporting.l4                             0        0        51       0       0
+  ic2-tests-s197-creditor.l4                         0        0         4       0       0
+  ic2-tests-s197-rejected-without-reasons.l4         0        0        17       0       0
+  ic2-tests-shareholder-rights.l4                    0        0        74       0       0
+  ic2-tests-shares.l4                                0        0        41       0       0
+  TOTAL (43 modules)                                0        0      2504       0       0
 ```
+
+The whole folder: 195 modules, 10,584 assertions satisfied, none failed or refused, no error and no warning; the exit status was 0.
 
 Every test and case file has assertions written equal to assertions satisfied (checked by counting `^#ASSERT` lines against the satisfied column).
 The layer-1 module files show 0 satisfied because they hold no assertion; their tests are in the `ic2-tests-*.l4` files beside them.

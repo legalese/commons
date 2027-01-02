@@ -29,7 +29,7 @@ subjects/
   us/                       enacting authority: ISO 3166-1 alpha-2, lowercase
     regcf/                    17 CFR Part 227 — federal, so directly under us/
       subject.json              the LAW's identity: citation, extent, source facts
-      source/                   the source text (license permitting) — shared by all rows
+      source/                   only older subjects: the deposited source text — shared by all rows
       encodings/
         legalese/               a vendored encoding row — the ruled sidecar shape
         example-firm.link.json  a pointer row — sha-pinned index entry, equal standing
@@ -439,7 +439,9 @@ that forces the main call:
 - **Committed, authored**: `subject.json` at the subject level; per vendored row,
   `encoding.json`, `NOTES.md`, `SOURCE-LICENSE.md`, the `.l4` itself, registers, the
   report, gate artifacts.
-- **Committed where license permits**: the source text, under `source/` **at the subject
+- **Not committed for a new encoding** (Meng, 2027-01-01): the subject carries a record of each source and not its text, as [`source-record/`](source-record/README.md) section 11 says.
+  The rest of this item describes the texts already here.
+- **Committed earlier, where license permitted**: the source text, under `source/` **at the subject
   level** — the text is a fact about the law, shared by every row — with retrieval
   provenance (the regcf instance keeps the govinfo XML and a `versions.json`). Where the
   source terms do not permit redistribution, each row's `registers/source-bundle.json`
