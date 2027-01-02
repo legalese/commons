@@ -156,6 +156,14 @@ Decided by Claude 2027-01-02, pending Meng's review.
 | from, within, until | מיום, החל ב, בתוך, עד | which day counts, and whether the last day is in |
 | he, that same one | הוא, אותו | who is meant: the last person named, or the one the sentence is about |
 
+### A gate for years belongs to one section
+
+Decided by Claude 2027-01-02, pending Meng's review.
+
+Where a rule refuses years whose text the encoding does not hold, set the gate for the section whose text changed, not for the whole law.
+Read the amendment notes of each section to find its last change.
+The refusal's message must be true of the section it refuses: do not say a text is not held when it is.
+
 ### Two rules about sums
 
 Decided by Claude 2027-01-02, pending Meng's review.
