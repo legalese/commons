@@ -156,6 +156,18 @@ Decided by Claude 2027-01-02, pending Meng's review.
 | from, within, until | מיום, החל ב, בתוך, עד | which day counts, and whether the last day is in |
 | he, that same one | הוא, אותו | who is meant: the last person named, or the one the sentence is about |
 
+### Two rules about sums
+
+Decided by Claude 2027-01-02, pending Meng's review.
+The examples are invented.
+
+- **A sum starts from the right.**
+  One rule decides whether anything is owed, and the sum calls it.
+  Where "is a late fee owed?" says no, "how much is the late fee?" may not give a figure.
+- **0 only where nothing is due from anybody.**
+  Where the law steps back because somebody else owes the money (a collective agreement, a fund, an insurer, another employer), the sum refuses, and its words say where to look.
+  If a scheme says the employer does not pay for days that a sickness fund pays, the employer's sum does not answer 0: a program that reads only the number would tell a sick worker that they get nothing.
+
 ## 5. Writing L4 that the stable binary accepts
 
 - **`REFUSE`, and `#ASSERT REFUSED` with its `BECAUSE`, need `main` build 109 or later.** Build 109 (legalese/l4-ide tag `l4-ide-build-109`, 4 November 2026) is the first stable build whose lexer has `REFUSE` and `REFUSED`; build 108 has neither (`LEST BREACH … BECAUSE` is older and accepted by every build).
