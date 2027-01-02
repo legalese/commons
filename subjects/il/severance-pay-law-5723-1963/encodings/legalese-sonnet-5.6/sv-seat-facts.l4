@@ -12,12 +12,11 @@ IMPORT `sv-funds`
 DECLARE `How the work ended, as told` IS ONE OF
     `dismissed`
     `resigned`
-    `a fixed term ended with no renewal offer in time`
-    `a fixed term ended after a renewal offer in time, which was refused`
+    `a contract for a fixed period ran out`
     `the employer died or went bankrupt`
     `the employer, a company or other body, was wound up or struck off`
-    `new employers took over, after a move with the same employer, with no written promise to pay the severance already due`
-    `new employers took over, after a move with the same employer, and the new employer promised in writing to pay the severance already due`
+    `new employers took over, after a move with the same employer, with no written promise to the worker to pay the severance already due`
+    `new employers took over, after a move with the same employer, and the new employer promised the worker in writing to pay the severance already due`
     `the contractor lost the engagement and another contractor took the worker on`
     `the worker died`
 
@@ -72,6 +71,167 @@ DECLARE `A break, as told` HAS
     `it was part-time military service`                                      IS A BOOLEAN
     `it was career service whose conditions for going back were not met`     IS A BOOLEAN
 
+-- A payslip prints the employer's part for pension, for severance pay and for loss of working ability on lines of
+-- their own. The approval counts a severance line that goes into the same pension fund or policy as part of the
+-- payments to it; only a line paid to a separate severance fund is the payment "in addition" (para (1)).
+DECLARE `The payments into a fund, as the payslip shows them` HAS
+    @desc Where the money goes: a pension fund, managers' insurance, both, or another kind.
+    `the kind of fund`                                                    IS A `A kind of fund`
+    @desc The day the employer began to pay into it.
+    `the day the payments started`                                        IS A DATE
+    @desc The line "employer, pension" on the payslip, in percent: 6.5 for 6.5%.
+    `the employer's part for pension, in percent`                         IS A NUMBER
+    @desc The line "employer, severance pay" on the payslip, in percent: 6 for 6%, 8.33 for a twelfth. 0 if none.
+    `the employer's part for severance pay, in percent`                   IS A NUMBER
+    @desc Yes only if that severance line goes to a separate severance fund in your name, and not into the pension fund or policy itself.
+    `the severance line goes into a separate severance fund`              IS A BOOLEAN
+    @desc The line for loss of working ability insurance, in percent. 0 if none.
+    `the employer's part for loss of working ability, in percent`         IS A NUMBER
+    @desc Only for managers' insurance paying less than 2.5% for loss of working ability: the percent needed to secure three quarters of the pay, from the insurer.
+    `the percent that insurance needs to secure three quarters of the pay` IS A MAYBE NUMBER
+    @desc Only for managers' insurance: whether the capital market commissioner approved the plan for loss of working ability. Empty if you do not know.
+    `the capital market commissioner approved that insurance plan`        IS A MAYBE BOOLEAN
+    @desc The day a written agreement about these payments, between you and the employer, was made. Empty if none was made.
+    `the day a written agreement on the payments was made`                IS A MAYBE DATE
+    @desc Does that agreement give your consent, naming the payments and the fund? Empty if you do not know.
+    `the agreement has the worker's consent, naming the payments and the fund` IS A MAYBE BOOLEAN
+    @desc Does it include the text of the minister's general approval? Empty if you do not know.
+    `the agreement includes the text of the approval`                     IS A MAYBE BOOLEAN
+    @desc Does the employer give up in it the right to take its payments back? Empty if you do not know.
+    `the agreement has the employer's waiver of any refund of its payments` IS A MAYBE BOOLEAN
+
+-- A payslip rounds a third: 8.33, 14.33, 13.33 and 2.33 stand for a figure and a third.
+GIVEN printed IS A NUMBER
+GIVETH A NUMBER
+`the percent a payslip line stands for` printed MEANS
+    IF printed LESS THAN 0
+    THEN REFUSE "a percent on a payslip cannot be below 0"
+    ELSE
+        IF ISINTEGER (printed MINUS 0.33)
+        THEN (printed MINUS 0.33) PLUS (1 DIVIDED BY 3)
+        ELSE printed
+
+GIVEN told IS A MAYBE BOOLEAN
+      `if not told` IS A BOOLEAN
+GIVETH A BOOLEAN
+`the fact or else` told `if not told` MEANS
+    CONSIDER told
+    WHEN NOTHING THEN `if not told`
+    WHEN JUST it THEN it
+
+GIVEN slip IS A `The payments into a fund, as the payslip shows them`
+      `if not told` IS A BOOLEAN
+GIVETH A `Payments to a pension or insurance fund`
+`the fund record from the payslip` slip `if not told` MEANS
+    `Payments to a pension or insurance fund` WITH
+        `the kind of fund`                                                                  IS (slip's `the kind of fund`)
+        `the day the payments started`                                                      IS (slip's `the day the payments started`)
+        `the percent of the exempted pay the employer pays into the fund`
+            IS (IF slip's `the severance line goes into a separate severance fund`
+                THEN `the percent a payslip line stands for` (slip's `the employer's part for pension, in percent`)
+                ELSE `the percent a payslip line stands for` (slip's `the employer's part for pension, in percent`)
+                     PLUS `the percent a payslip line stands for` (slip's `the employer's part for severance pay, in percent`))
+        `the percent paid besides, into a severance or insurance fund in the worker's name`
+            IS (IF slip's `the severance line goes into a separate severance fund`
+                THEN `the percent a payslip line stands for` (slip's `the employer's part for severance pay, in percent`)
+                ELSE 0)
+        `the percent paid for insurance against loss of earning capacity`                   IS (slip's `the employer's part for loss of working ability, in percent`)
+        `the percent that insurance needs to secure three quarters of the exempted pay`     IS (slip's `the percent that insurance needs to secure three quarters of the pay`)
+        `the capital market commissioner approved that insurance plan`                      IS (`the fact or else` (slip's `the capital market commissioner approved that insurance plan`) `if not told`)
+        `the day a written agreement on the payments was made`                              IS (slip's `the day a written agreement on the payments was made`)
+        `the agreement has the worker's consent, naming the payments and the fund`          IS (`the fact or else` (slip's `the agreement has the worker's consent, naming the payments and the fund`) `if not told`)
+        `the agreement includes the text of the approval`                                   IS (`the fact or else` (slip's `the agreement includes the text of the approval`) `if not told`)
+        `the agreement has the employer's waiver of any refund of its payments`             IS (`the fact or else` (slip's `the agreement has the employer's waiver of any refund of its payments`) `if not told`)
+
+-- A fact not told is asked for only where something turns on it: where the payments would replace nothing even
+-- with every unknown fact as the approval wants it, they replace nothing.
+GIVEN slip IS A `The payments into a fund, as the payslip shows them`
+GIVETH A `Payments to a pension or insurance fund`
+`the fund record, asking for what matters` slip MEANS
+    IF `the share of severance pay that the general approval lets the payments replace` (`the fund record from the payslip` slip TRUE) EQUALS 0
+    THEN `the fund record from the payslip` slip FALSE
+    ELSE
+        IF isNothing (slip's `the agreement has the worker's consent, naming the payments and the fund`)
+        THEN REFUSE "say whether the written agreement gives your consent, naming the payments and the fund: without it the payments replace nothing"
+        ELSE
+            IF isNothing (slip's `the agreement includes the text of the approval`)
+            THEN REFUSE "say whether the written agreement includes the text of the minister's approval: without it the payments replace nothing"
+            ELSE
+                IF isNothing (slip's `the agreement has the employer's waiver of any refund of its payments`)
+                THEN REFUSE "say whether the employer gives up in the written agreement the right to take the payments back: without it the payments replace nothing"
+                ELSE
+                    IF      `the share of severance pay that the general approval lets the payments replace` (`the fund record from the payslip` slip FALSE) EQUALS 0
+                        AND isNothing (slip's `the capital market commissioner approved that insurance plan`)
+                    THEN REFUSE "say whether the capital market commissioner approved the insurance plan against loss of working ability: without it the payments replace nothing"
+                    ELSE `the fund record from the payslip` slip TRUE
+
+GIVEN told IS A MAYBE `The payments into a fund, as the payslip shows them`
+GIVETH A MAYBE `Payments to a pension or insurance fund`
+`the payments as the law module reads them` told MEANS
+    CONSIDER told
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST slip THEN JUST (`the fund record, asking for what matters` slip)
+
+-- A season as a person remembers it; its year is the year of its first day, so that a winter season is one year's.
+DECLARE `A season, as told` HAS
+    @desc The first day of the season.
+    `the first day of the season`           IS A DATE
+    @desc The last day of the season.
+    `the last day of the season`            IS A DATE
+    @desc How many months running were worked in it.
+    `the months running that were worked`   IS A NUMBER
+    @desc How many days were worked in it.
+    `the days worked in it`                 IS A NUMBER
+
+GIVEN told IS A `A season, as told`
+GIVETH A `A season of work`
+`the season as the law module reads it` told MEANS
+    `A season of work` WITH
+        `the first day of the season`           IS (told's `the first day of the season`)
+        `the last day of the season`            IS (told's `the last day of the season`)
+        `the calendar year of the season`       IS DATE_YEAR (told's `the first day of the season`)
+        `the months running that were worked`   IS (told's `the months running that were worked`)
+        `the days worked in it`                 IS (told's `the days worked in it`)
+
+-- A share is a part of one: half is 0.5, not 50.
+GIVEN share IS A NUMBER
+GIVETH A NUMBER
+`a share from 0 to 1` share MEANS
+    IF share LESS THAN 0 OR share GREATER THAN 1
+    THEN REFUSE "a share is a number from 0 to 1: half is 0.5, and 70 percent is 0.7"
+    ELSE share
+
+GIVEN share IS A MAYBE NUMBER
+GIVETH A MAYBE NUMBER
+`a share or none, from 0 to 1` share MEANS
+    CONSIDER share
+    WHEN NOTHING THEN NOTHING
+    WHEN JUST given THEN JUST (`a share from 0 to 1` given)
+
+GIVEN count IS A NUMBER
+GIVETH A NUMBER
+`not below 0` count MEANS
+    IF count LESS THAN 0
+    THEN REFUSE "a number of years, months, days or kilometres cannot be below 0"
+    ELSE count
+
+-- s 31(a) keeps a custom for the rate of section 12 only, so a custom's sum counts where the Law already gives
+-- the right; a contract's or an agreement's sum counts either way.
+GIVEN contract IS A MAYBE NUMBER
+      custom IS A MAYBE NUMBER
+      `owed under the Law` IS A BOOLEAN
+GIVETH A MAYBE NUMBER
+`the larger sum, as told` contract custom `owed under the Law` MEANS
+    CONSIDER custom
+    WHEN NOTHING THEN contract
+    WHEN JUST usual THEN
+        IF `owed under the Law`
+        THEN
+            CONSIDER contract
+            WHEN NOTHING THEN JUST usual
+            WHEN JUST agreed THEN JUST (max agreed usual)
+        ELSE contract
+
 DECLARE `Another reason for resigning, as told` IS ONE OF
     `a substantial worsening of the conditions of work`
     `other circumstances of the work that make it unreasonable to go on`
@@ -109,8 +269,40 @@ GIVEN `first day` IS A DATE
       changes IS A LIST OF `A change of the part of a position worked`
       `part at the start` IS A NUMBER
       cuts IS A LIST OF `A cut in pay`
+      `basis changes` IS A LIST OF `A change of how the pay was set`
 GIVETH A `The work a severance sum is computed on`
-`the work as told` `first day` `last day` basis police seasonal seasons breaks changes `part at the start` cuts MEANS
+`the work as told` `first day` `last day` basis police seasonal seasons breaks changes `part at the start` cuts `basis changes` MEANS
+    IF `first day` GREATER THAN `last day`
+    THEN REFUSE "the first day of work is after the day the job ended: check the two days"
+    ELSE
+        IF `a break does not fit the job` `first day` `last day` breaks
+        THEN REFUSE "a break lies outside the job, or ends before it begins: give each break with days between the first day of work and the day the job ended (a leave or illness still running then ends on that day)"
+        ELSE `the work the facts describe` `first day` `last day` basis police seasonal seasons breaks changes `part at the start` cuts `basis changes`
+
+GIVEN `first day` IS A DATE
+      `last day` IS A DATE
+      breaks IS A LIST OF `A break, as told`
+GIVETH A BOOLEAN
+`a break does not fit the job` `first day` `last day` breaks MEANS
+    any (GIVEN told IS A `A break, as told`
+         YIELD    told's `the first day` LESS THAN `first day`
+               OR told's `the last day` LESS THAN told's `the first day`
+               OR told's `the last day` GREATER THAN `last day`)
+        breaks
+
+GIVEN `first day` IS A DATE
+      `last day` IS A DATE
+      basis IS A MAYBE `A basis for pay`
+      police IS A BOOLEAN
+      seasonal IS A BOOLEAN
+      seasons IS A LIST OF `A season of work`
+      breaks IS A LIST OF `A break, as told`
+      changes IS A LIST OF `A change of the part of a position worked`
+      `part at the start` IS A NUMBER
+      cuts IS A LIST OF `A cut in pay`
+      `basis changes` IS A LIST OF `A change of how the pay was set`
+GIVETH A `The work a severance sum is computed on`
+`the work the facts describe` `first day` `last day` basis police seasonal seasons breaks changes `part at the start` cuts `basis changes` MEANS
     `The work a severance sum is computed on` WITH
         `the first day of work with this employer or at this workplace`  IS `first day`
         `the last day of work`                                           IS `last day`
@@ -122,32 +314,34 @@ GIVETH A `The work a severance sum is computed on`
         `the changes of the part of a position worked`                   IS changes
         `the part of a full position worked at the start`                IS `part at the start`
         `the cuts in pay`                                                IS cuts
+        `the changes of how pay was set before August 1983`              IS `basis changes`
 
 -- The end of the work as the law module reads it. A resignation that the person says counts is given a ground
 -- that counts; no other rule reads which one.
 GIVEN told IS A `How the work ended, as told`
       why IS A MAYBE `Why the person resigned, as told`
       met IS A MAYBE BOOLEAN
+      offered IS A MAYBE DATE
       `the last day of work` IS A DATE
 GIVETH A `The end of the work`
-`the ending as the law module reads it` told why met `the last day of work` MEANS
+`the ending as the law module reads it` told why met offered `the last day of work` MEANS
     CONSIDER told
     WHEN `dismissed` THEN `the employer dismissed the worker`
     WHEN `resigned` THEN `the worker resigned` OF (`the reason as the law module reads it` why met)
-    WHEN `a fixed term ended with no renewal offer in time` THEN
+    -- s 9(b): the offer counts only if it reached the worker at least three months before the end.
+    WHEN `a contract for a fixed period ran out` THEN
         `a contract for a fixed period reached its end` OF (`The facts of a fixed-term contract` WITH
             `the last day of the contract period`                  IS `the last day of work`
-            `the day the employer delivered an offer to renew it`  IS NOTHING
-            `the worker refused to renew it`                       IS FALSE)
-    WHEN `a fixed term ended after a renewal offer in time, which was refused` THEN `the worker resigned` OF `for a reason that none of these sections names`
+            `the day the employer delivered an offer to renew it`  IS offered
+            `the worker refused to renew it`                       IS isJust offered)
     WHEN `the employer died or went bankrupt` THEN `the work stopped because the employer died or went bankrupt`
     WHEN `the employer, a company or other body, was wound up or struck off` THEN `the work stopped because the employer, a corporation, was wound up or struck off`
-    WHEN `new employers took over, after a move with the same employer, with no written promise to pay the severance already due` THEN
+    WHEN `new employers took over, after a move with the same employer, with no written promise to the worker to pay the severance already due` THEN
         `the employers at the workplace were replaced` OF (`The facts of a change of employers` WITH
             `the worker had moved from one workplace to another with the same employer`                    IS TRUE
             `the employers at the present workplace were replaced`                                         IS TRUE
             `the new employer undertook in writing to the worker to answer for the severance already due` IS FALSE)
-    WHEN `new employers took over, after a move with the same employer, and the new employer promised in writing to pay the severance already due` THEN
+    WHEN `new employers took over, after a move with the same employer, and the new employer promised the worker in writing to pay the severance already due` THEN
         `the employers at the workplace were replaced` OF (`The facts of a change of employers` WITH
             `the worker had moved from one workplace to another with the same employer`                    IS TRUE
             `the employers at the present workplace were replaced`                                         IS TRUE
@@ -157,6 +351,22 @@ GIVETH A `The end of the work`
             `the contractor's engagement with the actual employer or the service customer ended` IS TRUE
             `another contractor engaged with the same one now employs the worker`                IS TRUE)
     WHEN `the worker died` THEN `the worker died`
+
+-- Two papers, two days: the last day the person was at work, and the day the job ended. The Law counts to the
+-- second; a person who gives one of them is asked for the other, so that neither is taken for the other.
+GIVEN `the last day at work` IS A MAYBE DATE
+      `the day the job ended` IS A MAYBE DATE
+GIVETH A DATE
+`the day the job ended, from the two days told` `the last day at work` `the day the job ended` MEANS
+    CONSIDER `the day the job ended`
+    WHEN NOTHING THEN REFUSE "give the day the job ended as well: the day the dismissal or the resignation took effect, which may be later than the last day at work"
+    WHEN JUST ended THEN
+        CONSIDER `the last day at work`
+        WHEN NOTHING THEN REFUSE "give the last day at work as well (the same day as the day the job ended, if work went on to the end)"
+        WHEN JUST worked THEN
+            IF worked GREATER THAN ended
+            THEN REFUSE "the last day at work is after the day the job ended: check the two days"
+            ELSE ended
 
 GIVEN `ended on` IS A MAYBE DATE
       `extended to` IS A MAYBE DATE
@@ -175,7 +385,10 @@ GIVEN payments IS A MAYBE `Payments to a pension or insurance fund`
 GIVETH A LIST OF `A stretch replaced by payments`
 `the stretches replaced, as told` payments `a collective agreement share` approval `the last day paid for` `the part of the counted pay` MEANS
     CONSIDER payments
-    WHEN NOTHING THEN EMPTY
+    WHEN NOTHING THEN
+        IF `the share of severance pay that the payments replace` `a collective agreement share` (`the individual approval share, as told` approval `the last day paid for`) NOTHING GREATER THAN 0
+        THEN REFUSE "an agreement or an approval says payments into a fund replace severance pay: enter the payments made into a fund for you, from the payslip (0 in each line if the employer paid nothing)"
+        ELSE EMPTY
     WHEN JUST made THEN
         CONSIDER `the last day paid for`
         WHEN NOTHING THEN REFUSE "give the last day for which payments were made into the fund"
@@ -224,54 +437,3 @@ GIVETH A `Unpaid leave at the end of the work`
         CONSIDER pay
         WHEN JUST amount THEN `unpaid leave of any other kind` OF amount, `the cost-of-living addition`
         WHEN NOTHING THEN REFUSE "give the monthly pay just before the unpaid leave began"
-
--- A third cannot be written as a decimal. Where the person says the figures stand for thirds, 14.33, 13.33 and
--- 2.33 are read as 14 and one third, 13 and one third, and 2 and one third. Otherwise nothing is changed.
-GIVEN `the percent` IS A NUMBER
-      `two decimals` IS A NUMBER
-      third IS A NUMBER
-      `the figures stand for thirds` IS A BOOLEAN
-GIVETH A NUMBER
-`the percent, reading a third` `the percent` `two decimals` third `the figures stand for thirds` MEANS
-    IF `the figures stand for thirds` AND `the percent` AT LEAST `two decimals` AND `the percent` LESS THAN third
-    THEN third
-    ELSE `the percent`
-
-GIVEN payments IS A MAYBE `Payments to a pension or insurance fund`
-      `the figures stand for thirds` IS A BOOLEAN
-GIVETH A MAYBE `Payments to a pension or insurance fund`
-`the payments, reading the thirds` payments `the figures stand for thirds` MEANS
-    CONSIDER payments
-    WHEN NOTHING THEN NOTHING
-    WHEN JUST made THEN JUST (`the payments, with the thirds read` made `the figures stand for thirds`)
-
-GIVEN fundrec IS A `Payments to a pension or insurance fund`
-      `the figures stand for thirds` IS A BOOLEAN
-GIVETH A NUMBER
-`the percent into the fund, with thirds read` fundrec `the figures stand for thirds` MEANS
-    `the percent, reading a third` read 13.33 (40 DIVIDED BY 3) `the figures stand for thirds`
-    WHERE
-        read MEANS `the percent, reading a third` (fundrec's `the percent of the exempted pay the employer pays into the fund`) 14.33 (43 DIVIDED BY 3) `the figures stand for thirds`
-
-GIVEN fundrec IS A `Payments to a pension or insurance fund`
-      `the figures stand for thirds` IS A BOOLEAN
-GIVETH A NUMBER
-`the percent besides, with thirds read` fundrec `the figures stand for thirds` MEANS
-    `the percent, reading a third` (fundrec's `the percent paid besides, into a severance or insurance fund in the worker's name`) 2.33 (7 DIVIDED BY 3) `the figures stand for thirds`
-
-GIVEN fundrec IS A `Payments to a pension or insurance fund`
-      `the figures stand for thirds` IS A BOOLEAN
-GIVETH A `Payments to a pension or insurance fund`
-`the payments, with the thirds read` fundrec `the figures stand for thirds` MEANS
-    `Payments to a pension or insurance fund` WITH
-        `the kind of fund`                                                                 IS (fundrec's `the kind of fund`)
-        `the day the payments started`                                                     IS (fundrec's `the day the payments started`)
-        `the percent of the exempted pay the employer pays into the fund`                  IS (`the percent into the fund, with thirds read` fundrec `the figures stand for thirds`)
-        `the percent paid besides, into a severance or insurance fund in the worker's name`IS (`the percent besides, with thirds read` fundrec `the figures stand for thirds`)
-        `the percent paid for insurance against loss of earning capacity`                  IS (fundrec's `the percent paid for insurance against loss of earning capacity`)
-        `the percent that insurance needs to secure three quarters of the exempted pay`    IS (fundrec's `the percent that insurance needs to secure three quarters of the exempted pay`)
-        `the capital market commissioner approved that insurance plan`                     IS (fundrec's `the capital market commissioner approved that insurance plan`)
-        `the day a written agreement on the payments was made`                             IS (fundrec's `the day a written agreement on the payments was made`)
-        `the agreement has the worker's consent, naming the payments and the fund`         IS (fundrec's `the agreement has the worker's consent, naming the payments and the fund`)
-        `the agreement includes the text of the approval`                                  IS (fundrec's `the agreement includes the text of the approval`)
-        `the agreement has the employer's waiver of any refund of its payments`            IS (fundrec's `the agreement has the employer's waiver of any refund of its payments`)

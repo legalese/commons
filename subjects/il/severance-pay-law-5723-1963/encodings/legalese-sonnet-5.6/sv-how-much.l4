@@ -143,6 +143,84 @@ GIVETH A MAYBE STRING
     THEN JUST "The facts tell of payments into a pension or insurance fund for the worker, or of an agreement or approval about them. Money paid in is held by the fund: ask the fund what it holds for the worker. Whether any of it goes back to the employer turns on section 26 and the agreements, which this answer does not decide."
     ELSE NOTHING
 
+§§ `What was already paid or set off, and what the Law gives`
+
+-- s 11(e): only after a resignation at retirement age may fund money meant as severance pay be set against it.
+GIVEN ending IS A `The end of the work`
+GIVETH A BOOLEAN
+`the resignation was at retirement age` ending MEANS
+    CONSIDER ending
+    WHEN `the worker resigned` why THEN
+        CONSIDER why
+        WHEN `after reaching retirement age` THEN TRUE
+        OTHERWISE FALSE
+    OTHERWISE FALSE
+
+-- A sum that section 14 already takes off is the same money, so only the part of the fund sum above it is set off.
+GIVEN case IS A `The facts of a severance question`
+      paid IS A `What has been paid, set off or signed`
+      shekels IS A NUMBER
+      replaced IS A NUMBER
+GIVETH A NUMBER
+`less what was paid or set off` case paid shekels replaced MEANS
+    IF     paid's `shekels already paid on account of this severance pay` LESS THAN 0
+        OR paid's `shekels from a fund, built from the employer's payments and meant as severance pay` LESS THAN 0
+    THEN REFUSE "a sum already paid, or in a fund, cannot be below 0"
+    ELSE max 0 (shekels
+                MINUS (IF `the resignation was at retirement age` (case's `how the work ended`)
+                       THEN max 0 (paid's `shekels from a fund, built from the employer's payments and meant as severance pay` MINUS replaced)
+                       ELSE 0)
+                MINUS paid's `shekels already paid on account of this severance pay`)
+
+-- The Law's own figure, after any cut under section 16 or 17, before anything is taken off it.
+GIVEN calc IS A `A severance calculation`
+GIVETH A NUMBER
+`the severance pay that the Law gives, after any cut` calc MEANS
+    `the sum still owed, from the Law's sum and what payments replace` (`the severance pay that the Law gives` calc) 0
+        (`Other facts for the sum` WITH
+            `the full monthly minimum wage on the last day, if known`                      IS (calc's `the other facts`'s `the full monthly minimum wage on the last day, if known`)
+            `the share of the sum that a collective agreement or court allows, if it cuts it` IS (calc's `the other facts`'s `the share of the sum that a collective agreement or court allows, if it cuts it`)
+            `the severance that a contract, agreement or custom gives, if more than the Law`  IS NOTHING)
+
+-- What a person should read beside a figure.
+GIVEN case IS A `The facts of a severance question`
+      `a collective agreement sets how it is paid` IS A BOOLEAN
+GIVETH A LIST OF STRING
+`what else to know about a sum` case `a collective agreement sets how it is paid` MEANS
+    concat (LIST
+        (LIST "This is what the Law gives; your terms of work may give more."),
+        (IF `an earlier stretch of a year or more is left out` (case's `the work`)
+         THEN LIST "A year or more was worked before a break that cuts the work, and it is not counted in this figure. If severance pay for it was not paid, it may still be claimed."
+         ELSE EMPTY),
+        (IF `a collective agreement sets how it is paid`
+         THEN LIST "A collective agreement may fix the way severance pay is paid, for example into deposits for the worker (section 20). That does not change the sum: ask what has been deposited."
+         ELSE EMPTY))
+
+-- s 2: a break that cuts the work starts the count again; a year or more before it is then left out of this sum.
+GIVEN work IS A `The work a severance sum is computed on`
+GIVETH A BOOLEAN
+`an earlier stretch of a year or more is left out` work MEANS
+    (Day (`the first day of the continuous work` work)) MINUS (Day (work's `the first day of work with this employer or at this workplace`)) AT LEAST 365
+
+-- Said where the floor of section 13B changed the sum, unless a contract's own sum was told.
+GIVEN calc IS A `A severance calculation`
+      basis IS A `A basis for pay`
+GIVETH A LIST OF STRING
+`what the minimum wage did, in words` calc basis MEANS
+    CONSIDER calc's `the other facts`'s `the severance that a contract, agreement or custom gives, if more than the Law`
+    WHEN JUST sum THEN EMPTY
+    WHEN NOTHING THEN
+        CONSIDER `the minimum wage in the sum` calc basis
+        WHEN NOTHING THEN EMPTY
+        WHEN JUST done THEN
+            append
+                (IF done's `pay below the floor was raised to it`
+                 THEN LIST "The pay was below the full monthly minimum wage on the last day, and the sum is computed on the minimum wage (section 13B)."
+                 ELSE EMPTY)
+                (IF done's `the floor depends on whether a full month is 182 or 186 hours, which is an open question`
+                 THEN LIST "For pay by the hour the minimum wage for a month depends on whether a full month is 182 or 186 hours, which is not settled here."
+                 ELSE EMPTY)
+
 §§ `The answer`
 
 GIVEN case IS A `The facts of a severance question`
@@ -159,25 +237,32 @@ GIVETH A `What is owed in severance pay`
         IF `the new employer took over the severance pay in writing` (case's `how the work ended`)
         THEN REFUSE "nothing is paid at the change of employers: the new employer undertook in writing to answer for the severance pay, and owes it, counting the time with the earlier employer, when the work there ends (section 1(b))"
         ELSE
-            IF `section 15: the pension takes the place of severance pay` (case's `a law entitles the worker or a survivor to a pension from the employer on retirement or otherwise`)
-            THEN `a pension from the employer comes instead of severance pay` WITH
-                    `shekels the employer owes as severance pay`         IS 0
-                    `why no severance pay is owed`                       IS `the reasons nothing is owed under the Law` case
-                    `whom to ask for the pension`                        IS "The pension comes instead: the worker, or a survivor, should ask the employer, or whoever pays that pension for the employer."
-                    `money that a fund may hold for the worker besides`  IS `what to ask the fund when the employer owes nothing` `money was paid`
+            IF `the contractor changed before the worker reached a year` case
+            THEN REFUSE "the contractor whose engagement ended pays nothing now: the work has not reached a year, and these months count towards a year with the next contractor or employer at the same workplace (sections 1 and 9A(c)(1)). Ask that employer when the work there ends"
             ELSE
-                IF      null (`the grounds that the Law itself decides` case)
-                    AND NOT (null (`the ways an agreement takes the severance pay away` case))
-                -- Only an agreement takes it away, so the question is refused, with where to look.
-                THEN
-                    IF case's `the share that the applicable agreement or standing orders leave, where the circumstances justify less` EQUALS JUST 0
-                    THEN REFUSE "the Law does not fix the sum here: the collective agreement that applies or, if none does, the one covering most workers in the branch (for police and prisons, the service rules) decides that a dismissal like this gets no severance pay (sections 16 and 30). Look in it, or ask the workers' committee or the payroll office whether it gives anything"
-                    ELSE REFUSE "the Law does not fix the sum here: the written agreement that the minister approved takes the place of the Law for severance pay, and says that severance pay is inside the pay (section 28). Look in it, or ask the payroll office"
-                ELSE `nothing is owed under the Law` WITH
-                        `shekels owed under the Law`                         IS 0
-                        `why nothing is owed`                                IS `the reasons nothing is owed under the Law` case
-                        `money that a fund may hold for the worker`          IS `what to ask the fund when the employer owes nothing` `money was paid`
-                        `what this 0 leaves open`                            IS "This 0 is under the Severance Pay Law alone, on the facts told, and no sum under a contract, agreement or custom was told. Money may still be due under a contract or collective agreement, or for the rate of severance pay under a custom (section 31(a)), and money paid into a fund is held by the fund. Ask the workers' committee, the payroll office or the fund."
+                IF      `an earlier stretch of a year or more is left out` (calc's `the work`)
+                    AND NOT (`the time that the Law asks for has been worked` case)
+                THEN REFUSE "the work since the last break that cut it is under a year, but a year or more was worked before that break and is not counted here. If severance pay for it was not paid, it may still be claimed: ask about it as a job that ended on the last day before the break"
+                ELSE
+                        IF `section 15: the pension takes the place of severance pay` (case's `a law entitles the worker or a survivor to a pension from the employer on retirement or otherwise`)
+                        THEN `a pension from the employer comes instead of severance pay` WITH
+                                `shekels the employer owes as severance pay`         IS 0
+                                `why no severance pay is owed`                       IS `the reasons nothing is owed under the Law` case
+                                `whom to ask for the pension`                        IS "The pension comes instead: the worker, or a survivor, should ask the employer, or whoever pays that pension for the employer."
+                                `money that a fund may hold for the worker besides`  IS `what to ask the fund when the employer owes nothing` `money was paid`
+                        ELSE
+                            IF      null (`the grounds that the Law itself decides` case)
+                                AND NOT (null (`the ways an agreement takes the severance pay away` case))
+                            -- Only an agreement takes it away, so the question is refused, with where to look.
+                            THEN
+                                IF case's `the share that the applicable agreement or standing orders leave, where the circumstances justify less` EQUALS JUST 0
+                                THEN REFUSE "the Law does not fix the sum here: the collective agreement that applies or, if none does, the one covering most workers in the branch (for police and prisons, the service rules) decides that a dismissal like this gets no severance pay (sections 16 and 30). Look in it, or ask the workers' committee or the payroll office whether it gives anything"
+                                ELSE REFUSE "the Law does not fix the sum here: the written agreement that the minister approved takes the place of the Law for severance pay, and says that severance pay is inside the pay (section 28). Look in it, or ask the payroll office"
+                            ELSE `nothing is owed under the Law` WITH
+                                    `shekels owed under the Law`                         IS 0
+                                    `why nothing is owed`                                IS `the reasons nothing is owed under the Law` case
+                                    `money that a fund may hold for the worker`          IS `what to ask the fund when the employer owes nothing` `money was paid`
+                                    `what this 0 leaves open`                            IS "This 0 is under the Severance Pay Law alone, on the facts told, and no sum under a contract, agreement or custom was told. Money may still be due under a contract or collective agreement, or for the rate of severance pay under a custom (section 31(a)), and money paid into a fund is held by the fund. Ask the workers' committee, the payroll office or the fund."
 
 -- Every ground of the right is asked first, through `the reasons nothing is owed under the Law`; the sum is
 -- computed only when severance pay is owed. Where a collective agreement sets how it is paid (section 20), the
@@ -187,36 +272,55 @@ GIVEN case IS A `The facts of a severance question`
       basis IS A `A basis for pay`
       `money was paid` IS A BOOLEAN
       `a collective agreement sets how it is paid` IS A BOOLEAN
+      paid IS A `What has been paid, set off or signed`
 GIVETH A `What is owed in severance pay`
-`what is owed in severance pay` case calc basis `money was paid` `a collective agreement sets how it is paid` MEANS
+`what is owed in severance pay` case calc basis `money was paid` `a collective agreement sets how it is paid` paid MEANS
     IF NOT (`severance pay is owed under the Law` case)
     THEN `the answer where nothing is owed under the Law` case calc
             (`money was paid` OR `a collective agreement sets how it is paid`)
     ELSE
-        IF `section 20: the severance pay is paid as the collective agreement says` `a collective agreement sets how it is paid`
-        THEN REFUSE "the Law does not fix how this sum reaches the worker: a collective agreement does (section 20), and severance pay is paid as it says, for example into deposits for the worker. Look in it, or ask the workers' committee or the payroll office what has been deposited and what the employer still pays"
+        IF      calc's `the work`'s `the worker is a seasonal worker`
+            AND null (calc's `the work`'s `the seasons worked, for a seasonal worker`)
+        THEN REFUSE "list the seasons worked: for a seasonal worker the sum counts the seasons"
         ELSE
-            IF      calc's `the work`'s `the worker is a seasonal worker`
-                AND null (calc's `the work`'s `the seasons worked, for a seasonal worker`)
-            THEN REFUSE "list the seasons worked: for a seasonal worker the sum counts the seasons"
+            -- s 29: a settlement or a receipt that is in writing and names severance pay may take effect.
+            IF      paid's `a settlement or a receipt was signed, on paper`
+                AND paid's `the paper says expressly that it is about severance pay`
+            THEN `a signed paper may bind the worker, so no figure is given` WITH
+                    `why no figure is given`                    IS "A settlement or receipt about severance pay that is in writing and says so expressly may bind the worker (section 29), and the Law does not fix what is then still owed. Show the paper to a lawyer or the workers' committee."
+                    `shekels the Law gives, before the paper`   IS `the severance pay that the Law gives, after any cut` calc
+                    `who would pay, and to whom`                IS `who pays the severance pay` case
+                    `also to know beside it`                    IS `what else to know about a sum` case `a collective agreement sets how it is paid`
             ELSE
                 IF `only section 3 gives the right` case
                 THEN `the words leave the sum open, so no single figure is given` WITH
                         `why it is open`                                               IS "Severance pay is owed here only because of section 3: the dismissal came shortly before the end of the first year. Section 12(a) gives pay for each year of work and a proportional sum for a part of a year that follows one. The words can be read in the three ways below."
-                        `shekels if the pay for a whole year is due`                   IS `the sum still owed if the pay for a whole year is due` calc
-                        `shekels if the share of the year worked is due`               IS `the severance pay that the employer still owes` calc
-                        `shekels if section 12(a) gives nothing for less than a year`  IS `the sum still owed if section 12(a) gives nothing for less than a year` calc
+                        `shekels if the pay for a whole year is due`                   IS `less what was paid or set off` case paid (`the sum still owed if the pay for a whole year is due` calc) 0
+                        `shekels if the share of the year worked is due`               IS `less what was paid or set off` case paid (`the severance pay that the employer still owes` calc) (`the severance pay that payments into funds replace` calc)
+                        `shekels if section 12(a) gives nothing for less than a year`  IS `less what was paid or set off` case paid (`the sum still owed if section 12(a) gives nothing for less than a year` calc) 0
                         `who pays whatever is due, and to whom`                        IS `who pays the severance pay` case
                         `money that a fund holds for the worker in any reading`        IS `what to ask the fund when the employer still owes` `money was paid`
                         `the minimum wage in these sums`                               IS `the minimum wage in the sum` calc basis
                         `about the month's pay used in them`                           IS `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
-                ELSE `this sum is still owed` WITH
-                        `shekels`                                                              IS `the severance pay that the employer still owes` calc
-                        `who pays it, and to whom`                                             IS `who pays the severance pay` case
-                        `shekels of the Law's sum that payments into a fund take the place of` IS min (`the severance pay that payments into funds replace` calc) (`the severance pay that the Law gives` calc)
-                        `money that a fund holds for the worker`                               IS `what to ask the fund when the employer still owes` `money was paid`
-                        `the minimum wage in this sum`                                         IS `the minimum wage in the sum` calc basis
-                        `about the month's pay used`                                           IS `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
+                        `also to know with these figures`                              IS `what else to know about a sum` case `a collective agreement sets how it is paid`
+                ELSE
+                    IF      `the severance pay that the employer still owes` calc EQUALS 0
+                        AND `the severance pay that payments into funds replace` calc GREATER THAN 0
+                    THEN `payments into a fund take the place of all of it, so no figure is due from the employer` WITH
+                            `why the employer is asked for nothing`                                IS "The payments already made into a fund take the place of the severance pay (section 14): the employer pays nothing on top. What the fund holds may be more or less than the Law's sum; ask the fund."
+                            `shekels of the Law's sum that the fund payments take the place of`    IS `the severance pay that the Law gives, after any cut` calc
+                            `who holds the money`                                                  IS `the fund, from the payments already made into it`
+                            `also to know about it`                                                IS `what else to know about a sum` case `a collective agreement sets how it is paid`
+                    ELSE `this sum is still owed` WITH
+                            `shekels`                                                              IS `less what was paid or set off` case paid (`the severance pay that the employer still owes` calc) (`the severance pay that payments into funds replace` calc)
+                            `who pays it, and to whom`                                             IS `who pays the severance pay` case
+                            `shekels of the Law's sum that payments into a fund take the place of` IS min (`the severance pay that payments into funds replace` calc) (`the severance pay that the Law gives` calc)
+                            `money that a fund holds for the worker`                               IS `what to ask the fund when the employer still owes` `money was paid`
+                            `the minimum wage in this sum`                                         IS `the minimum wage in the sum` calc basis
+                            `about the month's pay used`                                           IS `about the month's pay used` basis (calc's `the agreement`'s `whether an agreement settles the computation`)
+                            `shekels the Law gives, before anything paid or set off`               IS `the severance pay that the Law gives, after any cut` calc
+                            `shekels already paid or set off, and taken off here`                  IS (`the severance pay that the employer still owes` calc) MINUS (`less what was paid or set off` case paid (`the severance pay that the employer still owes` calc) (`the severance pay that payments into funds replace` calc))
+                            `also to know`                                                         IS append (`what else to know about a sum` case `a collective agreement sets how it is paid`) (`what the minimum wage did, in words` calc basis)
 
 §§ `Entitlement under the Law alone`
 
